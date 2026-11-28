@@ -1043,7 +1043,8 @@ $pathwayHistory = json_decode((string) $db->setQuery(
 )->loadResult(), true, 64, JSON_THROW_ON_ERROR);
 $historySourceLinks = array_map(
     static fn (array $link): array => ['course_id' => (int) $link['course_id'], 'ordering' => (int) $link['ordering']],
-    $readLinks()
+    $db->setQuery('SELECT course_id, ordering FROM #__jlms_pathway_courses WHERE pathway_id=' . $pathwayId
+        . ' ORDER BY ordering, course_id')->loadAssocList()
 );
 $historyCourseLinks = array_map(
     static fn (array $link): array => ['course_id' => (int) $link['course_id'], 'ordering' => (int) $link['ordering']],
