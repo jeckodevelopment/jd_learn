@@ -3886,16 +3886,18 @@
           "component/administrator/src/Model/CourseModel.php",
           "component/administrator/src/Model/TeacherModel.php",
           "tests/joomla-editorial.php",
-          "tests/joomla-teachers.php"
+          "tests/joomla-teachers.php",
+          "tests/joomla-pathways.php"
         ],
         "review": {
-          "reason": "Course e teacher ora rileggono dal database i valori com_fields persistiti per lo snapshot Content History anche quando il salvataggio è parziale. La cattura rispetta sia core.edit.value sia il livello di accesso del campo. Restano non attestati il checkout concorrente e il restore completo di relazioni, versioni assegnate e dipendenze per tutte le entità.",
+          "reason": "Course e teacher rileggono dal database i valori com_fields persistiti per lo snapshot Content History anche quando il salvataggio è parziale; la cattura rispetta core.edit.value e il livello di accesso del campo. Il test pathway verifica che il restore dei corsi/tag non modifichi i dati se un altro editor detiene il checkout. Restano non attestati il checkout concorrente sulle altre entità e il restore completo di relazioni, versioni assegnate e dipendenze per tutte le entità.",
           "references": [
             "component/administrator/src/Application/EditorialFieldHistory.php#public static function snapshot",
             "component/administrator/src/Model/CourseModel.php#EditorialFieldHistory::snapshot",
             "component/administrator/src/Model/TeacherModel.php#EditorialFieldHistory::snapshot",
             "tests/joomla-editorial.php#L188-L242",
-            "tests/joomla-teachers.php#L873-L929"
+            "tests/joomla-teachers.php#L873-L929",
+            "tests/joomla-pathways.php#CORE-16: pathway history restore is denied during another editor checkout without changing snapshot data"
           ]
         }
       }

@@ -303,6 +303,46 @@ $check(
         || in_array((int) $pathTagId, $restoredTags, true),
     'CORE-16: restore reinstates native pathway tags'
 );
+$historyCheckoutUserId = (int) $db->setQuery(
+    'SELECT id FROM #__users WHERE id <> ' . (int) $app->getIdentity()->id . ' ORDER BY id LIMIT 1'
+)->loadResult();
+$historyBeforeDeniedCheckout = $db->setQuery(
+    'SELECT title,description,state,revision,checked_out FROM #__jlms_pathways WHERE id=' . $pathwayId
+)->loadAssoc();
+$historyCoursesBeforeDeniedCheckout = $db->setQuery(
+    'SELECT course_id,ordering FROM #__jlms_pathway_courses WHERE pathway_id='
+        . $pathwayId . ' ORDER BY ordering,course_id'
+)->loadAssocList();
+$historyTagsBeforeDeniedCheckout = $db->setQuery(
+    $db->createQuery()->select('tag_id')->from('#__contentitem_tag_map')
+        ->where('type_alias=' . $db->quote('com_jlms.pathway'))
+        ->where('content_item_id=' . $pathwayId)->order('tag_id')
+)->loadColumn();
+$db->setQuery(
+    'UPDATE #__jlms_pathways SET checked_out=' . $historyCheckoutUserId . ' WHERE id=' . $pathwayId
+)->execute();
+try {
+    $deniedHistoryRestore = $pathModel->loadHistory($historyId);
+} finally {
+    $db->setQuery('UPDATE #__jlms_pathways SET checked_out=NULL WHERE id=' . $pathwayId)->execute();
+}
+$historyAfterDeniedCheckout = $db->setQuery(
+    'SELECT title,description,state,revision,checked_out FROM #__jlms_pathways WHERE id=' . $pathwayId
+)->loadAssoc();
+$check(
+    $historyCheckoutUserId > 0 && !$deniedHistoryRestore
+        && $historyBeforeDeniedCheckout === $historyAfterDeniedCheckout
+        && $historyCoursesBeforeDeniedCheckout === $db->setQuery(
+            'SELECT course_id,ordering FROM #__jlms_pathway_courses WHERE pathway_id='
+                . $pathwayId . ' ORDER BY ordering,course_id'
+        )->loadAssocList()
+        && $historyTagsBeforeDeniedCheckout === $db->setQuery(
+            $db->createQuery()->select('tag_id')->from('#__contentitem_tag_map')
+                ->where('type_alias=' . $db->quote('com_jlms.pathway'))
+                ->where('content_item_id=' . $pathwayId)->order('tag_id')
+        )->loadColumn(),
+    'CORE-16: pathway history restore is denied during another editor checkout without changing snapshot data'
+);
 // Keep the legacy lifecycle fixture's original revision baseline after the
 // isolated history round-trip above.
 $db->setQuery('UPDATE #__jlms_pathways SET revision=1 WHERE id=' . $pathwayId)->execute();
