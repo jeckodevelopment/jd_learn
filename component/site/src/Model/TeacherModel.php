@@ -39,13 +39,15 @@ final class TeacherModel extends ListModel
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
         }
         $profile = $rows[$id];
-        // Joomla enforces field publication/group ACL; additionally scope the
-        // displayed language when the teacher profile is language-neutral.
+        // Keep both native viewing-level access and the profile's effective
+        // language explicit after Joomla prepares the public field values.
         $activeLanguage = (string) $app->getLanguage()->getTag();
         $itemLanguage = (string) $profile->language !== '*' ? (string) $profile->language : $activeLanguage;
+        $viewLevels = array_map('intval', $app->getIdentity()->getAuthorisedViewLevels());
         $profile->fields = self::filterPublicFields(
             FieldsHelper::getFields('com_jlms.teacher', $profile, true),
-            $itemLanguage
+            $itemLanguage,
+            $viewLevels
         );
         return $profile;
     }
@@ -53,15 +55,20 @@ final class TeacherModel extends ListModel
     /** @param array<int, object> $fields
      * @return list<object>
      */
-    public static function filterPublicFields(array $fields, string $itemLanguage): array
+    /** @param array<int, object> $fields
+     * @param list<int> $viewLevels
+     * @return list<object>
+     */
+    public static function filterPublicFields(array $fields, string $itemLanguage, array $viewLevels = []): array
     {
+        $viewLevels = array_map('intval', $viewLevels);
         return array_values(array_filter(
             $fields,
             static fn (object $field): bool => in_array(
                 (string) ($field->language ?? '*'),
                 ['*', $itemLanguage],
                 true
-            )
+            ) && in_array((int) ($field->access ?? 1), $viewLevels, true)
         ));
     }
 
