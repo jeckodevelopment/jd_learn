@@ -1,25 +1,26 @@
 {
-  "date": "2026-11-26",
+  "date": "2026-11-28",
   "baseline_commit": "2d70bb15d897f0d9f0ed3cbc29e72bf6bb61c28b",
-  "runtime_tested_head": "37d3cd17f7afabb192ce429c36d9f1517eacb227",
-  "ci_run": 45899449372,
+  "runtime_tested_head": "446f54d8fd6692de2ab830fabb5b21e7fa52c1c2",
+  "ci_run": 46169236261,
   "counts": {
     "Stato implementazione": {
       "Completata": 47,
-      "Parziale": 161,
-      "Non iniziata": 6
+      "Parziale": 177,
+      "Non iniziata": 25
     },
     "Perimetro 1.0.0": {
       "1.0.0": 174,
-      "Misto": 40
+      "Misto": 40,
+      "Fase 2": 35
     },
     "Accettazione Joomla": {
       "Parziale": 10,
-      "Non eseguita": 204
+      "Non eseguita": 239
     },
     "Verifica automatica": {
-      "Superata": 174,
-      "Non eseguita": 40
+      "Superata": 190,
+      "Non eseguita": 59
     }
   },
   "implementation_progress": {
