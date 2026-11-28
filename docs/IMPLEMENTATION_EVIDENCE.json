@@ -1,5 +1,5 @@
 {
-  "audited_at": "2026-11-26",
+  "audited_at": "2026-11-28",
   "product": "JD Learn",
   "current_implementation_estimate": {
     "percent": 65.94,
@@ -17,13 +17,13 @@
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
   },
-  "version": "0.57.7-dev",
-  "code_baseline": "37d3cd17f7afabb192ce429c36d9f1517eacb227",
+  "version": "0.64.22-dev",
+  "code_baseline": "7e7222c21981397a6044167b6fcba41d6e2a9c20",
   "baseline": "docs/specifications/Matrice_requisiti_test_LMS_1.0.csv",
   "specification": "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
   "ci": {
-    "run_id": 46005172831,
-    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46005172831",
+    "run_id": 46166611308,
+    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46166611308",
     "status": "completed",
     "conclusion": "success",
     "standard_jobs": 4,
@@ -48,19 +48,25 @@
         "status": "completed",
         "conclusion": "success"
       }
-    ]
+    ],
+    "requirements_gate": {
+      "run_id": 46166611337,
+      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46166611337",
+      "status": "completed",
+      "conclusion": "success"
+    }
   },
   "package": {
-    "artifact_id": 14223225366,
-    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43858672461/artifacts/14223225366",
-    "artifact_name": "JD-Learn-0.57.7-dev",
-    "installable_package": "pkg_jlms-0.57.7-dev.zip",
-    "artifact_sha256": "b09e9dd210040025751d5ae5c8e048decb5875773f9c0bc78e55bf62347aae87",
-    "artifact_size_bytes": 696040,
+    "artifact_id": 15271754540,
+    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46166611308/artifacts/15271754540",
+    "artifact_name": "JD-Learn-0.64.22-dev",
+    "installable_package": "pkg_jlms-0.64.22-dev.zip",
+    "artifact_sha256": "197d30239cb1afdb004884144eb3289d935bec09dfc2944d059aa4e95e0ac6c7",
+    "artifact_size_bytes": 885803,
     "wrapper_zip": true,
-    "sha256": "17090745bb765acfdb4f3e0286104bf00ed67f36778a7392120639b845eb54f6",
-    "size_bytes": 696299,
-    "notes": "PR #490 (merge 622a4ae67cae10d5dec35688d1d550fa064994a1), CI 4/4. Fixed pending PDF render bound SQL, verified protected certificate PDF after course archive/trash and package upgrade. Extract inner Joomla ZIP from GitHub Actions artifact. Manual Joomla PDF/SMTP and backup-storage acceptance remain pending."
+    "sha256": "5a779c8a3def1861e9bdcaedc7b62bced51da9b2de3df6b31e7b182dd916be8e",
+    "size_bytes": 886065,
+    "notes": "PR #1109 (merge 7e7222c21981397a6044167b6fcba41d6e2a9c20), CI 4/4. Artifact Actions is a wrapper; extract it once to obtain the installable Joomla ZIP. Manual acceptance remains separate."
   },
   "release_process": {
     "issue": 160,
@@ -14310,7 +14316,7 @@
     "artifact": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43482627796/artifacts/14065717873"
   },
   "note": "Main 0.56.19-dev integra PR #344 (merge 0fc688bfdbcdacb99616378b69cac30260eef5fb); CI standard 4/4. Avanzamento implementativo 78,67% (79% arrotondato), email 64%. MAIL-04 implementato; accettazione manuale Joomla/SMTP pendente. | Installer updateObject by-reference fixed in merged PR #373; reverting additional packaging, official 79% baseline unchanged pending weighted recalculation after #367. Manual Joomla 6.2.0 installation must be retested.",
-  "updated_at": "2026-11-27T13:22:00Z",
+  "updated_at": "2026-11-28",
   "sec_p1_mail_transport_candidate": {
     "pull_request": 338,
     "runtime_commit": "5d38e6e47582422be581247de085206abc2c0296",
