@@ -274,26 +274,35 @@
       "service": "Campi personalizzati",
       "decision": "native",
       "rationale": "com_fields gestisce gruppi e ACL; JD Learn associa contesti e visualizzazione dei valori",
-      "remaining_verification": "ACL docente e lezione, lingua e accesso",
+      "remaining_verification": "Ripristino dei campi tramite Content History e accettazione Joomla sul sito restano separati dal criterio software ACL/lingua, ora implementato.",
       "implementation_evidence": [
         "component/administrator/src/Extension/JlmsComponent.php",
-        "tests/joomla-course-fields.php"
+        "tests/joomla-course-fields.php",
+        "component/site/src/Helper/CourseFields.php",
+        "tests/course-fields-public-http.py",
+        "component/administrator/src/Application/LearningService.php",
+        "tests/joomla-learning.php",
+        "component/site/src/Model/TeacherModel.php",
+        "tests/joomla-teachers.php"
       ],
       "automated_test_evidence": [
-        "tests/joomla-course-fields.php"
+        "tests/joomla-course-fields.php",
+        "tests/course-fields-public-http.py",
+        "tests/joomla-learning.php",
+        "tests/joomla-teachers.php"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "teacher_scoping"
-        ],
+        "reviewed_on": "2026-11-28",
+        "pending_criteria": [],
         "existing_automated_evidence": [
           "tests/joomla-course-fields.php",
-          "tests/joomla-courses-ui.php"
+          "tests/course-fields-public-http.py",
+          "tests/joomla-learning.php",
+          "tests/joomla-teachers.php"
         ],
-        "acceptance_mode": "ci_plus_site",
-        "assessment": "partial_test_coverage",
-        "limitation": "ACL docente e lezione, lingua e accesso"
+        "acceptance_mode": "code_complete_site_pending",
+        "assessment": "code_criteria_implemented",
+        "limitation": "Ripristino dei campi tramite Content History e accettazione Joomla sul sito restano separati dal criterio software ACL/lingua, ora implementato."
       }
     },
     {

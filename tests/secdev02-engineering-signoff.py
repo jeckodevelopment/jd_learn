@@ -16,7 +16,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Two independent checked scenarios for EACH of the 11 technical residuals,
+# Two independent checked scenarios for EACH of the 10 technical residuals,
 # reviewed against merged native Joomla / HTTP integration regressions.
 # format: source file, ((executable test, exact scenario marker), ...)
 CASES = {
@@ -39,11 +39,6 @@ CASES = {
         "component/site/src/Controller/DisplayController.php",
         ("tests/categories-http.py", "CORE-07: explicit menu Itemid selects the authorised English category"),
         ("tests/joomla-categories.php", "native category and category-index menus in both languages"),
-    ),
-    "CORE-10/teacher_scoping": (
-        "component/site/src/Model/TeacherModel.php",
-        ("tests/joomla-course-fields.php", "CORE-10: native course field output excludes the other locale"),
-        ("tests/secdev02-core-native-contracts.py", "CORE-10: teacher field language scoping lost"),
     ),
     "CORE-11/content_events": (
         "component/site/src/Helper/PublicContentPreparation.php",
@@ -124,8 +119,8 @@ def inspect(root: Path, cases: dict = CASES,
         errors.append("Historical residual ledger differs from the canonical CORE inventory")
     if set(cases) & set(external) or set(cases) | set(external) != set(expected):
         errors.append("Every pending CORE criterion must be assigned to development or site exactly once")
-    if len(cases) != 11 or len(external) != 6:
-        errors.append("Technical/site separation must be reviewed: expected 11/6")
+    if len(cases) != 10 or len(external) != 6:
+        errors.append("Technical/site separation must be reviewed: expected 10/6")
     if {x["id"] for x in criteria["requirements"]["SECDEV-02"]} != EXPECTED_SECDEV:
         errors.append("SECDEV-02 general criteria inventory drifted")
     if any(x["status"] != "unverifiable" for x in criteria["requirements"]["SECDEV-02"][:3]):
@@ -219,7 +214,7 @@ def main() -> int:
     args = p.parse_args()
     if args.self_test:
         self_test()
-        print("SECDEV-02 11-criterion engineering evidence negative fixtures: OK")
+        print("SECDEV-02 10-criterion engineering evidence negative fixtures: OK")
         return 0
     failures, report = inspect(ROOT)
     print(json.dumps(report, ensure_ascii=False, sort_keys=True))

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-11-27",
+  "reviewed_on": "2026-11-28",
   "source_of_truth": "docs/FUNCTIONAL_CRITERIA_1.0.0.json",
-  "note": "La classificazione non modifica gli status canonici. Mancanza di prova automatica non significa requisito non implementato; test su hosting, SMTP e provider terzi non sono sviluppo codice. Il criterio CORE-21/private_cache è stato promosso a implemented nella riconciliazione PR #1078 sulla base della matrice HTTP completa e CI; resta il collaudo hosting proxy/CDN. La PR candidata #1095 promuove CORE-04/record_acl nel registro canonico; il criterio non è più classificato come residuo di sviluppo/CI, mentre l’accettazione manuale resta pendente. CORE-03/cross_context è implementato nel perimetro CI dei principali contesti dopo test indipendenti di revoca del viewing access level; restano collaudi manuali su ruoli ulteriori, SEF e installazione di destinazione. CORE-14/index_acl è implementato nel perimetro del Finder Joomla dopo regressioni che attraversano gli eventi nativi e verificano i link indicizzati persistiti; resta l’accettazione Smart Search sul sito reale. La PR candidata #1101 completa la prova CORE-04/teacher_edit in CI standard; il criterio non è più un residuo tecnico, resta il collaudo manuale sul sito.",
+  "note": "La classificazione non modifica gli status canonici. Mancanza di prova automatica non significa requisito non implementato; test su hosting, SMTP e provider terzi non sono sviluppo codice. Il criterio CORE-21/private_cache è stato promosso a implemented nella riconciliazione PR #1078 sulla base della matrice HTTP completa e CI; resta il collaudo hosting proxy/CDN. La PR candidata #1095 promuove CORE-04/record_acl nel registro canonico; il criterio non è più classificato come residuo di sviluppo/CI, mentre l’accettazione manuale resta pendente. CORE-03/cross_context è implementato nel perimetro CI dei principali contesti dopo test indipendenti di revoca del viewing access level; restano collaudi manuali su ruoli ulteriori, SEF e installazione di destinazione. CORE-14/index_acl è implementato nel perimetro del Finder Joomla dopo regressioni che attraversano gli eventi nativi e verificano i link indicizzati persistiti; resta l’accettazione Smart Search sul sito reale. La PR candidata #1101 completa la prova CORE-04/teacher_edit in CI standard; il criterio non è più un residuo tecnico, resta il collaudo manuale sul sito. CORE-10/teacher_scoping passa a implemented dopo la CI 4/4 della PR #1111; restano accettazione Joomla e Content History.",
   "services_reviewed": 23,
-  "pending_criteria_reviewed": 17,
+  "pending_criteria_reviewed": 16,
   "criteria": [
     {
       "service": "CORE-01",
@@ -94,20 +94,6 @@
       "automated_evidence": [
         "tests/joomla-smoke.php",
         "tests/sec-p3-data-inventory.py"
-      ]
-    },
-    {
-      "service": "CORE-10",
-      "criterion": "teacher_scoping",
-      "label": "Campi docente e lezione con ACL e lingua in tutti gli scenari",
-      "canonical_status": "unverifiable",
-      "acceptance_class": "developer_work_pending",
-      "implementation_finding": "no_additional_defect_confirmed",
-      "development_action": "Prove combinatorie su campi docente/lezione con ACL, lingua, gruppi e stato del contenuto.",
-      "manual_action": "Verificare field groups, lingua e visualizzazione per guest/docente/studente.",
-      "automated_evidence": [
-        "tests/joomla-course-fields.php",
-        "tests/joomla-courses-ui.php"
       ]
     },
     {

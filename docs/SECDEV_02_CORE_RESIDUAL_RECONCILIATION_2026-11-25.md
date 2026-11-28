@@ -14,7 +14,7 @@
 
 
 - Fotografia al **25 novembre 2026**: il registro contava **23 servizi CORE**, con **47 criteri granulari**, **24 implemented** e **23 unverifiable**. I criteri residui erano distribuiti su **22 servizi**, perché **CORE-17 aveva già entrambi i criteri implementati**.
-- Nella stessa fotografia del 25 novembre, dei **23 residui**, **17** richiedevano ancora lavoro tecnico e **6** dipendevano soprattutto da ambiente Joomla, servizi esterni, policy o accettazione sul sito. Questi conteggi sono storici; la fotografia corrente è **27 implemented / 20 unverifiable** dopo le riconciliazioni successive.
+- Nella stessa fotografia del 25 novembre, dei **23 residui**, **17** richiedevano ancora lavoro tecnico e **6** dipendevano soprattutto da ambiente Joomla, servizi esterni, policy o accettazione sul sito. Questi conteggi sono storici; la fotografia corrente dopo la PR #1111 è **31 implemented / 16 unverifiable**.
 - Il lotto corregge **un difetto di codice trasversale** (rilevante per **CORE-18** e **CORE-19**): il default globale email disabilitato non può impedire l'opt-in esplicito del corso. La query MariaDB/MySQL è provata contro `MailPreferences::enabled` per 5 preferenze × 2 stati globali e mantiene deduplicazione pre-LIMIT.
 - **Nessuna promozione automatica** di `unverifiable` e nessun collaudo manuale dichiarato svolto. I 17 casi non pienamente dimostrati costituiscono **lavoro ancora a carico dello sviluppo/CI**, non collaudi da delegare all'utente.
 
@@ -33,7 +33,7 @@ Il documento e il JSON associato sono una **riconciliazione operativa**: non sos
 | `CORE-07/menu_matrix` | Sviluppo/CI da completare | Parametrizzare menu e associazioni per lingua, accesso, SEF e contesti didattici. | Collaudare menu IT/EN, URL diretti e fallback multilingua. |
 | `CORE-08/scope` | Sito/esterno | Attendere policy di conservazione per classe dati; verificare export/rimozione solo dopo perimetro approvato. | Validare la policy del titolare, scadenze, download/rimozione su hosting reale. |
 | `CORE-09/tags_context` | Sviluppo/CI da completare | Esercitare persistenza nativa tag corso/docente e chiarire dalla specifica le eventuali altre entità previste, prima di aggiungere contesti. | Provare aggiunta, cambio e rimozione tag nelle entità approvate con ACL. |
-| `CORE-10/teacher_scoping` | Sviluppo/CI da completare | Prove combinatorie su campi docente/lezione con ACL, lingua, gruppi e stato del contenuto. | Verificare field groups, lingua e visualizzazione per guest/docente/studente. |
+| `CORE-10/teacher_scoping` | Implementato in CI standard #46169236261 (PR #1111) | Campi corso, lezione e docente verificati con accesso Public/Registered e lingua IT/EN; registro canonico, ledger e piano dei residui allineati. CORE-10 resta Parziale per il ripristino Content History. | Provare field groups e visibilità nel sito Joomla per guest/docente/studente; il ripristino Content History resta nel relativo collaudo. |
 | `CORE-11/content_events` | Sviluppo/CI da completare | Coprire i plugin content nei punti editor di corso, lezione e docente; controllare sanitizzazione pre/post evento. | Provare plugin content installati, editor nativo e filtri nei contesti previsti. |
 | `CORE-12/media_providers` | Sito/esterno | I provider hanno un contratto implementato; nuove correzioni di codice richiedono riproduzione di fallimenti concreti. | Collaudare provider esterni configurati e consegna privata di allegati attraverso hosting/proxy. |
 | `CORE-13/all_routes` | Sviluppo/CI da completare | Completare matrice di route dirette, breadcrumb, SEF, alias modificati, lingua e ACL per tutte le viste. | Verificare link diretti e breadcrumb con ruoli, menu e lingue. |
@@ -65,3 +65,8 @@ Prima, `CourseExpiryReminderService::enqueueDue()` terminava subito quando `mail
 ## Aggiornamento 26 novembre 2026 — residui dopo la copertura CORE-21
 
 La PR #1078 riconcilia `CORE-21/private_cache` come implementato sul perimetro del codice e della CI: le route private censite sono sottoposte ai controlli fail-closed e la suite HTTP verifica tre identità. Il criterio esce quindi dai residui di sviluppo/CI. Restano **16 criteri tecnici** e **6 verifiche ambientali/esterne**; il servizio CORE-21 rimane Parziale per invalidazione multilivello dei metadati e per prove hosting proxy/CDN, che non sono state dichiarate svolte.
+
+
+## Aggiornamento 28 novembre 2026 — CORE-10/teacher_scoping
+
+La PR #1111 è integrata (`446f54d8fd6692de2ab830fabb5b21e7fa52c1c2`). La CI standard #46169236261 ha superato 4/4 job e la prova CORE-10 verifica i campi docente con ACL Public/Registered e lingua IT/EN, in aggiunta alle prove già presenti per corso e lezione. `teacher_scoping` esce dal piano sviluppo/CI e passa a `implemented` nel registro canonico. Il residuo CORE-10 di ripristino tramite Content History e l’accettazione Joomla restano espliciti. Residui CORE sviluppo/CI: **16**; verifiche ambientali/esterne: **6**.

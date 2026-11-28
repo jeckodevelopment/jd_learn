@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-26",
+  "date": "2026-11-28",
   "baseline_commit": "2d70bb15d897f0d9f0ed3cbc29e72bf6bb61c28b",
-  "runtime_tested_head": "37d3cd17f7afabb192ce429c36d9f1517eacb227",
-  "ci_run": 45899449372,
+  "runtime_tested_head": "446f54d8fd6692de2ab830fabb5b21e7fa52c1c2",
+  "ci_run": 46169236261,
   "counts": {
     "Stato implementazione": {
       "Completata": 47,
@@ -24,8 +24,8 @@
     }
   },
   "implementation_progress": {
-    "percent": 65.94,
-    "development_evidence_floor_percent": 65.94,
+    "percent": 66.17,
+    "development_evidence_floor_percent": 66.17,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -114,11 +114,11 @@
         "label": "Joomla, ACL e configurazione",
         "requirements": 38,
         "weight_percent": 17.76,
-        "development_evidence_floor_percent": 62.5,
+        "development_evidence_floor_percent": 63.82,
         "manual_acceptance_coverage_percent": 2.63,
         "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
-        "unverifiable_criteria": 31,
+        "unverifiable_criteria": 30,
         "unassessed_criteria": 0
       },
       {
@@ -151,7 +151,7 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 65.94
+        "percent": 66.17
       },
       {
         "id": "manual_acceptance",
