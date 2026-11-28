@@ -257,18 +257,19 @@ try {
 } finally {
     $db->setQuery('UPDATE #__jlms_courses SET checked_out=NULL WHERE id=' . $course)->execute();
 }
+$courseAfterDeniedHistoryRestore = $db->setQuery(
+    'SELECT title,summary,state,revision,checked_out,current_version_id FROM #__jlms_courses WHERE id=' . $course
+)->loadAssoc();
 editorialExpect(
     $historyCheckoutUserId > 0 && !$deniedCourseHistoryRestore
-        && $courseBeforeDeniedHistoryRestore === $db->setQuery(
-            'SELECT title,summary,state,revision,checked_out,current_version_id FROM #__jlms_courses WHERE id=' . $course
-        )->loadAssoc()
+        && $courseBeforeDeniedHistoryRestore === $courseAfterDeniedHistoryRestore
         && $courseFieldBeforeDeniedHistoryRestore === $fieldValue()
         && $courseHistoryCountBeforeDeniedRestore === (int) $db->setQuery(
             "SELECT COUNT(*) FROM #__history WHERE item_id='com_jlms.course." . $course . "'"
         )->loadResult()
         && (int) $db->setQuery('SELECT current_version_id FROM #__jlms_courses WHERE id=' . $course)->loadResult()
             === $assignedVersion,
-    'CORE-16: course history restore is denied during another editor checkout without changing fields, history or assigned version'
+    'CORE-16: course restore is denied during another editor checkout without changing fields, history or version'
 );
 $item = $model->getItem($course);
 editorialExpect(

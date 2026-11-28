@@ -1004,7 +1004,7 @@ teacherExpect(
         )->loadResult()
         && $db->setQuery('SELECT presentation_json,structure_hash,published_at FROM #__jlms_course_versions WHERE id='
             . $version)->loadAssoc() === $beforeSnapshot,
-    'CORE-16: teacher history restore is denied during another editor checkout without changing fields, tags, history or assigned version'
+    'CORE-16: teacher restore denied during another editor checkout preserves fields, tags, history and version'
 );
 $publicRevision = (int) $db->setQuery('SELECT revision FROM #__jlms_teachers WHERE id=' . $public)->loadResult();
 teacherExpect($teacherModel->save(array_replace($teacherBase, [
