@@ -1030,7 +1030,7 @@ $historyRevision = (int) $db->setQuery('SELECT revision FROM #__jlms_pathways WH
 $historySourceTitle = 'CORE-16 pathway history source';
 $check($pathModel->save(array_replace($pathwayBase, [
     'revision' => $historyRevision, 'state' => 1, 'title' => $historySourceTitle,
-    'courses' => $beforeBulkCourses, 'tags' => [$pathTagId],
+    'courses' => $pathwayCourses, 'tags' => [$pathTagId],
 ])), 'CORE-16: pathway history source with ordered courses and native tags saves');
 $pathwayHistoryId = (int) $db->setQuery(
     $db->createQuery()->select('version_id')->from('#__history')
@@ -1091,5 +1091,5 @@ file_put_contents(
 );
 file_put_contents($fixture, json_encode(['pathway' => $pathwayId,'course' => $courseId,'hidden_course'
     => $hiddenCourseId,'student' => (int)$operator->id], JSON_THROW_ON_ERROR));
-echo json_encode(['pathway_checks' => 15,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
+echo json_encode(['pathway_checks' => 21,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
     => $student], JSON_THROW_ON_ERROR) . PHP_EOL;
