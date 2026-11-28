@@ -1,6 +1,6 @@
 # Prossimi passi verso JD Learn 1.0.0
 
-**Main aggiornato al 28/11/2026:** integrate le tranche CORE fino alla PR #1111. Il registro mantiene 214 requisiti e 757 criteri; sviluppo documentato minimo 66.17% (516 implementati, 9 lacune accertate, 232 non verificabili); accettazione manuale Joomla 4,67%, distinta. CORE-10/teacher_scoping è implementato con prove di accesso e lingua per corso, lezione e docente; il requisito CORE-10 resta Parziale per il ripristino Content History. Proseguire con gli altri residui software e mantenere separati i collaudi manuali.
+**Main aggiornato al 28/11/2026:** integrate le tranche CORE fino alla PR #1114. Il registro mantiene 214 requisiti e 757 criteri; sviluppo documentato minimo 66.17% (516 implementati, 9 lacune accertate, 232 non verificabili); accettazione manuale Joomla 4,67%, distinta. PR #1114 estende la regressione Content History dei percorsi: un restore durante il checkout di un altro editor viene rifiutato senza alterare campi, corsi ordinati o tag. CORE-16/all_entities resta non verificabile per le altre entità e combinazioni cross-entity. Proseguire con gli altri residui software e mantenere separati i collaudi manuali.
 
 Prossime priorità: i criteri CORE ancora non verificabili che richiedono prove di sviluppo/CI; i collaudi manuali restano tracciati separatamente.
 
