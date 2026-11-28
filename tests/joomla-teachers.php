@@ -968,6 +968,44 @@ teacherExpect(
         . $version)->loadAssoc() === $beforeSnapshot,
     'CORE-16: teacher history restore leaves the assigned course version immutable'
 );
+$teacherHistoryCheckoutUserId = (int) $db->setQuery(
+    'SELECT id FROM #__users WHERE id <> ' . (int) $app->getIdentity()->id . ' ORDER BY id LIMIT 1'
+)->loadResult();
+$teacherBeforeDeniedHistoryRestore = $db->setQuery(
+    'SELECT title,bio,state,revision,checked_out,user_id FROM #__jlms_teachers WHERE id=' . $public
+)->loadAssoc();
+$teacherTagsBeforeDeniedHistoryRestore = array_map('intval', $db->setQuery(
+    $db->createQuery()->select('tag_id')->from('#__contentitem_tag_map')
+        ->where('type_alias=' . $db->quote('com_jlms.teacher'))->where('content_item_id=' . $public)->order('tag_id')
+)->loadColumn());
+$teacherHistoryCountBeforeDeniedRestore = (int) $db->setQuery(
+    "SELECT COUNT(*) FROM #__history WHERE item_id='com_jlms.teacher." . $public . "'"
+)->loadResult();
+$db->setQuery(
+    'UPDATE #__jlms_teachers SET checked_out=' . $teacherHistoryCheckoutUserId . ' WHERE id=' . $public
+)->execute();
+try {
+    $deniedTeacherHistoryRestore = $teacherModel->loadHistory($teacherHistoryId);
+} finally {
+    $db->setQuery('UPDATE #__jlms_teachers SET checked_out=NULL WHERE id=' . $public)->execute();
+}
+teacherExpect(
+    $teacherHistoryCheckoutUserId > 0 && !$deniedTeacherHistoryRestore
+        && $teacherBeforeDeniedHistoryRestore === $db->setQuery(
+            'SELECT title,bio,state,revision,checked_out,user_id FROM #__jlms_teachers WHERE id=' . $public
+        )->loadAssoc()
+        && $teacherTagsBeforeDeniedHistoryRestore === array_map('intval', $db->setQuery(
+            $db->createQuery()->select('tag_id')->from('#__contentitem_tag_map')
+                ->where('type_alias=' . $db->quote('com_jlms.teacher'))->where('content_item_id=' . $public)
+                ->order('tag_id')
+        )->loadColumn())
+        && $teacherHistoryCountBeforeDeniedRestore === (int) $db->setQuery(
+            "SELECT COUNT(*) FROM #__history WHERE item_id='com_jlms.teacher." . $public . "'"
+        )->loadResult()
+        && $db->setQuery('SELECT presentation_json,structure_hash,published_at FROM #__jlms_course_versions WHERE id='
+            . $version)->loadAssoc() === $beforeSnapshot,
+    'CORE-16: teacher restore denied during another editor checkout preserves fields, tags, history and version'
+);
 $publicRevision = (int) $db->setQuery('SELECT revision FROM #__jlms_teachers WHERE id=' . $public)->loadResult();
 teacherExpect($teacherModel->save(array_replace($teacherBase, [
     'id' => $public, 'revision' => $publicRevision, 'title' => 'Updated public teacher', 'tags' => [],

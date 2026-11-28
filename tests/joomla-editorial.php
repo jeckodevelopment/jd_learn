@@ -241,6 +241,36 @@ editorialExpect(
         ->loadAssocList() === $assignedLearners,
     'Content History field restore preserves the active teaching version and learner assignments'
 );
+$historyCheckoutUserId = (int) $db->setQuery(
+    'SELECT id FROM #__users WHERE id <> ' . (int) $app->getIdentity()->id . ' ORDER BY id LIMIT 1'
+)->loadResult();
+$courseBeforeDeniedHistoryRestore = $db->setQuery(
+    'SELECT title,summary,state,revision,checked_out,current_version_id FROM #__jlms_courses WHERE id=' . $course
+)->loadAssoc();
+$courseFieldBeforeDeniedHistoryRestore = $fieldValue();
+$courseHistoryCountBeforeDeniedRestore = (int) $db->setQuery(
+    "SELECT COUNT(*) FROM #__history WHERE item_id='com_jlms.course." . $course . "'"
+)->loadResult();
+$db->setQuery('UPDATE #__jlms_courses SET checked_out=' . $historyCheckoutUserId . ' WHERE id=' . $course)->execute();
+try {
+    $deniedCourseHistoryRestore = $model->loadHistory((int) $targetHistory->version_id);
+} finally {
+    $db->setQuery('UPDATE #__jlms_courses SET checked_out=NULL WHERE id=' . $course)->execute();
+}
+$courseAfterDeniedHistoryRestore = $db->setQuery(
+    'SELECT title,summary,state,revision,checked_out,current_version_id FROM #__jlms_courses WHERE id=' . $course
+)->loadAssoc();
+editorialExpect(
+    $historyCheckoutUserId > 0 && !$deniedCourseHistoryRestore
+        && $courseBeforeDeniedHistoryRestore === $courseAfterDeniedHistoryRestore
+        && $courseFieldBeforeDeniedHistoryRestore === $fieldValue()
+        && $courseHistoryCountBeforeDeniedRestore === (int) $db->setQuery(
+            "SELECT COUNT(*) FROM #__history WHERE item_id='com_jlms.course." . $course . "'"
+        )->loadResult()
+        && (int) $db->setQuery('SELECT current_version_id FROM #__jlms_courses WHERE id=' . $course)->loadResult()
+            === $assignedVersion,
+    'CORE-16: course restore is denied during another editor checkout without changing fields, history or version'
+);
 $item = $model->getItem($course);
 editorialExpect(
     $model->save(['id' => $course,'revision' => (int)$item->revision,'title' => 'Editorially updated course']),
