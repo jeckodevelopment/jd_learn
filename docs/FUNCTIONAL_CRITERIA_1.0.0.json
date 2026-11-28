@@ -11551,28 +11551,36 @@
       {
         "id": "criterion_02",
         "label": "Penetration/risk review con ambito e risultati tracciabili",
-        "status": "missing",
+        "status": "implemented",
         "evidence": [
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/SEC_P5_RISK_REVIEW_1.0.0.md",
+          "docs/SEC_P5_RISK_REVIEW_1.0.0.json",
+          "tests/sec-p5-risk-review.py"
         ],
         "review": {
-          "reason": "La revisione del criterio «Penetration/risk review con ambito e risultati tracciabili» non ha trovato il deliverable o comportamento richiesto nei riferimenti del progetto; il gap è quindi accertato per il perimetro 1.0.0. La classificazione riguarda questo criterio e non implica un esito di accettazione Joomla.",
+          "reason": "Risk review interno del sorgente sullo snapshot main 79d42e57c4364481478974069a7df8ebc31e43a6: ambito, metodo, sette finding censiti, cinque suite negative, risultati e rischi esterni bloccanti sono tracciati e verificati con gate fail-closed. L'implementazione del deliverable di risk review non equivale al penetration test indipendente sulla candidata finale o all'accettazione dell'hosting.",
           "references": [
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L9"
+            "docs/SEC_P5_RISK_REVIEW_1.0.0.md#Perimetro e metodo",
+            "docs/SEC_P5_RISK_REVIEW_1.0.0.json#reviewed_findings",
+            "tests/sec-p5-risk-review.py#def inspect("
           ]
         }
       },
       {
         "id": "criterion_03",
         "label": "Vulnerabilità riesaminate e mitigazioni documentate",
-        "status": "missing",
+        "status": "implemented",
         "evidence": [
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/SEC_P5_RISK_REVIEW_1.0.0.md",
+          "docs/SEC_P2_FINDINGS_1.0.0.json",
+          "tests/sec-p5-risk-review.py"
         ],
         "review": {
-          "reason": "La revisione del criterio «Vulnerabilità riesaminate e mitigazioni documentate» non ha trovato il deliverable o comportamento richiesto nei riferimenti del progetto; il gap è quindi accertato per il perimetro 1.0.0. La classificazione riguarda questo criterio e non implica un esito di accettazione Joomla.",
+          "reason": "Riesaminati i sette finding del registro SEC-P2 e le relative mitigazioni su sorgenti, pacchetto e CI; il gate conferma marker e prove del codice, conserva due rischi esterni come release blocker e fallisce se un finding viene omesso o falsamente mitigato. La review riguarda lo snapshot di sviluppo; pen test e retest della futura candidata finale restano separati.",
           "references": [
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L9"
+            "docs/SEC_P5_RISK_REVIEW_1.0.0.md#Finding riesaminati",
+            "docs/SEC_P2_FINDINGS_1.0.0.json#VIDEO-ROOT",
+            "tests/sec-p5-risk-review.py#def inspect("
           ]
         }
       },

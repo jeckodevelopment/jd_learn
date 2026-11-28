@@ -2,8 +2,8 @@
 
 Requisiti in perimetro: **214**. Criteri: **757**.
 
-- Implementati: **516**.
-- Mancanti con lacuna accertata: **9**.
+- Implementati: **518**.
+- Mancanti con lacuna accertata: **7**.
 - Esaminati con esito non verificabile: **232**.
 - Da esaminare: **0**.
 
@@ -38,13 +38,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `DOC-03/criterion_03` — Schermate illustrative accessibili e coerenti con la UI. La guida funzionale spiega stato e navigazione usando testo. Gli screenshot illustrativi e accessibili richiesti rientrano nel lavoro ancora previsto dal piano per i manuali.
   - [docs/LEARNER_DASHBOARD.md#Riprendi e Rivedi](../docs/LEARNER_DASHBOARD.md)
   - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P4](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
-- `SEC-P5/criterion_02` — Penetration/risk review con ambito e risultati tracciabili. La revisione del criterio «Penetration/risk review con ambito e risultati tracciabili» non ha trovato il deliverable o comportamento richiesto nei riferimenti del progetto; il gap è quindi accertato per il perimetro 1.0.0. La classificazione riguarda questo criterio e non implica un esito di accettazione Joomla.
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L9](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L9)
-- `SEC-P5/criterion_03` — Vulnerabilità riesaminate e mitigazioni documentate. La revisione del criterio «Vulnerabilità riesaminate e mitigazioni documentate» non ha trovato il deliverable o comportamento richiesto nei riferimenti del progetto; il gap è quindi accertato per il perimetro 1.0.0. La classificazione riguarda questo criterio e non implica un esito di accettazione Joomla.
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L9](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L9)
-
-## Verifiche ancora necessarie
-
 - `ISC-01/edge_authorization` — Combinazioni complete di vincoli, ruolo e iscrizioni in sospeso. L’ammissione manuale rivalida la disponibilità editoriale e la didattica ricontrolla utente, livello, iscrizione, edizione e accesso. Le fixture non esauriscono tutte le combinazioni di vincoli, ruolo e richieste pending descritte dal criterio; le richieste approval hanno un flusso distinto.
   - [component/administrator/src/Application/ManualEnrollmentService.php#Administrative assignment does not grant viewing rights](../component/administrator/src/Application/ManualEnrollmentService.php)
   - [docs/LEARNING.md#richieste/approvazioni restano da implementare](../docs/LEARNING.md)
@@ -2045,6 +2038,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/SEC_P5_NEGATIVE_E2E_1.0.0.json#roster-authorization](../docs/SEC_P5_NEGATIVE_E2E_1.0.0.json)
   - [tests/sec-p5-negative-e2e.py#inspect(manifest, workflow](../tests/sec-p5-negative-e2e.py)
   - [.github/workflows/ci.yml#python3 tests/sec-p5-negative-e2e.py](../.github/workflows/ci.yml)
+- `SEC-P5/criterion_02` — Penetration/risk review con ambito e risultati tracciabili. Risk review interno del sorgente sullo snapshot main 79d42e57c4364481478974069a7df8ebc31e43a6: ambito, metodo, sette finding censiti, cinque suite negative, risultati e rischi esterni bloccanti sono tracciati e verificati con gate fail-closed. L'implementazione del deliverable di risk review non equivale al penetration test indipendente sulla candidata finale o all'accettazione dell'hosting.
+  - [docs/SEC_P5_RISK_REVIEW_1.0.0.md#Perimetro e metodo](../docs/SEC_P5_RISK_REVIEW_1.0.0.md)
+  - [docs/SEC_P5_RISK_REVIEW_1.0.0.json#reviewed_findings](../docs/SEC_P5_RISK_REVIEW_1.0.0.json)
+  - [tests/sec-p5-risk-review.py#def inspect(](../tests/sec-p5-risk-review.py)
+- `SEC-P5/criterion_03` — Vulnerabilità riesaminate e mitigazioni documentate. Riesaminati i sette finding del registro SEC-P2 e le relative mitigazioni su sorgenti, pacchetto e CI; il gate conferma marker e prove del codice, conserva due rischi esterni come release blocker e fallisce se un finding viene omesso o falsamente mitigato. La review riguarda lo snapshot di sviluppo; pen test e retest della futura candidata finale restano separati.
+  - [docs/SEC_P5_RISK_REVIEW_1.0.0.md#Finding riesaminati](../docs/SEC_P5_RISK_REVIEW_1.0.0.md)
+  - [docs/SEC_P2_FINDINGS_1.0.0.json#VIDEO-ROOT](../docs/SEC_P2_FINDINGS_1.0.0.json)
+  - [tests/sec-p5-risk-review.py#def inspect(](../tests/sec-p5-risk-review.py)
 - `LCM-01/criterion_01` — Archiviazione corsi: blocco nuove iscrizioni e fruizione anche da endpoint diretti. Chiusura dei gate core dimostrata da workflow Archive (ammissioni e delivery chiuse atomicamente) e da fixture Joomla: URL diretti aula, completamento, materiali, video e quiz respinti per stati 0, 2 e -2 anche con flag obsoleti; replay e nuova telemetria di sessioni video gia emesse, salvataggio e submit di quiz gia avviati, migrazione e riattivazione amministrativa respinti; dati storici invariati. Evidenza CI #45059160428 con quattro job verdi; accettazione manuale e integrazioni di terze parti restano distinte.
   - [component/administrator/src/Application/PublicationService.php#Preserve student history](../component/administrator/src/Application/PublicationService.php)
   - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
