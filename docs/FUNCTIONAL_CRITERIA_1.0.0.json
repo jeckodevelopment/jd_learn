@@ -3680,18 +3680,24 @@
       {
         "id": "teacher_scoping",
         "label": "Campi docente e lezione con ACL e lingua in tutti gli scenari",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
+          "component/site/src/Helper/CourseFields.php",
+          "tests/course-fields-public-http.py",
+          "component/administrator/src/Application/LearningService.php",
+          "tests/joomla-learning.php",
           "component/site/src/Model/TeacherModel.php",
-          "component/administrator/src/Model/TeacherModel.php",
-          "docs/TEACHERS.md"
+          "tests/joomla-teachers.php"
         ],
         "review": {
-          "reason": "Il modello docente lato sito restringe i corsi ai profili associati e il form integra campi Joomla; la copertura completa di ACL e lingua su ogni combinazione di profili, docenti, corsi e lezioni non è attestata.",
+          "reason": "I tre contesti di presentazione dei campi sono coperti nel perimetro software 1.0.0: i campi corso usano i filtri nativi Joomla per accesso e lingua; i campi lezione congelati applicano viewing level e lingua effettiva; i profili docente filtrano esplicitamente entrambi. Le fixture verificano accesso Public/Registered e contenuti IT/EN. CI #46169236261 verde 4/4. Il collaudo Joomla sul sito e il ripristino Content History restano separati.",
           "references": [
-            "component/site/src/Model/TeacherModel.php#L21-L40",
-            "component/administrator/src/Model/TeacherModel.php#L21-L34",
-            "docs/TEACHERS.md#L3-L5"
+            "component/site/src/Helper/CourseFields.php#native helper applies publication",
+            "tests/course-fields-public-http.py#FIELDS_PRIVATE_VALUE",
+            "component/administrator/src/Application/LearningService.php#custom_fields",
+            "tests/joomla-learning.php#CORE-10: classroom lesson fields follow effective course language and Joomla view-level access",
+            "component/site/src/Model/TeacherModel.php#filterPublicFields",
+            "tests/joomla-teachers.php#Guest teacher profile omits fields above its authorised viewing levels"
           ]
         }
       }

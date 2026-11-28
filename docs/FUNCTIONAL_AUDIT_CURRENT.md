@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **757**.
 
-- Implementati: **515**.
+- Implementati: **516**.
 - Mancanti con lacuna accertata: **9**.
-- Esaminati con esito non verificabile: **233**.
+- Esaminati con esito non verificabile: **232**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -288,10 +288,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#L1-L30](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php#L1-L30)
   - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L14-L15](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L14-L15)
   - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L32-L32](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L32-L32)
-- `CORE-10/teacher_scoping` — Campi docente e lezione con ACL e lingua in tutti gli scenari. Il modello docente lato sito restringe i corsi ai profili associati e il form integra campi Joomla; la copertura completa di ACL e lingua su ogni combinazione di profili, docenti, corsi e lezioni non è attestata.
-  - [component/site/src/Model/TeacherModel.php#L21-L40](../component/site/src/Model/TeacherModel.php#L21-L40)
-  - [component/administrator/src/Model/TeacherModel.php#L21-L34](../component/administrator/src/Model/TeacherModel.php#L21-L34)
-  - [docs/TEACHERS.md#L3-L5](../docs/TEACHERS.md#L3-L5)
 - `CORE-11/content_events` — Eventi content plugin e filtri in tutti i contesti authoring. Gli eventi Joomla sono applicati alle descrizioni pubbliche di corso, docente e categoria e al testo delle lezioni esplicitamente abilitate per l'anteprima pubblica, dopo i rispettivi controlli di visibilità e con rifiltraggio HTML. Restano non attestati gli altri contesti e flussi di authoring richiesti da CORE-11.
   - [component/site/src/View/Category/HtmlView.php#PublicContentPreparation::html](../component/site/src/View/Category/HtmlView.php)
   - [component/site/tmpl/category/default.php#jlms-category-description](../component/site/tmpl/category/default.php)
@@ -1101,6 +1097,13 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Model/TeacherModel.php#TeacherProfiles::canEdit($actor, $record)](../component/administrator/src/Model/TeacherModel.php)
   - [tests/joomla-editor-access.php#CORE-04: edit-own authorizes editing the delegated editor’s own teacher profile](../tests/joomla-editor-access.php)
   - [tests/joomla-editor-access.php#CORE-04: edit-own cannot modify another owner’s teacher profile](../tests/joomla-editor-access.php)
+- `CORE-10/teacher_scoping` — Campi docente e lezione con ACL e lingua in tutti gli scenari. I tre contesti di presentazione dei campi sono coperti nel perimetro software 1.0.0: i campi corso usano i filtri nativi Joomla per accesso e lingua; i campi lezione congelati applicano viewing level e lingua effettiva; i profili docente filtrano esplicitamente entrambi. Le fixture verificano accesso Public/Registered e contenuti IT/EN. CI #46169236261 verde 4/4. Il collaudo Joomla sul sito e il ripristino Content History restano separati.
+  - [component/site/src/Helper/CourseFields.php#native helper applies publication](../component/site/src/Helper/CourseFields.php)
+  - [tests/course-fields-public-http.py#FIELDS_PRIVATE_VALUE](../tests/course-fields-public-http.py)
+  - [component/administrator/src/Application/LearningService.php#custom_fields](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-learning.php#CORE-10: classroom lesson fields follow effective course language and Joomla view-level access](../tests/joomla-learning.php)
+  - [component/site/src/Model/TeacherModel.php#filterPublicFields](../component/site/src/Model/TeacherModel.php)
+  - [tests/joomla-teachers.php#Guest teacher profile omits fields above its authorised viewing levels](../tests/joomla-teachers.php)
 - `CORE-14/index_acl` — Aggiornamento indici e visibilità su ogni cambio ACL, stato e lingua. La matrice Joomla disposable verifica i link Finder realmente persistiti dopo gli eventi nativi del corso (salvataggio, cambio stato e rimozione) e della categoria (salvataggio ACL/lingua e cambio stato). Ogni revoca rimuove il link e il ripristino lo ricrea; le query applicano anche stato, ACL, lingua effettiva e pubblicazione. Il perimetro tecnico del plugin Finder core è implementato; la ricerca Smart Search sul sito/template effettivi resta accettazione manuale.
   - [plugins/finder/jlms/src/Extension/Jlms.php#onFinderAfterSave](../plugins/finder/jlms/src/Extension/Jlms.php)
   - [tests/joomla-categories.php#CORE-14: course save event removes an index link after access is restricted](../tests/joomla-categories.php)
