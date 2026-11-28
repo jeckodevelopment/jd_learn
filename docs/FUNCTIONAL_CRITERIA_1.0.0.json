@@ -3890,7 +3890,7 @@
           "tests/joomla-pathways.php"
         ],
         "review": {
-          "reason": "Course e teacher ora rileggono dal database i valori com_fields persistiti per lo snapshot Content History anche quando il salvataggio è parziale. La cattura rispetta sia core.edit.value sia il livello di accesso del campo. Restano non attestati il checkout concorrente e il restore completo di relazioni, versioni assegnate e dipendenze per tutte le entità.",
+          "reason": "Course e teacher rileggono dal database i valori com_fields persistiti per lo snapshot Content History anche quando il salvataggio è parziale; la cattura rispetta core.edit.value e il livello di accesso del campo. Il test pathway verifica che il restore dei corsi/tag non modifichi i dati se un altro editor detiene il checkout. Restano non attestati il checkout concorrente sulle altre entità e il restore completo di relazioni, versioni assegnate e dipendenze per tutte le entità.",
           "references": [
             "component/administrator/src/Application/EditorialFieldHistory.php#public static function snapshot",
             "component/administrator/src/Model/CourseModel.php#EditorialFieldHistory::snapshot",
