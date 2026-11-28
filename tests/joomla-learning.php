@@ -241,6 +241,36 @@ $localizedSnapshotRow = (object) [
 $db->updateObject("#__jlms_lessons", $localizedSnapshotRow, "id");
 $englishClassroom = $learning->classroom($student, "en-GB", $enrollment, $lessons[0]);
 $italianClassroom = $learning->classroom($student, "it-IT", $enrollment, $lessons[0]);
+$preparedClassroomLessons = [];
+$app->getDispatcher()->addListener(
+    'onContentPrepare',
+    static function (\Joomla\CMS\Event\Content\ContentPrepareEvent $event) use (&$preparedClassroomLessons): void {
+        if ($event->getContext() !== 'com_jlms.lesson') {
+            return;
+        }
+        $item = $event->getItem();
+        if (!str_contains((string) $item->text, 'CI_CLASSROOM_LESSON_PLUGIN_MARKER')) {
+            return;
+        }
+        $preparedClassroomLessons[] = [(int) $item->id, isset($item->title)];
+        $item->text = str_replace(
+            'CI_CLASSROOM_LESSON_PLUGIN_MARKER',
+            '<strong>PREPARED_CLASSROOM_LESSON</strong><script>CI_PRIVATE_SCRIPT</script>',
+            $item->text
+        );
+    }
+);
+$preparedClassroomBody = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::classroomLessonBody(
+    (int) $lessons[0],
+    '<p>CI_CLASSROOM_LESSON_PLUGIN_MARKER</p>',
+    (object) ['id' => (int) $lessons[0], 'title' => 'Authorised lesson', 'language' => 'en-GB']
+);
+learningExpect(
+    $preparedClassroomLessons === [[(int) $lessons[0], true]]
+    && str_contains($preparedClassroomBody, '<strong>PREPARED_CLASSROOM_LESSON</strong>')
+    && !str_contains($preparedClassroomBody, '<script>'),
+    'CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist'
+);
 $englishFieldNames = array_column($englishClassroom["lesson"]->custom_fields, "name");
 $italianFieldNames = array_column($italianClassroom["lesson"]->custom_fields, "name");
 learningExpect(

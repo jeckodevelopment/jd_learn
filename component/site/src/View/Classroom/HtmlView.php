@@ -15,6 +15,20 @@ final class HtmlView extends BaseHtmlView
     public function display($tpl = null)
     {
         $this->item = $this->get('Item');
+        $lesson = $this->item['lesson'];
+        if (
+            empty($lesson->prerequisite_blocked)
+            && empty($lesson->schedule_blocked)
+            && is_string($lesson->body ?? null)
+        ) {
+            // ClassroomModel resolves current enrollment, course and lesson access
+            // before this view runs. Never dispatch content plugins for locked lessons.
+            $lesson->body = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::classroomLessonBody(
+                (int) $lesson->id,
+                $lesson->body,
+                $lesson
+            );
+        }
         $app = \Joomla\CMS\Factory::getApplication();
         $this->materials = (!empty($this->item['lesson']->prerequisite_blocked) || !empty($this->item['lesson']
             ->schedule_blocked))
