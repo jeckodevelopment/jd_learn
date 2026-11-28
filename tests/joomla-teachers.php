@@ -217,6 +217,13 @@ foreach (['en-GB' => 'teacher-field-en', 'it-IT' => 'teacher-field-it'] as $tag 
         'params' => [], 'fieldparams' => ['filter' => 'string'],
     ]), 'Native Joomla teacher custom-field language fixture saved');
 }
+$registeredFieldName = 'teacher-field-registered';
+teacherExpect($teacherFieldModel->save([
+    'id' => 0, 'context' => 'com_jlms.teacher', 'title' => $registeredFieldName,
+    'name' => $registeredFieldName, 'type' => 'text', 'state' => 1, 'access' => 2,
+    'language' => '*', 'group_id' => 0, 'default_value' => 'Registered only',
+    'description' => '', 'params' => [], 'fieldparams' => ['filter' => 'string'],
+]), 'Registered-only native teacher field fixture saved');
 $app->getInput()->set('id', $public);
 $teacherSiteModel = $factory->createModel('Teacher', 'Site', ['ignore_request' => true]);
 $translatedProfile = $teacherSiteModel->getProfile();
@@ -226,24 +233,59 @@ teacherExpect(
     && !in_array('teacher-field-it', $fieldNames, true),
     'Native Joomla teacher model hides Italian-only fields in English'
 );
+teacherExpect(
+    in_array($registeredFieldName, $fieldNames, true),
+    'Registered teacher can see fields assigned to the registered viewing level'
+);
+$guest = new \Joomla\CMS\User\User();
+$app->loadIdentity($guest);
+$app->getSession()->set('user', $guest);
+$guestProfile = $teacherSiteModel->getProfile();
+$guestFieldNames = array_map(static fn (object $field): string => (string) $field->name, $guestProfile->fields);
+teacherExpect(
+    in_array('teacher-field-en', $guestFieldNames, true)
+    && !in_array($registeredFieldName, $guestFieldNames, true),
+    'Guest teacher profile omits fields above its authorised viewing levels'
+);
+$app->loadIdentity($operator);
+$app->getSession()->set('user', $operator);
+$translatedProfile = $teacherSiteModel->getProfile();
+$fieldNames = array_map(static fn (object $field): string => (string) $field->name, $translatedProfile->fields);
 // The disposable Joomla installation has no Italian language files. Prove
 // both branches of the exact production filter without replacing the site's
 // Language instance with an unavailable locale (getTag() would be null).
 $fixtureFields = [
-    (object) ['name' => 'teacher-field-en', 'language' => 'en-GB'],
-    (object) ['name' => 'teacher-field-it', 'language' => 'it-IT'],
-    (object) ['name' => 'teacher-field-neutral', 'language' => '*'],
+    (object) ['name' => 'teacher-field-en', 'language' => 'en-GB', 'access' => 1],
+    (object) ['name' => 'teacher-field-it', 'language' => 'it-IT', 'access' => 1],
+    (object) ['name' => 'teacher-field-neutral', 'language' => '*', 'access' => 1],
+    (object) ['name' => 'teacher-field-registered', 'language' => '*', 'access' => 2],
 ];
 foreach (['en-GB' => 'teacher-field-en', 'it-IT' => 'teacher-field-it'] as $tag => $expected) {
-    $filtered = \Jlms\Component\Jlms\Site\Model\TeacherModel::filterPublicFields($fixtureFields, $tag);
+    $filtered = \Jlms\Component\Jlms\Site\Model\TeacherModel::filterPublicFields(
+        $fixtureFields,
+        $tag,
+        [1, 2]
+    );
     $names = array_map(static fn (object $field): string => (string) $field->name, $filtered);
     teacherExpect(
         in_array($expected, $names, true)
         && in_array('teacher-field-neutral', $names, true)
+        && in_array('teacher-field-registered', $names, true)
         && !in_array($tag === 'en-GB' ? 'teacher-field-it' : 'teacher-field-en', $names, true),
-        'Public teacher custom fields are constrained to the effective locale'
+        'Public teacher custom fields are constrained to the effective locale and viewer level'
     );
 }
+$guestFields = \Jlms\Component\Jlms\Site\Model\TeacherModel::filterPublicFields(
+    $fixtureFields,
+    'en-GB',
+    [1]
+);
+$guestNames = array_map(static fn (object $field): string => (string) $field->name, $guestFields);
+teacherExpect(
+    in_array('teacher-field-en', $guestNames, true)
+    && !in_array('teacher-field-registered', $guestNames, true),
+    'Teacher field policy removes registered-only values from public output'
+);
 $app->getInput()->set('id', 0);
 // CORE-11: a trusted content plugin may modify a public teacher biography
 // but may not bypass the final allowlist.
