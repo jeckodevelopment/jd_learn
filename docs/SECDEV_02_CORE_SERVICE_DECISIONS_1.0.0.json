@@ -457,12 +457,13 @@
         "tests/joomla-programme-restore.php"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
+        "reviewed_on": "2026-11-28",
         "pending_criteria": [
           "all_entities"
         ],
         "existing_automated_evidence": [
-          "tests/joomla-programme-restore.php"
+          "tests/joomla-programme-restore.php",
+          "tests/joomla-pathways.php"
         ],
         "acceptance_mode": "ci_plus_site",
         "assessment": "partial_test_coverage",
