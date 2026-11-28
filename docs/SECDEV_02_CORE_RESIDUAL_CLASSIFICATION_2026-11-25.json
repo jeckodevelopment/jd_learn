@@ -159,11 +159,13 @@
       "canonical_status": "unverifiable",
       "acceptance_class": "developer_work_pending",
       "implementation_finding": "no_additional_defect_confirmed",
-      "development_action": "Prove di history/checkout concorrente, restore per entità e immutabilità delle versioni assegnate.",
+      "development_action": "Estendere le prove di history/checkout concorrente ai corsi, ai docenti e ai percorsi; mantenere esplicita l'immutabilità delle versioni assegnate e dei dati didattici versionati.",
       "manual_action": "Provare check-in/out, ripristini storici e lezioni assegnate con due editor.",
       "automated_evidence": [
         "tests/joomla-programme-restore.php",
-        "tests/joomla-pathways.php"
+        "tests/joomla-pathways.php",
+        "tests/joomla-editorial.php",
+        "tests/joomla-teachers.php"
       ]
     },
     {

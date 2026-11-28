@@ -2,6 +2,8 @@
 
 **Main aggiornato al 28/11/2026:** integrate le tranche CORE fino alla PR #1114. Il registro mantiene 214 requisiti e 757 criteri; sviluppo documentato minimo 66.41% (518 implementati, 7 lacune accertate, 232 non verificabili); accettazione manuale Joomla 4,67%, distinta. PR #1114 estende la regressione Content History dei percorsi: un restore durante il checkout di un altro editor viene rifiutato senza alterare campi, corsi ordinati o tag. CORE-16/all_entities resta non verificabile per le altre entità e combinazioni cross-entity. Proseguire con gli altri residui software e mantenere separati i collaudi manuali.
 
+**Lotto CORE-16 successivo in preparazione (28/11/2026):** la regressione per restore concorrente viene estesa anche ai modelli corso e docente, verificando l'assenza di modifiche collaterali a campi, campi personalizzati/tag, cronologia e versioni assegnate. Lo stato e la percentuale restano invariati finché la CI del candidato non è verde e l'evidenza non viene riconciliata; il test Joomla manuale resta separato.
+
 **SEC-P5 (28/11/2026):** risk review tecnico interno dello snapshot 79d42e5 e riesame dei sette finding; nuovo gate nella CI. I due criteri di review risultano coperti nel perimetro sorgente; NON sono penetration test indipendente, attestazione hosting o decisione go/no-go. Due blocker esterni restano aperti. Vedere `SEC_P5_RISK_REVIEW_1.0.0.md`.
 
 Prossime priorità: i criteri CORE ancora non verificabili che richiedono prove di sviluppo/CI; i collaudi manuali restano tracciati separatamente.
