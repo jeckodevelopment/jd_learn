@@ -24,8 +24,8 @@
     }
   },
   "implementation_progress": {
-    "percent": 66.17,
-    "development_evidence_floor_percent": 66.17,
+    "percent": 66.41,
+    "development_evidence_floor_percent": 66.41,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -126,10 +126,10 @@
         "label": "Privacy, sicurezza e compatibilità",
         "requirements": 51,
         "weight_percent": 23.83,
-        "development_evidence_floor_percent": 50.75,
+        "development_evidence_floor_percent": 51.73,
         "manual_acceptance_coverage_percent": 0,
         "manual_fully_accepted_percent": 0,
-        "missing_criteria": 3,
+        "missing_criteria": 1,
         "unverifiable_criteria": 95,
         "unassessed_criteria": 0
       },
@@ -151,7 +151,7 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 66.17
+        "percent": 66.41
       },
       {
         "id": "manual_acceptance",
