@@ -3897,7 +3897,7 @@
             "component/administrator/src/Model/TeacherModel.php#EditorialFieldHistory::snapshot",
             "tests/joomla-editorial.php#L188-L242",
             "tests/joomla-teachers.php#L873-L929",
-            "tests/joomla-pathways.php"
+            "tests/joomla-pathways.php#CORE-16: pathway history restore is denied during another editor checkout without changing snapshot data"
           ]
         }
       }
