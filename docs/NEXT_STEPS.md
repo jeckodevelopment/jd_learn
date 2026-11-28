@@ -1,6 +1,6 @@
 # Prossimi passi verso JD Learn 1.0.0
 
-**Main aggiornato al 28/11/2026:** le tranche CORE recenti sono integrate fino alla PR #1108; nessuna PR è aperta da recuperare. Il registro mantiene 214 requisiti e 757 criteri, con sviluppo minimo 65,94% (515 implementati, 9 lacune accertate, 233 non verificabili); l’accettazione manuale Joomla è 4,67% e resta separata. In questa candidata prosegue CORE-11 con il contesto `com_jlms.pathway`; il requisito non viene promosso sulla base della sola estensione e attende la CI.
+**Main aggiornato al 28/11/2026:** le tranche CORE recenti sono integrate fino alla PR #1109. Il registro mantiene 214 requisiti e 757 criteri, con sviluppo minimo 65,94% (515 implementati, 9 lacune accertate, 233 non verificabili); l’accettazione manuale Joomla è 4,67% e resta separata. La PR #1109 estende CORE-11 al contesto percorso e ha CI 4/4 verde; il requisito resta parziale, senza promozione del criterio non verificabile. Proseguire con gli altri residui software CORE e mantenere distinti i collaudi manuali.
 
 Prossime priorità: i criteri CORE ancora non verificabili che richiedono prove di sviluppo/CI; i collaudi manuali restano tracciati separatamente.
 
