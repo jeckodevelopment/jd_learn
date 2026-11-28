@@ -304,7 +304,7 @@ $check(
     'CORE-16: restore reinstates native pathway tags'
 );
 $historyCheckoutUserId = (int) $db->setQuery(
-    'SELECT id FROM #__users WHERE id <> ' . (int) $operator->id . ' ORDER BY id LIMIT 1'
+    'SELECT id FROM #__users WHERE id <> ' . (int) $app->getIdentity()->id . ' ORDER BY id LIMIT 1'
 )->loadResult();
 $historyBeforeDeniedCheckout = $db->setQuery(
     'SELECT title,description,state,revision,checked_out FROM #__jlms_pathways WHERE id=' . $pathwayId
