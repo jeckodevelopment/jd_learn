@@ -59,6 +59,8 @@ CASES = {
         "component/administrator/src/Model/CourseModel.php",
         ("tests/joomla-courses-ui.php", "CORE-16: concurrent checkout prevents course lifecycle mutation"),
         ("tests/joomla-courses-ui.php", "CORE-16: denied checkout does not append phantom Joomla content history"),
+        ("tests/joomla-editorial.php", "CORE-16: course restore is denied during another editor checkout"),
+        ("tests/joomla-teachers.php", "CORE-16: teacher restore denied during another editor checkout"),
     ),
     "CORE-19/idempotent_tasks": (
         "plugins/task/jlms/src/Extension/Jlms.php",
