@@ -284,7 +284,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#L1-L30](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php#L1-L30)
   - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L14-L15](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L14-L15)
   - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L32-L32](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L32-L32)
-- `CORE-11/content_events` — Eventi content plugin e filtri in tutti i contesti authoring. Gli eventi Joomla sono applicati alle descrizioni pubbliche di corso, docente e categoria e al testo delle lezioni esplicitamente abilitate per l'anteprima pubblica, dopo i rispettivi controlli di visibilità e con rifiltraggio HTML. Restano non attestati gli altri contesti e flussi di authoring richiesti da CORE-11.
+- `CORE-11/content_events` — Eventi content plugin e filtri in tutti i contesti authoring. Le descrizioni pubbliche di corso, docente, categoria e percorso e le lezioni con anteprima pubblica esplicita usano gli eventi Joomla dopo i rispettivi controlli di visibilità; ora anche il corpo di una lezione già autorizzata nell'aula esegue onContentPrepare solo se non è bloccata da calendario o prerequisiti. Test e view rifiltrano l'HTML dopo i plugin. Restano non attestati gli altri contesti e flussi di authoring richiesti da CORE-11.
   - [component/site/src/View/Category/HtmlView.php#PublicContentPreparation::html](../component/site/src/View/Category/HtmlView.php)
   - [component/site/tmpl/category/default.php#jlms-category-description](../component/site/tmpl/category/default.php)
   - [docs/AUTHORING.md#L38-L40](../docs/AUTHORING.md#L38-L40)
@@ -293,6 +293,8 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/site/src/Model/LessonpreviewModel.php#L13-L34](../component/site/src/Model/LessonpreviewModel.php#L13-L34)
   - [component/administrator/src/Application/CurriculumService.php#L1-L35](../component/administrator/src/Application/CurriculumService.php#L1-L35)
   - [tests/joomla-curriculum.php#L1-L30](../tests/joomla-curriculum.php#L1-L30)
+  - [component/site/src/View/Classroom/HtmlView.php#PublicContentPreparation::classroomLessonBody](../component/site/src/View/Classroom/HtmlView.php)
+  - [tests/joomla-learning.php#CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist](../tests/joomla-learning.php)
 - `CORE-12/media_providers` — Provider media e separazione risorse protette in tutti i contesti. Sono implementati provider media e presentazione protetta in alcuni flussi; le guide documentano ancora prerequisiti e prove reali dei provider, quindi non è dimostrata la separazione delle risorse protette in tutti i contesti.
   - [docs/COURSE_EDITOR.md#L1-L30](../docs/COURSE_EDITOR.md#L1-L30)
   - [docs/VIDEO.md#L1-L23](../docs/VIDEO.md#L1-L23)
