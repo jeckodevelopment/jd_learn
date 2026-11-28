@@ -1027,7 +1027,7 @@ $check(
 $check($pathTagIds() === [$pathTagId], 'CORE-09: pathway tag reassignment persists');
 
 $historyRevision = (int) $db->setQuery('SELECT revision FROM #__jlms_pathways WHERE id=' . $pathwayId)->loadResult();
-$historySourceTitle = 'CORE-16 pathway history source';
+$historySourceTitle = 'CI learning pathway';
 $check($pathModel->save(array_replace($pathwayBase, [
     'revision' => $historyRevision, 'state' => 1, 'title' => $historySourceTitle,
     'courses' => $pathwayCourses, 'tags' => [$pathTagId],
