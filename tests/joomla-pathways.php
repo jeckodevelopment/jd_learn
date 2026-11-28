@@ -1041,12 +1041,21 @@ $pathwayHistory = json_decode((string) $db->setQuery(
     $db->createQuery()->select('version_data')->from('#__history')
         ->where('version_id=' . $pathwayHistoryId)
 )->loadResult(), true, 64, JSON_THROW_ON_ERROR);
+$historySourceLinks = array_map(
+    static fn (array $link): array => ['course_id' => (int) $link['course_id'], 'ordering' => (int) $link['ordering']],
+    $readLinks()
+);
+$historyCourseLinks = array_map(
+    static fn (array $link): array => ['course_id' => (int) $link['course_id'], 'ordering' => (int) $link['ordering']],
+    is_array($pathwayHistory['courses'] ?? null) ? $pathwayHistory['courses'] : []
+);
 $historyCourseIds = array_map(
     'intval',
     array_column(is_array($pathwayHistory['courses'] ?? null) ? $pathwayHistory['courses'] : [], 'course_id')
 );
 $check(
     $pathwayHistoryId > 0
+    && $historyCourseLinks === $historySourceLinks
     && $historyCourseIds === array_map('intval', $beforeBulkCourses)
     && ($pathwayHistory['tags'] ?? null) === [$pathTagId],
     'CORE-16: pathway history snapshots ordered course links and native tags'
