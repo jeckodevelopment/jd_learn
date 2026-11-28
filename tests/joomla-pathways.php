@@ -1025,11 +1025,72 @@ $check(
     'CORE-09: pathway tags can be reassigned after removal'
 );
 $check($pathTagIds() === [$pathTagId], 'CORE-09: pathway tag reassignment persists');
+
+$historyRevision = (int) $db->setQuery('SELECT revision FROM #__jlms_pathways WHERE id=' . $pathwayId)->loadResult();
+$historySourceTitle = 'CI learning pathway';
+$check($pathModel->save(array_replace($pathwayBase, [
+    'revision' => $historyRevision, 'state' => 1, 'title' => $historySourceTitle,
+    'courses' => $pathwayCourses, 'tags' => [$pathTagId],
+])), 'CORE-16: pathway history source with ordered courses and native tags saves');
+$pathwayHistoryId = (int) $db->setQuery(
+    $db->createQuery()->select('version_id')->from('#__history')
+        ->where('item_id=' . $db->quote('com_jlms.pathway.' . $pathwayId))
+        ->order('version_id DESC')
+)->loadResult();
+$pathwayHistory = json_decode((string) $db->setQuery(
+    $db->createQuery()->select('version_data')->from('#__history')
+        ->where('version_id=' . $pathwayHistoryId)
+)->loadResult(), true, 64, JSON_THROW_ON_ERROR);
+$historySourceLinks = array_map(
+    static fn (array $link): array => ['course_id' => (int) $link['course_id'], 'ordering' => (int) $link['ordering']],
+    $db->setQuery('SELECT course_id, ordering FROM #__jlms_pathway_courses WHERE pathway_id=' . $pathwayId
+        . ' ORDER BY ordering, course_id')->loadAssocList()
+);
+$historyCourseLinks = array_map(
+    static fn (array $link): array => ['course_id' => (int) $link['course_id'], 'ordering' => (int) $link['ordering']],
+    is_array($pathwayHistory['courses'] ?? null) ? $pathwayHistory['courses'] : []
+);
+$historyCourseIds = array_map(
+    'intval',
+    array_column(is_array($pathwayHistory['courses'] ?? null) ? $pathwayHistory['courses'] : [], 'course_id')
+);
+$check(
+    $pathwayHistoryId > 0
+    && $historyCourseLinks === $historySourceLinks
+    && $historyCourseIds === array_map('intval', $beforeBulkCourses)
+    && ($pathwayHistory['tags'] ?? null) === [$pathTagId],
+    'CORE-16: pathway history snapshots ordered course links and native tags'
+);
+$courseStatesBeforeHistory = $db->setQuery(
+    'SELECT id,state FROM #__jlms_courses WHERE id IN (' . implode(',', array_map('intval', $beforeBulkCourses))
+    . ') ORDER BY id'
+)->loadAssocList();
+$historyRevision = (int) $db->setQuery('SELECT revision FROM #__jlms_pathways WHERE id=' . $pathwayId)->loadResult();
+$check($pathModel->save(array_replace($pathwayBase, [
+    'revision' => $historyRevision, 'state' => 1, 'title' => 'CORE-16 pathway history changed',
+    'courses' => [], 'tags' => [],
+])), 'CORE-16: pathway links and tags can be changed after the history snapshot');
+$check($readLinks() === [] && $pathTagIds() === [], 'CORE-16: changed pathway has no historical links or tags');
+$check((bool) $pathModel->loadHistory($pathwayHistoryId), 'CORE-16: pathway Content History restore succeeds');
+$restoredPathwayTitle = (string) $db->setQuery(
+    'SELECT title FROM #__jlms_pathways WHERE id=' . $pathwayId
+)->loadResult();
+$courseStatesAfterHistory = $db->setQuery(
+    'SELECT id,state FROM #__jlms_courses WHERE id IN (' . implode(',', array_map('intval', $beforeBulkCourses))
+    . ') ORDER BY id'
+)->loadAssocList();
+$check(
+    $restoredPathwayTitle === $historySourceTitle
+    && $readLinks() === array_map('intval', $beforeBulkCourses)
+    && $pathTagIds() === [$pathTagId]
+    && $courseStatesAfterHistory === $courseStatesBeforeHistory,
+    'CORE-16: pathway history restores ordered course links and native tags without changing course states'
+);
 file_put_contents(
     $lifecycleSnapshotFile,
     json_encode($readLifecycleSnapshot($pathwayId, $courseId), JSON_THROW_ON_ERROR)
 );
 file_put_contents($fixture, json_encode(['pathway' => $pathwayId,'course' => $courseId,'hidden_course'
     => $hiddenCourseId,'student' => (int)$operator->id], JSON_THROW_ON_ERROR));
-echo json_encode(['pathway_checks' => 15,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
+echo json_encode(['pathway_checks' => 21,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
     => $student], JSON_THROW_ON_ERROR) . PHP_EOL;
