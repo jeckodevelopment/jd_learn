@@ -314,12 +314,13 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/PUBLICATION.md#L27-L27](../docs/PUBLICATION.md#L27-L27)
   - [component/administrator/src/Application/PublicationService.php#L1-L40](../component/administrator/src/Application/PublicationService.php#L1-L40)
   - [tests/joomla-publication.php#L1-L30](../tests/joomla-publication.php#L1-L30)
-- `CORE-16/all_entities` — Ristabilimento dello storico, check-in/out e versioni assegnate in ogni scenario. Course e teacher ora rileggono dal database i valori com_fields persistiti per lo snapshot Content History anche quando il salvataggio è parziale. La cattura rispetta sia core.edit.value sia il livello di accesso del campo. Restano non attestati il checkout concorrente e il restore completo di relazioni, versioni assegnate e dipendenze per tutte le entità.
+- `CORE-16/all_entities` — Ristabilimento dello storico, check-in/out e versioni assegnate in ogni scenario. Course e teacher ora rileggono dal database i valori com_fields persistiti per lo snapshot Content History anche quando il salvataggio è parziale; la cattura rispetta core.edit.value e il livello di accesso del campo. Il test pathway verifica che il restore dei corsi/tag non modifichi i dati se un altro editor detiene il checkout. Restano non attestati il checkout concorrente sulle altre entità e il restore completo di relazioni, versioni assegnate e dipendenze per tutte le entità.
   - [component/administrator/src/Application/EditorialFieldHistory.php#public static function snapshot](../component/administrator/src/Application/EditorialFieldHistory.php)
   - [component/administrator/src/Model/CourseModel.php#EditorialFieldHistory::snapshot](../component/administrator/src/Model/CourseModel.php)
   - [component/administrator/src/Model/TeacherModel.php#EditorialFieldHistory::snapshot](../component/administrator/src/Model/TeacherModel.php)
   - [tests/joomla-editorial.php#L188-L242](../tests/joomla-editorial.php#L188-L242)
   - [tests/joomla-teachers.php#L873-L929](../tests/joomla-teachers.php#L873-L929)
+  - [tests/joomla-pathways.php#CORE-16: pathway history restore is denied during another editor checkout without changing snapshot data](../tests/joomla-pathways.php)
 - `CORE-18/smtp` — Verifica SMTP e personalizzazioni tradotte su tutti gli eventi. La coda e i modelli nativi sono integrati e CI esercita la logica locale; la verifica SMTP, le personalizzazioni tradotte e la consegna per ogni evento richiedono collaudi Joomla/SMTP esplicitamente pendenti.
   - [docs/MAIL_TEMPLATES.md#L13-L13](../docs/MAIL_TEMPLATES.md#L13-L13)
   - [docs/MAIL_SCHEDULER_SETUP.md#L17-L17](../docs/MAIL_SCHEDULER_SETUP.md#L17-L17)
