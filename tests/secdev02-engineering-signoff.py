@@ -44,6 +44,10 @@ CASES = {
         "component/site/src/Helper/PublicContentPreparation.php",
         ("tests/joomla-course-fields.php", "CORE-11: pre-event input and post-event HTML enforce the public allowlist"),
         ("tests/joomla-course-fields.php", "CORE-11: content plugin preparation rejects mismatched source identity"),
+        (
+            "tests/joomla-learning.php",
+            "CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist",
+        ),
     ),
     "CORE-13/all_routes": (
         "component/site/src/Controller/DisplayController.php",

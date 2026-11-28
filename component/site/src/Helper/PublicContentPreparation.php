@@ -39,6 +39,12 @@ final class PublicContentPreparation
         return self::prepare('com_jlms.lesson', $id, $html, $source);
     }
 
+    /** Prepare a lesson body only after the classroom model has authorised the learner and lesson. */
+    public static function classroomLessonBody(int $id, string $html, ?object $source = null): string
+    {
+        return self::prepare('com_jlms.lesson', $id, $html, $source);
+    }
+
     private static function prepare(string $context, int $id, string $html, ?object $source): string
     {
         if (!in_array($context, self::PREPARABLE_CONTEXTS, true) || $id < 1) {

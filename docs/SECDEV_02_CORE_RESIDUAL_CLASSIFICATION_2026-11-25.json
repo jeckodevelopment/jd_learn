@@ -103,10 +103,11 @@
       "canonical_status": "unverifiable",
       "acceptance_class": "developer_work_pending",
       "implementation_finding": "no_additional_defect_confirmed",
-      "development_action": "Coprire i plugin content nei punti editor di corso, lezione e docente; controllare sanitizzazione pre/post evento.",
+      "development_action": "Il dispatch raggiunge ora anche il corpo delle lezioni non bloccate nell'aula autorizzata, con sanitizzazione pre/post evento; restano gli altri contesti authoring di corso, lezione e docente da inventariare e coprire.",
       "manual_action": "Provare plugin content installati, editor nativo e filtri nei contesti previsti.",
       "automated_evidence": [
-        "tests/joomla-curriculum.php"
+        "tests/joomla-curriculum.php",
+        "tests/joomla-learning.php"
       ]
     },
     {

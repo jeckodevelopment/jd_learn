@@ -2,6 +2,10 @@
 
 **Collaudo manuale Joomla: In attesa.** Abilitare un content plugin di prova che formatti un marcatore sicuro e aggiunga markup attivo; aprire un percorso formativo pubblicato e accessibile e verificare che la formattazione sicura compaia, mentre script, iframe e handler restino rimossi. Ripetere con lingua/accesso/categoria non visibili e verificare che il percorso non sia esposto. Provare inoltre la descrizione SEO e l'accesso autenticato.
 
+## CORE-11 — plugin di contenuto nel corpo della lezione in aula (PR candidata)
+
+**Collaudo manuale Joomla: In attesa.** Abilitare un plugin `content` di prova che aggiunga una marcatura innocua e, separatamente, markup attivo. Con un account iscritto, aprire una lezione disponibile: la marcatura deve comparire una volta sola, mentre script, iframe e handler devono essere rimossi. Verificare che il plugin non riceva identificativi d'iscrizione o dati dello studente. Provare poi una lezione bloccata da prerequisito e una non ancora disponibile per calendario: il contenuto non deve essere inoltrato né esposto. Ripetere con un ospite e con un account senza iscrizione: l'accesso all'aula deve essere negato prima del dispatch.
+
 ## CORE-13 — breadcrumb della scheda docente (PR candidata)
 
 **Collaudo manuale Joomla: In attesa.** Aprire un profilo docente da una scheda corso o da un elenco: il breadcrumb deve terminare con il titolo del docente. Aprire poi lo stesso profilo tramite una voce menu diretta configurata con il docente selezionato: il titolo non deve comparire due volte. Ripetere con il menu in italiano e inglese e con URL SEF attivi, quindi verificare che il profilo resti accessibile anche via URL diretto. Annotare voce menu, lingua, URL e breadcrumb risultante.

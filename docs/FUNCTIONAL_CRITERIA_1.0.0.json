@@ -3724,10 +3724,12 @@
           "component/site/src/Helper/PublicContentPreparation.php",
           "component/site/src/Model/LessonpreviewModel.php",
           "component/administrator/src/Application/CurriculumService.php",
-          "tests/joomla-curriculum.php"
+          "tests/joomla-curriculum.php",
+          "component/site/src/View/Classroom/HtmlView.php",
+          "tests/joomla-learning.php"
         ],
         "review": {
-          "reason": "Gli eventi Joomla sono applicati alle descrizioni pubbliche di corso, docente e categoria e al testo delle lezioni esplicitamente abilitate per l'anteprima pubblica, dopo i rispettivi controlli di visibilità e con rifiltraggio HTML. Restano non attestati gli altri contesti e flussi di authoring richiesti da CORE-11.",
+          "reason": "Le descrizioni pubbliche di corso, docente, categoria e percorso e le lezioni con anteprima pubblica esplicita usano gli eventi Joomla dopo i rispettivi controlli di visibilità; ora anche il corpo di una lezione già autorizzata nell'aula esegue onContentPrepare solo se non è bloccata da calendario o prerequisiti. Test e view rifiltrano l'HTML dopo i plugin. Restano non attestati gli altri contesti e flussi di authoring richiesti da CORE-11.",
           "references": [
             "component/site/src/View/Category/HtmlView.php#PublicContentPreparation::html",
             "component/site/tmpl/category/default.php#jlms-category-description",
@@ -3736,7 +3738,9 @@
             "component/site/src/Helper/PublicContentPreparation.php#L19-L66",
             "component/site/src/Model/LessonpreviewModel.php#L13-L34",
             "component/administrator/src/Application/CurriculumService.php#L1-L35",
-            "tests/joomla-curriculum.php#L1-L30"
+            "tests/joomla-curriculum.php#L1-L30",
+            "component/site/src/View/Classroom/HtmlView.php#PublicContentPreparation::classroomLessonBody",
+            "tests/joomla-learning.php#CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist"
           ]
         }
       }

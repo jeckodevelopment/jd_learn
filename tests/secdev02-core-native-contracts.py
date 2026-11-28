@@ -56,6 +56,7 @@ def validate(root: Path) -> list[str]:
     content_helper = (root / "component/site/src/Helper/PublicContentPreparation.php").read_text(encoding="utf-8")
     course_view = (root / "component/site/src/View/Course/HtmlView.php").read_text(encoding="utf-8")
     teacher_view = (root / "component/site/src/View/Teacher/HtmlView.php").read_text(encoding="utf-8")
+    classroom_view = (root / "component/site/src/View/Classroom/HtmlView.php").read_text(encoding="utf-8")
     teacher_model = (root / "component/site/src/Model/TeacherModel.php").read_text(encoding="utf-8")
     finder = (root / "plugins/finder/jlms/src/Extension/Jlms.php").read_text(encoding="utf-8")
     for token in ("ContentPrepareEvent", "onContentPrepare", "PluginHelper::importPlugin('content')",
@@ -64,6 +65,18 @@ def validate(root: Path) -> list[str]:
             errors.append(f"CORE-11: missing guarded public content plugin contract {token}")
     if "PublicContentPreparation::html(" not in course_view or "PublicContentPreparation::html(" not in teacher_view:
         errors.append("CORE-11: public course/teacher views must prepare editorial content")
+    classroom_dispatch = classroom_view.find("PublicContentPreparation::classroomLessonBody(")
+    classroom_item_load = classroom_view.find("$this->item = $this->get('Item')")
+    classroom_unlock_guards = (
+        classroom_view.find("empty($lesson->prerequisite_blocked)"),
+        classroom_view.find("empty($lesson->schedule_blocked)"),
+    )
+    if (
+        classroom_dispatch < 0
+        or classroom_item_load < 0
+        or any(guard < classroom_item_load or guard > classroom_dispatch for guard in classroom_unlock_guards)
+    ):
+        errors.append("CORE-11: classroom plugins must run after access resolution and only for unlocked lessons")
     if "FieldsHelper::getFields('com_jlms.teacher'" not in teacher_model or "field->language" not in teacher_model:
         errors.append("CORE-10: teacher field language scoping lost")
     if "CASE WHEN a.language" not in finder or "cat.language" not in finder:
