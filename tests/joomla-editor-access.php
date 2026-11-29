@@ -116,6 +116,7 @@ $asset->store();
 $asset->loadByName('com_jlms');
 $rules = json_decode($asset->rules, true);
 $rules['core.manage'][(string)$backend] = true;
+$rulesBeforeDirectoryTest = json_encode($rules, JSON_THROW_ON_ERROR);
 $rules['jlms.teachers.manage'][(string)$backend] = false;
 $asset->rules = json_encode($rules, JSON_THROW_ON_ERROR);
 $asset->store();
@@ -186,6 +187,10 @@ $directory = $factory->createModel('Teachers', 'Administrator', ['ignore_request
 $directory->setCurrentUser($user);
 $directory->setState('filter.search', 'id:' . $ownedTeacher->id);
 editorExpect($directory->getItems() === [], 'Foreign teacher is excluded from exact-ID search');
+$asset->loadByName('com_jlms');
+$asset->rules = $rulesBeforeDirectoryTest;
+$asset->store();
+$user = EditorAccess::fresh($user);
 editorExpect(
     !$user->authorise('core.create', 'com_jlms') && EditorAccess::canCreate($db, $user),
     'Category-only create grant reaches the editor'
