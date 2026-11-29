@@ -296,8 +296,7 @@ learningExpect(
     && str_contains($preparedAudioTranscript, '<em>PREPARED_CLASSROOM_TRANSCRIPT</em>')
     && !str_contains($preparedVideoTranscript, '<script>')
     && !str_contains($preparedAudioTranscript, '<script>'),
-    'CORE-11: authorised classroom lesson dispatches content plugins and reapplies '
-    . 'the HTML allowlist; body and audio/video transcripts are also prepared'
+    'CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist'
 );
 $englishFieldNames = array_column($englishClassroom["lesson"]->custom_fields, "name");
 $italianFieldNames = array_column($italianClassroom["lesson"]->custom_fields, "name");
