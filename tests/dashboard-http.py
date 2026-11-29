@@ -1,13 +1,13 @@
 """Private owner history, Joomla forms, native menus and read-only resume via real HTTP."""
 from pathlib import Path
 import runpy
-verify_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify']
 from urllib.request import build_opener,HTTPCookieProcessor
 from urllib.error import HTTPError
 from urllib.parse import urljoin,urlencode,urlsplit,parse_qs
 from http.cookiejar import CookieJar
 from html.parser import HTMLParser
 import json,os,re,subprocess,sys,time
+verify_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify']
 root=Path(sys.argv[1]).resolve()
 if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable Joomla site required')
 f=json.loads((root.parent/'dashboard-fixture.json').read_text());base='http://127.0.0.1:8093'
