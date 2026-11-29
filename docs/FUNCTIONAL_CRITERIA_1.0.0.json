@@ -1689,10 +1689,10 @@
         "review": {
           "reason": "Le mappature allowlist e i messaggi IT/EN per gli errori documentati dei provider sono coperti da test con SDK simulati. Cloudflare espone un errore media generico senza codice stabile; le risposte live, i browser e la rete dei quattro provider non sono attestati dalla CI. La prova con CMP effettiva resta separata.",
           "references": [
-            "tests/video-provider-errors.mjs#L1-L20",
-            "component/media/js/video.js#L1-L8",
-            "docs/VIDEO.md#L26-L29",
-            "component/administrator/docs/VIDEO_PROVIDERS_SPEC.md#L3-L10"
+            "tests/video-provider-errors.mjs#L10-L50",
+            "component/media/js/video.js#L1-L7",
+            "docs/VIDEO.md#L44-L45",
+            "component/administrator/docs/VIDEO_PROVIDERS_SPEC.md#L10-L13"
           ]
         }
       },
