@@ -425,10 +425,24 @@ $sourceEdition = $edition($current, 'source');
 $targetEdition = $edition($draft, 'target');
 $sourceEnrollment = $enrollment($current, $sourceEdition, 'migrated');
 $targetEnrollment = $enrollment($draft, $targetEdition, 'active');
+$job = (object)[
+    'kind' => 'enrollment_migration',
+    'owner_user_id' => $actorId,
+    'scope_json' => '{}',
+    'payload_json' => '{}',
+    'status' => 'succeeded',
+    'progress_done' => 1,
+    'progress_total' => 1,
+    'attempts' => 1,
+    'available_at' => $now,
+    'created_at' => $now,
+    'finished_at' => $now,
+];
+$db->insertObject('#__jlms_jobs', $job, 'id');
 $migration = (object)[
     'source_enrollment_id' => $sourceEnrollment,
     'target_enrollment_id' => $targetEnrollment,
-    'job_id' => 0,
+    'job_id' => (int)$job->id,
     'mapping_snapshot_json' => '{}',
     'created_at' => $now,
 ];
