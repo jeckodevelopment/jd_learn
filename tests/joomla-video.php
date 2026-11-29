@@ -714,8 +714,9 @@ videoDenied(
     409,
     "closed session cannot write",
 );
+$manualClassroom = $learning->classroom($student, "en-GB", $manualEnrollment, $requiredManualVideo);
 videoExpect(
-    $learning->classroom($student, "en-GB", $manualEnrollment, $requiredManualVideo)["lesson"]->completion_rule === "manual",
+    $manualClassroom["lesson"]->completion_rule === "manual",
     "SCR-06: required manual video uses the explicitly selected rule",
 );
 $learning->complete($student, "en-GB", $manualEnrollment, $requiredManualVideo, bin2hex(random_bytes(16)));
