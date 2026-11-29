@@ -84,6 +84,8 @@ Il template nativo `com_jlms.enrollment.manager_request` è destinato soltanto a
 
 **Limitazioni:** non è un sistema di newsletter; la migrazione non automatica è un prerequisito. Restano il collaudo SMTP/Joomla e le notifiche ai responsabili delle richieste. I dettagli di QA sono nel testbook.
 
+**Copertura CI MAIL-03:** la regressione `tests/joomla-publication-review.php` esercita il producer Scheduler sul sito Joomla disposable: senza migrazione non accoda nulla; dopo una migrazione esplicita verso la versione sostanzialmente aggiornata verifica template, destinatario, contesto e idempotenza al retry. Questo prova il percorso fino alla coda, non la consegna SMTP né l’accettazione sul sito Joomla.
+
 ## MAIL-G — disponibilità delle lezioni pianificate (candidata 0.57.2-dev, PR #397)
 
 Il modello nativo `com_jlms.lesson.available` informa facoltativamente gli iscritti attivi **alla propria versione didattica** quando una lezione con `publish_up` futuro o un rilascio relativo (`release_after_days`) diventa accessibile. L'iscrizione deve essere precedente al rilascio e la versione pubblicata prima della disponibilità; non si generano avvisi per lezioni già disponibili alla prima pubblicazione, per salvataggi ordinari, modifiche di bozza o per iscritti a versioni diverse. Lo Scheduler considera gli eventi degli ultimi 2 giorni per evitare invii retroattivi indefiniti e usa la coda esistente con chiave stabile per iscrizione+lezione. Il link conduce soltanto all'area personale autenticata; non contiene materiali privati.
