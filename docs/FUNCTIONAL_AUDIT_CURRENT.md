@@ -298,7 +298,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CurriculumService.php#L1-L35](../component/administrator/src/Application/CurriculumService.php#L1-L35)
   - [tests/joomla-curriculum.php#L1-L30](../tests/joomla-curriculum.php#L1-L30)
   - [component/site/src/View/Classroom/HtmlView.php#PublicContentPreparation::classroomLessonBody](../component/site/src/View/Classroom/HtmlView.php)
-  - [tests/joomla-learning.php#CORE-11: authorised classroom lesson body and audio/video transcripts dispatch content plugins and reapply the HTML allowlist](../tests/joomla-learning.php)
+  - [tests/joomla-learning.php#CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist](../tests/joomla-learning.php)
 - `CORE-12/media_providers` — Provider media e separazione risorse protette in tutti i contesti. Sono implementati provider media e presentazione protetta in alcuni flussi; le guide documentano ancora prerequisiti e prove reali dei provider, quindi non è dimostrata la separazione delle risorse protette in tutti i contesti.
   - [docs/COURSE_EDITOR.md#L1-L30](../docs/COURSE_EDITOR.md#L1-L30)
   - [docs/VIDEO.md#L1-L23](../docs/VIDEO.md#L1-L23)
