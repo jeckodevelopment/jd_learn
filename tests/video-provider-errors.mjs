@@ -18,8 +18,40 @@ assert.equal(vimeo.mapVimeoError({name:'PrivacyError'}), 'vimeo_restricted');
 assert.equal(vimeo.mapVimeoError({name:'EmbedSettingsError'}), 'vimeo_restricted');
 assert.equal(vimeo.mapVimeoError({name:'PasswordError'}), 'vimeo_password');
 assert.equal(vimeo.mapVimeoError(new Error('player timeout')), 'vimeo_timeout');
+assert.equal(vimeo.mapVimeoError(new Error('vimeo_sdk')), 'vimeo_sdk');
 assert.equal(vimeo.mapVimeoError(new Error('private provider text')), 'vimeo_playback');
+
 assert.equal(cloudflare.mapCloudflareError({message:'private provider text'}), 'cloudflare_playback');
+
+// A failed Cloudflare SDK script load must not poison later attempts.
+let scriptAttempts = 0;
+const streamFrame = {src:'', title:'', referrerPolicy:'', allow:'', allowFullscreen:false, remove(){}};
+const container = {dataset:{title:'Lesson'}, append() {}};
+globalThis.Stream = undefined;
+globalThis.document = {
+  createElement: tag => tag === 'script' ? {remove(){}} : streamFrame,
+  head: {append(script) {
+    scriptAttempts++;
+    queueMicrotask(() => {
+      if (scriptAttempts === 1) script.onerror();
+      else {
+        globalThis.Stream = () => ({
+          duration:10,currentTime:0,playbackRate:1,paused:true,ended:false,
+          addEventListener(){},removeEventListener(){},pause(){},
+        });
+        script.onload();
+      }
+    });
+  }},
+};
+const descriptor = {options:{domain:'customer-ci.cloudflarestream.com',token:'a.b.c'}};
+await assert.rejects(cloudflare.create(container,descriptor,()=>{},new AbortController().signal),
+  error => error.message === 'cloudflare_sdk');
+const streamPlayer = await cloudflare.create(container,descriptor,()=>{},new AbortController().signal);
+assert.equal(scriptAttempts,2,'a second attempt loads a fresh SDK script');
+assert.equal((await streamPlayer.sample()).duration_ms,10000);
+streamPlayer.destroy();
+
 
 globalThis.window = {addEventListener(){}, removeEventListener(){}};
 globalThis.document = {addEventListener(){}, removeEventListener(){}, hidden:false};
@@ -38,4 +70,4 @@ for (const key of keys) {
   lesson.handleAdapterEvent('error', key);
   assert.equal(status.textContent, labels[key], 'allowlisted localized message for ' + key);
 }
-console.log(JSON.stringify({provider_error_contracts:20,status:'passed',environment:'provider error mappers; no live provider calls'}));
+console.log(JSON.stringify({provider_error_contracts:29,status:'passed',environment:'provider error mappers; no live provider calls'}));
