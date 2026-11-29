@@ -142,7 +142,7 @@ foreach ($item['outline'] as $entry) {
                 if (!$field['values']) {
                     continue;
                 } ?>
-    <dt><?= $this->escape($field['label']) ?></dt><dd><?= $this->escape(implode(', ', $field['values'])) ?></dd>
+    <dt><?= $this->escape($field['label']) ?></dt><dd><?php if (($field['type'] ?? '') === 'editor') : ?><?php foreach ($field['values'] as $value) : ?><?= $value /* HTML filtered around the content plugin in the classroom view. */ ?><?php endforeach; ?><?php else : ?><?= $this->escape(implode(', ', $field['values'])) ?><?php endif; ?></dd>
             <?php endforeach; ?>
   </dl>
       <?php endif; ?>

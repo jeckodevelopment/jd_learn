@@ -76,24 +76,30 @@ def validate(root: Path) -> list[str]:
     classroom_transcript_dispatch = classroom_view.find(
         "PublicContentPreparation::classroomLessonTranscript("
     )
+    classroom_field_dispatch = classroom_view.find("PublicContentPreparation::classroomLessonField(")
     classroom_item_load = classroom_view.find("$this->item = $this->get('Item')")
     classroom_unlock_guards = (
         classroom_view.find("empty($lesson->prerequisite_blocked)"),
         classroom_view.find("empty($lesson->schedule_blocked)"),
     )
-    # CORE-11 transcript dispatch follows classroom access guards
+    classroom_template = (root / "component/site/tmpl/classroom/default.php").read_text(encoding="utf-8")
+    # CORE-11 body, transcript and Editor-field dispatch follows classroom access guards
     if (
         classroom_dispatch < 0
         or classroom_transcript_dispatch < 0
+        or classroom_field_dispatch < 0
+        or "($field['type'] ?? '') !== 'editor'" not in classroom_view
+        or "($field['type'] ?? '') === 'editor'" not in classroom_template
         or classroom_item_load < 0
         or any(
             guard < classroom_item_load
             or guard > classroom_dispatch
             or guard > classroom_transcript_dispatch
+            or guard > classroom_field_dispatch
             for guard in classroom_unlock_guards
         )
     ):
-        errors.append("CORE-11: classroom plugins must run after access resolution and only for unlocked lessons")
+        errors.append("CORE-11: classroom body/transcript/Editor plugins must run after access resolution and only for unlocked lessons")
     if "FieldsHelper::getFields('com_jlms.teacher'" not in teacher_model or "field->language" not in teacher_model:
         errors.append("CORE-10: teacher field language scoping lost")
     if "CASE WHEN a.language" not in finder or "cat.language" not in finder:

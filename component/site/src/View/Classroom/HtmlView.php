@@ -39,12 +39,29 @@ final class HtmlView extends BaseHtmlView
                 && is_string($lesson->{$transcriptField} ?? null)
                 && $lesson->{$transcriptField} !== ''
             ) {
-                $lesson->{$transcriptField} =
-                    PublicContentPreparation::classroomLessonTranscript(
-                        (int) $lesson->id,
-                        $lesson->{$transcriptField},
-                        $lesson
-                    );
+                $lesson->{$transcriptField} = PublicContentPreparation::classroomLessonTranscript(
+                    (int) $lesson->id,
+                    $lesson->{$transcriptField},
+                    $lesson
+                );
+            }
+            // Lesson Editor fields are frozen and filtered by ACL/language in
+            // LearningService::classroom(). Prepare them only after lesson access.
+            foreach ($lesson->custom_fields ?? [] as $fieldIndex => $field) {
+                if (($field['type'] ?? '') !== 'editor') {
+                    continue;
+                }
+                foreach ($field['values'] ?? [] as $valueIndex => $value) {
+                    if (!is_string($value)) {
+                        continue;
+                    }
+                    $lesson->custom_fields[$fieldIndex]['values'][$valueIndex] =
+                        PublicContentPreparation::classroomLessonField(
+                            (int) $lesson->id,
+                            $value,
+                            $lesson
+                        );
+                }
             }
         }
         $app = \Joomla\CMS\Factory::getApplication();

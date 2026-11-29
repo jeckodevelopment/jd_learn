@@ -226,6 +226,8 @@ $localizedSnapshot = [
     "fields" => [
         "lesson-field-default" => ["label" => "Default", "type" => "text", "access" => 1,
             "language" => "*", "values" => ["SHARED_VALUE"]],
+        "lesson-field-editor" => ["label" => "Editorial", "type" => "editor", "access" => 1,
+            "language" => "*", "values" => ["<p>CI_CLASSROOM_EDITOR_FIELD_PLUGIN_MARKER</p>"]],
         "lesson-field-en" => ["label" => "English", "type" => "text", "access" => 1,
             "language" => "en-GB", "values" => ["ENGLISH_VALUE"]],
         "lesson-field-it" => ["label" => "Italian", "type" => "text", "access" => 1,
@@ -243,11 +245,13 @@ $englishClassroom = $learning->classroom($student, "en-GB", $enrollment, $lesson
 $italianClassroom = $learning->classroom($student, "it-IT", $enrollment, $lessons[0]);
 $preparedClassroomLessons = [];
 $preparedClassroomTranscripts = [];
+$preparedClassroomFields = [];
 $app->getDispatcher()->addListener(
     'onContentPrepare',
     static function (\Joomla\CMS\Event\Content\ContentPrepareEvent $event) use (
         &$preparedClassroomLessons,
-        &$preparedClassroomTranscripts
+        &$preparedClassroomTranscripts,
+        &$preparedClassroomFields
     ): void {
         if ($event->getContext() !== 'com_jlms.lesson') {
             return;
@@ -258,6 +262,15 @@ $app->getDispatcher()->addListener(
             $item->text = str_replace(
                 'CI_CLASSROOM_LESSON_PLUGIN_MARKER',
                 '<strong>PREPARED_CLASSROOM_LESSON</strong><script>CI_PRIVATE_SCRIPT</script>',
+                $item->text
+            );
+            return;
+        }
+        if (str_contains((string) $item->text, 'CI_CLASSROOM_EDITOR_FIELD_PLUGIN_MARKER')) {
+            $preparedClassroomFields[] = [(int) $item->id, isset($item->title)];
+            $item->text = str_replace(
+                'CI_CLASSROOM_EDITOR_FIELD_PLUGIN_MARKER',
+                '<strong>PREPARED_CLASSROOM_EDITOR_FIELD</strong><script>CI_PRIVATE_SCRIPT</script>',
                 $item->text
             );
             return;
@@ -282,6 +295,11 @@ $preparedVideoTranscript = \Jlms\Component\Jlms\Site\Helper\PublicContentPrepara
     '<p>CI_CLASSROOM_TRANSCRIPT_PLUGIN_MARKER</p>',
     (object) ['id' => (int) $lessons[0], 'title' => 'Authorised video lesson', 'language' => 'en-GB']
 );
+$preparedEditorField = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::classroomLessonField(
+    (int) $lessons[0],
+    '<p>CI_CLASSROOM_EDITOR_FIELD_PLUGIN_MARKER</p>',
+    (object) ['id' => (int) $lessons[0], 'title' => 'Authorised lesson', 'language' => 'en-GB']
+);
 $preparedAudioTranscript = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::classroomLessonTranscript(
     (int) $lessons[0],
     '<p>CI_CLASSROOM_TRANSCRIPT_PLUGIN_MARKER</p>',
@@ -293,16 +311,25 @@ learningExpect(
     && str_contains($preparedClassroomBody, '<strong>PREPARED_CLASSROOM_LESSON</strong>')
     && !str_contains($preparedClassroomBody, '<script>')
     && str_contains($preparedVideoTranscript, '<em>PREPARED_CLASSROOM_TRANSCRIPT</em>')
+    && $preparedClassroomFields === [[(int) $lessons[0], true]]
+    && str_contains($preparedEditorField, '<strong>PREPARED_CLASSROOM_EDITOR_FIELD</strong>')
+    && !str_contains($preparedEditorField, '<script>')
     && str_contains($preparedAudioTranscript, '<em>PREPARED_CLASSROOM_TRANSCRIPT</em>')
     && !str_contains($preparedVideoTranscript, '<script>')
     && !str_contains($preparedAudioTranscript, '<script>'),
-    'CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist'
+    'CORE-11: authorised classroom lesson body, transcripts and Editor fields use filtered content plugins'
 );
 $englishFieldNames = array_column($englishClassroom["lesson"]->custom_fields, "name");
 $italianFieldNames = array_column($italianClassroom["lesson"]->custom_fields, "name");
+$englishEditorField = array_values(array_filter(
+    $englishClassroom["lesson"]->custom_fields,
+    static fn(array $field): bool => $field["name"] === "lesson-field-editor"
+))[0] ?? null;
 learningExpect(
-    $englishFieldNames === ["lesson-field-default", "lesson-field-en"]
-    && $italianFieldNames === ["lesson-field-default", "lesson-field-it"],
+    $englishFieldNames === ["lesson-field-default", "lesson-field-editor", "lesson-field-en"]
+    && $italianFieldNames === ["lesson-field-default", "lesson-field-editor", "lesson-field-it"]
+    && ($englishEditorField["type"] ?? "") === "editor"
+    && ($englishEditorField["values"][0] ?? "") === "<p>CI_CLASSROOM_EDITOR_FIELD_PLUGIN_MARKER</p>",
     "CORE-10: classroom lesson fields follow effective course language and Joomla view-level access"
 );
 fixtureUpdate("jlms_courses", (object) ["id" => $course, "admissions_open" => 0]);
