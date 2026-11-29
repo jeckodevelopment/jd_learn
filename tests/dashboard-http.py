@@ -177,8 +177,13 @@ try:
   config.write_text(text)
   server=subprocess.Popen(['php','-d','opcache.enable_cli=0','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
   for _ in range(40):
-   try:request(guest,'/index.php?option=com_jlms&view=courses&lang=en');break
-   except OSError:time.sleep(.2)
+   try:
+    request(guest,'/index.php?option=com_jlms&view=courses&lang=en')
+    break
+   except OSError:
+    time.sleep(.2)
+  else:
+   raise RuntimeError('HTTP fixture did not restart after changing SEF mode')
   # Classroom links inherit either the catalog or a dedicated single-course menu.
   # The enrollment ID must survive even when the menu itself has a course ID.
   for view,menu_id in f['learning_menus'].items():
