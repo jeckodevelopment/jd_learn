@@ -70,4 +70,4 @@ for (const key of keys) {
   lesson.handleAdapterEvent('error', key);
   assert.equal(status.textContent, labels[key], 'allowlisted localized message for ' + key);
 }
-console.log(JSON.stringify({provider_error_contracts:29,status:'passed',environment:'provider error mappers; no live provider calls'}));
+console.log(JSON.stringify({provider_error_contracts:28,status:'passed',environment:'provider error mappers; no live provider calls'}));
