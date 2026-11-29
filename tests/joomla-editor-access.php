@@ -116,6 +116,7 @@ $asset->store();
 $asset->loadByName('com_jlms');
 $rules = json_decode($asset->rules, true);
 $rules['core.manage'][(string)$backend] = true;
+$rules['jlms.teachers.manage'][(string)$backend] = false;
 $asset->rules = json_encode($rules, JSON_THROW_ON_ERROR);
 $asset->store();
 $user = new \Joomla\CMS\User\User();
@@ -126,6 +127,32 @@ if (!$user->bind($userData) || !$user->save()) {
     throw new RuntimeException('Editor user failed');
 }
 $user = new \Joomla\CMS\User\User((int)$user->id);
+$categoryModel = $app->bootComponent('com_categories')->getMVCFactory()->createModel(
+    'Category',
+    'Administrator',
+    ['ignore_request' => true]
+);
+$categories = [];
+foreach (['allowed','other','owned','trash'] as $name) {
+    if (
+        !$categoryModel->save(['id' => 0,'parent_id' => 1,'extension' => 'com_jlms.course','title' => 'Editor '
+        . $name,'alias' => 'editor-' . $name,'published' => $name === 'trash' ? -2 : 1,'language' => '*'
+        ,'access' => 1])
+    ) {
+        throw new RuntimeException($categoryModel->getError());
+    }
+    $categories[$name] = (int)$categoryModel->getState('category.id');
+}
+foreach (['allowed' => ['core.create','core.edit'],'owned' => ['core.edit.own']] as $name => $actions) {
+    $asset->loadByName('com_jlms.course.category.' . $categories[$name]);
+    $rules = json_decode($asset->rules, true);
+    foreach ($actions as $action) {
+        $rules[$action][(string)$group] = true;
+    }
+    $asset->rules = json_encode($rules, JSON_THROW_ON_ERROR);
+    $asset->store();
+}
+$user = EditorAccess::fresh($user);
 // CORE-20: Joomla bind() retains references. Searching by teacher ID must
 // never replace the restricted editor's identity in the ownership predicate.
 editorExpect(
@@ -159,32 +186,6 @@ $directory = $factory->createModel('Teachers', 'Administrator', ['ignore_request
 $directory->setCurrentUser($user);
 $directory->setState('filter.search', 'id:' . $ownedTeacher->id);
 editorExpect($directory->getItems() === [], 'Foreign teacher is excluded from exact-ID search');
-$categoryModel = $app->bootComponent('com_categories')->getMVCFactory()->createModel(
-    'Category',
-    'Administrator',
-    ['ignore_request' => true]
-);
-$categories = [];
-foreach (['allowed','other','owned','trash'] as $name) {
-    if (
-        !$categoryModel->save(['id' => 0,'parent_id' => 1,'extension' => 'com_jlms.course','title' => 'Editor '
-        . $name,'alias' => 'editor-' . $name,'published' => $name === 'trash' ? -2 : 1,'language' => '*'
-        ,'access' => 1])
-    ) {
-        throw new RuntimeException($categoryModel->getError());
-    }
-    $categories[$name] = (int)$categoryModel->getState('category.id');
-}
-foreach (['allowed' => ['core.create','core.edit'],'owned' => ['core.edit.own']] as $name => $actions) {
-    $asset->loadByName('com_jlms.course.category.' . $categories[$name]);
-    $rules = json_decode($asset->rules, true);
-    foreach ($actions as $action) {
-        $rules[$action][(string)$group] = true;
-    }
-    $asset->rules = json_encode($rules, JSON_THROW_ON_ERROR);
-    $asset->store();
-}
-$user = EditorAccess::fresh($user);
 editorExpect(
     !$user->authorise('core.create', 'com_jlms') && EditorAccess::canCreate($db, $user),
     'Category-only create grant reaches the editor'
