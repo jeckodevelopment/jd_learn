@@ -266,7 +266,7 @@ $manualCourseSaved = $model->save([
     "summary" => "Required manual video fixture",
 ]);
 if (!$manualCourseSaved) {
-    throw new \\RuntimeException($model->getError());
+    throw new \RuntimeException($model->getError());
 }
 $manualCourse = (int) $model->getState("course.id");
 $manualVersion = $authoring->createDraft($actor, $manualCourse, 1);
@@ -338,7 +338,6 @@ $publication->transition(
     $scope()["expected_version_revision"],
     (int) $publication->transitions($actor, $course)[0]->id,
 );
-videoFixtureUpdate("jlms_courses", (object) ["id" => $manualCourse, "state" => 1]);
 $manualCourseRevision = (int) $db
     ->setQuery("SELECT revision FROM #__jlms_courses WHERE id=" . $manualCourse)
     ->loadResult();
