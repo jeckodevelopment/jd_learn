@@ -1,13 +1,13 @@
 """Private owner history, Joomla forms, native menus and read-only resume via real HTTP."""
 from pathlib import Path
 import runpy
-verify_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify']
 from urllib.request import build_opener,HTTPCookieProcessor
 from urllib.error import HTTPError
-from urllib.parse import urljoin,urlencode
+from urllib.parse import urljoin,urlencode,urlsplit,parse_qs
 from http.cookiejar import CookieJar
 from html.parser import HTMLParser
 import json,os,re,subprocess,sys,time
+verify_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify']
 root=Path(sys.argv[1]).resolve()
 if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable Joomla site required')
 f=json.loads((root.parent/'dashboard-fixture.json').read_text());base='http://127.0.0.1:8093'
@@ -60,7 +60,7 @@ overview='/index.php?option=com_jlms&view=dashboard&lang=en'
 resume='/index.php?option=com_jlms&task=enrollment.resume&id='
 try:
  fixture('enable');before=json.loads(fixture('snapshot'))
- server=subprocess.Popen(['php','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
+ server=subprocess.Popen(['php','-d','opcache.enable_cli=0','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
  guest=client()
  for _ in range(40):
   try:request(guest,'/index.php?option=com_jlms&view=courses&lang=en');break
@@ -171,7 +171,49 @@ try:
  for sef in [0,1]:
   text,count=re.subn(r'public\s+\$sef\s*=\s*[^;]+;',f'public $sef = {sef};',original)
   if count!=1:raise RuntimeError('SEF fixture missing')
+  # Restart the PHP worker so a changed SEF setting cannot leave a stale router.
+  server.terminate()
+  server.wait(timeout=5)
   config.write_text(text)
+  server=subprocess.Popen(['php','-d','opcache.enable_cli=0','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
+  for _ in range(40):
+   try:
+    request(guest,'/index.php?option=com_jlms&view=courses&lang=en')
+    break
+   except OSError:
+    time.sleep(.2)
+  else:
+   raise RuntimeError('HTTP fixture did not restart after changing SEF mode')
+  # Classroom links inherit either the catalog or a dedicated single-course menu.
+  # The enrollment ID must survive even when the menu itself has a course ID.
+  for view,menu_id in f['learning_menus'].items():
+   course_url='/index.php?option=com_jlms&view=course&id='+str(f['course'])+'&lang=en&Itemid='+str(menu_id)
+   _,course_html,_=request(student,course_url)
+   course_resume=next(a['href'] for a in Page(course_html).links if a.get('id')=='jlms-course-resume')
+   target_url,learning_html,_=request(student,course_resume)
+   expect('id="jlms-classroom"' in learning_html and 'LEARNING_PRIVATE_BODY_1' in learning_html
+    and enrollments(learning_html)=={f['route_enrollment']},
+    'classroom menu context resolves the latest owned enrollment: '+str(sef)+' '+target_url)
+   def check_learning_route(url,lesson_id):
+    parsed=urlsplit(url)
+    params=parse_qs(parsed.query)
+    expect(params.get('lesson_id')==[str(lesson_id)],'classroom keeps requested lesson: '+url)
+    if sef:
+     expect(parsed.path.endswith('/learning-menu-'+view+'/classroom/'+str(f['route_enrollment'])),
+      'SEF classroom keeps the originating catalog/course menu alias: '+url)
+    else:
+     expect(params.get('Itemid')==[str(menu_id)] and params.get('id')==[str(f['route_enrollment'])]
+      and params.get('view')==['classroom'],'non-SEF classroom keeps originating Itemid: '+url)
+   check_learning_route(target_url,f['route_lesson'])
+   next_lesson=next(a['href'] for a in Page(learning_html).links
+    if parse_qs(urlsplit(a['href']).query).get('lesson_id')==[str(f['route_next_lesson'])])
+   check_learning_route(urljoin(target_url,next_lesson),f['route_next_lesson'])
+   _,next_html,_=request(student,urljoin(target_url,next_lesson))
+   expect('id="jlms-classroom"' in next_html and enrollments(next_html)=={f['route_enrollment']}
+    and any(a.get('aria-current')=='page' and
+     parse_qs(urlsplit(a['href']).query).get('lesson_id')==[str(f['route_next_lesson'])]
+     for a in Page(next_html).links),
+    'classroom lesson navigation retains the latest owned enrollment')
   url,html,headers=request(student,dashboard+'&limit=50&limitstart=0')
   page=Page(html)
   _,summary_html,summary_headers=request(student,overview)
