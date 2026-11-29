@@ -161,6 +161,9 @@ try:
   _,new_html=request(path+'&new_lesson=1&module_id='+str(mid))
   expect(form(new_html,'lesson.save')['fields'].get(field_name,[])==([str(previous)] if previous else []),
          'EDGE-03: native new-lesson selector follows the ordered required predecessor')
+  _,quiz_html=request('/administrator/index.php?option=com_jlms&view=quiz&id='+str(f['course'])+'&version_id='+str(f['version'])+'&module_id='+str(mid))
+  expect(form(quiz_html,'quiz.save')['fields'].get(field_name,[])==([str(previous)] if previous else []),
+         'EDGE-03: quiz creation proposes the same predecessor as ordinary lessons')
  mid=next(mid for mid,previous in proposals.items() if previous)
  _,new_html=request(path+'&new_lesson=1&module_id='+str(mid))
  new_form=form(new_html,'lesson.save')
