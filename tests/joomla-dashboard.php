@@ -511,6 +511,28 @@ try {
      }
      $menus[$tag] = (int)$table->id;
  }
+ $learningMenus = [];
+ foreach (['courses', 'course'] as $view) {
+     $alias = 'learning-menu-' . $view;
+     $table = new \Joomla\CMS\Table\Menu($db);
+     $table->setLocation(1, 'last-child');
+     $link = 'index.php?option=com_jlms&view=' . $view;
+     if ($view === 'course') {
+         $link .= '&id=' . (int) $f['course_id'];
+     }
+     $table->bind([
+         'title' => $alias, 'alias' => $alias, 'menutype' => 'mainmenu', 'type' => 'component',
+         'link' => $link, 'component_id' => (int) $db
+             ->setQuery("SELECT extension_id FROM #__extensions WHERE type='component' AND element='com_jlms'")
+             ->loadResult(),
+         'published' => 1, 'access' => 2, 'language' => 'en-GB', 'home' => 0,
+         'params' => '{}', 'browserNav' => 0,
+     ]);
+     if (!$table->check() || !$table->store()) {
+         throw new \RuntimeException('Native learning menu failed');
+     }
+     $learningMenus[$view] = (int) $table->id;
+ }
  require __DIR__ . '/dashboard-catalog-latest-regression.php';
  file_put_contents(
      $path,
@@ -532,6 +554,7 @@ try {
              'course' => $f['course_id'],
              'italian' => $italian,
              'menus' => $menus,
+             'learning_menus' => $learningMenus,
          ],
          JSON_THROW_ON_ERROR
      )
