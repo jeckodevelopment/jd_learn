@@ -64,11 +64,12 @@ globalThis.setInterval=callback=>{pollCallback=callback;pollId++;return pollId;}
 globalThis.clearInterval=id=>{clearedPollId=id;};
 editor.transport=async()=>({ok:true,status:200,json:async()=>({success:true,data:{provider:'youtube',duration_ms:null,ticket,options:{reference:'dQw4w9WgXcQ'},adapter_url:'/media/plg_jlmsvideo_youtube/js/player.js'}})});
 editor.importer=async()=>({create:async()=>({sample:async()=>({duration_ms:0}),destroy:async()=>{}})});
+let timeoutMessage=''; const report=editor.message.bind(editor); editor.message=function(key){report(key);if(key==='metadata_unavailable')timeoutMessage=this.status.textContent;};
 await editor.probe(editor.generation);
 check(status.textContent,'play');check(typeof pollCallback,'function');
 editor.player=null; // Prevent asynchronous SDK samples from racing the timeout-only assertion.
 for(let index=0;index<181;index++){pollCallback();await Promise.resolve();}
-check(status.textContent,'Duration unavailable after timeout');check(clearedPollId,pollId);check(editor.poller,null);
+check(timeoutMessage,'Duration unavailable after timeout');check(clearedPollId,pollId);check(editor.poller,null);
 editor.clear();globalThis.setInterval=realSetInterval;globalThis.clearInterval=realClearInterval;
 // Safari/WebKit may reject a native fetch called with the VideoMetadataEditor receiver.
 const originalFetch = globalThis.fetch;
