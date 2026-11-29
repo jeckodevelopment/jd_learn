@@ -57,7 +57,10 @@ export async function create(container, descriptor, emit, signal) {
       frame.remove();
       reject(new Error('player timeout'));
     }, 30000);
-  })]).catch(error => { throw new Error(mapVimeoError(error)); });
+  })]).catch(error => {
+    if (error?.name === 'AbortError') throw error;
+    throw new Error(mapVimeoError(error));
+  });
   clearTimeout(readyTimer);
   return {
     textTracks: async () => (await player.getTextTracks()).map(track => ({
