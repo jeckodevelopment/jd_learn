@@ -38,6 +38,32 @@ final class HtmlView extends BaseHtmlView
                 $this->item['data']['module_id'] = $selected;
             }
         }
+        $prerequisites = new \SimpleXMLElement('<field name="required_lesson_ids" type="list" '
+            . 'label="COM_JLMS_LESSON_PREREQUISITES" multiple="true" size="6" filter="array" />');
+        foreach ($this->item['lessons'] as $candidate) {
+            if ((int) $candidate->id === (int) $this->item['data']['lesson_id']) {
+                continue;
+            }
+            $prerequisites->addChild('option', htmlspecialchars($candidate->title, ENT_XML1))
+                ->addAttribute('value', (string) $candidate->id);
+        }
+        if (empty($this->item['data']['lesson_id'])) {
+            $moduleId = (int) ($this->item['data']['module_id'] ?? ($this->item['modules'][0]->id ?? 0));
+            $this->item['data']['module_id'] = $moduleId;
+            if ($this->item['sequence_mode'] === 'sequential') {
+                $proposals = \Jlms\Component\Jlms\Administrator\Domain\TeachingRules::prerequisiteProposals(
+                    $this->item['modules'],
+                    $this->item['lessons']
+                );
+                $previous = $proposals[$moduleId] ?? 0;
+                $this->item['data']['required_lesson_ids'] = $previous ? [$previous] : [];
+                $this->getDocument()->addScriptOptions('com_jlms.prerequisiteProposals', $proposals);
+                $assets = $this->getDocument()->getWebAssetManager();
+                $assets->getRegistry()->addExtensionRegistryFile('com_jlms');
+                $assets->useScript('com_jlms.curriculum');
+            }
+        }
+        $this->form->setField($prerequisites);
         $this->form->setField($field);
         $this->form->bind($this->item['data']);
         \Joomla\CMS\Toolbar\ToolbarHelper::title(\Joomla\CMS\Language\Text::_('COM_JLMS_QUIZ_EDITOR'), 'list');
