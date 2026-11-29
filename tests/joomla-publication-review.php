@@ -340,14 +340,17 @@ $noticeEventKey = static fn(int $migrationId): string => hash(
 );
 $noticeCount = static fn(): int => (int)$db->setQuery('SELECT COUNT(*) FROM #__jlms_mail_queue WHERE course_id = '
     . (int)$course . ' AND template_id = ' . $db->quote('com_jlms.course.updated'))->loadResult();
-$updateNotice = new \\Jlms\\Component\\Jlms\\Administrator\\Application\\CourseVersionChangeNotice($db);
+$updateNotice = new \Jlms\Component\Jlms\Administrator\Application\CourseVersionChangeNotice($db);
 $ordinaryNoticeResult = $updateNotice->enqueueDue(10);
 $expect(
     $noticeCount() === 0 && $ordinaryNoticeResult['queued'] === 0 && $ordinaryNoticeResult['failed'] === 0,
     'ordinary publication edits without a learner migration do not queue course-update notices'
 );
 $now = gmdate('Y-m-d H:i:s');
-$edition = static function (int $versionId, string $suffix) use ($db, $course, $actorId, $now): int {
+$edition = static function (
+    int $versionId,
+    string $suffix
+) use ($db, $course, $actorId, $now): int {
     $record = (object)[
         'course_id' => $course,
         'course_version_id' => $versionId,
@@ -363,7 +366,11 @@ $edition = static function (int $versionId, string $suffix) use ($db, $course, $
     $db->insertObject('#__jlms_editions', $record, 'id');
     return (int)$record->id;
 };
-$enrollment = static function (int $versionId, int $editionId, string $status) use (
+$enrollment = static function (
+    int $versionId,
+    int $editionId,
+    string $status
+) use (
     $db,
     $course,
     $actorId,
