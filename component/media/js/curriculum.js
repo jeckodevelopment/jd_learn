@@ -138,7 +138,7 @@ export function initOutline(root, reload = () => location.reload(), transport = 
 }
 /** Keep a fresh proposal aligned with the selected module until the author edits it. */
 export function initPrerequisiteProposal(root, proposals = globalThis.Joomla?.getOptions?.('com_jlms.prerequisiteProposals')) {
-    if (!proposals) return;
+    if (!proposals || !Object.keys(proposals).length) return;
     const form = root.querySelector('.jlms-focused-editor form, #jlms-quiz-form');
     const module = form?.elements.namedItem('jform[module_id]');
     const prerequisites = form?.elements.namedItem('jform[required_lesson_ids][]');
