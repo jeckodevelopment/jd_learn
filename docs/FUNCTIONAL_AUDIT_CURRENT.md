@@ -1298,6 +1298,10 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/LEARNING.md#L35-L35](../docs/LEARNING.md#L35-L35)
   - [tests/learning-http.py#L62-L74](../tests/learning-http.py#L62-L74)
 - `SCR-06/criterion_04` — Per video richiesti il pulsante non sostituisce la soglia, salvo scelta editoriale esplicita di regola manuale. La regola predefinita video_coverage resta vincolata alla soglia verificata dal server e rifiuta il completamento manuale. Solo la scelta esplicita dell’autore viene validata e congelata nella versione pubblicata; in questa modalità il player non crea una sessione di tracking e la conferma autenticata completa la lezione richiesta senza attribuire copertura video. La regressione Joomla verifica sia il blocco della regola predefinita sia il completamento di una lezione video obbligatoria configurata manualmente. L’accettazione con provider/CMP reali resta separata.
+  - [component/administrator/src/Application/CurriculumService.php#video_completion_rule](../component/administrator/src/Application/CurriculumService.php)
+  - [component/administrator/src/Application/LearningService.php#'video_coverage', 'manual'](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/PublicationService.php#'video_coverage', 'manual'](../component/administrator/src/Application/PublicationService.php)
+  - [component/site/tmpl/classroom/default.php#$item['progress_applicable'] && $selected->completion_rule === 'manual'](../component/site/tmpl/classroom/default.php)
   - [tests/joomla-video.php#SCR-06: explicit manual video rule is persisted in the draft](../tests/joomla-video.php)
   - [tests/joomla-video.php#SCR-06: unknown manual/video completion rule cannot be submitted](../tests/joomla-video.php)
   - [tests/joomla-video.php#SCR-06: authorised classroom receives only the frozen editorial manual rule](../tests/joomla-video.php)
@@ -1305,7 +1309,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-video.php#manual completion cannot bypass video](../tests/joomla-video.php)
   - [tests/joomla-video.php#SCR-06: required manual video uses the explicitly selected rule](../tests/joomla-video.php)
   - [tests/joomla-video.php#SCR-06: explicit manual rule contributes required completion without video threshold tracking](../tests/joomla-video.php)
-- `SCR-06/criterion_05` — In sequenziale, clic su attività bloccata mostra prerequisito e link all'attività da completare. Una lezione bloccata per prerequisito mostra un avviso accessibile e collega direttamente l'attività richiesta; i test controllano il blocco prima di aprire o completare la lezione.
+  - [docs/VIDEO.md#Con regola `manual`](../docs/VIDEO.md)- `SCR-06/criterion_05` — In sequenziale, clic su attività bloccata mostra prerequisito e link all'attività da completare. Una lezione bloccata per prerequisito mostra un avviso accessibile e collega direttamente l'attività richiesta; i test controllano il blocco prima di aprire o completare la lezione.
   - [component/site/tmpl/classroom/default.php#L64-L67](../component/site/tmpl/classroom/default.php#L64-L67)
   - [tests/joomla-learning.php#L154-L159](../tests/joomla-learning.php#L154-L159)
 - `SCR-06/criterion_06` — La ripresa preferisce l'ultima attività iniziata ancora disponibile, altrimenti la prima obbligatoria non completata. Il risolutore preferisce l’ultima lezione della versione assegnata quando disponibile e passa alla prima obbligatoria incompleta se la precedente non è valida. La fixture esercita entrambe le scelte e un puntatore a una versione diversa.
