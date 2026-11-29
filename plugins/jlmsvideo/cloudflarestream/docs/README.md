@@ -3,7 +3,7 @@
 Plugin `plg_jlmsvideo_cloudflarestream`, gruppo `jlmsvideo`, contratto provider v1, compreso nel package. Il manifest nello ZIP viene versionato dal builder.
 
 ## Configurazione e sorgente
-Il manifest definisce `playback_enabled` (default 0), `site_host`, `language_mode`, `autoplay`, `metadata_cache_ttl`, `remote_timeout`, `account_id`, `playback_domain`, `api_token_ref`, `token_ttl_seconds` (60–3600, default 900) e `renew_before_seconds` (minimo 1, default 120, inferiore al TTL). Il riferimento segreto resta sul server: non inserire un token nelle lezioni. Usare account ID esadecimale valido, dominio customer Cloudflare esatto e origine del sito consentita; niente wildcard.
+Il manifest definisce `playback_enabled` (default 0), `site_host`, `remote_timeout` (1–10 secondi, default 5), `account_id`, `playback_domain`, `api_token_ref`, `token_ttl_seconds` (60–3600, default 900) e `renew_before_seconds` (minimo 1, default 120, inferiore al TTL). Le opzioni storiche di lingua, autoplay e cache sono state tolte dal form perché non avevano effetto runtime. I metadati e le impostazioni di protezione remote vengono sempre riletti prima del token, senza cache. Il riferimento segreto resta sul server: non inserire un token nelle lezioni. Usare account ID esadecimale valido, dominio customer Cloudflare esatto e origine del sito consentita; niente wildcard. La dashboard controlla soltanto formati e intervalli locali, senza leggere il segreto né contattare Cloudflare; la protezione remota resta da verificare sull'account.
 
 ## Capacità e limiti
 Il servizio recupera metadati via API server autorizzata, richiede video pronto, `requireSignedURLs=true`, URL HLS sul dominio previsto e `allowedOrigins` comprendente il sito. Playback con token temporaneo emesso via API e rinnovo autorizzato; **firma locale non implementata**. Durata/posizione/seek dipendono dall'adapter configurato; non promettere velocità variabile. Caption: preferenza lingua di avvio, ma nessun selettore delle tracce interrogabili in JD Learn. Nessun download o trascrizione automatica. Il core, non il provider, determina completamento e accesso.
@@ -27,10 +27,7 @@ La tabella descrive i valori **dichiarati nell'XML** (non garantisce che ogni co
 |---|---|---|---|
 | `playback_enabled` | `radio` | `0` | filter integer |
 | `site_host` | `text` | Non dichiarato | filter string |
-| `language_mode` | `list` | `user` | Nessun vincolo numerico nel manifest |
-| `autoplay` | `radio` | `0` | Nessun vincolo numerico nel manifest |
-| `metadata_cache_ttl` | `number` | `3600` | min 0, max 86400, filter integer |
-| `remote_timeout` | `number` | `5` | min 1, max 15, filter integer |
+| `remote_timeout` | `number` | `5` | min 1, max 10, filter integer |
 | `account_id` | `text` | Non dichiarato | filter string |
 | `playback_domain` | `text` | Non dichiarato | filter string |
 | `api_token_ref` | `text` | Non dichiarato | filter string |

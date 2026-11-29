@@ -14,9 +14,13 @@ Il plugin base `plg_jlmsvideo_cloudflarestream` supporta video on demand e token
 | `renew_before_seconds` | Positivo e inferiore al TTL, default120 |
 | `remote_timeout` | 1–10 secondi per richiesta, default5 |
 
+La dashboard amministrativa esegue controlli locali read-only: formato di account ID, dominio, hostname, riferimento al segreto (solo formato), limiti TTL/rinnovo e timeout. Non legge valori segreti, non prova la presenza della variabile ambiente e non contatta Cloudflare. Lo stato delle protezioni remote resta **non verificato**: sull'account occorre controllare `requireSignedURLs=true` e `allowedOrigins` con l'hostname esatto.
+
+I metadati remoti non vengono memorizzati in cache: durata, protezione signed URL e origini vengono riletti dal provider prima del rilascio del token, così modifiche o revoche remote non sono nascoste da una cache locale. Il parametro storico `metadata_cache_ttl` è stato rimosso dal form perché non aveva effetto.
+
 Il gestore dell'hosting deve iniettare la variabile nell'ambiente **del processo PHP del sito**, senza pubblicarla in file accessibili dal web. `EnvironmentSecretProvider` accetta solo nomi con prefisso `JLMS_SECRET_` e valori ASCII stampabili, 10–4096 caratteri senza spazi/CR/LF. I parametri Joomla salvano soltanto il nome. Nessun segreto reale viene creato, inserito negli esempi o salvato nelle lezioni. Rotazione: aggiornare il valore server; risoluzione a ogni nuova richiesta, senza cache persistente del segreto. Non vengono modificati `configuration.php`, gruppi Joomla o impostazioni remote del provider.
 
-La credenziale deve poter leggere i dettagli del video ed emettere token Stream per l'account configurato. Assegnare soltanto i permessi effettivamente richiesti dagli endpoint utilizzati: verificare nella configurazione Cloudflare i permessi dell'account, senza usare una Global API Key. La UI diagnostica dedicata, i connettori per vault esterni e il test di connessione autonomo restano da completare.
+La credenziale deve poter leggere i dettagli del video ed emettere token Stream per l'account configurato. Assegnare soltanto i permessi effettivamente richiesti dagli endpoint utilizzati: verificare nella configurazione Cloudflare i permessi dell'account, senza usare una Global API Key. La dashboard include una diagnostica locale read-only; i connettori per vault esterni e il test di connessione autonomo restano da completare.
 
 Sul video Cloudflare impostare `requireSignedURLs=true` e `allowedOrigins` contenente l'hostname esatto del sito. Liste vuote, wildcard `*`, host assente e wildcard di sottodominio non sono accettati da questo incremento. Il plugin non abilita automaticamente queste protezioni. Il server verifica UID/account, video pronto, durata e hostname HLS associato alla configurazione. Il dominio non è scelto dall'autore e nessun endpoint arbitrario viene richiesto.
 

@@ -108,6 +108,41 @@ try {
     rmdir($tmpBase . '/public');
     rmdir($tmpBase);
 }
+$streamChecks = ConfigurationDiagnostics::cloudflareStream([
+    'playback_enabled' => '1', 'account_id' => str_repeat('a', 32),
+    'playback_domain' => 'customer-example.cloudflarestream.com', 'site_host' => 'learning.example.org',
+    'api_token_ref' => 'env:JLMS_SECRET_STREAM', 'token_ttl_seconds' => '900',
+    'renew_before_seconds' => '120', 'remote_timeout' => '10',
+]);
+if (
+    count($streamChecks) !== 6 || $streamChecks[0]['severity'] !== 'ok' || $streamChecks[1]['severity'] !== 'ok'
+    || $streamChecks[2]['stateKey'] !== 'COM_JLMS_CF_SECRET_UNVERIFIED'
+    || $streamChecks[5]['stateKey'] !== 'COM_JLMS_CF_REMOTE_UNVERIFIED'
+    || str_contains(json_encode($streamChecks, JSON_THROW_ON_ERROR), 'JLMS_SECRET_STREAM')
+    || str_contains(json_encode($streamChecks, JSON_THROW_ON_ERROR), 'customer-example')
+) {
+    throw new RuntimeException('VID-04 diagnostics must keep remote settings unverified and local');
+}
+$invalidStreamChecks = ConfigurationDiagnostics::cloudflareStream([
+    'account_id' => 'secret-account-value', 'playback_domain' => 'attacker.example',
+    'site_host' => 'https://learning.example.org', 'api_token_ref' => 'raw-token-value',
+    'token_ttl_seconds' => '30', 'renew_before_seconds' => '60', 'remote_timeout' => '15',
+]);
+if (
+    $invalidStreamChecks[1]['severity'] !== 'error' || $invalidStreamChecks[2]['severity'] !== 'error'
+    || $invalidStreamChecks[3]['severity'] !== 'error' || $invalidStreamChecks[4]['severity'] !== 'error'
+    || str_contains(json_encode($invalidStreamChecks, JSON_THROW_ON_ERROR), 'raw-token-value')
+) {
+    throw new RuntimeException('VID-04 invalid settings must fail closed without disclosure');
+}
+
+$disabledStream = ConfigurationDiagnostics::cloudflareStream(
+    ['playback_enabled' => '1'],
+    false
+);
+if ($disabledStream[0]['stateKey'] !== 'COM_JLMS_CF_PLAYBACK_DISABLED') {
+    throw new RuntimeException('VID-04 disabled Stream plugin must not appear active');
+}
 $requiredTemplates = ['com_jlms.course.completed', 'com_jlms.enrollment.confirmed'];
 $registeredTemplates = [
     ['template_id' => 'com_jlms.course.completed', 'language' => '*'],
