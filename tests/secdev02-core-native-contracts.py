@@ -65,6 +65,13 @@ def validate(root: Path) -> list[str]:
             errors.append(f"CORE-11: missing guarded public content plugin contract {token}")
     if "PublicContentPreparation::html(" not in course_view or "PublicContentPreparation::html(" not in teacher_view:
         errors.append("CORE-11: public course/teacher views must prepare editorial content")
+    if (
+        "foreach ($this->item['fields'] as &$positionFields)" not in course_view
+        or "($field->type ?? '') !== 'editor'" not in course_view
+        or "foreach ($this->profile->fields as $field)" not in teacher_view
+        or "($field->type ?? '') !== 'editor'" not in teacher_view
+    ):
+        errors.append("CORE-11: public course/teacher editor fields must run content plugins after field filtering")
     classroom_dispatch = classroom_view.find("PublicContentPreparation::classroomLessonBody(")
     classroom_transcript_dispatch = classroom_view.find(
         "PublicContentPreparation::classroomLessonTranscript("

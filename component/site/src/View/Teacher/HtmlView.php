@@ -21,6 +21,19 @@ final class HtmlView extends \Joomla\CMS\MVC\View\HtmlView
             (string) $this->profile->bio,
             $this->profile
         );
+        // FieldsHelper has already applied each field's access and language rules.
+        // Prepare only rich editor fields, and keep the public HTML allowlist after plugins.
+        foreach ($this->profile->fields as $field) {
+            if (($field->type ?? '') !== 'editor' || !is_string($field->value ?? null)) {
+                continue;
+            }
+            $field->value = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::html(
+                'com_jlms.teacher',
+                (int) $this->profile->id,
+                $field->value,
+                $this->profile
+            );
+        }
         $app = \Joomla\CMS\Factory::getApplication();
         if ($app->getIdentity()->id) {
             $item = $app->bootComponent('com_jlms')->getMVCFactory()

@@ -31,6 +31,24 @@ final class HtmlView extends BaseHtmlView
                 $this->item['course']
             );
         }
+        // Native editor fields are already filtered by CourseFields::prepare().
+        // Run content plugins only for rich editor values, then reapply the same
+        // allowlist used for the public description.
+        foreach ($this->item['fields'] as &$positionFields) {
+            foreach ($positionFields as &$field) {
+                if (($field->type ?? '') !== 'editor' || !is_string($field->value ?? null)) {
+                    continue;
+                }
+                $field->value = PublicContentPreparation::html(
+                    'com_jlms.course',
+                    (int) $this->item['course']->id,
+                    $field->value,
+                    $this->item['course']
+                );
+            }
+            unset($field);
+        }
+        unset($positionFields);
         $this->canStartWindow = (bool) ($this->item['start_window_open'] ?? false);
         $actor = Factory::getApplication()->getIdentity();
         $this->isGuest = !(int) $actor->id;

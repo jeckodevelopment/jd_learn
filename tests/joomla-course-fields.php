@@ -141,6 +141,18 @@ fieldsExpect(
     && !str_contains($preparedHtml, '<script>'),
     'Native ContentPrepareEvent transforms public course HTML without introducing unsafe markup'
 );
+$fieldPreparedHtml = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::html(
+    'com_jlms.course',
+    $course,
+    '<p>CI_PUBLIC_COURSE_PLUGIN_MARKER</p>',
+    (object) ['id' => $course, 'catid' => $catid, 'language' => '*', 'title' => 'Fixture']
+);
+fieldsExpect(
+    ($preparedEvents[1] ?? null) === [$course, 'com_jlms.course', true, $catid, '*']
+    && str_contains($fieldPreparedHtml, '<strong>PREPARED_COURSE_MARKER</strong>')
+    && !str_contains($fieldPreparedHtml, '<script>'),
+    'CORE-11: public rich editor field content uses the guarded plugin pipeline'
+);
 // CORE-10: native public field visibility must respect the requested locale
 // even if the course itself is language-neutral. Exercise real com_fields
 // persistence, rather than an isolated copy of the filter expression.
