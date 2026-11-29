@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **757**.
 
-- Implementati: **520**.
+- Implementati: **521**.
 - Mancanti con lacuna accertata: **6**.
-- Esaminati con esito non verificabile: **231**.
+- Esaminati con esito non verificabile: **230**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -484,10 +484,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/VIDEO.md#L43-L43](../docs/VIDEO.md#L43-L43)
   - [tests/joomla-video.php#L110-L140](../tests/joomla-video.php#L110-L140)
   - [docs/LEARNING.md#L35-L35](../docs/LEARNING.md#L35-L35)
-- `SCR-08/criterion_05` — l'alternativa formativa va configurata esplicitamente. Il comportamento non abilita automaticamente contenuti o provider alternativi; la configurazione esplicita di un'alternativa formativa per tutti i percorsi bloccati non è dimostrata dal codice/test esaminato.
-  - [docs/VIDEO.md#L11-L13](../docs/VIDEO.md#L11-L13)
-  - [docs/VIDEO.md#L53-L53](../docs/VIDEO.md#L53-L53)
-  - [docs/QA_TESTBOOK.md#L628-L644](../docs/QA_TESTBOOK.md#L628-L644)
 - `SCR-13/criterion_01` — Editor corso e programma seguono i pattern Joomla previsti dagli scenari AC-129–AC-134. Editor e programma usano modelli e form nativi Joomla e dispongono di test su viste specifiche; l'aderenza completa agli scenari AC-129–AC-134 in tutti i flussi resta da verificare nella checklist manuale.
   - [docs/AUTHORING.md#L1-L31](../docs/AUTHORING.md#L1-L31)
   - [tests/joomla-curriculum-builder.php#L1-L30](../tests/joomla-curriculum-builder.php#L1-L30)
@@ -1354,6 +1350,18 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/media/js/video.js#L49-L49](../component/media/js/video.js#L49-L49)
   - [component/media/js/video.js#L160-L176](../component/media/js/video.js#L160-L176)
   - [tests/joomla-video.php#L133-L169](../tests/joomla-video.php#L133-L169)
+- `SCR-08/criterion_05` — l'alternativa formativa va configurata esplicitamente. L’attività alternativa è facoltativa e selezionabile esplicitamente dall’autore tra lezioni interne di tipo testo, documento o audio. Il salvataggio e la pubblicazione controllano che il riferimento appartenga alla stessa versione e non punti al video o a sé stessa; la copia di moduli/versioni rimappa il riferimento. In aula il collegamento è mostrato solo a studenti autorizzati e soltanto se l’attività è disponibile e non bloccata da prerequisiti o calendario. I test Joomla coprono configurazione, mancata divulgazione della lezione programmata, comparsa all’avvio della disponibilità e rimappatura nella copia. Il collaudo manuale dei provider e della CMP resta separato.
+  - [component/administrator/src/View/Curriculum/HtmlView.php#video_alternative_lesson_id](../component/administrator/src/View/Curriculum/HtmlView.php)
+  - [component/administrator/src/Application/CurriculumService.php#video_alternative_lesson_id](../component/administrator/src/Application/CurriculumService.php)
+  - [component/administrator/src/Application/PublicationService.php#video_alternative_lesson_id](../component/administrator/src/Application/PublicationService.php)
+  - [component/administrator/src/Application/CourseVersionCopy.php#video_alternative_lesson_id](../component/administrator/src/Application/CourseVersionCopy.php)
+  - [component/administrator/src/Application/LearningService.php#videoAlternative](../component/administrator/src/Application/LearningService.php)
+  - [component/site/tmpl/classroom/default.php#jlms-video-alternative](../component/site/tmpl/classroom/default.php)
+  - [tests/joomla-video.php#SCR-08: explicit internal alternative is visible only in an authorised course classroom](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-08: scheduled alternative title and link are not disclosed before availability](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-08: a now-available alternative becomes visible without relaxing video policy](../tests/joomla-video.php)
+  - [tests/joomla-curriculum-builder.php#SCR-08: copying a module remaps the internal alternative to the duplicated lesson](../tests/joomla-curriculum-builder.php)
+  - [docs/VIDEO.md#SCR-08 — alternativa formativa interna e volontaria](../docs/VIDEO.md)
 - `SCR-13/criterion_02` — Salvataggio e navigazione nel programma non perdono dati non confermati. L’editor controlla lo stato modificato prima di uscire e chiede conferma al browser. Il riordino non viene eseguito su un form con input pendente.
   - [component/media/js/curriculum.js#initUnsavedEditor](../component/media/js/curriculum.js)
   - [component/media/js/curriculum.js#Reordering reloads record revisions](../component/media/js/curriculum.js)

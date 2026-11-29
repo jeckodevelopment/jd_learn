@@ -1,4 +1,6 @@
-**SCR-06/criterion_01 implementato:** indice aula, contenuto, materiali, progresso, navigazione e feedback di salvataggio hanno evidenza nel codice e nei controlli CI; minimo documentato 66,59%. Accettazione manuale AC-43/44/89 ancora pendente; SCR-06/criterion_04 conserva la matrice video non verificata.
+**SCR-08/criterion_05 implementato:** alternativa didattica interna facoltativa già realizzata e verificata in CI: scelta esplicita, validazione della versione e dei tipi, controllo di accesso/disponibilità, nessun credito automatico al video. Eseguire AC-30 con CMP e provider reali; il minimo documentato aggiornato è 66,68%.
+
+**SCR-06/criterion_01 implementato:** indice aula, contenuto, materiali, progresso, navigazione e feedback di salvataggio hanno evidenza nel codice e nei controlli CI; minimo documentato aggiornato 66,68%. Accettazione manuale AC-43/44/89 ancora pendente; SCR-06/criterion_04 conserva la matrice video non verificata.
 
 **DOC-03 — chiusura implementativa del criterio illustrativo (PR [#1082 integrata](https://github.com/jeckodevelopment/jd_learn/pull/1082)):** DOC-03/criterion_03 è documentato come implementato, con CI automatica superata. Restano accettazione manuale del confronto con la UI Joomla e walkthrough docente/studente; DOC-03/criterion_01, 02 e 04 restano da verificare.
 
@@ -8,7 +10,7 @@
 
 # Prossimi passi verso JD Learn 1.0.0
 
-**Main aggiornato al 29/11/2026:** il registro mantiene 214 requisiti e 757 criteri; sviluppo documentato minimo 66,52% (519 implementati, 6 lacune accertate, 232 non verificabili); accettazione manuale Joomla 4,67%, distinta. La PR #1130 ha riconciliato DOC-03/criterion_03 con le illustrazioni già integrate. CORE-11/content_events resta non verificabile nonostante le tranche #1118, #1127 e #1128; la nuova tranche sui campi Editor delle lezioni completa un ulteriore contesto, con CI e collaudo Joomla da verificare. La copertura complessiva del requisito e la verifica manuale restano aperte.
+**Main aggiornato al 29/11/2026:** il registro contiene 214 requisiti e 757 criteri; sviluppo documentato minimo 66,68% (521 implementati, 6 lacune accertate, 230 non verificabili); accettazione manuale Joomla 4,67%, distinta. DOC-03/criterion_03 è stato riconciliato con le illustrazioni integrate (#1130); SCR-06/criterion_01 e SCR-08/criterion_05 risultano implementati sulla base del codice e dei controlli CI (#1132 e questa riconciliazione). CORE-11/content_events resta non verificabile nonostante le tranche #1118, #1127, #1128 e #1131: la copertura complessiva e il collaudo Joomla restano aperti.
 
 **MAIL-03 — copertura del producer notifiche (PR [#1121 integrata](https://github.com/jeckodevelopment/jd_learn/pull/1121), 29/11/2026):** la regressione Joomla disposable copre il guard senza migrazione e l’accodamento idempotente dopo migrazione didatticamente significativa. CI standard 4/4 e gate CSV superati. Nessuna modifica runtime, promozione di criteri o variazione percentuale; accettazione Joomla/SMTP resta pendente.
 
