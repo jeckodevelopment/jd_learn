@@ -82,7 +82,7 @@ export class VideoMetadataEditor {
       const player = await adapter.create(this.container, data, (event, reason) => {
         if (generation !== this.generation) return;
         if (event === 'error') { this.clear(); this.message(providerFailures.has(reason) ? reason : 'failed'); }
-        else sample().catch(() => { if (generation === this.generation) this.message('failed'); });
+        else sample().catch(() => { if (generation === this.generation && this.poller !== null) this.message('failed'); });
       }, this.abort.signal);
       if (generation !== this.generation || !this.allowed(provider)) { await player.destroy(); return; }
       this.player = player; this.message('play'); await sample();
