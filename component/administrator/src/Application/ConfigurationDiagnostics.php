@@ -109,11 +109,21 @@ final class ConfigurationDiagnostics
         ];
     }
 
-    /** Local-only Cloudflare Stream readiness. Never resolves secret values or calls the provider. */
+    /**
+     * Local-only Cloudflare Stream readiness. Never resolves secret values or calls the provider.
+     *
+     * @param array<string, mixed> $params Plugin params from Joomla
+     * @return list<array{kind:string,labelKey:string,severity:string,stateKey:string,guidanceKey:string}>
+     */
     public static function cloudflareStream(array $params, bool $pluginEnabled = true): array
     {
         $checks = [];
-        $add = static function (string $label, string $state, string $severity, string $guidance) use (&$checks): void {
+        $add = static function (
+            string $label,
+            string $state,
+            string $severity,
+            string $guidance
+        ) use (&$checks): void {
             $checks[] = [
                 'kind' => 'video',
                 'labelKey' => $label,
@@ -122,10 +132,15 @@ final class ConfigurationDiagnostics
                 'guidanceKey' => $guidance,
             ];
         };
+
         $enabled = $pluginEnabled && (string) ($params['playback_enabled'] ?? '0') === '1';
-        $add('COM_JLMS_CF_PLAYBACK_LABEL', $enabled ? 'COM_JLMS_CF_PLAYBACK_ENABLED' : 'COM_JLMS_CF_PLAYBACK_DISABLED',
+        $add(
+            'COM_JLMS_CF_PLAYBACK_LABEL',
+            $enabled ? 'COM_JLMS_CF_PLAYBACK_ENABLED' : 'COM_JLMS_CF_PLAYBACK_DISABLED',
             $enabled ? 'ok' : 'warning',
-            $enabled ? 'COM_JLMS_CF_PLAYBACK_GUIDANCE_ENABLED' : 'COM_JLMS_CF_PLAYBACK_GUIDANCE_DISABLED');
+            $enabled ? 'COM_JLMS_CF_PLAYBACK_GUIDANCE_ENABLED' : 'COM_JLMS_CF_PLAYBACK_GUIDANCE_DISABLED'
+        );
+
         $account = is_string($params['account_id'] ?? null) ? $params['account_id'] : '';
         $domain = is_string($params['playback_domain'] ?? null) ? $params['playback_domain'] : '';
         $host = is_string($params['site_host'] ?? null) ? $params['site_host'] : '';
@@ -133,27 +148,56 @@ final class ConfigurationDiagnostics
             && preg_match('/\\Acustomer-[a-z0-9]{1,80}\\.cloudflarestream\\.com\\z/D', $domain) === 1
             && preg_match('/\\A(?=.{1,253}\\z)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\\z/D', $host) === 1
             && !str_contains($host, '..');
-        $add('COM_JLMS_CF_ENDPOINTS_LABEL', $endpointsValid ? 'COM_JLMS_CF_SETTINGS_VALID' : 'COM_JLMS_CF_SETTINGS_INVALID',
+        $add(
+            'COM_JLMS_CF_ENDPOINTS_LABEL',
+            $endpointsValid ? 'COM_JLMS_CF_SETTINGS_VALID' : 'COM_JLMS_CF_SETTINGS_INVALID',
             $endpointsValid ? 'ok' : 'error',
-            $endpointsValid ? 'COM_JLMS_CF_ENDPOINTS_GUIDANCE_VALID' : 'COM_JLMS_CF_ENDPOINTS_GUIDANCE_INVALID');
+            $endpointsValid
+                ? 'COM_JLMS_CF_ENDPOINTS_GUIDANCE_VALID'
+                : 'COM_JLMS_CF_ENDPOINTS_GUIDANCE_INVALID'
+        );
+
         $reference = is_string($params['api_token_ref'] ?? null) ? $params['api_token_ref'] : '';
         $referenceValid = preg_match('/\\Aenv:JLMS_SECRET_[A-Z0-9_]{1,80}\\z/D', $reference) === 1;
-        $add('COM_JLMS_CF_SECRET_LABEL', $referenceValid ? 'COM_JLMS_CF_SECRET_UNVERIFIED' : 'COM_JLMS_CF_SETTINGS_INVALID',
+        $add(
+            'COM_JLMS_CF_SECRET_LABEL',
+            $referenceValid ? 'COM_JLMS_CF_SECRET_UNVERIFIED' : 'COM_JLMS_CF_SETTINGS_INVALID',
             $referenceValid ? 'warning' : 'error',
-            $referenceValid ? 'COM_JLMS_CF_SECRET_GUIDANCE_UNVERIFIED' : 'COM_JLMS_CF_SECRET_GUIDANCE_INVALID');
+            $referenceValid
+                ? 'COM_JLMS_CF_SECRET_GUIDANCE_UNVERIFIED'
+                : 'COM_JLMS_CF_SECRET_GUIDANCE_INVALID'
+        );
+
         $ttl = filter_var($params['token_ttl_seconds'] ?? 900, FILTER_VALIDATE_INT);
         $renew = filter_var($params['renew_before_seconds'] ?? 120, FILTER_VALIDATE_INT);
-        $lifetimeValid = $ttl !== false && $renew !== false && $ttl >= 60 && $ttl <= 3600 && $renew >= 1 && $renew < $ttl;
-        $add('COM_JLMS_CF_LIFETIME_LABEL', $lifetimeValid ? 'COM_JLMS_CF_SETTINGS_VALID' : 'COM_JLMS_CF_SETTINGS_INVALID',
+        $lifetimeValid = $ttl !== false && $renew !== false && $ttl >= 60
+            && $ttl <= 3600 && $renew >= 1 && $renew < $ttl;
+        $add(
+            'COM_JLMS_CF_LIFETIME_LABEL',
+            $lifetimeValid ? 'COM_JLMS_CF_SETTINGS_VALID' : 'COM_JLMS_CF_SETTINGS_INVALID',
             $lifetimeValid ? 'ok' : 'error',
-            $lifetimeValid ? 'COM_JLMS_CF_LIFETIME_GUIDANCE_VALID' : 'COM_JLMS_CF_LIFETIME_GUIDANCE_INVALID');
+            $lifetimeValid
+                ? 'COM_JLMS_CF_LIFETIME_GUIDANCE_VALID'
+                : 'COM_JLMS_CF_LIFETIME_GUIDANCE_INVALID'
+        );
+
         $timeout = filter_var($params['remote_timeout'] ?? 5, FILTER_VALIDATE_INT);
         $timeoutValid = $timeout !== false && $timeout >= 1 && $timeout <= 10;
-        $add('COM_JLMS_CF_TIMEOUT_LABEL', $timeoutValid ? 'COM_JLMS_CF_SETTINGS_VALID' : 'COM_JLMS_CF_SETTINGS_INVALID',
+        $add(
+            'COM_JLMS_CF_TIMEOUT_LABEL',
+            $timeoutValid ? 'COM_JLMS_CF_SETTINGS_VALID' : 'COM_JLMS_CF_SETTINGS_INVALID',
             $timeoutValid ? 'ok' : 'error',
-            $timeoutValid ? 'COM_JLMS_CF_TIMEOUT_GUIDANCE_VALID' : 'COM_JLMS_CF_TIMEOUT_GUIDANCE_INVALID');
-        $add('COM_JLMS_CF_REMOTE_LABEL', 'COM_JLMS_CF_REMOTE_UNVERIFIED', 'warning',
-            'COM_JLMS_CF_REMOTE_GUIDANCE_UNVERIFIED');
+            $timeoutValid
+                ? 'COM_JLMS_CF_TIMEOUT_GUIDANCE_VALID'
+                : 'COM_JLMS_CF_TIMEOUT_GUIDANCE_INVALID'
+        );
+        $add(
+            'COM_JLMS_CF_REMOTE_LABEL',
+            'COM_JLMS_CF_REMOTE_UNVERIFIED',
+            'warning',
+            'COM_JLMS_CF_REMOTE_GUIDANCE_UNVERIFIED'
+        );
+
         return $checks;
     }
 
