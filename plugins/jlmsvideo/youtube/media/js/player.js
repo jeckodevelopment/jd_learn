@@ -139,6 +139,7 @@ export async function create(container, descriptor, emit, signal) {
     });
   } catch (error) {
     destroy();
+    if (error.message === 'player timeout') throw new Error('youtube_timeout');
     throw error;
   }
   return {
