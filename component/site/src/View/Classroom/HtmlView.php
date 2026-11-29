@@ -90,9 +90,9 @@ final class HtmlView extends BaseHtmlView
                 ['consent', 'ready', 'error', 'offline', 'denied', 'conflict', 'completed', 'duration'
                 , 'renewed', 'policy', 'loading', 'startup_request', 'startup_module', 'startup_provider'
                 , 'saving', 'saved', 'youtube_csp', 'youtube_sdk', 'youtube_referrer', 'youtube_embed'
-                , 'youtube_invalid', 'youtube_playback', 'youtube_missing', 'youtube_timeout', 'vimeo_sdk', 'vimeo_timeout'
-                , 'vimeo_restricted', 'vimeo_password', 'vimeo_playback', 'cloudflare_sdk'
-                , 'cloudflare_timeout', 'cloudflare_playback'] as $key
+                , 'youtube_invalid', 'youtube_playback', 'youtube_missing', 'youtube_timeout'
+                , 'vimeo_sdk', 'vimeo_timeout', 'vimeo_restricted', 'vimeo_password', 'vimeo_playback'
+                , 'cloudflare_sdk', 'cloudflare_timeout', 'cloudflare_playback'] as $key
             ) {
                 $labels[$key] = \Joomla\CMS\Language\Text::_(implode(
                     '_',
