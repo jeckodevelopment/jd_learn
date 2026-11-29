@@ -252,6 +252,50 @@ videoExpect(
         $manualVideo)->loadResult() === "manual",
     "SCR-06: explicit manual video rule is persisted in the draft"
 );
+$manualCourseSaved = $model->save([
+    "id" => 0,
+    "revision" => 1,
+    "title" => "Required manual video fixture",
+    "alias" => "required-manual-video-fixture",
+    "catid" => $catid,
+    "language" => "*",
+    "catalog_access" => 1,
+    "content_access" => $level,
+    "enrollment_mode" => "auto",
+    "presentation_description" => "<p>Required manual video fixture.</p>",
+    "summary" => "Required manual video fixture",
+]);
+if (!$manualCourseSaved) {
+    throw new \RuntimeException($model->getError());
+}
+$manualCourse = (int) $model->getState("course.id");
+$manualVersion = $authoring->createDraft($actor, $manualCourse, 1);
+$manualScope = static function () use ($db, $manualCourse, $manualVersion): array {
+    return [
+        "course_id" => $manualCourse,
+        "version_id" => $manualVersion,
+        "expected_version_revision" => (int) $db
+            ->setQuery("SELECT revision FROM #__jlms_course_versions WHERE id=" . $manualVersion)
+            ->loadResult(),
+    ];
+};
+$manualModule = $authoring->saveModule($actor, $manualScope() + ["id" => 0, "title" => "Manual chapter"]);
+$requiredManualVideo = $authoring->saveLesson(
+    $actor,
+    $manualScope() + [
+        "id" => 0,
+        "module_id" => $manualModule,
+        "title" => "Required manual video lesson",
+        "kind" => "video",
+        "required" => "1",
+        "video_completion_rule" => "manual",
+        "provider_key" => "youtube",
+        "source_reference" => "M7lc1UVf-VE",
+        "duration_seconds" => "10",
+        "duration_confirmed" => "1",
+        "body" => "<p>Explicit required manual video.</p>",
+    ],
+);
 $invalidVideoRule = false;
 try {
     $authoring->saveLesson($actor, $scope() + [
@@ -294,6 +338,21 @@ $publication->transition(
     $scope()["expected_version_revision"],
     (int) $publication->transitions($actor, $course)[0]->id,
 );
+$manualCourseRevision = (int) $db
+    ->setQuery("SELECT revision FROM #__jlms_courses WHERE id=" . $manualCourse)
+    ->loadResult();
+$manualVersionRevision = (int) $db
+    ->setQuery("SELECT revision FROM #__jlms_course_versions WHERE id=" . $manualVersion)
+    ->loadResult();
+$publication->transition(
+    $actor,
+    $manualCourse,
+    $manualVersion,
+    $manualCourseRevision,
+    $manualVersionRevision,
+    (int) $publication->transitions($actor, $manualCourse)[0]->id,
+);
+$manualEnrollment = $learning->start($student, "en-GB", $manualCourse, bin2hex(random_bytes(16)));
 $enrollment = $learning->start($student, "en-GB", $course, bin2hex(random_bytes(16)));
 $now = (int) floor(microtime(true) * 1000);
 $service = new \Jlms\Component\Jlms\Administrator\Application\VideoProgressService(
@@ -655,6 +714,26 @@ videoDenied(
     409,
     "closed session cannot write",
 );
+$manualClassroom = $learning->classroom($student, "en-GB", $manualEnrollment, $requiredManualVideo);
+videoExpect(
+    $manualClassroom["lesson"]->completion_rule === "manual",
+    "SCR-06: required manual video uses the explicitly selected rule",
+);
+$learning->complete($student, "en-GB", $manualEnrollment, $requiredManualVideo, bin2hex(random_bytes(16)));
+videoExpect(
+    (string) $db->setQuery("SELECT state FROM #__jlms_lesson_progress WHERE enrollment_id=" .
+        $manualEnrollment . " AND lesson_id=" . $requiredManualVideo)->loadResult() === "completed",
+    "SCR-06: explicitly required manual video completes through the authorized confirmation",
+);
+videoExpect(
+    (int) $db->setQuery("SELECT completed_total FROM #__jlms_enrollments WHERE id=" .
+        $manualEnrollment)->loadResult() === 1,
+    "SCR-06: explicit manual rule contributes required completion without video threshold tracking",
+);
+$manualEnrollmentId = (int) $manualEnrollment;
+$db->setQuery("DELETE FROM #__jlms_progress_sessions WHERE enrollment_id=" . $manualEnrollmentId)->execute();
+$db->setQuery("DELETE FROM #__jlms_lesson_progress WHERE enrollment_id=" . $manualEnrollmentId)->execute();
+$db->setQuery("DELETE FROM #__jlms_enrollments WHERE id=" . $manualEnrollmentId)->execute();
 file_put_contents(
     dirname($root) . "/video-fixture.json",
     json_encode(
