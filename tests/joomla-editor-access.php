@@ -126,6 +126,39 @@ if (!$user->bind($userData) || !$user->save()) {
     throw new RuntimeException('Editor user failed');
 }
 $user = new \Joomla\CMS\User\User((int)$user->id);
+// CORE-20: Joomla bind() retains references. Searching by teacher ID must
+// never replace the restricted editor's identity in the ownership predicate.
+editorExpect(
+    $user->authorise('core.manage', 'com_jlms') && !$user->authorise('jlms.teachers.manage', 'com_jlms'),
+    'Restricted directory fixture has backend access but no global teacher management'
+);
+$teacherFixture = $db->setQuery(
+    'SELECT id, created_by FROM #__jlms_teachers WHERE alias = ' . $db->quote('private-teacher')
+)->loadObject();
+editorExpect(
+    $teacherFixture !== null && (int) $teacherFixture->id !== (int) $user->id,
+    'Teacher and editor identifiers are distinct'
+);
+$ownedTeacher = (object) ['id' => (int) $teacherFixture->id, 'created_by' => (int) $user->id];
+try {
+    $db->updateObject('#__jlms_teachers', $ownedTeacher, 'id');
+    $directory = $factory->createModel('Teachers', 'Administrator', ['ignore_request' => true]);
+    $directory->setCurrentUser($user);
+    $directory->setState('filter.search', 'id:' . $ownedTeacher->id);
+    $teacherItems = $directory->getItems();
+    editorExpect(
+        is_array($teacherItems) && array_map(static fn($row): int => (int) $row->id, $teacherItems)
+            === [$ownedTeacher->id],
+        'Owned teacher remains visible when filtering by its exact ID'
+    );
+} finally {
+    $ownedTeacher->created_by = (int) $teacherFixture->created_by;
+    $db->updateObject('#__jlms_teachers', $ownedTeacher, 'id');
+}
+$directory = $factory->createModel('Teachers', 'Administrator', ['ignore_request' => true]);
+$directory->setCurrentUser($user);
+$directory->setState('filter.search', 'id:' . $ownedTeacher->id);
+editorExpect($directory->getItems() === [], 'Foreign teacher is excluded from exact-ID search');
 $categoryModel = $app->bootComponent('com_categories')->getMVCFactory()->createModel(
     'Category',
     'Administrator',
