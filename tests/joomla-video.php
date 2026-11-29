@@ -252,11 +252,39 @@ videoExpect(
         $manualVideo)->loadResult() === "manual",
     "SCR-06: explicit manual video rule is persisted in the draft"
 );
+$manualCourseSaved = $model->save([
+    "id" => 0,
+    "revision" => 1,
+    "title" => "Required manual video fixture",
+    "alias" => "required-manual-video-fixture",
+    "catid" => $catid,
+    "language" => "*",
+    "catalog_access" => 1,
+    "content_access" => $level,
+    "enrollment_mode" => "auto",
+    "presentation_description" => "<p>Required manual video fixture.</p>",
+    "summary" => "Required manual video fixture",
+]);
+if (!$manualCourseSaved) {
+    throw new \\RuntimeException($model->getError());
+}
+$manualCourse = (int) $model->getState("course.id");
+$manualVersion = $authoring->createDraft($actor, $manualCourse, 1);
+$manualScope = static function () use ($db, $manualCourse, $manualVersion): array {
+    return [
+        "course_id" => $manualCourse,
+        "version_id" => $manualVersion,
+        "expected_version_revision" => (int) $db
+            ->setQuery("SELECT revision FROM #__jlms_course_versions WHERE id=" . $manualVersion)
+            ->loadResult(),
+    ];
+};
+$manualModule = $authoring->saveModule($actor, $manualScope() + ["id" => 0, "title" => "Manual chapter"]);
 $requiredManualVideo = $authoring->saveLesson(
     $actor,
-    $scope() + [
+    $manualScope() + [
         "id" => 0,
-        "module_id" => $module,
+        "module_id" => $manualModule,
         "title" => "Required manual video lesson",
         "kind" => "video",
         "required" => "1",
@@ -310,6 +338,22 @@ $publication->transition(
     $scope()["expected_version_revision"],
     (int) $publication->transitions($actor, $course)[0]->id,
 );
+videoFixtureUpdate("jlms_courses", (object) ["id" => $manualCourse, "state" => 1]);
+$manualCourseRevision = (int) $db
+    ->setQuery("SELECT revision FROM #__jlms_courses WHERE id=" . $manualCourse)
+    ->loadResult();
+$manualVersionRevision = (int) $db
+    ->setQuery("SELECT revision FROM #__jlms_course_versions WHERE id=" . $manualVersion)
+    ->loadResult();
+$publication->transition(
+    $actor,
+    $manualCourse,
+    $manualVersion,
+    $manualCourseRevision,
+    $manualVersionRevision,
+    (int) $publication->transitions($actor, $manualCourse)[0]->id,
+);
+$manualEnrollment = $learning->start($student, "en-GB", $manualCourse, bin2hex(random_bytes(16)));
 $enrollment = $learning->start($student, "en-GB", $course, bin2hex(random_bytes(16)));
 $now = (int) floor(microtime(true) * 1000);
 $service = new \Jlms\Component\Jlms\Administrator\Application\VideoProgressService(
@@ -610,8 +654,8 @@ $now += 4000;
 $otherBatch = json_encode([$event(1, "play", 5000, 0), $event(2, "position", 9000, 4000)], JSON_THROW_ON_ERROR);
 $r = $save($c, 1, $otherBatch);
 videoExpect(
-    $r["covered_ms"] === 9000 && $r["lesson_completed"] && !$r["course_completed"],
-    "cross-tab interval union leaves the manual lesson incomplete",
+    $r["covered_ms"] === 9000 && $r["lesson_completed"] && $r["course_completed"],
+    "cross-tab interval union completes exactly",
 );
 videoExpect($r["resume_conflict"] && $r["resume_ms"] === 5000, "stale tab cannot overwrite resume");
 $now += 1000;
@@ -672,18 +716,18 @@ videoDenied(
     "closed session cannot write",
 );
 videoExpect(
-    $learning->classroom($student, "en-GB", $enrollment, $requiredManualVideo)["lesson"]->completion_rule === "manual",
+    $learning->classroom($student, "en-GB", $manualEnrollment, $requiredManualVideo)["lesson"]->completion_rule === "manual",
     "SCR-06: required manual video uses the explicitly selected rule",
 );
-$learning->complete($student, "en-GB", $enrollment, $requiredManualVideo, bin2hex(random_bytes(16)));
+$learning->complete($student, "en-GB", $manualEnrollment, $requiredManualVideo, bin2hex(random_bytes(16)));
 videoExpect(
     (string) $db->setQuery("SELECT state FROM #__jlms_lesson_progress WHERE enrollment_id=" .
-        $enrollment . " AND lesson_id=" . $requiredManualVideo)->loadResult() === "completed",
+        $manualEnrollment . " AND lesson_id=" . $requiredManualVideo)->loadResult() === "completed",
     "SCR-06: explicitly required manual video completes through the authorized confirmation",
 );
 videoExpect(
     (int) $db->setQuery("SELECT completed_total FROM #__jlms_enrollments WHERE id=" .
-        $enrollment)->loadResult() === 2,
+        $manualEnrollment)->loadResult() === 1,
     "SCR-06: explicit manual rule contributes required completion without video threshold tracking",
 );
 file_put_contents(
