@@ -151,7 +151,7 @@ $cancelled = $seed('cancelled', ['status' => 'cancelled']);
 $pending = $seed('pending', ['status' => 'pending']);
 $future = $seed('future', ['starts_at' => '2099-01-01 00:00:00']);
 for ($i = 0; $i < 20; $i++) {
-    $seed('page-' . $i);
+    $latestPage = $seed('page-' . $i);
 }
 $update = static function (string $table, int $id, array $fields) use ($db): void {
     $r = (object)(['id' => $id] + $fields);
@@ -534,6 +534,8 @@ try {
      $learningMenus[$view] = (int) $table->id;
  }
  require __DIR__ . '/dashboard-catalog-latest-regression.php';
+ $routeTarget = $learning->resumeTarget($owner, 'en-GB', $latestPage);
+ dashExpect($routeTarget['lesson_id'] === $f['lessons'][0], 'latest catalog enrollment starts at first lesson');
  file_put_contents(
      $path,
      json_encode(
@@ -555,6 +557,9 @@ try {
              'italian' => $italian,
              'menus' => $menus,
              'learning_menus' => $learningMenus,
+             'route_enrollment' => $latestPage,
+             'route_lesson' => $routeTarget['lesson_id'],
+             'route_next_lesson' => $f['lessons'][1],
          ],
          JSON_THROW_ON_ERROR
      )
