@@ -245,7 +245,7 @@ $preparedClassroomLessons = [];
 $preparedClassroomTranscripts = [];
 $app->getDispatcher()->addListener(
     'onContentPrepare',
-    static function (\\Joomla\\CMS\\Event\\Content\\ContentPrepareEvent $event) use (
+    static function (\Joomla\CMS\Event\Content\ContentPrepareEvent $event) use (
         &$preparedClassroomLessons,
         &$preparedClassroomTranscripts
     ): void {
@@ -272,17 +272,17 @@ $app->getDispatcher()->addListener(
         }
     }
 );
-$preparedClassroomBody = \\Jlms\\Component\\Jlms\\Site\\Helper\\PublicContentPreparation::classroomLessonBody(
+$preparedClassroomBody = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::classroomLessonBody(
     (int) $lessons[0],
     '<p>CI_CLASSROOM_LESSON_PLUGIN_MARKER</p>',
     (object) ['id' => (int) $lessons[0], 'title' => 'Authorised lesson', 'language' => 'en-GB']
 );
-$preparedVideoTranscript = \\Jlms\\Component\\Jlms\\Site\\Helper\\PublicContentPreparation::classroomLessonTranscript(
+$preparedVideoTranscript = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::classroomLessonTranscript(
     (int) $lessons[0],
     '<p>CI_CLASSROOM_TRANSCRIPT_PLUGIN_MARKER</p>',
     (object) ['id' => (int) $lessons[0], 'title' => 'Authorised video lesson', 'language' => 'en-GB']
 );
-$preparedAudioTranscript = \\Jlms\\Component\\Jlms\\Site\\Helper\\PublicContentPreparation::classroomLessonTranscript(
+$preparedAudioTranscript = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::classroomLessonTranscript(
     (int) $lessons[0],
     '<p>CI_CLASSROOM_TRANSCRIPT_PLUGIN_MARKER</p>',
     (object) ['id' => (int) $lessons[0], 'title' => 'Authorised audio lesson', 'language' => 'en-GB']
