@@ -472,7 +472,49 @@ quizExpect(
     "invalid quiz publication fails atomically",
 );
 // Dedicated draft removal removes configuration and links, preserving immutable bank revisions.
-$temporary = $quizzes->save($actor, array_replace($input, $scope(), ["title" => "Temporary quiz"]));
+$temporary = $quizzes->save($actor, array_replace($input, $scope(), [
+    "title" => "Temporary quiz",
+    "required_lesson_ids" => [$lesson],
+]));
+$temporaryData = $quizzes->editor($actor, $course, $version, $temporary)["data"];
+quizExpect($temporaryData["required_lesson_ids"] === [$lesson], "EDGE-03: quiz reloads selected prerequisite");
+$versionBeforeCycle = $scope()["expected_version_revision"];
+quizReject(
+    fn() => $quizzes->save($actor, array_replace($input, $scope(), [
+        "lesson_id" => $temporary, "revision" => $temporaryData["revision"],
+        "required_lesson_ids" => [$temporary],
+    ])),
+    422,
+    "EDGE-03: quiz self-cycle is rejected",
+);
+quizReject(
+    fn() => $quizzes->save($actor, array_replace($input, $scope(), [
+        "lesson_id" => $lesson, "revision" => 1, "required_lesson_ids" => [$temporary],
+    ])),
+    422,
+    "EDGE-03: quiz indirect cycle is rejected",
+);
+quizReject(
+    fn() => $quizzes->save($actor, array_replace($input, $scope(), [
+        "lesson_id" => $temporary, "revision" => $temporaryData["revision"],
+        "required_lesson_ids" => [2147483647],
+    ])),
+    422,
+    "EDGE-03: quiz cannot link outside the draft",
+);
+quizExpect(
+    $scope()["expected_version_revision"] === $versionBeforeCycle
+        && $quizzes->editor($actor, $course, $version, $temporary)["data"]["required_lesson_ids"] === [$lesson],
+    "EDGE-03: rejected quiz prerequisite edits roll back atomically",
+);
+$quizzes->save($actor, array_replace($input, $scope(), [
+    "lesson_id" => $temporary, "revision" => $temporaryData["revision"],
+    "title" => "Temporary quiz", "required_lesson_ids" => [],
+]));
+quizExpect(
+    $quizzes->editor($actor, $course, $version, $temporary)["data"]["required_lesson_ids"] === [],
+    "EDGE-03: explicit empty quiz selection clears persisted prerequisites",
+);
 $quizzes->delete($actor, $course, $version, $temporary, $scope()["expected_version_revision"]);
 quizExpect(
     !(int) $db->setQuery("SELECT COUNT(*) FROM #__jlms_lessons WHERE id=" . $temporary)->loadResult(),
