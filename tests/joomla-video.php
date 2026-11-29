@@ -730,6 +730,10 @@ videoExpect(
         $manualEnrollment)->loadResult() === 1,
     "SCR-06: explicit manual rule contributes required completion without video threshold tracking",
 );
+$manualEnrollmentId = (int) $manualEnrollment;
+$db->setQuery("DELETE FROM #__jlms_progress_sessions WHERE enrollment_id=" . $manualEnrollmentId)->execute();
+$db->setQuery("DELETE FROM #__jlms_lesson_progress WHERE enrollment_id=" . $manualEnrollmentId)->execute();
+$db->setQuery("DELETE FROM #__jlms_enrollments WHERE id=" . $manualEnrollmentId)->execute();
 file_put_contents(
     dirname($root) . "/video-fixture.json",
     json_encode(
