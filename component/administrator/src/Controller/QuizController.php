@@ -42,6 +42,7 @@ final class QuizController extends BaseController
             } else {
                 $form = $this->getModel('Quiz', 'Administrator', ['ignore_request' => true])->getForm();
                 $data = $form->filter($data);
+                $data['required_lesson_ids'] ??= [];
                 if (!$form->validate($data)) {
                     throw new \RuntimeException('COM_JLMS_QUIZ_INVALID', 422);
                 }

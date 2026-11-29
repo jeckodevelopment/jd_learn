@@ -8,6 +8,7 @@ use Joomla\CMS\User\User;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Jlms\Component\Jlms\Administrator\Domain\QuestionDefinition;
+use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
 
 /** Draft authoring only: no publication, attempts, grades or student credit. */
 final class QuizAuthoringService
@@ -98,7 +99,28 @@ final class QuizAuthoringService
                 'feedback_policy' => $quiz->feedback_policy,
                     'questions' => $this->db->setQuery($q, 0, 200)->loadAssocList()]);
         }
-        return ['course' => $c, 'version' => $v, 'modules' => $modules, 'data' => $data];
+        $data['required_lesson_ids'] = [];
+        $lessons = [];
+        $sequenceMode = 'free';
+        if ($v->status === 'draft') {
+            $sequenceMode = TeachingRules::decode($v->rules_json)['sequence_mode'];
+            $q = $this->db->createQuery()->select('id, module_id, title, required')
+                ->from('#__jlms_lessons')->where('course_version_id = :version')
+                ->bind(':version', $version, ParameterType::INTEGER)->order('ordering, id');
+            $lessons = $this->db->setQuery($q, 0, 5001)->loadObjectList();
+            if (count($lessons) > 5000) {
+                throw new \RuntimeException('COM_JLMS_OUTLINE_LIMIT', 409);
+            }
+            if ($lesson) {
+                $q = $this->db->createQuery()->select('required_lesson_id')->from('#__jlms_prerequisites')
+                    ->where('lesson_id = :lesson')->where('course_version_id = :version')
+                    ->bind(':lesson', $lesson, ParameterType::INTEGER)
+                    ->bind(':version', $version, ParameterType::INTEGER)->order('required_lesson_id');
+                $data['required_lesson_ids'] = array_map('intval', $this->db->setQuery($q, 0, 5001)->loadColumn());
+            }
+        }
+        return ['course' => $c, 'version' => $v, 'modules' => $modules, 'lessons' => $lessons,
+            'sequence_mode' => $sequenceMode, 'data' => $data];
     }
 
     private static function flag(mixed $value): bool
@@ -118,6 +140,16 @@ final class QuizAuthoringService
         $module = CurriculumService::id($input['module_id'] ?? null);
         $revision = CurriculumService::id($input['revision'] ?? 1);
         $this->scope($identity, $course, $version);
+        $requiredLessons = $input['required_lesson_ids'] ?? null;
+        if ($requiredLessons !== null) {
+            if (!is_array($requiredLessons) || !array_is_list($requiredLessons) || count($requiredLessons) > 5000) {
+                throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
+            }
+            $requiredLessons = array_map(static fn($id): int => CurriculumService::id($id), $requiredLessons);
+            if (count(array_unique($requiredLessons)) !== count($requiredLessons)) {
+                throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
+            }
+        }
         $title = $input['title'] ?? null;
         if (
             !is_string($title) || trim($title) === '' || strlen($title) > 255
@@ -249,6 +281,13 @@ final class QuizAuthoringService
                          'created_at' => $now, 'modified_at' => $now];
                 $this->db->insertObject('#__jlms_lessons', $l, 'id');
                 $lesson = (int) $l->id;
+            }
+            if ($requiredLessons !== null) {
+                try {
+                    (new PrerequisiteEdges($this->db))->replace($version, $lesson, $requiredLessons);
+                } catch (\DomainException $error) {
+                    throw new \RuntimeException($error->getMessage(), 422, $error);
+                }
             }
             $config = (object) ['lesson_id' => $lesson, 'course_version_id' => $version,
                  'pass_basis_points' => $threshold, 'max_attempts' => $attempts,

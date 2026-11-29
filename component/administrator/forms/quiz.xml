@@ -3,6 +3,7 @@
  <field name="course_id" type="hidden" filter="integer" /><field name="version_id" type="hidden" filter="integer" /><field name="expected_version_revision" type="hidden" filter="integer" /><field name="lesson_id" type="hidden" default="0" filter="integer" /><field name="revision" type="hidden" default="1" filter="integer" />
  <field name="title" type="text" label="JGLOBAL_TITLE" maxlength="255" required="true" filter="string" />
  <field name="module_id" type="list" label="COM_JLMS_MODULE" required="true" filter="integer" />
+ <field name="required_lesson_ids" type="list" label="COM_JLMS_LESSON_PREREQUISITES" multiple="true" size="6" filter="array" />
  <field name="required" type="radio" layout="joomla.form.field.radio.switcher" label="COM_JLMS_LESSON_REQUIRED" default="1" filter="string"><option value="0">JNO</option><option value="1">JYES</option></field>
  <field name="assessment" type="list" label="COM_JLMS_QUIZ_ASSESSMENT" default="graded" filter="cmd"><option value="graded">COM_JLMS_QUIZ_GRADED</option><option value="practice">COM_JLMS_QUIZ_PRACTICE</option></field>
  <field name="threshold" type="number" label="COM_JLMS_QUIZ_THRESHOLD" default="70" min="0" max="100" step="0.01" filter="string" />

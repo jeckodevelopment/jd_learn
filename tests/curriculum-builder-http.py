@@ -11,7 +11,14 @@ if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable si
 f=json.loads((root.parent/'curriculum-builder-fixture.json').read_text());base='http://127.0.0.1:8093'
 class Page(HTMLParser):
  def __init__(self,html):
-  super().__init__(convert_charrefs=True);self.forms=[];self.current=None;self.base=None;self.select=None;self.links=[];self.feed(html)
+  super().__init__(convert_charrefs=True)
+  self.forms=[]
+  self.current=None
+  self.base=None
+  self.select=None
+  self.multiple=False
+  self.links=[]
+  self.feed(html)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if tag=='a' and a.get('href'):self.links.append(a['href'])
@@ -19,16 +26,27 @@ class Page(HTMLParser):
   if tag=='form':self.current={'action':a.get('action',''),'fields':{}};self.forms.append(self.current)
   if tag=='input' and self.current is not None and 'name' in a and 'disabled' not in a:
    if a.get('type') not in ['radio','checkbox'] or 'checked' in a:self.current['fields'][a['name']]=a.get('value','')
-  if tag=='select':self.select=a.get('name') if self.current is not None else None
+  if tag=='select':
+   self.select=a.get('name') if self.current is not None else None
+   self.multiple='multiple' in a
+   if self.multiple and self.select:
+    self.current['fields'][self.select]=[]
   if tag=='option' and self.select and self.current is not None:
-   if self.select not in self.current['fields'] or 'selected' in a:self.current['fields'][self.select]=a.get('value','')
+   if self.multiple:
+    if 'selected' in a:
+     self.current['fields'].setdefault(self.select,[]).append(a.get('value',''))
+   elif self.select not in self.current['fields'] or 'selected' in a:
+    self.current['fields'][self.select]=a.get('value','')
  def handle_endtag(self,tag):
   if tag=='form':self.current=None
   if tag=='select':self.select=None
 client=build_opener(HTTPCookieProcessor(CookieJar()))
 def request(path,fields=None,expected=200):
  try:
-  with client.open(Request(urljoin(base,path),data=None if fields is None else urlencode(fields).encode()),timeout=25) as response:status=response.status;url=response.geturl();body=response.read().decode()
+  with client.open(Request(urljoin(base,path),data=None if fields is None else urlencode(fields,doseq=True).encode()),timeout=25) as response:
+   status=response.status
+   url=response.geturl()
+   body=response.read().decode()
  except HTTPError as error:status=error.code;url=error.geturl();body=error.read().decode()
  if status!=expected:raise RuntimeError(f'HTTP {status}, expected {expected}: '+re.sub('<[^>]+>',' ',body)[-3000:])
  return url,body
@@ -141,6 +159,45 @@ try:
  # A published source has no draft controls, even with an edit query.
  _,published=request('/administrator/index.php?option=com_jlms&view=curriculum&id='+str(f['source'])+'&version_id='+str(f['source_version']))
  expect('data-drag-handle' not in published and 'data-order-kind' not in published and 'id="jlms-lesson-form"' not in published,'Published programme remains read only')
+ # EDGE-03: exercise the server-rendered native selector after a rules change.
+ _,rules_html=request(path+'&edit_rules=1')
+ rules=form(rules_html,'curriculum.saveTeachingRules')
+ request(rules['action'],rules['fields']|{'jform[mode]':'learning','jform[sequence_mode]':'sequential'})
+ snapshot=state()
+ expect(json.loads(snapshot[1]['rules_json'])['sequence_mode']=='sequential',
+        'EDGE-03: sequential rules were actually saved')
+ ordered_modules=sorted(snapshot[2],key=lambda m:(int(m['ordering']),int(m['id'])))
+ previous=0
+ proposals={}
+ for m in ordered_modules:
+  mid=int(m['id'])
+  for lesson in sorted((entry for entry in snapshot[3] if int(entry['module_id'])==mid),key=lambda entry:(int(entry['ordering']),int(entry['id']))):
+   if int(lesson['required'])==1:
+    previous=int(lesson['id'])
+  proposals[mid]=previous
+ field_name='jform[required_lesson_ids][]'
+ for mid,previous in proposals.items():
+  _,new_html=request(path+'&new_lesson=1&module_id='+str(mid))
+  expect(form(new_html,'lesson.save')['fields'].get(field_name)==([str(previous)] if previous else []),
+         'EDGE-03: native new-lesson selector follows the ordered required predecessor')
+  _,quiz_html=request('/administrator/index.php?option=com_jlms&view=quiz&id='+str(f['course'])+'&version_id='+str(f['version'])+'&module_id='+str(mid))
+  expect(form(quiz_html,'quiz.save')['fields'].get(field_name)==([str(previous)] if previous else []),
+         'EDGE-03: quiz creation proposes the same predecessor as ordinary lessons')
+ mid=next(mid for mid,previous in proposals.items() if previous)
+ _,new_html=request(path+'&new_lesson=1&module_id='+str(mid))
+ new_form=form(new_html,'lesson.save')
+ rejected=new_form['fields']|{'jform[title]':''}
+ rejected.pop(field_name,None)
+ _,rejected_html=request(new_form['action'],rejected)
+ expect(form(rejected_html,'lesson.save')['fields'].get(field_name)==[],
+        'EDGE-03: rejected first save preserves the explicitly empty selection')
+ expect(state()==snapshot,'EDGE-03: opening and rejecting the proposal does not write the draft')
+ _,rules_html=request(path+'&edit_rules=1')
+ rules=form(rules_html,'curriculum.saveTeachingRules')
+ request(rules['action'],rules['fields']|{'jform[sequence_mode]':'free'})
+ _,free_html=request(path+'&new_lesson=1&module_id='+str(mid))
+ expect(form(free_html,'lesson.save')['fields'].get(field_name)==[],
+        'EDGE-03: free mode leaves prerequisites unselected')
  subprocess.run(['php',str(Path(__file__).with_name('joomla-curriculum-builder.php')),str(root),'checkpoint'],check=True)
  print(json.dumps({'curriculum_builder_http_checks':checks,'status':'passed'}))
 except Exception:

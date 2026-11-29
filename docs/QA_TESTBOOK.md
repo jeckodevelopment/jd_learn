@@ -3340,3 +3340,10 @@ Le combinazioni di ruoli ulteriori, URL SEF e installazione Joomla di destinazio
 ### PR #1136 — CORE-20: isolamento filtri Docenti e Percorsi
 
 Stato: in attesa di collaudo Joomla. In Docenti, provare ricerca `id:` con operatore non globale, verificando che il perimetro identità non cambi. Nei Percorsi, combinare categoria e livello di accesso distinti, poi una categoria non corrispondente: il risultato deve restare vuoto. In entrambe le liste, `%` e `_` sono caratteri letterali; ricerca, ordinamento e paginazione restano nativi. Verificare IT/EN, desktop e mobile.
+
+### EDGE-03 – proposta prerequisiti e quiz
+
+- In una bozza sequenziale, aggiungere testo/video/documento/audio e quiz a un modulo con attività obbligatorie e facoltative; verificare la proposta dell'ultima obbligatoria, anche attraversando moduli vuoti.
+- Cambiare il modulo prima e dopo una modifica esplicita della selezione: la proposta deve seguire la destinazione soltanto finché non si interviene sul selettore.
+- Togliere la selezione e provocare un errore del form lezione; il valore vuoto deve restare vuoto. Salvare e riaprire un quiz con una dipendenza, poi rimuoverla.
+- Verificare rifiuto di cicli e riferimenti fuori versione senza modifiche parziali. In modalità libera nessuna proposta automatica; le lezioni esistenti mantengono i collegamenti persistiti. Collaudo manuale: in attesa.

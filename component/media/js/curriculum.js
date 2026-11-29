@@ -136,7 +136,33 @@ export function initOutline(root, reload = () => location.reload(), transport = 
         }
     });
 }
+/** Keep a fresh proposal aligned with the selected module until the author edits it. */
+export function initPrerequisiteProposal(root, proposals = globalThis.Joomla?.getOptions?.('com_jlms.prerequisiteProposals')) {
+    if (!proposals || !Object.keys(proposals).length) return;
+    const form = root.querySelector('.jlms-focused-editor form, #jlms-quiz-form');
+    const module = form?.elements.namedItem('jform[module_id]');
+    const prerequisites = form?.elements.namedItem('jform[required_lesson_ids][]');
+    if (!module || !prerequisites?.multiple) return;
+    let changedByAuthor = false;
+    let proposing = false;
+    prerequisites.addEventListener('change', () => {
+        if (!proposing) changedByAuthor = true;
+    });
+    module.addEventListener('change', () => {
+        if (changedByAuthor) return;
+        const proposal = String(proposals[module.value] ?? 0);
+        for (const option of prerequisites.options) {
+            option.selected = option.value === proposal;
+        }
+        proposing = true;
+        prerequisites.dispatchEvent(new Event('change', {bubbles: true}));
+        proposing = false;
+    });
+}
+
 if (typeof document !== 'undefined') {
     const root = document.getElementById('jlms-admin-curriculum');
-    if (root) { initUnsavedEditor(root); initOutline(root); }
+    if (root) { initUnsavedEditor(root); initOutline(root); initPrerequisiteProposal(root); }
+    const quiz = document.getElementById('jlms-quiz-editor');
+    if (quiz) initPrerequisiteProposal(quiz);
 }
