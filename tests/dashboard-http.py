@@ -191,25 +191,27 @@ try:
    _,course_html,_=request(student,course_url)
    course_resume=next(a['href'] for a in Page(course_html).links if a.get('id')=='jlms-course-resume')
    target_url,learning_html,_=request(student,course_resume)
-   expect('id="jlms-classroom"' in learning_html and 'LEARNING_PRIVATE_BODY_2' in learning_html,
-    'classroom menu context resolves the owned enrollment: '+str(sef)+' '+target_url+
-    ' rendered='+str([x for x in Page(learning_html).ids if x.startswith('jlms-')][:20])+
-    ' expected enrollment='+str(f['active'])+' markers='+str(re.findall('LEARNING_PRIVATE_BODY_[0-9]+',learning_html)))
-   def check_learning_route(url):
+   expect('id="jlms-classroom"' in learning_html and 'LEARNING_PRIVATE_BODY_1' in learning_html
+    and enrollments(learning_html)=={f['route_enrollment']},
+    'classroom menu context resolves the latest owned enrollment: '+str(sef)+' '+target_url)
+   def check_learning_route(url,lesson_id):
     parsed=urlsplit(url)
+    params=parse_qs(parsed.query)
+    expect(params.get('lesson_id')==[str(lesson_id)],'classroom keeps requested lesson: '+url)
     if sef:
-     expect(parsed.path.endswith('/learning-menu-'+view+'/classroom/'+str(f['active'])),
+     expect(parsed.path.endswith('/learning-menu-'+view+'/classroom/'+str(f['route_enrollment'])),
       'SEF classroom keeps the originating catalog/course menu alias: '+url)
     else:
-     params=parse_qs(parsed.query)
-     expect(params.get('Itemid')==[str(menu_id)] and params.get('id')==[str(f['active'])]
+     expect(params.get('Itemid')==[str(menu_id)] and params.get('id')==[str(f['route_enrollment'])]
       and params.get('view')==['classroom'],'non-SEF classroom keeps originating Itemid: '+url)
-   check_learning_route(target_url)
-   selected=next(a['href'] for a in Page(learning_html).links if a.get('aria-current')=='page'
-    and 'lesson_id=' in a['href'])
-   check_learning_route(urljoin(target_url,selected))
-   _,selected_html,_=request(student,urljoin(target_url,selected))
-   expect('LEARNING_PRIVATE_BODY_2' in selected_html,'classroom lesson navigation keeps the selected activity')
+   check_learning_route(target_url,f['route_lesson'])
+   next_lesson=next(a['href'] for a in Page(learning_html).links
+    if parse_qs(urlsplit(a['href']).query).get('lesson_id')==[str(f['route_next_lesson'])])
+   check_learning_route(urljoin(target_url,next_lesson),f['route_next_lesson'])
+   _,next_html,_=request(student,urljoin(target_url,next_lesson))
+   expect('id="jlms-classroom"' in next_html and enrollments(next_html)=={f['route_enrollment']}
+    and 'jlms-classroom-lesson-'+str(f['route_next_lesson']) in Page(next_html).ids,
+    'classroom lesson navigation retains the latest owned enrollment')
   url,html,headers=request(student,dashboard+'&limit=50&limitstart=0')
   page=Page(html)
   _,summary_html,summary_headers=request(student,overview)
