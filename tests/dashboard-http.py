@@ -4,7 +4,7 @@ import runpy
 verify_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify']
 from urllib.request import build_opener,HTTPCookieProcessor
 from urllib.error import HTTPError
-from urllib.parse import urljoin,urlencode
+from urllib.parse import urljoin,urlencode,urlsplit,parse_qs
 from http.cookiejar import CookieJar
 from html.parser import HTMLParser
 import json,os,re,subprocess,sys,time
@@ -172,6 +172,30 @@ try:
   text,count=re.subn(r'public\s+\$sef\s*=\s*[^;]+;',f'public $sef = {sef};',original)
   if count!=1:raise RuntimeError('SEF fixture missing')
   config.write_text(text)
+  # Classroom links inherit either the catalog or a dedicated single-course menu.
+  # The enrollment ID must survive even when the menu itself has a course ID.
+  for view,menu_id in f['learning_menus'].items():
+   course_url='/index.php?option=com_jlms&view=course&id='+str(f['course'])+'&lang=en&Itemid='+str(menu_id)
+   _,course_html,_=request(student,course_url)
+   course_resume=next(a['href'] for a in Page(course_html).links if a.get('id')=='jlms-course-resume')
+   target_url,learning_html,_=request(student,course_resume)
+   expect('id="jlms-classroom"' in learning_html and 'LEARNING_PRIVATE_BODY_2' in learning_html,
+    'classroom menu context resolves the owned enrollment')
+   def check_learning_route(url):
+    parsed=urlsplit(url)
+    if sef:
+     expect(parsed.path.endswith('/learning-menu-'+view+'/classroom/'+str(f['active'])),
+      'SEF classroom keeps the originating catalog/course menu alias: '+url)
+    else:
+     params=parse_qs(parsed.query)
+     expect(params.get('Itemid')==[str(menu_id)] and params.get('id')==[str(f['active'])]
+      and params.get('view')==['classroom'],'non-SEF classroom keeps originating Itemid: '+url)
+   check_learning_route(target_url)
+   selected=next(a['href'] for a in Page(learning_html).links if a.get('aria-current')=='page'
+    and 'lesson_id=' in a['href'])
+   check_learning_route(urljoin(target_url,selected))
+   _,selected_html,_=request(student,urljoin(target_url,selected))
+   expect('LEARNING_PRIVATE_BODY_2' in selected_html,'classroom lesson navigation keeps the selected activity')
   url,html,headers=request(student,dashboard+'&limit=50&limitstart=0')
   page=Page(html)
   _,summary_html,summary_headers=request(student,overview)
