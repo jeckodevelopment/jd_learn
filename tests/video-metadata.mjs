@@ -17,6 +17,7 @@ const ticket='a'.repeat(64);
 globalThis.FormData=class extends Array{constructor(){super(['jform[source_reference]',controls.source_reference.value],['jform[body]','private text'],['task','lesson.save'],['b'.repeat(32),'1']);}};
 const transport=async(_url,options)=>{calls++;check(options.body.get('task'),'lesson.metadata');check(options.body.has('jform[body]'),false);check(options.body.get('b'.repeat(32)),'1');return {ok:true,json:async()=>({success:true,data:{provider:'youtube',duration_ms:null,ticket,options:{reference:'dQw4w9WgXcQ'},adapter_url:'/media/plg_jlmsvideo_youtube/js/player.js'}})};};
 const editor=new VideoMetadataEditor(form,config,host,transport,async()=>{imports++;return {create:async()=>({sample:async()=>({duration_ms:12000}),destroy:async()=>{destroyed++;}})};});
+clearTimeout(editor.timer); // Keep the constructor's deferred probe from racing the controlled cases.
 await editor.probe(editor.generation);check(calls,0);check(imports,0);
 config.policy='embed';await editor.probe(editor.generation);clearTimeout(editor.timer);clearInterval(editor.poller);
 check(controls.duration_ticket.value,ticket);check(controls.sdk_duration_ms.value,'12000');check(imports,1);
