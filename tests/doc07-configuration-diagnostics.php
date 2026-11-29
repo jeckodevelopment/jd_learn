@@ -136,6 +136,13 @@ if (
     throw new RuntimeException('VID-04 invalid Stream configuration must fail closed without disclosing input');
 }
 
+$disabledStream = ConfigurationDiagnostics::cloudflareStream(
+    ['playback_enabled' => '1'],
+    false
+);
+if ($disabledStream[0]['stateKey'] !== 'COM_JLMS_CF_PLAYBACK_DISABLED') {
+    throw new RuntimeException('VID-04 disabled Stream plugin must not appear active');
+}
 $requiredTemplates = ['com_jlms.course.completed', 'com_jlms.enrollment.confirmed'];
 $registeredTemplates = [
     ['template_id' => 'com_jlms.course.completed', 'language' => '*'],
