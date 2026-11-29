@@ -121,7 +121,7 @@ if (
     || str_contains(json_encode($streamChecks, JSON_THROW_ON_ERROR), 'JLMS_SECRET_STREAM')
     || str_contains(json_encode($streamChecks, JSON_THROW_ON_ERROR), 'customer-example')
 ) {
-    throw new RuntimeException('VID-04 Stream diagnostics must be local, safe and distinguish unverified remote settings');
+    throw new RuntimeException('VID-04 diagnostics must keep remote settings unverified and local');
 }
 $invalidStreamChecks = ConfigurationDiagnostics::cloudflareStream([
     'account_id' => 'secret-account-value', 'playback_domain' => 'attacker.example',
@@ -133,7 +133,7 @@ if (
     || $invalidStreamChecks[3]['severity'] !== 'error' || $invalidStreamChecks[4]['severity'] !== 'error'
     || str_contains(json_encode($invalidStreamChecks, JSON_THROW_ON_ERROR), 'raw-token-value')
 ) {
-    throw new RuntimeException('VID-04 invalid Stream configuration must fail closed without disclosing input');
+    throw new RuntimeException('VID-04 invalid settings must fail closed without disclosure');
 }
 
 $disabledStream = ConfigurationDiagnostics::cloudflareStream(
