@@ -74,6 +74,7 @@ def validate(root: Path) -> list[str]:
         classroom_view.find("empty($lesson->prerequisite_blocked)"),
         classroom_view.find("empty($lesson->schedule_blocked)"),
     )
+    # CORE-11 transcript dispatch follows classroom access guards
     if (
         classroom_dispatch < 0
         or classroom_transcript_dispatch < 0
