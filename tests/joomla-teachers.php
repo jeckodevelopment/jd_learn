@@ -390,6 +390,12 @@ if (!is_array($teacherRows)) {
 $publicRow = array_values(array_filter($teacherRows, static fn($row): bool=>(int)$row->id === $public));
 teacherExpect(count($publicRow) === 1 && (int)$publicRow[0]->course_count === 1, ('Teacher list reports the number '
     . 'of assigned courses in the current editable course scope'));
+$literalTeacherList = $factory->createModel('Teachers', 'Administrator', ['ignore_request' => true]);
+$literalTeacherList->setCurrentUser($actor);
+$literalTeacherList->setState('filter.search', 'Original%public teacher');
+teacherExpect($literalTeacherList->getItems() === [], 'CORE-20: teacher wildcard search is literal');
+$literalTeacherList->setState('filter.search', 'Original_public teacher');
+teacherExpect($literalTeacherList->getItems() === [], 'CORE-20: teacher underscore search is literal');
 $courseList = $factory->createModel('Courses', 'Administrator', ['ignore_request' => true]);
 $courseList->setCurrentUser($actor);
 $courseList->setState('list.limit', 100);
