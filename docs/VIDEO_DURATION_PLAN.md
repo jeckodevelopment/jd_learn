@@ -2,6 +2,10 @@
 
 Richiesta del 7 novembre 2026, priorità gestione corsi/provider R-06. **Implementazione 0.39 verificata nella [CI standard](https://github.com/jeckodevelopment/jd_learn/actions/runs/42393451244)**, non accettazione completa dei provider reali. Specifica vigente1.5; gli ID e i criteri dei requisiti restano invariati. Contratto operativo e limiti attuali nella [guida video](VIDEO.md).
 
+## Aggiornamento 29 novembre 2026 — metadati non disponibili nel player
+
+L’anteprima editoriale continua a campionare la durata per un massimo di 90 secondi dopo l’avvio del player. Se YouTube o Vimeo non rendono disponibile una durata valida entro quel limite (per esempio metadati tardivi o sorgente live), l’editor mostra un esito localizzato distinto invece di lasciare il messaggio “anteprima pronta”. È ancora possibile riprovare, verificare la sorgente o selezionare l’inserimento manuale di ripiego; nessun valore non valido viene salvato come prova e la bozza incompleta resta salvabile. La regressione browser controlla il timeout senza attendere 90 secondi reali. Questo fix non attesta i provider reali né cambia lo stato dei criteri.
+
 ## Risultato per l’autore
 
 L’autore sceglie provider e URL/ID oppure carica il file. La durata viene acquisita dai metadati disponibili e mostrata come informazione rilevata, senza dover compilare ordinariamente secondi esatti o confermare manualmente una precisione artificiale. L’inserimento manuale rimane un ripiego esplicito quando il provider non consente la lettura, con provenienza e limiti dichiarati. Salvare una bozza incompleta deve restare possibile; il completamento di attività obbligatorie richiede una regola effettivamente supportata prima della pubblicazione.

@@ -87,7 +87,17 @@ export class VideoMetadataEditor {
       if (generation !== this.generation || !this.allowed(provider)) { await player.destroy(); return; }
       this.player = player; this.message('play'); await sample();
       let polls = 0;
-      this.poller = setInterval(() => { if (++polls > 180) { clearInterval(this.poller); return; } sample().catch(() => { if (generation === this.generation) this.message('failed'); }); }, 500);
+      this.poller = setInterval(() => {
+        if (++polls > 180) {
+          clearInterval(this.poller);
+          this.poller = null;
+          if (generation === this.generation && !this.field('duration_ticket').value) {
+            this.message('metadata_unavailable');
+          }
+          return;
+        }
+        sample().catch(() => { if (generation === this.generation) this.message('failed'); });
+      }, 500);
      } catch (error) {
       if (generation === this.generation && error.name !== 'AbortError') {
         this.clear();

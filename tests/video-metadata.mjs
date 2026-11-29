@@ -55,6 +55,19 @@ check(status.textContent,'Local player module missing');
 editor.importer=async()=>({create:async()=>{throw Error('unexpected SDK problem');}});
 await editor.probe(editor.generation);
 check(status.textContent,'Player startup failed');
+// A player that remains at duration=0 must finish with a useful manual-fallback
+// message instead of leaving the author at the misleading "preview ready" state.
+const realSetInterval=globalThis.setInterval,realClearInterval=globalThis.clearInterval;
+let pollCallback=null,pollId=0,clearedPollId=null;
+globalThis.setInterval=callback=>{pollCallback=callback;pollId++;return pollId;};
+globalThis.clearInterval=id=>{clearedPollId=id;};
+editor.transport=async()=>({ok:true,status:200,json:async()=>({success:true,data:{provider:'youtube',duration_ms:null,ticket,options:{reference:'dQw4w9WgXcQ'},adapter_url:'/media/plg_jlmsvideo_youtube/js/player.js'}})});
+editor.importer=async()=>({create:async()=>({sample:async()=>({duration_ms:0}),destroy:async()=>{}})});
+await editor.probe(editor.generation);
+check(status.textContent,'play');check(typeof pollCallback,'function');
+for(let index=0;index<181;index++)pollCallback();
+check(status.textContent,'Duration unavailable after timeout');check(clearedPollId,pollId);check(editor.poller,null);
+editor.clear();globalThis.setInterval=realSetInterval;globalThis.clearInterval=realClearInterval;
 // Safari/WebKit may reject a native fetch called with the VideoMetadataEditor receiver.
 const originalFetch = globalThis.fetch;
 let nativeCalls = 0;
