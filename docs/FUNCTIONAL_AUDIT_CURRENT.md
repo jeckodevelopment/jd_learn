@@ -121,7 +121,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/VIDEO.md#richiedono ancora un ambiente di collaudo](../docs/VIDEO.md)
 - `VID-08/equivalence` — Tutte le equivalenze di risorsa impediscono il riuso improprio dei progressi. Il servizio lega la sessione video a un fingerprint della sorgente e i test coprono replay e cambi di revisione. Non è documentata la matrice completa delle equivalenze fra tutte le varianti di risorsa/provider e non riuso dei progressi.
   - [component/administrator/src/Application/VideoProgressService.php#private static function fingerprint](../component/administrator/src/Application/VideoProgressService.php)
-  - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
+  - [tests/joomla-video.php#cross-tab interval union leaves the manual lesson incomplete](../tests/joomla-video.php)
   - [tests/video-http.py#HTTP replay is idempotent](../tests/video-http.py)
 - `MAT-01/pagination_limits` — Paginazione e limiti reali upload in entrambi gli ambiti. Upload e paginazione hanno limiti server in ambiti documentati, ma non è attestata la verifica dei limiti reali in entrambi gli ambiti su hosting supportati e con file di confine.
   - [docs/MATERIALS.md#L3-L5](../docs/MATERIALS.md#L3-L5)
