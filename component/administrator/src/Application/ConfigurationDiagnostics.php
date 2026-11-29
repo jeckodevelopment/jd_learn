@@ -110,7 +110,7 @@ final class ConfigurationDiagnostics
     }
 
     /** Local-only Cloudflare Stream readiness. Never resolves secret values or calls the provider. */
-    public static function cloudflareStream(array $params): array
+    public static function cloudflareStream(array $params, bool $pluginEnabled = true): array
     {
         $checks = [];
         $add = static function (string $label, string $state, string $severity, string $guidance) use (&$checks): void {
@@ -122,7 +122,7 @@ final class ConfigurationDiagnostics
                 'guidanceKey' => $guidance,
             ];
         };
-        $enabled = (string) ($params['playback_enabled'] ?? '0') === '1';
+        $enabled = $pluginEnabled && (string) ($params['playback_enabled'] ?? '0') === '1';
         $add('COM_JLMS_CF_PLAYBACK_LABEL', $enabled ? 'COM_JLMS_CF_PLAYBACK_ENABLED' : 'COM_JLMS_CF_PLAYBACK_DISABLED',
             $enabled ? 'ok' : 'warning',
             $enabled ? 'COM_JLMS_CF_PLAYBACK_GUIDANCE_ENABLED' : 'COM_JLMS_CF_PLAYBACK_GUIDANCE_DISABLED');
