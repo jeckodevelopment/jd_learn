@@ -271,7 +271,7 @@ final class TeacherProfiles
             return [];
         }
         if (count($teacherIds) > 50) {
-            throw new \\RuntimeException("COM_JLMS_TEACHER_INVALID");
+            throw new \RuntimeException("COM_JLMS_TEACHER_INVALID");
         }
 
         $levels = array_map("intval", $actor->getAuthorisedViewLevels());
@@ -281,7 +281,7 @@ final class TeacherProfiles
         $levelList = implode(",", $levels);
         $query = $db
             ->createQuery()
-            ->select("t.id AS teacher_id,c.id AS contact_id,c.image")
+            ->select("t.id AS teacher_id,c.image")
             ->from("#__jlms_teachers AS t")
             ->innerJoin("#__contact_details AS c ON c.user_id=t.user_id")
             ->innerJoin("#__categories AS cat ON cat.id=c.catid")
@@ -315,7 +315,7 @@ final class TeacherProfiles
             }
             try {
                 $images[$teacherId] = CourseArtwork::path((string) $contact->image);
-            } catch (\\InvalidArgumentException $error) {
+            } catch (\InvalidArgumentException $error) {
                 // Ignore invalid or remote images and retain the JD Learn profile image fallback.
             }
         }
