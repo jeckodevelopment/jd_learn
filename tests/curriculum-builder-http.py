@@ -29,6 +29,8 @@ class Page(HTMLParser):
   if tag=='select':
    self.select=a.get('name') if self.current is not None else None
    self.multiple='multiple' in a
+   if self.multiple and self.select:
+    self.current['fields'][self.select]=[]
   if tag=='option' and self.select and self.current is not None:
    if self.multiple:
     if 'selected' in a:
@@ -162,6 +164,8 @@ try:
  rules=form(rules_html,'curriculum.saveTeachingRules')
  request(rules['action'],rules['fields']|{'jform[mode]':'learning','jform[sequence_mode]':'sequential'})
  snapshot=state()
+ expect(json.loads(snapshot[1]['rules_json'])['sequence_mode']=='sequential',
+        'EDGE-03: sequential rules were actually saved')
  ordered_modules=sorted(snapshot[2],key=lambda m:(int(m['ordering']),int(m['id'])))
  previous=0
  proposals={}
@@ -174,10 +178,10 @@ try:
  field_name='jform[required_lesson_ids][]'
  for mid,previous in proposals.items():
   _,new_html=request(path+'&new_lesson=1&module_id='+str(mid))
-  expect(form(new_html,'lesson.save')['fields'].get(field_name,[])==([str(previous)] if previous else []),
+  expect(form(new_html,'lesson.save')['fields'].get(field_name)==([str(previous)] if previous else []),
          'EDGE-03: native new-lesson selector follows the ordered required predecessor')
   _,quiz_html=request('/administrator/index.php?option=com_jlms&view=quiz&id='+str(f['course'])+'&version_id='+str(f['version'])+'&module_id='+str(mid))
-  expect(form(quiz_html,'quiz.save')['fields'].get(field_name,[])==([str(previous)] if previous else []),
+  expect(form(quiz_html,'quiz.save')['fields'].get(field_name)==([str(previous)] if previous else []),
          'EDGE-03: quiz creation proposes the same predecessor as ordinary lessons')
  mid=next(mid for mid,previous in proposals.items() if previous)
  _,new_html=request(path+'&new_lesson=1&module_id='+str(mid))
@@ -185,14 +189,14 @@ try:
  rejected=new_form['fields']|{'jform[title]':''}
  rejected.pop(field_name,None)
  _,rejected_html=request(new_form['action'],rejected)
- expect(form(rejected_html,'lesson.save')['fields'].get(field_name,[])==[],
+ expect(form(rejected_html,'lesson.save')['fields'].get(field_name)==[],
         'EDGE-03: rejected first save preserves the explicitly empty selection')
  expect(state()==snapshot,'EDGE-03: opening and rejecting the proposal does not write the draft')
  _,rules_html=request(path+'&edit_rules=1')
  rules=form(rules_html,'curriculum.saveTeachingRules')
  request(rules['action'],rules['fields']|{'jform[sequence_mode]':'free'})
  _,free_html=request(path+'&new_lesson=1&module_id='+str(mid))
- expect(form(free_html,'lesson.save')['fields'].get(field_name,[])==[],
+ expect(form(free_html,'lesson.save')['fields'].get(field_name)==[],
         'EDGE-03: free mode leaves prerequisites unselected')
  subprocess.run(['php',str(Path(__file__).with_name('joomla-curriculum-builder.php')),str(root),'checkpoint'],check=True)
  print(json.dumps({'curriculum_builder_http_checks':checks,'status':'passed'}))
