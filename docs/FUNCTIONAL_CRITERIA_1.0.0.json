@@ -1796,7 +1796,7 @@
           "reason": "Il servizio lega la sessione video a un fingerprint della sorgente e i test coprono replay e cambi di revisione. Non è documentata la matrice completa delle equivalenze fra tutte le varianti di risorsa/provider e non riuso dei progressi.",
           "references": [
             "component/administrator/src/Application/VideoProgressService.php#private static function fingerprint",
-            "tests/joomla-video.php#cross-tab interval union leaves the manual lesson incomplete",
+            "tests/joomla-video.php#cross-tab interval union completes exactly",
             "tests/video-http.py#HTTP replay is idempotent"
           ]
         }
@@ -4194,7 +4194,7 @@
         "review": {
           "reason": "Il backend ha una prova su più sessioni di unione intervalli e conflitto di posizione. Non esercita due dispositivi reali con pause e velocità applicate dai provider.",
           "references": [
-            "tests/joomla-video.php#cross-tab interval union leaves the manual lesson incomplete",
+            "tests/joomla-video.php#cross-tab interval union completes exactly",
             "tests/video-player.mjs#player_preference_checks"
           ]
         }
@@ -7525,7 +7525,7 @@
           "reason": "Il salvataggio unisce gli intervalli nuovi a quelli persistiti. La fixture Joomla verifica il completamento tramite contributi parziali da due sessioni.",
           "references": [
             "component/administrator/src/Application/VideoProgressService.php#Coverage::merge",
-            "tests/joomla-video.php#cross-tab interval union leaves the manual lesson incomplete"
+            "tests/joomla-video.php#cross-tab interval union completes exactly"
           ]
         }
       },
