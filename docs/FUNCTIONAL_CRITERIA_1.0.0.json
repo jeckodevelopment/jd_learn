@@ -10887,16 +10887,28 @@
       {
         "id": "criterion_03",
         "label": "Schermate illustrative accessibili e coerenti con la UI",
-        "status": "missing",
+        "status": "implemented",
         "evidence": [
-          "docs/LEARNER_DASHBOARD.md",
-          "docs/PRODUCT_DOCUMENTATION_1.0.0.md"
+          "docs/LEARNING.md",
+          "docs/TEACHERS.md",
+          "docs/assets/doc03/learner-catalog.svg",
+          "docs/assets/doc03/learner-dashboard.svg",
+          "docs/assets/doc03/learner-classroom.svg",
+          "docs/assets/doc03/teacher-profile.svg",
+          "tests/doc03-accessible-illustrations.py",
+          "tools/check.py"
         ],
         "review": {
-          "reason": "La guida funzionale spiega stato e navigazione usando testo. Gli screenshot illustrativi e accessibili richiesti rientrano nel lavoro ancora previsto dal piano per i manuali.",
+          "reason": "La PR #1082 è integrata (merge 65ddd01a60e97c4ff6ca47ecd7ce217b27399f4d) e aggiunge quattro illustrazioni SVG schematiche per catalogo, area studente, aula e profilo docente. Ogni illustrazione espone semantica immagine, titolo, descrizione e riferimenti ARIA; le guide includono alternative testuali descrittive. Il test tests/doc03-accessible-illustrations.py verifica SVG, accessibilità, assenza di script/risorse esterne e collegamento alle guide ed è incluso nel gate tools/check.py. Il deliverable illustrativo è implementato; il confronto con la UI del pacchetto Joomla installato e il walkthrough non sviluppatore restano accettazione manuale separata.",
           "references": [
-            "docs/LEARNER_DASHBOARD.md#Riprendi e Rivedi",
-            "docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P4"
+            "docs/LEARNING.md#L67-L79",
+            "docs/TEACHERS.md#L20-L20",
+            "docs/assets/doc03/learner-catalog.svg#L1-L12",
+            "docs/assets/doc03/learner-dashboard.svg#L1-L14",
+            "docs/assets/doc03/learner-classroom.svg#L1-L13",
+            "docs/assets/doc03/teacher-profile.svg#L1-L13",
+            "tests/doc03-accessible-illustrations.py#L21-L47",
+            "tools/check.py#L1221-L1222"
           ]
         }
       },

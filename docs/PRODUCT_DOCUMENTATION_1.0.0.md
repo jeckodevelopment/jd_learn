@@ -71,4 +71,4 @@ Il manuale amministratore offline incluso nel pacchetto, in `component/administr
 
 ## DOC-03 — illustrazioni accessibili (PR #1082)
 
-La candidata contiene quattro illustrazioni SVG schematiche con titolo, descrizione e alternative testuali, collegate alle guide studente/docente. Rappresentano dati fittizi e non sono screenshot del sito Joomla. Il gate documentale automatico è nella CI; il walkthrough con utenti non sviluppatori e il confronto con le schermate reali installate restano da eseguire.
+La PR #1082 è stata integrata. Il criterio illustrativo è implementato: quattro illustrazioni SVG schematiche con titolo, descrizione e alternative testuali sono collegate alle guide studente/docente. Rappresentano dati fittizi e non sono screenshot del sito Joomla. Il controllo automatico di accessibilità è superato in CI. Il walkthrough con utenti non sviluppatori e il confronto con le schermate reali installate restano collaudo manuale pendente; i criteri DOC-03/01, 02 e 04 restano separati.
