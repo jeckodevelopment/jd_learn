@@ -1,3 +1,14 @@
+export function mapYoutubeError(code) {
+  switch (Number(code)) {
+    case 2: return 'youtube_invalid';
+    case 5: return 'youtube_playback';
+    case 100: return 'youtube_missing';
+    case 101:
+    case 150: return 'youtube_embed';
+    case 153: return 'youtube_referrer';
+    default: return 'youtube_playback';
+  }
+}
 let sdk;
 
 function savedCaptionLanguage() {
@@ -114,8 +125,7 @@ export async function create(container, descriptor, emit, signal) {
           events: {
             onReady: () => finish(),
             onError: ({data}) => {
-              const reason = data === 153 ? 'youtube_referrer'
-                : [100, 101, 150].includes(data) ? 'youtube_embed' : 'startup_provider';
+              const reason = mapYoutubeError(data);
               finish(new Error(reason));
               emit('error', reason);
             },
@@ -129,6 +139,7 @@ export async function create(container, descriptor, emit, signal) {
     });
   } catch (error) {
     destroy();
+    if (error.message === 'player timeout') throw new Error('youtube_timeout');
     throw error;
   }
   return {

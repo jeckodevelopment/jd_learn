@@ -106,10 +106,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#token_ttl_seconds](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
   - [component/administrator/src/Application/VideoProgressService.php#public function renew](../component/administrator/src/Application/VideoProgressService.php)
   - [tests/video-player.mjs#cloudflare_client_renew_checks](../tests/video-player.mjs)
-- `VID-06/error_messages` — Messaggi distinti per ogni errore provider o rete. Sono documentati messaggi specifici per diversi errori Cloudflare e diagnosi distinte per YouTube. Il criterio richiede esiti distinti per ogni errore/provider/rete; i mock e le istruzioni non attestano ogni risposta reale di tutti e quattro i provider e i browser supportati.
-  - [docs/CLOUDFLARE_STREAM.md#Messaggi distinti per configurazione/segreto assente](../docs/CLOUDFLARE_STREAM.md)
-  - [docs/VIDEO.md#errori CSP, SDK, referrer e non-incorporabilità sono distinti](../docs/VIDEO.md)
-  - [docs/VIDEO.md#Le prove con video reali](../docs/VIDEO.md)
+- `VID-06/error_messages` — Messaggi distinti per ogni errore provider o rete. Le mappature allowlist e i messaggi IT/EN per gli errori documentati dei provider sono coperti da test con SDK simulati. Cloudflare espone un errore media generico senza codice stabile; le risposte live, i browser e la rete dei quattro provider non sono attestati dalla CI. La prova con CMP effettiva resta separata.
+  - [tests/video-provider-errors.mjs#L10-L50](../tests/video-provider-errors.mjs#L10-L50)
+  - [component/media/js/video.js#L1-L7](../component/media/js/video.js#L1-L7)
+  - [plugins/jlmsvideo/youtube/media/js/player.js#L1-L14](../plugins/jlmsvideo/youtube/media/js/player.js#L1-L14)
+  - [plugins/jlmsvideo/vimeo/media/js/player.js#L1-L13](../plugins/jlmsvideo/vimeo/media/js/player.js#L1-L13)
+  - [plugins/jlmsvideo/cloudflarestream/media/js/player.js#L1-L15](../plugins/jlmsvideo/cloudflarestream/media/js/player.js#L1-L15)
+  - [docs/VIDEO.md#L44-L45](../docs/VIDEO.md#L44-L45)
+  - [component/administrator/docs/VIDEO_PROVIDERS_SPEC.md#L10-L13](../component/administrator/docs/VIDEO_PROVIDERS_SPEC.md#L10-L13)
 - `VID-06/cmp_integration` — Verifica con gestore consensi reale e anteprima. Il controller browser risponde al segnale di cambio consenso e la fixture copre revoca mentre gli SDK sono in inizializzazione. La matrice di anteprima e revoca con una CMP effettiva richiede un collaudo dedicato.
   - [component/media/js/video.js#jlms:consent-changed](../component/media/js/video.js)
   - [tests/video-player.mjs#A revoked consent must also settle](../tests/video-player.mjs)

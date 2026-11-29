@@ -1679,15 +1679,24 @@
         "label": "Messaggi distinti per ogni errore provider o rete",
         "status": "unverifiable",
         "evidence": [
-          "docs/CLOUDFLARE_STREAM.md",
-          "docs/VIDEO.md"
+          "tests/video-provider-errors.mjs",
+          "component/media/js/video.js",
+          "plugins/jlmsvideo/youtube/media/js/player.js",
+          "plugins/jlmsvideo/vimeo/media/js/player.js",
+          "plugins/jlmsvideo/cloudflarestream/media/js/player.js",
+          "docs/VIDEO.md",
+          "component/administrator/docs/VIDEO_PROVIDERS_SPEC.md"
         ],
         "review": {
-          "reason": "Sono documentati messaggi specifici per diversi errori Cloudflare e diagnosi distinte per YouTube. Il criterio richiede esiti distinti per ogni errore/provider/rete; i mock e le istruzioni non attestano ogni risposta reale di tutti e quattro i provider e i browser supportati.",
+          "reason": "Le mappature allowlist e i messaggi IT/EN per gli errori documentati dei provider sono coperti da test con SDK simulati. Cloudflare espone un errore media generico senza codice stabile; le risposte live, i browser e la rete dei quattro provider non sono attestati dalla CI. La prova con CMP effettiva resta separata.",
           "references": [
-            "docs/CLOUDFLARE_STREAM.md#Messaggi distinti per configurazione/segreto assente",
-            "docs/VIDEO.md#errori CSP, SDK, referrer e non-incorporabilità sono distinti",
-            "docs/VIDEO.md#Le prove con video reali"
+            "tests/video-provider-errors.mjs#L10-L50",
+            "component/media/js/video.js#L1-L7",
+            "plugins/jlmsvideo/youtube/media/js/player.js#L1-L14",
+            "plugins/jlmsvideo/vimeo/media/js/player.js#L1-L13",
+            "plugins/jlmsvideo/cloudflarestream/media/js/player.js#L1-L15",
+            "docs/VIDEO.md#L44-L45",
+            "component/administrator/docs/VIDEO_PROVIDERS_SPEC.md#L10-L13"
           ]
         }
       },

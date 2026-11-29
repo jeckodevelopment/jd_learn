@@ -1,5 +1,10 @@
 /** Local adapter modules contain no remote requests until create() after consent + server grant. */
-const providerErrors = new Set(['youtube_csp', 'youtube_sdk', 'youtube_referrer', 'youtube_embed']);
+const providerErrors = new Set([
+  'youtube_csp', 'youtube_sdk', 'youtube_referrer', 'youtube_embed',
+  'youtube_invalid', 'youtube_playback', 'youtube_missing', 'youtube_timeout',
+  'vimeo_sdk', 'vimeo_timeout', 'vimeo_restricted', 'vimeo_password', 'vimeo_playback',
+  'cloudflare_sdk', 'cloudflare_timeout', 'cloudflare_playback',
+]);
 
 export class VideoLesson {
   constructor(config, root, transport = (...args) => globalThis.fetch(...args), importer = path => import(path)) {

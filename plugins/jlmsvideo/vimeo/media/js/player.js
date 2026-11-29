@@ -1,10 +1,20 @@
+export function mapVimeoError(error) {
+  const detail = error?.data ?? error;
+  const name = typeof detail?.name === 'string' ? detail.name : '';
+  if (name === 'PasswordError') return 'vimeo_password';
+  if (detail?.message === 'vimeo_timeout') return 'vimeo_timeout';
+  if (detail?.message === 'vimeo_sdk') return 'vimeo_sdk';
+  if (name === 'PrivacyError' || name === 'EmbedSettingsError') return 'vimeo_restricted';
+  if (detail?.message === 'player timeout') return 'vimeo_timeout';
+  return 'vimeo_playback';
+}
 let sdk;
 function loadSdk() {
   if (globalThis.Vimeo?.Player) return Promise.resolve();
   if (!sdk) sdk = new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    const timeout = setTimeout(() => { script.remove(); reject(new Error('sdk timeout')); }, 30000);
-    const fail = () => { clearTimeout(timeout); script.remove(); reject(new Error('sdk')); };
+    const timeout = setTimeout(() => { script.remove(); reject(new Error('vimeo_timeout')); }, 30000);
+    const fail = () => { clearTimeout(timeout); script.remove(); reject(new Error('vimeo_sdk')); };
     script.src = 'https://player.vimeo.com/api/player.js';
     script.onload = () => { clearTimeout(timeout); resolve(); }; script.onerror = fail;
     document.head.append(script);
@@ -30,13 +40,27 @@ export async function create(container, descriptor, emit, signal) {
   let probingRate = false;
   const handlers = new Map();
   for (const event of ['play', 'pause', 'ended', 'seeking', 'seeked', 'bufferstart', 'bufferend', 'playbackratechange', 'error']) {
-    const handler = () => { if (event === 'playbackratechange' && probingRate) return; emit(({bufferstart: 'buffering', bufferend: 'position', playbackratechange: 'ratechange'})[event] || event); };
+    const handler = data => {
+      if (event === 'playbackratechange' && probingRate) return;
+      if (event === 'error') { emit('error', mapVimeoError(data)); return; }
+      emit(({bufferstart: 'buffering', bufferend: 'position', playbackratechange: 'ratechange'})[event] || event);
+    };
     handlers.set(event, handler); player.on(event, handler);
   }
   await Promise.race([player.ready(), new Promise((_, reject) => {
     rejectReady = reject;
-    readyTimer = setTimeout(() => { abort(); reject(new Error('player timeout')); }, 30000);
-  })]);
+    readyTimer = setTimeout(() => {
+      clearTimeout(readyTimer);
+      signal?.removeEventListener('abort', abort);
+      for (const [eventName, listener] of handlers) player.off(eventName, listener);
+      player.destroy().catch(() => {});
+      frame.remove();
+      reject(new Error('player timeout'));
+    }, 30000);
+  })]).catch(error => {
+    if (error?.name === 'AbortError') throw error;
+    throw new Error(mapVimeoError(error));
+  });
   clearTimeout(readyTimer);
   return {
     textTracks: async () => (await player.getTextTracks()).map(track => ({

@@ -7,6 +7,11 @@
 Gli adapter che implementano `textTracks()` e `setTextTrack(id)` espongono al componente le tracce `subtitles`/`captions` del contenuto. Il selettore appare solo con tracce interrogabili; Vimeo usa le API del player e HTML5 la `TextTrackList` nativa. La scelta viene memorizzata nel solo browser. YouTube e Cloudflare Stream non espongono qui un elenco interrogabile e non mostrano il selettore JD Learn; se esiste una preferenza valida, YouTube riceve `cc_lang_pref` e `cc_load_policy=1` all’avvio, mentre Cloudflare Stream riceve `defaultTextTrack` (codice BCP-47). I controlli nativi mantengono la selezione successiva nelle mani dello studente; un codice non disponibile è ignorato dal provider. Valori non validi e storage non accessibile vengono ignorati. Nessuna traccia o preferenza viene inviata al server.
 
 
+### Errori runtime dei provider (VID-06)
+
+Gli adapter traducono soltanto codici e nomi documentati in chiavi di errore allowlist, poi il componente le rende usando le stringhe IT/EN. I messaggi grezzi dei provider non sono mostrati. YouTube distingue codici 2, 5, 100, 101/150 e 153; Vimeo distingue privacy/incorporamento e password; Stream espone un evento media generico, senza un codice pubblico stabile, perciò il messaggio resta specifico del provider ma non attribuisce una causa. Gli errori di script SDK, timeout e media hanno chiavi separate.
+I test con SDK simulati verificano mapping e selezione delle traduzioni, ma il criterio di accettazione resta aperto fino alla prova con account, contenuti, CMP, browser e CSP reali. Non usare una risposta di errore come segnale di completamento.
+
 ### Contratto `VideoCapabilities` (IMP-05)
 
 Le capabilities sono relative all’adapter attivo e alla sorgente validata; provider disabilitato/non configurato o sorgente con `providerKey` differente restituisce tutte le flags a `false`. La matrice indica il supporto dell’adapter, non la presenza garantita di una traccia o di una velocità nel singolo video.

@@ -1,3 +1,8 @@
+export function mapCloudflareError() {
+  // The Stream Player API exposes a generic media error event without a
+  // stable public error code. Do not infer a cause from undocumented payloads.
+  return 'cloudflare_playback';
+}
 let sdk;
 function savedCaptionLanguage() {
   try {
@@ -11,11 +16,14 @@ async function loadSdk() {
   if (globalThis.Stream) return;
   if (!sdk) sdk = new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    const timer = setTimeout(() => { script.remove(); reject(new Error('sdk timeout')); }, 30000);
+    const timer = setTimeout(() => { script.remove(); reject(new Error('cloudflare_timeout')); }, 30000);
     script.src = 'https://embed.cloudflarestream.com/embed/sdk.latest.js';
     script.onload = () => { clearTimeout(timer); resolve(); };
-    script.onerror = () => { clearTimeout(timer); reject(new Error('sdk')); };
+    script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error('cloudflare_sdk')); };
     document.head.append(script);
+  }).catch(error => {
+    sdk = null;
+    throw error;
   });
   await sdk;
 }
@@ -42,7 +50,9 @@ export async function create(container, descriptor, emit, signal) {
   signal?.addEventListener('abort', abort, {once:true});
   container.append(frame); player = Stream(frame);
   for (const event of ['play','pause','ended','seeking','seeked','waiting','stalled','ratechange','error']) {
-    const listener = () => emit(['waiting','stalled'].includes(event) ? 'buffering' : event);
+    const listener = detail => event === 'error'
+      ? emit('error', mapCloudflareError(detail))
+      : emit(['waiting','stalled'].includes(event) ? 'buffering' : event);
     handlers.set(event,listener); player.addEventListener(event,listener);
   }
   await new Promise((resolve,reject) => {
