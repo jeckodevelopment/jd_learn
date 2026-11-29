@@ -1,3 +1,5 @@
+**VID-06 — errori runtime dei provider (PR in preparazione):** mappature sicure e localizzate per YouTube, Vimeo e Cloudflare Stream; suite CI con SDK simulati. Restano da collaudare account e contenuti reali, CSP, browser e CMP. Criterio e percentuali non promossi.
+
 # Prossimi passi verso JD Learn 1.0.0
 
 **Main aggiornato al 29/11/2026:** integrate le tranche CORE fino alla PR #1118 e l’allineamento documentale #1119. Il registro mantiene 214 requisiti e 757 criteri; sviluppo documentato minimo 66.41% (518 implementati, 7 lacune accertate, 232 non verificabili); accettazione manuale Joomla 4,67%, distinta. PR #1117 estende la regressione Content History ai restore concorrenti di corsi e docenti; CORE-16/all_entities resta non verificabile per le combinazioni non coperte. PR #1118 estende `onContentPrepare` alle lezioni disponibili nell’aula dopo l’autorizzazione dell’iscritto e mantiene il filtro HTML prima e dopo i plugin. CI standard 4/4 superata; CORE-11/content_events resta non verificabile per gli altri contesti editoriali e il collaudo manuale Joomla è in attesa. Per R-06, il rilevamento SDK YouTube/Vimeo nell’editor mostra ora un esito dedicato se non arriva una durata valida entro 90 secondi, conservando il ripiego manuale e il salvataggio della bozza. Nessun criterio o percentuale viene promosso da questo fix; la verifica con provider reali resta separata.
@@ -6,7 +8,7 @@
 
 **SEC-P5 (28/11/2026):** risk review tecnico interno dello snapshot 79d42e5 e riesame dei sette finding; nuovo gate nella CI. I due criteri di review risultano coperti nel perimetro sorgente; NON sono penetration test indipendente, attestazione hosting o decisione go/no-go. Due blocker esterni restano aperti. Vedere `SEC_P5_RISK_REVIEW_1.0.0.md`.
 
-**VID-04 — Cloudflare Stream (PR in preparazione):** diagnostica locale read-only per i parametri, timeout manifest coerente con runtime e rimozione delle opzioni senza effetto. Nessuna cache dei metadati, così ogni token è preceduto da una nuova verifica di protezione e origini. Configurazione remota Cloudflare e player reale rimangono da verificare; nessuna promozione del requisito o delle percentuali.
+**VID-04 — Cloudflare Stream (PR #1124 integrata il 29/11/2026):** diagnostica locale read-only dei parametri, timeout coerente col runtime e rimozione delle opzioni inattive. Verifica remota e collaudo del player reale restano aperti; nessuna promozione VID-04 o percentuale.
 
 Prossime priorità: i criteri CORE ancora non verificabili che richiedono prove di sviluppo/CI; i collaudi manuali restano tracciati separatamente.
 
