@@ -242,34 +242,61 @@ $db->updateObject("#__jlms_lessons", $localizedSnapshotRow, "id");
 $englishClassroom = $learning->classroom($student, "en-GB", $enrollment, $lessons[0]);
 $italianClassroom = $learning->classroom($student, "it-IT", $enrollment, $lessons[0]);
 $preparedClassroomLessons = [];
+$preparedClassroomTranscripts = [];
 $app->getDispatcher()->addListener(
     'onContentPrepare',
-    static function (\Joomla\CMS\Event\Content\ContentPrepareEvent $event) use (&$preparedClassroomLessons): void {
+    static function (\\Joomla\\CMS\\Event\\Content\\ContentPrepareEvent $event) use (
+        &$preparedClassroomLessons,
+        &$preparedClassroomTranscripts
+    ): void {
         if ($event->getContext() !== 'com_jlms.lesson') {
             return;
         }
         $item = $event->getItem();
-        if (!str_contains((string) $item->text, 'CI_CLASSROOM_LESSON_PLUGIN_MARKER')) {
+        if (str_contains((string) $item->text, 'CI_CLASSROOM_LESSON_PLUGIN_MARKER')) {
+            $preparedClassroomLessons[] = [(int) $item->id, isset($item->title)];
+            $item->text = str_replace(
+                'CI_CLASSROOM_LESSON_PLUGIN_MARKER',
+                '<strong>PREPARED_CLASSROOM_LESSON</strong><script>CI_PRIVATE_SCRIPT</script>',
+                $item->text
+            );
             return;
         }
-        $preparedClassroomLessons[] = [(int) $item->id, isset($item->title)];
-        $item->text = str_replace(
-            'CI_CLASSROOM_LESSON_PLUGIN_MARKER',
-            '<strong>PREPARED_CLASSROOM_LESSON</strong><script>CI_PRIVATE_SCRIPT</script>',
-            $item->text
-        );
+        if (str_contains((string) $item->text, 'CI_CLASSROOM_TRANSCRIPT_PLUGIN_MARKER')) {
+            $preparedClassroomTranscripts[] = [(int) $item->id, isset($item->title)];
+            $item->text = str_replace(
+                'CI_CLASSROOM_TRANSCRIPT_PLUGIN_MARKER',
+                '<em>PREPARED_CLASSROOM_TRANSCRIPT</em><script>CI_PRIVATE_SCRIPT</script>',
+                $item->text
+            );
+        }
     }
 );
-$preparedClassroomBody = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::classroomLessonBody(
+$preparedClassroomBody = \\Jlms\\Component\\Jlms\\Site\\Helper\\PublicContentPreparation::classroomLessonBody(
     (int) $lessons[0],
     '<p>CI_CLASSROOM_LESSON_PLUGIN_MARKER</p>',
     (object) ['id' => (int) $lessons[0], 'title' => 'Authorised lesson', 'language' => 'en-GB']
 );
+$preparedVideoTranscript = \\Jlms\\Component\\Jlms\\Site\\Helper\\PublicContentPreparation::classroomLessonTranscript(
+    (int) $lessons[0],
+    '<p>CI_CLASSROOM_TRANSCRIPT_PLUGIN_MARKER</p>',
+    (object) ['id' => (int) $lessons[0], 'title' => 'Authorised video lesson', 'language' => 'en-GB']
+);
+$preparedAudioTranscript = \\Jlms\\Component\\Jlms\\Site\\Helper\\PublicContentPreparation::classroomLessonTranscript(
+    (int) $lessons[0],
+    '<p>CI_CLASSROOM_TRANSCRIPT_PLUGIN_MARKER</p>',
+    (object) ['id' => (int) $lessons[0], 'title' => 'Authorised audio lesson', 'language' => 'en-GB']
+);
 learningExpect(
     $preparedClassroomLessons === [[(int) $lessons[0], true]]
+    && $preparedClassroomTranscripts === [[(int) $lessons[0], true], [(int) $lessons[0], true]]
     && str_contains($preparedClassroomBody, '<strong>PREPARED_CLASSROOM_LESSON</strong>')
-    && !str_contains($preparedClassroomBody, '<script>'),
-    'CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist'
+    && !str_contains($preparedClassroomBody, '<script>')
+    && str_contains($preparedVideoTranscript, '<em>PREPARED_CLASSROOM_TRANSCRIPT</em>')
+    && str_contains($preparedAudioTranscript, '<em>PREPARED_CLASSROOM_TRANSCRIPT</em>')
+    && !str_contains($preparedVideoTranscript, '<script>')
+    && !str_contains($preparedAudioTranscript, '<script>'),
+    'CORE-11: authorised classroom lesson body and audio/video transcripts dispatch content plugins and reapply the HTML allowlist'
 );
 $englishFieldNames = array_column($englishClassroom["lesson"]->custom_fields, "name");
 $italianFieldNames = array_column($italianClassroom["lesson"]->custom_fields, "name");
