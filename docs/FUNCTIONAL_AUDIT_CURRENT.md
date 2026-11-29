@@ -1309,7 +1309,8 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-video.php#manual completion cannot bypass video](../tests/joomla-video.php)
   - [tests/joomla-video.php#SCR-06: required manual video uses the explicitly selected rule](../tests/joomla-video.php)
   - [tests/joomla-video.php#SCR-06: explicit manual rule contributes required completion without video threshold tracking](../tests/joomla-video.php)
-  - [docs/VIDEO.md#Con regola `manual`](../docs/VIDEO.md)- `SCR-06/criterion_05` — In sequenziale, clic su attività bloccata mostra prerequisito e link all'attività da completare. Una lezione bloccata per prerequisito mostra un avviso accessibile e collega direttamente l'attività richiesta; i test controllano il blocco prima di aprire o completare la lezione.
+  - [docs/VIDEO.md#Con regola `manual`](../docs/VIDEO.md)
+- `SCR-06/criterion_05` — In sequenziale, clic su attività bloccata mostra prerequisito e link all'attività da completare. Una lezione bloccata per prerequisito mostra un avviso accessibile e collega direttamente l'attività richiesta; i test controllano il blocco prima di aprire o completare la lezione.
   - [component/site/tmpl/classroom/default.php#L64-L67](../component/site/tmpl/classroom/default.php#L64-L67)
   - [tests/joomla-learning.php#L154-L159](../tests/joomla-learning.php#L154-L159)
 - `SCR-06/criterion_06` — La ripresa preferisce l'ultima attività iniziata ancora disponibile, altrimenti la prima obbligatoria non completata. Il risolutore preferisce l’ultima lezione della versione assegnata quando disponibile e passa alla prima obbligatoria incompleta se la precedente non è valida. La fixture esercita entrambe le scelte e un puntatore a una versione diversa.
