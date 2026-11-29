@@ -28,7 +28,7 @@ const source = (await readFile(new URL('../component/media/js/video.js', import.
 const {VideoLesson} = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
 const status = {textContent:''};
 const root = {querySelector:selector => selector === '#jlms-player-status' ? status : null};
-const keys = ['youtube_invalid','youtube_playback','youtube_missing','youtube_embed','youtube_referrer',
+const keys = ['youtube_invalid','youtube_playback','youtube_missing','youtube_timeout','youtube_embed','youtube_referrer',
   'vimeo_sdk','vimeo_timeout','vimeo_restricted','vimeo_password','vimeo_playback',
   'cloudflare_sdk','cloudflare_timeout','cloudflare_playback'];
 const labels = Object.fromEntries(keys.map(key => [key, 'translated:' + key]));
