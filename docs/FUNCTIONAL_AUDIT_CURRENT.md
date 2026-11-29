@@ -106,9 +106,10 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#token_ttl_seconds](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
   - [component/administrator/src/Application/VideoProgressService.php#public function renew](../component/administrator/src/Application/VideoProgressService.php)
   - [tests/video-player.mjs#cloudflare_client_renew_checks](../tests/video-player.mjs)
-- `VID-06/error_messages` — Messaggi distinti per ogni errore provider o rete. Sono documentati messaggi specifici per diversi errori Cloudflare e diagnosi distinte per YouTube. Il criterio richiede esiti distinti per ogni errore/provider/rete; i mock e le istruzioni non attestano ogni risposta reale di tutti e quattro i provider e i browser supportati.
-  - [docs/CLOUDFLARE_STREAM.md#Messaggi distinti per configurazione/segreto assente](../docs/CLOUDFLARE_STREAM.md)
-  - [docs/VIDEO.md#errori CSP, SDK, referrer e non-incorporabilità sono distinti](../docs/VIDEO.md)
+- `VID-06/error_messages` — Messaggi distinti per ogni errore provider o rete. Le mappature allowlist e le traduzioni IT/EN dei codici YouTube documentati, degli errori Vimeo di privacy/password e dell’errore media Cloudflare sono coperte da SDK simulati. Cloudflare espone un evento media generico senza codice stabile; risposte live, rete, browser e contenuti reali dei provider restano da verificare.
+  - [tests/video-provider-errors.mjs](../tests/video-provider-errors.mjs)
+  - [component/media/js/video.js](../component/media/js/video.js)
+  - [docs/VIDEO.md#Configurazione e limiti attuali](../docs/VIDEO.md)
   - [docs/VIDEO.md#Le prove con video reali](../docs/VIDEO.md)
 - `VID-06/cmp_integration` — Verifica con gestore consensi reale e anteprima. Il controller browser risponde al segnale di cambio consenso e la fixture copre revoca mentre gli SDK sono in inizializzazione. La matrice di anteprima e revoca con una CMP effettiva richiede un collaudo dedicato.
   - [component/media/js/video.js#jlms:consent-changed](../component/media/js/video.js)
