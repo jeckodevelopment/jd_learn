@@ -3741,7 +3741,7 @@
             "component/site/src/Helper/PublicContentPreparation.php#classroomLessonField",
             "component/site/src/View/Classroom/HtmlView.php#PublicContentPreparation::classroomLessonField",
             "component/site/tmpl/classroom/default.php#($field['type'] ?? '') === 'editor'",
-            "tests/joomla-learning.php#CORE-11: authorised classroom lesson body, transcripts and Editor fields use filtered content plugins",
+            "tests/joomla-learning.php#CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist",
             "tests/secdev02-core-native-contracts.py#classroom_field_dispatch",
             "docs/PUBLICATION.md#Plugin di contenuto nelle viste pubbliche"
           ]

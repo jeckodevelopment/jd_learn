@@ -290,7 +290,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/site/src/Helper/PublicContentPreparation.php#classroomLessonField](../component/site/src/Helper/PublicContentPreparation.php)
   - [component/site/src/View/Classroom/HtmlView.php#PublicContentPreparation::classroomLessonField](../component/site/src/View/Classroom/HtmlView.php)
   - [component/site/tmpl/classroom/default.php#($field['type'] ?? '') === 'editor'](../component/site/tmpl/classroom/default.php)
-  - [tests/joomla-learning.php#CORE-11: authorised classroom lesson body, transcripts and Editor fields use filtered content plugins](../tests/joomla-learning.php)
+  - [tests/joomla-learning.php#CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist](../tests/joomla-learning.php)
   - [tests/secdev02-core-native-contracts.py#classroom_field_dispatch](../tests/secdev02-core-native-contracts.py)
   - [docs/PUBLICATION.md#Plugin di contenuto nelle viste pubbliche](../docs/PUBLICATION.md)
 - `CORE-12/media_providers` — Provider media e separazione risorse protette in tutti i contesti. Sono implementati provider media e presentazione protetta in alcuni flussi; le guide documentano ancora prerequisiti e prove reali dei provider, quindi non è dimostrata la separazione delle risorse protette in tutti i contesti.
