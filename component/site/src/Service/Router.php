@@ -125,7 +125,8 @@ final class Router extends RouterView
     public function parse(&$segments)
     {
         $active = $this->menu->getActive();
-        if ($this->isLearningMenu($active, $this->app->getLanguage()->getTag())
+        if (
+            $this->isLearningMenu($active, $this->app->getLanguage()->getTag())
             && count($segments) === 2 && $segments[0] === 'classroom'
         ) {
             $id = $this->segmentId($segments[1]);
