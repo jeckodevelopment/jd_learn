@@ -6,6 +6,8 @@
 
 **SEC-P5 (28/11/2026):** risk review tecnico interno dello snapshot 79d42e5 e riesame dei sette finding; nuovo gate nella CI. I due criteri di review risultano coperti nel perimetro sorgente; NON sono penetration test indipendente, attestazione hosting o decisione go/no-go. Due blocker esterni restano aperti. Vedere `SEC_P5_RISK_REVIEW_1.0.0.md`.
 
+**VID-04 — Cloudflare Stream (PR in preparazione):** diagnostica locale read-only per i parametri, timeout manifest coerente con runtime e rimozione delle opzioni senza effetto. Nessuna cache dei metadati, così ogni token è preceduto da una nuova verifica di protezione e origini. Configurazione remota Cloudflare e player reale rimangono da verificare; nessuna promozione del requisito o delle percentuali.
+
 Prossime priorità: i criteri CORE ancora non verificabili che richiedono prove di sviluppo/CI; i collaudi manuali restano tracciati separatamente.
 
 Gli snapshot storici sottostanti documentano priorità e stime del rispettivo periodo; non rappresentano lo stato corrente e non sostituiscono il registro audit.
