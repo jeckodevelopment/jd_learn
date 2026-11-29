@@ -5900,17 +5900,17 @@
         "review": {
           "reason": "Il template aula rende l’indice di moduli e lezioni, titolo/contenuto, progressi, materiali e navigazione precedente/successiva; lezioni non disponibili restano senza link. L’indice si adatta al contenitore e resta visibile senza JavaScript. Il modulo lesson-progress mostra gli stati in salvataggio, salvato ed errore con feedback accessibile; non dichiara il completamento manuale prima della risposta del server e impedisce il doppio invio. I controlli CI includono le verifiche di navigazione, feedback e accesso HTTP. L’accettazione manuale dell’esperienza Joomla resta separata.",
           "references": [
-            "component/site/tmpl/classroom/default.php#jlms-classroom-outline",
-            "component/site/tmpl/classroom/default.php#jlms-lesson-progress",
-            "component/site/tmpl/classroom/default.php#jlms-lesson-content",
-            "component/site/tmpl/classroom/default.php#jlms-material-groups",
-            "component/site/tmpl/classroom/default.php#jlms-lesson-navigation",
+            "component/site/tmpl/classroom/default.php#id=\"jlms-classroom-outline\"",
+            "component/site/tmpl/classroom/default.php#id=\"jlms-learning-progress\"",
+            "component/site/tmpl/classroom/default.php#id=\"jlms-lesson-body\"",
+            "component/site/tmpl/classroom/default.php#id=\"jlms-material-groups\"",
+            "component/site/tmpl/classroom/default.php#id=\"jlms-lesson-navigation\"",
             "component/media/js/classroom-outline.js#syncCompact",
-            "component/media/js/lesson-progress.js#feedback",
+            "component/media/js/lesson-progress.js#const feedback",
             "component/media/css/site.css#jlms-lesson-navigation",
-            "tests/frontend-lesson-navigation.py#FE-04 manual adjacent navigation, ACL states and i18n",
-            "tests/frontend-progress-feedback.mjs#manual completion feedback states",
-            "tests/learning-http.py#lesson.begin authorization and state"
+            "tests/frontend-lesson-navigation.py#FE-04 manual adjacent navigation, ACL states and i18n: OK",
+            "tests/frontend-progress-feedback.mjs#FE-04 lesson progress save feedback",
+            "tests/learning-http.py#lesson.begin"
           ]
         }
       },
