@@ -11,7 +11,14 @@ if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable si
 f=json.loads((root.parent/'curriculum-builder-fixture.json').read_text());base='http://127.0.0.1:8093'
 class Page(HTMLParser):
  def __init__(self,html):
-  super().__init__(convert_charrefs=True);self.forms=[];self.current=None;self.base=None;self.select=None;self.multiple=False;self.links=[];self.feed(html)
+  super().__init__(convert_charrefs=True)
+  self.forms=[]
+  self.current=None
+  self.base=None
+  self.select=None
+  self.multiple=False
+  self.links=[]
+  self.feed(html)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if tag=='a' and a.get('href'):self.links.append(a['href'])
@@ -20,18 +27,24 @@ class Page(HTMLParser):
   if tag=='input' and self.current is not None and 'name' in a and 'disabled' not in a:
    if a.get('type') not in ['radio','checkbox'] or 'checked' in a:self.current['fields'][a['name']]=a.get('value','')
   if tag=='select':
-   self.select=a.get('name') if self.current is not None else None;self.multiple='multiple' in a
+   self.select=a.get('name') if self.current is not None else None
+   self.multiple='multiple' in a
   if tag=='option' and self.select and self.current is not None:
    if self.multiple:
-    if 'selected' in a:self.current['fields'].setdefault(self.select,[]).append(a.get('value',''))
-   elif self.select not in self.current['fields'] or 'selected' in a:self.current['fields'][self.select]=a.get('value','')
+    if 'selected' in a:
+     self.current['fields'].setdefault(self.select,[]).append(a.get('value',''))
+   elif self.select not in self.current['fields'] or 'selected' in a:
+    self.current['fields'][self.select]=a.get('value','')
  def handle_endtag(self,tag):
   if tag=='form':self.current=None
   if tag=='select':self.select=None
 client=build_opener(HTTPCookieProcessor(CookieJar()))
 def request(path,fields=None,expected=200):
  try:
-  with client.open(Request(urljoin(base,path),data=None if fields is None else urlencode(fields,doseq=True).encode()),timeout=25) as response:status=response.status;url=response.geturl();body=response.read().decode()
+  with client.open(Request(urljoin(base,path),data=None if fields is None else urlencode(fields,doseq=True).encode()),timeout=25) as response:
+   status=response.status
+   url=response.geturl()
+   body=response.read().decode()
  except HTTPError as error:status=error.code;url=error.geturl();body=error.read().decode()
  if status!=expected:raise RuntimeError(f'HTTP {status}, expected {expected}: '+re.sub('<[^>]+>',' ',body)[-3000:])
  return url,body
@@ -150,11 +163,13 @@ try:
  request(rules['action'],rules['fields']|{'jform[mode]':'learning','jform[sequence_mode]':'sequential'})
  snapshot=state()
  ordered_modules=sorted(snapshot[2],key=lambda m:(int(m['ordering']),int(m['id'])))
- previous=0;proposals={}
+ previous=0
+ proposals={}
  for m in ordered_modules:
   mid=int(m['id'])
-  for lesson in sorted((l for l in snapshot[3] if int(l['module_id'])==mid),key=lambda l:(int(l['ordering']),int(l['id']))):
-   if int(lesson['required'])==1:previous=int(lesson['id'])
+  for lesson in sorted((entry for entry in snapshot[3] if int(entry['module_id'])==mid),key=lambda entry:(int(entry['ordering']),int(entry['id']))):
+   if int(lesson['required'])==1:
+    previous=int(lesson['id'])
   proposals[mid]=previous
  field_name='jform[required_lesson_ids][]'
  for mid,previous in proposals.items():
