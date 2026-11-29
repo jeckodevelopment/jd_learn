@@ -210,7 +210,9 @@ try:
    check_learning_route(urljoin(target_url,next_lesson),f['route_next_lesson'])
    _,next_html,_=request(student,urljoin(target_url,next_lesson))
    expect('id="jlms-classroom"' in next_html and enrollments(next_html)=={f['route_enrollment']}
-    and 'jlms-classroom-lesson-'+str(f['route_next_lesson']) in Page(next_html).ids,
+    and any(a.get('aria-current')=='page' and
+     parse_qs(urlsplit(a['href']).query).get('lesson_id')==[str(f['route_next_lesson'])]
+     for a in Page(next_html).links),
     'classroom lesson navigation retains the latest owned enrollment')
   url,html,headers=request(student,dashboard+'&limit=50&limitstart=0')
   page=Page(html)
