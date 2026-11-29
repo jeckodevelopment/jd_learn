@@ -24,12 +24,13 @@ Eseguire con build candidata e account separati (amministratore autorizzato, doc
 
 ## Verifiche effettive di configurazione — DOC-07
 
-La dashboard amministrativa espone anche **Verifiche di configurazione**, visibili esclusivamente a un'identità Joomla corrente autorizzata con `core.manage` su `com_jlms`. I dati provengono soltanto dalla lettura locale della configurazione Scheduler e del registro dei plugin video; nessuna prova esegue un task, invia email, legge token provider o raggiunge endpoint esterni.
+La dashboard amministrativa espone anche **Verifiche di configurazione**, visibili esclusivamente a un'identità Joomla corrente autorizzata con `core.manage` su `com_jlms`. I dati provengono soltanto dalla lettura locale della configurazione Scheduler e del registro dei plugin video; nessuna prova esegue un task, invia email, legge valori dei token provider o raggiunge endpoint esterni. Per Cloudflare Stream il dashboard controlla formati e intervalli locali e marca come non verificate le protezioni remote; non tenta di leggere il segreto d'ambiente.
 
 | Controllo | Stati problematici rilevati | Risposta operativa |
 | --- | --- | --- |
 | Task Joomla | Assente, duplicato, disabilitato, regole invalide, fallito, scaduto, prossimo avvio sconosciuto | La tabella mostra il singolo stato con guida IT/EN e rimanda ai normali strumenti Joomla con permessi appropriati, senza ripetere invii |
 | Provider video | Plugin non installato, disabilitato, non registrato, prerequisiti mancanti | La guida segnala cosa verificare, senza mostrare riferimenti a segreti o consigliare di aggirare CSP, privacy o ACL |
+| Cloudflare Stream | Formati account/dominio/host, riferimento al segreto, TTL/rinnovo e timeout; protezioni remote sempre non verificate | Controllo locale senza valori segreti o richieste API; in Cloudflare verificare signed URL e origine esatta, poi collaudare player e rinnovo |
 | Stato nominale | Task operativo o provider configurato | Il messaggio indica esplicitamente che l'esito non equivale a consegna SMTP, riproduzione remota o collaudo di accettazione |
 | Stato inatteso | Valore non riconosciuto | Avviso conservativo e verifica amministrativa, mai successo implicito |
 
