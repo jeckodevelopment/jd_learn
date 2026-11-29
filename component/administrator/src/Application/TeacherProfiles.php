@@ -235,6 +235,91 @@ final class TeacherProfiles
             // Live availability gates historical text; profile edits never rewrite the snapshot.
             $result[] = $profile;
         }
+        // Resolve a linked Joomla contact portrait only after teacher visibility is confirmed.
+        $contactImages = self::publicContactImages(
+            $db,
+            $actor,
+            $language,
+            array_map(static fn(array $profile): int => (int) $profile["id"], $result),
+        );
+        foreach ($result as &$profile) {
+            $profile["contact_image"] = $contactImages[(int) $profile["id"]] ?? "";
+        }
+        unset($profile);
+
         return $result;
+    }
+
+    /**
+     * Resolve public Joomla contact images linked through a teacher's optional Joomla account.
+     * Contact account IDs and other contact details are not included in the public projection.
+     *
+     * @param array<int> $teacherIds
+     * @return array<int, string>
+     */
+    private static function publicContactImages(
+        DatabaseInterface $db,
+        User $actor,
+        string $language,
+        array $teacherIds,
+    ): array {
+        $teacherIds = array_values(array_unique(array_filter(
+            array_map("intval", $teacherIds),
+            static fn(int $id): bool => $id > 0,
+        )));
+        if (!$teacherIds) {
+            return [];
+        }
+        if (count($teacherIds) > 50) {
+            throw new \RuntimeException("COM_JLMS_TEACHER_INVALID");
+        }
+
+        $levels = array_map("intval", $actor->getAuthorisedViewLevels());
+        if (!$levels) {
+            return [];
+        }
+        $levelList = implode(",", $levels);
+        $query = $db
+            ->createQuery()
+            ->select("t.id AS teacher_id,c.image")
+            ->from("#__jlms_teachers AS t")
+            ->innerJoin("#__contact_details AS c ON c.user_id=t.user_id")
+            ->innerJoin("#__categories AS cat ON cat.id=c.catid")
+            ->whereIn("t.id", $teacherIds)
+            ->where("t.user_id>0")
+            ->where("t.state=1")
+            ->where("c.published=1")
+            ->where("c.access IN (" . $levelList . ")")
+            ->where("cat.published=1")
+            ->where("cat.extension='com_contact'")
+            ->where(
+                "NOT EXISTS (SELECT 1 FROM #__categories AS ancestor WHERE " .
+                    "ancestor.lft<=cat.lft AND ancestor.rgt>=cat.rgt AND ancestor.level>0 AND " .
+                    "(ancestor.published<>1 OR ancestor.access NOT IN (" . $levelList . ")))",
+            )
+            ->where("(c.language='*' OR c.language=:contactLanguage)")
+            ->bind(":contactLanguage", $language)
+            ->where(
+                "NOT EXISTS (SELECT 1 FROM #__categories AS ancestor WHERE " .
+                    "ancestor.lft<=cat.lft AND ancestor.rgt>=cat.rgt AND ancestor.level>0 AND " .
+                    "ancestor.language<>'*' AND ancestor.language<>:contactCategoryLanguage)",
+            )
+            ->bind(":contactCategoryLanguage", $language)
+            ->order("t.id,c.id");
+
+        $images = [];
+        foreach ($db->setQuery($query, 0, 500)->loadObjectList() as $contact) {
+            $teacherId = (int) $contact->teacher_id;
+            if (isset($images[$teacherId]) || trim((string) $contact->image) === "") {
+                continue;
+            }
+            try {
+                $images[$teacherId] = CourseArtwork::path((string) $contact->image);
+            } catch (\InvalidArgumentException $error) {
+                // Ignore invalid or remote images and retain the JD Learn profile image fallback.
+            }
+        }
+
+        return $images;
     }
 }
