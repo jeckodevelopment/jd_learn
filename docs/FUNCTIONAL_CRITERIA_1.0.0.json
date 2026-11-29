@@ -3735,10 +3735,11 @@
           "component/administrator/src/Application/CurriculumService.php",
           "tests/joomla-curriculum.php",
           "component/site/src/View/Classroom/HtmlView.php",
-          "tests/joomla-learning.php"
+          "tests/joomla-learning.php",
+          "tests/secdev02-core-native-contracts.py"
         ],
         "review": {
-          "reason": "Le descrizioni pubbliche di corso, docente, categoria e percorso e le lezioni con anteprima pubblica esplicita usano gli eventi Joomla dopo i rispettivi controlli di visibilità; ora anche il corpo di una lezione già autorizzata nell'aula esegue onContentPrepare solo se non è bloccata da calendario o prerequisiti. Test e view rifiltrano l'HTML dopo i plugin. Restano non attestati gli altri contesti e flussi di authoring richiesti da CORE-11.",
+          "reason": "Le descrizioni pubbliche di corso, docente, categoria e percorso e le lezioni con anteprima pubblica esplicita usano gli eventi Joomla dopo i rispettivi controlli; anche il corpo autorizzato dell'aula esegue onContentPrepare solo se non è bloccato da calendario o prerequisiti. La PR #1127 candidata estende lo stesso dispatch alle trascrizioni audio/video: filtro HTML prima e dopo, contesto lezione e metadati editoriali minimi. Restano non attestati gli altri contesti e flussi di authoring richiesti da CORE-11; nessuna promozione del criterio.",
           "references": [
             "component/site/src/View/Category/HtmlView.php#PublicContentPreparation::html",
             "component/site/tmpl/category/default.php#jlms-category-description",
@@ -3749,7 +3750,9 @@
             "component/administrator/src/Application/CurriculumService.php#L1-L35",
             "tests/joomla-curriculum.php#L1-L30",
             "component/site/src/View/Classroom/HtmlView.php#PublicContentPreparation::classroomLessonBody",
-            "tests/joomla-learning.php#CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist"
+            "component/site/src/View/Classroom/HtmlView.php#classroomLessonTranscript",
+            "tests/joomla-learning.php#CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist",
+            "tests/secdev02-core-native-contracts.py#CORE-11 transcript dispatch follows classroom access guards"
           ]
         }
       }

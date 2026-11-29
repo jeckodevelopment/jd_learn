@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Site\View\Classroom;
 
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Jlms\Component\Jlms\Site\Helper\PublicContentPreparation;
 
 final class HtmlView extends BaseHtmlView
 {
@@ -28,6 +29,23 @@ final class HtmlView extends BaseHtmlView
                 $lesson->body,
                 $lesson
             );
+            $transcriptField = match ((string) ($lesson->kind ?? '')) {
+                'video' => 'video_transcript',
+                'audio' => 'audio_transcript',
+                default => null,
+            };
+            if (
+                $transcriptField !== null
+                && is_string($lesson->{$transcriptField} ?? null)
+                && $lesson->{$transcriptField} !== ''
+            ) {
+                $lesson->{$transcriptField} =
+                    PublicContentPreparation::classroomLessonTranscript(
+                        (int) $lesson->id,
+                        $lesson->{$transcriptField},
+                        $lesson
+                    );
+            }
         }
         $app = \Joomla\CMS\Factory::getApplication();
         $this->materials = (!empty($this->item['lesson']->prerequisite_blocked) || !empty($this->item['lesson']
