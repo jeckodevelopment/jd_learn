@@ -96,7 +96,7 @@ export class VideoMetadataEditor {
           }
           return;
         }
-        sample().catch(() => { if (generation === this.generation) this.message('failed'); });
+        sample().catch(() => { if (generation === this.generation && this.poller !== null) this.message('failed'); });
       }, 500);
      } catch (error) {
       if (generation === this.generation && error.name !== 'AbortError') {
