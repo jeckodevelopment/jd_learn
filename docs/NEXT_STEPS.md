@@ -1,4 +1,4 @@
-**VID-06 — errori runtime dei provider (PR in preparazione):** mappature sicure e localizzate per YouTube, Vimeo e Cloudflare Stream; suite CI con SDK simulati. Restano da collaudare account e contenuti reali, CSP, browser e CMP. Criterio e percentuali non promossi.
+**VID-06 — errori runtime dei provider (PR [#1125 candidata](https://github.com/jeckodevelopment/jd_learn/pull/1125)):** mappature sicure e localizzate per YouTube, Vimeo e Cloudflare Stream; suite CI con SDK simulati. Restano da collaudare account e contenuti reali, CSP, browser e CMP. Criterio e percentuali non promossi.
 
 # Prossimi passi verso JD Learn 1.0.0
 
