@@ -246,6 +246,15 @@ final class HtmlView extends BaseHtmlView
                 throw new \RuntimeException(Text::_('COM_JLMS_RESOURCE_NOT_FOUND'), 404);
             }
             $lessonData['module_id'] = $this->selectedModule;
+            $proposals = [];
+            if (
+                $this->editorMode === 'lesson' && !$editLesson
+                && ($this->teachingRules['sequence_mode'] ?? '') === 'sequential'
+            ) {
+                $proposals = TeachingRules::prerequisiteProposals($this->outline['modules'], $this->outline['lessons']);
+                $previous = $proposals[$this->selectedModule] ?? 0;
+                $lessonData['required_lesson_ids'] = $previous ? [$previous] : [];
+            }
             $prerequisiteField = new \SimpleXMLElement(('<field name="required_lesson_ids" type="list" '
                 . 'label="COM_JLMS_LESSON_PREREQUISITES" multiple="true" size="6" />'));
             foreach ($this->outline['lessons'] as $candidate) {
@@ -413,6 +422,9 @@ final class HtmlView extends BaseHtmlView
                         $moduleData = array_replace($moduleData, array_intersect_key($safe, ['title' => true]));
                     } else {
                         $lessonData = array_replace($lessonData, $safe);
+                        // Never reapply a proposal after the author submits an empty selection.
+                        $lessonData['required_lesson_ids'] = $safe['required_lesson_ids'] ?? [];
+                        $proposals = [];
                     }
                 }
             }
@@ -443,6 +455,9 @@ final class HtmlView extends BaseHtmlView
                 $this->rulesForm->bind($data);
             }
             if ($this->editorMode === 'lesson') {
+                if ($proposals) {
+                    $this->getDocument()->addScriptOptions('com_jlms.prerequisiteProposals', $proposals);
+                }
                 $this->getDocument()->getWebAssetManager()->useScript('com_jlms.videoMetadata');
                 $this->getDocument()->addScriptOptions('com_jlms.videoMetadata', [
                     'url' => \Joomla\CMS\Router\Route::link('administrator', ('index.php?option=' .
