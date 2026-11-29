@@ -187,7 +187,7 @@ $wrongLanguage = $saveCategory([
 $preparedCategoryEvents = [];
 $app->getDispatcher()->addListener(
     'onContentPrepare',
-    static function (\\Joomla\\CMS\\Event\\Content\\ContentPrepareEvent $event) use (&$preparedCategoryEvents, $en): void {
+    static function (\Joomla\CMS\Event\Content\ContentPrepareEvent $event) use (&$preparedCategoryEvents, $en): void {
         if ($event->getContext() !== 'com_jlms.category') {
             return;
         }
@@ -201,7 +201,7 @@ $app->getDispatcher()->addListener(
     }
 );
 $publicCategory = $catalog->category($guest, "en-GB", $en);
-$preparedCategory = \\Jlms\\Component\\Jlms\\Site\\Helper\\PublicContentPreparation::html(
+$preparedCategory = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::html(
     'com_jlms.category',
     $en,
     '<p>CI_PUBLIC_CATEGORY_PLUGIN_MARKER</p><script>CI_CATEGORY_INPUT_SCRIPT</script>',
