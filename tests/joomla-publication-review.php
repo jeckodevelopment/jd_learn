@@ -379,18 +379,12 @@ $enrollment = static function (
     $db,
     $course,
     $actorId,
-    $now
+    $now,
+    $subjectKey
 ): int {
     $record = (object)[
         'user_id' => $actorId,
-        'subject_key' => sprintf(
-            '%08x-%04x-4%03x-a%03x-%012x',
-            random_int(0, 0xffffffff),
-            random_int(0, 0xffff),
-            random_int(0, 0xfff),
-            random_int(0, 0xfff),
-            random_int(0, 0xffffffffffff)
-        ),
+        'subject_key' => $subjectKey,
         'course_id' => $course,
         'course_version_id' => $versionId,
         'edition_id' => $editionId,
@@ -415,6 +409,20 @@ $enrollment = static function (
 };
 $sourceEdition = $edition($current, 'source');
 $targetEdition = $edition($draft, 'target');
+$subjectKey = (string)$db->setQuery('SELECT subject_key FROM #__jlms_subjects WHERE user_id = ' . $actorId)
+    ->loadResult();
+if ($subjectKey === '') {
+    $subjectKey = sprintf(
+        '%08x-%04x-4%03x-a%03x-%012x',
+        random_int(0, 0xffffffff),
+        random_int(0, 0xffff),
+        random_int(0, 0xfff),
+        random_int(0, 0xfff),
+        random_int(0, 0xffffffffffff)
+    );
+    $subject = (object)['subject_key' => $subjectKey,'user_id' => $actorId,'created_at' => $now];
+    $db->insertObject('#__jlms_subjects', $subject);
+}
 $sourceEnrollment = $enrollment($current, $sourceEdition, 'migrated');
 $targetEnrollment = $enrollment($draft, $targetEdition, 'active');
 $migration = (object)[
