@@ -462,6 +462,19 @@ $filteredPathways = array_map(
     $pathwayListItems(['category_id' => (string) $categoryId])
 );
 $check(in_array($pathwayId, $filteredPathways, true), 'CORE-20: pathway list filters by category');
+$check($categoryId !== 1, 'CORE-20: fixture separates category ID from viewing level');
+$combinedPathways = array_map(
+    static fn($item): int => (int) $item->id,
+    $pathwayListItems(['category_id' => (string) $categoryId, 'access' => '1'])
+);
+$check(in_array($pathwayId, $combinedPathways, true), 'CORE-20: combined filters bind independent values');
+$check(
+    $pathwayListItems(['category_id' => '99999999', 'access' => '1', 'search' => (string) $pathwayId]) === [],
+    'CORE-20: access filter cannot overwrite a mismatched category filter'
+);
+$check($pathwayListItems(['search' => 'CI%learning pathway']) === [], 'CORE-20: pathway wildcard is literal');
+$check($pathwayListItems(['search' => 'CI_learning pathway']) === [], 'CORE-20: pathway underscore is literal');
+$check($pathwayListItems(['search' => str_repeat('a', 201)]) === [], 'CORE-20: overlong search is rejected');
 $detail = $service->detail($operator, 'en-GB', $pathwayId);
 $check(
     count($detail['courses']) === 2 && $detail['courses'][0]['id'] === $courseId,

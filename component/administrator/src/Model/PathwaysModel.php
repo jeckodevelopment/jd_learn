@@ -115,26 +115,33 @@ final class PathwaysModel extends ListModel
 
         $search = trim((string) $this->getState('filter.search', ''));
         if ($search !== '') {
-            $pattern = '%' . $db->escape(substr($search, 0, 200), true) . '%';
-            $query->where(
-                '(p.title LIKE :search_title OR p.alias LIKE :search_alias OR CAST(p.id AS CHAR) = :search_id)'
-            );
-            $query->bind(':search_title', $pattern);
-            $query->bind(':search_alias', $pattern);
-            $searchId = trim($search);
-            $query->bind(':search_id', $searchId);
+            if (preg_match('//u', $search) !== 1 || mb_strlen($search) > 200) {
+                $query->where('1=0');
+            } else {
+                $pattern = '%' . strtr($search, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
+                $query->where(
+                    "(p.title LIKE :search_title ESCAPE '!' OR p.alias LIKE :search_alias ESCAPE '!' "
+                    . 'OR CAST(p.id AS CHAR) = :search_id)'
+                );
+                $query->bind(':search_title', $pattern);
+                $query->bind(':search_alias', $pattern);
+                $searchId = $search;
+                $query->bind(':search_id', $searchId);
+            }
         }
 
         $filters = [
             'category_id' => ['p.catid', ParameterType::INTEGER],
             'access' => ['p.access', ParameterType::INTEGER],
         ];
+        $filterIds = [];
         foreach ($filters as $name => [$column, $type]) {
             $value = (string) $this->getState('filter.' . $name, '');
             if ($value !== '') {
-                $id = preg_match('/^[1-9][0-9]{0,9}$/D', $value) ? (int) $value : -1;
+                // Joomla binds by reference: each filter needs its own stable slot.
+                $filterIds[$name] = preg_match('/^[1-9][0-9]{0,9}$/D', $value) ? (int) $value : -1;
                 $query->where($column . ' = :' . $name);
-                $query->bind(':' . $name, $id, $type);
+                $query->bind(':' . $name, $filterIds[$name], $type);
             }
         }
 

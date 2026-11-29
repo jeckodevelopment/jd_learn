@@ -81,9 +81,9 @@ final class TeachersModel extends ListModel
             ->leftJoin($db->quoteName('#__languages', 'lang') . ' ON lang.lang_code = a.language')
             ->leftJoin('(' . (string) $courseCounts . ') AS teacher_courses ON teacher_courses.teacher_id = a.id');
         if (!$fresh->authorise('jlms.teachers.manage', 'com_jlms')) {
-            $id = (int) $fresh->id;
+            $actorId = (int) $fresh->id;
             $query->where('(a.created_by = :actor OR a.user_id = :linked)')
-                ->bind(':actor', $id, ParameterType::INTEGER)->bind(':linked', $id, ParameterType::INTEGER);
+                ->bind(':actor', $actorId, ParameterType::INTEGER)->bind(':linked', $actorId, ParameterType::INTEGER);
         }
         foreach (self::FILTERS as $name) {
             $value = trim((string) $this->getState('filter.' . $name, ''));
@@ -99,12 +99,12 @@ final class TeachersModel extends ListModel
                     continue;
                 }
                 if (preg_match('/^id:([1-9][0-9]{0,9})$/iD', $value, $match)) {
-                    $id = (int) $match[1];
-                    $query->where('a.id = :search_id')->bind(':search_id', $id, ParameterType::INTEGER);
+                    $searchId = (int) $match[1];
+                    $query->where('a.id = :search_id')->bind(':search_id', $searchId, ParameterType::INTEGER);
                 } else {
-                    $search = '%' . $db->escape($value, true) . '%';
-                    $query->where('(a.title LIKE :title OR a.alias LIKE :alias)')->bind(':title', $search)
-                        ->bind(':alias', $search);
+                    $search = '%' . strtr($value, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
+                    $query->where("(a.title LIKE :title ESCAPE '!' OR a.alias LIKE :alias ESCAPE '!')")
+                        ->bind(':title', $search)->bind(':alias', $search);
                 }
             } elseif ($name === 'created_by') {
                 if (!preg_match('/^[1-9][0-9]{0,9}$/D', $value)) {
