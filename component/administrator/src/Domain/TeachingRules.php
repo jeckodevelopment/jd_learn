@@ -39,6 +39,31 @@ final class TeachingRules
         return $rules;
     }
 
+    /**
+     * Proposal for a new lesson appended to each module in outline order.
+     * Optional activities do not interrupt the required-activity chain.
+     *
+     * @return array<int, int>
+     */
+    public static function prerequisiteProposals(array $modules, array $lessons): array
+    {
+        $lastByModule = [];
+        foreach ($lessons as $lesson) {
+            if ((int) $lesson->required === 1) {
+                $lastByModule[(int) $lesson->module_id] = (int) $lesson->id;
+            }
+        }
+
+        $proposals = [];
+        $previous = 0;
+        foreach ($modules as $module) {
+            $moduleId = (int) $module->id;
+            $previous = $lastByModule[$moduleId] ?? $previous;
+            $proposals[$moduleId] = $previous;
+        }
+        return $proposals;
+    }
+
     public static function basisPoints(mixed $value): int
     {
         if (
