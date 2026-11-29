@@ -181,6 +181,38 @@ $wrongLanguage = $saveCategory([
     "parent_id" => $en,
     "language" => "it-IT",
 ]);
+
+// CORE-11: category descriptions use the same native content-plugin pipeline
+// only after the public category projection has applied visibility and language.
+$preparedCategoryEvents = [];
+$app->getDispatcher()->addListener(
+    'onContentPrepare',
+    static function (\Joomla\CMS\Event\Content\ContentPrepareEvent $event) use (&$preparedCategoryEvents, $en): void {
+        if ($event->getContext() !== 'com_jlms.category') {
+            return;
+        }
+        $item = $event->getItem();
+        $preparedCategoryEvents[] = [(int) $item->id, $event->getContext()];
+        $item->text = str_replace(
+            'CI_PUBLIC_CATEGORY_PLUGIN_MARKER',
+            '<strong>PREPARED_CATEGORY_MARKER</strong><script>CI_PUBLIC_CATEGORY_SCRIPT</script>',
+            $item->text
+        );
+    }
+);
+$publicCategory = $catalog->category($guest, "en-GB", $en);
+$preparedCategory = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::html(
+    'com_jlms.category',
+    $en,
+    '<p>CI_PUBLIC_CATEGORY_PLUGIN_MARKER</p><script>CI_CATEGORY_INPUT_SCRIPT</script>',
+    $publicCategory
+);
+catExpect(
+    $preparedCategoryEvents === [[$en, 'com_jlms.category']]
+        && str_contains($preparedCategory, '<strong>PREPARED_CATEGORY_MARKER</strong>')
+        && !str_contains($preparedCategory, '<script>'),
+    'CORE-11: visible category descriptions dispatch Joomla content plugins and reapply the HTML allowlist'
+);
 $grandchild = $saveCategory([
     "title" => "HIDDEN_TAXONOMY_GRANDCHILD",
     "alias" => "taxonomy-grandchild",

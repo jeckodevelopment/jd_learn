@@ -72,6 +72,29 @@ def validate(root: Path) -> list[str]:
         or "($field->type ?? '') !== 'editor'" not in teacher_view
     ):
         errors.append("CORE-11: public course/teacher editor fields must run content plugins after field filtering")
+    category_view = (root / "component/site/src/View/Category/HtmlView.php").read_text(encoding="utf-8")
+    lesson_preview_model = (root / "component/site/src/Model/LessonpreviewModel.php").read_text(
+        encoding="utf-8"
+    )
+    category_authorization = category_view.find("getCatalogService()->category(")
+    category_dispatch = category_view.find("PublicContentPreparation::html(")
+    if (
+        category_authorization < 0
+        or category_dispatch < 0
+        or category_authorization > category_dispatch
+        or "if ($guestCategory)" not in category_view
+    ):
+        errors.append("CORE-11: category content plugins must run only after public category authorization")
+    preview_authorization = lesson_preview_model.find("$service->publicLessonPreview(")
+    preview_dispatch = lesson_preview_model.find("PublicContentPreparation::publicLessonPreview(")
+    if (
+        preview_authorization < 0
+        or preview_dispatch < 0
+        or preview_authorization > preview_dispatch
+        or "$lesson->id" not in lesson_preview_model[preview_dispatch:]
+        or "$lesson" not in lesson_preview_model[preview_dispatch:]
+    ):
+        errors.append("CORE-11: public lesson preview content plugins must follow the preview access gate")
     classroom_dispatch = classroom_view.find("PublicContentPreparation::classroomLessonBody(")
     classroom_transcript_dispatch = classroom_view.find(
         "PublicContentPreparation::classroomLessonTranscript("
