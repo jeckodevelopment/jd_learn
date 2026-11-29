@@ -8,6 +8,7 @@ use Joomla\CMS\User\User;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Jlms\Component\Jlms\Administrator\Domain\QuestionDefinition;
+use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
 
 /** Draft authoring only: no publication, attempts, grades or student credit. */
 final class QuizAuthoringService
@@ -102,8 +103,7 @@ final class QuizAuthoringService
         $lessons = [];
         $sequenceMode = 'free';
         if ($v->status === 'draft') {
-            $sequenceMode = \Jlms\Component\Jlms\Administrator\Domain\TeachingRules::decode($v->rules_json)
-                ['sequence_mode'];
+            $sequenceMode = TeachingRules::decode($v->rules_json)['sequence_mode'];
             $q = $this->db->createQuery()->select('id, module_id, title, required')
                 ->from('#__jlms_lessons')->where('course_version_id = :version')
                 ->bind(':version', $version, ParameterType::INTEGER)->order('ordering, id');
