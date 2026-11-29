@@ -6,20 +6,21 @@
   "counts": {
     "Stato implementazione": {
       "Completata": 48,
-      "Parziale": 160,
-      "Non iniziata": 6
+      "Parziale": 176,
+      "Non iniziata": 25
     },
     "Perimetro 1.0.0": {
       "1.0.0": 174,
-      "Misto": 40
+      "Misto": 40,
+      "Fase 2": 35
     },
     "Accettazione Joomla": {
       "Parziale": 10,
-      "Non eseguita": 204
+      "Non eseguita": 239
     },
     "Verifica automatica": {
-      "Superata": 174,
-      "Non eseguita": 40
+      "Superata": 190,
+      "Non eseguita": 59
     }
   },
   "implementation_progress": {
