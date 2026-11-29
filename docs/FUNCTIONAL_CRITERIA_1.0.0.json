@@ -3750,7 +3750,6 @@
             "component/administrator/src/Application/CurriculumService.php#L1-L35",
             "tests/joomla-curriculum.php#L1-L30",
             "component/site/src/View/Classroom/HtmlView.php#PublicContentPreparation::classroomLessonBody",
-            "tests/joomla-learning.php#CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist",
             "component/site/src/View/Classroom/HtmlView.php#classroomLessonTranscript",
             "tests/joomla-learning.php#CORE-11: authorised classroom lesson body and audio/video transcripts dispatch content plugins and reapply the HTML allowlist",
             "tests/secdev02-core-native-contracts.py#CORE-11 transcript dispatch follows classroom access guards"
