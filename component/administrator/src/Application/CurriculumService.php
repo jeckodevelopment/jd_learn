@@ -924,65 +924,10 @@ final class CurriculumService
         return $fields;
     }
 
-    /** Replace the prerequisite edges for one lesson and reject references outside this draft or cycles. */
+    /** Replace validated edges within the authorized draft transaction. */
     private function savePrerequisites(int $versionId, int $lessonId, array $requiredLessons): void
     {
-        if (in_array($lessonId, $requiredLessons, true)) {
-            throw new \DomainException('COM_JLMS_PREREQUISITE_CYCLE');
-        }
-        $ids = array_map('intval', array_column($this->listRows(
-            'lessons',
-            'course_version_id',
-            $versionId,
-            5001
-        ), 'id'));
-        if (count($ids) > 5000 || !in_array($lessonId, $ids, true)) {
-            throw new \DomainException('COM_JLMS_OUTLINE_LIMIT');
-        }
-        foreach ($requiredLessons as $requiredId) {
-            if (!in_array($requiredId, $ids, true)) {
-                throw new \DomainException('COM_JLMS_RESOURCE_NOT_FOUND');
-            }
-        }
-        $edges = [];
-        $q = $this->db->createQuery()->select('lesson_id, required_lesson_id')->from('#__jlms_prerequisites')
-            ->where('course_version_id = :version')->bind(':version', $versionId, ParameterType::INTEGER);
-        $existingEdges = $this->db->setQuery($q, 0, 25001)->loadObjectList();
-        if (count($existingEdges) > 25000) {
-            throw new \DomainException('COM_JLMS_OUTLINE_LIMIT');
-        }
-        foreach ($existingEdges as $edge) {
-            if ((int) $edge->lesson_id !== $lessonId) {
-                $edges[(int) $edge->lesson_id][] = (int) $edge->required_lesson_id;
-            }
-        }
-        $edges[$lessonId] = $requiredLessons;
-        $state = [];
-        $visit = function (int $node) use (&$visit, &$state, $edges): void {
-            if (($state[$node] ?? 0) === 1) {
-                throw new \DomainException('COM_JLMS_PREREQUISITE_CYCLE');
-            }
-            if (($state[$node] ?? 0) === 2) {
-                return;
-            }
-            $state[$node] = 1;
-            foreach ($edges[$node] ?? [] as $parent) {
-                $visit((int) $parent);
-            }
-            $state[$node] = 2;
-        };
-        foreach ($ids as $node) {
-            $visit($node);
-        }
-        $delete = $this->db->createQuery()->delete('#__jlms_prerequisites')->where('lesson_id = :lesson')
-            ->where('course_version_id = :version')
-                ->bind(':lesson', $lessonId, ParameterType::INTEGER)
-                ->bind(':version', $versionId, ParameterType::INTEGER);
-        $this->db->setQuery($delete)->execute();
-        foreach ($requiredLessons as $requiredId) {
-            $this->db->insertObject('#__jlms_prerequisites', (object) ['course_version_id' => $versionId,
-                'lesson_id' => $lessonId, 'required_lesson_id' => $requiredId]);
-        }
+        (new PrerequisiteEdges($this->db))->replace($versionId, $lessonId, $requiredLessons);
     }
 
     /** Persist configured lesson fields through Joomla's field model in the same transaction. */
