@@ -12,11 +12,12 @@ const root={hidden:true,querySelector:sel=>sel==='[role="status"]'?status:sel===
 const form={elements:{namedItem:name=>controls[name.slice(6,-1)]},querySelector:()=>root};
 const host={location:new URL('https://school.example/administrator/index.php'),addEventListener(){}};
 let calls=0,imports=0,destroyed=0;
-const config={policy:'site_consent',url:'/metadata',labels:{consent:'consent',detected:'Duration %s',play:'play',loading:'loading',failed:'failed',youtube_referrer:'YouTube site identification failed',youtube_csp:'CSP blocked',youtube_timeout:'YouTube timeout',server_unavailable:'Server unavailable',network_error:'Network failure',response_error:'Invalid response',adapter_error:'Local player module missing',player_error:'Player startup failed'}};
+const config={policy:'site_consent',url:'/metadata',labels:{consent:'consent',detected:'Duration %s',play:'play',loading:'loading',failed:'failed',metadata_unavailable:'Duration unavailable after timeout',youtube_referrer:'YouTube site identification failed',youtube_csp:'CSP blocked',youtube_timeout:'YouTube timeout',server_unavailable:'Server unavailable',network_error:'Network failure',response_error:'Invalid response',adapter_error:'Local player module missing',player_error:'Player startup failed'}};
 const ticket='a'.repeat(64);
 globalThis.FormData=class extends Array{constructor(){super(['jform[source_reference]',controls.source_reference.value],['jform[body]','private text'],['task','lesson.save'],['b'.repeat(32),'1']);}};
 const transport=async(_url,options)=>{calls++;check(options.body.get('task'),'lesson.metadata');check(options.body.has('jform[body]'),false);check(options.body.get('b'.repeat(32)),'1');return {ok:true,json:async()=>({success:true,data:{provider:'youtube',duration_ms:null,ticket,options:{reference:'dQw4w9WgXcQ'},adapter_url:'/media/plg_jlmsvideo_youtube/js/player.js'}})};};
 const editor=new VideoMetadataEditor(form,config,host,transport,async()=>{imports++;return {create:async()=>({sample:async()=>({duration_ms:12000}),destroy:async()=>{destroyed++;}})};});
+clearTimeout(editor.timer); // Keep the constructor's deferred probe from racing the controlled cases.
 await editor.probe(editor.generation);check(calls,0);check(imports,0);
 config.policy='embed';await editor.probe(editor.generation);clearTimeout(editor.timer);clearInterval(editor.poller);
 check(controls.duration_ticket.value,ticket);check(controls.sdk_duration_ms.value,'12000');check(imports,1);
@@ -55,6 +56,21 @@ check(status.textContent,'Local player module missing');
 editor.importer=async()=>({create:async()=>{throw Error('unexpected SDK problem');}});
 await editor.probe(editor.generation);
 check(status.textContent,'Player startup failed');
+// A player that remains at duration=0 must finish with a useful manual-fallback
+// message instead of leaving the author at the misleading "preview ready" state.
+const realSetInterval=globalThis.setInterval,realClearInterval=globalThis.clearInterval;
+let pollCallback=null,pollId=0,clearedPollId=null;
+globalThis.setInterval=callback=>{pollCallback=callback;pollId++;return pollId;};
+globalThis.clearInterval=id=>{clearedPollId=id;};
+editor.transport=async()=>({ok:true,status:200,json:async()=>({success:true,data:{provider:'youtube',duration_ms:null,ticket,options:{reference:'dQw4w9WgXcQ'},adapter_url:'/media/plg_jlmsvideo_youtube/js/player.js'}})});
+editor.importer=async()=>({create:async()=>({sample:async()=>({duration_ms:0}),destroy:async()=>{}})});
+let timeoutMessage=''; const report=editor.message.bind(editor); editor.message=function(key){report(key);if(key==='metadata_unavailable')timeoutMessage=this.status.textContent;};
+await editor.probe(editor.generation);
+check(status.textContent,'play');check(typeof pollCallback,'function');
+editor.player=null; // Prevent asynchronous SDK samples from racing the timeout-only assertion.
+for(let index=0;index<181;index++){pollCallback();await Promise.resolve();}
+check(timeoutMessage,'Duration unavailable after timeout');check(clearedPollId,pollId);check(editor.poller,null);
+editor.clear();globalThis.setInterval=realSetInterval;globalThis.clearInterval=realClearInterval;
 // Safari/WebKit may reject a native fetch called with the VideoMetadataEditor receiver.
 const originalFetch = globalThis.fetch;
 let nativeCalls = 0;

@@ -454,6 +454,7 @@ final class HtmlView extends BaseHtmlView
                              'COM_JLMS_VIDEO_DURATION_LOADING','play' => 'COM_JLMS_VIDEO_DURATION_PLAY',
                         'failed' => 'COM_JLMS_VIDEO_METADATA_FAILED','consent' =>
                              'COM_JLMS_VIDEO_DURATION_CONSENT','manual' => 'COM_JLMS_VIDEO_DURATION_MANUAL_HELP',
+                        'metadata_unavailable' => 'COM_JLMS_VIDEO_METADATA_DURATION_UNAVAILABLE',
                         'local' => 'COM_JLMS_VIDEO_DURATION_LOCAL','source' => 'COM_JLMS_VIDEO_DURATION_SOURCE',
                         'youtube_csp' => 'COM_JLMS_VIDEO_YOUTUBE_CSP','youtube_sdk' => 'COM_JLMS_VIDEO_YOUTUBE_SDK',
                         'youtube_referrer' => 'COM_JLMS_VIDEO_YOUTUBE_REFERRER','youtube_embed'
