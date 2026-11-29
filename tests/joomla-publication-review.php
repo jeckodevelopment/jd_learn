@@ -350,7 +350,12 @@ $now = gmdate('Y-m-d H:i:s');
 $edition = static function (
     int $versionId,
     string $suffix
-) use ($db, $course, $actorId, $now): int {
+) use (
+    $db,
+    $course,
+    $actorId,
+    $now
+): int {
     $record = (object)[
         'course_id' => $course,
         'course_version_id' => $versionId,
