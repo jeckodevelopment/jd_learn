@@ -227,7 +227,10 @@ final class HtmlView extends BaseHtmlView
                     ? $streamParams : [];
                 array_push(
                     $this->configurationDiagnostics,
-                    ...ConfigurationDiagnostics::cloudflareStream($streamParams)
+                    ...ConfigurationDiagnostics::cloudflareStream(
+                        $streamParams,
+                        (int) ($extensionMap['cloudflarestream']->enabled ?? 0) === 1
+                    )
                 );
             }
             array_push(
