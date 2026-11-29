@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **757**.
 
-- Implementati: **519**.
+- Implementati: **520**.
 - Mancanti con lacuna accertata: **6**.
-- Esaminati con esito non verificabile: **232**.
+- Esaminati con esito non verificabile: **231**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -480,10 +480,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/site/src/Model/CategoryModel.php#L1-L28](../component/site/src/Model/CategoryModel.php#L1-L28)
   - [tests/joomla-categories.php#L1-L30](../tests/joomla-categories.php#L1-L30)
   - [docs/CATEGORIES.md#L31-L35](../docs/CATEGORIES.md#L31-L35)
-- `SCR-06/criterion_01` — Indice moduli/lezioni, titolo, contenuto, materiali, avanzamento, precedente/successiva e indicatore salvataggio. L'aula espone indice, lezione, materiali, navigazione e feedback del progresso in viste specifiche; il criterio combina tutti questi elementi e indicatore di salvataggio, per i quali non è attestata una verifica completa dell'intera esperienza.
-  - [component/site/tmpl/classroom/default.php#L43-L53](../component/site/tmpl/classroom/default.php#L43-L53)
-  - [component/site/tmpl/classroom/default.php#L130-L151](../component/site/tmpl/classroom/default.php#L130-L151)
-  - [docs/LEARNING.md#L35-L41](../docs/LEARNING.md#L35-L41)
 - `SCR-06/criterion_04` — Per video richiesti il pulsante non sostituisce la soglia, salvo scelta editoriale esplicita di regola manuale. La soglia video è applicata dal servizio di progresso e il pulsante manuale è distinto dal tracking; non è attestata tutta la matrice delle eccezioni editoriali con soglia e regola manuale esplicita.
   - [docs/VIDEO.md#L43-L43](../docs/VIDEO.md#L43-L43)
   - [tests/joomla-video.php#L110-L140](../tests/joomla-video.php#L110-L140)
@@ -1293,6 +1289,18 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `SCR-05/criterion_05` — Stato vuoto con collegamento al catalogo autorizzato. La vista I miei corsi include già il collegamento localizzato al catalogo nello stato vuoto; il markup usa Route Joomla e il criterio era rimasto erroneamente missing dopo il fix. La verifica sul sito Joomla resta distinta dall'implementazione.
   - [component/site/tmpl/dashboard/_courses.php#jlms-dashboard-empty-catalog](../component/site/tmpl/dashboard/_courses.php)
   - [component/site/tmpl/mycourses/default.php#_courses.php](../component/site/tmpl/mycourses/default.php)
+- `SCR-06/criterion_01` — Indice moduli/lezioni, titolo, contenuto, materiali, avanzamento, precedente/successiva e indicatore salvataggio. Il template aula rende l’indice di moduli e lezioni, titolo/contenuto, progressi, materiali e navigazione precedente/successiva; lezioni non disponibili restano senza link. L’indice si adatta al contenitore e resta visibile senza JavaScript. Il modulo lesson-progress mostra gli stati in salvataggio, salvato ed errore con feedback accessibile; non dichiara il completamento manuale prima della risposta del server e impedisce il doppio invio. I controlli CI includono le verifiche di navigazione, feedback e accesso HTTP. L’accettazione manuale dell’esperienza Joomla resta separata.
+  - [component/site/tmpl/classroom/default.php#jlms-classroom-outline](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#jlms-lesson-progress](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#jlms-lesson-content](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#jlms-material-groups](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#jlms-lesson-navigation](../component/site/tmpl/classroom/default.php)
+  - [component/media/js/classroom-outline.js#syncCompact](../component/media/js/classroom-outline.js)
+  - [component/media/js/lesson-progress.js#feedback](../component/media/js/lesson-progress.js)
+  - [component/media/css/site.css#jlms-lesson-navigation](../component/media/css/site.css)
+  - [tests/frontend-lesson-navigation.py#FE-04 manual adjacent navigation, ACL states and i18n](../tests/frontend-lesson-navigation.py)
+  - [tests/frontend-progress-feedback.mjs#manual completion feedback states](../tests/frontend-progress-feedback.mjs)
+  - [tests/learning-http.py#lesson.begin authorization and state](../tests/learning-http.py)
 - `SCR-06/criterion_03` — per testi/documenti/audio, pulsante Segna come completata. Per le lezioni per cui il progresso manuale è applicabile, il template aula rende il POST protetto di completamento e il servizio aggiorna la stessa riga di progresso; il contratto esclude accredito al semplice accesso.
   - [component/site/tmpl/classroom/default.php#L110-L121](../component/site/tmpl/classroom/default.php#L110-L121)
   - [docs/LEARNING.md#L35-L35](../docs/LEARNING.md#L35-L35)

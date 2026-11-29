@@ -5887,17 +5887,30 @@
       {
         "id": "criterion_01",
         "label": "Indice moduli/lezioni, titolo, contenuto, materiali, avanzamento, precedente/successiva e indicatore salvataggio",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "component/site/tmpl/classroom/default.php",
-          "docs/LEARNING.md"
+          "component/media/js/classroom-outline.js",
+          "component/media/js/lesson-progress.js",
+          "component/media/css/site.css",
+          "tests/frontend-lesson-navigation.py",
+          "tests/frontend-progress-feedback.mjs",
+          "tests/learning-http.py"
         ],
         "review": {
-          "reason": "L'aula espone indice, lezione, materiali, navigazione e feedback del progresso in viste specifiche; il criterio combina tutti questi elementi e indicatore di salvataggio, per i quali non è attestata una verifica completa dell'intera esperienza.",
+          "reason": "Il template aula rende l’indice di moduli e lezioni, titolo/contenuto, progressi, materiali e navigazione precedente/successiva; lezioni non disponibili restano senza link. L’indice si adatta al contenitore e resta visibile senza JavaScript. Il modulo lesson-progress mostra gli stati in salvataggio, salvato ed errore con feedback accessibile; non dichiara il completamento manuale prima della risposta del server e impedisce il doppio invio. I controlli CI includono le verifiche di navigazione, feedback e accesso HTTP. L’accettazione manuale dell’esperienza Joomla resta separata.",
           "references": [
-            "component/site/tmpl/classroom/default.php#L43-L53",
-            "component/site/tmpl/classroom/default.php#L130-L151",
-            "docs/LEARNING.md#L35-L41"
+            "component/site/tmpl/classroom/default.php#jlms-classroom-outline",
+            "component/site/tmpl/classroom/default.php#jlms-lesson-progress",
+            "component/site/tmpl/classroom/default.php#jlms-lesson-content",
+            "component/site/tmpl/classroom/default.php#jlms-material-groups",
+            "component/site/tmpl/classroom/default.php#jlms-lesson-navigation",
+            "component/media/js/classroom-outline.js#syncCompact",
+            "component/media/js/lesson-progress.js#feedback",
+            "component/media/css/site.css#jlms-lesson-navigation",
+            "tests/frontend-lesson-navigation.py#FE-04 manual adjacent navigation, ACL states and i18n",
+            "tests/frontend-progress-feedback.mjs#manual completion feedback states",
+            "tests/learning-http.py#lesson.begin authorization and state"
           ]
         }
       },
