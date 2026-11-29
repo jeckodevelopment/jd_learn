@@ -349,7 +349,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/media/js/video.js#jdlearn.video.language.v1](../component/media/js/video.js)
   - [tests/video-player.mjs#player_preference_checks](../tests/video-player.mjs)
 - `PRO-04/overlap_devices` — Riprese sovrapposte, velocità e concorrenza su browser/provider reali. Il backend ha una prova su più sessioni di unione intervalli e conflitto di posizione. Non esercita due dispositivi reali con pause e velocità applicate dai provider.
-  - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
+  - [tests/joomla-video.php#cross-tab interval union leaves the manual lesson incomplete](../tests/joomla-video.php)
   - [tests/video-player.mjs#player_preference_checks](../tests/video-player.mjs)
 - `PRO-05/provider_fallbacks` — Ogni provider non tracciabile e fallback senza completamento spurio. Il player valida capacità, policy e provider e rifiuta condizioni non supportate; la prova di fallback senza completamento spurio per ogni provider non è completa, e la guida richiede ancora prove reali con i provider.
   - [docs/VIDEO.md#L23-L25](../docs/VIDEO.md#L23-L25)
@@ -1593,7 +1593,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-quiz-attempts.php#stale tab cannot overwrite answers](../tests/joomla-quiz-attempts.php)
 - `EDGE-08/criterion_05` — Per il progresso video unire gli intervalli già fruiti. Il salvataggio unisce gli intervalli nuovi a quelli persistiti. La fixture Joomla verifica il completamento tramite contributi parziali da due sessioni.
   - [component/administrator/src/Application/VideoProgressService.php#Coverage::merge](../component/administrator/src/Application/VideoProgressService.php)
-  - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
+  - [tests/joomla-video.php#cross-tab interval union leaves the manual lesson incomplete](../tests/joomla-video.php)
 - `EDGE-08/criterion_06` — la ripresa usa l'ultima posizione confermata della sessione valida, non il massimo tempo mai raggiunto, per permettere ripassi. Il server usa la posizione dell’ultimo evento accettato. Una sessione con revisione superata non può sostituire la posizione salvata da un’altra sessione.
   - [component/administrator/src/Application/VideoProgressService.php#$progress->resume_ms = $telemetry](../component/administrator/src/Application/VideoProgressService.php)
   - [tests/joomla-video.php#stale session keeps the newer resume](../tests/joomla-video.php)
