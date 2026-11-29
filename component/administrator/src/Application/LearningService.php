@@ -729,6 +729,7 @@ final class LearningService
                 continue;
             }
             $customFields[] = ['name' => (string) $name, 'label' => (string) ($field['label'] ?? $name),
+                'type' => (string) ($field['type'] ?? 'text'),
                 'values' => array_values(array_filter($field['values'] ?? [], static fn($value): bool =>
                      is_string($value) || is_numeric($value)))];
         }

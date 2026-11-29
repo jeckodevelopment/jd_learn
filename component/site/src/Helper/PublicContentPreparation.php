@@ -51,6 +51,12 @@ final class PublicContentPreparation
         return self::prepare('com_jlms.lesson', $id, $html, $source);
     }
 
+    /** Prepare an authorised classroom Editor field in the lesson context. */
+    public static function classroomLessonField(int $id, string $html, ?object $source = null): string
+    {
+        return self::prepare('com_jlms.lesson', $id, $html, $source);
+    }
+
     private static function prepare(string $context, int $id, string $html, ?object $source): string
     {
         if (!in_array($context, self::PREPARABLE_CONTEXTS, true) || $id < 1) {

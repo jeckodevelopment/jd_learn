@@ -3726,33 +3726,24 @@
         "label": "Eventi content plugin e filtri in tutti i contesti authoring",
         "status": "unverifiable",
         "evidence": [
-          "component/site/src/View/Category/HtmlView.php",
-          "component/site/tmpl/category/default.php",
-          "docs/AUTHORING.md",
-          "docs/PUBLICATION.md",
+          "component/administrator/src/Application/LearningService.php",
           "component/site/src/Helper/PublicContentPreparation.php",
-          "component/site/src/Model/LessonpreviewModel.php",
-          "component/administrator/src/Application/CurriculumService.php",
-          "tests/joomla-curriculum.php",
           "component/site/src/View/Classroom/HtmlView.php",
+          "component/site/tmpl/classroom/default.php",
           "tests/joomla-learning.php",
-          "tests/secdev02-core-native-contracts.py"
+          "tests/secdev02-core-native-contracts.py",
+          "docs/PUBLICATION.md"
         ],
         "review": {
-          "reason": "Le descrizioni pubbliche di corso, docente, categoria e percorso e le lezioni con anteprima pubblica esplicita usano gli eventi Joomla dopo i rispettivi controlli; anche il corpo autorizzato dell'aula esegue onContentPrepare solo se non è bloccato da calendario o prerequisiti. La PR #1127 candidata estende lo stesso dispatch alle trascrizioni audio/video: filtro HTML prima e dopo, contesto lezione e metadati editoriali minimi. Restano non attestati gli altri contesti e flussi di authoring richiesti da CORE-11; nessuna promozione del criterio.",
+          "reason": "Le descrizioni pubbliche di corso, docente, categoria e percorso e i corpi/transcript delle lezioni usano onContentPrepare dopo i controlli di visibilità e accesso, con allowlist prima e dopo. Le PR #1127 e #1128 hanno aggiunto trascrizioni audio/video in aula e campi Editor pubblici per corsi e docenti. Questa tranche estende la copertura ai campi Editor delle lezioni: il servizio aula conserva tipo, accesso e lingua nello snapshot; la vista invoca il plugin solo per lezioni autorizzate e disponibili, poi renderizza HTML filtrato. Il test Joomla controlla trasformazione e rimozione di script; il gate statico verifica il dispatch dietro i controlli di sblocco. Gli altri flussi authoring restano non coperti; il criterio CORE-11 resta non verificabile e il collaudo Joomla manuale non è attribuito.",
           "references": [
-            "component/site/src/View/Category/HtmlView.php#PublicContentPreparation::html",
-            "component/site/tmpl/category/default.php#jlms-category-description",
-            "docs/AUTHORING.md#L38-L40",
-            "docs/PUBLICATION.md#L94-L96",
-            "component/site/src/Helper/PublicContentPreparation.php#L19-L66",
-            "component/site/src/Model/LessonpreviewModel.php#L13-L34",
-            "component/administrator/src/Application/CurriculumService.php#L1-L35",
-            "tests/joomla-curriculum.php#L1-L30",
-            "component/site/src/View/Classroom/HtmlView.php#PublicContentPreparation::classroomLessonBody",
-            "component/site/src/View/Classroom/HtmlView.php#classroomLessonTranscript",
+            "component/administrator/src/Application/LearningService.php#'type' => (string) ($field['type'] ?? 'text')",
+            "component/site/src/Helper/PublicContentPreparation.php#classroomLessonField",
+            "component/site/src/View/Classroom/HtmlView.php#PublicContentPreparation::classroomLessonField",
+            "component/site/tmpl/classroom/default.php#($field['type'] ?? '') === 'editor'",
             "tests/joomla-learning.php#CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist",
-            "tests/secdev02-core-native-contracts.py#CORE-11 transcript dispatch follows classroom access guards"
+            "tests/secdev02-core-native-contracts.py#classroom_field_dispatch",
+            "docs/PUBLICATION.md#Plugin di contenuto nelle viste pubbliche"
           ]
         }
       }

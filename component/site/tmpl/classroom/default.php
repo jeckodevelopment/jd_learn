@@ -142,7 +142,10 @@ foreach ($item['outline'] as $entry) {
                 if (!$field['values']) {
                     continue;
                 } ?>
-    <dt><?= $this->escape($field['label']) ?></dt><dd><?= $this->escape(implode(', ', $field['values'])) ?></dd>
+    <dt><?= $this->escape($field['label']) ?></dt>
+    <dd><?= ($field['type'] ?? '') === 'editor'
+        ? implode('', $field['values'])
+        : $this->escape(implode(', ', $field['values'])) ?></dd>
             <?php endforeach; ?>
   </dl>
       <?php endif; ?>
