@@ -611,7 +611,7 @@ $otherBatch = json_encode([$event(1, "play", 5000, 0), $event(2, "position", 900
 $r = $save($c, 1, $otherBatch);
 videoExpect(
     $r["covered_ms"] === 9000 && $r["lesson_completed"] && !$r["course_completed"],
-    "cross-tab interval union completes the covered required lesson while the explicit manual lesson remains incomplete",
+    "cross-tab interval union leaves the manual lesson incomplete",
 );
 videoExpect($r["resume_conflict"] && $r["resume_ms"] === 5000, "stale tab cannot overwrite resume");
 $now += 1000;
