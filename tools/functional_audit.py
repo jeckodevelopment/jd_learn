@@ -296,6 +296,14 @@ def main():
     if args.check:
         mismatches = []
         if REPORT.read_text(encoding="utf-8") != report:
+            import difflib
+            print("\n".join(list(difflib.unified_diff(
+                REPORT.read_text(encoding="utf-8").splitlines(),
+                report.splitlines(),
+                fromfile="checked-in report",
+                tofile="generated report",
+                n=2,
+            ))[:80]))
             mismatches.append("functional audit report")
         if DASHBOARD.read_text(encoding="utf-8") != dashboard:
             mismatches.append("release dashboard")
