@@ -66,6 +66,9 @@ def validate(root: Path) -> list[str]:
     if "PublicContentPreparation::html(" not in course_view or "PublicContentPreparation::html(" not in teacher_view:
         errors.append("CORE-11: public course/teacher views must prepare editorial content")
     classroom_dispatch = classroom_view.find("PublicContentPreparation::classroomLessonBody(")
+    classroom_transcript_dispatch = classroom_view.find(
+        "PublicContentPreparation::classroomLessonTranscript("
+    )
     classroom_item_load = classroom_view.find("$this->item = $this->get('Item')")
     classroom_unlock_guards = (
         classroom_view.find("empty($lesson->prerequisite_blocked)"),
@@ -73,8 +76,14 @@ def validate(root: Path) -> list[str]:
     )
     if (
         classroom_dispatch < 0
+        or classroom_transcript_dispatch < 0
         or classroom_item_load < 0
-        or any(guard < classroom_item_load or guard > classroom_dispatch for guard in classroom_unlock_guards)
+        or any(
+            guard < classroom_item_load
+            or guard > classroom_dispatch
+            or guard > classroom_transcript_dispatch
+            for guard in classroom_unlock_guards
+        )
     ):
         errors.append("CORE-11: classroom plugins must run after access resolution and only for unlocked lessons")
     if "FieldsHelper::getFields('com_jlms.teacher'" not in teacher_model or "field->language" not in teacher_model:
