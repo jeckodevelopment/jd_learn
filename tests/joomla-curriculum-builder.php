@@ -104,6 +104,23 @@ $course = $model->duplicate(['course_id' => $source,'version_id' => $published->
     ->revision,'expected_version_revision' => $published->revision,'title' => 'Curriculum builder fixture']);
 $outline = $service->outline($actor, $course);
 $version = (int)$outline['version']->id;
+// EDGE-03: the proposal follows module order, not global lesson IDs or
+// the last optional activity. Empty modules inherit the preceding required one.
+$proposalModules = array_map(static fn($id) => (object) ['id' => $id], [19, 7, 31, 11]);
+$proposalLessons = [
+    (object) ['id' => 92, 'module_id' => 7, 'required' => 1],
+    (object) ['id' => 44, 'module_id' => 11, 'required' => 1],
+    (object) ['id' => 12, 'module_id' => 7, 'required' => 1],
+    (object) ['id' => 83, 'module_id' => 7, 'required' => 0],
+];
+builderExpect(
+    \Jlms\Component\Jlms\Administrator\Domain\TeachingRules::prerequisiteProposals(
+        $proposalModules,
+        $proposalLessons
+    ) === [19 => 0, 7 => 12, 31 => 12, 11 => 44],
+    'EDGE-03: preceding required activity is proposed across module boundaries'
+);
+
 $scope = static fn(): array => ['course_id' => $course,'version_id' => $version,'expected_version_revision'
     => builderRow('course_versions', $version)->revision];
 $m1 = $service->saveModule($actor, $scope() + ['id' => 0,'title' => 'Builder module one']);
