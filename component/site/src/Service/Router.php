@@ -61,6 +61,92 @@ final class Router extends RouterView
         $this->attachRule(new NomenuRules($this));
     }
 
+    /**
+     * Keep learning navigation under its existing Joomla menu, even with strict routing.
+     * Classroom IDs identify enrollments, not courses, so the classroom is not a
+     * child keyed by the course ID in RouterView.
+     */
+    public function preprocess($query)
+    {
+        $classroom = ($query['view'] ?? '') === 'classroom';
+        $resume = ($query['task'] ?? '') === 'enrollment.resume';
+        $bare = !isset($query['view']) && !isset($query['task'])
+            && !isset($query['format']) && !isset($query['id']);
+        if (!$classroom && !$resume && !$bare) {
+            return parent::preprocess($query);
+        }
+
+        $language = $query['lang'] ?? '*';
+        if ($language === '*') {
+            $language = $this->app->getLanguage()->getTag();
+        }
+        $item = isset($query['Itemid'])
+            ? $this->menu->getItem((int) $query['Itemid'])
+            : $this->menu->getActive();
+        if ($this->isLearningMenu($item, $language)) {
+            $query['Itemid'] = (int) $item->id;
+
+            return $query;
+        }
+
+        if ($classroom || $resume) {
+            // Without a suitable originating menu, ask Joomla for the catalog
+            // of the requested language instead of using the site's home menu.
+            $catalog = ['option' => 'com_jlms', 'view' => 'courses', 'lang' => $language];
+            $catalog = parent::preprocess($catalog);
+            $item = isset($catalog['Itemid']) ? $this->menu->getItem((int) $catalog['Itemid']) : null;
+            if ($this->isLearningMenu($item, $language) && $item->query['view'] === 'courses') {
+                $query['Itemid'] = (int) $item->id;
+
+                return $query;
+            }
+        }
+
+        return parent::preprocess($query);
+    }
+
+    public function build(&$query)
+    {
+        if (($query['view'] ?? '') === 'classroom' && isset($query['Itemid'], $query['id'])) {
+            $item = $this->menu->getItem((int) $query['Itemid']);
+            $id = $this->segmentId($query['id']);
+            if ($id && $this->isLearningMenu($item, $query['lang'] ?? '*')) {
+                unset($query['view'], $query['id']);
+
+                return ['classroom', (string) $id];
+            }
+        }
+
+        return parent::build($query);
+    }
+
+    public function parse(&$segments)
+    {
+        $active = $this->menu->getActive();
+        if ($this->isLearningMenu($active, $this->app->getLanguage()->getTag())
+            && count($segments) === 2 && $segments[0] === 'classroom'
+        ) {
+            $id = $this->segmentId($segments[1]);
+            if ($id) {
+                $segments = [];
+
+                return ['view' => 'classroom', 'id' => $id];
+            }
+        }
+
+        return parent::parse($segments);
+    }
+
+    private function isLearningMenu($item, string $language): bool
+    {
+        return $item !== null
+            && $item->component === 'com_jlms'
+            && in_array($item->query['view'] ?? '', ['courses', 'course', 'dashboard', 'mycourses'], true)
+            && in_array((int) $item->access, $this->app->getIdentity()->getAuthorisedViewLevels(), true)
+            && ($language === '*' || $item->language === '*' || $item->language === $language
+                || !\Joomla\CMS\Language\Multilanguage::isEnabled());
+    }
+
     public function getTeachereditSegment($id, $query): array
     {
         return [(int) $id => (string) (int) $id];
