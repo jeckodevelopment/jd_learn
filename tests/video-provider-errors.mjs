@@ -54,7 +54,7 @@ streamPlayer.destroy();
 
 
 globalThis.window = {addEventListener(){}, removeEventListener(){}};
-globalThis.document = {addEventListener(){}, removeEventListener(){}, hidden:false};
+globalThis.document = {addEventListener(){}, removeEventListener(){}, hidden:false, getElementById(){return null;}};
 const source = (await readFile(new URL('../component/media/js/video.js', import.meta.url), 'utf8'))
   .replaceAll('import.meta.url', JSON.stringify('https://school.example/media/com_jlms/js/video.js'));
 const {VideoLesson} = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
