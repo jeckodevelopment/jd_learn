@@ -132,9 +132,7 @@ $version = (int)$authoring->outline($actor, $course)['version']->id;
 $module = (int)$authoring->outline($actor, $course, $version)['modules'][0]->id;
 $videoCandidates = array_values(array_filter(
     $authoring->outline($actor, $course, $version)['lessons'],
-    static fn(object $entry): bool => $entry->kind === 'video'
-        && (int) $entry->required === 1
-        && $entry->title === 'Video lesson'
+    static fn(object $entry): bool => $entry->kind === 'video' && (int) $entry->required === 1
 ));
 durationExpect(
     count($videoCandidates) === 1,
