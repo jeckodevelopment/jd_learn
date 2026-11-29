@@ -1,3 +1,5 @@
+**JD Learn 0.64.22-dev.** **EDGE-03 — proposta prerequisiti nell’editor:** nelle nuove lezioni (testo, documento, audio e video) e nei quiz in modalità sequenziale viene preselezionata l’ultima attività obbligatoria precedente in ordine di modulo/lezione; scelta modificabile, nessuna proposta in modalità libera o sulle modifiche esistenti. Il quiz usa lo stesso controllo transazionale del grafo delle lezioni. CI e collaudo manuale pendenti.
+
 **JD Learn 0.64.22-dev — CORE-20 — isolamento dei filtri amministrativi:** corretti i riferimenti mutabili dei parametri SQL di Docenti e Percorsi, e uniformata la ricerca letterale. Test Joomla su combinazione categoria/accesso e wildcard; nessuna promozione del criterio globale prima di verifica completa. Collaudo manuale pendente.
 
 **SCR-06/criterion_04 implementato:** il video resta soggetto per default alla copertura server; solo la regola manuale scelta dall’autore permette una conferma senza tracking. Nuovo test Joomla verifica video richiesto, scelta editoriale esplicita e conteggio senza soglia. Dashboard: 66,75%, 522 implementati, 6 mancanti, 229 non verificabili. Accettazione provider/CMP reale resta pendente.
