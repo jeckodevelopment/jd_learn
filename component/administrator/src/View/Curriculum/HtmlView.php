@@ -251,7 +251,10 @@ final class HtmlView extends BaseHtmlView
                 $this->editorMode === 'lesson' && !$editLesson
                 && ($this->teachingRules['sequence_mode'] ?? '') === 'sequential'
             ) {
-                $proposals = TeachingRules::prerequisiteProposals($this->outline['modules'], $this->outline['lessons']);
+                $proposals = TeachingRules::prerequisiteProposals(
+                    $this->outline['modules'],
+                    $this->outline['lessons']
+                );
                 $previous = $proposals[$this->selectedModule] ?? 0;
                 $lessonData['required_lesson_ids'] = $previous ? [$previous] : [];
             }
