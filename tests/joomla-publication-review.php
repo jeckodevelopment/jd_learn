@@ -370,12 +370,7 @@ $enrollment = static function (
     int $versionId,
     int $editionId,
     string $status
-) use (
-    $db,
-    $course,
-    $actorId,
-    $now
-): int {
+) use ($db, $course, $actorId, $now): int {
     $record = (object)[
         'user_id' => $actorId,
         'subject_key' => sprintf(
