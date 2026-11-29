@@ -1,5 +1,7 @@
 **Schema attuale: 47 tabelle / 66 FK; pacchetto installabile di base 0.64.22-dev.**
 
+**SCR-08/criterion_05 implementato:** alternativa interna facoltativa selezionata esplicitamente, validata in salvataggio/pubblicazione e mostrata solo se autorizzata e disponibile. Il registro sale a 521 criteri implementati; minimo documentato 66,68%. CMP/provider reali restano accettazione manuale.
+
 **SCR-06/criterion_01 — aula completata lato implementativo:** indice adattivo, lezione, materiali, progresso, navigazione e indicatore di salvataggio sono presenti e coperti dai controlli CI. Il registro passa a 520 criteri implementati e il minimo documentato al 66,59%; accettazione Joomla pendente. SCR-06/criterion_04 resta da verificare per la matrice delle regole video.
 
 **CORE-11 — tranche aggiuntiva per i campi Editor delle lezioni in aula:** il tipo del campo sopravvive allo snapshot della lezione; `onContentPrepare` viene eseguito solo per Editor e dopo autorizzazione/disponibilità, con allowlist prima e dopo. La tranche è integrata con PR [#1131](https://github.com/jeckodevelopment/jd_learn/pull/1131), merge `3ba667b7283007c8227cdd87177945bd7f656e97`; CI completa superata. CORE-11/content_events resta non verificabile per i flussi authoring ancora da coprire.
