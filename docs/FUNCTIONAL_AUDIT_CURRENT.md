@@ -111,6 +111,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/media/js/video.js](../component/media/js/video.js)
   - [docs/VIDEO.md#Configurazione e limiti attuali](../docs/VIDEO.md)
   - [docs/VIDEO.md#Le prove con video reali](../docs/VIDEO.md)
+  - [component/administrator/docs/VIDEO_PROVIDERS_SPEC.md#Errori runtime dei provider (VID-06)](../component/administrator/docs/VIDEO_PROVIDERS_SPEC.md)
 - `VID-06/cmp_integration` — Verifica con gestore consensi reale e anteprima. Il controller browser risponde al segnale di cambio consenso e la fixture copre revoca mentre gli SDK sono in inizializzazione. La matrice di anteprima e revoca con una CMP effettiva richiede un collaudo dedicato.
   - [component/media/js/video.js#jlms:consent-changed](../component/media/js/video.js)
   - [tests/video-player.mjs#A revoked consent must also settle](../tests/video-player.mjs)
