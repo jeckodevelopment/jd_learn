@@ -60,7 +60,7 @@ overview='/index.php?option=com_jlms&view=dashboard&lang=en'
 resume='/index.php?option=com_jlms&task=enrollment.resume&id='
 try:
  fixture('enable');before=json.loads(fixture('snapshot'))
- server=subprocess.Popen(['php','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
+ server=subprocess.Popen(['php','-d','opcache.enable_cli=0','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
  guest=client()
  for _ in range(40):
   try:request(guest,'/index.php?option=com_jlms&view=courses&lang=en');break
@@ -171,7 +171,14 @@ try:
  for sef in [0,1]:
   text,count=re.subn(r'public\s+\$sef\s*=\s*[^;]+;',f'public $sef = {sef};',original)
   if count!=1:raise RuntimeError('SEF fixture missing')
+  # Restart the PHP worker so a changed SEF setting cannot leave a stale router.
+  server.terminate()
+  server.wait(timeout=5)
   config.write_text(text)
+  server=subprocess.Popen(['php','-d','opcache.enable_cli=0','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
+  for _ in range(40):
+   try:request(guest,'/index.php?option=com_jlms&view=courses&lang=en');break
+   except OSError:time.sleep(.2)
   # Classroom links inherit either the catalog or a dedicated single-course menu.
   # The enrollment ID must survive even when the menu itself has a course ID.
   for view,menu_id in f['learning_menus'].items():
@@ -180,7 +187,9 @@ try:
    course_resume=next(a['href'] for a in Page(course_html).links if a.get('id')=='jlms-course-resume')
    target_url,learning_html,_=request(student,course_resume)
    expect('id="jlms-classroom"' in learning_html and 'LEARNING_PRIVATE_BODY_2' in learning_html,
-    'classroom menu context resolves the owned enrollment')
+    'classroom menu context resolves the owned enrollment: '+str(sef)+' '+target_url+
+    ' rendered='+str([x for x in Page(learning_html).ids if x.startswith('jlms-')][:20])+
+    ' expected enrollment='+str(f['active'])+' markers='+str(re.findall('LEARNING_PRIVATE_BODY_[0-9]+',learning_html)))
    def check_learning_route(url):
     parsed=urlsplit(url)
     if sef:
