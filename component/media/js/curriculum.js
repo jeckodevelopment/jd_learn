@@ -139,7 +139,7 @@ export function initOutline(root, reload = () => location.reload(), transport = 
 /** Keep a fresh proposal aligned with the selected module until the author edits it. */
 export function initPrerequisiteProposal(root, proposals = globalThis.Joomla?.getOptions?.('com_jlms.prerequisiteProposals')) {
     if (!proposals) return;
-    const form = root.querySelector('.jlms-focused-editor form');
+    const form = root.querySelector('.jlms-focused-editor form, #jlms-quiz-form');
     const module = form?.elements.namedItem('jform[module_id]');
     const prerequisites = form?.elements.namedItem('jform[required_lesson_ids][]');
     if (!module || !prerequisites?.multiple) return;
@@ -163,4 +163,6 @@ export function initPrerequisiteProposal(root, proposals = globalThis.Joomla?.ge
 if (typeof document !== 'undefined') {
     const root = document.getElementById('jlms-admin-curriculum');
     if (root) { initUnsavedEditor(root); initOutline(root); initPrerequisiteProposal(root); }
+    const quiz = document.getElementById('jlms-quiz-editor');
+    if (quiz) initPrerequisiteProposal(quiz);
 }
