@@ -38,7 +38,8 @@ final class HtmlView extends BaseHtmlView
                 && is_string($lesson->{$transcriptField} ?? null)
                 && $lesson->{$transcriptField} !== ''
             ) {
-                $lesson->{$transcriptField} = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::classroomLessonTranscript(
+                $lesson->{$transcriptField} =
+                    $lesson->{$transcriptField} = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::classroomLessonTranscript(
                     (int) $lesson->id,
                     $lesson->{$transcriptField},
                     $lesson
