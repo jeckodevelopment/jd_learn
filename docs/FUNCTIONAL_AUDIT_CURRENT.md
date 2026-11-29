@@ -107,10 +107,10 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/VideoProgressService.php#public function renew](../component/administrator/src/Application/VideoProgressService.php)
   - [tests/video-player.mjs#cloudflare_client_renew_checks](../tests/video-player.mjs)
 - `VID-06/error_messages` — Messaggi distinti per ogni errore provider o rete. Le mappature allowlist e le traduzioni IT/EN dei codici YouTube documentati, degli errori Vimeo di privacy/password e dell’errore media Cloudflare sono coperte da SDK simulati. Cloudflare espone un evento media generico senza codice stabile; risposte live, rete, browser e contenuti reali dei provider restano da verificare.
-  - [tests/video-provider-errors.mjs#L1-L20](../tests/video-provider-errors.mjs#L1-L20)
-  - [component/media/js/video.js#L1-L8](../component/media/js/video.js#L1-L8)
-  - [docs/VIDEO.md#L26-L29](../docs/VIDEO.md#L26-L29)
-  - [component/administrator/docs/VIDEO_PROVIDERS_SPEC.md#L3-L10](../component/administrator/docs/VIDEO_PROVIDERS_SPEC.md#L3-L10)
+  - [tests/video-provider-errors.mjs#L10-L50](../tests/video-provider-errors.mjs#L10-L50)
+  - [component/media/js/video.js#L1-L7](../component/media/js/video.js#L1-L7)
+  - [docs/VIDEO.md#L44-L45](../docs/VIDEO.md#L44-L45)
+  - [component/administrator/docs/VIDEO_PROVIDERS_SPEC.md#L10-L13](../component/administrator/docs/VIDEO_PROVIDERS_SPEC.md#L10-L13)
 - `VID-06/cmp_integration` — Verifica con gestore consensi reale e anteprima. Il controller browser risponde al segnale di cambio consenso e la fixture copre revoca mentre gli SDK sono in inizializzazione. La matrice di anteprima e revoca con una CMP effettiva richiede un collaudo dedicato.
   - [component/media/js/video.js#jlms:consent-changed](../component/media/js/video.js)
   - [tests/video-player.mjs#A revoked consent must also settle](../tests/video-player.mjs)
