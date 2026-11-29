@@ -67,8 +67,9 @@ final class PrerequisiteEdges
                 ->bind(':version', $versionId, ParameterType::INTEGER);
         $this->db->setQuery($delete)->execute();
         foreach ($requiredLessons as $requiredId) {
-            $this->db->insertObject('#__jlms_prerequisites', (object) ['course_version_id' => $versionId,
-                'lesson_id' => $lessonId, 'required_lesson_id' => $requiredId]);
+            $edge = (object) ['course_version_id' => $versionId,
+                'lesson_id' => $lessonId, 'required_lesson_id' => $requiredId];
+            $this->db->insertObject('#__jlms_prerequisites', $edge);
         }
     }
 }
