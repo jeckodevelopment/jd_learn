@@ -66,6 +66,7 @@ editor.transport=async()=>({ok:true,status:200,json:async()=>({success:true,data
 editor.importer=async()=>({create:async()=>({sample:async()=>({duration_ms:0}),destroy:async()=>{}})});
 await editor.probe(editor.generation);
 check(status.textContent,'play');check(typeof pollCallback,'function');
+editor.player=null; // Prevent asynchronous SDK samples from racing the timeout-only assertion.
 for(let index=0;index<181;index++){pollCallback();await Promise.resolve();}
 check(status.textContent,'Duration unavailable after timeout');check(clearedPollId,pollId);check(editor.poller,null);
 editor.clear();globalThis.setInterval=realSetInterval;globalThis.clearInterval=realClearInterval;
