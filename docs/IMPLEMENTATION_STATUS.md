@@ -1,5 +1,7 @@
 **Schema attuale: 47 tabelle / 66 FK; pacchetto installabile di base 0.64.22-dev.**
 
+**CORE-11 — trascrizioni audio/video nell’aula (PR [#1127](https://github.com/jeckodevelopment/jd_learn/pull/1127)):** dispatch `onContentPrepare` nel contesto lezione dopo autorizzazione e disponibilità; allowlist prima/dopo e nessun dato di iscrizione passato al plugin. CI candidata in corso, accettazione manuale Joomla in attesa. CORE-11 resta non verificabile per gli altri contesti; minimo documentato 66,41% e accettazione 4,67% invariati.
+
 **VID-06 — gestione runtime errori provider (PR [#1125 integrata](https://github.com/jeckodevelopment/jd_learn/pull/1125), merge `e76258984b395c92b60b3c233d8e85bb89785adc`):** mappature allowlist/localizzate YouTube, Vimeo e Cloudflare Stream; test SDK simulati per errori, retry e cancellazione. CI standard [#5228](https://github.com/jeckodevelopment/jd_learn/actions/runs/46219352114) e gate requisiti [#2453](https://github.com/jeckodevelopment/jd_learn/actions/runs/46219352071) superati. Criterio ancora non verificabile con account/provider/CMP reali. Minimo documentato (66,41%) e accettazione Joomla (4,67%) invariati. Pacchetto verificato: [JD-Learn-0.64.22-dev](https://github.com/jeckodevelopment/jd_learn/actions/runs/46219352114/artifacts/15293510712), SHA-256 contenitore `9d3f3329ba699216b174c7302c2ed4d0e3f9d2a64342473965bfce3b4a53a905`.
 
 
