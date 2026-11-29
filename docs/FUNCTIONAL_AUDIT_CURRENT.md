@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **757**.
 
-- Implementati: **521**.
+- Implementati: **522**.
 - Mancanti con lacuna accertata: **6**.
-- Esaminati con esito non verificabile: **230**.
+- Esaminati con esito non verificabile: **229**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -480,10 +480,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/site/src/Model/CategoryModel.php#L1-L28](../component/site/src/Model/CategoryModel.php#L1-L28)
   - [tests/joomla-categories.php#L1-L30](../tests/joomla-categories.php#L1-L30)
   - [docs/CATEGORIES.md#L31-L35](../docs/CATEGORIES.md#L31-L35)
-- `SCR-06/criterion_04` — Per video richiesti il pulsante non sostituisce la soglia, salvo scelta editoriale esplicita di regola manuale. La soglia video è applicata dal servizio di progresso e il pulsante manuale è distinto dal tracking; non è attestata tutta la matrice delle eccezioni editoriali con soglia e regola manuale esplicita.
-  - [docs/VIDEO.md#L43-L43](../docs/VIDEO.md#L43-L43)
-  - [tests/joomla-video.php#L110-L140](../tests/joomla-video.php#L110-L140)
-  - [docs/LEARNING.md#L35-L35](../docs/LEARNING.md#L35-L35)
 - `SCR-13/criterion_01` — Editor corso e programma seguono i pattern Joomla previsti dagli scenari AC-129–AC-134. Editor e programma usano modelli e form nativi Joomla e dispongono di test su viste specifiche; l'aderenza completa agli scenari AC-129–AC-134 in tutti i flussi resta da verificare nella checklist manuale.
   - [docs/AUTHORING.md#L1-L31](../docs/AUTHORING.md#L1-L31)
   - [tests/joomla-curriculum-builder.php#L1-L30](../tests/joomla-curriculum-builder.php#L1-L30)
@@ -1301,6 +1297,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/site/tmpl/classroom/default.php#L110-L121](../component/site/tmpl/classroom/default.php#L110-L121)
   - [docs/LEARNING.md#L35-L35](../docs/LEARNING.md#L35-L35)
   - [tests/learning-http.py#L62-L74](../tests/learning-http.py#L62-L74)
+- `SCR-06/criterion_04` — Per video richiesti il pulsante non sostituisce la soglia, salvo scelta editoriale esplicita di regola manuale. La regola predefinita video_coverage resta vincolata alla soglia verificata dal server e rifiuta il completamento manuale. Solo la scelta esplicita dell’autore viene validata e congelata nella versione pubblicata; in questa modalità il player non crea una sessione di tracking e la conferma autenticata completa la lezione richiesta senza attribuire copertura video. La regressione Joomla verifica sia il blocco della regola predefinita sia il completamento di una lezione video obbligatoria configurata manualmente. L’accettazione con provider/CMP reali resta separata.
+  - [tests/joomla-video.php#SCR-06: explicit manual video rule is persisted in the draft](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-06: unknown manual/video completion rule cannot be submitted](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-06: authorised classroom receives only the frozen editorial manual rule](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-06: explicit manual video never receives a coverage-tracking session](../tests/joomla-video.php)
+  - [tests/joomla-video.php#manual completion cannot bypass video](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-06: required manual video uses the explicitly selected rule](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-06: explicit manual rule contributes required completion without video threshold tracking](../tests/joomla-video.php)
 - `SCR-06/criterion_05` — In sequenziale, clic su attività bloccata mostra prerequisito e link all'attività da completare. Una lezione bloccata per prerequisito mostra un avviso accessibile e collega direttamente l'attività richiesta; i test controllano il blocco prima di aprire o completare la lezione.
   - [component/site/tmpl/classroom/default.php#L64-L67](../component/site/tmpl/classroom/default.php#L64-L67)
   - [tests/joomla-learning.php#L154-L159](../tests/joomla-learning.php#L154-L159)

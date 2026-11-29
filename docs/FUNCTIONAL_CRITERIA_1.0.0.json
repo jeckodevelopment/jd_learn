@@ -5944,18 +5944,25 @@
       {
         "id": "criterion_04",
         "label": "Per video richiesti il pulsante non sostituisce la soglia, salvo scelta editoriale esplicita di regola manuale",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/VIDEO.md",
+          "component/administrator/src/Application/CurriculumService.php",
+          "component/administrator/src/Application/LearningService.php",
+          "component/administrator/src/Application/PublicationService.php",
+          "component/site/tmpl/classroom/default.php",
           "tests/joomla-video.php",
-          "docs/LEARNING.md"
+          "docs/VIDEO.md"
         ],
         "review": {
-          "reason": "La soglia video è applicata dal servizio di progresso e il pulsante manuale è distinto dal tracking; non è attestata tutta la matrice delle eccezioni editoriali con soglia e regola manuale esplicita.",
+          "reason": "La regola predefinita video_coverage resta vincolata alla soglia verificata dal server e rifiuta il completamento manuale. Solo la scelta esplicita dell’autore viene validata e congelata nella versione pubblicata; in questa modalità il player non crea una sessione di tracking e la conferma autenticata completa la lezione richiesta senza attribuire copertura video. La regressione Joomla verifica sia il blocco della regola predefinita sia il completamento di una lezione video obbligatoria configurata manualmente. L’accettazione con provider/CMP reali resta separata.",
           "references": [
-            "docs/VIDEO.md#L43-L43",
-            "tests/joomla-video.php#L110-L140",
-            "docs/LEARNING.md#L35-L35"
+            "tests/joomla-video.php#SCR-06: explicit manual video rule is persisted in the draft",
+            "tests/joomla-video.php#SCR-06: unknown manual/video completion rule cannot be submitted",
+            "tests/joomla-video.php#SCR-06: authorised classroom receives only the frozen editorial manual rule",
+            "tests/joomla-video.php#SCR-06: explicit manual video never receives a coverage-tracking session",
+            "tests/joomla-video.php#manual completion cannot bypass video",
+            "tests/joomla-video.php#SCR-06: required manual video uses the explicitly selected rule",
+            "tests/joomla-video.php#SCR-06: explicit manual rule contributes required completion without video threshold tracking"
           ]
         }
       },

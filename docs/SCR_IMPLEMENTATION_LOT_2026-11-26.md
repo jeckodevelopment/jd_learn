@@ -26,3 +26,8 @@ Ricognizione sulla baseline 1.0.0, requisiti **SCR-01–08, SCR-13–16**. In `d
 ## Requisiti e rilascio
 
 Il riepilogo funzionale globale continua a derivare dal registro canonico con `tools/functional_audit.py --check`. Nessun progresso percentuale è anticipato senza nuovi criteri marcati `implemented` sulla base di evidenze esaustive. Pacchetto e CI a due combinazioni PHP/database richiesti sul commit candidato.
+
+
+## Chiusura SCR-06/criterion_04 (29/11/2026)
+
+La suite Joomla verifica ora l’eccezione di completamento manuale su un video obbligatorio scelto esplicitamente dall’autore: il completamento autorizzato aggiorna la lezione e il totale richiesto senza generare tracking video. La regola predefinita continua a rifiutare il completamento manuale e richiede la soglia server. Il criterio è `implemented`; accettazione provider/CMP e collaudo UX restano separati.

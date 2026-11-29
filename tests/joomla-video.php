@@ -252,6 +252,22 @@ videoExpect(
         $manualVideo)->loadResult() === "manual",
     "SCR-06: explicit manual video rule is persisted in the draft"
 );
+$requiredManualVideo = $authoring->saveLesson(
+    $actor,
+    $scope() + [
+        "id" => 0,
+        "module_id" => $module,
+        "title" => "Required manual video lesson",
+        "kind" => "video",
+        "required" => "1",
+        "video_completion_rule" => "manual",
+        "provider_key" => "youtube",
+        "source_reference" => "M7lc1UVf-VE",
+        "duration_seconds" => "10",
+        "duration_confirmed" => "1",
+        "body" => "<p>Explicit required manual video.</p>",
+    ],
+);
 $invalidVideoRule = false;
 try {
     $authoring->saveLesson($actor, $scope() + [
@@ -654,6 +670,21 @@ videoDenied(
     fn() => $save($b, 2, json_encode([$event(3, "position", 6000, 6000)], JSON_THROW_ON_ERROR)),
     409,
     "closed session cannot write",
+);
+videoExpect(
+    $learning->classroom($student, "en-GB", $enrollment, $requiredManualVideo)["lesson"]->completion_rule === "manual",
+    "SCR-06: required manual video uses the explicitly selected rule",
+);
+$learning->complete($student, "en-GB", $enrollment, $requiredManualVideo, bin2hex(random_bytes(16)));
+videoExpect(
+    (string) $db->setQuery("SELECT state FROM #__jlms_lesson_progress WHERE enrollment_id=" .
+        $enrollment . " AND lesson_id=" . $requiredManualVideo)->loadResult() === "completed",
+    "SCR-06: explicitly required manual video completes through the authorized confirmation",
+);
+videoExpect(
+    (int) $db->setQuery("SELECT completed_total FROM #__jlms_enrollments WHERE id=" .
+        $enrollment)->loadResult() === 2,
+    "SCR-06: explicit manual rule contributes required completion without video threshold tracking",
 );
 file_put_contents(
     dirname($root) . "/video-fixture.json",

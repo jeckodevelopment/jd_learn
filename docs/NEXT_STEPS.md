@@ -1,6 +1,8 @@
+**SCR-06/criterion_04 implementato:** test Joomla aggiunto per video obbligatorio con regola manuale esplicita; la regola predefinita continua a richiedere la soglia server e non accetta completamento manuale. Stato implementativo 66,75% (522 implementati, 6 mancanti, 229 non verificabili). Resta il collaudo manuale AC-43/44/89 e provider/CMP reali.
+
 **SCR-08/criterion_05 implementato:** alternativa didattica interna facoltativa già realizzata e verificata in CI: scelta esplicita, validazione della versione e dei tipi, controllo di accesso/disponibilità, nessun credito automatico al video. Eseguire AC-30 con CMP e provider reali; il minimo documentato aggiornato è 66,68%.
 
-**SCR-06/criterion_01 implementato:** indice aula, contenuto, materiali, progresso, navigazione e feedback di salvataggio hanno evidenza nel codice e nei controlli CI; minimo documentato aggiornato 66,68%. Accettazione manuale AC-43/44/89 ancora pendente; SCR-06/criterion_04 conserva la matrice video non verificata.
+**SCR-06/criterion_01 implementato:** indice aula, contenuto, materiali, progresso, navigazione e feedback di salvataggio hanno evidenza nel codice e nei controlli CI; minimo documentato aggiornato 66,68%. Accettazione manuale AC-43/44/89 ancora pendente; SCR-06/criterion_04 ora è implementato e coperto da CI; la verifica manuale Joomla/provider resta separata.
 
 **DOC-03 — chiusura implementativa del criterio illustrativo (PR [#1082 integrata](https://github.com/jeckodevelopment/jd_learn/pull/1082)):** DOC-03/criterion_03 è documentato come implementato, con CI automatica superata. Restano accettazione manuale del confronto con la UI Joomla e walkthrough docente/studente; DOC-03/criterion_01, 02 e 04 restano da verificare.
 
