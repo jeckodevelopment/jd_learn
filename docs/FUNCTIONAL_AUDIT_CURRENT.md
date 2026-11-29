@@ -289,7 +289,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/LearningService.php#'type' => (string) ($field['type'] ?? 'text')](../component/administrator/src/Application/LearningService.php)
   - [component/site/src/Helper/PublicContentPreparation.php#classroomLessonField](../component/site/src/Helper/PublicContentPreparation.php)
   - [component/site/src/View/Classroom/HtmlView.php#PublicContentPreparation::classroomLessonField](../component/site/src/View/Classroom/HtmlView.php)
-  - [component/site/tmpl/classroom/default.php#HTML filtered around the content plugin in the classroom view.](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#($field['type'] ?? '') === 'editor'](../component/site/tmpl/classroom/default.php)
   - [tests/joomla-learning.php#CORE-11: authorised classroom lesson body, transcripts and Editor fields use filtered content plugins](../tests/joomla-learning.php)
   - [tests/secdev02-core-native-contracts.py#classroom_field_dispatch](../tests/secdev02-core-native-contracts.py)
   - [docs/PUBLICATION.md#Plugin di contenuto nelle viste pubbliche](../docs/PUBLICATION.md)

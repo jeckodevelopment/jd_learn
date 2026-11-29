@@ -3740,7 +3740,7 @@
             "component/administrator/src/Application/LearningService.php#'type' => (string) ($field['type'] ?? 'text')",
             "component/site/src/Helper/PublicContentPreparation.php#classroomLessonField",
             "component/site/src/View/Classroom/HtmlView.php#PublicContentPreparation::classroomLessonField",
-            "component/site/tmpl/classroom/default.php#HTML filtered around the content plugin in the classroom view.",
+            "component/site/tmpl/classroom/default.php#($field['type'] ?? '') === 'editor'",
             "tests/joomla-learning.php#CORE-11: authorised classroom lesson body, transcripts and Editor fields use filtered content plugins",
             "tests/secdev02-core-native-contracts.py#classroom_field_dispatch",
             "docs/PUBLICATION.md#Plugin di contenuto nelle viste pubbliche"
