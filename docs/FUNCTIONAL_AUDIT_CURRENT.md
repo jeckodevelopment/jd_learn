@@ -121,7 +121,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/VIDEO.md#richiedono ancora un ambiente di collaudo](../docs/VIDEO.md)
 - `VID-08/equivalence` — Tutte le equivalenze di risorsa impediscono il riuso improprio dei progressi. Il servizio lega la sessione video a un fingerprint della sorgente e i test coprono replay e cambi di revisione. Non è documentata la matrice completa delle equivalenze fra tutte le varianti di risorsa/provider e non riuso dei progressi.
   - [component/administrator/src/Application/VideoProgressService.php#private static function fingerprint](../component/administrator/src/Application/VideoProgressService.php)
-  - [tests/joomla-video.php#cross-tab interval union leaves the manual lesson incomplete](../tests/joomla-video.php)
+  - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
   - [tests/video-http.py#HTTP replay is idempotent](../tests/video-http.py)
 - `MAT-01/pagination_limits` — Paginazione e limiti reali upload in entrambi gli ambiti. Upload e paginazione hanno limiti server in ambiti documentati, ma non è attestata la verifica dei limiti reali in entrambi gli ambiti su hosting supportati e con file di confine.
   - [docs/MATERIALS.md#L3-L5](../docs/MATERIALS.md#L3-L5)
@@ -349,7 +349,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/media/js/video.js#jdlearn.video.language.v1](../component/media/js/video.js)
   - [tests/video-player.mjs#player_preference_checks](../tests/video-player.mjs)
 - `PRO-04/overlap_devices` — Riprese sovrapposte, velocità e concorrenza su browser/provider reali. Il backend ha una prova su più sessioni di unione intervalli e conflitto di posizione. Non esercita due dispositivi reali con pause e velocità applicate dai provider.
-  - [tests/joomla-video.php#cross-tab interval union leaves the manual lesson incomplete](../tests/joomla-video.php)
+  - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
   - [tests/video-player.mjs#player_preference_checks](../tests/video-player.mjs)
 - `PRO-05/provider_fallbacks` — Ogni provider non tracciabile e fallback senza completamento spurio. Il player valida capacità, policy e provider e rifiuta condizioni non supportate; la prova di fallback senza completamento spurio per ogni provider non è completa, e la guida richiede ancora prove reali con i provider.
   - [docs/VIDEO.md#L23-L25](../docs/VIDEO.md#L23-L25)
@@ -1593,7 +1593,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-quiz-attempts.php#stale tab cannot overwrite answers](../tests/joomla-quiz-attempts.php)
 - `EDGE-08/criterion_05` — Per il progresso video unire gli intervalli già fruiti. Il salvataggio unisce gli intervalli nuovi a quelli persistiti. La fixture Joomla verifica il completamento tramite contributi parziali da due sessioni.
   - [component/administrator/src/Application/VideoProgressService.php#Coverage::merge](../component/administrator/src/Application/VideoProgressService.php)
-  - [tests/joomla-video.php#cross-tab interval union leaves the manual lesson incomplete](../tests/joomla-video.php)
+  - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
 - `EDGE-08/criterion_06` — la ripresa usa l'ultima posizione confermata della sessione valida, non il massimo tempo mai raggiunto, per permettere ripassi. Il server usa la posizione dell’ultimo evento accettato. Una sessione con revisione superata non può sostituire la posizione salvata da un’altra sessione.
   - [component/administrator/src/Application/VideoProgressService.php#$progress->resume_ms = $telemetry](../component/administrator/src/Application/VideoProgressService.php)
   - [tests/joomla-video.php#stale session keeps the newer resume](../tests/joomla-video.php)
