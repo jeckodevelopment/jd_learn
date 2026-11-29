@@ -1,6 +1,6 @@
 **Schema attuale: 47 tabelle / 66 FK; pacchetto installabile di base 0.64.22-dev.**
 
-**CORE-11 — tranche aggiuntiva per i campi Editor delle lezioni in aula:** il tipo del campo sopravvive allo snapshot della lezione; `onContentPrepare` viene eseguito solo per Editor e dopo autorizzazione/disponibilità, con allowlist prima e dopo. La modifica copre un contesto aggiuntivo; PR [#1131 candidata](https://github.com/jeckodevelopment/jd_learn/pull/1131); CI e collaudo Joomla da completare. CORE-11/content_events resta non verificabile e la percentuale non cambia.
+**CORE-11 — tranche aggiuntiva per i campi Editor delle lezioni in aula:** il tipo del campo sopravvive allo snapshot della lezione; `onContentPrepare` viene eseguito solo per Editor e dopo autorizzazione/disponibilità, con allowlist prima e dopo. La modifica copre un contesto aggiuntivo; PR candidata, CI e collaudo Joomla da completare. CORE-11/content_events resta non verificabile e la percentuale non cambia.
 
 **DOC-03/criterion_03 — illustrazioni accessibili (PR [#1082 integrata](https://github.com/jeckodevelopment/jd_learn/pull/1082), merge `65ddd01a60e97c4ff6ca47ecd7ce217b27399f4d`):** quattro illustrazioni SVG schematiche sono collegate alle guide, con alternative testuali e controllo automatico di accessibilità incluso nel gate CI. Il criterio illustrativo è implementato; il registro sale a 519 implementati, 6 mancanti e 232 non verificabili, con minimo documentato 66,52%. Confronto con la UI Joomla e walkthrough restano manuali. Criteri DOC-03/01, 02 e 04 non promossi.
 
