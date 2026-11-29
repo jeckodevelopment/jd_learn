@@ -134,7 +134,7 @@ $videoCandidates = array_values(array_filter(
     $authoring->outline($actor, $course, $version)['lessons'],
     static fn(object $entry): bool => $entry->kind === 'video'
         && (int) $entry->required === 1
-        && $entry->completion_rule === 'video_coverage'
+        && $entry->title === 'Video lesson'
 ));
 durationExpect(
     count($videoCandidates) === 1,
