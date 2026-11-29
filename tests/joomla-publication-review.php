@@ -328,4 +328,106 @@ $expect(
     $changeDetector->significantVersionChange($current, $draft),
     'changed lessons in a published successor version count as a significant teaching update'
 );
+
+/* MAIL-03: significant course-version updates are queued only after a learner migration. */
+$db->setQuery('UPDATE #__jlms_courses SET params_json = ' . $db->quote(json_encode(
+    ['mail_preferences' => ['course_update' => 'enabled']],
+    JSON_THROW_ON_ERROR
+)) . ', delivery_enabled = 1 WHERE id = ' . (int)$course)->execute();
+$noticeEventKey = static fn(int $migrationId): string => hash(
+    'sha256',
+    'course.version.changed:' . $migrationId
+);
+$noticeCount = static fn(): int => (int)$db->setQuery('SELECT COUNT(*) FROM #__jlms_mail_queue WHERE course_id = '
+    . (int)$course . ' AND template_id = ' . $db->quote('com_jlms.course.updated'))->loadResult();
+$expect($noticeCount() === 0, 'ordinary publication edits do not create course-update notices');
+$now = gmdate('Y-m-d H:i:s');
+$edition = static function (int $versionId, string $suffix) use ($db, $course, $actorId, $now): int {
+    $record = (object)[
+        'course_id' => $course,
+        'course_version_id' => $versionId,
+        'title' => 'Notice ' . $suffix,
+        'code' => 'notice-' . $suffix . '-' . bin2hex(random_bytes(3)),
+        'status' => 'open',
+        'revision' => 1,
+        'created_by' => $actorId,
+        'created_at' => $now,
+        'modified_by' => $actorId,
+        'modified_at' => $now,
+    ];
+    $db->insertObject('#__jlms_editions', $record, 'id');
+    return (int)$record->id;
+};
+$enrollment = static function (int $versionId, int $editionId, string $status) use (
+    $db,
+    $course,
+    $actorId,
+    $now
+): int {
+    $record = (object)[
+        'user_id' => $actorId,
+        'subject_key' => sprintf(
+            '%08x-%04x-4%03x-a%03x-%012x',
+            random_int(0, 0xffffffff),
+            random_int(0, 0xffff),
+            random_int(0, 0xfff),
+            random_int(0, 0xfff),
+            random_int(0, 0xffffffffffff)
+        ),
+        'course_id' => $course,
+        'course_version_id' => $versionId,
+        'edition_id' => $editionId,
+        'status' => $status,
+        'origin' => 'manual',
+        'required_total' => 1,
+        'completed_total' => 0,
+        'started_at' => null,
+        'completed_at' => null,
+        'last_activity_at' => null,
+        'last_lesson_id' => null,
+        'starts_at' => null,
+        'ends_at' => null,
+        'revision' => 1,
+        'created_by' => $actorId,
+        'created_at' => $now,
+        'modified_by' => $actorId,
+        'modified_at' => $now,
+    ];
+    $db->insertObject('#__jlms_enrollments', $record, 'id');
+    return (int)$record->id;
+};
+$sourceEdition = $edition($current, 'source');
+$targetEdition = $edition($draft, 'target');
+$sourceEnrollment = $enrollment($current, $sourceEdition, 'migrated');
+$targetEnrollment = $enrollment($draft, $targetEdition, 'active');
+$migration = (object)[
+    'source_enrollment_id' => $sourceEnrollment,
+    'target_enrollment_id' => $targetEnrollment,
+    'job_id' => 0,
+    'mapping_snapshot_json' => '{}',
+    'created_at' => $now,
+];
+$db->insertObject('#__jlms_enrollment_migrations', $migration, 'id');
+$updateNotice = new \Jlms\Component\Jlms\Administrator\Application\CourseVersionChangeNotice($db);
+$noticeResult = $updateNotice->enqueueDue(10);
+$expectedNoticeKey = $noticeEventKey((int)$migration->id);
+$notice = $db->setQuery('SELECT template_id, recipient_user_id, recipient_email, template_data FROM '
+    . '#__jlms_mail_queue WHERE event_key = ' . $db->quote($expectedNoticeKey))->loadObject();
+$expect(
+    is_object($notice)
+        && $notice->template_id === 'com_jlms.course.updated'
+        && (int)$notice->recipient_user_id === $actorId
+        && $notice->recipient_email === (string)$actor->email,
+    'significant migrated course version queues a recipient-scoped Joomla template notice'
+);
+$expect($noticeResult['failed'] === 0, 'course-update notice producer reports no failures');
+$noticeData = json_decode((string)$notice->template_data, true, 16, JSON_THROW_ON_ERROR);
+$expect(
+    (int)($noticeData['MIGRATION_ID'] ?? 0) === (int)$migration->id
+        && (int)($noticeData['TARGET_ENROLLMENT_ID'] ?? 0) === $targetEnrollment,
+    'course-update notice contains only the migration and target enrollment context'
+);
+$updateNotice->enqueueDue(10);
+$expect($noticeCount() === 1, 'course-update notice is idempotent across scheduler retries');
+
 echo json_encode(['publication_review_checks' => $checks,'status' => 'passed'], JSON_THROW_ON_ERROR) . PHP_EOL;
