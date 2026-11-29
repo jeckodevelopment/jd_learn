@@ -371,6 +371,20 @@ $edition = static function (
     $db->insertObject('#__jlms_editions', $record, 'id');
     return (int)$record->id;
 };
+$subjectKey = (string)$db->setQuery('SELECT subject_key FROM #__jlms_subjects WHERE user_id = ' . $actorId)
+    ->loadResult();
+if ($subjectKey === '') {
+    $subjectKey = sprintf(
+        '%08x-%04x-4%03x-a%03x-%012x',
+        random_int(0, 0xffffffff),
+        random_int(0, 0xffff),
+        random_int(0, 0xfff),
+        random_int(0, 0xfff),
+        random_int(0, 0xffffffffffff)
+    );
+    $subject = (object)['subject_key' => $subjectKey,'user_id' => $actorId,'created_at' => $now];
+    $db->insertObject('#__jlms_subjects', $subject);
+}
 $enrollment = static function (
     int $versionId,
     int $editionId,
@@ -409,20 +423,6 @@ $enrollment = static function (
 };
 $sourceEdition = $edition($current, 'source');
 $targetEdition = $edition($draft, 'target');
-$subjectKey = (string)$db->setQuery('SELECT subject_key FROM #__jlms_subjects WHERE user_id = ' . $actorId)
-    ->loadResult();
-if ($subjectKey === '') {
-    $subjectKey = sprintf(
-        '%08x-%04x-4%03x-a%03x-%012x',
-        random_int(0, 0xffffffff),
-        random_int(0, 0xffff),
-        random_int(0, 0xfff),
-        random_int(0, 0xfff),
-        random_int(0, 0xffffffffffff)
-    );
-    $subject = (object)['subject_key' => $subjectKey,'user_id' => $actorId,'created_at' => $now];
-    $db->insertObject('#__jlms_subjects', $subject);
-}
 $sourceEnrollment = $enrollment($current, $sourceEdition, 'migrated');
 $targetEnrollment = $enrollment($draft, $targetEdition, 'active');
 $migration = (object)[
