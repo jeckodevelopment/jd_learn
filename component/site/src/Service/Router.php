@@ -70,6 +70,8 @@ final class Router extends RouterView
     {
         $classroom = ($query['view'] ?? '') === 'classroom';
         $resume = ($query['task'] ?? '') === 'enrollment.resume';
+        // Start and complete forms post their task in the body, so their bare
+        // component action must retain the same menu for the subsequent redirect.
         $bare = !isset($query['view']) && !isset($query['task'])
             && !isset($query['format']) && !isset($query['id']);
         if (!$classroom && !$resume && !$bare) {
@@ -139,7 +141,7 @@ final class Router extends RouterView
 
     private function isLearningMenu($item, string $language): bool
     {
-        return $item !== null
+        return is_object($item)
             && $item->component === 'com_jlms'
             && in_array($item->query['view'] ?? '', ['courses', 'course', 'dashboard', 'mycourses'], true)
             && in_array((int) $item->access, $this->app->getIdentity()->getAuthorisedViewLevels(), true)
