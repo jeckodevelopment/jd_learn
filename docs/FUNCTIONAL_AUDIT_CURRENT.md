@@ -106,7 +106,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#token_ttl_seconds](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
   - [component/administrator/src/Application/VideoProgressService.php#public function renew](../component/administrator/src/Application/VideoProgressService.php)
   - [tests/video-player.mjs#cloudflare_client_renew_checks](../tests/video-player.mjs)
-- `VID-06/error_messages` — Messaggi distinti per ogni errore provider o rete. Le mappature allowlist e le traduzioni IT/EN dei codici YouTube documentati, degli errori Vimeo di privacy/password e dell’errore media Cloudflare sono coperte da SDK simulati. Cloudflare espone un evento media generico senza codice stabile; risposte live, rete, browser e contenuti reali dei provider restano da verificare.
+- `VID-06/error_messages` — Messaggi distinti per ogni errore provider o rete. Le mappature allowlist e i messaggi IT/EN per gli errori documentati dei provider sono coperti da test con SDK simulati. Cloudflare espone un errore media generico senza codice stabile; le risposte live, i browser e la rete dei quattro provider non sono attestati dalla CI. La prova con CMP effettiva resta separata.
   - [tests/video-provider-errors.mjs#L10-L50](../tests/video-provider-errors.mjs#L10-L50)
   - [component/media/js/video.js#L1-L7](../component/media/js/video.js#L1-L7)
   - [plugins/jlmsvideo/youtube/media/js/player.js#L1-L14](../plugins/jlmsvideo/youtube/media/js/player.js#L1-L14)
