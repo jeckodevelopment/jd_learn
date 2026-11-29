@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Site\View\Classroom;
 
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Jlms\Component\Jlms\Site\Helper\PublicContentPreparation;
 
 final class HtmlView extends BaseHtmlView
 {
@@ -39,11 +40,11 @@ final class HtmlView extends BaseHtmlView
                 && $lesson->{$transcriptField} !== ''
             ) {
                 $lesson->{$transcriptField} =
-                    $lesson->{$transcriptField} = \Jlms\Component\Jlms\Site\Helper\PublicContentPreparation::classroomLessonTranscript(
-                    (int) $lesson->id,
-                    $lesson->{$transcriptField},
-                    $lesson
-                );
+                    PublicContentPreparation::classroomLessonTranscript(
+                        (int) $lesson->id,
+                        $lesson->{$transcriptField},
+                        $lesson
+                    );
             }
         }
         $app = \Joomla\CMS\Factory::getApplication();
