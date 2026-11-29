@@ -6,6 +6,7 @@ namespace Jlms\Component\Jlms\Administrator\View\Quiz;
 
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
+use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
 
 final class HtmlView extends BaseHtmlView
 {
@@ -51,7 +52,7 @@ final class HtmlView extends BaseHtmlView
             $moduleId = (int) ($this->item['data']['module_id'] ?? ($this->item['modules'][0]->id ?? 0));
             $this->item['data']['module_id'] = $moduleId;
             if ($this->item['sequence_mode'] === 'sequential') {
-                $proposals = \Jlms\Component\Jlms\Administrator\Domain\TeachingRules::prerequisiteProposals(
+                $proposals = TeachingRules::prerequisiteProposals(
                     $this->item['modules'],
                     $this->item['lessons']
                 );
