@@ -2,8 +2,8 @@
 
 Requisiti in perimetro: **214**. Criteri: **757**.
 
-- Implementati: **518**.
-- Mancanti con lacuna accertata: **7**.
+- Implementati: **519**.
+- Mancanti con lacuna accertata: **6**.
 - Esaminati con esito non verificabile: **232**.
 - Da esaminare: **0**.
 
@@ -35,9 +35,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/MANUAL_ENROLLMENT.md#L1-L25](../docs/MANUAL_ENROLLMENT.md#L1-L25)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `DOC-03/criterion_03` — Schermate illustrative accessibili e coerenti con la UI. La guida funzionale spiega stato e navigazione usando testo. Gli screenshot illustrativi e accessibili richiesti rientrano nel lavoro ancora previsto dal piano per i manuali.
-  - [docs/LEARNER_DASHBOARD.md#Riprendi e Rivedi](../docs/LEARNER_DASHBOARD.md)
-  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P4](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
 
 ## Verifiche ancora necessarie
 
@@ -1936,6 +1933,15 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/help/it-IT/manual.html#operations-security](../component/administrator/help/it-IT/manual.html)
   - [component/administrator/help/en-GB/manual.html#operations-security](../component/administrator/help/en-GB/manual.html)
   - [tests/doc02-admin-manual.py#DOC-02](../tests/doc02-admin-manual.py)
+- `DOC-03/criterion_03` — Schermate illustrative accessibili e coerenti con la UI. La PR #1082 è integrata (merge 65ddd01a60e97c4ff6ca47ecd7ce217b27399f4d) e aggiunge quattro illustrazioni SVG schematiche per catalogo, area studente, aula e profilo docente. Ogni illustrazione espone semantica immagine, titolo, descrizione e riferimenti ARIA; le guide includono alternative testuali descrittive. Il test tests/doc03-accessible-illustrations.py verifica SVG, accessibilità, assenza di script/risorse esterne e collegamento alle guide ed è incluso nel gate tools/check.py. Il deliverable illustrativo è implementato; il confronto con la UI del pacchetto Joomla installato e il walkthrough non sviluppatore restano accettazione manuale separata.
+  - [docs/LEARNING.md#L67-L79](../docs/LEARNING.md#L67-L79)
+  - [docs/TEACHERS.md#L20-L20](../docs/TEACHERS.md#L20-L20)
+  - [docs/assets/doc03/learner-catalog.svg#L1-L12](../docs/assets/doc03/learner-catalog.svg#L1-L12)
+  - [docs/assets/doc03/learner-dashboard.svg#L1-L14](../docs/assets/doc03/learner-dashboard.svg#L1-L14)
+  - [docs/assets/doc03/learner-classroom.svg#L1-L13](../docs/assets/doc03/learner-classroom.svg#L1-L13)
+  - [docs/assets/doc03/teacher-profile.svg#L1-L13](../docs/assets/doc03/teacher-profile.svg#L1-L13)
+  - [tests/doc03-accessible-illustrations.py#L21-L47](../tests/doc03-accessible-illustrations.py#L21-L47)
+  - [tools/check.py#L1221-L1222](../tools/check.py#L1221-L1222)
 - `DOC-04/criterion_02` — Contratti plugin e architettura database documentati. Il riferimento tecnico versionato mappa gli effettivi dodici archivi child del manifest, i contratti VideoProviderInterface/Registry e l'evento Joomla, e la struttura del DDL; un test di preflight verifica nomi, API, tabelle e link contro i sorgenti della stessa revisione.
   - [docs/TECHNICAL_REFERENCE_1.0.0.md#VideoProviderRegistryInterface](../docs/TECHNICAL_REFERENCE_1.0.0.md)
   - [docs/TECHNICAL_REFERENCE_1.0.0.md#3. Schema, installazione e integrità](../docs/TECHNICAL_REFERENCE_1.0.0.md)
