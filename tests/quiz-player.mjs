@@ -37,7 +37,8 @@ try {
   if(request.method==='POST')saved.push({url,body:new URLSearchParams(request.body)});
   if(conflictMode)return {status:409,ok:false,json:async()=>({error:true,message:'Conflict'})};
   if(holdSave)return await new Promise(resolve=>{releaseSave=resolve;});
-  return {status:200,ok:true,json:async()=>({data:{server_now:1010,attempt:{id:1,revision:2,state:'open',deadline:null}}})};
+  const revision=Number(new URLSearchParams(request.body).get('revision'))+1;
+  return {status:200,ok:true,json:async()=>({data:{server_now:1010,attempt:{id:1,revision,state:'open',deadline:null}}})};
  };
  initialiseQuiz(options,document,location);
  const autosave=intervals.find(x=>x.ms===20000).callback;
@@ -51,7 +52,7 @@ try {
  await flush();await flush();assert.equal(saved.length,3);assert.equal(saved[2].url,'/submit');assert.equal(moves.length,1);
  const confirmed=status.textContent;autosave();await flush();assert.equal(status.textContent,confirmed); // No false newer save timestamp.
  input.checked=true;conflictMode=true;events.get('save')();await flush();
- assert.equal(saved[3].body.get('revision'),'3');assert.equal(saved[3].body.get('answers_json'),'{"10":["first"]}');assert.equal(status.textContent,'Conflict');
+ assert.equal(saved[3].body.get('revision'),'4');assert.equal(saved[3].body.get('answers_json'),'{"10":["first"]}');assert.equal(status.textContent,'Conflict');
  input.checked=true;autosave();await flush();assert.equal(saved.length,4);assert.equal(moves.length,1); // Stale tab stops without overwriting.
  console.log(JSON.stringify({quiz_view_adapter_checks:10,status:'passed'}));
 } finally {
