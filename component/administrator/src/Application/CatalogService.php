@@ -216,6 +216,8 @@ final class CatalogService
         $q = $this->db->createQuery()->select(('c.id, c.title, c.summary, c.catid, c.catalog_access, '
             . 'c.content_access, c.language, c.current_version_id, '
             . 'c.enrollment_mode, c.admissions_open, c.delivery_enabled, '
+            . '(SELECT COUNT(*) FROM #__jlms_lessons AS catalog_lesson '
+                . 'WHERE catalog_lesson.course_version_id = v.id) AS lesson_count, '
             . 'cat.title AS category_title'))
             ->from('#__jlms_courses AS c')->innerJoin('#__categories AS cat ON cat.id = c.catid')
             ->innerJoin('#__jlms_course_versions AS v ON v.id = c.current_version_id AND v.course_id = c.id')
