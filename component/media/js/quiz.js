@@ -117,7 +117,7 @@ export function initialiseQuiz(options, document = globalThis.document, location
         event.preventDefault(); if (halted || submitted) return;
         if (!globalThis.confirm(labels.confirm)) return;
         submitted = true;
-        if (busy || pollBusy) { submitQueued = true; return; }
+        if (busy || pollBusy) { submitQueued = true; message('saving'); return; }
         if (!await save(true)) submitted = false;
     });
     document.getElementById('jlms-quiz-save')?.addEventListener('click', () => save());
