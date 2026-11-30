@@ -3,13 +3,31 @@
 declare(strict_types=1);
 
 namespace Joomla\CMS\Component\Router {
-    // Only the constructor-less ID decoders are exercised by this fixture.
+    // Minimal parent router fixture: native behavior remains a separate fallback.
     class RouterView
     {
+        public $app;
+        public $menu;
+
+        public function preprocess($query)
+        {
+            return $query;
+        }
+
+        public function build(&$query)
+        {
+            return ['native-build'];
+        }
+
+        public function parse(&$segments)
+        {
+            return ['native-parse'];
+        }
     }
 }
 
 namespace {
+    require_once __DIR__ . '/helpers/core13-router-multilanguage.php';
     require_once dirname(__DIR__) . '/component/site/src/Service/Router.php';
 
     use Jlms\Component\Jlms\Site\Service\Router;
@@ -72,6 +90,92 @@ namespace {
         if ($segment !== [42 => '42']) {
             throw new \RuntimeException($method . ': native numeric segment changed');
         }
+    }
+    $router->app = new class () {
+        public function getLanguage(): object
+        {
+            return new class () {
+                public function getTag(): string
+                {
+                    return 'en-GB';
+                }
+            };
+        }
+
+        public function getIdentity(): object
+        {
+            return new class () {
+                public function getAuthorisedViewLevels(): array
+                {
+                    return [1, 2];
+                }
+            };
+        }
+    };
+    $router->menu = new class () {
+        public $active;
+
+        public function getActive()
+        {
+            return $this->active;
+        }
+
+        public function getItem($id)
+        {
+            return $id === $this->active->id ? $this->active : null;
+        }
+    };
+    $routes = [
+        ['course', 'quiz', 42],
+        ['courses', 'classroom', 42],
+        ['course', 'lessonpreview', null],
+        ['dashboard', 'mycourses', null],
+        ['dashboard', 'mycertificates', null],
+        ['dashboard', 'preferences', null],
+        ['teachers', 'teacher', 42],
+        ['teacher', 'teacheredit', 42],
+    ];
+    foreach ($routes as [$origin, $view, $id]) {
+        $router->menu->active = (object) [
+            'id' => 17, 'component' => 'com_jlms', 'access' => 2,
+            'language' => 'en-GB', 'query' => ['view' => $origin, 'id' => 7],
+        ];
+        $query = ['option' => 'com_jlms', 'view' => $view, 'lesson_id' => 13, 'lang' => 'en-GB'];
+        if ($id !== null) {
+            $query['id'] = $id;
+        }
+        $routed = $router->preprocess($query);
+        if (($routed['Itemid'] ?? null) !== 17) {
+            throw new \RuntimeException('Origin menu lost for ' . $view);
+        }
+        $segments = $router->build($routed);
+        $expectedSegments = $id === null ? [$view] : [$view, (string) $id];
+        $expectedQuery = $id === null ? ['view' => $view] : ['view' => $view, 'id' => $id];
+        if ($segments !== $expectedSegments || ($routed['lesson_id'] ?? null) !== 13) {
+            throw new \RuntimeException('Secondary route build failed for ' . $view);
+        }
+        if ($router->parse($segments) !== $expectedQuery || $segments !== []) {
+            throw new \RuntimeException('Secondary route parse failed for ' . $view);
+        }
+        $router->menu->active->access = 9;
+        if (isset($router->preprocess($query)['Itemid'])) {
+            throw new \RuntimeException('Unauthorised menu inherited for ' . $view);
+        }
+        $router->menu->active->access = 2;
+        $router->menu->active->language = 'it-IT';
+        if (isset($router->preprocess($query)['Itemid'])) {
+            throw new \RuntimeException('Wrong-language menu inherited for ' . $view);
+        }
+        $router->menu->active->language = 'en-GB';
+        $bad = [$view, '42', 'extra'];
+        if ($router->parse($bad) !== ['native-parse']) {
+            throw new \RuntimeException('Malformed secondary route accepted for ' . $view);
+        }
+    }
+    $router->menu->active->query = ['view' => 'teacher', 'id' => 42];
+    $dedicated = ['view' => 'teacher', 'id' => 42, 'Itemid' => 17];
+    if ($router->build($dedicated) !== ['native-build']) {
+        throw new \RuntimeException('Dedicated matching teacher menu no longer uses native routing');
     }
     echo 'SECDEV-02 CORE-13: ' . count($decoders)
         . ' route decoders, positive/negative fixtures and numeric round-trips: OK' . PHP_EOL;

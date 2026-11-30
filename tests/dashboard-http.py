@@ -214,6 +214,24 @@ try:
      parse_qs(urlsplit(a['href']).query).get('lesson_id')==[str(f['route_next_lesson'])]
      for a in Page(next_html).links),
     'classroom lesson navigation retains the latest owned enrollment')
+  # Without dedicated menu items the three personal subviews retain the native dashboard menu.
+  dashboard_menu=f['menus']['en-GB']
+  summary_url,menu_summary,_=request(student,overview+'&Itemid='+str(dashboard_menu))
+  for subview,link_id,root_id in [
+   ('mycourses','jlms-dashboard-my-courses-link','jlms-my-courses'),
+   ('mycertificates','jlms-dashboard-my-certificates-link','jlms-my-certificates-view'),
+   ('preferences','jlms-dashboard-preferences-link','jlms-preferences-view')]:
+   link=next(a['href'] for a in Page(menu_summary).links if a.get('id')==link_id)
+   child_url=urljoin(summary_url,link)
+   parsed=urlsplit(child_url)
+   if sef:
+    expect(parsed.path.endswith('/dashboard-menu-en/'+subview),'personal subview inherits dashboard menu: '+child_url)
+   else:
+    params=parse_qs(parsed.query)
+    expect(params.get('Itemid')==[str(dashboard_menu)] and params.get('view')==[subview],
+     'personal subview retains dashboard Itemid: '+child_url)
+   _,child_html,_=request(student,child_url)
+   expect(root_id in Page(child_html).ids,'personal route resolves the intended subview')
   url,html,headers=request(student,dashboard+'&limit=50&limitstart=0')
   page=Page(html)
   _,summary_html,summary_headers=request(student,overview)

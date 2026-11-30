@@ -700,6 +700,28 @@ $snapshotHash = hash('sha256', json_encode($db
     ->setQuery('SELECT * FROM #__jlms_attempt_questions WHERE attempt_id=' . $passedAttempt . ' ORDER BY id')
     ->loadAssocList(), JSON_THROW_ON_ERROR));
 $f['snapshot_hash'] = $snapshotHash;
+$f['route_menus'] = [];
+foreach (['courses', 'course'] as $view) {
+    $alias = 'quiz-route-' . $view;
+    $table = new \Joomla\CMS\Table\Menu($db);
+    $table->setLocation(1, 'last-child');
+    $link = 'index.php?option=com_jlms&view=' . $view;
+    if ($view === 'course') {
+        $link .= '&id=' . (int) $course;
+    }
+    $table->bind([
+        'title' => $alias, 'alias' => $alias, 'menutype' => 'mainmenu', 'type' => 'component',
+        'link' => $link, 'component_id' => (int) $db
+            ->setQuery("SELECT extension_id FROM #__extensions WHERE type='component' AND element='com_jlms'")
+            ->loadResult(),
+        'published' => 1, 'access' => 1, 'language' => '*', 'home' => 0,
+        'params' => '{}', 'browserNav' => 0,
+    ]);
+    if (!$table->check() || !$table->store()) {
+        throw new \RuntimeException('Native quiz route menu failed');
+    }
+    $f['route_menus'][$view] = (int) $table->id;
+}
 file_put_contents($fixturePath, json_encode($f, JSON_THROW_ON_ERROR));
 $workers = [];
 for ($i = 0; $i < 2; $i++) {
