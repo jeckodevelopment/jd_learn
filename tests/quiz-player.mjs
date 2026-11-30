@@ -34,7 +34,7 @@ try {
  const options={urls:{save:'/save',submit:'/submit',state:'/state'},enrollment:2,lesson:3,token:'csrf',server_now:1000,attempt:{id:1,revision:1,state:'open',deadline:null},labels:{saved:'Saved',saving:'Saving',error:'Error',conflict:'Conflict',confirm:'Submit?'}};
  let conflictMode=false, holdSave=false, releaseSave;
  globalThis.fetch=async(url,request)=>{
-  saved.push({url,body:new URLSearchParams(request.body)});
+  if(request.method==='POST')saved.push({url,body:new URLSearchParams(request.body)});
   if(conflictMode)return {status:409,ok:false,json:async()=>({error:true,message:'Conflict'})};
   if(holdSave)return await new Promise(resolve=>{releaseSave=resolve;});
   return {status:200,ok:true,json:async()=>({data:{server_now:1010,attempt:{id:1,revision:2,state:'open',deadline:null}}})};
