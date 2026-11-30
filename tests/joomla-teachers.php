@@ -313,6 +313,42 @@ teacherExpect(
     && !str_contains($preparedBio, '<iframe'),
     'Native teacher content preparation preserves safe rich text and strips injected embeds'
 );
+
+// CORE-11: exercise the public biography event through the native teacher view.
+$teacherViewEvents = [];
+$teacherViewListener = static function (
+    \\Joomla\\CMS\\Event\\Content\\ContentPrepareEvent $event
+) use (&$teacherViewEvents, $public): void {
+    $item = $event->getItem();
+    if ($event->getContext() !== 'com_jlms.teacher' || (int) ($item->id ?? 0) !== $public) {
+        return;
+    }
+    $teacherViewEvents[] = [$event->getContext(), (int) $item->id];
+    $item->text .= '<strong>PUBLIC_TEACHER_VIEW_PLUGIN</strong>'
+        . '<iframe src="https://example.invalid/unsafe"></iframe>';
+};
+$app->getDispatcher()->addListener('onContentPrepare', $teacherViewListener);
+$previousTeacherViewId = $app->getInput()->getInt('id', 0);
+try {
+    $app->getInput()->set('id', $public);
+    $teacherView = $factory->createView('Teacher', 'Site', 'Html');
+    $teacherView->setModel($teacherSiteModel, true);
+    ob_start();
+    try {
+        $teacherView->display();
+    } finally {
+        ob_end_clean();
+    }
+    teacherExpect(
+        $teacherViewEvents === [['com_jlms.teacher', $public]]
+        && str_contains($teacherView->profile->bio, '<strong>PUBLIC_TEACHER_VIEW_PLUGIN</strong>')
+        && !preg_match('/<script\\b|<iframe\\b/i', $teacherView->profile->bio),
+        'CORE-11 public teacher view dispatches content plugins and reapplies the HTML allowlist'
+    );
+} finally {
+    $app->getDispatcher()->removeListener('onContentPrepare', $teacherViewListener);
+    $app->getInput()->set('id', $previousTeacherViewId);
+}
 // SEC-P1: the session identity loaded before a block must never authorize
 // a teacher edit, including links and forms that call the shared helper.
 teacherExpect(TeacherProfiles::canEdit($actor, $teacher), 'teacher profile author may edit before account block');
