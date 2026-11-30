@@ -815,6 +815,10 @@ try:
  _,pathway_editor=get('/administrator/index.php?option=com_jlms&task=pathway.edit&id='+str(pathways['pathway']))
  expect('id="jlms-pathway-editor"' in pathway_editor and 'jform[title]' in pathway_editor and 'jform[courses]' in pathway_editor,
         'Authenticated administrator can edit pathway details and course associations')
+ pathway_edit_form=next((f for f in Page(pathway_editor).forms if f['id']=='adminForm'),None)
+ expect(pathway_edit_form is not None
+        and pathway_edit_form['fields'].get('jform[catid]')==str(pathways['category']),
+        'Issue #1151: existing category is selected and submitted by the editable pathway form')
  with public_http.open(base+'/index.php?option=com_jlms&view=pathways',timeout=15) as response:
   pathway_catalog=response.read().decode('utf-8')
  expect('id="jlms-pathways"' in pathway_catalog and 'CI learning pathway' in pathway_catalog,

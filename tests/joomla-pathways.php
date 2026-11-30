@@ -1139,11 +1139,89 @@ $check(
     && $courseStatesAfterHistory === $courseStatesBeforeHistory,
     'CORE-16: pathway history restores ordered course links and native tags without changing course states'
 );
+// Issue #1151: a pathway category is editable, including its native ACL parent.
+$check($categoryModel->save(array_replace($category, [
+    'title' => 'CI pathway move destination', 'alias' => 'ci-pathway-move-destination',
+])), '1151: create a second valid pathway category');
+$moveCategoryId = (int) $categoryModel->getState('category.id');
+$readCategoryAsset = static function (int $id) use ($db): array {
+    return $db->setQuery(
+        'SELECT p.catid, p.revision, a.id, a.parent_id, a.rules, a.lft, a.rgt, a.level'
+        . ' FROM #__jlms_pathways AS p INNER JOIN #__assets AS a ON a.id=p.asset_id WHERE p.id=' . $id
+    )->loadAssoc();
+};
+$originalCategoryAsset = $readCategoryAsset($pathwayId);
+$check(
+    $pathModel->save(['id' => $pathwayId, 'revision' => (int) $originalCategoryAsset['revision'],
+        'catid' => $categoryId]),
+    '1151: save existing pathway with unchanged category: ' . $pathModel->getError()
+);
+$beforeMove = $readCategoryAsset($pathwayId);
+$movePayload = ['id' => $pathwayId, 'revision' => (int) $beforeMove['revision'], 'catid' => $moveCategoryId];
+$pathModel->setCurrentUser($delegate);
+$check(!$pathModel->save($movePayload), '1151: delegate without target create permission cannot move pathway');
+$pathModel->setCurrentUser($operator);
+$check($readCategoryAsset($pathwayId) === $beforeMove, '1151: denied move preserves record and ACL asset');
+foreach ([0, $trashedPathwayChild, 999999999] as $invalidCategory) {
+    $check(
+        !$pathModel->save(array_replace($movePayload, ['catid' => $invalidCategory])),
+        '1151: invalid or trashed destination rejected'
+    );
+    $check($readCategoryAsset($pathwayId) === $beforeMove, '1151: invalid move preserves record and ACL asset');
+}
+$check($pathModel->save($movePayload), '1151: save pathway with a different category: ' . $pathModel->getError());
+$moved = $readCategoryAsset($pathwayId);
+$target = $db->setQuery(
+    'SELECT a.id, a.lft, a.rgt, a.level FROM #__assets AS a'
+    . ' INNER JOIN #__categories AS c ON c.asset_id=a.id WHERE c.id=' . $moveCategoryId
+)->loadAssoc();
+$check(
+    (int) $moved['catid'] === $moveCategoryId
+    && (int) $moved['parent_id'] === (int) $target['id']
+    && (int) $moved['lft'] > (int) $target['lft'] && (int) $moved['rgt'] < (int) $target['rgt']
+    && (int) $moved['level'] === (int) $target['level'] + 1
+    && $moved['id'] === $beforeMove['id'] && $moved['rules'] === $beforeMove['rules'],
+    '1151: category move preserves the native ACL asset identity and rules under the new parent'
+);
+$check(
+    $readLinks() === array_map('intval', $beforeBulkCourses) && $pathTagIds() === [$pathTagId],
+    '1151: category move retains course order and tags'
+);
+$check(
+    $pathModel->save(['id' => $pathwayId, 'revision' => (int) $moved['revision'], 'catid' => $categoryId]),
+    '1151: move pathway back to its original category: ' . $pathModel->getError()
+);
+$returned = $readCategoryAsset($pathwayId);
+$check(
+    (int) $returned['catid'] === $categoryId
+    && $returned['parent_id'] === $originalCategoryAsset['parent_id']
+    && $returned['id'] === $originalCategoryAsset['id']
+    && $returned['rules'] === $originalCategoryAsset['rules'],
+    '1151: moving in both directions preserves native ACL identity and restores category'
+);
+// Check global nested-set invariants after both directions of the move.
+$assetTree = $db->setQuery('SELECT id, parent_id, lft, rgt, level FROM #__assets ORDER BY lft')->loadAssocList('id');
+$coordinates = [];
+foreach ($assetTree as $node) {
+    $coordinates[] = (int) $node['lft'];
+    $coordinates[] = (int) $node['rgt'];
+    $check((int) $node['lft'] < (int) $node['rgt'], '1151: every asset has an ordered interval');
+    if ((int) $node['parent_id'] > 0) {
+        $parent = $assetTree[(int) $node['parent_id']] ?? null;
+        $check(
+            $parent && (int) $parent['lft'] < (int) $node['lft'] && (int) $parent['rgt'] > (int) $node['rgt']
+            && (int) $parent['level'] + 1 === (int) $node['level'],
+            '1151: every asset remains inside its parent interval at the correct depth'
+        );
+    }
+}
+$check(count($coordinates) === count(array_unique($coordinates)), '1151: asset tree coordinates remain unique');
+
 file_put_contents(
     $lifecycleSnapshotFile,
     json_encode($readLifecycleSnapshot($pathwayId, $courseId), JSON_THROW_ON_ERROR)
 );
 file_put_contents($fixture, json_encode(['pathway' => $pathwayId,'course' => $courseId,'hidden_course'
-    => $hiddenCourseId,'student' => (int)$operator->id], JSON_THROW_ON_ERROR));
+    => $hiddenCourseId,'student' => (int)$operator->id, 'category' => $categoryId], JSON_THROW_ON_ERROR));
 echo json_encode(['pathway_checks' => 21,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
     => $student], JSON_THROW_ON_ERROR) . PHP_EOL;
