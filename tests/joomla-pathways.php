@@ -243,7 +243,7 @@ $check(
     'CORE-11: public pathway descriptions pass through Joomla content plugins and HTML filtering'
 );
 // CORE-16: pathway custom fields participate in native Content History.
-\\Joomla\\CMS\\Plugin\\PluginHelper::importPlugin('system', 'fields');
+\Joomla\CMS\Plugin\PluginHelper::importPlugin('system', 'fields');
 $pathwayHistoryFieldModel = $app->bootComponent('com_fields')->getMVCFactory()
     ->createModel('Field', 'Administrator', ['ignore_request' => true]);
 $pathwayHistoryFieldName = 'pathway-history-reference';
