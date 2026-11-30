@@ -184,7 +184,7 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
             $customFieldsProvided = array_key_exists('com_fields', $data);
             $customFields = $data['com_fields'] ?? [];
             if ($customFieldsProvided && !is_array($customFields)) {
-                throw new \\InvalidArgumentException('COM_JLMS_PATHWAY_INVALID');
+                throw new \InvalidArgumentException('COM_JLMS_PATHWAY_INVALID');
             }
             unset($data['com_fields']);
             foreach (['id', 'revision', 'catid', 'access', 'state'] as $key) {
@@ -358,7 +358,7 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
                 $viewLevels = $actor->getAuthorisedViewLevels();
                 foreach ($customFields as $name => $value) {
                     if (!is_string($name) || $name === '') {
-                        throw new \\InvalidArgumentException('COM_JLMS_PATHWAY_INVALID');
+                        throw new \InvalidArgumentException('COM_JLMS_PATHWAY_INVALID');
                     }
                     $fieldQuery = $db->createQuery()->select('id')->from('#__fields')
                         ->where('context = :context')->where('name = :name')
@@ -370,17 +370,17 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
                         || !$actor->authorise('core.edit.value', 'com_jlms.field.' . $fieldId)
                         || !in_array((int) $field->access, $viewLevels, true)
                     ) {
-                        throw new \\DomainException('JERROR_ALERTNOAUTHOR');
+                        throw new \DomainException('JERROR_ALERTNOAUTHOR');
                     }
                     $values = is_array($value) ? array_values($value) : [$value];
                     foreach ($values as $index => $fieldValue) {
                         if (!is_scalar($fieldValue) && $fieldValue !== null) {
-                            throw new \\InvalidArgumentException('COM_JLMS_PATHWAY_INVALID');
+                            throw new \InvalidArgumentException('COM_JLMS_PATHWAY_INVALID');
                         }
                         $values[$index] = $fieldValue === null ? '' : (string) $fieldValue;
                     }
                     if (!$fieldModel->setFieldValue($fieldId, $pathwayId, $values)) {
-                        throw new \\RuntimeException('COM_JLMS_SAVE_FAILED');
+                        throw new \RuntimeException('COM_JLMS_SAVE_FAILED');
                     }
                 }
             }
