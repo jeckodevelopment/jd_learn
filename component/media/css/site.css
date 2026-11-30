@@ -63,7 +63,7 @@
   background: #f6f0e7; color: #704b25; font-size: .82rem; font-weight: 650;
   line-height: 1.35; text-decoration: none;
 }
-.jlms-course-category-label:hover { background: #efe3d1; color: #513619; }
+.jlms-course-category-label:hover { background: #efe3d1; color: #513619; text-decoration: underline; text-underline-offset: .15em; }
 .jlms-course-category-label:focus-visible { outline: 3px solid #8a5b2b; outline-offset: 2px; }
 #jlms-lesson-quiz { color: #fff !important; background: #6f263d; border-color: #6f263d; }
 #jlms-lesson-quiz:hover, #jlms-lesson-quiz:focus-visible {
