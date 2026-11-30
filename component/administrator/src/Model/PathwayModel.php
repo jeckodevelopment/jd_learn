@@ -174,6 +174,7 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
                 'language',
                 'state',
                 'courses',
+                'com_fields',
                 'tags',
                 'cover_image',
                 'cover_alt',
@@ -369,6 +370,13 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
                 ->loadAssocList();
             $history['id'] = $pathwayId;
             $history['tags'] = $tagIds;
+            $history['com_fields'] =
+                \Jlms\Component\Jlms\Administrator\Application\EditorialFieldHistory::snapshot(
+                    $db,
+                    $this->typeAlias,
+                    $pathwayId,
+                    $actor
+                );
             $this->setState('pathway.id', $pathwayId);
             $this->persistHistory($history, $this->typeAlias);
             $db->transactionCommit();
