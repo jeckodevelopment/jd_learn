@@ -42,9 +42,9 @@ if ($mode === 'enable') {
         . 'AND l.release_after_days IS NULL ORDER BY l.id LIMIT 1'
     );
     $q->execute([$f['course']]);
-    $saved = $q->fetch(\\PDO::FETCH_ASSOC);
+    $saved = $q->fetch(\PDO::FETCH_ASSOC);
     if (!$saved) {
-        throw new \\RuntimeException('Public preview fixture lesson missing');
+        throw new \RuntimeException('Public preview fixture lesson missing');
     }
     file_put_contents(dirname($root) . '/dashboard-preview-original.json', json_encode($saved, JSON_THROW_ON_ERROR));
     $rules = json_decode($saved['rules_json'], true, 16, JSON_THROW_ON_ERROR);
