@@ -333,6 +333,7 @@ try {
     $app->getInput()->set('id', $public);
     $teacherView = $factory->createView('Teacher', 'Site', 'Html');
     $teacherView->setDocument($container->get(FactoryInterface::class)->createDocument('html'));
+    $teacherView->getDocument()->getWebAssetManager()->getRegistry()->addExtensionRegistryFile('com_jlms');
     $teacherView->setModel($teacherSiteModel, true);
     ob_start();
     try {
