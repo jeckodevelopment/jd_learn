@@ -1,3 +1,9 @@
+## CORE-11 — preview pubblica delle lezioni e content plugin
+
+Verifica automatica: tests/joomla-publication.php esegue il modello della preview su un corso pubblicato con lezione testuale esplicitamente selezionata. Il plugin di prova modifica il markup: il contenuto sicuro deve restare formattato e lo script deve essere rimosso. L’evento riceve solo id, text, catid, language e title; una lezione inesistente deve essere respinta prima del dispatch.
+
+Collaudo manuale Joomla: In attesa. Con un corso pubblicato che ammette la preview di una lezione testuale, aprire la preview da ospite e verificare il rendering dei plugin content attivi e la rimozione del markup non consentito. Ripetere con una lezione non selezionata o non disponibile: deve essere negata senza eseguire plugin content. L’accettazione manuale e gli altri contesti CORE-11 restano aperti.
+
 ## CORE-11 — descrizione pubblica dei percorsi formativi (CORE-11-pathway-content)
 
 **Collaudo manuale Joomla: In attesa.** Abilitare un content plugin di prova che formatti un marcatore sicuro e aggiunga markup attivo; aprire un percorso formativo pubblicato e accessibile e verificare che la formattazione sicura compaia, mentre script, iframe e handler restino rimossi. Ripetere con lingua/accesso/categoria non visibili e verificare che il percorso non sia esposto. Provare inoltre la descrizione SEO e l'accesso autenticato.
