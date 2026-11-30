@@ -2,6 +2,8 @@
 
 **CORE-11/content_events — preview pubblica delle lezioni (PR #1148):** test Joomla disposable sul modello effettivo della preview: dispatch onContentPrepare dopo il controllo di visibilità, output filtrato prima/dopo, soli metadati editoriali e rifiuto prima dell’evento quando la lezione non è previewabile. È coperto un contesto aggiuntivo; il criterio resta unverifiable per gli altri flussi authoring e il collaudo manuale.
 
+**CORE-11/content_events — viste pubbliche corso e docente (PR #1150):** aggiunge test Joomla disposable attraverso Course/Teacher HtmlView. Le prove verificano dispatch, trasformazione editoriale e rimozione di script/iframe aggiunti dal plugin. Solo test; nessuna modifica runtime né promozione del criterio, che resta `unverifiable` in attesa degli altri contesti e del collaudo manuale.
+
 **CAT-01/SCR-03 — pagina profilo docente (PR #1142 candidata):** la vista profilo usa prima la foto pubblica autorizzata del contatto Joomla collegato e ripiega sull’immagine locale JD Learn. Gli altri dati del contatto restano esclusi; CI e collaudo Joomla pendenti.
 
 DOC-09 parziale (PR #1147 integrata): guide IT/EN, FAQ e mappatura dei quattro scenari; test strutturale e collegamenti aggiunti. Tutti i criteri restano non verificabili fino al collaudo dei runbook SMTP, provider, storage/ACL e CI sul sito Joomla candidato.

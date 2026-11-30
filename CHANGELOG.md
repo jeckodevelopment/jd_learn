@@ -1,3 +1,5 @@
+- **CORE-11/content_events — viste pubbliche corso e docente (PR #1150):** aggiunge test Joomla disposable attraverso Course/Teacher HtmlView. Le prove verificano dispatch, trasformazione editoriale e rimozione di script/iframe aggiunti dal plugin. Solo test; nessuna modifica runtime né promozione del criterio, che resta `unverifiable` in attesa degli altri contesti e del collaudo manuale.
+
 - **Frontend — messaggi di accesso IT/EN:** sei stringhe rivolte allo studente non nominano più Joomla e usano una formulazione neutra rispetto alla piattaforma e agli abbonamenti. Allineate le copie delle stesse chiavi nei cataloghi di lingua; invariati i messaggi tecnici amministrativi e i controlli di accesso. CI e collaudo manuale pendenti.
 
 - CORE-11 — preview pubblica delle lezioni: aggiunta una regressione Joomla sul dispatch dei content plugin dopo la verifica della preview, con filtro HTML prima/dopo, metadati pubblici minimizzati e rifiuto prima dell’evento per lezione non previewabile. Il criterio complessivo resta non verificabile.
