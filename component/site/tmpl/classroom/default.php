@@ -79,6 +79,9 @@ foreach ($item['outline'] as $entry) {
         : ($entry->state === 'started'
             ? 'COM_JLMS_LESSON_IN_PROGRESS'
             : ($entry->required ? 'COM_JLMS_REQUIRED' : 'COM_JLMS_OPTIONAL'));
+        $entryProgressIcon = $entry->state === 'completed'
+            ? '<span class="jlms-classroom-lesson__check" aria-hidden="true">&#10003;</span>'
+            : '';
         ?>
         <?php if ((int) $entry->module_id !== $currentModule) : ?>
             <?php if ($currentModule) :
@@ -104,7 +107,8 @@ foreach ($item['outline'] as $entry) {
                 ?><?= Text::_('COM_JLMS_LESSON_CLOSED') ?><?php
          elseif (!empty($entry->prerequisite_blocked)) :
                 ?><?= Text::_('COM_JLMS_PREREQUISITES_INCOMPLETE') ?><?php
-         else : ?><?php if ($entry->state === 'completed') : ?><span class="jlms-classroom-lesson__check" aria-hidden="true">&#10003;</span><?php endif; ?><?= Text::_($entryProgressKey) ?><?php
+         else :
+                ?><?= $entryProgressIcon ?><?= Text::_($entryProgressKey) ?><?php
          endif; ?></span>
   </li>
  <?php endforeach; ?>
