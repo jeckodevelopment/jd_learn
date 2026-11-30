@@ -316,9 +316,7 @@ teacherExpect(
 
 // CORE-11: exercise the public biography event through the native teacher view.
 $teacherViewEvents = [];
-$teacherViewListener = static function (
-    \\Joomla\\CMS\\Event\\Content\\ContentPrepareEvent $event
-) use (&$teacherViewEvents, $public): void {
+$teacherViewListener = static function (\\Joomla\\CMS\\Event\\Content\\ContentPrepareEvent $event) use (&$teacherViewEvents, $public): void {
     $item = $event->getItem();
     if ($event->getContext() !== 'com_jlms.teacher' || (int) ($item->id ?? 0) !== $public) {
         return;
