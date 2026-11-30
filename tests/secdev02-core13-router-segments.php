@@ -26,17 +26,8 @@ namespace Joomla\CMS\Component\Router {
     }
 }
 
-namespace Joomla\CMS\Language {
-    class Multilanguage
-    {
-        public static function isEnabled(): bool
-        {
-            return true;
-        }
-    }
-}
-
 namespace {
+    require_once __DIR__ . '/helpers/core13-router-multilanguage.php';
     require_once dirname(__DIR__) . '/component/site/src/Service/Router.php';
 
     use Jlms\Component\Jlms\Site\Service\Router;
@@ -100,10 +91,10 @@ namespace {
             throw new \RuntimeException($method . ': native numeric segment changed');
         }
     }
-    $router->app = new class {
+    $router->app = new class () {
         public function getLanguage(): object
         {
-            return new class {
+            return new class () {
                 public function getTag(): string
                 {
                     return 'en-GB';
@@ -113,7 +104,7 @@ namespace {
 
         public function getIdentity(): object
         {
-            return new class {
+            return new class () {
                 public function getAuthorisedViewLevels(): array
                 {
                     return [1, 2];
@@ -121,7 +112,7 @@ namespace {
             };
         }
     };
-    $router->menu = new class {
+    $router->menu = new class () {
         public $active;
 
         public function getActive()
@@ -155,36 +146,36 @@ namespace {
         }
         $routed = $router->preprocess($query);
         if (($routed['Itemid'] ?? null) !== 17) {
-            throw new \\RuntimeException('Origin menu lost for ' . $view);
+            throw new \RuntimeException('Origin menu lost for ' . $view);
         }
         $segments = $router->build($routed);
         $expectedSegments = $id === null ? [$view] : [$view, (string) $id];
         $expectedQuery = $id === null ? ['view' => $view] : ['view' => $view, 'id' => $id];
         if ($segments !== $expectedSegments || ($routed['lesson_id'] ?? null) !== 13) {
-            throw new \\RuntimeException('Secondary route build failed for ' . $view);
+            throw new \RuntimeException('Secondary route build failed for ' . $view);
         }
         if ($router->parse($segments) !== $expectedQuery || $segments !== []) {
-            throw new \\RuntimeException('Secondary route parse failed for ' . $view);
+            throw new \RuntimeException('Secondary route parse failed for ' . $view);
         }
         $router->menu->active->access = 9;
         if (isset($router->preprocess($query)['Itemid'])) {
-            throw new \\RuntimeException('Unauthorised menu inherited for ' . $view);
+            throw new \RuntimeException('Unauthorised menu inherited for ' . $view);
         }
         $router->menu->active->access = 2;
         $router->menu->active->language = 'it-IT';
         if (isset($router->preprocess($query)['Itemid'])) {
-            throw new \\RuntimeException('Wrong-language menu inherited for ' . $view);
+            throw new \RuntimeException('Wrong-language menu inherited for ' . $view);
         }
         $router->menu->active->language = 'en-GB';
         $bad = [$view, '42', 'extra'];
         if ($router->parse($bad) !== ['native-parse']) {
-            throw new \\RuntimeException('Malformed secondary route accepted for ' . $view);
+            throw new \RuntimeException('Malformed secondary route accepted for ' . $view);
         }
     }
     $router->menu->active->query = ['view' => 'teacher', 'id' => 42];
     $dedicated = ['view' => 'teacher', 'id' => 42, 'Itemid' => 17];
     if ($router->build($dedicated) !== ['native-build']) {
-        throw new \\RuntimeException('Dedicated matching teacher menu no longer uses native routing');
+        throw new \RuntimeException('Dedicated matching teacher menu no longer uses native routing');
     }
     echo 'SECDEV-02 CORE-13: ' . count($decoders)
         . ' route decoders, positive/negative fixtures and numeric round-trips: OK' . PHP_EOL;
