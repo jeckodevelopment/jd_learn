@@ -74,7 +74,7 @@ foreach ($item['outline'] as $entry) {
         Text::_('COM_JLMS_SHOW_CURRICULUM') ?></button>
  <nav id="jlms-classroom-outline" aria-label="<?= Text::_('COM_JLMS_CURRICULUM') ?>">
  <?php foreach ($item['outline'] as $entry) :
-        $entryStateClass = $entry->state === 'completed' ? ' is-completed' : '';
+        $entryCompletionAttribute = $entry->state === 'completed' ? ' data-completion-state="completed"' : '';
         $entryProgressKey = $entry->state === 'completed'
         ? 'COM_JLMS_LESSON_COMPLETED'
         : ($entry->state === 'started'
@@ -92,7 +92,7 @@ foreach ($item['outline'] as $entry) {
             $this->escape($entry->module_title) ?></span>
        </summary><ol>
         <?php endif; ?>
-  <li id="jlms-classroom-lesson-<?= (int) $entry->id ?>" class="jlms-classroom-lesson<?= $entryStateClass ?>">
+  <li id="jlms-classroom-lesson-<?= (int) $entry->id ?>" class="jlms-classroom-lesson"<?= $entryCompletionAttribute ?>>
    <a href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id'] .
     '&lesson_id=' . (int) $entry->id) ?>"<?=
         (int) $selected->id === (int) $entry->id ? ' aria-current="page"' : '' ?>><?=
