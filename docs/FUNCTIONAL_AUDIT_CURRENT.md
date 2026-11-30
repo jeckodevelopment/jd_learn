@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **757**.
 
-- Implementati: **522**.
+- Implementati: **523**.
 - Mancanti con lacuna accertata: **6**.
-- Esaminati con esito non verificabile: **229**.
+- Esaminati con esito non verificabile: **228**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -310,13 +310,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/PUBLICATION.md#L27-L27](../docs/PUBLICATION.md#L27-L27)
   - [component/administrator/src/Application/PublicationService.php#L1-L40](../component/administrator/src/Application/PublicationService.php#L1-L40)
   - [tests/joomla-publication.php#L1-L30](../tests/joomla-publication.php#L1-L30)
-- `CORE-16/all_entities` — Ristabilimento dello storico, check-in/out e versioni assegnate in ogni scenario. Course e teacher rileggono dal database i valori com_fields persistiti per lo snapshot Content History anche quando il salvataggio è parziale; la cattura rispetta core.edit.value e il livello di accesso del campo. Il test pathway verifica che il restore dei corsi/tag non modifichi i dati se un altro editor detiene il checkout. Restano non attestati il checkout concorrente sulle altre entità e il restore completo di relazioni, versioni assegnate e dipendenze per tutte le entità.
-  - [component/administrator/src/Application/EditorialFieldHistory.php#public static function snapshot](../component/administrator/src/Application/EditorialFieldHistory.php)
-  - [component/administrator/src/Model/CourseModel.php#EditorialFieldHistory::snapshot](../component/administrator/src/Model/CourseModel.php)
-  - [component/administrator/src/Model/TeacherModel.php#EditorialFieldHistory::snapshot](../component/administrator/src/Model/TeacherModel.php)
-  - [tests/joomla-editorial.php#L188-L242](../tests/joomla-editorial.php#L188-L242)
-  - [tests/joomla-teachers.php#L873-L929](../tests/joomla-teachers.php#L873-L929)
-  - [tests/joomla-pathways.php#CORE-16: pathway history restore is denied during another editor checkout without changing snapshot data](../tests/joomla-pathways.php)
 - `CORE-18/smtp` — Verifica SMTP e personalizzazioni tradotte su tutti gli eventi. La coda e i modelli nativi sono integrati e CI esercita la logica locale; la verifica SMTP, le personalizzazioni tradotte e la consegna per ogni evento richiedono collaudi Joomla/SMTP esplicitamente pendenti.
   - [docs/MAIL_TEMPLATES.md#L13-L13](../docs/MAIL_TEMPLATES.md#L13-L13)
   - [docs/MAIL_SCHEDULER_SETUP.md#L17-L17](../docs/MAIL_SCHEDULER_SETUP.md#L17-L17)
@@ -1100,6 +1093,15 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [plugins/finder/jlms/src/Extension/Jlms.php#onFinderAfterSave](../plugins/finder/jlms/src/Extension/Jlms.php)
   - [tests/joomla-categories.php#CORE-14: course save event removes an index link after access is restricted](../tests/joomla-categories.php)
   - [tests/joomla-courses-ui.php#Finder refresh after restore observes committed unpublished and gated](../tests/joomla-courses-ui.php)
+- `CORE-16/all_entities` — Ristabilimento dello storico, check-in/out e versioni assegnate in ogni scenario. Le revisioni Content History sono ora verificate per tutte le entità editoriali core considerate: corsi, docenti e percorsi. I test provano snapshot e restore dei campi personalizzati, tag nativi e relazioni ordinate; il restore è negato durante il checkout di un altro editor senza modificare i dati. Le prove su corsi e docenti preservano versione didattica assegnata, iscrizioni e risultati; il recupero del programma didattico crea una nuova bozza indipendente. La persistenza com_fields dei percorsi è presente nel modello; la regressione di PR #1162 verifica il round-trip del valore, le relazioni e l'immutabilità della versione/state del corso associato. L'accettazione tramite UI e i casi AC-23/71/119/125 restano distinti e non eseguiti.
+  - [component/administrator/src/Application/EditorialFieldHistory.php#public static function snapshot](../component/administrator/src/Application/EditorialFieldHistory.php)
+  - [component/administrator/src/Model/PathwayModel.php#public function loadHistory](../component/administrator/src/Model/PathwayModel.php)
+  - [tests/joomla-editorial.php#Content History restores the custom field value](../tests/joomla-editorial.php)
+  - [tests/joomla-teachers.php#CORE-16: restore reinstates teacher fields and native Joomla tags](../tests/joomla-teachers.php)
+  - [tests/joomla-pathways.php#CORE-16: restore reinstates pathway custom-field values](../tests/joomla-pathways.php)
+  - [tests/joomla-pathways.php#CORE-16: pathway restore leaves the linked course state and assigned version unchanged](../tests/joomla-pathways.php)
+  - [tests/joomla-pathways.php#CORE-16: pathway history restore is denied during another editor checkout without changing snapshot data](../tests/joomla-pathways.php)
+  - [tests/joomla-programme-restore.php#Recovery creates the next independent unfrozen draft](../tests/joomla-programme-restore.php)
 - `CORE-17/joomla_actions` — Plugin User Actions Log nativo per operazioni previste. Il plugin Joomla Action Log è presente nel pacchetto ed è abilitato al primo impianto, conservando la disabilitazione amministrativa agli upgrade. Il servizio di pubblicazione emette l'evento solo dopo il commit; il subscriber registra i dati tecnici in User Actions Log senza duplicare i log transazionali già scritti da AssessmentAudit. La CI 4/4 verifica installazione/upgrade e la singola voce per pubblicazione committata; collaudo Joomla manuale ancora pendente.
   - [plugins/actionlog/jdlearn/src/Extension/Jdlearn.php#public function onJlmsCourseTransition](../plugins/actionlog/jdlearn/src/Extension/Jdlearn.php)
   - [plugins/actionlog/jdlearn/installer.php#postflight](../plugins/actionlog/jdlearn/installer.php)
