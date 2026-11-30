@@ -61,7 +61,7 @@ $app = $container->get(AdministratorApplication::class);
 Factory::$application = $app;
 // Site MVC views run under this administrator CLI harness; provide the
 // application pathway service that their public breadcrumb helper expects.
-$container->set('AdministratorPathway', new \\Joomla\\CMS\\Pathway\\Pathway());
+$container->set('AdministratorPathway', new \Joomla\CMS\Pathway\Pathway());
 $app->createExtensionNamespaceMap();
 $db = $container->get(DatabaseInterface::class);
 $userId = (int) $db->setQuery("SELECT id FROM #__users WHERE username = 'cioperator'")->loadResult();
