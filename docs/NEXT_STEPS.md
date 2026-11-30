@@ -1,4 +1,4 @@
-**DOC-09 — prossimo passo:** eseguire sul sito Joomla candidato i quattro scenari registrati in `docs/QA_TESTBOOK.md` (SMTP, video/provider, storage/ACL e CI/installazione), annotare ambiente e risultati osservati e aggiornare lo stato dei criteri solo dopo la revisione delle evidenze. Le guide IT/EN, FAQ e mappatura sono nella tranche documentale corrente; i collaudi reali restano distinti.
+**DOC-09 — prossimo passo:** eseguire sul sito Joomla candidato i quattro scenari registrati in `docs/QA_TESTBOOK.md` (SMTP, video/provider, storage/ACL e CI/installazione), annotare ambiente e risultati osservati e aggiornare lo stato dei criteri solo dopo la revisione delle evidenze. Le guide IT/EN, FAQ e mappatura sono candidate nella PR #1147; i collaudi reali restano distinti.
 
 **SCR-06/criterion_04 implementato:** test Joomla aggiunto per video obbligatorio con regola manuale esplicita; la regola predefinita continua a richiedere la soglia server e non accetta completamento manuale. Stato implementativo 66,75% (522 implementati, 6 mancanti, 229 non verificabili). Resta il collaudo manuale AC-43/44/89 e provider/CMP reali.
 
