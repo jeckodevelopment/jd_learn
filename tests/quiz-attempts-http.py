@@ -3,7 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.request import build_opener,HTTPCookieProcessor
 from urllib.error import HTTPError
-from urllib.parse import urljoin,urlencode
+from urllib.parse import urljoin,urlencode,urlsplit,parse_qs
 from http.cookiejar import CookieJar
 import json,subprocess,sys,os,time,re
 root=Path(sys.argv[1]).resolve()
@@ -12,16 +12,17 @@ fixture=json.loads((root.parent/'quiz-attempts-fixture.json').read_text())
 base='http://127.0.0.1:8093'
 class Page(HTMLParser):
  def __init__(self,html):
-  super().__init__(convert_charrefs=True);self.forms=[];self.current=None;self.base=None;self.feed(html)
+  super().__init__(convert_charrefs=True);self.forms=[];self.current=None;self.base=None;self.links=[];self.feed(html)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
+  if tag=='a' and 'href' in a:self.links.append(a)
   if tag=='base':self.base=a.get('href')
   if tag=='form':self.current={'id':a.get('id',''),'action':a.get('action',''),'fields':{}};self.forms.append(self.current)
   if tag=='input' and self.current is not None and 'name' in a:self.current['fields'][a['name']]=a.get('value','')
  def handle_endtag(self,tag):
   if tag=='form':self.current=None
 log=open(root.parent/'quiz-attempts-http.log','w+')
-server=subprocess.Popen(['php','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
+server=subprocess.Popen(['php','-d','opcache.enable_cli=0','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
 def client():return build_opener(HTTPCookieProcessor(CookieJar()))
 def request(http,path,fields=None,expected=200):
  try:
@@ -42,6 +43,63 @@ def login(http,username):
  fields=dict(form['fields']);fields.update(username=username,password='Ci-only-Learner-Password-2026')
  return request(http,urljoin(urljoin(url,page.base or ''),form['action']),fields)
 import uuid
+site_config=root/'configuration.php'
+original_config=site_config.read_text()
+
+def restart_sef(sef):
+ global server
+ server.terminate()
+ server.wait(timeout=10)
+ config_text,count=re.subn(r'public\s+\$sef\s*=\s*[^;]+;',f'public $sef = {sef};',original_config)
+ if count!=1:raise RuntimeError('SEF fixture missing')
+ site_config.write_text(config_text)
+ server=subprocess.Popen(['php','-d','opcache.enable_cli=0','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
+ for _ in range(40):
+  try:
+   request(client(),'/index.php?option=com_jlms&view=courses')
+   return
+  except OSError:time.sleep(.2)
+ raise RuntimeError('Server did not restart after SEF change')
+
+def check_quiz_routes(student,attempt_id=None):
+ for sef in [0,1]:
+  restart_sef(sef)
+  for menu_view,menu_id in fixture['route_menus'].items():
+   enrollment=str(fixture['http_enrollment'])
+   lesson=str(fixture['lesson_id'])
+   def check_route(url,view):
+    parsed=urlsplit(url)
+    params=parse_qs(parsed.query)
+    expect(params.get('lesson_id')==[lesson],'route keeps lesson: '+url)
+    if sef:
+     expect(parsed.path.endswith('/quiz-route-'+menu_view+'/'+view+'/'+enrollment),
+      'SEF preserves originating menu: '+url)
+    else:
+     expect(params.get('Itemid')==[str(menu_id)] and params.get('view')==[view]
+      and params.get('id')==[enrollment],'non-SEF preserves originating menu: '+url)
+   classroom='/index.php?option=com_jlms&view=classroom&id='+enrollment+'&lesson_id='+lesson+'&Itemid='+str(menu_id)
+   classroom_url,html=request(student,classroom)
+   quiz_link=next(a['href'] for a in Page(html).links if a.get('id')=='jlms-lesson-quiz')
+   quiz_url=urljoin(classroom_url,quiz_link)
+   check_route(quiz_url,'quiz')
+   quiz_url,quiz_html=request(student,quiz_url)
+   expect('id="jlms-quiz"' in quiz_html,'routed quiz displays its own view')
+   if attempt_id is not None:
+    history=next(a['href'] for a in Page(quiz_html).links
+     if parse_qs(urlsplit(a['href']).query).get('attempt_id')==[str(attempt_id)])
+    history_url=urljoin(quiz_url,history)
+    check_route(history_url,'quiz')
+    _,history_html=request(student,history_url)
+    expect('id="jlms-quiz-result"' in history_html,'routed history opens completed attempt')
+   back=next(a['href'] for a in Page(quiz_html).links if a.get('id')=='jlms-quiz-back')
+   back_url=urljoin(quiz_url,back)
+   check_route(back_url,'classroom')
+   _,back_html=request(student,back_url)
+   expect('id="jlms-classroom"' in back_html and 'data-enrollment-id="'+enrollment+'"' in back_html,
+    'quiz returns to the same classroom enrollment')
+ # Restore original site configuration before the existing authorization tests.
+ restart_sef(int(re.search(r'public\s+\$sef\s*=\s*([01])\s*;',original_config).group(1)))
+
 try:
  guest=client()
  for i in range(40):
@@ -51,6 +109,7 @@ try:
  path='/index.php?option=com_jlms&view=quiz&id='+str(fixture['http_enrollment'])+'&lesson_id='+str(fixture['lesson_id'])
  request(guest,path,expected=401)
  student=client();login(student,'cilearnerhttp')
+ check_quiz_routes(student)
  _,html=request(student,path)
  expect('id="jlms-quiz"' in html and 'PRIVATE_QUIZ_PROMPT_V1' not in html,'Prestart view has no questions or grading')
  config=None
@@ -76,6 +135,7 @@ try:
  _,done=request(student,endpoint('submit'),submit);done=json.loads(done)['data'];expect(done['attempt']['passed'] and done['course_completed'] and done['feedback_available'],'HTTP submit grades and completes')
  _,again=request(student,endpoint('submit'),submit);expect(json.loads(again)['data']['replay'],'HTTP submit replay idempotent')
  _,html=request(student,path);expect('id="jlms-quiz-result"' in html and 'PRIVATE_CORRECT_EXPLANATION' in html,'Closed result releases permitted feedback')
+ check_quiz_routes(student,attempt['id'])
  access=json.loads((root.parent/'learning-fixture.json').read_text())
  subprocess.run(['php','tests/joomla-learning.php',str(root),'revoke',str(access['http_user_id']),str(access['group_id'])],check=True,capture_output=True)
  try:request(student,endpoint('submit'),submit,expected=403)
@@ -86,4 +146,5 @@ finally:
  server.terminate()
  try:server.wait(timeout=10)
  except subprocess.TimeoutExpired:server.kill()
+ site_config.write_text(original_config)
  log.close()
