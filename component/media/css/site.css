@@ -63,14 +63,16 @@
   background: #f6f0e7; color: #704b25; font-size: .82rem; font-weight: 650;
   line-height: 1.35; text-decoration: none;
 }
-.jlms-course-category-label:hover { background: #efe3d1; color: #513619; text-decoration: underline; text-underline-offset: .15em; }
+.jlms-course-category-label:hover { background: #efe3d1; color: #513619; }
 .jlms-course-category-label:focus-visible { outline: 3px solid #8a5b2b; outline-offset: 2px; }
 #jlms-lesson-quiz { color: #fff !important; background: #6f263d; border-color: #6f263d; }
 #jlms-lesson-quiz:hover, #jlms-lesson-quiz:focus-visible {
   color: #fff !important; background: #541b2e; border-color: #541b2e;
 }
 .jlms-classroom-lesson__status { display: inline-flex; align-items: center; gap: .4rem; }
-.jlms-classroom-lesson__check { color: #246b45; font-weight: 800; }
+.jlms-classroom-lesson.is-completed .jlms-classroom-lesson__status::before {
+  content: "✓"; color: #246b45; font-weight: 800;
+}
 #jlms-courses .jlms-course-card__summary { margin: 0; line-height: 1.5; }
 #jlms-courses .jlms-course-card__meta { font-size: .875rem; opacity: .8; margin: auto 0 0; padding-top: .4rem; }
 @container jlms-catalog (max-width: 63rem) {
