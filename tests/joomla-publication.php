@@ -433,8 +433,9 @@ $previousCourseViewId = $app->getInput()->getInt('id', 0);
 try {
     $app->getInput()->set('id', $course);
     $courseView = $factory->createView('Course', 'Site', 'Html');
-    $courseView->setDocument($container->get(FactoryInterface::class)->createDocument('html'));
-    $courseView->getDocument()->getWebAssetManager()->getRegistry()->addExtensionRegistryFile('com_jlms');
+    $courseDocument = $container->get(FactoryInterface::class)->createDocument('html');
+    $courseDocument->getWebAssetManager()->getRegistry()->addExtensionRegistryFile('com_jlms');
+    $courseView->setDocument($courseDocument);
     $courseView->setModel($factory->createModel('Course', 'Site', ['ignore_request' => true]), true);
     ob_start();
     try {
