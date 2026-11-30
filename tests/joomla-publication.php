@@ -436,6 +436,7 @@ try {
     $courseDocument = $container->get(FactoryInterface::class)->createDocument('html');
     $courseDocument->getWebAssetManager()->getRegistry()->addExtensionRegistryFile('com_jlms');
     $courseView->setDocument($courseDocument);
+    $app->loadDocument($courseDocument);
     $courseView->setModel($factory->createModel('Course', 'Site', ['ignore_request' => true]), true);
     ob_start();
     try {
