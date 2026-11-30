@@ -242,6 +242,31 @@ $check(
     && !preg_match('~<(?:script|iframe)\\b|\\bonclick\\s*=|javascript:~i', $preparedPathwayDescription),
     'CORE-11: public pathway descriptions pass through Joomla content plugins and HTML filtering'
 );
+// CORE-16: pathway custom fields are captured by Content History and restored
+// together with the pathway's native relations.
+\\Joomla\\CMS\\Plugin\\PluginHelper::importPlugin('system', 'fields');
+$pathwayHistoryFieldModel = $app->bootComponent('com_fields')->getMVCFactory()
+    ->createModel('Field', 'Administrator', ['ignore_request' => true]);
+$pathwayHistoryFieldName = 'pathway-history-reference';
+$check($pathwayHistoryFieldModel->save([
+    'id' => 0, 'context' => 'com_jlms.pathway', 'title' => 'Pathway history reference',
+    'name' => $pathwayHistoryFieldName, 'type' => 'text', 'state' => 1, 'access' => 1,
+    'language' => '*', 'group_id' => 0, 'default_value' => '', 'description' => '',
+    'params' => [], 'fieldparams' => ['filter' => 'string'],
+]), 'CORE-16: native pathway custom-field fixture is created');
+$pathwayHistoryFieldId = (int) $pathwayHistoryFieldModel->getState('field.id');
+$readPathwayHistoryField = static fn(): string => (string) $db->setQuery(
+    'SELECT value FROM #__fields_values WHERE field_id=' . $pathwayHistoryFieldId
+        . ' AND item_id=' . $db->quote((string) $pathwayId)
+)->loadResult();
+$pathwayRevision = (int) $db->setQuery(
+    'SELECT revision FROM #__jlms_pathways WHERE id=' . $pathwayId
+)->loadResult();
+$check((bool) $pathModel->save([
+    'id' => $pathwayId, 'revision' => $pathwayRevision, 'com_fields' => [
+        $pathwayHistoryFieldName => 'PATHWAY_FIELD_ORIGINAL',
+    ],
+]), 'CORE-16: pathway custom-field value is saved into the editorial history');
 $historyId = (int) $db->setQuery(
     $db->createQuery()->select('version_id')->from('#__history')
         ->where('item_id=' . $db->quote('com_jlms.pathway.' . $pathwayId))
