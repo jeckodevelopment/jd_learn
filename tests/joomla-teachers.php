@@ -29,6 +29,7 @@ require_once __DIR__ . '/helpers/joomla-teachers.bootstrap-defines-02.php';
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Event\Content\ContentPrepareEvent;
+use Joomla\CMS\Document\FactoryInterface;
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Session\Session;
 use Joomla\Session\SessionInterface;
@@ -331,7 +332,7 @@ $previousTeacherViewId = $app->getInput()->getInt('id', 0);
 try {
     $app->getInput()->set('id', $public);
     $teacherView = $factory->createView('Teacher', 'Site', 'Html');
-    $teacherView->setDocument($app->getDocument());
+    $teacherView->setDocument($container->get(FactoryInterface::class)->createDocument('html'));
     $teacherView->setModel($teacherSiteModel, true);
     ob_start();
     try {
