@@ -2,7 +2,7 @@
 
 **CAT-01/SCR-03 — pagina profilo docente (PR #1142 candidata):** la vista profilo usa prima la foto pubblica autorizzata del contatto Joomla collegato e ripiega sull’immagine locale JD Learn. Gli altri dati del contatto restano esclusi; CI e collaudo Joomla pendenti.
 
-DOC-09 — tranche documentale IT/EN e FAQ in preparazione: guide collegate e test di struttura/link; i quattro criteri restano non verificabili fino al collaudo dei runbook SMTP, provider, storage/ACL e CI sul sito Joomla candidato.
+DOC-09 parziale (PR #1147 candidata): guide IT/EN, FAQ e mappatura dei quattro scenari; test strutturale e collegamenti aggiunti. Tutti i criteri restano non verificabili fino al collaudo dei runbook SMTP, provider, storage/ACL e CI sul sito Joomla candidato.
 
 **CAT-01 — dati essenziali delle schede catalogo:** la proiezione pubblica espone il conteggio delle lezioni della versione pubblicata per renderlo disponibile alle viste; le etichette restano localizzate. **EDGE-03 — proposta prerequisiti nell’editor:** nelle nuove lezioni (testo, documento, audio e video) e nei quiz in modalità sequenziale viene preselezionata l’ultima attività obbligatoria precedente in ordine di modulo/lezione; scelta modificabile, nessuna proposta in modalità libera o sulle modifiche esistenti. Il quiz usa lo stesso controllo transazionale del grafo delle lezioni. CI e collaudo manuale pendenti.
 
