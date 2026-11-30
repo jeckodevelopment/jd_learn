@@ -90,7 +90,7 @@ foreach ([1, 2, 3] as $position) {
 ?>
 <article id="jlms-course" class="jlms-course" data-course-id="<?= (int) $course->id ?>">
  <header id="jlms-course-header"><h1 id="jlms-course-title"><?= $this->escape($course->title) ?></h1>
-  <a id="jlms-course-category" class="jlms-course-category-label" href="<?=
+  <a id="jlms-course-category" href="<?=
       Route::_('index.php?option=com_jlms&view=category&id=' . (int) $course->catid) ?>"><?=
       $this->escape($course->category_title) ?></a>
  </header>
