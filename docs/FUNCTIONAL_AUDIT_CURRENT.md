@@ -870,14 +870,21 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `DOC-08/criterion_03` — Gate documentale e accettazione registrata prima della release. Il gate documentale è specificato. Il progetto deve registrare l’esito della revisione della candidata prima di poterlo accettare.
   - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
   - [docs/RELEASE_PROCEDURE.md#Stato: **workflow predisposto](../docs/RELEASE_PROCEDURE.md)
-- `DOC-09/criterion_01` — Troubleshooting SMTP con diagnosi e rimedi verificati. La guida documenta errori di template, trasporto e riconciliazione. Le prove di effettiva consegna e di recupero SMTP sono segnate come collaudo da eseguire.
-  - [docs/MAIL_SCHEDULER_SETUP.md#Collaudo Joomla/SMTP](../docs/MAIL_SCHEDULER_SETUP.md)
-- `DOC-09/criterion_02` — Troubleshooting video e provider con esiti riproducibili. Il repository contiene riferimenti pertinenti al criterio «Troubleshooting video e provider con esiti riproducibili», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#L1-L25](../docs/PRODUCT_DOCUMENTATION_1.0.0.md#L1-L25)
-- `DOC-09/criterion_03` — Troubleshooting storage e ACL con controlli sicuri. Il repository contiene riferimenti pertinenti al criterio «Troubleshooting storage e ACL con controlli sicuri», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#L1-L25](../docs/PRODUCT_DOCUMENTATION_1.0.0.md#L1-L25)
-- `DOC-09/criterion_04` — FAQ e CI documentate con procedure collaudate. Il repository contiene riferimenti pertinenti al criterio «FAQ e CI documentate con procedure collaudate», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#L1-L25](../docs/PRODUCT_DOCUMENTATION_1.0.0.md#L1-L25)
+- `DOC-09/criterion_01` — Troubleshooting SMTP con diagnosi e rimedi verificati. Le guide IT/EN e le FAQ descrivono diagnosi template/trasporto e riconciliazione sicura. Non è registrata una prova di consegna e recupero SMTP sulla candidata; l'esito del runbook resta da verificare.
+  - [docs/TROUBLESHOOTING.md#Email, SMTP e Scheduler](../docs/TROUBLESHOOTING.md)
+  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
+- `DOC-09/criterion_02` — Troubleshooting video e provider con esiti riproducibili. Le guide IT/EN mappano diagnostica, consenso, completamento e durata ai provider, ma non dimostrano gli esiti del player reale né il comportamento di tutti i provider sulla candidata Joomla.
+  - [docs/TROUBLESHOOTING.md#Video e provider](../docs/TROUBLESHOOTING.md)
+  - [docs/TROUBLESHOOTING.en.md#Video and providers](../docs/TROUBLESHOOTING.en.md)
+  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
+- `DOC-09/criterion_03` — Troubleshooting storage e ACL con controlli sicuri. Le guide IT/EN documentano controlli non distruttivi di storage, scansione, materiali e accesso; non risultano eseguite le prove sullo storage/scanner e sulla matrice ACL dell'installazione candidata.
+  - [docs/TROUBLESHOOTING.md#File, storage e materiali](../docs/TROUBLESHOOTING.md)
+  - [docs/TROUBLESHOOTING.md#ACL, iscrizioni e visibilità](../docs/TROUBLESHOOTING.md)
+  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
+- `DOC-09/criterion_04` — FAQ e CI documentate con procedure collaudate. FAQ e guide CI IT/EN distinguono errori, cancellazioni e job saltati e richiamano una procedura di raccolta evidenze. Il runbook non è stato eseguito sulla candidata e la sola presenza della guida/test non prova l'esito operativo.
+  - [docs/TROUBLESHOOTING.md#FAQ](../docs/TROUBLESHOOTING.md)
+  - [docs/TROUBLESHOOTING.md#CI, installazione e aggiornamento](../docs/TROUBLESHOOTING.md)
+  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
 - `SEC-P4/criterion_02` — Integrazione CMP/consenso dei provider video verificata. Il codice ha un bridge e la guida spiega il collegamento. Il gate richiede un esito con CMP effettiva e provider reali.
   - [docs/PRIVACY_COOKIES.md#Configurazione del consenso video](../docs/PRIVACY_COOKIES.md)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#SEC-P4](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md)

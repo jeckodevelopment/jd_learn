@@ -3347,3 +3347,16 @@ Stato: in attesa di collaudo Joomla. In Docenti, provare ricerca `id:` con opera
 - Cambiare il modulo prima e dopo una modifica esplicita della selezione: la proposta deve seguire la destinazione soltanto finché non si interviene sul selettore.
 - Togliere la selezione e provocare un errore del form lezione; il valore vuoto deve restare vuoto. Salvare e riaprire un quiz con una dipendenza, poi rimuoverla.
 - Verificare rifiuto di cicli e riferimenti fuori versione senza modifiche parziali. In modalità libera nessuna proposta automatica; le lezioni esistenti mantengono i collegamenti persistiti. Collaudo manuale: in attesa.
+
+## DOC-09 — troubleshooting e FAQ
+
+**Stato: IN ATTESA di esecuzione sul sito Joomla candidato.** Questa matrice collega le quattro parti del requisito alle guide e agli esiti attesi. Test strutturali o CI documentali non attestano la correttezza dei runbook su SMTP, provider, storage e ACL reali.
+
+| Criterio | Scenario sul sito candidato | Risultato atteso | Stato |
+|---|---|---|---|
+| DOC-09/criterion_01 | Con SMTP di test configurato, inviare una nuova notifica; poi verificare un errore di trasporto pre-accettazione, un template non valido e una riga `sending` con esito esterno certo/incerto. Seguire [diagnostica email](MAIL_SCHEDULER_SETUP.md). | Separazione tra task, stato coda e accettazione SMTP; diagnostica senza segreti; nessun retry di invio incerto; riconciliazione solo dopo conferma esterna e con nota. | In attesa |
+| DOC-09/criterion_02 | Verificare un plugin provider abilitato e uno disabilitato; un URL/ID non valido; consenso negato; fine player senza conferma server; durata non disponibile. Seguire [Video](VIDEO.md) e [Cloudflare Stream](CLOUDFLARE_STREAM.md). | Diagnostica locale non dichiarata come verifica remota; consenso rispettato; `ended` non attribuisce da solo progresso; nessuna modifica manuale dello storico. | In attesa |
+| DOC-09/criterion_03 | Caricamento con scansione obbligatoria e scanner indisponibile; download materiale da account autorizzato e non autorizzato; accesso corso dopo revoca ACL, nella stessa sessione e in una nuova. Seguire [Materiali](MATERIALS.md) e [Permessi editor](EDITOR_PERMISSIONS.md). | Asset non pronto se scansione richiesta fallisce; autorizzato può scaricare se le altre condizioni sono valide; account senza accesso resta negato; nessun bypass tramite directory pubblica o gruppi aggiunti. | In attesa |
+| DOC-09/criterion_04 | Seguire i passi di diagnosi per un job CI fallito, annullato e saltato; registrare poi un problema installazione/upgrade su copia ripristinabile. Seguire [politica CI](CI_POLICY.md). | Si individua il primo errore utile e il commit testato; `cancelled`/`skipped` non sono successi; il pacchetto interno e il log Joomla vengono controllati; nessuna modifica diretta alle tabelle. | In attesa |
+
+Per ogni scenario registrare data, versione JD Learn/Joomla/PHP/database, ruolo, lingua, template, provider/trasporto, passaggi, risultato atteso/osservato e link al run o estratto log sanitizzato. Non registrare password, token, email reali, URL firmati o contenuti di studenti. Lasciare i criteri `unverifiable` finché gli esiti non sono effettivamente eseguiti e riesaminati.

@@ -1,42 +1,83 @@
 # Risoluzione dei problemi
 
-Questa guida aiuta amministratori e docenti a raccogliere gli elementi utili per diagnosticare i problemi più comuni di JD Learn. Per i dettagli dei provider, fare riferimento anche alle rispettive guide tecniche. Eseguire prima i controlli in sola lettura; non disattivare ACL, CSRF, CSP, scansione dei file o protezioni dei contenuti per tentare una correzione.
+Guida operativa per amministratori e docenti JD Learn. Le procedure iniziano con controlli in sola lettura e rinviano alle guide di dettaglio. Non disattivare ACL, CSRF, CSP, scansione dei file o protezioni dei contenuti; non modificare direttamente il database per forzare uno stato.
 
 ## Prima di intervenire
 
-1. Annotare la versione di JD Learn, Joomla, PHP e database, il momento del problema e la vista/operazione interessata.
-2. Riprodurre il problema con un account di prova avente lo stesso ruolo, evitando dati personali reali.
-3. Consultare il log Joomla attorno all'orario dell'errore. Condividere solo il messaggio pertinente, rimuovendo token, indirizzi, URL firmati e dati degli utenti.
-4. Dopo ogni modifica, ripetere la stessa operazione e verificare che non siano cambiati iscrizioni, progressi o versioni pubblicate.
+1. Annotare versione JD Learn, Joomla, PHP e database, ora, lingua, ruolo e vista/operazione interessata.
+2. Riprodurre il problema con un account di prova dello stesso ruolo; non usare dati personali reali.
+3. Consultare il log Joomla vicino all'evento. Conservare solo il messaggio necessario, rimuovendo token, indirizzi, URL firmati e dati degli utenti.
+4. Eseguire prima i controlli in sola lettura e confrontare il risultato con le guide collegate.
+5. Dopo una correzione ripetere lo stesso scenario e verificare che iscrizioni, progressi e versioni pubblicate siano invariati.
+
+## Email, SMTP e Scheduler
+
+**Il task termina con errore o codice 5.** Il codice del task segnala un esito negativo ma non prova che SMTP abbia rifiutato il messaggio. Verificare separatamente l'ultima esecuzione Scheduler, il plugin/task abilitato, la categoria diagnostica della Coda email e la configurazione del trasporto Joomla. Per la categoria modello, controllare il template della lingua della riga e i nomi dei placeholder canonici; per la categoria trasporto, consultare i log SMTP autorizzati senza copiarne credenziali o indirizzi nella segnalazione. Riferimento: [configurazione e diagnosi email](MAIL_SCHEDULER_SETUP.md).
+
+**Un messaggio è in `sending` o l'esito SMTP è incerto.** Non rilanciare il task e non impostare manualmente `sent`. L'accettazione SMTP potrebbe essere avvenuta prima dell'interruzione. Riconciliare soltanto dopo avere verificato l'esito esterno: scegliere `retry` solo quando è confermata la mancata accettazione, il numero di tentativi lo consente e la procedura registra la nota richiesta. Non ripetere l'invio per un messaggio già accettato. La risposta positiva del task con zero record elaborati non dimostra una consegna.
+
+**Un messaggio è `failed`.** Prima identificare la categoria registrata. Correggere il template solo per un errore di validazione del modello; per il trasporto verificare i log e le impostazioni email Joomla. Il retry manuale è ammesso solo dai comandi autorizzati per i casi esplicitamente supportati. Non riaccodare errori di trasporto o invii incerti tramite modifica SQL.
 
 ## Video e provider
 
-**Il player non parte o mostra un errore.** Verificare che il plugin del provider sia installato e abilitato, che la lezione usi il provider previsto e che URL/ID siano corretti. Controllare la diagnostica locale di JD Learn e la console del browser per errori di rete o blocchi del browser. La diagnostica locale non prova la raggiungibilità del provider e non convalida credenziali remote. Consultare [Video e provider](VIDEO.md) e [Cloudflare Stream](CLOUDFLARE_STREAM.md).
+**Il player non parte.** Verificare che il plugin base del provider sia installato e abilitato, che la lezione usi quel provider e che URL/ID siano del formato previsto. Controllare diagnostica locale, console e blocchi di rete del browser. La diagnostica locale non verifica account remoto, disponibilità del provider o validità di credenziali. Per Cloudflare Stream seguire [la guida specifica](CLOUDFLARE_STREAM.md); per gli altri casi vedere [Video e provider](VIDEO.md).
 
-**La lezione non registra il completamento.** Verificare la regola di completamento configurata, il consenso richiesto e la disponibilità della sessione di tracking. La fine del video segnalata dal player non equivale da sola a completamento. Non marcare manualmente attività o progressi nel database.
+**La riproduzione è bloccata prima del player.** Verificare la policy di consenso e le preferenze del sito. Non disabilitare la policy per aggirare il blocco. L'anteprima deve restare priva di iframe/SDK esterni quando il consenso non è stato dato.
 
-**Durata non disponibile o diversa.** Controllare l'URL e la lettura dei metadati nel flusso di authoring; per i file locali verificare formato e metadati del file. La durata dichiarata e quella rilevata vanno mantenute distinte. Seguire [il piano sulla durata video](VIDEO_DURATION_PLAN.md).
+**La lezione video non risulta completata o la durata non coincide.** Controllare la regola di completamento pubblicata, la disponibilità del tracking e la lettura dei metadati. Un evento `ended` del player da solo non certifica il completamento server. Tenere distinta la durata editoriale da quella rilevata e non modificare il progresso nel database. Vedere [il piano sulla durata video](VIDEO_DURATION_PLAN.md).
 
-## File e materiali
+## File, storage e materiali
 
-**Caricamento rifiutato.** Verificare tipo e dimensione ammessi, spazio disponibile, permessi delle directory configurate e messaggi del log Joomla/PHP. Mantenere attiva la scansione prevista dall'installazione. Non spostare file riservati in directory pubbliche per aggirare un errore.
+**Il caricamento è rifiutato o resta in quarantena.** Verificare estensione/MIME e dimensione consentiti, spazio, directory configurate, accessibilità del processo PHP e stato della scansione obbligatoria. Se lo scanner o il socket non è disponibile, non disabilitare il controllo: consultare il log sanitizzato e la configurazione storage/scanner. Riferimento: [Materiali e storage](MATERIALS.md).
 
-**Materiale non scaricabile.** Verificare che l'utente abbia accesso aggiornato al corso e alla lezione, che il materiale sia pubblicato e che il percorso configurato sia leggibile dal processo PHP. Per file protetti, provare con un utente autorizzato e poi con un utente senza accesso: il secondo deve ricevere un diniego.
+**Il download del materiale è negato.** Verificare accesso corrente al corso e alla lezione, pubblicazione, disponibilità temporale, collegamento del materiale e permessi del percorso privato. Ripetere con un account autorizzato e uno non autorizzato: il secondo deve ricevere un diniego. Non spostare asset riservati in una directory pubblica.
 
-## Accesso, iscrizioni e contenuti
+**Un file non viene rimosso dalla pulizia degli orfani.** Verificare l'età minima configurata, i limiti del task e se il database lo referenzia ancora. La pulizia considera solo asset registrati e orfani; non è un comando per cancellare file sconosciuti né un sostituto del backup.
 
-**Corso o lezione non visibili.** Controllare pubblicazione, lingua, categoria/access level, finestra temporale, stato dell'iscrizione e prerequisiti con l'account interessato. Dopo una variazione ACL ripetere la verifica nella stessa sessione e in una sessione nuova. Non attribuire gruppi Joomla per forzare l'accesso.
+## ACL, iscrizioni e visibilità
 
-**Docente o campi non visibili.** Controllare pubblicazione del profilo/campo, lingua, livello di accesso del campo e associazione al corso. Un campo riservato non deve essere reso pubblico per risolvere un problema di visualizzazione.
+**Corso o lezione non visibili.** Controllare pubblicazione, lingua, categoria e livello di accesso, finestra temporale, stato dell'iscrizione e prerequisiti usando l'account interessato. Dopo un cambiamento ACL ripetere il controllo nella stessa sessione e in una sessione nuova. Non assegnare gruppi Joomla per forzare l'accesso.
 
-## Email e Scheduler
+**Un docente o un campo non appare.** Verificare pubblicazione del profilo/campo, lingua, livello di accesso del campo e associazione al corso. Un campo riservato non deve essere reso pubblico come correzione. Per le autorizzazioni editoriali fare riferimento a [Permessi editor corso](EDITOR_PERMISSIONS.md).
 
-**Notifica non inviata.** Verificare che l'evento e il destinatario siano previsti, che lo Scheduler Joomla esegua il task, che il template sia pubblicato nella lingua corretta e che il trasporto email sia configurato. Consultare log applicativo e stato della coda usando gli strumenti amministrativi previsti. Non rilanciare manualmente record in stato di invio incerto e non ripetere invii SMTP senza aver verificato l'esito precedente.
+**Un utente senza accesso vede un materiale o un contenuto riservato.** Fermare la prova e registrare vista, ruolo, lingua, ID corso/lezione non personali e passaggi minimi. Non allegare il contenuto né provare a bypassare la protezione; inoltrare il caso come possibile difetto di autorizzazione.
 
-## Raccolta dati per una segnalazione
+## CI, installazione e aggiornamento
 
-Allegare: versione JD Learn/Joomla/PHP/database; ruolo e lingua dell'account di prova; passaggi minimi per riprodurre; risultato atteso e osservato; estratto log sanitizzato; provider/browser coinvolto. Non allegare database, media riservati, credenziali, token o URL firmati.
+**Un job CI fallisce.** Aprire il run indicato dalla PR, identificare workflow e job, poi leggere dal log il primo errore utile e i passaggi immediatamente precedenti. Verificare il commit testato e se il job sia `failed`, `cancelled` o `skipped` prima di ripetere. Un job cancellato o saltato non è un esito positivo. Riferimento: [politica CI](CI_POLICY.md).
 
-## Problemi CI e installazione
+**Installazione o upgrade non termina.** Verificare manifest e versione del pacchetto interno, log Joomla e compatibilità dichiarata della build. Riprovare prima su una copia con backup ripristinabile. Non correggere lo schema direttamente: raccogliere il primo errore, versione del database e stato dello schema, poi seguire la procedura di recovery della release.
 
-Per un errore CI indicare workflow, job e link al run, poi leggere il primo errore utile del log prima di ripetere il job. Per l'installazione o l'aggiornamento verificare il manifest e il pacchetto interno, il log Joomla e la compatibilità Joomla/PHP/database documentata nella release. Eseguire aggiornamenti prima su una copia con backup ripristinabile; non modificare direttamente le tabelle per completare un upgrade fallito.
+## FAQ
+
+### Il task Scheduler è riuscito: la mail è stata consegnata?
+
+Non necessariamente. Lo stato del task, lo stato della riga in Coda email e l'accettazione SMTP sono esiti distinti. Verificare la riga elaborata e l'esito del trasporto secondo la procedura email.
+
+### Posso riportare a `retry` una mail `sending`?
+
+Solo dopo avere confermato dai log del trasporto che il server SMTP non l'ha accettata, e usando la riconciliazione autorizzata con la nota richiesta. In caso di dubbio non ritentare: chiedere una verifica dell'amministratore mail.
+
+### La schermata diagnostica conferma che il provider video è raggiungibile?
+
+No. La diagnostica locale controlla i dati disponibili a JD Learn; non certifica account, credenziali o disponibilità remota. Verificare il player sul sito di prova senza disabilitare consenso o policy.
+
+### Posso rendere pubblico il percorso dei materiali per risolvere un download negato?
+
+No. Verificare prima accesso, collegamento e configurazione dello storage privato. Non spostare file riservati in percorsi pubblici.
+
+### Un task ClamAV non disponibile può essere aggirato?
+
+No. Se la scansione è obbligatoria, mantenere il file non pronto e ripristinare il servizio/socket configurato; non disabilitare la scansione per pubblicarlo.
+
+### Una PR con un job annullato o saltato è verificata?
+
+No. Controllare il commit della PR e attendere l'esito dei job richiesti dalla policy CI. `cancelled` e `skipped` vanno distinti da `success`.
+
+## Raccolta dati per la segnalazione
+
+Indicare build JD Learn, Joomla, PHP e database; ruolo e lingua dell'account di prova; passaggi minimi; risultato atteso e osservato; workflow/job o provider/browser coinvolto; estratto log sanitizzato. Non allegare database, file riservati, credenziali, token, indirizzi email, URL firmati o risposte degli studenti.
+
+## Scenari e stato di verifica
+
+Gli scenari SMTP, provider video, storage/ACL e CI sono mappati nel [testbook DOC-09](QA_TESTBOOK.md#doc-09--troubleshooting-e-faq). Le istruzioni sono supportate dalle guide operative collegate; il collaudo sui messaggi e log della candidata Joomla/SMTP/provider reale resta da eseguire e registrare prima di dichiarare verificati i criteri DOC-09.
