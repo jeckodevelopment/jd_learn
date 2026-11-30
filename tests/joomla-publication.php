@@ -42,6 +42,7 @@ require_once __DIR__ . '/helpers/joomla-publication.bootstrap-defines-02.php';
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Event\Content\ContentPrepareEvent;
+use Joomla\CMS\Document\FactoryInterface;
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Session\Session;
 use Joomla\Session\SessionInterface;
@@ -429,7 +430,7 @@ $previousCourseViewId = $app->getInput()->getInt('id', 0);
 try {
     $app->getInput()->set('id', $course);
     $courseView = $factory->createView('Course', 'Site', 'Html');
-    $courseView->setDocument($app->getDocument());
+    $courseView->setDocument($container->get(FactoryInterface::class)->createDocument('html'));
     $courseView->setModel($factory->createModel('Course', 'Site', ['ignore_request' => true]), true);
     ob_start();
     try {
