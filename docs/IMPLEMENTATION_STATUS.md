@@ -1,3 +1,5 @@
+**CAT-01 — dati essenziali delle schede catalogo:** la proiezione pubblica espone il conteggio delle lezioni della versione pubblicata per renderlo disponibile alle viste; le etichette restano localizzate.
+
 **CAT-01/SCR-03 — pagina profilo docente (PR #1142 candidata):** la vista profilo usa prima la foto pubblica autorizzata del contatto Joomla collegato e ripiega sull’immagine locale JD Learn. Gli altri dati del contatto restano esclusi; CI e collaudo Joomla pendenti.
 
 DOC-09 parziale (#1143): guida troubleshooting IT e gate di struttura/link; restano FAQ, versione EN e verifica dei runbook.
