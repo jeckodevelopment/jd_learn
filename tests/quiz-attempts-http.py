@@ -50,8 +50,10 @@ def restart_sef(sef):
  global server
  server.terminate()
  server.wait(timeout=10)
- config_text,count=re.subn(r'public\s+\$sef\s*=\s*[^;]+;',f'public $sef = {sef};',original_config)
- if count!=1:raise RuntimeError('SEF fixture missing')
+ config_text=original_config
+ if sef is not None:
+  config_text,count=re.subn(r'public\s+\$sef\s*=\s*[^;]+;',f'public $sef = {sef};',original_config)
+  if count!=1:raise RuntimeError('SEF fixture missing')
  site_config.write_text(config_text)
  server=subprocess.Popen(['php','-d','opcache.enable_cli=0','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
  for _ in range(40):
@@ -98,7 +100,7 @@ def check_quiz_routes(student,attempt_id=None):
    expect('id="jlms-classroom"' in back_html and 'data-enrollment-id="'+enrollment+'"' in back_html,
     'quiz returns to the same classroom enrollment')
  # Restore original site configuration before the existing authorization tests.
- restart_sef(int(re.search(r'public\s+\$sef\s*=\s*([01])\s*;',original_config).group(1)))
+ restart_sef(None)
 
 try:
  guest=client()
