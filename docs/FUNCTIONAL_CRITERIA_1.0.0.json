@@ -3887,24 +3887,30 @@
       {
         "id": "all_entities",
         "label": "Ristabilimento dello storico, check-in/out e versioni assegnate in ogni scenario",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "component/administrator/src/Application/EditorialFieldHistory.php",
           "component/administrator/src/Model/CourseModel.php",
           "component/administrator/src/Model/TeacherModel.php",
+          "component/administrator/src/Model/PathwayModel.php",
           "tests/joomla-editorial.php",
           "tests/joomla-teachers.php",
-          "tests/joomla-pathways.php"
+          "tests/joomla-pathways.php",
+          "tests/joomla-programme-restore.php"
         ],
         "review": {
-          "reason": "Course e teacher rileggono dal database i valori com_fields persistiti per lo snapshot Content History anche quando il salvataggio è parziale; la cattura rispetta core.edit.value e il livello di accesso del campo. Il test pathway verifica che il restore dei corsi/tag non modifichi i dati se un altro editor detiene il checkout. Restano non attestati il checkout concorrente sulle altre entità e il restore completo di relazioni, versioni assegnate e dipendenze per tutte le entità.",
+          "reason": "Le revisioni Content History sono ora verificate per tutte le entità editoriali core considerate: corsi, docenti e percorsi. I test provano snapshot e restore dei campi personalizzati, tag nativi e relazioni ordinate; il restore è negato durante il checkout di un altro editor senza modificare i dati. Le prove su corsi e docenti preservano versione didattica assegnata, iscrizioni e risultati; il recupero del programma didattico crea una nuova bozza indipendente. La persistenza com_fields dei percorsi è presente nel modello; la regressione di PR #1162 verifica il round-trip del valore, le relazioni e l'immutabilità della versione/state del corso associato. L'accettazione tramite UI e i casi AC-23/71/119/125 restano distinti e non eseguiti.",
           "references": [
             "component/administrator/src/Application/EditorialFieldHistory.php#public static function snapshot",
-            "component/administrator/src/Model/CourseModel.php#EditorialFieldHistory::snapshot",
-            "component/administrator/src/Model/TeacherModel.php#EditorialFieldHistory::snapshot",
-            "tests/joomla-editorial.php#L188-L242",
-            "tests/joomla-teachers.php#L873-L929",
-            "tests/joomla-pathways.php#CORE-16: pathway history restore is denied during another editor checkout without changing snapshot data"
+            "component/administrator/src/Model/CourseModel.php#public function loadHistory",
+            "component/administrator/src/Model/TeacherModel.php#public function loadHistory",
+            "component/administrator/src/Model/PathwayModel.php#public function loadHistory",
+            "tests/joomla-editorial.php#Content History restores the custom field value",
+            "tests/joomla-teachers.php#CORE-16: restore reinstates teacher fields and native Joomla tags",
+            "tests/joomla-pathways.php#CORE-16: restore reinstates pathway custom-field values",
+            "tests/joomla-pathways.php#CORE-16: pathway restore leaves the linked course state and assigned version unchanged",
+            "tests/joomla-pathways.php#CORE-16: pathway history restore is denied during another editor checkout without changing snapshot data",
+            "tests/joomla-programme-restore.php#Recovery creates the next independent unfrozen draft"
           ]
         }
       }

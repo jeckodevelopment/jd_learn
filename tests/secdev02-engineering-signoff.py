@@ -16,7 +16,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Two independent checked scenarios for EACH of the 10 technical residuals,
+# Two independent checked scenarios for EACH of the 9 technical residuals,
 # reviewed against merged native Joomla / HTTP integration regressions.
 # format: source file, ((executable test, exact scenario marker), ...)
 CASES = {
@@ -58,13 +58,6 @@ CASES = {
         "component/administrator/src/Model/PathwayModel.php",
         ("tests/joomla-pathways.php", "CORE-15: invalid transition rejected"),
         ("tests/joomla-pathways.php", "CORE-15: rejected transition preserves states, revisions and course links"),
-    ),
-    "CORE-16/all_entities": (
-        "component/administrator/src/Model/CourseModel.php",
-        ("tests/joomla-courses-ui.php", "CORE-16: concurrent checkout prevents course lifecycle mutation"),
-        ("tests/joomla-courses-ui.php", "CORE-16: denied checkout does not append phantom Joomla content history"),
-        ("tests/joomla-editorial.php", "CORE-16: course restore is denied during another editor checkout"),
-        ("tests/joomla-teachers.php", "CORE-16: teacher restore denied during another editor checkout"),
     ),
     "CORE-19/idempotent_tasks": (
         "plugins/task/jlms/src/Extension/Jlms.php",
@@ -125,8 +118,8 @@ def inspect(root: Path, cases: dict = CASES,
         errors.append("Historical residual ledger differs from the canonical CORE inventory")
     if set(cases) & set(external) or set(cases) | set(external) != set(expected):
         errors.append("Every pending CORE criterion must be assigned to development or site exactly once")
-    if len(cases) != 10 or len(external) != 6:
-        errors.append("Technical/site separation must be reviewed: expected 10/6")
+    if len(cases) != 9 or len(external) != 6:
+        errors.append("Technical/site separation must be reviewed: expected 9/6")
     if {x["id"] for x in criteria["requirements"]["SECDEV-02"]} != EXPECTED_SECDEV:
         errors.append("SECDEV-02 general criteria inventory drifted")
     if any(x["status"] != "unverifiable" for x in criteria["requirements"]["SECDEV-02"][:3]):

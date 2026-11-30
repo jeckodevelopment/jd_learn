@@ -242,6 +242,30 @@ $check(
     && !preg_match('~<(?:script|iframe)\\b|\\bonclick\\s*=|javascript:~i', $preparedPathwayDescription),
     'CORE-11: public pathway descriptions pass through Joomla content plugins and HTML filtering'
 );
+// CORE-16: pathway custom fields participate in native Content History.
+\Joomla\CMS\Plugin\PluginHelper::importPlugin('system', 'fields');
+$pathwayHistoryFieldModel = $app->bootComponent('com_fields')->getMVCFactory()
+    ->createModel('Field', 'Administrator', ['ignore_request' => true]);
+$pathwayHistoryFieldName = 'pathway-history-reference';
+$check($pathwayHistoryFieldModel->save([
+    'id' => 0, 'context' => 'com_jlms.pathway', 'title' => 'Pathway history reference',
+    'name' => $pathwayHistoryFieldName, 'type' => 'text', 'state' => 1, 'access' => 1,
+    'language' => '*', 'group_id' => 0, 'default_value' => '', 'description' => '',
+    'params' => [], 'fieldparams' => ['filter' => 'string'],
+]), 'CORE-16: native pathway custom-field fixture is created');
+$pathwayHistoryFieldId = (int) $pathwayHistoryFieldModel->getState('field.id');
+$readPathwayHistoryField = static fn(): string => (string) $db->setQuery(
+    'SELECT value FROM #__fields_values WHERE field_id=' . $pathwayHistoryFieldId
+        . ' AND item_id=' . $db->quote((string) $pathwayId)
+)->loadResult();
+$pathwayRevision = (int) $db->setQuery(
+    'SELECT revision FROM #__jlms_pathways WHERE id=' . $pathwayId
+)->loadResult();
+$check((bool) $pathModel->save([
+    'id' => $pathwayId, 'revision' => $pathwayRevision, 'com_fields' => [
+        $pathwayHistoryFieldName => 'PATHWAY_FIELD_ORIGINAL',
+    ],
+]), 'CORE-16: pathway custom-field value is saved into the editorial history');
 $historyId = (int) $db->setQuery(
     $db->createQuery()->select('version_id')->from('#__history')
         ->where('item_id=' . $db->quote('com_jlms.pathway.' . $pathwayId))
@@ -258,13 +282,14 @@ $historyData = json_decode(
     JSON_THROW_ON_ERROR
 );
 $check(
-    isset($historyData['courses'][0]['course_id']) && isset($historyData['tags']),
+    isset($historyData['courses'][0]['course_id']) && isset($historyData['tags'])
+        && ($historyData['com_fields']['pathway-history-reference'] ?? null) === 'PATHWAY_FIELD_ORIGINAL',
     'CORE-16: native history snapshot includes ordered relations and tags'
 );
 $check(
     (bool) $pathModel->save([
         'id' => $pathwayId,
-        'revision' => 1,
+        'revision' => (int) $db->setQuery('SELECT revision FROM #__jlms_pathways WHERE id=' . $pathwayId)->loadResult(),
         'title' => 'CI learning pathway changed',
         'description' => '<p>Changed description</p>',
         'catid' => $categoryId,
@@ -273,9 +298,17 @@ $check(
         'state' => 1,
         'courses' => [],
         'tags' => [],
+        'com_fields' => ['pathway-history-reference' => 'PATHWAY_FIELD_CHANGED'],
     ]),
     'CORE-16: pathway edit creates a later history revision'
 );
+$check(
+    $readPathwayHistoryField() === 'PATHWAY_FIELD_CHANGED',
+    'CORE-16: pathway edit persists the changed custom-field value before restore'
+);
+$pathwayCourseStateBeforeHistoryRestore = $db->setQuery(
+    'SELECT state,current_version_id FROM #__jlms_courses WHERE id=' . $courseId
+)->loadAssoc();
 $check(
     (bool) $pathModel->loadHistory($historyId),
     'CORE-16: pathway history can be restored'
@@ -288,6 +321,12 @@ $restoredCourses = $db->setQuery(
         . $pathwayId . ' ORDER BY ordering,course_id'
 )->loadAssocList();
 $check(
+    $pathwayCourseStateBeforeHistoryRestore === $db->setQuery(
+        'SELECT state,current_version_id FROM #__jlms_courses WHERE id=' . $courseId
+    )->loadAssoc(),
+    'CORE-16: pathway restore leaves the linked course state and assigned version unchanged'
+);
+$check(
     $restored && $restored->title === 'CI learning pathway'
         && str_contains($restored->description, 'Pathway summary')
         && count($restoredCourses) === 1 && (int) $restoredCourses[0]['course_id'] === $courseId,
@@ -298,6 +337,10 @@ $restoredTags = $db->setQuery(
         ->where('type_alias=' . $db->quote('com_jlms.pathway'))
         ->where('content_item_id=' . $pathwayId)
 )->loadColumn();
+$check(
+    $readPathwayHistoryField() === 'PATHWAY_FIELD_ORIGINAL',
+    'CORE-16: restore reinstates pathway custom-field values'
+);
 $check(
     in_array((string) $pathTagId, $restoredTags, true)
         || in_array((int) $pathTagId, $restoredTags, true),
@@ -1223,5 +1266,5 @@ file_put_contents(
 );
 file_put_contents($fixture, json_encode(['pathway' => $pathwayId,'course' => $courseId,'hidden_course'
     => $hiddenCourseId,'student' => (int)$operator->id, 'category' => $categoryId], JSON_THROW_ON_ERROR));
-echo json_encode(['pathway_checks' => 21,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
+echo json_encode(['pathway_checks' => 26,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
     => $student], JSON_THROW_ON_ERROR) . PHP_EOL;

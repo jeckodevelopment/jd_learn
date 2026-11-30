@@ -2,8 +2,8 @@
   "audited_at": "2026-11-28",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 66.75,
-    "development_evidence_floor_percent": 66.75,
+    "percent": 66.99,
+    "development_evidence_floor_percent": 66.99,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -12,7 +12,7 @@
       "requirements_passed": 0,
       "requirements_failed": 0,
       "coverage_percent": 4.67,
-      "fully_accepted_percent": 0.0
+      "fully_accepted_percent": 0
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -22,8 +22,8 @@
   "baseline": "docs/specifications/Matrice_requisiti_test_LMS_1.0.csv",
   "specification": "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
   "ci": {
-    "run_id": 46169236261,
-    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46169236261",
+    "run_id": 46531929113,
+    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46531929113",
     "status": "completed",
     "conclusion": "success",
     "standard_jobs": 4,
@@ -50,8 +50,8 @@
       }
     ],
     "requirements_gate": {
-      "run_id": 46169163744,
-      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46169163744",
+      "run_id": 46531929135,
+      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46531929135",
       "status": "completed",
       "conclusion": "success"
     }
@@ -94,6 +94,45 @@
   ],
   "status_semantics": "Stato implementazione Non iniziata/Parziale/Completata indipendente da verifica automatica e accettazione Joomla. Completata riguarda il sottoinsieme core esplicito per i requisiti misti. Fonti e CI parziale non sono scenari baseline integralmente superati. Conteggi e metodo in REQUIREMENTS_RECONCILIATION.json e REQUIREMENTS_STATUS_GUIDE.md.",
   "prior_evidence": [
+    {
+      "feature": "Historical baseline CI before CORE-16 completion",
+      "version": "0.64.22-dev",
+      "ci": {
+        "run_id": 46169236261,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46169236261",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "requirements_gate": {
+          "run_id": 46169163744,
+          "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46169163744",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      }
+    },
     {
       "feature": "CORE-11 public pathway descriptions, PR #1109; CI 4/4 green",
       "version": "0.64.22-dev",
