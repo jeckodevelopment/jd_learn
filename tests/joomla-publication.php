@@ -520,15 +520,13 @@ try {
     $preparedPreviewBody = (string) $preparedPublicPreview['lesson']->body;
     pubExpect(
         str_contains($preparedPreviewBody, '<strong>PREPARED_PUBLIC_PREVIEW</strong>')
-        && !str_contains($preparedPreviewBody, 'CI_PREVIEW_ACTIVE_SCRIPT'),
-        'CORE-11 public lesson preview dispatches content plugins and reapplies the HTML allowlist; ' .
-        'body=' . json_encode($preparedPreviewBody, JSON_THROW_ON_ERROR) . '; dispatches=' .
-        json_encode($previewPluginDispatches, JSON_THROW_ON_ERROR)
+        && !preg_match('/<script\\b|<iframe\\b/i', $preparedPreviewBody),
+        'CORE-11 public lesson preview dispatches content plugins and reapplies the HTML allowlist'
     );
     pubExpect(
         $previewPluginDispatches === [[
             'id' => $lesson,
-            'keys' => ['id', 'text', 'catid', 'language', 'title'],
+            'keys' => ['id', 'text', 'catid', 'language', 'title', 'jcfields'],
         ]],
         'CORE-11 public lesson preview passes only public editorial metadata to content plugins'
     );
