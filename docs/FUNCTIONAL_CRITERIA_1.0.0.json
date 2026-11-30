@@ -3907,7 +3907,7 @@
             "tests/joomla-teachers.php#CORE-16: restore reinstates teacher fields and native Joomla tags",
             "tests/joomla-pathways.php#CORE-16: restore reinstates pathway custom-field values",
             "tests/joomla-pathways.php#CORE-16: pathway history restore is denied during another editor checkout without changing snapshot data",
-            "tests/joomla-programme-restore.php"
+            "tests/joomla-programme-restore.php#Recovery creates the next independent unfrozen draft"
           ]
         }
       }
