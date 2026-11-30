@@ -307,6 +307,9 @@ $check(
     $readPathwayHistoryField() === 'PATHWAY_FIELD_CHANGED',
     'CORE-16: pathway edit persists the changed custom-field value before restore'
 );
+$pathwayCourseStateBeforeHistoryRestore = $db->setQuery(
+    'SELECT state,current_version_id FROM #__jlms_courses WHERE id=' . $courseId
+)->loadAssoc();
 $check(
     (bool) $pathModel->loadHistory($historyId),
     'CORE-16: pathway history can be restored'
@@ -323,6 +326,12 @@ $check(
         && str_contains($restored->description, 'Pathway summary')
         && count($restoredCourses) === 1 && (int) $restoredCourses[0]['course_id'] === $courseId,
     'CORE-16: restore reinstates pathway fields and ordered course relations'
+);
+$check(
+    $pathwayCourseStateBeforeHistoryRestore === $db->setQuery(
+        'SELECT state,current_version_id FROM #__jlms_courses WHERE id=' . $courseId
+    )->loadAssoc(),
+    'CORE-16: pathway restore leaves the linked course state and assigned version unchanged'
 );
 $check(
     $readPathwayHistoryField() === 'PATHWAY_FIELD_ORIGINAL',
@@ -1258,5 +1267,5 @@ file_put_contents(
 );
 file_put_contents($fixture, json_encode(['pathway' => $pathwayId,'course' => $courseId,'hidden_course'
     => $hiddenCourseId,'student' => (int)$operator->id, 'category' => $categoryId], JSON_THROW_ON_ERROR));
-echo json_encode(['pathway_checks' => 25,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
+echo json_encode(['pathway_checks' => 26,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
     => $student], JSON_THROW_ON_ERROR) . PHP_EOL;
