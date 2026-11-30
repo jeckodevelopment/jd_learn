@@ -31,13 +31,13 @@ assert 'moduleIndex++ === 0' in VIEW
 assert 'id="jlms-lesson-' in VIEW and 'jlms-lesson__title' in VIEW
 assert 'jlms-lesson__public-preview' in VIEW
 assert "CoursePresentation::fromSnapshot(" not in VIEW  # view model still supplies safe presentation
-assert 'class="jlms-course-category-label"' in VIEW
-assert '.jlms-course-category-label:focus-visible' in STYLE
+assert 'id="jlms-course-category"' in VIEW
+assert '#jlms-course-category:focus-visible' in STYLE
 
 classroom = (ROOT / "component/site/tmpl/classroom/default.php").read_text()
-assert "is-completed" in classroom
-assert ".jlms-classroom-lesson.is-completed .jlms-classroom-lesson__status::before" in STYLE
-assert "class=\"btn btn-primary jlms-classroom-quiz-link\"" in classroom
+assert 'data-completion-state="completed"' in classroom
+assert '.jlms-classroom-lesson[data-completion-state="completed"] > span::before' in STYLE
+assert 'id="jlms-lesson-quiz" class="btn btn-primary"' in classroom
 assert "#jlms-lesson-quiz:focus-visible" in STYLE
 
 # Public server projection: only identifiers, titles and schedule metadata,
