@@ -11,9 +11,20 @@ use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
             ->id) ?>"><?= Text::_('COM_JLMS_TEACHER_EDIT_PROFILE') ?></a></p><?php
  endif; ?>
  <?php if ($this->getLayout() !== 'courses') : ?>
-        <?php if ($this->profile->image) :
+        <?php
+        $teacherImage = (string) ($this->profile->contact_image ?? '');
+        if ($teacherImage === '' && (string) ($this->profile->image ?? '') !== '') {
+            try {
+                $teacherImage = \Jlms\Component\Jlms\Administrator\Application\CourseArtwork::path(
+                    (string) $this->profile->image
+                );
+            } catch (\InvalidArgumentException $error) {
+                $teacherImage = '';
+            }
+        }
+        if ($teacherImage !== '') :
             $imageParams = json_decode($this->profile->params_json, true); ?><img src="<?= $this
-                ->escape(\Joomla\CMS\Uri\Uri::root(true) . '/' . $this->profile->image) ?>" alt="<?= $this
+                ->escape(\Joomla\CMS\Uri\Uri::root(true) . '/' . $teacherImage) ?>" alt="<?= $this
                     ->escape($imageParams['image_alt'] ?? '') ?>" loading="lazy"><?php
         endif; ?>
  <div id="jlms-teacher-presentation"><?=
