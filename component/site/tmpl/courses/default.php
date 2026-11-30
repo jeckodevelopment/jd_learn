@@ -6,6 +6,7 @@ declare(strict_types=1);
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
+use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
 ?>
 <section id="jlms-courses" class="jlms-catalog">
@@ -167,9 +168,22 @@ use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
             <?php if (!empty($this->cardTeachers[(int) $item->id])) : ?>
      <p class="jlms-course-card__teachers"><span><?= Text::_('COM_JLMS_TEACHERS') ?>:</span>
                 <?php foreach ($this->cardTeachers[(int) $item->id] as $teacher) : ?>
-       <a href="<?=
-           Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?=
-           $this->escape((string) $teacher['title']) ?></a>
+       <a class="jlms-course-card__teacher" href="<?=
+           Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?php
+                    $teacherImage = (string) ($teacher['contact_image'] ?? '');
+                    if ($teacherImage === '' && (string) ($teacher['image'] ?? '') !== '') {
+                        try {
+                            $teacherImage = CourseArtwork::path((string) $teacher['image']);
+                        } catch (\InvalidArgumentException $error) {
+                            $teacherImage = '';
+                        }
+                    }
+                    if ($teacherImage !== '') : ?>
+        <img class="jlms-teacher-avatar" src="<?= $this->escape(Uri::root()
+            . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
+            alt="" loading="lazy" decoding="async">
+                    <?php endif; ?>
+        <span><?= $this->escape((string) $teacher['title']) ?></span></a>
                 <?php endforeach; ?>
      </p>
             <?php endif; ?>
