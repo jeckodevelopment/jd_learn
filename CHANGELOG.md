@@ -1,3 +1,5 @@
+- **CAT-01 — conteggio lezioni nel catalogo:** la proiezione pubblica dei corsi include il conteggio delle lezioni della versione pubblicata e le stringhe localizzate per le schede.
+
 - **DOC-09 — guida iniziale di troubleshooting (PR #1143 candidata):** aggiunti controlli sicuri per provider video, tracking, file/materiali, accesso, email/Scheduler e CI/upgrade; gate automatico su sezioni e link. Contributo documentale parziale, senza promozione del requisito; restano inglese, FAQ e verifica dei runbook.
 
 - **CAT-01/SCR-03 — foto pubblica del contatto Joomla del docente (PR #1139 candidata):** la proiezione pubblica del docente usa il contatto Joomla collegato all’account soltanto se contatto/categoria sono pubblicati, autorizzati e coerenti con la lingua. Il percorso viene limitato a media locali; nessun dato di account o altri campi di contatto viene esposto. Matrice requisiti aggiornata; CI e collaudo Joomla pendenti.
