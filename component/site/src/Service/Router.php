@@ -28,6 +28,7 @@ final class Router extends RouterView
         $this->registerView(new RouterViewConfiguration('mycourses'));
         $this->registerView(new RouterViewConfiguration('mycertificates'));
         $this->registerView(new RouterViewConfiguration('preferences'));
+        $this->registerView(new RouterViewConfiguration('lessonpreview'));
         $categories = new RouterViewConfiguration('categories');
         $this->registerView($categories);
         $category = new RouterViewConfiguration('category');
@@ -61,21 +62,30 @@ final class Router extends RouterView
         $this->attachRule(new NomenuRules($this));
     }
 
-    /**
-     * Keep learning navigation under its existing Joomla menu, even with strict routing.
-     * Classroom IDs identify enrollments, not courses, so the classroom is not a
-     * child keyed by the course ID in RouterView.
-     */
+    private const LEARNING_MENUS = ['courses', 'course', 'dashboard', 'mycourses', 'quiz', 'classroom'];
+    private const PERSONAL_MENUS = ['dashboard', 'mycourses', 'mycertificates', 'preferences'];
+    private const TEACHER_MENUS = ['teachers', 'teacher', 'teacheredit', 'courses', 'course'];
+    private const CONTEXT_KEYS = [
+        'classroom' => 'id',
+        'quiz' => 'id',
+        'lessonpreview' => null,
+        'dashboard' => null,
+        'mycourses' => null,
+        'mycertificates' => null,
+        'preferences' => null,
+        'teacher' => 'id',
+        'teacheredit' => 'id',
+    ];
+
+    /** Keep secondary views in the appropriate Joomla menu without treating enrollment IDs as course IDs. */
     public function preprocess($query)
     {
-        $classroom = ($query['view'] ?? '') === 'classroom';
-        $quiz = ($query['view'] ?? '') === 'quiz';
+        $view = $query['view'] ?? '';
         $resume = ($query['task'] ?? '') === 'enrollment.resume';
-        // Start and complete forms post their task in the body, so their bare
-        // component action must retain the same menu for the subsequent redirect.
+        // Some forms post the task in their body rather than in the action URL.
         $bare = !isset($query['view']) && !isset($query['task'])
             && !isset($query['format']) && !isset($query['id']);
-        if (!$classroom && !$quiz && !$resume && !$bare) {
+        if (!$resume && !$bare && !array_key_exists($view, self::CONTEXT_KEYS)) {
             return parent::preprocess($query);
         }
 
@@ -83,25 +93,45 @@ final class Router extends RouterView
         if ($language === '*') {
             $language = $this->app->getLanguage()->getTag();
         }
+        $target = $resume ? 'classroom' : $view;
         $item = isset($query['Itemid'])
             ? $this->menu->getItem((int) $query['Itemid'])
             : $this->menu->getActive();
-        if ($this->isLearningMenu($item, $language)) {
+
+        // For views with their own menu type, honor an actual matching dedicated
+        // menu before inheriting a different menu, unless Itemid is explicit.
+        if (
+            !isset($query['Itemid']) && !$resume && !$bare
+            && !in_array($view, ['classroom', 'quiz', 'lessonpreview'], true)
+        ) {
+            $native = parent::preprocess($query);
+            $nativeItem = isset($native['Itemid']) ? $this->menu->getItem((int) $native['Itemid']) : null;
+            if (
+                $this->isContextMenu($nativeItem, $language, $target)
+                && $this->matchesMenuView($nativeItem, $query)
+            ) {
+                return $native;
+            }
+        }
+
+        if ($this->isContextMenu($item, $language, $target)) {
             $query['Itemid'] = (int) $item->id;
 
             return $query;
         }
 
-        if ($classroom || $quiz || $resume) {
-            // Without a suitable originating menu, ask Joomla for the catalog
-            // of the requested language instead of using the site's home menu.
-            $catalog = ['option' => 'com_jlms', 'view' => 'courses', 'lang' => $language];
-            $catalog = parent::preprocess($catalog);
-            $item = isset($catalog['Itemid']) ? $this->menu->getItem((int) $catalog['Itemid']) : null;
-            if ($this->isLearningMenu($item, $language) && $item->query['view'] === 'courses') {
-                $query['Itemid'] = (int) $item->id;
+        if (!$bare) {
+            $fallbacks = in_array($target, self::PERSONAL_MENUS, true)
+                ? ['dashboard', 'mycourses', 'courses']
+                : (in_array($target, ['teacher', 'teacheredit'], true) ? ['teachers', 'courses'] : ['courses']);
+            foreach ($fallbacks as $fallback) {
+                $candidate = parent::preprocess(['option' => 'com_jlms', 'view' => $fallback, 'lang' => $language]);
+                $item = isset($candidate['Itemid']) ? $this->menu->getItem((int) $candidate['Itemid']) : null;
+                if ($this->isContextMenu($item, $language, $target) && $item->query['view'] === $fallback) {
+                    $query['Itemid'] = (int) $item->id;
 
-                return $query;
+                    return $query;
+                }
             }
         }
 
@@ -110,13 +140,24 @@ final class Router extends RouterView
 
     public function build(&$query)
     {
-        if (($query['view'] ?? '') === 'classroom' && isset($query['Itemid'], $query['id'])) {
+        $view = $query['view'] ?? '';
+        if (array_key_exists($view, self::CONTEXT_KEYS) && isset($query['Itemid'])) {
             $item = $this->menu->getItem((int) $query['Itemid']);
-            $id = $this->segmentId($query['id']);
-            if ($id && $this->isLearningMenu($item, $query['lang'] ?? '*')) {
-                unset($query['view'], $query['id']);
+            $key = self::CONTEXT_KEYS[$view];
+            $id = $key === null ? null : $this->segmentId($query[$key] ?? null);
+            if (
+                ($key === null || $id)
+                && $this->isContextMenu($item, $query['lang'] ?? '*', $view)
+                && !$this->matchesMenuView($item, $query)
+            ) {
+                unset($query['view']);
+                if ($key !== null) {
+                    unset($query[$key]);
 
-                return ['classroom', (string) $id];
+                    return [$view, (string) $id];
+                }
+
+                return [$view];
             }
         }
 
@@ -125,30 +166,57 @@ final class Router extends RouterView
 
     public function parse(&$segments)
     {
+        $view = $segments[0] ?? '';
         $active = $this->menu->getActive();
         if (
-            $this->isLearningMenu($active, $this->app->getLanguage()->getTag())
-            && count($segments) === 2 && $segments[0] === 'classroom'
+            array_key_exists($view, self::CONTEXT_KEYS)
+            && $this->isContextMenu($active, $this->app->getLanguage()->getTag(), $view)
         ) {
-            $id = $this->segmentId($segments[1]);
-            if ($id) {
+            $key = self::CONTEXT_KEYS[$view];
+            if ($key === null && count($segments) === 1) {
                 $segments = [];
 
-                return ['view' => 'classroom', 'id' => $id];
+                return ['view' => $view];
+            }
+            if ($key !== null && count($segments) === 2) {
+                $id = $this->segmentId($segments[1]);
+                if ($id) {
+                    $segments = [];
+
+                    return ['view' => $view, $key => $id];
+                }
             }
         }
 
         return parent::parse($segments);
     }
 
-    private function isLearningMenu($item, string $language): bool
+    private function matchesMenuView($item, array $query): bool
     {
+        $view = $query['view'] ?? '';
+        if (!is_object($item) || ($item->query['view'] ?? '') !== $view) {
+            return false;
+        }
+        $key = self::CONTEXT_KEYS[$view] ?? null;
+
+        return $key === null || (int) ($item->query[$key] ?? 0) === $this->segmentId($query[$key] ?? null);
+    }
+
+    private function isContextMenu($item, string $language, string $view): bool
+    {
+        $allowed = match (true) {
+            $view === '' => array_merge(self::LEARNING_MENUS, self::PERSONAL_MENUS, self::TEACHER_MENUS),
+            in_array($view, self::PERSONAL_MENUS, true) => array_merge(self::PERSONAL_MENUS, self::LEARNING_MENUS),
+            in_array($view, ['teacher', 'teacheredit'], true) => self::TEACHER_MENUS,
+            default => self::LEARNING_MENUS,
+        };
+
         return is_object($item)
             && $item->component === 'com_jlms'
-            && in_array($item->query['view'] ?? '', ['courses', 'course', 'dashboard', 'mycourses', 'quiz'], true)
+            && in_array($item->query['view'] ?? '', $allowed, true)
             && in_array((int) $item->access, $this->app->getIdentity()->getAuthorisedViewLevels(), true)
             && ($language === '*' || $item->language === '*' || $item->language === $language
-                || !\Joomla\CMS\Language\Multilanguage::isEnabled());
+                || !\\Joomla\\CMS\\Language\\Multilanguage::isEnabled());
     }
 
     public function getTeachereditSegment($id, $query): array
