@@ -475,6 +475,83 @@ pubExpect(
     'valid restored schedule permits only the explicitly selected text preview'
 );
 
+// CORE-11: the public preview model dispatches content plugins only after the
+// preview service has accepted the selected, currently available lesson.
+$previewOriginalBody = (string) $db->setQuery(
+    'SELECT body FROM #__jlms_lessons WHERE id=' . (int) $lesson
+)->loadResult();
+$writeFixture('#__jlms_lessons', (object) [
+    'id' => $lesson,
+    'body' => '<p>CI_PUBLIC_PREVIEW_PLUGIN_MARKER</p>',
+], 'id');
+$previewPluginDispatches = [];
+$app->getDispatcher()->addListener(
+    'onContentPrepare',
+    static function (\Joomla\CMS\Event\Content\ContentPrepareEvent $event) use (
+        &$previewPluginDispatches
+    ): void {
+        if ($event->getContext() !== 'com_jlms.lesson') {
+            return;
+        }
+        $item = $event->getItem();
+        if (!str_contains((string) ($item->text ?? ''), 'CI_PUBLIC_PREVIEW_PLUGIN_MARKER')) {
+            return;
+        }
+        $previewPluginDispatches[] = [
+            'id' => (int) ($item->id ?? 0),
+            'keys' => array_keys(get_object_vars($item)),
+        ];
+        $item->text = str_replace(
+            'CI_PUBLIC_PREVIEW_PLUGIN_MARKER',
+            '<strong>PREPARED_PUBLIC_PREVIEW</strong><script>CI_PREVIEW_ACTIVE_SCRIPT</script>',
+            (string) $item->text
+        );
+    }
+);
+$previewInput = $app->getInput();
+$previousPreviewCourseId = $previewInput->getInt('course_id', 0);
+$previousPreviewLessonId = $previewInput->getInt('lesson_id', 0);
+$previewIdentity = $app->getIdentity();
+try {
+    $previewInput->set('course_id', $course);
+    $previewInput->set('lesson_id', $lesson);
+    $previewModel = $factory->createModel('Lessonpreview', 'Site', ['ignore_request' => true]);
+    $preparedPublicPreview = $previewModel->getItem();
+    $preparedPreviewBody = (string) $preparedPublicPreview['lesson']->body;
+    pubExpect(
+        str_contains($preparedPreviewBody, '<strong>PREPARED_PUBLIC_PREVIEW</strong>')
+        && !preg_match('/<script\\b|<iframe\\b/i', $preparedPreviewBody),
+        'CORE-11 public lesson preview dispatches content plugins and reapplies the HTML allowlist'
+    );
+    pubExpect(
+        $previewPluginDispatches === [[
+            'id' => $lesson,
+            'keys' => ['id', 'text', 'catid', 'language', 'title', 'jcfields'],
+        ]],
+        'CORE-11 public lesson preview passes only public editorial metadata to content plugins'
+    );
+
+    $previewInput->set('lesson_id', $lesson + 99999);
+    $unavailablePreviewRejected = false;
+    try {
+        $previewModel->getItem();
+    } catch (\RuntimeException $error) {
+        $unavailablePreviewRejected = $error->getCode() === 404;
+    }
+    pubExpect(
+        $unavailablePreviewRejected && count($previewPluginDispatches) === 1,
+        'CORE-11 unavailable public lesson preview is rejected before content plugin dispatch'
+    );
+} finally {
+    $writeFixture('#__jlms_lessons', (object) [
+        'id' => $lesson,
+        'body' => $previewOriginalBody,
+    ], 'id', true);
+    $previewInput->set('course_id', $previousPreviewCourseId);
+    $previewInput->set('lesson_id', $previousPreviewLessonId);
+    $app->loadIdentity($previewIdentity);
+}
+
 $learnerEnrollment = $component->getLearningService()->start($actor, 'en-GB', $course, str_repeat('r', 40));
 $classroom = $component->getLearningService()->classroom($actor, 'en-GB', $learnerEnrollment, $lesson);
 pubExpect(
