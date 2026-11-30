@@ -114,9 +114,9 @@ $fixturePath = dirname($root) . '/quiz-attempts-fixture.json';
 if (($argv[2] ?? '') === 'routing-cleanup') {
     $fixture = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
     foreach ($fixture['routing_menus'] as $menuId) {
-        $menu = new \\Joomla\\CMS\\Table\\Menu($db);
+        $menu = new \Joomla\CMS\Table\Menu($db);
         if (!$menu->delete((int) $menuId)) {
-            throw new \\RuntimeException('Quiz routing menu cleanup failed');
+            throw new \RuntimeException('Quiz routing menu cleanup failed');
         }
     }
     exit;
@@ -717,7 +717,7 @@ foreach (['courses', 'course'] as $view) {
     if ($view === 'course') {
         $link .= '&id=' . $course;
     }
-    $menu = new \\Joomla\\CMS\\Table\\Menu($db);
+    $menu = new \Joomla\CMS\Table\Menu($db);
     $menu->setLocation(1, 'last-child');
     $menu->bind([
         'title' => $alias, 'alias' => $alias, 'menutype' => 'mainmenu', 'type' => 'component',
@@ -728,7 +728,7 @@ foreach (['courses', 'course'] as $view) {
         'params' => '{}', 'browserNav' => 0,
     ]);
     if (!$menu->check() || !$menu->store()) {
-        throw new \\RuntimeException('Quiz routing menu fixture failed');
+        throw new \RuntimeException('Quiz routing menu fixture failed');
     }
     $f['routing_menus'][$view] = (int) $menu->id;
 }
