@@ -47,7 +47,9 @@
         "jlms-course-card__resume",
         "jlms-course-card__summary",
         "jlms-course-card__teachers",
-        "jlms-course-card__title"
+        "jlms-course-card__teacher",
+        "jlms-course-card__title",
+        "jlms-teacher-avatar"
       ]
     },
     "course": {
@@ -107,6 +109,8 @@
         "jlms-course-sidebar__inner",
         "jlms-course-supplemental",
         "jlms-course-teacher",
+        "jlms-course-teacher__identity",
+        "jlms-teacher-avatar",
         "jlms-lesson",
         "jlms-lesson__public-preview",
         "jlms-lesson__requirement",
