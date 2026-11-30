@@ -449,28 +449,31 @@
       "service": "Content History",
       "decision": "native_plus_domain",
       "rationale": "Storico e checkout Joomla proteggono contenuti editoriali; versioni assegnate sono snapshot didattici",
-      "remaining_verification": "Ripristini concorrenti e non mutazione assegnazioni",
+      "remaining_verification": "Accettazione UI reale dei casi AC-23/71/119/125",
       "implementation_evidence": [
+        "component/administrator/src/Application/EditorialFieldHistory.php",
         "component/administrator/src/Model/CourseModel.php",
-        "tests/joomla-programme-restore.php"
+        "component/administrator/src/Model/PathwayModel.php",
+        "component/administrator/src/Model/TeacherModel.php"
       ],
       "automated_test_evidence": [
-        "tests/joomla-programme-restore.php"
+        "tests/joomla-editorial.php",
+        "tests/joomla-pathways.php",
+        "tests/joomla-programme-restore.php",
+        "tests/joomla-teachers.php"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-28",
-        "pending_criteria": [
-          "all_entities"
-        ],
+        "reviewed_on": "2026-11-30",
+        "pending_criteria": [],
         "existing_automated_evidence": [
-          "tests/joomla-programme-restore.php",
-          "tests/joomla-pathways.php",
           "tests/joomla-editorial.php",
+          "tests/joomla-pathways.php",
+          "tests/joomla-programme-restore.php",
           "tests/joomla-teachers.php"
         ],
-        "acceptance_mode": "ci_plus_site",
-        "assessment": "partial_test_coverage",
-        "limitation": "Ripristini concorrenti e non mutazione assegnazioni"
+        "acceptance_mode": "code_complete_site_pending",
+        "assessment": "code_criteria_implemented",
+        "limitation": "Accettazione UI reale dei casi AC-23/71/119/125"
       }
     },
     {
