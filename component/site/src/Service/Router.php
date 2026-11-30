@@ -81,11 +81,17 @@ final class Router extends RouterView
     public function preprocess($query)
     {
         $view = $query['view'] ?? '';
-        $resume = ($query['task'] ?? '') === 'enrollment.resume';
+        $task = $query['task'] ?? '';
+        $taskView = match ($task) {
+            'enrollment.resume' => 'classroom',
+            'teacher.edit', 'teacher.save', 'teacher.apply', 'teacher.cancel' => 'teacheredit',
+            'mailconsent.request', 'mailconsent.revoke' => 'preferences',
+            default => '',
+        };
         // Some forms post the task in their body rather than in the action URL.
         $bare = !isset($query['view']) && !isset($query['task'])
             && !isset($query['format']) && !isset($query['id']);
-        if (!$resume && !$bare && !array_key_exists($view, self::CONTEXT_KEYS)) {
+        if ($taskView === '' && !$bare && !array_key_exists($view, self::CONTEXT_KEYS)) {
             return parent::preprocess($query);
         }
 
@@ -93,7 +99,7 @@ final class Router extends RouterView
         if ($language === '*') {
             $language = $this->app->getLanguage()->getTag();
         }
-        $target = $resume ? 'classroom' : $view;
+        $target = $taskView !== '' ? $taskView : $view;
         $item = isset($query['Itemid'])
             ? $this->menu->getItem((int) $query['Itemid'])
             : $this->menu->getActive();
@@ -101,7 +107,7 @@ final class Router extends RouterView
         // For views with their own menu type, honor an actual matching dedicated
         // menu before inheriting a different menu, unless Itemid is explicit.
         if (
-            !isset($query['Itemid']) && !$resume && !$bare
+            !isset($query['Itemid']) && $taskView === '' && !$bare
             && !in_array($view, ['classroom', 'quiz', 'lessonpreview'], true)
         ) {
             $native = parent::preprocess($query);
