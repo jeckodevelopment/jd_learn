@@ -12,7 +12,10 @@ fixture=json.loads((root.parent/'quiz-attempts-fixture.json').read_text())
 base='http://127.0.0.1:8093'
 class Page(HTMLParser):
  def __init__(self,html):
-  super().__init__(convert_charrefs=True);self.forms=[];self.current=None;self.base=None
+  super().__init__(convert_charrefs=True)
+  self.forms=[]
+  self.current=None
+  self.base=None
   self.links=[]
   self.feed(html)
  def handle_starttag(self,tag,attrs):
