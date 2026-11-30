@@ -59,8 +59,8 @@ $container->alias('session.web', 'session.web.administrator')
     ->alias(SessionInterface::class, 'session.web.administrator');
 $app = $container->get(AdministratorApplication::class);
 Factory::$application = $app;
-// Site MVC views run under this administrator CLI harness; provide the
-// application pathway service that their public breadcrumb helper expects.
+// Site MVC views run under this administrator CLI harness. CMSApplication
+// resolves the pathway service as ucfirst($app->getName()) . 'Pathway'.
 $container->set('AdministratorPathway', new \\Joomla\\CMS\\Pathway\\Pathway());
 $app->createExtensionNamespaceMap();
 $db = $container->get(DatabaseInterface::class);
