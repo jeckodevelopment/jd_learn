@@ -46,8 +46,10 @@
         "jlms-course-card__pending",
         "jlms-course-card__resume",
         "jlms-course-card__summary",
+        "jlms-course-card__teacher",
         "jlms-course-card__teachers",
-        "jlms-course-card__title"
+        "jlms-course-card__title",
+        "jlms-teacher-avatar"
       ]
     },
     "course": {
@@ -107,6 +109,7 @@
         "jlms-course-sidebar__inner",
         "jlms-course-supplemental",
         "jlms-course-teacher",
+        "jlms-course-teacher__identity",
         "jlms-lesson",
         "jlms-lesson__public-preview",
         "jlms-lesson__requirement",
@@ -119,7 +122,8 @@
         "jlms-module",
         "jlms-module__lessons",
         "jlms-module__summary",
-        "jlms-module__title"
+        "jlms-module__title",
+        "jlms-teacher-avatar"
       ]
     },
     "pathways": {

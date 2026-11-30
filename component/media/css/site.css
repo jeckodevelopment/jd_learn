@@ -265,8 +265,11 @@
 #jlms-courses .jlms-course-card__action:hover { background: var(--jlms-color-surface); text-decoration: underline; }
 
 /* SCR-01: visible teacher references in catalogue cards. */
-#jlms-courses .jlms-course-card__teachers { margin: 0; font-size: .875rem; overflow-wrap: anywhere; }
-#jlms-courses .jlms-course-card__teachers a { display: inline-block; margin-inline-start: .35rem; }
+#jlms-courses .jlms-course-card__teachers { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0; font-size: .875rem; overflow-wrap: anywhere; }
+#jlms-courses .jlms-course-card__teacher { display: inline-flex; align-items: center; gap: .35rem; margin-inline-start: .15rem; }
+.jlms-teacher-avatar { width: 2rem; height: 2rem; flex: 0 0 2rem; border-radius: 50%; object-fit: cover; }
+.jlms-course-teacher__identity { display: inline-flex; align-items: center; gap: .55rem; }
+.jlms-course-teacher__identity .jlms-teacher-avatar { width: 2.5rem; height: 2.5rem; flex-basis: 2.5rem; }
 
 /* SCR-01 personalised catalogue indicator, no private data in public/guest cards. */
 #jlms-courses .jlms-course-card__learning-state { margin: 0; font-size: .875rem; font-weight: 600; }

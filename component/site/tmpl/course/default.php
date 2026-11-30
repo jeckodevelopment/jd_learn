@@ -8,6 +8,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\CourseSchedule;
+use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
 $course = $this->item['course'];
 $presentation = $this->item['presentation'] ?? [];
@@ -190,14 +191,23 @@ foreach ([1, 2, 3] as $position) {
         ?><section id="jlms-course-teachers"><h2><?= Text::_('COM_JLMS_TEACHERS') ?></h2>
         <?php foreach ($this->item['teachers'] as $teacher) :
             ?><article id="jlms-course-teacher-<?=
-                (int) $teacher['id'] ?>" class="jlms-course-teacher"><h3><a href="<?=
-                Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?=
-                $this->escape($teacher['title']) ?></a></h3>
-            <?php if ($teacher['image'] !== '') :
-                ?><img src="<?= $this->escape(Uri::root() .
-    implode('/', array_map('rawurlencode', explode('/', $teacher['image'])))) ?>"
-    alt="<?= $this->escape($teacher['image_alt']) ?>" loading="lazy" decoding="async"><?php
-            endif; ?>
+                (int) $teacher['id'] ?>" class="jlms-course-teacher">
+            <h3><a class="jlms-course-teacher__identity" href="<?=
+                Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?php
+            $teacherImage = (string) ($teacher['contact_image'] ?? '');
+if ($teacherImage === '' && (string) ($teacher['image'] ?? '') !== '') {
+    try {
+        $teacherImage = CourseArtwork::path((string) $teacher['image']);
+    } catch (\InvalidArgumentException $error) {
+        $teacherImage = '';
+    }
+}
+if ($teacherImage !== '') : ?>
+                <img class="jlms-teacher-avatar" src="<?= $this->escape(Uri::root() .
+                    implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
+    alt="" loading="lazy" decoding="async">
+<?php endif; ?>
+                <span><?= $this->escape($teacher['title']) ?></span></a></h3>
  <p><?= nl2br($this->escape($teacher['bio'])) ?></p><?php if ($teacher['website'] !== '') :
         ?><a href="<?= $this->escape($teacher['website']) ?>"
     rel="noopener noreferrer"><?= Text::_('COM_JLMS_TEACHER_WEBSITE') ?></a><?php
