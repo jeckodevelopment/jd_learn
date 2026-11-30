@@ -1,3 +1,5 @@
+**DOC-09 — prossimo passo:** completare la guida IT/EN, le FAQ e la mappatura degli scenari SMTP, provider, storage, ACL e CI; provare i runbook sulla candidata e registrare gli esiti. La PR #1143 copre solo una tranche iniziale.
+
 **SCR-06/criterion_04 implementato:** test Joomla aggiunto per video obbligatorio con regola manuale esplicita; la regola predefinita continua a richiedere la soglia server e non accetta completamento manuale. Stato implementativo 66,75% (522 implementati, 6 mancanti, 229 non verificabili). Resta il collaudo manuale AC-43/44/89 e provider/CMP reali.
 
 **SCR-08/criterion_05 implementato:** alternativa didattica interna facoltativa già realizzata e verificata in CI: scelta esplicita, validazione della versione e dei tipi, controllo di accesso/disponibilità, nessun credito automatico al video. Eseguire AC-30 con CMP e provider reali; il minimo documentato aggiornato è 66,68%.
