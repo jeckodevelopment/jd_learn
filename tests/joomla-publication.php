@@ -41,6 +41,7 @@ require $root . '/administrator/includes/framework.php';
 require_once __DIR__ . '/helpers/joomla-publication.bootstrap-defines-02.php';
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Event\Content\ContentPrepareEvent;
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Session\Session;
 use Joomla\Session\SessionInterface;
@@ -414,7 +415,7 @@ pubExpect(property_exists($publicCourse, 'catalog_access') && (int)$publicCourse
 
 // CORE-11: exercise the course content event through the public MVC view.
 $courseViewEvents = [];
-$courseViewListener = static function (\\Joomla\\CMS\\Event\\Content\\ContentPrepareEvent $event) use (&$courseViewEvents, $course): void {
+$courseViewListener = static function (ContentPrepareEvent $event) use (&$courseViewEvents, $course): void {
     $item = $event->getItem();
     if ($event->getContext() !== 'com_jlms.course' || (int) ($item->id ?? 0) !== $course) {
         return;
