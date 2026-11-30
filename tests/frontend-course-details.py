@@ -31,6 +31,14 @@ assert 'moduleIndex++ === 0' in VIEW
 assert 'id="jlms-lesson-' in VIEW and 'jlms-lesson__title' in VIEW
 assert 'jlms-lesson__public-preview' in VIEW
 assert "CoursePresentation::fromSnapshot(" not in VIEW  # view model still supplies safe presentation
+assert 'class="jlms-course-category-label"' in VIEW
+assert '.jlms-course-category-label:focus-visible' in STYLE
+
+classroom = (ROOT / "component/site/tmpl/classroom/default.php").read_text()
+assert "jlms-classroom-lesson__check" in classroom
+assert "aria-hidden=\"true\">&#10003;" in classroom
+assert "class=\"btn btn-primary jlms-classroom-quiz-link\"" in classroom
+assert "#jlms-lesson-quiz:focus-visible" in STYLE
 
 # Public server projection: only identifiers, titles and schedule metadata,
 # no lesson body, attachment URL, provider video details or private quiz.
