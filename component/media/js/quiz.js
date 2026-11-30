@@ -35,7 +35,8 @@ export function initialiseQuiz(options, document = globalThis.document, location
     const form = document.getElementById('jlms-quiz-form'), status = document.getElementById('jlms-quiz-status');
     const transport = new QuizTransport(options.urls, {enrollment_id: options.enrollment, lesson_id: options.lesson, [options.token]: 1});
     const uuid = () => globalThis.crypto.randomUUID();
-    let attempt = options.attempt, busy = false, halted = false, pending = null, submitted = false, navigatingInternally = false;
+    let attempt = options.attempt, busy = false, halted = false, pending = null, submitted = false, submitQueued = false, navigatingInternally = false;
+    let flushQueuedSubmit = () => {};
     let baseline = '', clockStart = performance.now(), serverAnchor = options.server_now, savedAt = new Date(options.server_now * 1000);
     let pollBusy = false, pollAfter = 0, pollBackoff = 1, previousLeft = Infinity;
     const labels = options.labels, clockNow = () => serverAnchor + (performance.now() - clockStart) / 1000;
@@ -77,7 +78,7 @@ export function initialiseQuiz(options, document = globalThis.document, location
             // No answer values or baseline are replaced by a read. Dirty selections remain in the form.
             applyTiming(result.data); pollBackoff = 1; return true;
         } catch (error) { fail(error); pollBackoff = Math.min(30, pollBackoff * 2); return false; }
-        finally { pollAfter = clockNow() + pollBackoff; pollBusy = false; }
+        finally { pollAfter = clockNow() + pollBackoff; pollBusy = false; flushQueuedSubmit(); }
     };
     // Warn only about answers not acknowledged by the server or a pending request.
     // No unreliable automatic save is attempted while the page is unloading.
@@ -104,12 +105,20 @@ export function initialiseQuiz(options, document = globalThis.document, location
             if (submit || attempt.state !== 'open') reload();
             return true;
         } catch (error) { fail(error); return false; }
-        finally { busy = false; }
+        finally { busy = false; flushQueuedSubmit(); }
+    };
+    flushQueuedSubmit = () => {
+        if (!submitQueued || busy || pollBusy) return;
+        submitQueued = false;
+        if (halted || !attempt || attempt.state !== 'open') { submitted = false; return; }
+        save(true).then(ok => { if (!ok) submitted = false; });
     };
     form.addEventListener('submit', async event => {
-        event.preventDefault(); if (busy || halted || submitted) return;
+        event.preventDefault(); if (halted || submitted) return;
         if (!globalThis.confirm(labels.confirm)) return;
-        submitted = true; if (!await save(true)) submitted = false;
+        submitted = true;
+        if (busy || pollBusy) { submitQueued = true; return; }
+        if (!await save(true)) submitted = false;
     });
     document.getElementById('jlms-quiz-save')?.addEventListener('click', () => save());
     for (const button of form.querySelectorAll('.jlms-quiz-clear')) button.addEventListener('click', () => {
