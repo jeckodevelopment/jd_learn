@@ -184,6 +184,48 @@ try:
     time.sleep(.2)
   else:
    raise RuntimeError('HTTP fixture did not restart after changing SEF mode')
+  # Independent personal views fall back to the existing personal menu.
+  personal_url=overview+'&Itemid='+str(f['menus']['en-GB'])
+  source_url,personal_html,_=request(student,personal_url)
+  for view,link_id,root_id in [
+   ('mycourses','jlms-dashboard-my-courses-link','jlms-my-courses'),
+   ('mycertificates','jlms-dashboard-my-certificates-link','jlms-my-certificates-view'),
+   ('preferences','jlms-dashboard-preferences-link','jlms-preferences-view'),
+  ]:
+   href=next(a['href'] for a in Page(personal_html).links if a.get('id')==link_id)
+   target=urljoin(source_url,href)
+   parsed=urlsplit(target)
+   if sef:
+    expect(parsed.path.endswith('/dashboard-menu-en/'+view),'Personal fallback SEF route: '+target)
+   else:
+    params=parse_qs(parsed.query)
+    expect(params.get('Itemid')==[str(f['menus']['en-GB'])] and params.get('view')==[view],
+     'Personal fallback non-SEF route: '+target)
+   _,rendered,_=request(student,target)
+   expect(root_id in Page(rendered).ids,'Personal fallback renders '+view)
+  # Public preview inherits catalog or single-course menu without changing access.
+  preview=json.loads(fixture('preview_on'))
+  try:
+   for menu_view,menu_id in f['learning_menus'].items():
+    course_url='/index.php?'+urlencode({'option':'com_jlms','view':'course','id':f['course'],
+     'lang':'en','Itemid':menu_id})
+    course_url,preview_course,_=request(student,course_url)
+    link=next(a['href'] for a in Page(preview_course).links
+     if 'jlms-lesson__public-preview' in a.get('class','').split())
+    target=urljoin(course_url,link)
+    parsed=urlsplit(target)
+    params=parse_qs(parsed.query)
+    expect(params.get('lesson_id')==[str(preview['lesson_id'])],'Preview retains lesson ID: '+target)
+    if sef:
+     expect(parsed.path.endswith('/learning-menu-'+menu_view+'/lessonpreview/'+str(f['course'])),
+      'Preview inherits native menu SEF: '+target)
+    else:
+     expect(params.get('Itemid')==[str(menu_id)] and params.get('view')==['lessonpreview']
+      and params.get('course_id')==[str(f['course'])],'Preview inherits native menu non-SEF: '+target)
+    _,rendered,_=request(student,target)
+    expect('jlms-public-lesson-preview' in Page(rendered).ids,'Preview renders the authorized lesson')
+  finally:
+   fixture('preview_off')
   # Classroom links inherit either the catalog or a dedicated single-course menu.
   # The enrollment ID must survive even when the menu itself has a course ID.
   for view,menu_id in f['learning_menus'].items():
