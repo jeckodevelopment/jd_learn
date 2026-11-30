@@ -91,15 +91,14 @@ foreach ($item['outline'] as $entry) {
             $this->escape($entry->module_title) ?></span>
        </summary><ol>
         <?php endif; ?>
-  <li id="jlms-classroom-lesson-<?= (int) $entry->id ?>" class="jlms-classroom-lesson<?= $entry
-      ->state === 'completed' ? ' is-completed' : '' ?>">
+  <li id="jlms-classroom-lesson-<?= (int) $entry->id ?>" class="jlms-classroom-lesson<?= $entry->state === 'completed' ? ' is-completed' : '' ?>">
    <a href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id'] .
     '&lesson_id=' . (int) $entry->id) ?>"<?=
         (int) $selected->id === (int) $entry->id ? ' aria-current="page"' : '' ?>><?=
         $this->escape($entry->title) ?></a>
-   <span class="jlms-classroom-lesson__status"><?php if ($entry->schedule_state === 'upcoming') :
+   <span><?php if ($entry->schedule_state === 'upcoming') :
         ?><?= Text::sprintf('COM_JLMS_LESSON_UPCOMING', $this->escape($entry->schedule_available_at)) ?><?php
-                                               elseif ($entry->schedule_state === 'awaiting_start') :
+         elseif ($entry->schedule_state === 'awaiting_start') :
                 ?><?= Text::sprintf('COM_JLMS_LESSON_AWAITING_START', (int) $entry->schedule_after_days) ?><?php
          elseif ($entry->schedule_state === 'closed') :
                 ?><?= Text::_('COM_JLMS_LESSON_CLOSED') ?><?php
@@ -237,7 +236,7 @@ foreach ($item['outline'] as $entry) {
           <?php endif; ?>
   </section>
       <?php elseif ($selected->kind === 'quiz') : ?>
-  <a id="jlms-lesson-quiz" class="btn btn-primary jlms-classroom-quiz-link"
+  <a id="jlms-lesson-quiz" class="btn btn-primary"
     href="<?= Route::_('index.php?option=com_jlms&view=quiz&id=' . (int)$item['enrollment_id'] .
     '&lesson_id=' . (int)$selected->id) ?>"><?=
          Text::_('COM_JLMS_QUIZ_OPEN') ?></a>
