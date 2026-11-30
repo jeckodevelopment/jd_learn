@@ -1100,7 +1100,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-teachers.php#CORE-16: restore reinstates teacher fields and native Joomla tags](../tests/joomla-teachers.php)
   - [tests/joomla-pathways.php#CORE-16: restore reinstates pathway custom-field values](../tests/joomla-pathways.php)
   - [tests/joomla-pathways.php#CORE-16: pathway history restore is denied during another editor checkout without changing snapshot data](../tests/joomla-pathways.php)
-  - [tests/joomla-programme-restore.php](../tests/joomla-programme-restore.php)
+  - [tests/joomla-programme-restore.php#Recovery creates the next independent unfrozen draft](../tests/joomla-programme-restore.php)
 - `CORE-17/joomla_actions` — Plugin User Actions Log nativo per operazioni previste. Il plugin Joomla Action Log è presente nel pacchetto ed è abilitato al primo impianto, conservando la disabilitazione amministrativa agli upgrade. Il servizio di pubblicazione emette l'evento solo dopo il commit; il subscriber registra i dati tecnici in User Actions Log senza duplicare i log transazionali già scritti da AssessmentAudit. La CI 4/4 verifica installazione/upgrade e la singola voce per pubblicazione committata; collaudo Joomla manuale ancora pendente.
   - [plugins/actionlog/jdlearn/src/Extension/Jdlearn.php#public function onJlmsCourseTransition](../plugins/actionlog/jdlearn/src/Extension/Jdlearn.php)
   - [plugins/actionlog/jdlearn/installer.php#postflight](../plugins/actionlog/jdlearn/installer.php)
