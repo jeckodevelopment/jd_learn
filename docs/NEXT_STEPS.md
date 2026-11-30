@@ -2,6 +2,8 @@
 
 **CORE-11/content_events — tranche preview lezione (PR #1148):** aggiunto un test Joomla disposable per il dispatch in LessonpreviewModel, il filtraggio post-plugin, la riduzione dei metadati passati e il rifiuto prima del dispatch di una lezione non previewabile. Il criterio rimane unverifiable: restano gli altri contesti authoring e il collaudo manuale.
 
+**CORE-11/content_events — viste pubbliche corso e docente (PR #1150):** aggiunge test Joomla disposable attraverso Course/Teacher HtmlView. Le prove verificano dispatch, trasformazione editoriale e rimozione di script/iframe aggiunti dal plugin. Solo test; nessuna modifica runtime né promozione del criterio, che resta `unverifiable` in attesa degli altri contesti e del collaudo manuale.
+
 **SCR-06/criterion_04 implementato:** test Joomla aggiunto per video obbligatorio con regola manuale esplicita; la regola predefinita continua a richiedere la soglia server e non accetta completamento manuale. Stato implementativo 66,75% (522 implementati, 6 mancanti, 229 non verificabili). Resta il collaudo manuale AC-43/44/89 e provider/CMP reali.
 
 **SCR-08/criterion_05 implementato:** alternativa didattica interna facoltativa già realizzata e verificata in CI: scelta esplicita, validazione della versione e dei tipi, controllo di accesso/disponibilità, nessun credito automatico al video. Eseguire AC-30 con CMP e provider reali; il minimo documentato aggiornato è 66,68%.
