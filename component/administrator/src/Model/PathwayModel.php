@@ -181,6 +181,12 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
                 'cover_decorative'
             ];
             $data = array_intersect_key($input, array_flip($allowed));
+            $customFieldsProvided = array_key_exists('com_fields', $data);
+            $customFields = $data['com_fields'] ?? [];
+            if ($customFieldsProvided && !is_array($customFields)) {
+                throw new \\InvalidArgumentException('COM_JLMS_PATHWAY_INVALID');
+            }
+            unset($data['com_fields']);
             foreach (['id', 'revision', 'catid', 'access', 'state'] as $key) {
                 if (
                     isset($data[$key]) && ((!is_int($data[$key]) && !is_string($data[$key]))
@@ -346,6 +352,38 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
                 throw new \RuntimeException('pathway table store: ' . $table->getError());
             }
             $pathwayId = (int) $table->id;
+            if ($customFieldsProvided) {
+                $fieldModel = Factory::getApplication()->bootComponent('com_fields')->getMVCFactory()
+                    ->createModel('Field', 'Administrator', ['ignore_request' => true]);
+                $viewLevels = $actor->getAuthorisedViewLevels();
+                foreach ($customFields as $name => $value) {
+                    if (!is_string($name) || $name === '') {
+                        throw new \\InvalidArgumentException('COM_JLMS_PATHWAY_INVALID');
+                    }
+                    $fieldQuery = $db->createQuery()->select('id')->from('#__fields')
+                        ->where('context = :context')->where('name = :name')
+                        ->bind(':context', $this->typeAlias)->bind(':name', $name);
+                    $fieldId = (int) $db->setQuery($fieldQuery)->loadResult();
+                    $field = $fieldId ? $fieldModel->getItem($fieldId) : null;
+                    if (
+                        !$field
+                        || !$actor->authorise('core.edit.value', 'com_jlms.field.' . $fieldId)
+                        || !in_array((int) $field->access, $viewLevels, true)
+                    ) {
+                        throw new \\DomainException('JERROR_ALERTNOAUTHOR');
+                    }
+                    $values = is_array($value) ? array_values($value) : [$value];
+                    foreach ($values as $index => $fieldValue) {
+                        if (!is_scalar($fieldValue) && $fieldValue !== null) {
+                            throw new \\InvalidArgumentException('COM_JLMS_PATHWAY_INVALID');
+                        }
+                        $values[$index] = $fieldValue === null ? '' : (string) $fieldValue;
+                    }
+                    if (!$fieldModel->setFieldValue($fieldId, $pathwayId, $values)) {
+                        throw new \\RuntimeException('COM_JLMS_SAVE_FAILED');
+                    }
+                }
+            }
 
             if ($replaceCourses) {
                 $deletePathwayId = $pathwayId;
