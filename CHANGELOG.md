@@ -1,3 +1,5 @@
+- CORE-11 — preview pubblica delle lezioni: aggiunta una regressione Joomla sul dispatch dei content plugin dopo la verifica della preview, con filtro HTML prima/dopo, metadati pubblici minimizzati e rifiuto prima dell’evento per lezione non previewabile. Il criterio complessivo resta non verificabile.
+
 - **CAT-01 — conteggio lezioni nel catalogo:** la proiezione pubblica dei corsi include il conteggio delle lezioni della versione pubblicata e le stringhe localizzate per le schede.
 
 - **DOC-09 — troubleshooting e FAQ IT/EN:** completate guide parallele e mappati gli scenari SMTP, provider, storage/ACL e CI/installazione nel testbook. Il gate automatico controlla sezioni e link; i quattro criteri restano non verificabili fino al collaudo sul sito Joomla candidato.

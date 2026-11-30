@@ -1,5 +1,7 @@
 **JD Learn 0.64.22-dev.**
 
+**CORE-11/content_events — preview pubblica delle lezioni (PR in preparazione):** test Joomla disposable sul modello effettivo della preview: dispatch onContentPrepare dopo il controllo di visibilità, output filtrato prima/dopo, soli metadati editoriali e rifiuto prima dell’evento quando la lezione non è previewabile. È coperto un contesto aggiuntivo; il criterio resta unverifiable per gli altri flussi authoring e il collaudo manuale.
+
 **CAT-01/SCR-03 — pagina profilo docente (PR #1142 candidata):** la vista profilo usa prima la foto pubblica autorizzata del contatto Joomla collegato e ripiega sull’immagine locale JD Learn. Gli altri dati del contatto restano esclusi; CI e collaudo Joomla pendenti.
 
 DOC-09 parziale (PR #1147 candidata): guide IT/EN, FAQ e mappatura dei quattro scenari; test strutturale e collegamenti aggiunti. Tutti i criteri restano non verificabili fino al collaudo dei runbook SMTP, provider, storage/ACL e CI sul sito Joomla candidato.
