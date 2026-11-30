@@ -28,6 +28,7 @@ namespace Joomla\CMS\Component\Router {
 
 namespace {
     require_once __DIR__ . '/helpers/core13-router-multilanguage.php';
+    require_once __DIR__ . '/helpers/core13-router-language-helper.php';
     require_once dirname(__DIR__) . '/component/site/src/Service/Router.php';
 
     use Jlms\Component\Jlms\Site\Service\Router;
@@ -92,8 +93,14 @@ namespace {
         }
     }
     $router->app = new class () {
-        public function getLanguage(): object
+        public bool $hasLanguage = true;
+
+        public function getLanguage(): ?object
         {
+            if (!$this->hasLanguage) {
+                return null;
+            }
+
             return new class () {
                 public function getTag(): string
                 {
@@ -114,6 +121,7 @@ namespace {
     };
     $router->menu = new class () {
         public $active;
+        public array $available = [];
 
         public function getActive()
         {
@@ -122,7 +130,16 @@ namespace {
 
         public function getItem($id)
         {
-            return $id === $this->active->id ? $this->active : null;
+            if ($id === $this->active->id) {
+                return $this->active;
+            }
+
+            return $this->available[$id] ?? null;
+        }
+
+        public function getItems($attributes, $values): array
+        {
+            return array_values($this->available);
         }
     };
     $routes = [
@@ -131,6 +148,9 @@ namespace {
         ['course', 'lessonpreview', null],
         ['dashboard', 'mycourses', null],
         ['dashboard', 'mycertificates', null],
+        ['courses', 'mycertificates', null],
+        ['category', 'mycertificates', null],
+        ['pathway', 'mycertificates', null],
         ['dashboard', 'preferences', null],
         ['teachers', 'teacher', 42],
         ['teacher', 'teacheredit', 42],
@@ -140,7 +160,7 @@ namespace {
             'id' => 17, 'component' => 'com_jlms', 'access' => 2,
             'language' => 'en-GB', 'query' => ['view' => $origin, 'id' => 7],
         ];
-        $query = ['option' => 'com_jlms', 'view' => $view, 'lesson_id' => 13, 'lang' => 'en-GB'];
+        $query = ['option' => 'com_jlms', 'view' => $view, 'lesson_id' => 13, 'lang' => 'en'];
         if ($id !== null) {
             $query['id'] = $id;
         }
@@ -176,6 +196,38 @@ namespace {
     $dedicated = ['view' => 'teacher', 'id' => 42, 'Itemid' => 17];
     if ($router->build($dedicated) !== ['native-build']) {
         throw new \RuntimeException('Dedicated matching teacher menu no longer uses native routing');
+    }
+    // A homepage or external menu must not win when an eligible JD Learn menu exists.
+    $router->menu->active = (object) [
+        'id' => 1, 'component' => 'com_content', 'access' => 1,
+        'language' => '*', 'query' => ['view' => 'featured'],
+    ];
+    $router->menu->available = [
+        20 => (object) [
+            'id' => 20, 'component' => 'com_jlms', 'access' => 9,
+            'language' => 'en-GB', 'query' => ['view' => 'mycertificates'],
+        ],
+        21 => (object) [
+            'id' => 21, 'component' => 'com_jlms', 'access' => 2,
+            'language' => 'it-IT', 'query' => ['view' => 'dashboard'],
+        ],
+        22 => (object) [
+            'id' => 22, 'component' => 'com_jlms', 'access' => 2,
+            'language' => 'en-GB', 'query' => ['view' => 'course', 'id' => 7],
+        ],
+    ];
+    $query = ['option' => 'com_jlms', 'view' => 'mycertificates', 'lang' => 'en'];
+    foreach ([$query, $query + ['Itemid' => 1]] as $input) {
+        $routed = $router->preprocess($input);
+        if (($routed['Itemid'] ?? null) !== 22 || $router->build($routed) !== ['mycertificates']) {
+            throw new \RuntimeException('Certificate link lost its eligible single-course context');
+        }
+    }
+    $router->menu->available = [];
+    $router->app->hasLanguage = false;
+    $query = ['option' => 'com_jlms', 'view' => 'mycertificates'];
+    if ($router->build($query) !== ['native-build']) {
+        throw new \RuntimeException('Menu-less CLI URL no longer uses the native router');
     }
     echo 'SECDEV-02 CORE-13: ' . count($decoders)
         . ' route decoders, positive/negative fixtures and numeric round-trips: OK' . PHP_EOL;

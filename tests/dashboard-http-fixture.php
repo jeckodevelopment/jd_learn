@@ -32,6 +32,59 @@ if ($mode === 'enable') {
     $q->execute([$f['owner']]);
     $q = $db->prepare('INSERT IGNORE INTO joomla_user_usergroup_map(user_id,group_id) VALUES(?,?)');
     $q->execute([$f['owner'],$f['group']]);
+} elseif ($mode === 'preview_on') {
+    // Opt in exactly one text lesson on the disposable fixture, then restore it.
+    $q = $db->prepare(
+        'SELECT v.id AS version_id,v.rules_json,l.id AS lesson_id,l.preview '
+        . 'FROM joomla_jlms_courses c JOIN joomla_jlms_course_versions v ON v.id=c.current_version_id '
+        . 'JOIN joomla_jlms_lessons l ON l.course_version_id=v.id '
+        . "WHERE c.id=? AND l.kind='text' AND l.publish_up IS NULL AND l.publish_down IS NULL "
+        . 'AND l.release_after_days IS NULL ORDER BY l.id LIMIT 1'
+    );
+    $q->execute([$f['course']]);
+    $saved = $q->fetch(\PDO::FETCH_ASSOC);
+    if (!$saved) {
+        throw new \RuntimeException('Public preview fixture lesson missing');
+    }
+    file_put_contents(dirname($root) . '/dashboard-preview-original.json', json_encode($saved, JSON_THROW_ON_ERROR));
+    $rules = json_decode($saved['rules_json'], true, 16, JSON_THROW_ON_ERROR);
+    $rules['public_previews'] = true;
+    $q = $db->prepare('UPDATE joomla_jlms_course_versions SET rules_json=? WHERE id=?');
+    $q->execute([json_encode($rules, JSON_THROW_ON_ERROR), $saved['version_id']]);
+    $q = $db->prepare('UPDATE joomla_jlms_lessons SET preview=1 WHERE id=?');
+    $q->execute([$saved['lesson_id']]);
+    echo json_encode(['lesson_id' => (int) $saved['lesson_id']], JSON_THROW_ON_ERROR);
+} elseif ($mode === 'preview_off') {
+    $saved = json_decode(
+        file_get_contents(dirname($root) . '/dashboard-preview-original.json'),
+        true,
+        16,
+        JSON_THROW_ON_ERROR
+    );
+    $q = $db->prepare('UPDATE joomla_jlms_course_versions SET rules_json=? WHERE id=?');
+    $q->execute([$saved['rules_json'], $saved['version_id']]);
+    $q = $db->prepare('UPDATE joomla_jlms_lessons SET preview=? WHERE id=?');
+    $q->execute([$saved['preview'], $saved['lesson_id']]);
+} elseif ($mode === 'route_catalog_only') {
+    // Simulate a site exposing a single JD Learn catalog, without a personal menu.
+    $q = $db->query("SELECT id,published FROM joomla_menu WHERE component_id="
+        . "(SELECT extension_id FROM joomla_extensions WHERE type='component' AND element='com_jlms')");
+    $saved = $q->fetchAll(\PDO::FETCH_ASSOC);
+    file_put_contents(dirname($root) . '/dashboard-route-menus.json', json_encode($saved, JSON_THROW_ON_ERROR));
+    $q = $db->prepare("UPDATE joomla_menu SET published=0 WHERE component_id="
+        . "(SELECT extension_id FROM joomla_extensions WHERE type='component' AND element='com_jlms') AND id<>?");
+    $q->execute([$f['learning_menus']['courses']]);
+} elseif ($mode === 'route_menus_restore') {
+    $saved = json_decode(
+        file_get_contents(dirname($root) . '/dashboard-route-menus.json'),
+        true,
+        16,
+        JSON_THROW_ON_ERROR
+    );
+    $q = $db->prepare('UPDATE joomla_menu SET published=? WHERE id=?');
+    foreach ($saved as $item) {
+        $q->execute([$item['published'], $item['id']]);
+    }
 } elseif ($mode === 'navigation_on') {
     $menuId = (int)$f['menus']['en-GB'];
     $q = $db->prepare('SELECT params FROM joomla_menu WHERE id=?');

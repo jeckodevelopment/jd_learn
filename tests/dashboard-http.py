@@ -184,6 +184,30 @@ try:
     time.sleep(.2)
   else:
    raise RuntimeError('HTTP fixture did not restart after changing SEF mode')
+  # Public preview inherits catalog or single-course menu without changing access.
+  preview=json.loads(fixture('preview_on'))
+  try:
+   for menu_view,menu_id in f['learning_menus'].items():
+    course_url='/index.php?'+urlencode({'option':'com_jlms','view':'course','id':f['course'],
+     'lang':'en','Itemid':menu_id})
+    course_url,preview_course,_=request(student,course_url)
+    link=next(a['href'] for a in Page(preview_course).links
+     if 'jlms-lesson__public-preview' in a.get('class','').split())
+    target=urljoin(course_url,link)
+    parsed=urlsplit(target)
+    params=parse_qs(parsed.query)
+    expect(params.get('lesson_id')==[str(preview['lesson_id'])],'Preview retains lesson ID: '+target)
+    if sef:
+     expect(parsed.path.endswith('/learning-menu-'+menu_view+'/lessonpreview')
+      and params.get('course_id')==[str(f['course'])],
+      'Preview inherits native menu SEF: '+target)
+    else:
+     expect(params.get('Itemid')==[str(menu_id)] and params.get('view')==['lessonpreview']
+      and params.get('course_id')==[str(f['course'])],'Preview inherits native menu non-SEF: '+target)
+    _,rendered,_=request(student,target)
+    expect('jlms-public-lesson-preview' in Page(rendered).ids,'Preview renders the authorized lesson')
+  finally:
+   fixture('preview_off')
   # Classroom links inherit either the catalog or a dedicated single-course menu.
   # The enrollment ID must survive even when the menu itself has a course ID.
   for view,menu_id in f['learning_menus'].items():
@@ -232,6 +256,32 @@ try:
      'personal subview retains dashboard Itemid: '+child_url)
    _,child_html,_=request(student,child_url)
    expect(root_id in Page(child_html).ids,'personal route resolves the intended subview')
+  # With no personal menu published, direct and catalog-origin links must
+  # choose the catalog and actually activate it in Joomla's site template.
+  fixture('route_catalog_only')
+  try:
+   catalog_id=f['learning_menus']['courses']
+   for source in [overview,overview+'&Itemid='+str(catalog_id)]:
+    source_url,source_html,_=request(student,source)
+    link=next(a['href'] for a in Page(source_html).links if a.get('id')=='jlms-dashboard-my-certificates-link')
+    certificate_url=urljoin(source_url,link)
+    parsed=urlsplit(certificate_url)
+    if sef:
+     expect(parsed.path.endswith('/learning-menu-courses/mycertificates'),
+      'Certificate link must not fall back to component/home: '+certificate_url)
+    else:
+     params=parse_qs(parsed.query)
+     expect(params.get('Itemid')==[str(catalog_id)] and params.get('view')==['mycertificates'],
+      'Certificate link must retain catalog Itemid: '+certificate_url)
+    _,certificate_html,certificate_headers=request(student,certificate_url)
+    expect('jlms-my-certificates-view' in Page(certificate_html).ids,
+     'Catalog-context certificates render their own view')
+    expect('itemid-'+str(catalog_id) in certificate_html,
+     'Joomla template uses the catalog menu for certificates, not home')
+    expect('no-store' in certificate_headers.get('Cache-Control',''),
+     'Certificate history stays private')
+  finally:
+   fixture('route_menus_restore')
   url,html,headers=request(student,dashboard+'&limit=50&limitstart=0')
   page=Page(html)
   _,summary_html,summary_headers=request(student,overview)
