@@ -1,6 +1,6 @@
 # Risoluzione dei problemi
 
-Questa guida aiuta amministratori e docenti a raccogliere gli elementi utili per diagnosticare i problemi più comuni di JD Learn. Eseguire prima i controlli in sola lettura; non disattivare ACL, CSRF, CSP, scansione dei file o protezioni dei contenuti per tentare una correzione.
+Questa guida aiuta amministratori e docenti a raccogliere gli elementi utili per diagnosticare i problemi più comuni di JD Learn. Per i dettagli dei provider, fare riferimento anche alle rispettive guide tecniche. Eseguire prima i controlli in sola lettura; non disattivare ACL, CSRF, CSP, scansione dei file o protezioni dei contenuti per tentare una correzione.
 
 ## Prima di intervenire
 
