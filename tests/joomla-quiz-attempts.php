@@ -703,7 +703,7 @@ $f['snapshot_hash'] = $snapshotHash;
 $f['route_menus'] = [];
 foreach (['courses', 'course'] as $view) {
     $alias = 'quiz-route-' . $view;
-    $table = new \\Joomla\\CMS\\Table\\Menu($db);
+    $table = new \Joomla\CMS\Table\Menu($db);
     $table->setLocation(1, 'last-child');
     $link = 'index.php?option=com_jlms&view=' . $view;
     if ($view === 'course') {
@@ -718,7 +718,7 @@ foreach (['courses', 'course'] as $view) {
         'params' => '{}', 'browserNav' => 0,
     ]);
     if (!$table->check() || !$table->store()) {
-        throw new \\RuntimeException('Native quiz route menu failed');
+        throw new \RuntimeException('Native quiz route menu failed');
     }
     $f['route_menus'][$view] = (int) $table->id;
 }
