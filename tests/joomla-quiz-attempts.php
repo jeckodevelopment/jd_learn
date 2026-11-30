@@ -14,7 +14,7 @@ if (!$root || getenv('JLMS_TEST_DISPOSABLE') !== '1') {
 // Set fixture plugin state before Joomla caches its enabled-plugin list.
 // Retained checks must not alter state. Workers inherit the parent's committed setup;
 // rewriting extension settings concurrently can deadlock before the test barrier.
-if (!in_array(($argv[2] ?? ''), ['retained', 'worker', 'routing-cleanup'], true)) {
+if (!in_array(($argv[2] ?? ''), ['retained', 'worker'], true)) {
     $fixtureDb = new \PDO(
         getenv('JLMS_TEST_DSN'),
         getenv('JLMS_TEST_USER'),
@@ -111,16 +111,6 @@ $service = new JdQuizAttemptService(
     $component->getQuizTimeService()
 );
 $fixturePath = dirname($root) . '/quiz-attempts-fixture.json';
-if (($argv[2] ?? '') === 'routing-cleanup') {
-    $fixture = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
-    foreach ($fixture['routing_menus'] as $menuId) {
-        $menu = new \Joomla\CMS\Table\Menu($db);
-        if (!$menu->delete((int) $menuId)) {
-            throw new \RuntimeException('Quiz routing menu cleanup failed');
-        }
-    }
-    exit;
-}
 if (($argv[2] ?? '') === 'worker') {
     echo "ready\n";
     fflush(STDOUT);
@@ -710,16 +700,16 @@ $snapshotHash = hash('sha256', json_encode($db
     ->setQuery('SELECT * FROM #__jlms_attempt_questions WHERE attempt_id=' . $passedAttempt . ' ORDER BY id')
     ->loadAssocList(), JSON_THROW_ON_ERROR));
 $f['snapshot_hash'] = $snapshotHash;
-$f['routing_menus'] = [];
+$f['route_menus'] = [];
 foreach (['courses', 'course'] as $view) {
-    $alias = 'quiz-routing-' . $view;
+    $alias = 'quiz-route-' . $view;
+    $table = new \Joomla\CMS\Table\Menu($db);
+    $table->setLocation(1, 'last-child');
     $link = 'index.php?option=com_jlms&view=' . $view;
     if ($view === 'course') {
-        $link .= '&id=' . $course;
+        $link .= '&id=' . (int) $course;
     }
-    $menu = new \Joomla\CMS\Table\Menu($db);
-    $menu->setLocation(1, 'last-child');
-    $menu->bind([
+    $table->bind([
         'title' => $alias, 'alias' => $alias, 'menutype' => 'mainmenu', 'type' => 'component',
         'link' => $link, 'component_id' => (int) $db
             ->setQuery("SELECT extension_id FROM #__extensions WHERE type='component' AND element='com_jlms'")
@@ -727,10 +717,10 @@ foreach (['courses', 'course'] as $view) {
         'published' => 1, 'access' => 1, 'language' => '*', 'home' => 0,
         'params' => '{}', 'browserNav' => 0,
     ]);
-    if (!$menu->check() || !$menu->store()) {
-        throw new \RuntimeException('Quiz routing menu fixture failed');
+    if (!$table->check() || !$table->store()) {
+        throw new \RuntimeException('Native quiz route menu failed');
     }
-    $f['routing_menus'][$view] = (int) $menu->id;
+    $f['route_menus'][$view] = (int) $table->id;
 }
 file_put_contents($fixturePath, json_encode($f, JSON_THROW_ON_ERROR));
 $workers = [];

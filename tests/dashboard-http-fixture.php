@@ -65,6 +65,26 @@ if ($mode === 'enable') {
     $q->execute([$saved['rules_json'], $saved['version_id']]);
     $q = $db->prepare('UPDATE joomla_jlms_lessons SET preview=? WHERE id=?');
     $q->execute([$saved['preview'], $saved['lesson_id']]);
+} elseif ($mode === 'route_catalog_only') {
+    // Simulate a site exposing a single JD Learn catalog, without a personal menu.
+    $q = $db->query("SELECT id,published FROM joomla_menu WHERE component_id="
+        . "(SELECT extension_id FROM joomla_extensions WHERE type='component' AND element='com_jlms')");
+    $saved = $q->fetchAll(\PDO::FETCH_ASSOC);
+    file_put_contents(dirname($root) . '/dashboard-route-menus.json', json_encode($saved, JSON_THROW_ON_ERROR));
+    $q = $db->prepare("UPDATE joomla_menu SET published=0 WHERE component_id="
+        . "(SELECT extension_id FROM joomla_extensions WHERE type='component' AND element='com_jlms') AND id<>?");
+    $q->execute([$f['learning_menus']['courses']]);
+} elseif ($mode === 'route_menus_restore') {
+    $saved = json_decode(
+        file_get_contents(dirname($root) . '/dashboard-route-menus.json'),
+        true,
+        16,
+        JSON_THROW_ON_ERROR
+    );
+    $q = $db->prepare('UPDATE joomla_menu SET published=? WHERE id=?');
+    foreach ($saved as $item) {
+        $q->execute([$item['published'], $item['id']]);
+    }
 } elseif ($mode === 'navigation_on') {
     $menuId = (int)$f['menus']['en-GB'];
     $q = $db->prepare('SELECT params FROM joomla_menu WHERE id=?');

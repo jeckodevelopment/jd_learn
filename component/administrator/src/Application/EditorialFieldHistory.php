@@ -30,10 +30,9 @@ final class EditorialFieldHistory
         $item = (string) $itemId;
         $query = $db->createQuery()
             ->select(['f.id', 'f.name', 'f.access', 'v.value'])
-            ->from('#__fields_values AS v')
-            ->innerJoin('#__fields AS f ON f.id = v.field_id')
+            ->from('#__fields AS f')
+            ->leftJoin('#__fields_values AS v ON v.field_id = f.id AND v.item_id = :item')
             ->where('f.context = :context')
-            ->where('v.item_id = :item')
             ->bind(':context', $context)
             ->bind(':item', $item);
 
@@ -49,7 +48,7 @@ final class EditorialFieldHistory
                 continue;
             }
 
-            $values[(string) $fieldValue->name] = $fieldValue->value;
+            $values[(string) $fieldValue->name] = $fieldValue->value ?? '';
         }
 
         return $values;

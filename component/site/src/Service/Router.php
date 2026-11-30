@@ -28,6 +28,7 @@ final class Router extends RouterView
         $this->registerView(new RouterViewConfiguration('mycourses'));
         $this->registerView(new RouterViewConfiguration('mycertificates'));
         $this->registerView(new RouterViewConfiguration('preferences'));
+        $this->registerView(new RouterViewConfiguration('lessonpreview'));
         $categories = new RouterViewConfiguration('categories');
         $this->registerView($categories);
         $category = new RouterViewConfiguration('category');
@@ -61,73 +62,99 @@ final class Router extends RouterView
         $this->attachRule(new NomenuRules($this));
     }
 
-    // Views without their own menu type use the context of their functional section.
-    private const CONTEXT_KEYS = ['classroom' => 'id', 'quiz' => 'id', 'lessonpreview' => 'course_id'];
-    private const PERSONAL_VIEWS = ['dashboard', 'mycourses', 'mycertificates', 'preferences'];
+    private const CATALOG_MENUS = ['courses', 'course', 'categories', 'category', 'pathways', 'pathway'];
+    private const LEARNING_MENUS = [
+        ...self::CATALOG_MENUS, 'dashboard', 'mycourses', 'quiz', 'classroom',
+    ];
+    private const PERSONAL_MENUS = ['dashboard', 'mycourses', 'mycertificates', 'preferences'];
+    private const TEACHER_MENUS = ['teachers', 'teacher', 'teacheredit', 'courses', 'course'];
+    private const CONTEXT_KEYS = [
+        'classroom' => 'id',
+        'quiz' => 'id',
+        'lessonpreview' => null,
+        'dashboard' => null,
+        'mycourses' => null,
+        'mycertificates' => null,
+        'preferences' => null,
+        'teacher' => 'id',
+        'teacheredit' => 'id',
+    ];
 
-    /**
-     * Preserve the native menu for learning detail views and personal navigation.
-     * Classroom and quiz IDs identify enrollments, not course menu record IDs.
-     */
+    /** Keep secondary views in the appropriate Joomla menu without treating enrollment IDs as course IDs. */
     public function preprocess($query)
     {
         $view = $query['view'] ?? '';
-        $detail = isset(self::CONTEXT_KEYS[$view]);
-        $personal = in_array($view, self::PERSONAL_VIEWS, true);
-        $resume = ($query['task'] ?? '') === 'enrollment.resume';
-        // Start and complete forms post their task in the body.
+        $task = $query['task'] ?? '';
+        $taskView = match ($task) {
+            'enrollment.resume' => 'classroom',
+            'teacher.edit', 'teacher.save', 'teacher.apply', 'teacher.cancel' => 'teacheredit',
+            'mailconsent.request', 'mailconsent.revoke' => 'preferences',
+            default => '',
+        };
+        // Some forms post the task in their body rather than in the action URL.
         $bare = !isset($query['view']) && !isset($query['task'])
             && !isset($query['format']) && !isset($query['id']);
-        if (!$detail && !$personal && !$resume && !$bare) {
+        if ($taskView === '' && !$bare && !array_key_exists($view, self::CONTEXT_KEYS)) {
             return parent::preprocess($query);
         }
 
         $language = $this->menuLanguage($query['lang'] ?? '*');
+        $target = $taskView !== '' ? $taskView : $view;
         $item = isset($query['Itemid'])
             ? $this->menu->getItem((int) $query['Itemid'])
             : $this->menu->getActive();
 
-        if ($personal) {
-            // Keep Joomla's dedicated menu selection when one exists. Only use
-            // another personal menu when the target has no matching menu.
+        // For views with their own menu type, honor an actual matching dedicated
+        // menu before inheriting a different menu, unless Itemid is explicit.
+        if (
+            (!isset($query['Itemid']) || !$this->isContextMenu($item, $language, $target))
+            && $taskView === '' && !$bare
+            && !in_array($view, ['classroom', 'quiz', 'lessonpreview'], true)
+        ) {
             $nativeQuery = $query;
-            if (!isset($query['Itemid'])) {
-                $nativeQuery['lang'] = $language;
-            }
+            unset($nativeQuery['Itemid']);
+            $nativeQuery['lang'] = $language;
             $native = parent::preprocess($nativeQuery);
             $nativeItem = isset($native['Itemid']) ? $this->menu->getItem((int) $native['Itemid']) : null;
             if (
-                $this->isContextMenu($nativeItem, $language, $view)
-                && ($nativeItem->query['view'] ?? '') === $view
+                $this->isContextMenu($nativeItem, $language, $target)
+                && $this->matchesMenuView($nativeItem, $query)
             ) {
                 $query['Itemid'] = (int) $nativeItem->id;
 
                 return $query;
             }
-            if ($this->isContextMenu($item, $language, $view)) {
-                $query['Itemid'] = (int) $item->id;
-
-                return $query;
-            }
-
-            return parent::preprocess($query);
         }
 
-        if ($this->isContextMenu($item, $language, $view)) {
+        if ($this->isContextMenu($item, $language, $target)) {
             $query['Itemid'] = (int) $item->id;
 
             return $query;
         }
 
-        if ($detail || $resume) {
-            // Without a compatible origin, prefer the existing catalog menu
-            // in the requested language rather than the site's home menu.
-            $catalog = parent::preprocess(['option' => 'com_jlms', 'view' => 'courses', 'lang' => $language]);
-            $item = isset($catalog['Itemid']) ? $this->menu->getItem((int) $catalog['Itemid']) : null;
-            if ($this->isContextMenu($item, $language, $view) && $item->query['view'] === 'courses') {
-                $query['Itemid'] = (int) $item->id;
+        if (!$bare) {
+            $catalogFallbacks = ['courses', 'categories', 'pathways', 'course', 'category', 'pathway'];
+            $fallbacks = in_array($target, self::PERSONAL_MENUS, true)
+                ? array_unique([$target, ...self::PERSONAL_MENUS, ...$catalogFallbacks])
+                : (in_array($target, ['teacher', 'teacheredit'], true) ? ['teachers', 'courses'] : $catalogFallbacks);
+            // Joomla's native lookup is preferred. It can return no suitable
+            // item when the site only has a single-course or taxonomy menu.
+            $items = $this->menu->getItems(['component', 'language'], ['com_jlms', null]);
+            foreach ($fallbacks as $fallback) {
+                $candidate = parent::preprocess(['option' => 'com_jlms', 'view' => $fallback, 'lang' => $language]);
+                $item = isset($candidate['Itemid']) ? $this->menu->getItem((int) $candidate['Itemid']) : null;
+                if ($this->isContextMenu($item, $language, $target) && $item->query['view'] === $fallback) {
+                    $query['Itemid'] = (int) $item->id;
 
-                return $query;
+                    return $query;
+                }
+                foreach ($items as $item) {
+                    if ($this->isContextMenu($item, $language, $target) && $item->query['view'] === $fallback) {
+                        $query['Itemid'] = (int) $item->id;
+
+                        return $query;
+                    }
+                }
             }
         }
 
@@ -137,19 +164,21 @@ final class Router extends RouterView
     public function build(&$query)
     {
         $view = $query['view'] ?? '';
-        $item = isset($query['Itemid']) ? $this->menu->getItem((int) $query['Itemid']) : null;
-        if ($this->isContextMenu($item, $this->menuLanguage($query['lang'] ?? '*'), $view)) {
-            $key = self::CONTEXT_KEYS[$view] ?? null;
-            if ($key !== null && isset($query[$key])) {
-                $id = $this->segmentId($query[$key]);
-                if ($id) {
-                    unset($query['view'], $query[$key]);
+        if (array_key_exists($view, self::CONTEXT_KEYS) && isset($query['Itemid'])) {
+            $item = $this->menu->getItem((int) $query['Itemid']);
+            $key = self::CONTEXT_KEYS[$view];
+            $id = $key === null ? null : $this->segmentId($query[$key] ?? null);
+            if (
+                ($key === null || $id)
+                && $this->isContextMenu($item, $this->menuLanguage($query['lang'] ?? '*'), $view)
+                && !$this->matchesMenuView($item, $query)
+            ) {
+                unset($query['view']);
+                if ($key !== null) {
+                    unset($query[$key]);
 
                     return [$view, (string) $id];
                 }
-            }
-            if (in_array($view, self::PERSONAL_VIEWS, true) && $item->query['view'] !== $view) {
-                unset($query['view']);
 
                 return [$view];
             }
@@ -160,10 +189,18 @@ final class Router extends RouterView
 
     public function parse(&$segments)
     {
-        $active = $this->menu->getActive();
         $view = $segments[0] ?? '';
-        if ($this->isContextMenu($active, $this->app->getLanguage()->getTag(), $view)) {
-            $key = self::CONTEXT_KEYS[$view] ?? null;
+        $active = $this->menu->getActive();
+        if (
+            array_key_exists($view, self::CONTEXT_KEYS)
+            && $this->isContextMenu($active, $this->menuLanguage('*'), $view)
+        ) {
+            $key = self::CONTEXT_KEYS[$view];
+            if ($key === null && count($segments) === 1) {
+                $segments = [];
+
+                return ['view' => $view];
+            }
             if ($key !== null && count($segments) === 2) {
                 $id = $this->segmentId($segments[1]);
                 if ($id) {
@@ -172,34 +209,44 @@ final class Router extends RouterView
                     return ['view' => $view, $key => $id];
                 }
             }
-            if (count($segments) === 1 && in_array($view, self::PERSONAL_VIEWS, true)) {
-                $segments = [];
-
-                return ['view' => $view];
-            }
         }
 
         return parent::parse($segments);
     }
 
+    /** Joomla can pass either a language tag or its short SEF code. */
     private function menuLanguage(string $language): string
     {
         if ($language === '*') {
-            return $this->app->getLanguage()->getTag();
+            // Site routing is also used from CLI and administration when building emails.
+            return $this->app->getLanguage()?->getTag() ?? '*';
         }
-        // Joomla may supply a language tag or its short SEF code.
+        if (str_contains($language, '-')) {
+            return $language;
+        }
         $languages = \Joomla\CMS\Language\LanguageHelper::getLanguages('sef');
 
         return $languages[$language]->lang_code ?? $language;
     }
 
+    private function matchesMenuView($item, array $query): bool
+    {
+        $view = $query['view'] ?? '';
+        if (!is_object($item) || ($item->query['view'] ?? '') !== $view) {
+            return false;
+        }
+        $key = self::CONTEXT_KEYS[$view] ?? null;
+
+        return $key === null || (int) ($item->query[$key] ?? 0) === $this->segmentId($query[$key] ?? null);
+    }
+
     private function isContextMenu($item, string $language, string $view): bool
     {
-        $catalogViews = ['courses', 'course', 'categories', 'category'];
         $allowed = match (true) {
-            $view === 'lessonpreview' => $catalogViews,
-            in_array($view, self::PERSONAL_VIEWS, true) => self::PERSONAL_VIEWS,
-            default => array_merge($catalogViews, self::PERSONAL_VIEWS, ['quiz']),
+            $view === '' => array_merge(self::LEARNING_MENUS, self::PERSONAL_MENUS, self::TEACHER_MENUS),
+            in_array($view, self::PERSONAL_MENUS, true) => array_merge(self::PERSONAL_MENUS, self::LEARNING_MENUS),
+            in_array($view, ['teacher', 'teacheredit'], true) => self::TEACHER_MENUS,
+            default => self::LEARNING_MENUS,
         };
 
         return is_object($item)
