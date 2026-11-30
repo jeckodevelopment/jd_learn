@@ -50,8 +50,8 @@ try {
  holdSave=false;releaseSave({status:200,ok:true,json:async()=>({data:{server_now:1020,attempt:{id:1,revision:3,state:'open',deadline:null}}})});
  await flush();await flush();assert.equal(saved.length,3);assert.equal(saved[2].url,'/submit');assert.equal(moves.length,1);
  const confirmed=status.textContent;autosave();await flush();assert.equal(status.textContent,confirmed); // No false newer save timestamp.
- conflictMode=true;events.get('save')();await flush();
- assert.equal(saved[3].body.get('revision'),'3');assert.equal(saved[3].body.get('answers_json'),'{"10":[]}');assert.equal(status.textContent,'Conflict');
+ input.checked=true;conflictMode=true;events.get('save')();await flush();
+ assert.equal(saved[3].body.get('revision'),'3');assert.equal(saved[3].body.get('answers_json'),'{"10":["first"]}');assert.equal(status.textContent,'Conflict');
  input.checked=true;autosave();await flush();assert.equal(saved.length,4);assert.equal(moves.length,1); // Stale tab stops without overwriting.
  console.log(JSON.stringify({quiz_view_adapter_checks:10,status:'passed'}));
 } finally {
