@@ -69,12 +69,13 @@ final class Router extends RouterView
     public function preprocess($query)
     {
         $classroom = ($query['view'] ?? '') === 'classroom';
+        $quiz = ($query['view'] ?? '') === 'quiz';
         $resume = ($query['task'] ?? '') === 'enrollment.resume';
         // Start and complete forms post their task in the body, so their bare
         // component action must retain the same menu for the subsequent redirect.
         $bare = !isset($query['view']) && !isset($query['task'])
             && !isset($query['format']) && !isset($query['id']);
-        if (!$classroom && !$resume && !$bare) {
+        if (!$classroom && !$quiz && !$resume && !$bare) {
             return parent::preprocess($query);
         }
 
@@ -91,7 +92,7 @@ final class Router extends RouterView
             return $query;
         }
 
-        if ($classroom || $resume) {
+        if ($classroom || $quiz || $resume) {
             // Without a suitable originating menu, ask Joomla for the catalog
             // of the requested language instead of using the site's home menu.
             $catalog = ['option' => 'com_jlms', 'view' => 'courses', 'lang' => $language];
@@ -144,7 +145,7 @@ final class Router extends RouterView
     {
         return is_object($item)
             && $item->component === 'com_jlms'
-            && in_array($item->query['view'] ?? '', ['courses', 'course', 'dashboard', 'mycourses'], true)
+            && in_array($item->query['view'] ?? '', ['courses', 'course', 'dashboard', 'mycourses', 'quiz'], true)
             && in_array((int) $item->access, $this->app->getIdentity()->getAuthorisedViewLevels(), true)
             && ($language === '*' || $item->language === '*' || $item->language === $language
                 || !\Joomla\CMS\Language\Multilanguage::isEnabled());
