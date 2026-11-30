@@ -411,6 +411,43 @@ $publicCourse = $catalog->course($guest, 'en-GB', $course);
 pubExpect((int)$publicCourse->id === $course, 'published promotional course available without content level');
 pubExpect(property_exists($publicCourse, 'catalog_access') && (int)$publicCourse
     ->catalog_access === 1, 'public course projection includes the catalog access level used by SEO metadata');
+
+// CORE-11: exercise the course content event through the public MVC view.
+$courseViewEvents = [];
+$courseViewListener = static function (
+    \\Joomla\\CMS\\Event\\Content\\ContentPrepareEvent $event
+) use (&$courseViewEvents, $course): void {
+    $item = $event->getItem();
+    if ($event->getContext() !== 'com_jlms.course' || (int) ($item->id ?? 0) !== $course) {
+        return;
+    }
+    $courseViewEvents[] = [$event->getContext(), (int) $item->id];
+    $item->text .= '<strong>PUBLIC_COURSE_VIEW_PLUGIN</strong>'
+        . '<script>CI_COURSE_VIEW_ACTIVE_SCRIPT</script>';
+};
+$app->getDispatcher()->addListener('onContentPrepare', $courseViewListener);
+$previousCourseViewId = $app->getInput()->getInt('id', 0);
+try {
+    $app->getInput()->set('id', $course);
+    $courseView = $factory->createView('Course', 'Site', 'Html');
+    $courseView->setModel($factory->createModel('Course', 'Site', ['ignore_request' => true]), true);
+    ob_start();
+    try {
+        $courseView->display();
+    } finally {
+        ob_end_clean();
+    }
+    $preparedCourseDescription = (string) ($courseView->item['presentation']['description'] ?? '');
+    pubExpect(
+        $courseViewEvents === [['com_jlms.course', $course]]
+        && str_contains($preparedCourseDescription, '<strong>PUBLIC_COURSE_VIEW_PLUGIN</strong>')
+        && !preg_match('/<script\\b|<iframe\\b/i', $preparedCourseDescription),
+        'CORE-11 public course view dispatches content plugins and reapplies the HTML allowlist'
+    );
+} finally {
+    $app->getDispatcher()->removeListener('onContentPrepare', $courseViewListener);
+    $app->getInput()->set('id', $previousCourseViewId);
+}
 $previewCounts = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_enrollments WHERE course_id=' . $course)
     ->loadResult();
 $previewAttemptCounts = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_attempts')->loadResult();
