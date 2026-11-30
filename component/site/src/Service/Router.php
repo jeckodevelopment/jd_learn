@@ -199,7 +199,7 @@ final class Router extends RouterView
         $allowed = match (true) {
             $view === 'lessonpreview' => $catalogViews,
             in_array($view, self::PERSONAL_VIEWS, true) => self::PERSONAL_VIEWS,
-            default => array_merge($catalogViews, self::PERSONAL_VIEWS),
+            default => array_merge($catalogViews, self::PERSONAL_VIEWS, ['quiz']),
         };
 
         return is_object($item)
