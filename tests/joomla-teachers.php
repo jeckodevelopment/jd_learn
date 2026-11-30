@@ -335,6 +335,7 @@ try {
     $teacherDocument = $container->get(FactoryInterface::class)->createDocument('html');
     $teacherDocument->getWebAssetManager()->getRegistry()->addExtensionRegistryFile('com_jlms');
     $teacherView->setDocument($teacherDocument);
+    $app->loadDocument($teacherDocument);
     $teacherView->setModel($teacherSiteModel, true);
     ob_start();
     try {
