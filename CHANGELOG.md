@@ -1,3 +1,5 @@
+- **Frontend — messaggi di accesso IT/EN:** sei stringhe rivolte allo studente non nominano più Joomla e usano una formulazione neutra rispetto alla piattaforma e agli abbonamenti. Allineate le copie delle stesse chiavi nei cataloghi di lingua; invariati i messaggi tecnici amministrativi e i controlli di accesso. CI e collaudo manuale pendenti.
+
 - **CAT-01 — conteggio lezioni nel catalogo:** la proiezione pubblica dei corsi include il conteggio delle lezioni della versione pubblicata e le stringhe localizzate per le schede.
 
 - **DOC-09 — troubleshooting e FAQ IT/EN:** completate guide parallele e mappati gli scenari SMTP, provider, storage/ACL e CI/installazione nel testbook. Il gate automatico controlla sezioni e link; i quattro criteri restano non verificabili fino al collaudo sul sito Joomla candidato.
