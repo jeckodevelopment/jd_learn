@@ -166,7 +166,8 @@ final class PathwayTable extends Table implements TaggableTableInterface
                 ->bind(':rangeEnd', $rangeEnd, ParameterType::INTEGER);
             $db->setQuery($query)->execute();
         }
-        $db->updateObject('#__assets', (object) ['id' => $assetId, 'parent_id' => $targetAssetId], 'id');
+        $assetParentUpdate = (object) ['id' => $assetId, 'parent_id' => $targetAssetId];
+        $db->updateObject('#__assets', $assetParentUpdate, 'id');
     }
 
     public function store($updateNulls = true)
