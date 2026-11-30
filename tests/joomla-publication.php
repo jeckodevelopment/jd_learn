@@ -433,6 +433,7 @@ $previousCourseViewId = $app->getInput()->getInt('id', 0);
 try {
     $app->getInput()->set('id', $course);
     $courseView = $factory->createView('Course', 'Site', 'Html');
+    $courseView->addTemplatePath(dirname(__DIR__) . '/component/site/tmpl/course');
     $courseDocument = $container->get(FactoryInterface::class)->createDocument('html');
     $courseDocument->getWebAssetManager()->getRegistry()->addExtensionRegistryFile('com_jlms');
     $courseView->setDocument($courseDocument);
