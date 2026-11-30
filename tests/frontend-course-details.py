@@ -35,8 +35,8 @@ assert 'class="jlms-course-category-label"' in VIEW
 assert '.jlms-course-category-label:focus-visible' in STYLE
 
 classroom = (ROOT / "component/site/tmpl/classroom/default.php").read_text()
-assert "jlms-classroom-lesson__check" in classroom
-assert "aria-hidden=\"true\">&#10003;" in classroom
+assert "is-completed" in classroom
+assert ".jlms-classroom-lesson.is-completed .jlms-classroom-lesson__status::before" in STYLE
 assert "class=\"btn btn-primary jlms-classroom-quiz-link\"" in classroom
 assert "#jlms-lesson-quiz:focus-visible" in STYLE
 
