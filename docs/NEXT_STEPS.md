@@ -1,6 +1,6 @@
 **DOC-09 — prossimo passo:** eseguire sul sito Joomla candidato i quattro scenari registrati in `docs/QA_TESTBOOK.md` (SMTP, video/provider, storage/ACL e CI/installazione), annotare ambiente e risultati osservati e aggiornare lo stato dei criteri solo dopo la revisione delle evidenze. Guide IT/EN, FAQ e mappatura sono integrate con PR #1147; i collaudi reali restano distinti.
 
-**CORE-11/content_events — tranche preview lezione (PR in preparazione):** aggiunto un test Joomla disposable per il dispatch in LessonpreviewModel, il filtraggio post-plugin, la riduzione dei metadati passati e il rifiuto prima del dispatch di una lezione non previewabile. Il criterio rimane unverifiable: restano gli altri contesti authoring e il collaudo manuale.
+**CORE-11/content_events — tranche preview lezione (PR #1148):** aggiunto un test Joomla disposable per il dispatch in LessonpreviewModel, il filtraggio post-plugin, la riduzione dei metadati passati e il rifiuto prima del dispatch di una lezione non previewabile. Il criterio rimane unverifiable: restano gli altri contesti authoring e il collaudo manuale.
 
 **SCR-06/criterion_04 implementato:** test Joomla aggiunto per video obbligatorio con regola manuale esplicita; la regola predefinita continua a richiedere la soglia server e non accetta completamento manuale. Stato implementativo 66,75% (522 implementati, 6 mancanti, 229 non verificabili). Resta il collaudo manuale AC-43/44/89 e provider/CMP reali.
 
