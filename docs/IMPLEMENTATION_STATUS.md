@@ -1,8 +1,10 @@
+**JD Learn 0.64.22-dev.**
+
 **CAT-01/SCR-03 — pagina profilo docente (PR #1142 candidata):** la vista profilo usa prima la foto pubblica autorizzata del contatto Joomla collegato e ripiega sull’immagine locale JD Learn. Gli altri dati del contatto restano esclusi; CI e collaudo Joomla pendenti.
 
-DOC-09 parziale (#1143): guida troubleshooting IT e gate di struttura/link; restano FAQ, versione EN e verifica dei runbook.
+DOC-09 — tranche documentale IT/EN e FAQ in preparazione: guide collegate e test di struttura/link; i quattro criteri restano non verificabili fino al collaudo dei runbook SMTP, provider, storage/ACL e CI sul sito Joomla candidato.
 
-**JD Learn 0.64.22-dev.** **CAT-01 — dati essenziali delle schede catalogo:** la proiezione pubblica espone il conteggio delle lezioni della versione pubblicata per renderlo disponibile alle viste; le etichette restano localizzate. **EDGE-03 — proposta prerequisiti nell’editor:** nelle nuove lezioni (testo, documento, audio e video) e nei quiz in modalità sequenziale viene preselezionata l’ultima attività obbligatoria precedente in ordine di modulo/lezione; scelta modificabile, nessuna proposta in modalità libera o sulle modifiche esistenti. Il quiz usa lo stesso controllo transazionale del grafo delle lezioni. CI e collaudo manuale pendenti.
+**CAT-01 — dati essenziali delle schede catalogo:** la proiezione pubblica espone il conteggio delle lezioni della versione pubblicata per renderlo disponibile alle viste; le etichette restano localizzate. **EDGE-03 — proposta prerequisiti nell’editor:** nelle nuove lezioni (testo, documento, audio e video) e nei quiz in modalità sequenziale viene preselezionata l’ultima attività obbligatoria precedente in ordine di modulo/lezione; scelta modificabile, nessuna proposta in modalità libera o sulle modifiche esistenti. Il quiz usa lo stesso controllo transazionale del grafo delle lezioni. CI e collaudo manuale pendenti.
 
 **CAT-01/SCR-03 — avatar pubblici docenti (PR #1140 integrata):** le schede del catalogo e del corso usano la foto del contatto Joomla autorizzato accanto al nome, con fallback all’immagine locale del profilo JD Learn. La CI standard (Chromium, PHP 8.3/MySQL 8.4, PHP 8.4/MariaDB 10.6) e il gate CSV sono superati. La proiezione esclude gli altri dati di contatto; il collaudo Joomla manuale resta pendente. Il criterio e la percentuale complessiva restano invariati, poiché il requisito rimane Parziale per gli altri criteri.
 
