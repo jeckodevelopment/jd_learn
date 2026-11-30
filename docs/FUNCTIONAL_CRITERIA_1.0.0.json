@@ -11260,12 +11260,14 @@
         "label": "Troubleshooting SMTP con diagnosi e rimedi verificati",
         "status": "unverifiable",
         "evidence": [
-          "docs/MAIL_SCHEDULER_SETUP.md"
+          "docs/TROUBLESHOOTING.md",
+          "docs/QA_TESTBOOK.md"
         ],
         "review": {
-          "reason": "La guida documenta errori di template, trasporto e riconciliazione. Le prove di effettiva consegna e di recupero SMTP sono segnate come collaudo da eseguire.",
+          "reason": "Le guide IT/EN e le FAQ descrivono diagnosi template/trasporto e riconciliazione sicura. Non è registrata una prova di consegna e recupero SMTP sulla candidata; l'esito del runbook resta da verificare.",
           "references": [
-            "docs/MAIL_SCHEDULER_SETUP.md#Collaudo Joomla/SMTP"
+            "docs/TROUBLESHOOTING.md#Email, SMTP e Scheduler",
+            "docs/QA_TESTBOOK.md#DOC-09"
           ]
         }
       },
@@ -11274,12 +11276,16 @@
         "label": "Troubleshooting video e provider con esiti riproducibili",
         "status": "unverifiable",
         "evidence": [
-          "docs/PRODUCT_DOCUMENTATION_1.0.0.md"
+          "docs/TROUBLESHOOTING.md",
+          "docs/TROUBLESHOOTING.en.md",
+          "docs/QA_TESTBOOK.md"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Troubleshooting video e provider con esiti riproducibili», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Le guide IT/EN mappano diagnostica, consenso, completamento e durata ai provider, ma non dimostrano gli esiti del player reale né il comportamento di tutti i provider sulla candidata Joomla.",
           "references": [
-            "docs/PRODUCT_DOCUMENTATION_1.0.0.md#L1-L25"
+            "docs/TROUBLESHOOTING.md#Video e provider",
+            "docs/TROUBLESHOOTING.en.md#Video and providers",
+            "docs/QA_TESTBOOK.md#DOC-09"
           ]
         }
       },
@@ -11288,12 +11294,15 @@
         "label": "Troubleshooting storage e ACL con controlli sicuri",
         "status": "unverifiable",
         "evidence": [
-          "docs/PRODUCT_DOCUMENTATION_1.0.0.md"
+          "docs/TROUBLESHOOTING.md",
+          "docs/QA_TESTBOOK.md"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Troubleshooting storage e ACL con controlli sicuri», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Le guide IT/EN documentano controlli non distruttivi di storage, scansione, materiali e accesso; non risultano eseguite le prove sullo storage/scanner e sulla matrice ACL dell'installazione candidata.",
           "references": [
-            "docs/PRODUCT_DOCUMENTATION_1.0.0.md#L1-L25"
+            "docs/TROUBLESHOOTING.md#File, storage e materiali",
+            "docs/TROUBLESHOOTING.md#ACL, iscrizioni e visibilità",
+            "docs/QA_TESTBOOK.md#DOC-09"
           ]
         }
       },
@@ -11302,12 +11311,15 @@
         "label": "FAQ e CI documentate con procedure collaudate",
         "status": "unverifiable",
         "evidence": [
-          "docs/PRODUCT_DOCUMENTATION_1.0.0.md"
+          "docs/TROUBLESHOOTING.md",
+          "docs/QA_TESTBOOK.md"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «FAQ e CI documentate con procedure collaudate», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "FAQ e guide CI IT/EN distinguono errori, cancellazioni e job saltati e richiamano una procedura di raccolta evidenze. Il runbook non è stato eseguito sulla candidata e la sola presenza della guida/test non prova l'esito operativo.",
           "references": [
-            "docs/PRODUCT_DOCUMENTATION_1.0.0.md#L1-L25"
+            "docs/TROUBLESHOOTING.md#FAQ",
+            "docs/TROUBLESHOOTING.md#CI, installazione e aggiornamento",
+            "docs/QA_TESTBOOK.md#DOC-09"
           ]
         }
       }
