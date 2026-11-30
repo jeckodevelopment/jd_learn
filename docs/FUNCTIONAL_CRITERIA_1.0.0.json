@@ -3903,6 +3903,7 @@
           "references": [
             "component/administrator/src/Application/EditorialFieldHistory.php#public static function snapshot",
             "component/administrator/src/Model/CourseModel.php#public function loadHistory",
+            "component/administrator/src/Model/TeacherModel.php#public function loadHistory",
             "component/administrator/src/Model/PathwayModel.php#public function loadHistory",
             "tests/joomla-editorial.php#Content History restores the custom field value",
             "tests/joomla-teachers.php#CORE-16: restore reinstates teacher fields and native Joomla tags",
