@@ -1254,5 +1254,5 @@ file_put_contents(
 );
 file_put_contents($fixture, json_encode(['pathway' => $pathwayId,'course' => $courseId,'hidden_course'
     => $hiddenCourseId,'student' => (int)$operator->id, 'category' => $categoryId], JSON_THROW_ON_ERROR));
-echo json_encode(['pathway_checks' => 21,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
+echo json_encode(['pathway_checks' => 24,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
     => $student], JSON_THROW_ON_ERROR) . PHP_EOL;
