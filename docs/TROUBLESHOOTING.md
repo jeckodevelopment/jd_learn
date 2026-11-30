@@ -40,4 +40,3 @@ Allegare: versione JD Learn/Joomla/PHP/database; ruolo e lingua dell'account di 
 ## Problemi CI e installazione
 
 Per un errore CI indicare workflow, job e link al run, poi leggere il primo errore utile del log prima di ripetere il job. Per l'installazione o l'aggiornamento verificare il manifest e il pacchetto interno, il log Joomla e la compatibilità Joomla/PHP/database documentata nella release. Eseguire aggiornamenti prima su una copia con backup ripristinabile; non modificare direttamente le tabelle per completare un upgrade fallito.
-
