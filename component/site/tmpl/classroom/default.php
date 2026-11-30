@@ -96,10 +96,7 @@ foreach ($item['outline'] as $entry) {
     '&lesson_id=' . (int) $entry->id) ?>"<?=
         (int) $selected->id === (int) $entry->id ? ' aria-current="page"' : '' ?>><?=
         $this->escape($entry->title) ?></a>
-   <span class="jlms-classroom-lesson__status"><?php if ($entry->state === 'completed') : ?>
-        ?><span class="jlms-classroom-lesson__check" aria-hidden="true">&#10003;</span><?php
-        ?><?= Text::_('COM_JLMS_LESSON_COMPLETED') ?><?php
-        elseif ($entry->schedule_state === 'upcoming') :
+   <span class="jlms-classroom-lesson__status"><?php if ($entry->schedule_state === 'upcoming') :
         ?><?= Text::sprintf('COM_JLMS_LESSON_UPCOMING', $this->escape($entry->schedule_available_at)) ?><?php
          elseif ($entry->schedule_state === 'awaiting_start') :
                 ?><?= Text::sprintf('COM_JLMS_LESSON_AWAITING_START', (int) $entry->schedule_after_days) ?><?php
@@ -107,8 +104,7 @@ foreach ($item['outline'] as $entry) {
                 ?><?= Text::_('COM_JLMS_LESSON_CLOSED') ?><?php
          elseif (!empty($entry->prerequisite_blocked)) :
                 ?><?= Text::_('COM_JLMS_PREREQUISITES_INCOMPLETE') ?><?php
-         else :
-                ?><?= Text::_($entryProgressKey) ?><?php
+         else : ?><?php if ($entry->state === 'completed') : ?><span class="jlms-classroom-lesson__check" aria-hidden="true">&#10003;</span><?php endif; ?><?= Text::_($entryProgressKey) ?><?php
          endif; ?></span>
   </li>
  <?php endforeach; ?>
