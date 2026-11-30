@@ -170,19 +170,19 @@ use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
                 <?php foreach ($this->cardTeachers[(int) $item->id] as $teacher) : ?>
        <a class="jlms-course-card__teacher" href="<?=
            Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?php
-                    $teacherImage = (string) ($teacher['contact_image'] ?? '');
-                    if ($teacherImage === '' && (string) ($teacher['image'] ?? '') !== '') {
-                        try {
-                            $teacherImage = CourseArtwork::path((string) $teacher['image']);
-                        } catch (\InvalidArgumentException $error) {
-                            $teacherImage = '';
-                        }
-                    }
-                    if ($teacherImage !== '') : ?>
+        $teacherImage = (string) ($teacher['contact_image'] ?? '');
+if ($teacherImage === '' && (string) ($teacher['image'] ?? '') !== '') {
+    try {
+        $teacherImage = CourseArtwork::path((string) $teacher['image']);
+    } catch (\InvalidArgumentException $error) {
+        $teacherImage = '';
+    }
+}
+if ($teacherImage !== '') : ?>
         <img class="jlms-teacher-avatar" src="<?= $this->escape(Uri::root()
             . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
             alt="" loading="lazy" decoding="async">
-                    <?php endif; ?>
+<?php endif; ?>
         <span><?= $this->escape((string) $teacher['title']) ?></span></a>
                 <?php endforeach; ?>
      </p>
