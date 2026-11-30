@@ -332,8 +332,9 @@ $previousTeacherViewId = $app->getInput()->getInt('id', 0);
 try {
     $app->getInput()->set('id', $public);
     $teacherView = $factory->createView('Teacher', 'Site', 'Html');
-    $teacherView->setDocument($container->get(FactoryInterface::class)->createDocument('html'));
-    $teacherView->getDocument()->getWebAssetManager()->getRegistry()->addExtensionRegistryFile('com_jlms');
+    $teacherDocument = $container->get(FactoryInterface::class)->createDocument('html');
+    $teacherDocument->getWebAssetManager()->getRegistry()->addExtensionRegistryFile('com_jlms');
+    $teacherView->setDocument($teacherDocument);
     $teacherView->setModel($teacherSiteModel, true);
     ob_start();
     try {
