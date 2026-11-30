@@ -12,10 +12,13 @@ fixture=json.loads((root.parent/'quiz-attempts-fixture.json').read_text())
 base='http://127.0.0.1:8093'
 class Page(HTMLParser):
  def __init__(self,html):
-  super().__init__(convert_charrefs=True);self.forms=[];self.current=None;self.base=None;self.links=[];self.feed(html)
+  super().__init__(convert_charrefs=True);self.forms=[];self.current=None;self.base=None
+  self.links=[]
+  self.feed(html)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
-  if tag=='a' and 'href' in a:self.links.append(a)
+  if tag=='a' and 'href' in a:
+   self.links.append(a)
   if tag=='base':self.base=a.get('href')
   if tag=='form':self.current={'id':a.get('id',''),'action':a.get('action',''),'fields':{}};self.forms.append(self.current)
   if tag=='input' and self.current is not None and 'name' in a:self.current['fields'][a['name']]=a.get('value','')
@@ -53,14 +56,16 @@ def restart_sef(sef):
  config_text=original_config
  if sef is not None:
   config_text,count=re.subn(r'public\s+\$sef\s*=\s*[^;]+;',f'public $sef = {sef};',original_config)
-  if count!=1:raise RuntimeError('SEF fixture missing')
+  if count!=1:
+   raise RuntimeError('SEF fixture missing')
  site_config.write_text(config_text)
  server=subprocess.Popen(['php','-d','opcache.enable_cli=0','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
  for _ in range(40):
   try:
    request(client(),'/index.php?option=com_jlms&view=courses')
    return
-  except OSError:time.sleep(.2)
+  except OSError:
+   time.sleep(.2)
  raise RuntimeError('Server did not restart after SEF change')
 
 def check_quiz_routes(student,attempt_id=None):
