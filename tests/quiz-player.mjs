@@ -46,7 +46,7 @@ try {
  input.checked=true;autosave();await flush();
  assert.equal(saved.length,1);assert.equal(saved[0].body.get('revision'),'1');assert.equal(saved[0].body.get('answers_json'),'{"10":["first"]}');
  input.checked=false;holdSave=true;autosave();await flush();assert.equal(saved.length,2);
- let submitPrevented=false;events.get('submit')({preventDefault(){submitPrevented=true;}});assert.equal(submitPrevented,true);assert.equal(saved.length,2);
+ let submitPrevented=false;events.get('submit')({preventDefault(){submitPrevented=true;}});assert.equal(submitPrevented,true);assert.equal(saved.length,2);assert.equal(status.textContent,'Saving');
  holdSave=false;releaseSave({status:200,ok:true,json:async()=>({data:{server_now:1020,attempt:{id:1,revision:3,state:'open',deadline:null}}})});
  await flush();await flush();assert.equal(saved.length,3);assert.equal(saved[2].url,'/submit');assert.equal(moves.length,1);
  const confirmed=status.textContent;autosave();await flush();assert.equal(status.textContent,confirmed); // No false newer save timestamp.
