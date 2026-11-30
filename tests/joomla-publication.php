@@ -429,6 +429,7 @@ $previousCourseViewId = $app->getInput()->getInt('id', 0);
 try {
     $app->getInput()->set('id', $course);
     $courseView = $factory->createView('Course', 'Site', 'Html');
+    $courseView->setDocument($app->getDocument());
     $courseView->setModel($factory->createModel('Course', 'Site', ['ignore_request' => true]), true);
     ob_start();
     try {
