@@ -1,5 +1,3 @@
-- **Frontend — badge categoria, completamento e pulsante quiz (PR candidata):** categoria mostrata come label nel dettaglio corso; checkmark decorativo e dicitura testuale nel syllabus; contrasto esplicito del pulsante quiz.
-
 - **CAT-01 — conteggio lezioni nel catalogo:** la proiezione pubblica dei corsi include il conteggio delle lezioni della versione pubblicata e le stringhe localizzate per le schede.
 
 - **DOC-09 — guida iniziale di troubleshooting (PR #1143 candidata):** aggiunti controlli sicuri per provider video, tracking, file/materiali, accesso, email/Scheduler e CI/upgrade; gate automatico su sezioni e link. Contributo documentale parziale, senza promozione del requisito; restano inglese, FAQ e verifica dei runbook.
