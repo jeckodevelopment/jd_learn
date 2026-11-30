@@ -283,13 +283,14 @@ $historyData = json_decode(
     JSON_THROW_ON_ERROR
 );
 $check(
-    isset($historyData['courses'][0]['course_id']) && isset($historyData['tags']),
+    isset($historyData['courses'][0]['course_id']) && isset($historyData['tags'])
+        && ($historyData['com_fields']['pathway-history-reference'] ?? null) === 'PATHWAY_FIELD_ORIGINAL',
     'CORE-16: native history snapshot includes ordered relations and tags'
 );
 $check(
     (bool) $pathModel->save([
         'id' => $pathwayId,
-        'revision' => 1,
+        'revision' => (int) $db->setQuery('SELECT revision FROM #__jlms_pathways WHERE id=' . $pathwayId)->loadResult(),
         'title' => 'CI learning pathway changed',
         'description' => '<p>Changed description</p>',
         'catid' => $categoryId,
@@ -298,6 +299,7 @@ $check(
         'state' => 1,
         'courses' => [],
         'tags' => [],
+        'com_fields' => ['pathway-history-reference' => 'PATHWAY_FIELD_CHANGED'],
     ]),
     'CORE-16: pathway edit creates a later history revision'
 );
@@ -317,6 +319,10 @@ $check(
         && str_contains($restored->description, 'Pathway summary')
         && count($restoredCourses) === 1 && (int) $restoredCourses[0]['course_id'] === $courseId,
     'CORE-16: restore reinstates pathway fields and ordered course relations'
+);
+$check(
+    $readPathwayHistoryField() === 'PATHWAY_FIELD_ORIGINAL',
+    'CORE-16: restore reinstates pathway custom-field values'
 );
 $restoredTags = $db->setQuery(
     $db->createQuery()->select('tag_id')->from('#__contentitem_tag_map')
