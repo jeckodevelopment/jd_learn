@@ -310,6 +310,3 @@ Nel catalogo corsi, `filter[order]=published` ordina soltanto le versioni pubbli
 ## UI-07 — contratto DOM versionato 1.0.0
 
 La mappa verificabile delle 17 viste pubbliche, dei relativi ID/classi statici e degli override è in [UI_07_DOM_CONTRACT_1.0.0.md](UI_07_DOM_CONTRACT_1.0.0.md) e [FRONTEND_DOM_CONTRACTS_1.0.0.json](FRONTEND_DOM_CONTRACTS_1.0.0.json). La CI verifica i selettori del layout e l'inventario di tutte le viste; i partial e gli ID dinamici richiedono anche i test JS preesistenti e le prove browser. Due esempi di CSS indipendenti e una procedura di migrazione compatibile sono nella nuova guida. Collaudo Joomla con override, moduli e template diversi ancora da registrare.
-# Rifiniture catalogo, corso e aula
-
-La categoria nella scheda corso usa `#jlms-course-category`, con aspetto badge, contrasto e focus visibile. In aula, `#jlms-lesson-quiz` forza i colori del pulsante anche quando il template Joomla ridefinisce `.btn-primary`. Lo stato completato nel syllabus mostra un segno di spunta decorativo (`aria-hidden`) e mantiene la dicitura localizzata come testo accessibile. Gli override possono personalizzare queste classi mantenendo contrasto e indicatore di focus.
