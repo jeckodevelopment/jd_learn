@@ -331,6 +331,7 @@ $previousTeacherViewId = $app->getInput()->getInt('id', 0);
 try {
     $app->getInput()->set('id', $public);
     $teacherView = $factory->createView('Teacher', 'Site', 'Html');
+    $teacherView->setDocument($app->getDocument());
     $teacherView->setModel($teacherSiteModel, true);
     ob_start();
     try {
