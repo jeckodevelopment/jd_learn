@@ -188,7 +188,7 @@ final class Router extends RouterView
             return $this->app->getLanguage()->getTag();
         }
         // Joomla may supply a language tag or its short SEF code.
-        $languages = \\Joomla\\CMS\\Language\\LanguageHelper::getLanguages('sef');
+        $languages = \Joomla\CMS\Language\LanguageHelper::getLanguages('sef');
 
         return $languages[$language]->lang_code ?? $language;
     }
@@ -207,7 +207,7 @@ final class Router extends RouterView
             && in_array($item->query['view'] ?? '', $allowed, true)
             && in_array((int) $item->access, $this->app->getIdentity()->getAuthorisedViewLevels(), true)
             && ($language === '*' || $item->language === '*' || $item->language === $language
-                || !\\Joomla\\CMS\\Language\\Multilanguage::isEnabled());
+                || !\Joomla\CMS\Language\Multilanguage::isEnabled());
     }
 
     public function getTeachereditSegment($id, $query): array
