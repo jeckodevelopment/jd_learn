@@ -454,7 +454,11 @@
         "component/administrator/src/Application/EditorialFieldHistory.php",
         "component/administrator/src/Model/CourseModel.php",
         "component/administrator/src/Model/PathwayModel.php",
-        "component/administrator/src/Model/TeacherModel.php"
+        "component/administrator/src/Model/TeacherModel.php",
+        "tests/joomla-editorial.php",
+        "tests/joomla-pathways.php",
+        "tests/joomla-programme-restore.php",
+        "tests/joomla-teachers.php"
       ],
       "automated_test_evidence": [
         "tests/joomla-editorial.php",
