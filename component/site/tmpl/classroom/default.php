@@ -101,7 +101,7 @@ foreach ($item['outline'] as $entry) {
         $this->escape($entry->title) ?></a>
    <span class="jlms-classroom-lesson__status"><?php if ($entry->schedule_state === 'upcoming') :
         ?><?= Text::sprintf('COM_JLMS_LESSON_UPCOMING', $this->escape($entry->schedule_available_at)) ?><?php
-         elseif ($entry->schedule_state === 'awaiting_start') :
+                                               elseif ($entry->schedule_state === 'awaiting_start') :
                 ?><?= Text::sprintf('COM_JLMS_LESSON_AWAITING_START', (int) $entry->schedule_after_days) ?><?php
          elseif ($entry->schedule_state === 'closed') :
                 ?><?= Text::_('COM_JLMS_LESSON_CLOSED') ?><?php
