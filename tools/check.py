@@ -45,7 +45,9 @@ admin_dashboard=(ROOT/'component/administrator/tmpl/dashboard/diagnostics.php').
 admin_dashboard_view=(ROOT/'component/administrator/src/View/Dashboard/HtmlView.php').read_text()
 assert "public static function guidanceKey(string $state, bool $duplicates = false)" in scheduler
 assert 'SchedulerHealth::guidanceKey(' in admin_dashboard
-assert "$this->canManageScheduler" in admin_dashboard
+assert "if ($this->canManageScheduler && $this->schedulerHealth)" in admin_dashboard_view
+assert "COM_JLMS_MAIL_SCHEDULER_CONFIGURE" in admin_dashboard_view
+assert "COM_JLMS_MAIL_SCHEDULER_CONFIGURE" not in admin_dashboard
 assert "authorise('core.manage', 'com_scheduler')" in admin_dashboard_view
 for locale in ('it-IT', 'en-GB'):
     lang=(ROOT/f'component/administrator/language/{locale}/com_jlms.ini').read_text()

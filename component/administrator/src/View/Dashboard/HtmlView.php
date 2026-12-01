@@ -162,8 +162,10 @@ final class HtmlView extends BaseHtmlView
                 'index.php?option=com_jlms&view=categoryreassignment'
             );
         }
-        if (!$isDiagnostics && ($actor->authorise('core.options', 'com_jlms')
-            || $actor->authorise('core.admin', 'com_jlms'))) {
+        if (
+            !$isDiagnostics && ($actor->authorise('core.options', 'com_jlms')
+                || $actor->authorise('core.admin', 'com_jlms'))
+        ) {
             ToolbarHelper::preferences('com_jlms');
         }
         $db = Factory::getContainer()->get(DatabaseInterface::class);

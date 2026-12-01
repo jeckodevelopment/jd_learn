@@ -193,4 +193,15 @@ certificate_view = (ROOT / 'component/administrator/src/View/Certificate/HtmlVie
 certificate_page = (ROOT / 'component/administrator/tmpl/certificate/default.php').read_text()
 assert "ToolbarHelper::link('index.php?option=com_jlms&view=certificates', 'JTOOLBAR_BACK'" in certificate_view
 assert 'JTOOLBAR_BACK' not in certificate_page
+for name, layout, label in (
+    ("Courses", "courses/purgepreview.php", "COM_JLMS_BACK_TO_COURSES"),
+    ("Publicationreview", "publicationreview/default.php", "JCANCEL"),
+    ("Mailqueue", "mailqueue/default.php", "COM_JLMS_MAIL_SCHEDULER_CONFIGURE"),
+):
+    source = (ROOT / "component/administrator/src/View" / name / "HtmlView.php").read_text()
+    template = (ROOT / "component/administrator/tmpl" / layout).read_text()
+    assert "ToolbarHelper::link(" in source and label in source
+    assert label not in template
+    if name == "Mailqueue":
+        assert "authorise('core.manage', 'com_scheduler')" in source
 print("DOC-07 safe procedures: five ACL-scoped operations, IT/EN and non-mutating dashboard OK")
