@@ -185,7 +185,7 @@ try:
  upload('lesson-public-sample.txt',b'LESSON_PUBLIC_SAMPLE_CONTENT\n','Lesson public sample',lesson=fixture['lesson_id'],preview=1)
  upload('scheduled-public-sample.txt',b'FUTURE_PUBLIC_SAMPLE\n','Future public sample',preview=1,publish_up='2099-01-01T00:00:00',publish_down='2099-01-02T00:00:00')
  u,b,_=request(admin,'/administrator/index.php?option=com_jlms&view=curriculum&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id']))
- readiness=b.decode();expect('data-readiness-code="COM_JLMS_READINESS_MATERIAL_SCHEDULED"' in readiness and 'data-readiness-code="COM_JLMS_MATERIAL_NOT_READY"' not in readiness,'A valid material schedule is a readiness notice, not a publication blocker')
+ readiness=b.decode();readiness_codes=re.findall(r'data-readiness-code="([^"]+)"',readiness);expect('COM_JLMS_READINESS_MATERIAL_SCHEDULED' in readiness_codes and 'COM_JLMS_MATERIAL_NOT_READY' not in readiness_codes,'A valid material schedule is a readiness notice, not a publication blocker; readiness codes='+repr(readiness_codes)+'; attachment state='+repr([(row['title'],row['lesson_id'],row['preview'],row['publish_up'],row['publish_down'],row['status']) for row in files()]))
  publish()
  _,published,_=admin_page();expect('id="jlms-material-upload"' not in published.decode(),'Published material associations are immutable')
  preview_url='/administrator/index.php?option=com_jlms&view=coursepreview&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&lesson_id='+str(fixture['lesson_id'])
