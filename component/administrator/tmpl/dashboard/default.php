@@ -34,8 +34,13 @@ use Joomla\CMS\Layout\LayoutHelper;
                             if (isset($shortcut['linkadd'])) {
                                 $icon['linkadd'] = $shortcut['linkadd'];
                             }
-                            if ($shortcut['status'] !== '') {
-                                $statusKey = 'COM_JLMS_DASHBOARD_STATUS_' . strtoupper($shortcut['status']);
+                            $statusKey = match ($shortcut['status']) {
+                                'success' => 'COM_JLMS_DASHBOARD_STATUS_SUCCESS',
+                                'warning' => 'COM_JLMS_DASHBOARD_STATUS_WARNING',
+                                'danger' => 'COM_JLMS_DASHBOARD_STATUS_DANGER',
+                                default => null,
+                            };
+                            if ($statusKey !== null) {
                                 $status = Text::_($statusKey);
                                 $icon['class'] = $shortcut['status'];
                                 $icon['title'] = Text::_($key) . ': ' . $status;
