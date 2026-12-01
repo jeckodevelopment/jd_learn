@@ -8,9 +8,14 @@ namespace Joomla\CMS\Component\Router {
     {
         public $app;
         public $menu;
+        public ?int $nativeItemid = null;
 
         public function preprocess($query)
         {
+            if ($this->nativeItemid !== null && !isset($query['Itemid'])) {
+                $query['Itemid'] = $this->nativeItemid;
+            }
+
             return $query;
         }
 
@@ -162,6 +167,12 @@ namespace {
         ['category', 'mycertificates', null],
         ['pathway', 'mycertificates', null],
         ['dashboard', 'preferences', null],
+        ['mycertificates', 'quiz', 42],
+        ['preferences', 'classroom', 42],
+        ['teachers', 'quiz', 42],
+        ['teacher', 'mycertificates', null],
+        ['mycertificates', 'mycourses', null],
+        ['pathway', 'teacher', 42],
         ['teachers', 'teacher', 42],
         ['teacher', 'teacheredit', 42],
     ];
@@ -233,7 +244,36 @@ namespace {
             throw new \RuntimeException('Certificate link lost its eligible single-course context');
         }
     }
+    // A native dedicated menu must not replace the valid originating menu.
+    $router->menu->active = $router->menu->available[22];
+    $router->menu->available[23] = (object) [
+        'id' => 23, 'component' => 'com_jlms', 'access' => 2,
+        'language' => 'en-GB', 'query' => ['view' => 'mycertificates'],
+    ];
+    $router->nativeItemid = 23;
+    foreach ([$query, $query + ['Itemid' => 20], $query + ['Itemid' => 21]] as $input) {
+        $routed = $router->preprocess($input);
+        if (($routed['Itemid'] ?? null) !== 22 || $router->build($routed) !== ['mycertificates']) {
+            throw new \\RuntimeException('Valid origin was replaced by native lookup or invalid explicit menu');
+        }
+    }
+    $routed = $router->preprocess($query + ['Itemid' => 23]);
+    if (($routed['Itemid'] ?? null) !== 23 || $router->build($routed) !== ['native-build']) {
+        throw new \\RuntimeException('Explicit valid dedicated menu no longer wins');
+    }
+    $router->menu->active = (object) [
+        'id' => 1, 'component' => 'com_content', 'access' => 1,
+        'language' => '*', 'query' => ['view' => 'featured'],
+    ];
+    if (($router->preprocess($query)['Itemid'] ?? null) !== 23) {
+        throw new \\RuntimeException('Dedicated menu not selected when origin is foreign');
+    }
     $router->menu->available = [];
+    $router->nativeItemid = 1;
+    if (isset($router->preprocess($query + ['Itemid' => 1])['Itemid'])) {
+        throw new \\RuntimeException('Foreign homepage restored by non-strict native MenuRules');
+    }
+    $router->nativeItemid = null;
     $router->app->hasLanguage = false;
     $query = ['option' => 'com_jlms', 'view' => 'mycertificates'];
     if ($router->build($query) !== ['native-build']) {
