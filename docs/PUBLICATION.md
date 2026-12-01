@@ -16,6 +16,10 @@ In un corso configurato come **Sola consultazione**, una lezione video non richi
 
 Il catalogo e la pagina di una categoria offrono un selettore dei tag Joomla. Il selettore include soltanto tag pubblicati e accessibili associati a corsi visibili all’utente corrente. Selezionando un tag, la lista conserva i normali controlli di accesso e, nelle categorie, resta limitata al ramo selezionato.
 
+## Anteprima pubblica di una lezione Documento
+
+L’anteprima anonima è disponibile solo se il corso è pubblicato e abilita le anteprime, e la lezione corrente è marcata esplicitamente come anteprima ed è disponibile. Sono supportate le lezioni Testo e Documento; per una lezione Documento vengono elencati e consegnati solo gli allegati pronti, attivi e marcati come anteprima, entro la loro finestra di pubblicazione. Il download passa dal controller di consegna protetta. L’anteprima non crea iscrizioni, progressi, completamenti o attestati. Le lezioni Audio e Video restano escluse dall’anteprima anonima.
+
 ## Procedura amministrativa attuale
 
 1. In **Corsi → Nuovo**, compilare titolo, categoria, lingua, descrizione estesa e livelli di catalogo/contenuto. Le bozze incomplete possono essere salvate, ma la prima pubblicazione richiede una descrizione con testo significativo. Il campo Stato è intenzionalmente disabilitato: il salvataggio non pubblica un programma non validato.
