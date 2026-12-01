@@ -125,9 +125,18 @@ $fixturePath = dirname($root) . '/associations-fixture.json';
 if (($argv[2] ?? '') === 'retained') {
     $fixture = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
     assocExpect(assocRows() === $fixture['rows'], 'native course association graph survives package update');
+    $teacherRows = json_encode(
+        $db->setQuery("SELECT * FROM #__associations WHERE context='com_jlms.teacher' ORDER BY id")->loadObjectList(),
+        JSON_THROW_ON_ERROR
+    );
+    assocExpect($teacherRows === $fixture['teacher_rows'], 'native teacher associations survive package update');
     assocExpect(
         (int) $helper->getAssociations('course', $fixture['en'])['it-IT']->id === $fixture['it'],
-        'native API still resolves retained translation'
+        'native API still resolves retained course translation'
+    );
+    assocExpect(
+        (int) $helper->getAssociations('teacher', $fixture['teacher_en'])['it-IT']->id === $fixture['teacher_it'],
+        'native API still resolves retained teacher translation'
     );
     assocExpect(
         (int) $db->setQuery('SELECT current_version_id FROM #__jlms_courses WHERE id=' . $fixture['en'])
@@ -169,12 +178,61 @@ $it = $create('association-it', 'it-IT');
 $otherEn = $create('association-other-en', 'en-GB');
 $otherIt = $create('association-other-it', 'it-IT');
 $all = $create('association-all', '*');
+
+$teacherCategoryModel = $app->bootComponent('com_categories')->getMVCFactory()
+    ->createModel('Category', 'Administrator', ['ignore_request' => true]);
+if (
+    !$teacherCategoryModel->save([
+        'id' => 0, 'parent_id' => 1, 'extension' => 'com_jlms.teacher',
+        'title' => 'CI Association Teachers', 'alias' => 'ci-association-teachers',
+        'published' => 1, 'language' => '*', 'access' => 1,
+    ])
+) {
+    throw new \RuntimeException('Teacher association category fixture failed: ' . $teacherCategoryModel->getError());
+}
+$teacherCategory = (int) $teacherCategoryModel->getState('category.id');
+$createTeacher = static function (
+    string $title,
+    string $alias,
+    string $tag
+) use (
+    $factory,
+    $teacherCategory,
+    $actor
+): int {
+    $model = $factory->createModel('Teacher', 'Administrator', ['ignore_request' => true]);
+    if (
+        !$model->save([
+            'id' => 0, 'revision' => 1, 'title' => $title, 'alias' => $alias,
+            'catid' => $teacherCategory, 'bio' => '<p>' . $title . ' biography</p>',
+            'image' => '', 'image_alt' => '', 'image_decorative' => '0',
+            'website' => '', 'language' => $tag, 'access' => 1, 'state' => 1,
+            'user_id' => (int) $actor->id,
+        ])
+    ) {
+        throw new \RuntimeException('Teacher association profile fixture failed: ' . $model->getError());
+    }
+    return (int) $model->getState('teacher.id');
+};
+$teacherEn = $createTeacher('Association teacher EN', 'association-teacher-en', 'en-GB');
+$teacherIt = $createTeacher('Docente associazione IT', 'docente-associazione-it', 'it-IT');
+$teacherKey = md5('jd-learn-ci-association-teacher-' . $teacherEn);
+foreach ([$teacherEn, $teacherIt] as $teacherId) {
+    $teacherAssociation = (object) [
+        'id' => $teacherId, 'context' => 'com_jlms.teacher', 'key' => $teacherKey,
+    ];
+    $db->insertObject('#__associations', $teacherAssociation);
+}
 assocExpect(
     assocSave(assocData($en) + ['associations' => ['it-IT' => $it]]),
     'translation saved through native AdminModel'
 );
 assocExpect((int) $helper->getAssociations('course', $en)['it-IT']->id === $it, ('native Associations API reads '
     . 'course translation without wrong category-extension join'));
+assocExpect(
+    (int) $helper->getAssociations('teacher', $teacherEn)['it-IT']->id === $teacherIt,
+    'CORE-13: native Associations API reads teacher translation'
+);
 $item = $factory->createModel('Course', 'Administrator', ['ignore_request' => true])->getItem($en);
 assocExpect((int) $item->associations['it-IT'] === $it, 'native editor loads current associations');
 $model = $factory->createModel('Course', 'Administrator', ['ignore_request' => true]);
@@ -369,6 +427,23 @@ assocExpect(
     ($links['it-IT'] ?? '') === 'index.php?option=com_jlms&view=course&id=' . $it . '&lang=it-IT',
     'native language switch resolves published course sheet'
 );
+$teacherLinks = $helper->getAssociationsForItem($teacherEn, 'teacher');
+assocExpect(
+    ($teacherLinks['it-IT'] ?? '') === 'index.php?option=com_jlms&view=teacher&id=' . $teacherIt . '&lang=it-IT',
+    'CORE-13: public language switch resolves the associated teacher profile route'
+);
+$teacherState = (object) ['id' => $teacherIt, 'state' => 0];
+$db->updateObject('#__jlms_teachers', $teacherState, 'id');
+assocExpect(
+    $helper->getAssociationsForItem($teacherEn, 'teacher') === [],
+    'CORE-13: unpublished associated teacher is omitted from language switch'
+);
+$teacherState->state = 1;
+$db->updateObject('#__jlms_teachers', $teacherState, 'id');
+assocExpect(
+    isset($helper->getAssociationsForItem($teacherEn, 'teacher')['it-IT']),
+    'CORE-13: restored teacher translation reappears immediately'
+);
 $app->loadIdentity($actor);
 $selectorModel = $factory->createModel('Course', 'Administrator', ['ignore_request' => true]);
 $selectorItem = $selectorModel->getItem($otherEn);
@@ -455,7 +530,14 @@ assocExpect(
     )->loadResult() === 2,
     'native association graph remains valid after published relink'
 );
-file_put_contents($fixturePath, json_encode(['en' => $en,'it' => $it,'other_en' => $otherEn
-    ,'other_it' => $otherIt,'all' => $all,
-    'version' => $versions[$en],'catid' => $catid,'rows' => $baseline], JSON_THROW_ON_ERROR));
+file_put_contents($fixturePath, json_encode([
+    'en' => $en, 'it' => $it, 'other_en' => $otherEn, 'other_it' => $otherIt, 'all' => $all,
+    'teacher_en' => $teacherEn, 'teacher_it' => $teacherIt,
+    'version' => $versions[$en], 'catid' => $catid, 'rows' => $baseline,
+    'teacher_rows' => json_encode(
+        $db->setQuery("SELECT * FROM #__associations WHERE context='com_jlms.teacher' ORDER BY id")
+            ->loadObjectList(),
+        JSON_THROW_ON_ERROR
+    ),
+], JSON_THROW_ON_ERROR));
 echo json_encode(['native_association_checks' => $checks,'status' => 'passed'], JSON_THROW_ON_ERROR) . PHP_EOL;

@@ -81,6 +81,22 @@ try:
         target = next(a['href'] for a in Page(untranslated).links if a.get('_text', '').strip().startswith('Italiano'))
         _, fallback = get(target)
         expect('id="jlms-courses"' in fallback and 'id="jlms-course"' not in fallback, 'Missing translation uses native language home fallback')
+        teacher_url = ('/index.php?option=com_jlms&view=teacher&id='
+            + str(fixture['teacher_en']) + '&lang=en')
+        _, teacher_english = get(teacher_url)
+        expect('id="jlms-teacher-profile"' in teacher_english
+            and 'Association teacher EN' in teacher_english,
+            'Direct English teacher profile route renders under SEF mode ' + str(sef))
+        teacher_page = Page(teacher_english)
+        teacher_italian = next((a['href'] for a in teacher_page.links
+            if a.get('_text', '').strip().startswith('Italiano')), None)
+        expect(teacher_italian is not None,
+            'Native language switch is available on the teacher profile in SEF mode ' + str(sef))
+        _, translated_teacher = get(teacher_italian)
+        expect('id="jlms-teacher-profile"' in translated_teacher
+            and 'Docente associazione IT' in translated_teacher
+            and 'Docente associazione IT biography' in translated_teacher,
+            'Teacher language switch resolves the associated Italian profile in SEF mode ' + str(sef))
     url, html = get('/administrator/index.php')
     login = next(f for f in Page(html).forms if 'username' in f['fields'])
     data = login['fields'] | {'username':'cioperator','passwd':'Ci-only-Long-Password-2026'}
