@@ -533,7 +533,7 @@ try {
     $audioPreviewDenied = false;
     try {
         $catalog->publicLessonPreview($guest, 'en-GB', $course, $lesson);
-    } catch (\\RuntimeException $error) {
+    } catch (\RuntimeException $error) {
         $audioPreviewDenied = $error->getCode() === 404;
     }
     pubExpect($audioPreviewDenied, 'audio lessons remain excluded from anonymous preview');
