@@ -1,4 +1,6 @@
-**JD Learn 0.64.25-dev.**
+**JD Learn 0.64.26-dev.**
+
+**ISC-04 — anteprima pubblica delle lezioni Documento:** l’anteprima anonima ammette ora Testo e Documento esplicitamente selezionati; per i documenti espone solo allegati pronti e marcati come anteprima tramite consegna protetta. Test Joomla e HTTP aggiunti. Audio/Video, accettazione manuale e gli altri gate ISC-04 restano aperti; il requisito resta Parziale.
 
 **CORE-06 — etichette delle opzioni categoria e voci menu IT/EN:** completate le traduzioni amministrative per le impostazioni delle pagine categoria e i parametri delle voci menu personali. Il gate delle chiavi CORE-06 ora verifica anche l’XML amministrativo e i parametri dei menu. Il requisito resta Parziale perché la completezza di tutte le stringhe e schermate richiede ulteriori verifiche.
 
