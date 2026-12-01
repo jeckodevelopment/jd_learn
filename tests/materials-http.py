@@ -179,6 +179,7 @@ try:
  expect(set(private.iterdir())==before_invalid and len(files())==before_invalid_links,'An invalid date range is rejected before a blob or link is created')
  upload('scheduled.txt',b'SCHEDULED_PRIVATE\n','Scheduled handout',publish_up='2099-01-01T00:00:00',publish_down='2099-01-02T00:00:00')
  upload('public-sample.txt',b'PUBLIC_SAMPLE_CONTENT\n','Public sample',preview=1)
+ upload('lesson-public-sample.txt',b'LESSON_PUBLIC_SAMPLE_CONTENT\n','Lesson public sample',lesson=fixture['lesson_id'],preview=1)
  upload('scheduled-public-sample.txt',b'FUTURE_PUBLIC_SAMPLE\n','Future public sample',preview=1,publish_up='2099-01-01T00:00:00',publish_down='2099-01-02T00:00:00')
  u,b,_=request(admin,'/administrator/index.php?option=com_jlms&view=curriculum&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id']))
  readiness=b.decode();expect('data-readiness-code="COM_JLMS_READINESS_MATERIAL_SCHEDULED"' in readiness and 'data-readiness-code="COM_JLMS_MATERIAL_NOT_READY"' not in readiness,'A valid material schedule is a readiness notice, not a publication blocker')
@@ -189,6 +190,17 @@ try:
  expect(b'id="jlms-preview-course-materials"' in preview_page and b'Course handout' in preview_page and b'Public sample' not in preview_page and b'Future public sample' not in preview_page,
   'Student-style editorial preview shows available course materials for a text lesson, excluding public-only and future assets')
  public_files={row['title']:row for row in files()}
+ command('set-lesson-kind','document')
+ lesson_preview='/index.php?option=com_jlms&view=lessonpreview&course_id='+str(fixture['course_id'])+'&lesson_id='+str(fixture['lesson_id'])
+ _,document_preview,_=request(guest,lesson_preview)
+ expect(b'Lesson public sample' in document_preview and b'Public sample' not in document_preview,
+  'Anonymous document lesson preview lists only its explicitly public attachment')
+ document_link=re.search(rb'href="([^"]*task=attachment\.publiclessonpreview[^"]*)"',document_preview)
+ expect(document_link is not None,'Document lesson preview links through the public sample delivery action')
+ document_path=urlparse(unescape(document_link.group(1).decode())).path+'?'+urlparse(unescape(document_link.group(1).decode())).query
+ _,document_body,_=request(guest,document_path)
+ expect(document_body==b'LESSON_PUBLIC_SAMPLE_CONTENT\\n','Document lesson sample is delivered through the protected preview endpoint')
+ command('set-lesson-kind','text')
  preview_link=re.search(rb'href="([^"]*task=material\.preview[^"]*)"',preview_page)
  expect(preview_link is not None,'Text lesson preview includes a protected link to its available course material')
  preview_path=urlparse(unescape(preview_link.group(1).decode())).path+'?'+urlparse(unescape(preview_link.group(1).decode())).query
