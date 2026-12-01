@@ -7,6 +7,12 @@ declare(strict_types=1);
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 
+$statusKeys = [
+    'success' => 'COM_JLMS_DASHBOARD_STATUS_SUCCESS',
+    'warning' => 'COM_JLMS_DASHBOARD_STATUS_WARNING',
+    'danger' => 'COM_JLMS_DASHBOARD_STATUS_DANGER',
+];
+
 ?>
 <section id="jlms-admin-dashboard" class="jlms-admin-dashboard-grid"
     aria-label="<?= $this->escape(Text::_('COM_JLMS_DASHBOARD_TOOLS')) ?>">
@@ -34,12 +40,7 @@ use Joomla\CMS\Layout\LayoutHelper;
                             if (isset($shortcut['linkadd'])) {
                                 $icon['linkadd'] = $shortcut['linkadd'];
                             }
-                            $statusKey = match ($shortcut['status']) {
-                                'success' => 'COM_JLMS_DASHBOARD_STATUS_SUCCESS',
-                                'warning' => 'COM_JLMS_DASHBOARD_STATUS_WARNING',
-                                'danger' => 'COM_JLMS_DASHBOARD_STATUS_DANGER',
-                                default => null,
-                            };
+                            $statusKey = $statusKeys[$shortcut['status']] ?? null;
                             if ($statusKey !== null) {
                                 $status = Text::_($statusKey);
                                 $icon['class'] = $shortcut['status'];
