@@ -38,6 +38,7 @@
     "courses/purgepreview.php",
     "curriculum/default.php",
     "dashboard/default.php",
+    "dashboard/diagnostics.php",
     "enrollmentmigration/default.php",
     "enrollments/default.php",
     "enrollmentstate/default.php",
