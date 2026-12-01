@@ -7,6 +7,7 @@ namespace Jlms\Component\Jlms\Administrator\View\Dashboard;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Router\Route;
 use Jlms\Component\Jlms\Administrator\Application\DashboardProviderStatus;
 use Jlms\Component\Jlms\Administrator\Application\CourseEditorAccess;
 use Jlms\Component\Jlms\Administrator\Application\ConfigurationDiagnostics;
@@ -318,7 +319,104 @@ final class HtmlView extends BaseHtmlView
         if ($actor->authorise('core.manage', 'com_scheduler')) {
             $this->safeOperations[] = 'SCHEDULER';
         }
+        // Keep the approved navigation layout; diagnostics remain available on a separate read-only page.
+        if ($this->canViewProviders || $this->canManageScheduler) {
+            $addShortcut(
+                'COM_JLMS_DASHBOARD_GROUP_CONFIGURATION',
+                'COM_JLMS_DASHBOARD_SCHEDULED_TASKS',
+                'icon-clock',
+                'index.php?option=com_jlms&view=dashboard&layout=diagnostics'
+            );
+        }
+        if ($this->getLayout() === 'diagnostics' && !$this->canViewProviders && !$this->canManageScheduler) {
+            throw new \RuntimeException('JERROR_ALERTNOAUTHOR', 403);
+        }
+
+        $create = [
+            'COM_JLMS_COURSES' => [
+                $actor->authorise('core.manage', 'com_jlms') && CourseEditorAccess::canCreate($db, $actor), 'index.php?option=com_jlms&task=course.add'
+            ],
+            'COM_JLMS_PATHWAYS' => [
+                $actor->authorise('core.create', 'com_jlms'), 'index.php?option=com_jlms&task=pathway.add'
+            ],
+            'COM_JLMS_COURSE_CATEGORIES' => [
+                $actor->authorise('core.create', 'com_jlms.course'),
+                'index.php?option=com_categories&task=category.add&extension=com_jlms.course'
+            ],
+            'COM_JLMS_PATHWAY_CATEGORIES' => [
+                $actor->authorise('core.create', 'com_jlms.pathway'),
+                'index.php?option=com_categories&task=category.add&extension=com_jlms.pathway'
+            ],
+            'COM_JLMS_TEACHERS' => [
+                $actor->authorise('core.create', 'com_jlms')
+                    && $actor->authorise('jlms.teachers.manage', 'com_jlms'),
+                'index.php?option=com_jlms&task=teacher.add'
+            ],
+            'COM_JLMS_QUESTION_BANK' => [
+                $actor->authorise('jlms.quiz.manage', 'com_jlms'),
+                'index.php?option=com_jlms&view=question'
+            ],
+            'COM_JLMS_CUSTOM_FIELDS' => [
+                $actor->authorise('core.create', 'com_jlms'),
+                'index.php?option=com_fields&task=field.add&context=com_jlms.course'
+            ],
+        ];
+        $providerStates = [];
+        foreach ($this->providers as $provider) {
+            // Disabled or absent optional providers are not failures.
+            $providerStates[] = match ($provider['stateKey']) {
+                'COM_JLMS_READY' => 'success',
+                'COM_JLMS_PROVIDER_UNAVAILABLE' => 'danger',
+                'COM_JLMS_NOT_CONFIGURED', 'COM_JLMS_PROVIDER_UNVERIFIED' => 'warning',
+                default => '',
+            };
+        }
+        $schedulerStates = [];
+        foreach ($this->schedulerHealth as $task) {
+            $schedulerStates[] = self::schedulerStatus($task);
+        }
+        $states = [
+            'COM_JLMS_VIDEO_PLUGINS' => self::worstStatus($providerStates),
+            'COM_JLMS_MAIL_QUEUE' => $this->mailScheduler ? self::schedulerStatus($this->mailScheduler) : '',
+            'COM_JLMS_DASHBOARD_SCHEDULED_TASKS' => self::worstStatus($schedulerStates),
+        ];
+        foreach ($this->shortcutGroups as &$shortcuts) {
+            foreach ($shortcuts as &$shortcut) {
+                $key = $shortcut['key'];
+                if (isset($create[$key]) && $create[$key][0]) {
+                    $shortcut['linkadd'] = Route::_($create[$key][1]);
+                }
+                $shortcut['status'] = $states[$key] ?? '';
+            }
+            unset($shortcut);
+        }
+        unset($shortcuts);
+
         ToolbarHelper::help('dashboard', true);
         parent::display($tpl);
+    }
+
+    private static function schedulerStatus(array $task): string
+    {
+        if (!empty($task['duplicates'])) {
+            return 'danger';
+        }
+
+        return match ($task['state'] ?? 'unknown') {
+            'missing', 'invalid_rules', 'duplicates', 'failed' => 'danger',
+            'operational' => 'success',
+            default => 'warning',
+        };
+    }
+
+    private static function worstStatus(array $states): string
+    {
+        foreach (['danger', 'warning', 'success'] as $status) {
+            if (in_array($status, $states, true)) {
+                return $status;
+            }
+        }
+
+        return '';
     }
 }
