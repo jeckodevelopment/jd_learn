@@ -103,15 +103,24 @@ final class Router extends RouterView
         $target = $taskView !== '' ? $taskView : $view;
         $item = isset($query['Itemid'])
             ? $this->menu->getItem((int) $query['Itemid'])
-            : $this->menu->getActive();
+            : null;
 
-        // For views with their own menu type, honor an actual matching dedicated
-        // menu before inheriting a different menu, unless Itemid is explicit.
-        if (
-            (!isset($query['Itemid']) || !$this->isContextMenu($item, $language, $target))
-            && $taskView === '' && !$bare
-            && !in_array($view, ['classroom', 'quiz', 'lessonpreview'], true)
-        ) {
+        // A validated explicit menu wins, then the actual originating menu.
+        // Do not let native lookup replace a valid origin with a different
+        // dedicated menu (or the site's default menu).
+        if (!$this->isContextMenu($item, $language, $target)) {
+            unset($query['Itemid']);
+            $item = $this->menu->getActive();
+        }
+        if ($this->isContextMenu($item, $language, $target)) {
+            $query['Itemid'] = (int) $item->id;
+
+            return $query;
+        }
+
+        // Without an origin, prefer a dedicated menu matching the target,
+        // including its resource ID where the view is keyed.
+        if ($taskView === '' && !$bare) {
             $nativeQuery = $query;
             unset($nativeQuery['Itemid']);
             $nativeQuery['lang'] = $language;
@@ -127,17 +136,13 @@ final class Router extends RouterView
             }
         }
 
-        if ($this->isContextMenu($item, $language, $target)) {
-            $query['Itemid'] = (int) $item->id;
-
-            return $query;
-        }
-
         if (!$bare) {
             $catalogFallbacks = ['courses', 'categories', 'pathways', 'course', 'category', 'pathway'];
             $fallbacks = in_array($target, self::PERSONAL_MENUS, true)
-                ? array_unique([$target, ...self::PERSONAL_MENUS, ...$catalogFallbacks])
-                : (in_array($target, ['teacher', 'teacheredit'], true) ? ['teachers', 'courses'] : $catalogFallbacks);
+                ? [...self::PERSONAL_MENUS, ...$catalogFallbacks, 'teachers', 'teacher']
+                : (in_array($target, ['teacher', 'teacheredit'], true)
+                    ? ['teachers', ...$catalogFallbacks, ...self::PERSONAL_MENUS, 'teacher']
+                    : [...$catalogFallbacks, ...self::PERSONAL_MENUS, 'teachers', 'teacher']);
             // Joomla's native lookup is preferred. It can return no suitable
             // item when the site only has a single-course or taxonomy menu.
             $items = $this->menu->getItems(['component', 'language'], ['com_jlms', null]);
@@ -159,7 +164,16 @@ final class Router extends RouterView
             }
         }
 
-        return parent::preprocess($query);
+        // MenuRules can select the default homepage in non-strict mode.
+        // With no eligible JD Learn anchor, keep native menu-less routing
+        // rather than explicitly assigning a foreign or inaccessible menu.
+        $native = parent::preprocess($query);
+        $nativeItem = isset($native['Itemid']) ? $this->menu->getItem((int) $native['Itemid']) : null;
+        if (!$this->isContextMenu($nativeItem, $language, $target)) {
+            unset($native['Itemid']);
+        }
+
+        return $native;
     }
 
     public function build(&$query)
@@ -275,20 +289,18 @@ final class Router extends RouterView
         if (!is_object($item) || ($item->query['view'] ?? '') !== $view) {
             return false;
         }
-        $key = self::CONTEXT_KEYS[$view] ?? null;
+        $key = $view === 'course' ? 'id' : (self::CONTEXT_KEYS[$view] ?? null);
 
         return $key === null || (int) ($item->query[$key] ?? 0) === $this->segmentId($query[$key] ?? null);
     }
 
     private function isContextMenu($item, string $language, string $view): bool
     {
-        $allowed = match (true) {
-            $view === '' => array_merge(self::LEARNING_MENUS, self::PERSONAL_MENUS, self::TEACHER_MENUS),
-            in_array($view, self::PERSONAL_MENUS, true) => array_merge(self::PERSONAL_MENUS, self::LEARNING_MENUS),
-            in_array($view, ['teacher', 'teacheredit'], true) => self::TEACHER_MENUS,
-            $view === 'course' => array_merge(self::LEARNING_MENUS, ['teachers', 'teacher']),
-            default => self::LEARNING_MENUS,
-        };
+        // Secondary views may be reached from any registered JD Learn menu.
+        // These are routing anchors, never authorization to access the target.
+        $allowed = $view === 'course'
+            ? array_merge(self::LEARNING_MENUS, ['teachers', 'teacher'])
+            : array_merge(self::LEARNING_MENUS, self::PERSONAL_MENUS, self::TEACHER_MENUS);
 
         return is_object($item)
             && $item->component === 'com_jlms'

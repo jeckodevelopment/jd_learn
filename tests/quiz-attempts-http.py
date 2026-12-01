@@ -94,6 +94,8 @@ def check_quiz_routes(student,attempt_id=None):
    check_route(quiz_url,'quiz')
    quiz_url,quiz_html=request(student,quiz_url)
    expect('id="jlms-quiz"' in quiz_html,'routed quiz displays its own view')
+   expect('itemid-'+str(menu_id) in quiz_html,
+    'Joomla template uses originating menu for quiz: '+quiz_url)
    if attempt_id is not None:
     history=next(a['href'] for a in Page(quiz_html).links
      if parse_qs(urlsplit(a['href']).query).get('attempt_id')==[str(attempt_id)])
@@ -101,12 +103,16 @@ def check_quiz_routes(student,attempt_id=None):
     check_route(history_url,'quiz')
     _,history_html=request(student,history_url)
     expect('id="jlms-quiz-result"' in history_html,'routed history opens completed attempt')
+    expect('itemid-'+str(menu_id) in history_html,
+     'Joomla template uses originating menu for attempt history: '+history_url)
    back=next(a['href'] for a in Page(quiz_html).links if a.get('id')=='jlms-quiz-back')
    back_url=urljoin(quiz_url,back)
    check_route(back_url,'classroom')
    _,back_html=request(student,back_url)
    expect('id="jlms-classroom"' in back_html and 'data-enrollment-id="'+enrollment+'"' in back_html,
     'quiz returns to the same classroom enrollment')
+   expect('itemid-'+str(menu_id) in back_html,
+    'Joomla template uses originating menu after return: '+back_url)
  # Restore original site configuration before the existing authorization tests.
  restart_sef(None)
 
