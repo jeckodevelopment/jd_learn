@@ -85,10 +85,12 @@ if ($mode === 'set-lesson-kind') {
     if ($lessonId < 1) {
         throw new \RuntimeException('Test lesson missing');
     }
-    $lesson = $db->setQuery('SELECT l.module_id, l.title, l.required, l.body, l.kind, l.preview, l.revision AS lesson_revision, '
-        . 'l.course_version_id, v.course_id, v.revision FROM #__jlms_lessons AS l '
-        . 'INNER JOIN #__jlms_course_versions AS v ON v.id = l.course_version_id WHERE l.id = ' . $lessonId)
-            ->loadObject();
+    $lesson = $db->setQuery(
+        'SELECT l.module_id, l.title, l.required, l.body, l.kind, l.preview, l.revision AS lesson_revision, '
+        . 'l.course_version_id, v.course_id, v.revision '
+        . 'FROM #__jlms_lessons AS l INNER JOIN #__jlms_course_versions AS v ON v.id = l.course_version_id '
+        . 'WHERE l.id = ' . $lessonId
+    )->loadObject();
     if (!$lesson || (int) $lesson->course_id !== (int) $fixture['course_id']) {
         throw new \RuntimeException('Test lesson missing');
     }
