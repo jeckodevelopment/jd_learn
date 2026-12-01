@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""CORE-06: resolve literal Joomla Text keys across all shipped component PHP.
+"""CORE-06: resolve literal Joomla translation keys across component sources.
 
 Language-file parity alone cannot detect a source reference missing from *both*
 translations. This gate checks static COM_JLMS_ calls in every component PHP
 file against both locale catalogs for the corresponding Joomla client.
 Computed keys and Mail Templates configured on a real site remain separate.
+Administrator XML forms and config, plus site menu item XML loaded by Joomla's
+administrator, are checked against the administrator language catalogs.
 """
 from __future__ import annotations
 
@@ -76,6 +78,9 @@ def inspect(root: Path) -> tuple[list[str], dict]:
     for client in CLIENTS:
         basedir = root / "component" / client
         sources = list(basedir.rglob("*.php"))
+        xml_sources = list(basedir.rglob("*.xml")) if client == "administrator" else []
+        if client == "site":
+            xml_sources = [path for path in (basedir / "tmpl").rglob("*.xml")]
         if not sources:
             failures.append(f"{client}: no PHP source files to inspect")
         discovered: dict[str, list[str]] = {}
@@ -91,6 +96,21 @@ def inspect(root: Path) -> tuple[list[str], dict]:
                         f"{client}/{locale}: missing literal UI key {key}"
                         f" referenced by {paths[0]}"
                     )
+        xml_discovered: dict[str, list[str]] = {}
+        for filename in xml_sources:
+            source = filename.read_text(encoding="utf-8")
+            for key in source_keys(source) | translatable_literal_pool(source) | static_joined_keys(source):
+                xml_discovered.setdefault(key, []).append(str(filename.relative_to(root)))
+        # Site menu item XML is rendered in the administrator's menu editor.
+        xml_client = "administrator" if client == "site" else client
+        xml_locales = {loc: translated_keys(root, xml_client, loc) for loc in LOCALES}
+        for key, paths in sorted(xml_discovered.items()):
+            for locale in LOCALES:
+                if key not in xml_locales[locale]:
+                    failures.append(
+                        f"{xml_client}/{locale}: missing literal XML key {key}"
+                        f" referenced by {paths[0]}"
+                    )
         # Computed keys require a separate runtime/catalog exercise, not
         # silent inclusion in this static claim of coverage.
         dynamic_count = sum(
@@ -99,8 +119,9 @@ def inspect(root: Path) -> tuple[list[str], dict]:
         )
         report[client] = {
             "php_files": len(sources),
-            "literal_keys": len(discovered),
-            "references": sum(map(len, discovered.values())),
+            "xml_files": len(xml_sources),
+            "literal_keys": len(discovered) + len(xml_discovered),
+            "references": sum(map(len, discovered.values())) + sum(map(len, xml_discovered.values())),
             "computed_text_sites": dynamic_count,
         }
     return failures, report
@@ -133,6 +154,13 @@ def self_test() -> None:
                 (folder / "com_jlms.sys.ini").write_text("", encoding="utf-8")
         errors, report = inspect(root)
         assert not errors and all(r["literal_keys"] == 1 for r in report.values())
+        administrator_xml = root / "component/administrator/config.xml"
+        administrator_xml.write_text(
+            '<config><field label="COM_JLMS_XML_OPTION" /></config>', encoding="utf-8"
+        )
+        errors, _ = inspect(root)
+        assert any("COM_JLMS_XML_OPTION" in error and "administrator/it-IT" in error for error in errors)
+        administrator_xml.unlink()
         missing = root / "component/site/language/it-IT/com_jlms.ini"
         missing.write_text('COM_JLMS_DIFFERENT="No"\n', encoding="utf-8")
         errors, _ = inspect(root)
@@ -156,7 +184,7 @@ def main() -> int:
     failures, report = inspect(ROOT)
     for msg in failures[:100]:
         print("CORE-06: " + msg, file=sys.stderr)
-    print(f"CORE-06 distributed PHP literal key coverage: {report}; failures={len(failures)}")
+    print(f"CORE-06 distributed PHP/XML literal key coverage: {report}; failures={len(failures)}")
     return 1 if failures else 0
 
 
