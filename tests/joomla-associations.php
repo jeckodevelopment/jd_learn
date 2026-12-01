@@ -218,9 +218,10 @@ $teacherEn = $createTeacher('Association teacher EN', 'association-teacher-en', 
 $teacherIt = $createTeacher('Docente associazione IT', 'docente-associazione-it', 'it-IT');
 $teacherKey = md5('jd-learn-ci-association-teacher-' . $teacherEn);
 foreach ([$teacherEn, $teacherIt] as $teacherId) {
-    $db->insertObject('#__associations', (object) [
+    $teacherAssociation = (object) [
         'id' => $teacherId, 'context' => 'com_jlms.teacher', 'key' => $teacherKey,
-    ]);
+    ];
+    $db->insertObject('#__associations', $teacherAssociation);
 }
 assocExpect(
     assocSave(assocData($en) + ['associations' => ['it-IT' => $it]]),
