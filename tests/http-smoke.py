@@ -856,6 +856,7 @@ try:
  expect('id="jlms-course-teachers"' in sheet and 'HTTP teacher biography' in sheet
         and 'HTTP teacher biography &lt;script&gt;plain text&lt;/script&gt;' not in sheet,
         'Assigned native teacher is visible after safe HTML filtering without retaining forbidden script tags')
+ # CORE-13 / AC-68, AC-124: direct public teacher profile navigation from a course.
  teacher_link=next((a['href'] for a in Page(sheet).anchors
                     if 'jlms-course-teacher__identity' in a.get('class','')),None)
  expect(teacher_link is not None,'Public course sheet links its assigned teacher to the profile route')
