@@ -856,6 +856,15 @@ try:
  expect('id="jlms-course-teachers"' in sheet and 'HTTP teacher biography' in sheet
         and 'HTTP teacher biography &lt;script&gt;plain text&lt;/script&gt;' not in sheet,
         'Assigned native teacher is visible after safe HTML filtering without retaining forbidden script tags')
+ # CORE-13 / AC-68, AC-124: direct public teacher profile navigation from a course.
+ teacher_link=next((a['href'] for a in Page(sheet).anchors
+                    if 'jlms-course-teacher__identity' in a.get('class','')),None)
+ expect(teacher_link is not None,'Public course sheet links its assigned teacher to the profile route')
+ with public_http.open(urljoin(base,teacher_link),timeout=15) as response:
+  teacher_profile=response.read().decode('utf-8')
+ expect('id="jlms-teacher-profile"' in teacher_profile and 'HTTP teacher</h1>' in teacher_profile
+        and 'id="jlms-teacher-presentation"' in teacher_profile and 'HTTP teacher biography' in teacher_profile,
+        'Guest can follow the course teacher link to the public teacher profile')
  expect('id="jlms-course-calendar"' in sheet and 'Europe/Rome' in sheet and '2000-01-01 01:00:00 +01:00' in sheet,'Public frozen calendar shows its explicit zone and offset')
  expect(published['calendar_timezone']=='Europe/Rome' and published['calendar_start'].startswith('2000-01-01 00:00:00') and published['edition_end'].startswith('2098-01-01 00:00:00'),'Native calendar form persists UTC and initial edition dates')
  expect('id="jlms-publication-status"' in h,'Administrator sees course publication status')

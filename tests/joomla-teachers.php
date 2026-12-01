@@ -156,6 +156,26 @@ $groups = $db->setQuery('SELECT user_id,group_id FROM #__user_usergroup_map ORDE
 teacherExpect($teacherModel->save($teacherBase + ['params_json' => '{"injected":true}','created_by'
     => 999999]), 'Teacher saved through native model');
 $public = (int)$teacherModel->getState('teacher.id');
+$teacherPathway = $app->getPathway();
+$pathwayCountBefore = count($teacherPathway->getPathway());
+\Jlms\Component\Jlms\Site\Helper\PublicBreadcrumbHelper::addDetail(
+    'teacher',
+    $public,
+    'Original public teacher'
+);
+$pathwayAfterDirect = $teacherPathway->getPathway();
+\Jlms\Component\Jlms\Site\Helper\PublicBreadcrumbHelper::addDetail(
+    'teacher',
+    $public,
+    'Original public teacher'
+);
+$pathwayAfterRepeat = $teacherPathway->getPathway();
+teacherExpect(
+    count($pathwayAfterDirect) === $pathwayCountBefore + 1
+    && count($pathwayAfterRepeat) === $pathwayCountBefore + 1
+    && (string) end($pathwayAfterRepeat)->name === 'Original public teacher',
+    'CORE-13: direct teacher profile adds one breadcrumb and repeated rendering does not duplicate it'
+);
 $teacher = $teacherModel->getItem($public);
 teacherExpect(
     $teacherModel->getTable('Teacher') instanceof \Joomla\CMS\Tag\TaggableTableInterface,
