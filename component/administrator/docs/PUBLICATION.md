@@ -2,6 +2,10 @@
 
 La prima pubblicazione è disponibile ed è stata confermata dall’utente sul percorso provato. Le descrizioni pubbliche dei percorsi passano da `onContentPrepare` dopo i controlli del servizio; il testo delle lezioni in aula passa dallo stesso evento dopo l’autorizzazione dell’iscritto e solo se la lezione è disponibile. Il filtro HTML viene applicato prima e dopo l’evento, senza inoltrare dati d’iscrizione. Questa guida descrive l’uso corrente; per funzioni e collaudi mancanti vedere [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 
+## Anteprima pubblica di una lezione Documento
+
+L’anteprima anonima è disponibile solo se il corso è pubblicato e abilita le anteprime, e la lezione corrente è marcata esplicitamente come anteprima ed è disponibile. Sono supportate le lezioni Testo e Documento; per una lezione Documento vengono elencati e consegnati solo gli allegati pronti, attivi e marcati come anteprima, entro la loro finestra di pubblicazione. Il download passa dal controller di consegna protetta. L’anteprima non crea iscrizioni, progressi, completamenti o attestati. Le lezioni Audio e Video restano escluse dall’anteprima anonima.
+
 ## Procedura amministrativa attuale
 
 1. In **Corsi → Nuovo**, compilare titolo, categoria, lingua, descrizione estesa e livelli di catalogo/contenuto. Le bozze incomplete possono essere salvate, ma la prima pubblicazione richiede una descrizione con testo significativo. Il campo Stato è intenzionalmente disabilitato: il salvataggio non pubblica un programma non validato.
