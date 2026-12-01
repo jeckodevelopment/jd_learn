@@ -128,6 +128,63 @@ if ($mode === 'set-lesson-kind') {
     echo 'lesson fixture updated';
     exit(0);
 }
+if ($mode === 'publish-material-fixture') {
+    $fixturePath = dirname($root) . '/materials-fixture.json';
+    $fixture = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
+    $courseId = (int) $fixture['course_id'];
+    $versionId = (int) $fixture['version_id'];
+    $publication = $component->getPublicationService();
+    $actor = $app->getIdentity();
+    $revision = static function (string $table, int $id) use ($db): int {
+        return (int) $db->setQuery('SELECT revision FROM #__jlms_' . $table . ' WHERE id=' . $id)->loadResult();
+    };
+    $selectTransition = static function (array $choices, string $action): ?object {
+        foreach ($choices as $choice) {
+            $options = new \\Joomla\\Registry\\Registry($choice->options);
+            $state = (string) $options->get('publishing');
+            $resolvedAction = (string) $options->get('jlms_action', $state === '1' ? 'publish' : 'unpublish');
+            if ($resolvedAction === $action && ($action !== 'publish' || $state === '1')) {
+                return $choice;
+            }
+        }
+        return null;
+    };
+    $transition = $selectTransition($publication->transitions($actor, $courseId, $versionId), 'publish');
+    if (!$transition) {
+        $review = $selectTransition($publication->transitions($actor, $courseId, $versionId), 'review');
+        if (!$review) {
+            throw new \\RuntimeException('No workflow transition can publish the materials fixture.');
+        }
+        $publication->transition(
+            $actor,
+            $courseId,
+            $versionId,
+            $revision('courses', $courseId),
+            $revision('course_versions', $versionId),
+            (int) $review->id
+        );
+        $transition = $selectTransition($publication->transitions($actor, $courseId, $versionId), 'publish');
+    }
+    if (!$transition) {
+        throw new \\RuntimeException('Materials fixture has no publish transition.');
+    }
+    $publication->transition(
+        $actor,
+        $courseId,
+        $versionId,
+        $revision('courses', $courseId),
+        $revision('course_versions', $versionId),
+        (int) $transition->id
+    );
+    $status = (string) $db->setQuery(
+        'SELECT status FROM #__jlms_course_versions WHERE id=' . $versionId
+    )->loadResult();
+    if ($status !== 'published') {
+        throw new \\RuntimeException('Materials fixture publication did not freeze the version.');
+    }
+    echo 'materials fixture published';
+    exit(0);
+}
 if ($mode === 'configure') {
     $changes = json_decode($argv[3] ?? '{}', true, 8, JSON_THROW_ON_ERROR);
     $allowed = ['material_storage_root', 'material_max_mib', 'material_scan_required',
