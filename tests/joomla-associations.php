@@ -169,6 +169,42 @@ $it = $create('association-it', 'it-IT');
 $otherEn = $create('association-other-en', 'en-GB');
 $otherIt = $create('association-other-it', 'it-IT');
 $all = $create('association-all', '*');
+
+$teacherCategoryModel = $app->bootComponent('com_categories')->getMVCFactory()
+    ->createModel('Category', 'Administrator', ['ignore_request' => true]);
+if (!$teacherCategoryModel->save([
+    'id' => 0, 'parent_id' => 1, 'extension' => 'com_jlms.teacher',
+    'title' => 'CI Association Teachers', 'alias' => 'ci-association-teachers',
+    'published' => 1, 'language' => '*', 'access' => 1,
+])) {
+    throw new \\RuntimeException('Teacher association category fixture failed: ' . $teacherCategoryModel->getError());
+}
+$teacherCategory = (int) $teacherCategoryModel->getState('category.id');
+$createTeacher = static function (string $title, string $alias, string $tag) use (
+    $factory,
+    $teacherCategory,
+    $actor
+): int {
+    $model = $factory->createModel('Teacher', 'Administrator', ['ignore_request' => true]);
+    if (!$model->save([
+        'id' => 0, 'revision' => 1, 'title' => $title, 'alias' => $alias,
+        'catid' => $teacherCategory, 'bio' => '<p>' . $title . ' biography</p>',
+        'image' => '', 'image_alt' => '', 'image_decorative' => '0',
+        'website' => '', 'language' => $tag, 'access' => 1, 'state' => 1,
+        'user_id' => (int) $actor->id,
+    ])) {
+        throw new \\RuntimeException('Teacher association profile fixture failed: ' . $model->getError());
+    }
+    return (int) $model->getState('teacher.id');
+};
+$teacherEn = $createTeacher('Association teacher EN', 'association-teacher-en', 'en-GB');
+$teacherIt = $createTeacher('Docente associazione IT', 'docente-associazione-it', 'it-IT');
+$teacherKey = md5('jd-learn-ci-association-teacher-' . $teacherEn);
+foreach ([$teacherEn, $teacherIt] as $teacherId) {
+    $db->insertObject('#__associations', (object) [
+        'id' => $teacherId, 'context' => 'com_jlms.teacher', 'key' => $teacherKey,
+    ]);
+}
 assocExpect(
     assocSave(assocData($en) + ['associations' => ['it-IT' => $it]]),
     'translation saved through native AdminModel'
