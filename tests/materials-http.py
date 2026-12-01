@@ -187,7 +187,7 @@ try:
  u,b,_=request(admin,'/administrator/index.php?option=com_jlms&view=curriculum&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id']))
  readiness=b.decode()
  readiness_codes=re.findall(r'data-readiness-code="([^"]+)"',readiness)
- attachment_state=[(row['title'],row['lesson_id'],row['preview'],row['publish_up'],row['publish_down'],row['status']) for row in files()]
+ attachment_state=[(row.get('title'),row.get('lesson_id'),row.get('preview'),row.get('publish_up'),row.get('publish_down'),row.get('status')) for row in files()]
  expect('COM_JLMS_READINESS_MATERIAL_SCHEDULED' in readiness_codes and 'COM_JLMS_MATERIAL_NOT_READY' not in readiness_codes,'A valid material schedule is a readiness notice, not a publication blocker; readiness codes='+repr(readiness_codes)+'; attachment state='+repr(attachment_state))
  publish()
  _,published,_=admin_page();expect('id="jlms-material-upload"' not in published.decode(),'Published material associations are immutable')
