@@ -81,6 +81,9 @@ if ($mode === 'set-lesson-kind') {
         throw new \RuntimeException('Invalid lesson fixture kind');
     }
     $lessonId = (int) $fixture['lesson_id'];
+    if ($lessonId < 1) {
+        throw new \\RuntimeException('Test lesson missing');
+    }
     $query = $db->createQuery()->update('#__jlms_lessons')->set('kind = :kind')
         ->where('id = :id')->bind(':kind', $kind)->bind(':id', $lessonId);
     $db->setQuery($query)->execute();
