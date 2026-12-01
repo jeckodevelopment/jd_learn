@@ -334,7 +334,9 @@ final class HtmlView extends BaseHtmlView
 
         $create = [
             'COM_JLMS_COURSES' => [
-                $actor->authorise('core.manage', 'com_jlms') && CourseEditorAccess::canCreate($db, $actor), 'index.php?option=com_jlms&task=course.add'
+                $actor->authorise('core.manage', 'com_jlms')
+                    && CourseEditorAccess::canCreate($db, $actor),
+                'index.php?option=com_jlms&task=course.add'
             ],
             'COM_JLMS_PATHWAYS' => [
                 $actor->authorise('core.create', 'com_jlms'), 'index.php?option=com_jlms&task=pathway.add'
