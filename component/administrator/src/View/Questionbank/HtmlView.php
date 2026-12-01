@@ -18,6 +18,7 @@ final class HtmlView extends BaseHtmlView
     public $state;
     public array $activeFilters = [];
     public array $questionCategories = [];
+    public array $contentLanguages = [];
 
     public function display($tpl = null)
     {
@@ -35,6 +36,9 @@ final class HtmlView extends BaseHtmlView
         $this->questionCategories = $db->setQuery($db->createQuery()->select('id,title')->from('#__categories')
             ->where('extension=' . $db->quote('com_jlms.question'))->where('published=1')->order('lft ASC'))
             ->loadObjectList();
+        $this->contentLanguages = $db->setQuery($db->createQuery()
+            ->select('lang_code,title,title_native')->from('#__languages')->where('published=1')
+            ->order('ordering ASC, title ASC'))->loadObjectList();
         foreach (['search','published','catid','language'] as $key) {
             $value = $this->state->get('filter.' . $key);
             if ($value !== null && $value !== '') {
