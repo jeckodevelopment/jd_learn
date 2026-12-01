@@ -44,8 +44,12 @@ $categoryOptionLabel = Text::_('JOPTION_SELECT_CATEGORY');
    <select class="form-select" id="filter_language" name="filter[language]">
    <option value=""><?= Text::_('JOPTION_SELECT_LANGUAGE') ?></option>
    <option value="*" <?= $languageFilter === '*' ? 'selected' : '' ?>><?= Text::_('JALL') ?></option>
-   <option value="it-IT" <?= $languageFilter === 'it-IT' ? 'selected' : '' ?>>Italiano</option>
-   <option value="en-GB" <?= $languageFilter === 'en-GB' ? 'selected' : '' ?>>English</option></select></div>
+   <?php foreach ($this->contentLanguages as $contentLanguage) :
+        $languageCode = (string) $contentLanguage->lang_code;
+        $languageTitle = (string) ($contentLanguage->title_native ?: $contentLanguage->title);
+        ?><option value="<?= $this->escape($languageCode) ?>" <?= $languageFilter === $languageCode
+            ? 'selected' : '' ?>><?= $this->escape($languageTitle) ?></option><?php
+    endforeach; ?></select></div>
    <div class="col-md-2 d-flex gap-2"><button class="btn btn-primary" type="submit"><?=
     Text::_('JSEARCH_FILTER_SUBMIT') ?></button><a class="btn btn-secondary" href="<?=
     Route::_('index.php?option=com_jlms&view=questionbank') ?>"><?=
