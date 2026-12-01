@@ -79,18 +79,18 @@ if ($mode === 'set-lesson-kind') {
     $kind = (string) ($argv[3] ?? '');
     $preview = $argv[4] ?? null;
     if (!in_array($kind, ['text', 'document'], true) || ($preview !== null && !in_array($preview, ['0', '1'], true))) {
-        throw new \\RuntimeException('Invalid lesson fixture kind or preview flag');
+        throw new \RuntimeException('Invalid lesson fixture kind or preview flag');
     }
     $lessonId = (int) $fixture['lesson_id'];
     if ($lessonId < 1) {
-        throw new \\RuntimeException('Test lesson missing');
+        throw new \RuntimeException('Test lesson missing');
     }
     $lesson = $db->setQuery('SELECT l.module_id, l.title, l.required, l.body, l.kind, l.preview, '
         . 'l.course_version_id, v.course_id, v.revision FROM #__jlms_lessons AS l '
         . 'INNER JOIN #__jlms_course_versions AS v ON v.id = l.course_version_id WHERE l.id = ' . $lessonId)
             ->loadObject();
     if (!$lesson || (int) $lesson->course_id !== (int) $fixture['course_id']) {
-        throw new \\RuntimeException('Test lesson missing');
+        throw new \RuntimeException('Test lesson missing');
     }
     $publicPreview = $preview ?? (string) $lesson->preview;
     if ($lesson->kind === $kind && (string) $lesson->preview === $publicPreview) {
