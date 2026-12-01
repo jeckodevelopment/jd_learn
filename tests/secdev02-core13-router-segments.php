@@ -254,24 +254,24 @@ namespace {
     foreach ([$query, $query + ['Itemid' => 20], $query + ['Itemid' => 21]] as $input) {
         $routed = $router->preprocess($input);
         if (($routed['Itemid'] ?? null) !== 22 || $router->build($routed) !== ['mycertificates']) {
-            throw new \\RuntimeException('Valid origin was replaced by native lookup or invalid explicit menu');
+            throw new \RuntimeException('Valid origin was replaced by native lookup or invalid explicit menu');
         }
     }
     $routed = $router->preprocess($query + ['Itemid' => 23]);
     if (($routed['Itemid'] ?? null) !== 23 || $router->build($routed) !== ['native-build']) {
-        throw new \\RuntimeException('Explicit valid dedicated menu no longer wins');
+        throw new \RuntimeException('Explicit valid dedicated menu no longer wins');
     }
     $router->menu->active = (object) [
         'id' => 1, 'component' => 'com_content', 'access' => 1,
         'language' => '*', 'query' => ['view' => 'featured'],
     ];
     if (($router->preprocess($query)['Itemid'] ?? null) !== 23) {
-        throw new \\RuntimeException('Dedicated menu not selected when origin is foreign');
+        throw new \RuntimeException('Dedicated menu not selected when origin is foreign');
     }
     $router->menu->available = [];
     $router->nativeItemid = 1;
     if (isset($router->preprocess($query + ['Itemid' => 1])['Itemid'])) {
-        throw new \\RuntimeException('Foreign homepage restored by non-strict native MenuRules');
+        throw new \RuntimeException('Foreign homepage restored by non-strict native MenuRules');
     }
     $router->nativeItemid = null;
     $router->app->hasLanguage = false;
