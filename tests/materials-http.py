@@ -12,7 +12,9 @@ if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable Jo
 fixture=json.loads((root.parent/'materials-fixture.json').read_text());base='http://127.0.0.1:8093'
 script=Path(__file__).with_name('materials-fixture.php')
 def command(mode,*args):
- r=subprocess.run(['php',str(script),str(root),mode,*map(str,args)],check=True,capture_output=True,text=True)
+ r=subprocess.run(['php',str(script),str(root),mode,*map(str,args)],capture_output=True,text=True)
+ if r.returncode:
+  raise RuntimeError('Fixture command '+mode+' failed: '+r.stderr[-2000:])
  return r.stdout.strip()
 def configure(**changes):command('configure',json.dumps(changes))
 def files():return json.loads(command('inspect'))['files']
