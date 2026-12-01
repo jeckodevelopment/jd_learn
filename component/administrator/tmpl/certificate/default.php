@@ -74,6 +74,4 @@ $i = $this->item;
      endforeach; ?>
  </tbody></table>
  <?php endif; ?>
- <a class="btn btn-secondary"
-    href="<?= Route::_('index.php?option=com_jlms&view=certificates') ?>"><?= Text::_('JTOOLBAR_BACK') ?></a>
 </section>

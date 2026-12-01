@@ -7,6 +7,7 @@ namespace Jlms\Component\Jlms\Administrator\View\Dashboard;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Jlms\Component\Jlms\Administrator\Application\DashboardProviderStatus;
 use Jlms\Component\Jlms\Administrator\Application\CourseEditorAccess;
@@ -29,7 +30,11 @@ final class HtmlView extends BaseHtmlView
     public function display($tpl = null)
     {
         $actor = CourseEditorAccess::fresh(Factory::getApplication()->getIdentity());
-        ToolbarHelper::title('JD Learn', 'graduation-cap');
+        $isDiagnostics = $this->getLayout() === 'diagnostics';
+        ToolbarHelper::title(
+            $isDiagnostics ? Text::_('COM_JLMS_DASHBOARD_DIAGNOSTICS') : 'JD Learn',
+            $isDiagnostics ? 'stethoscope' : 'graduation-cap'
+        );
         $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.admin-dashboard');
         // Each section is rendered only when the current actor can access a shortcut.
         $this->shortcutGroups = [];
@@ -157,7 +162,8 @@ final class HtmlView extends BaseHtmlView
                 'index.php?option=com_jlms&view=categoryreassignment'
             );
         }
-        if ($actor->authorise('core.options', 'com_jlms') || $actor->authorise('core.admin', 'com_jlms')) {
+        if (!$isDiagnostics && ($actor->authorise('core.options', 'com_jlms')
+            || $actor->authorise('core.admin', 'com_jlms'))) {
             ToolbarHelper::preferences('com_jlms');
         }
         $db = Factory::getContainer()->get(DatabaseInterface::class);
@@ -323,13 +329,26 @@ final class HtmlView extends BaseHtmlView
         if ($this->canViewProviders || $this->canManageScheduler) {
             $addShortcut(
                 'COM_JLMS_DASHBOARD_GROUP_CONFIGURATION',
-                'COM_JLMS_DASHBOARD_SCHEDULED_TASKS',
-                'icon-clock',
+                'COM_JLMS_DASHBOARD_DIAGNOSTICS',
+                'icon-stethoscope',
                 'index.php?option=com_jlms&view=dashboard&layout=diagnostics'
             );
         }
-        if ($this->getLayout() === 'diagnostics' && !$this->canViewProviders && !$this->canManageScheduler) {
-            throw new \RuntimeException('JERROR_ALERTNOAUTHOR', 403);
+        if ($isDiagnostics) {
+            if (!$this->canViewProviders && !$this->canManageScheduler) {
+                throw new \RuntimeException('JERROR_ALERTNOAUTHOR', 403);
+            }
+            $this->getDocument()->getToolbar()
+                ->linkButton('back-to-dashboard', 'COM_JLMS_DASHBOARD_BACK')
+                ->icon('icon-arrow-left')
+                ->url(Route::link('administrator', 'index.php?option=com_jlms&view=dashboard'));
+            if ($this->canManageScheduler && $this->schedulerHealth) {
+                ToolbarHelper::link(
+                    'index.php?option=com_scheduler&view=tasks',
+                    'COM_JLMS_MAIL_SCHEDULER_CONFIGURE',
+                    'clock'
+                );
+            }
         }
 
         $create = [
@@ -377,10 +396,21 @@ final class HtmlView extends BaseHtmlView
         foreach ($this->schedulerHealth as $task) {
             $schedulerStates[] = self::schedulerStatus($task);
         }
+        $configurationStates = [];
+        foreach ($this->configurationDiagnostics as $check) {
+            $configurationStates[] = match ($check['severity']) {
+                'error' => 'danger',
+                'warning' => 'warning',
+                'ok' => 'success',
+                default => 'warning',
+            };
+        }
         $states = [
             'COM_JLMS_VIDEO_PLUGINS' => self::worstStatus($providerStates),
             'COM_JLMS_MAIL_QUEUE' => $this->mailScheduler ? self::schedulerStatus($this->mailScheduler) : '',
-            'COM_JLMS_DASHBOARD_SCHEDULED_TASKS' => self::worstStatus($schedulerStates),
+            'COM_JLMS_DASHBOARD_DIAGNOSTICS' => self::worstStatus([
+                ...$providerStates, ...$schedulerStates, ...$configurationStates,
+            ]),
         ];
         foreach ($this->shortcutGroups as &$shortcuts) {
             foreach ($shortcuts as &$shortcut) {
