@@ -89,7 +89,7 @@ if (!$testLanguage->load(['lang_code' => 'fr-FR'])) {
         'ordering' => 3,
     ]);
     if (!$testLanguage->check() || !$testLanguage->store()) {
-        throw new \RuntimeException('Question bank content language fixture failed');
+        throw new \RuntimeException('Question bank content language fixture failed: ' . $testLanguage->getError());
     }
 }
 $testLanguage->published = 1;
