@@ -51,11 +51,11 @@ final class MaterialService
         return [$actor, $course, $version];
     }
 
-    private function assertPublicPreviewTextLesson(int $versionId, int $lessonId): void
+    private function assertPublicPreviewLesson(int $versionId, int $lessonId): void
     {
         $lesson = $this->row('lessons', $lessonId);
         if (
-            (int) $lesson->course_version_id !== $versionId || $lesson->kind !== 'text' || (int) $lesson
+            (int) $lesson->course_version_id !== $versionId || !in_array($lesson->kind, ['text', 'document'], true) || (int) $lesson
             ->preview !== 1
         ) {
             throw new \RuntimeException('COM_JLMS_PREVIEW_LESSON_SCOPE_REQUIRED', 422);
@@ -333,7 +333,7 @@ final class MaterialService
         }
         $preview = (int) $preview;
         if ($preview === 1 && $lessonId > 0) {
-            throw new \RuntimeException('COM_JLMS_PREVIEW_LESSON_SCOPE_REQUIRED', 422);
+            $this->assertPublicPreviewLesson($versionId, $lessonId);
         }
         if (in_array($upload['error'] ?? 0, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
             throw new \RuntimeException('COM_JLMS_FILE_SIZE', 413);
@@ -546,7 +546,7 @@ final class MaterialService
                     throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
                 }
                 if ($preview === '1' && $link->lesson_id !== null) {
-                    throw new \RuntimeException('COM_JLMS_PREVIEW_LESSON_SCOPE_REQUIRED', 422);
+                    $this->assertPublicPreviewLesson((int) $link->course_version_id, (int) $link->lesson_id);
                 }
                 $availability = array_key_exists('publish_up', $input) || array_key_exists('publish_down', $input)
                     ? MaterialAvailability::normalize(
