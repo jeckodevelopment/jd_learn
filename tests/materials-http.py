@@ -179,6 +179,7 @@ try:
  expect(set(private.iterdir())==before_invalid and len(files())==before_invalid_links,'An invalid date range is rejected before a blob or link is created')
  upload('scheduled.txt',b'SCHEDULED_PRIVATE\n','Scheduled handout',publish_up='2099-01-01T00:00:00',publish_down='2099-01-02T00:00:00')
  upload('public-sample.txt',b'PUBLIC_SAMPLE_CONTENT\n','Public sample',preview=1)
+ command('set-lesson-kind','document','1')
  upload('lesson-public-sample.txt',b'LESSON_PUBLIC_SAMPLE_CONTENT\n','Lesson public sample',lesson=fixture['lesson_id'],preview=1)
  upload('scheduled-public-sample.txt',b'FUTURE_PUBLIC_SAMPLE\n','Future public sample',preview=1,publish_up='2099-01-01T00:00:00',publish_down='2099-01-02T00:00:00')
  u,b,_=request(admin,'/administrator/index.php?option=com_jlms&view=curriculum&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id']))
