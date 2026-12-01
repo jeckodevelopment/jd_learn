@@ -41,7 +41,7 @@ assert (ROOT/'tests/dashboard-catalog-latest-regression.php').is_file()
 # DOC-07: every scheduler state gets actionable IT/EN advice, and links
 # to Joomla scheduler require explicit permission on com_scheduler.
 scheduler=(ROOT/'component/administrator/src/Infrastructure/SchedulerHealth.php').read_text()
-admin_dashboard=(ROOT/'component/administrator/tmpl/dashboard/default.php').read_text()
+admin_dashboard=(ROOT/'component/administrator/tmpl/dashboard/diagnostics.php').read_text()
 admin_dashboard_view=(ROOT/'component/administrator/src/View/Dashboard/HtmlView.php').read_text()
 assert "public static function guidanceKey(string $state, bool $duplicates = false)" in scheduler
 assert 'SchedulerHealth::guidanceKey(' in admin_dashboard
@@ -329,7 +329,10 @@ assert "core.manage', 'com_mails'" in dashboard_view and "core.edit', 'com_mails
 assert "option=com_mails&view=templates&filter[extension]=com_jlms" in dashboard_view
 assert dashboard_view.index("'COM_JLMS_COURSES'") < dashboard_view.index("'COM_JLMS_CERTIFICATES'")
 assert "'COM_JLMS_MAIL_TEMPLATES'" in dashboard_view
-assert "grid-template-columns: repeat(4" in dashboard_style and "@media (max-width:" in dashboard_style
+assert "grid-template-columns: repeat(2, minmax(0, 1fr))" in dashboard_style
+assert "LayoutHelper::render('joomla.quickicons.icon', $icon)" in dashboard_template
+assert '<details' not in dashboard_template
+assert 'layout=diagnostics' in dashboard_view
 
 pathways_template=(ROOT/'component/administrator/tmpl/pathways/default.php').read_text()
 assert not re.search(r'<h1\b',dashboard_template) and not re.search(r'<h1\b',pathways_template)
@@ -501,7 +504,10 @@ assert "core.manage', 'com_mails'" in dashboard_view and "core.edit', 'com_mails
 assert "option=com_mails&view=templates&filter[extension]=com_jlms" in dashboard_view
 assert dashboard_view.index("'COM_JLMS_COURSES'") < dashboard_view.index("'COM_JLMS_CERTIFICATES'")
 assert "'COM_JLMS_MAIL_TEMPLATES'" in dashboard_view
-assert "grid-template-columns: repeat(4" in dashboard_style and "@media (max-width:" in dashboard_style
+assert "grid-template-columns: repeat(2, minmax(0, 1fr))" in dashboard_style
+assert "LayoutHelper::render('joomla.quickicons.icon', $icon)" in dashboard_template
+assert '<details' not in dashboard_template
+assert 'layout=diagnostics' in dashboard_view
 
 pathways_template=(ROOT/'component/administrator/tmpl/pathways/default.php').read_text()
 assert not re.search(r'<h1\b',dashboard_template) and not re.search(r'<h1\b',pathways_template)
@@ -754,7 +760,10 @@ assert "core.manage', 'com_mails'" in dashboard_view and "core.edit', 'com_mails
 assert "option=com_mails&view=templates&filter[extension]=com_jlms" in dashboard_view
 assert dashboard_view.index("'COM_JLMS_COURSES'") < dashboard_view.index("'COM_JLMS_CERTIFICATES'")
 assert "'COM_JLMS_MAIL_TEMPLATES'" in dashboard_view
-assert "grid-template-columns: repeat(4" in dashboard_style and "@media (max-width:" in dashboard_style
+assert "grid-template-columns: repeat(2, minmax(0, 1fr))" in dashboard_style
+assert "LayoutHelper::render('joomla.quickicons.icon', $icon)" in dashboard_template
+assert '<details' not in dashboard_template
+assert 'layout=diagnostics' in dashboard_view
 
 pathways_template=(ROOT/'component/administrator/tmpl/pathways/default.php').read_text()
 assert not re.search(r'<h1\b',dashboard_template) and not re.search(r'<h1\b',pathways_template)
@@ -900,7 +909,10 @@ assert "core.manage', 'com_mails'" in dashboard_view and "core.edit', 'com_mails
 assert "option=com_mails&view=templates&filter[extension]=com_jlms" in dashboard_view
 assert dashboard_view.index("'COM_JLMS_COURSES'") < dashboard_view.index("'COM_JLMS_CERTIFICATES'")
 assert "'COM_JLMS_MAIL_TEMPLATES'" in dashboard_view
-assert "grid-template-columns: repeat(4" in dashboard_style and "@media (max-width:" in dashboard_style
+assert "grid-template-columns: repeat(2, minmax(0, 1fr))" in dashboard_style
+assert "LayoutHelper::render('joomla.quickicons.icon', $icon)" in dashboard_template
+assert '<details' not in dashboard_template
+assert 'layout=diagnostics' in dashboard_view
 
 pathways_template=(ROOT/'component/administrator/tmpl/pathways/default.php').read_text()
 assert not re.search(r'<h1\b',dashboard_template) and not re.search(r'<h1\b',pathways_template)
@@ -1129,7 +1141,7 @@ for locale in ('it-IT', 'en-GB'):
  for suffix in ('NOT_INSTALLED', 'DISABLED', 'UNAVAILABLE', 'NOT_CONFIGURED', 'READY', 'UNKNOWN'):
   assert provider_lang.count('COM_JLMS_PROVIDER_GUIDANCE_' + suffix + '=') == 1, (locale, suffix)
 provider_model = (ROOT / 'component/administrator/src/Application/DashboardProviderStatus.php').read_text()
-provider_template = (ROOT / 'component/administrator/tmpl/dashboard/default.php').read_text()
+provider_template = (ROOT / 'component/administrator/tmpl/dashboard/diagnostics.php').read_text()
 assert 'public static function guidanceKey(' in provider_model
 assert 'DashboardProviderStatus::guidanceKey(' in provider_template
 

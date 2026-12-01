@@ -13,7 +13,7 @@ Aggiornare questa guida a ogni introduzione/modifica di stili e layout. Non modi
 
 ## Ingresso amministrativo
 
-La dashboard amministrativa usa `#jlms-admin-dashboard` e il foglio WAM `com_jlms.admin-dashboard` (`admin-dashboard.css`), caricato solo nella vista iniziale. La regione primaria `jlms-admin-dashboard__primary` porta all’elenco corsi; gli strumenti secondari e lo stato dei provider hanno regioni distinte. Gli ID e le classi sono stabili per gli override. Gli stili sono limitati alla radice della dashboard e si adattano sotto767px; il template amministrativo Joomla conserva colori e tipografia di base.
+La dashboard amministrativa usa `#jlms-admin-dashboard` e il foglio WAM `com_jlms.admin-dashboard` (`admin-dashboard.css`), limitato alla disposizione responsive dei quattro pannelli. Le quickicon utilizzano il layout nativo `joomla.quickicons.icon` e i colori di stato del template Atum; i link conservano gli ID `jlms-admin-shortcut-*`. I dettagli diagnostici in sola lettura sono disponibili nel layout `dashboard/diagnostics.php` con radice `#jlms-admin-dashboard-diagnostics`, raggiungibile da Attività pianificate. Gli override amministrativi seguono il percorso Joomla standard `administrator/templates/NOME/html/com_jlms/dashboard/`.
 
 ## Backend del programma didattico
 

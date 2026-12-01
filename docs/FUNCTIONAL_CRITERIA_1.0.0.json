@@ -2969,7 +2969,7 @@
         "evidence": [
           "component/administrator/src/Infrastructure/SchedulerHealth.php",
           "component/administrator/src/View/Dashboard/HtmlView.php",
-          "component/administrator/tmpl/dashboard/default.php",
+          "component/administrator/tmpl/dashboard/diagnostics.php",
           "tests/scheduler-health-joo04.php"
         ],
         "review": {
@@ -2978,7 +2978,7 @@
             "component/administrator/src/Infrastructure/SchedulerHealth.php#public const TYPES",
             "component/administrator/src/Infrastructure/SchedulerHealth.php#public static function assess",
             "component/administrator/src/View/Dashboard/HtmlView.php#schedulerHealth",
-            "component/administrator/tmpl/dashboard/default.php#jlms-admin-scheduler-health",
+            "component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-scheduler-health",
             "tests/scheduler-health-joo04.php#checkState"
           ]
         }
@@ -6474,7 +6474,7 @@
         "label": "Mostrare funzionalità non configurate con ragione e istruzioni",
         "status": "implemented",
         "evidence": [
-          "component/administrator/tmpl/dashboard/default.php",
+          "component/administrator/tmpl/dashboard/diagnostics.php",
           "component/administrator/src/Application/DashboardProviderStatus.php",
           "component/administrator/language/it-IT/com_jlms.ini",
           "component/administrator/language/en-GB/com_jlms.ini",
@@ -6483,7 +6483,7 @@
         "review": {
           "reason": "Ogni condizione non configurata o non verificabile del perimetro diagnostico core presenta stato e istruzioni locali IT/EN. Le integrazioni di terzi sono distinte esplicitamente come non verificate, invece di eseguire codice arbitrario o promettere disponibilità. Il layout visualizza motivo e prossima azione. Le fixture verificano chiavi e casi negativi.",
           "references": [
-            "component/administrator/tmpl/dashboard/default.php#jlms-admin-configuration-diagnostics",
+            "component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-configuration-diagnostics",
             "component/administrator/src/Application/DashboardProviderStatus.php#COM_JLMS_PROVIDER_GUIDANCE_UNVERIFIED",
             "component/administrator/language/it-IT/com_jlms.ini#COM_JLMS_PROVIDER_GUIDANCE_UNVERIFIED",
             "component/administrator/language/en-GB/com_jlms.ini#COM_JLMS_PROVIDER_GUIDANCE_UNVERIFIED",
@@ -11152,14 +11152,14 @@
         "label": "Operazioni ad alto rischio hanno procedure guidate",
         "status": "implemented",
         "evidence": [
-          "component/administrator/tmpl/dashboard/default.php",
+          "component/administrator/tmpl/dashboard/diagnostics.php",
           "docs/DOC07_SAFE_OPERATIONS_1.0.0.md",
           "tests/doc07-safe-operations.py"
         ],
         "review": {
           "reason": "La dashboard ha già una checklist read-only delle operazioni critiche basata sulle ACL correnti, con guida IT/EN e gate strutturale integrato dalla PR #816. La prova manuale dei ruoli e delle azioni effettive resta pendente.",
           "references": [
-            "component/administrator/tmpl/dashboard/default.php#jlms-admin-safe-operations",
+            "component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-safe-operations",
             "docs/DOC07_SAFE_OPERATIONS_1.0.0.md#Matrice procedure",
             "tests/doc07-safe-operations.py#DOC-07"
           ]
@@ -11171,7 +11171,7 @@
         "status": "implemented",
         "evidence": [
           "component/administrator/src/Application/ConfigurationDiagnostics.php",
-          "component/administrator/tmpl/dashboard/default.php",
+          "component/administrator/tmpl/dashboard/diagnostics.php",
           "tests/doc07-configuration-diagnostics.php",
           "component/administrator/src/Infrastructure/SchedulerHealth.php",
           "component/administrator/src/Application/DashboardProviderStatus.php"
@@ -11180,7 +11180,7 @@
           "reason": "La dashboard espone test locali e non mutativi della configurazione Joomla Scheduler e dei provider video, con severità, stato, spiegazione e rimedio distinto per guasti. La suite esercita stati nominali, degradati, duplicati, sconosciuti e i limiti di input; la CI verifica le chiavi IT/EN e l'assenza di side effect. Le prove remote/hosting restano accettazione separata.",
           "references": [
             "component/administrator/src/Application/ConfigurationDiagnostics.php#public static function summarize",
-            "component/administrator/tmpl/dashboard/default.php#jlms-admin-configuration-diagnostics",
+            "component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-configuration-diagnostics",
             "tests/doc07-configuration-diagnostics.php#DOC-07",
             "component/administrator/src/Infrastructure/SchedulerHealth.php#public static function guidanceKey",
             "component/administrator/src/Application/DashboardProviderStatus.php#public static function guidanceKey"
@@ -11193,7 +11193,7 @@
         "status": "implemented",
         "evidence": [
           "component/administrator/src/View/Dashboard/HtmlView.php",
-          "component/administrator/tmpl/dashboard/default.php",
+          "component/administrator/tmpl/dashboard/diagnostics.php",
           "tests/doc07-safe-operations.py",
           "docs/DOC07_SAFE_OPERATIONS_1.0.0.md"
         ],
@@ -11201,7 +11201,7 @@
           "reason": "I suggerimenti configurativi sono esposti solo a gestori autorizzati, sono localizzati e codificati in output, usano esclusivamente chiavi di traduzione riconosciute e vietano avvii di task, invii sostitutivi, bypass ACL/CSP/privacy o manipolazioni SQL. Test automatici con stati ignoti e guardie strutturali impediscono output di segreti e operazioni non autorizzate. Collaudo Joomla multi-ruolo ancora aperto.",
           "references": [
             "component/administrator/src/View/Dashboard/HtmlView.php#public array $configurationDiagnostics",
-            "component/administrator/tmpl/dashboard/default.php#jlms-admin-configuration-diagnostics",
+            "component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-configuration-diagnostics",
             "tests/doc07-safe-operations.py#DOC-07",
             "docs/DOC07_SAFE_OPERATIONS_1.0.0.md#Verifiche effettive di configurazione"
           ]

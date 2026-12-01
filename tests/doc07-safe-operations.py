@@ -9,7 +9,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 view = (ROOT / "component/administrator/src/View/Dashboard/HtmlView.php").read_text()
-page = (ROOT / "component/administrator/tmpl/dashboard/default.php").read_text()
+page = (ROOT / "component/administrator/tmpl/dashboard/diagnostics.php").read_text()
 operations = ("STORAGE", "MAIL", "CERTIFICATES", "COURSE", "SCHEDULER")
 assert "CourseEditorAccess::fresh(Factory::getApplication()->getIdentity())" in view
 assert "$this->safeOperations = [];" in view
