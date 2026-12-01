@@ -1,4 +1,6 @@
-**JD Learn 0.64.23-dev.**
+**JD Learn 0.64.24-dev.**
+
+**CORE-13 — menu docente e contesti tassonomici (PR #1168):** le schede corso conservano il contesto della directory/profilo docente; aula e anteprima mantengono il menu da Categorie e Percorsi. CI Joomla 4/4 verde. CORE-13 resta Parziale per le combinazioni non ancora coperte e l’accettazione manuale.
 
 **CORE-20 — filtro lingue nella banca domande (PR #1166):** le opzioni sono generate dalle lingue contenuti Joomla pubblicate, anziché da un elenco fisso italiano/inglese; test con lingua francese aggiuntiva. CORE-20 resta parziale e il punteggio complessivo non cambia.
 
@@ -18,7 +20,7 @@ DOC-09 parziale (PR #1147 integrata): guide IT/EN, FAQ e mappatura dei quattro s
 
 **SCR-06/criterion_04 implementato:** il video resta soggetto per default alla copertura server; solo la regola manuale scelta dall’autore permette una conferma senza tracking. Nuovo test Joomla verifica video richiesto, scelta editoriale esplicita e conteggio senza soglia. Dashboard: 66,75%, 522 implementati, 6 mancanti, 229 non verificabili. Accettazione provider/CMP reale resta pendente.
 
-**Schema attuale: 47 tabelle / 66 FK; pacchetto installabile di base 0.64.23-dev.**
+**Schema attuale: 47 tabelle / 66 FK; pacchetto installabile di base 0.64.24-dev.**
 
 **SCR-08/criterion_05 implementato:** alternativa interna facoltativa selezionata esplicitamente, validata in salvataggio/pubblicazione e mostrata solo se autorizzata e disponibile. Il registro sale a 521 criteri implementati; minimo documentato 66,68%. CMP/provider reali restano accettazione manuale.
 
