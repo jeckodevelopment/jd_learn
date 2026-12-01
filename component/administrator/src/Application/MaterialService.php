@@ -55,8 +55,9 @@ final class MaterialService
     {
         $lesson = $this->row('lessons', $lessonId);
         if (
-            (int) $lesson->course_version_id !== $versionId || !in_array($lesson->kind, ['text', 'document'], true) || (int) $lesson
-            ->preview !== 1
+            (int) $lesson->course_version_id !== $versionId
+            || !in_array($lesson->kind, ['text', 'document'], true)
+            || (int) $lesson->preview !== 1
         ) {
             throw new \RuntimeException('COM_JLMS_PREVIEW_LESSON_SCOPE_REQUIRED', 422);
         }
