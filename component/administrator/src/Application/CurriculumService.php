@@ -691,7 +691,7 @@ final class CurriculumService
         if (
             (!is_string($publicPreview) && !is_int($publicPreview)) || !in_array((string) $publicPreview, ['0'
             , '1'], true)
-            || ((string) $publicPreview === '1' && $kind !== 'text')
+            || ((string) $publicPreview === '1' && !in_array($kind, ['text', 'document'], true))
         ) {
             throw new \DomainException('COM_JLMS_INVALID_INPUT');
         }
