@@ -42,8 +42,6 @@ $filterQuery = '&filter[state]=' . rawurlencode((string) $filters['state']) . '&
         <?php if ($this->mailScheduler['duplicates']) :
             ?> · <?= Text::_('COM_JLMS_MAIL_SCHEDULER_DUPLICATES') ?><?php
         endif; ?>
-  <a href="<?= Route::_('index.php?option=com_scheduler&view=tasks') ?>"><?=
-       Text::_('COM_JLMS_MAIL_SCHEDULER_CONFIGURE') ?></a>
  </div>
  <?php endif; ?>
  <form method="get" action="<?= Route::_('index.php') ?>" class="row g-2 align-items-end mb-3">

@@ -29,6 +29,11 @@ final class HtmlView extends BaseHtmlView
                 ->createModel('Course', 'Administrator', ['ignore_request' => true]);
             $this->purgeImpact = $model->purgeImpact($id);
             ToolbarHelper::title(\Joomla\CMS\Language\Text::_('COM_JLMS_PURGE_PREVIEW'), 'trash');
+            ToolbarHelper::link(
+                'index.php?option=com_jlms&view=courses&filter[published]=-2',
+                'COM_JLMS_BACK_TO_COURSES',
+                'arrow-left'
+            );
             ToolbarHelper::help('courses', true);
             parent::display($tpl);
             return;

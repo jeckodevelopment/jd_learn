@@ -6,8 +6,6 @@ use Joomla\CMS\Router\Route;
 $item = $this->item;
 $course = $item['course'];
 $version = $item['version'];
-$back = Route::link('administrator', 'index.php?option=com_jlms&view=curriculum&id=' . (int)$course->id
-    . '&version_id=' . (int)$version->id);
 $labels = ['modules' => 'COM_JLMS_PUBLICATION_REVIEW_MODULES', 'lessons'
     => 'COM_JLMS_PUBLICATION_REVIEW_LESSONS', 'quizzes' => 'COM_JLMS_PUBLICATION_REVIEW_QUIZZES', 'materials'
     => 'COM_JLMS_MATERIALS'];
@@ -91,6 +89,5 @@ $changeLabels = ['added' => 'COM_JLMS_PUBLICATION_REVIEW_ADDED', 'changed'
     for="jlms-publication-confirm"><?= Text::_('COM_JLMS_PUBLICATION_REVIEW_CONFIRM') ?></label></div>
   <input type="hidden" name="task" value="curriculum.transition"><?= HTMLHelper::_('form.token') ?>
   <button class="btn btn-primary" type="submit"><?= Text::_('COM_JLMS_PUBLISH_UPDATE') ?></button>
-  <a class="btn btn-secondary" href="<?= $back ?>"><?= Text::_('JCANCEL') ?></a>
  </form>
 </section>
