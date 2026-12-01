@@ -70,7 +70,8 @@ def publish(expected=200):
  u,b,_=request(admin,'/administrator/index.php?option=com_jlms&view=curriculum&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id']))
  h=b.decode();form=next(f for f in Page(h).forms if f['id']=='jlms-publication-form');fields=dict(form['fields'])
  transition_options=re.findall(r'<option value="([1-9][0-9]*)">([^<]+)</option>',h[h.index('id="jlms-transition"'):])
- publish_options=[value for value,label in transition_options if 'publish' in unescape(label).casefold()]
+ publish_labels={'publish','approve and publish'}
+ publish_options=[value for value,label in transition_options if unescape(label).strip().casefold() in publish_labels]
  expect(bool(publish_options),'Materials fixture exposes an explicit publication transition')
  fields['jform[transition_id]']=publish_options[0]
  return request(admin,urljoin(u,form['action']),fields=fields,expected=expected)
