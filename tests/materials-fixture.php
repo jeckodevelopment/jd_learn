@@ -99,10 +99,23 @@ if ($mode === 'set-lesson-kind') {
         echo 'lesson fixture unchanged';
         exit(0);
     }
-    $component->getCurriculumService()->saveLesson($app->getIdentity(), [
+    $curriculum = $component->getCurriculumService();
+    $versionRevision = (int) $lesson->revision;
+    if ($publicPreview === '1') {
+        $curriculum->saveTeachingRules($app->getIdentity(), [
+            'course_id' => (int) $lesson->course_id,
+            'version_id' => (int) $lesson->course_version_id,
+            'expected_version_revision' => $versionRevision,
+            'public_previews' => '1',
+        ]);
+        $versionRevision = (int) $db->setQuery(
+            'SELECT revision FROM #__jlms_course_versions WHERE id = ' . (int) $lesson->course_version_id
+        )->loadResult();
+    }
+    $curriculum->saveLesson($app->getIdentity(), [
         'course_id' => (int) $lesson->course_id,
         'version_id' => (int) $lesson->course_version_id,
-        'expected_version_revision' => (int) $lesson->revision,
+        'expected_version_revision' => $versionRevision,
         'id' => $lessonId,
         'revision' => (int) $lesson->lesson_revision,
         'module_id' => (int) $lesson->module_id,
