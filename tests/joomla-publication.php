@@ -530,10 +530,13 @@ try {
         'an explicitly selected available document lesson can be previewed anonymously'
     );
     $writeFixture('#__jlms_lessons', (object) ['id' => $lesson, 'kind' => 'audio'], 'id', true);
-    pubDenied(
-        fn() => $catalog->publicLessonPreview($guest, 'en-GB', $course, $lesson),
-        'audio lessons remain excluded from anonymous preview'
-    );
+    $audioPreviewDenied = false;
+    try {
+        $catalog->publicLessonPreview($guest, 'en-GB', $course, $lesson);
+    } catch (\\RuntimeException $error) {
+        $audioPreviewDenied = $error->getCode() === 404;
+    }
+    pubExpect($audioPreviewDenied, 'audio lessons remain excluded from anonymous preview');
 } finally {
     $writeFixture('#__jlms_lessons', (object) ['id' => $lesson, 'kind' => $previewOriginalKind], 'id', true);
 }
