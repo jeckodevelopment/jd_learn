@@ -1,3 +1,5 @@
+**JD Learn 0.64.26-dev — ISC-04:** l’anteprima anonima supporta ora le lezioni Documento esplicitamente abilitate e i relativi allegati pubblici, con consegna protetta. Audio e Video restano esclusi; CI e collaudo Joomla sono distinti.
+
 **JD Learn 0.64.25 — CORE-06 (PATCH):** aggiunte le traduzioni amministrative mancanti per le opzioni delle pagine categoria e per le voci menu personali in italiano e inglese. Il controllo CORE-06 verifica anche le chiavi usate nei file XML di configurazione e dei menu. Il criterio complessivo resta Parziale.
 
 - **JD Learn 0.64.24 — CORE-13 (PATCH dopo PR #1168):** corretto il round-trip SEF/non-SEF delle schede corso da directory/profilo docente e aggiunta copertura Joomla HTTP per menu Categorie e Percorsi. CI 4/4 verde; il requisito resta Parziale e l’accettazione manuale è pendente.

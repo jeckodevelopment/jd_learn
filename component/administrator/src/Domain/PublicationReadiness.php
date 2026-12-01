@@ -49,6 +49,7 @@ final class PublicationReadiness
 
         $required = 0;
         $initialRequired = 0;
+        $publicPreviewLessonIds = [];
         $consultation =
             ($rules["mode"] ?? "learning") === "consultation" && ($rules["completion_policy"] ?? "") === "none";
         foreach ($lessons as $lesson) {
@@ -57,6 +58,10 @@ final class PublicationReadiness
                 continue;
             }
             $moduleCounts[$moduleId]++;
+            $publicPreviewLessonIds[(int) ($lesson->id ?? 0)] =
+                !empty($rules["public_previews"]) &&
+                (int) ($lesson->preview ?? 0) === 1 &&
+                in_array($lesson->kind ?? "", ["text", "document"], true);
             $required += (int) $lesson->required;
             if ((int) $lesson->required === 1 && (int) ($lesson->release_after_days ?? 0) === 0) {
                 $initialRequired++;
@@ -189,7 +194,9 @@ final class PublicationReadiness
                     (!is_array($scan) || ($scan["engine"] ?? "") !== "clamd" || ($scan["result"] ?? "") !== "clean")) ||
                 ($attachment->status ?? "") !== "ready" ||
                 !in_array($preview, [0, 1], true) ||
-                ($preview === 1 && $lessonId !== null) ||
+                ($preview === 1 &&
+                    $lessonId !== null &&
+                    !($publicPreviewLessonIds[(int) $lessonId] ?? false)) ||
                 !MaterialAvailability::validStored($attachment->publish_up ?? null, $attachment->publish_down ?? null)
             ) {
                 $blockers[] = "COM_JLMS_MATERIAL_NOT_READY";

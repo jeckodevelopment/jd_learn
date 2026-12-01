@@ -262,6 +262,7 @@ final class PublicationService
         $moduleIds = array_fill_keys(array_column($modules, 'id'), 0);
         // Keyset batches bound memory even on drivers which buffer complete query results.
         $lessons = [];
+        $publicPreviewLessonIds = [];
         $required = 0;
         $initialRequired = 0;
         $lastId = 0;
@@ -277,7 +278,9 @@ final class PublicationService
                 }
                 if (
                     ($lesson->media_asset_id !== null && $lesson->provider_key !== 'html5')
-                    || ((int) $lesson->preview !== 0 && ($lesson->kind !== 'text' || !$rules['public_previews']))
+                    || ((int) $lesson->preview !== 0 && (
+                        !in_array($lesson->kind, ['text', 'document'], true) || !$rules['public_previews']
+                    ))
                     || strlen((string) $lesson->body) > 1048576
                 ) {
                     throw new \DomainException('COM_JLMS_PUBLICATION_UNSUPPORTED');
@@ -302,7 +305,9 @@ final class PublicationService
                 ) {
                     throw new \DomainException('COM_JLMS_LESSON_UNREACHABLE');
                 }
-                $lessonFields = $this->snapshotFields($actor, 'com_jlms.lesson', (int) $lesson->id);
+                $materialVersionId = (int) $version->id;
+                $materialLessonId = (int) $lesson->id;
+                $lessonFields = $this->snapshotFields($actor, 'com_jlms.lesson', $materialLessonId);
                 $lesson->fields_snapshot_json = json_encode(
                     ['_schema' => 1, 'fields' => $lessonFields],
                     JSON_THROW_ON_ERROR
@@ -343,8 +348,8 @@ final class PublicationService
                         ->innerJoin('#__jlms_assets AS f ON f.id = a.asset_id')
                         ->where('a.course_version_id = :version')->where('a.lesson_id = :lesson')
                         ->where('a.state = 1')->where('a.preview = 0')->where("f.status = 'ready'")
-                        ->bind(':version', (int) $version->id, ParameterType::INTEGER)
-                        ->bind(':lesson', (int) $lesson->id, ParameterType::INTEGER);
+                        ->bind(':version', $materialVersionId, ParameterType::INTEGER)
+                        ->bind(':lesson', $materialLessonId, ParameterType::INTEGER);
                     if ((int) $this->db->setQuery($materialQuery)->loadResult() < 1) {
                         throw new \DomainException('COM_JLMS_PUBLICATION_EMPTY');
                     }
@@ -361,9 +366,8 @@ final class PublicationService
                         ->innerJoin('#__jlms_assets AS f ON f.id = a.asset_id')->where('a.course_version_id = :version')
                         ->where('a.lesson_id = :lesson')->where('a.state = 1')->where('a.preview = 0')
                         ->where("f.status = 'ready'")->where("f.mime_type IN ('audio/mpeg', 'audio/ogg')")
-                        ->bind(':version', (int) $version
-                            ->id, ParameterType::INTEGER)
-                            ->bind(':lesson', (int) $lesson->id, ParameterType::INTEGER);
+                        ->bind(':version', $materialVersionId, ParameterType::INTEGER)
+                        ->bind(':lesson', $materialLessonId, ParameterType::INTEGER);
                     if ((int) $this->db->setQuery($materialQuery)->loadResult() < 1) {
                         throw new \DomainException('COM_JLMS_AUDIO_MATERIAL_REQUIRED');
                     }
@@ -445,6 +449,9 @@ final class PublicationService
                 if ((int) $lesson->required === 1 && (int) ($lesson->release_after_days ?? 0) === 0) {
                     $initialRequired++;
                 }
+                $publicPreviewLessonIds[(int) $lesson->id] = $rules['public_previews']
+                    && (int) $lesson->preview === 1
+                    && in_array($lesson->kind, ['text', 'document'], true);
                 $lessons[] = ['id' => (int) $lesson->id, 'module_id' => (int) $lesson->module_id,
                     'logical_key' => $lesson->logical_key, 'title' => $lesson->title, 'ordering'
                         => (int) $lesson->ordering,
@@ -563,7 +570,8 @@ final class PublicationService
             if (
                 ($scanRequired && (($scan['engine'] ?? '') !== 'clamd' || ($scan['result'] ?? '') !== 'clean'))
                 || $attachment['status'] !== 'ready' || !in_array($preview, [0, 1], true)
-                || ($preview === 1 && $attachment['lesson_id'] !== null)
+                || ($preview === 1 && $attachment['lesson_id'] !== null
+                    && !($publicPreviewLessonIds[(int) $attachment['lesson_id']] ?? false))
                 || !\Jlms\Component\Jlms\Administrator\Domain\MaterialAvailability::validStored(
                     $attachment['publish_up'],
                     $attachment['publish_down']

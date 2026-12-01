@@ -520,6 +520,27 @@ pubExpect(
     'valid restored schedule permits only the explicitly selected text preview'
 );
 
+$previewOriginalKind = (string) $db->setQuery(
+    'SELECT kind FROM #__jlms_lessons WHERE id=' . (int) $lesson
+)->loadResult();
+try {
+    $writeFixture('#__jlms_lessons', (object) ['id' => $lesson, 'kind' => 'document'], 'id', true);
+    pubExpect(
+        (int) $catalog->publicLessonPreview($guest, 'en-GB', $course, $lesson)->id === $lesson,
+        'an explicitly selected available document lesson can be previewed anonymously'
+    );
+    $writeFixture('#__jlms_lessons', (object) ['id' => $lesson, 'kind' => 'audio'], 'id', true);
+    $audioPreviewDenied = false;
+    try {
+        $catalog->publicLessonPreview($guest, 'en-GB', $course, $lesson);
+    } catch (\RuntimeException $error) {
+        $audioPreviewDenied = $error->getCode() === 404;
+    }
+    pubExpect($audioPreviewDenied, 'audio lessons remain excluded from anonymous preview');
+} finally {
+    $writeFixture('#__jlms_lessons', (object) ['id' => $lesson, 'kind' => $previewOriginalKind], 'id', true);
+}
+
 // CORE-11: the public preview model dispatches content plugins only after the
 // preview service has accepted the selected, currently available lesson.
 $previewOriginalBody = (string) $db->setQuery(

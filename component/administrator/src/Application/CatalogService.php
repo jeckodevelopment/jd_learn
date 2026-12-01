@@ -382,7 +382,7 @@ final class CatalogService
                     => $startWindow];
     }
 
-    /** Return only an explicitly previewable text lesson from the current public course version. */
+    /** Return an explicitly previewable text or document lesson from the current public course version. */
     public function publicLessonPreview(User $actor, string $language, int $courseId, int $lessonId): object
     {
         $course = $this->course($actor, $language, $courseId);
@@ -399,12 +399,9 @@ final class CatalogService
             ->from('#__jlms_lessons AS l')->innerJoin(('#__jlms_modules AS m ON m.id = l.module_id AND '
                 . 'm.course_version_id = l.course_version_id'))
             ->where('l.id = :previewLesson')->where('l.course_version_id = :previewVersion')
-            ->where('l.kind = :previewKind')->where('l.preview = 1')
+            ->where("l.kind IN ('text', 'document')")->where('l.preview = 1')
             ->bind(':previewLesson', $lessonId, ParameterType::INTEGER)
                 ->bind(':previewVersion', $versionId, ParameterType::INTEGER);
-        $previewKind = 'text';
-        $query
-            ->bind(':previewKind', $previewKind);
         $lesson = $this->db->setQuery($query)->loadObject();
         if (!$lesson) {
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);

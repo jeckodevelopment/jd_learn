@@ -12,7 +12,9 @@ if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable Jo
 fixture=json.loads((root.parent/'materials-fixture.json').read_text());base='http://127.0.0.1:8093'
 script=Path(__file__).with_name('materials-fixture.php')
 def command(mode,*args):
- r=subprocess.run(['php',str(script),str(root),mode,*map(str,args)],check=True,capture_output=True,text=True)
+ r=subprocess.run(['php',str(script),str(root),mode,*map(str,args)],capture_output=True,text=True)
+ if r.returncode:
+  raise RuntimeError('Fixture command '+mode+' failed: '+(r.stderr[-2000:]+' '+r.stdout[-2000:]))
  return r.stdout.strip()
 def configure(**changes):command('configure',json.dumps(changes))
 def files():return json.loads(command('inspect'))['files']
@@ -67,7 +69,11 @@ def act_material(task,attachment):
 def publish(expected=200):
  u,b,_=request(admin,'/administrator/index.php?option=com_jlms&view=curriculum&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id']))
  h=b.decode();form=next(f for f in Page(h).forms if f['id']=='jlms-publication-form');fields=dict(form['fields'])
- fields['jform[transition_id]']=re.search(r'<option value="([1-9][0-9]*)"',h[h.index('id="jlms-transition"'):]).group(1)
+ transition_options=re.findall(r'<option value="([1-9][0-9]*)">([^<]+)</option>',h[h.index('id="jlms-transition"'):])
+ publish_labels={'publish','approve and publish'}
+ publish_options=[value for value,label in transition_options if unescape(label).strip().casefold() in publish_labels]
+ expect(bool(publish_options),'Materials fixture exposes an explicit publication transition')
+ fields['jform[transition_id]']=publish_options[0]
  return request(admin,urljoin(u,form['action']),fields=fields,expected=expected)
 try:
  for _ in range(40):
@@ -179,22 +185,46 @@ try:
  expect(set(private.iterdir())==before_invalid and len(files())==before_invalid_links,'An invalid date range is rejected before a blob or link is created')
  upload('scheduled.txt',b'SCHEDULED_PRIVATE\n','Scheduled handout',publish_up='2099-01-01T00:00:00',publish_down='2099-01-02T00:00:00')
  upload('public-sample.txt',b'PUBLIC_SAMPLE_CONTENT\n','Public sample',preview=1)
+ command('set-lesson-kind','document','1')
+ upload('lesson-public-sample.txt',b'LESSON_PUBLIC_SAMPLE_CONTENT\n','Lesson public sample',lesson=fixture['lesson_id'],preview=1)
  upload('scheduled-public-sample.txt',b'FUTURE_PUBLIC_SAMPLE\n','Future public sample',preview=1,publish_up='2099-01-01T00:00:00',publish_down='2099-01-02T00:00:00')
  u,b,_=request(admin,'/administrator/index.php?option=com_jlms&view=curriculum&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id']))
- readiness=b.decode();expect('data-readiness-code="COM_JLMS_READINESS_MATERIAL_SCHEDULED"' in readiness and 'data-readiness-code="COM_JLMS_MATERIAL_NOT_READY"' not in readiness,'A valid material schedule is a readiness notice, not a publication blocker')
- publish()
- _,published,_=admin_page();expect('id="jlms-material-upload"' not in published.decode(),'Published material associations are immutable')
+ readiness=b.decode()
+ readiness_codes=re.findall(r'data-readiness-code="([^"]+)"',readiness)
+ attachment_state=[(row.get('title'),row.get('lesson_id'),row.get('preview'),row.get('publish_up'),row.get('publish_down'),row.get('status')) for row in files()]
+ expect('COM_JLMS_READINESS_MATERIAL_SCHEDULED' in readiness_codes and 'COM_JLMS_MATERIAL_NOT_READY' not in readiness_codes,'A valid material schedule is a readiness notice, not a publication blocker; readiness codes='+repr(readiness_codes)+'; attachment state='+repr(attachment_state))
+ # The dedicated publication integration test covers the workflow transition.
+ # Seed this published snapshot through the authoritative service for the anonymous HTTP assertions.
+ command('publish-material-fixture')
+ _,published,_=admin_page()
+ published_html=published.decode()
+ published_version=json.loads(command('inspect'))['version']
+ expect(published_version['status']=='published' and 'id="jlms-material-upload"' not in published_html,
+        'Published material associations are immutable')
  preview_url='/administrator/index.php?option=com_jlms&view=coursepreview&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&lesson_id='+str(fixture['lesson_id'])
  _,preview_page,_=request(admin,preview_url)
  expect(b'id="jlms-preview-course-materials"' in preview_page and b'Course handout' in preview_page and b'Public sample' not in preview_page and b'Future public sample' not in preview_page,
   'Student-style editorial preview shows available course materials for a text lesson, excluding public-only and future assets')
  public_files={row['title']:row for row in files()}
+ command('set-lesson-kind','document')
+ lesson_preview='/index.php?option=com_jlms&view=lessonpreview&course_id='+str(fixture['course_id'])+'&lesson_id='+str(fixture['lesson_id'])
+ _,document_preview,_=request(guest,lesson_preview)
+ expect(b'Lesson public sample' in document_preview and b'Public sample' not in document_preview,
+  'Anonymous document lesson preview lists only its explicitly public attachment')
+ document_link=re.search(rb'href="([^"]*task=attachment\.publiclessonpreview[^"]*)"',document_preview)
+ expect(document_link is not None,'Document lesson preview links through the public sample delivery action')
+ document_path=urlparse(unescape(document_link.group(1).decode())).path+'?'+urlparse(unescape(document_link.group(1).decode())).query
+ _,document_body,_=request(guest,document_path)
+ expect(document_body==b'LESSON_PUBLIC_SAMPLE_CONTENT\n','Document lesson sample is delivered through the protected preview endpoint')
  preview_link=re.search(rb'href="([^"]*task=material\.preview[^"]*)"',preview_page)
  expect(preview_link is not None,'Text lesson preview includes a protected link to its available course material')
  preview_path=urlparse(unescape(preview_link.group(1).decode())).path+'?'+urlparse(unescape(preview_link.group(1).decode())).query
  _,preview_body,_=request(admin,preview_path)
  expect(preview_body==b'NEW_PRIVATE_NOTES\n','Course-scope material is delivered through the protected read-only preview endpoint')
- request(admin,'/administrator/index.php?option=com_jlms&task=material.preview&format=raw&course_id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&lesson_id='+str(fixture['lesson_id'])+'&id='+str(lesson_file['id']),expected=404)
+ lesson_editor_preview='/administrator/index.php?option=com_jlms&task=material.preview&format=raw&course_id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&lesson_id='+str(fixture['lesson_id'])+'&id='+str(lesson_file['id'])
+ _,lesson_editor_body,_=request(admin,lesson_editor_preview)
+ expect(lesson_editor_body==b'LESSON_PRIVATE_NOTES\n','Authorized document editor preview can read its linked private attachment')
+ request(guest,lesson_editor_preview,expected=403)
  sample=public_files['Public sample'];future_sample=public_files['Future public sample']
  course_path='/index.php?option=com_jlms&view=course&id='+str(fixture['course_id'])
  _,public_page,_=request(guest,course_path)

@@ -635,6 +635,23 @@ expect(!in_array('COM_JLMS_MATERIAL_NOT_READY', $readiness['blockers'], true), (
 $readiness = \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::inspect(
     $readinessCourse('<p>Course description</p>', 'Short summary', 'images/course.png'),
     [(object) ['id' => 3]],
+    [(object) ['id' => 12, 'module_id' => 3, 'required' => 1, 'kind' => 'document', 'preview' => 1]],
+    [
+        (object) ['lesson_id' => 12, 'status' => 'ready', 'state' => 1, 'preview' => 0,
+            'publish_up' => null, 'publish_down' => null, 'scan_json' => '{}'],
+        (object) ['lesson_id' => 12, 'status' => 'ready', 'state' => 1, 'preview' => 1,
+            'publish_up' => null, 'publish_down' => null, 'scan_json' => '{}'],
+    ],
+    false,
+    ['public_previews' => true],
+);
+expect(
+    !in_array('COM_JLMS_MATERIAL_NOT_READY', $readiness['blockers'], true),
+    'pre-publication checklist accepts preview material for a selected document lesson'
+);
+$readiness = \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::inspect(
+    $readinessCourse('<p>Course description</p>', 'Short summary', 'images/course.png'),
+    [(object) ['id' => 3]],
     [(object) ['module_id' => 3, 'required' => 1, 'kind' => 'text']],
     [(object) ['lesson_id' => 12, 'status' => 'ready', 'preview' => 1, 'publish_up' => null, 'publish_down'
         => null, 'scan_json' => '{}']],

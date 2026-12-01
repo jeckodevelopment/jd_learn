@@ -260,7 +260,7 @@ if ($teacherImage !== '') : ?>
    <ol class="jlms-module__lessons"><?php foreach ($this->item['lessons'][(int) $module->id] ?? [] as $lesson) :
         $lessonRequirementLabel = Text::_($lesson->required ? 'COM_JLMS_REQUIRED' : 'COM_JLMS_OPTIONAL');
         $canPreviewLesson = !empty($this->item['public_previews'])
-            && (string) $lesson->kind === 'text'
+            && in_array((string) $lesson->kind, ['text', 'document'], true)
             && (int) $lesson->preview === 1;
         $lessonPreviewUrl = Route::_(
             'index.php?option=com_jlms&view=lessonpreview&course_id=' . (int) $course->id

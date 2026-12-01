@@ -826,15 +826,17 @@
           "component/site/src/Model/LessonpreviewModel.php",
           "component/administrator/src/Application/CatalogService.php",
           "component/administrator/src/Application/MaterialService.php",
-          "tests/joomla-publication.php"
+          "tests/joomla-publication.php",
+          "tests/materials-http.py"
         ],
         "review": {
-          "reason": "L’anteprima pubblica legge il corso, una lezione testuale della versione corrente con anteprima abilitata e gli allegati pubblicabili. Il percorso non richiama il flusso di iscrizione, completamento o emissione degli attestati.",
+          "reason": "L’anteprima pubblica legge solo lezioni Testo o Documento correnti, esplicitamente selezionate e disponibili; per Documento consegna soltanto allegati pronti e marcati come anteprima. Il percorso non crea iscrizioni, completamenti o attestati. Restano esclusi Audio/Video, il collaudo Joomla reale e i casi previsti separatamente nella QA.",
           "references": [
             "component/site/src/Model/LessonpreviewModel.php#public function getItem",
             "component/administrator/src/Application/CatalogService.php#public function publicLessonPreview",
             "component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList",
-            "tests/joomla-publication.php#publicLessonPreview"
+            "tests/joomla-publication.php#publicLessonPreview",
+            "tests/materials-http.py#Anonymous document lesson preview lists only its explicitly public attachment"
           ]
         }
       }
