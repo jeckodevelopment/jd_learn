@@ -140,7 +140,7 @@ if ($mode === 'publish-material-fixture') {
     };
     $selectTransition = static function (array $choices, string $action): ?object {
         foreach ($choices as $choice) {
-            $options = new \\Joomla\\Registry\\Registry($choice->options);
+            $options = new \Joomla\Registry\Registry($choice->options);
             $state = (string) $options->get('publishing');
             $resolvedAction = (string) $options->get('jlms_action', $state === '1' ? 'publish' : 'unpublish');
             if ($resolvedAction === $action && ($action !== 'publish' || $state === '1')) {
@@ -153,7 +153,7 @@ if ($mode === 'publish-material-fixture') {
     if (!$transition) {
         $review = $selectTransition($publication->transitions($actor, $courseId, $versionId), 'review');
         if (!$review) {
-            throw new \\RuntimeException('No workflow transition can publish the materials fixture.');
+            throw new \RuntimeException('No workflow transition can publish the materials fixture.');
         }
         $publication->transition(
             $actor,
@@ -166,7 +166,7 @@ if ($mode === 'publish-material-fixture') {
         $transition = $selectTransition($publication->transitions($actor, $courseId, $versionId), 'publish');
     }
     if (!$transition) {
-        throw new \\RuntimeException('Materials fixture has no publish transition.');
+        throw new \RuntimeException('Materials fixture has no publish transition.');
     }
     $publication->transition(
         $actor,
@@ -180,7 +180,7 @@ if ($mode === 'publish-material-fixture') {
         'SELECT status FROM #__jlms_course_versions WHERE id=' . $versionId
     )->loadResult();
     if ($status !== 'published') {
-        throw new \\RuntimeException('Materials fixture publication did not freeze the version.');
+        throw new \RuntimeException('Materials fixture publication did not freeze the version.');
     }
     echo 'materials fixture published';
     exit(0);
