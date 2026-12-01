@@ -1068,7 +1068,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Infrastructure/SchedulerHealth.php#public const TYPES](../component/administrator/src/Infrastructure/SchedulerHealth.php)
   - [component/administrator/src/Infrastructure/SchedulerHealth.php#public static function assess](../component/administrator/src/Infrastructure/SchedulerHealth.php)
   - [component/administrator/src/View/Dashboard/HtmlView.php#schedulerHealth](../component/administrator/src/View/Dashboard/HtmlView.php)
-  - [component/administrator/tmpl/dashboard/default.php#jlms-admin-scheduler-health](../component/administrator/tmpl/dashboard/default.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-scheduler-health](../component/administrator/tmpl/dashboard/diagnostics.php)
   - [tests/scheduler-health-joo04.php#checkState](../tests/scheduler-health-joo04.php)
 - `CORE-03/cross_context` — Coerenza senza livelli proprietari in tutte le viste e le iscrizioni. La verifica implementativa copre la revoca indipendente del viewing access level Joomla mantenendo il gruppo dell’utente: servizio (aula, completamento e replay iscrizione) e HTTP nella stessa sessione (storico, ripresa, classroom, scheda corso e catalogo), con ripristino immediato. Il perimetro tecnico dei contesti principali è implementato; ruoli ulteriori, SEF e accettazione sul sito restano collaudo manuale.
   - [component/administrator/src/Application/LearningService.php#getAuthorisedViewLevels](../component/administrator/src/Application/LearningService.php)
@@ -1431,7 +1431,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/doc07-configuration-diagnostics.php#$inheritInvalidOverflow](../tests/doc07-configuration-diagnostics.php)
   - [tests/run.php#$localStates['cloudflarestream']](../tests/run.php)
 - `SCR-16/criterion_03` — Mostrare funzionalità non configurate con ragione e istruzioni. Ogni condizione non configurata o non verificabile del perimetro diagnostico core presenta stato e istruzioni locali IT/EN. Le integrazioni di terzi sono distinte esplicitamente come non verificate, invece di eseguire codice arbitrario o promettere disponibilità. Il layout visualizza motivo e prossima azione. Le fixture verificano chiavi e casi negativi.
-  - [component/administrator/tmpl/dashboard/default.php#jlms-admin-configuration-diagnostics](../component/administrator/tmpl/dashboard/default.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-configuration-diagnostics](../component/administrator/tmpl/dashboard/diagnostics.php)
   - [component/administrator/src/Application/DashboardProviderStatus.php#COM_JLMS_PROVIDER_GUIDANCE_UNVERIFIED](../component/administrator/src/Application/DashboardProviderStatus.php)
   - [component/administrator/language/it-IT/com_jlms.ini#COM_JLMS_PROVIDER_GUIDANCE_UNVERIFIED](../component/administrator/language/it-IT/com_jlms.ini)
   - [component/administrator/language/en-GB/com_jlms.ini#COM_JLMS_PROVIDER_GUIDANCE_UNVERIFIED](../component/administrator/language/en-GB/com_jlms.ini)
@@ -2000,18 +2000,18 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/help/en-GB/manual.html#lang="en-GB"](../component/administrator/help/en-GB/manual.html)
   - [tests/contextual-help-doc05.py#for lang in ("it-IT", "en-GB")](../tests/contextual-help-doc05.py)
 - `DOC-07/criterion_01` — Operazioni ad alto rischio hanno procedure guidate. La dashboard ha già una checklist read-only delle operazioni critiche basata sulle ACL correnti, con guida IT/EN e gate strutturale integrato dalla PR #816. La prova manuale dei ruoli e delle azioni effettive resta pendente.
-  - [component/administrator/tmpl/dashboard/default.php#jlms-admin-safe-operations](../component/administrator/tmpl/dashboard/default.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-safe-operations](../component/administrator/tmpl/dashboard/diagnostics.php)
   - [docs/DOC07_SAFE_OPERATIONS_1.0.0.md#Matrice procedure](../docs/DOC07_SAFE_OPERATIONS_1.0.0.md)
   - [tests/doc07-safe-operations.py#DOC-07](../tests/doc07-safe-operations.py)
 - `DOC-07/criterion_02` — Test di configurazione espongono errori specifici e azionabili. La dashboard espone test locali e non mutativi della configurazione Joomla Scheduler e dei provider video, con severità, stato, spiegazione e rimedio distinto per guasti. La suite esercita stati nominali, degradati, duplicati, sconosciuti e i limiti di input; la CI verifica le chiavi IT/EN e l'assenza di side effect. Le prove remote/hosting restano accettazione separata.
   - [component/administrator/src/Application/ConfigurationDiagnostics.php#public static function summarize](../component/administrator/src/Application/ConfigurationDiagnostics.php)
-  - [component/administrator/tmpl/dashboard/default.php#jlms-admin-configuration-diagnostics](../component/administrator/tmpl/dashboard/default.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-configuration-diagnostics](../component/administrator/tmpl/dashboard/diagnostics.php)
   - [tests/doc07-configuration-diagnostics.php#DOC-07](../tests/doc07-configuration-diagnostics.php)
   - [component/administrator/src/Infrastructure/SchedulerHealth.php#public static function guidanceKey](../component/administrator/src/Infrastructure/SchedulerHealth.php)
   - [component/administrator/src/Application/DashboardProviderStatus.php#public static function guidanceKey](../component/administrator/src/Application/DashboardProviderStatus.php)
 - `DOC-07/criterion_03` — Messaggi non invitano a operazioni insicure o prive di autorizzazione. I suggerimenti configurativi sono esposti solo a gestori autorizzati, sono localizzati e codificati in output, usano esclusivamente chiavi di traduzione riconosciute e vietano avvii di task, invii sostitutivi, bypass ACL/CSP/privacy o manipolazioni SQL. Test automatici con stati ignoti e guardie strutturali impediscono output di segreti e operazioni non autorizzate. Collaudo Joomla multi-ruolo ancora aperto.
   - [component/administrator/src/View/Dashboard/HtmlView.php#public array $configurationDiagnostics](../component/administrator/src/View/Dashboard/HtmlView.php)
-  - [component/administrator/tmpl/dashboard/default.php#jlms-admin-configuration-diagnostics](../component/administrator/tmpl/dashboard/default.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-configuration-diagnostics](../component/administrator/tmpl/dashboard/diagnostics.php)
   - [tests/doc07-safe-operations.py#DOC-07](../tests/doc07-safe-operations.py)
   - [docs/DOC07_SAFE_OPERATIONS_1.0.0.md#Verifiche effettive di configurazione](../docs/DOC07_SAFE_OPERATIONS_1.0.0.md)
 - `DOC-08/criterion_01` — Matrice collega ogni flusso core alla relativa documentazione. La PR #818 ha distribuito un inventario machine-readable di 21 flussi della baseline 1.0.0 collegati a guide esistenti con verifiche automatiche di completezza e riferimenti; walkthrough manuali separati.
