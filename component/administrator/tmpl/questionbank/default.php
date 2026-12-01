@@ -49,7 +49,7 @@ $categoryOptionLabel = Text::_('JOPTION_SELECT_CATEGORY');
         $languageTitle = (string) ($contentLanguage->title_native ?: $contentLanguage->title);
         ?><option value="<?= $this->escape($languageCode) ?>" <?= $languageFilter === $languageCode
             ? 'selected' : '' ?>><?= $this->escape($languageTitle) ?></option><?php
-    endforeach; ?></select></div>
+   endforeach; ?></select></div>
    <div class="col-md-2 d-flex gap-2"><button class="btn btn-primary" type="submit"><?=
     Text::_('JSEARCH_FILTER_SUBMIT') ?></button><a class="btn btn-secondary" href="<?=
     Route::_('index.php?option=com_jlms&view=questionbank') ?>"><?=
