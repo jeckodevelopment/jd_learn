@@ -125,9 +125,18 @@ $fixturePath = dirname($root) . '/associations-fixture.json';
 if (($argv[2] ?? '') === 'retained') {
     $fixture = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
     assocExpect(assocRows() === $fixture['rows'], 'native course association graph survives package update');
+    $teacherRows = json_encode(
+        $db->setQuery("SELECT * FROM #__associations WHERE context='com_jlms.teacher' ORDER BY id")->loadObjectList(),
+        JSON_THROW_ON_ERROR
+    );
+    assocExpect($teacherRows === $fixture['teacher_rows'], 'native teacher associations survive package update');
     assocExpect(
         (int) $helper->getAssociations('course', $fixture['en'])['it-IT']->id === $fixture['it'],
-        'native API still resolves retained translation'
+        'native API still resolves retained course translation'
+    );
+    assocExpect(
+        (int) $helper->getAssociations('teacher', $fixture['teacher_en'])['it-IT']->id === $fixture['teacher_it'],
+        'native API still resolves retained teacher translation'
     );
     assocExpect(
         (int) $db->setQuery('SELECT current_version_id FROM #__jlms_courses WHERE id=' . $fixture['en'])
@@ -211,6 +220,10 @@ assocExpect(
 );
 assocExpect((int) $helper->getAssociations('course', $en)['it-IT']->id === $it, ('native Associations API reads '
     . 'course translation without wrong category-extension join'));
+assocExpect(
+    (int) $helper->getAssociations('teacher', $teacherEn)['it-IT']->id === $teacherIt,
+    'CORE-13: native Associations API reads teacher translation'
+);
 $item = $factory->createModel('Course', 'Administrator', ['ignore_request' => true])->getItem($en);
 assocExpect((int) $item->associations['it-IT'] === $it, 'native editor loads current associations');
 $model = $factory->createModel('Course', 'Administrator', ['ignore_request' => true]);
@@ -405,6 +418,21 @@ assocExpect(
     ($links['it-IT'] ?? '') === 'index.php?option=com_jlms&view=course&id=' . $it . '&lang=it-IT',
     'native language switch resolves published course sheet'
 );
+$teacherLinks = $helper->getAssociationsForItem($teacherEn, 'teacher');
+assocExpect(
+    ($teacherLinks['it-IT'] ?? '') === 'index.php?option=com_jlms&view=teacher&id=' . $teacherIt . '&lang=it-IT',
+    'CORE-13: public language switch resolves the associated teacher profile route'
+);
+$db->updateObject('#__jlms_teachers', (object) ['id' => $teacherIt, 'state' => 0], 'id');
+assocExpect(
+    $helper->getAssociationsForItem($teacherEn, 'teacher') === [],
+    'CORE-13: unpublished associated teacher is omitted from language switch'
+);
+$db->updateObject('#__jlms_teachers', (object) ['id' => $teacherIt, 'state' => 1], 'id');
+assocExpect(
+    isset($helper->getAssociationsForItem($teacherEn, 'teacher')['it-IT']),
+    'CORE-13: restored teacher translation reappears immediately'
+);
 $app->loadIdentity($actor);
 $selectorModel = $factory->createModel('Course', 'Administrator', ['ignore_request' => true]);
 $selectorItem = $selectorModel->getItem($otherEn);
@@ -491,7 +519,14 @@ assocExpect(
     )->loadResult() === 2,
     'native association graph remains valid after published relink'
 );
-file_put_contents($fixturePath, json_encode(['en' => $en,'it' => $it,'other_en' => $otherEn
-    ,'other_it' => $otherIt,'all' => $all,
-    'version' => $versions[$en],'catid' => $catid,'rows' => $baseline], JSON_THROW_ON_ERROR));
+file_put_contents($fixturePath, json_encode([
+    'en' => $en, 'it' => $it, 'other_en' => $otherEn, 'other_it' => $otherIt, 'all' => $all,
+    'teacher_en' => $teacherEn, 'teacher_it' => $teacherIt,
+    'version' => $versions[$en], 'catid' => $catid, 'rows' => $baseline,
+    'teacher_rows' => json_encode(
+        $db->setQuery("SELECT * FROM #__associations WHERE context='com_jlms.teacher' ORDER BY id")
+            ->loadObjectList(),
+        JSON_THROW_ON_ERROR
+    ),
+], JSON_THROW_ON_ERROR));
 echo json_encode(['native_association_checks' => $checks,'status' => 'passed'], JSON_THROW_ON_ERROR) . PHP_EOL;
