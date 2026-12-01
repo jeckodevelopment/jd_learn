@@ -198,7 +198,7 @@ try:
  published_html=published.decode()
  published_version=json.loads(command('inspect'))['version']
  publication_message=re.sub(r'<[^>]+>',' ',publication_response.decode('utf-8',errors='replace')).strip()
- expect('id="jlms-material-upload"' not in published_html,'Published material associations are immutable; version='+repr(published_version)+'; upload form='+str('id="jlms-material-upload"' in published_html)+'; response='+repr(publication_message[-1200:]))
+ expect('id="jlms-material-upload"' not in published_html,'Published material associations are immutable; version='+repr(published_version)+'; upload form='+str('id="jlms-material-upload"' in published_html)+'; response='+repr(publication_message[:4000]))
  preview_url='/administrator/index.php?option=com_jlms&view=coursepreview&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&lesson_id='+str(fixture['lesson_id'])
  _,preview_page,_=request(admin,preview_url)
  expect(b'id="jlms-preview-course-materials"' in preview_page and b'Course handout' in preview_page and b'Public sample' not in preview_page and b'Future public sample' not in preview_page,
