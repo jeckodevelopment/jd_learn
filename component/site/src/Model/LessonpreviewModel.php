@@ -25,7 +25,7 @@ final class LessonpreviewModel extends ItemModel
         $service = $app->bootComponent('com_jlms')->getCatalogService();
         $course = $service->course($actor, $app->getLanguage()->getTag(), $courseId);
         $lesson = $service->publicLessonPreview($actor, $app->getLanguage()->getTag(), $courseId, $lessonId);
-        // This service only returns a currently public, explicitly previewable text lesson.
+        // This service returns only a currently public, explicitly previewable text or document lesson.
         $lesson->body = PublicContentPreparation::publicLessonPreview(
             (int) $lesson->id,
             (string) $lesson->body,
