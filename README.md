@@ -1,8 +1,8 @@
 # JD Learn
 
-**Versione sorgente corrente:** `0.64.24-dev`. Il changelog registra le modifiche della versione; questo riepilogo non sostituisce le evidenze dell'audit funzionale.
+**Versione sorgente corrente:** `0.64.25-dev`. Il changelog registra le modifiche della versione; questo riepilogo non sostituisce le evidenze dell'audit funzionale.
 
-**Stato sviluppo documentato (22/11/2026):** baseline `0.64.22-dev` con rafforzamento CAT-04. L'ultimo audit integrato della baseline 1.0.0 contiene **485 criteri implemented, 15 missing e 257 unverifiable** su 757, con copertura implementativa minima **61,92%**. CAT-04 risulta implementato 5/5 sul piano software; **nessun collaudo manuale Joomla** viene dichiarato eseguito. Lo stato aggiornato delle evidenze è in [Release Dashboard](docs/RELEASE_DASHBOARD.md), [audit](docs/FUNCTIONAL_AUDIT_CURRENT.md) e [matrice](docs/REQUIREMENTS_STATUS.csv). La versione `-dev` non è una release stabile e la distribuzione deve riferirsi all'artefatto e checksum effettivi della medesima CI.
+**Stato sviluppo documentato (1/12/2026):** la ricognizione copre 214 requisiti e 757 criteri della baseline 1.0.0: **523 implementati, 6 lacune accertate e 228 non verificabili**. Il minimo di evidenze di sviluppo è **66,99%**; la percentuale funzionale globale resta non calcolabile finché persistono criteri non verificabili. L'accettazione Joomla è distinta: 10 requisiti avviati, 204 non eseguiti e nessuno completato. Lo stato aggiornato delle evidenze è in [Release Dashboard](docs/RELEASE_DASHBOARD.md), [audit](docs/FUNCTIONAL_AUDIT_CURRENT.md) e [matrice](docs/REQUIREMENTS_STATUS.csv). La versione `-dev` non è una release stabile e la distribuzione deve riferirsi all'artefatto e checksum effettivi della medesima CI.
 
 **JD Learn** è un componente e-learning per Joomla 6 che integra corsi, lezioni, percorsi, iscrizioni e fruizione didattica nell'ecosistema nativo Joomla. È in sviluppo verso la **prima release stabile 1.0.0**: le build `-dev` sono destinate a sviluppo e collaudo, non alla produzione.
 
