@@ -102,6 +102,7 @@ if ($mode === 'set-lesson-kind') {
         'version_id' => (int) $lesson->course_version_id,
         'expected_version_revision' => (int) $lesson->revision,
         'id' => $lessonId,
+        'revision' => (int) $lesson->revision,
         'module_id' => (int) $lesson->module_id,
         'title' => (string) $lesson->title,
         'kind' => $kind,
