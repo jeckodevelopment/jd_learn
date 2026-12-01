@@ -158,13 +158,13 @@ teacherExpect($teacherModel->save($teacherBase + ['params_json' => '{"injected":
 $public = (int)$teacherModel->getState('teacher.id');
 $teacherPathway = $app->getPathway();
 $pathwayCountBefore = count($teacherPathway->getPathway());
-\Jlms\Component\Jlms\\Site\Helper\\PublicBreadcrumbHelper::addDetail(
+\Jlms\Component\Jlms\Site\Helper\PublicBreadcrumbHelper::addDetail(
     'teacher',
     $public,
     'Original public teacher'
 );
 $pathwayAfterDirect = $teacherPathway->getPathway();
-\Jlms\Component\Jlms\\Site\Helper\\PublicBreadcrumbHelper::addDetail(
+\Jlms\Component\Jlms\Site\Helper\PublicBreadcrumbHelper::addDetail(
     'teacher',
     $public,
     'Original public teacher'
