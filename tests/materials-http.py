@@ -190,7 +190,10 @@ try:
  attachment_state=[(row.get('title'),row.get('lesson_id'),row.get('preview'),row.get('publish_up'),row.get('publish_down'),row.get('status')) for row in files()]
  expect('COM_JLMS_READINESS_MATERIAL_SCHEDULED' in readiness_codes and 'COM_JLMS_MATERIAL_NOT_READY' not in readiness_codes,'A valid material schedule is a readiness notice, not a publication blocker; readiness codes='+repr(readiness_codes)+'; attachment state='+repr(attachment_state))
  publish()
- _,published,_=admin_page();expect('id="jlms-material-upload"' not in published.decode(),'Published material associations are immutable')
+ _,published,_=admin_page()
+ published_html=published.decode()
+ published_version=json.loads(command('inspect'))['version']
+ expect('id="jlms-material-upload"' not in published_html,'Published material associations are immutable; version='+repr(published_version)+'; upload form='+str('id="jlms-material-upload"' in published_html))
  preview_url='/administrator/index.php?option=com_jlms&view=coursepreview&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&lesson_id='+str(fixture['lesson_id'])
  _,preview_page,_=request(admin,preview_url)
  expect(b'id="jlms-preview-course-materials"' in preview_page and b'Course handout' in preview_page and b'Public sample' not in preview_page and b'Future public sample' not in preview_page,
