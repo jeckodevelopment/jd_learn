@@ -432,12 +432,14 @@ assocExpect(
     ($teacherLinks['it-IT'] ?? '') === 'index.php?option=com_jlms&view=teacher&id=' . $teacherIt . '&lang=it-IT',
     'CORE-13: public language switch resolves the associated teacher profile route'
 );
-$db->updateObject('#__jlms_teachers', (object) ['id' => $teacherIt, 'state' => 0], 'id');
+$teacherState = (object) ['id' => $teacherIt, 'state' => 0];
+$db->updateObject('#__jlms_teachers', $teacherState, 'id');
 assocExpect(
     $helper->getAssociationsForItem($teacherEn, 'teacher') === [],
     'CORE-13: unpublished associated teacher is omitted from language switch'
 );
-$db->updateObject('#__jlms_teachers', (object) ['id' => $teacherIt, 'state' => 1], 'id');
+$teacherState->state = 1;
+$db->updateObject('#__jlms_teachers', $teacherState, 'id');
 assocExpect(
     isset($helper->getAssociationsForItem($teacherEn, 'teacher')['it-IT']),
     'CORE-13: restored teacher translation reappears immediately'
