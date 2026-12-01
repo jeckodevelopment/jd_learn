@@ -177,7 +177,7 @@ if (!$teacherCategoryModel->save([
     'title' => 'CI Association Teachers', 'alias' => 'ci-association-teachers',
     'published' => 1, 'language' => '*', 'access' => 1,
 ])) {
-    throw new \\RuntimeException('Teacher association category fixture failed: ' . $teacherCategoryModel->getError());
+    throw new \RuntimeException('Teacher association category fixture failed: ' . $teacherCategoryModel->getError());
 }
 $teacherCategory = (int) $teacherCategoryModel->getState('category.id');
 $createTeacher = static function (string $title, string $alias, string $tag) use (
@@ -193,7 +193,7 @@ $createTeacher = static function (string $title, string $alias, string $tag) use
         'website' => '', 'language' => $tag, 'access' => 1, 'state' => 1,
         'user_id' => (int) $actor->id,
     ])) {
-        throw new \\RuntimeException('Teacher association profile fixture failed: ' . $model->getError());
+        throw new \RuntimeException('Teacher association profile fixture failed: ' . $model->getError());
     }
     return (int) $model->getState('teacher.id');
 };
