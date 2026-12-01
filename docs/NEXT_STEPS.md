@@ -20,7 +20,7 @@
 
 **Main aggiornato al 29/11/2026:** il registro contiene 214 requisiti e 757 criteri; sviluppo documentato minimo 66,68% (521 implementati, 6 lacune accertate, 230 non verificabili); accettazione manuale Joomla 4,67%, distinta. DOC-03/criterion_03 è stato riconciliato con le illustrazioni integrate (#1130); SCR-06/criterion_01 e SCR-08/criterion_05 risultano implementati sulla base del codice e dei controlli CI (#1132 e questa riconciliazione). CORE-11/content_events resta non verificabile nonostante le tranche #1118, #1127, #1128 e #1131: la copertura complessiva e il collaudo Joomla restano aperti.
 
-**ISC-04 — anteprima Documento (PR #1171 candidata):** aggiunto supporto per lezioni Documento e allegati pubblici selezionati; CI e accettazione Joomla in attesa. Restano escluse le anteprime Audio/Video. La matrice dei criteri non viene promossa sulla sola CI.
+**ISC-04 — anteprima Documento (PR #1171 integrata):** aggiunto supporto per lezioni Documento e allegati pubblici selezionati; CI superata su PHP 8.3/MySQL 8.4, PHP 8.4/MariaDB 10.6 e Chromium. Restano escluse le anteprime Audio/Video e l’accettazione manuale Joomla; la matrice dei criteri resta Parziale.
 
 **MAIL-03 — copertura del producer notifiche (PR [#1121 integrata](https://github.com/jeckodevelopment/jd_learn/pull/1121), 29/11/2026):** la regressione Joomla disposable copre il guard senza migrazione e l’accodamento idempotente dopo migrazione didatticamente significativa. CI standard 4/4 e gate CSV superati. Nessuna modifica runtime, promozione di criteri o variazione percentuale; accettazione Joomla/SMTP resta pendente.
 
