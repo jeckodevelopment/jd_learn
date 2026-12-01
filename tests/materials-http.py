@@ -224,7 +224,7 @@ try:
  lesson_editor_preview='/administrator/index.php?option=com_jlms&task=material.preview&format=raw&course_id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&lesson_id='+str(fixture['lesson_id'])+'&id='+str(lesson_file['id'])
  _,lesson_editor_body,_=request(admin,lesson_editor_preview)
  expect(lesson_editor_body==b'LESSON_PRIVATE_NOTES\n','Authorized document editor preview can read its linked private attachment')
- request(guest,lesson_editor_preview,expected=404)
+ request(guest,lesson_editor_preview,expected=403)
  sample=public_files['Public sample'];future_sample=public_files['Future public sample']
  course_path='/index.php?option=com_jlms&view=course&id='+str(fixture['course_id'])
  _,public_page,_=request(guest,course_path)
