@@ -75,6 +75,28 @@ $app->loadLanguage(
 );
 $app->createExtensionNamespaceMap();
 $db = $container->get(DatabaseInterface::class);
+$testLanguage = new \Joomla\CMS\Table\Language($db);
+if (!$testLanguage->load(['lang_code' => 'fr-FR'])) {
+    $testLanguage->bind([
+        'lang_code' => 'fr-FR',
+        'title' => 'French',
+        'title_native' => 'Français',
+        'sef' => 'fr',
+        'image' => 'fr_fr',
+        'description' => '',
+        'published' => 1,
+        'access' => 1,
+        'ordering' => 3,
+    ]);
+    if (!$testLanguage->check() || !$testLanguage->store()) {
+        throw new \RuntimeException('Question bank content language fixture failed');
+    }
+}
+$testLanguage->published = 1;
+$testLanguage->access = 1;
+if (!$testLanguage->store()) {
+    throw new \RuntimeException('Question bank content language publication failed');
+}
 $userId = (int) $db->setQuery("SELECT id FROM #__users WHERE username = 'cioperator'")->loadResult();
 if (!$userId) {
     throw new \RuntimeException("Test Joomla operator missing.");
