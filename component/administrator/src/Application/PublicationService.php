@@ -277,7 +277,9 @@ final class PublicationService
                 }
                 if (
                     ($lesson->media_asset_id !== null && $lesson->provider_key !== 'html5')
-                    || ((int) $lesson->preview !== 0 && ($lesson->kind !== 'text' || !$rules['public_previews']))
+                    || ((int) $lesson->preview !== 0 && (
+                        !in_array($lesson->kind, ['text', 'document'], true) || !$rules['public_previews']
+                    ))
                     || strlen((string) $lesson->body) > 1048576
                 ) {
                     throw new \DomainException('COM_JLMS_PUBLICATION_UNSUPPORTED');
