@@ -196,14 +196,14 @@ final class MaterialService
         return $file;
     }
 
-    /** Public samples explicitly attached to one public text lesson. */
+    /** Public samples explicitly attached to one public text or document lesson. */
     public function publicLessonPreviewList(int $courseId, int $versionId, int $lessonId): array
     {
         $now = gmdate('Y-m-d H:i:s');
         $q = $this->db->createQuery()->from('#__jlms_attachments AS a')
             ->innerJoin('#__jlms_assets AS f ON f.id = a.asset_id')
             ->innerJoin(("#__jlms_lessons AS l ON l.id = a.lesson_id AND l.course_version_id "
-                . "= a.course_version_id AND l.kind = 'text' AND l.preview = 1"))
+                . "= a.course_version_id AND l.kind IN ('text', 'document') AND l.preview = 1"))
             ->where('a.course_version_id = :version')
                 ->where('a.lesson_id = :lesson')
                 ->where('a.preview = 1 AND a.state = 1')
@@ -218,7 +218,7 @@ final class MaterialService
         return ['items' => $items, 'total' => $total, 'page' => 0, 'limit' => 20];
     }
 
-    /** Public delivery is gated by catalog visibility and the selected text lesson. */
+    /** Public delivery is gated by catalog visibility and the selected text or document lesson. */
     public function publicLessonPreviewDownload(int $courseId, int $versionId, int $lessonId, int $attachmentId): array
     {
         $published = 'published';
@@ -226,7 +226,7 @@ final class MaterialService
         $q = $this->db->createQuery()->select('a.*')->from('#__jlms_attachments AS a')
             ->innerJoin('#__jlms_assets AS f ON f.id = a.asset_id')
             ->innerJoin(("#__jlms_lessons AS l ON l.id = a.lesson_id AND l.course_version_id "
-                . "= a.course_version_id AND l.kind = 'text' AND l.preview = 1"))
+                . "= a.course_version_id AND l.kind IN ('text', 'document') AND l.preview = 1"))
             ->innerJoin(('#__jlms_course_versions AS v ON v.id = a.course_version_id AND '
                 . 'v.course_id = :course AND v.status = :published'))
             ->innerJoin('#__jlms_courses AS c ON c.id = v.course_id AND c.current_version_id = v.id AND c.state = 1')
