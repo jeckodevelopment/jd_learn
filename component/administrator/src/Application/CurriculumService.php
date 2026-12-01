@@ -165,6 +165,7 @@ final class CurriculumService
                 'module_id',
                 'title',
                 'kind',
+                'preview',
                 'provider_key',
                 'media_asset_id',
                 'required',
