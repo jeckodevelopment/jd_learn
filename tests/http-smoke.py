@@ -284,7 +284,8 @@ try:
  }
  expected_shortcut_order=['courses','pathways','course_categories','pathway_categories','teachers','question_bank','certificates','mail_queue','mail_templates','dashboard_mail_variables','custom_fields','video_plugins','dashboard_category_dependencies','dashboard_scheduled_tasks']
  actual_shortcut_order=[identifier.removeprefix('jlms-admin-shortcut-') for identifier in dashboard_shortcuts]
- if actual_shortcut_order!=expected_shortcut_order:raise RuntimeError('Dashboard shortcuts must follow the agreed operational order: '+json.dumps(actual_shortcut_order))
+ if actual_shortcut_order!=expected_shortcut_order:
+  raise RuntimeError('Dashboard shortcuts must follow the agreed operational order: '+json.dumps(actual_shortcut_order))
  # The icon for category dependencies must use a Joomla icon class, not a
  # non-existent icon-folder-tree selector (#394).
  if not re.search(r'id="jlms-admin-shortcut-dashboard_category_dependencies"[^>]*>.*?class="quickicon-icon"[^>]*>\s*<div class="icon-folder"', html, re.S):
@@ -312,16 +313,20 @@ try:
  if len(re.findall(r'class="quickicon-icon"',html)) < len(dashboard_shortcuts):
   raise RuntimeError('Every visible dashboard shortcut must include a Joomla icon')
  for marker in ('jlms-admin-scheduler-health','jlms-admin-configuration-diagnostics','jlms-admin-safe-operations'):
-  if marker in html:raise RuntimeError('Dashboard must not contain expanded diagnostic panels')
+  if marker in html:
+   raise RuntimeError('Dashboard must not contain expanded diagnostic panels')
  diagnostic_url=next(a.get('href') for a in dashboard_page.anchors if a.get('id')=='jlms-admin-shortcut-dashboard_scheduled_tasks')
  if parse_qs(urlparse(diagnostic_url).query).get('layout')!=['diagnostics']:
   raise RuntimeError('Scheduled task tile must open standalone diagnostics')
  _,diagnostic_html=get(urljoin(url,diagnostic_url))
  provider_rows=re.findall(r'<li data-jlms-provider="([^"]+)">',diagnostic_html)
- if provider_rows!=['youtube','vimeo','cloudflarestream','html5']:raise RuntimeError('Diagnostics must preserve all bundled providers: '+json.dumps(provider_rows))
+ if provider_rows!=['youtube','vimeo','cloudflarestream','html5']:
+  raise RuntimeError('Diagnostics must preserve all bundled providers: '+json.dumps(provider_rows))
  for marker in ('jlms-admin-scheduler-health','jlms-admin-configuration-diagnostics','jlms-admin-safe-operations'):
-  if marker not in diagnostic_html:raise RuntimeError('Standalone diagnostics missing '+marker)
- if 'quickicon-linkadd' not in html:raise RuntimeError('Native quick create links are missing')
+  if marker not in diagnostic_html:
+   raise RuntimeError('Standalone diagnostics missing '+marker)
+ if 'quickicon-linkadd' not in html:
+  raise RuntimeError('Native quick create links are missing')
  # A prior plugin-manager search/status must not hide providers on entry from JD Learn.
  get('/administrator/index.php?option=com_plugins&view=plugins&filter[folder]=content&filter[search]=JDLEARN_NO_MATCH&filter[enabled]=0&filter[element]=missing&limitstart=100')
  _,plugin_html=get(urljoin(urljoin(url,Page(html).base or ""),plugin_link))
