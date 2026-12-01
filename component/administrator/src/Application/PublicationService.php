@@ -305,7 +305,9 @@ final class PublicationService
                 ) {
                     throw new \DomainException('COM_JLMS_LESSON_UNREACHABLE');
                 }
-                $lessonFields = $this->snapshotFields($actor, 'com_jlms.lesson', (int) $lesson->id);
+                $materialVersionId = (int) $version->id;
+                $materialLessonId = (int) $lesson->id;
+                $lessonFields = $this->snapshotFields($actor, 'com_jlms.lesson', $materialLessonId);
                 $lesson->fields_snapshot_json = json_encode(
                     ['_schema' => 1, 'fields' => $lessonFields],
                     JSON_THROW_ON_ERROR
@@ -346,8 +348,8 @@ final class PublicationService
                         ->innerJoin('#__jlms_assets AS f ON f.id = a.asset_id')
                         ->where('a.course_version_id = :version')->where('a.lesson_id = :lesson')
                         ->where('a.state = 1')->where('a.preview = 0')->where("f.status = 'ready'")
-                        ->bind(':version', (int) $version->id, ParameterType::INTEGER)
-                        ->bind(':lesson', (int) $lesson->id, ParameterType::INTEGER);
+                        ->bind(':version', $materialVersionId, ParameterType::INTEGER)
+                        ->bind(':lesson', $materialLessonId, ParameterType::INTEGER);
                     if ((int) $this->db->setQuery($materialQuery)->loadResult() < 1) {
                         throw new \DomainException('COM_JLMS_PUBLICATION_EMPTY');
                     }
@@ -364,9 +366,8 @@ final class PublicationService
                         ->innerJoin('#__jlms_assets AS f ON f.id = a.asset_id')->where('a.course_version_id = :version')
                         ->where('a.lesson_id = :lesson')->where('a.state = 1')->where('a.preview = 0')
                         ->where("f.status = 'ready'")->where("f.mime_type IN ('audio/mpeg', 'audio/ogg')")
-                        ->bind(':version', (int) $version
-                            ->id, ParameterType::INTEGER)
-                            ->bind(':lesson', (int) $lesson->id, ParameterType::INTEGER);
+                        ->bind(':version', $materialVersionId, ParameterType::INTEGER)
+                        ->bind(':lesson', $materialLessonId, ParameterType::INTEGER);
                     if ((int) $this->db->setQuery($materialQuery)->loadResult() < 1) {
                         throw new \DomainException('COM_JLMS_AUDIO_MATERIAL_REQUIRED');
                     }
