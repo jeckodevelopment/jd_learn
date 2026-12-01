@@ -79,20 +79,36 @@ if ($mode === 'set-lesson-kind') {
     $kind = (string) ($argv[3] ?? '');
     $preview = $argv[4] ?? null;
     if (!in_array($kind, ['text', 'document'], true) || ($preview !== null && !in_array($preview, ['0', '1'], true))) {
-        throw new \RuntimeException('Invalid lesson fixture kind or preview flag');
+        throw new \\RuntimeException('Invalid lesson fixture kind or preview flag');
     }
     $lessonId = (int) $fixture['lesson_id'];
     if ($lessonId < 1) {
-        throw new \RuntimeException('Test lesson missing');
+        throw new \\RuntimeException('Test lesson missing');
     }
-    $query = $db->createQuery()->update('#__jlms_lessons')->set('kind = :kind')
-        ->where('id = :id')->bind(':kind', $kind)->bind(':id', $lessonId);
-    if ($preview !== null) {
-        $previewValue = (int) $preview;
-        $query->set('preview = :preview')
-            ->bind(':preview', $previewValue, \Joomla\Database\ParameterType::INTEGER);
+    $lesson = $db->setQuery('SELECT l.module_id, l.title, l.required, l.body, l.kind, l.preview, '
+        . 'l.course_version_id, v.course_id, v.revision FROM #__jlms_lessons AS l '
+        . 'INNER JOIN #__jlms_course_versions AS v ON v.id = l.course_version_id WHERE l.id = ' . $lessonId)
+            ->loadObject();
+    if (!$lesson || (int) $lesson->course_id !== (int) $fixture['course_id']) {
+        throw new \\RuntimeException('Test lesson missing');
     }
-    $db->setQuery($query)->execute();
+    $publicPreview = $preview ?? (string) $lesson->preview;
+    if ($lesson->kind === $kind && (string) $lesson->preview === $publicPreview) {
+        echo 'lesson fixture unchanged';
+        exit(0);
+    }
+    $component->getCurriculumService()->saveLesson($app->getIdentity(), [
+        'course_id' => (int) $lesson->course_id,
+        'version_id' => (int) $lesson->course_version_id,
+        'expected_version_revision' => (int) $lesson->revision,
+        'id' => $lessonId,
+        'module_id' => (int) $lesson->module_id,
+        'title' => (string) $lesson->title,
+        'kind' => $kind,
+        'required' => (string) $lesson->required,
+        'body' => (string) $lesson->body,
+        'public_preview' => $publicPreview,
+    ]);
     echo 'lesson fixture updated';
     exit(0);
 }
