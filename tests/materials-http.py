@@ -203,7 +203,6 @@ try:
  document_path=urlparse(unescape(document_link.group(1).decode())).path+'?'+urlparse(unescape(document_link.group(1).decode())).query
  _,document_body,_=request(guest,document_path)
  expect(document_body==b'LESSON_PUBLIC_SAMPLE_CONTENT\n','Document lesson sample is delivered through the protected preview endpoint')
- command('set-lesson-kind','text')
  preview_link=re.search(rb'href="([^"]*task=material\.preview[^"]*)"',preview_page)
  expect(preview_link is not None,'Text lesson preview includes a protected link to its available course material')
  preview_path=urlparse(unescape(preview_link.group(1).decode())).path+'?'+urlparse(unescape(preview_link.group(1).decode())).query
