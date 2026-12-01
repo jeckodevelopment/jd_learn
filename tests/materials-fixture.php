@@ -88,8 +88,9 @@ if ($mode === 'set-lesson-kind') {
     $query = $db->createQuery()->update('#__jlms_lessons')->set('kind = :kind')
         ->where('id = :id')->bind(':kind', $kind)->bind(':id', $lessonId);
     if ($preview !== null) {
+        $previewValue = (int) $preview;
         $query->set('preview = :preview')
-            ->bind(':preview', (int) $preview, \Joomla\Database\ParameterType::INTEGER);
+            ->bind(':preview', $previewValue, \Joomla\Database\ParameterType::INTEGER);
     }
     $db->setQuery($query)->execute();
     echo 'lesson fixture updated';
