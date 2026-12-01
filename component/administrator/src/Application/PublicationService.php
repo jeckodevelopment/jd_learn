@@ -262,6 +262,7 @@ final class PublicationService
         $moduleIds = array_fill_keys(array_column($modules, 'id'), 0);
         // Keyset batches bound memory even on drivers which buffer complete query results.
         $lessons = [];
+        $publicPreviewLessonIds = [];
         $required = 0;
         $initialRequired = 0;
         $lastId = 0;
@@ -447,6 +448,9 @@ final class PublicationService
                 if ((int) $lesson->required === 1 && (int) ($lesson->release_after_days ?? 0) === 0) {
                     $initialRequired++;
                 }
+                $publicPreviewLessonIds[(int) $lesson->id] = $rules['public_previews']
+                    && (int) $lesson->preview === 1
+                    && in_array($lesson->kind, ['text', 'document'], true);
                 $lessons[] = ['id' => (int) $lesson->id, 'module_id' => (int) $lesson->module_id,
                     'logical_key' => $lesson->logical_key, 'title' => $lesson->title, 'ordering'
                         => (int) $lesson->ordering,
@@ -565,7 +569,8 @@ final class PublicationService
             if (
                 ($scanRequired && (($scan['engine'] ?? '') !== 'clamd' || ($scan['result'] ?? '') !== 'clean'))
                 || $attachment['status'] !== 'ready' || !in_array($preview, [0, 1], true)
-                || ($preview === 1 && $attachment['lesson_id'] !== null)
+                || ($preview === 1 && $attachment['lesson_id'] !== null
+                    && !($publicPreviewLessonIds[(int) $attachment['lesson_id']] ?? false))
                 || !\Jlms\Component\Jlms\Administrator\Domain\MaterialAvailability::validStored(
                     $attachment['publish_up'],
                     $attachment['publish_down']
