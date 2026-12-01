@@ -94,8 +94,8 @@ final class Router extends RouterView
         // Some forms post the task in their body rather than in the action URL.
         $bare = !isset($query['view']) && !isset($query['task'])
             && !isset($query['format']) && !isset($query['id']);
-        $teacherCourseContext = $view === 'course' && $this->isTeacherCourseContext($query);
-        if ($taskView === '' && !$bare && !array_key_exists($view, self::CONTEXT_KEYS) && !$teacherCourseContext) {
+        $courseContextMenu = $view === 'course' && $this->isCourseContextQuery($query);
+        if ($taskView === '' && !$bare && !array_key_exists($view, self::CONTEXT_KEYS) && !$courseContextMenu) {
             return parent::preprocess($query);
         }
 
@@ -169,8 +169,7 @@ final class Router extends RouterView
             $item = $this->menu->getItem((int) $query['Itemid']);
             $id = $this->segmentId($query['id'] ?? null);
             if (
-                $id && $this->isTeacherMenu($item)
-                && $this->isContextMenu($item, $this->menuLanguage($query['lang'] ?? '*'), 'course')
+                $id && $this->isCourseContextMenu($item, $this->menuLanguage($query['lang'] ?? '*'))
             ) {
                 unset($query['view'], $query['id']);
 
@@ -205,8 +204,8 @@ final class Router extends RouterView
         $view = $segments[0] ?? '';
         $active = $this->menu->getActive();
         if (
-            $view === 'course' && count($segments) === 2 && $this->isTeacherMenu($active)
-            && $this->isContextMenu($active, $this->menuLanguage('*'), 'course')
+            $view === 'course' && count($segments) === 2
+            && $this->isCourseContextMenu($active, $this->menuLanguage('*'))
         ) {
             $id = $this->segmentId($segments[1]);
             if ($id) {
@@ -253,19 +252,21 @@ final class Router extends RouterView
         return $languages[$language]->lang_code ?? $language;
     }
 
-    private function isTeacherMenu($item): bool
+    private function isCourseContextMenu($item, string $language): bool
     {
-        return is_object($item) && in_array($item->query['view'] ?? '', ['teacher', 'teachers'], true);
+        return is_object($item)
+            && in_array($item->query['view'] ?? '', ['categories', 'category', 'pathways', 'pathway',
+                'teachers', 'teacher'], true)
+            && $this->isContextMenu($item, $language, 'course');
     }
 
-    private function isTeacherCourseContext(array $query): bool
+    private function isCourseContextQuery(array $query): bool
     {
         $item = isset($query['Itemid'])
             ? $this->menu->getItem((int) $query['Itemid'])
             : $this->menu->getActive();
 
-        return $this->isTeacherMenu($item)
-            && $this->isContextMenu($item, $this->menuLanguage($query['lang'] ?? '*'), 'course');
+        return $this->isCourseContextMenu($item, $this->menuLanguage($query['lang'] ?? '*'));
     }
 
     private function matchesMenuView($item, array $query): bool
