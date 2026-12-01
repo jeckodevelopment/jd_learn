@@ -68,6 +68,19 @@ $factory = $component->getMVCFactory();
 
 
 $mode = $argv[2] ?? '';
+if ($mode === 'set-lesson-kind') {
+    $fixture = json_decode(file_get_contents(dirname($root) . '/materials-fixture.json'), true, 16, JSON_THROW_ON_ERROR);
+    $kind = (string) ($argv[3] ?? '');
+    if (!in_array($kind, ['text', 'document'], true)) {
+        throw new \RuntimeException('Invalid lesson fixture kind');
+    }
+    $lessonId = (int) $fixture['lesson_id'];
+    $query = $db->createQuery()->update('#__jlms_lessons')->set('kind = :kind')
+        ->where('id = :id')->bind(':kind', $kind)->bind(':id', $lessonId);
+    $db->setQuery($query)->execute();
+    echo "lesson kind updated\\n";
+    exit(0);
+}
 if ($mode === 'configure') {
     $changes = json_decode($argv[3] ?? '{}', true, 8, JSON_THROW_ON_ERROR);
     $allowed = ['material_storage_root', 'material_max_mib', 'material_scan_required',
