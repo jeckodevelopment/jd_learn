@@ -246,6 +246,7 @@ final class Router extends RouterView
             $view === '' => array_merge(self::LEARNING_MENUS, self::PERSONAL_MENUS, self::TEACHER_MENUS),
             in_array($view, self::PERSONAL_MENUS, true) => array_merge(self::PERSONAL_MENUS, self::LEARNING_MENUS),
             in_array($view, ['teacher', 'teacheredit'], true) => self::TEACHER_MENUS,
+            $view === 'course' => array_merge(self::LEARNING_MENUS, ['teachers', 'teacher']),
             default => self::LEARNING_MENUS,
         };
 
