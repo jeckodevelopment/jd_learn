@@ -94,7 +94,8 @@ final class Router extends RouterView
         // Some forms post the task in their body rather than in the action URL.
         $bare = !isset($query['view']) && !isset($query['task'])
             && !isset($query['format']) && !isset($query['id']);
-        if ($taskView === '' && !$bare && !array_key_exists($view, self::CONTEXT_KEYS)) {
+        $courseContextMenu = $view === 'course' && $this->isCourseContextQuery($query);
+        if ($taskView === '' && !$bare && !array_key_exists($view, self::CONTEXT_KEYS) && !$courseContextMenu) {
             return parent::preprocess($query);
         }
 
@@ -164,6 +165,17 @@ final class Router extends RouterView
     public function build(&$query)
     {
         $view = $query['view'] ?? '';
+        if ($view === 'course' && isset($query['Itemid'])) {
+            $item = $this->menu->getItem((int) $query['Itemid']);
+            $id = $this->segmentId($query['id'] ?? null);
+            if (
+                $id && $this->isCourseContextMenu($item, $this->menuLanguage($query['lang'] ?? '*'))
+            ) {
+                unset($query['view'], $query['id']);
+
+                return ['course', (string) $id];
+            }
+        }
         if (array_key_exists($view, self::CONTEXT_KEYS) && isset($query['Itemid'])) {
             $item = $this->menu->getItem((int) $query['Itemid']);
             $key = self::CONTEXT_KEYS[$view];
@@ -191,6 +203,17 @@ final class Router extends RouterView
     {
         $view = $segments[0] ?? '';
         $active = $this->menu->getActive();
+        if (
+            $view === 'course' && count($segments) === 2
+            && $this->isCourseContextMenu($active, $this->menuLanguage('*'))
+        ) {
+            $id = $this->segmentId($segments[1]);
+            if ($id) {
+                $segments = [];
+
+                return ['view' => 'course', 'id' => $id];
+            }
+        }
         if (
             array_key_exists($view, self::CONTEXT_KEYS)
             && $this->isContextMenu($active, $this->menuLanguage('*'), $view)
@@ -229,6 +252,23 @@ final class Router extends RouterView
         return $languages[$language]->lang_code ?? $language;
     }
 
+    private function isCourseContextMenu($item, string $language): bool
+    {
+        return is_object($item)
+            && in_array($item->query['view'] ?? '', ['categories', 'category', 'pathways', 'pathway',
+                'teachers', 'teacher'], true)
+            && $this->isContextMenu($item, $language, 'course');
+    }
+
+    private function isCourseContextQuery(array $query): bool
+    {
+        $item = isset($query['Itemid'])
+            ? $this->menu->getItem((int) $query['Itemid'])
+            : $this->menu->getActive();
+
+        return $this->isCourseContextMenu($item, $this->menuLanguage($query['lang'] ?? '*'));
+    }
+
     private function matchesMenuView($item, array $query): bool
     {
         $view = $query['view'] ?? '';
@@ -246,6 +286,7 @@ final class Router extends RouterView
             $view === '' => array_merge(self::LEARNING_MENUS, self::PERSONAL_MENUS, self::TEACHER_MENUS),
             in_array($view, self::PERSONAL_MENUS, true) => array_merge(self::PERSONAL_MENUS, self::LEARNING_MENUS),
             in_array($view, ['teacher', 'teacheredit'], true) => self::TEACHER_MENUS,
+            $view === 'course' => array_merge(self::LEARNING_MENUS, ['teachers', 'teacher']),
             default => self::LEARNING_MENUS,
         };
 

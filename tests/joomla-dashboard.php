@@ -512,7 +512,7 @@ try {
      $menus[$tag] = (int)$table->id;
  }
  $learningMenus = [];
- foreach (['courses', 'course'] as $view) {
+ foreach (['courses', 'course', 'categories', 'pathways'] as $view) {
      $alias = 'learning-menu-' . $view;
      $table = new \Joomla\CMS\Table\Menu($db);
      $table->setLocation(1, 'last-child');
