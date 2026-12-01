@@ -145,6 +145,12 @@ namespace {
     $routes = [
         ['course', 'quiz', 42],
         ['courses', 'classroom', 42],
+        ['categories', 'classroom', 42],
+        ['category', 'classroom', 42],
+        ['pathways', 'classroom', 42],
+        ['pathway', 'classroom', 42],
+        ['teacher', 'course', 42],
+        ['teachers', 'course', 42],
         ['course', 'lessonpreview', null],
         ['dashboard', 'mycourses', null],
         ['dashboard', 'mycertificates', null],
