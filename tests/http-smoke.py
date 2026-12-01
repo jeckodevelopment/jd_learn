@@ -321,7 +321,8 @@ try:
  _,diagnostic_html=get(urljoin(url,diagnostic_url))
  if 'id="toolbar-back-to-dashboard"' not in diagnostic_html and 'id="back-to-dashboard"' not in diagnostic_html:
   # Joomla emits the toolbar button name in the toolbar markup.
-  if 'back-to-dashboard' not in diagnostic_html:raise RuntimeError('Diagnostics return must be in native toolbar')
+  if 'back-to-dashboard' not in diagnostic_html:
+   raise RuntimeError('Diagnostics return must be in native toolbar')
  config_panel=re.search(r'<details\b[^>]*id="jlms-admin-configuration-diagnostics"[^>]*>',diagnostic_html)
  if not config_panel or re.search(r'\bopen\b',config_panel.group(0)):
   raise RuntimeError('Configuration checks must be collapsible and initially closed')
