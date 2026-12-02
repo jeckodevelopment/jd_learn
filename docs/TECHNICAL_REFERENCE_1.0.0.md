@@ -1,4 +1,4 @@
-# JD Learn 0.64.28-dev — riferimento tecnico per manutentori (DOC-04)
+# JD Learn 0.64.29-dev — riferimento tecnico per manutentori (DOC-04)
 
 > Ambito: implementazione della **build di sviluppo 0.64.28-dev** letta nel repository. Non è un verbale di accettazione della 1.0.0. I comandi che modificano un sito sono indicati come operazioni amministrative da eseguire solo dopo un backup; non eseguire SQL di esempio su produzione.
 
