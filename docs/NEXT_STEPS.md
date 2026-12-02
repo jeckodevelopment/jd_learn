@@ -1,3 +1,5 @@
+**JD Learn 0.64.47-dev — CERT-02/04:** emissione attestati serializzata sulla riga iscrizione e lettura corrente del vincolo univoco nella transazione del producer, anche se il producer ha già aperto uno snapshot precedente; regressione Joomla con recupero amministrativo da un processo separato e replay senza nuovi documenti o modifica degli snapshot. CI e collaudo manuale pendenti; requisiti ancora parziali.
+
 **JD Learn 0.64.46-dev — SCR-02:** la ricollocazione esplicita richiede un riepilogo delle dipendenze ancora valido; token HMAC associato a utente, categoria e membership dei riferimenti diretti, confronto dei record bloccati nella transazione e rifiuto HTTP 409 dei riepiloghi obsoleti o mancanti. Regressioni su sostituzione a parità di conteggio e nessuna mutazione; CI e collaudo manuale pendenti. SCR-02 resta parziale.
 
 **JD Learn 0.64.45-dev — EDGE-12/09:** validazione degli hostname DNS locali e di tutte le origini remote Stream, rifiuto di URL HLS con query/frammenti inattesi, regressioni su sintassi e diagnostica. CI e collaudo con provider reale pendenti; EDGE-12 resta parziale.

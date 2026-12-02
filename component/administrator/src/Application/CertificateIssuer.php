@@ -17,12 +17,27 @@ final class CertificateIssuer
     {
     }
 
+    /**
+     * Called within the producer's transaction. Serialize issuance on the
+     * enrollment, including callers that already hold that row lock.
+     */
     public function issueForCompletedEnrollment(
         int $enrollmentId,
         int $courseVersionId,
         string $completedAt,
         bool $explicitAdminRecovery = false
     ): bool {
+        $lock = $this->db->createQuery()->select('id')->from('#__jlms_enrollments')
+            ->where('id = :enrollment')->where('course_version_id = :version')
+            ->where('completed_at = :completed')
+            ->bind(':enrollment', $enrollmentId, ParameterType::INTEGER)
+            ->bind(':version', $courseVersionId, ParameterType::INTEGER)
+            ->bind(':completed', $completedAt);
+        $lock->setQuery((string) $lock . ' FOR UPDATE');
+        if (!(int) $this->db->setQuery($lock)->loadResult()) {
+            return false;
+        }
+
         $q = $this->db->createQuery()->select(('e.id, e.user_id, e.course_id, e.course_version_id, e.completed_at, '
             . 'u.name, u.email, u.params AS user_params, c.title, c.params_json, '
             . 'c.language, v.title_snapshot, v.rules_json'))
@@ -56,6 +71,10 @@ final class CertificateIssuer
             ->where('enrollment_id = :enrollment')->where('course_version_id = :version')
             ->bind(':enrollment', $enrollmentId, ParameterType::INTEGER)
                 ->bind(':version', $courseVersionId, ParameterType::INTEGER);
+        // A producer can have opened a consistent read view before another
+        // transaction issued the certificate. Read the unique key currently,
+        // under the enrollment lock, rather than trusting that old snapshot.
+        $existing->setQuery((string) $existing . ' FOR UPDATE');
         if ((int) $this->db->setQuery($existing)->loadResult() > 0) {
             return false;
         }
