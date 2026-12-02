@@ -1331,6 +1331,15 @@ Atteso: i dati editoriali e il campo tornano a “Valore A”; lo stato del cors
 
 La regressione automatica è integrata dalla PR [#268](https://github.com/jeckodevelopment/jd_learn/pull/268); CI standard 4/4 nel [run 43201132206](https://github.com/jeckodevelopment/jd_learn/actions/runs/43201132206). La prova Joomla della schermata Content History resta da eseguire.
 
+### Campo Joomla multiplo con un solo valore
+
+1. Crea nel contesto Corsi un campo nativo multiplo e assegnagli un solo valore, quindi salva una revisione del corso.
+2. Sostituisci quel valore con un'altra scelta e ripristina la revisione precedente da **Versioni**.
+3. Verifica che il solo valore originario sia ripristinato, che Joomla mantenga il campo nel formato multiplo e che il normale controllo ACL continui ad applicarsi.
+4. Verifica che lo stato del corso, la versione didattica attiva, le iscrizioni e i progressi restino invariati.
+
+La regressione automatica per il campo multiplo a valore singolo è nella CI associata alla candidata 0.64.29-dev; il collaudo sul sito Joomla resta da eseguire.
+
 ## IMP-02 — modalità corso di sola consultazione (AUT-03 / EDGE-02)
 
 **Comportamenti da testare in Joomla**
