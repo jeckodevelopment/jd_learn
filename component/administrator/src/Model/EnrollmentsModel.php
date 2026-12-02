@@ -7,9 +7,8 @@ namespace Jlms\Component\Jlms\Administrator\Model;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\Model\ListModel;
 
-final class EnrollmentsModel extends ListModel
+final class EnrollmentsModel extends PaginatedListModel
 {
     protected function populateState($ordering = "e.id", $direction = "DESC")
     {
