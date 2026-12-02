@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Administrator\Model;
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\CMS\User\User;
 use Joomla\Database\ParameterType;
 
-final class PathwaysModel extends ListModel
+final class PathwaysModel extends PaginatedListModel
 {
     private const FILTERS = ['search', 'pathway_state', 'category_id', 'access', 'language'];
     private const ORDERS = [
