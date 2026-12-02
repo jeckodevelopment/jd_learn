@@ -29,6 +29,14 @@ final class Provider extends AbstractFoundationProvider
         return 'cloudflarestream';
     }
 
+    /** Exact ASCII hostname, never a URL, wildcard, or malformed DNS label. */
+    private static function validHostname(mixed $host): bool
+    {
+        return is_string($host)
+            && preg_match('/\A(?=.{1,253}\z)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\z/D', $host) === 1
+            && filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) !== false;
+    }
+
     private function configuration(): array
     {
         $c = $this->config;
@@ -37,8 +45,7 @@ final class Provider extends AbstractFoundationProvider
             || !preg_match('/\A[a-f0-9]{32}\z/D', (string) ($c['account_id'] ?? ''))
             || !preg_match('/\Acustomer-[a-z0-9]{1,80}\.cloudflarestream\.com\z/D', (string)
                 ($c['playback_domain'] ?? ''))
-            || !preg_match('/\A(?=.{1,253}\z)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\z/D', (string) ($c['site_host'] ?? ''))
-            || str_contains($c['site_host'], '..') || !$this->secrets || !$this->transport
+            || !self::validHostname($c['site_host'] ?? null) || !$this->secrets || !$this->transport
         ) {
             throw new \RuntimeException('COM_JLMS_VIDEO_CONFIGURATION', 503);
         }
@@ -139,6 +146,7 @@ final class Provider extends AbstractFoundationProvider
         if (
             !$url || ($url['scheme'] ?? '') !== 'https' || ($url['host'] ?? '') !== $c['playback_domain']
             || isset($url['user']) || isset($url['pass']) || isset($url['port'])
+            || isset($url['query']) || isset($url['fragment'])
             || ($url['path'] ?? '') !== '/' . $source->reference . '/manifest/video.m3u8'
         ) {
             throw new \RuntimeException('COM_JLMS_VIDEO_CONFIGURATION', 503);
@@ -152,7 +160,7 @@ final class Provider extends AbstractFoundationProvider
             throw new \RuntimeException('COM_JLMS_VIDEO_ORIGIN_REJECTED', 503);
         }
         foreach ($origins as $origin) {
-            if (!is_string($origin) || $origin === '' || str_contains($origin, '*')) {
+            if (!self::validHostname($origin)) {
                 throw new \RuntimeException('COM_JLMS_VIDEO_ORIGIN_REJECTED', 503);
             }
         }

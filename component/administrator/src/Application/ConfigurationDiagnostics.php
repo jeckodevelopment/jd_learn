@@ -148,7 +148,7 @@ final class ConfigurationDiagnostics
         $endpointsValid = preg_match('/\\A[a-f0-9]{32}\\z/D', $account) === 1
             && preg_match('/\\Acustomer-[a-z0-9]{1,80}\\.cloudflarestream\\.com\\z/D', $domain) === 1
             && preg_match('/\\A(?=.{1,253}\\z)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\\z/D', $host) === 1
-            && !str_contains($host, '..');
+            && filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) !== false;
         $add(
             'COM_JLMS_CF_ENDPOINTS_LABEL',
             $endpointsValid ? 'COM_JLMS_CF_SETTINGS_VALID' : 'COM_JLMS_CF_SETTINGS_INVALID',
