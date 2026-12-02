@@ -229,6 +229,9 @@ try:
  course_path='/index.php?option=com_jlms&view=course&id='+str(fixture['course_id'])
  _,public_page,_=request(guest,course_path)
  expect(b'id="jlms-course-materials"' in public_page and b'Public sample' in public_page and b'Course handout' not in public_page and b'Lesson handout' not in public_page and b'Future public sample' not in public_page,'Guest course page shows only explicitly public, currently available course material')
+ _,last_public_material_page,_=request(guest,course_path+'&course_material_page=10000')
+ expect(b'Public sample' in last_public_material_page,
+        'Out-of-range public material page clamps to the last available page')
  public_url='/index.php?option=com_jlms&task=attachment.publicpreview&format=raw&course_id='+str(fixture['course_id'])+'&id='
  _,public_body,public_headers=request(guest,public_url+str(sample['id']))
  expect(public_body==b'PUBLIC_SAMPLE_CONTENT\n' and 'no-store' in public_headers.get('Cache-Control','') and 'noindex, nofollow' in public_headers.get('X-Robots-Tag',''),'Explicit course preview is downloadable without exposing the private asset path')
@@ -270,6 +273,10 @@ try:
  form=next(f for f in Page(body.decode()).forms if f['id']=='jlms-start-form');classroom,body,_=request(student,urljoin(url,form['action']),fields=form['fields'])
  enrollment=int(re.search(rb'data-enrollment-id="([1-9][0-9]*)"',body).group(1))
  expect(b'id="jlms-classroom-course-materials"' in body and b'id="jlms-lesson-resources"' in body and b'Course handout' in body and b'Lesson handout' in body and b'Scheduled handout' not in body,'Classroom separates resources and hides materials before their start date')
+ classroom_materials_path='/index.php?option=com_jlms&view=classroom&id='+str(enrollment)+'&lesson_id='+str(fixture['lesson_id'])+'&course_material_page=10000&lesson_material_page=10000'
+ _,last_classroom_material_page,_=request(student,classroom_materials_path)
+ expect(b'Course handout' in last_classroom_material_page and b'Lesson handout' in last_classroom_material_page,
+        'Out-of-range course and lesson material pages clamp to their last available pages')
  download='/index.php?option=com_jlms&task=attachment.download&format=raw&enrollment_id='+str(enrollment)+'&id='+str(first['id'])
  _,binary,headers=request(student,download);expect(binary==b'NEW_PRIVATE_NOTES\n','Authorised download is exact')
  pdf_id=next(f['id'] for f in files() if f['title']=='PDF handout')
