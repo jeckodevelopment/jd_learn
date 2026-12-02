@@ -491,6 +491,21 @@ $filteredPathways = array_map(
     $pathwayListItems(['search' => 'CI learning pathway'])
 );
 $check(in_array($pathwayId, $filteredPathways, true), 'CORE-20: pathway list searches titles');
+$stalePathwayList = $component->getMVCFactory()->createModel('Pathways', 'Administrator', ['ignore_request' => true]);
+$stalePathwayList->setCurrentUser($operator);
+$stalePathwayList->setState('filter.pathway_state', 'active');
+$stalePathwayList->setState('filter.search', 'CI learning pathway');
+$stalePathwayList->setState('list.limit', 1);
+$stalePathwayList->setState('list.start', 100);
+$stalePathwayItems = $stalePathwayList->getItems();
+$check(
+    is_array($stalePathwayItems) && count($stalePathwayItems) === 1
+    && (int)$stalePathwayItems[0]->id === $pathwayId
+    && (int)$stalePathwayList->getState('list.start') === 0,
+    'CORE-20: out-of-range pathway pagination returns the last available row'
+);
+$stalePathwayList->getPagination();
+$check((int)$stalePathwayList->getState('list.start') === 0, 'CORE-20: pathway pagination state matches its items');
 $filteredPathways = array_map(
     static fn($item): int => (int) $item->id,
     $pathwayListItems(['search' => (string) $pathwayId])
