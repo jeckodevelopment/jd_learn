@@ -277,10 +277,14 @@ foreach (
 }
 editorialExpect($repeatableHistory !== null, 'Content History stores every repeatable field value');
 $setHistoryFieldValues(['HISTORY_MULTI_CHANGED']);
-editorialExpect($model->loadHistory((int) $repeatableHistory->version_id),
-    'Content History restores repeatable field values through the guarded save');
-editorialExpect($historyFieldValues() === ['HISTORY_MULTI_A', 'HISTORY_MULTI_B'],
-    'Content History restores the complete repeatable field value set');
+editorialExpect(
+    $model->loadHistory((int) $repeatableHistory->version_id),
+    'Content History restores repeatable field values through the guarded save'
+);
+editorialExpect(
+    $historyFieldValues() === ['HISTORY_MULTI_A', 'HISTORY_MULTI_B'],
+    'Content History restores the complete repeatable field value set'
+);
 
 $historyCheckoutUserId = (int) $db->setQuery(
     'SELECT id FROM #__users WHERE id <> ' . (int) $app->getIdentity()->id . ' ORDER BY id LIMIT 1'
