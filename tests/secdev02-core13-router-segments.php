@@ -215,7 +215,7 @@ namespace {
     }
     // A keyed menu is valid only for the same resource ID. Never reuse
     // a dedicated menu for another teacher, quiz, classroom, or editor route.
-    foreach (['teacher', 'teacheredit', 'classroom', 'quiz'] as $view) {
+    foreach (['course', 'teacher', 'teacheredit', 'classroom', 'quiz'] as $view) {
         $source = (object) [
             'id' => 17,
             'component' => 'com_jlms',
