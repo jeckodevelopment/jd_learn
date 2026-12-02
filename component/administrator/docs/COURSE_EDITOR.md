@@ -16,7 +16,7 @@ Nella scheda Materiali di una versione in bozza, **Collega materiale esistente**
 
 Aprire Corsi → Modifica, cambiare titolo, descrizioni, immagine, docenti, accessi o calendario e scegliere Salva oppure Salva e chiudi. Il corso pubblicato resta pubblicato. Le correzioni editoriali aggiornano la scheda pubblica e vengono registrate nello storico Joomla.
 
-Il pulsante Versioni apre Content History di Joomla per confrontare le revisioni editoriali e ripristinarle. Il ripristino passa dagli stessi controlli del salvataggio, con permessi, blocco modifica e revisione corrente. La nota di versione può descrivere l’intervento. La configurazione del componente permette di abilitare lo storico e definirne il limite. Il ripristino editoriale conserva la versione didattica attiva e le assegnazioni degli iscritti.
+Il pulsante Versioni apre Content History di Joomla per confrontare le revisioni editoriali e ripristinarle. Il ripristino passa dagli stessi controlli del salvataggio, con permessi, blocco modifica e revisione corrente. La nota di versione può descrivere l’intervento. La configurazione del componente permette di abilitare lo storico e definirne il limite. I valori dei campi personalizzati autorizzati vengono registrati insieme alla revisione; per i campi Joomla configurati come multipli si conserva anche la forma array quando è selezionato un solo valore. Il ripristino editoriale conserva la versione didattica attiva e le assegnazioni degli iscritti.
 
 ## Campi personalizzati del corso
 
