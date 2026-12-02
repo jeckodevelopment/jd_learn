@@ -494,6 +494,8 @@ final class CertificateService
         $countQuery = clone $where;
         $countQuery->clear('select')->select('COUNT(*)');
         $total = (int) $this->db->setQuery($countQuery)->loadResult();
+        $lastOffset = $total > 0 ? intdiv($total - 1, $limit) * $limit : 0;
+        $offset = min($offset, $lastOffset);
         $query = clone $where;
         $query->clear('select')->select(('c.id AS certificate_id, d.id AS document_id, d.serial, d.status, '
             . 'd.issued_at, d.revoked_at, d.identity_snapshot_json'))
