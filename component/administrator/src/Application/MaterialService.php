@@ -113,6 +113,7 @@ final class MaterialService
         }
         $count = clone $q;
         $total = (int) $this->db->setQuery($count->select('COUNT(*)'))->loadResult();
+        $page = min($page, max(0, (int) ceil($total / 20) - 1));
         $q->select(('a.id, a.title, a.description, a.lesson_id, a.ordering, a.state, '
             . 'a.preview, a.publish_up, a.publish_down, a.revision, '
             . 'f.original_name, f.mime_type, f.byte_size, f.status'))
@@ -166,6 +167,7 @@ final class MaterialService
             ->bind(':course', $courseId, ParameterType::INTEGER)->bind(':version', $versionId, ParameterType::INTEGER)
             ->bind(':published', $published)->bind(':nowUp', $now)->bind(':nowDown', $now);
         $total = (int) $this->db->setQuery((clone $query)->select('COUNT(*)'))->loadResult();
+        $page = min($page, max(0, (int) ceil($total / 20) - 1));
         $items = $this->db->setQuery((clone $query)->select(('a.id, a.title, a.description, a.ordering, '
             . 'a.publish_up, a.publish_down, f.original_name, f.mime_type, f.byte_size'))
             ->order('a.ordering, a.id'), $page * 20, 20)->loadObjectList();

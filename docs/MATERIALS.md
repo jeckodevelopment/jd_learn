@@ -10,7 +10,7 @@ Nella bozza è possibile collegare lo stesso materiale a un altro ambito del cor
 
 ## Elenco amministrativo per ambito
 
-La gestione dei materiali mostra per default corso e tutte le lezioni della versione selezionata. Il filtro consente di restringere l’elenco ai soli materiali del corso o a una singola lezione. Il conteggio e la paginazione si riferiscono all’ambito selezionato; i collegamenti di pagina mantengono il filtro. Un ID lezione appartenente a un’altra versione viene rifiutato. Le azioni di modifica, sostituzione, rimozione e riuso continuano a rivalidare versione, permessi e collegamento lato server.
+La gestione dei materiali mostra per default corso e tutte le lezioni della versione selezionata. Il filtro consente di restringere l’elenco ai soli materiali del corso o a una singola lezione. Il conteggio e la paginazione si riferiscono all’ambito selezionato; i collegamenti di pagina mantengono il filtro. Se un URL richiede una pagina oltre l’ultima disponibile, l’elenco torna all’ultima pagina valida invece di mostrare un elenco vuoto. La stessa regola vale per i materiali dell’aula (corso e lezione) e per le anteprime pubbliche della scheda corso. Un ID lezione appartenente a un’altra versione viene rifiutato. Le azioni di modifica, sostituzione, rimozione e riuso continuano a rivalidare versione, permessi e collegamento lato server.
 
 ## Anteprima editoriale in sola lettura
 
