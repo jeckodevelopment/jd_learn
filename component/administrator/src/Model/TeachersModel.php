@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Administrator\Model;
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\ParameterType;
 use Jlms\Component\Jlms\Administrator\Application\CourseEditorAccess;
 
-final class TeachersModel extends ListModel
+final class TeachersModel extends PaginatedListModel
 {
     private const FILTERS = ['search', 'published', 'language', 'created_by'];
     private const ORDERS = [
