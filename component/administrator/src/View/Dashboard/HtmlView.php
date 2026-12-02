@@ -332,7 +332,7 @@ final class HtmlView extends BaseHtmlView
             $addShortcut(
                 'COM_JLMS_DASHBOARD_GROUP_CONFIGURATION',
                 'COM_JLMS_DASHBOARD_DIAGNOSTICS',
-                'icon-stethoscope',
+                'fas fa-stethoscope',
                 'index.php?option=com_jlms&view=dashboard&layout=diagnostics'
             );
         }
