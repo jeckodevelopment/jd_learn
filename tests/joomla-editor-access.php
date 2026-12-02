@@ -276,10 +276,13 @@ $asset->store();
 try {
     $recordDenied = false;
     try {
-        $component->getCategoryReassignmentService()->reassign(
+        $service = $component->getCategoryReassignmentService();
+        $review = $service->inspect($user, $categories['allowed']);
+        $service->reassign(
             $user,
             $categories['allowed'],
-            ['courses' => $categories['other']]
+            ['courses' => $categories['other']],
+            $review['review_token']
         );
     } catch (\RuntimeException $error) {
         $recordDenied = $error->getCode() === 403;
