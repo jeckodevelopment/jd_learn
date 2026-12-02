@@ -263,7 +263,7 @@ final class QuestionBankService
         return ['items' => $items, 'next_cursor' => count($candidates) === 100 || count($items) === 20 ? $cursor : 0];
     }
 
-    /** Native administration list: filters and pagination apply after the per-question ACL check. */
+    /** Native administration list: ACL-filtered rows are paginated and stale offsets resolve to the last page. */
     public function adminListing(
         User $identity,
         array $filters,
