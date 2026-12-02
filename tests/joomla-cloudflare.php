@@ -321,6 +321,84 @@ $grant = $service->playback($student, "en-GB", $enrollment, $lesson, true);
 streamExpect($grant["expires_at"] === intdiv($now, 1000) + 25, "enrollment end bounds issued token");
 $enrollmentRow->ends_at = null;
 $db->updateObject("#__jlms_enrollments", $enrollmentRow, "id", true);
+
+// EDGE-12: the earliest teaching deadline bounds both issuance and renewal.
+// The disposable fixture changes stored windows directly, never a production course.
+$editionId = (int) $db->setQuery(
+    "SELECT edition_id FROM #__jlms_enrollments WHERE id=" . $enrollment,
+)->loadResult();
+$editionRow = (object) ["id" => $editionId, "ends_at" => null];
+$lessonRow = (object) ["id" => $lesson, "publish_down" => null];
+$referenceTime = intdiv($now, 1000);
+try {
+    foreach ([[30, 45, 50], [45, 30, 50], [45, 50, 30]] as [$lessonEnd, $editionEnd, $enrollmentEnd]) {
+        $lessonRow->publish_down = gmdate("Y-m-d H:i:s", $referenceTime + $lessonEnd);
+        $editionRow->ends_at = gmdate("Y-m-d H:i:s", $referenceTime + $editionEnd);
+        $enrollmentRow->ends_at = gmdate("Y-m-d H:i:s", $referenceTime + $enrollmentEnd);
+        $db->updateObject("#__jlms_lessons", $lessonRow, "id");
+        $db->updateObject("#__jlms_editions", $editionRow, "id");
+        $db->updateObject("#__jlms_enrollments", $enrollmentRow, "id");
+        $bounded = $service->playback($student, "en-GB", $enrollment, $lesson, true);
+        $request = json_decode($remote->calls[array_key_last($remote->calls)]["body"], true, 16, JSON_THROW_ON_ERROR);
+        streamExpect(
+            $bounded["expires_at"] === $referenceTime + 30 && $request["exp"] === $referenceTime + 30,
+            "EDGE-12: earliest lesson, edition or enrollment deadline bounds provider request and grant",
+        );
+    }
+
+    $lessonRow->publish_down = gmdate("Y-m-d H:i:s", $referenceTime + 30);
+    $editionRow->ends_at = gmdate("Y-m-d H:i:s", $referenceTime + 45);
+    $enrollmentRow->ends_at = gmdate("Y-m-d H:i:s", $referenceTime + 50);
+    $db->updateObject("#__jlms_lessons", $lessonRow, "id");
+    $db->updateObject("#__jlms_editions", $editionRow, "id");
+    $db->updateObject("#__jlms_enrollments", $enrollmentRow, "id");
+    $bounded = $service->playback($student, "en-GB", $enrollment, $lesson, true);
+    $now += 16000;
+    $renewBounded = $service->renew(
+        $student,
+        "en-GB",
+        $enrollment,
+        $lesson,
+        $bounded["session_id"],
+        $bounded["source_revision"],
+        true,
+    );
+    streamExpect(
+        $renewBounded["expires_at"] === $referenceTime + 30,
+        "EDGE-12: renewal cannot extend beyond the lesson deadline",
+    );
+
+    $lessonRow->publish_down = "2000-01-01 00:00:00";
+    $db->updateObject("#__jlms_lessons", $lessonRow, "id");
+    $callsBeforeClosed = count($remote->calls);
+    streamDenied(
+        fn() => $service->playback($student, "en-GB", $enrollment, $lesson, true),
+        "COM_JLMS_LESSON_CLOSED",
+    );
+    streamDenied(
+        fn() => $service->renew(
+            $student,
+            "en-GB",
+            $enrollment,
+            $lesson,
+            $bounded["session_id"],
+            $bounded["source_revision"],
+            true,
+        ),
+        "COM_JLMS_LESSON_CLOSED",
+    );
+    streamExpect(count($remote->calls) === $callsBeforeClosed, "EDGE-12: closed lesson makes no provider request");
+} finally {
+    $lessonRow->publish_down = null;
+    $editionRow->ends_at = null;
+    $enrollmentRow->ends_at = null;
+    $db->updateObject("#__jlms_lessons", $lessonRow, "id", true);
+    $db->updateObject("#__jlms_editions", $editionRow, "id", true);
+    $db->updateObject("#__jlms_enrollments", $enrollmentRow, "id", true);
+}
+$unbounded = $service->playback($student, "en-GB", $enrollment, $lesson, true);
+streamExpect($unbounded["expires_at"] === intdiv($now, 1000) + 60, "EDGE-12: open windows preserve configured TTL");
+
 echo json_encode(
     [
         "stream_integration_checks" => $checks,

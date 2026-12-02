@@ -14,7 +14,7 @@ Il plugin base `plg_jlmsvideo_cloudflarestream` supporta video on demand e token
 | `renew_before_seconds` | Positivo e inferiore al TTL, default120 |
 | `remote_timeout` | 1–10 secondi per richiesta, default5 |
 
-La dashboard amministrativa esegue controlli locali read-only: formato di account ID, dominio, hostname, riferimento al segreto (solo formato), limiti TTL/rinnovo e timeout. Non legge valori segreti, non prova la presenza della variabile ambiente e non contatta Cloudflare. Lo stato delle protezioni remote resta **non verificato**: sull'account occorre controllare `requireSignedURLs=true` e `allowedOrigins` con l'hostname esatto.
+La dashboard amministrativa esegue controlli locali read-only: formato di account ID, dominio, hostname, riferimento al segreto (solo formato), limiti TTL/rinnovo e timeout. I valori TTL e anticipo di rinnovo validati sono dichiarati nella diagnostica; non rappresentano la durata residua di un token individuale. Non legge valori segreti, non prova la presenza della variabile ambiente e non contatta Cloudflare. Lo stato delle protezioni remote resta **non verificato**: sull'account occorre controllare `requireSignedURLs=true` e `allowedOrigins` con l'hostname esatto.
 
 I metadati remoti non vengono memorizzati in cache: durata, protezione signed URL e origini vengono riletti dal provider prima del rilascio del token, così modifiche o revoche remote non sono nascoste da una cache locale. Il parametro storico `metadata_cache_ttl` è stato rimosso dal form perché non aveva effetto.
 
@@ -37,7 +37,7 @@ Per ogni rilascio o rinnovo, il componente:
 
 Il browser riceve dominio e token temporaneo, scadenza e intervallo di rinnovo. La credenziale amministrativa, account config e riferimento al segreto non sono inclusi nel descrittore. Il token playback è necessariamente visibile al destinatario autorizzato e rimane un bearer token fino alla sua scadenza: non è legato crittograficamente all'utente Joomla. Download disabilitato; nessun poster remoto aggiuntivo, traccia o link MP4 viene emesso.
 
-TTL default15 minuti, rinnovo previsto2 minuti prima; per TTL brevi si usa al massimo metà della vita residua come anticipo. Il token è limitato anche dalla fine nota di corso, edizione e iscrizione. Dopo revoca accesso non si rilasciano nuovi token; un token già consegnato e il buffer possono conservare validità residua. Cambiamenti remoti successivi alla verifica non possono essere esclusi dal componente.
+TTL default15 minuti, rinnovo previsto2 minuti prima; per TTL brevi si usa al massimo metà della vita residua come anticipo. Il token è limitato dalla prima scadenza didattica nota fra fine della lezione, dell’edizione e dell’iscrizione. La fine promozionale del corso non limita la fruizione degli iscritti. Il rinnovo rilegge gli stessi limiti e non rilascia un nuovo token quando la lezione è chiusa. Dopo revoca accesso non si rilasciano nuovi token; un token già consegnato e il buffer possono conservare validità residua. Cambiamenti remoti successivi alla verifica non possono essere esclusi dal componente.
 
 ## Rinnovo e progressi
 
