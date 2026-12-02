@@ -3,6 +3,8 @@
  <fields name="filter">
   <field name="search" type="text" inputmode="search" label="COM_JLMS_COURSES_SEARCH" description="COM_JLMS_COURSES_SEARCH_HELP" hint="JSEARCH_FILTER" maxlength="200" />
   <field name="created_by" type="Teacherauthors" addfieldprefix="Jlms\Component\Jlms\Administrator\Field" label="JAUTHOR" class="js-select-submit-on-change" layout="joomla.form.field.list-fancy-select"><option value="">JOPTION_SELECT_AUTHOR</option></field>
+  <field name="category_id" type="category" extension="com_jlms.teacher" label="JCATEGORY" class="js-select-submit-on-change" layout="joomla.form.field.list-fancy-select"><option value="">JOPTION_SELECT_CATEGORY</option></field>
+  <field name="access" type="accesslevel" label="JFIELD_ACCESS_LABEL" class="js-select-submit-on-change" layout="joomla.form.field.list-fancy-select"><option value="">JOPTION_SELECT_ACCESS</option></field>
   <field name="published" type="list" label="JSTATUS" class="js-select-submit-on-change" validate="options"><option value="">JOPTION_SELECT_PUBLISHED</option><option value="1">JPUBLISHED</option><option value="0">JUNPUBLISHED</option><option value="-2">JTRASHED</option></field>
   <field name="language" type="contentlanguage" label="JGRID_HEADING_LANGUAGE" class="js-select-submit-on-change"><option value="">JOPTION_SELECT_LANGUAGE</option><option value="*">JALL</option></field>
  </fields>

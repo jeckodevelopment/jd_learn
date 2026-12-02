@@ -452,6 +452,44 @@ if (!is_array($teacherRows)) {
 $publicRow = array_values(array_filter($teacherRows, static fn($row): bool=>(int)$row->id === $public));
 teacherExpect(count($publicRow) === 1 && (int)$publicRow[0]->course_count === 1, ('Teacher list reports the number '
     . 'of assigned courses in the current editable course scope'));
+$teacherFilterList = $factory->createModel('Teachers', 'Administrator', ['ignore_request' => true]);
+$teacherFilterList->setCurrentUser($actor);
+$teacherFilterList->setState('list.limit', 100);
+$filteredTeacherIds = static function () use ($teacherFilterList, $public, $private): array {
+    $items = $teacherFilterList->getItems();
+    teacherExpect(is_array($items), 'CORE-20: teacher filter query succeeds');
+    $ids = array_values(array_intersect(
+        array_map(static fn ($row): int => (int) $row->id, $items),
+        [$public, $private]
+    ));
+    sort($ids);
+    return $ids;
+};
+$expectedTeacherIds = [$public, $private];
+sort($expectedTeacherIds);
+$teacherFilterList->setState('filter.category_id', (string) $teacherCategory);
+teacherExpect($filteredTeacherIds() === $expectedTeacherIds, 'CORE-20: category filter matches both fixtures');
+$teacherFilterList->setState('filter.access', '1');
+teacherExpect($filteredTeacherIds() === [$public], 'CORE-20: category and public access filters combine');
+$teacherFilterList->setState('filter.access', '2');
+teacherExpect($filteredTeacherIds() === [$private], 'CORE-20: changed access filter cannot reuse old results');
+$teacherFilterList->setState('filter.language', '*');
+$teacherFilterList->setState('filter.created_by', (string) $actor->id);
+teacherExpect($filteredTeacherIds() === [$private], 'CORE-20: language and author bindings stay independent');
+$teacherFilterList->setState('filter.category_id', (string) $catid);
+teacherExpect($teacherFilterList->getItems() === [], 'CORE-20: foreign course category does not match teachers');
+$teacherFilterList->setState('filter.category_id', '1 OR 1=1');
+teacherExpect($teacherFilterList->getItems() === [], 'CORE-20: malformed category filter fails closed');
+$teacherFilterList->setState('filter.category_id', (string) $teacherCategory);
+$teacherFilterList->setState('filter.access', '1 OR 1=1');
+teacherExpect($teacherFilterList->getItems() === [], 'CORE-20: malformed access filter fails closed');
+$teacherFilterList->setState('filter.access', ['1', '2']);
+teacherExpect($teacherFilterList->getItems() === [], 'CORE-20: non-scalar access filter fails closed');
+foreach (['category_id', 'access', 'language', 'created_by'] as $name) {
+    $teacherFilterList->setState('filter.' . $name, '');
+}
+teacherExpect($filteredTeacherIds() === $expectedTeacherIds, 'CORE-20: reset restores the unfiltered teacher list');
+
 $literalTeacherList = $factory->createModel('Teachers', 'Administrator', ['ignore_request' => true]);
 $literalTeacherList->setCurrentUser($actor);
 $literalTeacherList->setState('filter.search', 'Original%public teacher');

@@ -10,7 +10,7 @@ use Jlms\Component\Jlms\Administrator\Application\CourseEditorAccess;
 
 final class TeachersModel extends PaginatedListModel
 {
-    private const FILTERS = ['search', 'published', 'language', 'created_by'];
+    private const FILTERS = ['search', 'published', 'category_id', 'access', 'language', 'created_by'];
     private const ORDERS = [
         'a.id', 'a.title', 'a.state', 'a.created_by', 'a.language', 'a.modified_at', 'course_count',
     ];
@@ -54,6 +54,14 @@ final class TeachersModel extends PaginatedListModel
         $this->setState('list.start', max(0, (int) $this->state->get('list.start', 0)));
     }
 
+    protected function getStoreId($id = '')
+    {
+        $filters = array_map(fn (string $name): mixed => $this->getState('filter.' . $name), self::FILTERS);
+
+        return parent::getStoreId($id . ':' . (int) $this->getCurrentUser()->id . ':'
+            . hash('sha256', serialize($filters)));
+    }
+
     protected function getListQuery()
     {
         $fresh = new \Joomla\CMS\User\User((int) $this->getCurrentUser()->id);
@@ -85,7 +93,12 @@ final class TeachersModel extends PaginatedListModel
                 ->bind(':actor', $actorId, ParameterType::INTEGER)->bind(':linked', $actorId, ParameterType::INTEGER);
         }
         foreach (self::FILTERS as $name) {
-            $value = trim((string) $this->getState('filter.' . $name, ''));
+            $raw = $this->getState('filter.' . $name, '');
+            if ($raw !== null && !is_scalar($raw)) {
+                $query->where('1=0');
+                continue;
+            }
+            $value = trim((string) $raw);
             if ($value === '') {
                 if ($name === 'published') {
                     $query->where('a.state <> -2');
@@ -105,6 +118,20 @@ final class TeachersModel extends PaginatedListModel
                     $query->where("(a.title LIKE :title ESCAPE '!' OR a.alias LIKE :alias ESCAPE '!')")
                         ->bind(':title', $search)->bind(':alias', $search);
                 }
+            } elseif ($name === 'category_id') {
+                if (!preg_match('/^[1-9][0-9]{0,9}$/D', $value)) {
+                    $query->where('1=0');
+                    continue;
+                }
+                $categoryId = (int) $value;
+                $query->where('a.catid = :category_id')->bind(':category_id', $categoryId, ParameterType::INTEGER);
+            } elseif ($name === 'access') {
+                if (!preg_match('/^[1-9][0-9]{0,9}$/D', $value)) {
+                    $query->where('1=0');
+                    continue;
+                }
+                $accessId = (int) $value;
+                $query->where('a.access = :access_id')->bind(':access_id', $accessId, ParameterType::INTEGER);
             } elseif ($name === 'created_by') {
                 if (!preg_match('/^[1-9][0-9]{0,9}$/D', $value)) {
                     $query->where('1=0');
@@ -124,7 +151,8 @@ final class TeachersModel extends PaginatedListModel
                     $query->where('1=0');
                     continue;
                 }
-                $query->where('a.language = :language')->bind(':language', $value);
+                $language = $value;
+                $query->where('a.language = :language')->bind(':language', $language);
             }
         }
         $order = $this->getState('list.ordering', 'a.title');

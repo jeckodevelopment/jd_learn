@@ -1,3 +1,5 @@
+**JD Learn 0.64.38-dev — CORE-20:** aggiunti Search Tools nativi per categoria e livello di accesso nella lista Docenti, con filtri combinabili, binding indipendenti e cache della lista distinta per filtri e identità. Regressioni Joomla su combinazioni, reset e input non validi. CI e collaudo manuale pendenti; CORE-20 resta Parziale.
+
 **JD Learn 0.64.37-dev — CORE-20 (PR #1197):** filtri nativi di stato Pubblicato, Non pubblicato, Archiviato e Cestinato nella lista Percorsi; binding SQL intero e regressioni HTTP sulle transizioni. CI e collaudo manuale pendenti; CORE-20 resta Parziale e le percentuali non cambiano.
 
 **JD Learn 0.64.36-dev — CORE-20:** Coda email e registro consensi: offset oltre l’ultima pagina normalizzato dopo il conteggio autorizzato; lista vuota riportata a zero. Binding indipendente dei filtri stato e modello email. Regressioni nelle suite Joomla roster e smoke. CI e collaudo manuale pendenti; CORE-20 resta Parziale. Sviluppo documentato 66,99%, accettazione manuale 4,67%, nessuna promozione di criterio.
