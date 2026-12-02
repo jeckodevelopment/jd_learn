@@ -296,6 +296,18 @@ quizExpect(
     $emptyFilter["total"] === 0,
     "question bank state filter excludes published questions when " . "drafts are selected",
 );
+$emptyOverflow = $bank->adminListing(
+    $actor,
+    ["catid" => (string) $category, "published" => "0", "language" => "*"],
+    50000,
+    20,
+    "q.id",
+    "DESC",
+);
+quizExpect(
+    $emptyOverflow["total"] === 0 && $emptyOverflow["start"] === 0 && $emptyOverflow["items"] === [],
+    "question bank empty result resets an out-of-range offset to the first page",
+);
 quizReject(fn() => $bank->save($actor, $question), 409, "stale question revision rejected");
 quizReject(fn() => $bank->save(new \Joomla\CMS\User\User(), $question), 401, "guest bank mutation rejected");
 $otherCategory = (int) $db
