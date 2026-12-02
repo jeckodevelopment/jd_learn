@@ -22,8 +22,8 @@
   "baseline": "docs/specifications/Matrice_requisiti_test_LMS_1.0.csv",
   "specification": "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
   "ci": {
-    "run_id": 46861173713,
-    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46861173713",
+    "run_id": 46867721970,
+    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46867721970",
     "status": "completed",
     "conclusion": "success",
     "standard_jobs": 4,
@@ -53,21 +53,22 @@
       "run_id": 46860779223,
       "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46860779223",
       "status": "completed",
-      "conclusion": "success"
+      "conclusion": "success",
+      "note": "Last registered CSV integrity gate before this PR; this PR updates routing test evidence, while its own CSV gate runs separately."
     }
   },
   "package": {
-    "artifact_id": 15593797527,
-    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46861173713/artifacts/15593797527",
+    "artifact_id": 15597042161,
+    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46867721970/artifacts/15597042161",
     "artifact_name": "JD-Learn-0.64.29-dev",
     "installable_package": "pkg_jlms-0.64.29-dev.zip",
-    "artifact_sha256": "bfcc8ba5338577dd46ab4bb4d57fc6bc043238950b1351529df96dac233dd696",
+    "artifact_sha256": "930d30bbdf76b70d87f7d63eb6d0279e4376523e58bfd72034cebec3e088b813",
     "artifact_size_bytes": 902169,
     "wrapper_zip": true,
     "sha256": "ca68b64922f50c42c7d2b655a13d847d9a7b4720527a6e16fd461fe53b521852",
     "size_bytes": 902428,
-    "expires_at": "2026-12-16T10:31:39Z",
-    "notes": "PR #1180 merged as 4e5ca58ac51c0c91304f235f337338a2b2686c49; runtime head 4a4cbbefa377903b47c77b58a58234f1a5bdf5cd. CI standard 4/4 and gate requisiti passed. GitHub Actions artifact is a wrapper; extract once to obtain pkg_jlms-0.64.29-dev.zip. CORE-10 remains partial pending other contexts/types, ACL/locale/group cases and manual Joomla acceptance."
+    "expires_at": "2026-12-16T11:10:16Z",
+    "notes": "PR #1182 changes only regression coverage; runtime code remains 0.64.29-dev from merge 4e5ca58ac51c0c91304f235f337338a2b2686c49. Standard CI 4/4 passed. Wrapper extracted and SHA-256 verified; inner package digest matches the existing CORE-10 runtime package. CORE-13 issue #1174 is not reproduced in controlled CI and remains open for site details/manual validation."
   },
   "release_process": {
     "issue": 160,
