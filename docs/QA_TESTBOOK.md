@@ -3383,3 +3383,10 @@ Stato: in attesa di collaudo Joomla. In Docenti, provare ricerca `id:` con opera
 | DOC-09/criterion_04 | Seguire i passi di diagnosi per un job CI fallito, annullato e saltato; registrare poi un problema installazione/upgrade su copia ripristinabile. Seguire [politica CI](CI_POLICY.md). | Si individua il primo errore utile e il commit testato; `cancelled`/`skipped` non sono successi; il pacchetto interno e il log Joomla vengono controllati; nessuna modifica diretta alle tabelle. | In attesa |
 
 Per ogni scenario registrare data, versione JD Learn/Joomla/PHP/database, ruolo, lingua, template, provider/trasporto, passaggi, risultato atteso/osservato e link al run o estratto log sanitizzato. Non registrare password, token, email reali, URL firmati o contenuti di studenti. Lasciare i criteri `unverifiable` finché gli esiti non sono effettivamente eseguiti e riesaminati.
+
+
+## CERT-02/04 — gate sul completamento persistito
+
+Verifica automatica: `tests/joomla-teaching-rules.php` verifica il rifiuto con timestamp presente ma progresso incompleto, totale obbligatorio zero e versione in bozza, senza creazione di attestati; conserva la prova di recupero concorrente e replay immutabile.
+
+Collaudo manuale Joomla: In attesa. Con attestati abilitati, completare un corso in modalità apprendimento; prima dell'ultima lezione non deve esistere alcun attestato. Ripetere l'ultima azione e il download: un solo documento con codice e data invariati. Verificare che anteprima e sola consultazione non producano attestati. Ripetere il recupero amministrativo per un completamento eleggibile e verificare la protezione dai duplicati. Non manipolare i dati sul sito per simulare stati incoerenti: queste prove negative appartengono al fixture disposable.
