@@ -319,6 +319,25 @@ try {
     try {
         $sensitiveNote = 'Verified SMTP externally; internal reference NOTE-SEC-P1';
         $staleSent = $newStaleMail('sent');
+        $auditFilters = ['state' => 'sending', 'template' => 'com_jlms.enrollment.confirmed'];
+        $firstAuditPage = $mailAudit->page($courseManager, $auditFilters, 0, 10);
+        rosterExpect($firstAuditPage['total'] > 0, 'combined audit filters include the stale fixture');
+        $lastAuditStart = intdiv($firstAuditPage['total'] - 1, 10) * 10;
+        $lastAuditPage = $mailAudit->page($courseManager, $auditFilters, $lastAuditStart, 10);
+        $staleAuditPage = $mailAudit->page($courseManager, $auditFilters, 999999, 10);
+        rosterExpect(
+            $staleAuditPage['start'] === $lastAuditStart
+            && $staleAuditPage['total'] === $firstAuditPage['total']
+            && array_column($staleAuditPage['rows'], 'id') === array_column($lastAuditPage['rows'], 'id')
+            && count($staleAuditPage['rows']) === $firstAuditPage['total'] - $lastAuditStart,
+            'out-of-range filtered mail audit offset returns the last valid page'
+        );
+        foreach ($staleAuditPage['rows'] as $filteredRow) {
+            rosterExpect(
+                $filteredRow->state === 'sending' && $filteredRow->template_id === $auditFilters['template'],
+                'combined mail filters remain independent'
+            );
+        }
         $mailAudit->reconcile($courseManager, $staleSent, 'sent', $sensitiveNote, true);
         $sentRow = $db->setQuery(('SELECT state,reconciliation_note,last_error,recipient_email,' .
             'recipient_name,template_data FROM #__jlms_mail_queue WHERE id=') . $staleSent)->loadObject();

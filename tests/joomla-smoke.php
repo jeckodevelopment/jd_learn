@@ -659,6 +659,14 @@ if (
 ) {
     throw new \RuntimeException('Protected consent audit exposed unapproved fields.');
 }
+$consentAuditLast = $consentAudit->page($app->getIdentity(), $privacyUserId, 999999, 25);
+if ($consentAuditLast['start'] !== 0 || $consentAuditLast['rows'] !== $consentAuditData['rows']) {
+    throw new \RuntimeException('Consent audit did not normalize an out-of-range offset.');
+}
+$emptyConsentAudit = $consentAudit->page($app->getIdentity(), PHP_INT_MAX, 999999, 25);
+if ($emptyConsentAudit['start'] !== 0 || $emptyConsentAudit['total'] !== 0 || $emptyConsentAudit['rows'] !== []) {
+    throw new \RuntimeException('Empty consent audit did not reset its offset.');
+}
 $consentAuditDenied = false;
 try {
     $consentAudit->page(new \Joomla\CMS\User\User(), $privacyUserId);

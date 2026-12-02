@@ -1,3 +1,5 @@
+**JD Learn 0.64.36-dev — CORE-20:** Coda email e registro consensi: offset oltre l’ultima pagina normalizzato dopo il conteggio autorizzato; lista vuota riportata a zero. Binding indipendente dei filtri stato e modello email. Regressioni nelle suite Joomla roster e smoke. 
+
 **JD Learn 0.64.35-dev — CORE-20:** la lista amministrativa della banca domande ora riconduce gli offset oltre l’ultima pagina all’ultima pagina valida, mantenendo allineati risultati e dati di paginazione. Aggiunta regressione alla suite d’integrazione Joomla.
 
 

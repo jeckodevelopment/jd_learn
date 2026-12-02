@@ -1,3 +1,5 @@
+**JD Learn 0.64.36-dev — CORE-20:** Coda email e registro consensi: offset oltre l’ultima pagina normalizzato dopo il conteggio autorizzato; lista vuota riportata a zero. Binding indipendente dei filtri stato e modello email. Regressioni nelle suite Joomla roster e smoke. CI e collaudo manuale pendenti; CORE-20 resta Parziale. Sviluppo documentato 66,99%, accettazione manuale 4,67%, nessuna promozione di criterio.
+
 **JD Learn 0.64.35-dev — CORE-20:** la lista amministrativa della banca domande riconduce gli offset oltre l’ultima pagina ai risultati effettivamente disponibili e sincronizza gli elementi con la paginazione Joomla. Aggiunta regressione alla suite d’integrazione quiz esistente. gate requisiti superato nel run 46921595654; la suite standard deve essere rieseguita sul commit aggiornato; CORE-20 resta Parziale e il collaudo manuale Joomla è aperto. Sviluppo documentato 66,99%, accettazione manuale 4,67%, senza promozione di criterio.
 
 
