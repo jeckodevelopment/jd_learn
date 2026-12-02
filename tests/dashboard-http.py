@@ -256,6 +256,8 @@ try:
      'personal subview retains dashboard Itemid: '+child_url)
    _,child_html,_=request(student,child_url)
    expect(root_id in Page(child_html).ids,'personal route resolves the intended subview')
+   expect('itemid-'+str(dashboard_menu) in child_html,
+    'personal subview activates the originating dashboard menu in the Joomla template: '+child_url)
   # With no personal menu published, direct and catalog-origin links must
   # choose the catalog and actually activate it in Joomla's site template.
   fixture('route_catalog_only')
@@ -263,23 +265,28 @@ try:
    catalog_id=f['learning_menus']['courses']
    for source in [overview,overview+'&Itemid='+str(catalog_id)]:
     source_url,source_html,_=request(student,source)
-    link=next(a['href'] for a in Page(source_html).links if a.get('id')=='jlms-dashboard-my-certificates-link')
-    certificate_url=urljoin(source_url,link)
-    parsed=urlsplit(certificate_url)
-    if sef:
-     expect(parsed.path.endswith('/learning-menu-courses/mycertificates'),
-      'Certificate link must not fall back to component/home: '+certificate_url)
-    else:
-     params=parse_qs(parsed.query)
-     expect(params.get('Itemid')==[str(catalog_id)] and params.get('view')==['mycertificates'],
-      'Certificate link must retain catalog Itemid: '+certificate_url)
-    _,certificate_html,certificate_headers=request(student,certificate_url)
-    expect('jlms-my-certificates-view' in Page(certificate_html).ids,
-     'Catalog-context certificates render their own view')
-    expect('itemid-'+str(catalog_id) in certificate_html,
-     'Joomla template uses the catalog menu for certificates, not home')
-    expect('no-store' in certificate_headers.get('Cache-Control',''),
-     'Certificate history stays private')
+    for subview,link_id,root_id in [
+     ('mycourses','jlms-dashboard-my-courses-link','jlms-my-courses'),
+     ('mycertificates','jlms-dashboard-my-certificates-link','jlms-my-certificates-view'),
+     ('preferences','jlms-dashboard-preferences-link','jlms-preferences-view')]:
+     link=next(a['href'] for a in Page(source_html).links if a.get('id')==link_id)
+     child_url=urljoin(source_url,link)
+     parsed=urlsplit(child_url)
+     if sef:
+      expect(parsed.path.endswith('/learning-menu-courses/'+subview),
+       'Personal link must not fall back to component/home: '+child_url)
+     else:
+      params=parse_qs(parsed.query)
+      expect(params.get('Itemid')==[str(catalog_id)] and params.get('view')==[subview],
+       'Personal link must retain catalog Itemid: '+child_url)
+     _,child_html,child_headers=request(student,child_url)
+     expect(root_id in Page(child_html).ids,
+      'Catalog-context personal route renders its own view: '+subview)
+     expect('itemid-'+str(catalog_id) in child_html,
+      'Joomla template activates the catalog menu for '+subview+', not home')
+     if subview=='mycertificates':
+      expect('no-store' in child_headers.get('Cache-Control',''),
+       'Certificate history stays private')
   finally:
    fixture('route_menus_restore')
   url,html,headers=request(student,dashboard+'&limit=50&limitstart=0')
