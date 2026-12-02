@@ -2,8 +2,8 @@
   "audited_at": "2026-12-02",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 67.05,
-    "development_evidence_floor_percent": 67.05,
+    "percent": 67.1,
+    "development_evidence_floor_percent": 67.1,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -15690,6 +15690,47 @@
         }
       },
       "note": "Verifica automatica della proposta iniziale, senza accettazione manuale Joomla."
+    },
+    {
+      "requirement": "EDGE-12",
+      "pull_request": 1202,
+      "merged_commit": "abc832fae116da55a4a38b2084c9b295fc07db80",
+      "ci": {
+        "run_id": 46975711971,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46975711971",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "requirements_gate": {
+          "run_id": 46975712163,
+          "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46975712163",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "note": "Diagnostica locale durata Stream; collaudo reale non attribuito."
     }
   ],
   "latest_feature": {

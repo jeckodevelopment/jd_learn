@@ -7946,18 +7946,24 @@
       {
         "id": "criterion_03",
         "label": "durata configurabile e dichiarata in diagnostica",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/CLOUDFLARE_STREAM.md",
-          "docs/VIDEO.md",
-          "tests/cloudflare.php"
+          "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php",
+          "component/administrator/src/Application/ConfigurationDiagnostics.php",
+          "component/administrator/tmpl/dashboard/diagnostics.php",
+          "tests/doc07-configuration-diagnostics.php",
+          "tests/doc07-safe-operations.py",
+          "docs/CLOUDFLARE_STREAM.md"
         ],
         "review": {
-          "reason": "Durate e policy sono configurate e mostrate in alcuni diagnostici; non è documentata una dichiarazione completa e coerente della durata in ogni provider e vista.",
+          "reason": "La PR #1202 è integrata (merge abc832fae116da55a4a38b2084c9b295fc07db80; CI standard 4/4 verde 46975711971, gate CSV 46975712163). Il provider Stream accetta TTL configurabile da 60 a 3600 secondi e anticipo di rinnovo positivo inferiore al TTL; la diagnostica locale mostra entrambi i valori validati, con messaggi localizzati e senza credenziali o richieste remote. Test automatici coprono default, personalizzazioni, limiti, input non validi e rendering. Il criterio riguarda la durata configurabile del token Stream, non l'equivalenza con provider che non emettono token temporanei. Collaudo con account reale ancora da eseguire.",
           "references": [
-            "docs/CLOUDFLARE_STREAM.md#L1-L25",
-            "docs/VIDEO.md#L19-L25",
-            "tests/cloudflare.php#L1-L25"
+            "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#token_ttl_seconds",
+            "component/administrator/src/Application/ConfigurationDiagnostics.php#tokenLifetimeSeconds",
+            "component/administrator/tmpl/dashboard/diagnostics.php#COM_JLMS_CF_LIFETIME_CONFIGURED",
+            "tests/doc07-configuration-diagnostics.php#tokenLifetimeSeconds",
+            "tests/doc07-safe-operations.py#COM_JLMS_CF_LIFETIME_CONFIGURED",
+            "docs/CLOUDFLARE_STREAM.md#token_ttl_seconds"
           ]
         }
       },

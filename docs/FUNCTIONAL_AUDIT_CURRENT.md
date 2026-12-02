@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **757**.
 
-- Implementati: **524**.
+- Implementati: **525**.
 - Mancanti con lacuna accertata: **6**.
-- Esaminati con esito non verificabile: **227**.
+- Esaminati con esito non verificabile: **226**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -543,10 +543,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `EDGE-12/criterion_01` — Protezione provider. Provider e token temporanei sono sottoposti a controlli di autorizzazione in percorsi testati; la protezione completa di tutti i provider, host e richieste su ambienti reali non è conclusa.
   - [docs/VIDEO.md#L11-L19](../docs/VIDEO.md#L11-L19)
   - [component/administrator/src/Application/VideoProgressService.php#L1-L25](../component/administrator/src/Application/VideoProgressService.php#L1-L25)
-  - [tests/cloudflare.php#L1-L25](../tests/cloudflare.php#L1-L25)
-- `EDGE-12/criterion_03` — durata configurabile e dichiarata in diagnostica. Durate e policy sono configurate e mostrate in alcuni diagnostici; non è documentata una dichiarazione completa e coerente della durata in ogni provider e vista.
-  - [docs/CLOUDFLARE_STREAM.md#L1-L25](../docs/CLOUDFLARE_STREAM.md#L1-L25)
-  - [docs/VIDEO.md#L19-L25](../docs/VIDEO.md#L19-L25)
   - [tests/cloudflare.php#L1-L25](../tests/cloudflare.php#L1-L25)
 - `EDGE-12/criterion_04` — Non superare una scadenza didattica nota quando il modello di fruizione la rende vincolante. Le scadenze didattiche e i timer quiz sono applicati lato server nei flussi corrispondenti; la compatibilità del limite su ogni modello/provider di fruizione non è attestata.
   - [docs/QUIZ_RUNTIME.md#L21-L23](../docs/QUIZ_RUNTIME.md#L21-L23)
@@ -1671,6 +1667,13 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#token_ttl_seconds](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
   - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#renew_after_seconds](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
   - [component/administrator/src/Application/VideoProgressService.php#public function renew](../component/administrator/src/Application/VideoProgressService.php)
+- `EDGE-12/criterion_03` — durata configurabile e dichiarata in diagnostica. La PR #1202 è integrata (merge abc832fae116da55a4a38b2084c9b295fc07db80; CI standard 4/4 verde 46975711971, gate CSV 46975712163). Il provider Stream accetta TTL configurabile da 60 a 3600 secondi e anticipo di rinnovo positivo inferiore al TTL; la diagnostica locale mostra entrambi i valori validati, con messaggi localizzati e senza credenziali o richieste remote. Test automatici coprono default, personalizzazioni, limiti, input non validi e rendering. Il criterio riguarda la durata configurabile del token Stream, non l'equivalenza con provider che non emettono token temporanei. Collaudo con account reale ancora da eseguire.
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#token_ttl_seconds](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [component/administrator/src/Application/ConfigurationDiagnostics.php#tokenLifetimeSeconds](../component/administrator/src/Application/ConfigurationDiagnostics.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#COM_JLMS_CF_LIFETIME_CONFIGURED](../component/administrator/tmpl/dashboard/diagnostics.php)
+  - [tests/doc07-configuration-diagnostics.php#tokenLifetimeSeconds](../tests/doc07-configuration-diagnostics.php)
+  - [tests/doc07-safe-operations.py#COM_JLMS_CF_LIFETIME_CONFIGURED](../tests/doc07-safe-operations.py)
+  - [docs/CLOUDFLARE_STREAM.md#token_ttl_seconds](../docs/CLOUDFLARE_STREAM.md)
 - `EDGE-12/criterion_06` — non promettere invalidazione immediata. La guida dichiara esplicitamente la validità residua dopo revoca. Il percorso di rinnovo può negare nuove autorizzazioni e non promette di revocare lato provider il token già consegnato.
   - [docs/CLOUDFLARE_STREAM.md#validità residua](../docs/CLOUDFLARE_STREAM.md)
   - [component/administrator/src/Application/VideoProgressService.php#public function renew](../component/administrator/src/Application/VideoProgressService.php)
