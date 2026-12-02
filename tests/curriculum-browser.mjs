@@ -8,9 +8,21 @@ const html = `<!doctype html><html><body><section id="jlms-admin-curriculum" dat
 <div class="jlms-focused-editor"><form action="/saved" method="get"><input id="title" name="title" value="Original" required>
 <textarea id="body" name="body">Original text</textarea><button>Save</button></form></div>
 <a href="/other">Leave</a><script type="module" src="/curriculum.js"></script></section></body></html>`;
+const proposalHtml = quiz => `<!doctype html><html><body>
+<section id="${quiz ? 'jlms-quiz-editor' : 'jlms-admin-curriculum'}" data-editor-mode="lesson">
+<div class="jlms-focused-editor"><form id="${quiz ? 'jlms-quiz-form' : 'jlms-lesson-form'}">
+<select id="module" name="jform[module_id]"><option value="10" selected>First</option>
+<option value="20">Later</option><option value="30">Empty predecessor</option></select>
+<select id="prerequisites" name="jform[required_lesson_ids][]" multiple>
+<option value="101" selected>Required one</option><option value="102">Optional</option>
+<option value="103">Required later</option></select></form></div>
+<script>window.Joomla={getOptions:key=>key==='com_jlms.prerequisiteProposals'?{10:101,20:103,30:0}:null};</script>
+<script type="module" src="/curriculum.js"></script></section></body></html>`;
 const server = createServer((req,res) => {
  res.setHeader('Content-Type', req.url === '/curriculum.js' ? 'text/javascript' : 'text/html');
- res.end(req.url === '/curriculum.js' ? script : req.url === '/' ? html : '<p>Arrived</p>');
+ res.end(req.url === '/curriculum.js' ? script : req.url === '/' ? html
+  : req.url === '/proposal-lesson' ? proposalHtml(false)
+  : req.url === '/proposal-quiz' ? proposalHtml(true) : '<p>Arrived</p>');
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base=`http://127.0.0.1:${server.address().port}`;
@@ -44,6 +56,32 @@ try {
   await page.evaluate(()=>{window.Joomla={editors:{instances:{body:{getType:()=> 'tinymce',getRawInstance:()=>({isDirty:()=>true})}}}};});
   await page.locator('a').click({noWaitAfter:true});await page.waitForTimeout(100);assert.equal(dialogs,1);checks++;
   await page.close({runBeforeUnload:false});
+  for (const editor of ['lesson','quiz']) {
+   const proposalPage=await browser.newPage({viewport});
+   proposalPage.on('dialog',dialog=>dialog.accept());
+   const url=base+'/proposal-'+editor;
+   const module=proposalPage.locator('#module');
+   const field=proposalPage.locator('#prerequisites');
+   const selected=()=>field.evaluate(select=>Array.from(select.selectedOptions,option=>option.value));
+   await proposalPage.goto(url);
+   assert.deepEqual(await selected(),['101']);checks++;
+   await module.selectOption('20');assert.deepEqual(await selected(),['103']);checks++;
+   await module.selectOption('30');assert.deepEqual(await selected(),[]);checks++;
+   await module.selectOption('10');assert.deepEqual(await selected(),['101']);checks++;
+   await field.selectOption(['102','103']);
+   await module.selectOption('20');assert.deepEqual(await selected(),['102','103']);checks++;
+   await field.selectOption([]);
+   await module.selectOption('10');assert.deepEqual(await selected(),[]);checks++;
+   // Enhanced widgets and browser restore can update values without a change event.
+   await proposalPage.goto(url);
+   await field.evaluate(select=>{for(const option of select.options)option.selected=option.value==='102';});
+   await module.selectOption('20');assert.deepEqual(await selected(),['102']);checks++;
+   // An input event is an explicit author decision even without a change event.
+   await proposalPage.goto(url);
+   await field.dispatchEvent('input');
+   await module.selectOption('20');assert.deepEqual(await selected(),['101']);checks++;
+   await proposalPage.close({runBeforeUnload:false});
+  }
  }
  console.log(JSON.stringify({curriculum_browser_checks:checks,status:'passed',scope:'controlled desktop/mobile viewport fixture; not Joomla visual acceptance'}));
 } finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}
