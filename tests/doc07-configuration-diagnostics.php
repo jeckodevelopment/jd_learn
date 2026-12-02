@@ -118,6 +118,7 @@ if (
     count($streamChecks) !== 6 || $streamChecks[0]['severity'] !== 'ok' || $streamChecks[1]['severity'] !== 'ok'
     || $streamChecks[2]['stateKey'] !== 'COM_JLMS_CF_SECRET_UNVERIFIED'
     || $streamChecks[5]['stateKey'] !== 'COM_JLMS_CF_REMOTE_UNVERIFIED'
+    || $streamChecks[3]['tokenLifetimeSeconds'] !== 900 || $streamChecks[3]['renewBeforeSeconds'] !== 120
     || str_contains(json_encode($streamChecks, JSON_THROW_ON_ERROR), 'JLMS_SECRET_STREAM')
     || str_contains(json_encode($streamChecks, JSON_THROW_ON_ERROR), 'customer-example')
 ) {
@@ -131,6 +132,7 @@ $invalidStreamChecks = ConfigurationDiagnostics::cloudflareStream([
 if (
     $invalidStreamChecks[1]['severity'] !== 'error' || $invalidStreamChecks[2]['severity'] !== 'error'
     || $invalidStreamChecks[3]['severity'] !== 'error' || $invalidStreamChecks[4]['severity'] !== 'error'
+    || isset($invalidStreamChecks[3]['tokenLifetimeSeconds'], $invalidStreamChecks[3]['renewBeforeSeconds'])
     || str_contains(json_encode($invalidStreamChecks, JSON_THROW_ON_ERROR), 'raw-token-value')
 ) {
     throw new RuntimeException('VID-04 invalid settings must fail closed without disclosure');
@@ -142,6 +144,32 @@ $disabledStream = ConfigurationDiagnostics::cloudflareStream(
 );
 if ($disabledStream[0]['stateKey'] !== 'COM_JLMS_CF_PLAYBACK_DISABLED') {
     throw new RuntimeException('VID-04 disabled Stream plugin must not appear active');
+}
+$defaultLifetime = ConfigurationDiagnostics::cloudflareStream([])[3];
+if ($defaultLifetime['tokenLifetimeSeconds'] !== 900 || $defaultLifetime['renewBeforeSeconds'] !== 120) {
+    throw new RuntimeException('EDGE-12 default token policy must be reported');
+}
+foreach ([[60, 1], [3600, 3599], [1200, 200]] as [$ttl, $renew]) {
+    $lifetime = ConfigurationDiagnostics::cloudflareStream([
+        'token_ttl_seconds' => (string) $ttl, 'renew_before_seconds' => (string) $renew,
+    ])[3];
+    if (
+        $lifetime['severity'] !== 'ok' || $lifetime['tokenLifetimeSeconds'] !== $ttl
+        || $lifetime['renewBeforeSeconds'] !== $renew
+    ) {
+        throw new RuntimeException('EDGE-12 valid configured lifetime and renewal must be declared');
+    }
+}
+foreach ([[59, 1], [3601, 120], [900, 0], [900, 900], ['<script>', 20], [['900'], 20]] as [$ttl, $renew]) {
+    $lifetime = ConfigurationDiagnostics::cloudflareStream([
+        'token_ttl_seconds' => $ttl, 'renew_before_seconds' => $renew,
+    ])[3];
+    if (
+        $lifetime['severity'] !== 'error' || array_key_exists('tokenLifetimeSeconds', $lifetime)
+        || array_key_exists('renewBeforeSeconds', $lifetime)
+    ) {
+        throw new RuntimeException('EDGE-12 invalid lifetime must not be presented as a configured duration');
+    }
 }
 $requiredTemplates = ['com_jlms.course.completed', 'com_jlms.enrollment.confirmed'];
 $registeredTemplates = [

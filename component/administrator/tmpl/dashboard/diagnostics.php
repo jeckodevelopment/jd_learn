@@ -111,7 +111,19 @@ $schedulerHealthKeys = [
     data-jlms-configuration-severity="<?= $this->escape($check['severity']) ?>">
                         <th scope="row"><?= $this->escape(Text::_($check['labelKey'])) ?></th>
                         <td><?= $this->escape(Text::_($check['stateKey'])) ?></td>
-                        <td><?= $this->escape(Text::_($check['guidanceKey'])) ?></td>
+                        <td>
+                            <?= $this->escape(Text::_($check['guidanceKey'])) ?>
+                            <?php if (
+                                $check['labelKey'] === 'COM_JLMS_CF_LIFETIME_LABEL'
+                                && isset($check['tokenLifetimeSeconds'], $check['renewBeforeSeconds'])
+                            ) : ?>
+                                <div class="small"><?= $this->escape(Text::sprintf(
+                                    'COM_JLMS_CF_LIFETIME_CONFIGURED',
+                                    (int) $check['tokenLifetimeSeconds'],
+                                    (int) $check['renewBeforeSeconds']
+                                )) ?></div>
+                            <?php endif; ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
