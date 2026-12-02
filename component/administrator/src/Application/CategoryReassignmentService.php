@@ -40,7 +40,13 @@ final class CategoryReassignmentService
     {
     }
 
-    /** @return array{category:object, references:array<string,int>, descendant_references:array<string,int>, descendant_categories:int, targets:array<string,list<object>>, reference_fingerprints:array<string,string>, review_token:string} */
+    /**
+     * @return array{
+     *     category:object, references:array<string,int>, descendant_references:array<string,int>,
+     *     descendant_categories:int, targets:array<string,list<object>>,
+     *     reference_fingerprints:array<string,string>, review_token:string
+     * }
+     */
     public function inspect(User $actor, int $categoryId): array
     {
         // Never use a stale session object's permissions to advertise destinations.
