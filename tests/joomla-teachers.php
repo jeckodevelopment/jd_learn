@@ -138,9 +138,17 @@ if (($argv[2] ?? '') === 'retained') {
 }
 $categoryModel = $app->bootComponent('com_categories')->getMVCFactory()
     ->createModel('Category', 'Administrator', ['ignore_request' => true]);
-teacherExpect($categoryModel->save(['id' => 0,'parent_id' => 1,'extension' => 'com_jlms.teacher','title'
-    => 'CI Teachers','alias' => 'ci-teachers','published' => 1,'language' => '*','access'
-        => 1]), 'Native teacher category created');
+teacherExpect($categoryModel->save([
+    'id' => 0, 'parent_id' => 1, 'extension' => 'com_jlms.teacher',
+    'title' => 'CI teacher parent branch', 'alias' => 'ci-teacher-parent-branch',
+    'published' => 1, 'language' => '*', 'access' => 1,
+]), 'CORE-01: teacher parent category fixture');
+$teacherParentCategory = (int) $categoryModel->getState('category.id');
+teacherExpect($categoryModel->save([
+    'id' => 0, 'parent_id' => $teacherParentCategory, 'extension' => 'com_jlms.teacher',
+    'title' => 'CI Teachers', 'alias' => 'ci-teachers', 'published' => 1,
+    'language' => '*', 'access' => 1,
+]), 'Native teacher category created');
 $teacherCategory = (int)$categoryModel->getState('category.id');
 $teacherModel = $factory->createModel('Teacher', 'Administrator', ['ignore_request' => true]);
 $teacherBase = ['id' => 0,'revision' => 1,'title' => 'Original public teacher','alias'
@@ -510,8 +518,13 @@ $filteredTeacherIds = static function () use ($teacherFilterList, $public, $priv
 };
 $expectedTeacherIds = [$public, $private];
 sort($expectedTeacherIds);
+$teacherFilterList->setState('filter.category_id', (string) $teacherParentCategory);
+teacherExpect($filteredTeacherIds() === $expectedTeacherIds, 'CORE-01: teacher parent includes descendant profiles');
 $teacherFilterList->setState('filter.category_id', (string) $teacherCategory);
 teacherExpect($filteredTeacherIds() === $expectedTeacherIds, 'CORE-20: category filter matches both fixtures');
+$teacherFilterList->setState('filter.category_id', '1');
+teacherExpect($teacherFilterList->getItems() === [], 'CORE-01: global category root cannot match teacher profiles');
+$teacherFilterList->setState('filter.category_id', (string) $teacherParentCategory);
 $teacherFilterList->setState('filter.access', '1');
 teacherExpect($filteredTeacherIds() === [$public], 'CORE-20: category and public access filters combine');
 $teacherFilterList->setState('filter.access', '2');

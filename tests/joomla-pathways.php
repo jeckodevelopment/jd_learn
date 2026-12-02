@@ -124,7 +124,13 @@ $categoryModel = $app->bootComponent('com_categories')->getMVCFactory()
 $categoryModel->setState('category.extension', 'com_jlms.pathway');
 $categoryModel->setState('category.component', 'com_jlms');
 $categoryModel->setState('category.section', 'pathway');
-$category = ['id' => 0,'parent_id' => 1,'extension' => 'com_jlms.pathway','title'
+$check($categoryModel->save([
+    'id' => 0, 'parent_id' => 1, 'extension' => 'com_jlms.pathway',
+    'title' => 'CI pathway parent branch', 'alias' => 'ci-pathway-parent-branch',
+    'published' => 1, 'language' => '*', 'access' => 1,
+]), 'CORE-01: pathway parent category fixture');
+$pathwayParentCategory = (int) $categoryModel->getState('category.id');
+$category = ['id' => 0,'parent_id' => $pathwayParentCategory,'extension' => 'com_jlms.pathway','title'
     => 'CI pathway category','alias' => 'ci-pathway-category',
     'published' => 1,'language' => '*','access' => 1,'description' => ''];
 if (!$categoryModel->save($category)) {
@@ -520,6 +526,20 @@ $filteredPathways = array_map(
     $pathwayListItems(['category_id' => (string) $categoryId])
 );
 $check(in_array($pathwayId, $filteredPathways, true), 'CORE-20: pathway list filters by category');
+$parentPathways = array_map(
+    static fn ($item): int => (int) $item->id,
+    $pathwayListItems(['category_id' => (string) $pathwayParentCategory, 'access' => '1'])
+);
+$check(in_array($pathwayId, $parentPathways, true), 'CORE-01: pathway parent includes descendant pathways');
+$check($pathwayListItems(['category_id' => '1']) === [], 'CORE-01: global root cannot match pathways');
+$foreignCourseCategory = (int) $db->setQuery(
+    'SELECT catid FROM #__jlms_courses WHERE id=' . $courseId
+)->loadResult();
+$check(
+    $pathwayListItems(['category_id' => (string) $foreignCourseCategory]) === [],
+    'CORE-01: course category cannot select pathways'
+);
+$check($pathwayListItems(['category_id' => ['1', '2']]) === [], 'CORE-01: array category is rejected');
 $check($categoryId !== 1, 'CORE-20: fixture separates category ID from viewing level');
 $combinedPathways = array_map(
     static fn($item): int => (int) $item->id,
