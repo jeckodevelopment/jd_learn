@@ -597,6 +597,10 @@ try:
  with http.open(urljoin(u,teacher_form['action']),data=urlencode(teacher_fields).encode(),timeout=20) as response:
   h=response.read().decode('utf-8')
  if 'HTTP teacher' not in h or 'id="jlms-admin-teachers"' not in h:raise RuntimeError('Native teacher save/close failed')
+ for ordering in ('category_title ASC','category_title DESC','access_title ASC','access_title DESC'):
+  if f'value="{ordering}"' not in h:
+   raise RuntimeError('Native teacher metadata sort option missing: '+ordering)
+ print(json.dumps({'teacher_metadata_sort_options':4,'status':'passed'}))
 
  # Start from the same native New Course UI as an administrator, not a service-created published fixture.
  checks=0

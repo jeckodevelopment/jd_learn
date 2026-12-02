@@ -13,6 +13,7 @@ final class TeachersModel extends PaginatedListModel
     private const FILTERS = ['search', 'published', 'category_id', 'access', 'language', 'created_by'];
     private const ORDERS = [
         'a.id', 'a.title', 'a.state', 'a.created_by', 'a.language', 'a.modified_at', 'course_count',
+        'category_title', 'access_title',
     ];
 
     public function __construct($config = [], $factory = null)
@@ -81,9 +82,12 @@ final class TeachersModel extends PaginatedListModel
         }
         $courseCounts->group('teacher_id');
         $query = $db->createQuery()->select(('a.id, a.title, a.state, a.revision, a.created_by, a.modified_at, '
-            . 'a.language, author.name AS author_name, lang.title AS '
+            . 'a.language, a.catid, a.access, cat.title AS category_title, vl.title AS access_title, '
+            . 'author.name AS author_name, lang.title AS '
             . 'language_title, COALESCE(teacher_courses.course_count, 0) AS course_count'))
             ->from($db->quoteName('#__jlms_teachers', 'a'))
+            ->leftJoin("#__categories AS cat ON cat.id = a.catid AND cat.extension = 'com_jlms.teacher'")
+            ->leftJoin('#__viewlevels AS vl ON vl.id = a.access')
             ->leftJoin($db->quoteName('#__users', 'author') . ' ON author.id = a.created_by')
             ->leftJoin($db->quoteName('#__languages', 'lang') . ' ON lang.lang_code = a.language')
             ->leftJoin('(' . (string) $courseCounts . ') AS teacher_courses ON teacher_courses.teacher_id = a.id');

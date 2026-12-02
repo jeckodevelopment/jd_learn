@@ -1,3 +1,5 @@
+**JD Learn 0.64.39-dev — CORE-20:** la lista amministrativa Docenti espone categoria e livello di accesso con i titoli Joomla, colonne responsive e ordinamenti nativi bidirezionali con tie-break per ID. Regressioni Joomla sui titoli e ordinamenti e controllo HTTP delle opzioni. CI e collaudo manuale pendenti; CORE-20 resta Parziale.
+
 **JD Learn 0.64.38-dev — CORE-20:** aggiunti Search Tools nativi per categoria e livello di accesso nella lista Docenti, con filtri combinabili, binding indipendenti e cache della lista distinta per filtri e identità. Regressioni Joomla su combinazioni, reset e input non validi. CI e collaudo manuale pendenti; CORE-20 resta Parziale.
 
 **JD Learn 0.64.37-dev — CORE-20 (PR #1197):** filtri nativi di stato Pubblicato, Non pubblicato, Archiviato e Cestinato nella lista Percorsi; binding SQL intero e regressioni HTTP sulle transizioni. CI e collaudo manuale pendenti; CORE-20 resta Parziale e le percentuali non cambiano.
