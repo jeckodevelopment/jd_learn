@@ -290,6 +290,14 @@ try:
  # non-existent icon-folder-tree selector (#394).
  if not re.search(r'id="jlms-admin-shortcut-dashboard_category_dependencies"[^>]*>.*?class="quickicon-icon"[^>]*>\s*<div class="icon-folder"', html, re.S):
   raise RuntimeError('Category dependency shortcut must render Joomla icon-folder (#394)')
+ # Use the Font Awesome class shipped by Joomla, not an undefined legacy alias.
+ diagnostics_icon = re.search(
+  r'id="jlms-admin-shortcut-dashboard_diagnostics"[^>]*>(?:(?!</a>).)*'
+  r'class="quickicon-icon"[^>]*>\s*<div class="fas fa-stethoscope"',
+  html, re.S,
+ )
+ if not diagnostics_icon:
+  raise RuntimeError('Diagnostics shortcut must render the native Font Awesome stethoscope')
  for shortcut,(option,view) in required_shortcuts.items():
   query=dashboard_shortcuts.get(shortcut)
   if not query or query.get('option')!=[option] or query.get('view')!=[view]:
