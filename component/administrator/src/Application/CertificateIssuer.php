@@ -29,7 +29,8 @@ final class CertificateIssuer
     ): bool {
         $lock = $this->db->createQuery()->select('id')->from('#__jlms_enrollments')
             ->where('id = :enrollment')->where('course_version_id = :version')
-            ->where('completed_at = :completed')
+            ->where('completed_at = :completed')->where('required_total > 0')
+            ->where('completed_total >= required_total')
             ->bind(':enrollment', $enrollmentId, ParameterType::INTEGER)
             ->bind(':version', $courseVersionId, ParameterType::INTEGER)
             ->bind(':completed', $completedAt);
@@ -43,7 +44,8 @@ final class CertificateIssuer
             . 'c.language, v.title_snapshot, v.rules_json'))
             ->from('#__jlms_enrollments AS e')->innerJoin('#__users AS u ON u.id = e.user_id')
             ->innerJoin('#__jlms_courses AS c ON c.id = e.course_id')
-                ->innerJoin('#__jlms_course_versions AS v ON v.id = e.course_version_id')
+                ->innerJoin('#__jlms_course_versions AS v ON v.id = e.course_version_id AND v.course_id = e.course_id')
+            ->where("v.status = 'published'")
             ->where('e.id = :enrollment')->where('e.course_version_id = :version')->where('e.completed_at = :completed')
             ->bind(':enrollment', $enrollmentId, ParameterType::INTEGER)
                 ->bind(':version', $courseVersionId, ParameterType::INTEGER)
@@ -52,6 +54,8 @@ final class CertificateIssuer
         if (!$row) {
             return false;
         }
+        // Use the persisted timestamp (including fractional seconds), not the producer's formatting.
+        $completedAt = (string) $row->completed_at;
         $rules = json_decode((string) $row->rules_json, true, 32, JSON_THROW_ON_ERROR);
         if (
             !is_array($rules) || ($rules['mode'] ?? 'learning') !== 'learning'
