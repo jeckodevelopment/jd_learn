@@ -1,4 +1,4 @@
-**JD Learn 0.64.26-dev — ISC-04:** l’anteprima anonima supporta ora le lezioni Documento esplicitamente abilitate e i relativi allegati pubblici, con consegna protetta. Audio e Video restano esclusi; CI e collaudo Joomla sono distinti.
+**JD Learn 0.64.27-dev — CORE-10:** Content History conserva ora tutti i valori delle custom field Joomla ripetibili che usano più righe nel database e li ripristina attraverso il normale salvataggio autorizzato del corso. La prova copre anche la conservazione della versione didattica assegnata; il requisito CORE-10 resta parziale per le verifiche di altri tipi, contesti e per il collaudo Joomla.
 
 **JD Learn 0.64.25 — CORE-06 (PATCH):** aggiunte le traduzioni amministrative mancanti per le opzioni delle pagine categoria e per le voci menu personali in italiano e inglese. Il controllo CORE-06 verifica anche le chiavi usate nei file XML di configurazione e dei menu. Il criterio complessivo resta Parziale.
 
