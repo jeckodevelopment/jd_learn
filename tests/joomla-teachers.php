@@ -452,6 +452,49 @@ if (!is_array($teacherRows)) {
 $publicRow = array_values(array_filter($teacherRows, static fn($row): bool=>(int)$row->id === $public));
 teacherExpect(count($publicRow) === 1 && (int)$publicRow[0]->course_count === 1, ('Teacher list reports the number '
     . 'of assigned courses in the current editable course scope'));
+$teacherMetadataList = $factory->createModel('Teachers', 'Administrator', ['ignore_request' => true]);
+$teacherMetadataList->setCurrentUser($actor);
+$teacherMetadataList->setState('list.limit', 100);
+$teacherMetadataList->setState('filter.category_id', (string) $teacherCategory);
+$teacherMetadataRows = $teacherMetadataList->getItems();
+teacherExpect(is_array($teacherMetadataRows), 'CORE-20: teacher metadata list query succeeds');
+$teacherMetadataById = [];
+foreach ($teacherMetadataRows as $row) {
+    $teacherMetadataById[(int) $row->id] = $row;
+}
+$accessNames = $db->setQuery('SELECT id, title FROM #__viewlevels WHERE id IN (1, 2)')->loadAssocList('id');
+teacherExpect(
+    isset($teacherMetadataById[$public], $teacherMetadataById[$private])
+    && $teacherMetadataById[$public]->category_title === 'CI Teachers'
+    && $teacherMetadataById[$private]->category_title === 'CI Teachers'
+    && $teacherMetadataById[$public]->access_title === $accessNames[1]['title']
+    && $teacherMetadataById[$private]->access_title === $accessNames[2]['title'],
+    'CORE-20: teacher category and access display their native Joomla titles'
+);
+$teacherMetadataIds = static function () use ($teacherMetadataList, $public, $private): array {
+    $items = $teacherMetadataList->getItems();
+    teacherExpect(is_array($items), 'CORE-20: teacher metadata sort succeeds');
+    return array_values(array_intersect(
+        array_map(static fn ($row): int => (int) $row->id, $items),
+        [$public, $private]
+    ));
+};
+$metadataTieIds = [$public, $private];
+sort($metadataTieIds);
+foreach (['ASC', 'DESC'] as $direction) {
+    $teacherMetadataList->setState('list.ordering', 'category_title');
+    $teacherMetadataList->setState('list.direction', $direction);
+    teacherExpect($teacherMetadataIds() === $metadataTieIds, 'CORE-20: category ties keep deterministic ID order');
+    $teacherMetadataList->setState('list.ordering', 'access_title');
+    $expectedAccessIds = array_map('intval', $db->setQuery(
+        'SELECT a.id FROM #__jlms_teachers AS a JOIN #__viewlevels AS v ON v.id = a.access'
+        . ' WHERE a.id IN (' . $public . ', ' . $private . ') ORDER BY v.title ' . $direction . ', a.id ASC'
+    )->loadColumn());
+    teacherExpect($teacherMetadataIds() === $expectedAccessIds, 'CORE-20: teacher access sorts by native title');
+}
+$teacherMetadataList->setState('list.ordering', 'access_title; DROP TABLE');
+teacherExpect(count($teacherMetadataIds()) === 2, 'CORE-20: invalid metadata ordering falls back safely');
+
 $teacherFilterList = $factory->createModel('Teachers', 'Administrator', ['ignore_request' => true]);
 $teacherFilterList->setCurrentUser($actor);
 $teacherFilterList->setState('list.limit', 100);
