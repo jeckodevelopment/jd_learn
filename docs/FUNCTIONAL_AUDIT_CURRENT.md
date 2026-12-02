@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **757**.
 
-- Implementati: **523**.
+- Implementati: **524**.
 - Mancanti con lacuna accertata: **6**.
-- Esaminati con esito non verificabile: **228**.
+- Esaminati con esito non verificabile: **227**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -512,10 +512,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/PUBLICATION.md#L27-L54](../docs/PUBLICATION.md#L27-L54)
   - [tests/joomla-publication.php#L203-L211](../tests/joomla-publication.php#L203-L211)
   - [docs/QA_TESTBOOK.md#L579-L583](../docs/QA_TESTBOOK.md#L579-L583)
-- `EDGE-03/criterion_03` — alla creazione proporre la precedente attività obbligatoria come prerequisito. Il modello didattico supporta prerequisiti espliciti e il sequenziale costruisce dipendenze dall'ordine; l'evidenza esaminata non dimostra che l'interfaccia di creazione proponga sempre la precedente attività obbligatoria.
-  - [docs/LEARNING.md#L23-L23](../docs/LEARNING.md#L23-L23)
-  - [component/administrator/src/Application/CurriculumService.php#L1-L40](../component/administrator/src/Application/CurriculumService.php#L1-L40)
-  - [tests/joomla-curriculum-builder.php#L1-L30](../tests/joomla-curriculum-builder.php#L1-L30)
 - `EDGE-04/criterion_01` — Percorso aggregato. Il servizio aggrega progressi e accesso di un percorso, ma la verifica di tutte le varianti dell'esperienza aggregata e delle relative esclusioni 1.0.0 non è attestata integralmente.
   - [component/administrator/src/Application/PathwayProgress.php#L1-L40](../component/administrator/src/Application/PathwayProgress.php#L1-L40)
   - [component/administrator/src/Application/PathwayService.php#L1-L40](../component/administrator/src/Application/PathwayService.php#L1-L40)
@@ -1526,6 +1522,15 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/LEARNING.md#L23-L23](../docs/LEARNING.md#L23-L23)
   - [tests/joomla-learning.php#L154-L168](../tests/joomla-learning.php#L154-L168)
   - [component/administrator/src/Application/CurriculumService.php#L1-L40](../component/administrator/src/Application/CurriculumService.php#L1-L40)
+- `EDGE-03/criterion_03` — alla creazione proporre la precedente attività obbligatoria come prerequisito. La PR #1138 è integrata (merge 4e539c3186001a6073e419bc4ebf95419ac95fac; CI standard 4/4 verde 46320138301, gate CSV 46320138337). TeachingRules propone l’ultima attività obbligatoria nell’ordine dei moduli, ignorando le facoltative e attraversando i moduli vuoti. Le viste native dei nuovi editor lezione e quiz preselezionano la proposta in modalità sequenziale; le regressioni Joomla/HTTP verificano entrambi gli editor, la modalità libera e la conservazione della scelta vuota dopo un errore. La PR #1201 irrobustisce il cambio modulo e aggiunge verifiche browser; i nuovi esiti CI sono pendenti. Collaudo manuale Joomla AC-43/AC-79 non eseguito.
+  - [component/administrator/src/Domain/TeachingRules.php#public static function prerequisiteProposals](../component/administrator/src/Domain/TeachingRules.php)
+  - [component/administrator/src/View/Curriculum/HtmlView.php#TeachingRules::prerequisiteProposals](../component/administrator/src/View/Curriculum/HtmlView.php)
+  - [component/administrator/src/View/Quiz/HtmlView.php#TeachingRules::prerequisiteProposals](../component/administrator/src/View/Quiz/HtmlView.php)
+  - [component/media/js/curriculum.js#export function initPrerequisiteProposal](../component/media/js/curriculum.js)
+  - [tests/joomla-curriculum-builder.php#EDGE-03: preceding required activity is proposed across module boundaries](../tests/joomla-curriculum-builder.php)
+  - [tests/curriculum-builder-http.py#EDGE-03: quiz creation proposes the same predecessor as ordinary lessons](../tests/curriculum-builder-http.py)
+  - [tests/curriculum-builder-http.py#EDGE-03: rejected first save preserves the explicitly empty selection](../tests/curriculum-builder-http.py)
+  - [tests/joomla-quiz-authoring.php#EDGE-03: explicit empty quiz selection clears persisted prerequisites](../tests/joomla-quiz-authoring.php)
 - `EDGE-03/criterion_04` — L'autore conferma la catena e il sistema impedisce cicli. Il servizio controlla tutti i nodi e rifiuta nuove dipendenze che creano cicli; pubblicazione e progressione ricontrollano le condizioni della catena.
   - [component/administrator/src/Application/CurriculumService.php#private function savePrerequisites](../component/administrator/src/Application/CurriculumService.php)
   - [component/administrator/src/Application/PublicationService.php#prerequisiteMap](../component/administrator/src/Application/PublicationService.php)

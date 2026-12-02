@@ -4,8 +4,8 @@ Generato da `tools/functional_audit.py --sync`; verificato da `--check`. Fonte: 
 
 ## Sviluppo documentato (minimo confermato)
 
-**66.99%** — media a peso uguale della quota di criteri `implemented` documentati per ciascun requisito in scope (214 requisiti).
-Il registro contiene 523 criteri implementati con evidenza, 6 lacune accertate, 228 non verificabili e 0 non ancora esaminati. I criteri non verificabili/non esaminati non entrano nel numeratore: il valore è un minimo supportato dalle evidenze, non una stima del codice che potrebbe esistere senza riscontro.
+**67.05%** — media a peso uguale della quota di criteri `implemented` documentati per ciascun requisito in scope (214 requisiti).
+Il registro contiene 524 criteri implementati con evidenza, 6 lacune accertate, 227 non verificabili e 0 non ancora esaminati. I criteri non verificabili/non esaminati non entrano nel numeratore: il valore è un minimo supportato dalle evidenze, non una stima del codice che potrebbe esistere senza riscontro.
 
 La percentuale funzionale globale rigorosa resta **non determinabile** finché i criteri non verificabili non vengono risolti.
 
@@ -20,7 +20,7 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 | Materiali, quiz e attestati | 7.94% | 70.59% | 17.65% | 0.00% | 0 | 14 |
 | Email e notifiche | 6.07% | 71.15% | 15.38% | 0.00% | 0 | 10 |
 | Joomla, ACL e configurazione | 17.76% | 65.13% | 2.63% | 0.00% | 0 | 29 |
-| Privacy, sicurezza e compatibilità | 23.83% | 51.73% | 0.00% | 0.00% | 1 | 95 |
+| Privacy, sicurezza e compatibilità | 23.83% | 52.01% | 0.00% | 0.00% | 1 | 94 |
 | Packaging, documentazione e reporting | 7.01% | 53.33% | 0.00% | 0.00% | 5 | 24 |
 
 I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il delta per macroarea richiede una baseline storica calcolata con la stessa metodologia; le vecchie stime non sono confrontabili.
