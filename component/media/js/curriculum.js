@@ -145,18 +145,30 @@ export function initPrerequisiteProposal(root, proposals = globalThis.Joomla?.ge
     if (!module || !prerequisites?.multiple) return;
     let changedByAuthor = false;
     let proposing = false;
-    prerequisites.addEventListener('change', () => {
+    const selection = () => JSON.stringify(Array.from(prerequisites.selectedOptions, option => option.value));
+    let lastProposal = selection();
+    const noteAuthorChange = () => {
         if (!proposing) changedByAuthor = true;
-    });
+    };
+    prerequisites.addEventListener('input', noteAuthorChange);
+    prerequisites.addEventListener('change', noteAuthorChange);
     module.addEventListener('change', () => {
-        if (changedByAuthor) return;
+        // A restored form or enhanced select may change its values without emitting change.
+        if (changedByAuthor || selection() !== lastProposal) {
+            changedByAuthor = true;
+            return;
+        }
         const proposal = String(proposals[module.value] ?? 0);
         for (const option of prerequisites.options) {
             option.selected = option.value === proposal;
         }
+        lastProposal = selection();
         proposing = true;
-        prerequisites.dispatchEvent(new Event('change', {bubbles: true}));
-        proposing = false;
+        try {
+            prerequisites.dispatchEvent(new Event('change', {bubbles: true}));
+        } finally {
+            proposing = false;
+        }
     });
 }
 

@@ -1,3 +1,5 @@
+**JD Learn 0.64.41-dev — EDGE-03:** protezione della scelta dei prerequisiti nei nuovi editor lezione e quiz anche in presenza di input senza evento change o ripristino del form; estese le regressioni Chromium desktop/mobile e HTTP Joomla per tutti i tipi di lezione e i quiz. La proposta iniziale era già implementata e verificata nella PR #1138. Collaudo manuale Joomla ancora in attesa.
+
 **JD Learn 0.64.40-dev — CORE-01/20:** i filtri categoria delle liste amministrative Corsi, Docenti e Percorsi utilizzano la gerarchia nativa Joomla e accettano solo categorie della sezione corretta. La categoria padre include i discendenti; combinazione con accesso e altri filtri preservata. Regressioni Joomla su rami, radice globale e sezioni estranee. CI e collaudo manuale pendenti; criteri complessivi restano parziali.
 
 **JD Learn 0.64.39-dev — CORE-20:** la lista amministrativa Docenti espone categoria e livello di accesso con i titoli Joomla, colonne responsive e ordinamenti nativi bidirezionali con tie-break per ID. Regressioni Joomla sui titoli e ordinamenti e controllo HTTP delle opzioni. CI e collaudo manuale pendenti; CORE-20 resta Parziale.

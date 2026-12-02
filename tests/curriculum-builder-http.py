@@ -176,10 +176,20 @@ try:
     previous=int(lesson['id'])
   proposals[mid]=previous
  field_name='jform[required_lesson_ids][]'
+ first_module=next(iter(proposals))
+ _,default_lesson=request(path+'&new_lesson=1')
+ expect(form(default_lesson,'lesson.save')['fields'].get(field_name)==([str(proposals[first_module])] if proposals[first_module] else []),
+        'EDGE-03: implicit first-module lesson proposal matches explicit selection')
+ quiz_path='/administrator/index.php?option=com_jlms&view=quiz&id='+str(f['course'])+'&version_id='+str(f['version'])
+ _,default_quiz=request(quiz_path)
+ expect(form(default_quiz,'quiz.save')['fields'].get(field_name)==([str(proposals[first_module])] if proposals[first_module] else []),
+        'EDGE-03: implicit first-module quiz proposal matches explicit selection')
+ request(quiz_path+'&module_id=2147483647',expected=404)
  for mid,previous in proposals.items():
-  _,new_html=request(path+'&new_lesson=1&module_id='+str(mid))
-  expect(form(new_html,'lesson.save')['fields'].get(field_name)==([str(previous)] if previous else []),
-         'EDGE-03: native new-lesson selector follows the ordered required predecessor')
+  for kind in ('text','video','document','audio'):
+   _,new_html=request(path+'&new_lesson=1&module_id='+str(mid)+'&lesson_kind='+kind)
+   expect(form(new_html,'lesson.save')['fields'].get(field_name)==([str(previous)] if previous else []),
+          'EDGE-03: native '+kind+' editor follows the ordered required predecessor')
   _,quiz_html=request('/administrator/index.php?option=com_jlms&view=quiz&id='+str(f['course'])+'&version_id='+str(f['version'])+'&module_id='+str(mid))
   expect(form(quiz_html,'quiz.save')['fields'].get(field_name)==([str(previous)] if previous else []),
          'EDGE-03: quiz creation proposes the same predecessor as ordinary lessons')
@@ -198,6 +208,9 @@ try:
  _,free_html=request(path+'&new_lesson=1&module_id='+str(mid))
  expect(form(free_html,'lesson.save')['fields'].get(field_name)==[],
         'EDGE-03: free mode leaves prerequisites unselected')
+ _,free_quiz=request(quiz_path+'&module_id='+str(mid))
+ expect(form(free_quiz,'quiz.save')['fields'].get(field_name)==[],
+        'EDGE-03: free mode leaves quiz prerequisites unselected')
  subprocess.run(['php',str(Path(__file__).with_name('joomla-curriculum-builder.php')),str(root),'checkpoint'],check=True)
  print(json.dumps({'curriculum_builder_http_checks':checks,'status':'passed'}))
 except Exception:
