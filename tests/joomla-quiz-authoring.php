@@ -271,6 +271,19 @@ quizExpect(
     $filtered["total"] === 1 && (int) $filtered["items"][0]->id === $id,
     "question bank combines category, state, language and search filters",
 );
+$overflow = $bank->adminListing(
+    $actor,
+    ["catid" => (string) $category, "published" => "1", "language" => "*", "search" => "id:" . $id],
+    100000,
+    20,
+    "q.id",
+    "DESC",
+);
+quizExpect(
+    $overflow["total"] === 1 && $overflow["start"] === 0 &&
+        count($overflow["items"]) === 1 && (int) $overflow["items"][0]->id === $id,
+    "question bank clamps an out-of-range page to the last available result",
+);
 $emptyFilter = $bank->adminListing(
     $actor,
     ["catid" => (string) $category, "published" => "0", "language" => "*"],
@@ -282,6 +295,18 @@ $emptyFilter = $bank->adminListing(
 quizExpect(
     $emptyFilter["total"] === 0,
     "question bank state filter excludes published questions when " . "drafts are selected",
+);
+$emptyOverflow = $bank->adminListing(
+    $actor,
+    ["catid" => (string) $category, "published" => "0", "language" => "*"],
+    50000,
+    20,
+    "q.id",
+    "DESC",
+);
+quizExpect(
+    $emptyOverflow["total"] === 0 && $emptyOverflow["start"] === 0 && $emptyOverflow["items"] === [],
+    "question bank empty result resets an out-of-range offset to the first page",
 );
 quizReject(fn() => $bank->save($actor, $question), 409, "stale question revision rejected");
 quizReject(fn() => $bank->save(new \Joomla\CMS\User\User(), $question), 401, "guest bank mutation rejected");

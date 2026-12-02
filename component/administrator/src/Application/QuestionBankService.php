@@ -263,7 +263,7 @@ final class QuestionBankService
         return ['items' => $items, 'next_cursor' => count($candidates) === 100 || count($items) === 20 ? $cursor : 0];
     }
 
-    /** Native administration list: filters and pagination apply after the per-question ACL check. */
+    /** Native administration list: ACL-filtered rows are paginated and stale offsets resolve to the last page. */
     public function adminListing(
         User $identity,
         array $filters,
@@ -335,6 +335,7 @@ final class QuestionBankService
         }
         $base->order($ordering . ' ' . $direction . ', q.id ASC');
         $items = [];
+        $lastPageItems = [];
         $total = 0;
         $offset = 0;
         $batch = 500;
@@ -350,6 +351,10 @@ final class QuestionBankService
                     authorise('core.create', 'com_jlms.question.category.' . (int)$row->catid);
                 $row->can_change_state = $actor->authorise('core.edit.state', $asset);
                 $row->can_delete = $actor->authorise('core.delete', $asset);
+                if (count($lastPageItems) === $limit) {
+                    array_shift($lastPageItems);
+                }
+                $lastPageItems[] = $row;
                 if ($total >= $start && count($items) < $limit) {
                     $items[] = $row;
                 }
@@ -357,6 +362,11 @@ final class QuestionBankService
             }
             $offset += count($rows);
         } while (count($rows) === $batch);
+        $lastStart = $total > 0 ? intdiv($total - 1, $limit) * $limit : 0;
+        if ($start > $lastStart) {
+            $start = $lastStart;
+            $items = $lastPageItems;
+        }
         return ['items' => $items,'total' => $total,'start' => $start,'limit' => $limit];
     }
 
