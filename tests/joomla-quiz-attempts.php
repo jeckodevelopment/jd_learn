@@ -187,6 +187,9 @@ $tfLesson = $quizzes->save($actor, $scope() + array_replace($base, ['title' => '
 $subset = $quizzes->save($actor, $scope() + array_replace($base, ['title' => 'Subset quiz','required' =>
      '0','max_attempts' => '0','retry_minutes' => '0','questions' => [...$base['questions'],
     ['revision_id' => $tfRevision,'points' => '7']]]));
+$certificateParams = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
+$certificateSetting = $certificateParams->get('certificate_enabled', 0);
+$certificateParams->set('certificate_enabled', 1);
 $publication->transition(
     $actor,
     $course,
@@ -195,6 +198,7 @@ $publication->transition(
     $scope()['expected_version_revision'],
     (int)$publication->transitions($actor, $course)[0]->id
 );
+$certificateParams->set('certificate_enabled', $certificateSetting);
 attemptExpect(
     $db->setQuery('SELECT status FROM #__jlms_course_versions WHERE id=' . $version)->loadResult() === 'published',
     'valid quiz publishes through native workflow'
@@ -461,6 +465,12 @@ attemptReject(
     409,
     'retry interval enforced'
 );
+$certificateRows = static fn(): array => $db->setQuery(
+    'SELECT d.* FROM #__jlms_certificate_documents AS d JOIN #__jlms_certificates AS c'
+    . ' ON c.id=d.certificate_id WHERE c.enrollment_id=' . (int) $enrollment . ' ORDER BY d.id'
+)->loadAssocList();
+attemptExpect($certificateRows() === [], 'CERT-02: failed quiz issues no certificate');
+$certificateParams->set('certificate_enabled', 1);
 $now += 61;
 $a = $service->start($student, 'en-GB', $enrollment, $lesson, attemptKey());
 $submit = attemptKey();
@@ -470,6 +480,12 @@ attemptExpect(
     $passed['attempt']['passed'] && $passed['course_completed'] && $passed['course_percent'] === 100 &&
          $passed['feedback_available'],
     'exact set grading passes and completes course'
+);
+$certificateSnapshot = $certificateRows();
+attemptExpect(
+    count($certificateSnapshot) === 1 && $certificateSnapshot[0]['status'] === 'pending_render'
+    && $certificateSnapshot[0]['serial'] !== '',
+    'CERT-02: first passing quiz issues exactly one certificate document'
 );
 attemptExpect(
     $service->mutate($student, 'en-GB', $enrollment, $lesson, $a['attempt']['id'], 1, $submit, $body, true)['replay'],
@@ -523,6 +539,11 @@ attemptExpect(
         loadResult() === $completedAt,
     'first course completion timestamp immutable'
 );
+attemptExpect(
+    $certificateRows() === $certificateSnapshot,
+    'CERT-04: submission replay and later expiry preserve the entire original document'
+);
+$certificateParams->set('certificate_enabled', $certificateSetting);
 $a = $service->start($student, 'en-GB', $enrollment, $practice, attemptKey());
 $p = $service->mutate($student, 'en-GB', $enrollment, $practice, $a['attempt']['id'], 1, attemptKey(), '{}', true);
 attemptExpect(

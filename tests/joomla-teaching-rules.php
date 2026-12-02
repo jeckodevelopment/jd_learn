@@ -568,6 +568,11 @@ try {
             && !$issuer->issueForCompletedEnrollment($newEnrollment, $version, $completion, true),
             'CERT-02: timestamp alone cannot authorize ordinary or historical issuance'
         );
+        $diagnosed = array_column($certificateService->adminUnissuedCompletions($actor, 50), 'enrollment_id');
+        ruleExpect(
+            !in_array($newEnrollment, $diagnosed, true),
+            'CERT-02: incomplete progress is excluded from recovery diagnosis'
+        );
         $db->setQuery('UPDATE #__jlms_enrollments SET required_total=0 WHERE id='
             . (int) $newEnrollment)->execute();
         ruleExpect(

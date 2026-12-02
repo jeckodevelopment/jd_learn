@@ -83,10 +83,11 @@ final class CertificateService
             ->from('#__jlms_enrollments AS e')
             ->innerJoin('#__users AS u ON u.id = e.user_id')
             ->innerJoin('#__jlms_courses AS c ON c.id = e.course_id')
-            ->innerJoin('#__jlms_course_versions AS v ON v.id = e.course_version_id')
+            ->innerJoin('#__jlms_course_versions AS v ON v.id = e.course_version_id AND v.course_id = e.course_id')
             ->leftJoin(('#__jlms_certificates AS cert ON cert.enrollment_id = e.id AND '
                 . 'cert.course_version_id = e.course_version_id'))
-            ->where('e.completed_at IS NOT NULL')
+            ->where('e.completed_at IS NOT NULL')->where('e.required_total > 0')
+            ->where('e.completed_total >= e.required_total')->where("v.status = 'published'")
             ->where('(cert.id IS NULL OR cert.current_document_id IS NULL)')
             ->order('e.completed_at DESC, e.id DESC');
         $records = $this->db->setQuery($query, 0, $limit)->loadObjectList();
@@ -147,8 +148,10 @@ final class CertificateService
                 ->select('e.id, e.course_version_id, e.completed_at, c.params_json, v.rules_json, v.status')
                 ->from('#__jlms_enrollments AS e')
                 ->innerJoin('#__jlms_courses AS c ON c.id = e.course_id')
-                ->innerJoin('#__jlms_course_versions AS v ON v.id = e.course_version_id')
-                ->where('e.id = :enrollment')->bind(':enrollment', $enrollmentId, ParameterType::INTEGER);
+                ->innerJoin('#__jlms_course_versions AS v ON v.id = e.course_version_id AND v.course_id = e.course_id')
+                ->where('e.id = :enrollment')->where('e.required_total > 0')
+                ->where('e.completed_total >= e.required_total')
+                ->bind(':enrollment', $enrollmentId, ParameterType::INTEGER);
             $query->setQuery((string) $query . ' FOR UPDATE');
             $row = $this->db->setQuery($query)->loadObject();
             if (!$row || $row->completed_at === null || $row->status !== 'published') {
@@ -223,8 +226,10 @@ final class CertificateService
                 ->select('e.id, e.course_version_id, e.completed_at, c.params_json, v.rules_json, v.status')
                 ->from('#__jlms_enrollments AS e')
                 ->innerJoin('#__jlms_courses AS c ON c.id = e.course_id')
-                ->innerJoin('#__jlms_course_versions AS v ON v.id = e.course_version_id')
-                ->where('e.id = :enrollment')->bind(':enrollment', $enrollmentId, ParameterType::INTEGER);
+                ->innerJoin('#__jlms_course_versions AS v ON v.id = e.course_version_id AND v.course_id = e.course_id')
+                ->where('e.id = :enrollment')->where('e.required_total > 0')
+                ->where('e.completed_total >= e.required_total')
+                ->bind(':enrollment', $enrollmentId, ParameterType::INTEGER);
             $query->setQuery((string) $query . ' FOR UPDATE');
             $row = $this->db->setQuery($query)->loadObject();
             if (!$row || $row->completed_at === null || $row->status !== 'published') {

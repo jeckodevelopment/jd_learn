@@ -3390,3 +3390,10 @@ Per ogni scenario registrare data, versione JD Learn/Joomla/PHP/database, ruolo,
 Verifica automatica: `tests/joomla-teaching-rules.php` verifica il rifiuto con timestamp presente ma progresso incompleto, totale obbligatorio zero e versione in bozza, senza creazione di attestati; conserva la prova di recupero concorrente e replay immutabile.
 
 Collaudo manuale Joomla: In attesa. Con attestati abilitati, completare un corso in modalità apprendimento; prima dell'ultima lezione non deve esistere alcun attestato. Ripetere l'ultima azione e il download: un solo documento con codice e data invariati. Verificare che anteprima e sola consultazione non producano attestati. Ripetere il recupero amministrativo per un completamento eleggibile e verificare la protezione dai duplicati. Non manipolare i dati sul sito per simulare stati incoerenti: queste prove negative appartengono al fixture disposable.
+
+
+## CERT-02/04 — diagnosi e quiz valutato
+
+Verifica automatica: `tests/joomla-teaching-rules.php` verifica l'esclusione dalla diagnosi delle iscrizioni con progresso incompleto; `tests/joomla-quiz-attempts.php` verifica mancata emissione dopo fallimento, emissione unica dopo superamento e immutabilità del documento dopo replay e successiva scadenza.
+
+Collaudo manuale Joomla: In attesa. Abilitare attestati in un corso con quiz valutato finale obbligatorio. Fallire il quiz e verificare assenza dell'attestato; superarlo, annotare codice e data, ripetere la consegna o un tentativo successivo e verificare che rimangano invariati. Controllare che la diagnosi mostri soltanto iscrizioni realmente completate su versione pubblicata.
