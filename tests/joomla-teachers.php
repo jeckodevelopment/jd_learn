@@ -587,6 +587,20 @@ $directory->setState('filter.published', '1');
 $filtered = $directory->getItems();
 teacherExpect(is_array($filtered) && count($filtered) === 1 && (int)$filtered[0]
     ->id === $public, 'Teacher administration list searches title and filters published profiles');
+$teacherPaged = $factory->createModel('Teachers', 'Administrator', ['ignore_request' => true]);
+$teacherPaged->setCurrentUser($actor);
+$teacherPaged->setState('filter.search', 'Updated public');
+$teacherPaged->setState('filter.published', '1');
+$teacherPaged->setState('list.limit', 1);
+$teacherPaged->setState('list.start', 100);
+$teacherPageItems = $teacherPaged->getItems();
+teacherExpect(
+    is_array($teacherPageItems) && count($teacherPageItems) === 1 && (int)$teacherPageItems[0]->id === $public
+    && (int)$teacherPaged->getState('list.start') === 0,
+    'CORE-20: out-of-range teacher pagination returns the last available row'
+);
+$teacherPaged->getPagination();
+teacherExpect((int)$teacherPaged->getState('list.start') === 0, 'CORE-20: teacher pagination state matches its items');
 $directory = $factory->createModel('Teachers', 'Administrator', ['ignore_request' => true]);
 $directory->setCurrentUser($learner);
 try {
