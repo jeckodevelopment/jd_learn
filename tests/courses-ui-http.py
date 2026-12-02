@@ -90,6 +90,7 @@ try:
  _,empty=listing({'filter[search]':'No course matches this text'});expect('id="jlms-courses-empty"' in empty and not visible(empty),'Empty list keeps native Search Tools available')
  _,paged=listing(limit='1');first=visible(paged);expect(len(first)==1,'Native pagination applies requested page size')
  _,page2=listing(limit='1',start='1');expect(len(visible(page2))==1 and visible(page2)!=first,'Pagination reaches the next matching course')
+ _,last_page=listing(limit='1',start='50');expect(visible(last_page)==[f['courses']['Zebra']],'Out-of-range pagination returns the last valid course page')
  _,reset=listing({'filter[published]':'1'},limit='1',start='50');expect(visible(reset)==[f['courses']['Alpha']],'Changing filters resets pagination to the first page')
  url,html=listing();admin_form=next(x for x in Page(html).forms if 'boxchecked' in x['fields']);token=next(k for k in admin_form['fields'] if re.fullmatch('[a-f0-9]{32}',k))
  request('/administrator/index.php?option=com_jlms&task=courses.programme',expected=405)
