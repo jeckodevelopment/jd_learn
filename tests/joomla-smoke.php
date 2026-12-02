@@ -664,7 +664,10 @@ if ($consentAuditLast['start'] !== 0 || $consentAuditLast['rows'] !== $consentAu
     throw new \RuntimeException('Consent audit did not normalize an out-of-range offset.');
 }
 $emptyConsentAudit = $consentAudit->page($app->getIdentity(), PHP_INT_MAX, 999999, 25);
-if ($emptyConsentAudit['start'] !== 0 || $emptyConsentAudit['total'] !== 0 || $emptyConsentAudit['rows'] !== []) {
+if (
+    $emptyConsentAudit['start'] !== 0 || $emptyConsentAudit['total'] !== 0
+    || $emptyConsentAudit['rows'] !== []
+) {
     throw new \RuntimeException('Empty consent audit did not reset its offset.');
 }
 $consentAuditDenied = false;
