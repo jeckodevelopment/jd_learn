@@ -555,6 +555,51 @@ try {
             . (int)$newEnrollment)->loadResult() === 0,
         'Eligible completion has no existing certificate before recovery'
     );
+    // CERT-02: even an internal producer or historical recovery may not issue
+    // solely on the presence of a timestamp when the persisted progress is incomplete.
+    $db->transactionStart();
+    try {
+        $completion = (string) ruleRow('enrollments', $newEnrollment)->completed_at;
+        $issuer = new \Jlms\Component\Jlms\Administrator\Application\CertificateIssuer($db);
+        $db->setQuery('UPDATE #__jlms_enrollments SET completed_total=0 WHERE id='
+            . (int) $newEnrollment)->execute();
+        ruleExpect(
+            !$issuer->issueForCompletedEnrollment($newEnrollment, $version, $completion)
+            && !$issuer->issueForCompletedEnrollment($newEnrollment, $version, $completion, true),
+            'CERT-02: timestamp alone cannot authorize ordinary or historical issuance'
+        );
+        $db->setQuery('UPDATE #__jlms_enrollments SET required_total=0 WHERE id='
+            . (int) $newEnrollment)->execute();
+        ruleExpect(
+            !$issuer->issueForCompletedEnrollment($newEnrollment, $version, $completion),
+            'CERT-02: zero required lessons cannot authorize issuance'
+        );
+        ruleExpect(
+            (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_certificates WHERE enrollment_id='
+                . (int) $newEnrollment)->loadResult() === 0,
+            'Rejected issuance creates no certificate'
+        );
+    } finally {
+        $db->transactionRollback();
+    }
+    $db->transactionStart();
+    try {
+        $completion = (string) ruleRow('enrollments', $newEnrollment)->completed_at;
+        $issuer = new \Jlms\Component\Jlms\Administrator\Application\CertificateIssuer($db);
+        $db->setQuery("UPDATE #__jlms_course_versions SET status='draft' WHERE id="
+            . (int) $version)->execute();
+        ruleExpect(
+            !$issuer->issueForCompletedEnrollment($newEnrollment, $version, $completion),
+            'CERT-02: a draft version cannot authorize issuance'
+        );
+        ruleExpect(
+            (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_certificates WHERE enrollment_id='
+                . (int) $newEnrollment)->loadResult() === 0,
+            'Draft version denial creates no certificate'
+        );
+    } finally {
+        $db->transactionRollback();
+    }
     // CERT-04: a producer with an earlier consistent read view must see an
     // issuance committed by another Joomla process, not collide on the unique key.
     $db->transactionStart();
