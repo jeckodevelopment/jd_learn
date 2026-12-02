@@ -17,13 +17,13 @@
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
   },
-  "version": "0.64.28-dev",
-  "code_baseline": "8410f1cd2c2fcabca70d62325b6cfab19f3dd936",
+  "version": "0.64.29-dev",
+  "code_baseline": "4e5ca58ac51c0c91304f235f337338a2b2686c49",
   "baseline": "docs/specifications/Matrice_requisiti_test_LMS_1.0.csv",
   "specification": "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
   "ci": {
-    "run_id": 46849334604,
-    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46849334604",
+    "run_id": 46861173713,
+    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46861173713",
     "status": "completed",
     "conclusion": "success",
     "standard_jobs": 4,
@@ -50,23 +50,24 @@
       }
     ],
     "requirements_gate": {
-      "run_id": 46849334538,
-      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46849334538",
+      "run_id": 46860779223,
+      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46860779223",
       "status": "completed",
       "conclusion": "success"
     }
   },
   "package": {
-    "artifact_id": 15588132842,
-    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46849334604/artifacts/15588132842",
-    "artifact_name": "JD-Learn-0.64.28-dev",
-    "installable_package": "pkg_jlms-0.64.28-dev.zip",
-    "artifact_sha256": "47d4dd3ca50400c1cd0d677d0902b0d729341189d5aaca8d0b14c092056c47f1",
-    "artifact_size_bytes": 901979,
+    "artifact_id": 15593797527,
+    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46861173713/artifacts/15593797527",
+    "artifact_name": "JD-Learn-0.64.29-dev",
+    "installable_package": "pkg_jlms-0.64.29-dev.zip",
+    "artifact_sha256": "bfcc8ba5338577dd46ab4bb4d57fc6bc043238950b1351529df96dac233dd696",
+    "artifact_size_bytes": 902169,
     "wrapper_zip": true,
-    "sha256": "d6fa019324317022cf7680726bedacc31b060eaab7640387976257ed0ffe74e7",
-    "size_bytes": 902248,
-    "notes": "PR #1177 merged as 8410f1cd2c2fcabca70d62325b6cfab19f3dd936; runtime head 4ff2985ddccd3f7e6ef80fdcededbeb4ffd19a37. CI standard 4/4 and requirements gate passed. Actions artifact is a wrapper; extract once to obtain pkg_jlms-0.64.28-dev.zip. CORE-13 remains partial pending full route matrix and manual Joomla acceptance."
+    "sha256": "ca68b64922f50c42c7d2b655a13d847d9a7b4720527a6e16fd461fe53b521852",
+    "size_bytes": 902428,
+    "expires_at": "2026-12-16T10:31:39Z",
+    "notes": "PR #1180 merged as 4e5ca58ac51c0c91304f235f337338a2b2686c49; runtime head 4a4cbbefa377903b47c77b58a58234f1a5bdf5cd. CI standard 4/4 and gate requisiti passed. GitHub Actions artifact is a wrapper; extract once to obtain pkg_jlms-0.64.29-dev.zip. CORE-10 remains partial pending other contexts/types, ACL/locale/group cases and manual Joomla acceptance."
   },
   "release_process": {
     "issue": 160,
@@ -14399,21 +14400,72 @@
         ]
       },
       "manual_joomla_acceptance": "Pending: AC-19 and AC-64 across courses, teachers and pathways; search, ACL, language, visibility and upgrade."
+    },
+    {
+      "feature": "CORE-13 keyed menu context, PR #1177; prior verified baseline",
+      "version": "0.64.28-dev",
+      "ci": {
+        "run_id": 46849334604,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46849334604",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "requirements_gate": {
+          "run_id": 46849334538,
+          "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46849334538",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "package": {
+        "artifact_id": 15588132842,
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46849334604/artifacts/15588132842",
+        "artifact_name": "JD-Learn-0.64.28-dev",
+        "installable_package": "pkg_jlms-0.64.28-dev.zip",
+        "artifact_sha256": "47d4dd3ca50400c1cd0d677d0902b0d729341189d5aaca8d0b14c092056c47f1",
+        "artifact_size_bytes": 901979,
+        "wrapper_zip": true,
+        "sha256": "d6fa019324317022cf7680726bedacc31b060eaab7640387976257ed0ffe74e7",
+        "size_bytes": 902248,
+        "notes": "PR #1177 merged as 8410f1cd2c2fcabca70d62325b6cfab19f3dd936; runtime head 4ff2985ddccd3f7e6ef80fdcededbeb4ffd19a37. CI standard 4/4 and requirements gate passed. Actions artifact is a wrapper; extract once to obtain pkg_jlms-0.64.28-dev.zip. CORE-13 remains partial pending full route matrix and manual Joomla acceptance."
+      },
+      "status": "partial; manual route acceptance and remaining route combinations pending"
     }
   ],
   "latest_feature": {
-    "pull_request": 468,
-    "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/468",
-    "issue": 430,
-    "merge_commit": "2d70bb15d897f0d9f0ed3cbc29e72bf6bb61c28b",
-    "tested_head": "22014343e9151aa4feba5d135a1f7c5206d111d7",
-    "feature": "Include catalog_access nella proiezione pubblica del corso, richiesto dalla vista frontend per i metadati SEO e la decisione di indicizzazione.",
-    "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43768526287",
-    "requirements": [
-      "CAT-02"
-    ],
-    "manual_acceptance": "pending Joomla 6; see docs/QA_TESTBOOK.md",
-    "residual_implementation": "Fix warning #430 integrato; collaudo manuale Joomla pendente. Stima globale invariata 79.33%."
+    "requirement": "CORE-10",
+    "pull_request": 1180,
+    "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1180",
+    "merge_commit": "4e5ca58ac51c0c91304f235f337338a2b2686c49",
+    "tested_head": "4a4cbbefa377903b47c77b58a58234f1a5bdf5cd",
+    "summary": "Content History preserves array shape when a Joomla custom field configured as multiple has a single stored value, and restores through the protected entity save.",
+    "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46861173713",
+    "requirements_gate": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46860779223",
+    "artifact_id": 15593797527,
+    "manual_acceptance": "pending Joomla; see docs/QA_TESTBOOK.md",
+    "status": "partial; no development or manual acceptance percentage delta"
   },
   "imp_09_mail_d_11_2_3": {
     "pull_request": 321,
@@ -14434,7 +14486,7 @@
       "send-time consent/visibility checks and deduplicated outbox"
     ]
   },
-  "runtime_tested_head": "6942c5752dfbe205e367fc1db18487fb083e0cd9",
+  "runtime_tested_head": "4a4cbbefa377903b47c77b58a58234f1a5bdf5cd",
   "imp_09_mail_d_registration": {
     "pull_request": 323,
     "merge_commit": "2d889b9e7ca78ebb8bf5965f3b8af298e4bf3e72",
@@ -14459,7 +14511,7 @@
     "artifact": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43482627796/artifacts/14065717873"
   },
   "note": "Main 0.56.19-dev integra PR #344 (merge 0fc688bfdbcdacb99616378b69cac30260eef5fb); CI standard 4/4. Avanzamento implementativo 78,67% (79% arrotondato), email 64%. MAIL-04 implementato; accettazione manuale Joomla/SMTP pendente. | Installer updateObject by-reference fixed in merged PR #373; reverting additional packaging, official 79% baseline unchanged pending weighted recalculation after #367. Manual Joomla 6.2.0 installation must be retested.",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-02",
   "sec_p1_mail_transport_candidate": {
     "pull_request": 338,
     "runtime_commit": "5d38e6e47582422be581247de085206abc2c0296",
@@ -14714,5 +14766,17 @@
     "artifact_id": 15588132842,
     "manual_acceptance": "pending; see docs/QA_TESTBOOK.md",
     "status": "partial; no progress delta"
+  },
+  "core10_singleton_field_history": {
+    "requirement": "CORE-10",
+    "pull_request": 1180,
+    "merge_commit": "4e5ca58ac51c0c91304f235f337338a2b2686c49",
+    "tested_head": "4a4cbbefa377903b47c77b58a58234f1a5bdf5cd",
+    "ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46861173713",
+    "requirements_gate": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46860779223",
+    "artifact_id": 15593797527,
+    "package_sha256": "ca68b64922f50c42c7d2b655a13d847d9a7b4720527a6e16fd461fe53b521852",
+    "manual_acceptance": "pending; see docs/QA_TESTBOOK.md",
+    "status": "partial; no development progress delta"
   }
 }
