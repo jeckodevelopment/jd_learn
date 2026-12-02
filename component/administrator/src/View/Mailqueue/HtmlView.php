@@ -38,6 +38,13 @@ final class HtmlView extends BaseHtmlView
             Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class)
         );
         ToolbarHelper::title(Text::_('COM_JLMS_MAIL_QUEUE_TITLE'), 'envelope');
+        if (Factory::getApplication()->getIdentity()->authorise('core.manage', 'com_scheduler')) {
+            ToolbarHelper::link(
+                'index.php?option=com_scheduler&view=tasks',
+                'COM_JLMS_MAIL_SCHEDULER_CONFIGURE',
+                'clock'
+            );
+        }
         ToolbarHelper::help('mailqueue', true);
         parent::display($tpl);
     }

@@ -12,8 +12,6 @@ $safeOperationText = [
     'COURSE' => ['COM_JLMS_SAFE_OPERATIONS_COURSE_TITLE', 'COM_JLMS_SAFE_OPERATIONS_COURSE_STEPS'],
     'SCHEDULER' => ['COM_JLMS_SAFE_OPERATIONS_SCHEDULER_TITLE', 'COM_JLMS_SAFE_OPERATIONS_SCHEDULER_STEPS'],
 ];
-$schedulerUrl = \Joomla\CMS\Router\Route::_('index.php?option=com_scheduler&view=tasks');
-$schedulerLabel = $this->escape(Text::_('COM_JLMS_MAIL_SCHEDULER_CONFIGURE'));
 $schedulerHealthKeys = [
     'missing' => 'COM_JLMS_SCHEDULER_HEALTH_MISSING',
     'invalid_rules' => 'COM_JLMS_SCHEDULER_HEALTH_INVALID_RULES',
@@ -27,13 +25,38 @@ $schedulerHealthKeys = [
 ];
 ?>
 <section id="jlms-admin-dashboard-diagnostics">
-    <p><a href="<?= \Joomla\CMS\Router\Route::_('index.php?option=com_jlms&view=dashboard') ?>">
-        <?= $this->escape(Text::_('COM_JLMS_DASHBOARD_BACK')) ?></a></p>
-    <p><?= $this->escape(Text::_('COM_JLMS_DASHBOARD_INTRO')) ?></p>
-    <p class="alert alert-info"><?= $this->escape(Text::_('COM_JLMS_FOUNDATION_NOTICE')) ?></p>
+    <?php if ($this->canViewProviders) : ?>
+    <section class="card mb-3 jlms-admin-dashboard__providers">
+        <h2 class="card-header h5 mb-0"><?= Text::_('COM_JLMS_DASHBOARD_PROVIDER_STATUS') ?></h2>
+        <div class="card-body">
+        <?php if (!$this->providers) : ?>
+            <p><?= Text::_('COM_JLMS_PROVIDERS_DISABLED') ?></p>
+        <?php else : ?>
+            <ul>
+                <?php foreach ($this->providers as $provider) :
+                    $providerStateLabel = $this->escape(Text::_($provider['stateKey']));
+                    $providerStateClass = $this->escape($provider['stateClass']);
+                    $providerGuidance = $this->escape(Text::_(
+                        \Jlms\Component\Jlms\Administrator\Application\DashboardProviderStatus::guidanceKey(
+                            (string) $provider['stateKey']
+                        )
+                    ));
+                    ?>
+                    <li data-jlms-provider="<?= $this->escape($provider['key']) ?>">
+<span><?= $this->escape(Text::_($provider['labelKey'])) ?></span> <span
+ class="badge bg-<?= $providerStateClass ?>"><?= $providerStateLabel ?></span>
+ <p class="small mb-1"><?= $providerGuidance ?></p></li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+        </div>
+    </section>
+    <?php endif; ?>
+
     <?php if ($this->schedulerHealth) : ?>
-    <section id="jlms-admin-scheduler-health" class="mt-3">
-        <h2><?= $this->escape(Text::_('COM_JLMS_SCHEDULER_HEALTH_TITLE')) ?></h2>
+    <section id="jlms-admin-scheduler-health" class="card mb-3">
+        <h2 class="card-header h5 mb-0"><?= $this->escape(Text::_('COM_JLMS_SCHEDULER_HEALTH_TITLE')) ?></h2>
+        <div class="card-body">
         <p class="small"><?= $this->escape(Text::_('COM_JLMS_SCHEDULER_HEALTH_NOTE')) ?></p>
         <div class="table-responsive">
             <table class="table table-striped">
@@ -64,40 +87,16 @@ $schedulerHealthKeys = [
                 </tbody>
             </table>
         </div>
-        <?php if ($this->canManageScheduler) : ?>
-        <p><a href="<?= $schedulerUrl ?>"><?= $schedulerLabel ?></a></p>
-        <?php endif; ?>
-    </section>
-    <?php endif; ?>
-    <?php if ($this->canViewProviders) : ?>
-    <section class="jlms-admin-dashboard__providers">
-        <h2><?= Text::_('COM_JLMS_DASHBOARD_PROVIDER_STATUS') ?></h2>
-        <?php if (!$this->providers) : ?>
-            <p><?= Text::_('COM_JLMS_PROVIDERS_DISABLED') ?></p>
-        <?php else : ?>
-            <ul>
-                <?php foreach ($this->providers as $provider) :
-                    $providerStateLabel = $this->escape(Text::_($provider['stateKey']));
-                    $providerStateClass = $this->escape($provider['stateClass']);
-                    $providerGuidance = $this->escape(Text::_(
-                        \Jlms\Component\Jlms\Administrator\Application\DashboardProviderStatus::guidanceKey(
-                            (string) $provider['stateKey']
-                        )
-                    ));
-                    ?>
-                    <li data-jlms-provider="<?= $this->escape($provider['key']) ?>">
-<span><?= $this->escape(Text::_($provider['labelKey'])) ?></span> <span
- class="badge bg-<?= $providerStateClass ?>"><?= $providerStateLabel ?></span>
- <p class="small mb-1"><?= $providerGuidance ?></p></li>
-                <?php endforeach; ?>
-            </ul>
-        <?php endif; ?>
+        </div>
     </section>
     <?php endif; ?>
 
     <?php if ($this->configurationDiagnostics) : ?>
-    <section id="jlms-admin-configuration-diagnostics" class="mt-3">
-        <h2><?= $this->escape(Text::_('COM_JLMS_CONFIG_DIAGNOSTICS_TITLE')) ?></h2>
+    <details id="jlms-admin-configuration-diagnostics" class="card mb-3">
+        <summary class="card-header h5 mb-0">
+            <?= $this->escape(Text::_('COM_JLMS_CONFIG_DIAGNOSTICS_TITLE')) ?>
+        </summary>
+        <div class="card-body">
         <p class="small"><?= $this->escape(Text::_('COM_JLMS_CONFIG_DIAGNOSTICS_NOTE')) ?></p>
         <div class="table-responsive">
             <table class="table table-striped">
@@ -118,12 +117,14 @@ $schedulerHealthKeys = [
                 </tbody>
             </table>
         </div>
-    </section>
+        </div>
+    </details>
     <?php endif; ?>
 
     <?php if ($this->safeOperations) : ?>
-    <section id="jlms-admin-safe-operations" class="mt-3">
-        <h2><?= $this->escape(Text::_('COM_JLMS_SAFE_OPERATIONS_TITLE')) ?></h2>
+    <section id="jlms-admin-safe-operations" class="card mb-3">
+        <h2 class="card-header h5 mb-0"><?= $this->escape(Text::_('COM_JLMS_SAFE_OPERATIONS_TITLE')) ?></h2>
+        <div class="card-body">
         <p class="small"><?= $this->escape(Text::_('COM_JLMS_SAFE_OPERATIONS_INTRO')) ?></p>
         <ol>
         <?php foreach ($this->safeOperations as $operation) : ?>
@@ -134,6 +135,7 @@ $schedulerHealthKeys = [
         <?php endforeach; ?>
         </ol>
         <p class="small"><?= $this->escape(Text::_('COM_JLMS_SAFE_OPERATIONS_NOTE')) ?></p>
+        </div>
     </section>
     <?php endif; ?>
 </section>

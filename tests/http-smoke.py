@@ -280,9 +280,9 @@ try:
   'jlms-admin-shortcut-custom_fields':('com_fields','fields'),
   'jlms-admin-shortcut-video_plugins':('com_plugins','plugins'),
   'jlms-admin-shortcut-dashboard_category_dependencies':('com_jlms','categoryreassignment'),
-  'jlms-admin-shortcut-dashboard_scheduled_tasks':('com_jlms','dashboard'),
+  'jlms-admin-shortcut-dashboard_diagnostics':('com_jlms','dashboard'),
  }
- expected_shortcut_order=['courses','pathways','course_categories','pathway_categories','teachers','question_bank','certificates','mail_queue','mail_templates','dashboard_mail_variables','custom_fields','video_plugins','dashboard_category_dependencies','dashboard_scheduled_tasks']
+ expected_shortcut_order=['courses','pathways','course_categories','pathway_categories','teachers','question_bank','certificates','mail_queue','mail_templates','dashboard_mail_variables','custom_fields','video_plugins','dashboard_category_dependencies','dashboard_diagnostics']
  actual_shortcut_order=[identifier.removeprefix('jlms-admin-shortcut-') for identifier in dashboard_shortcuts]
  if actual_shortcut_order!=expected_shortcut_order:
   raise RuntimeError('Dashboard shortcuts must follow the agreed operational order: '+json.dumps(actual_shortcut_order))
@@ -315,10 +315,17 @@ try:
  for marker in ('jlms-admin-scheduler-health','jlms-admin-configuration-diagnostics','jlms-admin-safe-operations'):
   if marker in html:
    raise RuntimeError('Dashboard must not contain expanded diagnostic panels')
- diagnostic_url=next(a.get('href') for a in dashboard_page.anchors if a.get('id')=='jlms-admin-shortcut-dashboard_scheduled_tasks')
+ diagnostic_url=next(a.get('href') for a in dashboard_page.anchors if a.get('id')=='jlms-admin-shortcut-dashboard_diagnostics')
  if parse_qs(urlparse(diagnostic_url).query).get('layout')!=['diagnostics']:
-  raise RuntimeError('Scheduled task tile must open standalone diagnostics')
+  raise RuntimeError('Diagnostics tile must open standalone diagnostics')
  _,diagnostic_html=get(urljoin(url,diagnostic_url))
+ if 'id="toolbar-back-to-dashboard"' not in diagnostic_html and 'id="back-to-dashboard"' not in diagnostic_html:
+  # Joomla emits the toolbar button name in the toolbar markup.
+  if 'back-to-dashboard' not in diagnostic_html:
+   raise RuntimeError('Diagnostics return must be in native toolbar')
+ config_panel=re.search(r'<details\b[^>]*id="jlms-admin-configuration-diagnostics"[^>]*>',diagnostic_html)
+ if not config_panel or re.search(r'\bopen\b',config_panel.group(0)):
+  raise RuntimeError('Configuration checks must be collapsible and initially closed')
  provider_rows=re.findall(r'<li data-jlms-provider="([^"]+)">',diagnostic_html)
  if provider_rows!=['youtube','vimeo','cloudflarestream','html5']:
   raise RuntimeError('Diagnostics must preserve all bundled providers: '+json.dumps(provider_rows))

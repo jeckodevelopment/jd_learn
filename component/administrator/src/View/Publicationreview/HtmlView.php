@@ -15,6 +15,12 @@ final class HtmlView extends BaseHtmlView
     {
         $this->item = $this->get('Item');
         ToolbarHelper::title(Text::_('COM_JLMS_PUBLICATION_REVIEW_HEADING'), 'graduation-cap');
+        ToolbarHelper::link(
+            'index.php?option=com_jlms&view=curriculum&id=' . (int) $this->item['course']->id
+                . '&version_id=' . (int) $this->item['version']->id,
+            'JCANCEL',
+            'arrow-left'
+        );
         ToolbarHelper::help('publicationreview', true);
         parent::display($tpl);
     }

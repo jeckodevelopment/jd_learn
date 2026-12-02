@@ -16,7 +16,7 @@ Questa guida copre le operazioni ad alto rischio presentate dalla dashboard **Co
 
 La dashboard mostra già gli stati del task Joomla attraverso `SchedulerHealth::assess()`, con chiavi localizzate `SchedulerHealth::guidanceKey()`. Verifica la struttura delle regole JSON, date UTC senza normalizzazione silenziosa e priorità di duplicati, ma **non** prova l'invio SMTP. Lo stato dei provider video deriva da `DashboardProviderStatus::summarize()`: non installato, disabilitato, non registrato, non configurato, pronto; `guidanceKey()` restituisce una prossima azione non mutativa. **Pronto non equivale alla verifica del player reale**.
 
-La sezione `#jlms-admin-safe-operations`, nella pagina diagnostica separata raggiungibile da Attività pianificate, rende una checklist procedurale con `data-jlms-safe-operation` per i soli ambiti concessi dalle ACL, senza pulsanti mutativi o link diretti a flussi distruttivi. La presenza di un'istruzione non prova il successo di una configurazione: non sono previsti probe esterni o scritture in background.
+La sezione `#jlms-admin-safe-operations`, nella pagina diagnostica separata raggiungibile da Diagnostica del componente, rende una checklist procedurale con `data-jlms-safe-operation` per i soli ambiti concessi dalle ACL, senza pulsanti mutativi o link diretti a flussi distruttivi. La presenza di un'istruzione non prova il successo di una configurazione: non sono previsti probe esterni o scritture in background.
 
 ### Prove obbligatorie prima dell'accettazione
 
@@ -24,7 +24,7 @@ Eseguire con build candidata e account separati (amministratore autorizzato, doc
 
 ## Verifiche effettive di configurazione — DOC-07
 
-La dashboard amministrativa espone anche **Verifiche di configurazione**, visibili esclusivamente a un'identità Joomla corrente autorizzata con `core.manage` su `com_jlms`. I dati provengono soltanto dalla lettura locale della configurazione Scheduler e del registro dei plugin video; nessuna prova esegue un task, invia email, legge valori dei token provider o raggiunge endpoint esterni. Per Cloudflare Stream il dashboard controlla formati e intervalli locali e marca come non verificate le protezioni remote; non tenta di leggere il segreto d'ambiente.
+La pagina Diagnostica del componente espone anche **Verifiche di configurazione**, in una sezione espandibile chiusa inizialmente, visibili esclusivamente a un'identità Joomla corrente autorizzata con `core.manage` su `com_jlms`. I dati provengono soltanto dalla lettura locale della configurazione Scheduler e del registro dei plugin video; nessuna prova esegue un task, invia email, legge valori dei token provider o raggiunge endpoint esterni. Per Cloudflare Stream il dashboard controlla formati e intervalli locali e marca come non verificate le protezioni remote; non tenta di leggere il segreto d'ambiente.
 
 | Controllo | Stati problematici rilevati | Risposta operativa |
 | --- | --- | --- |

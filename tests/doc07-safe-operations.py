@@ -180,4 +180,28 @@ for locale in ("it-IT", "en-GB"):
                    "GUIDANCE_OVERRIDES", "GUIDANCE_INHERITED"):
         key = "COM_JLMS_CONFIG_INHERIT_" + suffix
         assert len(re.findall(r"^" + key + r"=", translation, re.M)) == 1, (locale, key)
+assert 'COM_JLMS_DASHBOARD_INTRO' not in page and 'COM_JLMS_FOUNDATION_NOTICE' not in page
+assert 'COM_JLMS_DASHBOARD_BACK' not in page
+assert "->linkButton('back-to-dashboard', 'COM_JLMS_DASHBOARD_BACK')" in view
+assert '<details id="jlms-admin-configuration-diagnostics" class="card mb-3">' in page
+assert '...$providerStates, ...$schedulerStates, ...$configurationStates' in view
+assert page.index('jlms-admin-dashboard__providers') < page.index('jlms-admin-scheduler-health')
+for locale in ('it-IT', 'en-GB'):
+    lang = (ROOT / 'component/administrator/language' / locale / 'com_jlms.ini').read_text()
+    assert len(re.findall(r'^COM_JLMS_DASHBOARD_DIAGNOSTICS=', lang, re.M)) == 1
+certificate_view = (ROOT / 'component/administrator/src/View/Certificate/HtmlView.php').read_text()
+certificate_page = (ROOT / 'component/administrator/tmpl/certificate/default.php').read_text()
+assert "ToolbarHelper::link('index.php?option=com_jlms&view=certificates', 'JTOOLBAR_BACK'" in certificate_view
+assert 'JTOOLBAR_BACK' not in certificate_page
+for name, layout, label in (
+    ("Courses", "courses/purgepreview.php", "COM_JLMS_BACK_TO_COURSES"),
+    ("Publicationreview", "publicationreview/default.php", "JCANCEL"),
+    ("Mailqueue", "mailqueue/default.php", "COM_JLMS_MAIL_SCHEDULER_CONFIGURE"),
+):
+    source = (ROOT / "component/administrator/src/View" / name / "HtmlView.php").read_text()
+    template = (ROOT / "component/administrator/tmpl" / layout).read_text()
+    assert "ToolbarHelper::link(" in source and label in source
+    assert label not in template
+    if name == "Mailqueue":
+        assert "authorise('core.manage', 'com_scheduler')" in source
 print("DOC-07 safe procedures: five ACL-scoped operations, IT/EN and non-mutating dashboard OK")
