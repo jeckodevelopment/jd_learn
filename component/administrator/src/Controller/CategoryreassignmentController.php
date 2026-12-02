@@ -34,9 +34,15 @@ final class CategoryreassignmentController extends BaseController
 
         $id = $this->input->post->getInt('category_id');
         $destinations = $this->input->post->get('destination', [], 'array');
+        $reviewToken = $this->input->post->getString('review_token', '');
         try {
             $component = $this->app->bootComponent('com_jlms');
-            $component->getCategoryReassignmentService()->reassign($this->app->getIdentity(), $id, $destinations);
+            $component->getCategoryReassignmentService()->reassign(
+                $this->app->getIdentity(),
+                $id,
+                $destinations,
+                $reviewToken
+            );
             $this->setMessage(Text::_('COM_JLMS_CATEGORY_REASSIGN_SUCCESS'));
             $this->setRedirect(Route::_('index.php?option=com_jlms&view=categoryreassignment&category_id='
                 . $id, false));

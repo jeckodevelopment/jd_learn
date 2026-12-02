@@ -874,7 +874,7 @@ try {
     catExpect($blockedInspect, "blocked current account cannot inspect categories with stale session identity");
     $blockedReassign = false;
     try {
-        $reassignment->reassign($actor, $moveSource, ["courses" => $moveTarget]);
+        $reassignment->reassign($actor, $moveSource, ["courses" => $moveTarget], $inspection["review_token"]);
     } catch (\RuntimeException $error) {
         $blockedReassign = $error->getCode() === 403;
     }
@@ -896,7 +896,7 @@ $db->setQuery('UPDATE #__jlms_courses SET checked_out=' . $otherEditorId . ' WHE
 try {
     $recordLocked = false;
     try {
-        $reassignment->reassign($actor, $moveSource, ["courses" => $moveTarget]);
+        $reassignment->reassign($actor, $moveSource, ["courses" => $moveTarget], $inspection["review_token"]);
     } catch (\RuntimeException $error) {
         $recordLocked = $error->getCode() === 403;
     }
@@ -934,19 +934,51 @@ catExpect(
 );
 $orphanRejected = false;
 try {
-    $reassignment->reassign($actor, $moveSource, ["courses" => $orphanChild]);
+    $reassignment->reassign($actor, $moveSource, ["courses" => $orphanChild], $withTrashedAncestor["review_token"]);
 } catch (\RuntimeException) {
     $orphanRejected = true;
 }
 catExpect($orphanRejected, 'directly supplied child of trashed ancestor is rejected');
 $descendantRejected = false;
 try {
-    $reassignment->reassign($actor, $moveSource, ["courses" => $moveChild]);
+    $reassignment->reassign($actor, $moveSource, ["courses" => $moveChild], $withTrashedAncestor["review_token"]);
 } catch (\InvalidArgumentException) {
     $descendantRejected = true;
 }
 catExpect($descendantRejected, "server rejects a manually submitted descendant destination");
-$reassignment->reassign($actor, $moveSource, ["courses" => $moveTarget]);
+// SCR-02: even an identical count is stale when the reviewed membership changes.
+$reviewedToken = $withTrashedAncestor["review_token"];
+$db->setQuery('UPDATE #__jlms_courses SET catid=' . $moveChild . ' WHERE id=' . $course)->execute();
+$db->setQuery('UPDATE #__jlms_courses SET catid=' . $moveSource . ' WHERE id=' . $hiddenCourse)->execute();
+try {
+    $changedReview = $reassignment->inspect($actor, $moveSource);
+    catExpect(
+        $changedReview["references"] === $withTrashedAncestor["references"]
+        && $changedReview["descendant_references"] === $withTrashedAncestor["descendant_references"]
+        && $changedReview["review_token"] !== $reviewedToken,
+        'SCR-02: a same-count replacement invalidates the dependency review'
+    );
+    foreach ([$reviewedToken, '', str_repeat('0', 64)] as $invalidReview) {
+        $staleReview = false;
+        try {
+            $reassignment->reassign($actor, $moveSource, ["courses" => $moveTarget], $invalidReview);
+        } catch (\RuntimeException $error) {
+            $staleReview = $error->getCode() === 409
+                && $error->getMessage() === 'COM_JLMS_CATEGORY_REASSIGN_STALE';
+        }
+        catExpect($staleReview, 'SCR-02: stale, missing and forged review tokens are rejected');
+        catExpect(
+            (int) $db->setQuery('SELECT catid FROM #__jlms_courses WHERE id=' . $hiddenCourse)
+                ->loadResult() === $moveSource,
+            'SCR-02: a stale review never moves a newly included course'
+        );
+    }
+} finally {
+    $db->setQuery('UPDATE #__jlms_courses SET catid=' . $moveSource . ' WHERE id=' . $course)->execute();
+    $db->setQuery('UPDATE #__jlms_courses SET catid=' . $moveChild . ' WHERE id=' . $hiddenCourse)->execute();
+}
+$inspection = $reassignment->inspect($actor, $moveSource);
+$reassignment->reassign($actor, $moveSource, ["courses" => $moveTarget], $inspection["review_token"]);
 catExpect(
     (int) $db->setQuery("SELECT catid FROM #__jlms_courses WHERE id=" . (int) $course)->loadResult() === $moveTarget,
     "explicit reassignment changes the course category",

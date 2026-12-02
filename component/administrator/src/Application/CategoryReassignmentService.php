@@ -40,7 +40,7 @@ final class CategoryReassignmentService
     {
     }
 
-    /** @return array{category:object, references:array<string,int>, descendant_references:array<string,int>, descendant_categories:int, targets:array<string,list<object>>} */
+    /** @return array{category:object, references:array<string,int>, descendant_references:array<string,int>, descendant_categories:int, targets:array<string,list<object>>, reference_fingerprints:array<string,string>, review_token:string} */
     public function inspect(User $actor, int $categoryId): array
     {
         // Never use a stale session object's permissions to advertise destinations.
@@ -51,6 +51,7 @@ final class CategoryReassignmentService
         $counts = [];
         $descendantCounts = [];
         $targets = [];
+        $fingerprints = [];
         // An operator inspecting a source before a native Joomla move/delete
         // must see its entire nested subtree, not only direct catid references.
         // Child records are NOT moved implicitly by the direct reassignment task.
@@ -73,10 +74,13 @@ final class CategoryReassignmentService
                 $counts[$key] = 0;
                 $descendantCounts[$key] = 0;
                 $targets[$key] = [];
+                $fingerprints[$key] = self::fingerprint([]);
                 continue;
             }
 
-            $counts[$key] = $this->count($reference['table'], $categoryId);
+            $ids = $this->referenceIds($reference['table'], $categoryId);
+            $counts[$key] = count($ids);
+            $fingerprints[$key] = self::fingerprint($ids);
             $descendantCounts[$key] = $this->countDescendants($reference['table'], $source);
             $query = $this->db->createQuery()
                 ->select('id, title, created_user_id, checked_out, lft, rgt')
@@ -109,14 +113,29 @@ final class CategoryReassignmentService
             ));
         }
 
+        $review = [
+            (int) $actor->id, $categoryId, $source->extension, $leftBoundary, $rightBoundary,
+            $fingerprints, $descendantCounts, $descendantCategories,
+        ];
+        // Do not expose a guessable digest of IDs of records the operator cannot edit.
+        $secret = (string) Factory::getApplication()->get('secret');
+        if ($secret === '') {
+            throw new \RuntimeException('COM_JLMS_SAVE_FAILED');
+        }
+        $token = hash_hmac('sha256', json_encode($review, JSON_THROW_ON_ERROR), $secret);
+
         return ['category' => $source, 'references' => $counts, 'descendant_references' => $descendantCounts,
-            'descendant_categories' => $descendantCategories, 'targets' => $targets];
+            'descendant_categories' => $descendantCategories, 'targets' => $targets,
+            'reference_fingerprints' => $fingerprints, 'review_token' => $token];
     }
 
     /** @param array<string, mixed> $destinations */
-    public function reassign(User $actor, int $categoryId, array $destinations): array
+    public function reassign(User $actor, int $categoryId, array $destinations, string $reviewToken): array
     {
         $snapshot = $this->inspect($actor, $categoryId);
+        if (!hash_equals($snapshot['review_token'], $reviewToken)) {
+            throw new \RuntimeException('COM_JLMS_CATEGORY_REASSIGN_STALE', 409);
+        }
         $source = $snapshot['category'];
         $resolved = [];
 
@@ -153,6 +172,7 @@ final class CategoryReassignmentService
                 'extension' => $reference['extension'],
                 'target' => (int) $destinationId,
                 'expected' => $count,
+                'fingerprint' => $snapshot['reference_fingerprints'][$key],
             ];
         }
 
@@ -177,8 +197,9 @@ final class CategoryReassignmentService
                     ->bind(':source', $categoryId, ParameterType::INTEGER);
                 $rowsQuery->setQuery((string) $rowsQuery . ' FOR UPDATE');
                 $rows = $this->db->setQuery($rowsQuery)->loadObjectList();
-                if (count($rows) !== $item['expected']) {
-                    throw new \RuntimeException('COM_JLMS_CATEGORY_REASSIGN_STALE');
+                $lockedIds = array_map(static fn (object $row): int => (int) $row->id, $rows);
+                if (count($rows) !== $item['expected'] || self::fingerprint($lockedIds) !== $item['fingerprint']) {
+                    throw new \RuntimeException('COM_JLMS_CATEGORY_REASSIGN_STALE', 409);
                 }
                 foreach ($rows as $row) {
                     $asset = $item['extension'] . '.' . (int) $row->id;
@@ -193,7 +214,7 @@ final class CategoryReassignmentService
                     }
                 }
                 if ($key === 'courses') {
-                    $courseIds = array_map(static fn (object $row): int => (int) $row->id, $rows);
+                    $courseIds = $lockedIds;
                 }
                 $query = $this->db->createQuery()
                     ->update($this->db->quoteName($item['table']))
@@ -221,12 +242,19 @@ final class CategoryReassignmentService
         return $snapshot['references'];
     }
 
-    private function count(string $table, int $categoryId): int
+    /** @return list<int> */
+    private function referenceIds(string $table, int $categoryId): array
     {
-        $query = $this->db->createQuery()->select('COUNT(*)')->from($this->db->quoteName($table))
-            ->where($this->db->quoteName('catid') . ' = :category');
+        $query = $this->db->createQuery()->select('id')->from($this->db->quoteName($table))
+            ->where($this->db->quoteName('catid') . ' = :category')->order('id ASC');
         $query->bind(':category', $categoryId, ParameterType::INTEGER);
-        return (int) $this->db->setQuery($query)->loadResult();
+        return array_map('intval', $this->db->setQuery($query)->loadColumn());
+    }
+
+    /** @param list<int> $ids */
+    private static function fingerprint(array $ids): string
+    {
+        return hash('sha256', implode(',', $ids));
     }
 
     /** Count referenced records in nested categories only; exclude the source itself. */
