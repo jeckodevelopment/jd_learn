@@ -14455,17 +14455,16 @@
     }
   ],
   "latest_feature": {
-    "requirement": "CORE-10",
-    "pull_request": 1180,
-    "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1180",
-    "merge_commit": "4e5ca58ac51c0c91304f235f337338a2b2686c49",
-    "tested_head": "4a4cbbefa377903b47c77b58a58234f1a5bdf5cd",
-    "summary": "Content History preserves array shape when a Joomla custom field configured as multiple has a single stored value, and restores through the protected entity save.",
-    "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46861173713",
-    "requirements_gate": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46860779223",
-    "artifact_id": 15593797527,
-    "manual_acceptance": "pending Joomla; see docs/QA_TESTBOOK.md",
-    "status": "partial; no development or manual acceptance percentage delta"
+    "requirement": "CORE-13",
+    "pull_request": 1182,
+    "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1182",
+    "tested_head": "838e82c2ed060ccbe1bd060eb3a9fcd8eefdfee3",
+    "runtime_baseline": "4e5ca58ac51c0c91304f235f337338a2b2686c49",
+    "summary": "Expanded disposable Joomla HTTP coverage to assert the active template Itemid for personal routes from dashboard and catalog-only contexts, in SEF and non-SEF modes. The reported issue is not reproduced by the current runtime fixture.",
+    "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46867721970",
+    "artifact_id": 15597042161,
+    "manual_acceptance": "pending; issue #1174 needs installed version, source/destination URLs and menu/template context; see docs/QA_TESTBOOK.md",
+    "status": "partial; test-only tranche; no progress delta"
   },
   "imp_09_mail_d_11_2_3": {
     "pull_request": 321,
@@ -14778,5 +14777,17 @@
     "package_sha256": "ca68b64922f50c42c7d2b655a13d847d9a7b4720527a6e16fd461fe53b521852",
     "manual_acceptance": "pending; see docs/QA_TESTBOOK.md",
     "status": "partial; no development progress delta"
+  },
+  "core13_personal_menu_context_regression": {
+    "requirement": "CORE-13",
+    "issue": 1174,
+    "pull_request": 1182,
+    "tested_head": "838e82c2ed060ccbe1bd060eb3a9fcd8eefdfee3",
+    "runtime_baseline": "4e5ca58ac51c0c91304f235f337338a2b2686c49",
+    "ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46867721970",
+    "artifact_id": 15597042161,
+    "package_sha256": "ca68b64922f50c42c7d2b655a13d847d9a7b4720527a6e16fd461fe53b521852",
+    "manual_acceptance": "pending site reproduction and AC-68/124; issue remains open",
+    "status": "partial; regression not reproduced in controlled Joomla CI"
   }
 }
