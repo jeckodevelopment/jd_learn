@@ -5,7 +5,7 @@ declare(strict_types=1);
 function cloudflareFixture(): array
 {
     $state = (object) ['calls' => [], 'protected' => true, 'ready' => true, 'origins' => ['school.example'],
-        'status' => 200, 'tokenMode' => 'valid', 'callback' => null];
+        'status' => 200, 'tokenMode' => 'valid', 'callback' => null, 'hls' => null];
     $config = ['playback_enabled' => 1, 'account_id' => str_repeat('a', 32), 'playback_domain'
         => 'customer-ci.cloudflarestream.com',
         'site_host' => 'school.example', 'api_token_ref' => 'env:JLMS_SECRET_CI_STREAM', 'token_ttl_seconds'
@@ -19,7 +19,8 @@ function cloudflareFixture(): array
         $uid = str_repeat('b', 32);
         $result = ['uid' => $uid, 'requireSignedURLs' => $state->protected, 'readyToStream' => $state->ready,
             'status' => ['state' => 'ready'], 'duration' => 10, 'allowedOrigins' => $state->origins,
-            'playback' => ['hls' => 'https://customer-ci.cloudflarestream.com/' . $uid . '/manifest/video.m3u8']];
+            'playback' => ['hls' => $state->hls
+                ?? 'https://customer-ci.cloudflarestream.com/' . $uid . '/manifest/video.m3u8']];
         if ($method === 'POST') {
             $request = json_decode($body, true, 16, JSON_THROW_ON_ERROR);
             $header = ['alg' => $state->tokenMode === 'none' ? 'none' : 'RS256', 'kid' => 'fixture'];

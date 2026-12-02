@@ -54,9 +54,46 @@ $state->protected = true;
 $state->ready = false;
 cfDenied(fn()=>$p->fetchMetadata($source, $metadataContext), 'COM_JLMS_VIDEO_REMOTE_NOT_READY');
 $state->ready = true;
-$state->origins = ['*'];
-cfDenied(fn()=>$p->fetchMetadata($source, $metadataContext), 'COM_JLMS_VIDEO_ORIGIN_REJECTED');
+foreach (
+    [
+        [], ['*'], ['other.example'], ['*.school.example'],
+        ['school.example', '*'], ['school.example', '*.school.example'],
+        ['school.example', 'school.*'], ['school.example', 42],
+        ['school.example', ['nested.example']], ['school.example', ''],
+        ['host' => 'school.example'],
+    ] as $origins
+) {
+    $state->origins = $origins;
+    $before = count($state->calls);
+    cfDenied(fn() => $p->createPlaybackDescriptor($source, $context), 'COM_JLMS_VIDEO_ORIGIN_REJECTED');
+    cfExpect(
+        array_column(array_slice($state->calls, $before), 'method') === ['GET'],
+        'unsafe origins stop before signing'
+    );
+}
+$state->origins = ['school.example', 'second.example'];
+$p->fetchMetadata($source, $metadataContext);
+cfExpect(end($state->calls)['method'] === 'GET', 'exact additional host accepted');
 $state->origins = ['school.example'];
+foreach (
+    [
+        'https://other.example/' . $source->reference . '/manifest/video.m3u8',
+        'http://customer-ci.cloudflarestream.com/' . $source->reference . '/manifest/video.m3u8',
+        'https://customer-ci.cloudflarestream.com:8443/' . $source->reference . '/manifest/video.m3u8',
+        'https://user@customer-ci.cloudflarestream.com/' . $source->reference . '/manifest/video.m3u8',
+        'https://customer-ci.cloudflarestream.com/' . str_repeat('c', 32) . '/manifest/video.m3u8',
+        ['malformed'],
+    ] as $hls
+) {
+    $state->hls = $hls;
+    $before = count($state->calls);
+    cfDenied(fn() => $p->createPlaybackDescriptor($source, $context), 'COM_JLMS_VIDEO_CONFIGURATION');
+    cfExpect(
+        array_column(array_slice($state->calls, $before), 'method') === ['GET'],
+        'invalid playback domain or metadata stop before signing'
+    );
+}
+$state->hls = null;
 foreach (
     [401 => 'COM_JLMS_VIDEO_CREDENTIAL_REJECTED',404 => 'COM_JLMS_VIDEO_REMOTE_NOT_FOUND',429
     => 'COM_JLMS_VIDEO_PROVIDER_BUSY',302 => 'COM_JLMS_VIDEO_PROVIDER_UNAVAILABLE',500

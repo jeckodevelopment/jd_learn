@@ -134,7 +134,8 @@ final class Provider extends AbstractFoundationProvider
         ) {
             throw new \RuntimeException('COM_JLMS_VIDEO_REMOTE_NOT_READY', 503);
         }
-        $url = parse_url((string) ($data['playback']['hls'] ?? ''));
+        $hls = $data['playback']['hls'] ?? null;
+        $url = is_string($hls) ? parse_url($hls) : false;
         if (
             !$url || ($url['scheme'] ?? '') !== 'https' || ($url['host'] ?? '') !== $c['playback_domain']
             || isset($url['user']) || isset($url['pass']) || isset($url['port'])
@@ -145,13 +146,15 @@ final class Provider extends AbstractFoundationProvider
         // Explicit exact hostname restriction; no wildcard/public origin configuration is accepted here.
         $origins = $data['allowedOrigins'] ?? null;
         if (
-            !is_array($origins) || !$origins || in_array('*', $origins, true) || !in_array(
-                $c['site_host'],
-                $origins,
-                true
-            )
+            !is_array($origins) || !$origins || !array_is_list($origins)
+            || !in_array($c['site_host'], $origins, true)
         ) {
             throw new \RuntimeException('COM_JLMS_VIDEO_ORIGIN_REJECTED', 503);
+        }
+        foreach ($origins as $origin) {
+            if (!is_string($origin) || $origin === '' || str_contains($origin, '*')) {
+                throw new \RuntimeException('COM_JLMS_VIDEO_ORIGIN_REJECTED', 503);
+            }
         }
         $now = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
         return new VideoMetadata(null, (int) round($data['duration'] * 1000), null, 'ready', $now, $now);

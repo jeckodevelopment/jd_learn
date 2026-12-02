@@ -22,7 +22,7 @@ Il gestore dell'hosting deve iniettare la variabile nell'ambiente **del processo
 
 La credenziale deve poter leggere i dettagli del video ed emettere token Stream per l'account configurato. Assegnare soltanto i permessi effettivamente richiesti dagli endpoint utilizzati: verificare nella configurazione Cloudflare i permessi dell'account, senza usare una Global API Key. La dashboard include una diagnostica locale read-only; i connettori per vault esterni e il test di connessione autonomo restano da completare.
 
-Sul video Cloudflare impostare `requireSignedURLs=true` e `allowedOrigins` contenente l'hostname esatto del sito. Liste vuote, wildcard `*`, host assente e wildcard di sottodominio non sono accettati da questo incremento. Il plugin non abilita automaticamente queste protezioni. Il server verifica UID/account, video pronto, durata e hostname HLS associato alla configurazione. Il dominio non è scelto dall'autore e nessun endpoint arbitrario viene richiesto.
+Sul video Cloudflare impostare `requireSignedURLs=true` e `allowedOrigins` contenente l'hostname esatto del sito. Liste vuote, host assente, voci non testuali e qualsiasi wildcard (anche di sottodominio accanto all’host esatto) sono rifiutati prima della richiesta di firma, sia in apertura sia in rinnovo. Il plugin non abilita automaticamente queste protezioni. Il server verifica UID/account, video pronto, durata e hostname HLS associato alla configurazione. Il dominio non è scelto dall'autore e nessun endpoint arbitrario viene richiesto.
 
 ## Pubblicazione e rilascio
 

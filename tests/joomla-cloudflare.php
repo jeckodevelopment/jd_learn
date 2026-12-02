@@ -197,6 +197,24 @@ $service = new VideoProgressService($db, $learning, $authoring, static function 
 $count = count($remote->calls);
 streamDenied(fn() => $service->playback($other, "en-GB", $enrollment, $lesson, true), "COM_JLMS_RESOURCE_NOT_FOUND");
 streamExpect(count($remote->calls) === $count, "foreign enrollment makes no provider call");
+$remote->origins = ["school.example", "*.school.example"];
+$beforeUnsafe = count($remote->calls);
+streamDenied(
+    fn() => $service->playback($student, "en-GB", $enrollment, $lesson, true),
+    "COM_JLMS_VIDEO_ORIGIN_REJECTED",
+);
+streamExpect(
+    array_column(array_slice($remote->calls, $beforeUnsafe), "method") === ["GET"],
+    "EDGE-12: wildcard origin blocks initial token before signing",
+);
+streamExpect(
+    (int) $db->setQuery(
+        "SELECT COUNT(*) FROM #__jlms_progress_sessions WHERE enrollment_id=" . $enrollment
+            . " AND lesson_id=" . $lesson,
+    )->loadResult() === 0,
+    "EDGE-12: blocked initial playback creates no tracking session",
+);
+$remote->origins = ["school.example"];
 $grant = $service->playback($student, "en-GB", $enrollment, $lesson, true);
 streamExpect(
     $grant["provider"] === "cloudflarestream" &&
@@ -227,6 +245,37 @@ streamExpect(
     "progress saves without provider HTTP",
 );
 $now += 37000;
+$sessionBeforeUnsafe = $db->setQuery(
+    "SELECT player_state_json FROM #__jlms_progress_sessions WHERE id=" . $db->quote($session),
+)->loadResult();
+$remote->origins = ["school.example", "*.school.example"];
+$beforeUnsafe = count($remote->calls);
+streamDenied(
+    fn() => $service->renew($student, "en-GB", $enrollment, $lesson, $session, $revision, true),
+    "COM_JLMS_VIDEO_ORIGIN_REJECTED",
+);
+streamExpect(
+    array_column(array_slice($remote->calls, $beforeUnsafe), "method") === ["GET"],
+    "EDGE-12: wildcard origin blocks renewal before signing",
+);
+$remote->origins = ["school.example"];
+$remote->hls = "https://other.example/" . str_repeat("b", 32) . "/manifest/video.m3u8";
+$beforeUnsafe = count($remote->calls);
+streamDenied(
+    fn() => $service->renew($student, "en-GB", $enrollment, $lesson, $session, $revision, true),
+    "COM_JLMS_VIDEO_CONFIGURATION",
+);
+streamExpect(
+    array_column(array_slice($remote->calls, $beforeUnsafe), "method") === ["GET"],
+    "EDGE-12: mismatched playback host blocks renewal before signing",
+);
+$remote->hls = null;
+streamExpect(
+    $db->setQuery(
+        "SELECT player_state_json FROM #__jlms_progress_sessions WHERE id=" . $db->quote($session),
+    )->loadResult() === $sessionBeforeUnsafe,
+    "EDGE-12: rejected renewal preserves session state",
+);
 $remote->status = 503;
 streamDenied(
     fn() => $service->renew($student, "en-GB", $enrollment, $lesson, $session, $revision, true),
