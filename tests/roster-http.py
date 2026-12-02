@@ -74,6 +74,10 @@ try:
  expect(len(owned)==len(set(owned)),'unique JD Learn roster and filter IDs')
  _,second,_=request(admin,roster+'&limit=20&limitstart=20')
  expect(len(enrollments(second))==f['total']-20,'native second page')
+ _,beyond_last,_=request(admin,roster+'&limit=20&limitstart=100')
+ expect(enrollments(beyond_last)==enrollments(second),'out-of-range roster pagination returns the last valid page')
+ _,empty_beyond,_=request(admin,roster+'&limitstart=100&'+urlencode({'filter[user]':'2147483647'}))
+ expect('jlms-roster-empty'in Page(empty_beyond).ids and not enrollments(empty_beyond),'out-of-range empty roster remains empty')
  _,owner,_=request(admin,roster+'&limitstart=0&'+urlencode({'filter[user]':f['owner']}))
  expect('&lt;img src=x onerror=ROSTER_XSS&gt;'in owner and'<img src=x onerror=ROSTER_XSS>'not in owner,'native account label is escaped')
  for private in ['LEARNING_PRIVATE_BODY','grading_json','rules_json','subject_key','Ci-only-']:
