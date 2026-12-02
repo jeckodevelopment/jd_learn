@@ -95,7 +95,17 @@ final class Router extends RouterView
         $bare = !isset($query['view']) && !isset($query['task'])
             && !isset($query['format']) && !isset($query['id']);
         $courseContextMenu = $view === 'course' && $this->isCourseContextQuery($query);
-        if ($taskView === '' && !$bare && !array_key_exists($view, self::CONTEXT_KEYS) && !$courseContextMenu) {
+        $courseMenuItem = isset($query['Itemid'])
+            ? $this->menu->getItem((int) $query['Itemid'])
+            : $this->menu->getActive();
+        $courseMenuMismatch = $view === 'course'
+            && is_object($courseMenuItem)
+            && ($courseMenuItem->query['view'] ?? '') === 'course'
+            && !$this->matchesMenuView($courseMenuItem, $query);
+        if (
+            $taskView === '' && !$bare && !array_key_exists($view, self::CONTEXT_KEYS)
+            && !$courseContextMenu && !$courseMenuMismatch
+        ) {
             return parent::preprocess($query);
         }
 
