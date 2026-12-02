@@ -29,7 +29,7 @@ final class EditorialFieldHistory
 
         $item = (string) $itemId;
         $query = $db->createQuery()
-            ->select(['f.id', 'f.name', 'f.access', 'v.value'])
+            ->select(['f.id', 'f.name', 'f.access', 'f.fieldparams', 'v.value'])
             ->from('#__fields AS f')
             ->leftJoin('#__fields_values AS v ON v.field_id = f.id AND v.item_id = :item')
             ->where('f.context = :context')
