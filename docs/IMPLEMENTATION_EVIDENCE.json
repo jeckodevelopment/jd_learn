@@ -14507,6 +14507,58 @@
         "notes": "PR #1182 changes only regression coverage; runtime code remains 0.64.29-dev from merge 4e5ca58ac51c0c91304f235f337338a2b2686c49. Standard CI 4/4 passed. Wrapper extracted and SHA-256 verified; inner package digest matches the existing CORE-10 runtime package. CORE-13 issue #1174 is not reproduced in controlled CI and remains open for site details/manual validation."
       },
       "status": "partial; pending manual Joomla acceptance and remaining CORE-10 contexts"
+    },
+    {
+      "feature": "CORE-10 singleton multiple value Content History, PR #1180; previous runtime candidate",
+      "version": "0.64.29-dev",
+      "ci": {
+        "run_id": 46861173713,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46861173713",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "requirements_gate": {
+          "run_id": 46860779223,
+          "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46860779223",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "package": {
+        "artifact_id": 15593797527,
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46861173713/artifacts/15593797527",
+        "artifact_name": "JD-Learn-0.64.29-dev",
+        "installable_package": "pkg_jlms-0.64.29-dev.zip",
+        "artifact_sha256": "bfcc8ba5338577dd46ab4bb4d57fc6bc043238950b1351529df96dac233dd696",
+        "artifact_size_bytes": 902169,
+        "wrapper_zip": true,
+        "sha256": "ca68b64922f50c42c7d2b655a13d847d9a7b4720527a6e16fd461fe53b521852",
+        "size_bytes": 902428,
+        "expires_at": "2026-12-16T10:31:39Z"
+      },
+      "status": "partial; pending manual Joomla acceptance and remaining CORE-10 contexts"
     }
   ],
   "latest_feature": {
