@@ -916,6 +916,28 @@ try {
 }
 
 $certificateService->adminList($app->getIdentity(), ['q' => 'CERT-C-PROBE', 'status' => 'ready', 'offset' => 0]);
+$certificateLimit = 20;
+$firstCertificatePage = $certificateService->adminList($app->getIdentity(), [
+    'limit' => $certificateLimit,
+    'offset' => 0,
+]);
+$expectedCertificateOffset = $firstCertificatePage['total'] > 0
+    ? intdiv($firstCertificatePage['total'] - 1, $certificateLimit) * $certificateLimit : 0;
+$expectedCertificateOffset = min(50000, $expectedCertificateOffset);
+$validLastCertificatePage = $certificateService->adminList($app->getIdentity(), [
+    'limit' => $certificateLimit,
+    'offset' => $expectedCertificateOffset,
+]);
+$staleCertificatePage = $certificateService->adminList($app->getIdentity(), [
+    'limit' => $certificateLimit,
+    'offset' => 50000,
+]);
+if (
+    $staleCertificatePage['offset'] !== $expectedCertificateOffset
+    || $staleCertificatePage['items'] !== $validLastCertificatePage['items']
+) {
+    throw new RuntimeException('Certificate administration must clamp an out-of-range offset to its last valid page.');
+}
 $unissued = $certificateService->adminUnissuedCompletions($app->getIdentity(), 25);
 if (!is_array($unissued) || count($unissued) > 25) {
     throw new \RuntimeException('Certificate non-issuance diagnosis must be bounded.');
