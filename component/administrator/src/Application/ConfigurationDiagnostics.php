@@ -113,7 +113,8 @@ final class ConfigurationDiagnostics
      * Local-only Cloudflare Stream readiness. Never resolves secret values or calls the provider.
      *
      * @param array<string, mixed> $params Plugin params from Joomla
-     * @return list<array{kind:string,labelKey:string,severity:string,stateKey:string,guidanceKey:string}>
+     * @return list<array{kind:string,labelKey:string,severity:string,stateKey:string,guidanceKey:string,
+     *     tokenLifetimeSeconds?:int,renewBeforeSeconds?:int}>
      */
     public static function cloudflareStream(array $params, bool $pluginEnabled = true): array
     {
@@ -180,6 +181,12 @@ final class ConfigurationDiagnostics
                 ? 'COM_JLMS_CF_LIFETIME_GUIDANCE_VALID'
                 : 'COM_JLMS_CF_LIFETIME_GUIDANCE_INVALID'
         );
+        if ($lifetimeValid) {
+            // Expose only validated, bounded configuration values, never credentials.
+            $index = array_key_last($checks);
+            $checks[$index]['tokenLifetimeSeconds'] = $ttl;
+            $checks[$index]['renewBeforeSeconds'] = $renew;
+        }
 
         $timeout = filter_var($params['remote_timeout'] ?? 5, FILTER_VALIDATE_INT);
         $timeoutValid = $timeout !== false && $timeout >= 1 && $timeout <= 10;
