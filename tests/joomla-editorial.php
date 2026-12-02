@@ -241,6 +241,51 @@ editorialExpect(
         ->loadAssocList() === $assignedLearners,
     'Content History field restore preserves the active teaching version and learner assignments'
 );
+
+// Repeatable Joomla fields can have more than one row for a field/item pair.
+// Preserve the complete set in Content History and restore it through the same
+// guarded model path used for scalar custom fields.
+$setHistoryFieldValues = static function (array $values) use ($db, $historyField, $course): void {
+    $db->setQuery($db->createQuery()->delete('#__fields_values')
+        ->where('field_id = ' . (int) $historyField)
+        ->where('item_id = ' . $db->quote((string) $course)))->execute();
+    foreach ($values as $value) {
+        $row = (object) ['field_id' => $historyField, 'item_id' => (string) $course, 'value' => $value];
+        $db->insertObject('#__fields_values', $row);
+    }
+};
+$historyFieldValues = static fn (): array => $db->setQuery($db->createQuery()->select('value')
+    ->from('#__fields_values')->where('field_id = ' . (int) $historyField)
+    ->where('item_id = ' . $db->quote((string) $course))->order('value'))->loadColumn();
+$setHistoryFieldValues(['HISTORY_MULTI_A', 'HISTORY_MULTI_B']);
+$item = $model->getItem($course);
+editorialExpect($model->save([
+    'id' => $course,
+    'revision' => (int) $item->revision,
+    'title' => 'Course repeatable field target',
+]), 'Course save records repeatable native field values');
+$repeatableHistory = null;
+foreach (
+    $db->setQuery("SELECT * FROM #__history WHERE item_id='com_jlms.course." . $course
+    . "' ORDER BY version_id DESC")->loadObjectList() as $candidate
+) {
+    $snapshot = json_decode($candidate->version_data, true, 64, JSON_THROW_ON_ERROR);
+    if (($snapshot['com_fields']['history-reference'] ?? null) === ['HISTORY_MULTI_A', 'HISTORY_MULTI_B']) {
+        $repeatableHistory = $candidate;
+        break;
+    }
+}
+editorialExpect($repeatableHistory !== null, 'Content History stores every repeatable field value');
+$setHistoryFieldValues(['HISTORY_MULTI_CHANGED']);
+editorialExpect(
+    $model->loadHistory((int) $repeatableHistory->version_id),
+    'Content History restores repeatable field values through the guarded save'
+);
+editorialExpect(
+    $historyFieldValues() === ['HISTORY_MULTI_A', 'HISTORY_MULTI_B'],
+    'Content History restores the complete repeatable field value set'
+);
+
 $historyCheckoutUserId = (int) $db->setQuery(
     'SELECT id FROM #__users WHERE id <> ' . (int) $app->getIdentity()->id . ' ORDER BY id LIMIT 1'
 )->loadResult();

@@ -1,5 +1,5 @@
 {
-  "audited_at": "2026-11-28",
+  "audited_at": "2026-12-02",
   "product": "JD Learn",
   "current_implementation_estimate": {
     "percent": 66.99,
@@ -17,13 +17,13 @@
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
   },
-  "version": "0.64.22-dev",
-  "code_baseline": "446f54d8fd6692de2ab830fabb5b21e7fa52c1c2",
+  "version": "0.64.27-dev",
+  "code_baseline": "55d42e77a40d77f37e315b8376dbe6d208f3b5cb",
   "baseline": "docs/specifications/Matrice_requisiti_test_LMS_1.0.csv",
   "specification": "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
   "ci": {
-    "run_id": 46531929113,
-    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46531929113",
+    "run_id": 46829754939,
+    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46829754939",
     "status": "completed",
     "conclusion": "success",
     "standard_jobs": 4,
@@ -50,23 +50,23 @@
       }
     ],
     "requirements_gate": {
-      "run_id": 46531929135,
-      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46531929135",
+      "run_id": 46829754891,
+      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46829754891",
       "status": "completed",
       "conclusion": "success"
     }
   },
   "package": {
-    "artifact_id": 15272888318,
-    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46169236261/artifacts/15272888318",
-    "artifact_name": "JD-Learn-0.64.22-dev",
-    "installable_package": "pkg_jlms-0.64.22-dev.zip",
-    "artifact_sha256": "2194bfdce96b4a6dfdd2bbe0479f853a9a49eea2ac71762b781d512327e2f391",
-    "artifact_size_bytes": 885890,
+    "artifact_id": 15578649209,
+    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46829754939/artifacts/15578649209",
+    "artifact_name": "JD-Learn-0.64.27-dev",
+    "installable_package": "pkg_jlms-0.64.27-dev.zip",
+    "artifact_sha256": "7a1181160025d9a3bd2323aaa9f3679ae96769690944b7781108405b34a35728",
+    "artifact_size_bytes": 901824,
     "wrapper_zip": true,
-    "sha256": "5c2bc9946c0622349448398d65560998d5eee094023fd185c2871891b3e09478",
-    "size_bytes": 886151,
-    "notes": "PR #1111 (merge 446f54d8fd6692de2ab830fabb5b21e7fa52c1c2), CI 4/4. Artifact Actions is a wrapper; extract once to obtain the installable Joomla ZIP. CORE-10/teacher_scoping implemented with explicit native viewing-level and language filtering; CORE-10 remains partial for Content History restore. Manual Joomla acceptance remains separate."
+    "sha256": "b11561fe4a88c93fd47353c587ed9a3110b79204e9004f05788466e49e7bd558",
+    "size_bytes": 902088,
+    "notes": "PR #1176 candidate, runtime tested at 55d42e77a40d77f37e315b8376dbe6d208f3b5cb; CI standard 4/4 and requirements gate passed. Artifact is a wrapper; extract once to obtain the installable Joomla ZIP. CORE-10 remains partial pending broader field-context coverage and manual Joomla acceptance."
   },
   "release_process": {
     "issue": 160,
@@ -94,6 +94,38 @@
   ],
   "status_semantics": "Stato implementazione Non iniziata/Parziale/Completata indipendente da verifica automatica e accettazione Joomla. Completata riguarda il sottoinsieme core esplicito per i requisiti misti. Fonti e CI parziale non sono scenari baseline integralmente superati. Conteggi e metodo in REQUIREMENTS_RECONCILIATION.json e REQUIREMENTS_STATUS_GUIDE.md.",
   "prior_evidence": [
+    {
+      "feature": "CORE-16 established implementation baseline (CI 46531929113)",
+      "ci": {
+        "run_id": 46531929113,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46531929113",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
     {
       "feature": "Historical baseline CI before CORE-16 completion",
       "version": "0.64.22-dev",

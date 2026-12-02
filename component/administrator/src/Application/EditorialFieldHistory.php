@@ -36,6 +36,7 @@ final class EditorialFieldHistory
             ->bind(':context', $context)
             ->bind(':item', $item);
 
+        $query->order('f.id, v.value');
         $viewLevels = $actor->getAuthorisedViewLevels();
         $values = [];
 
@@ -48,7 +49,17 @@ final class EditorialFieldHistory
                 continue;
             }
 
-            $values[(string) $fieldValue->name] = $fieldValue->value ?? '';
+            $values[(string) $fieldValue->name][] = $fieldValue->value ?? '';
+        }
+
+        // Joomla stores repeatable field values as multiple rows for one item.
+        // Keep the historical scalar shape for ordinary fields, but preserve
+        // every row for fields whose value is an array when Content History
+        // restores the revision through the native Fields plugin.
+        foreach ($values as $name => $fieldValues) {
+            if (count($fieldValues) === 1) {
+                $values[$name] = $fieldValues[0];
+            }
         }
 
         return $values;
