@@ -133,18 +133,27 @@ final class PathwaysModel extends PaginatedListModel
             }
         }
 
-        $filters = [
-            'category_id' => ['p.catid', ParameterType::INTEGER],
-            'access' => ['p.access', ParameterType::INTEGER],
-        ];
-        $filterIds = [];
-        foreach ($filters as $name => [$column, $type]) {
-            $value = (string) $this->getState('filter.' . $name, '');
-            if ($value !== '') {
-                // Joomla binds by reference: each filter needs its own stable slot.
-                $filterIds[$name] = preg_match('/^[1-9][0-9]{0,9}$/D', $value) ? (int) $value : -1;
-                $query->where($column . ' = :' . $name);
-                $query->bind(':' . $name, $filterIds[$name], $type);
+        $category = $this->getState('filter.category_id', '');
+        if ($category !== '' && $category !== null) {
+            if (!is_scalar($category) || !preg_match('/^[1-9][0-9]{0,9}$/D', (string) $category)) {
+                $query->where('1=0');
+            } else {
+                $categoryId = (int) $category;
+                $query->innerJoin(
+                    "#__categories AS selected_category ON selected_category.id = :category_id"
+                    . " AND selected_category.extension = 'com_jlms.pathway'"
+                )->where('cat.lft >= selected_category.lft AND cat.rgt <= selected_category.rgt')
+                    ->bind(':category_id', $categoryId, ParameterType::INTEGER);
+            }
+        }
+
+        $access = $this->getState('filter.access', '');
+        if ($access !== '' && $access !== null) {
+            if (!is_scalar($access) || !preg_match('/^[1-9][0-9]{0,9}$/D', (string) $access)) {
+                $query->where('1=0');
+            } else {
+                $accessId = (int) $access;
+                $query->where('p.access = :access')->bind(':access', $accessId, ParameterType::INTEGER);
             }
         }
 

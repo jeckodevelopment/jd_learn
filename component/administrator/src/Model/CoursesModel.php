@@ -79,7 +79,8 @@ final class CoursesModel extends PaginatedListModel
             ->select(('cat.title AS category_title,cat.lft AS '
                 . 'category_lft,access_level.title AS access_title,author.name AS '
                 . 'author_name,editor.name AS editor,lang.title AS language_title'))
-            ->from('#__jlms_courses AS a')->leftJoin('#__categories AS cat ON cat.id=a.catid')
+            ->from('#__jlms_courses AS a')
+            ->leftJoin("#__categories AS cat ON cat.id=a.catid AND cat.extension='com_jlms.course'")
             ->leftJoin('#__viewlevels AS access_level ON access_level.id=a.content_access')
             ->leftJoin('#__users AS author ON author.id=a.created_by')
                 ->leftJoin('#__users AS editor ON editor.id=a.checked_out')
@@ -147,7 +148,8 @@ final class CoursesModel extends PaginatedListModel
                 }
                 if ($name === 'category_id') {
                     $category = (int) $value;
-                    $q->innerJoin('#__categories AS selected_category ON selected_category.id=:category')
+                    $q->innerJoin("#__categories AS selected_category ON selected_category.id=:category"
+                        . " AND selected_category.extension='com_jlms.course'")
                         ->where('cat.lft>=selected_category.lft AND cat.rgt<=selected_category.rgt')
                             ->bind(':category', $category, ParameterType::INTEGER);
                 } elseif ($name === 'author_id') {

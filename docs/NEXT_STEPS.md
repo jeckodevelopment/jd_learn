@@ -1,3 +1,5 @@
+**JD Learn 0.64.40-dev — CORE-01/20:** i filtri categoria delle liste amministrative Corsi, Docenti e Percorsi utilizzano la gerarchia nativa Joomla e accettano solo categorie della sezione corretta. La categoria padre include i discendenti; combinazione con accesso e altri filtri preservata. Regressioni Joomla su rami, radice globale e sezioni estranee. CI e collaudo manuale pendenti; criteri complessivi restano parziali.
+
 **JD Learn 0.64.39-dev — CORE-20:** la lista amministrativa Docenti espone categoria e livello di accesso con i titoli Joomla, colonne responsive e ordinamenti nativi bidirezionali con tie-break per ID. Regressioni Joomla sui titoli e ordinamenti e controllo HTTP delle opzioni. CI e collaudo manuale pendenti; CORE-20 resta Parziale.
 
 **JD Learn 0.64.38-dev — CORE-20:** aggiunti Search Tools nativi per categoria e livello di accesso nella lista Docenti, con filtri combinabili, binding indipendenti e cache della lista distinta per filtri e identità. Regressioni Joomla su combinazioni, reset e input non validi. CI e collaudo manuale pendenti; CORE-20 resta Parziale.

@@ -128,7 +128,11 @@ final class TeachersModel extends PaginatedListModel
                     continue;
                 }
                 $categoryId = (int) $value;
-                $query->where('a.catid = :category_id')->bind(':category_id', $categoryId, ParameterType::INTEGER);
+                $query->innerJoin(
+                    "#__categories AS selected_category ON selected_category.id = :category_id"
+                    . " AND selected_category.extension = 'com_jlms.teacher'"
+                )->where('cat.lft >= selected_category.lft AND cat.rgt <= selected_category.rgt')
+                    ->bind(':category_id', $categoryId, ParameterType::INTEGER);
             } elseif ($name === 'access') {
                 if (!preg_match('/^[1-9][0-9]{0,9}$/D', $value)) {
                     $query->where('1=0');
