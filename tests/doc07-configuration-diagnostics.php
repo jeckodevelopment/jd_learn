@@ -138,6 +138,19 @@ if (
     throw new RuntimeException('VID-04 invalid settings must fail closed without disclosure');
 }
 
+foreach (
+    ['good.-bad.example', 'good.bad-.example', 'good..example', str_repeat('a', 64) . '.example',
+        'learning.example.org.', 'learning.example.org:443', ['learning.example.org']] as $host
+) {
+    $invalidHost = ConfigurationDiagnostics::cloudflareStream([
+        'account_id' => str_repeat('a', 32),
+        'playback_domain' => 'customer-example.cloudflarestream.com',
+        'site_host' => $host,
+    ])[1];
+    if ($invalidHost['severity'] !== 'error') {
+        throw new RuntimeException('EDGE-12 malformed local hostname must fail diagnostics');
+    }
+}
 $disabledStream = ConfigurationDiagnostics::cloudflareStream(
     ['playback_enabled' => '1'],
     false

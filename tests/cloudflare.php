@@ -37,6 +37,14 @@ foreach (
         'bad config closed: ' . $field
     );
 }
+foreach (
+    ['-bad.example', 'bad-.example', 'good.-bad.example', 'good.bad-.example', 'good..example',
+        str_repeat('a', 64) . '.example', 'school.example.', 'school.example:443', ['school.example']] as $host
+) {
+    $invalidProvider = new Provider(array_replace($config, ['site_host' => $host]), $secret, $transport);
+    cfExpect(!$invalidProvider->getDescriptor()->configured, 'EDGE-12: malformed local hostname fails closed');
+    cfDenied(fn() => $invalidProvider->createPlaybackDescriptor($source, $context), 'COM_JLMS_VIDEO_CONFIGURATION');
+}
 $secrets = new \Jlms\Contracts\Security\EnvironmentSecretProvider();
 cfDenied(fn()=>$secrets->resolve('raw-api-secret'), 'COM_JLMS_VIDEO_CONFIGURATION');
 cfDenied(fn()=>$secrets->resolve('env:PATH'), 'COM_JLMS_VIDEO_CONFIGURATION');
@@ -61,6 +69,10 @@ foreach (
         ['school.example', 'school.*'], ['school.example', 42],
         ['school.example', ['nested.example']], ['school.example', ''],
         ['host' => 'school.example'],
+        ['school.example', 'https://other.example'], ['school.example', 'other.example:443'],
+        ['school.example', 'good.-bad.example'], ['school.example', 'good.bad-.example'],
+        ['school.example', 'other..example'], ['school.example', str_repeat('a', 64) . '.example'],
+        ['school.example', 'other.example.'], ['school.example', 'other.example/path'],
     ] as $origins
 ) {
     $state->origins = $origins;
@@ -82,6 +94,8 @@ foreach (
         'https://customer-ci.cloudflarestream.com:8443/' . $source->reference . '/manifest/video.m3u8',
         'https://user@customer-ci.cloudflarestream.com/' . $source->reference . '/manifest/video.m3u8',
         'https://customer-ci.cloudflarestream.com/' . str_repeat('c', 32) . '/manifest/video.m3u8',
+        'https://customer-ci.cloudflarestream.com/' . $source->reference . '/manifest/video.m3u8?unexpected=1',
+        'https://customer-ci.cloudflarestream.com/' . $source->reference . '/manifest/video.m3u8#unexpected',
         ['malformed'],
     ] as $hls
 ) {
