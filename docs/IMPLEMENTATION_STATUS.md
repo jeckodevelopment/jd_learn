@@ -1,3 +1,5 @@
+**JD Learn 0.64.44-dev — EDGE-12/09:** Cloudflare Stream rifiuta wildcard anche parziali o aggiunte all’host esatto, liste origini malformate e metadati HLS di tipo errato, senza ripiego a una risorsa pubblica. Regressioni su firma iniziale, rinnovo, dominio e conservazione della sessione; CI e collaudo con provider reale pendenti. EDGE-12 resta parziale.
+
 **JD Learn 0.64.43-dev — EDGE-12/04:** la scadenza della singola lezione limita il token Cloudflare Stream insieme alle date di fine edizione/iscrizione. Rilascio e rinnovo usano la prima scadenza didattica nota; la fine promozionale non limita la fruizione degli iscritti. Test Joomla con trasporto simulato per ciascun limite, rinnovo, chiusura e TTL senza scadenze. CI e collaudo reale pendenti.
 
 **JD Learn 0.64.42-dev — EDGE-12/03:** la diagnostica Cloudflare Stream dichiara la durata massima e l’anticipo di rinnovo configurati, esclusivamente quando validi, con testi IT/EN e avviso sulle scadenze didattiche. Nessuna esposizione di segreti o verifica remota. Test di regressione per valori default, limiti, valori personalizzati e non validi; CI pendente. EDGE-12 resta parziale.
