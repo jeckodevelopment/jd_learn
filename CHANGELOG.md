@@ -1,3 +1,5 @@
+**JD Learn 0.64.36-dev — CORE-20:** aggiunti filtri di stato Pubblicato, Non pubblicato e Archiviato alla lista amministrativa Percorsi, conservando il filtro Cestinati e il comportamento predefinito. Search Tools espone i filtri attivi; aggiunta regressione HTTP sulle transizioni di stato. CI e collaudo manuale pendenti.
+
 **JD Learn 0.64.35-dev — CORE-20:** la lista amministrativa della banca domande ora riconduce gli offset oltre l’ultima pagina all’ultima pagina valida, mantenendo allineati risultati e dati di paginazione. Aggiunta regressione alla suite d’integrazione Joomla.
 
 
