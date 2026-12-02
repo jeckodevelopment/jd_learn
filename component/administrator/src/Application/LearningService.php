@@ -613,8 +613,11 @@ final class LearningService
             ->where('l.id = :lesson')->bind(':lesson', $lessonId, ParameterType::INTEGER);
         $source = $this->db->setQuery($q)->loadObject();
         $lesson->source_json = $source->source_json;
-        $deadlines = array_filter([$edition->ends_at, $enrollment->ends_at], static fn ($v): bool => $v
-            !== null && $v !== '');
+        // The catalogue publication window is promotional, not a teaching deadline.
+        $deadlines = array_filter(
+            [$edition->ends_at, $enrollment->ends_at, $lesson->publish_down],
+            static fn ($v): bool => $v !== null && $v !== ''
+        );
         sort($deadlines);
         $lesson->access_expires_at = $deadlines[0] ?? null;
         return [$actor, $version, $enrollment, $lesson];
