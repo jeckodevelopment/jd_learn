@@ -41,6 +41,8 @@ final class ConsentAuditService
             $query->where('user_id = :userId')->bind(':userId', $userId, ParameterType::INTEGER);
         }
         $total = (int) $this->db->setQuery($count)->loadResult();
+        $lastStart = $total > 0 ? intdiv($total - 1, $limit) * $limit : 0;
+        $start = min($start, $lastStart);
         $records = $this->db->setQuery($query->order('requested_at DESC, user_id DESC'), $start, $limit)
             ->loadObjectList();
 
