@@ -16,6 +16,7 @@ final class HtmlView extends BaseHtmlView
     public $pagination;
     public $state;
     public $filterForm;
+    public $activeFilters;
     public string $stateFilter = 'active';
 
     public function display($tpl = null)
@@ -35,6 +36,7 @@ final class HtmlView extends BaseHtmlView
         $this->state = $model->getState();
         $this->stateFilter = (string) ($this->state->get('filter.pathway_state') ?: 'active');
         $this->filterForm = $this->get('FilterForm');
+        $this->activeFilters = $this->get('ActiveFilters');
         $this->items = $this->get('Items');
         $this->pagination = $this->get('Pagination');
 
