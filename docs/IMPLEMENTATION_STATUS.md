@@ -1,4 +1,6 @@
-**JD Learn 0.64.27-dev.**
+**JD Learn 0.64.28-dev — CORE-13:** il router riusa un Itemid keyed solo se vista e ID corrispondono alla destinazione. La regressione copre course, teacher, teacheredit, classroom e quiz; menu con ID diverso vengono sostituiti dal menu corrispondente o rimossi. CI in attesa; CORE-13 resta Parziale per le altre combinazioni SEF/lingua/ACL/breadcrumb e per il collaudo manuale.
+
+**JD Learn 0.64.28-dev.**
 
 **CORE-10 — Content History dei campi ripetibili (PR #1176):** lo snapshot editoriale conserva tutti i valori autorizzati di un campo Joomla memorizzato su più righe; il ripristino usa il salvataggio protetto del corso e lascia invariati versione didattica e iscrizioni. CI standard [#46829754939](https://github.com/jeckodevelopment/jd_learn/actions/runs/46829754939) 4/4 e gate requisiti [#46829754891](https://github.com/jeckodevelopment/jd_learn/actions/runs/46829754891) superati. Pacchetto verificato [JD-Learn-0.64.27-dev](https://github.com/jeckodevelopment/jd_learn/actions/runs/46829754939/artifacts/15578649209), ZIP interno SHA-256 `b11561fe4a88c93fd47353c587ed9a3110b79204e9004f05788466e49e7bd558`. CORE-10 resta Parziale: gli altri tipi e contesti e il collaudo manuale non sono attestati.
 

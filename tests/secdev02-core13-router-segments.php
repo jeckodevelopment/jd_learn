@@ -213,6 +213,39 @@ namespace {
             throw new \RuntimeException('Malformed secondary route accepted for ' . $view);
         }
     }
+    // A keyed menu is valid only for the same resource ID. Never reuse
+    // a dedicated menu for another teacher, quiz, classroom, or editor route.
+    foreach (['course', 'teacher', 'teacheredit', 'classroom', 'quiz'] as $view) {
+        $source = (object) [
+            'id' => 17,
+            'component' => 'com_jlms',
+            'access' => 2,
+            'language' => 'en-GB',
+            'query' => ['view' => $view, 'id' => 7],
+        ];
+        $target = (object) [
+            'id' => 18,
+            'component' => 'com_jlms',
+            'access' => 2,
+            'language' => 'en-GB',
+            'query' => ['view' => $view, 'id' => 42],
+        ];
+        $router->menu->active = $source;
+        $router->menu->available = [18 => $target];
+        $router->nativeItemid = 18;
+        $query = ['option' => 'com_jlms', 'view' => $view, 'id' => 42, 'lang' => 'en'];
+        $routed = $router->preprocess($query + ['Itemid' => 17]);
+        if (($routed['Itemid'] ?? null) !== 18) {
+            throw new RuntimeException('Mismatched keyed menu was not replaced for ' . $view);
+        }
+
+        $router->menu->available = [17 => $source];
+        $router->nativeItemid = 17;
+        if (isset($router->preprocess($query)['Itemid'])) {
+            throw new RuntimeException('Mismatched keyed menu was inherited for ' . $view);
+        }
+    }
+
     $router->menu->active->query = ['view' => 'teacher', 'id' => 42];
     $dedicated = ['view' => 'teacher', 'id' => 42, 'Itemid' => 17];
     if ($router->build($dedicated) !== ['native-build']) {

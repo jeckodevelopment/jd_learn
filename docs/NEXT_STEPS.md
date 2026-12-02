@@ -1,3 +1,5 @@
+**CORE-13 — menu keyed e ID risorsa (PR #1177):** l’Itemid di una vista diretta viene mantenuto solo quando l’ID della voce menu corrisponde al target. Regressioni su corso, profilo docente, modifica docente, aula e quiz. CI e collaudo manuale in attesa; il requisito resta Parziale per le combinazioni residue.
+
 **CORE-10 — campi ripetibili in Content History (PR #1176):** lo snapshot del corso conserva e ripristina tutti i valori salvati su righe multiple. CI 4/4 e gate requisiti superati; il pacchetto della candidata è [0.64.27-dev](https://github.com/jeckodevelopment/jd_learn/actions/runs/46829754939/artifacts/15578649209). Il requisito resta Parziale; completare la copertura degli altri tipi e contesti e registrare il collaudo Joomla previsto da AC-65/122/123.
 
 **DOC-09 — prossimo passo:** eseguire sul sito Joomla candidato i quattro scenari registrati in `docs/QA_TESTBOOK.md` (SMTP, video/provider, storage/ACL e CI/installazione), annotare ambiente e risultati osservati e aggiornare lo stato dei criteri solo dopo la revisione delle evidenze. Guide IT/EN, FAQ e mappatura sono integrate con PR #1147; i collaudi reali restano distinti.

@@ -95,12 +95,26 @@ final class Router extends RouterView
         $bare = !isset($query['view']) && !isset($query['task'])
             && !isset($query['format']) && !isset($query['id']);
         $courseContextMenu = $view === 'course' && $this->isCourseContextQuery($query);
-        if ($taskView === '' && !$bare && !array_key_exists($view, self::CONTEXT_KEYS) && !$courseContextMenu) {
+        $courseMenuItem = isset($query['Itemid'])
+            ? $this->menu->getItem((int) $query['Itemid'])
+            : $this->menu->getActive();
+        $courseMenuMismatch = $view === 'course'
+            && is_object($courseMenuItem)
+            && ($courseMenuItem->query['view'] ?? '') === 'course'
+            && !$this->matchesMenuView($courseMenuItem, $query);
+        if (
+            $taskView === '' && !$bare && !array_key_exists($view, self::CONTEXT_KEYS)
+            && !$courseContextMenu && !$courseMenuMismatch
+        ) {
             return parent::preprocess($query);
         }
 
         $language = $this->menuLanguage($query['lang'] ?? '*');
         $target = $taskView !== '' ? $taskView : $view;
+        $contextQuery = $query;
+        if ($taskView !== '') {
+            $contextQuery['view'] = $taskView;
+        }
         $item = isset($query['Itemid'])
             ? $this->menu->getItem((int) $query['Itemid'])
             : null;
@@ -108,11 +122,11 @@ final class Router extends RouterView
         // A validated explicit menu wins, then the actual originating menu.
         // Do not let native lookup replace a valid origin with a different
         // dedicated menu (or the site's default menu).
-        if (!$this->isContextMenu($item, $language, $target)) {
+        if (!$this->isContextMenuForQuery($item, $language, $target, $contextQuery)) {
             unset($query['Itemid']);
             $item = $this->menu->getActive();
         }
-        if ($this->isContextMenu($item, $language, $target)) {
+        if ($this->isContextMenuForQuery($item, $language, $target, $contextQuery)) {
             $query['Itemid'] = (int) $item->id;
 
             return $query;
@@ -127,8 +141,7 @@ final class Router extends RouterView
             $native = parent::preprocess($nativeQuery);
             $nativeItem = isset($native['Itemid']) ? $this->menu->getItem((int) $native['Itemid']) : null;
             if (
-                $this->isContextMenu($nativeItem, $language, $target)
-                && $this->matchesMenuView($nativeItem, $query)
+                $this->isContextMenuForQuery($nativeItem, $language, $target, $contextQuery)
             ) {
                 $query['Itemid'] = (int) $nativeItem->id;
 
@@ -149,13 +162,19 @@ final class Router extends RouterView
             foreach ($fallbacks as $fallback) {
                 $candidate = parent::preprocess(['option' => 'com_jlms', 'view' => $fallback, 'lang' => $language]);
                 $item = isset($candidate['Itemid']) ? $this->menu->getItem((int) $candidate['Itemid']) : null;
-                if ($this->isContextMenu($item, $language, $target) && $item->query['view'] === $fallback) {
+                if (
+                    $this->isContextMenuForQuery($item, $language, $target, $contextQuery)
+                    && $item->query['view'] === $fallback
+                ) {
                     $query['Itemid'] = (int) $item->id;
 
                     return $query;
                 }
                 foreach ($items as $item) {
-                    if ($this->isContextMenu($item, $language, $target) && $item->query['view'] === $fallback) {
+                    if (
+                        $this->isContextMenuForQuery($item, $language, $target, $contextQuery)
+                        && $item->query['view'] === $fallback
+                    ) {
                         $query['Itemid'] = (int) $item->id;
 
                         return $query;
@@ -169,7 +188,7 @@ final class Router extends RouterView
         // rather than explicitly assigning a foreign or inaccessible menu.
         $native = parent::preprocess($query);
         $nativeItem = isset($native['Itemid']) ? $this->menu->getItem((int) $native['Itemid']) : null;
-        if (!$this->isContextMenu($nativeItem, $language, $target)) {
+        if (!$this->isContextMenuForQuery($nativeItem, $language, $target, $contextQuery)) {
             unset($native['Itemid']);
         }
 
@@ -281,6 +300,20 @@ final class Router extends RouterView
             : $this->menu->getActive();
 
         return $this->isCourseContextMenu($item, $this->menuLanguage($query['lang'] ?? '*'));
+    }
+
+    private function isContextMenuForQuery($item, string $language, string $view, array $query): bool
+    {
+        if (!$this->isContextMenu($item, $language, $view)) {
+            return false;
+        }
+        if (($item->query['view'] ?? '') !== $view) {
+            return true;
+        }
+
+        $query['view'] = $view;
+
+        return $this->matchesMenuView($item, $query);
     }
 
     private function matchesMenuView($item, array $query): bool
