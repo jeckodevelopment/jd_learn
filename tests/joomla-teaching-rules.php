@@ -74,6 +74,18 @@ $checks = 0;
 $fixture = dirname($root) . '/teaching-rules-fixture.json';
 $mode = $argv[2] ?? '';
 
+if ($mode === 'certificate-replay-worker') {
+    $params = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
+    $params->set('certificate_enabled', 1);
+    $component->getCertificateService()->adminRecoverMissing(
+        $actor,
+        (int) ($argv[3] ?? 0),
+        'Administrative recovery of missed eligible issuance'
+    );
+    echo "certificate-worker-ok\n";
+    exit(0);
+}
+
 if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
  // File backup is independent from the SQL-only snapshots. A ready PDF must
  // survive the loss and restoration of its guarded encrypted storage blob.
@@ -543,11 +555,42 @@ try {
             . (int)$newEnrollment)->loadResult() === 0,
         'Eligible completion has no existing certificate before recovery'
     );
-    $certificateService->adminRecoverMissing(
-        $actor,
-        $newEnrollment,
-        'Administrative recovery of missed eligible issuance'
-    );
+    // CERT-04: a producer with an earlier consistent read view must see an
+    // issuance committed by another Joomla process, not collide on the unique key.
+    $db->transactionStart();
+    try {
+        $countQuery = 'SELECT COUNT(*) FROM #__jlms_certificates WHERE enrollment_id=' . (int) $newEnrollment;
+        ruleExpect((int) $db->setQuery($countQuery)->loadResult() === 0, 'Initial read sees no certificate');
+        $completion = (string) ruleRow('enrollments', $newEnrollment)->completed_at;
+        $pipes = [];
+        $process = proc_open(
+            [PHP_BINARY, __FILE__, $root, 'certificate-replay-worker', (string) $newEnrollment],
+            [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+            $pipes
+        );
+        if (!is_resource($process)) {
+            throw new \RuntimeException('Cannot start certificate recovery worker');
+        }
+        fclose($pipes[0]);
+        $output = stream_get_contents($pipes[1]);
+        $errors = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        $exit = proc_close($process);
+        ruleExpect(
+            $exit === 0 && str_contains((string) $output, 'certificate-worker-ok'),
+            'Independent administrator recovery committed: ' . $errors
+        );
+        $issuer = new \Jlms\Component\Jlms\Administrator\Application\CertificateIssuer($db);
+        ruleExpect(
+            !$issuer->issueForCompletedEnrollment($newEnrollment, $version, $completion),
+            'CERT-04: concurrent committed issuance is an idempotent no-op even with a stale read view'
+        );
+        $db->transactionCommit();
+    } catch (\Throwable $error) {
+        $db->transactionRollback();
+        throw $error;
+    }
     $eligibleCertificate = $db->setQuery(('SELECT c.id, c.current_document_id, c.issued_at FROM '
         . '#__jlms_certificates AS c WHERE c.enrollment_id=') . (int)$newEnrollment)->loadObject();
     ruleExpect(
@@ -574,6 +617,32 @@ try {
         (int)$db->setQuery('SELECT COUNT(*) FROM #__jlms_certificates WHERE enrollment_id='
             . (int)$newEnrollment)->loadResult() === 1,
         'Eligible recovery is idempotent for existing issuance'
+    );
+    $documentId = (int) $eligibleCertificate->current_document_id;
+    $before = ruleRow('certificate_documents', $documentId);
+    $db->transactionStart();
+    try {
+        $issuer = new \Jlms\Component\Jlms\Administrator\Application\CertificateIssuer($db);
+        ruleExpect(
+            !$issuer->issueForCompletedEnrollment($newEnrollment, $version, $completion),
+            'CERT-04: repeated issuance of the persisted completion is a no-op'
+        );
+        $db->transactionCommit();
+    } catch (\Throwable $error) {
+        $db->transactionRollback();
+        throw $error;
+    }
+    $after = ruleRow('certificate_documents', $documentId);
+    ruleExpect(
+        $before->serial === $after->serial && $before->identity_snapshot_json === $after->identity_snapshot_json
+        && $before->template_snapshot_json === $after->template_snapshot_json
+        && (int) $before->revision === (int) $after->revision,
+        'CERT-04: replay keeps the original serial, identity, template and document revision'
+    );
+    ruleExpect(
+        (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_certificate_documents WHERE certificate_id='
+            . (int) $eligibleCertificate->id)->loadResult() === 1,
+        'CERT-04: recovery and replay never create a second document'
     );
 } finally {
     $db->setQuery('UPDATE #__jlms_course_versions SET rules_json=' . $db->quote($eligibleRulesOriginal)
