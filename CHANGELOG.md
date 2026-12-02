@@ -1,4 +1,6 @@
-**JD Learn 0.64.36-dev — CORE-20:** aggiunti filtri di stato Pubblicato, Non pubblicato e Archiviato alla lista amministrativa Percorsi, conservando il filtro Cestinati e il comportamento predefinito. Search Tools espone i filtri attivi; aggiunta regressione HTTP sulle transizioni di stato. CI e collaudo manuale pendenti.
+**JD Learn 0.64.37-dev — CORE-20 (PR #1197):** filtri nativi di stato Pubblicato, Non pubblicato, Archiviato e Cestinato nella lista Percorsi; binding SQL intero e regressioni HTTP sulle transizioni. CI e collaudo manuale pendenti; CORE-20 resta Parziale e le percentuali non cambiano.
+
+**JD Learn 0.64.36-dev — CORE-20:** Coda email e registro consensi: offset oltre l’ultima pagina normalizzato dopo il conteggio autorizzato; lista vuota riportata a zero. Binding indipendente dei filtri stato e modello email. Regressioni nelle suite Joomla roster e smoke.
 
 **JD Learn 0.64.35-dev — CORE-20:** la lista amministrativa della banca domande ora riconduce gli offset oltre l’ultima pagina all’ultima pagina valida, mantenendo allineati risultati e dati di paginazione. Aggiunta regressione alla suite d’integrazione Joomla.
 

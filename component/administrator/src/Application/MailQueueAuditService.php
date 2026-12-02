@@ -67,10 +67,12 @@ final class MailQueueAuditService
         foreach ($where as $condition) {
             $count->where($condition);
         }
-        foreach ($bind as $name => [$value, $type]) {
-            $count->bind($name, $value, $type);
+        foreach (array_keys($bind) as $name) {
+            $count->bind($name, $bind[$name][0], $bind[$name][1]);
         }
         $total = (int) $this->db->setQuery($count)->loadResult();
+        $lastStart = $total > 0 ? intdiv($total - 1, $limit) * $limit : 0;
+        $start = min($start, $lastStart);
 
         $query = $this->db->createQuery()->select([
             'q.id', 'q.template_id', 'q.course_id', 'c.title AS course_title', 'q.recipient_email',
@@ -85,8 +87,8 @@ final class MailQueueAuditService
         foreach ($where as $condition) {
             $query->where($condition);
         }
-        foreach ($bind as $name => [$value, $type]) {
-            $query->bind($name, $value, $type);
+        foreach (array_keys($bind) as $name) {
+            $query->bind($name, $bind[$name][0], $bind[$name][1]);
         }
         $rows = $this->db->setQuery($query->order('q.created_at DESC, q.id DESC'), $start, $limit)->loadObjectList();
         foreach ($rows as $row) {
