@@ -17,13 +17,13 @@
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
   },
-  "version": "0.64.31-dev",
-  "code_baseline": "cd306c1e150d59b2bf803e3fc9e9a28afde79a0b",
+  "version": "0.64.32-dev",
+  "code_baseline": "dc78faac5d398cab2ef2c0209e89d0823fcd3130",
   "baseline": "docs/specifications/Matrice_requisiti_test_LMS_1.0.csv",
   "specification": "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
   "ci": {
-    "run_id": 46894874235,
-    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46894874235",
+    "run_id": 46901544919,
+    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46901544919",
     "status": "completed",
     "conclusion": "success",
     "standard_jobs": 4,
@@ -50,25 +50,25 @@
       }
     ],
     "requirements_gate": {
-      "run_id": 46894869638,
-      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46894869638",
+      "run_id": 46901519595,
+      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46901519595",
       "status": "completed",
       "conclusion": "success",
-      "note": "CSV traceability and integrity passed for CORE-20; release PR #1186 merged as cd306c1e150d59b2bf803e3fc9e9a28afde79a0b."
+      "note": "CORE-20 traceability and requirements CSV integrity passed for PR #1188."
     }
   },
   "package": {
-    "artifact_id": 15610858807,
-    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46894874235/artifacts/15610858807",
-    "artifact_name": "JD-Learn-0.64.31-dev",
-    "installable_package": "pkg_jlms-0.64.31-dev.zip",
-    "artifact_sha256": "8a79d00c344c5f53b0a564348ca0ce36fc5f5bc402031fd037133cad1eab040c",
-    "artifact_size_bytes": 902347,
+    "artifact_id": 15616205943,
+    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46901544919/artifacts/15616205943",
+    "artifact_name": "JD-Learn-0.64.32-dev",
+    "installable_package": "pkg_jlms-0.64.32-dev.zip",
+    "artifact_sha256": "2bf6ea0e1aa366974db8111423cf4d20d4ac5620b86816b1265e971fb02160f4",
+    "artifact_size_bytes": 902624,
     "wrapper_zip": true,
-    "sha256": "b1ff4db824232cb1dbc70d09b2e71f4d478a4149140216a50fe9ce7fb5e8a8f6",
-    "size_bytes": 902613,
-    "expires_at": "2026-12-16T13:50:07Z",
-    "notes": "CORE-20 course administration list clamps an offset beyond the final page. Runtime fix merged as PR #1185 (77331169b9f3885f559d0e08bf4f38000834578a); PR #1186 increments and aligns the 0.64.31-dev release metadata. Candidate head 3dce9604c28c98fc92e88cda1dc3b0c4f8c7d649 contains the exact runtime and package source tree in merged commit cd306c1e150d59b2bf803e3fc9e9a28afde79a0b. CI 4/4 and CSV gate passed. Wrapper extracted once; inner package integrity and manifest version verified. CORE-20 remains partial; other admin views and manual Joomla acceptance remain open. Development evidence floor 66.99% and manual acceptance 4.67% are unchanged."
+    "sha256": "b08e0e5de5d9c2813aeff67f04f798b00d8f0286d5ecf18ae9bd256a89a788c9",
+    "size_bytes": 902899,
+    "expires_at": "2026-12-16T14:27:38Z",
+    "notes": "CORE-20 stale pagination is clamped for administrator course, teacher and pathway lists. PR #1188 merged as dc78faac5d398cab2ef2c0209e89d0823fcd3130. Candidate head ec6159f5d5207ddb6dd9aeeaa079959e0854eb78 contains the exact runtime code and package tree in the merge. CI 4/4 and CSV gate passed. Wrapper extracted once; inner package integrity and manifest version verified. CORE-20 remains partial for other administrator views and manual Joomla acceptance. Development evidence floor 66.99%; manual acceptance 4.67%, unchanged."
   },
   "release_process": {
     "issue": 160,
@@ -96,6 +96,61 @@
   ],
   "status_semantics": "Stato implementazione Non iniziata/Parziale/Completata indipendente da verifica automatica e accettazione Joomla. Completata riguarda il sottoinsieme core esplicito per i requisiti misti. Fonti e CI parziale non sono scenari baseline integralmente superati. Conteggi e metodo in REQUIREMENTS_RECONCILIATION.json e REQUIREMENTS_STATUS_GUIDE.md.",
   "prior_evidence": [
+    {
+      "feature": "JD Learn 0.64.31-dev release metadata after CORE-20 PR #1185, PR #1186",
+      "version": "0.64.31-dev",
+      "code_baseline": "cd306c1e150d59b2bf803e3fc9e9a28afde79a0b",
+      "ci": {
+        "run_id": 46894874235,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46894874235",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "requirements_gate": {
+          "run_id": 46894869638,
+          "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46894869638",
+          "status": "completed",
+          "conclusion": "success",
+          "note": "CSV traceability and integrity passed for CORE-20; release PR #1186 merged as cd306c1e150d59b2bf803e3fc9e9a28afde79a0b."
+        }
+      },
+      "package": {
+        "artifact_id": 15610858807,
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46894874235/artifacts/15610858807",
+        "artifact_name": "JD-Learn-0.64.31-dev",
+        "installable_package": "pkg_jlms-0.64.31-dev.zip",
+        "artifact_sha256": "8a79d00c344c5f53b0a564348ca0ce36fc5f5bc402031fd037133cad1eab040c",
+        "artifact_size_bytes": 902347,
+        "wrapper_zip": true,
+        "sha256": "b1ff4db824232cb1dbc70d09b2e71f4d478a4149140216a50fe9ce7fb5e8a8f6",
+        "size_bytes": 902613,
+        "expires_at": "2026-12-16T13:50:07Z",
+        "notes": "CORE-20 course administration list clamps an offset beyond the final page. Runtime fix merged as PR #1185 (77331169b9f3885f559d0e08bf4f38000834578a); PR #1186 increments and aligns the 0.64.31-dev release metadata. Candidate head 3dce9604c28c98fc92e88cda1dc3b0c4f8c7d649 contains the exact runtime and package source tree in merged commit cd306c1e150d59b2bf803e3fc9e9a28afde79a0b. CI 4/4 and CSV gate passed. Wrapper extracted once; inner package integrity and manifest version verified. CORE-20 remains partial; other admin views and manual Joomla acceptance remain open. Development evidence floor 66.99% and manual acceptance 4.67% are unchanged."
+      },
+      "notes": "Release version and documentation alignment after CORE-20 PR #1185. Evidence retained when PR #1188 advanced the package to 0.64.32-dev."
+    },
     {
       "feature": "MAT-01 out-of-range material pagination, PR #1183",
       "version": "0.64.30-dev",
