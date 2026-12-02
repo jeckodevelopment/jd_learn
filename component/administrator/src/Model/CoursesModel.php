@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Administrator\Model;
 
-use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\CMS\Factory;
 use Joomla\Database\ParameterType;
 use Jlms\Component\Jlms\Administrator\Application\CourseEditorAccess;
 
-final class CoursesModel extends ListModel
+final class CoursesModel extends PaginatedListModel
 {
     private const ORDERS = ['a.id','a.title','a.state','category_title','access_title','author_name',
         'a.language','a.modified_at'];
@@ -178,29 +177,5 @@ final class CoursesModel extends ListModel
             $q->order('a.id DESC');
         }
         return $q;
-    }
-
-    public function getItems()
-    {
-        $this->clampListStart();
-        return parent::getItems();
-    }
-
-    public function getPagination()
-    {
-        $this->clampListStart();
-        return parent::getPagination();
-    }
-
-    private function clampListStart(): void
-    {
-        $start = max(0, (int) $this->getState('list.start', 0));
-        $limit = max(1, (int) $this->getState('list.limit', 20));
-        $total = max(0, (int) $this->getTotal());
-        $lastStart = $total > 0 ? intdiv($total - 1, $limit) * $limit : 0;
-
-        if ($start > $lastStart) {
-            $this->setState('list.start', $lastStart);
-        }
     }
 }
