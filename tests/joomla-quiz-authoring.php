@@ -271,6 +271,19 @@ quizExpect(
     $filtered["total"] === 1 && (int) $filtered["items"][0]->id === $id,
     "question bank combines category, state, language and search filters",
 );
+$overflow = $bank->adminListing(
+    $actor,
+    ["catid" => (string) $category, "published" => "1", "language" => "*", "search" => "id:" . $id],
+    100000,
+    20,
+    "q.id",
+    "DESC",
+);
+quizExpect(
+    $overflow["total"] === 1 && $overflow["start"] === 0 &&
+        count($overflow["items"]) === 1 && (int) $overflow["items"][0]->id === $id,
+    "question bank clamps an out-of-range page to the last available result",
+);
 $emptyFilter = $bank->adminListing(
     $actor,
     ["catid" => (string) $category, "published" => "0", "language" => "*"],

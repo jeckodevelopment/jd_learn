@@ -335,6 +335,7 @@ final class QuestionBankService
         }
         $base->order($ordering . ' ' . $direction . ', q.id ASC');
         $items = [];
+        $lastPageItems = [];
         $total = 0;
         $offset = 0;
         $batch = 500;
@@ -350,6 +351,10 @@ final class QuestionBankService
                     authorise('core.create', 'com_jlms.question.category.' . (int)$row->catid);
                 $row->can_change_state = $actor->authorise('core.edit.state', $asset);
                 $row->can_delete = $actor->authorise('core.delete', $asset);
+                if (count($lastPageItems) === $limit) {
+                    array_shift($lastPageItems);
+                }
+                $lastPageItems[] = $row;
                 if ($total >= $start && count($items) < $limit) {
                     $items[] = $row;
                 }
@@ -357,6 +362,11 @@ final class QuestionBankService
             }
             $offset += count($rows);
         } while (count($rows) === $batch);
+        $lastStart = $total > 0 ? intdiv($total - 1, $limit) * $limit : 0;
+        if ($start > $lastStart) {
+            $start = $lastStart;
+            $items = $lastPageItems;
+        }
         return ['items' => $items,'total' => $total,'start' => $start,'limit' => $limit];
     }
 

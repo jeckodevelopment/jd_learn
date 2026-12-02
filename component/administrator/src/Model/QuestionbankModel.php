@@ -55,6 +55,8 @@ final class QuestionbankModel extends ListModel
         $this->setState('list.start', $start);
         $result = $app->bootComponent('com_jlms')->getQuestionBankService()->adminListing($app
             ->getIdentity(), $filters, $start, $limit, $ordering, $direction);
+        $start = (int) ($result['start'] ?? $start);
+        $this->setState('list.start', $start);
         $result['pagination'] = new \Joomla\CMS\Pagination\Pagination($result['total'], $start, $limit);
         return $result;
     }
