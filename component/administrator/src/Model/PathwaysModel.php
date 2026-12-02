@@ -10,6 +10,7 @@ use Joomla\Database\ParameterType;
 
 final class PathwaysModel extends PaginatedListModel
 {
+    private const STATES = ['published' => 1, 'unpublished' => 0, 'archived' => 2, 'trashed' => -2];
     private const FILTERS = ['search', 'pathway_state', 'category_id', 'access', 'language'];
     private const ORDERS = [
         'p.id',
@@ -76,7 +77,7 @@ final class PathwaysModel extends PaginatedListModel
 
         parent::populateState($ordering, $direction);
         $state = (string) $this->state->get('filter.pathway_state', 'active');
-        $this->setState('filter.pathway_state', $state === 'trashed' ? 'trashed' : 'active');
+        $this->setState('filter.pathway_state', array_key_exists($state, self::STATES) ? $state : 'active');
 
         $limit = (int) $this->state->get('list.limit', 20);
         $this->setState('list.limit', $limit === 0 ? 100 : max(1, min(100, $limit)));
@@ -106,8 +107,11 @@ final class PathwaysModel extends PaginatedListModel
             ->leftJoin("#__categories AS cat ON cat.id = p.catid AND cat.extension = 'com_jlms.pathway'")
             ->leftJoin('#__viewlevels AS vl ON vl.id = p.access');
 
-        if ((string) $this->getState('filter.pathway_state', 'active') === 'trashed') {
-            $query->where('p.state = -2');
+        $stateFilter = (string) $this->getState('filter.pathway_state', 'active');
+        if (array_key_exists($stateFilter, self::STATES)) {
+            $state = self::STATES[$stateFilter];
+            $query->where('p.state = :pathway_state');
+            $query->bind(':pathway_state', $state, ParameterType::INTEGER);
         } else {
             $query->where('p.state <> -2');
         }
