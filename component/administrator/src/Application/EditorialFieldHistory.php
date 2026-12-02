@@ -29,7 +29,7 @@ final class EditorialFieldHistory
 
         $item = (string) $itemId;
         $query = $db->createQuery()
-            ->select(['f.id', 'f.name', 'f.access', 'v.value'])
+            ->select(['f.id', 'f.name', 'f.access', 'f.fieldparams', 'v.value'])
             ->from('#__fields AS f')
             ->leftJoin('#__fields_values AS v ON v.field_id = f.id AND v.item_id = :item')
             ->where('f.context = :context')
@@ -39,6 +39,7 @@ final class EditorialFieldHistory
         $query->order('f.id, v.value');
         $viewLevels = $actor->getAuthorisedViewLevels();
         $values = [];
+        $multipleFields = [];
 
         foreach ($db->setQuery($query)->loadObjectList() as $fieldValue) {
             $fieldId = (int) $fieldValue->id;
@@ -49,7 +50,11 @@ final class EditorialFieldHistory
                 continue;
             }
 
-            $values[(string) $fieldValue->name][] = $fieldValue->value ?? '';
+            $name = (string) $fieldValue->name;
+            $values[$name][] = $fieldValue->value ?? '';
+            $fieldParameters = json_decode((string) $fieldValue->fieldparams, true);
+            $multipleFields[$name] = is_array($fieldParameters)
+                && filter_var($fieldParameters['multiple'] ?? false, FILTER_VALIDATE_BOOLEAN);
         }
 
         // Joomla stores repeatable field values as multiple rows for one item.
@@ -57,7 +62,7 @@ final class EditorialFieldHistory
         // every row for fields whose value is an array when Content History
         // restores the revision through the native Fields plugin.
         foreach ($values as $name => $fieldValues) {
-            if (count($fieldValues) === 1) {
+            if (count($fieldValues) === 1 && empty($multipleFields[$name])) {
                 $values[$name] = $fieldValues[0];
             }
         }

@@ -286,6 +286,78 @@ editorialExpect(
     'Content History restores the complete repeatable field value set'
 );
 
+// A field configured as multiple must remain an array even when its current
+// value set contains only one row. Otherwise the native Fields plugin receives
+// a scalar when Content History restores that revision.
+$singletonFieldModel = $app->bootComponent('com_fields')->getMVCFactory()->createModel(
+    'Field',
+    'Administrator',
+    ['ignore_request' => true]
+);
+editorialExpect($singletonFieldModel->save([
+    'id' => 0,
+    'context' => 'com_jlms.course',
+    'title' => 'Repeatable course choice',
+    'name' => 'repeatable-course-choice',
+    'type' => 'list',
+    'state' => 1,
+    'access' => 1,
+    'language' => '*',
+    'group_id' => 0,
+    'required' => 0,
+    'default_value' => '',
+    'description' => '',
+    'note' => '',
+    'ordering' => 0,
+    'params' => [],
+    'fieldparams' => [
+        'multiple' => '1',
+        'options' => [
+            ['name' => 'Singleton option', 'value' => 'HISTORY_SINGLETON'],
+            ['name' => 'Changed option', 'value' => 'HISTORY_SINGLETON_CHANGED'],
+        ],
+    ],
+]), 'Joomla creates a native multiple-value field');
+$singletonFieldId = (int) $singletonFieldModel->getState('field.id');
+$setSingletonFieldValue = static function (string $value) use ($db, $singletonFieldId, $course): void {
+    $db->setQuery($db->createQuery()->delete('#__fields_values')
+        ->where('field_id = ' . $singletonFieldId)
+        ->where('item_id = ' . $db->quote((string) $course)))->execute();
+    $row = (object) ['field_id' => $singletonFieldId, 'item_id' => (string) $course, 'value' => $value];
+    $db->insertObject('#__fields_values', $row);
+};
+$singletonFieldValue = static fn (): array => $db->setQuery($db->createQuery()->select('value')
+    ->from('#__fields_values')->where('field_id = ' . $singletonFieldId)
+    ->where('item_id = ' . $db->quote((string) $course))->order('value'))->loadColumn();
+$setSingletonFieldValue('HISTORY_SINGLETON');
+$item = $model->getItem($course);
+editorialExpect($model->save([
+    'id' => $course,
+    'revision' => (int) $item->revision,
+    'title' => 'Course singleton repeatable field target',
+]), 'Course save records a singleton value from a multiple-value field');
+$singletonHistory = null;
+foreach (
+    $db->setQuery("SELECT * FROM #__history WHERE item_id='com_jlms.course." . $course
+    . "' ORDER BY version_id DESC")->loadObjectList() as $candidate
+) {
+    $snapshot = json_decode($candidate->version_data, true, 64, JSON_THROW_ON_ERROR);
+    if (($snapshot['com_fields']['repeatable-course-choice'] ?? null) === ['HISTORY_SINGLETON']) {
+        $singletonHistory = $candidate;
+        break;
+    }
+}
+editorialExpect($singletonHistory !== null, 'Content History preserves singleton array shape for a multiple field');
+$setSingletonFieldValue('HISTORY_SINGLETON_CHANGED');
+editorialExpect(
+    $model->loadHistory((int) $singletonHistory->version_id),
+    'Content History restores a singleton multiple value through the guarded save'
+);
+editorialExpect(
+    $singletonFieldValue() === ['HISTORY_SINGLETON'],
+    'Content History restores exactly the singleton value'
+);
+
 $historyCheckoutUserId = (int) $db->setQuery(
     'SELECT id FROM #__users WHERE id <> ' . (int) $app->getIdentity()->id . ' ORDER BY id LIMIT 1'
 )->loadResult();
