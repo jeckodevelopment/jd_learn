@@ -113,10 +113,10 @@ $schedulerHealthKeys = [
                         <td><?= $this->escape(Text::_($check['stateKey'])) ?></td>
                         <td>
                             <?= $this->escape(Text::_($check['guidanceKey'])) ?>
-                            <?php if (
-                                $check['labelKey'] === 'COM_JLMS_CF_LIFETIME_LABEL'
-                                && isset($check['tokenLifetimeSeconds'], $check['renewBeforeSeconds'])
-                            ) : ?>
+                            <?php
+                            $showLifetime = $check['labelKey'] === 'COM_JLMS_CF_LIFETIME_LABEL'
+                                && isset($check['tokenLifetimeSeconds'], $check['renewBeforeSeconds']);
+                            if ($showLifetime) : ?>
                                 <div class="small"><?= $this->escape(Text::sprintf(
                                     'COM_JLMS_CF_LIFETIME_CONFIGURED',
                                     (int) $check['tokenLifetimeSeconds'],
