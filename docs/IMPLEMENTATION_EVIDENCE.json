@@ -14453,6 +14453,60 @@
         "notes": "PR #1177 merged as 8410f1cd2c2fcabca70d62325b6cfab19f3dd936; runtime head 4ff2985ddccd3f7e6ef80fdcededbeb4ffd19a37. CI standard 4/4 and requirements gate passed. Actions artifact is a wrapper; extract once to obtain pkg_jlms-0.64.28-dev.zip. CORE-13 remains partial pending full route matrix and manual Joomla acceptance."
       },
       "status": "partial; manual route acceptance and remaining route combinations pending"
+    },
+    {
+      "feature": "CORE-10 singleton multiple field restore, PR #1180; previous verified runtime candidate",
+      "version": "0.64.29-dev",
+      "ci": {
+        "run_id": 46867721970,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46867721970",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "requirements_gate": {
+          "run_id": 46860779223,
+          "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46860779223",
+          "status": "completed",
+          "conclusion": "success",
+          "note": "Last registered CSV integrity gate before this PR; this PR updates routing test evidence, while its own CSV gate runs separately."
+        }
+      },
+      "package": {
+        "artifact_id": 15597042161,
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46867721970/artifacts/15597042161",
+        "artifact_name": "JD-Learn-0.64.29-dev",
+        "installable_package": "pkg_jlms-0.64.29-dev.zip",
+        "artifact_sha256": "930d30bbdf76b70d87f7d63eb6d0279e4376523e58bfd72034cebec3e088b813",
+        "artifact_size_bytes": 902169,
+        "wrapper_zip": true,
+        "sha256": "ca68b64922f50c42c7d2b655a13d847d9a7b4720527a6e16fd461fe53b521852",
+        "size_bytes": 902428,
+        "expires_at": "2026-12-16T11:10:16Z",
+        "notes": "PR #1182 changes only regression coverage; runtime code remains 0.64.29-dev from merge 4e5ca58ac51c0c91304f235f337338a2b2686c49. Standard CI 4/4 passed. Wrapper extracted and SHA-256 verified; inner package digest matches the existing CORE-10 runtime package. CORE-13 issue #1174 is not reproduced in controlled CI and remains open for site details/manual validation."
+      },
+      "status": "partial; pending manual Joomla acceptance and remaining CORE-10 contexts"
     }
   ],
   "latest_feature": {
