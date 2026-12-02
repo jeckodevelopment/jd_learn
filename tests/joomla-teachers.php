@@ -144,9 +144,11 @@ teacherExpect($categoryModel->save([
     'published' => 1, 'language' => '*', 'access' => 1,
 ]), 'CORE-01: teacher parent category fixture');
 $teacherParentCategory = (int) $categoryModel->getState('category.id');
-teacherExpect($categoryModel->save(['id' => 0,'parent_id' => $teacherParentCategory,'extension' => 'com_jlms.teacher','title'
-    => 'CI Teachers','alias' => 'ci-teachers','published' => 1,'language' => '*','access'
-        => 1]), 'Native teacher category created');
+teacherExpect($categoryModel->save([
+    'id' => 0, 'parent_id' => $teacherParentCategory, 'extension' => 'com_jlms.teacher',
+    'title' => 'CI Teachers', 'alias' => 'ci-teachers', 'published' => 1,
+    'language' => '*', 'access' => 1,
+]), 'Native teacher category created');
 $teacherCategory = (int)$categoryModel->getState('category.id');
 $teacherModel = $factory->createModel('Teacher', 'Administrator', ['ignore_request' => true]);
 $teacherBase = ['id' => 0,'revision' => 1,'title' => 'Original public teacher','alias'
