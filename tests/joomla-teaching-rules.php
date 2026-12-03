@@ -498,6 +498,17 @@ $completedSql = (string)ruleRow('enrollments', $oldEnrollment)->completed_at;
 $microsecondDate = substr($completedSql, 0, 19) . '.123456';
 $db->setQuery('UPDATE #__jlms_enrollments SET completed_at=' . $db->quote($microsecondDate) . ' WHERE id='
     . (int)$oldEnrollment)->execute();
+// CERT-F: capture the configured logo before emission, not on first download.
+$previousLogo = $certificateParams->get('certificate_logo', '');
+$logoRelative = 'images/jlms-cert-f-' . bin2hex(random_bytes(8)) . '.png';
+$logoSource = JPATH_ROOT . '/' . $logoRelative;
+$image = imagecreatetruecolor(32, 16);
+ruleExpect($image instanceof \GdImage, 'CERT-F: GD logo fixture available');
+imagefilledrectangle($image, 0, 0, 31, 15, imagecolorallocate($image, 30, 50, 90));
+ruleExpect(imagepng($image, $logoSource), 'CERT-F: write original source logo');
+imagedestroy($image);
+$logoHash = hash_file('sha256', $logoSource);
+$certificateParams->set('certificate_logo', $logoRelative);
 $certificateService->adminRecoverHistorical(
     $actor,
     $oldEnrollment,
@@ -518,11 +529,93 @@ ruleExpect(
     $historicalDocument->status === 'pending_render',
     'Recovered historical certificate is queued for on-demand PDF rendering'
 );
+$logoSnapshot = json_decode(
+    (string) ruleRow('certificate_documents', (int) $historicalDocument->id)->template_snapshot_json,
+    true,
+    32,
+    JSON_THROW_ON_ERROR
+);
+$logoClass = \Jlms\Component\Jlms\Administrator\Application\CertificateLogoSnapshot::class;
+$historicalLogo = $logoClass::resolve($logoSnapshot);
+ruleExpect(
+    $logoSnapshot['logo_sha256'] === $logoHash
+    && $logoSnapshot['logo_path'] === 'media/com_jlms/certificate-resources/logos/' . $logoHash . '.png'
+    && hash_file('sha256', $historicalLogo) === $logoHash,
+    'CERT-F: issuance persists a clear immutable resource and checksum'
+);
+$againLogo = $logoClass::capture($logoRelative);
+ruleExpect(
+    $againLogo['logo_path'] === $logoSnapshot['logo_path'] && $againLogo['logo_sha256'] === $logoHash,
+    'CERT-F: identical logo deduplicates to the same content address'
+);
+$image = imagecreatetruecolor(32, 16);
+imagefilledrectangle($image, 0, 0, 31, 15, imagecolorallocate($image, 140, 50, 10));
+ruleExpect(imagepng($image, $logoSource), 'CERT-F: replace current artwork');
+imagedestroy($image);
+$changedLogo = $logoClass::capture($logoRelative);
+ruleExpect(
+    $changedLogo['logo_sha256'] !== $logoHash && $changedLogo['logo_path'] !== $logoSnapshot['logo_path'],
+    'CERT-F: changed artwork creates a distinct immutable resource'
+);
+unlink($logoSource);
+$certificateParams->set('certificate_logo', $previousLogo);
+ruleExpect(
+    hash_file('sha256', $logoClass::resolve($logoSnapshot)) === $logoHash,
+    'CERT-F: historical logo survives replacement and removal of configured source'
+);
+$badLogo = $logoSnapshot;
+$badLogo['logo_sha256'] = str_repeat('0', 64);
+try {
+    $logoClass::resolve($badLogo);
+    throw new \LogicException('Unverified logo accepted');
+} catch (\RuntimeException $error) {
+    ruleExpect($error->getCode() === 503, 'CERT-F: checksum reference mismatch fails closed');
+}
+try {
+    $logoClass::resolve(['logo_path' => $logoRelative]);
+    throw new \LogicException('Mutable legacy logo accepted');
+} catch (\RuntimeException $error) {
+    ruleExpect($error->getCode() === 503, 'CERT-F: legacy logo without checksum fails closed');
+}
+ruleExpect(
+    $logoClass::resolve($logoClass::capture('')) === null,
+    'CERT-F: explicit no-logo snapshot renders without an image'
+);
+// Failure must not transition pending_render or substitute current artwork.
+$logoHold = $historicalLogo . '.ci-hold';
+ruleExpect(rename($historicalLogo, $logoHold), 'CERT-F: simulate missing historical logo');
+try {
+    try {
+        $unexpectedPdf = $certificateService->download($actor, $oldEnrollment);
+        fclose($unexpectedPdf['handle']);
+        throw new \LogicException('Missing logo was silently substituted');
+    } catch (\RuntimeException $error) {
+        ruleExpect($error->getCode() === 503, 'CERT-F: missing historical resource fails closed');
+    }
+    file_put_contents($historicalLogo, 'corrupted historical logo');
+    try {
+        $unexpectedPdf = $certificateService->download($actor, $oldEnrollment);
+        fclose($unexpectedPdf['handle']);
+        throw new \LogicException('Tampered logo was accepted');
+    } catch (\RuntimeException $error) {
+        ruleExpect($error->getCode() === 503, 'CERT-F: corrupt historical resource fails closed');
+    }
+    ruleExpect(
+        ruleRow('certificate_documents', (int) $historicalDocument->id)->status === 'pending_render',
+        'CERT-F: failed rendering preserves pending document'
+    );
+} finally {
+    if (is_file($historicalLogo)) {
+        unlink($historicalLogo);
+    }
+    rename($logoHold, $historicalLogo);
+}
 $certificateDownload = $certificateService->download($actor, $oldEnrollment);
 try {
     ruleExpect(
         $certificateDownload['mime'] === 'application/pdf' && $certificateDownload['size'] > 100
-        && str_starts_with((string)fread($certificateDownload['handle'], 8), '%PDF-'),
+        && str_starts_with((string)fread($certificateDownload['handle'], 8), '%PDF-')
+        && str_contains((string) stream_get_contents($certificateDownload['handle']), '/DCTDecode'),
         'Historical certificate PDF renders and downloads from SQL DATETIME(6)'
     );
 } finally {
@@ -710,6 +803,34 @@ try {
         unlink($testFile);
     }
     rmdir($externalRoot);
+}
+
+// Regeneration uses the same archived logo even after its source is removed.
+$originalDocument = ruleRow('certificate_documents', (int) $historicalDocument->id);
+$certificateService->adminRegenerate(
+    $actor,
+    $certificateRootId,
+    (int) $originalDocument->revision,
+    'CERT-F historical logo regeneration fixture'
+);
+$renderedDocument = ruleRow('certificate_documents', (int) $historicalDocument->id);
+ruleExpect(
+    $renderedDocument->serial === $originalDocument->serial
+    && $renderedDocument->template_snapshot_json === $originalDocument->template_snapshot_json
+    && $renderedDocument->identity_snapshot_json === $originalDocument->identity_snapshot_json
+    && (int) $renderedDocument->revision === (int) $originalDocument->revision + 1
+    && (int) $renderedDocument->pdf_asset_id !== (int) $originalDocument->pdf_asset_id,
+    'CERT-F: regeneration replaces only the asset while preserving the original logo reference'
+);
+$storedAsset = ruleRow('assets', (int) $renderedDocument->pdf_asset_id);
+$regenerated = $certificateService->download($actor, $oldEnrollment);
+try {
+    ruleExpect(
+        str_contains((string) stream_get_contents($regenerated['handle']), '/DCTDecode'),
+        'CERT-F: regenerated PDF embeds the preserved historical raster'
+    );
+} finally {
+    fclose($regenerated['handle']);
 }
 
 $serviceSource = file_get_contents(JPATH_ADMINISTRATOR . '/components/com_jlms/src/Application/CertificateService.php');

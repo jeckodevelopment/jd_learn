@@ -350,7 +350,7 @@ final class CertificateService
         }
         $identity['serial'] = (string) $record->serial;
         try {
-            $logoFile = $this->logoFile((string) ($template['logo_path'] ?? ''));
+            $logoFile = $this->logoFile($template);
         } catch (\Throwable $error) {
             $this->logRenderFailure('logo', $error);
             throw $error;
@@ -434,22 +434,9 @@ final class CertificateService
         );
     }
 
-    private function logoFile(string $value): ?string
+    private function logoFile(array $template): ?string
     {
-        if ($value === '') {
-            return null;
-        }
-        try {
-            $path = CourseArtwork::path($value);
-            CourseArtwork::validateLocal($path);
-        } catch (\Throwable $error) {
-            throw new \RuntimeException('COM_JLMS_CERTIFICATE_RENDER_FAILED', 503);
-        }
-        // Validated local raster image; the PDF renderer converts non-JPEG formats.
-        if (!preg_match('/\.(?:jpe?g|png|gif|webp|avif)\z/iD', $path)) {
-            throw new \RuntimeException('COM_JLMS_CERTIFICATE_RENDER_FAILED', 503);
-        }
-        return JPATH_ROOT . '/' . $path;
+        return CertificateLogoSnapshot::resolve($template);
     }
 
     /** @return array{items:list<array<string,mixed>>,total:int,limit:int,offset:int,filters:array<string,string>} */
@@ -633,7 +620,7 @@ final class CertificateService
             throw new \RuntimeException('COM_JLMS_CERTIFICATE_UNAVAILABLE', 503);
         }
         $snapshot['serial'] = (string) $record->serial;
-        $pdf = CertificatePdf::render($snapshot, $template, $this->logoFile((string) ($template['logo_path'] ?? '')));
+        $pdf = CertificatePdf::render($snapshot, $template, $this->logoFile($template));
         // Avoid sys_get_temp_dir(): it may be outside open_basedir on shared
         // hosting, and plaintext PDFs must not be staged below public_html.
         $staged = $this->storage->stageGeneratedPdf($pdf);
@@ -649,7 +636,7 @@ final class CertificateService
                 ->from('#__jlms_certificates AS c')
                 ->innerJoin(('#__jlms_certificate_documents AS d ON d.id = c.current_document_id '
                     . 'AND d.certificate_id = c.id'))
-                ->where('c.id = :certificate')->bind(':certificate', $certificateId, ParameterType::INTEGER);
+                ->where('c.id = ' . (int) $certificateId);
             $current = $this->db->setQuery((string) $lock . ' FOR UPDATE')->loadObject();
             if (
                 !$current || (int) $current->id !== (int) $record->document_id
