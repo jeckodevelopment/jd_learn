@@ -205,7 +205,7 @@ final class CertificateController extends BaseController
                 (string) $preview['reason'],
                 (string) $preview['mutation_id']
             );
-            $this->app->getSession()->clear($key);
+            // Keep the short-lived mutation key so a browser/network replay returns the same job.
             $this->setMessage(Text::_('COM_JLMS_CERT_BULK_QUEUED'));
             $this->setRedirect(\\Joomla\\CMS\\Router\\Route::link(
                 'administrator',
