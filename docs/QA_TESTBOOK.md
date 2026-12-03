@@ -3404,3 +3404,10 @@ Collaudo manuale Joomla: In attesa. Abilitare attestati in un corso con quiz val
 Verifica automatica: `tests/joomla-teaching-rules.php` verifica pubblicazione e iscrizione senza emissione, progresso video parziale senza attestato, emissione unica alla soglia e immutabilità del documento al replay e agli eventi successivi.
 
 Collaudo manuale Joomla: In attesa. Pubblicare un corso in modalità apprendimento con un video obbligatorio e attestati abilitati. Iscriversi come studente: prima della soglia non deve esistere alcun attestato. Raggiungere la soglia e verificare un unico attestato, annotare codice e data, riprendere il video e verificare che rimangano invariati. Ripetere con attestati disabilitati.
+
+
+## CERT-02/04 — lezioni testuali concorrenti e replay
+
+Verifica automatica: `tests/joomla-learning.php` verifica nessuna emissione dopo iscrizione o completamento facoltativo, emissione unica dopo completamenti obbligatori da processi distinti e immutabilità al replay anche con configurazione corrente invalida (fixture disposable con rollback).
+
+Collaudo manuale Joomla: In attesa. Pubblicare un corso in modalità apprendimento con due lezioni testuali obbligatorie, una facoltativa e attestati abilitati. Iscriversi, completare la facoltativa e verificare assenza dell'attestato. Completare le due obbligatorie da sessioni distinte e verificare un unico attestato. Ripetere il completamento, modificare le preferenze tramite i form Joomla e verificare codice e data invariati. Non modificare SQL in produzione.
