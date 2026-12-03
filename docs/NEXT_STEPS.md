@@ -4,7 +4,7 @@
 
 **JD Learn 0.64.55-dev — CERT-08:** fixture AUT-04 estesa a confrontare attestato, seriale, identità/versione, snapshot, asset cifrato e audit dopo il ripristino coordinato del database e del PDF. CI in attesa; accettazione sul backup del sito Joomla reale separata.
 
-**JD Learn 0.64.55-dev — CERT-03:** regressione HTTP del download amministrativo su GET, HEAD, Range e If-Range; verifica dei byte PDF, checksum, lunghezza, allegato, cache privata, nosniff e noindex; risposte negative per range, ID e metodo non validi. CI pendente; restano verifiche frontend e impaginazione.
+**JD Learn 0.64.55-dev — CERT-03 (PR #1217 e #1220 integrate):** regressione HTTP GET/HEAD/Range/If-Range/416, risposte negative e header di sicurezza; i test PDF coprono layout A4 landscape e fallback/data IT/EN. CI standard 4/4 #47192725357 e gate CSV #47192725402 superati. Questa tranche copriva 3/4 criteri; CERT-F è chiuso lato software nella build 0.66.0-dev (PR #1223). Accettazione visuale e prove Joomla restano separate.
 
 **JD Learn 0.64.54-dev — CERT-03:** rendering con snapshot JSON invalido gestito come indisponibilità 503; chiusura dell'handle su audit amministrativo fallito; regressioni Joomla per asset non pronto, MIME errato, file mancante o cifratura alterata e ripristino con checksum invariato. CI e ulteriori verifiche HTTP pendenti; CERT-03 resta parziale.
 

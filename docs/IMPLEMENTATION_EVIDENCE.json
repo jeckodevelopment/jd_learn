@@ -154,6 +154,56 @@
       "audited_at": "2026-12-03",
       "product": "JD Learn",
       "ci": {
+        "run_id": 47192725357,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47192725357",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "tested_head": "5bfd2635de903dd648f322d932f5fb824b522748",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "requirements_gate": {
+          "run_id": 47192725402,
+          "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47192725402",
+          "status": "completed",
+          "conclusion": "success",
+          "note": "Gate CSV superato per test PDF e contratto download delle PR #1217/#1220."
+        }
+      },
+      "latest_feature": {
+        "requirement": "CERT-03/visual_locales + CERT-03/error_headers",
+        "pull_request": 1220,
+        "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1220",
+        "tested_head": "5bfd2635de903dd648f322d932f5fb824b522748",
+        "summary": "Test PDF IT/EN di geometria A4 landscape, intestazioni e date localizzate, più contratto HTTP GET/HEAD/Range/If-Range/416 e risposte negative. Cert-03 resta parziale prima dell'implementazione historical_logo.",
+        "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47192725357",
+        "status": "partial"
+      }
+    },
+    {
+      "audited_at": "2026-12-03",
+      "product": "JD Learn",
+      "ci": {
         "run_id": 47207037875,
         "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037875",
         "status": "completed",
