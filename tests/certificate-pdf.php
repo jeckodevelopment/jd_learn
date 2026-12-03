@@ -23,7 +23,10 @@ certificatePdfExpect(str_contains($pdf, 'Rigoletto'), 'Course title missing');
 $english = CertificatePdf::render(['name' => 'Student', 'course_title' => 'Course', 'serial' => 'XYZ',
     'completed_at' => '2026-11-13', 'language' => 'en-GB'], []);
 certificatePdfExpect(str_contains($english, 'Certificate of completion'), 'English fallback missing');
-certificatePdfExpect(str_contains($english, 'has successfully completed the course'), 'English subheading fallback missing');
+certificatePdfExpect(
+    str_contains($english, 'has successfully completed the course'),
+    'English subheading fallback missing'
+);
 certificatePdfExpect(str_contains($english, 'Issued by JD Learn'), 'English footer fallback missing');
 certificatePdfExpect(str_contains($english, 'November 13, 2026'), 'English date missing');
 foreach (['', 'tomorrow', '2026-02-30', '2026-13-01', '2026-11-13 junk'] as $invalidDate) {
