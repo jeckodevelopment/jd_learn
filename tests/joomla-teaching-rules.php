@@ -695,15 +695,38 @@ try {
 } finally {
     $db->transactionRollback();
 }
+$integrityStorage = new
+    \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage(static fn() => $certificateParams);
+ruleExpect(
+    $integrityStorage->inspectPdf($storedAsset) === 'intact',
+    'CERT-G: intact PDF is recognized without changing storage'
+);
+$integrityPage = $certificateService->adminIntegrity($actor);
+ruleExpect(
+    count($integrityPage['items']) <= 10
+    && array_sum($integrityPage['counts']) === count($integrityPage['items']),
+    'CERT-G: integrity results are bounded and count only the scanned page'
+);
+$wrongDigest = clone $storedAsset;
+$wrongDigest->sha256 = str_repeat('0', 64);
+ruleExpect(
+    $integrityStorage->inspectPdf($wrongDigest) === 'checksum_mismatch',
+    'CERT-G: plaintext checksum mismatch is distinct from authentication failure'
+);
 $temporaryAsset = $assetPath . '.ci-hold';
 ruleExpect(rename($assetPath, $temporaryAsset), 'Disposable fixture can simulate missing file');
 try {
     foreach ($downloads as $download) {
         $assertUnavailable($download, 'CERT-03: missing PDF is not served');
+        ruleExpect($integrityStorage->inspectPdf($storedAsset) === 'file_missing', 'CERT-G: missing PDF detected');
     }
     file_put_contents($assetPath, substr($rawAsset, 0, -1) . chr(ord(substr($rawAsset, -1)) ^ 1));
     foreach ($downloads as $download) {
         $assertUnavailable($download, 'CERT-03: tampered encrypted PDF fails authentication');
+        ruleExpect(
+            $integrityStorage->inspectPdf($storedAsset) === 'authentication_failed',
+            'CERT-G: encrypted tampering is classified without assuming key rotation'
+        );
     }
 } finally {
     if (is_file($assetPath)) {

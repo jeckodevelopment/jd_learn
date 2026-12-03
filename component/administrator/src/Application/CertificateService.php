@@ -693,7 +693,7 @@ final class CertificateService
         }
     }
 
-    /** Bounded integrity page; no render, audit write, or asset mutation. */
+    /** Bounded integrity page; no persisted render, audit write, or asset mutation. */
     public function adminIntegrity(User $identity, int $offset = 0): array
     {
         $this->assertCertificateAdministrator($identity);
