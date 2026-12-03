@@ -114,3 +114,6 @@ La diagnosi di mancata emissione e le due azioni di recupero richiedono anche un
 
 
 Il produttore video usa direttamente il servizio condiviso per verificare l'eleggibilità. La regressione Joomla pubblica un corso video con attestati abilitati, verifica assenza di emissione prima della soglia, emissione unica al completamento e immutabilità del documento al replay e agli eventi successivi. Collaudo manuale in attesa.
+
+
+Il controllo di emissione esistente precede la lettura delle configurazioni mutabili: una ripetizione non rigenera il documento né fallisce per una configurazione corrente invalida. La regressione Joomla usa due processi distinti per completare le lezioni testuali obbligatorie e verifica l'emissione unica, l'assenza di emissione per la sola lezione facoltativa e l'immutabilità dopo replay. Collaudo manuale in attesa.

@@ -39,6 +39,19 @@ final class CertificateIssuer
             return false;
         }
 
+        $existing = $this->db->createQuery()->select('id')->from('#__jlms_certificates')
+            ->where('enrollment_id = :enrollment')->where('course_version_id = :version')
+            ->bind(':enrollment', $enrollmentId, ParameterType::INTEGER)
+                ->bind(':version', $courseVersionId, ParameterType::INTEGER);
+        // Return before reading mutable configuration on replay. A producer can
+        // have opened a consistent read view before another
+        // transaction issued the certificate. Read the unique key currently,
+        // under the enrollment lock, rather than trusting that old snapshot.
+        $existing->setQuery((string) $existing . ' FOR UPDATE');
+        if ((int) $this->db->setQuery($existing)->loadResult() > 0) {
+            return false;
+        }
+
         $q = $this->db->createQuery()->select(('e.id, e.user_id, e.course_id, e.course_version_id, e.completed_at, '
             . 'u.name, u.email, u.params AS user_params, c.title, c.params_json, '
             . 'c.language, v.title_snapshot, v.rules_json'))
@@ -68,18 +81,6 @@ final class CertificateIssuer
             !CertificatePreferences::enabled((bool) $params->get('certificate_enabled', 0), (string) $row
             ->params_json)
         ) {
-            return false;
-        }
-
-        $existing = $this->db->createQuery()->select('id')->from('#__jlms_certificates')
-            ->where('enrollment_id = :enrollment')->where('course_version_id = :version')
-            ->bind(':enrollment', $enrollmentId, ParameterType::INTEGER)
-                ->bind(':version', $courseVersionId, ParameterType::INTEGER);
-        // A producer can have opened a consistent read view before another
-        // transaction issued the certificate. Read the unique key currently,
-        // under the enrollment lock, rather than trusting that old snapshot.
-        $existing->setQuery((string) $existing . ' FOR UPDATE');
-        if ((int) $this->db->setQuery($existing)->loadResult() > 0) {
             return false;
         }
 

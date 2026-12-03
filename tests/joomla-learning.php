@@ -712,6 +712,97 @@ learningDenied(
     "approval mode cannot bypass request workflow",
 );
 fixtureUpdate("jlms_courses", (object) ["id" => $course, "enrollment_mode" => "auto"]);
+// Independent native text-course fixture: do not change the course used by HTTP and migration tests.
+learningExpect(
+    $model->save([
+        "id" => 0,
+        "revision" => 1,
+        "title" => "Text certificate fixture",
+        "alias" => "text-certificate-fixture",
+        "catid" => $catid,
+        "language" => "*",
+        "catalog_access" => 1,
+        "content_access" => $learningLevel,
+        "enrollment_mode" => "auto",
+        "certificate_enabled" => "enabled",
+        "presentation_description" => "<p>Text certificate fixture.</p>",
+        "summary" => "Certificate fixture",
+    ]),
+    "Certificate text fixture saved"
+);
+$certCourse = (int) $model->getState("course.id");
+$certVersion = $authoring->createDraft($actor, $certCourse, 1);
+$certScope = static fn(): array => [
+    "course_id" => $certCourse,
+    "version_id" => $certVersion,
+    "expected_version_revision" => (int) $db
+        ->setQuery("SELECT revision FROM #__jlms_course_versions WHERE id=" . $certVersion)->loadResult(),
+];
+$certModule = $authoring->saveModule($actor, $certScope() + ["id" => 0, "title" => "Certificate chapter"]);
+$certLessons = [];
+for ($i = 1; $i <= 3; $i++) {
+    $certLessons[] = $authoring->saveLesson(
+        $actor,
+        $certScope() + [
+            "id" => 0,
+            "module_id" => $certModule,
+            "title" => "Certificate lesson " . $i,
+            "kind" => "text",
+            "required" => $i === 3 ? "0" : "1",
+            "body" => "<p>Certificate text.</p>",
+        ]
+    );
+}
+$publication->transition(
+    $actor,
+    $certCourse,
+    $certVersion,
+    (int) $db->setQuery("SELECT revision FROM #__jlms_courses WHERE id=" . $certCourse)->loadResult(),
+    $certScope()["expected_version_revision"],
+    (int) $publication->transitions($actor, $certCourse)[0]->id
+);
+$certEnrollment = $learning->start($student, "en-GB", $certCourse, bin2hex(random_bytes(16)));
+$certRows = static fn(): array => $db->setQuery(
+    "SELECT d.* FROM #__jlms_certificate_documents AS d JOIN #__jlms_certificates AS c"
+    . " ON c.id=d.certificate_id WHERE c.enrollment_id=" . $certEnrollment . " ORDER BY d.id"
+)->loadAssocList();
+learningExpect($certRows() === [], "CERT-02: publication and enrollment do not issue certificates");
+$learning->complete($student, "en-GB", $certEnrollment, $certLessons[2], bin2hex(random_bytes(16)));
+learningExpect($certRows() === [], "CERT-02: optional text completion issues no certificate");
+$originalEnrollment = $enrollment;
+$enrollment = $certEnrollment;
+try {
+    learningWorkers([$certLessons[0], $certLessons[1]]);
+} finally {
+    $enrollment = $originalEnrollment;
+}
+$certSnapshot = $certRows();
+learningExpect(
+    count($certSnapshot) === 1 && $certSnapshot[0]["serial"] !== ""
+    && $certSnapshot[0]["status"] === "pending_render",
+    "CERT-04: concurrent required text completions issue exactly one document"
+);
+$certDone = $learning->classroom($student, "en-GB", $certEnrollment);
+learningExpect($certDone["percent"] === 100, "CERT-02: text course is actually completed");
+$certKey = bin2hex(random_bytes(16));
+$learning->complete($student, "en-GB", $certEnrollment, $certLessons[1], $certKey);
+$learning->complete($student, "en-GB", $certEnrollment, $certLessons[1], $certKey);
+learningExpect($certRows() === $certSnapshot, "CERT-04: text completion replay preserves the document");
+$db->transactionStart();
+try {
+    $db->setQuery("UPDATE #__jlms_courses SET params_json='invalid' WHERE id=" . $certCourse)->execute();
+    $issuer = new \Jlms\Component\Jlms\Administrator\Application\CertificateIssuer($db);
+    $certStamp = (string) $db->setQuery(
+        "SELECT completed_at FROM #__jlms_enrollments WHERE id=" . $certEnrollment
+    )->loadResult();
+    learningExpect(
+        !$issuer->issueForCompletedEnrollment($certEnrollment, $certVersion, $certStamp),
+        "CERT-04: existing issuance short-circuits even if current configuration is invalid"
+    );
+    learningExpect($certRows() === $certSnapshot, "CERT-04: invalid current settings do not mutate issued documents");
+} finally {
+    $db->transactionRollback();
+}
 file_put_contents(
     dirname($root) . "/learning-fixture.json",
     json_encode(
