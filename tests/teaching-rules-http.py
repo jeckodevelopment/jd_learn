@@ -70,7 +70,10 @@ try:
     status, meta, body = response.status, response.headers, response.read()
   except HTTPError as error:
    status, meta, body = error.code, error.headers, error.read()
-  detail = re.sub(r'<[^>]+>', ' ', body.decode(errors='replace'))[-600:]
+  response_text = body.decode(errors='replace')
+  title = re.search(r'<title[^>]*>(.*?)</title>', response_text, re.I | re.S)
+  alerts = re.findall(r'<(?:div|p)[^>]*class=[\"\'][^\"\']*alert[^\"\']*[\"\'][^>]*>(.*?)</(?:div|p)>', response_text, re.I | re.S)
+  detail = f'title={re.sub(r\"<[^>]+>\", \" \", title.group(1)).strip() if title else \"\"}; alerts={len(alerts)}; location={meta.get(\"Location\", \"\")}'
   expect(status == expected, f'Certificate {method} expected {expected}, received {status}: {detail}')
   return meta, body
  meta, pdf = pdf_request()
