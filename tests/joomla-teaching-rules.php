@@ -750,15 +750,29 @@ $certGrant = $video->playback($actor, 'en-GB', $certEnrollment, $certLesson, tru
 $now += 5000;
 $certBatch = json_encode([$event(1, 0, 0, 'play'), $event(2, 5000, 5000)], JSON_THROW_ON_ERROR);
 $partial = $video->save(
-    $actor, 'en-GB', $certEnrollment, $certLesson, $certGrant['session_id'],
-    $certGrant['source_revision'], 1, 10000, $certBatch
+    $actor,
+    'en-GB',
+    $certEnrollment,
+    $certLesson,
+    $certGrant['session_id'],
+    $certGrant['source_revision'],
+    1,
+    10000,
+    $certBatch
 );
 ruleExpect(!$partial['course_completed'] && $certRows() === [], 'CERT-02: partial video issues no certificate');
 $now += 4000;
 $certBatch = json_encode([$event(3, 9000, 9000)], JSON_THROW_ON_ERROR);
 $finished = $video->save(
-    $actor, 'en-GB', $certEnrollment, $certLesson, $certGrant['session_id'],
-    $certGrant['source_revision'], 2, 10000, $certBatch
+    $actor,
+    'en-GB',
+    $certEnrollment,
+    $certLesson,
+    $certGrant['session_id'],
+    $certGrant['source_revision'],
+    2,
+    10000,
+    $certBatch
 );
 $certSnapshot = $certRows();
 ruleExpect(
@@ -773,8 +787,15 @@ ruleExpect(
     'CERT-04: video certificate preserves assigned version and persisted completion'
 );
 $replayed = $video->save(
-    $actor, 'en-GB', $certEnrollment, $certLesson, $certGrant['session_id'],
-    $certGrant['source_revision'], 2, 10000, $certBatch
+    $actor,
+    'en-GB',
+    $certEnrollment,
+    $certLesson,
+    $certGrant['session_id'],
+    $certGrant['source_revision'],
+    2,
+    10000,
+    $certBatch
 );
 ruleExpect(
     $replayed['replay'] && $certRows() === $certSnapshot,
@@ -782,8 +803,15 @@ ruleExpect(
 );
 $now += 1000;
 $video->save(
-    $actor, 'en-GB', $certEnrollment, $certLesson, $certGrant['session_id'],
-    $certGrant['source_revision'], 3, 10000, json_encode([$event(4, 10000, 10000)], JSON_THROW_ON_ERROR)
+    $actor,
+    'en-GB',
+    $certEnrollment,
+    $certLesson,
+    $certGrant['session_id'],
+    $certGrant['source_revision'],
+    3,
+    10000,
+    json_encode([$event(4, 10000, 10000)], JSON_THROW_ON_ERROR)
 );
 ruleExpect($certRows() === $certSnapshot, 'CERT-04: further video progress does not reissue the document');
 
