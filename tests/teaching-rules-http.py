@@ -15,6 +15,8 @@ import time
 root=Path(sys.argv[1]).resolve()
 if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable site required')
 f=json.loads((root.parent/'teaching-rules-fixture.json').read_text());base='http://127.0.0.1:8093'
+subprocess.check_call(['php',str(Path(__file__).with_name('joomla-teaching-rules.php')),str(root),
+ 'restore-storage-config'])
 class Page(HTMLParser):
  def __init__(self,html):
   super().__init__(convert_charrefs=True);self.forms=[];self.current=None;self.base=None;self.select=None;self.textarea=None;self.links=[];self.feed(html)
