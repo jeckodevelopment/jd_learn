@@ -1,5 +1,5 @@
 {
-  "audited_at": "2026-12-02",
+  "audited_at": "2026-12-03",
   "product": "JD Learn",
   "current_implementation_estimate": {
     "percent": 67.57,
@@ -17,16 +17,18 @@
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
   },
-  "version": "0.64.34-dev",
-  "code_baseline": "97001f9fc6a28f7aa468ddfa0b075692ccefb367",
+  "version": "0.64.53-dev",
+  "code_baseline": "efd2fc9f7323a8ec9e601123035e66806e5f5f93",
   "baseline": "docs/specifications/Matrice_requisiti_test_LMS_1.0.csv",
   "specification": "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
   "ci": {
-    "run_id": 46913303821,
-    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46913303821",
+    "run_id": 47157156579,
+    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47157156579",
     "status": "completed",
     "conclusion": "success",
     "standard_jobs": 4,
+    "tested_head": "435f77f1555e7a10cf230cfbf2440e16cee51c41",
+    "merged_commit": "efd2fc9f7323a8ec9e601123035e66806e5f5f93",
     "jobs": [
       {
         "name": "Candidate plan and lightweight checks",
@@ -50,25 +52,25 @@
       }
     ],
     "requirements_gate": {
-      "run_id": 46913250315,
-      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46913250315",
+      "run_id": 47157130544,
+      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47157130544",
       "status": "completed",
       "conclusion": "success",
-      "note": "CORE-20 traceability and requirements CSV integrity passed for PR #1192."
+      "note": "Gate passed for PR #1213."
     }
   },
   "package": {
-    "artifact_id": 15622698119,
-    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46913303821/artifacts/15622698119",
-    "artifact_name": "JD-Learn-0.64.34-dev",
-    "installable_package": "pkg_jlms-0.64.34-dev.zip",
-    "artifact_sha256": "243e27cb1cc6f350d0c8e23c0e2def66fd8c8fd55d6dc03c3a99fae994658d4e",
-    "artifact_size_bytes": 902659,
+    "artifact_id": 15752621170,
+    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47157156579/artifacts/15752621170",
+    "artifact_name": "JD-Learn-0.64.53-dev",
+    "installable_package": "pkg_jlms-0.64.53-dev.zip",
+    "artifact_sha256": "221799ec3bfe0a4978a496cf9631fc41638938bddee03698bb8abc04e5e68763",
+    "artifact_size_bytes": 905590,
     "wrapper_zip": true,
-    "sha256": "ee82f1c2916907f06a59153a5321949d783793ef8338f6f661dc63cee3c12f31",
-    "size_bytes": 902957,
-    "expires_at": "2026-12-16T15:25:08Z",
-    "notes": "CORE-20 stale pagination is clamped for the administrative certificates list after its count query, preserving alignment between returned items and pagination metadata. PR #1192 merged as 97001f9fc6a28f7aa468ddfa0b075692ccefb367; candidate head dc4de554f7a8429edae2044d8d76802d3b59160b contains the exact runtime code and package tree in the merge. CI 4/4 and CSV gate passed. Wrapper extracted once; inner package integrity and manifest version verified. CORE-20 remains partial for other administrator views and manual Joomla acceptance. Development evidence floor 66.99%; manual acceptance 4.67%, unchanged."
+    "sha256": null,
+    "size_bytes": null,
+    "expires_at": "2026-12-17T17:05:45Z",
+    "notes": "Verified Actions run and wrapper metadata; inner ZIP checksum and size not independently recomputed. PR #1214 is documentation-only; runtime remains PR #1213."
   },
   "release_process": {
     "issue": 160,
@@ -96,6 +98,440 @@
   ],
   "status_semantics": "Stato implementazione Non iniziata/Parziale/Completata indipendente da verifica automatica e accettazione Joomla. Completata riguarda il sottoinsieme core esplicito per i requisiti misti. Fonti e CI parziale non sono scenari baseline integralmente superati. Conteggi e metodo in REQUIREMENTS_RECONCILIATION.json e REQUIREMENTS_STATUS_GUIDE.md.",
   "prior_evidence": [
+    {
+      "audited_at": "2026-12-02",
+      "product": "JD Learn",
+      "current_implementation_estimate": {
+        "percent": 67.57,
+        "development_evidence_floor_percent": 67.57,
+        "manual_acceptance_coverage_percent": 4.67,
+        "manual_acceptance": {
+          "requirements_with_recorded_result": 10,
+          "requirements_not_run": 204,
+          "requirements_partial": 10,
+          "requirements_passed": 0,
+          "requirements_failed": 0,
+          "coverage_percent": 4.67,
+          "fully_accepted_percent": 0
+        },
+        "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
+        "source": "docs/RELEASE_DASHBOARD.md"
+      },
+      "version": "0.64.34-dev",
+      "code_baseline": "97001f9fc6a28f7aa468ddfa0b075692ccefb367",
+      "baseline": "docs/specifications/Matrice_requisiti_test_LMS_1.0.csv",
+      "specification": "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
+      "ci": {
+        "run_id": 46913303821,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46913303821",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "requirements_gate": {
+          "run_id": 46913250315,
+          "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46913250315",
+          "status": "completed",
+          "conclusion": "success",
+          "note": "CORE-20 traceability and requirements CSV integrity passed for PR #1192."
+        }
+      },
+      "package": {
+        "artifact_id": 15622698119,
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46913303821/artifacts/15622698119",
+        "artifact_name": "JD-Learn-0.64.34-dev",
+        "installable_package": "pkg_jlms-0.64.34-dev.zip",
+        "artifact_sha256": "243e27cb1cc6f350d0c8e23c0e2def66fd8c8fd55d6dc03c3a99fae994658d4e",
+        "artifact_size_bytes": 902659,
+        "wrapper_zip": true,
+        "sha256": "ee82f1c2916907f06a59153a5321949d783793ef8338f6f661dc63cee3c12f31",
+        "size_bytes": 902957,
+        "expires_at": "2026-12-16T15:25:08Z",
+        "notes": "CORE-20 stale pagination is clamped for the administrative certificates list after its count query, preserving alignment between returned items and pagination metadata. PR #1192 merged as 97001f9fc6a28f7aa468ddfa0b075692ccefb367; candidate head dc4de554f7a8429edae2044d8d76802d3b59160b contains the exact runtime code and package tree in the merge. CI 4/4 and CSV gate passed. Wrapper extracted once; inner package integrity and manifest version verified. CORE-20 remains partial for other administrator views and manual Joomla acceptance. Development evidence floor 66.99%; manual acceptance 4.67%, unchanged."
+      },
+      "release_process": {
+        "issue": 160,
+        "pull_request": 251,
+        "merged_commit": "f15945853bd11546300d9776fa4bdc12707369a9",
+        "ci_run_id": 43130882855,
+        "ci_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43130882855",
+        "standard_ci_jobs": 4,
+        "status": "passed; process/tooling change only; no runtime requirement progress",
+        "latest_installable_artifact_id": 14132288101,
+        "latest_installable_artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43641553637/artifacts/14132288101",
+        "package_sha256": "c4955873b3ea1c67d0b4baa685d55943764c1107f7c2fc64c6e36f8d4590679c",
+        "artifact_wrapper_sha256": "2b9ad03f966826046f58e01a76e51aee3f847a948607935fb545fa54e616f349",
+        "artifact_expires_at": "2026-11-28T21:16:25Z",
+        "manual_joomla_acceptance": "MAIL-11.3 revoca anonima via link: eseguire i casi documentati in docs/QA_TESTBOOK.md; CORE-18 e gli altri collaudi manuali restano pendenti."
+      },
+      "full_requirement_acceptance": {},
+      "known_gaps": "docs/IMPLEMENTATION_GAPS.md",
+      "excluded_evidence": [
+        "Nessun benchmark300/500",
+        "Nessun audit completo WCAG/ASVS",
+        "Nessun collaudo completo dei provider reali",
+        "Patch corrente Joomla non verificata",
+        "Recovery/backup completo non verificato"
+      ],
+      "status_semantics": "Stato implementazione Non iniziata/Parziale/Completata indipendente da verifica automatica e accettazione Joomla. Completata riguarda il sottoinsieme core esplicito per i requisiti misti. Fonti e CI parziale non sono scenari baseline integralmente superati. Conteggi e metodo in REQUIREMENTS_RECONCILIATION.json e REQUIREMENTS_STATUS_GUIDE.md.",
+      "latest_feature": {
+        "requirement": "CORE-13",
+        "pull_request": 1182,
+        "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1182",
+        "tested_head": "838e82c2ed060ccbe1bd060eb3a9fcd8eefdfee3",
+        "runtime_baseline": "4e5ca58ac51c0c91304f235f337338a2b2686c49",
+        "summary": "Expanded disposable Joomla HTTP coverage to assert the active template Itemid for personal routes from dashboard and catalog-only contexts, in SEF and non-SEF modes. The reported issue is not reproduced by the current runtime fixture.",
+        "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46867721970",
+        "artifact_id": 15597042161,
+        "manual_acceptance": "pending; issue #1174 needs installed version, source/destination URLs and menu/template context; see docs/QA_TESTBOOK.md",
+        "status": "partial; test-only tranche; no progress delta"
+      },
+      "imp_09_mail_d_11_2_3": {
+        "pull_request": 321,
+        "merge_commit": "dda543402a036dd7cbc1cbf84a6545c61b4f47fe",
+        "status": "partial; CI standard 4/4 passed; Joomla/email manual acceptance pending",
+        "testbook": "docs/QA_TESTBOOK.md#imp-09-mail-d-revoca-anonima-tramite-link-email-mail-113",
+        "completed": [
+          "profile opt-in and authenticated revocation from PR #317",
+          "optional opt-in checkbox during automatic enrollment (PR #319)",
+          "double opt-in request only after successful enrollment",
+          "no duplicate pending confirmation on enrollment replay",
+          "Joomla Privacy export/delete",
+          "anonymous explicit unsubscribe page with POST/CSRF, SHA-256 token, 30-day expiry and consent-revision binding (PR #321)",
+          "expired/replayed tokens cannot revoke; successful revocation invalidates parallel tokens"
+        ],
+        "remaining": [
+          "admin campaign selection and preview",
+          "send-time consent/visibility checks and deduplicated outbox"
+        ]
+      },
+      "runtime_tested_head": "4a4cbbefa377903b47c77b58a58234f1a5bdf5cd",
+      "imp_09_mail_d_registration": {
+        "pull_request": 323,
+        "merge_commit": "2d889b9e7ca78ebb8bf5965f3b8af298e4bf3e72",
+        "status": "partial; CI standard 4/4 passed; Joomla/SMTP manual acceptance pending",
+        "requirements": [
+          "MAIL-11.2"
+        ],
+        "completed": [
+          "optional unchecked IT/EN course announcement consent in Joomla native registration",
+          "registration origin starts existing double-opt-in flow only after user creation succeeds",
+          "registration remains successful when confirmation mail fails",
+          "fresh install enables user plugin and upgrade preserves administrator disabled state",
+          "Joomla smoke test verifies native registration form field"
+        ],
+        "remaining": [
+          "manual Joomla/SMTP acceptance",
+          "admin campaign selection and preview",
+          "send-time consent/visibility checks and deduplicated outbox"
+        ],
+        "ci": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43482627796",
+        "testbook": "docs/QA_TESTBOOK.md#mail-112--opt-in-durante-la-registrazione-joomla-05614-dev",
+        "artifact": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43482627796/artifacts/14065717873"
+      },
+      "note": "Main 0.56.19-dev integra PR #344 (merge 0fc688bfdbcdacb99616378b69cac30260eef5fb); CI standard 4/4. Avanzamento implementativo 78,67% (79% arrotondato), email 64%. MAIL-04 implementato; accettazione manuale Joomla/SMTP pendente. | Installer updateObject by-reference fixed in merged PR #373; reverting additional packaging, official 79% baseline unchanged pending weighted recalculation after #367. Manual Joomla 6.2.0 installation must be retested.",
+      "updated_at": "2026-12-02",
+      "sec_p1_mail_transport_candidate": {
+        "pull_request": 338,
+        "runtime_commit": "5d38e6e47582422be581247de085206abc2c0296",
+        "status": "integrated; standard CI 4/4 successful; manual Joomla/SMTP acceptance pending",
+        "finding": "Mailer exception text can contain addresses or provider/SMTP details; redacts legacy queue values and stops returning last_error in audit view. Systematic SEC-P1–P5 review remains open."
+      },
+      "mail_expiry": {
+        "pull_request": 344,
+        "merge_commit": "0fc688bfdbcdacb99616378b69cac30260eef5fb",
+        "status": "integrated; CI passed; manual Joomla/SMTP acceptance pending",
+        "criteria": [
+          "MAIL-04",
+          "NOT-01"
+        ],
+        "ci": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43527480797",
+        "artifact": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43527480797/artifacts/14086560667",
+        "testbook": "docs/QA_TESTBOOK.md"
+      },
+      "installer_upgrade_fix": {
+        "pull_request": 373,
+        "merge_commit": "9ada1824bdc0eb09efe547465d4231f973f41b8a",
+        "cause": "Joomla DatabaseDriver::updateObject second argument by-reference; temporary `(object) []` passed in MailTemplateTagUpdater::synchronize during component postflight; bug present before #366, exposed by existing mail template tag changes",
+        "fix": "Named object variable in postflight and four LearningService updateObject call sites; regression in tests/joomla-smoke.php and tests/database-byref-safety.py",
+        "reverted_packaging_prs": [
+          369,
+          370,
+          371
+        ],
+        "ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43627177407",
+        "manual_joomla_6_2_acceptance": "pending",
+        "implementation_delta_percent_points": 0
+      },
+      "mail_g_teacher_assignment": {
+        "pull_request": 376,
+        "merge_commit": "387b6d28a66f64ab89d2eba50849d09bfff98c06",
+        "scope": "First MAIL-G increment: teacher assignment native Mail Template, queued on effective course-teacher link with global/course override; skip stale/blocked/unlinked accounts",
+        "ci": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43630634077",
+        "manual_joomla_smtp_acceptance": "pending",
+        "implementation_estimate_delta_points_approx": 0.2,
+        "remaining": [
+          "New lesson published",
+          "Significant didactic changes",
+          "Approval request routed to authorized staff",
+          "MAIL-H end-to-end editorial and SMTP review"
+        ]
+      },
+      "manual_installation_0_56_20": {
+        "status": "user-confirmed",
+        "date": "2026-11-14",
+        "environment": "Joomla 6.2.0",
+        "scope": "Installation only; no claim of complete functional acceptance"
+      },
+      "mail_h_template_labels": {
+        "pull_request": 395,
+        "issue": 312,
+        "merge_commit": "12e8b0989722ebf591caba8acd9e7212d3a4e5de",
+        "ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43708040426",
+        "requirements_ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43708040477",
+        "template_count": 14,
+        "locales": [
+          "it-IT",
+          "en-GB"
+        ],
+        "implemented": true,
+        "manual_joomla_acceptance": "pending",
+        "delta_global_percent_points": 0
+      },
+      "mail_g_lesson_release_candidate": {
+        "pull_request": 397,
+        "scope": "Scheduled lesson release for active enrolment on its version, default OFF, course override and deduplication, access guard before SMTP",
+        "candidate_version": "0.57.2-dev",
+        "estimate_delta_points": 0.22,
+        "manual_acceptance": "pending",
+        "merged": true,
+        "merge_commit": "ec6987e90bb1856e96bd0884b4008973560320f6",
+        "ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43711803552",
+        "csv_ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43711803433"
+      },
+      "mail_g_course_update_candidate": {
+        "pull_request": 399,
+        "scope": "Operational notice only after explicit enrollment migration to substantially changed published teaching version; no editorial-only notices",
+        "candidate_version": "0.57.3-dev",
+        "estimate_delta_points": 0.22,
+        "manual_acceptance": "pending",
+        "merged": true,
+        "merge_commit": "17fb811f1b2e14e8eb667be7c55197c90f321456",
+        "ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43713427496",
+        "csv_ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43713427541"
+      },
+      "mail_g_manager_request_candidate": {
+        "pull_request": 401,
+        "candidate_version": "0.57.4-dev",
+        "scope": "Authorized admins and assigned teachers with per-course enrollment-management ACL are notified of new pending requests, default OFF, no applicant PII",
+        "estimate_delta_points": 0.22,
+        "manual_acceptance": "pending",
+        "merged": true,
+        "merge_commit": "f9ebdaeccf466caf5d298a0ce9cf5cd1c0af4ccf",
+        "ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43715200526",
+        "csv_ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43715200535"
+      },
+      "mail_h_363_toolbar": {
+        "pull_request": 403,
+        "issue": 363,
+        "merged": true,
+        "merge_commit": "7478ba16bc3b6986b5a5d029219bebcfd6eaa7ab",
+        "ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43716453457",
+        "csv_ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43716453572",
+        "manual_acceptance": "pending",
+        "estimated_delta_points": 0
+      },
+      "mail_h_contextual_escaping": {
+        "pull_request": 410,
+        "merge_commit": "56b63e6a350ecd6939bd6a2028fe1bebd38b894c",
+        "ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43719744721",
+        "csv_ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43719744723",
+        "manual_acceptance": "pending",
+        "estimated_delta_points": 0
+      },
+      "manual_issue_acceptance": {
+        "date": "2026-11-15",
+        "issues": [
+          455
+        ],
+        "pull_request": 457,
+        "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/457",
+        "status": "passed",
+        "scope": "Complete user-confirmed test of the PR checklist: toolbar icons and navigation, correct course destination, no duplicate body links, ACL/direct URL, IT/EN, desktop/mobile and manual enrollment flow. Does not constitute full UI-02 or ISC-01 requirement acceptance.",
+        "testbook": "docs/QA_TESTBOOK.md"
+      },
+      "video_provider_capability_contract": {
+        "pull_request": 460,
+        "requirement_ids": [
+          "VID-01",
+          "VID-02"
+        ],
+        "summary": "Allineate le capabilities dei quattro provider al supporto dell'adapter, configurazione attiva e providerKey della sorgente; caption support rappresenta capacità adapter e non presenza garantita della traccia.",
+        "merged": true,
+        "merge_commit": "66bdae8050430393344245baf2d7ebc78d057a2e",
+        "ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43763377315",
+        "csv_ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43763377317",
+        "artifact": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43763377315/artifacts/14181605561",
+        "artifact_sha256": "55548b257b6e3b21bc2108c82fe136e74ac57a8b48ce1c1230b0f090cfa450dd",
+        "manual_acceptance": "pending",
+        "implementation_estimate_delta_points": 0,
+        "implementation_estimate_after": 79.33,
+        "note": "Allineamento del contratto dichiarativo; VID-01/VID-02 restano parziali fino alle prove reali di caption, velocità, consenso e playback sui quattro provider.",
+        "package": "pkg_jlms-0.57.7-dev.zip",
+        "package_sha256": "5b7f184b4da34d46de5f7378925a07006a67ab73bdca8f551243f21d26516440"
+      },
+      "public_lesson_material_preview": {
+        "pull_request": 465,
+        "merge_commit": "075af6c0426fde914a9c818e73cd18637d9fec71",
+        "reviewed_head": "fecb2479814cd7de28ff020952c08855431bfbd0",
+        "requirements": [
+          "MAT-02",
+          "MAT-04",
+          "MAT-08"
+        ],
+        "verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43766727095",
+        "requirements_csv_validation": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43766727134",
+        "artifact_id": 14181769192,
+        "installable_package": "pkg_jlms-0.57.7-dev.zip",
+        "package_sha256": "29a48cbfb4b17991c93cbccccbea001d4bd58d5aa2d9495ddd1db84a70844d7d",
+        "wrapper_sha256": "743a81cda8a619f1ad2ff86ff3ef37931d35abb108e1e67a458e840f04b875a4",
+        "manual_acceptance": "pending"
+      },
+      "issue_430_fix": {
+        "issue": 430,
+        "pull_request": 468,
+        "merge_commit": "2d70bb15d897f0d9f0ed3cbc29e72bf6bb61c28b",
+        "tested_head": "22014343e9151aa4feba5d135a1f7c5206d111d7",
+        "requirement": "CAT-02",
+        "verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43768526287",
+        "requirements_csv_validation": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43768526231",
+        "artifact_id": 14183930070,
+        "installable_package": "pkg_jlms-0.57.7-dev.zip",
+        "package_sha256": "20e3ed07b1d4200d098c6b76c11d9f5bc97dd9e232bcf8eda6d9a7499b98f02b",
+        "wrapper_sha256": "a837d45552a60876effe535ca516a3e9393c1cc9e9bf55511d7b87afbf5c57db",
+        "manual_acceptance": "pending"
+      },
+      "post_merge_578_reconciliation": {
+        "review_date": "2026-11-18",
+        "status": "partial_reconciliation_pending_acceptance",
+        "historical_estimate_as_of": "2026-11-16",
+        "historical_estimate_unrounded_percent": 79.56,
+        "global_functional_progress_percent": null,
+        "reason": "Audit snapshot after merged #603/#604; historical 79.56% is not current functional completion; 203 initial evidence references are not acceptance.",
+        "confirmed_merged_prs": [
+          574,
+          575,
+          576,
+          577,
+          578,
+          595,
+          596,
+          597,
+          598,
+          599,
+          600,
+          601,
+          602,
+          603,
+          604
+        ],
+        "superseded_prs": [
+          589
+        ],
+        "privacy": "PR #595 anonymizes identified references in five documentation files; repository-wide exhaustive historical and binary audit not certified.",
+        "functional_criteria_audit": {
+          "requirements_in_scope": 214,
+          "requirements_assessed": 129,
+          "requirements_remaining": 85,
+          "criteria": 359,
+          "initial_evidence": 203,
+          "unassessed": 156,
+          "source": "docs/FUNCTIONAL_CRITERIA_1.0.0.json",
+          "meaning": "Initial code/test references are not validated acceptance; no overall completion percentage can be derived."
+        },
+        "manual_acceptance": "pending for LCM-03/04 and remaining Joomla/SMTP/video/security/release scenarios",
+        "ci": "PR #603 CI 4/4 green, workflow 44202943937, recorded in docs/IMPLEMENTATION_HISTORY.md; no manual acceptance inferred.",
+        "next_steps": [
+          "decompose remaining 85 requirements and validate semantic evidence",
+          "perform repository-wide privacy scan, including historical and binary content",
+          "verify release package and CI against current main head",
+          "compute functional progress only after auditable weighted acceptance criteria validation"
+        ]
+      },
+      "historical_macroarea_estimate": {
+        "as_of": "2026-11-16",
+        "percent": 80,
+        "basis": "LCM-01 PR #490 adds Joomla integration tests proving existing certificates remain owned and downloadable after course states 0/2/-2 and after upgrade, while classroom resume is denied. The tests found and fixed an SQL binding regression in pending PDF rendering. Prior PRs #484/#486/#488 cover learning access, administrative migration/notifications and historical dashboard. Conservative weighted estimate unchanged (81+81+78+99+68+92+70+72+75)/9 = 79.56% (rounded 80%). Manual Joomla acceptance, backup/storage restore and remaining endpoint/race audit pending.",
+        "macroareas": {
+          "courses": 81,
+          "catalogue": 81,
+          "learning_progress": 78,
+          "video_materials": 99,
+          "enrollment": 68,
+          "joomla_integrations": 92,
+          "release_preparation": 70,
+          "email_notifications": 72,
+          "certificates": 75
+        }
+      },
+      "core13_keyed_menu_context": {
+        "requirement": "CORE-13",
+        "pull_request": 1177,
+        "merge_commit": "8410f1cd2c2fcabca70d62325b6cfab19f3dd936",
+        "tested_head": "4ff2985ddccd3f7e6ef80fdcededbeb4ffd19a37",
+        "summary": "Reject same-view keyed menu Itemid when its ID differs from the requested course, teacher, teacher edit, classroom or quiz route; otherwise preserve valid origin menu or choose matching route without a mismatched Itemid.",
+        "ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46849334604",
+        "requirements_gate": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46849334538",
+        "artifact_id": 15588132842,
+        "manual_acceptance": "pending; see docs/QA_TESTBOOK.md",
+        "status": "partial; no progress delta"
+      },
+      "core10_singleton_field_history": {
+        "requirement": "CORE-10",
+        "pull_request": 1180,
+        "merge_commit": "4e5ca58ac51c0c91304f235f337338a2b2686c49",
+        "tested_head": "4a4cbbefa377903b47c77b58a58234f1a5bdf5cd",
+        "ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46861173713",
+        "requirements_gate": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46860779223",
+        "artifact_id": 15593797527,
+        "package_sha256": "ca68b64922f50c42c7d2b655a13d847d9a7b4720527a6e16fd461fe53b521852",
+        "manual_acceptance": "pending; see docs/QA_TESTBOOK.md",
+        "status": "partial; no development progress delta"
+      },
+      "core13_personal_menu_context_regression": {
+        "requirement": "CORE-13",
+        "issue": 1174,
+        "pull_request": 1182,
+        "tested_head": "838e82c2ed060ccbe1bd060eb3a9fcd8eefdfee3",
+        "runtime_baseline": "4e5ca58ac51c0c91304f235f337338a2b2686c49",
+        "ci_run": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46867721970",
+        "artifact_id": 15597042161,
+        "package_sha256": "ca68b64922f50c42c7d2b655a13d847d9a7b4720527a6e16fd461fe53b521852",
+        "manual_acceptance": "pending site reproduction and AC-68/124; issue remains open",
+        "status": "partial; regression not reproduced in controlled Joomla CI"
+      }
+    },
     {
       "audited_at": "2026-12-02",
       "product": "JD Learn",
@@ -15734,16 +16170,16 @@
     }
   ],
   "latest_feature": {
-    "requirement": "CORE-13",
-    "pull_request": 1182,
-    "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1182",
-    "tested_head": "838e82c2ed060ccbe1bd060eb3a9fcd8eefdfee3",
-    "runtime_baseline": "4e5ca58ac51c0c91304f235f337338a2b2686c49",
-    "summary": "Expanded disposable Joomla HTTP coverage to assert the active template Itemid for personal routes from dashboard and catalog-only contexts, in SEF and non-SEF modes. The reported issue is not reproduced by the current runtime fixture.",
-    "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/46867721970",
-    "artifact_id": 15597042161,
-    "manual_acceptance": "pending; issue #1174 needs installed version, source/destination URLs and menu/template context; see docs/QA_TESTBOOK.md",
-    "status": "partial; test-only tranche; no progress delta"
+    "requirement": "CERT-02 / CERT-04",
+    "pull_request": 1213,
+    "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1213",
+    "tested_head": "435f77f1555e7a10cf230cfbf2440e16cee51c41",
+    "runtime_baseline": "efd2fc9f7323a8ec9e601123035e66806e5f5f93",
+    "summary": "Eligible completed migration targets invoke the shared certificate issuer; historical source remains immutable. PR #1214 reconciles the complete core criteria with earlier producer and concurrency regressions.",
+    "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47157156579",
+    "artifact_id": 15752621170,
+    "manual_acceptance": "pending; see docs/QA_TESTBOOK.md",
+    "status": "core software implemented; manual acceptance pending"
   },
   "imp_09_mail_d_11_2_3": {
     "pull_request": 321,
@@ -15764,7 +16200,7 @@
       "send-time consent/visibility checks and deduplicated outbox"
     ]
   },
-  "runtime_tested_head": "4a4cbbefa377903b47c77b58a58234f1a5bdf5cd",
+  "runtime_tested_head": "435f77f1555e7a10cf230cfbf2440e16cee51c41",
   "imp_09_mail_d_registration": {
     "pull_request": 323,
     "merge_commit": "2d889b9e7ca78ebb8bf5965f3b8af298e4bf3e72",
@@ -15789,7 +16225,7 @@
     "artifact": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43482627796/artifacts/14065717873"
   },
   "note": "Main 0.56.19-dev integra PR #344 (merge 0fc688bfdbcdacb99616378b69cac30260eef5fb); CI standard 4/4. Avanzamento implementativo 78,67% (79% arrotondato), email 64%. MAIL-04 implementato; accettazione manuale Joomla/SMTP pendente. | Installer updateObject by-reference fixed in merged PR #373; reverting additional packaging, official 79% baseline unchanged pending weighted recalculation after #367. Manual Joomla 6.2.0 installation must be retested.",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-03",
   "sec_p1_mail_transport_candidate": {
     "pull_request": 338,
     "runtime_commit": "5d38e6e47582422be581247de085206abc2c0296",
