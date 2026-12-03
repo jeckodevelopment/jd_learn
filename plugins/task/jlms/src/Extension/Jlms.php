@@ -24,6 +24,8 @@ final class Jlms extends CMSPlugin implements SubscriberInterface
             'method' => 'cleanupMaterials'],
         'jlms.mail.dispatch' => ['langConstPrefix' => 'PLG_TASK_JLMS_MAIL','form' => 'expire',
             'method' => 'dispatchMail'],
+        'jlms.certificates.recovery' => ['langConstPrefix' => 'PLG_TASK_JLMS_CERTIFICATES', 'form' => 'expire',
+            'method' => 'recoverCertificates'],
     ];
     public static function getSubscribedEvents(): array
     {
@@ -50,6 +52,17 @@ final class Jlms extends CMSPlugin implements SubscriberInterface
             . '; failed=' . $result['failed'] . '; more=' . (int) $result['has_more']);
         return $result['failed'] ? Status::KNOCKOUT : Status::OK;
     }
+    protected function recoverCertificates(ExecuteTaskEvent $event): int
+    {
+        $params = $event->getArgument('params');
+        $limit = max(1, min(5, (int) ($params->limit ?? 5)));
+        $result = $this->getApplication()->bootComponent('com_jlms')->getCertificateService()
+            ->processCertificateJobs($limit);
+        $this->logTask('Certificate recovery: batch_limit=' . $limit . '; processed=' . $result['processed']
+            . '; failed=' . $result['failed']);
+        return $result['failed'] ? Status::KNOCKOUT : Status::OK;
+    }
+
     protected function dispatchMail(ExecuteTaskEvent $event): int
     {
         $params = $event->getArgument('params');
