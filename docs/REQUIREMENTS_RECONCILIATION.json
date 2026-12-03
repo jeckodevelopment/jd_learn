@@ -24,8 +24,8 @@
     }
   },
   "implementation_progress": {
-    "percent": 67.57,
-    "development_evidence_floor_percent": 67.57,
+    "percent": 67.73,
+    "development_evidence_floor_percent": 67.73,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -90,11 +90,11 @@
         "label": "Materiali, quiz e attestati",
         "requirements": 17,
         "weight_percent": 7.94,
-        "development_evidence_floor_percent": 76.47,
+        "development_evidence_floor_percent": 76.67,
         "manual_acceptance_coverage_percent": 17.65,
         "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
-        "unverifiable_criteria": 12,
+        "unverifiable_criteria": 11,
         "unassessed_criteria": 0
       },
       {
