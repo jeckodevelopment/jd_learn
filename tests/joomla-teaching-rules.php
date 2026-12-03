@@ -718,6 +718,103 @@ ruleExpect((int)$db->setQuery('SELECT COUNT(*) FROM #__jlms_lesson_progress WHER
         . (int)$consultationVideo)->loadResult() ===
              $sessionsBeforeConsultationPlayback, 'Consultation video playback creates no progress rows or ' .
                  'telemetry sessions');
+// Independent native publication with certificates explicitly enabled for a video course.
+$certCourse = $model->duplicate([
+    'course_id' => $source, 'version_id' => $sourceVersion->id, 'revision' => $sourceCourse->revision,
+    'expected_version_revision' => $sourceVersion->revision, 'title' => 'Video certificate fixture',
+]);
+$certItem = $model->getItem($certCourse);
+ruleExpect($model->save([
+    'id' => $certCourse, 'revision' => $certItem->revision, 'catalog_access' => 1,
+    'content_access' => 1, 'enrollment_mode' => 'auto', 'certificate_enabled' => 'enabled',
+]), 'Video certificate fixture has explicit certificate preference');
+$certVersion = (int) $authoring->outline($actor, $certCourse)['version']->id;
+$certTransition = (int) $publication->transitions($actor, $certCourse, $certVersion)[0]->id;
+$publication->transition(
+    $actor,
+    $certCourse,
+    $certVersion,
+    (int) ruleRow('courses', $certCourse)->revision,
+    (int) ruleRow('course_versions', $certVersion)->revision,
+    $certTransition
+);
+$certEnrollment = $learning->start($actor, 'en-GB', $certCourse, bin2hex(random_bytes(20)));
+$certLesson = (int) $db->setQuery('SELECT id FROM #__jlms_lessons WHERE course_version_id='
+    . $certVersion . " AND kind='video' ORDER BY id")->loadResult();
+$certRows = static fn(): array => $db->setQuery(
+    'SELECT d.* FROM #__jlms_certificate_documents AS d JOIN #__jlms_certificates AS c'
+    . ' ON c.id=d.certificate_id WHERE c.enrollment_id=' . $certEnrollment . ' ORDER BY d.id'
+)->loadAssocList();
+ruleExpect($certRows() === [], 'CERT-02: publication and admission do not issue certificates');
+$certGrant = $video->playback($actor, 'en-GB', $certEnrollment, $certLesson, true);
+$now += 5000;
+$certBatch = json_encode([$event(1, 0, 0, 'play'), $event(2, 5000, 5000)], JSON_THROW_ON_ERROR);
+$partial = $video->save(
+    $actor,
+    'en-GB',
+    $certEnrollment,
+    $certLesson,
+    $certGrant['session_id'],
+    $certGrant['source_revision'],
+    1,
+    10000,
+    $certBatch
+);
+ruleExpect(!$partial['course_completed'] && $certRows() === [], 'CERT-02: partial video issues no certificate');
+$now += 4000;
+$certBatch = json_encode([$event(3, 9000, 9000)], JSON_THROW_ON_ERROR);
+$finished = $video->save(
+    $actor,
+    'en-GB',
+    $certEnrollment,
+    $certLesson,
+    $certGrant['session_id'],
+    $certGrant['source_revision'],
+    2,
+    10000,
+    $certBatch
+);
+$certSnapshot = $certRows();
+ruleExpect(
+    $finished['course_completed'] && count($certSnapshot) === 1
+    && $certSnapshot[0]['status'] === 'pending_render' && $certSnapshot[0]['serial'] !== '',
+    'CERT-02: video completion issues exactly one certificate'
+);
+$identitySnapshot = json_decode($certSnapshot[0]['identity_snapshot_json'], true, 32, JSON_THROW_ON_ERROR);
+ruleExpect(
+    (int) $identitySnapshot['course_version_id'] === $certVersion
+    && $identitySnapshot['completed_at'] === (string) ruleRow('enrollments', $certEnrollment)->completed_at,
+    'CERT-04: video certificate preserves assigned version and persisted completion'
+);
+$replayed = $video->save(
+    $actor,
+    'en-GB',
+    $certEnrollment,
+    $certLesson,
+    $certGrant['session_id'],
+    $certGrant['source_revision'],
+    2,
+    10000,
+    $certBatch
+);
+ruleExpect(
+    $replayed['replay'] && $certRows() === $certSnapshot,
+    'CERT-04: repeated completion telemetry leaves the certificate unchanged'
+);
+$now += 1000;
+$video->save(
+    $actor,
+    'en-GB',
+    $certEnrollment,
+    $certLesson,
+    $certGrant['session_id'],
+    $certGrant['source_revision'],
+    3,
+    10000,
+    json_encode([$event(4, 10000, 10000)], JSON_THROW_ON_ERROR)
+);
+ruleExpect($certRows() === $certSnapshot, 'CERT-04: further video progress does not reissue the document');
+
 $version = $authoring->createDraft($actor, $course, (int)ruleRow('courses', $course)->revision);
 file_put_contents($fixture, json_encode(['course' => $course,'version' => $version,'original'
     => $original], JSON_THROW_ON_ERROR));

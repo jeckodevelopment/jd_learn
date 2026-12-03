@@ -457,12 +457,12 @@ final class VideoProgressService
                         'SITE_NAME' => (string) \Joomla\CMS\Factory::getApplication()->get('sitename')],
                     (int) $actor->id
                 );
-                $versionRules = \Jlms\Component\Jlms\Administrator\Domain\TeachingRules::decode((string)
-                    $version->rules_json);
-                if ($versionRules['certificate_enabled']) {
-                    (new CertificateIssuer($this->db))->issueForCompletedEnrollment($enrollmentId, (int)
-                        $version->id, (string) $enrollment->completed_at);
-                }
+                // The shared issuer owns eligibility and idempotency for every producer.
+                (new CertificateIssuer($this->db))->issueForCompletedEnrollment(
+                    $enrollmentId,
+                    (int) $version->id,
+                    (string) $enrollment->completed_at
+                );
             }
             $telemetry['state']['progress_revision'] = $resumeConflict
                 ? (int) $state['progress_revision']

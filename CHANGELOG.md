@@ -1,3 +1,5 @@
+**JD Learn 0.64.50-dev — CERT-02/04:** il produttore video delega l'eleggibilità all'emittente condiviso; regressioni Joomla sulla pubblicazione nativa con attestati abilitati, assenza di emissione prima della soglia, emissione unica alla soglia e immutabilità del documento dopo replay e ulteriore progresso. CI e collaudo manuale pendenti; requisiti ancora parziali.
+
 **JD Learn 0.64.49-dev — CERT-02/04:** allineata l'eleggibilità della diagnosi e del recupero attestati al completamento persistito e alla versione pubblicata del corso; regressioni Joomla sulla diagnosi e sul quiz valutato (fallimento, emissione dopo superamento, replay e scadenza con documento immutato). CI e collaudo manuale pendenti; requisiti ancora parziali.
 
 **JD Learn 0.64.48-dev — CERT-02/04:** emissione consentita soltanto con completamento persistito, totale obbligatorio positivo e raggiunto, versione pubblicata appartenente al corso; timestamp dello snapshot letto dal database. Regressioni Joomla sui completamenti incompleti, sul totale zero e sulla versione in bozza. CI e collaudo manuale pendenti; requisiti ancora parziali.
