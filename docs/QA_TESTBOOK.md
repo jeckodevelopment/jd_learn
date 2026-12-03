@@ -3451,3 +3451,7 @@ Collaudo manuale in attesa: su Joomla di prova eseguire un backup coerente di da
 ## CERT-F — logo immutabile all'emissione
 
 **Collaudo manuale da eseguire:** configurare logo A, emettere un attestato senza scaricarlo, sostituire/rimuovere la sorgente; scaricare e rigenerare, verificando logo A, seriale e snapshot immutati. Emettere due attestati con A, verificare un solo file raster con SHA-256 in media/com_jlms/certificate-resources/logos/. Provare logo B, assenza di logo, checksum errato, file mancante e risorsa symlink; non sostituire mai la risorsa storica con la configurazione corrente. Se acquisizione all'emissione fallisce, conservare il completamento, non emettere un attestato incompleto, verificare diagnostica e recupero esplicito. Non eseguito.
+
+## CERT-H — motore di recupero massivo (primo incremento)
+
+**Collaudo manuale da eseguire:** aggiornare il pacchetto in Joomla disposable; abilitare plugin task/jlms, creare task «JD Learn: elabora recupero attestati» con limite 1 e controllare che appaia nella diagnostica. Senza job confermati, eseguire il task e verificare zero documenti lavorati, nessuna emissione/rigenerazione. Dopo il secondo incremento, eseguire anteprima/conferma selettiva e completa, controllare esclusione pending/revocati, idempotenza, replay dopo interruzione, revoca ACL, retry limitati, progressi ed esiti individuali. Confrontare ID, seriali, snapshot, revisioni, asset, audit e outbox. Non eseguito.
