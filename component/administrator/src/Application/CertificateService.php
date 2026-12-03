@@ -599,6 +599,18 @@ final class CertificateService
     public function adminRegenerate(User $identity, int $certificateId, int $expectedRevision, string $reason): void
     {
         $this->assertCertificateAdministrator($identity);
+        $this->regenerate($identity, $certificateId, $expectedRevision, $reason);
+    }
+
+    private function regenerate(
+        User $identity,
+        int $certificateId,
+        int $expectedRevision,
+        string $reason,
+        int $jobId = 0,
+        string $leaseToken = ''
+    ): void {
+        $this->assertCertificateAdministrator($identity);
         $reason = trim($reason);
         if ($certificateId < 1 || $expectedRevision < 1 || mb_strlen($reason) < 8 || mb_strlen($reason) > 500) {
             throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 422);
@@ -630,6 +642,17 @@ final class CertificateService
         try {
             $this->db->transactionStart();
             $started = true;
+            $this->assertCertificateAdministrator($identity);
+            if ($jobId > 0) {
+                $lease = $this->db->createQuery()->select('id')->from('#__jlms_jobs')
+                    ->where('id = ' . $jobId)->where("kind = 'certificate_recovery'")
+                    ->where("status = 'running'")->where('owner_user_id = ' . (int) $identity->id)
+                    ->where('lease_token = ' . $this->db->quote($leaseToken))
+                    ->where('lease_until > UTC_TIMESTAMP(6)');
+                if (!(int) $this->db->setQuery((string) $lease . ' FOR UPDATE')->loadResult()) {
+                    throw new \RuntimeException('COM_JLMS_CERTIFICATE_REVISION_CONFLICT', 409);
+                }
+            }
             $lock = $this->db->createQuery()
                 ->select('c.current_document_id, d.id, d.revision, d.status, d.revoked_at, d.pdf_asset_id,
                     d.serial, d.identity_snapshot_json, d.template_snapshot_json')
@@ -670,14 +693,24 @@ final class CertificateService
                 'revision' => $expectedRevision + 1];
             $this->db->updateObject('#__jlms_certificate_documents', $document, 'id');
             // Same transaction: audit failure rolls back the new PDF pointer.
+            $previousHash = $this->db->setQuery(
+                $this->db->createQuery()->select('sha256')->from('#__jlms_assets')
+                    ->where('id = ' . $oldAssetId)
+            )->loadResult();
+            $context = [
+                'reason' => $reason, 'previous_asset_id' => $oldAssetId,
+                'previous_sha256' => (string) $previousHash, 'new_asset_id' => $newAssetId,
+                'revision' => $expectedRevision + 1, 'sha256' => (string) $staged['sha256'],
+            ];
+            if ($jobId > 0) {
+                $context['bulk_job_id'] = $jobId;
+            }
             $this->recordCertificateAudit(
                 $certificateId,
                 (int) $current->id,
                 (int) $identity->id,
                 'admin_regenerate',
-                ['reason' => $reason, 'previous_asset_id' => $oldAssetId,
-                    'new_asset_id' => $newAssetId, 'revision' => $expectedRevision + 1,
-                'sha256' => (string) $staged['sha256']]
+                $context
             );
             $this->db->transactionCommit();
             $started = false;
@@ -757,6 +790,318 @@ final class CertificateService
             'recoverable' => $snapshotValid && $record->document_status === 'ready'
                 && in_array($state, ['file_missing', 'checksum_mismatch', 'authentication_failed'], true),
         ];
+    }
+
+    /** Freeze only metadata in the administrative request, never read or render all PDFs. */
+    public function adminBulkPreview(User $identity, string $mode, int $first = 1, int $last = 0): array
+    {
+        $this->assertCertificateAdministrator($identity);
+        $plan = $this->bulkPlan($mode, $first, $last);
+        return [
+            'mode' => $mode, 'first' => $first, 'last' => $last,
+            'count' => count($plan['targets']), 'hash' => $plan['hash'],
+        ];
+    }
+
+    /** Persist the exact confirmed document revisions. Only one bulk job may be active per site. */
+    public function adminBulkQueue(
+        User $identity,
+        string $mode,
+        int $first,
+        int $last,
+        string $hash,
+        string $reason,
+        string $mutationId
+    ): int {
+        $this->assertCertificateAdministrator($identity);
+        $reason = trim($reason);
+        if (
+            mb_strlen($reason) < 8 || mb_strlen($reason) > 500
+            || preg_match('/\A[a-f0-9]{64}\z/D', $hash) !== 1
+            || preg_match('/\A[a-f0-9]{32}\z/D', $mutationId) !== 1
+        ) {
+            throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 422);
+        }
+        $this->db->transactionStart();
+        try {
+            // Serialize admission using the component's existing stable extension row.
+            $lock = $this->db->createQuery()->select('extension_id')->from('#__extensions')
+                ->where("type = 'component'")->where("element = 'com_jlms'");
+            if (!(int) $this->db->setQuery((string) $lock . ' FOR UPDATE')->loadResult()) {
+                throw new \RuntimeException('COM_JLMS_CERTIFICATE_UNAVAILABLE', 503);
+            }
+            $this->assertCertificateAdministrator($identity);
+            $owner = (int) $identity->id;
+            $previous = $this->db->createQuery()->select('id, scope_json, payload_json')->from('#__jlms_jobs')
+                ->where("kind = 'certificate_recovery'")->where('owner_user_id = ' . $owner)
+                ->where("JSON_UNQUOTE(JSON_EXTRACT(scope_json, '$.mutation_id')) = " . $this->db->quote($mutationId));
+            $existing = $this->db->setQuery($previous)->loadObject();
+            $scope = [
+                'mode' => $mode, 'first' => $first, 'last' => $last,
+                'hash' => $hash, 'mutation_id' => $mutationId,
+            ];
+            $scopeJson = json_encode($scope, JSON_THROW_ON_ERROR);
+            if ($existing) {
+                $payload = json_decode((string) $existing->payload_json, true, 32, JSON_THROW_ON_ERROR);
+                if ((string) $existing->scope_json !== $scopeJson || ($payload['reason'] ?? '') !== $reason) {
+                    throw new \RuntimeException('COM_JLMS_CERTIFICATE_REVISION_CONFLICT', 409);
+                }
+                $this->db->transactionCommit();
+                return (int) $existing->id;
+            }
+            $active = $this->db->createQuery()->select('id')->from('#__jlms_jobs')
+                ->where("kind = 'certificate_recovery'")->where("status IN ('queued','running')");
+            if ((int) $this->db->setQuery($active, 0, 1)->loadResult()) {
+                throw new \RuntimeException('COM_JLMS_CERT_BULK_ACTIVE', 409);
+            }
+            $plan = $this->bulkPlan($mode, $first, $last);
+            if (!$plan['targets'] || !hash_equals($hash, $plan['hash'])) {
+                throw new \RuntimeException('COM_JLMS_CERTIFICATE_REVISION_CONFLICT', 409);
+            }
+            $now = gmdate('Y-m-d H:i:s');
+            $job = (object) [
+                'kind' => 'certificate_recovery', 'owner_user_id' => $owner,
+                'scope_json' => $scopeJson,
+                'payload_json' => json_encode(
+                    ['reason' => $reason, 'targets' => $plan['targets']],
+                    JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE
+                ),
+                'status' => 'queued',
+                'cursor_json' => json_encode(['offset' => 0, 'attempt' => 0, 'results' => []], JSON_THROW_ON_ERROR),
+                'progress_done' => 0, 'progress_total' => count($plan['targets']),
+                'attempts' => 0, 'available_at' => $now, 'created_at' => $now,
+            ];
+            $this->db->insertObject('#__jlms_jobs', $job, 'id');
+            $this->db->transactionCommit();
+            return (int) $job->id;
+        } catch (\Throwable $error) {
+            $this->db->transactionRollback();
+            throw $error;
+        }
+    }
+
+    /** Fixed scope, with no silent truncation. Large sites can partition explicit ID ranges. */
+    private function bulkPlan(string $mode, int $first, int $last): array
+    {
+        if (!in_array($mode, ['selective', 'full'], true) || $first < 1 || ($last !== 0 && $last < $first)) {
+            throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 422);
+        }
+        $query = $this->db->createQuery()->select('c.id AS certificate_id, d.id AS document_id, d.revision')
+            ->from('#__jlms_certificates AS c')->innerJoin(
+                '#__jlms_certificate_documents AS d ON d.id = c.current_document_id AND d.certificate_id = c.id'
+            )->where("d.status = 'ready'")->where('d.revoked_at IS NULL')->where('d.pdf_asset_id > 0')
+            ->where('c.id >= ' . $first)->order('c.id ASC');
+        if ($last > 0) {
+            $query->where('c.id <= ' . $last);
+        }
+        $targets = [];
+        foreach ($this->db->setQuery($query, 0, 1001)->loadObjectList() as $row) {
+            $targets[] = [(int) $row->certificate_id, (int) $row->document_id, (int) $row->revision];
+        }
+        if (count($targets) > 1000) {
+            throw new \RuntimeException('COM_JLMS_CERT_BULK_SCOPE_TOO_LARGE', 422);
+        }
+        return [
+            'targets' => $targets,
+            'hash' => hash('sha256', json_encode([$mode, $first, $last, $targets], JSON_THROW_ON_ERROR)),
+        ];
+    }
+
+    /** Metadata and outcomes only, without snapshot contents, file paths or operator reasons. */
+    public function adminBulkStatus(User $identity, int $jobId): array
+    {
+        $this->assertCertificateAdministrator($identity);
+        $query = $this->db->createQuery()->select('id,status,scope_json,cursor_json,progress_done,progress_total')
+            ->from('#__jlms_jobs')->where("kind = 'certificate_recovery'")->where('id = ' . $jobId);
+        $job = $this->db->setQuery($query)->loadObject();
+        if (!$job) {
+            throw new \RuntimeException('COM_JLMS_RESOURCE_NOT_FOUND', 404);
+        }
+        $cursor = json_decode((string) $job->cursor_json, true, 32, JSON_THROW_ON_ERROR);
+        $scope = json_decode((string) $job->scope_json, true, 32, JSON_THROW_ON_ERROR);
+        return [
+            'id' => (int) $job->id, 'status' => (string) $job->status,
+            'mode' => $scope['mode'], 'done' => (int) $job->progress_done,
+            'total' => (int) $job->progress_total, 'results' => $cursor['results'],
+        ];
+    }
+
+    /** Scheduler entry point: each document is fenced by both lease and original revision. */
+    public function processCertificateJobs(int $limit = 5): array
+    {
+        $limit = max(1, min(5, $limit));
+        $query = $this->db->createQuery()->select('*')->from('#__jlms_jobs')
+            ->where("kind = 'certificate_recovery'")->where("status IN ('queued','running')")
+            ->where('available_at <= UTC_TIMESTAMP(6)')
+            ->where('(lease_until IS NULL OR lease_until < UTC_TIMESTAMP(6))')->order('id ASC');
+        $job = $this->db->setQuery($query, 0, 1)->loadObject();
+        if (!$job) {
+            return ['processed' => 0, 'failed' => 0];
+        }
+        $id = (int) $job->id;
+        $token = bin2hex(random_bytes(32));
+        $claim = $this->db->createQuery()->update('#__jlms_jobs')->set("status = 'running'")
+            ->set('lease_token = ' . $this->db->quote($token))
+            ->set('lease_until = DATE_ADD(UTC_TIMESTAMP(6), INTERVAL 5 MINUTE)')
+            ->set('attempts = attempts + 1')->where('id = ' . $id)
+            ->where("status IN ('queued','running')")->where('available_at <= UTC_TIMESTAMP(6)')
+            ->where('(lease_until IS NULL OR lease_until < UTC_TIMESTAMP(6))');
+        $this->db->setQuery($claim)->execute();
+        if ($this->db->getAffectedRows() !== 1) {
+            return ['processed' => 0, 'failed' => 0];
+        }
+        $processed = 0;
+        $failed = 0;
+        try {
+            $actor = new User((int) $job->owner_user_id);
+            $this->assertCertificateAdministrator($actor);
+            $scope = json_decode((string) $job->scope_json, true, 32, JSON_THROW_ON_ERROR);
+            $payload = json_decode((string) $job->payload_json, true, 32, JSON_THROW_ON_ERROR);
+            $cursor = json_decode((string) $job->cursor_json, true, 32, JSON_THROW_ON_ERROR);
+            $targets = $payload['targets'] ?? [];
+            if (
+                !is_array($targets) || !array_is_list($targets) || !$targets || count($targets) > 1000
+                || count($targets) !== (int) $job->progress_total
+                || !in_array($scope['mode'] ?? '', ['selective', 'full'], true)
+                || !is_string($scope['hash'] ?? null)
+                || !hash_equals($scope['hash'], hash('sha256', json_encode(
+                    [$scope['mode'], $scope['first'], $scope['last'], $targets],
+                    JSON_THROW_ON_ERROR
+                )))
+                || !is_int($cursor['offset'] ?? null) || $cursor['offset'] < 0
+                || $cursor['offset'] > count($targets) || !is_int($cursor['attempt'] ?? null)
+                || $cursor['attempt'] < 0 || $cursor['attempt'] > 3
+                || !is_array($cursor['results'] ?? null) || count($cursor['results']) !== $cursor['offset']
+                || !is_string($payload['reason'] ?? null)
+                || mb_strlen($payload['reason']) < 8 || mb_strlen($payload['reason']) > 500
+            ) {
+                throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 422);
+            }
+            while ($processed < $limit && $cursor['offset'] < count($targets)) {
+                $this->assertCertificateAdministrator($actor);
+                $target = $targets[$cursor['offset']];
+                if (
+                    !is_array($target) || count($target) !== 3 || !array_is_list($target)
+                    || count(array_filter($target, static fn($v): bool => is_int($v) && $v > 0)) !== 3
+                ) {
+                    throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 422);
+                }
+                // A crash between the committed asset swap and this checkpoint is replay-safe.
+                if ($this->bulkAlreadyRegenerated($id, $target)) {
+                    $outcome = 'regenerated';
+                } elseif ($cursor['attempt'] >= 3) {
+                    $outcome = 'failed_retry_limit';
+                } else {
+                    ++$cursor['attempt'];
+                    $this->bulkCheckpoint($id, $token, $cursor, 'running');
+                    try {
+                        $outcome = $this->bulkProcessTarget($actor, $id, $token, $scope['mode'], $payload, $target);
+                    } catch (\Throwable $error) {
+                        if ($error->getCode() === 403) {
+                            throw $error;
+                        }
+                        if ($cursor['attempt'] < 3 && $error->getCode() !== 409) {
+                            $this->bulkCheckpoint($id, $token, $cursor, 'queued', true);
+                            return ['processed' => $processed, 'failed' => $failed + 1];
+                        }
+                        $outcome = $error->getCode() === 409 ? 'skipped_changed' : 'failed_retry_limit';
+                    }
+                }
+                $cursor['results'][] = ['id' => $target[0], 'state' => $outcome];
+                ++$cursor['offset'];
+                $cursor['attempt'] = 0;
+                ++$processed;
+                $failed += (int) str_starts_with($outcome, 'failed_');
+                $this->bulkCheckpoint($id, $token, $cursor, 'running');
+            }
+            $finished = $cursor['offset'] >= count($targets);
+            $this->bulkCheckpoint($id, $token, $cursor, $finished ? 'succeeded' : 'queued');
+        } catch (\Throwable $error) {
+            // No raw exception, recipient data or secret is recorded.
+            $update = $this->db->createQuery()->update('#__jlms_jobs')->set("status = 'failed'")
+                ->set("error_code = 'certificate_recovery_failed'")->set('lease_token = NULL')
+                ->set('lease_until = NULL')->set('finished_at = UTC_TIMESTAMP(6)')
+                ->where('id = ' . $id)->where('lease_token = ' . $this->db->quote($token));
+            $this->db->setQuery($update)->execute();
+            ++$failed;
+        }
+        return ['processed' => $processed, 'failed' => $failed];
+    }
+
+    private function bulkCheckpoint(int $jobId, string $token, array $cursor, string $status, bool $retry = false): void
+    {
+        $update = $this->db->createQuery()->update('#__jlms_jobs')
+            ->set('cursor_json = ' . $this->db->quote(json_encode($cursor, JSON_THROW_ON_ERROR)))
+            ->set('progress_done = ' . (int) $cursor['offset'])->set('status = ' . $this->db->quote($status))
+            ->where('id = ' . $jobId)->where("status = 'running'")
+            ->where('lease_token = ' . $this->db->quote($token))->where('lease_until > UTC_TIMESTAMP(6)');
+        if ($status === 'running') {
+            $update->set('lease_until = DATE_ADD(UTC_TIMESTAMP(6), INTERVAL 5 MINUTE)');
+        } else {
+            $update->set('lease_token = NULL')->set('lease_until = NULL');
+            if ($status === 'succeeded') {
+                $update->set('finished_at = UTC_TIMESTAMP(6)');
+            } else {
+                $update->set($retry ? 'available_at = DATE_ADD(UTC_TIMESTAMP(6), INTERVAL 30 SECOND)'
+                    : 'available_at = UTC_TIMESTAMP(6)');
+            }
+        }
+        $this->db->setQuery($update)->execute();
+        if ($this->db->getAffectedRows() !== 1) {
+            throw new \RuntimeException('COM_JLMS_CERTIFICATE_REVISION_CONFLICT', 409);
+        }
+    }
+
+    private function bulkAlreadyRegenerated(int $jobId, array $target): bool
+    {
+        $query = $this->db->createQuery()->select('id')->from('#__jlms_certificate_audit')
+            ->where('certificate_id = ' . $target[0])->where('document_id = ' . $target[1])
+            ->where("action = 'admin_regenerate'")
+            ->where("JSON_UNQUOTE(JSON_EXTRACT(context_json, '$.bulk_job_id')) = "
+                . $this->db->quote((string) $jobId))
+            ->where("JSON_UNQUOTE(JSON_EXTRACT(context_json, '$.revision')) = "
+                . $this->db->quote((string) ($target[2] + 1)));
+        return (int) $this->db->setQuery($query, 0, 1)->loadResult() > 0;
+    }
+
+    private function bulkProcessTarget(
+        User $actor,
+        int $jobId,
+        string $token,
+        string $mode,
+        array $payload,
+        array $target
+    ): string {
+        $query = $this->db->createQuery()->select('c.id AS certificate_id, d.id AS document_id, '
+            . 'd.status AS document_status, d.revoked_at, d.revision, d.serial, '
+            . 'd.identity_snapshot_json, d.template_snapshot_json, '
+            . 'a.id AS asset_id, a.status, a.storage, a.storage_key, a.mime_type, a.byte_size, a.sha256')
+            ->from('#__jlms_certificates AS c')->innerJoin(
+                '#__jlms_certificate_documents AS d ON d.id = c.current_document_id AND d.certificate_id = c.id'
+            )->leftJoin('#__jlms_assets AS a ON a.id = d.pdf_asset_id')
+            ->where('c.id = ' . $target[0]);
+        $record = $this->db->setQuery($query)->loadObject();
+        if (
+            !$record || (int) $record->document_id !== $target[1] || (int) $record->revision !== $target[2]
+            || $record->document_status !== 'ready' || $record->revoked_at !== null
+        ) {
+            return 'skipped_changed';
+        }
+        $integrity = $this->integrityRecord($record);
+        if ($integrity['state'] === 'storage_unavailable') {
+            throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
+        }
+        if ($mode === 'selective' && $integrity['state'] === 'intact') {
+            return 'skipped_intact';
+        }
+        if (!$integrity['snapshot_valid']) {
+            return 'failed_snapshot';
+        }
+        if (!$integrity['recoverable'] && $integrity['state'] !== 'intact') {
+            return 'failed_asset';
+        }
+        $this->regenerate($actor, $target[0], $target[2], $payload['reason'], $jobId, $token);
+        return 'regenerated';
     }
 
     private function assertCertificateAdministrator(User $identity): void
