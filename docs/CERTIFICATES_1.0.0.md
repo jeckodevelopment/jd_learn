@@ -111,3 +111,6 @@ Quando JD Learn → Attestati → Corsi completati senza attestato segnala **Emi
 
 
 La diagnosi di mancata emissione e le due azioni di recupero richiedono anche un totale obbligatorio positivo e raggiunto e una versione pubblicata appartenente al corso. Il fixture quiz verifica che un tentativo fallito non produca un attestato, il superamento generi un documento unico e replay e scadenza successiva non lo modifichino. Collaudo Joomla in attesa.
+
+
+Il produttore video usa direttamente il servizio condiviso per verificare l'eleggibilità. La regressione Joomla pubblica un corso video con attestati abilitati, verifica assenza di emissione prima della soglia, emissione unica al completamento e immutabilità del documento al replay e agli eventi successivi. Collaudo manuale in attesa.
