@@ -203,6 +203,7 @@ Inclusa nella 1.0.0: archiviazione didattica di corsi e percorsi con blocco di i
 | IMP-09-MAIL-G | P1 | Notifiche nuove lezioni, aggiornamenti significativi dopo migrazione e avvisi ai responsabili implementati in #397/#399/#401; restano i collaudi end-to-end Joomla/SMTP e la riconciliazione del blocco MAIL-G |
 | IMP-09-MAIL-H | P0/P1 | Revisione editoriale/UX IT/EN, template, anteprime, sicurezza rendering e upgrade: #312/#403/#410/#464 integrate. Accettazione Joomla/SMTP pendente |
 | IMP-09-CERT | P0/P1 | Ricognizione CERT-01–08 e regressioni della vista attestati; PR #300/#302/#304/#307 già documentate; issue #308 risolta da PR #475 (CI 4/4, collaudo Joomla pendente) |
+| IMP-09-CERT-E/F/G/H/I | P1 | Consolidamento attestati approvato 03/12/2026: [specifica storage e recuperabilità](CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md), sottocartella PDF, logo storico in chiaro, diagnostica e recupero Scheduler, backup/restore. Nessuna migrazione storage preliminare; criteri e test da riconciliare prima dei lotti runtime. |
 | IMP-09 / JOO / SECDEV | P0/P1 | Integrazioni Joomla, ACL, localizzazione, privacy, installazione e upgrade senza regressioni |
 | STAB | P0–P2 | Correzioni e rifiniture delle issue aperte, classificazione per reale impatto; blocchi P0 prima del rilascio |
 | DOC-P1–P5 | Gate | Manuali e help contestuale IT/EN, controlli link e coerenza senza trasferire lo storico nel README |
