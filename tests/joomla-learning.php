@@ -791,7 +791,7 @@ learningExpect($certRows() === $certSnapshot, "CERT-04: text completion replay p
 $db->transactionStart();
 try {
     $db->setQuery("UPDATE #__jlms_courses SET params_json='invalid' WHERE id=" . $certCourse)->execute();
-    $issuer = new \\Jlms\\Component\\Jlms\\Administrator\\Application\\CertificateIssuer($db);
+    $issuer = new \Jlms\Component\Jlms\Administrator\Application\CertificateIssuer($db);
     $certStamp = (string) $db->setQuery(
         "SELECT completed_at FROM #__jlms_enrollments WHERE id=" . $certEnrollment
     )->loadResult();
