@@ -2,8 +2,8 @@
   "audited_at": "2026-12-03",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 67.41,
-    "development_evidence_floor_percent": 67.41,
+    "percent": 67.76,
+    "development_evidence_floor_percent": 67.76,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -17,18 +17,18 @@
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
   },
-  "version": "0.64.53-dev",
-  "code_baseline": "efd2fc9f7323a8ec9e601123035e66806e5f5f93",
+  "version": "0.66.0-dev",
+  "code_baseline": "80e2160f5680e76d0e4802cb14e4f38e19b0004a",
   "baseline": "docs/specifications/Matrice_requisiti_test_LMS_1.0.csv",
   "specification": "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
   "ci": {
-    "run_id": 47157156579,
-    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47157156579",
+    "run_id": 47207037875,
+    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037875",
     "status": "completed",
     "conclusion": "success",
     "standard_jobs": 4,
-    "tested_head": "435f77f1555e7a10cf230cfbf2440e16cee51c41",
-    "merged_commit": "efd2fc9f7323a8ec9e601123035e66806e5f5f93",
+    "tested_head": "34d10e73ac4df7ed46e2e515ae941284a8da1c71",
+    "merged_commit": "80e2160f5680e76d0e4802cb14e4f38e19b0004a",
     "jobs": [
       {
         "name": "Candidate plan and lightweight checks",
@@ -52,25 +52,25 @@
       }
     ],
     "requirements_gate": {
-      "run_id": 47157130544,
-      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47157130544",
+      "run_id": 47207037928,
+      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037928",
       "status": "completed",
       "conclusion": "success",
-      "note": "Gate passed for PR #1213."
+      "note": "Gate requisiti e tracciabilità superato per PR #1223."
     }
   },
   "package": {
-    "artifact_id": 15752621170,
-    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47157156579/artifacts/15752621170",
-    "artifact_name": "JD-Learn-0.64.53-dev",
-    "installable_package": "pkg_jlms-0.64.53-dev.zip",
-    "artifact_sha256": "221799ec3bfe0a4978a496cf9631fc41638938bddee03698bb8abc04e5e68763",
-    "artifact_size_bytes": 905590,
+    "artifact_id": 15776521468,
+    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037875/artifacts/15776521468",
+    "artifact_name": "JD-Learn-0.66.0-dev",
+    "installable_package": "pkg_jlms-0.66.0-dev.zip",
+    "artifact_sha256": "5f0eeb5227461c0f0a34986f6c6eda50b7817b0fcda2a2881856f509f7f19edd",
+    "artifact_size_bytes": 908114,
     "wrapper_zip": true,
     "sha256": null,
     "size_bytes": null,
-    "expires_at": "2026-12-17T17:05:45Z",
-    "notes": "Verified Actions run and wrapper metadata; inner ZIP checksum and size not independently recomputed. PR #1214 is documentation-only; runtime remains PR #1213."
+    "expires_at": "2026-12-17T21:34:52Z",
+    "notes": "Digest e dimensione si riferiscono all'artefatto wrapper Actions; il checksum e la dimensione dello ZIP Joomla interno non sono stati ricalcolati indipendentemente. Estrarre il wrapper una volta e installare pkg_jlms-0.66.0-dev.zip."
   },
   "release_process": {
     "issue": 160,
@@ -98,6 +98,110 @@
   ],
   "status_semantics": "Stato implementazione Non iniziata/Parziale/Completata indipendente da verifica automatica e accettazione Joomla. Completata riguarda il sottoinsieme core esplicito per i requisiti misti. Fonti e CI parziale non sono scenari baseline integralmente superati. Conteggi e metodo in REQUIREMENTS_RECONCILIATION.json e REQUIREMENTS_STATUS_GUIDE.md.",
   "prior_evidence": [
+    {
+      "audited_at": "2026-12-03",
+      "product": "JD Learn",
+      "ci": {
+        "run_id": 47207037875,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037875",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "tested_head": "34d10e73ac4df7ed46e2e515ae941284a8da1c71",
+        "merged_commit": "80e2160f5680e76d0e4802cb14e4f38e19b0004a",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "requirements_gate": {
+          "run_id": 47207037928,
+          "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037928",
+          "status": "completed",
+          "conclusion": "success",
+          "note": "Gate requisiti superato per PR #1223."
+        }
+      },
+      "latest_feature": {
+        "requirement": "CERT-03/historical_logo",
+        "pull_request": 1223,
+        "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1223",
+        "tested_head": "34d10e73ac4df7ed46e2e515ae941284a8da1c71",
+        "summary": "Logo raster storico copiato in chiaro e deduplicato per SHA-256 all'emissione; snapshot verificato per rendering e rigenerazione. CI 4/4, merge 80e2160f.",
+        "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037875",
+        "artifact_id": 15776521468,
+        "status": "software implemented; manual Joomla acceptance pending"
+      }
+    },
+    {
+      "audited_at": "2026-12-03",
+      "product": "JD Learn",
+      "ci": {
+        "run_id": 47207037875,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037875",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "tested_head": "34d10e73ac4df7ed46e2e515ae941284a8da1c71",
+        "merged_commit": "80e2160f5680e76d0e4802cb14e4f38e19b0004a",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "requirements_gate": {
+          "run_id": 47207037928,
+          "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037928",
+          "status": "completed",
+          "conclusion": "success",
+          "note": "Gate requisiti superato per PR #1223."
+        }
+      },
+      "latest_feature": {
+        "requirement": "CERT-03/historical_logo",
+        "pull_request": 1223,
+        "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1223",
+        "tested_head": "34d10e73ac4df7ed46e2e515ae941284a8da1c71",
+        "summary": "Logo raster storico copiato in chiaro e deduplicato per SHA-256 all'emissione; snapshot verificato per rendering e rigenerazione. CI 4/4, merge 80e2160f.",
+        "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037875",
+        "artifact_id": 15776521468,
+        "status": "software implemented; manual Joomla acceptance pending"
+      }
+    },
     {
       "audited_at": "2026-12-02",
       "product": "JD Learn",
@@ -16170,16 +16274,16 @@
     }
   ],
   "latest_feature": {
-    "requirement": "CERT-02 / CERT-04",
-    "pull_request": 1213,
-    "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1213",
-    "tested_head": "435f77f1555e7a10cf230cfbf2440e16cee51c41",
-    "runtime_baseline": "efd2fc9f7323a8ec9e601123035e66806e5f5f93",
-    "summary": "Eligible completed migration targets invoke the shared certificate issuer; historical source remains immutable. PR #1214 reconciles the complete core criteria with earlier producer and concurrency regressions.",
-    "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47157156579",
-    "artifact_id": 15752621170,
+    "requirement": "CERT-03/historical_logo",
+    "pull_request": 1223,
+    "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1223",
+    "tested_head": "34d10e73ac4df7ed46e2e515ae941284a8da1c71",
+    "runtime_baseline": "c959323387a3b7963639692d6d878b13662fbe91",
+    "summary": "Copia immutabile in chiaro e deduplicata per checksum SHA-256 del logo raster storico; snapshot verificato al rendering e alla rigenerazione. Correzione query di lock; CI standard 4/4.",
+    "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037875",
+    "artifact_id": 15776521468,
     "manual_acceptance": "pending; see docs/QA_TESTBOOK.md",
-    "status": "core software implemented; manual acceptance pending"
+    "status": "software criterion implemented; Joomla manual acceptance pending"
   },
   "imp_09_mail_d_11_2_3": {
     "pull_request": 321,

@@ -1,4 +1,4 @@
-**CERT-F — candidato:** verificare immutabilità del logo, deduplicazione e rendering differito; successivi CERT-G/H/I. CERT-E integrato in #1221, CI 4/4 verde.
+**CERT-03 software completato (PR #1223):** 4/4 criteri implementati, CI standard 4/4 #47207037875 e gate requisiti #47207037928 verdi; accettazione Joomla ancora Parziale. Prossimo lotto suggerito: CERT-G (diagnostica non mutativa dei PDF), poi recupero selettivo CERT-H.
 
 **CERT-E — candidato:** verificare la CI e riconciliare il criterio dedicato prima della chiusura del lotto. Restano CERT-F/G/H/I secondo la specifica approvata; nessun esito manuale dichiarato.
 

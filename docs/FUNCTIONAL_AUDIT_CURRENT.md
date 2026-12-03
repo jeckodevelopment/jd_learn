@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **529**.
+- Implementati: **532**.
 - Mancanti con lacuna accertata: **9**.
-- Esaminati con esito non verificabile: **225**.
+- Esaminati con esito non verificabile: **222**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -165,17 +165,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `NOT-02/privacy_retention` — Retention e controllo della visibilità dei log. La coda e le viste di comunicazione hanno controlli e conservazione propri, ma il registro documenta ancora dati correlati e retention da completare per token, campagne, outbox e audit; la verifica completa di minimizzazione e visibilità operativa non è attestata.
   - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L15-L15](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L15-L15)
   - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L24](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L24)
-- `CERT-03/visual_locales` — Impaginazione IT/EN e loghi vari su tutti gli ambienti. La fixture verifica il renderer PDF con più formati di logo. Una prova dei PDF su tutti gli ambienti, delle varianti linguistiche e dell’impaginazione resta necessaria.
-  - [tests/certificate-raster-logos.php#CertificatePdf::render](../tests/certificate-raster-logos.php)
-  - [component/administrator/src/Application/CertificateService.php#private function logoFile](../component/administrator/src/Application/CertificateService.php)
-- `CERT-03/error_headers` — Stato file, errori download e header HTTP negativi. Il repository contiene riferimenti pertinenti al criterio «Stato file, errori download e header HTTP negativi», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [component/administrator/src/Infrastructure/CertificatePdf.php#L1-L25](../component/administrator/src/Infrastructure/CertificatePdf.php#L1-L25)
-  - [component/administrator/src/Application/CertificateService.php#L1-L25](../component/administrator/src/Application/CertificateService.php#L1-L25)
-- `CERT-03/historical_logo` — Logo storico immutabile in chiaro e deduplicato. Candidato #1223: copia in chiaro content-addressed e snapshot all'emissione, risoluzione verificata al download/rigenerazione, test di sostituzione, deduplicazione, manomissione e assenza. CI completa e collaudo ancora pendenti; non promuovere prima delle evidenze.
-  - [component/administrator/src/Application/CertificateLogoSnapshot.php#public static function capture](../component/administrator/src/Application/CertificateLogoSnapshot.php)
-  - [component/administrator/src/Application/CertificateIssuer.php#CertificateLogoSnapshot::capture](../component/administrator/src/Application/CertificateIssuer.php)
-  - [component/administrator/src/Application/CertificateService.php#CertificateLogoSnapshot::resolve](../component/administrator/src/Application/CertificateService.php)
-  - [tests/joomla-teaching-rules.php#CERT-F: historical logo survives replacement and removal of configured source](../tests/joomla-teaching-rules.php)
 - `CERT-06/scoped_acl` — ACL, visibilità per ruolo e casi limite su installazione reale. La diagnostica amministrativa applica una verifica dedicata e un limite di righe. La matrice di ruoli e casi limite su installazione reale richiede una verifica separata.
   - [component/administrator/src/Application/CertificateService.php#public function adminUnissuedCompletions](../component/administrator/src/Application/CertificateService.php)
   - [component/administrator/src/Application/CertificateService.php#private function assertCertificateAdministrator](../component/administrator/src/Application/CertificateService.php)
@@ -1034,6 +1023,20 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-quiz-attempts.php#L472-L544](../tests/joomla-quiz-attempts.php#L472-L544)
   - [tests/joomla-quiz-review.php#L572-L624](../tests/joomla-quiz-review.php#L572-L624)
   - [tests/joomla-enrollment-migration.php#L544-L606](../tests/joomla-enrollment-migration.php#L544-L606)
+- `CERT-03/visual_locales` — Impaginazione IT/EN e loghi vari su tutti gli ambienti. Le fixture PDF verifica geometria A4 landscape, fallback intestazioni IT/EN e date localizzate; i test raster coprono i formati supportati. CI standard #47192725357 4/4 e gate CSV #47192725402 superati. L'accettazione visuale sul sito Joomla resta separata.
+  - [tests/certificate-pdf.php#Landscape A4 page geometry missing](../tests/certificate-pdf.php)
+  - [tests/certificate-pdf.php#Italian heading fallback missing](../tests/certificate-pdf.php)
+  - [tests/certificate-pdf.php#English date missing](../tests/certificate-pdf.php)
+  - [tests/certificate-raster-logos.php#Testing raster logo](../tests/certificate-raster-logos.php)
+- `CERT-03/error_headers` — Stato file, errori download e header HTTP negativi. La risposta del download amministrativo dichiara Allow GET/HEAD, invia errori testuali con cache privata e gestisce Content-Range per 416. Le regressioni HTTP su GET, HEAD, Range/If-Range, ID e metodi sono incluse in CI #47192725357 4/4; gate CSV #47192725402 superato. Accettazione manuale Joomla resta distinta.
+  - [component/administrator/src/Controller/CertificateController.php#private function sendDownloadError](../component/administrator/src/Controller/CertificateController.php)
+  - [tests/teaching-rules-http.py#Unsatisfied range reports the current representation length](../tests/teaching-rules-http.py)
+  - [tests/teaching-rules-http.py#Method error advertises the accepted download methods](../tests/teaching-rules-http.py)
+- `CERT-03/historical_logo` — Logo storico immutabile in chiaro e deduplicato. Il logo raster viene copiato in chiaro e deduplicato per SHA-256 all'emissione; il percorso e il checksum sono congelati nello snapshot. Rendering differito e rigenerazione verificano risorsa, formato e checksum e rifiutano riferimenti legacy non verificabili. Test Joomla coprono sostituzione/rimozione del sorgente, deduplicazione, manomissione e assenza. CI standard #47207037875 4/4 e gate requisiti #47207037928 superati. Collaudo manuale Joomla separato.
+  - [component/administrator/src/Application/CertificateLogoSnapshot.php#public static function capture](../component/administrator/src/Application/CertificateLogoSnapshot.php)
+  - [component/administrator/src/Application/CertificateIssuer.php#CertificateLogoSnapshot::capture](../component/administrator/src/Application/CertificateIssuer.php)
+  - [component/administrator/src/Application/CertificateService.php#CertificateLogoSnapshot::resolve](../component/administrator/src/Application/CertificateService.php)
+  - [tests/joomla-teaching-rules.php#CERT-F: historical logo survives replacement and removal of configured source](../tests/joomla-teaching-rules.php)
 - `CERT-04/race` — Emissione concorrente, retry e immutabilità delle versioni in tutti gli scenari. La chiave univoca iscrizione/versione e il seriale univoco sono protetti dal database; l'emittente serializza sul lock iscrizione e legge la chiave corrente prima delle configurazioni mutabili. Le regressioni Joomla coprono emissione concorrente da processi distinti, recupero concorrente con snapshot obsoleto, replay manuale/video/quiz/revisione, rollback audit e migrazione con documento sorgente immutato e destinazione distinta. Le prove sono integrate nelle PR #1207–#1213, CI standard 4/4; nessuna accettazione manuale attribuita.
   - [component/administrator/src/Application/CertificateIssuer.php#public function issueForCompletedEnrollment](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/sql/install.mysql.utf8mb4.sql#L464-L486](../component/administrator/sql/install.mysql.utf8mb4.sql#L464-L486)
