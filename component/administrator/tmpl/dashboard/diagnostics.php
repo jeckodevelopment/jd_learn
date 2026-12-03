@@ -239,6 +239,13 @@ $schedulerHealthKeys = [
                     <strong><?= $this->escape(Text::_($preview['mode'] === 'full'
                         ? 'COM_JLMS_CERT_BULK_MODE_FULL' : 'COM_JLMS_CERT_BULK_MODE_SELECTIVE')) ?></strong>
                 </div>
+                <p><?= $this->escape(Text::sprintf(
+                    'COM_JLMS_CERT_BULK_PREVIEW_RANGE',
+                    (int) $preview['first'],
+                    (int) $preview['last']
+                )) ?></p>
+                <p><strong><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_REASON')) ?>:</strong>
+                    <?= $this->escape((string) $preview['reason']) ?></p>
                 <form method="post" action="<?= $this->escape(\Joomla\CMS\Router\Route::_('index.php?option=com_jlms&task=certificate.queuebulk')) ?>">
                     <input type="hidden" name="preview_token" value="<?= $this->escape($preview['token']) ?>">
                     <input type="hidden" name="confirmation" value="1">
