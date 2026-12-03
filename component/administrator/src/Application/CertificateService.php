@@ -953,6 +953,14 @@ final class CertificateService
         $processed = 0;
         $failed = 0;
         try {
+            // Another worker may have finished a batch between selection and claim.
+            $current = $this->db->createQuery()->select('*')->from('#__jlms_jobs')
+                ->where('id = ' . $id)->where('lease_token = ' . $this->db->quote($token))
+                ->where('lease_until > UTC_TIMESTAMP(6)');
+            $job = $this->db->setQuery($current)->loadObject();
+            if (!$job) {
+                return ['processed' => 0, 'failed' => 0];
+            }
             $actor = new User((int) $job->owner_user_id);
             $this->assertCertificateAdministrator($actor);
             $scope = json_decode((string) $job->scope_json, true, 32, JSON_THROW_ON_ERROR);
@@ -1021,7 +1029,8 @@ final class CertificateService
             $update = $this->db->createQuery()->update('#__jlms_jobs')->set("status = 'failed'")
                 ->set("error_code = 'certificate_recovery_failed'")->set('lease_token = NULL')
                 ->set('lease_until = NULL')->set('finished_at = UTC_TIMESTAMP(6)')
-                ->where('id = ' . $id)->where('lease_token = ' . $this->db->quote($token));
+                ->where('id = ' . $id)->where('lease_token = ' . $this->db->quote($token))
+                ->where('lease_until > UTC_TIMESTAMP(6)');
             $this->db->setQuery($update)->execute();
             ++$failed;
         }
