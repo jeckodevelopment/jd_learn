@@ -1,3 +1,5 @@
+**CERT-G — candidato:** verificare esiti non mutativi, recupero puntuale e ACL; CERT-F integrato in #1223 con CI 4/4 verde. Restano CERT-H/I.
+
 **CERT-F — candidato:** verificare immutabilità del logo, deduplicazione e rendering differito; successivi CERT-G/H/I. CERT-E integrato in #1221, CI 4/4 verde.
 
 **CERT-E — candidato:** verificare la CI e riconciliare il criterio dedicato prima della chiusura del lotto. Restano CERT-F/G/H/I secondo la specifica approvata; nessun esito manuale dichiarato.

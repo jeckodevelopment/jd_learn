@@ -3451,3 +3451,7 @@ Collaudo manuale in attesa: su Joomla di prova eseguire un backup coerente di da
 ## CERT-F — logo immutabile all'emissione
 
 **Collaudo manuale da eseguire:** configurare logo A, emettere un attestato senza scaricarlo, sostituire/rimuovere la sorgente; scaricare e rigenerare, verificando logo A, seriale e snapshot immutati. Emettere due attestati con A, verificare un solo file raster con SHA-256 in media/com_jlms/certificate-resources/logos/. Provare logo B, assenza di logo, checksum errato, file mancante e risorsa symlink; non sostituire mai la risorsa storica con la configurazione corrente. Se acquisizione all'emissione fallisce, conservare il completamento, non emettere un attestato incompleto, verificare diagnostica e recupero esplicito. Non eseguito.
+
+## CERT-G — integrità e recupero puntuale
+
+**Collaudo manuale da eseguire:** aprire Diagnostica con ACL certificati e avviare verifica. Controllare totale, conteggi pagina, paginazione e assenza di dati personali. Simulare separatamente file assente, checksum incongruente, tag GCM alterato/secret cambiato e storage indisponibile, metadati errati, logo storico mancante; distinguere pending e revocato. Controllare che la verifica non crei directory, guardie, asset o audit di rigenerazione. Per PDF recuperabile aprire il dettaglio e rigenerare con conferma e motivazione; confrontare seriale, snapshot, revisione, vecchio e nuovo asset e audit. Ripetere con ACL revocata. Nessun recupero automatico o massivo in CERT-G; il guasto generale di storage va risolto prima. Non eseguito.
