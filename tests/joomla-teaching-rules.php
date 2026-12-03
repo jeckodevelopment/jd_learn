@@ -106,7 +106,7 @@ if ($mode === 'certificate-replay-worker') {
 if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
  // File backup is independent from the SQL-only snapshots. A ready PDF must
  // survive the loss and restoration of its guarded encrypted storage blob.
-    $pdf = $db->setQuery("SELECT c.id AS certificate_id,c.course_version_id,c.issued_at AS certificate_issued_at," .
+    $pdf = $db->setQuery("SELECT c.id AS certificate_id,c.enrollment_id,c.course_version_id,c.issued_at AS certificate_issued_at," .
      "d.id AS document_id,d.serial,d.issued_at AS document_issued_at,d.status AS document_status," .
      "d.identity_snapshot_json,d.template_snapshot_json,d.pdf_asset_id,a.* FROM #__jlms_certificate_documents d " .
      "JOIN #__jlms_certificates c ON c.id=d.certificate_id " .
