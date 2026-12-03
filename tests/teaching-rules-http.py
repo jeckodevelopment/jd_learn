@@ -70,7 +70,7 @@ try:
     status, meta, body = response.status, response.headers, response.read()
   except HTTPError as error:
    status, meta, body = error.code, error.headers, error.read()
-  expect(status == expected, f'Certificate {method} expected {expected}, received {status}')
+  expect(status == expected, f'Certificate {method} expected {expected}, received {status}: {re.sub(r\"<[^>]+>\", \" \", body.decode(errors=\"replace\"))[-600:]}')
   return meta, body
  meta, pdf = pdf_request()
  expect(pdf.startswith(b'%PDF-') and hashlib.sha256(pdf).hexdigest() == f['certificate_sha256'], 'GET serves the original PDF bytes')
