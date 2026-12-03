@@ -56,10 +56,11 @@ for kind, handler in {
     "jlms.quiz.expire": "expireQuizzes",
     "jlms.materials.cleanup": "cleanupMaterials",
     "jlms.mail.dispatch": "dispatchMail",
+    "jlms.certificates.recovery": "recoverCertificates",
 }.items():
     assert re.search(r"'" + re.escape(kind) + r"'\s*=>\s*\[[^\]]*'method'\s*=>\s*'" + handler + r"'", task), (kind, handler)
     assert re.search(r"protected\s+function\s+" + re.escape(handler) + r"\(\s*ExecuteTaskEvent\s+\$event\s*\)\s*:\s*int\b", task), handler
-assert task.count("logTask(") == 3, "Task logging requires review for PII/secrets"
+assert task.count("logTask(") == 4, "Task logging requires review for PII/secrets"
 
 # Verify callback-limited SMTP dispatch, quiz expiry and protected orphan cleanup.
 for path, fragment in [
@@ -84,7 +85,7 @@ media = (ROOT / "component/site/src/Controller/MediaController.php").read_text(e
 assert "['GET', 'HEAD']" in media and "Cache-Control" in media
 assert "getLocalVideoService()->delivery(" in media and "getLocalVideoService()->previewDelivery(" in media
 assert "CurriculumService::id(" in media and "MaterialDownload::send(" in media
-print("SEC-P1 plugin/task/media review gate: 10 plugin classes, 3 Scheduler tasks, bounded workers, controlled streaming entrypoint")
+print("SEC-P1 plugin/task/media review gate: 10 plugin classes, 4 Scheduler tasks, bounded workers, controlled streaming entrypoint")
 
 # CORE-14: category-triggered Finder refresh must remain bounded and complete.
 # The semantic Joomla integration is exercised separately in the CI matrices.
