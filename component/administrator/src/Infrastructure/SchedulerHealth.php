@@ -19,6 +19,7 @@ final class SchedulerHealth
         'jlms.quiz.expire' => 'COM_JLMS_SCHEDULER_QUIZ',
         'jlms.materials.cleanup' => 'COM_JLMS_SCHEDULER_MATERIALS',
         'jlms.mail.dispatch' => 'COM_JLMS_SCHEDULER_MAIL',
+        'jlms.certificates.recovery' => 'COM_JLMS_SCHEDULER_CERTIFICATES',
     ];
 
     public static function inspect(DatabaseInterface $db, ?\DateTimeImmutable $now = null): array
