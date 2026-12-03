@@ -74,7 +74,8 @@ try:
   title = re.search(r'<title[^>]*>(.*?)</title>', response_text, re.I | re.S)
   alerts = re.findall(r'<(?:div|p)[^>]*class=[\"\'][^\"\']*alert[^\"\']*[\"\'][^>]*>(.*?)</(?:div|p)>', response_text, re.I | re.S)
   clean_title = re.sub(r'<[^>]+>', ' ', title.group(1)).strip() if title else ''
-  detail = 'title=' + clean_title + '; alerts=' + str(len(alerts)) + '; location=' + meta.get('Location', '')
+  alert_text = re.sub(r'<[^>]+>', ' ', alerts[0]).strip() if alerts else ''
+  detail = 'title=' + clean_title + '; alerts=' + str(len(alerts)) + '; alert=' + alert_text[:300] + '; location=' + meta.get('Location', '')
   if status != expected:
    detail += '; body=' + re.sub(r'\\s+', ' ', re.sub(r'<[^>]+>', ' ', response_text)).strip()[-3000:]
   expect(status == expected, f'Certificate {method} expected {expected}, received {status}: {detail}')
