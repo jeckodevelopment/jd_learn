@@ -2627,7 +2627,7 @@
           ".github/workflows/ci.yml"
         ],
         "review": {
-          "reason": "PR #1232 e PR #1233 integrate il recupero selettivo come job persistito, con anteprima esatta, conferma POST/CSRF, ACL ricalcolata, checkpoint, retry e Scheduler. I test nativi coprono PDF anomali, salti dei PDF integri, revoca/revisione e replay idempotente. CI completa verde sulla testa post-merge: run #47230042004; gate requisiti #472300420? (da registrare con verifica finale). Il collaudo sul sito Joomla reale resta distinto e pendente.",
+          "reason": "PR #1232 e PR #1233 integrate il recupero selettivo come job persistito, con anteprima esatta, conferma POST/CSRF, ACL ricalcolata, checkpoint, retry e Scheduler. I test nativi coprono PDF anomali, salti dei PDF integri, revoca/revisione e replay idempotente. CI completa verde sulla testa post-merge: run #47230042004 e gate CSV #47228909053; gate CSV #47228909053. Il collaudo sul sito Joomla reale resta distinto e pendente.",
           "references": [
             "component/administrator/src/Application/CertificateService.php#adminBulkPreview",
             "component/administrator/src/Application/CertificateService.php#processCertificateJobs",
