@@ -138,4 +138,7 @@ try:
  print(json.dumps({'teaching_rules_http_checks':checks,'status':'passed'}))
 except Exception:
  log.flush();log.seek(0);print(log.read()[-8000:],file=sys.stderr);raise
-finally:server.terminate();server.wait(timeout=5);log.close()
+finally:
+ subprocess.check_call(['php',str(Path(__file__).with_name('joomla-teaching-rules.php')),str(root),
+  'restore-storage-config'])
+ server.terminate();server.wait(timeout=5);log.close()
