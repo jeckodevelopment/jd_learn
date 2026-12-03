@@ -340,11 +340,14 @@ $schedulerHealthKeys = [
                             );
                             ?>
                             <td><a href="<?= $this->escape($jobUrl) ?>"><?= (int) $job['id'] ?></a></td>
-                            <td><?= $this->escape(Text::_($job['mode'] === 'full'
-                                ? 'COM_JLMS_CERT_BULK_MODE_FULL' : 'COM_JLMS_CERT_BULK_MODE_SELECTIVE')) ?></td>
-                            <td><?= $this->escape(
-                                Text::_('COM_JLMS_CERT_BULK_STATUS_' . strtoupper($job['status']))
-                                ) ?></td>
+                            <?php
+                            $modeKey = $job['mode'] === 'full'
+                                ? 'COM_JLMS_CERT_BULK_MODE_FULL'
+                                : 'COM_JLMS_CERT_BULK_MODE_SELECTIVE';
+                            $statusKey = 'COM_JLMS_CERT_BULK_STATUS_' . strtoupper($job['status']);
+                            ?>
+                            <td><?= $this->escape(Text::_($modeKey)) ?></td>
+                            <td><?= $this->escape(Text::_($statusKey)) ?></td>
                             <td><?= (int) $job['done'] ?> / <?= (int) $job['total'] ?></td>
                         </tr>
                     <?php endforeach; ?>
