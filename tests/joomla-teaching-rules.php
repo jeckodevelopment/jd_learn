@@ -503,6 +503,74 @@ ruleExpect(
     'Repeated download preserves the original private PDF asset'
 );
 
+// CERT-03: protected PDF errors must fail closed without modifying issuance.
+$certificateRootId = (int) $renderedDocument->certificate_id;
+$assetPath = $storageRoot . DIRECTORY_SEPARATOR . $storedAsset->storage_key;
+$assertUnavailable = static function (callable $download, string $message): void {
+    try {
+        $file = $download();
+        fclose($file['handle']);
+    } catch (\RuntimeException $error) {
+        ruleExpect(
+            $error->getMessage() === 'COM_JLMS_STORAGE_UNAVAILABLE' && $error->getCode() === 503,
+            $message
+        );
+        return;
+    }
+    throw new \RuntimeException($message . ': unexpectedly served a PDF');
+};
+$downloads = [
+    static fn(): array => $certificateService->download($actor, $oldEnrollment),
+    static fn(): array => $certificateService->adminDownload($actor, $certificateRootId),
+];
+$db->transactionStart();
+try {
+    $db->setQuery("UPDATE #__jlms_assets SET status='quarantine' WHERE id=" . (int) $storedAsset->id)->execute();
+    foreach ($downloads as $download) {
+        $assertUnavailable($download, 'CERT-03: non-ready PDF assets are never served');
+    }
+    $db->setQuery(
+        "UPDATE #__jlms_assets SET status='ready', mime_type='application/octet-stream' WHERE id="
+        . (int) $storedAsset->id
+    )->execute();
+    foreach ($downloads as $download) {
+        $assertUnavailable($download, 'CERT-03: mismatched MIME types are never served');
+    }
+} finally {
+    $db->transactionRollback();
+}
+$temporaryAsset = $assetPath . '.ci-hold';
+ruleExpect(rename($assetPath, $temporaryAsset), 'Disposable fixture can simulate missing file');
+try {
+    foreach ($downloads as $download) {
+        $assertUnavailable($download, 'CERT-03: missing PDF is not served');
+    }
+    file_put_contents($assetPath, substr($rawAsset, 0, -1) . chr(ord(substr($rawAsset, -1)) ^ 1));
+    foreach ($downloads as $download) {
+        $assertUnavailable($download, 'CERT-03: tampered encrypted PDF fails authentication');
+    }
+} finally {
+    if (is_file($assetPath)) {
+        unlink($assetPath);
+    }
+    rename($temporaryAsset, $assetPath);
+}
+ruleExpect(
+    (array) ruleRow('certificate_documents', (int) $renderedDocument->id) === (array) $renderedDocument,
+    'CERT-03: download failures preserve the issued document and asset reference'
+);
+foreach ($downloads as $download) {
+    $file = $download();
+    try {
+        ruleExpect(
+            hash('sha256', stream_get_contents($file['handle'])) === (string) $storedAsset->sha256,
+            'CERT-03: restored file downloads with unchanged checksum'
+        );
+    } finally {
+        fclose($file['handle']);
+    }
+}
+
 $serviceSource = file_get_contents(JPATH_ADMINISTRATOR . '/components/com_jlms/src/Application/CertificateService.php');
 $sourceTokens = token_get_all((string) $serviceSource);
 $temporaryCalls = array_filter($sourceTokens, static fn($token): bool => is_array($token)

@@ -123,3 +123,6 @@ La regressione Joomla di `QuizReviewService` ricostruisce una proiezione di comp
 
 
 La migrazione esplicita fra versioni didattiche con equivalenze complete può produrre una nuova iscrizione completata. Dopo la persistenza delle equivalenze l'emittente condiviso verifica i gate ordinari per la nuova versione: apprendimento, completamento reale e attestati abilitati. L'eventuale documento di destinazione ha identità e codice distinti; l'attestato sorgente non è attribuito alla destinazione, spostato o rigenerato. Migrazione sospesa o incompleta non emette; replay mantiene la stessa iscrizione e documento. Collaudo manuale in attesa.
+
+
+Il rendering differito tratta lo snapshot JSON invalido come indisponibilità controllata (503), con log operativo senza dati personali. Il download amministrativo chiude l'handle se fallisce l'audit. Le prove disposable verificano che asset non pronti, MIME errato, file mancante e contenuto cifrato alterato non siano serviti; il ripristino conserva checksum e documento. Restano da verificare gli header HTTP e le varianti di impaginazione.

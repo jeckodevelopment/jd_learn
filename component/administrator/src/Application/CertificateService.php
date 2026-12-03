@@ -338,8 +338,13 @@ final class CertificateService
 
     private function renderPending(object $record, int $userId, int $enrollmentId): void
     {
-        $identity = json_decode((string) $record->identity_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
-        $template = json_decode((string) $record->template_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
+        try {
+            $identity = json_decode((string) $record->identity_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
+            $template = json_decode((string) $record->template_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
+        } catch (\JsonException $error) {
+            $this->logRenderFailure('snapshot', $error);
+            throw new \RuntimeException('COM_JLMS_CERTIFICATE_UNAVAILABLE', 503);
+        }
         if (!is_array($identity) || !is_array($template)) {
             throw new \RuntimeException('COM_JLMS_CERTIFICATE_UNAVAILABLE', 503);
         }
@@ -583,8 +588,17 @@ final class CertificateService
             throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
         }
         $handle = $this->storage->open($asset);
-        $this->recordCertificateAudit((int) $record->certificate_id, (int) $record->document_id, (int) $identity
-            ->id, 'admin_download');
+        try {
+            $this->recordCertificateAudit(
+                (int) $record->certificate_id,
+                (int) $record->document_id,
+                (int) $identity->id,
+                'admin_download'
+            );
+        } catch (\Throwable $error) {
+            fclose($handle);
+            throw $error;
+        }
         return ['handle' => $handle, 'size' => (int) $asset->byte_size, 'mime' => 'application/pdf',
             'name' => 'certificate-' . (string) $record->serial . '.pdf', 'etag' => '"' . (string) $asset
                 ->sha256 . '"'];
