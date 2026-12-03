@@ -124,11 +124,12 @@ if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
     ruleExpect(preg_match('/\A[a-f0-9]{64}\.php\z/D', (string)$pdf->storage_key) === 1
      && is_file($path) && !is_link($path), 'PDF is a managed opaque regular file');
     $manifest = dirname($root) . '/aut04-pdf-file-manifest.json';
+    $certificateId = (int) $pdf->certificate_id;
     $auditQuery = $db->createQuery()
         ->select('id, certificate_id, document_id, actor_user_id, action, context_json, created_at')
         ->from('#__jlms_certificate_audit')
         ->where('certificate_id = :certificate')
-        ->bind(':certificate', (int) $pdf->certificate_id, \Joomla\Database\ParameterType::INTEGER)
+        ->bind(':certificate', $certificateId, \Joomla\Database\ParameterType::INTEGER)
         ->order('id ASC');
     $auditRows = $db->setQuery($auditQuery)->loadAssocList();
     ruleExpect(
