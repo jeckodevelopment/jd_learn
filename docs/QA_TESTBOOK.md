@@ -3437,3 +3437,7 @@ Collaudo manuale in attesa: su installazione disposable scaricare un attestato v
 ## CERT-03 — contratto HTTP del download amministrativo
 
 Verifica automatica: `tests/teaching-rules-http.py` controlla PDF e checksum, GET, HEAD, Range, If-Range, cache privata, noindex, nosniff, MIME e Content-Disposition; POST, ID e range invalidi non devono restituire PDF. Collaudo manuale in attesa su Joomla disposable.
+
+## CERT-E — separazione fisica dei PDF degli attestati
+
+**Collaudo manuale da eseguire, non attestato:** su Joomla disposable, con storage automatico e poi con root privata esterna, completare un corso con attestati abilitati e scaricare il PDF come studente. Verificare che il nuovo asset abbia una chiave relativa certificates/ con nome casuale, file nella sottocartella dedicata e checksum del PDF scaricato uguale a quello registrato. Ripetere download e rigenerazione amministrativa: seriale e snapshot invariati; nuovo asset, quando rigenerato, nella stessa sottocartella. Accedere come ospite e come altro studente: nessun PDF. Controllare che i materiali didattici esistenti non siano spostati né modificati; nessun processo di migrazione o cancellazione dei vecchi PDF. Simulare una sottocartella certificates non valida (file o symlink) e verificare errore controllato senza scrittura altrove. Ripristinare la configurazione originale al termine. I casi di recupero massivo appartengono ai lotti CERT-G/H, non a CERT-E.
