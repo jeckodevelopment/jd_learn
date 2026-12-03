@@ -186,7 +186,8 @@ $schedulerHealthKeys = [
                                     <?php if ($item['recoverable']) : ?>
                                         <?php
                                         $recoveryUrl = \Joomla\CMS\Router\Route::_(
-                                            'index.php?option=com_jlms&view=certificate&id=' . (int) $item['id']
+                                            'index.php?option=com_jlms&view=certificate&id=' . (int) $item['id'],
+                                            false
                                         );
                                         ?>
                                         <a class="btn btn-sm btn-outline-primary"
@@ -203,7 +204,8 @@ $schedulerHealthKeys = [
                 <?php if ($integrity['offset'] > 0) : ?>
                     <?php
                     $pageUrl = \Joomla\CMS\Router\Route::_(
-                        $scanUrl . '&cert_offset=' . max(0, $integrity['offset'] - $integrity['limit'])
+                        $scanUrl . '&cert_offset=' . max(0, $integrity['offset'] - $integrity['limit']),
+                        false
                     );
                     ?>
                     <a class="btn btn-outline-secondary" href="<?= $this->escape($pageUrl) ?>">
@@ -213,7 +215,8 @@ $schedulerHealthKeys = [
                 <?php if ($integrity['offset'] + $integrity['limit'] < $integrity['total']) : ?>
                     <?php
                     $pageUrl = \Joomla\CMS\Router\Route::_(
-                        $scanUrl . '&cert_offset=' . ($integrity['offset'] + $integrity['limit'])
+                        $scanUrl . '&cert_offset=' . ($integrity['offset'] + $integrity['limit']),
+                        false
                     );
                     ?>
                     <a class="btn btn-outline-secondary" href="<?= $this->escape($pageUrl) ?>">
