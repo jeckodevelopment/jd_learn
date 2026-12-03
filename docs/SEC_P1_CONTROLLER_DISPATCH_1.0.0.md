@@ -32,7 +32,7 @@
 | Administrator | Curriculum | createversion, restoreversion, saveteachingrules, transition, duplicatecourse, saveorder | Lock, snapshot e ACL corso; matrice completa pendente |
 | Administrator | Quizextend | apply | ACL e modifica tempo; matrice completa pendente |
 | Administrator | Quizreview | cancel | ACL e revoca tentativo; matrice completa pendente |
-| Administrator | Certificate | download, regenerate, recoverhistorical, recovermissing | ACL specifica e file privati; prove negative mirate, E2E pendente |
+| Administrator | Certificate | download, regenerate, recoverhistorical, recovermissing, previewbulk, queuebulk | Nuovi endpoint POST/CSRF con anteprima sessionale; ACL ricalcolata nel servizio; CI e prova E2E pendenti |
 | Administrator | Questionbank | save, checkout, checkin, duplicate, delete, trash, restore | Test metodo/CSRF mirati; ACL/oggetto completi pendenti |
 | Administrator | Coursemessage | preview, test, queue | Destinatari cross-course e CAS; prove mirate, SMTP/HTTP pendenti |
 | Administrator | Coursepreview | playback | Preview autore per corso; matrice completa pendente |
