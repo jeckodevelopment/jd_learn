@@ -388,7 +388,7 @@ try:
  _,diagnostics,_=request(admin,'/administrator/index.php?option=com_jlms&view=dashboard&layout=diagnostics')
  expect('id="jlms-certificate-bulk-recovery"' in diagnostics,'certificate recovery controls are available to a certificate administrator')
  expect('task=certificate.previewbulk' in diagnostics and 'name="mode"' in diagnostics and 'name="reason"' in diagnostics,'bulk recovery starts from an explicit preview form')
- expect('name="token"' in diagnostics,'certificate bulk preview includes Joomla CSRF token')
+ expect(any(re.fullmatch(r'[a-f0-9]{32}',name) and value=='1' for form in Page(diagnostics).forms for name,value in form['fields'].items()),'certificate bulk preview includes Joomla CSRF token')
  _,html,_=request(admin,'/administrator/index.php?option=com_menus&task=item.edit&id='+str(f['menus']['en-GB']))
  expect('My courses'in html or'My Courses'in html,'native menu manager recognizes dashboard layout metadata')
  expect(json.loads(fixture('snapshot'))==before,'dashboard and resume GETs do not alter enrollment progress or consume attempts')
