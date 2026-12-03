@@ -98,6 +98,7 @@ try:
  for range_value in ('bytes=999999999-', 'bytes=8-2', 'bytes=0-1,4-5'):
   error_meta, error_body = pdf_request(headers={'Range':range_value}, expected=416)
   expect(not error_body.startswith(b'%PDF-') and error_meta.get_content_type() != 'application/pdf', 'Invalid range never exposes PDF bytes')
+  expect(error_meta.get('Content-Range') == 'bytes */' + str(len(pdf)), 'Unsatisfied range reports the current representation length')
  for method, target, status in (
   ('POST', certificate_path, 405),
   ('GET', certificate_path + 'invalid', 400),
@@ -105,6 +106,9 @@ try:
  ):
   error_meta, error_body = pdf_request(method, target=target, expected=status)
   expect(not error_body.startswith(b'%PDF-') and error_meta.get_content_type() != 'application/pdf', 'Error response does not deliver PDF')
+  expect('no-store' in error_meta.get('Cache-Control', '') and 'private' in error_meta.get('Cache-Control', ''), 'Error response remains private and uncached')
+  if status == 405:
+   expect(error_meta.get('Allow') == 'GET, HEAD', 'Method error advertises the accepted download methods')
  path='/administrator/index.php?option=com_jlms&view=curriculum&id='+str(f['course'])+'&version_id='+str(f['version'])+'&edit_rules=1'
  before=state();_,html=request(path);command=form(html,'curriculum.saveTeachingRules')
  expect('id="jlms-teaching-rules-form"' in html and command['fields']['jform[video_threshold]']=='50.25','Native form shows exact persisted threshold')
