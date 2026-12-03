@@ -1,16 +1,4 @@
-**JD Learn 0.64.53-dev — CERT-02/04:** la migrazione esplicita con equivalenze complete invoca l'emittente condiviso dopo la persistenza del completamento di destinazione nella stessa transazione. Nuova emissione distinta e soggetta ai gate ordinari; documento sorgente immutato. Regressione Joomla su destinazione abilitata e replay. CI e collaudo manuale pendenti; requisiti ancora parziali.
-
-**JD Learn 0.64.52-dev — CERT-02/04:** regressione Joomla sul produttore di revisione quiz: proiezione di completamento mancante ricostruita da un tentativo valido, anteprima senza emissione, rollback su errore audit, emissione unica alla conferma, replay immutabile e blocco della revisione distruttiva dopo emissione. CI e collaudo manuale pendenti; requisiti ancora parziali.
-
-**JD Learn 0.64.51-dev — CERT-02/04:** controllo della chiave unica prima della lettura delle configurazioni mutabili; regressioni Joomla su corso testuale, lezione facoltativa, completamenti obbligatori concorrenti, emissione unica e replay immutabile anche con configurazione corrente invalida. CI e collaudo manuale pendenti; requisiti ancora parziali.
-
-**JD Learn 0.64.50-dev — CERT-02/04:** il produttore video delega l'eleggibilità all'emittente condiviso; regressioni Joomla sulla pubblicazione nativa con attestati abilitati, assenza di emissione prima della soglia, emissione unica alla soglia e immutabilità del documento dopo replay e ulteriore progresso. CI e collaudo manuale pendenti; requisiti ancora parziali.
-
-**JD Learn 0.64.49-dev — CERT-02/04:** allineata l'eleggibilità della diagnosi e del recupero attestati al completamento persistito e alla versione pubblicata del corso; regressioni Joomla sulla diagnosi e sul quiz valutato (fallimento, emissione dopo superamento, replay e scadenza con documento immutato). CI e collaudo manuale pendenti; requisiti ancora parziali.
-
-**JD Learn 0.64.48-dev — CERT-02/04:** emissione consentita soltanto con completamento persistito, totale obbligatorio positivo e raggiunto, versione pubblicata appartenente al corso; timestamp dello snapshot letto dal database. Regressioni Joomla sui completamenti incompleti, sul totale zero e sulla versione in bozza. CI e collaudo manuale pendenti; requisiti ancora parziali.
-
-**JD Learn 0.64.47-dev — CERT-02/04:** emissione attestati serializzata sulla riga iscrizione e lettura corrente del vincolo univoco nella transazione del producer, anche se il producer ha già aperto uno snapshot precedente; regressione Joomla con recupero amministrativo da un processo separato e replay senza nuovi documenti o modifica degli snapshot. CI e collaudo manuale pendenti; requisiti ancora parziali.
+**CERT-02 e CERT-04 — riconciliazione PR #1214 (runtime 0.64.53-dev):** completati sul piano software 2/2 criteri per ciascun requisito nel perimetro 1.0.0, sulla base delle PR #1207–#1213 integrate e verificate. Sviluppo documentato 67,57% (527 criteri implementati, 224 non verificabili, 6 lacune); accettazione manuale Joomla invariata al 4,67% e non eseguita per i due requisiti. Nessuna modifica runtime. Gate documentale della riconciliazione da verificare.
 
 **JD Learn 0.64.46-dev — SCR-02:** la ricollocazione esplicita richiede un riepilogo delle dipendenze ancora valido; token HMAC associato a utente, categoria e membership dei riferimenti diretti, confronto dei record bloccati nella transazione e rifiuto HTTP 409 dei riepiloghi obsoleti o mancanti. Regressioni su sostituzione a parità di conteggio e nessuna mutazione; CI e collaudo manuale pendenti. SCR-02 resta parziale.
 
