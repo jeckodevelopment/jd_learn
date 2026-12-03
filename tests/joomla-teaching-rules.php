@@ -76,8 +76,10 @@ $mode = $argv[2] ?? '';
 
 if ($mode === 'restore-storage-config') {
     $f = json_decode(file_get_contents($fixture), true, 32, JSON_THROW_ON_ERROR);
-    $extension = $db->setQuery("SELECT extension_id, params FROM #__extensions WHERE "
-        . "type='component' AND element='com_jlms'")->loadObject();
+    $extension = $db->setQuery(
+        "SELECT extension_id, params FROM #__extensions WHERE "
+            . "type='component' AND element='com_jlms'"
+    )->loadObject();
     if (!$extension || !array_key_exists('previous_material_root', $f)) {
         throw new \RuntimeException('Teaching rules storage fixture cannot restore component configuration.');
     }
