@@ -13,6 +13,9 @@ view = (ROOT / "component/administrator/src/View/Mailvariables/HtmlView.php").re
 expected_admin = {
     "adminUnissuedCompletions",
     "adminIntegrity",
+    "adminBulkPreview",
+    "adminBulkQueue",
+    "adminBulkStatus",
     "adminRecoverHistorical",
     "adminRecoverMissing",
     "adminList",
@@ -35,4 +38,4 @@ for needle in ("new User($userId)", "$actor->clearAccessRights()", "$actor->bloc
     assert needle in guard, ("Fresh certificate ACL regression", needle)
 assert "CourseEditorAccess::fresh($app->getIdentity())" in view, "Mail variables guide must refresh Joomla ACL"
 assert "$app->getIdentity()->authorise(" not in view, "Mail guide trusts stale identity"
-print("SEC-P1: fresh ACL required on all eight certificate-admin operations and mail guide")
+print("SEC-P1: fresh ACL required on all eleven certificate-admin operations and mail guide")
