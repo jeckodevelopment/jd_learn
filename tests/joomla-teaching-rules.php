@@ -119,7 +119,7 @@ if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
         static fn()=>$certificateParams
     );
     $path = $storage->root() . DIRECTORY_SEPARATOR . $pdf->storage_key;
-    ruleExpect(preg_match('/\A[a-f0-9]{64}\.php\z/D', (string)$pdf->storage_key) === 1
+    ruleExpect(preg_match('~\Acertificates/[a-f0-9]{64}\.php\z~D', (string)$pdf->storage_key) === 1
      && is_file($path) && !is_link($path), 'PDF is a managed opaque regular file');
     $manifest = dirname($root) . '/aut04-pdf-file-manifest.json';
     if ($mode === 'asset-checkpoint') {
@@ -499,7 +499,7 @@ ruleExpect(
 
 $storedAsset = ruleRow('assets', (int)$renderedDocument->pdf_asset_id);
 ruleExpect(
-    preg_match('/\\A[a-f0-9]{64}\\.php\\z/D', (string)$storedAsset->storage_key) === 1,
+    preg_match('~\\Acertificates/[a-f0-9]{64}\\.php\\z~D', (string)$storedAsset->storage_key) === 1,
     'Shared-hosting storage uses an opaque guarded PHP filename by default'
 );
 $storageRoot = (new \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage(static fn()
@@ -595,6 +595,84 @@ foreach ($downloads as $download) {
     } finally {
         fclose($file['handle']);
     }
+}
+
+// CERT-E: generated PDFs occupy a dedicated namespace in both storage modes.
+$certificateStorage = new
+    \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage(static fn()=>$certificateParams);
+$readPdf = $certificateStorage->open($storedAsset);
+try {
+    $certificateBytes = stream_get_contents($readPdf);
+} finally {
+    fclose($readPdf);
+}
+ruleExpect(
+    is_string($certificateBytes) && hash('sha256', $certificateBytes) === (string) $storedAsset->sha256,
+    'CERT-E: managed certificate key resolves to original PDF bytes'
+);
+$forged = clone $storedAsset;
+$forged->storage_key = 'certificates/../' . basename($storedAsset->storage_key);
+try {
+    $opened = $certificateStorage->open($forged);
+    fclose($opened);
+    throw new \LogicException('Traversal key accepted');
+} catch (\RuntimeException $error) {
+    ruleExpect($error->getCode() === 503, 'CERT-E: traversal rejected');
+}
+ruleExpect(!$certificateStorage->remove($forged), 'CERT-E: traversal removal rejected');
+$externalRoot = dirname(JPATH_ROOT) . '/jlms-cert-e-' . bin2hex(random_bytes(8));
+ruleExpect(mkdir($externalRoot, 0700), 'CERT-E: disposable external root available');
+$externalParams = clone $certificateParams;
+$externalParams->set('material_storage_root', $externalRoot);
+$externalStorage = new
+    \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage(static fn()=>$externalParams);
+try {
+    ruleExpect(symlink($externalRoot, $externalRoot . '/certificates'), 'CERT-E: create symlink probe');
+    try {
+        $externalStorage->stageGeneratedPdf($certificateBytes);
+        throw new \LogicException('Symlink directory accepted');
+    } catch (\RuntimeException $error) {
+        ruleExpect($error->getCode() === 503, 'CERT-E: symlink certificate directory rejected');
+    } finally {
+        unlink($externalRoot . '/certificates');
+    }
+    $externalPdf = (object) $externalStorage->stageGeneratedPdf($certificateBytes);
+    ruleExpect(
+        preg_match('~\Acertificates/[a-f0-9]{64}\.blob\z~D', $externalPdf->storage_key) === 1
+        && is_file($externalRoot . '/' . $externalPdf->storage_key),
+        'CERT-E: external certificate uses dedicated subdirectory'
+    );
+    $material = (object) $externalStorage->stage($externalRoot . '/' . $externalPdf->storage_key, 'sample.pdf');
+    ruleExpect(
+        preg_match('~\A[a-f0-9]{64}\.blob\z~D', $material->storage_key) === 1
+        && is_file($externalRoot . '/' . $material->storage_key),
+        'CERT-E: ordinary material storage layout is unchanged'
+    );
+    $opened = $externalStorage->open($externalPdf);
+    try {
+        ruleExpect(
+            stream_get_contents($opened) === $certificateBytes,
+            'CERT-E: external PDF opens with original bytes'
+        );
+    } finally {
+        fclose($opened);
+    }
+    ruleExpect(
+        $externalStorage->remove($externalPdf) && is_file($externalRoot . '/' . $material->storage_key),
+        'CERT-E: removing generated PDF does not remove ordinary material'
+    );
+    ruleExpect($externalStorage->remove($material), 'CERT-E: ordinary material removal remains functional');
+} finally {
+    foreach (glob($externalRoot . '/certificates/*') ?: [] as $testFile) {
+        unlink($testFile);
+    }
+    if (is_dir($externalRoot . '/certificates')) {
+        rmdir($externalRoot . '/certificates');
+    }
+    foreach (glob($externalRoot . '/*') ?: [] as $testFile) {
+        unlink($testFile);
+    }
+    rmdir($externalRoot);
 }
 
 $serviceSource = file_get_contents(JPATH_ADMINISTRATOR . '/components/com_jlms/src/Application/CertificateService.php');
