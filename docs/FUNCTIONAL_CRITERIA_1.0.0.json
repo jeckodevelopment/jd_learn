@@ -2537,16 +2537,17 @@
       {
         "id": "upgrade_backup",
         "label": "Backup e ripristino con attestati e log preservati",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "tests/joomla-dashboard.php",
-          "docs/QA_TESTBOOK.md"
+          "tests/joomla-teaching-rules.php",
+          ".github/workflows/ci.yml"
         ],
         "review": {
-          "reason": "La fixture retained verifica identità del certificato e download dopo upgrade. Non prova il ripristino di backup combinato di database, storage e audit.",
+          "reason": "La fixture AUT-04 esporta e ripristina lo schema Joomla disposable e il blob PDF cifrato. Confronta dopo il restore identità dell’attestato, enrollment/versione, seriale, date, snapshot immutabili, puntatore all’asset e righe complete di audit; verifica inoltre hash del file cifrato, hash PDF e download decifrato. L’accettazione manuale su backup del sito reale resta separata.",
           "references": [
-            "tests/joomla-dashboard.php#issued certificate identity and ownership survive package upgrade",
-            "docs/QA_TESTBOOK.md#backup e ripristino"
+            "tests/joomla-teaching-rules.php#asset-checkpoint",
+            "tests/joomla-teaching-rules.php#asset-retained",
+            ".github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence"
           ]
         }
       }

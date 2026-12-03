@@ -62,7 +62,7 @@ Un amministratore autorizzato può rigenerare il **solo file PDF** di un attesta
 
 La rigenerazione parte esclusivamente dallo snapshot dell'identità e del modello già persistito, non dai dati attuali del corso o dell'utente. Identificativo attestato, documento, codice, data e campi certificati restano invariati; cambia il puntatore alla risorsa privata del PDF con incremento di revisione. Il vecchio asset non viene eliminato durante l'operazione e l'audit registra motivo, vecchio/nuovo asset, checksum e revisione. In caso di errore l'operazione torna allo stato precedente; non vengono emesse nuove notifiche.
 
-**Residui di accettazione:** prova su Joomla dell'operazione e delle condizioni concorrenti/negative; test del ciclo backup/ripristino che comprenda sia database sia storage privato, inclusa verifica di integrità dei PDF.
+**Verifica automatica CERT-08/upgrade_backup:** la fixture AUT-04 confronta, dopo backup e ripristino reali nello schema disposable, identità dell’attestato, seriale, date, snapshot, documento, asset e righe di audit; ripristina anche il blob PDF cifrato e ne controlla checksum e decifratura. Il collaudo di backup/ripristino sul sito Joomla reale e la prova manuale della rigenerazione restano in attesa.
 
 ## LCM-01 — conservazione attestati dopo archiviazione del corso (PR #490 integrata, CI 4/4)
 

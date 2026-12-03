@@ -3437,3 +3437,9 @@ Collaudo manuale in attesa: su installazione disposable scaricare un attestato v
 ## CERT-03 — contratto HTTP del download amministrativo
 
 Verifica automatica: `tests/teaching-rules-http.py` controlla PDF e checksum, GET, HEAD, Range, If-Range, cache privata, noindex, nosniff, MIME e Content-Disposition; POST, ID e range invalidi non devono restituire PDF. Collaudo manuale in attesa su Joomla disposable.
+
+## CERT-08 — backup e ripristino di attestato, file e audit
+
+Verifica automatica AUT-04: prima del dump salvare l’identità completa dell’attestato, la versione/iscrizione, seriale, date, snapshot identità/template, documento, asset e righe di audit. Eseguire backup del database Joomla e del PDF cifrato, simulare perdita di righe e file, ripristinare entrambi e confrontare lo stato certificato, i log, gli hash del file cifrato e del PDF decifrato. Scaricare infine l’attestato tramite il servizio autorizzato. La fixture usa solo lo schema disposable CI.
+
+Collaudo manuale in attesa: su Joomla di prova eseguire un backup coerente di database, directory privata e secret Joomla; ripristinarli in ambiente isolato e verificare attestato, seriale, snapshot, audit e download. Non dichiarare riuscita la prova se il database è stato ripristinato senza il blob o senza il secret necessario a decifrarlo.
