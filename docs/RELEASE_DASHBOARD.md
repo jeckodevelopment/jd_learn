@@ -17,7 +17,7 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 | Corsi, versioni e pubblicazione | 9.35% | 80.33% | 0.00% | 0.00% | 0 | 13 |
 | Iscrizioni, lezioni e progressi | 8.88% | 75.00% | 5.26% | 0.00% | 0 | 15 |
 | Provider e fruizione video | 8.41% | 71.20% | 0.00% | 0.00% | 0 | 20 |
-| Materiali, quiz e attestati | 7.94% | 76.67% | 17.65% | 0.00% | 0 | 11 |
+| Materiali, quiz e attestati | 7.94% | 78.43% | 17.65% | 0.00% | 0 | 11 |
 | Email e notifiche | 6.07% | 71.15% | 15.38% | 0.00% | 0 | 10 |
 | Joomla, ACL e configurazione | 17.76% | 65.13% | 2.63% | 0.00% | 0 | 29 |
 | Privacy, sicurezza e compatibilità | 23.83% | 52.23% | 0.00% | 0.00% | 1 | 93 |
