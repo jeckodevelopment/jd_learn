@@ -926,6 +926,33 @@ final class CertificateService
         ];
     }
 
+    /** Sanitized, paginated administrative history; never returns payloads or personal data. */
+    public function adminBulkJobs(User $identity, int $limit = 20, int $offset = 0): array
+    {
+        $this->assertCertificateAdministrator($identity);
+        $limit = max(1, min(100, $limit));
+        $offset = max(0, min(1000000, $offset));
+        $query = $this->db->createQuery()->select('id,status,scope_json,progress_done,progress_total,created_at')
+            ->from('#__jlms_jobs')->where("kind = 'certificate_recovery'")->order('id DESC');
+        $rows = $this->db->setQuery($query, $offset, $limit)->loadObjectList();
+        $countQuery = $this->db->createQuery()->select('COUNT(*)')->from('#__jlms_jobs')
+            ->where("kind = 'certificate_recovery'");
+        $total = (int) $this->db->setQuery($countQuery)->loadResult();
+        $jobs = [];
+        foreach ($rows as $row) {
+            $scope = json_decode((string) $row->scope_json, true, 32, JSON_THROW_ON_ERROR);
+            $jobs[] = [
+                'id' => (int) $row->id,
+                'status' => (string) $row->status,
+                'mode' => (string) ($scope['mode'] ?? 'unknown'),
+                'done' => (int) $row->progress_done,
+                'total' => (int) $row->progress_total,
+                'created_at' => (string) $row->created_at,
+            ];
+        }
+        return ['items' => $jobs, 'total' => $total, 'limit' => $limit, 'offset' => $offset];
+    }
+
     /** Scheduler entry point: each document is fenced by both lease and original revision. */
     public function processCertificateJobs(int $limit = 5): array
     {

@@ -28,6 +28,9 @@ final class HtmlView extends BaseHtmlView
     public array $configurationDiagnostics = [];
     public bool $canInspectCertificates = false;
     public ?array $certificateIntegrity = null;
+    public array $certificateBulkJobs = [];
+    public ?array $certificateBulkPreview = null;
+    public ?array $certificateBulkStatus = null;
 
     public function display($tpl = null)
     {
@@ -352,7 +355,26 @@ final class HtmlView extends BaseHtmlView
                         Factory::getApplication()->getInput()->getUInt('cert_offset', 0)
                     );
             }
-            if (!$this->canViewProviders && !$this->canManageScheduler) {
+            if ($this->canInspectCertificates) {
+                $certificateService = Factory::getApplication()->bootComponent('com_jlms')->getCertificateService();
+                $this->certificateBulkJobs = $certificateService->adminBulkJobs(
+                    $actor,
+                    20,
+                    Factory::getApplication()->getInput()->getUInt('cert_job_offset', 0)
+                );
+                $previewToken = Factory::getApplication()->getInput()->getString('cert_bulk_preview', '');
+                if (preg_match('/\\A[a-f0-9]{32}\\z/D', $previewToken) === 1) {
+                    $preview = Factory::getApplication()->getSession()->get('jlms.cert.bulk.' . $previewToken);
+                    if (is_array($preview) && (int) ($preview['created'] ?? 0) >= time() - 900) {
+                        $this->certificateBulkPreview = $preview + ['token' => $previewToken];
+                    }
+                }
+                $jobId = Factory::getApplication()->getInput()->getUInt('cert_job_id', 0);
+                if ($jobId > 0) {
+                    $this->certificateBulkStatus = $certificateService->adminBulkStatus($actor, $jobId);
+                }
+            }
+            if (!$this->canViewProviders && !$this->canManageScheduler && !$this->canInspectCertificates) {
                 throw new \RuntimeException('JERROR_ALERTNOAUTHOR', 403);
             }
             $this->getDocument()->getToolbar()

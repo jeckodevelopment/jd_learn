@@ -16,6 +16,7 @@ expected_admin = {
     "adminBulkPreview",
     "adminBulkQueue",
     "adminBulkStatus",
+    "adminBulkJobs",
     "adminRecoverHistorical",
     "adminRecoverMissing",
     "adminList",

@@ -1,3 +1,9 @@
+## CERT-H — anteprima e accodamento del recupero attestati
+
+Verifica automatica: la suite dashboard HTTP controlla che gli amministratori autorizzati vedano la sezione di recupero, il modulo POST di anteprima e il token CSRF. La matrice PHP esegue i job persistiti e i controlli di scope/revisione, idempotenza, lease e retry.
+
+Collaudo manuale Joomla: In attesa. In Diagnostica, selezionare modalità e intervallo, inserire una motivazione, verificare conteggio/intervallo/modalità prima della conferma. Provare anteprima scaduta, CSRF mancante, accesso senza ACL e refresh dello stato paginato. Accodare un job con Scheduler attivo e verificare avanzamento, retry/ripresa, revoca di documento durante l’esecuzione e invarianti di seriale, audit e asset.
+
 ## CORE-11 — preview pubblica delle lezioni e content plugin
 
 Verifica automatica: tests/joomla-publication.php esegue il modello della preview su un corso pubblicato con lezione testuale esplicitamente selezionata. Il plugin di prova modifica il markup: il contenuto sicuro deve restare formattato e lo script deve essere rimosso. L’evento riceve solo id, text, catid, language e title; una lezione inesistente deve essere respinta prima del dispatch.
