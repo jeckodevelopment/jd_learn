@@ -3451,3 +3451,14 @@ Collaudo manuale in attesa: su Joomla di prova eseguire un backup coerente di da
 ## CERT-F — logo immutabile all'emissione
 
 **Collaudo manuale da eseguire:** configurare logo A, emettere un attestato senza scaricarlo, sostituire/rimuovere la sorgente; scaricare e rigenerare, verificando logo A, seriale e snapshot immutati. Emettere due attestati con A, verificare un solo file raster con SHA-256 in media/com_jlms/certificate-resources/logos/. Provare logo B, assenza di logo, checksum errato, file mancante e risorsa symlink; non sostituire mai la risorsa storica con la configurazione corrente. Se acquisizione all'emissione fallisce, conservare il completamento, non emettere un attestato incompleto, verificare diagnostica e recupero esplicito. Non eseguito.
+
+
+## CERT-H — recupero attestati con job persistiti
+
+Stato: test automatici della prima tranche in CI; collaudo operativo Joomla in attesa della seconda tranche UI.
+
+- Con job assente, eseguire il task Scheduler: non deve mutare attestati o asset.
+- Verificare che preview e scope siano legati alla revisione corrente e che una preview obsoleta venga rifiutata.
+- Verificare admission idempotente, lease con fencing, checkpoint, retry e replay audit dopo commit.
+- Verificare recupero selettivo solo degli asset anomali e rigenerazione completa esplicita; escludere pending e revocati.
+- Confermare che la seconda tranche applichi ACL fresca, CSRF, conferma esplicita e stato paginato senza esporre PII nei log.
