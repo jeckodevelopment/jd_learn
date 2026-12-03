@@ -173,7 +173,7 @@ final class CertificateController extends BaseController
                 false
             ));
         } catch (\\Throwable $error) {
-            $this->setMessage(Text::_($error->getMessage()), 'error');
+            $this->setMessage($this->bulkErrorMessage($error), 'error');
             $this->redirectToDiagnostics();
         }
     }
@@ -230,6 +230,23 @@ final class CertificateController extends BaseController
         if ((int) $this->input->server->get('CONTENT_LENGTH', 0, 'UINT') > 4096) {
             throw new \\RuntimeException('COM_JLMS_INVALID_INPUT', 413);
         }
+    }
+
+    private function bulkErrorMessage(\\Throwable $error): string
+    {
+        $known = [
+            'JERROR_ALERTNOAUTHOR', 'JINVALID_TOKEN_NOTICE', 'COM_JLMS_METHOD_NOT_ALLOWED',
+            'COM_JLMS_INVALID_INPUT', 'COM_JLMS_CERTIFICATE_REVISION_CONFLICT',
+            'COM_JLMS_CERT_BULK_ACTIVE', 'COM_JLMS_CERT_BULK_SCOPE_TOO_LARGE',
+            'COM_JLMS_CERTIFICATE_UNAVAILABLE', 'COM_JLMS_CERTIFICATE_AUDIT_FAILED',
+        ];
+        $message = $error->getMessage();
+        if (!in_array($message, $known, true)) {
+            Log::add('Certificate bulk recovery request failed; correlation='
+                . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
+            $message = 'COM_JLMS_SAVE_FAILED';
+        }
+        return Text::_($message);
     }
 
     private function redirectToDiagnostics(): void
