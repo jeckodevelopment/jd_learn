@@ -106,7 +106,9 @@ if ($mode === 'certificate-replay-worker') {
 if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
  // File backup is independent from the SQL-only snapshots. A ready PDF must
  // survive the loss and restoration of its guarded encrypted storage blob.
-    $pdf = $db->setQuery("SELECT d.id AS document_id,c.enrollment_id,a.* FROM #__jlms_certificate_documents d " .
+    $pdf = $db->setQuery("SELECT c.id AS certificate_id,c.course_version_id,c.issued_at AS certificate_issued_at," .
+     "d.id AS document_id,d.serial,d.issued_at AS document_issued_at,d.status AS document_status," .
+     "d.identity_snapshot_json,d.template_snapshot_json,d.pdf_asset_id,a.* FROM #__jlms_certificate_documents d " .
      "JOIN #__jlms_certificates c ON c.id=d.certificate_id " .
      "JOIN #__jlms_assets a ON a.id=d.pdf_asset_id " .
      "WHERE d.status='ready' AND a.mime_type='application/pdf' AND a.storage='local' " .
@@ -122,6 +124,27 @@ if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
     ruleExpect(preg_match('/\A[a-f0-9]{64}\.php\z/D', (string)$pdf->storage_key) === 1
      && is_file($path) && !is_link($path), 'PDF is a managed opaque regular file');
     $manifest = dirname($root) . '/aut04-pdf-file-manifest.json';
+    $auditQuery = $db->createQuery()->select('id, certificate_id, document_id, actor_user_id, action, context_json, created_at')
+        ->from('#__jlms_certificate_audit')
+        ->where('certificate_id = :certificate')
+        ->bind(':certificate', (int) $pdf->certificate_id, \Joomla\Database\ParameterType::INTEGER)
+        ->order('id ASC');
+    $auditRows = $db->setQuery($auditQuery)->loadAssocList();
+    ruleExpect(is_array($auditRows) && count($auditRows) > 0, 'Certificate audit history exists before backup');
+    $certificateState = [
+        'certificate_id' => (int) $pdf->certificate_id,
+        'enrollment_id' => (int) $pdf->enrollment_id,
+        'course_version_id' => (int) $pdf->course_version_id,
+        'certificate_issued_at' => (string) $pdf->certificate_issued_at,
+        'document_id' => (int) $pdf->document_id,
+        'serial' => (string) $pdf->serial,
+        'document_issued_at' => (string) $pdf->document_issued_at,
+        'document_status' => (string) $pdf->document_status,
+        'identity_snapshot_json' => (string) $pdf->identity_snapshot_json,
+        'template_snapshot_json' => (string) $pdf->template_snapshot_json,
+        'asset_id' => (int) $pdf->pdf_asset_id,
+        'audit' => $auditRows,
+    ];
     if ($mode === 'asset-checkpoint') {
         $handle = $storage->open($pdf);
         try {
@@ -135,7 +158,8 @@ if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
         );
         $data = ['key' => $pdf->storage_key,'on_disk_sha256' => hash_file('sha256', $path),
           'plaintext_sha256' => hash('sha256', $payload),'asset_id' => (int)$pdf->id,
-          'document_id' => (int)$pdf->document_id,'enrollment_id' => (int)$pdf->enrollment_id];
+          'document_id' => (int)$pdf->document_id,'enrollment_id' => (int)$pdf->enrollment_id,
+          'certificate_state' => $certificateState];
         file_put_contents($manifest, json_encode($data, JSON_THROW_ON_ERROR));
     } else {
         $saved = json_decode(file_get_contents($manifest), true, 32, JSON_THROW_ON_ERROR);
@@ -147,6 +171,13 @@ if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
         ruleExpect(
             hash_equals($saved['on_disk_sha256'], hash_file('sha256', $path)),
             'Restored protected PDF file bytes match the original backup'
+        );
+        ruleExpect(
+            hash_equals(
+                hash('sha256', json_encode($saved['certificate_state'], JSON_THROW_ON_ERROR)),
+                hash('sha256', json_encode($certificateState, JSON_THROW_ON_ERROR))
+            ),
+            'Restored certificate identity, serial, snapshots, document and audit log match the backup'
         );
         $handle = $storage->open($pdf);
         try {
