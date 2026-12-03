@@ -3418,3 +3418,10 @@ Collaudo manuale Joomla: In attesa. Pubblicare un corso in modalità apprendimen
 Verifica automatica: `tests/joomla-quiz-review.php` verifica ricostruzione del completamento da prova valida, anteprima senza emissione, rollback di attestato e proiezione su errore audit, emissione unica alla conferma, data persistita, replay e blocco distruttivo dopo emissione. La manipolazione della proiezione è esclusivamente nel fixture disposable.
 
 Collaudo manuale Joomla: In attesa. Superare un quiz in un corso con attestati abilitati; verificare che una revisione distruttiva sia bloccata quando esiste l'attestato e che codice e data rimangano invariati. L'anteprima non deve emettere attestati. Non alterare SQL in produzione.
+
+
+## CERT-02/04 — migrazione esplicita e nuova emissione
+
+Verifica automatica: `tests/joomla-enrollment-migration.php` controlla emissione distinta per una destinazione abilitata e completata tramite equivalenze, conservazione byte-per-byte dello storico sorgente, data persistita e replay immutabile.
+
+Collaudo manuale Joomla: In attesa. Migrare esplicitamente un'iscrizione con equivalenze complete verso una versione con attestati abilitati; verificare un unico nuovo documento della destinazione e storico sorgente immutato. Ripetere la richiesta e verificare assenza di duplicati. Ripetere con equivalenze incomplete o attestati disabilitati; nessuna emissione anticipata.
