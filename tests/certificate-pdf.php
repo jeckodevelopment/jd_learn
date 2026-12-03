@@ -15,11 +15,17 @@ $pdf = CertificatePdf::render($identity, ['heading' => 'Attestato', 'subheading'
 certificatePdfExpect(str_starts_with($pdf, '%PDF-1.4'), 'PDF header missing');
 certificatePdfExpect(str_ends_with($pdf, "%%EOF\n"), 'PDF trailer missing');
 certificatePdfExpect(str_contains($pdf, '/MediaBox [0 0 841.89 595.28]'), 'Landscape A4 page geometry missing');
-certificatePdfExpect(str_contains($pdf, 'Attestato di completamento'), 'Italian heading fallback missing');
-certificatePdfExpect(str_contains($pdf, 'ha completato il corso'), 'Italian subheading fallback missing');
-certificatePdfExpect(str_contains($pdf, '13/11/2026'), 'Italian completion date missing');
+certificatePdfExpect(str_contains($pdf, 'Attestato'), 'Custom Italian heading missing');
+certificatePdfExpect(str_contains($pdf, 'ha completato'), 'Custom Italian subheading missing');
 certificatePdfExpect(str_contains($pdf, 'Luca \\(Test\\)\\\\'), 'PDF text escaping failed');
 certificatePdfExpect(str_contains($pdf, 'Rigoletto'), 'Course title missing');
+$italian = CertificatePdf::render([
+    'name' => 'Studente', 'course_title' => 'Corso', 'serial' => 'ITA123',
+    'completed_at' => '2026-11-13', 'language' => 'it-IT',
+], []);
+certificatePdfExpect(str_contains($italian, 'Attestato di completamento'), 'Italian heading fallback missing');
+certificatePdfExpect(str_contains($italian, 'ha completato il corso'), 'Italian subheading fallback missing');
+certificatePdfExpect(str_contains($italian, '13/11/2026'), 'Italian completion date missing');
 $english = CertificatePdf::render(['name' => 'Student', 'course_title' => 'Course', 'serial' => 'XYZ',
     'completed_at' => '2026-11-13', 'language' => 'en-GB'], []);
 certificatePdfExpect(str_contains($english, 'Certificate of completion'), 'English fallback missing');
