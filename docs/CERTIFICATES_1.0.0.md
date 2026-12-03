@@ -117,3 +117,6 @@ Il produttore video usa direttamente il servizio condiviso per verificare l'eleg
 
 
 Il controllo di emissione esistente precede la lettura delle configurazioni mutabili: una ripetizione non rigenera il documento né fallisce per una configurazione corrente invalida. La regressione Joomla usa due processi distinti per completare le lezioni testuali obbligatorie e verifica l'emissione unica, l'assenza di emissione per la sola lezione facoltativa e l'immutabilità dopo replay. Collaudo manuale in attesa.
+
+
+La regressione Joomla di `QuizReviewService` ricostruisce una proiezione di completamento mancante nel fixture disposable a partire da un tentativo valido già registrato. L'anteprima non emette, il fallimento dell'audit annulla completamento ed emissione, la conferma produce un unico documento con data persistita e il replay non modifica lo snapshot. Un attestato esistente blocca l'invalidazione distruttiva secondo il contratto di revisione approvato. Collaudo manuale in attesa.

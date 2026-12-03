@@ -3411,3 +3411,10 @@ Collaudo manuale Joomla: In attesa. Pubblicare un corso in modalità apprendimen
 Verifica automatica: `tests/joomla-learning.php` verifica nessuna emissione dopo iscrizione o completamento facoltativo, emissione unica dopo completamenti obbligatori da processi distinti e immutabilità al replay anche con configurazione corrente invalida (fixture disposable con rollback).
 
 Collaudo manuale Joomla: In attesa. Pubblicare un corso in modalità apprendimento con due lezioni testuali obbligatorie, una facoltativa e attestati abilitati. Iscriversi, completare la facoltativa e verificare assenza dell'attestato. Completare le due obbligatorie da sessioni distinte e verificare un unico attestato. Ripetere il completamento, modificare le preferenze tramite i form Joomla e verificare codice e data invariati. Non modificare SQL in produzione.
+
+
+## CERT-02/04 — revisione quiz ed emissione atomica
+
+Verifica automatica: `tests/joomla-quiz-review.php` verifica ricostruzione del completamento da prova valida, anteprima senza emissione, rollback di attestato e proiezione su errore audit, emissione unica alla conferma, data persistita, replay e blocco distruttivo dopo emissione. La manipolazione della proiezione è esclusivamente nel fixture disposable.
+
+Collaudo manuale Joomla: In attesa. Superare un quiz in un corso con attestati abilitati; verificare che una revisione distruttiva sia bloccata quando esiste l'attestato e che codice e data rimangano invariati. L'anteprima non deve emettere attestati. Non alterare SQL in produzione.
