@@ -374,7 +374,7 @@ final class HtmlView extends BaseHtmlView
                     $this->certificateBulkStatus = $certificateService->adminBulkStatus($actor, $jobId);
                 }
             }
-            if (!$this->canViewProviders && !$this->canManageScheduler) {
+            if (!$this->canViewProviders && !$this->canManageScheduler && !$this->canInspectCertificates) {
                 throw new \RuntimeException('JERROR_ALERTNOAUTHOR', 403);
             }
             $this->getDocument()->getToolbar()
