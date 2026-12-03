@@ -320,7 +320,9 @@ $certificateBulkStatusKeys = [
                     <?= $this->escape(Text::sprintf(
                         'COM_JLMS_CERT_BULK_STATUS_LINE',
                         (int) $job['id'],
-                        $this->escape(Text_($certificateBulkStatusKeys[$job['status']] ?? 'COM_JLMS_CERT_BULK_STATUS_FAILED')),
+                        $this->escape(Text_(
+                            $certificateBulkStatusKeys[$job['status']] ?? 'COM_JLMS_CERT_BULK_STATUS_FAILED'
+                        )),
                         (int) $job['done'],
                         (int) $job['total']
                     )) ?>
@@ -350,7 +352,8 @@ $certificateBulkStatusKeys = [
                             $modeKey = $job['mode'] === 'full'
                                 ? 'COM_JLMS_CERT_BULK_MODE_FULL'
                                 : 'COM_JLMS_CERT_BULK_MODE_SELECTIVE';
-                            $statusKey = $certificateBulkStatusKeys[$job['status']] ?? 'COM_JLMS_CERT_BULK_STATUS_FAILED';
+                            $statusKey = $certificateBulkStatusKeys[$job['status']]
+                                ?? 'COM_JLMS_CERT_BULK_STATUS_FAILED';
                             ?>
                             <td><?= $this->escape(Text::_($modeKey)) ?></td>
                             <td><?= $this->escape(Text::_($statusKey)) ?></td>
