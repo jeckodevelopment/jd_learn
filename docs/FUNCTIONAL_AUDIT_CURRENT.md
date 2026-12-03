@@ -1,10 +1,10 @@
 # Audit funzionale JD Learn 1.0.0
 
-Requisiti in perimetro: **214**. Criteri: **757**.
+Requisiti in perimetro: **214**. Criteri: **763**.
 
 - Implementati: **528**.
-- Mancanti con lacuna accertata: **6**.
-- Esaminati con esito non verificabile: **223**.
+- Mancanti con lacuna accertata: **10**.
+- Esaminati con esito non verificabile: **225**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -12,6 +12,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Lacune confermate
 
+- `CERT-03/historical_logo` — Logo storico immutabile in chiaro e deduplicato. Il lotto CERT-F è approvato ma la copia immutabile per checksum all'emissione e il controllo del riferimento storico non sono ancora implementati.
+  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Copiare il logo raster validato all'emissione](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
+- `CERT-06/integrity_diagnostics` — Diagnostica non mutativa dell'integrità dei PDF. Il lotto CERT-G richiede una diagnostica distinta per file mancanti, alterati, non decifrabili e stato storage; non risulta implementata la sezione approvata.
+  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Diagnostica e recupero](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
+- `CERT-08/selective_bulk_recovery` — Recupero selettivo dei PDF anomali con Scheduler. Il recupero puntuale esistente non soddisfa il nuovo requisito di job persistito selettivo e riprendibile; lotto CERT-H pendente.
+  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Recupero massivo selettivo](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
+- `CERT-08/full_bulk_regeneration` — Rigenerazione massiva esplicita con audit e revisione. Il lotto CERT-H richiede la rigenerazione completa per lotti dei PDF materializzati; non ancora implementata.
+  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Rigenerazione massiva completa](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
 - `REL-01/criterion_01` — Accettazione funzionale. Non esiste ancora un record di accettazione funzionale completa della candidata 1.0.0 con esiti e riferimenti per i requisiti; l'audit del codice è distinto dall'accettazione.
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3)
@@ -172,6 +180,13 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CertificateIssuer.php#certificate.available:](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
   - [docs/MAIL_SCHEDULER_SETUP.md#potrebbe essere avvenuta prima del crash](../docs/MAIL_SCHEDULER_SETUP.md)
+- `CERT-08/dedicated_storage` — Sottocartella dedicata ai PDF e isolamento dei materiali. Il candidato CERT-E introduce chiavi relative certificates/ e prove sulle due modalità; attendere CI completa prima di promuovere il criterio.
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#private function certificateRoot](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [tests/joomla-teaching-rules.php#CERT-E: external certificate uses dedicated subdirectory](../tests/joomla-teaching-rules.php)
+  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#CERT-E](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
+- `CERT-08/key_change_recovery` — Recuperabilità dopo cambio del secret con risorse storiche. Il precedente test di backup/restore resta valido; il nuovo scenario con cambio del secret, risorse grafiche storiche e rigenerazione deve essere implementato e verificato nei lotti CERT-F/I.
+  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Cambio del secret e backup](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
+  - [tests/joomla-teaching-rules.php#asset-retained](../tests/joomla-teaching-rules.php)
 - `MAIL-01/custom_upgrade` — Conservazione personalizzazioni IT/EN su tutti gli upgrade. Il repository contiene riferimenti pertinenti al criterio «Conservazione personalizzazioni IT/EN su tutti gli upgrade», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [docs/MAIL_TEMPLATES.md#L1-L25](../docs/MAIL_TEMPLATES.md#L1-L25)

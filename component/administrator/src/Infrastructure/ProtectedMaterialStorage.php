@@ -129,6 +129,42 @@ final class ProtectedMaterialStorage
         return $root;
     }
 
+    /** Dedicated namespace for generated certificate PDFs, never an arbitrary path. */
+    private const CERTIFICATE_DIRECTORY = 'certificates';
+
+    private function certificateRoot(bool $create): string
+    {
+        $path = $this->root() . DIRECTORY_SEPARATOR . self::CERTIFICATE_DIRECTORY;
+        if (is_link($path)) {
+            throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
+        }
+        if ($create && !is_dir($path) && (!@mkdir($path, 0700) && !is_dir($path))) {
+            throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
+        }
+        if (!is_dir($path) || realpath($path) !== $path || !is_writable($path)) {
+            throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
+        }
+        if ($this->managed()) {
+            $this->guard($path . '/index.php', "<?php http_response_code(404); exit;\n");
+        }
+        return $path;
+    }
+
+    private static function validKey(string $key): bool
+    {
+        return preg_match('~\A(?:certificates/)?[a-f0-9]{64}\.(?:blob|php)\z~D', $key) === 1;
+    }
+
+    private function assetPath(string $key): string
+    {
+        if (str_starts_with($key, self::CERTIFICATE_DIRECTORY . '/')) {
+            return $this->certificateRoot(false) . DIRECTORY_SEPARATOR
+                . substr($key, strlen(self::CERTIFICATE_DIRECTORY) + 1);
+        }
+
+        return $this->root() . DIRECTORY_SEPARATOR . $key;
+    }
+
     public function limit(): int
     {
         $parse = static function (string $value): int {
@@ -238,10 +274,11 @@ final class ProtectedMaterialStorage
             throw new \RuntimeException('COM_JLMS_CERTIFICATE_RENDER_FAILED', 503);
         }
 
-        $root = $this->root();
+        $root = $this->certificateRoot(true);
         $managed = $this->managed();
-        $key = bin2hex(random_bytes(32)) . ($managed ? '.php' : '.blob');
-        $path = $root . DIRECTORY_SEPARATOR . $key;
+        $filename = bin2hex(random_bytes(32)) . ($managed ? '.php' : '.blob');
+        $key = self::CERTIFICATE_DIRECTORY . '/' . $filename;
+        $path = $root . DIRECTORY_SEPARATOR . $filename;
         $digest = hash('sha256', $pdf);
         $payload = $pdf;
         if ($managed) {
@@ -288,7 +325,7 @@ final class ProtectedMaterialStorage
     {
         if (
             ($asset->storage ?? '') !== 'local'
-            || preg_match('/\\A[a-f0-9]{64}\\.(?:blob|php)\\z/D', (string) ($asset->storage_key ?? '')) !== 1
+            || !self::validKey((string) ($asset->storage_key ?? ''))
         ) {
             throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
         }
@@ -296,7 +333,7 @@ final class ProtectedMaterialStorage
         if ($managed && !$this->managed()) {
             throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
         }
-        $path = $this->root() . DIRECTORY_SEPARATOR . $asset->storage_key;
+        $path = $this->assetPath($asset->storage_key);
         if (is_link($path) || !is_file($path)) {
             throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
         }
@@ -368,14 +405,14 @@ final class ProtectedMaterialStorage
     {
         if (
             ($asset->storage ?? '') !== 'local'
-            || preg_match('/\\A[a-f0-9]{64}\\.(?:blob|php)\\z/D', (string) ($asset->storage_key ?? '')) !== 1
+            || !self::validKey((string) ($asset->storage_key ?? ''))
         ) {
             return false;
         }
         if (str_ends_with($asset->storage_key, '.php') && !$this->managed()) {
             return false;
         }
-        $path = $this->root() . DIRECTORY_SEPARATOR . $asset->storage_key;
+        $path = $this->assetPath($asset->storage_key);
         if (is_link($path)) {
             return false;
         }

@@ -1,3 +1,5 @@
+**JD Learn 0.65.0-dev — CERT-E:** separazione dei nuovi PDF in certificates/ nello storage protetto automatico o esterno; chiavi relative validate, materiali esistenti invariati, nessuna migrazione. Conservata la lettura delle chiavi piatte esistenti senza spostare file. Cambio del contratto di storage pre-stabile; CI e collaudo Joomla pendenti.
+
 **JD Learn 0.64.55-dev — CERT-08:** regressione AUT-04 per preservare attestato, seriale, identità/versione, snapshot, asset PDF cifrato e registro audit attraverso backup e ripristino coordinati di database e file. Nessuna modifica runtime; CI in attesa; collaudo di backup sul sito Joomla reale resta separato.
 
 **JD Learn 0.64.55-dev — CERT-03:** regressione HTTP del download amministrativo su GET, HEAD, Range e If-Range; verifica dei byte PDF, checksum, lunghezza, allegato, cache privata, nosniff e noindex; risposte negative per range, ID e metodo non validi. CI pendente; restano verifiche frontend e impaginazione.
