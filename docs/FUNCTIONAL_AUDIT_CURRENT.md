@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **757**.
 
-- Implementati: **525**.
+- Implementati: **527**.
 - Mancanti con lacuna accertata: **6**.
-- Esaminati con esito non verificabile: **226**.
+- Esaminati con esito non verificabile: **224**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -159,18 +159,12 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `NOT-02/privacy_retention` — Retention e controllo della visibilità dei log. La coda e le viste di comunicazione hanno controlli e conservazione propri, ma il registro documenta ancora dati correlati e retention da completare per token, campagne, outbox e audit; la verifica completa di minimizzazione e visibilità operativa non è attestata.
   - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L15-L15](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L15-L15)
   - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L24](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L24)
-- `CERT-02/all_events` — Idempotenza di tutti i produttori e recupero degli aventi diritto senza PDF. Il repository contiene riferimenti pertinenti al criterio «Idempotenza di tutti i produttori e recupero degli aventi diritto senza PDF», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [component/administrator/src/Application/CertificateIssuer.php#L1-L25](../component/administrator/src/Application/CertificateIssuer.php#L1-L25)
-  - [component/administrator/src/Application/LearningService.php#L1-L25](../component/administrator/src/Application/LearningService.php#L1-L25)
 - `CERT-03/visual_locales` — Impaginazione IT/EN e loghi vari su tutti gli ambienti. La fixture verifica il renderer PDF con più formati di logo. Una prova dei PDF su tutti gli ambienti, delle varianti linguistiche e dell’impaginazione resta necessaria.
   - [tests/certificate-raster-logos.php#CertificatePdf::render](../tests/certificate-raster-logos.php)
   - [component/administrator/src/Application/CertificateService.php#private function logoFile](../component/administrator/src/Application/CertificateService.php)
 - `CERT-03/error_headers` — Stato file, errori download e header HTTP negativi. Il repository contiene riferimenti pertinenti al criterio «Stato file, errori download e header HTTP negativi», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/CertificatePdf.php#L1-L25](../component/administrator/src/Infrastructure/CertificatePdf.php#L1-L25)
   - [component/administrator/src/Application/CertificateService.php#L1-L25](../component/administrator/src/Application/CertificateService.php#L1-L25)
-- `CERT-04/race` — Emissione concorrente, retry e immutabilità delle versioni in tutti gli scenari. Il repository contiene riferimenti pertinenti al criterio «Emissione concorrente, retry e immutabilità delle versioni in tutti gli scenari», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [component/administrator/src/Application/CertificateIssuer.php#L1-L25](../component/administrator/src/Application/CertificateIssuer.php#L1-L25)
-  - [component/administrator/sql/install.mysql.utf8mb4.sql#L1-L25](../component/administrator/sql/install.mysql.utf8mb4.sql#L1-L25)
 - `CERT-06/scoped_acl` — ACL, visibilità per ruolo e casi limite su installazione reale. La diagnostica amministrativa applica una verifica dedicata e un limite di righe. La matrice di ruoli e casi limite su installazione reale richiede una verifica separata.
   - [component/administrator/src/Application/CertificateService.php#public function adminUnissuedCompletions](../component/administrator/src/Application/CertificateService.php)
   - [component/administrator/src/Application/CertificateService.php#private function assertCertificateAdministrator](../component/administrator/src/Application/CertificateService.php)
@@ -1015,6 +1009,30 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CertificateIssuer.php#public function issueForCompletedEnrollment](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Application/CertificateIssuer.php#explicitAdminRecovery](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Application/CertificateService.php#public function adminRecoverHistorical](../component/administrator/src/Application/CertificateService.php)
+- `CERT-02/all_events` — Idempotenza di tutti i produttori e recupero degli aventi diritto senza PDF. I produttori server di completamento manuale, video, quiz (consegna e scadenza), revisione quiz e migrazione esplicita invocano l'emittente condiviso nella transazione di completamento. Il gate richiede progresso obbligatorio raggiunto, timestamp persistito, versione pubblicata e modalità apprendimento; pubblicazione, iscrizione, anteprima e progresso parziale non emettono. Il recupero amministrativo distingue emissione assente da PDF pending_render e conserva l'audit. Regressioni Joomla integrate nelle PR #1207–#1213 con CI standard 4/4; collaudo manuale separato.
+  - [component/administrator/src/Application/CertificateIssuer.php#public function issueForCompletedEnrollment](../component/administrator/src/Application/CertificateIssuer.php)
+  - [component/administrator/src/Application/LearningService.php#issueForCompletedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#issueForCompletedEnrollment](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#issueForCompletedEnrollment](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/QuizReviewService.php#issueForCompletedEnrollment](../component/administrator/src/Application/QuizReviewService.php)
+  - [component/administrator/src/Application/EnrollmentMigrationService.php#issueForCompletedEnrollment](../component/administrator/src/Application/EnrollmentMigrationService.php)
+  - [component/administrator/src/Application/CertificateService.php#public function adminRecoverMissing](../component/administrator/src/Application/CertificateService.php)
+  - [tests/joomla-teaching-rules.php#L558-L695](../tests/joomla-teaching-rules.php#L558-L695)
+  - [tests/joomla-teaching-rules.php#L721-L816](../tests/joomla-teaching-rules.php#L721-L816)
+  - [tests/joomla-learning.php#L769-L802](../tests/joomla-learning.php#L769-L802)
+  - [tests/joomla-quiz-attempts.php#L472-L544](../tests/joomla-quiz-attempts.php#L472-L544)
+  - [tests/joomla-quiz-review.php#L572-L624](../tests/joomla-quiz-review.php#L572-L624)
+  - [tests/joomla-enrollment-migration.php#L544-L606](../tests/joomla-enrollment-migration.php#L544-L606)
+- `CERT-04/race` — Emissione concorrente, retry e immutabilità delle versioni in tutti gli scenari. La chiave univoca iscrizione/versione e il seriale univoco sono protetti dal database; l'emittente serializza sul lock iscrizione e legge la chiave corrente prima delle configurazioni mutabili. Le regressioni Joomla coprono emissione concorrente da processi distinti, recupero concorrente con snapshot obsoleto, replay manuale/video/quiz/revisione, rollback audit e migrazione con documento sorgente immutato e destinazione distinta. Le prove sono integrate nelle PR #1207–#1213, CI standard 4/4; nessuna accettazione manuale attribuita.
+  - [component/administrator/src/Application/CertificateIssuer.php#public function issueForCompletedEnrollment](../component/administrator/src/Application/CertificateIssuer.php)
+  - [component/administrator/sql/install.mysql.utf8mb4.sql#L464-L486](../component/administrator/sql/install.mysql.utf8mb4.sql#L464-L486)
+  - [tests/joomla-teaching-rules.php#L608-L695](../tests/joomla-teaching-rules.php#L608-L695)
+  - [tests/joomla-teaching-rules.php#L781-L816](../tests/joomla-teaching-rules.php#L781-L816)
+  - [tests/joomla-learning.php#L773-L802](../tests/joomla-learning.php#L773-L802)
+  - [tests/joomla-quiz-attempts.php#L488-L544](../tests/joomla-quiz-attempts.php#L488-L544)
+  - [tests/joomla-quiz-review.php#L594-L624](../tests/joomla-quiz-review.php#L594-L624)
+  - [tests/joomla-enrollment-migration.php#L544-L606](../tests/joomla-enrollment-migration.php#L544-L606)
+  - [tests/joomla-enrollment-migration.php#L83-L95](../tests/joomla-enrollment-migration.php#L83-L95)
 - `CERT-05/acl_http` — Accesso anonimo e di utenti estranei; HEAD, cache e file asset. Il download ammette GET e HEAD, imposta no-store e passa dal servizio anche per HEAD. Il servizio vincola proprietario, stato e asset PDF. Le fixture verificano rifiuto per utente estraneo e ospite.
   - [component/site/src/Controller/CertificateController.php#public function download](../component/site/src/Controller/CertificateController.php)
   - [component/administrator/src/Application/CertificateService.php#private function document](../component/administrator/src/Application/CertificateService.php)
