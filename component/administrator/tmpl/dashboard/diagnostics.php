@@ -228,6 +228,106 @@ $schedulerHealthKeys = [
     </section>
     <?php endif; ?>
 
+    <?php if ($this->canInspectCertificates) : ?>
+    <section id="jlms-certificate-bulk-recovery" class="card mb-3">
+        <h2 class="card-header h5 mb-0"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_TITLE')) ?></h2>
+        <div class="card-body">
+            <p><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_NOTE')) ?></p>
+            <?php if ($this->certificateBulkPreview) : $preview = $this->certificateBulkPreview; ?>
+                <div class="alert alert-warning" role="alert">
+                    <?= $this->escape(Text::sprintf('COM_JLMS_CERT_BULK_PREVIEW_COUNT', (int) $preview['count'])) ?>
+                    <strong><?= $this->escape(Text::_($preview['mode'] === 'full'
+                        ? 'COM_JLMS_CERT_BULK_MODE_FULL' : 'COM_JLMS_CERT_BULK_MODE_SELECTIVE')) ?></strong>
+                </div>
+                <form method="post" action="<?= $this->escape(\Joomla\CMS\Router\Route::_('index.php?option=com_jlms&task=certificate.queuebulk')) ?>">
+                    <input type="hidden" name="preview_token" value="<?= $this->escape($preview['token']) ?>">
+                    <input type="hidden" name="confirmation" value="1">
+                    <button type="submit" class="btn btn-danger"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_CONFIRM')) ?></button>
+                    <?= \Joomla\CMS\HTML\HTMLHelper::_('form.token') ?>
+                </form>
+            <?php else : ?>
+                <form method="post" action="<?= $this->escape(\Joomla\CMS\Router\Route::_('index.php?option=com_jlms&task=certificate.previewbulk')) ?>" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label" for="jlms-cert-bulk-mode"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_MODE')) ?></label>
+                        <select class="form-select" name="mode" id="jlms-cert-bulk-mode" required>
+                            <option value="selective"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_MODE_SELECTIVE')) ?></option>
+                            <option value="full"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_MODE_FULL')) ?></option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" for="jlms-cert-bulk-first"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_FIRST_ID')) ?></label>
+                        <input class="form-control" type="number" min="1" max="2147483647" value="1" name="first" id="jlms-cert-bulk-first" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" for="jlms-cert-bulk-last"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_LAST_ID')) ?></label>
+                        <input class="form-control" type="number" min="0" max="2147483647" value="0" name="last" id="jlms-cert-bulk-last">
+                    </div>
+                    <div class="col-md-9">
+                        <label class="form-label" for="jlms-cert-bulk-reason"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_REASON')) ?></label>
+                        <input class="form-control" type="text" minlength="8" maxlength="500" name="reason" id="jlms-cert-bulk-reason" required>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-outline-primary"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_PREVIEW')) ?></button>
+                    </div>
+                    <?= \Joomla\CMS\HTML\HTMLHelper::_('form.token') ?>
+                </form>
+            <?php endif; ?>
+
+            <?php if ($this->certificateBulkStatus) : $job = $this->certificateBulkStatus; ?>
+                <div class="alert alert-info mt-3" role="status">
+                    <?= $this->escape(Text::sprintf(
+                        'COM_JLMS_CERT_BULK_STATUS_LINE',
+                        (int) $job['id'],
+                        $this->escape(Text::_('COM_JLMS_CERT_BULK_STATUS_' . strtoupper($job['status']))),
+                        (int) $job['done'],
+                        (int) $job['total']
+                    )) ?>
+                </div>
+            <?php endif; ?>
+
+            <h3 class="h6 mt-4"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_HISTORY')) ?></h3>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead><tr>
+                        <th scope="col"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_JOB')) ?></th>
+                        <th scope="col"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_MODE')) ?></th>
+                        <th scope="col"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_STATUS')) ?></th>
+                        <th scope="col"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_PROGRESS')) ?></th>
+                    </tr></thead>
+                    <tbody>
+                    <?php foreach ($this->certificateBulkJobs['items'] ?? [] as $job) : ?>
+                        <tr>
+                            <td><a href="<?= $this->escape(\Joomla\CMS\Router\Route::_(
+                                'index.php?option=com_jlms&view=dashboard&layout=diagnostics&cert_job_id=' . (int) $job['id']
+                            )) ?>"><?= (int) $job['id'] ?></a></td>
+                            <td><?= $this->escape(Text::_($job['mode'] === 'full'
+                                ? 'COM_JLMS_CERT_BULK_MODE_FULL' : 'COM_JLMS_CERT_BULK_MODE_SELECTIVE')) ?></td>
+                            <td><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_STATUS_' . strtoupper($job['status']))) ?></td>
+                            <td><?= (int) $job['done'] ?> / <?= (int) $job['total'] ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            <?php
+            $bulkOffset = (int) ($this->certificateBulkJobs['offset'] ?? 0);
+            $bulkLimit = (int) ($this->certificateBulkJobs['limit'] ?? 20);
+            $bulkTotal = (int) ($this->certificateBulkJobs['total'] ?? 0);
+            ?>
+            <?php if ($bulkOffset > 0) : ?>
+                <a class="btn btn-outline-secondary" href="<?= $this->escape(\Joomla\CMS\Router\Route::_(
+                    'index.php?option=com_jlms&view=dashboard&layout=diagnostics&cert_job_offset=' . max(0, $bulkOffset - $bulkLimit)
+                )) ?>"><?= $this->escape(Text::_('JPREV')) ?></a>
+            <?php endif; ?>
+            <?php if ($bulkOffset + $bulkLimit < $bulkTotal) : ?>
+                <a class="btn btn-outline-secondary" href="<?= $this->escape(\Joomla\CMS\Router\Route::_(
+                    'index.php?option=com_jlms&view=dashboard&layout=diagnostics&cert_job_offset=' . ($bulkOffset + $bulkLimit)
+                )) ?>"><?= $this->escape(Text::_('JNEXT')) ?></a>
+            <?php endif; ?>
+        </div>
+    </section>
+    <?php endif; ?>
+
     <?php if ($this->safeOperations) : ?>
     <section id="jlms-admin-safe-operations" class="card mb-3">
         <h2 class="card-header h5 mb-0"><?= $this->escape(Text::_('COM_JLMS_SAFE_OPERATIONS_TITLE')) ?></h2>
