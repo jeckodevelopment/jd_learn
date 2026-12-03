@@ -2,8 +2,8 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **529**.
-- Mancanti con lacuna accertata: **9**.
+- Implementati: **530**.
+- Mancanti con lacuna accertata: **8**.
 - Esaminati con esito non verificabile: **225**.
 - Da esaminare: **0**.
 
@@ -12,8 +12,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Lacune confermate
 
-- `CERT-06/integrity_diagnostics` — Diagnostica non mutativa dell'integrità dei PDF. Il lotto CERT-G richiede una diagnostica distinta per file mancanti, alterati, non decifrabili e stato storage; non risulta implementata la sezione approvata.
-  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Diagnostica e recupero](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
 - `CERT-08/selective_bulk_recovery` — Recupero selettivo dei PDF anomali con Scheduler. Il recupero puntuale esistente non soddisfa il nuovo requisito di job persistito selettivo e riprendibile; lotto CERT-H pendente.
   - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Recupero massivo selettivo](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
 - `CERT-08/full_bulk_regeneration` — Rigenerazione massiva esplicita con audit e revisione. Il lotto CERT-H richiede la rigenerazione completa per lotti dei PDF materializzati; non ancora implementata.
@@ -171,14 +169,15 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `CERT-03/error_headers` — Stato file, errori download e header HTTP negativi. Il repository contiene riferimenti pertinenti al criterio «Stato file, errori download e header HTTP negativi», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/CertificatePdf.php#L1-L25](../component/administrator/src/Infrastructure/CertificatePdf.php#L1-L25)
   - [component/administrator/src/Application/CertificateService.php#L1-L25](../component/administrator/src/Application/CertificateService.php#L1-L25)
-- `CERT-03/historical_logo` — Logo storico immutabile in chiaro e deduplicato. Candidato #1223: copia in chiaro content-addressed e snapshot all'emissione, risoluzione verificata al download/rigenerazione, test di sostituzione, deduplicazione, manomissione e assenza. CI completa e collaudo ancora pendenti; non promuovere prima delle evidenze.
-  - [component/administrator/src/Application/CertificateLogoSnapshot.php#public static function capture](../component/administrator/src/Application/CertificateLogoSnapshot.php)
-  - [component/administrator/src/Application/CertificateIssuer.php#CertificateLogoSnapshot::capture](../component/administrator/src/Application/CertificateIssuer.php)
-  - [component/administrator/src/Application/CertificateService.php#CertificateLogoSnapshot::resolve](../component/administrator/src/Application/CertificateService.php)
-  - [tests/joomla-teaching-rules.php#CERT-F: historical logo survives replacement and removal of configured source](../tests/joomla-teaching-rules.php)
 - `CERT-06/scoped_acl` — ACL, visibilità per ruolo e casi limite su installazione reale. La diagnostica amministrativa applica una verifica dedicata e un limite di righe. La matrice di ruoli e casi limite su installazione reale richiede una verifica separata.
   - [component/administrator/src/Application/CertificateService.php#public function adminUnissuedCompletions](../component/administrator/src/Application/CertificateService.php)
   - [component/administrator/src/Application/CertificateService.php#private function assertCertificateAdministrator](../component/administrator/src/Application/CertificateService.php)
+- `CERT-06/integrity_diagnostics` — Diagnostica non mutativa dell'integrità dei PDF. Candidato #1226: diagnostica paginata su richiesta, esiti distinti e recuperabilità separata, ACL fresca, nessuna mutazione; collegamento al recupero puntuale esistente. CI e collaudo ancora pendenti; non promuovere prima delle evidenze.
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function inspectPdf](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [component/administrator/src/Application/CertificateService.php#public function adminIntegrity](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-certificate-integrity](../component/administrator/tmpl/dashboard/diagnostics.php)
+  - [tests/joomla-teaching-rules.php#CERT-G: intact PDF is recognized without changing storage](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-smoke.php#adminIntegrity](../tests/joomla-smoke.php)
 - `CERT-07/failure_replay` — Errore SMTP e replay con garanzia di singola notifica. L’evento attestato ha una chiave stabile per documento e usa la coda. Le fixture non accertano l’accettazione dal trasporto e il comportamento dopo un esito SMTP incerto.
   - [component/administrator/src/Application/CertificateIssuer.php#certificate.available:](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
@@ -1034,6 +1033,11 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-quiz-attempts.php#L472-L544](../tests/joomla-quiz-attempts.php#L472-L544)
   - [tests/joomla-quiz-review.php#L572-L624](../tests/joomla-quiz-review.php#L572-L624)
   - [tests/joomla-enrollment-migration.php#L544-L606](../tests/joomla-enrollment-migration.php#L544-L606)
+- `CERT-03/historical_logo` — Logo storico immutabile in chiaro e deduplicato. PR #1223 integrata in 80e2160f5680e76d0e4802cb14e4f38e19b0004a; CI #47207037875 4/4 e gate CSV verdi sul candidato 34d10e73ac4df7ed46e2e515ae941284a8da1c71. Copia raster immutabile in chiaro all’emissione, deduplicazione, controllo checksum, download differito e rigenerazione storica verificati; accettazione manuale e compatibilità hosting separate.
+  - [component/administrator/src/Application/CertificateLogoSnapshot.php#public static function capture](../component/administrator/src/Application/CertificateLogoSnapshot.php)
+  - [component/administrator/src/Application/CertificateIssuer.php#CertificateLogoSnapshot::capture](../component/administrator/src/Application/CertificateIssuer.php)
+  - [component/administrator/src/Application/CertificateService.php#CertificateLogoSnapshot::resolve](../component/administrator/src/Application/CertificateService.php)
+  - [tests/joomla-teaching-rules.php#CERT-F: historical logo survives replacement and removal of configured source](../tests/joomla-teaching-rules.php)
 - `CERT-04/race` — Emissione concorrente, retry e immutabilità delle versioni in tutti gli scenari. La chiave univoca iscrizione/versione e il seriale univoco sono protetti dal database; l'emittente serializza sul lock iscrizione e legge la chiave corrente prima delle configurazioni mutabili. Le regressioni Joomla coprono emissione concorrente da processi distinti, recupero concorrente con snapshot obsoleto, replay manuale/video/quiz/revisione, rollback audit e migrazione con documento sorgente immutato e destinazione distinta. Le prove sono integrate nelle PR #1207–#1213, CI standard 4/4; nessuna accettazione manuale attribuita.
   - [component/administrator/src/Application/CertificateIssuer.php#public function issueForCompletedEnrollment](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/sql/install.mysql.utf8mb4.sql#L464-L486](../component/administrator/sql/install.mysql.utf8mb4.sql#L464-L486)
