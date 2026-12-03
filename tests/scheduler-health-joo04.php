@@ -14,7 +14,7 @@ $task = (object) ['id' => 7, 'state' => 1, 'last_execution' => null,
     'next_execution' => '2026-11-19 12:05:00', 'times_executed' => 0, 'times_failed' => 0,
         'last_exit_code' => null, 'execution_rules' => '{"rule-type":"interval-minutes","interval-minutes":5}'];
 
-if (count(SchedulerHealth::TYPES) !== 3) {
+if (count(SchedulerHealth::TYPES) !== 4) {
     throw new RuntimeException('Every task routine must be monitored');
 }
 checkState(null, true, false, $now, 'missing');
@@ -39,4 +39,4 @@ $task->next_execution = null;
 checkState($task, true, false, $now, 'unknown');
 $task->next_execution = 'not-a-date';
 checkState($task, true, false, $now, 'unknown');
-echo "JOO-04: 3 routines and 11 pure classification scenarios OK\n";
+echo "JOO-04: 4 routines and 11 pure classification scenarios OK\n";

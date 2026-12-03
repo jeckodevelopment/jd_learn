@@ -902,6 +902,147 @@ try {
     fclose($regenerated['handle']);
 }
 
+// CERT-H: fixed confirmed scope, selective versus full, lease and crash replay.
+$bulkReason = 'Disposable CERT-H recovery fixture';
+$bulkNonce = bin2hex(random_bytes(16));
+$bulkPreview = $certificateService->adminBulkPreview($actor, 'selective', $certificateRootId, $certificateRootId);
+ruleExpect($bulkPreview['count'] === 1, 'CERT-H: preview freezes one ready certificate');
+$bulkJob = $certificateService->adminBulkQueue(
+    $actor,
+    'selective',
+    $certificateRootId,
+    $certificateRootId,
+    $bulkPreview['hash'],
+    $bulkReason,
+    $bulkNonce
+);
+ruleExpect(
+    $certificateService->adminBulkQueue(
+        $actor,
+        'selective',
+        $certificateRootId,
+        $certificateRootId,
+        $bulkPreview['hash'],
+        $bulkReason,
+        $bulkNonce
+    ) === $bulkJob,
+    'CERT-H: retry of the confirmed request returns the original job'
+);
+try {
+    $certificateService->adminBulkQueue(
+        $actor,
+        'selective',
+        $certificateRootId,
+        $certificateRootId,
+        $bulkPreview['hash'],
+        $bulkReason,
+        bin2hex(random_bytes(16))
+    );
+    throw new \LogicException('Concurrent job accepted');
+} catch (\RuntimeException $error) {
+    ruleExpect($error->getCode() === 409, 'CERT-H: concurrent bulk admission is rejected');
+}
+$db->setQuery(
+    'UPDATE #__jlms_jobs SET lease_until=DATE_ADD(UTC_TIMESTAMP(6), INTERVAL 5 MINUTE)'
+    . ', lease_token=' . $db->quote(str_repeat('a', 64)) . ' WHERE id=' . $bulkJob
+)->execute();
+ruleExpect(
+    $certificateService->processCertificateJobs(1)['processed'] === 0,
+    'CERT-H: worker cannot take a live lease'
+);
+$db->setQuery(
+    'UPDATE #__jlms_jobs SET lease_until=DATE_SUB(UTC_TIMESTAMP(6), INTERVAL 1 SECOND) WHERE id=' . $bulkJob
+)->execute();
+$certificateService->processCertificateJobs(1);
+$bulkStatus = $certificateService->adminBulkStatus($actor, $bulkJob);
+ruleExpect(
+    $bulkStatus['status'] === 'succeeded' && $bulkStatus['done'] === 1
+    && $bulkStatus['results'][0]['state'] === 'skipped_intact',
+    'CERT-H: selective mode leaves an intact PDF untouched'
+);
+ruleExpect(
+    (int) ruleRow('certificate_documents', (int) $historicalDocument->id)->revision
+    === (int) $renderedDocument->revision,
+    'CERT-H: selective skip does not advance document revision'
+);
+
+$bulkPreview = $certificateService->adminBulkPreview($actor, 'selective', $certificateRootId, $certificateRootId);
+$bulkJob = $certificateService->adminBulkQueue(
+    $actor,
+    'selective',
+    $certificateRootId,
+    $certificateRootId,
+    $bulkPreview['hash'],
+    $bulkReason,
+    bin2hex(random_bytes(16))
+);
+$currentPath = $storageRoot . '/' . $storedAsset->storage_key;
+$bulkHold = $currentPath . '.bulk-hold';
+ruleExpect(rename($currentPath, $bulkHold), 'CERT-H: simulate loss of current ready PDF');
+try {
+    $certificateService->processCertificateJobs(1);
+} finally {
+    rename($bulkHold, $currentPath);
+}
+$bulkStatus = $certificateService->adminBulkStatus($actor, $bulkJob);
+ruleExpect(
+    $bulkStatus['done'] === 1 && $bulkStatus['results'][0]['state'] === 'regenerated',
+    'CERT-H: selective job recovers a missing PDF'
+);
+$afterBulk = ruleRow('certificate_documents', (int) $historicalDocument->id);
+ruleExpect(
+    (int) $afterBulk->revision === (int) $renderedDocument->revision + 1
+    && $afterBulk->serial === $renderedDocument->serial
+    && $afterBulk->template_snapshot_json === $renderedDocument->template_snapshot_json,
+    'CERT-H: bulk recovery preserves immutable certificate inputs'
+);
+// Simulate process death after the asset and audit committed but before the cursor checkpoint.
+$restart = $db->quote(json_encode(['offset' => 0, 'attempt' => 1, 'results' => []], JSON_THROW_ON_ERROR));
+$db->setQuery(
+    "UPDATE #__jlms_jobs SET status='running', cursor_json=" . $restart
+    . ', progress_done=0, lease_token=' . $db->quote(str_repeat('a', 64))
+    . ', lease_until=DATE_SUB(UTC_TIMESTAMP(6), INTERVAL 1 SECOND), finished_at=NULL WHERE id=' . $bulkJob
+)->execute();
+$certificateService->processCertificateJobs(1);
+ruleExpect(
+    $certificateService->adminBulkStatus($actor, $bulkJob)['results'][0]['state'] === 'regenerated'
+    && (int) ruleRow('certificate_documents', (int) $historicalDocument->id)->revision
+        === (int) $afterBulk->revision,
+    'CERT-H: replay uses durable audit and never swaps the asset twice'
+);
+$bulkPreview = $certificateService->adminBulkPreview($actor, 'full', $certificateRootId, $certificateRootId);
+$bulkJob = $certificateService->adminBulkQueue(
+    $actor,
+    'full',
+    $certificateRootId,
+    $certificateRootId,
+    $bulkPreview['hash'],
+    $bulkReason,
+    bin2hex(random_bytes(16))
+);
+$certificateService->processCertificateJobs(1);
+$renderedDocument = ruleRow('certificate_documents', (int) $historicalDocument->id);
+$storedAsset = ruleRow('assets', (int) $renderedDocument->pdf_asset_id);
+ruleExpect(
+    $certificateService->adminBulkStatus($actor, $bulkJob)['results'][0]['state'] === 'regenerated'
+    && (int) $renderedDocument->revision === (int) $afterBulk->revision + 1,
+    'CERT-H: explicitly selected full mode regenerates an intact ready document'
+);
+try {
+    $certificateService->adminBulkQueue(
+        $actor,
+        'full',
+        $certificateRootId,
+        $certificateRootId,
+        $bulkPreview['hash'],
+        $bulkReason,
+        bin2hex(random_bytes(16))
+    );
+    throw new \LogicException('Stale preview accepted');
+} catch (\RuntimeException $error) {
+    ruleExpect($error->getCode() === 409, 'CERT-H: changed document revision invalidates the preview');
+}
+
 $serviceSource = file_get_contents(JPATH_ADMINISTRATOR . '/components/com_jlms/src/Application/CertificateService.php');
 $sourceTokens = token_get_all((string) $serviceSource);
 $temporaryCalls = array_filter($sourceTokens, static fn($token): bool => is_array($token)
