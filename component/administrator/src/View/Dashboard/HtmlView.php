@@ -26,6 +26,8 @@ final class HtmlView extends BaseHtmlView
     public array $safeOperations = [];
     /** Non-mutating, local-only configuration checks visible to component managers. */
     public array $configurationDiagnostics = [];
+    public bool $canInspectCertificates = false;
+    public ?array $certificateIntegrity = null;
 
     public function display($tpl = null)
     {
@@ -337,6 +339,19 @@ final class HtmlView extends BaseHtmlView
             );
         }
         if ($isDiagnostics) {
+            $this->canInspectCertificates = $actor->authorise('core.manage', 'com_jlms')
+                && $actor->authorise('jlms.certificates.manage', 'com_jlms');
+            if (
+                $this->canInspectCertificates
+                && Factory::getApplication()->getInput()->getInt('cert_integrity') === 1
+            ) {
+                Factory::getApplication()->setHeader('Cache-Control', 'private, no-store', true);
+                $this->certificateIntegrity = Factory::getApplication()->bootComponent('com_jlms')
+                    ->getCertificateService()->adminIntegrity(
+                        $actor,
+                        Factory::getApplication()->getInput()->getUInt('cert_offset', 0)
+                    );
+            }
             if (!$this->canViewProviders && !$this->canManageScheduler) {
                 throw new \RuntimeException('JERROR_ALERTNOAUTHOR', 403);
             }

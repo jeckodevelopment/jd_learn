@@ -41,7 +41,7 @@ assert "public array $configurationDiagnostics = [];" in view
 assert "ConfigurationDiagnostics::summarize($this->schedulerHealth,$this->providers)" in re.sub(r"\s+", "", view)
 assert "$actor->authorise('core.manage', 'com_jlms')" in view
 assert 'id="jlms-admin-configuration-diagnostics"' in page
-diagnostic = page.split('id="jlms-admin-configuration-diagnostics"', 1)[1].split('id="jlms-admin-safe-operations"', 1)[0]
+diagnostic = page.split('id="jlms-admin-configuration-diagnostics"', 1)[1].split('</details>', 1)[0]
 assert 'data-jlms-configuration-kind=' in diagnostic
 assert "Text::_($check['guidanceKey'])" in diagnostic
 assert "COM_JLMS_CF_LIFETIME_CONFIGURED" in diagnostic
