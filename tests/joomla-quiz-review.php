@@ -542,6 +542,90 @@ reviewExpect(
     ($raceState === "invalidated" && $raceCount === 0) || ($raceState === "submitted" && $raceCount === 1),
     "race leaves consistent effective completion",
 );
+// CERT-02/04: isolate reconstruction of a missing completion projection.
+$certUser = reviewUser("ciquizreviewcertificate", $group);
+$certEnrollment = $learning->start($certUser, "en-GB", $course, bin2hex(random_bytes(16)));
+$certificateParams = \Joomla\CMS\Component\ComponentHelper::getParams("com_jlms");
+$previousCertificateSetting = $certificateParams->get("certificate_enabled", 0);
+$certificateParams->set("certificate_enabled", 0);
+try {
+    $certPass = $runtime->start($certUser, "en-GB", $certEnrollment, $lesson, reviewKey());
+    $certPassedId = $certPass["attempt"]["id"];
+    $runtime->mutate(
+        $certUser,
+        "en-GB",
+        $certEnrollment,
+        $lesson,
+        $certPassedId,
+        1,
+        reviewKey(),
+        reviewAnswers($certPass),
+        true,
+    );
+    $now += 61;
+    $certOpen = $runtime->start($certUser, "en-GB", $certEnrollment, $lesson, reviewKey());
+    $certOpenId = $certOpen["attempt"]["id"];
+    $certRows = static fn(): array => $db->setQuery(
+        "SELECT d.* FROM #__jlms_certificate_documents AS d JOIN #__jlms_certificates AS c"
+        . " ON c.id=d.certificate_id WHERE c.enrollment_id=" . $certEnrollment . " ORDER BY d.id"
+    )->loadAssocList();
+    reviewExpect($certRows() === [], "CERT-02: no certificate when issuance preferences are disabled");
+    // Simulate a missing derived projection in this disposable database only.
+    // Keep the actual passed attempt and grading evidence intact.
+    $db->setQuery(
+        "UPDATE #__jlms_enrollments SET completed_total=0, completed_at=NULL WHERE id=" . $certEnrollment
+    )->execute();
+    $db->setQuery(
+        "UPDATE #__jlms_lesson_progress SET state='started', completed_at=NULL WHERE enrollment_id="
+        . $certEnrollment . " AND lesson_id=" . $lesson
+    )->execute();
+    $certificateParams->set("certificate_enabled", 1);
+    $certPreview = $review->editor($actor, $course, $lesson, $certEnrollment, $certOpenId, true);
+    reviewExpect(
+        $certPreview["impact"]["before_course_completed_at"] === null
+        && $certPreview["impact"]["after_course_completed_at"] !== null
+        && !$certPreview["impact"]["blocked"] && $certRows() === [],
+        "CERT-02: review preview can reconstruct a valid completion but issues nothing"
+    );
+    $certCommand = reviewCommand($certPreview);
+    reviewReject(
+        fn() => $broken->cancel($actor, ...$certCommand),
+        503,
+        "CERT-02: audit failure rolls back certificate issuance and reconstruction"
+    );
+    reviewExpect(
+        $certRows() === [] && $db->setQuery(
+            "SELECT completed_at FROM #__jlms_enrollments WHERE id=" . $certEnrollment
+        )->loadResult() === null,
+        "CERT-02: failed review leaves no certificate or completion"
+    );
+    reviewExpect($review->cancel($actor, ...$certCommand) === $certOpenId, "Review reconstructs completion");
+    $certSnapshot = $certRows();
+    reviewExpect(
+        count($certSnapshot) === 1 && $certSnapshot[0]["status"] === "pending_render"
+        && $certSnapshot[0]["serial"] !== "",
+        "CERT-02: committed valid review issues exactly one certificate"
+    );
+    $certIdentity = json_decode($certSnapshot[0]["identity_snapshot_json"], true, 32, JSON_THROW_ON_ERROR);
+    reviewExpect(
+        $certIdentity["completed_at"] === (string) $db->setQuery(
+            "SELECT completed_at FROM #__jlms_enrollments WHERE id=" . $certEnrollment
+        )->loadResult(),
+        "CERT-04: reconstructed certificate retains persisted completion date"
+    );
+    reviewExpect($review->cancel($actor, ...$certCommand) === $certOpenId, "Identical review replay succeeds");
+    $blockedPreview = $review->editor($actor, $course, $lesson, $certEnrollment, $certPassedId, true);
+    reviewExpect($blockedPreview["impact"]["blocked"], "CERT-04: issued certificate blocks destructive review");
+    reviewReject(
+        fn() => $review->cancel($actor, ...reviewCommand($blockedPreview)),
+        409,
+        "CERT-04: issued certificate prevents invalidation of the remaining pass"
+    );
+    reviewExpect($certRows() === $certSnapshot, "CERT-04: replay and denied invalidation preserve the document");
+} finally {
+    $certificateParams->set("certificate_enabled", $previousCertificateSetting);
+}
+
 $log = json_decode(
     $db
         ->setQuery("SELECT message FROM #__action_logs WHERE extension='com_jlms.quizcancel' AND item_id=" . $second)
