@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **757**.
 
-- Implementati: **527**.
+- Implementati: **528**.
 - Mancanti con lacuna accertata: **6**.
-- Esaminati con esito non verificabile: **224**.
+- Esaminati con esito non verificabile: **223**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -172,9 +172,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CertificateIssuer.php#certificate.available:](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
   - [docs/MAIL_SCHEDULER_SETUP.md#potrebbe essere avvenuta prima del crash](../docs/MAIL_SCHEDULER_SETUP.md)
-- `CERT-08/upgrade_backup` — Backup e ripristino con attestati e log preservati. La fixture retained verifica identità del certificato e download dopo upgrade. Non prova il ripristino di backup combinato di database, storage e audit.
-  - [tests/joomla-dashboard.php#issued certificate identity and ownership survive package upgrade](../tests/joomla-dashboard.php)
-  - [docs/QA_TESTBOOK.md#backup e ripristino](../docs/QA_TESTBOOK.md)
 - `MAIL-01/custom_upgrade` — Conservazione personalizzazioni IT/EN su tutti gli upgrade. Il repository contiene riferimenti pertinenti al criterio «Conservazione personalizzazioni IT/EN su tutti gli upgrade», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [docs/MAIL_TEMPLATES.md#L1-L25](../docs/MAIL_TEMPLATES.md#L1-L25)
@@ -1044,6 +1041,10 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CertificateService.php#public function adminRegenerate](../component/administrator/src/Application/CertificateService.php)
   - [component/administrator/src/Application/CertificateService.php#A concurrent edit/revocation](../component/administrator/src/Application/CertificateService.php)
   - [component/administrator/src/Application/CertificateService.php#admin_regenerate](../component/administrator/src/Application/CertificateService.php)
+- `CERT-08/upgrade_backup` — Backup e ripristino con attestati e log preservati. La fixture AUT-04 esporta e ripristina lo schema Joomla disposable e il blob PDF cifrato. Confronta dopo il restore identità dell’attestato, enrollment/versione, seriale, date, snapshot immutabili, puntatore all’asset e righe complete di audit; verifica inoltre hash del file cifrato, hash PDF e download decifrato. L’accettazione manuale su backup del sito reale resta separata.
+  - [tests/joomla-teaching-rules.php#asset-checkpoint](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-teaching-rules.php#asset-retained](../tests/joomla-teaching-rules.php)
+  - [.github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence](../.github/workflows/ci.yml)
 - `MAIL-02/event_matrix` — Copertura di tutte le transizioni e deduplicazione. Il ramo quiz ora produce l’evento di completamento corso in modo idempotente nella stessa transazione del progresso; il test Joomla controlla un solo evento dopo il quiz conclusivo. L’invio SMTP effettivo resta da accettare separatamente.
   - [component/administrator/src/Application/QuizAttemptService.php#course.completed:](../component/administrator/src/Application/QuizAttemptService.php)
   - [tests/joomla-quiz-attempts.php#quiz completion enqueues exactly one course.completed message](../tests/joomla-quiz-attempts.php)
