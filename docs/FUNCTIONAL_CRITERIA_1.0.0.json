@@ -2540,7 +2540,6 @@
         "status": "implemented",
         "evidence": [
           "tests/joomla-teaching-rules.php",
-          "tests/joomla-programme-restore.php",
           ".github/workflows/ci.yml"
         ],
         "review": {
