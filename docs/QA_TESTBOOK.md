@@ -3432,3 +3432,8 @@ Collaudo manuale Joomla: In attesa. Migrare esplicitamente un'iscrizione con equ
 Verifica automatica: `tests/joomla-teaching-rules.php`, download studente e amministratore con asset in quarantena, MIME errato, file mancante, cifratura alterata e ripristino con checksum invariato.
 
 Collaudo manuale in attesa: su installazione disposable scaricare un attestato valido, simulare indisponibilità del file protetto, verificare errore senza PDF né modifica del documento, ripristinare il file e ripetere il download. Non alterare file o SQL in produzione.
+
+
+## CERT-03 — contratto HTTP del download amministrativo
+
+Verifica automatica: `tests/teaching-rules-http.py` controlla PDF e checksum, GET, HEAD, Range, If-Range, cache privata, noindex, nosniff, MIME e Content-Disposition; POST, ID e range invalidi non devono restituire PDF. Collaudo manuale in attesa su Joomla disposable.
