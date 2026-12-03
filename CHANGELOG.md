@@ -2,7 +2,7 @@
 
 **JD Learn 0.64.55-dev — CERT-08:** regressione AUT-04 per preservare attestato, seriale, identità/versione, snapshot, asset PDF cifrato e registro audit attraverso backup e ripristino coordinati di database e file. Nessuna modifica runtime; CI in attesa; collaudo di backup sul sito Joomla reale resta separato.
 
-**JD Learn 0.64.55-dev — CERT-03:** regressione HTTP del download amministrativo su GET, HEAD, Range e If-Range; verifica dei byte PDF, checksum, lunghezza, allegato, cache privata, nosniff e noindex; risposte negative per range, ID e metodo non validi. CI pendente; restano verifiche frontend e impaginazione.
+**JD Learn 0.64.55-dev — CERT-03 (PR #1217 e #1220 integrate):** il download amministrativo restituisce errori con header privati e `Allow` per i metodi consentiti; regressioni HTTP GET/HEAD/Range/If-Range/416 e ID/metodo invalidi. CI standard 4/4 nel run [#47192725357](https://github.com/jeckodevelopment/jd_learn/actions/runs/47192725357), gate CSV [#47192725402](https://github.com/jeckodevelopment/jd_learn/actions/runs/47192725402). Fixture nei due job verifica layout A4 landscape e fallback/data IT/EN. CERT-03 resta Parziale: 3/4 criteri implementati; `historical_logo` è ancora una lacuna software. Accettazione visuale Joomla resta separata.
 
 **JD Learn 0.64.54-dev — CERT-03:** rendering con snapshot JSON invalido gestito come indisponibilità 503; chiusura dell'handle su audit amministrativo fallito; regressioni Joomla per asset non pronto, MIME errato, file mancante o cifratura alterata e ripristino con checksum invariato. CI e ulteriori verifiche HTTP pendenti; CERT-03 resta parziale.
 
