@@ -2,8 +2,8 @@
   "audited_at": "2026-12-03",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 67.76,
-    "development_evidence_floor_percent": 67.76,
+    "percent": 67.92,
+    "development_evidence_floor_percent": 67.92,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -98,6 +98,57 @@
   ],
   "status_semantics": "Stato implementazione Non iniziata/Parziale/Completata indipendente da verifica automatica e accettazione Joomla. Completata riguarda il sottoinsieme core esplicito per i requisiti misti. Fonti e CI parziale non sono scenari baseline integralmente superati. Conteggi e metodo in REQUIREMENTS_RECONCILIATION.json e REQUIREMENTS_STATUS_GUIDE.md.",
   "prior_evidence": [
+    {
+      "audited_at": "2026-12-03",
+      "product": "JD Learn",
+      "ci": {
+        "run_id": 47212922619,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47212922619",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "tested_head": "3a02f96acc3a1d55a00dea713f34be54f1040f4a",
+        "merged_commit": "d3a31b20acce012c2e3f94ee5ce4b311b9d14600",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "requirements_gate": {
+          "run_id": 47212922373,
+          "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47212922373",
+          "status": "completed",
+          "conclusion": "success",
+          "note": "Gate CSV superato per PR #1228."
+        }
+      },
+      "latest_feature": {
+        "requirement": "CERT-06/integrity_diagnostics",
+        "pull_request": 1228,
+        "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1228",
+        "tested_head": "3a02f96acc3a1d55a00dea713f34be54f1040f4a",
+        "summary": "Diagnostica non mutativa e paginata dell'integrità dei PDF, stati distinti, validazione snapshot e recupero puntuale esplicito senza riemissione.",
+        "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47212922619",
+        "status": "software implemented; manual Joomla acceptance pending"
+      }
+    },
     {
       "audited_at": "2026-12-03",
       "product": "JD Learn",

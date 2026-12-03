@@ -2504,14 +2504,22 @@
       {
         "id": "integrity_diagnostics",
         "label": "Diagnostica non mutativa dell'integrità dei PDF",
-        "status": "missing",
+        "status": "implemented",
         "evidence": [
-          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+          "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
+          "component/administrator/src/Application/CertificateService.php",
+          "component/administrator/tmpl/dashboard/diagnostics.php",
+          "tests/joomla-teaching-rules.php",
+          "tests/joomla-smoke.php"
         ],
         "review": {
-          "reason": "Il lotto CERT-G richiede una diagnostica distinta per file mancanti, alterati, non decifrabili e stato storage; non risulta implementata la sezione approvata.",
+          "reason": "La diagnostica CERT-G esamina al massimo dieci attestati per pagina senza scrivere asset o rigenerare documenti; distingue PDF integro, file mancante, checksum errato, autenticazione fallita, storage non disponibile e metadati invalidi, con validità dello snapshot separata. La rigenerazione è un’azione amministrativa esplicita che riusa il recupero puntuale esistente e non riemette il certificato. Le regressioni Joomla verificano i casi distinti, il limite di pagina, ACL fresca e recupero esplicito; CI della PR #1228 verde (run #47212922619; gate matrice #47212922373). La prova ACL completa su installazione reale, backup/restore e collaudo manuale restano separati; CERT-08 recupero massivo è ancora aperto.",
           "references": [
-            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Diagnostica e recupero"
+            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function inspectPdf",
+            "component/administrator/src/Application/CertificateService.php#public function adminIntegrity",
+            "component/administrator/tmpl/dashboard/diagnostics.php#jlms-certificate-integrity",
+            "tests/joomla-teaching-rules.php#CERT-G: intact PDF is recognized without changing storage",
+            "tests/joomla-smoke.php#adminIntegrity"
           ]
         }
       }

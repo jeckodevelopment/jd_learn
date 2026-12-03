@@ -2,8 +2,8 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **532**.
-- Mancanti con lacuna accertata: **9**.
+- Implementati: **533**.
+- Mancanti con lacuna accertata: **8**.
 - Esaminati con esito non verificabile: **222**.
 - Da esaminare: **0**.
 
@@ -12,8 +12,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Lacune confermate
 
-- `CERT-06/integrity_diagnostics` — Diagnostica non mutativa dell'integrità dei PDF. Il lotto CERT-G richiede una diagnostica distinta per file mancanti, alterati, non decifrabili e stato storage; non risulta implementata la sezione approvata.
-  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Diagnostica e recupero](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
 - `CERT-08/selective_bulk_recovery` — Recupero selettivo dei PDF anomali con Scheduler. Il recupero puntuale esistente non soddisfa il nuovo requisito di job persistito selettivo e riprendibile; lotto CERT-H pendente.
   - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Recupero massivo selettivo](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
 - `CERT-08/full_bulk_regeneration` — Rigenerazione massiva esplicita con audit e revisione. Il lotto CERT-H richiede la rigenerazione completa per lotti dei PDF materializzati; non ancora implementata.
@@ -1054,6 +1052,12 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `CERT-05/repeat` — Ripetibilità del documento senza rigenerazioni spurie. Il download rende solo i record pending_render. Un record pronto apre l’asset con MIME e stato controllati e riusa seriale e hash, senza generare il PDF a ogni richiesta.
   - [component/administrator/src/Application/CertificateService.php#public function download](../component/administrator/src/Application/CertificateService.php)
   - [component/administrator/src/Application/CertificateService.php#public function adminRegenerate](../component/administrator/src/Application/CertificateService.php)
+- `CERT-06/integrity_diagnostics` — Diagnostica non mutativa dell'integrità dei PDF. La diagnostica CERT-G esamina al massimo dieci attestati per pagina senza scrivere asset o rigenerare documenti; distingue PDF integro, file mancante, checksum errato, autenticazione fallita, storage non disponibile e metadati invalidi, con validità dello snapshot separata. La rigenerazione è un’azione amministrativa esplicita che riusa il recupero puntuale esistente e non riemette il certificato. Le regressioni Joomla verificano i casi distinti, il limite di pagina, ACL fresca e recupero esplicito; CI della PR #1228 verde (run #47212922619; gate matrice #47212922373). La prova ACL completa su installazione reale, backup/restore e collaudo manuale restano separati; CERT-08 recupero massivo è ancora aperto.
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function inspectPdf](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [component/administrator/src/Application/CertificateService.php#public function adminIntegrity](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-certificate-integrity](../component/administrator/tmpl/dashboard/diagnostics.php)
+  - [tests/joomla-teaching-rules.php#CERT-G: intact PDF is recognized without changing storage](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-smoke.php#adminIntegrity](../tests/joomla-smoke.php)
 - `CERT-08/immutability` — Codice e dati certificati immutati con rigenerazione. La rigenerazione acquisisce gli snapshot congelati e confronta dati certificati e seriale dopo il lock. Aggiorna solo asset e revisione del documento, con audit nella stessa transazione.
   - [component/administrator/src/Application/CertificateService.php#public function adminRegenerate](../component/administrator/src/Application/CertificateService.php)
   - [component/administrator/src/Application/CertificateService.php#A concurrent edit/revocation](../component/administrator/src/Application/CertificateService.php)
