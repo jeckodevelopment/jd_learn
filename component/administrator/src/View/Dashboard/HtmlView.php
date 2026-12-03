@@ -341,7 +341,10 @@ final class HtmlView extends BaseHtmlView
         if ($isDiagnostics) {
             $this->canInspectCertificates = $actor->authorise('core.manage', 'com_jlms')
                 && $actor->authorise('jlms.certificates.manage', 'com_jlms');
-            if ($this->canInspectCertificates && Factory::getApplication()->getInput()->getInt('cert_integrity') === 1) {
+            if (
+                $this->canInspectCertificates
+                && Factory::getApplication()->getInput()->getInt('cert_integrity') === 1
+            ) {
                 Factory::getApplication()->setHeader('Cache-Control', 'private, no-store', true);
                 $this->certificateIntegrity = Factory::getApplication()->bootComponent('com_jlms')
                     ->getCertificateService()->adminIntegrity(

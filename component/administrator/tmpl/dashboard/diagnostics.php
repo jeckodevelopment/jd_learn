@@ -184,10 +184,15 @@ $schedulerHealthKeys = [
                                         : 'COM_JLMS_CERT_INTEGRITY_SNAPSHOT_INVALID')) ?></td>
                                 <td>
                                     <?php if ($item['recoverable']) : ?>
-                                        <a class="btn btn-sm btn-outline-primary" href="<?=
-                                            \Joomla\CMS\Router\Route::_(
-                                                'index.php?option=com_jlms&view=certificate&id=' . (int) $item['id']
-                                            ) ?>"><?= Text::_('COM_JLMS_CERT_INTEGRITY_RECOVER') ?></a>
+                                        <?php
+                                        $recoveryUrl = \Joomla\CMS\Router\Route::_(
+                                            'index.php?option=com_jlms&view=certificate&id=' . (int) $item['id']
+                                        );
+                                        ?>
+                                        <a class="btn btn-sm btn-outline-primary"
+                                           href="<?= $this->escape($recoveryUrl) ?>">
+                                            <?= Text::_('COM_JLMS_CERT_INTEGRITY_RECOVER') ?>
+                                        </a>
                                     <?php endif; ?>
                                 </td>
                             </tr>
@@ -196,14 +201,24 @@ $schedulerHealthKeys = [
                     </table>
                 </div>
                 <?php if ($integrity['offset'] > 0) : ?>
-                    <a class="btn btn-outline-secondary" href="<?= \Joomla\CMS\Router\Route::_(
+                    <?php
+                    $pageUrl = \Joomla\CMS\Router\Route::_(
                         $scanUrl . '&cert_offset=' . max(0, $integrity['offset'] - $integrity['limit'])
-                    ) ?>"><?= Text::_('JPREV') ?></a>
+                    );
+                    ?>
+                    <a class="btn btn-outline-secondary" href="<?= $this->escape($pageUrl) ?>">
+                        <?= Text::_('JPREV') ?>
+                    </a>
                 <?php endif; ?>
                 <?php if ($integrity['offset'] + $integrity['limit'] < $integrity['total']) : ?>
-                    <a class="btn btn-outline-secondary" href="<?= \Joomla\CMS\Router\Route::_(
+                    <?php
+                    $pageUrl = \Joomla\CMS\Router\Route::_(
                         $scanUrl . '&cert_offset=' . ($integrity['offset'] + $integrity['limit'])
-                    ) ?>"><?= Text::_('JNEXT') ?></a>
+                    );
+                    ?>
+                    <a class="btn btn-outline-secondary" href="<?= $this->escape($pageUrl) ?>">
+                        <?= Text::_('JNEXT') ?>
+                    </a>
                 <?php endif; ?>
             <?php endif; ?>
         </div>
