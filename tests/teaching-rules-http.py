@@ -5,7 +5,13 @@ from urllib.request import build_opener,HTTPCookieProcessor,Request
 from urllib.error import HTTPError
 from urllib.parse import urljoin,urlencode,urlparse,parse_qs
 from http.cookiejar import CookieJar
-import json,subprocess,sys,os,time,re,hashlib
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
 root=Path(sys.argv[1]).resolve()
 if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable site required')
 f=json.loads((root.parent/'teaching-rules-fixture.json').read_text());base='http://127.0.0.1:8093'
