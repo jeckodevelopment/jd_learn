@@ -1,3 +1,5 @@
+**JD Learn 0.64.52-dev — CERT-02/04:** regressione Joomla sul produttore di revisione quiz: proiezione di completamento mancante ricostruita da un tentativo valido, anteprima senza emissione, rollback su errore audit, emissione unica alla conferma, replay immutabile e blocco della revisione distruttiva dopo emissione. CI e collaudo manuale pendenti; requisiti ancora parziali.
+
 **JD Learn 0.64.51-dev — CERT-02/04:** controllo della chiave unica prima della lettura delle configurazioni mutabili; regressioni Joomla su corso testuale, lezione facoltativa, completamenti obbligatori concorrenti, emissione unica e replay immutabile anche con configurazione corrente invalida. CI e collaudo manuale pendenti; requisiti ancora parziali.
 
 **JD Learn 0.64.50-dev — CERT-02/04:** il produttore video delega l'eleggibilità all'emittente condiviso; regressioni Joomla sulla pubblicazione nativa con attestati abilitati, assenza di emissione prima della soglia, emissione unica alla soglia e immutabilità del documento dopo replay e ulteriore progresso. CI e collaudo manuale pendenti; requisiti ancora parziali.
