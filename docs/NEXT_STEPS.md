@@ -1,4 +1,4 @@
-**CERT-03 software completato (PR #1223):** 4/4 criteri implementati, CI standard 4/4 #47207037875 e gate requisiti #47207037928 verdi; accettazione Joomla ancora Parziale. Prossimo lotto suggerito: CERT-G (diagnostica non mutativa dei PDF), poi recupero selettivo CERT-H.
+**CERT-03 software completato (PR #1227):** 4/4 criteri implementati, CI standard 4/4 #47207037875 e gate requisiti #47207037928 verdi; accettazione Joomla ancora Parziale. **CERT-G è candidato nella PR #1228:** attendere CI e merge, poi riconciliare criteri e dashboard senza attribuire accettazione manuale; il lotto successivo è CERT-H.
 
 **CERT-E — candidato:** verificare la CI e riconciliare il criterio dedicato prima della chiusura del lotto. Restano CERT-F/G/H/I secondo la specifica approvata; nessun esito manuale dichiarato.
 
