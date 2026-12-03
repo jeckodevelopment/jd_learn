@@ -192,7 +192,7 @@ final class CertificateController extends BaseController
             }
             $key = 'jlms.cert.bulk.' . $token;
             $preview = $this->app->getSession()->get($key);
-            if (!is_array($preview) || (int) ($preview['created'] ?? time()) < time() - 900) {
+            if (!is_array($preview) || (int) ($preview['created'] ?? 0) < time() - 900) {
                 throw new \\RuntimeException('COM_JLMS_CERTIFICATE_REVISION_CONFLICT', 409);
             }
             $service = $this->app->bootComponent('com_jlms')->getCertificateService();
