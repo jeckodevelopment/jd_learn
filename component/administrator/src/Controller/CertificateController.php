@@ -153,6 +153,7 @@ final class CertificateController extends BaseController
     public function download(): void
     {
         $this->app->setHeader('Cache-Control', 'private, no-store', true);
+        $this->app->setHeader('Allow', 'GET, HEAD', true);
         if (!in_array(strtoupper($this->input->getMethod()), ['GET', 'HEAD'], true)) {
             throw new \RuntimeException(Text::_('COM_JLMS_METHOD_NOT_ALLOWED'), 405);
         }
