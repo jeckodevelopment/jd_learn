@@ -126,3 +126,6 @@ La migrazione esplicita fra versioni didattiche con equivalenze complete può pr
 
 
 Il rendering differito tratta lo snapshot JSON invalido come indisponibilità controllata (503), con log operativo senza dati personali. Il download amministrativo chiude l'handle se fallisce l'audit. Le prove disposable verificano che asset non pronti, MIME errato, file mancante e contenuto cifrato alterato non siano serviti; il ripristino conserva checksum e documento. Restano da verificare gli header HTTP e le varianti di impaginazione.
+
+
+Il contratto HTTP amministrativo è coperto da una regressione disposable per GET, HEAD, Range, If-Range, checksum e header di sicurezza, oltre a risposte negative prive di PDF. Verifica CI in attesa; le prove frontend e di impaginazione restano distinte.

@@ -1,3 +1,5 @@
+**JD Learn 0.64.55-dev — CERT-03:** regressione HTTP del download amministrativo su GET, HEAD, Range e If-Range; verifica dei byte PDF, checksum, lunghezza, allegato, cache privata, nosniff e noindex; risposte negative per range, ID e metodo non validi. CI pendente; restano verifiche frontend e impaginazione.
+
 **JD Learn 0.64.54-dev — CERT-03:** rendering con snapshot JSON invalido gestito come indisponibilità 503; chiusura dell'handle su audit amministrativo fallito; regressioni Joomla per asset non pronto, MIME errato, file mancante o cifratura alterata e ripristino con checksum invariato. CI e ulteriori verifiche HTTP pendenti; CERT-03 resta parziale.
 
 **CERT-02 e CERT-04 — riconciliazione PR #1214 (runtime 0.64.53-dev):** completati sul piano software 2/2 criteri per ciascun requisito nel perimetro 1.0.0, sulla base delle PR #1207–#1213 integrate e verificate. Sviluppo documentato 67,57% (527 criteri implementati, 224 non verificabili, 6 lacune); accettazione manuale Joomla invariata al 4,67% e non eseguita per i due requisiti. Nessuna modifica runtime. Gate documentale della riconciliazione da verificare.
