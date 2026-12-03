@@ -2340,49 +2340,52 @@
       {
         "id": "visual_locales",
         "label": "Impaginazione IT/EN e loghi vari su tutti gli ambienti",
-        "status": "implemented",
+        "status": "unverifiable",
         "evidence": [
-          "tests/certificate-pdf.php",
-          "tests/certificate-raster-logos.php"
+          "tests/certificate-raster-logos.php",
+          "component/administrator/src/Application/CertificateService.php"
         ],
         "review": {
-          "reason": "Le regressioni PDF e loghi vengono eseguite nei due job della matrice CI (PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6). Il renderer verifica pagina A4 landscape, heading/sottotitolo e data predefiniti IT/EN; la suite raster tenta ciascun formato logo supportato dal GD installato. La CI automatica non sostituisce il controllo visuale sul sito Joomla.",
+          "reason": "La fixture verifica il renderer PDF con più formati di logo. Una prova dei PDF su tutti gli ambienti, delle varianti linguistiche e dell’impaginazione resta necessaria.",
           "references": [
-            "tests/certificate-pdf.php#Landscape A4 page geometry missing",
-            "tests/certificate-pdf.php#Italian heading fallback missing",
-            "tests/certificate-pdf.php#English date missing",
-            "tests/certificate-raster-logos.php#Testing raster logo"
+            "tests/certificate-raster-logos.php#CertificatePdf::render",
+            "component/administrator/src/Application/CertificateService.php#private function logoFile"
           ]
         }
       },
       {
         "id": "error_headers",
         "label": "Stato file, errori download e header HTTP negativi",
-        "status": "implemented",
+        "status": "unverifiable",
         "evidence": [
-          "component/administrator/src/Controller/CertificateController.php",
-          "tests/teaching-rules-http.py"
+          "component/administrator/src/Infrastructure/CertificatePdf.php",
+          "component/administrator/src/Application/CertificateService.php"
         ],
         "review": {
-          "reason": "La CI standard include la regressione HTTP del controller amministrativo: GET/HEAD, Range/If-Range, risposta 416 con Content-Range, metodo POST con Allow, ID errato/assente, nessun byte PDF negli errori e cache privata/no-store. La suite è passata su PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6 (PR #1217 e #1220); questo prova il contratto automatico, non l'accettazione manuale sul sito ospitato.",
+          "reason": "Il repository contiene riferimenti pertinenti al criterio «Stato file, errori download e header HTTP negativi», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
           "references": [
-            "component/administrator/src/Controller/CertificateController.php#private function sendDownloadError",
-            "tests/teaching-rules-http.py#Unsatisfied range reports the current representation length",
-            "tests/teaching-rules-http.py#Method error advertises the accepted download methods"
+            "component/administrator/src/Infrastructure/CertificatePdf.php#L1-L25",
+            "component/administrator/src/Application/CertificateService.php#L1-L25"
           ]
         }
       },
       {
         "id": "historical_logo",
         "label": "Logo storico immutabile in chiaro e deduplicato",
-        "status": "missing",
+        "status": "unverifiable",
         "evidence": [
-          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+          "component/administrator/src/Application/CertificateLogoSnapshot.php",
+          "component/administrator/src/Application/CertificateIssuer.php",
+          "component/administrator/src/Application/CertificateService.php",
+          "tests/joomla-teaching-rules.php"
         ],
         "review": {
-          "reason": "Il lotto CERT-F è approvato ma la copia immutabile per checksum all'emissione e il controllo del riferimento storico non sono ancora implementati.",
+          "reason": "Candidato #1223: copia in chiaro content-addressed e snapshot all'emissione, risoluzione verificata al download/rigenerazione, test di sostituzione, deduplicazione, manomissione e assenza. CI completa e collaudo ancora pendenti; non promuovere prima delle evidenze.",
           "references": [
-            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Copiare il logo raster validato all'emissione"
+            "component/administrator/src/Application/CertificateLogoSnapshot.php#public static function capture",
+            "component/administrator/src/Application/CertificateIssuer.php#CertificateLogoSnapshot::capture",
+            "component/administrator/src/Application/CertificateService.php#CertificateLogoSnapshot::resolve",
+            "tests/joomla-teaching-rules.php#CERT-F: historical logo survives replacement and removal of configured source"
           ]
         }
       }
@@ -2585,14 +2588,14 @@
       {
         "id": "dedicated_storage",
         "label": "Sottocartella dedicata ai PDF e isolamento dei materiali",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
           "tests/joomla-teaching-rules.php",
           "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
         ],
         "review": {
-          "reason": "Il candidato CERT-E introduce chiavi relative certificates/ e prove sulle due modalità; attendere CI completa prima di promuovere il criterio.",
+          "reason": "PR #1221 integrata in 7a2b31c36f3e4690119d349e026fdb76cb774e2c. CI #47198324529 4/4 e gate CSV superati: PDF in certificates/ nelle due modalità, chiavi validate, materiale ordinario invariato, backup/ripristino aggiornato. Collaudo Joomla separato e pendente.",
           "references": [
             "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#private function certificateRoot",
             "tests/joomla-teaching-rules.php#CERT-E: external certificate uses dedicated subdirectory",

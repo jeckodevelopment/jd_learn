@@ -106,7 +106,20 @@ final class CertificateIssuer
         }
         $accent = (string) $params->get('certificate_accent_color', '#315A70');
         $templateSnapshot['accent_color'] = preg_match('/\\A#?[a-f0-9]{6}\\z/iD', $accent) ? $accent : '#315A70';
-        $templateSnapshot['logo_path'] = (string) $params->get('certificate_logo', '');
+        try {
+            $templateSnapshot = array_replace(
+                $templateSnapshot,
+                CertificateLogoSnapshot::capture((string) $params->get('certificate_logo', ''))
+            );
+        } catch (\RuntimeException $error) {
+            // Preserve a valid course completion if logo storage is unavailable.
+            // No partially issued certificate or availability notification exists.
+            Log::add('Could not preserve a certificate logo.', Log::ERROR, 'com_jlms');
+            if ($explicitAdminRecovery) {
+                throw $error;
+            }
+            return false;
+        }
         $templateSnapshotJson = json_encode($templateSnapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         $certificate = (object) ['enrollment_id' => $enrollmentId, 'course_version_id' => $courseVersionId,
             'template_id' => (int) $templateRow->id, 'current_document_id' => null, 'issued_at' => $completedAt
