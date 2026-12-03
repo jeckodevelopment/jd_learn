@@ -3425,3 +3425,10 @@ Collaudo manuale Joomla: In attesa. Superare un quiz in un corso con attestati a
 Verifica automatica: `tests/joomla-enrollment-migration.php` controlla emissione distinta per una destinazione abilitata e completata tramite equivalenze, conservazione byte-per-byte dello storico sorgente, data persistita e replay immutabile.
 
 Collaudo manuale Joomla: In attesa. Migrare esplicitamente un'iscrizione con equivalenze complete verso una versione con attestati abilitati; verificare un unico nuovo documento della destinazione e storico sorgente immutato. Ripetere la richiesta e verificare assenza di duplicati. Ripetere con equivalenze incomplete o attestati disabilitati; nessuna emissione anticipata.
+
+
+## CERT-03 — errori file PDF protetto
+
+Verifica automatica: `tests/joomla-teaching-rules.php`, download studente e amministratore con asset in quarantena, MIME errato, file mancante, cifratura alterata e ripristino con checksum invariato.
+
+Collaudo manuale in attesa: su installazione disposable scaricare un attestato valido, simulare indisponibilità del file protetto, verificare errore senza PDF né modifica del documento, ripristinare il file e ripetere il download. Non alterare file o SQL in produzione.
