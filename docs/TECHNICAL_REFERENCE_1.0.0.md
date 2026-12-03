@@ -51,6 +51,27 @@ La fonte per il DDL iniziale è [`component/administrator/sql/install.mysql.utf8
 
 Per il **diagramma completo** di ogni tabella e indice leggere sempre il DDL corrispondente al **commit e manifest installati**. Gli script di integrazione testano schema, FKs e upgrade su MySQL 8.4/MariaDB 10.6; non inferire da questi un restore reale già provato. Il DDL usa InnoDB, UTC, `utf8mb4_unicode_ci`; le tabelle versionate e le chiavi esterne preservano i riferimenti didattici. Nessuno script di manutenzione deve cancellare direttamente dati di utenti, attestati o progressi per “riparare” l'interfaccia.
 
+### Storage protetto e primitive crittografiche (SECDEV-06)
+
+La fonte del formato corrente è [ProtectedMaterialStorage](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php). Con `material_storage_root` vuoto, allegati e PDF sono cifrati nello storage gestito mediante OpenSSL, **AES-256-GCM** (AEAD), con chiave di 32 byte derivata dal secret Joomla (`configuration.php`) tramite `hash_hkdf('sha256', $siteSecret, 32, 'JD Learn managed asset v1')` (salt omesso, default PHP). HKDF separa il contesto della chiave ma non aumenta l'entropia del secret. Per ogni cifratura: nonce casuale di 12 byte da `random_bytes(12)`, tag di autenticazione di 16 byte, ciphertext binario (`OPENSSL_RAW_DATA`), senza AAD espliciti. Non riutilizzare nonce con la medesima chiave.
+
+Il formato su disco è la concatenazione, senza separatori aggiuntivi, di:
+
+| Campo | Valore / dimensione |
+| --- | --- |
+| Guardia PHP | `<?php http_response_code(404); exit; __halt_compiler(); ?>` seguito da LF (byte 0x0A) |
+| Nonce | 12 byte |
+| Tag GCM | 16 byte |
+| Ciphertext | Lunghezza del contenuto originale |
+
+Il nome casuale deriva da 32 byte di `random_bytes()`, rappresentati in esadecimale con estensione `.php` nello storage gestito. Il lettore verifica intestazione, dimensioni, autenticazione GCM e SHA-256 del contenuto originale rispetto al metadata DB; gli errori non autorizzano la restituzione del ciphertext o un fallback pubblico. Lo storage esterno configurato salva invece blob in chiaro (`.blob`) e richiede una root privata fuori dalla webroot, con verifica SHA-256. Anche i video locali MP4 sono in chiaro, in root privata esplicita, per consentire streaming limitato ([ProtectedVideoStorage](../component/administrator/src/Infrastructure/ProtectedVideoStorage.php)). In entrambe le modalità i controller verificano i diritti di accesso; la cifratura a riposo non sostituisce ACL, HTTPS o sicurezza dell'hosting. Durante la lettura dei file cifrati lo stream `php://temp/maxmemory:1048576` può usare la directory temporanea PHP: proteggerla da accessi non autorizzati.
+
+SHA-256 è usato anche per fingerprint, integrità, snapshot e idempotenza; non è cifratura e un digest non autenticato non prova autenticità contro chi può modificare anche il digest. [CourseAnnouncementConsent](../component/administrator/src/Application/CourseAnnouncementConsent.php) genera token con 32 byte casuali e conserva SHA-256 per conferma/disiscrizione; [CategoryReassignmentService](../component/administrator/src/Application/CategoryReassignmentService.php) usa HMAC-SHA-256 con secret Joomla per il token di revisione. I confronti sensibili usano `hash_equals()`. Queste primitive non costituiscono una firma digitale degli attestati.
+
+**Backup e recupero:** conservare database e storage come coppia consistente, risorse grafiche storiche referenziate e copia protetta del secret Joomla, separata da copie accessibili dei file cifrati; non registrare il secret in log, repository o export pubblici. Un cambio o perdita del secret rende il ciphertext precedente non decifrabile con la nuova configurazione; una compromissione richiede valutazione dell'esposizione anche dei backup. Conservare separatamente gli originali dei materiali didattici, comprese le versioni pubblicate, e i riferimenti necessari al ripristino: non sono ricostruibili dagli hash. Per gli attestati vale il contratto approvato in [CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md](CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md): recupero dagli snapshot e dalle risorse verificabili con la configurazione corrente, senza nuova emissione, senza promessa di identità binaria. Consultare lo stato effettivo dei lotti CERT e le evidenze di test prima di considerare disponibile una procedura massiva.
+
+Per la 1.0.0 non si introduce una chiave indipendente, un keyring, un formato multialgoritmo o una rotazione/ricifratura generale. Questo riferimento descrive il formato esistente, non una promessa di compatibilità futura: una futura evoluzione dovrà distinguere il formato legacy da quello nuovo e prevedere una migrazione verificata, con disponibilità della chiave originale o degli originali dei documenti. Le procedure di recupero non annullano una precedente divulgazione dei dati.
+
 ## 4. Procedure riproducibili (versionate dalla commit SHA)
 
 Per ciascuna operazione registrare **SHA del commit, versione manifest, run CI, ambiente Joomla/PHP/DB, evidenza prima/dopo e risultato osservato**. Le procedure sotto sono controlli di manutenzione, non test manuali già eseguiti.
