@@ -14,7 +14,7 @@ final class CertificateController extends BaseController
 {
     public function execute($task)
     {
-        if (!in_array(strtolower($task), ['download', 'regenerate', 'recoverhistorical', 'recovermissing'], true)) {
+        if (!in_array(strtolower($task), ['download', 'regenerate', 'recoverhistorical', 'recovermissing', 'previewbulk', 'queuebulk'], true)) {
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
         }
         return parent::execute($task);
@@ -148,6 +148,97 @@ final class CertificateController extends BaseController
                 . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
             throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
         }
+    }
+
+    /** Freeze an exact bulk scope; the short-lived preview remains server-side. */
+    public function previewBulk(): void
+    {
+        $this->requireBulkPost();
+        try {
+            $mode = $this->input->post->getCmd('mode', '');
+            $first = $this->input->post->getUInt('first', 1);
+            $last = $this->input->post->getUInt('last', 0);
+            $service = $this->app->bootComponent('com_jlms')->getCertificateService();
+            $preview = $service->adminBulkPreview($this->app->getIdentity(), $mode, $first, $last);
+            $token = bin2hex(random_bytes(16));
+            $this->app->getSession()->set('jlms.cert.bulk.' . $token, [
+                'mode' => $mode, 'first' => $first, 'last' => $last,
+                'hash' => $preview['hash'], 'count' => $preview['count'], 'created' => time(),
+                'reason' => $this->input->post->getString('reason', ''),
+                'mutation_id' => bin2hex(random_bytes(16)),
+            ]);
+            $this->setRedirect(\\Joomla\\CMS\\Router\\Route::link(
+                'administrator',
+                'index.php?option=com_jlms&view=dashboard&layout=diagnostics&cert_bulk_preview=' . $token,
+                false
+            ));
+        } catch (\\Throwable $error) {
+            $this->setMessage(Text::_($error->getMessage()), 'error');
+            $this->redirectToDiagnostics();
+        }
+    }
+
+    /** Confirm only the exact, unexpired preview stored in this Joomla session. */
+    public function queueBulk(): void
+    {
+        $this->requireBulkPost();
+        try {
+            if ($this->input->post->getString('confirmation', '') !== '1') {
+                throw new \\RuntimeException('COM_JLMS_INVALID_INPUT', 422);
+            }
+            $token = $this->input->post->getString('preview_token', '');
+            if (preg_match('/\\A[a-f0-9]{32}\\z/D', $token) !== 1) {
+                throw new \\RuntimeException('COM_JLMS_INVALID_INPUT', 422);
+            }
+            $key = 'jlms.cert.bulk.' . $token;
+            $preview = $this->app->getSession()->get($key);
+            if (!is_array($preview) || (int) ($preview['created'] ?? time()) < time() - 900) {
+                throw new \\RuntimeException('COM_JLMS_CERTIFICATE_REVISION_CONFLICT', 409);
+            }
+            $service = $this->app->bootComponent('com_jlms')->getCertificateService();
+            $jobId = $service->adminBulkQueue(
+                $this->app->getIdentity(),
+                (string) $preview['mode'],
+                (int) $preview['first'],
+                (int) $preview['last'],
+                (string) $preview['hash'],
+                (string) $preview['reason'],
+                (string) $preview['mutation_id']
+            );
+            $this->app->getSession()->clear($key);
+            $this->setMessage(Text::_('COM_JLMS_CERT_BULK_QUEUED'));
+            $this->setRedirect(\\Joomla\\CMS\\Router\\Route::link(
+                'administrator',
+                'index.php?option=com_jlms&view=dashboard&layout=diagnostics&cert_job_id=' . $jobId,
+                false
+            ));
+        } catch (\\Throwable $error) {
+            $this->setMessage(Text::_($error->getMessage()), 'error');
+            $this->redirectToDiagnostics();
+        }
+    }
+
+    private function requireBulkPost(): void
+    {
+        $this->app->setHeader('Cache-Control', 'private, no-store', true);
+        if (strtoupper($this->input->getMethod()) !== 'POST') {
+            throw new \\RuntimeException(Text::_('COM_JLMS_METHOD_NOT_ALLOWED'), 405);
+        }
+        if (!$this->checkToken('post', false)) {
+            throw new \\RuntimeException(Text::_('JINVALID_TOKEN_NOTICE'), 403);
+        }
+        if ((int) $this->input->server->get('CONTENT_LENGTH', 0, 'UINT') > 4096) {
+            throw new \\RuntimeException('COM_JLMS_INVALID_INPUT', 413);
+        }
+    }
+
+    private function redirectToDiagnostics(): void
+    {
+        $this->setRedirect(\\Joomla\\CMS\\Router\\Route::link(
+            'administrator',
+            'index.php?option=com_jlms&view=dashboard&layout=diagnostics',
+            false
+        ));
     }
 
     public function download(): void
