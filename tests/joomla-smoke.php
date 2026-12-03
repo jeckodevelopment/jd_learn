@@ -895,6 +895,17 @@ try {
         'list' => static fn() => $certificateService->adminList($staleCertificateActor, []),
         'diagnosis' => static fn() => $certificateService->adminUnissuedCompletions($staleCertificateActor, 1),
         'integrity' => static fn() => $certificateService->adminIntegrity($staleCertificateActor),
+        'bulk preview' => static fn() => $certificateService->adminBulkPreview($staleCertificateActor, 'full'),
+        'bulk status' => static fn() => $certificateService->adminBulkStatus($staleCertificateActor, 1),
+        'bulk queue' => static fn() => $certificateService->adminBulkQueue(
+            $staleCertificateActor,
+            'full',
+            1,
+            1,
+            str_repeat('a', 64),
+            'Security denial check',
+            str_repeat('b', 32)
+        ),
         'detail' => static fn() => $certificateService->adminDetail($staleCertificateActor, 1),
         'download' => static fn() => $certificateService->adminDownload($staleCertificateActor, 1),
         'regenerate' => static fn() => $certificateService->adminRegenerate(
