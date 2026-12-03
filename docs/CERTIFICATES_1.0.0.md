@@ -120,3 +120,6 @@ Il controllo di emissione esistente precede la lettura delle configurazioni muta
 
 
 La regressione Joomla di `QuizReviewService` ricostruisce una proiezione di completamento mancante nel fixture disposable a partire da un tentativo valido già registrato. L'anteprima non emette, il fallimento dell'audit annulla completamento ed emissione, la conferma produce un unico documento con data persistita e il replay non modifica lo snapshot. Un attestato esistente blocca l'invalidazione distruttiva secondo il contratto di revisione approvato. Collaudo manuale in attesa.
+
+
+La migrazione esplicita fra versioni didattiche con equivalenze complete può produrre una nuova iscrizione completata. Dopo la persistenza delle equivalenze l'emittente condiviso verifica i gate ordinari per la nuova versione: apprendimento, completamento reale e attestati abilitati. L'eventuale documento di destinazione ha identità e codice distinti; l'attestato sorgente non è attribuito alla destinazione, spostato o rigenerato. Migrazione sospesa o incompleta non emette; replay mantiene la stessa iscrizione e documento. Collaudo manuale in attesa.

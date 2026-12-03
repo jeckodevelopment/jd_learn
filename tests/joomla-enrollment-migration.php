@@ -180,6 +180,16 @@ $targetLesson = (int) $db
 if (!$targetLesson) {
     throw new RuntimeException("Copied version did not preserve the lesson equivalence key.");
 }
+// Explicitly enable certificates for the newly published target, not the historical source.
+$courseItem = $model->getItem($course);
+migrationExpect(
+    $model->save([
+        "id" => $course,
+        "revision" => $courseItem->revision,
+        "certificate_enabled" => "enabled",
+    ]),
+    "Target course certificate preference is enabled"
+);
 $transition = (int) $publication->transitions($actor, $course, $version)[0]->id;
 $review = $publication->updateImpact($actor, $course, $version, $transition);
 $publication->transition(
@@ -553,11 +563,22 @@ migrationExpect(
     (array) migrationRow("course_versions", $sourceVersion) === $versionBefore,
     "source published course version remains frozen after migration",
 );
+$targetDocuments = static fn(): array => $db->setQuery(
+    "SELECT d.* FROM #__jlms_certificate_documents AS d JOIN #__jlms_certificates AS c"
+    . " ON c.id=d.certificate_id WHERE c.enrollment_id=" . $target . " ORDER BY d.id"
+)->loadAssocList();
+$targetSnapshot = $targetDocuments();
 migrationExpect(
-    (int) $db
-        ->setQuery("SELECT COUNT(*) FROM #__jlms_certificates WHERE enrollment_id=" . (int) $target)
-        ->loadResult() === 0,
-    "destination version does not implicitly claim or reissue source certificate",
+    count($targetSnapshot) === 1 && $targetSnapshot[0]["serial"] !== $historyDocument->serial
+    && (int) $targetSnapshot[0]["certificate_id"] !== (int) $historyCertificate->id
+    && $targetSnapshot[0]["status"] === "pending_render",
+    "CERT-02: eligible completed destination earns a distinct certificate without reissuing the source"
+);
+$targetIdentity = json_decode($targetSnapshot[0]["identity_snapshot_json"], true, 32, JSON_THROW_ON_ERROR);
+migrationExpect(
+    (int) $targetIdentity["course_version_id"] === $version
+    && $targetIdentity["completed_at"] === (string) $targetRow->completed_at,
+    "CERT-04: target issuance identifies the new version and persisted completion"
 );
 
 migrationExpect(
@@ -582,6 +603,7 @@ $targetReplay = $service->apply(
     true,
 );
 migrationExpect($targetReplay === $target, "identical retry returns the same target enrollment");
+migrationExpect($targetDocuments() === $targetSnapshot, "CERT-04: migration retry preserves the target certificate");
 migrationDenied(
     fn() => $service->apply(
         $actor,
