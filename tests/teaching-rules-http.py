@@ -141,4 +141,6 @@ except Exception:
 finally:
  subprocess.check_call(['php',str(Path(__file__).with_name('joomla-teaching-rules.php')),str(root),
   'restore-storage-config'])
- server.terminate();server.wait(timeout=5);log.close()
+ server.terminate()
+ server.wait(timeout=5)
+ log.close()
