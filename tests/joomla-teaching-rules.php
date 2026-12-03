@@ -707,6 +707,38 @@ ruleExpect(
     && array_sum($integrityPage['counts']) === count($integrityPage['items']),
     'CERT-G: integrity results are bounded and count only the scanned page'
 );
+$integrityOffset = (int) $db->setQuery(
+    'SELECT COUNT(*) FROM #__jlms_certificates WHERE id < ' . (int) $certificateRootId
+)->loadResult();
+$integrityOffset = intdiv($integrityOffset, 10) * 10;
+$integrityRow = static function () use ($certificateService, $actor, $integrityOffset, $certificateRootId): array {
+    $items = $certificateService->adminIntegrity($actor, $integrityOffset)['items'];
+    foreach ($items as $item) {
+        if ($item['id'] === $certificateRootId) {
+            return $item;
+        }
+    }
+    throw new \LogicException('Missing diagnostic certificate');
+};
+ruleExpect(
+    $integrityRow()['state'] === 'intact' && $integrityRow()['snapshot_valid'],
+    'CERT-G: service reports intact PDF and verified historical snapshot independently'
+);
+$guardPath = $storageRoot . '/certificates/index.php';
+$guardHold = $guardPath . '.ci-hold';
+ruleExpect(rename($guardPath, $guardHold), 'CERT-G: simulate storage guard unavailable');
+try {
+    ruleExpect(
+        $integrityStorage->inspectPdf($storedAsset) === 'storage_unavailable' && !file_exists($guardPath),
+        'CERT-G: read-only diagnosis never recreates missing storage guards'
+    );
+    ruleExpect(
+        $integrityRow()['state'] === 'storage_unavailable' && !$integrityRow()['recoverable'],
+        'CERT-G: storage-wide failure does not offer individual recovery'
+    );
+} finally {
+    rename($guardHold, $guardPath);
+}
 $wrongDigest = clone $storedAsset;
 $wrongDigest->sha256 = str_repeat('0', 64);
 ruleExpect(
@@ -716,6 +748,10 @@ ruleExpect(
 $temporaryAsset = $assetPath . '.ci-hold';
 ruleExpect(rename($assetPath, $temporaryAsset), 'Disposable fixture can simulate missing file');
 try {
+    ruleExpect(
+        $integrityRow()['state'] === 'file_missing' && $integrityRow()['recoverable'],
+        'CERT-G: missing PDF with valid snapshot is eligible for explicit recovery'
+    );
     foreach ($downloads as $download) {
         $assertUnavailable($download, 'CERT-03: missing PDF is not served');
         ruleExpect($integrityStorage->inspectPdf($storedAsset) === 'file_missing', 'CERT-G: missing PDF detected');
@@ -830,11 +866,21 @@ try {
 
 // Regeneration uses the same archived logo even after its source is removed.
 $originalDocument = ruleRow('certificate_documents', (int) $historicalDocument->id);
-$certificateService->adminRegenerate(
-    $actor,
-    $certificateRootId,
-    (int) $originalDocument->revision,
-    'CERT-F historical logo regeneration fixture'
+$recoveryHold = $assetPath . '.recovery-hold';
+ruleExpect(rename($assetPath, $recoveryHold), 'CERT-G: isolate missing PDF for explicit recovery');
+try {
+    $certificateService->adminRegenerate(
+        $actor,
+        $certificateRootId,
+        (int) $originalDocument->revision,
+        'CERT-G recover missing PDF with historical logo'
+    );
+} finally {
+    rename($recoveryHold, $assetPath);
+}
+ruleExpect(
+    $integrityRow()['state'] === 'intact' && !$integrityRow()['recoverable'],
+    'CERT-G: explicit regeneration restores integrity without reissuing the certificate'
 );
 $renderedDocument = ruleRow('certificate_documents', (int) $historicalDocument->id);
 ruleExpect(
