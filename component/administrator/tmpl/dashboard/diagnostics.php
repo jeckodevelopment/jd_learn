@@ -255,7 +255,9 @@ $schedulerHealthKeys = [
                 <form method="post" action="<?= $this->escape($queueUrl) ?>">
                     <input type="hidden" name="preview_token" value="<?= $this->escape($preview['token']) ?>">
                     <input type="hidden" name="confirmation" value="1">
-                    <button type="submit" class="btn btn-danger"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_CONFIRM')) ?></button>
+                    <button type="submit" class="btn btn-danger">
+                        <?= $this->escape(Text::_('COM_JLMS_CERT_BULK_CONFIRM')) ?>
+                    </button>
                     <?= \Joomla\CMS\HTML\HTMLHelper::_('form.token') ?>
                 </form>
             <?php else : ?>
