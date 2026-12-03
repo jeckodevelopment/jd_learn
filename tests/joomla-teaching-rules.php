@@ -885,5 +885,6 @@ ruleExpect($certRows() === $certSnapshot, 'CERT-04: further video progress does 
 
 $version = $authoring->createDraft($actor, $course, (int)ruleRow('courses', $course)->revision);
 file_put_contents($fixture, json_encode(['course' => $course,'version' => $version,'original'
-    => $original], JSON_THROW_ON_ERROR));
+    => $original, 'certificate_id' => $certificateRootId, 'certificate_enrollment_id' => $oldEnrollment,
+    'certificate_sha256' => (string) $storedAsset->sha256], JSON_THROW_ON_ERROR));
 echo json_encode(['teaching_rules_native_checks' => $checks,'status' => 'passed']) . PHP_EOL;
