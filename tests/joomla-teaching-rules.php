@@ -74,6 +74,21 @@ $checks = 0;
 $fixture = dirname($root) . '/teaching-rules-fixture.json';
 $mode = $argv[2] ?? '';
 
+if ($mode === 'restore-storage-config') {
+    $f = json_decode(file_get_contents($fixture), true, 32, JSON_THROW_ON_ERROR);
+    $extension = $db->setQuery("SELECT extension_id, params FROM #__extensions WHERE "
+        . "type='component' AND element='com_jlms'")->loadObject();
+    if (!$extension || !array_key_exists('previous_material_root', $f)) {
+        throw new \RuntimeException('Teaching rules storage fixture cannot restore component configuration.');
+    }
+    $params = json_decode((string) $extension->params, true, 32, JSON_THROW_ON_ERROR);
+    $params['material_storage_root'] = $f['previous_material_root'];
+    $extension->params = json_encode($params, JSON_THROW_ON_ERROR);
+    $db->updateObject('#__extensions', $extension, 'extension_id');
+    echo "storage configuration restored\\n";
+    exit(0);
+}
+
 if ($mode === 'certificate-replay-worker') {
     $params = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
     $params->set('certificate_enabled', 1);
@@ -422,6 +437,12 @@ $previousCertificateSetting = $certificateParams->get('certificate_enabled', 0);
 $certificateParams->set('certificate_enabled', 1);
 $previousMaterialRoot = $certificateParams->get('material_storage_root', '');
 $certificateParams->set('material_storage_root', '');
+$extension = $db->setQuery("SELECT extension_id, params FROM #__extensions WHERE "
+    . "type='component' AND element='com_jlms'")->loadObject();
+$extensionParams = json_decode((string) $extension->params, true, 32, JSON_THROW_ON_ERROR);
+$extensionParams['material_storage_root'] = '';
+$extension->params = json_encode($extensionParams, JSON_THROW_ON_ERROR);
+$db->updateObject('#__extensions', $extension, 'extension_id');
 
 $certificateService = $component->getCertificateService();
 $historicRules = ruleRow('course_versions', $original)->rules_json;
@@ -886,5 +907,6 @@ ruleExpect($certRows() === $certSnapshot, 'CERT-04: further video progress does 
 $version = $authoring->createDraft($actor, $course, (int)ruleRow('courses', $course)->revision);
 file_put_contents($fixture, json_encode(['course' => $course,'version' => $version,'original'
     => $original, 'certificate_id' => $certificateRootId, 'certificate_enrollment_id' => $oldEnrollment,
-    'certificate_sha256' => (string) $storedAsset->sha256], JSON_THROW_ON_ERROR));
+    'certificate_sha256' => (string) $storedAsset->sha256, 'previous_material_root' => $previousMaterialRoot],
+    JSON_THROW_ON_ERROR));
 echo json_encode(['teaching_rules_native_checks' => $checks,'status' => 'passed']) . PHP_EOL;
