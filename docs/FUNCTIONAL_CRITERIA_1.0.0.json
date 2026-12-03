@@ -2368,6 +2368,20 @@
             "component/administrator/src/Application/CertificateService.php#L1-L25"
           ]
         }
+      },
+      {
+        "id": "historical_logo",
+        "label": "Logo storico immutabile in chiaro e deduplicato",
+        "status": "missing",
+        "evidence": [
+          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+        ],
+        "review": {
+          "reason": "Il lotto CERT-F è approvato ma la copia immutabile per checksum all'emissione e il controllo del riferimento storico non sono ancora implementati.",
+          "references": [
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Copiare il logo raster validato all'emissione"
+          ]
+        }
       }
     ],
     "CERT-04": [
@@ -2477,6 +2491,20 @@
             "component/administrator/src/Application/CertificateService.php#private function assertCertificateAdministrator"
           ]
         }
+      },
+      {
+        "id": "integrity_diagnostics",
+        "label": "Diagnostica non mutativa dell'integrità dei PDF",
+        "status": "missing",
+        "evidence": [
+          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+        ],
+        "review": {
+          "reason": "Il lotto CERT-G richiede una diagnostica distinta per file mancanti, alterati, non decifrabili e stato storage; non risulta implementata la sezione approvata.",
+          "references": [
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Diagnostica e recupero"
+          ]
+        }
       }
     ],
     "CERT-07": [
@@ -2548,6 +2576,68 @@
             "tests/joomla-teaching-rules.php#asset-checkpoint",
             "tests/joomla-teaching-rules.php#asset-retained",
             ".github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence"
+          ]
+        }
+      },
+      {
+        "id": "dedicated_storage",
+        "label": "Sottocartella dedicata ai PDF e isolamento dei materiali",
+        "status": "unverifiable",
+        "evidence": [
+          "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
+          "tests/joomla-teaching-rules.php",
+          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+        ],
+        "review": {
+          "reason": "Il candidato CERT-E introduce chiavi relative certificates/ e prove sulle due modalità; attendere CI completa prima di promuovere il criterio.",
+          "references": [
+            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#private function certificateRoot",
+            "tests/joomla-teaching-rules.php#CERT-E: external certificate uses dedicated subdirectory",
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#CERT-E"
+          ]
+        }
+      },
+      {
+        "id": "selective_bulk_recovery",
+        "label": "Recupero selettivo dei PDF anomali con Scheduler",
+        "status": "missing",
+        "evidence": [
+          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+        ],
+        "review": {
+          "reason": "Il recupero puntuale esistente non soddisfa il nuovo requisito di job persistito selettivo e riprendibile; lotto CERT-H pendente.",
+          "references": [
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Recupero massivo selettivo"
+          ]
+        }
+      },
+      {
+        "id": "full_bulk_regeneration",
+        "label": "Rigenerazione massiva esplicita con audit e revisione",
+        "status": "missing",
+        "evidence": [
+          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+        ],
+        "review": {
+          "reason": "Il lotto CERT-H richiede la rigenerazione completa per lotti dei PDF materializzati; non ancora implementata.",
+          "references": [
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Rigenerazione massiva completa"
+          ]
+        }
+      },
+      {
+        "id": "key_change_recovery",
+        "label": "Recuperabilità dopo cambio del secret con risorse storiche",
+        "status": "unverifiable",
+        "evidence": [
+          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md",
+          "tests/joomla-teaching-rules.php"
+        ],
+        "review": {
+          "reason": "Il precedente test di backup/restore resta valido; il nuovo scenario con cambio del secret, risorse grafiche storiche e rigenerazione deve essere implementato e verificato nei lotti CERT-F/I.",
+          "references": [
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Cambio del secret e backup",
+            "tests/joomla-teaching-rules.php#asset-retained"
           ]
         }
       }
