@@ -344,7 +344,7 @@ $schedulerHealthKeys = [
                                 ? 'COM_JLMS_CERT_BULK_MODE_FULL' : 'COM_JLMS_CERT_BULK_MODE_SELECTIVE')) ?></td>
                             <td><?= $this->escape(
                                 Text::_('COM_JLMS_CERT_BULK_STATUS_' . strtoupper($job['status']))
-                            ) ?></td>
+                                ) ?></td>
                             <td><?= (int) $job['done'] ?> / <?= (int) $job['total'] ?></td>
                         </tr>
                     <?php endforeach; ?>
