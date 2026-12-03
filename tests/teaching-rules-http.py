@@ -5,7 +5,7 @@ from urllib.request import build_opener,HTTPCookieProcessor,Request
 from urllib.error import HTTPError
 from urllib.parse import urljoin,urlencode,urlparse,parse_qs
 from http.cookiejar import CookieJar
-import json,subprocess,sys,os,time,re
+import json,subprocess,sys,os,time,re,hashlib
 root=Path(sys.argv[1]).resolve()
 if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable site required')
 f=json.loads((root.parent/'teaching-rules-fixture.json').read_text());base='http://127.0.0.1:8093'
@@ -55,6 +55,42 @@ try:
   except OSError:time.sleep(.2)
  page=Page(html);login=next(x for x in page.forms if 'username' in x['fields'] and 'passwd' in x['fields'])
  request(urljoin(urljoin(url,page.base or ''),login['action']),login['fields']|{'username':'cioperator','passwd':'Ci-only-Long-Password-2026'})
+ # CERT-03: exercise the native administrator download controller over HTTP.
+ certificate_path = '/administrator/index.php?option=com_jlms&task=certificate.download&id=' + str(f['certificate_id'])
+ def pdf_request(method='GET', headers=None, expected=200, target=certificate_path, opener=client):
+  req = Request(urljoin(base, target), data=b'' if method == 'POST' else None, headers=headers or {}, method=method)
+  try:
+   with opener.open(req, timeout=25) as response:
+    status, meta, body = response.status, response.headers, response.read()
+  except HTTPError as error:
+   status, meta, body = error.code, error.headers, error.read()
+  expect(status == expected, f'Certificate {method} expected {expected}, received {status}')
+  return meta, body
+ meta, pdf = pdf_request()
+ expect(pdf.startswith(b'%PDF-') and hashlib.sha256(pdf).hexdigest() == f['certificate_sha256'], 'GET serves the original PDF bytes')
+ expect(meta.get_content_type() == 'application/pdf' and int(meta['Content-Length']) == len(pdf), 'GET has exact MIME and length')
+ expect(meta['Content-Disposition'].startswith('attachment;') and '.pdf' in meta['Content-Disposition'], 'PDF has attachment filename')
+ expect('no-store' in meta['Cache-Control'] and 'private' in meta['Cache-Control'], 'PDF cache is private and disabled')
+ expect(meta['X-Content-Type-Options'] == 'nosniff' and 'noindex' in meta['X-Robots-Tag'], 'PDF disables sniffing and indexing')
+ expect(meta['ETag'] == '"' + f['certificate_sha256'] + '"' and meta['Accept-Ranges'] == 'bytes', 'PDF exposes immutable checksum and byte ranges')
+ head, empty = pdf_request('HEAD')
+ expect(empty == b'' and head['ETag'] == meta['ETag'] and head['Content-Length'] == meta['Content-Length'], 'HEAD has matching metadata without bytes')
+ partial, prefix = pdf_request(headers={'Range':'bytes=0-7'}, expected=206)
+ expect(prefix == pdf[:8] and partial['Content-Range'] == f'bytes 0-7/{len(pdf)}', 'Range returns exact PDF prefix')
+ _, suffix = pdf_request(headers={'Range':'bytes=-8'}, expected=206)
+ expect(suffix == pdf[-8:], 'Suffix range returns exact PDF suffix')
+ _, complete = pdf_request(headers={'Range':'bytes=0-7','If-Range':'"different"'})
+ expect(complete == pdf, 'Stale If-Range returns complete PDF')
+ for range_value in ('bytes=999999999-', 'bytes=8-2', 'bytes=0-1,4-5'):
+  error_meta, error_body = pdf_request(headers={'Range':range_value}, expected=416)
+  expect(not error_body.startswith(b'%PDF-') and error_meta.get_content_type() != 'application/pdf', 'Invalid range never exposes PDF bytes')
+ for method, target, status in (
+  ('POST', certificate_path, 405),
+  ('GET', certificate_path + 'invalid', 400),
+  ('GET', certificate_path.rsplit('=',1)[0] + '=2147483647', 404),
+ ):
+  error_meta, error_body = pdf_request(method, target=target, expected=status)
+  expect(not error_body.startswith(b'%PDF-') and error_meta.get_content_type() != 'application/pdf', 'Error response does not deliver PDF')
  path='/administrator/index.php?option=com_jlms&view=curriculum&id='+str(f['course'])+'&version_id='+str(f['version'])+'&edit_rules=1'
  before=state();_,html=request(path);command=form(html,'curriculum.saveTeachingRules')
  expect('id="jlms-teaching-rules-form"' in html and command['fields']['jform[video_threshold]']=='50.25','Native form shows exact persisted threshold')
