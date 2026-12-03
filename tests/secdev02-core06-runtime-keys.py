@@ -19,6 +19,13 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 CLIENTS = ("site", "administrator")
 LOCALES = ("it-IT", "en-GB")
+WORKFLOW_RUNTIME_KEYS = {
+    "COM_JLMS_IN_REVIEW",
+    "COM_JLMS_SUBMIT_REVIEW_DRAFT",
+    "COM_JLMS_SUBMIT_REVIEW_UPDATE",
+    "COM_JLMS_RETURN_INITIAL_DRAFT",
+    "COM_JLMS_RETURN_PUBLISHED_DRAFT",
+}
 TEXT_CALL = re.compile(
     r"""(?:\\?Joomla\\CMS\\Language\\)?Text\s*::\s*"""
     r"""(?:_|sprintf|plural|script)\s*\(\s*(['"])(COM_JLMS_[A-Z0-9_]+)\1""",
@@ -29,10 +36,10 @@ LITERAL = re.compile(r"^([A-Z][A-Z0-9_]+)\s*=")
 KEY_LITERALS = re.compile(r"""(['"])(COM_JLMS_[A-Z0-9_]+)\1""")
 
 
-def translated_keys(root: Path, client: str, locale: str) -> set[str]:
+def translated_keys(root: Path, client: str, locale: str, *, runtime: bool = False) -> set[str]:
     directory = root / "component" / client / "language" / locale
     keys: set[str] = set()
-    for file in ("com_jlms.ini", "com_jlms.sys.ini"):
+    for file in (("com_jlms.ini",) if runtime else ("com_jlms.ini", "com_jlms.sys.ini")):
         for line in (directory / file).read_text(encoding="utf-8-sig").splitlines():
             match = LITERAL.match(line)
             if match:
@@ -89,6 +96,25 @@ def inspect(root: Path) -> tuple[list[str], dict]:
             for key in source_keys(source) | translatable_literal_pool(source) | static_joined_keys(source):
                 discovered.setdefault(key, []).append(str(filename.relative_to(root)))
         locales = {loc: translated_keys(root, client, loc) for loc in LOCALES}
+        runtime_discovered = {
+            key
+            for filename in sources
+            for key in source_keys(filename.read_text(encoding="utf-8"))
+            | static_joined_keys(filename.read_text(encoding="utf-8"))
+        }
+        if client == "administrator":
+            runtime_discovered.update(
+                key
+                for filename in sources
+                for key in translatable_literal_pool(filename.read_text(encoding="utf-8"))
+                if key in WORKFLOW_RUNTIME_KEYS
+            )
+        for locale in LOCALES:
+            runtime_keys = translated_keys(root, client, locale, runtime=True)
+            for key in sorted(runtime_discovered & locales[locale] - runtime_keys):
+                failures.append(
+                    f"{client}/{locale}: runtime UI key {key} exists only in system catalog"
+                )
         for key, paths in sorted(discovered.items()):
             for locale in LOCALES:
                 if key not in locales[locale]:
@@ -166,6 +192,13 @@ def self_test() -> None:
         errors, _ = inspect(root)
         assert len(errors) == 1 and "site/it-IT" in errors[0]
         missing.write_text('COM_JLMS_HELLO="Hello"\n', encoding="utf-8")
+        sys_catalog = root / "component/site/language/it-IT/com_jlms.sys.ini"
+        missing.write_text("", encoding="utf-8")
+        sys_catalog.write_text('COM_JLMS_HELLO="Hello"\n', encoding="utf-8")
+        errors, _ = inspect(root)
+        assert len(errors) == 1 and "only in system catalog" in errors[0]
+        missing.write_text('COM_JLMS_HELLO="Hello"\n', encoding="utf-8")
+        sys_catalog.write_text("", encoding="utf-8")
         site_php = root / "component/site/tmpl/view.php"
         site_php.write_text("<?php Text::_('COM_JLMS_' . 'MISSING');", encoding="utf-8")
         errors, _ = inspect(root)
