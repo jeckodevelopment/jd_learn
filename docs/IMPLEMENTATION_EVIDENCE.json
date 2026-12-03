@@ -204,6 +204,17 @@
       "audited_at": "2026-12-03",
       "product": "JD Learn",
       "ci": {
+        "run_id": 47157156579,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47157156579",
+        "status": "completed",
+        "conclusion": "success",
+        "note": "CI baseline registrata per le righe di requisito che usano ancora tale evidenza."
+      }
+    },
+    {
+      "audited_at": "2026-12-03",
+      "product": "JD Learn",
+      "ci": {
         "run_id": 47207037875,
         "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037875",
         "status": "completed",
