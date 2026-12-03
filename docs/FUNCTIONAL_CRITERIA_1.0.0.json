@@ -2504,14 +2504,22 @@
       {
         "id": "integrity_diagnostics",
         "label": "Diagnostica non mutativa dell'integrità dei PDF",
-        "status": "missing",
+        "status": "implemented",
         "evidence": [
-          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+          "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
+          "component/administrator/src/Application/CertificateService.php",
+          "component/administrator/tmpl/dashboard/diagnostics.php",
+          "tests/joomla-teaching-rules.php",
+          "tests/joomla-smoke.php"
         ],
         "review": {
-          "reason": "Il lotto CERT-G richiede una diagnostica distinta per file mancanti, alterati, non decifrabili e stato storage; non risulta implementata la sezione approvata.",
+          "reason": "PR #1228 integrata in d3a31b20acce012c2e3f94ee5ce4b311b9d14600. CI standard #47212922619 e gate CSV #47212922373 superati sul candidato 3a02f96acc3a1d55a00dea713f34be54f1040f4a: diagnosi paginata in sola lettura, ACL fresca, stati distinti, recupero puntuale via rigenerazione e snapshot storici. Accettazione manuale Joomla separata.",
           "references": [
-            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Diagnostica e recupero"
+            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function inspectPdf",
+            "component/administrator/src/Application/CertificateService.php#public function adminIntegrity",
+            "component/administrator/tmpl/dashboard/diagnostics.php#jlms-certificate-integrity",
+            "tests/joomla-teaching-rules.php#CERT-G: explicit regeneration restores integrity without reissuing the certificate",
+            "tests/joomla-smoke.php#adminIntegrity"
           ]
         }
       }
@@ -2611,12 +2619,18 @@
         "label": "Recupero selettivo dei PDF anomali con Scheduler",
         "status": "missing",
         "evidence": [
-          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md",
+          "component/administrator/src/Application/CertificateService.php",
+          "plugins/task/jlms/src/Extension/Jlms.php",
+          "tests/joomla-teaching-rules.php"
         ],
         "review": {
-          "reason": "Il recupero puntuale esistente non soddisfa il nuovo requisito di job persistito selettivo e riprendibile; lotto CERT-H pendente.",
+          "reason": "PR #1230 primo incremento candidato: motore persistito con scope confermato, revisioni, lease e retry, routine Scheduler e modalità distinte; manca interfaccia amministrativa POST/CSRF con anteprima/conferma e monitoraggio, CI pendente. Il criterio resta mancante fino al completamento end-to-end.",
           "references": [
-            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Recupero massivo selettivo"
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#CERT-H",
+            "component/administrator/src/Application/CertificateService.php#public function processCertificateJobs",
+            "plugins/task/jlms/src/Extension/Jlms.php#recoverCertificates",
+            "tests/joomla-teaching-rules.php#CERT-H: fixed confirmed scope"
           ]
         }
       },
@@ -2625,12 +2639,18 @@
         "label": "Rigenerazione massiva esplicita con audit e revisione",
         "status": "missing",
         "evidence": [
-          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md",
+          "component/administrator/src/Application/CertificateService.php",
+          "plugins/task/jlms/src/Extension/Jlms.php",
+          "tests/joomla-teaching-rules.php"
         ],
         "review": {
-          "reason": "Il lotto CERT-H richiede la rigenerazione completa per lotti dei PDF materializzati; non ancora implementata.",
+          "reason": "PR #1230 primo incremento candidato: motore persistito con scope confermato, revisioni, lease e retry, routine Scheduler e modalità distinte; manca interfaccia amministrativa POST/CSRF con anteprima/conferma e monitoraggio, CI pendente. Il criterio resta mancante fino al completamento end-to-end.",
           "references": [
-            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Rigenerazione massiva completa"
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#CERT-H",
+            "component/administrator/src/Application/CertificateService.php#public function processCertificateJobs",
+            "plugins/task/jlms/src/Extension/Jlms.php#recoverCertificates",
+            "tests/joomla-teaching-rules.php#CERT-H: fixed confirmed scope"
           ]
         }
       },

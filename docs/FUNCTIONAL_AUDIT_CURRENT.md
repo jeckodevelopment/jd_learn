@@ -2,8 +2,8 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **532**.
-- Mancanti con lacuna accertata: **9**.
+- Implementati: **533**.
+- Mancanti con lacuna accertata: **8**.
 - Esaminati con esito non verificabile: **222**.
 - Da esaminare: **0**.
 
@@ -12,12 +12,16 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Lacune confermate
 
-- `CERT-06/integrity_diagnostics` — Diagnostica non mutativa dell'integrità dei PDF. Il lotto CERT-G richiede una diagnostica distinta per file mancanti, alterati, non decifrabili e stato storage; non risulta implementata la sezione approvata.
-  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Diagnostica e recupero](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
-- `CERT-08/selective_bulk_recovery` — Recupero selettivo dei PDF anomali con Scheduler. Il recupero puntuale esistente non soddisfa il nuovo requisito di job persistito selettivo e riprendibile; lotto CERT-H pendente.
-  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Recupero massivo selettivo](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
-- `CERT-08/full_bulk_regeneration` — Rigenerazione massiva esplicita con audit e revisione. Il lotto CERT-H richiede la rigenerazione completa per lotti dei PDF materializzati; non ancora implementata.
-  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Rigenerazione massiva completa](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
+- `CERT-08/selective_bulk_recovery` — Recupero selettivo dei PDF anomali con Scheduler. PR #1230 primo incremento candidato: motore persistito con scope confermato, revisioni, lease e retry, routine Scheduler e modalità distinte; manca interfaccia amministrativa POST/CSRF con anteprima/conferma e monitoraggio, CI pendente. Il criterio resta mancante fino al completamento end-to-end.
+  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#CERT-H](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
+  - [component/administrator/src/Application/CertificateService.php#public function processCertificateJobs](../component/administrator/src/Application/CertificateService.php)
+  - [plugins/task/jlms/src/Extension/Jlms.php#recoverCertificates](../plugins/task/jlms/src/Extension/Jlms.php)
+  - [tests/joomla-teaching-rules.php#CERT-H: fixed confirmed scope](../tests/joomla-teaching-rules.php)
+- `CERT-08/full_bulk_regeneration` — Rigenerazione massiva esplicita con audit e revisione. PR #1230 primo incremento candidato: motore persistito con scope confermato, revisioni, lease e retry, routine Scheduler e modalità distinte; manca interfaccia amministrativa POST/CSRF con anteprima/conferma e monitoraggio, CI pendente. Il criterio resta mancante fino al completamento end-to-end.
+  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#CERT-H](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
+  - [component/administrator/src/Application/CertificateService.php#public function processCertificateJobs](../component/administrator/src/Application/CertificateService.php)
+  - [plugins/task/jlms/src/Extension/Jlms.php#recoverCertificates](../plugins/task/jlms/src/Extension/Jlms.php)
+  - [tests/joomla-teaching-rules.php#CERT-H: fixed confirmed scope](../tests/joomla-teaching-rules.php)
 - `REL-01/criterion_01` — Accettazione funzionale. Non esiste ancora un record di accettazione funzionale completa della candidata 1.0.0 con esiti e riferimenti per i requisiti; l'audit del codice è distinto dall'accettazione.
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3)
@@ -1054,6 +1058,12 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `CERT-05/repeat` — Ripetibilità del documento senza rigenerazioni spurie. Il download rende solo i record pending_render. Un record pronto apre l’asset con MIME e stato controllati e riusa seriale e hash, senza generare il PDF a ogni richiesta.
   - [component/administrator/src/Application/CertificateService.php#public function download](../component/administrator/src/Application/CertificateService.php)
   - [component/administrator/src/Application/CertificateService.php#public function adminRegenerate](../component/administrator/src/Application/CertificateService.php)
+- `CERT-06/integrity_diagnostics` — Diagnostica non mutativa dell'integrità dei PDF. PR #1228 integrata in d3a31b20acce012c2e3f94ee5ce4b311b9d14600. CI standard #47212922619 e gate CSV #47212922373 superati sul candidato 3a02f96acc3a1d55a00dea713f34be54f1040f4a: diagnosi paginata in sola lettura, ACL fresca, stati distinti, recupero puntuale via rigenerazione e snapshot storici. Accettazione manuale Joomla separata.
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function inspectPdf](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [component/administrator/src/Application/CertificateService.php#public function adminIntegrity](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-certificate-integrity](../component/administrator/tmpl/dashboard/diagnostics.php)
+  - [tests/joomla-teaching-rules.php#CERT-G: explicit regeneration restores integrity without reissuing the certificate](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-smoke.php#adminIntegrity](../tests/joomla-smoke.php)
 - `CERT-08/immutability` — Codice e dati certificati immutati con rigenerazione. La rigenerazione acquisisce gli snapshot congelati e confronta dati certificati e seriale dopo il lock. Aggiorna solo asset e revisione del documento, con audit nella stessa transazione.
   - [component/administrator/src/Application/CertificateService.php#public function adminRegenerate](../component/administrator/src/Application/CertificateService.php)
   - [component/administrator/src/Application/CertificateService.php#A concurrent edit/revocation](../component/administrator/src/Application/CertificateService.php)
