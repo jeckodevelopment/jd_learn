@@ -1,3 +1,5 @@
+**JD Learn 0.64.56-dev — CORE-06:** localizzate in IT/EN nel catalogo runtime amministrativo cinque etichette del workflow editoriale prima disponibili soltanto nei file di sistema. Il gate CORE-06 distingue ora le chiamate runtime e le etichette del workflow dai metadati XML; fixture negativa per chiavi disponibili solo in `.sys.ini`. CI e collaudo Joomla pendenti; il requisito complessivo resta parziale.
+
 **JD Learn 0.64.55-dev — CERT-03:** regressione HTTP del download amministrativo su GET, HEAD, Range e If-Range; verifica dei byte PDF, checksum, lunghezza, allegato, cache privata, nosniff e noindex; risposte negative per range, ID e metodo non validi. CI pendente; restano verifiche frontend e impaginazione.
 
 **JD Learn 0.64.54-dev — CERT-03:** rendering con snapshot JSON invalido gestito come indisponibilità 503; chiusura dell'handle su audit amministrativo fallito; regressioni Joomla per asset non pronto, MIME errato, file mancante o cifratura alterata e ripristino con checksum invariato. CI e ulteriori verifiche HTTP pendenti; CERT-03 resta parziale.
