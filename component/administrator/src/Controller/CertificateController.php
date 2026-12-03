@@ -155,7 +155,8 @@ final class CertificateController extends BaseController
         $this->app->setHeader('Cache-Control', 'private, no-store', true);
         $this->app->setHeader('Allow', 'GET, HEAD', true);
         if (!in_array(strtoupper($this->input->getMethod()), ['GET', 'HEAD'], true)) {
-            throw new \RuntimeException(Text::_('COM_JLMS_METHOD_NOT_ALLOWED'), 405);
+            $this->sendDownloadError(405, 'COM_JLMS_METHOD_NOT_ALLOWED');
+            return;
         }
         try {
             try {
@@ -171,11 +172,41 @@ final class CertificateController extends BaseController
                 'COM_JLMS_CERTIFICATE_UNAVAILABLE', 'COM_JLMS_CERTIFICATE_AUDIT_FAILED', 'COM_JLMS_STORAGE_UNAVAILABLE',
                 'COM_JLMS_CERTIFICATE_RENDER_FAILED', 'COM_JLMS_METHOD_NOT_ALLOWED', 'COM_JLMS_RANGE_INVALID'];
             if (in_array($error->getMessage(), $known, true)) {
-                throw new \RuntimeException(Text::_($error->getMessage()), (int) $error->getCode());
+                $status = (int) $error->getCode();
+                $this->sendDownloadError($status > 0 ? $status : 500, $error->getMessage());
             }
             Log::add('Certificate administrator download failed; correlation='
                 . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
-            throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
+            $this->sendDownloadError(500, 'COM_JLMS_SAVE_FAILED');
         }
+    }
+
+    private function sendDownloadError(int $status, string $message): void
+    {
+        $phrases = [
+            400 => 'Bad Request',
+            403 => 'Forbidden',
+            404 => 'Not Found',
+            405 => 'Method Not Allowed',
+            409 => 'Conflict',
+            416 => 'Range Not Satisfiable',
+            422 => 'Unprocessable Content',
+            500 => 'Internal Server Error',
+            503 => 'Service Unavailable',
+        ];
+        $body = Text::_($message);
+        $this->app->setHeader('status', $status . ' ' . ($phrases[$status] ?? 'Error'), true);
+        $this->app->setHeader('Content-Type', 'text/plain; charset=UTF-8', true);
+        $this->app->setHeader('Content-Length', (string) strlen($body), true);
+        $this->app->setHeader('Cache-Control', 'private, no-store', true);
+        $this->app->setHeader('X-Content-Type-Options', 'nosniff', true);
+        if ($status === 405) {
+            $this->app->setHeader('Allow', 'GET, HEAD', true);
+        }
+        $this->app->sendHeaders();
+        if (strtoupper($this->input->getMethod()) !== 'HEAD') {
+            echo $body;
+        }
+        $this->app->close();
     }
 }
