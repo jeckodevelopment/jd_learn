@@ -453,6 +453,15 @@ final class EnrollmentMigrationService
                 $progress->source_revision = (int)$this->db->setQuery($q)->loadResult();
                 $this->db->insertObject('#__jlms_lesson_progress', $progress);
             }
+            // A fully transferred completion belongs to the new enrollment and
+            // published target version; never move or regenerate the source certificate.
+            if ($target->completed_at !== null) {
+                (new CertificateIssuer($this->db))->issueForCompletedEnrollment(
+                    $targetId,
+                    (int) $target->course_version_id,
+                    (string) $target->completed_at
+                );
+            }
             $migration = (object)['source_enrollment_id' => $enrollment,'target_enrollment_id' => $targetId
                 ,'job_id' => (int)$job->id,
                 'mapping_snapshot_json' => json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)
