@@ -23,6 +23,12 @@ $schedulerHealthKeys = [
     'operational' => 'COM_JLMS_SCHEDULER_HEALTH_OPERATIONAL',
     'unknown' => 'COM_JLMS_SCHEDULER_HEALTH_UNKNOWN',
 ];
+$certificateBulkStatusKeys = [
+    'queued' => 'COM_JLMS_CERT_BULK_STATUS_QUEUED',
+    'running' => 'COM_JLMS_CERT_BULK_STATUS_RUNNING',
+    'succeeded' => 'COM_JLMS_CERT_BULK_STATUS_SUCCEEDED',
+    'failed' => 'COM_JLMS_CERT_BULK_STATUS_FAILED',
+];
 ?>
 <section id="jlms-admin-dashboard-diagnostics">
     <?php if ($this->canViewProviders) : ?>
@@ -314,7 +320,7 @@ $schedulerHealthKeys = [
                     <?= $this->escape(Text::sprintf(
                         'COM_JLMS_CERT_BULK_STATUS_LINE',
                         (int) $job['id'],
-                        $this->escape(Text::_('COM_JLMS_CERT_BULK_STATUS_' . strtoupper($job['status']))),
+                        $this->escape(Text_($certificateBulkStatusKeys[$job['status']] ?? 'COM_JLMS_CERT_BULK_STATUS_FAILED')),
                         (int) $job['done'],
                         (int) $job['total']
                     )) ?>
@@ -344,7 +350,7 @@ $schedulerHealthKeys = [
                             $modeKey = $job['mode'] === 'full'
                                 ? 'COM_JLMS_CERT_BULK_MODE_FULL'
                                 : 'COM_JLMS_CERT_BULK_MODE_SELECTIVE';
-                            $statusKey = 'COM_JLMS_CERT_BULK_STATUS_' . strtoupper($job['status']);
+                            $statusKey = $certificateBulkStatusKeys[$job['status']] ?? 'COM_JLMS_CERT_BULK_STATUS_FAILED';
                             ?>
                             <td><?= $this->escape(Text::_($modeKey)) ?></td>
                             <td><?= $this->escape(Text::_($statusKey)) ?></td>
