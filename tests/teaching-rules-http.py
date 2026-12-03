@@ -76,7 +76,7 @@ try:
   clean_title = re.sub(r'<[^>]+>', ' ', title.group(1)).strip() if title else ''
   detail = 'title=' + clean_title + '; alerts=' + str(len(alerts)) + '; location=' + meta.get('Location', '')
   if status != expected:
-   detail += '; body=' + re.sub(r'\\s+', ' ', re.sub(r'<[^>]+>', ' ', response_text)).strip()[-500:]
+   detail += '; body=' + re.sub(r'\\s+', ' ', re.sub(r'<[^>]+>', ' ', response_text)).strip()[-3000:]
   expect(status == expected, f'Certificate {method} expected {expected}, received {status}: {detail}')
   return meta, body
  meta, pdf = pdf_request()
