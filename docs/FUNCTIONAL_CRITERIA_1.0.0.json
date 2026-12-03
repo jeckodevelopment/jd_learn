@@ -2617,28 +2617,47 @@
       {
         "id": "selective_bulk_recovery",
         "label": "Recupero selettivo dei PDF anomali con Scheduler",
-        "status": "missing",
+        "status": "implemented",
         "evidence": [
-          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+          "component/administrator/src/Application/CertificateService.php",
+          "component/administrator/src/Controller/CertificateController.php",
+          "plugins/task/jlms/src/Extension/Jlms.php",
+          "tests/joomla-teaching-rules.php",
+          "tests/dashboard-http.py",
+          ".github/workflows/ci.yml"
         ],
         "review": {
-          "reason": "Il recupero puntuale esistente non soddisfa il nuovo requisito di job persistito selettivo e riprendibile; lotto CERT-H pendente.",
+          "reason": "PR #1232 e PR #1233 integrate il recupero selettivo come job persistito, con anteprima esatta, conferma POST/CSRF, ACL ricalcolata, checkpoint, retry e Scheduler. I test nativi coprono PDF anomali, salti dei PDF integri, revoca/revisione e replay idempotente. CI completa verde sulla testa post-merge: run #47230042004; gate requisiti #472300420? (da registrare con verifica finale). Il collaudo sul sito Joomla reale resta distinto e pendente.",
           "references": [
-            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Recupero massivo selettivo"
+            "component/administrator/src/Application/CertificateService.php#adminBulkPreview",
+            "component/administrator/src/Application/CertificateService.php#processCertificateJobs",
+            "component/administrator/src/Controller/CertificateController.php#previewBulk",
+            "component/administrator/src/Controller/CertificateController.php#queueBulk",
+            "plugins/task/jlms/src/Extension/Jlms.php#recoverCertificates",
+            "tests/joomla-teaching-rules.php#CERT-H: selective job recovers a missing PDF",
+            "tests/dashboard-http.py#certificate recovery controls are available to a certificate administrator",
+            ".github/workflows/ci.yml#php tests/joomla-teaching-rules.php .runtime/joomla"
           ]
         }
       },
       {
         "id": "full_bulk_regeneration",
         "label": "Rigenerazione massiva esplicita con audit e revisione",
-        "status": "missing",
+        "status": "implemented",
         "evidence": [
-          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+          "component/administrator/src/Application/CertificateService.php",
+          "component/administrator/tmpl/dashboard/diagnostics.php",
+          "tests/joomla-teaching-rules.php",
+          ".github/workflows/ci.yml"
         ],
         "review": {
-          "reason": "Il lotto CERT-H richiede la rigenerazione completa per lotti dei PDF materializzati; non ancora implementata.",
+          "reason": "PR #1232 e PR #1233 implementano la modalità full esplicita, con scope/revisione confermati, job riprendibile e audit per documento; la modalità rigenera anche i PDF integri e mantiene invarianti di seriale e snapshot. Test nativo e CI completa verde sulla testa post-merge (#47230042004). Il collaudo sul sito Joomla reale resta distinto e pendente.",
           "references": [
-            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Rigenerazione massiva completa"
+            "component/administrator/src/Application/CertificateService.php#adminBulkQueue",
+            "component/administrator/src/Application/CertificateService.php#processCertificateJobs",
+            "component/administrator/tmpl/dashboard/diagnostics.php#jlms-certificate-bulk-recovery",
+            "tests/joomla-teaching-rules.php#CERT-H: explicitly selected full mode regenerates an intact ready document",
+            ".github/workflows/ci.yml#php tests/joomla-teaching-rules.php .runtime/joomla"
           ]
         }
       },
