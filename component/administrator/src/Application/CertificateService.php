@@ -350,7 +350,7 @@ final class CertificateService
         }
         $identity['serial'] = (string) $record->serial;
         try {
-            $logoFile = $this->logoFile((string) ($template['logo_path'] ?? ''));
+            $logoFile = $this->logoFile($template);
         } catch (\Throwable $error) {
             $this->logRenderFailure('logo', $error);
             throw $error;
@@ -434,22 +434,9 @@ final class CertificateService
         );
     }
 
-    private function logoFile(string $value): ?string
+    private function logoFile(array $template): ?string
     {
-        if ($value === '') {
-            return null;
-        }
-        try {
-            $path = CourseArtwork::path($value);
-            CourseArtwork::validateLocal($path);
-        } catch (\Throwable $error) {
-            throw new \RuntimeException('COM_JLMS_CERTIFICATE_RENDER_FAILED', 503);
-        }
-        // Validated local raster image; the PDF renderer converts non-JPEG formats.
-        if (!preg_match('/\.(?:jpe?g|png|gif|webp|avif)\z/iD', $path)) {
-            throw new \RuntimeException('COM_JLMS_CERTIFICATE_RENDER_FAILED', 503);
-        }
-        return JPATH_ROOT . '/' . $path;
+        return CertificateLogoSnapshot::resolve($template);
     }
 
     /** @return array{items:list<array<string,mixed>>,total:int,limit:int,offset:int,filters:array<string,string>} */
@@ -633,7 +620,7 @@ final class CertificateService
             throw new \RuntimeException('COM_JLMS_CERTIFICATE_UNAVAILABLE', 503);
         }
         $snapshot['serial'] = (string) $record->serial;
-        $pdf = CertificatePdf::render($snapshot, $template, $this->logoFile((string) ($template['logo_path'] ?? '')));
+        $pdf = CertificatePdf::render($snapshot, $template, $this->logoFile($template));
         // Avoid sys_get_temp_dir(): it may be outside open_basedir on shared
         // hosting, and plaintext PDFs must not be staged below public_html.
         $staged = $this->storage->stageGeneratedPdf($pdf);
@@ -649,7 +636,7 @@ final class CertificateService
                 ->from('#__jlms_certificates AS c')
                 ->innerJoin(('#__jlms_certificate_documents AS d ON d.id = c.current_document_id '
                     . 'AND d.certificate_id = c.id'))
-                ->where('c.id = :certificate')->bind(':certificate', $certificateId, ParameterType::INTEGER);
+                ->where('c.id = ' . (int) $certificateId);
             $current = $this->db->setQuery((string) $lock . ' FOR UPDATE')->loadObject();
             if (
                 !$current || (int) $current->id !== (int) $record->document_id
@@ -704,6 +691,72 @@ final class CertificateService
             }
             throw $error;
         }
+    }
+
+    /** Bounded integrity page; no persisted render, audit write, or asset mutation. */
+    public function adminIntegrity(User $identity, int $offset = 0): array
+    {
+        $this->assertCertificateAdministrator($identity);
+        $limit = 10;
+        $query = $this->db->createQuery()->from('#__jlms_certificates AS c')
+            ->leftJoin('#__jlms_certificate_documents AS d ON d.id = c.current_document_id'
+                . ' AND d.certificate_id = c.id')
+            ->leftJoin('#__jlms_assets AS a ON a.id = d.pdf_asset_id');
+        $count = clone $query;
+        $total = (int) $this->db->setQuery($count->select('COUNT(*)'))->loadResult();
+        $offset = min(max(0, $offset), $total > 0 ? intdiv($total - 1, $limit) * $limit : 0);
+        $query->select('c.id AS certificate_id, d.id AS document_id, d.status AS document_status, '
+            . 'd.revoked_at, d.revision, d.serial, d.identity_snapshot_json, d.template_snapshot_json, '
+            . 'a.id AS asset_id, a.status, a.storage, a.storage_key, a.mime_type, a.byte_size, a.sha256')
+            ->order('c.id ASC');
+        $rows = $this->db->setQuery($query, $offset, $limit)->loadObjectList();
+        $items = [];
+        $counts = [];
+        foreach ($rows as $record) {
+            $result = $this->integrityRecord($record);
+            $counts[$result['state']] = ($counts[$result['state']] ?? 0) + 1;
+            $items[] = [
+                'id' => (int) $record->certificate_id,
+                'revision' => (int) $record->revision,
+                'state' => $result['state'],
+                'recoverable' => $result['recoverable'],
+                'snapshot_valid' => $result['snapshot_valid'],
+            ];
+        }
+        return ['items' => $items, 'counts' => $counts, 'total' => $total, 'offset' => $offset, 'limit' => $limit];
+    }
+
+    private function integrityRecord(object $record): array
+    {
+        $state = match (true) {
+            (int) $record->document_id < 1 => 'document_missing',
+            $record->revoked_at !== null || $record->document_status === 'revoked' => 'revoked',
+            $record->document_status === 'pending_render' => 'pending_render',
+            $record->document_status !== 'ready' => 'asset_invalid',
+            (int) $record->asset_id < 1 => 'asset_invalid',
+            default => $this->storage->inspectPdf($record),
+        };
+        $snapshotValid = false;
+        if ($record->document_id && $state !== 'revoked') {
+            try {
+                $snapshot = json_decode((string) $record->identity_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
+                $template = json_decode((string) $record->template_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
+                if (is_array($snapshot) && is_array($template)) {
+                    $snapshot['serial'] = (string) $record->serial;
+                    // In-memory verification only; never publish or persist a PDF here.
+                    CertificatePdf::render($snapshot, $template, $this->logoFile($template));
+                    $snapshotValid = true;
+                }
+            } catch (\Throwable $error) {
+                // Report only a fixed state, never raw exception text or personal data.
+            }
+        }
+        return [
+            'state' => $state,
+            'snapshot_valid' => $snapshotValid,
+            'recoverable' => $snapshotValid && $record->document_status === 'ready'
+                && in_array($state, ['file_missing', 'checksum_mismatch', 'authentication_failed'], true),
+        ];
     }
 
     private function assertCertificateAdministrator(User $identity): void

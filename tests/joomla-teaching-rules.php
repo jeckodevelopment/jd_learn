@@ -122,7 +122,7 @@ if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
         static fn()=>$certificateParams
     );
     $path = $storage->root() . DIRECTORY_SEPARATOR . $pdf->storage_key;
-    ruleExpect(preg_match('/\A[a-f0-9]{64}\.php\z/D', (string)$pdf->storage_key) === 1
+    ruleExpect(preg_match('~\Acertificates/[a-f0-9]{64}\.php\z~D', (string)$pdf->storage_key) === 1
      && is_file($path) && !is_link($path), 'PDF is a managed opaque regular file');
     $manifest = dirname($root) . '/aut04-pdf-file-manifest.json';
     $certificateId = (int) $pdf->certificate_id;
@@ -498,6 +498,17 @@ $completedSql = (string)ruleRow('enrollments', $oldEnrollment)->completed_at;
 $microsecondDate = substr($completedSql, 0, 19) . '.123456';
 $db->setQuery('UPDATE #__jlms_enrollments SET completed_at=' . $db->quote($microsecondDate) . ' WHERE id='
     . (int)$oldEnrollment)->execute();
+// CERT-F: capture the configured logo before emission, not on first download.
+$previousLogo = $certificateParams->get('certificate_logo', '');
+$logoRelative = 'images/jlms-cert-f-' . bin2hex(random_bytes(8)) . '.png';
+$logoSource = JPATH_ROOT . '/' . $logoRelative;
+$image = imagecreatetruecolor(32, 16);
+ruleExpect($image instanceof \GdImage, 'CERT-F: GD logo fixture available');
+imagefilledrectangle($image, 0, 0, 31, 15, imagecolorallocate($image, 30, 50, 90));
+ruleExpect(imagepng($image, $logoSource), 'CERT-F: write original source logo');
+imagedestroy($image);
+$logoHash = hash_file('sha256', $logoSource);
+$certificateParams->set('certificate_logo', $logoRelative);
 $certificateService->adminRecoverHistorical(
     $actor,
     $oldEnrollment,
@@ -518,11 +529,93 @@ ruleExpect(
     $historicalDocument->status === 'pending_render',
     'Recovered historical certificate is queued for on-demand PDF rendering'
 );
+$logoSnapshot = json_decode(
+    (string) ruleRow('certificate_documents', (int) $historicalDocument->id)->template_snapshot_json,
+    true,
+    32,
+    JSON_THROW_ON_ERROR
+);
+$logoClass = \Jlms\Component\Jlms\Administrator\Application\CertificateLogoSnapshot::class;
+$historicalLogo = $logoClass::resolve($logoSnapshot);
+ruleExpect(
+    $logoSnapshot['logo_sha256'] === $logoHash
+    && $logoSnapshot['logo_path'] === 'media/com_jlms/certificate-resources/logos/' . $logoHash . '.png'
+    && hash_file('sha256', $historicalLogo) === $logoHash,
+    'CERT-F: issuance persists a clear immutable resource and checksum'
+);
+$againLogo = $logoClass::capture($logoRelative);
+ruleExpect(
+    $againLogo['logo_path'] === $logoSnapshot['logo_path'] && $againLogo['logo_sha256'] === $logoHash,
+    'CERT-F: identical logo deduplicates to the same content address'
+);
+$image = imagecreatetruecolor(32, 16);
+imagefilledrectangle($image, 0, 0, 31, 15, imagecolorallocate($image, 140, 50, 10));
+ruleExpect(imagepng($image, $logoSource), 'CERT-F: replace current artwork');
+imagedestroy($image);
+$changedLogo = $logoClass::capture($logoRelative);
+ruleExpect(
+    $changedLogo['logo_sha256'] !== $logoHash && $changedLogo['logo_path'] !== $logoSnapshot['logo_path'],
+    'CERT-F: changed artwork creates a distinct immutable resource'
+);
+unlink($logoSource);
+$certificateParams->set('certificate_logo', $previousLogo);
+ruleExpect(
+    hash_file('sha256', $logoClass::resolve($logoSnapshot)) === $logoHash,
+    'CERT-F: historical logo survives replacement and removal of configured source'
+);
+$badLogo = $logoSnapshot;
+$badLogo['logo_sha256'] = str_repeat('0', 64);
+try {
+    $logoClass::resolve($badLogo);
+    throw new \LogicException('Unverified logo accepted');
+} catch (\RuntimeException $error) {
+    ruleExpect($error->getCode() === 503, 'CERT-F: checksum reference mismatch fails closed');
+}
+try {
+    $logoClass::resolve(['logo_path' => $logoRelative]);
+    throw new \LogicException('Mutable legacy logo accepted');
+} catch (\RuntimeException $error) {
+    ruleExpect($error->getCode() === 503, 'CERT-F: legacy logo without checksum fails closed');
+}
+ruleExpect(
+    $logoClass::resolve($logoClass::capture('')) === null,
+    'CERT-F: explicit no-logo snapshot renders without an image'
+);
+// Failure must not transition pending_render or substitute current artwork.
+$logoHold = $historicalLogo . '.ci-hold';
+ruleExpect(rename($historicalLogo, $logoHold), 'CERT-F: simulate missing historical logo');
+try {
+    try {
+        $unexpectedPdf = $certificateService->download($actor, $oldEnrollment);
+        fclose($unexpectedPdf['handle']);
+        throw new \LogicException('Missing logo was silently substituted');
+    } catch (\RuntimeException $error) {
+        ruleExpect($error->getCode() === 503, 'CERT-F: missing historical resource fails closed');
+    }
+    file_put_contents($historicalLogo, 'corrupted historical logo');
+    try {
+        $unexpectedPdf = $certificateService->download($actor, $oldEnrollment);
+        fclose($unexpectedPdf['handle']);
+        throw new \LogicException('Tampered logo was accepted');
+    } catch (\RuntimeException $error) {
+        ruleExpect($error->getCode() === 503, 'CERT-F: corrupt historical resource fails closed');
+    }
+    ruleExpect(
+        ruleRow('certificate_documents', (int) $historicalDocument->id)->status === 'pending_render',
+        'CERT-F: failed rendering preserves pending document'
+    );
+} finally {
+    if (is_file($historicalLogo)) {
+        unlink($historicalLogo);
+    }
+    rename($logoHold, $historicalLogo);
+}
 $certificateDownload = $certificateService->download($actor, $oldEnrollment);
 try {
     ruleExpect(
         $certificateDownload['mime'] === 'application/pdf' && $certificateDownload['size'] > 100
-        && str_starts_with((string)fread($certificateDownload['handle'], 8), '%PDF-'),
+        && str_starts_with((string)fread($certificateDownload['handle'], 8), '%PDF-')
+        && str_contains((string) stream_get_contents($certificateDownload['handle']), '/DCTDecode'),
         'Historical certificate PDF renders and downloads from SQL DATETIME(6)'
     );
 } finally {
@@ -536,7 +629,7 @@ ruleExpect(
 
 $storedAsset = ruleRow('assets', (int)$renderedDocument->pdf_asset_id);
 ruleExpect(
-    preg_match('/\\A[a-f0-9]{64}\\.php\\z/D', (string)$storedAsset->storage_key) === 1,
+    preg_match('~\\Acertificates/[a-f0-9]{64}\\.php\\z~D', (string)$storedAsset->storage_key) === 1,
     'Shared-hosting storage uses an opaque guarded PHP filename by default'
 );
 $storageRoot = (new \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage(static fn()
@@ -602,15 +695,74 @@ try {
 } finally {
     $db->transactionRollback();
 }
+$integrityStorage = new
+    \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage(static fn() => $certificateParams);
+ruleExpect(
+    $integrityStorage->inspectPdf($storedAsset) === 'intact',
+    'CERT-G: intact PDF is recognized without changing storage'
+);
+$integrityPage = $certificateService->adminIntegrity($actor);
+ruleExpect(
+    count($integrityPage['items']) <= 10
+    && array_sum($integrityPage['counts']) === count($integrityPage['items']),
+    'CERT-G: integrity results are bounded and count only the scanned page'
+);
+$integrityOffset = (int) $db->setQuery(
+    'SELECT COUNT(*) FROM #__jlms_certificates WHERE id < ' . (int) $certificateRootId
+)->loadResult();
+$integrityOffset = intdiv($integrityOffset, 10) * 10;
+$integrityRow = static function () use ($certificateService, $actor, $integrityOffset, $certificateRootId): array {
+    $items = $certificateService->adminIntegrity($actor, $integrityOffset)['items'];
+    foreach ($items as $item) {
+        if ($item['id'] === $certificateRootId) {
+            return $item;
+        }
+    }
+    throw new \LogicException('Missing diagnostic certificate');
+};
+ruleExpect(
+    $integrityRow()['state'] === 'intact' && $integrityRow()['snapshot_valid'],
+    'CERT-G: service reports intact PDF and verified historical snapshot independently'
+);
+$guardPath = $storageRoot . '/certificates/index.php';
+$guardHold = $guardPath . '.ci-hold';
+ruleExpect(rename($guardPath, $guardHold), 'CERT-G: simulate storage guard unavailable');
+try {
+    ruleExpect(
+        $integrityStorage->inspectPdf($storedAsset) === 'storage_unavailable' && !file_exists($guardPath),
+        'CERT-G: read-only diagnosis never recreates missing storage guards'
+    );
+    ruleExpect(
+        $integrityRow()['state'] === 'storage_unavailable' && !$integrityRow()['recoverable'],
+        'CERT-G: storage-wide failure does not offer individual recovery'
+    );
+} finally {
+    rename($guardHold, $guardPath);
+}
+$wrongDigest = clone $storedAsset;
+$wrongDigest->sha256 = str_repeat('0', 64);
+ruleExpect(
+    $integrityStorage->inspectPdf($wrongDigest) === 'checksum_mismatch',
+    'CERT-G: plaintext checksum mismatch is distinct from authentication failure'
+);
 $temporaryAsset = $assetPath . '.ci-hold';
 ruleExpect(rename($assetPath, $temporaryAsset), 'Disposable fixture can simulate missing file');
 try {
+    ruleExpect(
+        $integrityRow()['state'] === 'file_missing' && $integrityRow()['recoverable'],
+        'CERT-G: missing PDF with valid snapshot is eligible for explicit recovery'
+    );
     foreach ($downloads as $download) {
         $assertUnavailable($download, 'CERT-03: missing PDF is not served');
+        ruleExpect($integrityStorage->inspectPdf($storedAsset) === 'file_missing', 'CERT-G: missing PDF detected');
     }
     file_put_contents($assetPath, substr($rawAsset, 0, -1) . chr(ord(substr($rawAsset, -1)) ^ 1));
     foreach ($downloads as $download) {
         $assertUnavailable($download, 'CERT-03: tampered encrypted PDF fails authentication');
+        ruleExpect(
+            $integrityStorage->inspectPdf($storedAsset) === 'authentication_failed',
+            'CERT-G: encrypted tampering is classified without assuming key rotation'
+        );
     }
 } finally {
     if (is_file($assetPath)) {
@@ -632,6 +784,122 @@ foreach ($downloads as $download) {
     } finally {
         fclose($file['handle']);
     }
+}
+
+// CERT-E: generated PDFs occupy a dedicated namespace in both storage modes.
+$certificateStorage = new
+    \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage(static fn()=>$certificateParams);
+$readPdf = $certificateStorage->open($storedAsset);
+try {
+    $certificateBytes = stream_get_contents($readPdf);
+} finally {
+    fclose($readPdf);
+}
+ruleExpect(
+    is_string($certificateBytes) && hash('sha256', $certificateBytes) === (string) $storedAsset->sha256,
+    'CERT-E: managed certificate key resolves to original PDF bytes'
+);
+$forged = clone $storedAsset;
+$forged->storage_key = 'certificates/../' . basename($storedAsset->storage_key);
+try {
+    $opened = $certificateStorage->open($forged);
+    fclose($opened);
+    throw new \LogicException('Traversal key accepted');
+} catch (\RuntimeException $error) {
+    ruleExpect($error->getCode() === 503, 'CERT-E: traversal rejected');
+}
+ruleExpect(!$certificateStorage->remove($forged), 'CERT-E: traversal removal rejected');
+$externalRoot = dirname(JPATH_ROOT) . '/jlms-cert-e-' . bin2hex(random_bytes(8));
+ruleExpect(mkdir($externalRoot, 0700), 'CERT-E: disposable external root available');
+$externalParams = clone $certificateParams;
+$externalParams->set('material_storage_root', $externalRoot);
+$externalStorage = new
+    \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage(static fn()=>$externalParams);
+try {
+    ruleExpect(symlink($externalRoot, $externalRoot . '/certificates'), 'CERT-E: create symlink probe');
+    try {
+        $externalStorage->stageGeneratedPdf($certificateBytes);
+        throw new \LogicException('Symlink directory accepted');
+    } catch (\RuntimeException $error) {
+        ruleExpect($error->getCode() === 503, 'CERT-E: symlink certificate directory rejected');
+    } finally {
+        unlink($externalRoot . '/certificates');
+    }
+    $externalPdf = (object) $externalStorage->stageGeneratedPdf($certificateBytes);
+    ruleExpect(
+        preg_match('~\Acertificates/[a-f0-9]{64}\.blob\z~D', $externalPdf->storage_key) === 1
+        && is_file($externalRoot . '/' . $externalPdf->storage_key),
+        'CERT-E: external certificate uses dedicated subdirectory'
+    );
+    $material = (object) $externalStorage->stage($externalRoot . '/' . $externalPdf->storage_key, 'sample.pdf');
+    ruleExpect(
+        preg_match('~\A[a-f0-9]{64}\.blob\z~D', $material->storage_key) === 1
+        && is_file($externalRoot . '/' . $material->storage_key),
+        'CERT-E: ordinary material storage layout is unchanged'
+    );
+    $opened = $externalStorage->open($externalPdf);
+    try {
+        ruleExpect(
+            stream_get_contents($opened) === $certificateBytes,
+            'CERT-E: external PDF opens with original bytes'
+        );
+    } finally {
+        fclose($opened);
+    }
+    ruleExpect(
+        $externalStorage->remove($externalPdf) && is_file($externalRoot . '/' . $material->storage_key),
+        'CERT-E: removing generated PDF does not remove ordinary material'
+    );
+    ruleExpect($externalStorage->remove($material), 'CERT-E: ordinary material removal remains functional');
+} finally {
+    foreach (glob($externalRoot . '/certificates/*') ?: [] as $testFile) {
+        unlink($testFile);
+    }
+    if (is_dir($externalRoot . '/certificates')) {
+        rmdir($externalRoot . '/certificates');
+    }
+    foreach (glob($externalRoot . '/*') ?: [] as $testFile) {
+        unlink($testFile);
+    }
+    rmdir($externalRoot);
+}
+
+// Regeneration uses the same archived logo even after its source is removed.
+$originalDocument = ruleRow('certificate_documents', (int) $historicalDocument->id);
+$recoveryHold = $assetPath . '.recovery-hold';
+ruleExpect(rename($assetPath, $recoveryHold), 'CERT-G: isolate missing PDF for explicit recovery');
+try {
+    $certificateService->adminRegenerate(
+        $actor,
+        $certificateRootId,
+        (int) $originalDocument->revision,
+        'CERT-G recover missing PDF with historical logo'
+    );
+} finally {
+    rename($recoveryHold, $assetPath);
+}
+ruleExpect(
+    $integrityRow()['state'] === 'intact' && !$integrityRow()['recoverable'],
+    'CERT-G: explicit regeneration restores integrity without reissuing the certificate'
+);
+$renderedDocument = ruleRow('certificate_documents', (int) $historicalDocument->id);
+ruleExpect(
+    $renderedDocument->serial === $originalDocument->serial
+    && $renderedDocument->template_snapshot_json === $originalDocument->template_snapshot_json
+    && $renderedDocument->identity_snapshot_json === $originalDocument->identity_snapshot_json
+    && (int) $renderedDocument->revision === (int) $originalDocument->revision + 1
+    && (int) $renderedDocument->pdf_asset_id !== (int) $originalDocument->pdf_asset_id,
+    'CERT-F: regeneration replaces only the asset while preserving the original logo reference'
+);
+$storedAsset = ruleRow('assets', (int) $renderedDocument->pdf_asset_id);
+$regenerated = $certificateService->download($actor, $oldEnrollment);
+try {
+    ruleExpect(
+        str_contains((string) stream_get_contents($regenerated['handle']), '/DCTDecode'),
+        'CERT-F: regenerated PDF embeds the preserved historical raster'
+    );
+} finally {
+    fclose($regenerated['handle']);
 }
 
 $serviceSource = file_get_contents(JPATH_ADMINISTRATOR . '/components/com_jlms/src/Application/CertificateService.php');

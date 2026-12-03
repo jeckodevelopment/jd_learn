@@ -129,3 +129,8 @@ Il rendering differito tratta lo snapshot JSON invalido come indisponibilità co
 
 
 Il contratto HTTP amministrativo è coperto da una regressione disposable per GET, HEAD, Range, If-Range, checksum e header di sicurezza, oltre a risposte negative prive di PDF. Verifica CI in attesa; le prove frontend e di impaginazione restano distinte.
+
+## CERT-F — risorse grafiche storiche
+
+**JD Learn 0.66.0-dev — CERT-F:** logo raster storico in chiaro e deduplicato per SHA-256, copia all'emissione, riferimento e checksum negli snapshot. Il rendering differito e la rigenerazione usano la risorsa verificata; nessun BLOB DB, nessuna cifratura o migrazione. In caso di errore di acquisizione, l'emissione automatica non crea un documento né annulla il completamento: resta da recuperare esplicitamente. Uno snapshot preliminare con logo senza checksum non è ricostruito arbitrariamente. CI standard 4/4 nel run #47207037875 e gate requisiti #47207037928 superati; collaudo manuale Joomla pendente.
+La directory delle risorse è distinta dallo storage PDF e va inclusa nei backup. Le copie sono pubblicate atomicamente senza sovrascrittura mediante collegamento fisico nella stessa directory; verificare supporto del filesystem di hosting. La risorsa non deve contenere dati personali degli studenti. La rigenerazione storica richiede checksum e file integri; nessun recupero automatico di logo legacy non verificabile.

@@ -2340,32 +2340,55 @@
       {
         "id": "visual_locales",
         "label": "Impaginazione IT/EN e loghi vari su tutti gli ambienti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "tests/certificate-raster-logos.php",
-          "component/administrator/src/Application/CertificateService.php"
+          "tests/certificate-pdf.php",
+          "tests/certificate-raster-logos.php"
         ],
         "review": {
-          "reason": "La fixture verifica il renderer PDF con più formati di logo. Una prova dei PDF su tutti gli ambienti, delle varianti linguistiche e dell’impaginazione resta necessaria.",
+          "reason": "Le fixture PDF verifica geometria A4 landscape, fallback intestazioni IT/EN e date localizzate; i test raster coprono i formati supportati. CI standard #47192725357 4/4 e gate CSV #47192725402 superati. L'accettazione visuale sul sito Joomla resta separata.",
           "references": [
-            "tests/certificate-raster-logos.php#CertificatePdf::render",
-            "component/administrator/src/Application/CertificateService.php#private function logoFile"
+            "tests/certificate-pdf.php#Landscape A4 page geometry missing",
+            "tests/certificate-pdf.php#Italian heading fallback missing",
+            "tests/certificate-pdf.php#English date missing",
+            "tests/certificate-raster-logos.php#Testing raster logo"
           ]
         }
       },
       {
         "id": "error_headers",
         "label": "Stato file, errori download e header HTTP negativi",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/src/Infrastructure/CertificatePdf.php",
-          "component/administrator/src/Application/CertificateService.php"
+          "component/administrator/src/Controller/CertificateController.php",
+          "tests/teaching-rules-http.py"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Stato file, errori download e header HTTP negativi», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "La risposta del download amministrativo dichiara Allow GET/HEAD, invia errori testuali con cache privata e gestisce Content-Range per 416. Le regressioni HTTP su GET, HEAD, Range/If-Range, ID e metodi sono incluse in CI #47192725357 4/4; gate CSV #47192725402 superato. Accettazione manuale Joomla resta distinta.",
           "references": [
-            "component/administrator/src/Infrastructure/CertificatePdf.php#L1-L25",
-            "component/administrator/src/Application/CertificateService.php#L1-L25"
+            "component/administrator/src/Controller/CertificateController.php#private function sendDownloadError",
+            "tests/teaching-rules-http.py#Unsatisfied range reports the current representation length",
+            "tests/teaching-rules-http.py#Method error advertises the accepted download methods"
+          ]
+        }
+      },
+      {
+        "id": "historical_logo",
+        "label": "Logo storico immutabile in chiaro e deduplicato",
+        "status": "implemented",
+        "evidence": [
+          "component/administrator/src/Application/CertificateLogoSnapshot.php",
+          "component/administrator/src/Application/CertificateIssuer.php",
+          "component/administrator/src/Application/CertificateService.php",
+          "tests/joomla-teaching-rules.php"
+        ],
+        "review": {
+          "reason": "Il logo raster viene copiato in chiaro e deduplicato per SHA-256 all'emissione; il percorso e il checksum sono congelati nello snapshot. Rendering differito e rigenerazione verificano risorsa, formato e checksum e rifiutano riferimenti legacy non verificabili. Test Joomla coprono sostituzione/rimozione del sorgente, deduplicazione, manomissione e assenza. CI standard #47207037875 4/4 e gate requisiti #47207037928 superati. Collaudo manuale Joomla separato.",
+          "references": [
+            "component/administrator/src/Application/CertificateLogoSnapshot.php#public static function capture",
+            "component/administrator/src/Application/CertificateIssuer.php#CertificateLogoSnapshot::capture",
+            "component/administrator/src/Application/CertificateService.php#CertificateLogoSnapshot::resolve",
+            "tests/joomla-teaching-rules.php#CERT-F: historical logo survives replacement and removal of configured source"
           ]
         }
       }
@@ -2477,6 +2500,20 @@
             "component/administrator/src/Application/CertificateService.php#private function assertCertificateAdministrator"
           ]
         }
+      },
+      {
+        "id": "integrity_diagnostics",
+        "label": "Diagnostica non mutativa dell'integrità dei PDF",
+        "status": "missing",
+        "evidence": [
+          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+        ],
+        "review": {
+          "reason": "Il lotto CERT-G richiede una diagnostica distinta per file mancanti, alterati, non decifrabili e stato storage; non risulta implementata la sezione approvata.",
+          "references": [
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Diagnostica e recupero"
+          ]
+        }
       }
     ],
     "CERT-07": [
@@ -2548,6 +2585,68 @@
             "tests/joomla-teaching-rules.php#asset-checkpoint",
             "tests/joomla-teaching-rules.php#asset-retained",
             ".github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence"
+          ]
+        }
+      },
+      {
+        "id": "dedicated_storage",
+        "label": "Sottocartella dedicata ai PDF e isolamento dei materiali",
+        "status": "implemented",
+        "evidence": [
+          "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
+          "tests/joomla-teaching-rules.php",
+          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+        ],
+        "review": {
+          "reason": "PR #1221 integrata in 7a2b31c36f3e4690119d349e026fdb76cb774e2c. CI #47198324529 4/4 e gate CSV superati: PDF in certificates/ nelle due modalità, chiavi validate, materiale ordinario invariato, backup/ripristino aggiornato. Collaudo Joomla separato e pendente.",
+          "references": [
+            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#private function certificateRoot",
+            "tests/joomla-teaching-rules.php#CERT-E: external certificate uses dedicated subdirectory",
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#CERT-E"
+          ]
+        }
+      },
+      {
+        "id": "selective_bulk_recovery",
+        "label": "Recupero selettivo dei PDF anomali con Scheduler",
+        "status": "missing",
+        "evidence": [
+          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+        ],
+        "review": {
+          "reason": "Il recupero puntuale esistente non soddisfa il nuovo requisito di job persistito selettivo e riprendibile; lotto CERT-H pendente.",
+          "references": [
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Recupero massivo selettivo"
+          ]
+        }
+      },
+      {
+        "id": "full_bulk_regeneration",
+        "label": "Rigenerazione massiva esplicita con audit e revisione",
+        "status": "missing",
+        "evidence": [
+          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md"
+        ],
+        "review": {
+          "reason": "Il lotto CERT-H richiede la rigenerazione completa per lotti dei PDF materializzati; non ancora implementata.",
+          "references": [
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Rigenerazione massiva completa"
+          ]
+        }
+      },
+      {
+        "id": "key_change_recovery",
+        "label": "Recuperabilità dopo cambio del secret con risorse storiche",
+        "status": "unverifiable",
+        "evidence": [
+          "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md",
+          "tests/joomla-teaching-rules.php"
+        ],
+        "review": {
+          "reason": "Il precedente test di backup/restore resta valido; il nuovo scenario con cambio del secret, risorse grafiche storiche e rigenerazione deve essere implementato e verificato nei lotti CERT-F/I.",
+          "references": [
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Cambio del secret e backup",
+            "tests/joomla-teaching-rules.php#asset-retained"
           ]
         }
       }

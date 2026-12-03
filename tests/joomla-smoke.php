@@ -894,6 +894,7 @@ try {
     $blockedCertificateOperations = [
         'list' => static fn() => $certificateService->adminList($staleCertificateActor, []),
         'diagnosis' => static fn() => $certificateService->adminUnissuedCompletions($staleCertificateActor, 1),
+        'integrity' => static fn() => $certificateService->adminIntegrity($staleCertificateActor),
         'detail' => static fn() => $certificateService->adminDetail($staleCertificateActor, 1),
         'download' => static fn() => $certificateService->adminDownload($staleCertificateActor, 1),
         'regenerate' => static fn() => $certificateService->adminRegenerate(

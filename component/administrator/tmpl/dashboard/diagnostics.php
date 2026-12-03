@@ -133,6 +133,101 @@ $schedulerHealthKeys = [
     </details>
     <?php endif; ?>
 
+    <?php if ($this->canInspectCertificates) : ?>
+    <section id="jlms-certificate-integrity" class="card mb-3">
+        <h2 class="card-header h5 mb-0"><?= Text::_('COM_JLMS_CERT_INTEGRITY_TITLE') ?></h2>
+        <div class="card-body">
+            <p><?= Text::_('COM_JLMS_CERT_INTEGRITY_HELP') ?></p>
+            <?php $scanUrl = 'index.php?option=com_jlms&view=dashboard&layout=diagnostics&cert_integrity=1'; ?>
+            <a class="btn btn-outline-primary" href="<?= \Joomla\CMS\Router\Route::_($scanUrl) ?>">
+                <?= Text::_('COM_JLMS_CERT_INTEGRITY_SCAN') ?>
+            </a>
+            <?php if ($this->certificateIntegrity !== null) :
+                $integrity = $this->certificateIntegrity;
+                $stateKeys = [
+                    'intact' => 'COM_JLMS_CERT_INTEGRITY_INTACT',
+                    'pending_render' => 'COM_JLMS_CERT_INTEGRITY_PENDING',
+                    'revoked' => 'COM_JLMS_CERT_INTEGRITY_REVOKED',
+                    'file_missing' => 'COM_JLMS_CERT_INTEGRITY_MISSING',
+                    'checksum_mismatch' => 'COM_JLMS_CERT_INTEGRITY_CHECKSUM',
+                    'authentication_failed' => 'COM_JLMS_CERT_INTEGRITY_AUTH',
+                    'storage_unavailable' => 'COM_JLMS_CERT_INTEGRITY_STORAGE',
+                    'asset_invalid' => 'COM_JLMS_CERT_INTEGRITY_ASSET',
+                    'document_missing' => 'COM_JLMS_CERT_INTEGRITY_DOCUMENT',
+                ];
+                ?>
+                <p class="mt-3"><?= $this->escape(Text::sprintf(
+                    'COM_JLMS_CERT_INTEGRITY_PAGE',
+                    count($integrity['items']),
+                    $integrity['total']
+                )) ?></p>
+                <ul>
+                    <?php foreach ($integrity['counts'] as $state => $count) : ?>
+                        <li><?= $this->escape(Text::_($stateKeys[$state])) ?>: <?= (int) $count ?></li>
+                    <?php endforeach; ?>
+                </ul>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead><tr>
+                            <th scope="col"><?= Text::_('JGRID_HEADING_ID') ?></th>
+                            <th scope="col"><?= Text::_('JSTATUS') ?></th>
+                            <th scope="col"><?= Text::_('COM_JLMS_CERT_INTEGRITY_SNAPSHOT') ?></th>
+                            <th scope="col"><?= Text::_('COM_JLMS_CERT_INTEGRITY_ACTION') ?></th>
+                        </tr></thead>
+                        <tbody>
+                        <?php foreach ($integrity['items'] as $item) : ?>
+                            <tr>
+                                <th scope="row"><?= (int) $item['id'] ?></th>
+                                <td><?= $this->escape(Text::_($stateKeys[$item['state']])) ?></td>
+                                <td><?= Text::_($item['state'] === 'revoked' ? 'COM_JLMS_CERT_INTEGRITY_NOT_CHECKED'
+                                    : ($item['snapshot_valid'] ? 'COM_JLMS_CERT_INTEGRITY_VERIFIED'
+                                        : 'COM_JLMS_CERT_INTEGRITY_SNAPSHOT_INVALID')) ?></td>
+                                <td>
+                                    <?php if ($item['recoverable']) : ?>
+                                        <?php
+                                        $recoveryUrl = \Joomla\CMS\Router\Route::_(
+                                            'index.php?option=com_jlms&view=certificate&id=' . (int) $item['id'],
+                                            false
+                                        );
+                                        ?>
+                                        <a class="btn btn-sm btn-outline-primary"
+                                           href="<?= $this->escape($recoveryUrl) ?>">
+                                            <?= Text::_('COM_JLMS_CERT_INTEGRITY_RECOVER') ?>
+                                        </a>
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+                <?php if ($integrity['offset'] > 0) : ?>
+                    <?php
+                    $pageUrl = \Joomla\CMS\Router\Route::_(
+                        $scanUrl . '&cert_offset=' . max(0, $integrity['offset'] - $integrity['limit']),
+                        false
+                    );
+                    ?>
+                    <a class="btn btn-outline-secondary" href="<?= $this->escape($pageUrl) ?>">
+                        <?= Text::_('JPREV') ?>
+                    </a>
+                <?php endif; ?>
+                <?php if ($integrity['offset'] + $integrity['limit'] < $integrity['total']) : ?>
+                    <?php
+                    $pageUrl = \Joomla\CMS\Router\Route::_(
+                        $scanUrl . '&cert_offset=' . ($integrity['offset'] + $integrity['limit']),
+                        false
+                    );
+                    ?>
+                    <a class="btn btn-outline-secondary" href="<?= $this->escape($pageUrl) ?>">
+                        <?= Text::_('JNEXT') ?>
+                    </a>
+                <?php endif; ?>
+            <?php endif; ?>
+        </div>
+    </section>
+    <?php endif; ?>
+
     <?php if ($this->safeOperations) : ?>
     <section id="jlms-admin-safe-operations" class="card mb-3">
         <h2 class="card-header h5 mb-0"><?= $this->escape(Text::_('COM_JLMS_SAFE_OPERATIONS_TITLE')) ?></h2>
