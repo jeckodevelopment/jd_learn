@@ -4,8 +4,8 @@ Generato da `tools/functional_audit.py --sync`; verificato da `--check`. Fonte: 
 
 ## Sviluppo documentato (minimo confermato)
 
-**67.57%** — media a peso uguale della quota di criteri `implemented` documentati per ciascun requisito in scope (214 requisiti).
-Il registro contiene 527 criteri implementati con evidenza, 6 lacune accertate, 224 non verificabili e 0 non ancora esaminati. I criteri non verificabili/non esaminati non entrano nel numeratore: il valore è un minimo supportato dalle evidenze, non una stima del codice che potrebbe esistere senza riscontro.
+**67.73%** — media a peso uguale della quota di criteri `implemented` documentati per ciascun requisito in scope (214 requisiti).
+Il registro contiene 528 criteri implementati con evidenza, 6 lacune accertate, 223 non verificabili e 0 non ancora esaminati. I criteri non verificabili/non esaminati non entrano nel numeratore: il valore è un minimo supportato dalle evidenze, non una stima del codice che potrebbe esistere senza riscontro.
 
 La percentuale funzionale globale rigorosa resta **non determinabile** finché i criteri non verificabili non vengono risolti.
 
@@ -17,7 +17,7 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 | Corsi, versioni e pubblicazione | 9.35% | 80.33% | 0.00% | 0.00% | 0 | 13 |
 | Iscrizioni, lezioni e progressi | 8.88% | 75.00% | 5.26% | 0.00% | 0 | 15 |
 | Provider e fruizione video | 8.41% | 71.20% | 0.00% | 0.00% | 0 | 20 |
-| Materiali, quiz e attestati | 7.94% | 76.47% | 17.65% | 0.00% | 0 | 12 |
+| Materiali, quiz e attestati | 7.94% | 76.67% | 17.65% | 0.00% | 0 | 11 |
 | Email e notifiche | 6.07% | 71.15% | 15.38% | 0.00% | 0 | 10 |
 | Joomla, ACL e configurazione | 17.76% | 65.13% | 2.63% | 0.00% | 0 | 29 |
 | Privacy, sicurezza e compatibilità | 23.83% | 52.23% | 0.00% | 0.00% | 1 | 93 |
