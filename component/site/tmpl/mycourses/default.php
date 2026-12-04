@@ -5,6 +5,11 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+
+$filterAction = Route::_('index.php?option=com_jlms&view=mycourses');
+// A browser submitting a GET form replaces the action query string.
+// Carry the router-selected context (not arbitrary request parameters).
+parse_str((string) parse_url(html_entity_decode($filterAction, ENT_QUOTES, 'UTF-8'), PHP_URL_QUERY), $filterRoute);
 ?>
 <section id="jlms-dashboard" class="jlms-dashboard jlms-my-courses-view">
  <?php $currentView = 'mycourses';
@@ -13,9 +18,15 @@ use Joomla\CMS\Router\Route;
   <h1><?= Text::_('COM_JLMS_MY_COURSES') ?></h1>
   <p><?= Text::_('COM_JLMS_DASHBOARD_INTRO') ?></p>
  </header>
- <form id="jlms-dashboard-filters" method="get" action="<?= Route::_('index.php?option=com_jlms&view=mycourses') ?>">
+ <form id="jlms-dashboard-filters" method="get" action="<?= $filterAction ?>">
   <?= $this->progressForm->renderField('progress') ?>
   <input type="hidden" name="option" value="com_jlms"><input type="hidden" name="view" value="mycourses">
+  <?php if (!empty($filterRoute['Itemid'])) : ?>
+   <input type="hidden" name="Itemid" value="<?= (int) $filterRoute['Itemid'] ?>">
+  <?php endif; ?>
+  <?php if (isset($filterRoute['lang']) && is_string($filterRoute['lang'])) : ?>
+   <input type="hidden" name="lang" value="<?= $this->escape($filterRoute['lang']) ?>">
+  <?php endif; ?>
   <button type="submit" class="btn btn-secondary"><?= Text::_('COM_JLMS_DASHBOARD_FILTER') ?></button>
  </form>
  <?php require __DIR__ . '/../dashboard/_courses.php'; ?>

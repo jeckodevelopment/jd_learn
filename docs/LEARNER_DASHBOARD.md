@@ -20,6 +20,8 @@ Lo stato didattico usa `completed_at`, altrimenti attività/contatori persistent
 
 Letture e azioni ricaricano identità e livelli Joomla. Un account bloccato non può consultare questa area. Revoche/ripristini dei gruppi sono visibili anche mantenendo la stessa sessione. Il componente non assegna gruppi e non gestisce vendite o abbonamenti.
 
+Il filtro GET di I miei corsi conserva l'Itemid e la lingua scelti dal router anche quando il browser sostituisce la query dell'azione; non inoltra parametri arbitrari della richiesta. La CI verifica l'invio effettivo del modulo, con SEF attivo/disattivo, da menu dashboard e da catalogo.
+
 ## Riprendi e Rivedi
 
 Le azioni compaiono soltanto quando l'aula risulta attualmente disponibile. Il collegamento usa `GET index.php?option=com_jlms&task=enrollment.resume&id=ID_ISCRIZIONE`; ogni altro metodo è rifiutato. È una navigazione in lettura e non richiede un token CSRF: non crea iscrizioni, non consuma tentativi e non attribuisce avanzamento.

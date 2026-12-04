@@ -55,6 +55,20 @@ def blocked_card(html,enrollment,message):
   'blocked card shows its specific next action: '+str(enrollment))
  expect('jlms-my-course-resume-'+str(enrollment) not in markup,
   'blocked card has no resume/review action: '+str(enrollment))
+def submit_progress_filter(http,url,html,menu_id,sef):
+ form=next(x for x in Page(html).forms if x['id']=='jlms-dashboard-filters')
+ action=urlsplit(urljoin(url,form['action']))
+ fields=form['fields']|{'filter[progress]':'completed'}
+ if not sef:
+  expect(fields.get('Itemid')==str(menu_id),'GET form carries routed Itemid')
+  language=parse_qs(action.query).get('lang')
+  if language:
+   expect(fields.get('lang')==language[0],'GET form carries routed language')
+ # Match browser GET form submission: replace, do not append to, the query.
+ target=action._replace(query=urlencode(fields),fragment='').geturl()
+ _,filtered,_=request(http,target)
+ expect('itemid-'+str(menu_id) in filtered,'Progress filter preserves active Joomla menu')
+ expect(enrollments(filtered)=={f['completed']},'Context-preserving GET form filters completed history')
 dashboard='/index.php?option=com_jlms&view=mycourses&lang=en'
 overview='/index.php?option=com_jlms&view=dashboard&lang=en'
 resume='/index.php?option=com_jlms&task=enrollment.resume&id='
@@ -258,6 +272,8 @@ try:
    expect(root_id in Page(child_html).ids,'personal route resolves the intended subview')
    expect('itemid-'+str(dashboard_menu) in child_html,
     'personal subview activates the originating dashboard menu in the Joomla template: '+child_url)
+   if subview=='mycourses':
+    submit_progress_filter(student,child_url,child_html,dashboard_menu,sef)
   # With no personal menu published, direct and catalog-origin links must
   # choose the catalog and actually activate it in Joomla's site template.
   fixture('route_catalog_only')
@@ -284,6 +300,8 @@ try:
       'Catalog-context personal route renders its own view: '+subview)
      expect('itemid-'+str(catalog_id) in child_html,
       'Joomla template activates the catalog menu for '+subview+', not home')
+     if subview=='mycourses':
+      submit_progress_filter(student,child_url,child_html,catalog_id,sef)
      if subview=='mycertificates':
       expect('no-store' in child_headers.get('Cache-Control',''),
        'Certificate history stays private')
