@@ -51,3 +51,7 @@ La fixture Joomla disposable cambia il secret solo nella configurazione in memor
 Per gli amministratori: prima di ogni intervento conservare un backup coerente di DB, storage privato, loghi storici e secret. Se il secret è cambiato e non è recuperabile, verificare la disponibilità degli snapshot e dei loghi, aprire Diagnostica attestati, esaminare le anomalie di autenticazione e confermare il recupero selettivo per l'ambito interessato. Verificare lo stato del job Scheduler e il download autorizzato. Non sostituire i loghi mancanti con quelli correnti; ripristinarli dal backup. Gli allegati cifrati non ricostruibili richiedono il secret originale o una copia leggibile indipendente.
 
 Il test di cambio secret è limitato al processo CI isolato: il ripristino in memoria avviene anche in caso di eccezione.
+
+## CERT-I — seconda tranche candidata
+
+La PR #1235 è integrata (CI #47346055266, quattro job verdi): il recupero con secret differente è verificato su Joomla disposable. La riconciliazione del criterio resta separata. La seconda tranche esercita la diagnosi e il rifiuto della rigenerazione puntuale e massiva con PDF e logo storico mancanti, conservando integralmente il documento. Estende AUT-04 alla copia, rimozione e ripristino del PNG storico insieme a SQL e PDF cifrato, confrontando i checksum. Il secret dell'installazione disposable resta invariato durante AUT-04; il backup del secret reale deve essere conservato separatamente e protetto. Nessun collaudo di produzione dichiarato.
