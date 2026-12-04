@@ -310,3 +310,6 @@ Nel catalogo corsi, `filter[order]=published` ordina soltanto le versioni pubbli
 ## UI-07 — contratto DOM versionato 1.0.0
 
 La mappa verificabile delle 17 viste pubbliche, dei relativi ID/classi statici e degli override è in [UI_07_DOM_CONTRACT_1.0.0.md](UI_07_DOM_CONTRACT_1.0.0.md) e [FRONTEND_DOM_CONTRACTS_1.0.0.json](FRONTEND_DOM_CONTRACTS_1.0.0.json). La CI verifica i selettori del layout e l'inventario di tutte le viste; i partial e gli ID dinamici richiedono anche i test JS preesistenti e le prove browser. Due esempi di CSS indipendenti e una procedura di migrazione compatibile sono nella nuova guida. Collaudo Joomla con override, moduli e template diversi ancora da registrare.
+
+
+Il modulo GET del catalogo e quello della categoria preservano Itemid e lingua presenti nella rotta generata da Joomla, oltre al perimetro categoria già previsto. L'invio del filtro non deve cambiare il menu attivo o ampliare il perimetro ACL.

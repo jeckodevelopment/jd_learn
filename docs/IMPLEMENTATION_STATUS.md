@@ -1,3 +1,5 @@
+**JD Learn 0.70.2-dev — CORE-13:** i filtri GET del catalogo e della categoria preservano il contesto Itemid/lingua selezionato dal router, senza propagare input arbitrari. Test HTTP SEF/non-SEF; CI e collaudo manuale pendenti. CORE-13 resta Parziale.
+
 **JD Learn 0.70.1-dev — CORE-13 / issue #1174:** il filtro GET di I miei corsi conserva Itemid e lingua selezionati dal router, anche quando il browser sostituisce la query dell'azione. Regressione HTTP SEF/non-SEF con menu dashboard e solo catalogo. CI e collaudo Joomla pendenti; CORE-13 resta Parziale.
 
 **JD Learn 0.70.0-dev — CORE-23 (PR #1243 candidata):** contratto pubblico del workflow corso, compatibile con Action Log; regressione Joomla AC-77 su payload minimo, rollback e autorizzazione. CI e riconciliazione funzionale pendenti; collaudo manuale separato.

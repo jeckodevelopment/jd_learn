@@ -25,9 +25,25 @@ use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
  </div>
  <?php else : ?>
      <?php if ($this->showFilters) : ?>
- <form id="jlms-catalog-filters" method="get" action="<?=
-     Route::_('index.php?option=com_jlms&view=courses' . ($this->categoryId ? '&catid=' . $this->categoryId : '')) ?>">
+            <?php
+            $filterAction = Route::_(
+                'index.php?option=com_jlms&view=courses'
+                . ($this->categoryId ? '&catid=' . (int) $this->categoryId : '')
+            );
+            // GET form submission replaces the action query; retain the routed context.
+            parse_str(
+                (string) parse_url(html_entity_decode($filterAction, ENT_QUOTES, 'UTF-8'), PHP_URL_QUERY),
+                $filterRoute
+            );
+            ?>
+ <form id="jlms-catalog-filters" method="get" action="<?= $filterAction ?>">
   <input type="hidden" name="option" value="com_jlms"><input type="hidden" name="view" value="courses">
+            <?php if (!empty($filterRoute['Itemid'])) : ?>
+   <input type="hidden" name="Itemid" value="<?= (int) $filterRoute['Itemid'] ?>">
+            <?php endif; ?>
+            <?php if (isset($filterRoute['lang']) && is_string($filterRoute['lang'])) : ?>
+   <input type="hidden" name="lang" value="<?= $this->escape($filterRoute['lang']) ?>">
+            <?php endif; ?>
             <?php if ($this->categoryId) :
                 ?><input type="hidden" name="catid" value="<?= $this->categoryId ?>"><?php
             endif; ?>
