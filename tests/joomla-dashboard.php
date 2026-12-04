@@ -393,7 +393,10 @@ $certificateAclAsset = $db->setQuery($db->createQuery()->select('id,rules')
 dashExpect((bool) $certificateAclAsset, 'component ACL asset exists');
 $certificateAclRules = json_decode((string) $certificateAclAsset->rules, true, 32, JSON_THROW_ON_ERROR);
 $certificateAclGroup = (string) $f['group_id'];
-$applyCertificatePermissions = static function (int $manage, int $certify) use (
+$applyCertificatePermissions = static function (
+    int $manage,
+    int $certify
+) use (
     $update,
     $certificateAclAsset,
     $certificateAclRules,
