@@ -20,3 +20,6 @@ L’illustrazione schematica seguente mostra un profilo docente pubblico con pre
 ![Illustrazione del profilo pubblico docente con presentazione, collegamento di modifica condizionato all’autorizzazione e corsi accessibili.](assets/doc03/teacher-profile.svg)
 
 La vista pubblica mostra solo i campi e i corsi accessibili al visitatore. Il docente collegato può modificare il profilo solo nei limiti dei permessi Joomla assegnati.
+
+
+Il router distingue i due layout nativi del docente anche quando il profilo selezionato ha lo stesso ID. Il cambio lingua conserva il layout corsi o pagina completa, non l'Itemid sorgente. Verificare entrambi i menu in IT/EN con SEF attivo/disattivo, accesso ospite e accessi diretti; la vista corsi non mostra presentazione/campi.
