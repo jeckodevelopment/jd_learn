@@ -1299,7 +1299,7 @@ $fixtureMailer = new class ($tracker) extends \Joomla\CMS\Mail\Mail {
         parent::__construct();
     }
 
-    public function Send()
+    public function send()
     {
         $this->tracker->calls++;
         if ($this->tracker->fail) {
@@ -1372,6 +1372,65 @@ try {
     foreach ($fixtureIds as $fixtureId) {
         $db->setQuery('DELETE FROM #__jlms_mail_queue WHERE id=' . $fixtureId)->execute();
     }
+}
+// CORE-19: read native scheduler records for all four routines without changing them.
+$schedulerHealth = \Jlms\Component\Jlms\Administrator\Infrastructure\SchedulerHealth::class;
+$nativeMailTask = $db->setQuery(
+    "SELECT * FROM #__scheduler_tasks WHERE type='jlms.mail.dispatch' ORDER BY id ASC"
+)->loadObject();
+if (!$nativeMailTask) {
+    throw new \RuntimeException('CORE-19: default mail task is missing.');
+}
+$clock = new \DateTimeImmutable('2026-11-19 12:00:00', new \DateTimeZone('UTC'));
+$expectedHealth = [
+    'jlms.quiz.expire' => 'overdue',
+    'jlms.materials.cleanup' => 'failed',
+    'jlms.mail.dispatch' => 'operational',
+    'jlms.certificates.recovery' => 'waiting',
+];
+$db->transactionStart();
+try {
+    foreach ($expectedHealth as $kind => $expectedState) {
+        $matches = $db->setQuery(
+            'SELECT * FROM #__scheduler_tasks WHERE type=' . $db->quote($kind)
+        )->loadObjectList();
+        if (count($matches) > 1) {
+            throw new \RuntimeException('CORE-19: duplicate native task in isolated fixture.');
+        }
+        $row = $matches[0] ?? clone $nativeMailTask;
+        $row->type = $kind;
+        $row->title = 'CORE-19 fixture ' . $kind;
+        $row->state = 1;
+        $row->execution_rules = '{"rule-type":"interval-minutes","interval-minutes":5}';
+        $row->next_execution = $expectedState === 'overdue' ? '2026-11-19 11:49:59' : '2026-11-19 12:05:00';
+        $row->times_executed = $expectedState === 'waiting' ? 0 : 1;
+        $row->times_failed = $expectedState === 'failed' ? 1 : 0;
+        $row->last_exit_code = $expectedState === 'failed' ? 5 : 0;
+        if ($matches) {
+            $db->updateObject('#__scheduler_tasks', $row, 'id');
+        } else {
+            unset($row->id);
+            $db->insertObject('#__scheduler_tasks', $row, 'id');
+        }
+    }
+    $snapshot = static function () use ($db): array {
+        return $db->setQuery("SELECT * FROM #__scheduler_tasks WHERE type LIKE 'jlms.%' ORDER BY id")->loadAssocList();
+    };
+    $before = $snapshot();
+    $health = $schedulerHealth::inspect($db, $clock);
+    if (array_column($health, 'state', 'type') != $expectedHealth || $snapshot() !== $before) {
+        throw new \RuntimeException('CORE-19: native four-routine diagnostic states must be read-only.');
+    }
+    $duplicate = clone $nativeMailTask;
+    unset($duplicate->id);
+    $duplicate->title = 'CORE-19 duplicate fixture';
+    $db->insertObject('#__scheduler_tasks', $duplicate, 'id');
+    $health = $schedulerHealth::inspect($db, $clock);
+    if ($health['jlms.mail.dispatch']['state'] !== 'duplicates' || !$health['jlms.mail.dispatch']['duplicates']) {
+        throw new \RuntimeException('CORE-19: duplicate mail task must be visible to diagnostics.');
+    }
+} finally {
+    $db->transactionRollback();
 }
 // The native Joomla registration form receives the optional, unchecked consent field.
 PluginHelper::importPlugin('user');
