@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **538**.
+- Implementati: **539**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **220**.
+- Esaminati con esito non verificabile: **219**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -310,10 +310,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `CORE-22/release_updates` — Update server e rollback di migrazione in hosting variabili. Il feed e la pipeline esistono. La compatibilità del rollback di dati e migrazioni in hosting diversi richiede esecuzioni documentate.
   - [packages/pkg_jlms.xml#<updateservers>](../packages/pkg_jlms.xml)
   - [docs/RELEASE_PROCEDURE.md#Gestione errori e recupero](../docs/RELEASE_PROCEDURE.md)
-- `CORE-23/event_contracts` — Eventi LMS pubblici, payload minimo e plugin terzi supportati. La registry dei provider definisce contratti media e gli eventi interni hanno test mirati, ma la compatibilità pubblica con plugin terzi, payload minimo e tutti gli eventi LMS non è provata sull'intero contratto richiesto.
-  - [libraries/jlms/src/Video/VideoProviderRegistry.php#L1-L40](../libraries/jlms/src/Video/VideoProviderRegistry.php#L1-L40)
-  - [docs/VIDEO.md#L1-L23](../docs/VIDEO.md#L1-L23)
-  - [tests/joomla-smoke.php#L1-L30](../tests/joomla-smoke.php#L1-L30)
 - `STU-05/provider_parity` — Persistenza e comportamento opzioni su ogni provider e dispositivo. Le preferenze sono conservate nello storage locale del browser. I test verificano persistenza e player privi di supporto con sostituti. Manca la prova di ripristino e comportamento sui dispositivi e provider reali.
   - [component/media/js/video.js#jdlearn.video.speed.v1](../component/media/js/video.js)
   - [component/media/js/video.js#jdlearn.video.language.v1](../component/media/js/video.js)
@@ -1173,6 +1169,13 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/dashboard-http.py#CORE-21](../tests/dashboard-http.py)
   - [docs/CORE_21_FRONTEND_CACHE_REJECTION_2026-11-26.md#Limiti e accettazione](../docs/CORE_21_FRONTEND_CACHE_REJECTION_2026-11-26.md)
   - [.github/workflows/ci.yml#python3 tests/dashboard-http.py](../.github/workflows/ci.yml)
+- `CORE-23/event_contracts` — Eventi LMS pubblici, payload minimo e plugin terzi supportati. Nel perimetro core AC-77, il contratto pubblico v1 CourseTransitionEvent mantiene i cinque campi scalari del precedente evento Action Log e usa il dispatcher Joomla dopo il commit. La regressione Joomla della PR #1243 verifica ricezione da un subscriber indipendente, assenza di eventi sui rollback, payload minimo e rifiuto della chiamata senza identità autorizzata. La CI #47420693489 è verde 4/4. Il registry provider resta distinto; installazione e compatibilità di plugin terzi reali e altri eventi di fase 2 non sono attestati dalla fixture.
+  - [libraries/jlms/src/Event/CourseTransitionEvent.php#CONTRACT_MAJOR](../libraries/jlms/src/Event/CourseTransitionEvent.php)
+  - [component/administrator/src/Application/PublicationService.php#CourseTransitionEvent::NAME](../component/administrator/src/Application/PublicationService.php)
+  - [tests/joomla-publication.php#CORE-23: no public notification for rolled-back transitions](../tests/joomla-publication.php)
+  - [tests/joomla-publication.php#CORE-23: independent subscriber receives exactly one committed event](../tests/joomla-publication.php)
+  - [tests/joomla-publication.php#CORE-23: minimal committed payload and subscriber cannot bypass publication authorization](../tests/joomla-publication.php)
+  - [docs/TECHNICAL_REFERENCE_1.0.0.md#Evento pubblico del workflow corso (CORE-23)](../docs/TECHNICAL_REFERENCE_1.0.0.md)
 - `UI-01/all_views` — Inventario completo di ID/classi su tutte le viste della 1.0.0. L'inventario contratti frontend comprende già la sezione Viste aggiuntive distribuite, con lessonpreview e mailconsentrevoke, radici DOM e hook da preservare. La segnalazione di omissione era obsoleta. Non si considera eseguita l'accettazione manuale degli override.
   - [docs/FRONTEND_CONTRACT_INVENTORY.md#Viste aggiuntive distribuite](../docs/FRONTEND_CONTRACT_INVENTORY.md)
   - [component/site/tmpl/lessonpreview/default.php#jlms](../component/site/tmpl/lessonpreview/default.php)
