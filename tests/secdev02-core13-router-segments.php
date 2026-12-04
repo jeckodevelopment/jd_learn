@@ -251,6 +251,38 @@ namespace {
     if ($router->build($dedicated) !== ['native-build']) {
         throw new \RuntimeException('Dedicated matching teacher menu no longer uses native routing');
     }
+    // Same teacher ID, distinct native menu layouts.
+    $profileMenu = (object) [
+        'id' => 31, 'component' => 'com_jlms', 'access' => 2, 'language' => 'en-GB',
+        'query' => ['view' => 'teacher', 'id' => 42],
+    ];
+    $coursesMenu = (object) [
+        'id' => 32, 'component' => 'com_jlms', 'access' => 2, 'language' => 'en-GB',
+        'query' => ['view' => 'teacher', 'id' => 42, 'layout' => 'courses'],
+    ];
+    $router->menu->active = $coursesMenu;
+    $router->menu->available = [31 => $profileMenu, 32 => $coursesMenu];
+    $router->nativeItemid = 32;
+    $query = ['option' => 'com_jlms', 'view' => 'teacher', 'id' => 42, 'lang' => 'en'];
+    if (($router->preprocess($query)['Itemid'] ?? null) !== 31) {
+        throw new RuntimeException('Courses-only menu displaced the full teacher profile');
+    }
+    $router->menu->active = $profileMenu;
+    $router->nativeItemid = 31;
+    $query['layout'] = 'courses';
+    $routed = $router->preprocess($query + ['Itemid' => 31]);
+    if (($routed['Itemid'] ?? null) !== 32 || $router->build($routed) !== ['native-build']) {
+        throw new RuntimeException('Wrong layout menu displaced the courses-only teacher menu');
+    }
+    $coursesMenu->access = 9;
+    if (isset($router->preprocess($query)['Itemid'])) {
+        throw new RuntimeException('Restricted teacher courses menu was inherited');
+    }
+    $coursesMenu->access = 2;
+    $coursesMenu->language = 'it-IT';
+    if (isset($router->preprocess($query)['Itemid'])) {
+        throw new RuntimeException('Wrong-language teacher courses menu was inherited');
+    }
     // A homepage or external menu must not win when an eligible JD Learn menu exists.
     $router->menu->active = (object) [
         'id' => 1, 'component' => 'com_content', 'access' => 1,

@@ -132,6 +132,24 @@ final class Router extends RouterView
             return $query;
         }
 
+        // Teacher profiles have two native menu layouts with the same resource ID.
+        if ($target === 'teacher' && $taskView === '') {
+            $items = $this->menu->getItems(['component', 'language'], ['com_jlms', null]);
+            foreach ([$language, '*'] as $candidateLanguage) {
+                foreach ($items as $item) {
+                    if (
+                        $item->language === $candidateLanguage
+                        && $this->isContextMenuForQuery($item, $language, $target, $contextQuery)
+                        && $this->matchesMenuView($item, $contextQuery)
+                    ) {
+                        $query['Itemid'] = (int) $item->id;
+
+                        return $query;
+                    }
+                }
+            }
+        }
+
         // Without an origin, prefer a dedicated menu matching the target,
         // including its resource ID where the view is keyed.
         if ($taskView === '' && !$bare) {
@@ -320,6 +338,9 @@ final class Router extends RouterView
     {
         $view = $query['view'] ?? '';
         if (!is_object($item) || ($item->query['view'] ?? '') !== $view) {
+            return false;
+        }
+        if ($view === 'teacher' && ($item->query['layout'] ?? 'default') !== ($query['layout'] ?? 'default')) {
             return false;
         }
         $key = $view === 'course' ? 'id' : (self::CONTEXT_KEYS[$view] ?? null);

@@ -51,5 +51,25 @@ namespace {
     if (array_map(static fn ($item) => $item->name, $app->trail->items) !== ['Pathways', 'A pathway']) {
         throw new \RuntimeException('Pathway breadcrumb missing');
     }
+    // Both teacher menu types identify the same public profile.
+    foreach (['default', 'courses'] as $layout) {
+        $app->menu->active = (object) [
+            'query' => ['option' => 'com_jlms', 'view' => 'teacher', 'id' => 42, 'layout' => $layout],
+        ];
+        $app->trail->items = [(object) ['name' => 'Teacher menu']];
+        PublicBreadcrumbHelper::addDetail('teacher', 42, 'Teacher profile');
+        if (count($app->trail->items) !== 1) {
+            throw new \RuntimeException('Direct teacher menu duplicated breadcrumb');
+        }
+    }
+    foreach (['teachers', 'course'] as $origin) {
+        $app->menu->active = (object) ['query' => ['option' => 'com_jlms', 'view' => $origin]];
+        $app->trail->items = [(object) ['name' => 'Origin']];
+        PublicBreadcrumbHelper::addDetail('teacher', 42, 'Teacher profile');
+        PublicBreadcrumbHelper::addDetail('teacher', 42, 'Teacher profile');
+        if (array_map(static fn ($item) => $item->name, $app->trail->items) !== ['Origin', 'Teacher profile']) {
+            throw new \RuntimeException('Teacher breadcrumb missing or repeated from ' . $origin);
+        }
+    }
     echo "CAT-04 native breadcrumb direct-menu and listing contracts: OK\n";
 }
