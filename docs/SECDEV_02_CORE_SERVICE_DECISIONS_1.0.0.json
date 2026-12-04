@@ -680,7 +680,7 @@
           "tests/joomla-smoke.php",
           "tests/joomla-publication.php"
         ],
-        "acceptance_mode": "code_complete_site_pending",
+        "acceptance_mode": "site_and_external",
         "assessment": "code_criteria_implemented",
         "limitation": "Collaudo plugin terzi reali e accettazione Joomla AC-77"
       }
