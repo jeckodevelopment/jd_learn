@@ -9943,20 +9943,21 @@
       {
         "id": "criterion_03",
         "label": "Casi limite previsti in RELEASE_SCOPE_MATRIX.md tracciati come accettazione distinta",
-        "status": "missing",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md",
-          "docs/QA_TESTBOOK.md"
+          "docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json",
+          "docs/HTTP_06_CORE_EDGE_CONTRACTS_1.0.0.md",
+          "tests/http-06-edge-acceptance.py",
+          "tools/check.py"
         ],
         "review": {
-          "reason": "La tracciabilità delle acceptance cases è definita come requisito distinto, ma manca il registro completo dei casi limite eseguiti con esito e riferimenti a build per la candidata 1.0.0.",
+          "reason": "La PR #1245 (merge eb97e89766af0e318bc533389884bc4d5b2d91f9, CI #47424857586 4/4 verde) introduce il registro strutturato docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json con 28 casi limite core mappati a RELEASE_SCOPE_MATRIX.md e alle suite HTTP CI e 4 voci deferred_phase2 separate dal gate 1.0.0, oltre al gate fail-closed tests/http-06-edge-acceptance.py eseguito in tools/check.py. La tracciabilità distinta è implementata e verificata in CI; l'accettazione manuale Joomla (AC-104, AC-93) resta separata e in attesa.",
           "references": [
-            "docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25",
-            "docs/QA_TESTBOOK.md#L1013-L1013"
+            "docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json#core_cases",
+            "docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json#deferred_phase2",
+            "docs/HTTP_06_CORE_EDGE_CONTRACTS_1.0.0.md#Casi limite su HTTP Joomla reale",
+            "tests/http-06-edge-acceptance.py#def inspect(",
+            "tools/check.py#tests/http-06-edge-acceptance.py"
           ]
         }
       }
