@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **536**.
+- Implementati: **537**.
 - Mancanti con lacuna accertata: **6**.
-- Esaminati con esito non verificabile: **221**.
+- Esaminati con esito non verificabile: **220**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -159,9 +159,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `NOT-02/privacy_retention` — Retention e controllo della visibilità dei log. La coda e le viste di comunicazione hanno controlli e conservazione propri, ma il registro documenta ancora dati correlati e retention da completare per token, campagne, outbox e audit; la verifica completa di minimizzazione e visibilità operativa non è attestata.
   - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L15-L15](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L15-L15)
   - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L24](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L24)
-- `CERT-06/scoped_acl` — ACL, visibilità per ruolo e casi limite su installazione reale. La diagnostica amministrativa applica una verifica dedicata e un limite di righe. La matrice di ruoli e casi limite su installazione reale richiede una verifica separata.
-  - [component/administrator/src/Application/CertificateService.php#public function adminUnissuedCompletions](../component/administrator/src/Application/CertificateService.php)
-  - [component/administrator/src/Application/CertificateService.php#private function assertCertificateAdministrator](../component/administrator/src/Application/CertificateService.php)
 - `CERT-07/failure_replay` — Errore SMTP e replay con garanzia di singola notifica. L’evento attestato ha una chiave stabile per documento e usa la coda. Le fixture non accertano l’accettazione dal trasporto e il comportamento dopo un esito SMTP incerto.
   - [component/administrator/src/Application/CertificateIssuer.php#certificate.available:](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
@@ -1045,6 +1042,16 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `CERT-05/repeat` — Ripetibilità del documento senza rigenerazioni spurie. Il download rende solo i record pending_render. Un record pronto apre l’asset con MIME e stato controllati e riusa seriale e hash, senza generare il PDF a ogni richiesta.
   - [component/administrator/src/Application/CertificateService.php#public function download](../component/administrator/src/Application/CertificateService.php)
   - [component/administrator/src/Application/CertificateService.php#public function adminRegenerate](../component/administrator/src/Application/CertificateService.php)
+- `CERT-06/scoped_acl` — ACL, visibilità per ruolo e casi limite su installazione reale. La verifica software è completa sul perimetro ACL del componente: Joomla installato in CI verifica permessi indipendenti core.manage e jlms.certificates.manage, accesso delegato con entrambi, diniego con uno solo e revoca sulla stessa identità. Le PR #1238 e #1240 coprono anche guest, account bloccati, elenco, dettaglio, download, diagnostica e storico job; CI #47396540903 e #47413655181 entrambe verdi. Le regressioni HTTP della #1237 coprono la diagnostica e lo storico. Il collaudo dei ruoli configurati e dei casi limite sul sito Joomla di destinazione resta separato e non eseguito.
+  - [component/administrator/src/Application/CertificateService.php#private function assertCertificateAdministrator](../component/administrator/src/Application/CertificateService.php)
+  - [tests/joomla-dashboard.php#CERT-06: Joomla resolves each independently configured permission](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#CERT-06: delegated manager can download](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#CERT-06: missing either permission denies download with the same identity](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#CERT-06: missing either permission denies detail](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#CERT-06: list denied](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#CERT-06: diagnostics denied](../tests/joomla-dashboard.php)
+  - [tests/joomla-smoke.php#Guest reached certificate administration.](../tests/joomla-smoke.php)
+  - [tests/teaching-rules-http.py#Historical recovery job detail renders](../tests/teaching-rules-http.py)
 - `CERT-06/integrity_diagnostics` — Diagnostica non mutativa dell'integrità dei PDF. La diagnostica CERT-G esamina al massimo dieci attestati per pagina senza scrivere asset o rigenerare documenti; distingue PDF integro, file mancante, checksum errato, autenticazione fallita, storage non disponibile e metadati invalidi, con validità dello snapshot separata. La rigenerazione è un’azione amministrativa esplicita che riusa il recupero puntuale esistente e non riemette il certificato. Le regressioni Joomla verificano i casi distinti, il limite di pagina, ACL fresca e recupero esplicito; CI della PR #1228 verde (run #47212922619; gate matrice #47212922373). La prova ACL completa su installazione reale, backup/restore e collaudo manuale restano separati; CERT-08 recupero massivo è ancora aperto.
   - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function inspectPdf](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
   - [component/administrator/src/Application/CertificateService.php#public function adminIntegrity](../component/administrator/src/Application/CertificateService.php)

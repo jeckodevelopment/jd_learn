@@ -2,8 +2,8 @@
   "audited_at": "2026-12-03",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 68.12,
-    "development_evidence_floor_percent": 68.12,
+    "percent": 68.27,
+    "development_evidence_floor_percent": 68.27,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -16424,6 +16424,76 @@
         }
       },
       "note": "CERT-I: regressioni HTTP di diagnostica e storico job; recupero con secret modificato e risorse storiche verificato nelle PR #1235/#1236. Collaudo Joomla reale separato."
+    },
+    {
+      "requirement": "CERT-06",
+      "pull_request": 1238,
+      "merged_commit": "d4e0f1922b847569d8182b45c95c58d9a515887b",
+      "ci": {
+        "run_id": 47396540903,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47396540903",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Regressioni ACL automatiche in Joomla disposable; accettazione sul sito reale separata e pendente."
+    },
+    {
+      "requirement": "CERT-06",
+      "pull_request": 1240,
+      "merged_commit": "314eea942eb92d3d52940953a6e3ccb1479a6a21",
+      "ci": {
+        "run_id": 47413655181,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47413655181",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Regressioni ACL automatiche in Joomla disposable; accettazione sul sito reale separata e pendente."
     }
   ],
   "latest_feature": {
