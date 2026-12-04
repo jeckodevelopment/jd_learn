@@ -572,7 +572,8 @@
           "tests/secdev02-core19-mail-batch-bound.py",
           "tests/joomla-smoke.php",
           "tests/joomla-teaching-rules.php",
-          "tests/materials-fixture.php"
+          "tests/materials-fixture.php",
+          "tests/materials-http.py"
         ],
         "acceptance_mode": "code_complete_site_pending",
         "assessment": "code_criteria_implemented",
