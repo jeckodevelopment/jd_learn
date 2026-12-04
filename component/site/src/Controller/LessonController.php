@@ -21,6 +21,7 @@ final class LessonController extends EnrollmentController
     {
         $this->app->setHeader('Cache-Control', 'private, no-store', true);
         $this->app->setHeader('Content-Type', 'application/json; charset=utf-8', true);
+        $request = bin2hex(random_bytes(8));
         try {
             if (strtoupper($this->input->getMethod()) !== 'POST') {
                 throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
@@ -56,13 +57,13 @@ final class LessonController extends EnrollmentController
                 'COM_JLMS_LESSON_NOT_YET_AVAILABLE', 'COM_JLMS_LESSON_CLOSED', 'COM_JLMS_PREREQUISITES_INCOMPLETE',
                 'COM_JLMS_INVALID_INPUT', 'COM_JLMS_METHOD_NOT_ALLOWED', 'JINVALID_TOKEN'];
             if (!in_array($key, $known, true) || !in_array($code, [400, 401, 403, 404, 405, 409, 413], true)) {
-                Log::add('Lesson start failed; correlation=' . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
+                Log::add('Lesson start failed; correlation=' . $request, Log::ERROR, 'com_jlms');
                 $key = 'COM_JLMS_SAVE_FAILED';
                 $code = 500;
             }
             $this->app->setHeader('status', (string) $code, true);
             http_response_code($code);
-            $response = new JsonResponse(['code' => $key], Text::_($key), true, true);
+            $response = new JsonResponse(['code' => $key, 'request_id' => $request], Text::_($key), true, true);
         }
         // This JSON task bypasses the normal Joomla document response.
         $this->app->sendHeaders();

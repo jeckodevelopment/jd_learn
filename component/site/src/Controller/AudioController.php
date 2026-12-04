@@ -26,6 +26,7 @@ final class AudioController extends BaseController
     {
         $this->app->setHeader('Cache-Control', 'private, no-store', true);
         $this->app->setHeader('Content-Type', 'application/json; charset=utf-8', true);
+        $request = bin2hex(random_bytes(8));
         try {
             if (strtoupper($this->input->getMethod()) !== 'POST') {
                 throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
@@ -58,13 +59,13 @@ final class AudioController extends BaseController
                 !in_array($code, [400, 401, 403, 404, 405, 409, 413], true)
                 || (!preg_match('/\ACOM_JLMS_[A-Z_]+\z/D', $key) && $key !== 'JINVALID_TOKEN')
             ) {
-                Log::add('Audio progress save failed; correlation=' . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
+                Log::add('Audio progress save failed; correlation=' . $request, Log::ERROR, 'com_jlms');
                 $key = 'COM_JLMS_SAVE_FAILED';
                 $code = 500;
             }
             $this->app->setHeader('status', (string) $code, true);
             http_response_code($code);
-            $response = new JsonResponse(['code' => $key], Text::_($key), true, true);
+            $response = new JsonResponse(['code' => $key, 'request_id' => $request], Text::_($key), true, true);
         }
         // Raw JSON bypasses normal Joomla rendering: send queued private/no-store
         // and JSON headers before either the success or error response body.
