@@ -70,13 +70,14 @@ CASES = {
         ("tests/joomla-courses-ui.php", "CORE-20: clearing malformed filter restores valid list and total: "),
     ),
 }
+# CORE-23 software evidence is reconciled by PR #1244. Its real-plugin
+# acceptance remains site_and_external in the CORE service decisions ledger.
 SITE_EXTERNAL = {
     "CORE-02/auth_variants",
     "CORE-08/scope",
     "CORE-12/media_providers",
     "CORE-18/smtp",
     "CORE-22/release_updates",
-    "CORE-23/event_contracts",
 }
 MANDATORY_CI = (
     "python3 tests/secdev02-psr12-phpcs.py",
@@ -118,8 +119,8 @@ def inspect(root: Path, cases: dict = CASES,
         errors.append("Historical residual ledger differs from the canonical CORE inventory")
     if set(cases) & set(external) or set(cases) | set(external) != set(expected):
         errors.append("Every pending CORE criterion must be assigned to development or site exactly once")
-    if len(cases) != 9 or len(external) != 6:
-        errors.append("Technical/site separation must be reviewed: expected 9/6")
+    if len(cases) != 9 or len(external) != 5:
+        errors.append("Technical/site separation must be reviewed: expected 9/5")
     if {x["id"] for x in criteria["requirements"]["SECDEV-02"]} != EXPECTED_SECDEV:
         errors.append("SECDEV-02 general criteria inventory drifted")
     if any(x["status"] != "unverifiable" for x in criteria["requirements"]["SECDEV-02"][:3]):
