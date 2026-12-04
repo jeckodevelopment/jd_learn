@@ -3970,28 +3970,34 @@
       {
         "id": "all_routes",
         "label": "Route docenti, breadcrumb e accessi diretti con associazioni lingua",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/site/src/View/Teacher/HtmlView.php",
-          "component/site/src/Helper/PublicBreadcrumbHelper.php",
-          "component/administrator/src/Controller/DisplayController.php",
-          "tests/categories-http.py",
-          "tests/associations-http.py",
-          "component/administrator/src/Helper/AssociationsHelper.php",
+          "component/site/src/Service/Router.php",
           "component/site/src/Helper/AssociationHelper.php",
-          "tests/joomla-associations.php"
+          "component/site/src/Helper/PublicBreadcrumbHelper.php",
+          "tests/secdev02-core13-router-segments.php",
+          "tests/cat04-breadcrumb.php",
+          "tests/joomla-associations.php",
+          "tests/associations-http.py",
+          "tests/categories-http.py",
+          "tests/dashboard-http.py",
+          "tests/quiz-attempts-http.py",
+          "tests/joomla-teachers.php"
         ],
         "review": {
-          "reason": "Il gestore Joomla supporta le associazioni native dei profili docente nel contesto com_jlms.teacher; AssociationHelper espone solo traduzioni la cui scheda è disponibile per attore, lingua e categoria. La vista docente completa il breadcrumb senza duplicati. Restano non attestati accessi diretti, breadcrumb e associazioni lingua su tutte le route e configurazioni menu.",
+          "reason": "Nel perimetro software AC-68 e AC-124, le voci menu native, il router e il contesto delle viste secondarie sono coperti dalle regressioni SEF/non-SEF; i filtri GET conservano Itemid e lingua. I due layout docente sono distinti per ID e layout, il selettore lingua conserva il layout e verifica la visibilità delle traduzioni; i test controllano menu diretti, accessi in lingua errata, corsi pubblicati e breadcrumb senza duplicati. CI standard 4/4 nelle PR #1251, #1252 e #1253 (run 47436623253, 47442198938 e 47445918785). Il collaudo AC-68/124 sul sito reale, con template, moduli, override e configurazioni aggiuntive, resta separato; nessuna accettazione manuale attribuita.",
           "references": [
-            "component/site/src/View/Teacher/HtmlView.php#PublicBreadcrumbHelper::addDetail",
+            "component/site/src/Service/Router.php#Teacher profiles have two native menu layouts with the same resource ID.",
+            "component/site/src/Helper/AssociationHelper.php#Preserve only the supported courses-only teacher layout across languages.",
             "component/site/src/Helper/PublicBreadcrumbHelper.php#public static function addDetail",
-            "component/administrator/src/Controller/DisplayController.php#L1-L30",
-            "tests/categories-http.py#L1-L30",
-            "tests/associations-http.py#L1-L30",
-            "component/administrator/src/Helper/AssociationsHelper.php#'com_jlms.teacher'",
-            "component/site/src/Helper/AssociationHelper.php#TeacherProfiles::available",
-            "tests/joomla-associations.php#only implemented native association types advertised"
+            "tests/secdev02-core13-router-segments.php#Same teacher ID, distinct native menu layouts.",
+            "tests/cat04-breadcrumb.php#Direct teacher menu duplicated breadcrumb",
+            "tests/joomla-associations.php#CORE-13: teacher association preserves courses-only layout",
+            "tests/associations-http.py#Teacher language switch preserves the selected layout",
+            "tests/categories-http.py#Category GET filter preserves content and actual Joomla menu",
+            "tests/dashboard-http.py",
+            "tests/quiz-attempts-http.py",
+            "tests/joomla-teachers.php"
           ]
         }
       }

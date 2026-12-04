@@ -16,7 +16,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Two independent checked scenarios for EACH of the 8 technical residuals,
+# Two independent checked scenarios for EACH of the 7 technical residuals,
 # reviewed against merged native Joomla / HTTP integration regressions.
 # format: source file, ((executable test, exact scenario marker), ...)
 CASES = {
@@ -48,11 +48,6 @@ CASES = {
             "tests/joomla-learning.php",
             "CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist",
         ),
-    ),
-    "CORE-13/all_routes": (
-        "component/site/src/Controller/DisplayController.php",
-        ("tests/joomla-pathways.php", "CORE-13: valid editorial route"),
-        ("tests/joomla-pathways.php", "CORE-13: malformed editorial route rejected"),
     ),
     "CORE-15/native_workflow": (
         "component/administrator/src/Model/PathwayModel.php",
@@ -114,8 +109,8 @@ def inspect(root: Path, cases: dict = CASES,
         errors.append("Historical residual ledger differs from the canonical CORE inventory")
     if set(cases) & set(external) or set(cases) | set(external) != set(expected):
         errors.append("Every pending CORE criterion must be assigned to development or site exactly once")
-    if len(cases) != 8 or len(external) != 5:
-        errors.append("Technical/site separation must be reviewed: expected 8/5")
+    if len(cases) != 7 or len(external) != 5:
+        errors.append("Technical/site separation must be reviewed: expected 7/5")
     if {x["id"] for x in criteria["requirements"]["SECDEV-02"]} != EXPECTED_SECDEV:
         errors.append("SECDEV-02 general criteria inventory drifted")
     if any(x["status"] != "unverifiable" for x in criteria["requirements"]["SECDEV-02"][:3]):
