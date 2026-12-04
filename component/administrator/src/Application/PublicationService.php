@@ -10,6 +10,7 @@ use Joomla\CMS\Workflow\Workflow;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Registry\Registry;
+use Jlms\Contracts\Event\CourseTransitionEvent;
 
 /** Serialises publication with authoring (course, then version). No remote I/O. */
 final class PublicationService
@@ -831,16 +832,11 @@ final class PublicationService
         // rolled-back workflow and no mail/remote operation in this transaction.
         try {
             \Joomla\CMS\Plugin\PluginHelper::importPlugin('actionlog');
-            $this->app->getDispatcher()->dispatch('onJlmsCourseTransition', new \Joomla\Event\Event(
-                'onJlmsCourseTransition',
-                [
-                    'actorId' => (int) $actor->id,
-                    'courseId' => $courseId,
-                    'versionId' => $versionId,
-                    'transitionId' => $transitionId,
-                    'action' => $action,
-                ]
-            ));
+            // Public onJlmsCourseTransition notification; the native actionlog remains compatible.
+            $this->app->getDispatcher()->dispatch(
+                CourseTransitionEvent::NAME,
+                new CourseTransitionEvent((int) $actor->id, $courseId, $versionId, $transitionId, $action)
+            );
         } catch (\Throwable) {
             // A logging outage must not report a successfully committed
             // workflow as failed or cause a second publication attempt.
