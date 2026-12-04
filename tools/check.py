@@ -6,6 +6,8 @@ import re,json,hashlib,xml.etree.ElementTree as E,zipfile,io
 ROOT=Path(__file__).resolve().parents[1]
 # CAT-04: indexing rules must cover all routes with personal or protected data.
 runpy.run_path(str(ROOT / 'tests/cat04-index-policy.py'))
+# HTTP-06: core HTTP edge cases from RELEASE_SCOPE_MATRIX.md wired to CI suites.
+runpy.run_path(str(ROOT / 'tests/http-06-edge-acceptance.py'), run_name='__main__')
 # CAT-04: the protected teacher-edit form must not be indexed or cached.
 private_teacher_view=(ROOT/'component/site/src/View/Teacheredit/HtmlView.php').read_text()
 public_teacher_view=(ROOT/'component/site/src/View/Teacher/HtmlView.php').read_text()
