@@ -1,13 +1,13 @@
 """Real Joomla category views, pagination, language switch and native administration."""
 from pathlib import Path
 import runpy
-verify_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify']
 from urllib.request import build_opener, HTTPCookieProcessor
 from urllib.error import HTTPError
 from urllib.parse import urljoin, urlencode, urlsplit, parse_qs
 from http.cookiejar import CookieJar
 from html.parser import HTMLParser
 import json, os, re, subprocess, sys, time
+verify_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify']
 root=Path(sys.argv[1]).resolve()
 if os.environ.get('JLMS_TEST_DISPOSABLE')!='1': raise RuntimeError('Disposable Joomla site required')
 f=json.loads((root.parent/'categories-fixture.json').read_text())
@@ -24,7 +24,9 @@ class Page(HTMLParser):
    self.meta[a.get('property') or a.get('name')] = a['content']
   if 'id' in a:self.ids.append(a['id'])
   if tag=='a' and 'href' in a:self.anchor=a|{'text':''};self.links.append(self.anchor)
-  if tag=='form':self.form={'id':a.get('id',''),'action':a.get('action',''),'fields':{}};self.forms.append(self.form)
+  if tag=='form':
+   self.form={'id':a.get('id',''),'action':a.get('action',''),'fields':{}}
+   self.forms.append(self.form)
   if tag=='input' and self.form is not None and 'name' in a:self.form['fields'][a['name']]=a.get('value','')
  def handle_data(self,data):
   if self.anchor is not None:self.anchor['text']+=data
