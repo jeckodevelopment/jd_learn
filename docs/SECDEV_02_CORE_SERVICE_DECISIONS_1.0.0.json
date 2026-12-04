@@ -364,27 +364,47 @@
       "service": "Menu e router",
       "decision": "native",
       "rationale": "Router, menu, moduli e breadcrumb nativi; JD Learn definisce soltanto le viste del componente",
-      "remaining_verification": "URL diretti, breadcrumb e menu multilingua",
+      "remaining_verification": "Collaudo manuale AC-68/124 sul sito reale con moduli, template, SEF, lingue, breadcrumb e ACL",
       "implementation_evidence": [
         "component/administrator/src/Application/CatalogService.php",
-        "tests/categories-http.py"
+        "tests/categories-http.py",
+        "component/site/src/Service/Router.php",
+        "component/site/src/Helper/AssociationHelper.php",
+        "component/site/src/Helper/PublicBreadcrumbHelper.php",
+        "tests/secdev02-core13-router-segments.php",
+        "tests/cat04-breadcrumb.php",
+        "tests/joomla-associations.php",
+        "tests/associations-http.py",
+        "tests/dashboard-http.py",
+        "tests/quiz-attempts-http.py",
+        "tests/joomla-teachers.php"
       ],
       "automated_test_evidence": [
-        "tests/categories-http.py"
+        "tests/secdev02-core13-router-segments.php",
+        "tests/cat04-breadcrumb.php",
+        "tests/joomla-associations.php",
+        "tests/associations-http.py",
+        "tests/categories-http.py",
+        "tests/dashboard-http.py",
+        "tests/quiz-attempts-http.py",
+        "tests/joomla-teachers.php"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "all_routes"
-        ],
+        "reviewed_on": "2026-12-05",
+        "pending_criteria": [],
         "existing_automated_evidence": [
-          "tests/categories-http.py",
+          "tests/secdev02-core13-router-segments.php",
+          "tests/cat04-breadcrumb.php",
+          "tests/joomla-associations.php",
           "tests/associations-http.py",
-          "tests/secdev02-core21-task-matrix.py"
+          "tests/categories-http.py",
+          "tests/dashboard-http.py",
+          "tests/quiz-attempts-http.py",
+          "tests/joomla-teachers.php"
         ],
-        "acceptance_mode": "ci_plus_site",
-        "assessment": "partial_test_coverage",
-        "limitation": "URL diretti, breadcrumb e menu multilingua"
+        "acceptance_mode": "code_complete_site_pending",
+        "assessment": "code_criteria_implemented",
+        "limitation": "Collaudo manuale AC-68/124 sul sito reale con moduli, template, SEF, lingue, breadcrumb e ACL"
       }
     },
     {

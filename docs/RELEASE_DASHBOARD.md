@@ -4,8 +4,8 @@ Generato da `tools/functional_audit.py --sync`; verificato da `--check`. Fonte: 
 
 ## Sviluppo documentato (minimo confermato)
 
-**68.90%** — media a peso uguale della quota di criteri `implemented` documentati per ciascun requisito in scope (214 requisiti).
-Il registro contiene 540 criteri implementati con evidenza, 5 lacune accertate, 218 non verificabili e 0 non ancora esaminati. I criteri non verificabili/non esaminati non entrano nel numeratore: il valore è un minimo supportato dalle evidenze, non una stima del codice che potrebbe esistere senza riscontro.
+**69.13%** — media a peso uguale della quota di criteri `implemented` documentati per ciascun requisito in scope (214 requisiti).
+Il registro contiene 541 criteri implementati con evidenza, 5 lacune accertate, 217 non verificabili e 0 non ancora esaminati. I criteri non verificabili/non esaminati non entrano nel numeratore: il valore è un minimo supportato dalle evidenze, non una stima del codice che potrebbe esistere senza riscontro.
 
 La percentuale funzionale globale rigorosa resta **non determinabile** finché i criteri non verificabili non vengono risolti.
 
@@ -19,7 +19,7 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 | Provider e fruizione video | 8.41% | 71.20% | 0.00% | 0.00% | 0 | 20 |
 | Materiali, quiz e attestati | 7.94% | 85.29% | 17.65% | 0.00% | 0 | 8 |
 | Email e notifiche | 6.07% | 71.15% | 15.38% | 0.00% | 0 | 10 |
-| Joomla, ACL e configurazione | 17.76% | 67.76% | 2.63% | 0.00% | 0 | 27 |
+| Joomla, ACL e configurazione | 17.76% | 69.08% | 2.63% | 0.00% | 0 | 26 |
 | Privacy, sicurezza e compatibilità | 23.83% | 52.88% | 0.00% | 0.00% | 0 | 93 |
 | Packaging, documentazione e reporting | 7.01% | 53.33% | 0.00% | 0.00% | 5 | 24 |
 

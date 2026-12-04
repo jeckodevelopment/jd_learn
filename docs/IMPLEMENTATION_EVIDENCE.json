@@ -2,8 +2,8 @@
   "audited_at": "2026-12-03",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 68.9,
-    "development_evidence_floor_percent": 68.9,
+    "percent": 69.13,
+    "development_evidence_floor_percent": 69.13,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -16599,6 +16599,111 @@
         ]
       },
       "note": "Regressioni Scheduler nativo in Joomla disposable; cron e SMTP reali e accettazione manuale separati."
+    },
+    {
+      "requirement": "CORE-13",
+      "pull_request": 1251,
+      "merged_commit": "f3d3fb2bdb019fc03589d21414d6425a487c501d",
+      "ci": {
+        "run_id": 47436623253,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47436623253",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Regressioni router e Joomla disposable. Accettazione manuale AC-68/124 separata."
+    },
+    {
+      "requirement": "CORE-13",
+      "pull_request": 1252,
+      "merged_commit": "2e7341109322ad042fbb69c30a7d06d41b2859e8",
+      "ci": {
+        "run_id": 47442198938,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47442198938",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Regressioni router e Joomla disposable. Accettazione manuale AC-68/124 separata."
+    },
+    {
+      "requirement": "CORE-13",
+      "pull_request": 1253,
+      "merged_commit": "8a3de5beaf0e07d6429ae7fb465dca36fc76ea5a",
+      "ci": {
+        "run_id": 47445918785,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47445918785",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Regressioni router e Joomla disposable. Accettazione manuale AC-68/124 separata."
     }
   ],
   "latest_feature": {

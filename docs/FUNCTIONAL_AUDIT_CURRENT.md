@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **540**.
+- Implementati: **541**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **218**.
+- Esaminati con esito non verificabile: **217**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -274,15 +274,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/COURSE_EDITOR.md#L1-L30](../docs/COURSE_EDITOR.md#L1-L30)
   - [docs/VIDEO.md#L1-L23](../docs/VIDEO.md#L1-L23)
   - [component/administrator/src/Application/CoursePresentation.php#L1-L40](../component/administrator/src/Application/CoursePresentation.php#L1-L40)
-- `CORE-13/all_routes` — Route docenti, breadcrumb e accessi diretti con associazioni lingua. Il gestore Joomla supporta le associazioni native dei profili docente nel contesto com_jlms.teacher; AssociationHelper espone solo traduzioni la cui scheda è disponibile per attore, lingua e categoria. La vista docente completa il breadcrumb senza duplicati. Restano non attestati accessi diretti, breadcrumb e associazioni lingua su tutte le route e configurazioni menu.
-  - [component/site/src/View/Teacher/HtmlView.php#PublicBreadcrumbHelper::addDetail](../component/site/src/View/Teacher/HtmlView.php)
-  - [component/site/src/Helper/PublicBreadcrumbHelper.php#public static function addDetail](../component/site/src/Helper/PublicBreadcrumbHelper.php)
-  - [component/administrator/src/Controller/DisplayController.php#L1-L30](../component/administrator/src/Controller/DisplayController.php#L1-L30)
-  - [tests/categories-http.py#L1-L30](../tests/categories-http.py#L1-L30)
-  - [tests/associations-http.py#L1-L30](../tests/associations-http.py#L1-L30)
-  - [component/administrator/src/Helper/AssociationsHelper.php#'com_jlms.teacher'](../component/administrator/src/Helper/AssociationsHelper.php)
-  - [component/site/src/Helper/AssociationHelper.php#TeacherProfiles::available](../component/site/src/Helper/AssociationHelper.php)
-  - [tests/joomla-associations.php#only implemented native association types advertised](../tests/joomla-associations.php)
 - `CORE-15/native_workflow` — Transizioni e permessi per lezioni e tutte le entità editoriali. Il workflow nativo del corso applica transizioni con test Joomla; la richiesta copre anche lezioni e tutte le entità editoriali e relative autorizzazioni, una matrice più ampia non provata integralmente.
   - [docs/PUBLICATION.md#L27-L27](../docs/PUBLICATION.md#L27-L27)
   - [component/administrator/src/Application/PublicationService.php#L1-L40](../component/administrator/src/Application/PublicationService.php#L1-L40)
@@ -1137,6 +1128,18 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-learning.php#CORE-10: classroom lesson fields follow effective course language and Joomla view-level access](../tests/joomla-learning.php)
   - [component/site/src/Model/TeacherModel.php#filterPublicFields](../component/site/src/Model/TeacherModel.php)
   - [tests/joomla-teachers.php#Guest teacher profile omits fields above its authorised viewing levels](../tests/joomla-teachers.php)
+- `CORE-13/all_routes` — Route docenti, breadcrumb e accessi diretti con associazioni lingua. Nel perimetro software AC-68 e AC-124, le voci menu native, il router e il contesto delle viste secondarie sono coperti dalle regressioni SEF/non-SEF; i filtri GET conservano Itemid e lingua. I due layout docente sono distinti per ID e layout, il selettore lingua conserva il layout e verifica la visibilità delle traduzioni; i test controllano menu diretti, accessi in lingua errata, corsi pubblicati e breadcrumb senza duplicati. CI standard 4/4 nelle PR #1251, #1252 e #1253 (run 47436623253, 47442198938 e 47445918785). Il collaudo AC-68/124 sul sito reale, con template, moduli, override e configurazioni aggiuntive, resta separato; nessuna accettazione manuale attribuita.
+  - [component/site/src/Service/Router.php#Teacher profiles have two native menu layouts with the same resource ID.](../component/site/src/Service/Router.php)
+  - [component/site/src/Helper/AssociationHelper.php#Preserve only the supported courses-only teacher layout across languages.](../component/site/src/Helper/AssociationHelper.php)
+  - [component/site/src/Helper/PublicBreadcrumbHelper.php#public static function addDetail](../component/site/src/Helper/PublicBreadcrumbHelper.php)
+  - [tests/secdev02-core13-router-segments.php#Same teacher ID, distinct native menu layouts.](../tests/secdev02-core13-router-segments.php)
+  - [tests/cat04-breadcrumb.php#Direct teacher menu duplicated breadcrumb](../tests/cat04-breadcrumb.php)
+  - [tests/joomla-associations.php#CORE-13: teacher association preserves courses-only layout](../tests/joomla-associations.php)
+  - [tests/associations-http.py#Teacher language switch preserves the selected layout](../tests/associations-http.py)
+  - [tests/categories-http.py#Category GET filter preserves content and actual Joomla menu](../tests/categories-http.py)
+  - [tests/dashboard-http.py#personal subview activates the originating dashboard menu in the Joomla template:](../tests/dashboard-http.py)
+  - [tests/quiz-attempts-http.py#Joomla template uses originating menu for attempt history:](../tests/quiz-attempts-http.py)
+  - [tests/joomla-teachers.php#CORE-13: direct teacher profile adds one breadcrumb and repeated rendering does not duplicate it](../tests/joomla-teachers.php)
 - `CORE-14/index_acl` — Aggiornamento indici e visibilità su ogni cambio ACL, stato e lingua. La matrice Joomla disposable verifica i link Finder realmente persistiti dopo gli eventi nativi del corso (salvataggio, cambio stato e rimozione) e della categoria (salvataggio ACL/lingua e cambio stato). Ogni revoca rimuove il link e il ripristino lo ricrea; le query applicano anche stato, ACL, lingua effettiva e pubblicazione. Il perimetro tecnico del plugin Finder core è implementato; la ricerca Smart Search sul sito/template effettivi resta accettazione manuale.
   - [plugins/finder/jlms/src/Extension/Jlms.php#onFinderAfterSave](../plugins/finder/jlms/src/Extension/Jlms.php)
   - [tests/joomla-categories.php#CORE-14: course save event removes an index link after access is restricted](../tests/joomla-categories.php)
