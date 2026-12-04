@@ -1275,8 +1275,10 @@ $mailOption = $schedulerOptions->findOption('jlms.mail.dispatch');
 if ($mailOption === null) {
     throw new \RuntimeException('CORE-19: native mail routine unavailable.');
 }
-if ((int) $db->setQuery("SELECT COUNT(*) FROM #__jlms_mail_queue WHERE state IN ('pending','retry')")
-    ->loadResult() !== 0) {
+$pendingCount = (int) $db->setQuery(
+    "SELECT COUNT(*) FROM #__jlms_mail_queue WHERE state IN ('pending','retry')"
+)->loadResult();
+if ($pendingCount !== 0) {
     throw new \RuntimeException('CORE-19: isolated mail fixture requires an empty pending queue.');
 }
 $runMail = static function () use ($app, $mailOption): int {
