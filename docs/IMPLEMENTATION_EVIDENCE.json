@@ -2,8 +2,8 @@
   "audited_at": "2026-12-03",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 68.66,
-    "development_evidence_floor_percent": 68.66,
+    "percent": 68.9,
+    "development_evidence_floor_percent": 68.9,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -12,7 +12,7 @@
       "requirements_passed": 0,
       "requirements_failed": 0,
       "coverage_percent": 4.67,
-      "fully_accepted_percent": 0.0
+      "fully_accepted_percent": 0
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -16529,6 +16529,76 @@
         ]
       },
       "note": "Contratto pubblico workflow AC-77 verificato in Joomla disposable; accettazione manuale e plugin terzi reali separati."
+    },
+    {
+      "requirement": "CORE-19",
+      "pull_request": 1246,
+      "merged_commit": "f545e1ee640707ca4313b8de6ad3a6f731b51565",
+      "ci": {
+        "run_id": 47428322039,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47428322039",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Regressioni Scheduler nativo in Joomla disposable; cron e SMTP reali e accettazione manuale separati."
+    },
+    {
+      "requirement": "CORE-19",
+      "pull_request": 1249,
+      "merged_commit": "a12704a13ac1f28b730803eb564b065c6d7e3fde",
+      "ci": {
+        "run_id": 47430969522,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47430969522",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Regressioni Scheduler nativo in Joomla disposable; cron e SMTP reali e accettazione manuale separati."
     }
   ],
   "latest_feature": {

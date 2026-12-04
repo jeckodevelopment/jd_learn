@@ -544,27 +544,40 @@
       "service": "Scheduled Tasks",
       "decision": "native_plus_domain",
       "rationale": "Scheduler Joomla attiva task plugin; nessun cron scheduler proprietario obbligatorio",
-      "remaining_verification": "Ripetizioni, errori e notifiche duplicate",
+      "remaining_verification": "Collaudo cron e SMTP reali e accettazione amministrativa Joomla AC-18/73",
       "implementation_evidence": [
+        "component/administrator/src/Infrastructure/MailQueue.php",
+        "component/administrator/src/Infrastructure/SchedulerHealth.php",
+        "docs/MAIL_SCHEDULER_SETUP.md",
         "plugins/task/jlms/src/Extension/Jlms.php",
-        "tests/joomla-quiz-attempts.php"
+        "tests/joomla-quiz-attempts.php",
+        "tests/joomla-smoke.php",
+        "tests/joomla-teaching-rules.php",
+        "tests/materials-fixture.php",
+        "tests/secdev02-core19-mail-batch-bound.py"
       ],
       "automated_test_evidence": [
-        "tests/joomla-quiz-attempts.php"
+        "tests/joomla-quiz-attempts.php",
+        "tests/joomla-smoke.php",
+        "tests/joomla-teaching-rules.php",
+        "tests/materials-fixture.php",
+        "tests/secdev02-core19-mail-batch-bound.py"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "idempotent_tasks"
-        ],
+        "reviewed_on": "2026-12-04",
+        "pending_criteria": [],
         "existing_automated_evidence": [
           "tests/joomla-quiz-attempts.php",
           "tests/secdev02-core19-expiry-reminders.py",
-          "tests/secdev02-core19-mail-batch-bound.py"
+          "tests/secdev02-core19-mail-batch-bound.py",
+          "tests/joomla-smoke.php",
+          "tests/joomla-teaching-rules.php",
+          "tests/materials-fixture.php",
+          "tests/materials-http.py"
         ],
-        "acceptance_mode": "ci_plus_site",
-        "assessment": "partial_test_coverage",
-        "limitation": "Ripetizioni, errori e notifiche duplicate"
+        "acceptance_mode": "code_complete_site_pending",
+        "assessment": "code_criteria_implemented",
+        "limitation": "Collaudo cron e SMTP reali e accettazione amministrativa Joomla AC-18/73"
       }
     },
     {

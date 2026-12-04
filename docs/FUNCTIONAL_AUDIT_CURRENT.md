@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **539**.
+- Implementati: **540**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **219**.
+- Esaminati con esito non verificabile: **218**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -291,10 +291,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/MAIL_TEMPLATES.md#L13-L13](../docs/MAIL_TEMPLATES.md#L13-L13)
   - [docs/MAIL_SCHEDULER_SETUP.md#L17-L17](../docs/MAIL_SCHEDULER_SETUP.md#L17-L17)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `CORE-19/idempotent_tasks` — Diagnostica e ritentativi sicuri per task non puntuali. Il task Scheduler quiz implementa routine idempotenti e dispone di test nativi; diagnostica, ritentativi sicuri e puntualità per tutte le attività restano oltre il perimetro delle prove di quel singolo task.
-  - [plugins/task/jlms/src/Extension/Jlms.php#L1-L45](../plugins/task/jlms/src/Extension/Jlms.php#L1-L45)
-  - [docs/QUIZ_RUNTIME.md#L48-L58](../docs/QUIZ_RUNTIME.md#L48-L58)
-  - [docs/MAIL_SCHEDULER_SETUP.md#L27-L29](../docs/MAIL_SCHEDULER_SETUP.md#L27-L29)
 - `CORE-20/native_completeness` — Ogni toolbar, filtro, batch, errore e ripresa input. CORE-20 ha aggiunto Search Tools con filtro autore e ordinamento del numero di corsi assegnati nella lista Docenti, con opzioni autore limitate all’ambito ACL; le liste Corsi e Percorsi e il registro iscritti hanno già filtri e ordinamenti documentati. La copertura di tutte le toolbar, operazioni batch, messaggi d’errore e recupero input nell’intero backend non è ancora attestata.
   - [docs/COURSE_EDITOR.md#L1-L30](../docs/COURSE_EDITOR.md#L1-L30)
   - [docs/AUTHORING.md#L1-L31](../docs/AUTHORING.md#L1-L31)
@@ -1162,6 +1158,19 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/PublicationService.php#onJlmsCourseTransition](../component/administrator/src/Application/PublicationService.php)
   - [tests/joomla-publication.php#CORE-17: exactly one native Joomla actionlog event](../tests/joomla-publication.php)
   - [packages/pkg_jlms.xml#plg_actionlog_jdlearn](../packages/pkg_jlms.xml)
+- `CORE-19/idempotent_tasks` — Diagnostica e ritentativi sicuri per task non puntuali. Nel perimetro core AC-18 e AC-73, le routine native Scheduler sono limitate per batch e sicure da ripetere: scadenza quiz senza doppio conteggio, cleanup con errore e recupero senza perdita dei record associati, recupero attestati con lease e replay, coda email con errore sanitizzato, backoff, retry e conservazione dei record sending ambigui e retry futuri. La diagnostica legge le quattro routine dal DB Joomla, rileva ritardi, fallimenti e duplicati senza modifiche. Le CI #47428322039 e #47430969522 sono verdi 4/4. Il cron, il trasporto SMTP e l'accettazione amministrativa sul sito reale restano distinti.
+  - [plugins/task/jlms/src/Extension/Jlms.php#recoverCertificates](../plugins/task/jlms/src/Extension/Jlms.php)
+  - [component/administrator/src/Infrastructure/SchedulerHealth.php#public static function inspect](../component/administrator/src/Infrastructure/SchedulerHealth.php)
+  - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [tests/joomla-quiz-attempts.php#duplicate expiry worker does not count twice](../tests/joomla-quiz-attempts.php)
+  - [tests/materials-fixture.php#CORE-19: cleanup retry and replay must preserve retained and attached assets.](../tests/materials-fixture.php)
+  - [tests/joomla-teaching-rules.php#CORE-19: repeated native recovery does not alter a finished job or document](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-smoke.php#CORE-19: controlled transport failure must persist a sanitized backoff.](../tests/joomla-smoke.php)
+  - [tests/joomla-smoke.php#CORE-19: replay must preserve sent, ambiguous and future records.](../tests/joomla-smoke.php)
+  - [tests/joomla-smoke.php#CORE-19: native four-routine diagnostic states must be read-only.](../tests/joomla-smoke.php)
+  - [tests/joomla-smoke.php#CORE-19: duplicate mail task must be visible to diagnostics.](../tests/joomla-smoke.php)
+  - [tests/secdev02-core19-mail-batch-bound.py#CORE-19: 4 enqueue services](../tests/secdev02-core19-mail-batch-bound.py)
+  - [docs/MAIL_SCHEDULER_SETUP.md#CORE-19 — Ritentativi delle attività pianificate](../docs/MAIL_SCHEDULER_SETUP.md)
 - `CORE-21/private_cache` — Test cache/sessione su tutti gli endpoint personali. Il gate statico verifica no-store prima del dispatch e del rifiuto delle viste; il manifesto censisce tutti i task privati e le viste protette; dashboard-http esercita ogni route con sessione owner, secondo account e guest verificando no-store/noindex e isolamento del contenuto. La CI #4693 verde ha eseguito la suite Joomla disposable su PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6. Il comportamento di reverse proxy/CDN e hosting reale resta collaudo separato.
   - [component/site/src/Controller/DisplayController.php#Cache-Control](../component/site/src/Controller/DisplayController.php)
   - [tests/secdev02-core21-private-dispatch.py#no-store](../tests/secdev02-core21-private-dispatch.py)

@@ -16,7 +16,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Two independent checked scenarios for EACH of the 9 technical residuals,
+# Two independent checked scenarios for EACH of the 8 technical residuals,
 # reviewed against merged native Joomla / HTTP integration regressions.
 # format: source file, ((executable test, exact scenario marker), ...)
 CASES = {
@@ -58,11 +58,6 @@ CASES = {
         "component/administrator/src/Model/PathwayModel.php",
         ("tests/joomla-pathways.php", "CORE-15: invalid transition rejected"),
         ("tests/joomla-pathways.php", "CORE-15: rejected transition preserves states, revisions and course links"),
-    ),
-    "CORE-19/idempotent_tasks": (
-        "plugins/task/jlms/src/Extension/Jlms.php",
-        ("tests/secdev02-core19-mail-batch-bound.py", "CORE-19 Scheduler batch-bound negative fixtures"),
-        ("tests/secdev02-core19-mail-batch-bound.py", "CORE-19: 4 enqueue services"),
     ),
     "CORE-20/native_completeness": (
         "component/administrator/src/Model/CourseModel.php",
@@ -119,8 +114,8 @@ def inspect(root: Path, cases: dict = CASES,
         errors.append("Historical residual ledger differs from the canonical CORE inventory")
     if set(cases) & set(external) or set(cases) | set(external) != set(expected):
         errors.append("Every pending CORE criterion must be assigned to development or site exactly once")
-    if len(cases) != 9 or len(external) != 5:
-        errors.append("Technical/site separation must be reviewed: expected 9/5")
+    if len(cases) != 8 or len(external) != 5:
+        errors.append("Technical/site separation must be reviewed: expected 8/5")
     if {x["id"] for x in criteria["requirements"]["SECDEV-02"]} != EXPECTED_SECDEV:
         errors.append("SECDEV-02 general criteria inventory drifted")
     if any(x["status"] != "unverifiable" for x in criteria["requirements"]["SECDEV-02"][:3]):
@@ -214,7 +209,7 @@ def main() -> int:
     args = p.parse_args()
     if args.self_test:
         self_test()
-        print("SECDEV-02 10-criterion engineering evidence negative fixtures: OK")
+        print("SECDEV-02 engineering evidence negative fixtures: OK")
         return 0
     failures, report = inspect(ROOT)
     print(json.dumps(report, ensure_ascii=False, sort_keys=True))
