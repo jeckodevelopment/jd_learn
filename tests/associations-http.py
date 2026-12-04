@@ -58,6 +58,7 @@ def expect(value, message):
     checks += 1
 try:
     subprocess.run(['php', 'tests/associations-http-fixture.php', str(root)], check=True)
+    fixture = json.loads((root.parent / 'associations-fixture.json').read_text())
     server = subprocess.Popen(['php', '-S', '127.0.0.1:8093', '-t', str(root)], stdout=log, stderr=log)
     for _ in range(40):
         try: get('/administrator/index.php'); break
@@ -97,6 +98,53 @@ try:
             and 'Docente associazione IT' in translated_teacher
             and 'Docente associazione IT biography' in translated_teacher,
             'Teacher language switch resolves the associated Italian profile in SEF mode ' + str(sef))
+        # AC-124: both native menu layouts, direct links and actual language switch.
+        for layout in ('default', 'courses'):
+            menu_id = fixture['teacher_menus']['en'][layout]
+            target_menu = fixture['teacher_menus']['it'][layout]
+            route = teacher_url + '&layout=' + layout + '&Itemid=' + str(menu_id)
+            _, menu_teacher = get(route)
+            expect(
+                'id="jlms-teacher-profile"' in menu_teacher and 'itemid-' + str(menu_id) in menu_teacher,
+                'Teacher direct native menu uses the selected context',
+            )
+            expect(
+                ('id="jlms-teacher-presentation"' in menu_teacher) == (layout == 'default'),
+                'Teacher layout must render presentation only for the full profile',
+            )
+            # Restrict assertions to the teacher course list, not menu/module labels.
+            courses = menu_teacher.split('id="jlms-teacher-courses"', 1)[1].split('</ul>', 1)[0]
+            expect(
+                'association-en' in courses and 'association-other-en' not in courses
+                and 'association-it' not in courses,
+                'Teacher courses are scoped to published content in the active language',
+            )
+            switch = next(
+                a['href'] for a in Page(menu_teacher).links if a.get('_text', '').strip().startswith('Italiano')
+            )
+            _, translated_menu = get(switch)
+            expect(
+                'id="jlms-teacher-profile"' in translated_menu
+                and 'Docente associazione IT' in translated_menu
+                and 'itemid-' + str(target_menu) in translated_menu,
+                'Teacher language switch selects the corresponding destination layout menu',
+            )
+            expect(
+                ('id="jlms-teacher-presentation"' in translated_menu) == (layout == 'default'),
+                'Teacher language switch preserves the selected layout',
+            )
+            courses = translated_menu.split('id="jlms-teacher-courses"', 1)[1].split('</ul>', 1)[0]
+            expect(
+                'association-it' in courses and 'association-en' not in courses,
+                'Translated teacher lists only courses visible in the destination language',
+            )
+        wrong_language = '/index.php?option=com_jlms&view=teacher&id=' + str(fixture['teacher_it']) + '&lang=en'
+        try:
+            get(wrong_language)
+        except HTTPError as error:
+            expect(error.code == 404, 'Direct teacher request in the wrong language fails closed')
+        else:
+            raise RuntimeError('Direct wrong-language teacher profile did not fail closed')
     url, html = get('/administrator/index.php')
     login = next(f for f in Page(html).forms if 'username' in f['fields'])
     data = login['fields'] | {'username':'cioperator','passwd':'Ci-only-Long-Password-2026'}

@@ -421,6 +421,11 @@ foreach ([$en,$it,$all] as $course) {
     );
     $versions[$course] = $version;
 }
+// Include published, unpublished and wrong-language courses in the teacher route fixture.
+foreach ([[$en, $teacherEn], [$it, $teacherIt], [$otherEn, $teacherEn], [$it, $teacherEn]] as $pair) {
+    $teaching = (object) ['course_id' => $pair[0], 'teacher_id' => $pair[1], 'ordering' => 1];
+    $db->insertObject('#__jlms_course_teachers', $teaching);
+}
 $app->loadIdentity(new \Joomla\CMS\User\User());
 $links = $helper->getAssociationsForItem($en, 'course');
 assocExpect(
@@ -432,6 +437,14 @@ assocExpect(
     ($teacherLinks['it-IT'] ?? '') === 'index.php?option=com_jlms&view=teacher&id=' . $teacherIt . '&lang=it-IT',
     'CORE-13: public language switch resolves the associated teacher profile route'
 );
+$app->getInput()->set('layout', 'courses');
+$teacherCoursesLinks = $helper->getAssociationsForItem($teacherEn, 'teacher');
+assocExpect(
+    ($teacherCoursesLinks['it-IT'] ?? '') === 'index.php?option=com_jlms&view=teacher&id='
+        . $teacherIt . '&layout=courses&lang=it-IT',
+    'CORE-13: teacher association preserves courses-only layout'
+);
+$app->getInput()->set('layout', 'default');
 $teacherState = (object) ['id' => $teacherIt, 'state' => 0];
 $db->updateObject('#__jlms_teachers', $teacherState, 'id');
 assocExpect(

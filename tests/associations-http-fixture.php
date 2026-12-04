@@ -101,6 +101,28 @@ foreach (['en-GB' => 'association-home-en','it-IT' => 'association-home-it'] as 
         throw new \RuntimeException('Native language menu fixture failed: ' . $menu->getError());
     }
 }
+$fixturePath = dirname($root) . '/associations-fixture.json';
+$fixture = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
+$fixture['teacher_menus'] = [];
+foreach (['en-GB' => 'en', 'it-IT' => 'it'] as $tag => $code) {
+    foreach (['default', 'courses'] as $layout) {
+        $alias = 'association-teacher-' . $layout . '-' . $code;
+        $menu = new \Joomla\CMS\Table\Menu($db);
+        $menu->setLocation(1, 'last-child');
+        $menu->bind([
+            'title' => $alias, 'alias' => $alias, 'menutype' => 'mainmenu', 'type' => 'component',
+            'link' => 'index.php?option=com_jlms&view=teacher&layout=' . $layout
+                . '&id=' . (int) $fixture['teacher_' . $code],
+            'component_id' => $componentId, 'published' => 1, 'access' => 1, 'language' => $tag,
+            'home' => 0, 'params' => '{}', 'browserNav' => 0,
+        ]);
+        if (!$menu->check() || !$menu->store()) {
+            throw new \RuntimeException('Teacher menu fixture failed: ' . $menu->getError());
+        }
+        $fixture['teacher_menus'][$code][$layout] = (int) $menu->id;
+    }
+}
+file_put_contents($fixturePath, json_encode($fixture, JSON_THROW_ON_ERROR));
 $module = new \Joomla\CMS\Table\Module($db);
 $module->bind(['title' => 'Association language switcher','module' => 'mod_languages','position'
     => 'sidebar-right','published' => 1,'access' => 1,'language' => '*',
