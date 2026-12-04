@@ -2,8 +2,8 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **537**.
-- Mancanti con lacuna accertata: **6**.
+- Implementati: **538**.
+- Mancanti con lacuna accertata: **5**.
 - Esaminati con esito non verificabile: **220**.
 - Da esaminare: **0**.
 
@@ -29,11 +29,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `REL-03/criterion_01` — Documentazione del rilascio. Non è stata pubblicata una candidata installabile stabile 1.0.0 con checksum e documentazione finale verificati; gli artefatti attuali sono build di sviluppo.
   - [README.md#L3-L17](../README.md#L3-L17)
   - [docs/RELEASE_PROCEDURE.md#L1-L30](../docs/RELEASE_PROCEDURE.md#L1-L30)
-  - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `HTTP-06/criterion_03` — Casi limite previsti in RELEASE_SCOPE_MATRIX.md tracciati come accettazione distinta. La tracciabilità delle acceptance cases è definita come requisito distinto, ma manca il registro completo dei casi limite eseguiti con esito e riferimenti a build per la candidata 1.0.0.
-  - [docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md#L1-L25](../docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md#L1-L25)
-  - [docs/MANUAL_ENROLLMENT.md#L1-L25](../docs/MANUAL_ENROLLMENT.md#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
 
 ## Verifiche ancora necessarie
@@ -1904,6 +1899,12 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [.github/workflows/ci.yml#Native video classroom, CSRF and progress endpoints over HTTP](../.github/workflows/ci.yml)
   - [component/administrator/services/provider.php#ComponentDispatcherFactory](../component/administrator/services/provider.php)
   - [component/site/src/Controller/VideoController.php#checkToken](../component/site/src/Controller/VideoController.php)
+- `HTTP-06/criterion_03` — Casi limite previsti in RELEASE_SCOPE_MATRIX.md tracciati come accettazione distinta. La PR #1245 (merge eb97e89766af0e318bc533389884bc4d5b2d91f9, CI #47424857586 4/4 verde) introduce il registro strutturato docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json con 28 casi limite core mappati a RELEASE_SCOPE_MATRIX.md e alle suite HTTP CI e 4 voci deferred_phase2 separate dal gate 1.0.0, oltre al gate fail-closed tests/http-06-edge-acceptance.py eseguito in tools/check.py. La tracciabilità distinta è implementata e verificata in CI; l'accettazione manuale Joomla (AC-104, AC-93) resta separata e in attesa.
+  - [docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json#core_cases](../docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json)
+  - [docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json#deferred_phase2](../docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json)
+  - [docs/HTTP_06_CORE_EDGE_CONTRACTS_1.0.0.md#Casi limite su HTTP Joomla reale](../docs/HTTP_06_CORE_EDGE_CONTRACTS_1.0.0.md)
+  - [tests/http-06-edge-acceptance.py#def inspect(](../tests/http-06-edge-acceptance.py)
+  - [tools/check.py#tests/http-06-edge-acceptance.py](../tools/check.py)
 - `SECDEV-01/criterion_01` — Implementare controller, model, view e tmpl con le classi e convenzioni MVC Joomla. Il provider del componente registra le factory MVC, router e dispatcher di Joomla. Le viste pubbliche usano model/view/templating Joomla con layout nativi.
   - [component/administrator/services/provider.php#new MVCFactory](../component/administrator/services/provider.php)
   - [component/site/src/Model/CoursesModel.php#extends ListModel](../component/site/src/Model/CoursesModel.php)
