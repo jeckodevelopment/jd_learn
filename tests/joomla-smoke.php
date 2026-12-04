@@ -1268,6 +1268,111 @@ if (!$model->save($data)) {
 if ($model->save($data)) {
     throw new \RuntimeException('Obsolete revision overwrote a newer draft.');
 }
+// CORE-19: run the installed mail routine against a controlled Joomla mailer.
+$app->bootComponent('com_scheduler');
+$schedulerOptions = \Joomla\Component\Scheduler\Administrator\Helper\SchedulerHelper::getTaskOptions();
+$mailOption = $schedulerOptions->findOption('jlms.mail.dispatch');
+if ($mailOption === null) {
+    throw new \RuntimeException('CORE-19: native mail routine unavailable.');
+}
+if ((int) $db->setQuery("SELECT COUNT(*) FROM #__jlms_mail_queue WHERE state IN ('pending','retry')")
+    ->loadResult() !== 0) {
+    throw new \RuntimeException('CORE-19: isolated mail fixture requires an empty pending queue.');
+}
+$runMail = static function () use ($app, $mailOption): int {
+    $record = (object) [
+        'id' => 0, 'type' => 'jlms.mail.dispatch', 'params' => '{"limit":3}', 'taskOption' => $mailOption,
+    ];
+    $task = new \Joomla\Component\Scheduler\Administrator\Task\Task($record);
+    $event = new \Joomla\Component\Scheduler\Administrator\Event\ExecuteTaskEvent(
+        'onExecuteTask',
+        ['subject' => $task, 'params' => (object) ['limit' => 3]]
+    );
+    $app->getDispatcher()->dispatch('onExecuteTask', $event);
+    return (int) ($event->getResultSnapshot()['status'] ?? -1);
+};
+$tracker = (object) ['calls' => 0, 'fail' => true];
+$originalMailer = Factory::$mailer;
+$fixtureMailer = new class ($tracker) extends \Joomla\CMS\Mail\Mail {
+    public function __construct(private object $tracker)
+    {
+        parent::__construct();
+    }
+
+    public function Send()
+    {
+        $this->tracker->calls++;
+        if ($this->tracker->fail) {
+            throw new \RuntimeException('Controlled SMTP rejection; private-fixture@example.invalid');
+        }
+        return true;
+    }
+};
+$fixtureRecipient = $app->getIdentity();
+$templateId = 'com_jlms.enrollment.confirmed';
+$tags = \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller::tagsFor($templateId);
+$templateData = json_encode(array_fill_keys($tags, 'Fixture'), JSON_THROW_ON_ERROR);
+$fixtureIds = [];
+try {
+    Factory::$mailer = $fixtureMailer;
+    foreach (['pending', 'sending', 'retry'] as $fixtureState) {
+        $fixtureRow = (object) [
+            'event_key' => bin2hex(random_bytes(32)), 'template_id' => $templateId, 'course_id' => $id,
+            'recipient_user_id' => (int) $fixtureRecipient->id, 'language' => 'en-GB',
+            'recipient_email' => $fixtureRecipient->email, 'recipient_name' => 'CORE-19 fixture',
+            'template_data' => $templateData, 'state' => $fixtureState,
+            'available_at' => gmdate('Y-m-d H:i:s', time() + ($fixtureState === 'retry' ? 3600 : -3600)),
+            'created_at' => gmdate('Y-m-d H:i:s'), 'attempts' => $fixtureState === 'pending' ? 0 : 1,
+            'claimed_at' => $fixtureState === 'sending' ? gmdate('Y-m-d H:i:s', time() - 3600) : null,
+        ];
+        $db->insertObject('#__jlms_mail_queue', $fixtureRow, 'id');
+        $fixtureIds[$fixtureState] = (int) $fixtureRow->id;
+    }
+    $readMail = static function (int $rowId) use ($db): object {
+        return $db->setQuery('SELECT * FROM #__jlms_mail_queue WHERE id=' . $rowId)->loadObject();
+    };
+    $ambiguous = $readMail($fixtureIds['sending']);
+    $future = $readMail($fixtureIds['retry']);
+    $pendingId = $fixtureIds['pending'];
+    $failure = $runMail();
+    $retried = $readMail($pendingId);
+    if (
+        $failure !== \Joomla\Component\Scheduler\Administrator\Task\Status::KNOCKOUT
+        || $tracker->calls !== 1 || $retried->state !== 'retry' || (int) $retried->attempts !== 1
+        || $retried->claimed_at !== null || $retried->available_at <= gmdate('Y-m-d H:i:s')
+        || $retried->last_error !== 'Delivery failed; transport details are withheld.'
+    ) {
+        throw new \RuntimeException('CORE-19: controlled transport failure must persist a sanitized backoff.');
+    }
+    $tracker->fail = false;
+    if (
+        $runMail() !== \Joomla\Component\Scheduler\Administrator\Task\Status::OK
+        || $tracker->calls !== 1 || $readMail($pendingId) != $retried
+    ) {
+        throw new \RuntimeException('CORE-19: backoff prevents immediate redispatch.');
+    }
+    $db->setQuery(
+        'UPDATE #__jlms_mail_queue SET available_at=DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 SECOND) WHERE id=' . $pendingId
+    )->execute();
+    if ($runMail() !== \Joomla\Component\Scheduler\Administrator\Task\Status::OK || $tracker->calls !== 2) {
+        throw new \RuntimeException('CORE-19: due retry must use the restored transport exactly once.');
+    }
+    $sent = $readMail($pendingId);
+    if (
+        $sent->state !== 'sent' || (int) $sent->attempts !== 2 || !$sent->sent_at
+        || $sent->recipient_email !== '' || $sent->last_error !== null
+        || $runMail() !== \Joomla\Component\Scheduler\Administrator\Task\Status::OK
+        || $tracker->calls !== 2 || $readMail($pendingId) != $sent
+        || $readMail($fixtureIds['sending']) != $ambiguous || $readMail($fixtureIds['retry']) != $future
+    ) {
+        throw new \RuntimeException('CORE-19: replay must preserve sent, ambiguous and future records.');
+    }
+} finally {
+    Factory::$mailer = $originalMailer;
+    foreach ($fixtureIds as $fixtureId) {
+        $db->setQuery('DELETE FROM #__jlms_mail_queue WHERE id=' . $fixtureId)->execute();
+    }
+}
 // The native Joomla registration form receives the optional, unchecked consent field.
 PluginHelper::importPlugin('user');
 $registrationForm = Form::getInstance('com_users.registration', JPATH_SITE .
