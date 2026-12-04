@@ -59,3 +59,7 @@ La PR #1235 è integrata (CI #47346055266, quattro job verdi): il recupero con s
 ## CERT-I — regressione HTTP conclusiva candidata
 
 La PR #1236 è integrata (CI #47355703741, quattro job verdi). La regressione finale verifica l'apertura reale della diagnostica e del dettaglio dei job storici attraverso HTTP; corregge la chiamata alla API Joomla di traduzione dello stato del job. I cataloghi runtime IT/EN contengono già le chiavi di diagnostica e recupero massivo. La riconciliazione del criterio key_change_recovery resta separata; l'accettazione manuale Joomla non è dichiarata.
+
+## CERT-I — chiusura software
+
+Le PR #1235, #1236 e #1237 sono integrate con CI complete verdi (#47346055266, #47355703741, #47367408587). Il criterio CERT-08/key_change_recovery è riconciliato come implementato. Il collaudo manuale Joomla reale rimane pendente, compresa la matrice ACL/ruoli CERT-06.
