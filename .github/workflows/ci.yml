@@ -458,6 +458,9 @@ jobs:
           test -f ".runtime/joomla/media/com_jlms/private/$PDF_KEY"
           mkdir -p .runtime/aut04-pdf-backup
           cp -p ".runtime/joomla/media/com_jlms/private/$PDF_KEY" .runtime/aut04-pdf-backup/certificate.blob
+          LOGO_PATH="$(python3 -c 'import json; print(json.load(open(".runtime/aut04-pdf-file-manifest.json"))["logo_path"])')"
+          test -f ".runtime/joomla/$LOGO_PATH"
+          cp -p ".runtime/joomla/$LOGO_PATH" .runtime/aut04-pdf-backup/historical-logo.png
           export MYSQL_PWD="$JLMS_TEST_PASSWORD"
           # Only the dedicated ephemeral jlms_test schema is touched; the
           # remote test service is never an external Joomla installation.
@@ -466,9 +469,12 @@ jobs:
           php tests/joomla-programme-restore.php .runtime/joomla tamper
           rm ".runtime/joomla/media/com_jlms/private/$PDF_KEY"
           test ! -e ".runtime/joomla/media/com_jlms/private/$PDF_KEY"
+          rm ".runtime/joomla/$LOGO_PATH"
+          test ! -e ".runtime/joomla/$LOGO_PATH"
           mariadb --host=db --user="$JLMS_TEST_USER" jlms_test             < .runtime/aut04-jlms-backup.sql
           php tests/joomla-programme-restore.php .runtime/joomla retained
           cp -p .runtime/aut04-pdf-backup/certificate.blob ".runtime/joomla/media/com_jlms/private/$PDF_KEY"
+          cp -p .runtime/aut04-pdf-backup/historical-logo.png ".runtime/joomla/$LOGO_PATH"
           php tests/joomla-teaching-rules.php .runtime/joomla asset-retained
       - name: Upgrade the full package with retained data and enabled providers
         run: |
