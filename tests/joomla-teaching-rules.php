@@ -130,7 +130,10 @@ if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
     $logoPath = \Jlms\Component\Jlms\Administrator\Application\CertificateLogoSnapshot::resolve($logoSnapshot);
     ruleExpect(
         is_string($logoPath) && is_file($logoPath)
-        && preg_match('~\Amedia/com_jlms/certificate-resources/logos/[a-f0-9]{64}\.png\z~D', $logoSnapshot['logo_path']) === 1
+        && preg_match(
+            '~\Amedia/com_jlms/certificate-resources/logos/[a-f0-9]{64}\.png\z~D',
+            $logoSnapshot['logo_path']
+        ) === 1
         && hash_file('sha256', $logoPath) === $logoSnapshot['logo_sha256'],
         'CERT-I: backup target includes the verified historical PNG'
     );
