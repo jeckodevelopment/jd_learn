@@ -43,3 +43,9 @@ Scenari di accettazione da riportare nel QA_TESTBOOK con le PR implementative: n
 ## Stato
 
 Decisioni approvate; implementazione e accettazione pendenti. Integrare i nuovi criteri atomici nel registro funzionale e sincronizzare matrice/report generati prima dei lotti runtime, dopo riconciliazione delle PR CERT-03 e CERT-08 concorrenti. Nessuna promozione di stato o incremento di percentuale dovuto alla sola approvazione documentale.
+
+## CERT-I — prima tranche candidata
+
+La fixture Joomla disposable cambia il secret solo nella configurazione in memoria, verifica il rifiuto del vecchio PDF, esegue il recupero selettivo e verifica il nuovo asset con la chiave corrente, gli snapshot, il seriale, il logo storico e la conservazione del ciphertext precedente. Ripristina il secret originale e rigenera il PDF di fixture prima delle prove di backup. Non modifica configuration.php e non esegue rotazioni su siti reali. CI e riconciliazione del criterio key_change_recovery in attesa.
+
+Per gli amministratori: prima di ogni intervento conservare un backup coerente di DB, storage privato, loghi storici e secret. Se il secret è cambiato e non è recuperabile, verificare la disponibilità degli snapshot e dei loghi, aprire Diagnostica attestati, esaminare le anomalie di autenticazione e confermare il recupero selettivo per l'ambito interessato. Verificare lo stato del job Scheduler e il download autorizzato. Non sostituire i loghi mancanti con quelli correnti; ripristinarli dal backup. Gli allegati cifrati non ricostruibili richiedono il secret originale o una copia leggibile indipendente.
