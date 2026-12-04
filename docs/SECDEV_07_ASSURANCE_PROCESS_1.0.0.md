@@ -45,3 +45,7 @@ Per ogni nuova PR: **Comportamenti da testare**, minacce interessate, controlli 
 ## English — maintainer summary
 
 The SECDEV-07 assurance ledger links each release security claim to a reviewed threat, a source document, a mandatory CI check and a clear limitation. Missing tests, unregistered evidence or hidden residual risks break the preflight. Targeted static checks and Joomla integration fixtures are not full SAST, SCA or penetration testing. The site controller must separately verify deployed Joomla/PHP versions, hosting secrets, backup and third-party services before a stable release is approved. Manual acceptance remains independent of automated development coverage.
+
+## SECDEV-07/04–05 — Gate delle decisioni sui finding
+
+Il builder esegue il gate SEC-P2 prima di generare qualsiasi ZIP, anche fuori dalla CI. Il registro schema 2 conserva per ogni finding revisore, data, build, motivazione e verifica. Nuovi ID sono ammessi senza modificare il gate; duplicati, finding high/critical/unknown irrisolti nel perimetro software e false positive/non applicabilità senza motivazione specifica sono rifiutati. I rischi hosting mantengono lo stato di blocco del rilascio, senza dichiarazioni di mitigazione automatica. Le fixture negative esercitano le nuove regole. La verifica della candidata finale e i controlli esterni SEC-P5 restano obbligatori; non è una certificazione ASVS.
