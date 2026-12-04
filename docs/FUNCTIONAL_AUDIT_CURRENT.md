@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **535**.
+- Implementati: **536**.
 - Mancanti con lacuna accertata: **6**.
-- Esaminati con esito non verificabile: **222**.
+- Esaminati con esito non verificabile: **221**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -166,9 +166,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CertificateIssuer.php#certificate.available:](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
   - [docs/MAIL_SCHEDULER_SETUP.md#potrebbe essere avvenuta prima del crash](../docs/MAIL_SCHEDULER_SETUP.md)
-- `CERT-08/key_change_recovery` — Recuperabilità dopo cambio del secret con risorse storiche. Il precedente test di backup/restore resta valido; il nuovo scenario con cambio del secret, risorse grafiche storiche e rigenerazione deve essere implementato e verificato nei lotti CERT-F/I.
-  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Cambio del secret e backup](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
-  - [tests/joomla-teaching-rules.php#asset-retained](../tests/joomla-teaching-rules.php)
 - `MAIL-01/custom_upgrade` — Conservazione personalizzazioni IT/EN su tutti gli upgrade. Il repository contiene riferimenti pertinenti al criterio «Conservazione personalizzazioni IT/EN su tutti gli upgrade», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [docs/MAIL_TEMPLATES.md#L1-L25](../docs/MAIL_TEMPLATES.md#L1-L25)
@@ -1081,6 +1078,15 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-certificate-bulk-recovery](../component/administrator/tmpl/dashboard/diagnostics.php)
   - [tests/joomla-teaching-rules.php#CERT-H: explicitly selected full mode regenerates an intact ready document](../tests/joomla-teaching-rules.php)
   - [.github/workflows/ci.yml#php tests/joomla-teaching-rules.php .runtime/joomla](../.github/workflows/ci.yml)
+- `CERT-08/key_change_recovery` — Recuperabilità dopo cambio del secret con risorse storiche. PR #1235, #1236 e #1237 integrate: la fixture Joomla disposable cambia il secret in memoria, rifiuta il vecchio ciphertext e verifica il recupero selettivo con la chiave corrente, seriale e snapshot immutati, logo storico e download autorizzato. La perdita del logo impedisce la rigenerazione; il backup coordinato ripristina DB, PDF e PNG. CI #47346055266, #47355703741 e #47367408587 verdi; gate CSV #47367408591 verde. Collaudo Joomla reale separato.
+  - [tests/joomla-teaching-rules.php#CERT-I: changed secret makes old ciphertext unreadable but snapshot recoverable](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-teaching-rules.php#CERT-I: recovery preserves issuance, snapshots and previous ciphertext](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-teaching-rules.php#CERT-I: recovered PDF downloads with verified historical logo](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-teaching-rules.php#CERT-I: missing historical resource prevents reconstruction](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-teaching-rules.php#CERT-I: restored historical logo matches the backed-up resource](../tests/joomla-teaching-rules.php)
+  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#CERT-I — seconda tranche candidata](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
+  - [.github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence](../.github/workflows/ci.yml)
+  - [tests/teaching-rules-http.py#Historical recovery job detail renders](../tests/teaching-rules-http.py)
 - `MAIL-02/event_matrix` — Copertura di tutte le transizioni e deduplicazione. Il ramo quiz ora produce l’evento di completamento corso in modo idempotente nella stessa transazione del progresso; il test Joomla controlla un solo evento dopo il quiz conclusivo. L’invio SMTP effettivo resta da accettare separatamente.
   - [component/administrator/src/Application/QuizAttemptService.php#course.completed:](../component/administrator/src/Application/QuizAttemptService.php)
   - [tests/joomla-quiz-attempts.php#quiz completion enqueues exactly one course.completed message](../tests/joomla-quiz-attempts.php)
