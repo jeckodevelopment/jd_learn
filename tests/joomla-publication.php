@@ -343,6 +343,33 @@ try {
 }
 pubExpect($dripWithoutEntryRejected, 'publication rejects a programme with no required day-zero entry lesson');
 $writeFixture('#__jlms_lessons', (object)['id' => $lesson,'release_after_days' => null], 'id', true);
+// CORE-23: simulate an independent Joomla subscriber using the public contract.
+$publicEvents = [];
+$publicEventListener = static function (\Jlms\Contracts\Event\CourseTransitionEvent $event) use (
+    &$publicEvents,
+    $db,
+    $publication,
+    $course,
+    $version
+): void {
+    $payload = $event->getArguments();
+    $committed = $db->setQuery('SELECT status FROM #__jlms_course_versions WHERE id=' . $version)->loadResult();
+    $denied = false;
+    try {
+        $publication->transition(
+            new \Joomla\CMS\User\User(),
+            $course,
+            $version,
+            pubRevision('courses', $course),
+            pubRevision('course_versions', $version),
+            (int) $payload['transitionId']
+        );
+    } catch (\DomainException $error) {
+        $denied = $error->getMessage() === 'JERROR_ALERTNOAUTHOR';
+    }
+    $publicEvents[] = [$payload, $committed, $denied];
+};
+$app->getDispatcher()->addListener(\Jlms\Contracts\Event\CourseTransitionEvent::NAME, $publicEventListener);
 // Native plugin veto must roll back frozen version, pointer and edition as one unit.
 $veto = static function ($event): void {
     if ($event->getArgument('extension') === 'com_jlms.course') {
@@ -367,7 +394,19 @@ $app->getDispatcher()->removeListener('onContentChangeState', $afterVeto);
 pubExpect($hidden(), 'failed state callback leaves public course hidden');
 $beforeLog = (int) $db->setQuery(("SELECT COUNT(*) FROM #__action_logs WHERE "
     . "extension='com_jlms.course' AND item_id=") . (int) $course)->loadResult();
+pubExpect($publicEvents === [], 'CORE-23: no public notification for rolled-back transitions');
 pubTransition();
+$app->getDispatcher()->removeListener(\Jlms\Contracts\Event\CourseTransitionEvent::NAME, $publicEventListener);
+pubExpect(count($publicEvents) === 1, 'CORE-23: independent subscriber receives exactly one committed event');
+[$payload, $committed, $denied] = $publicEvents[0];
+pubExpect(
+    array_keys($payload) === ['actorId', 'courseId', 'versionId', 'transitionId', 'action']
+    && $payload['actorId'] === (int) $actor->id && $payload['courseId'] === $course
+    && $payload['versionId'] === $version && $payload['action'] === 'publish'
+    && is_int($payload['transitionId']) && $payload['transitionId'] > 0
+    && $committed === 'published' && $denied,
+    'CORE-23: minimal committed payload and subscriber cannot bypass publication authorization'
+);
 $publishedLog = $db->setQuery(("SELECT message FROM #__action_logs WHERE "
     . "extension='com_jlms.course' AND item_id=") . (int) $course . " ORDER BY id DESC LIMIT 1")->loadResult();
 pubExpect(
