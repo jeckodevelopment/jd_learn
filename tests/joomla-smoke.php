@@ -897,6 +897,7 @@ try {
         'integrity' => static fn() => $certificateService->adminIntegrity($staleCertificateActor),
         'bulk preview' => static fn() => $certificateService->adminBulkPreview($staleCertificateActor, 'full'),
         'bulk status' => static fn() => $certificateService->adminBulkStatus($staleCertificateActor, 1),
+        'bulk history' => static fn() => $certificateService->adminBulkJobs($staleCertificateActor),
         'bulk queue' => static fn() => $certificateService->adminBulkQueue(
             $staleCertificateActor,
             'full',
@@ -936,6 +937,40 @@ try {
     $db->setQuery($db->createQuery()->update('#__users')
         ->set('block = ' . $originalCertificateBlock)
         ->where('id = ' . $certificateAdminId))->execute();
+}
+
+// CERT-06: every administrative service must also reject a guest identity.
+$guestCertificateActor = new \Joomla\CMS\User\User();
+$guestCertificateOperations = [
+    static fn() => $certificateService->adminList($guestCertificateActor, []),
+    static fn() => $certificateService->adminDetail($guestCertificateActor, 1),
+    static fn() => $certificateService->adminDownload($guestCertificateActor, 1),
+    static fn() => $certificateService->adminIntegrity($guestCertificateActor),
+    static fn() => $certificateService->adminBulkJobs($guestCertificateActor),
+    static fn() => $certificateService->adminBulkPreview($guestCertificateActor, 'full'),
+    static fn() => $certificateService->adminBulkStatus($guestCertificateActor, 1),
+    static fn() => $certificateService->adminRegenerate($guestCertificateActor, 1, 1, 'Security denial check'),
+    static fn() => $certificateService->adminRecoverMissing($guestCertificateActor, 1, 'Security denial check'),
+    static fn() => $certificateService->adminRecoverHistorical($guestCertificateActor, 1, 'Security denial check'),
+    static fn() => $certificateService->adminBulkQueue(
+        $guestCertificateActor,
+        'full',
+        1,
+        1,
+        str_repeat('a', 64),
+        'Security denial check',
+        str_repeat('b', 32)
+    ),
+];
+foreach ($guestCertificateOperations as $invoke) {
+    try {
+        $invoke();
+        throw new \LogicException('Guest reached certificate administration.');
+    } catch (\RuntimeException $error) {
+        if ($error->getMessage() !== 'JERROR_ALERTNOAUTHOR' || $error->getCode() !== 403) {
+            throw $error;
+        }
+    }
 }
 
 $certificateService->adminList($app->getIdentity(), ['q' => 'CERT-C-PROBE', 'status' => 'ready', 'offset' => 0]);
