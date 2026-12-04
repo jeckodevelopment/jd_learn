@@ -106,6 +106,8 @@ if ($mode === 'certificate-replay-worker') {
 if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
  // File backup is independent from the SQL-only snapshots. A ready PDF must
  // survive the loss and restoration of its guarded encrypted storage blob.
+    $fixtureData = json_decode(file_get_contents($fixture), true, 32, JSON_THROW_ON_ERROR);
+    $backupCertificateId = (int) $fixtureData['certificate_id'];
     $pdf = $db->setQuery("SELECT c.id AS certificate_id,c.enrollment_id,c.course_version_id," .
      "c.issued_at AS certificate_issued_at," .
      "d.id AS document_id,d.serial,d.issued_at AS document_issued_at,d.status AS document_status," .
@@ -114,7 +116,7 @@ if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
      "JOIN #__jlms_assets a ON a.id=d.pdf_asset_id " .
      "WHERE d.status='ready' AND a.mime_type='application/pdf' AND a.storage='local' " .
      "AND a.storage_key LIKE '%.php' " .
-     "ORDER BY d.id LIMIT 1")->loadObject();
+     "AND c.id=" . $backupCertificateId . " AND d.id=c.current_document_id LIMIT 1")->loadObject();
     ruleExpect($pdf !== null, 'At least one real rendered certificate PDF exists');
     $certificateParams = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
     $certificateParams->set('material_storage_root', '');
@@ -124,6 +126,14 @@ if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
     $path = $storage->root() . DIRECTORY_SEPARATOR . $pdf->storage_key;
     ruleExpect(preg_match('~\Acertificates/[a-f0-9]{64}\.php\z~D', (string)$pdf->storage_key) === 1
      && is_file($path) && !is_link($path), 'PDF is a managed opaque regular file');
+    $logoSnapshot = json_decode((string) $pdf->template_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
+    $logoPath = \Jlms\Component\Jlms\Administrator\Application\CertificateLogoSnapshot::resolve($logoSnapshot);
+    ruleExpect(
+        is_string($logoPath) && is_file($logoPath)
+        && preg_match('~\Amedia/com_jlms/certificate-resources/logos/[a-f0-9]{64}\.png\z~D', $logoSnapshot['logo_path']) === 1
+        && hash_file('sha256', $logoPath) === $logoSnapshot['logo_sha256'],
+        'CERT-I: backup target includes the verified historical PNG'
+    );
     $manifest = dirname($root) . '/aut04-pdf-file-manifest.json';
     $certificateId = (int) $pdf->certificate_id;
     $auditQuery = $db->createQuery()
@@ -165,10 +175,16 @@ if (in_array($mode, ['asset-checkpoint','asset-retained'], true)) {
         $data = ['key' => $pdf->storage_key,'on_disk_sha256' => hash_file('sha256', $path),
           'plaintext_sha256' => hash('sha256', $payload),'asset_id' => (int)$pdf->id,
           'document_id' => (int)$pdf->document_id,'enrollment_id' => (int)$pdf->enrollment_id,
-          'certificate_state' => $certificateState];
+          'certificate_state' => $certificateState, 'logo_path' => $logoSnapshot['logo_path'],
+          'logo_sha256' => hash_file('sha256', $logoPath)];
         file_put_contents($manifest, json_encode($data, JSON_THROW_ON_ERROR));
     } else {
         $saved = json_decode(file_get_contents($manifest), true, 32, JSON_THROW_ON_ERROR);
+        ruleExpect(
+            $saved['logo_path'] === $logoSnapshot['logo_path']
+            && hash_equals($saved['logo_sha256'], hash_file('sha256', $logoPath)),
+            'CERT-I: restored historical logo matches the backed-up resource'
+        );
         ruleExpect(
             hash_equals($saved['key'], (string)$pdf->storage_key) &&
             $saved['asset_id'] === (int)$pdf->id && $saved['document_id'] === (int)$pdf->document_id,
@@ -1126,6 +1142,65 @@ $storedAsset = ruleRow('assets', (int) $renderedDocument->pdf_asset_id);
 ruleExpect(
     $integrityStorage->inspectPdf($storedAsset) === 'intact',
     'CERT-I: fixture restored to the original secret for backup verification'
+);
+
+// CERT-I: a missing historical logo must prevent recovery, not substitute artwork.
+$beforeMissingLogo = $renderedDocument;
+$missingLogoPdf = $storageRoot . '/' . $storedAsset->storage_key;
+$missingLogoPdfHold = $missingLogoPdf . '.cert-i-hold';
+$missingLogoHold = $historicalLogo . '.cert-i-hold';
+$missingLogoPreview = $certificateService->adminBulkPreview(
+    $actor,
+    'selective',
+    $certificateRootId,
+    $certificateRootId
+);
+$missingLogoJob = $certificateService->adminBulkQueue(
+    $actor,
+    'selective',
+    $certificateRootId,
+    $certificateRootId,
+    $missingLogoPreview['hash'],
+    'Disposable historical resource recovery',
+    bin2hex(random_bytes(16))
+);
+ruleExpect(rename($historicalLogo, $missingLogoHold), 'CERT-I: isolate historical logo');
+try {
+    ruleExpect(rename($missingLogoPdf, $missingLogoPdfHold), 'CERT-I: isolate PDF');
+    try {
+        $diagnosis = $integrityRow();
+        ruleExpect(
+            $diagnosis['state'] === 'file_missing' && !$diagnosis['snapshot_valid'] && !$diagnosis['recoverable'],
+            'CERT-I: missing historical resource prevents reconstruction'
+        );
+        try {
+            $certificateService->adminRegenerate(
+                $actor,
+                $certificateRootId,
+                (int) $beforeMissingLogo->revision,
+                'Disposable missing historical logo'
+            );
+            throw new \LogicException('Regeneration accepted a missing historical logo');
+        } catch (\RuntimeException $error) {
+            ruleExpect($error->getCode() === 503, 'CERT-I: individual regeneration fails closed');
+        }
+        $certificateService->processCertificateJobs(1);
+        $missingLogoStatus = $certificateService->adminBulkStatus($actor, $missingLogoJob);
+        ruleExpect(
+            $missingLogoStatus['done'] === 1 && $missingLogoStatus['results'][0]['state'] === 'failed_snapshot'
+            && (array) ruleRow('certificate_documents', (int) $beforeMissingLogo->id) === (array) $beforeMissingLogo
+            && !file_exists($missingLogoPdf) && !file_exists($historicalLogo),
+            'CERT-I: bulk recovery reports failure without changing document or recreating resources'
+        );
+    } finally {
+        rename($missingLogoPdfHold, $missingLogoPdf);
+    }
+} finally {
+    rename($missingLogoHold, $historicalLogo);
+}
+ruleExpect(
+    $integrityRow()['state'] === 'intact' && $integrityRow()['snapshot_valid'],
+    'CERT-I: restored original resources make the historical document usable again'
 );
 
 $serviceSource = file_get_contents(JPATH_ADMINISTRATOR . '/components/com_jlms/src/Application/CertificateService.php');
