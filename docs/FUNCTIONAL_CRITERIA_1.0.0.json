@@ -2664,16 +2664,24 @@
       {
         "id": "key_change_recovery",
         "label": "Recuperabilità dopo cambio del secret con risorse storiche",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
+          "tests/joomla-teaching-rules.php",
           "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md",
-          "tests/joomla-teaching-rules.php"
+          ".github/workflows/ci.yml",
+          "tests/teaching-rules-http.py"
         ],
         "review": {
-          "reason": "Il precedente test di backup/restore resta valido; il nuovo scenario con cambio del secret, risorse grafiche storiche e rigenerazione deve essere implementato e verificato nei lotti CERT-F/I.",
+          "reason": "PR #1235, #1236 e #1237 integrate: la fixture Joomla disposable cambia il secret in memoria, rifiuta il vecchio ciphertext e verifica il recupero selettivo con la chiave corrente, seriale e snapshot immutati, logo storico e download autorizzato. La perdita del logo impedisce la rigenerazione; il backup coordinato ripristina DB, PDF e PNG. CI #47346055266, #47355703741 e #47367408587 verdi; gate CSV #47367408591 verde. Collaudo Joomla reale separato.",
           "references": [
-            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Cambio del secret e backup",
-            "tests/joomla-teaching-rules.php#asset-retained"
+            "tests/joomla-teaching-rules.php#CERT-I: changed secret makes old ciphertext unreadable but snapshot recoverable",
+            "tests/joomla-teaching-rules.php#CERT-I: recovery preserves issuance, snapshots and previous ciphertext",
+            "tests/joomla-teaching-rules.php#CERT-I: recovered PDF downloads with verified historical logo",
+            "tests/joomla-teaching-rules.php#CERT-I: missing historical resource prevents reconstruction",
+            "tests/joomla-teaching-rules.php#CERT-I: restored historical logo matches the backed-up resource",
+            "docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#CERT-I — seconda tranche candidata",
+            ".github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence",
+            "tests/teaching-rules-http.py#Historical recovery job detail renders"
           ]
         }
       }
