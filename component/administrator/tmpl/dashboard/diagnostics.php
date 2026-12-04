@@ -320,9 +320,9 @@ $certificateBulkStatusKeys = [
                     <?= $this->escape(Text::sprintf(
                         'COM_JLMS_CERT_BULK_STATUS_LINE',
                         (int) $job['id'],
-                        $this->escape(Text_(
+                        Text::_(
                             $certificateBulkStatusKeys[$job['status']] ?? 'COM_JLMS_CERT_BULK_STATUS_FAILED'
-                        )),
+                        ),
                         (int) $job['done'],
                         (int) $job['total']
                     )) ?>
