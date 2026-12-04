@@ -19,13 +19,13 @@
       "Non eseguita": 239
     },
     "Verifica automatica": {
-      "Superata": 192,
-      "Non eseguita": 57
+      "Superata": 193,
+      "Non eseguita": 56
     }
   },
   "implementation_progress": {
-    "percent": 67.92,
-    "development_evidence_floor_percent": 67.92,
+    "percent": 68.05,
+    "development_evidence_floor_percent": 68.05,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -90,10 +90,10 @@
         "label": "Materiali, quiz e attestati",
         "requirements": 17,
         "weight_percent": 7.94,
-        "development_evidence_floor_percent": 80.81,
+        "development_evidence_floor_percent": 82.49,
         "manual_acceptance_coverage_percent": 17.65,
         "manual_fully_accepted_percent": 0,
-        "missing_criteria": 2,
+        "missing_criteria": 0,
         "unverifiable_criteria": 10,
         "unassessed_criteria": 0
       },
@@ -151,7 +151,7 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 67.92
+        "percent": 68.05
       },
       {
         "id": "manual_acceptance",

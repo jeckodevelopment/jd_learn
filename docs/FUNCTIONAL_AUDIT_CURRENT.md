@@ -2,8 +2,8 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **533**.
-- Mancanti con lacuna accertata: **8**.
+- Implementati: **535**.
+- Mancanti con lacuna accertata: **6**.
 - Esaminati con esito non verificabile: **222**.
 - Da esaminare: **0**.
 
@@ -12,10 +12,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Lacune confermate
 
-- `CERT-08/selective_bulk_recovery` — Recupero selettivo dei PDF anomali con Scheduler. Il recupero puntuale esistente non soddisfa il nuovo requisito di job persistito selettivo e riprendibile; lotto CERT-H pendente.
-  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Recupero massivo selettivo](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
-- `CERT-08/full_bulk_regeneration` — Rigenerazione massiva esplicita con audit e revisione. Il lotto CERT-H richiede la rigenerazione completa per lotti dei PDF materializzati; non ancora implementata.
-  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#Rigenerazione massiva completa](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
 - `REL-01/criterion_01` — Accettazione funzionale. Non esiste ancora un record di accettazione funzionale completa della candidata 1.0.0 con esiti e riferimenti per i requisiti; l'audit del codice è distinto dall'accettazione.
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3)
@@ -1070,6 +1066,21 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#private function certificateRoot](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
   - [tests/joomla-teaching-rules.php#CERT-E: external certificate uses dedicated subdirectory](../tests/joomla-teaching-rules.php)
   - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#CERT-E](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
+- `CERT-08/selective_bulk_recovery` — Recupero selettivo dei PDF anomali con Scheduler. PR #1232 e PR #1233 integrate il recupero selettivo come job persistito, con anteprima esatta, conferma POST/CSRF, ACL ricalcolata, checkpoint, retry e Scheduler. I test nativi coprono PDF anomali, salti dei PDF integri, revoca/revisione e replay idempotente. CI completa verde sulla testa post-merge: run #47230042004 e gate CSV #47228909053. Il collaudo sul sito Joomla reale resta distinto e pendente.
+  - [component/administrator/src/Application/CertificateService.php#adminBulkPreview](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/src/Application/CertificateService.php#processCertificateJobs](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/src/Controller/CertificateController.php#previewBulk](../component/administrator/src/Controller/CertificateController.php)
+  - [component/administrator/src/Controller/CertificateController.php#queueBulk](../component/administrator/src/Controller/CertificateController.php)
+  - [plugins/task/jlms/src/Extension/Jlms.php#recoverCertificates](../plugins/task/jlms/src/Extension/Jlms.php)
+  - [tests/joomla-teaching-rules.php#CERT-H: selective job recovers a missing PDF](../tests/joomla-teaching-rules.php)
+  - [tests/dashboard-http.py#certificate recovery controls are available to a certificate administrator](../tests/dashboard-http.py)
+  - [.github/workflows/ci.yml#php tests/joomla-teaching-rules.php .runtime/joomla](../.github/workflows/ci.yml)
+- `CERT-08/full_bulk_regeneration` — Rigenerazione massiva esplicita con audit e revisione. PR #1232 e PR #1233 implementano la modalità full esplicita, con scope/revisione confermati, job riprendibile e audit per documento; la modalità rigenera anche i PDF integri e mantiene invarianti di seriale e snapshot. Test nativo e CI completa verde sulla testa post-merge (#47230042004). Il collaudo sul sito Joomla reale resta distinto e pendente.
+  - [component/administrator/src/Application/CertificateService.php#adminBulkQueue](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/src/Application/CertificateService.php#processCertificateJobs](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-certificate-bulk-recovery](../component/administrator/tmpl/dashboard/diagnostics.php)
+  - [tests/joomla-teaching-rules.php#CERT-H: explicitly selected full mode regenerates an intact ready document](../tests/joomla-teaching-rules.php)
+  - [.github/workflows/ci.yml#php tests/joomla-teaching-rules.php .runtime/joomla](../.github/workflows/ci.yml)
 - `MAIL-02/event_matrix` — Copertura di tutte le transizioni e deduplicazione. Il ramo quiz ora produce l’evento di completamento corso in modo idempotente nella stessa transazione del progresso; il test Joomla controlla un solo evento dopo il quiz conclusivo. L’invio SMTP effettivo resta da accettare separatamente.
   - [component/administrator/src/Application/QuizAttemptService.php#course.completed:](../component/administrator/src/Application/QuizAttemptService.php)
   - [tests/joomla-quiz-attempts.php#quiz completion enqueues exactly one course.completed message](../tests/joomla-quiz-attempts.php)

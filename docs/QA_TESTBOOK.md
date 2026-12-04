@@ -1,6 +1,6 @@
 ## CERT-H — anteprima e accodamento del recupero attestati
 
-Verifica automatica: la suite dashboard HTTP controlla che gli amministratori autorizzati vedano la sezione di recupero, il modulo POST di anteprima e il token CSRF. La matrice PHP esegue i job persistiti e i controlli di scope/revisione, idempotenza, lease e retry.
+Verifica automatica: la suite dashboard HTTP controlla che gli amministratori autorizzati vedano la sezione di recupero, il modulo POST di anteprima e il token CSRF. La matrice PHP esegue i job persistiti e i controlli di scope/revisione, idempotenza, lease e retry. CI completa verde #47230042004 (PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6); gate CSV #47228909053.
 
 Collaudo manuale Joomla: In attesa. In Diagnostica, selezionare modalità e intervallo, inserire una motivazione, verificare conteggio/intervallo/modalità prima della conferma. Provare anteprima scaduta, CSRF mancante, accesso senza ACL e refresh dello stato paginato. Accodare un job con Scheduler attivo e verificare avanzamento, retry/ripresa, revoca di documento durante l’esecuzione e invarianti di seriale, audit e asset.
 

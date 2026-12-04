@@ -2,8 +2,8 @@
   "audited_at": "2026-12-03",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 67.92,
-    "development_evidence_floor_percent": 67.92,
+    "percent": 68.05,
+    "development_evidence_floor_percent": 68.05,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -22,16 +22,21 @@
   "baseline": "docs/specifications/Matrice_requisiti_test_LMS_1.0.csv",
   "specification": "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
   "ci": {
-    "run_id": 47207037875,
-    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037875",
+    "run_id": 47230042004,
+    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47230042004",
     "status": "completed",
     "conclusion": "success",
     "standard_jobs": 4,
-    "tested_head": "34d10e73ac4df7ed46e2e515ae941284a8da1c71",
-    "merged_commit": "80e2160f5680e76d0e4802cb14e4f38e19b0004a",
+    "tested_head": "39a2d8aedb620a02d092dad5a8127e9d11d97d09",
+    "merged_commit": "bdc1839d4af739aed5b069a24ddb78dfb4f2793c",
     "jobs": [
       {
         "name": "Candidate plan and lightweight checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Curriculum navigation in Chromium (controlled fixture)",
         "status": "completed",
         "conclusion": "success"
       },
@@ -44,19 +49,14 @@
         "name": "PHP 8.4 / mariadb:10.6",
         "status": "completed",
         "conclusion": "success"
-      },
-      {
-        "name": "Curriculum navigation in Chromium (controlled fixture)",
-        "status": "completed",
-        "conclusion": "success"
       }
     ],
     "requirements_gate": {
-      "run_id": 47207037928,
-      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037928",
+      "run_id": 47228909053,
+      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47228909053",
       "status": "completed",
       "conclusion": "success",
-      "note": "Gate requisiti e tracciabilità superato per PR #1223."
+      "note": "Gate requisiti e tracciabilità superato per PR #1233."
     }
   },
   "package": {
