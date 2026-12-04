@@ -3995,9 +3995,9 @@
             "tests/joomla-associations.php#CORE-13: teacher association preserves courses-only layout",
             "tests/associations-http.py#Teacher language switch preserves the selected layout",
             "tests/categories-http.py#Category GET filter preserves content and actual Joomla menu",
-            "tests/dashboard-http.py",
-            "tests/quiz-attempts-http.py",
-            "tests/joomla-teachers.php"
+            "tests/dashboard-http.py#personal subview activates the originating dashboard menu in the Joomla template:",
+            "tests/quiz-attempts-http.py#Joomla template uses originating menu for attempt history:",
+            "tests/joomla-teachers.php#CORE-13: direct teacher profile adds one breadcrumb and repeated rendering does not duplicate it"
           ]
         }
       }

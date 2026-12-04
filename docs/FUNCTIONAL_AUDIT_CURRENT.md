@@ -1137,9 +1137,9 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-associations.php#CORE-13: teacher association preserves courses-only layout](../tests/joomla-associations.php)
   - [tests/associations-http.py#Teacher language switch preserves the selected layout](../tests/associations-http.py)
   - [tests/categories-http.py#Category GET filter preserves content and actual Joomla menu](../tests/categories-http.py)
-  - [tests/dashboard-http.py](../tests/dashboard-http.py)
-  - [tests/quiz-attempts-http.py](../tests/quiz-attempts-http.py)
-  - [tests/joomla-teachers.php](../tests/joomla-teachers.php)
+  - [tests/dashboard-http.py#personal subview activates the originating dashboard menu in the Joomla template:](../tests/dashboard-http.py)
+  - [tests/quiz-attempts-http.py#Joomla template uses originating menu for attempt history:](../tests/quiz-attempts-http.py)
+  - [tests/joomla-teachers.php#CORE-13: direct teacher profile adds one breadcrumb and repeated rendering does not duplicate it](../tests/joomla-teachers.php)
 - `CORE-14/index_acl` — Aggiornamento indici e visibilità su ogni cambio ACL, stato e lingua. La matrice Joomla disposable verifica i link Finder realmente persistiti dopo gli eventi nativi del corso (salvataggio, cambio stato e rimozione) e della categoria (salvataggio ACL/lingua e cambio stato). Ogni revoca rimuove il link e il ripristino lo ricrea; le query applicano anche stato, ACL, lingua effettiva e pubblicazione. Il perimetro tecnico del plugin Finder core è implementato; la ricerca Smart Search sul sito/template effettivi resta accettazione manuale.
   - [plugins/finder/jlms/src/Extension/Jlms.php#onFinderAfterSave](../plugins/finder/jlms/src/Extension/Jlms.php)
   - [tests/joomla-categories.php#CORE-14: course save event removes an index link after access is restricted](../tests/joomla-categories.php)
