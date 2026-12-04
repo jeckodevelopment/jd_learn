@@ -1043,6 +1043,91 @@ try {
     ruleExpect($error->getCode() === 409, 'CERT-H: changed document revision invalidates the preview');
 }
 
+// CERT-I: exercise a real key change in the disposable process, not ciphertext tampering.
+$siteConfig = Factory::getConfig();
+$originalSecret = (string) $siteConfig->get('secret');
+ruleExpect($originalSecret !== '', 'CERT-I: disposable site has an encryption secret');
+$beforeKeyChange = $renderedDocument;
+$oldKeyAsset = $storedAsset;
+$oldKeyPath = $storageRoot . '/' . $oldKeyAsset->storage_key;
+$oldKeyBytes = file_get_contents($oldKeyPath);
+$beforeCertificate = ruleRow('certificates', $certificateRootId);
+try {
+    $siteConfig->set('secret', bin2hex(random_bytes(32)));
+    ruleExpect(
+        $integrityStorage->inspectPdf($oldKeyAsset) === 'authentication_failed'
+        && $integrityRow()['recoverable'],
+        'CERT-I: changed secret makes old ciphertext unreadable but snapshot recoverable'
+    );
+    foreach ($downloads as $download) {
+        $assertUnavailable($download, 'CERT-I: old ciphertext cannot be downloaded with the new key');
+    }
+    $keyPreview = $certificateService->adminBulkPreview(
+        $actor,
+        'selective',
+        $certificateRootId,
+        $certificateRootId
+    );
+    $keyJob = $certificateService->adminBulkQueue(
+        $actor,
+        'selective',
+        $certificateRootId,
+        $certificateRootId,
+        $keyPreview['hash'],
+        'Disposable key change recovery',
+        bin2hex(random_bytes(16))
+    );
+    $certificateService->processCertificateJobs(1);
+    $keyStatus = $certificateService->adminBulkStatus($actor, $keyJob);
+    $newKeyDocument = ruleRow('certificate_documents', (int) $beforeKeyChange->id);
+    $newKeyAsset = ruleRow('assets', (int) $newKeyDocument->pdf_asset_id);
+    ruleExpect(
+        $keyStatus['status'] === 'succeeded' && $keyStatus['results'][0]['state'] === 'regenerated'
+        && $integrityStorage->inspectPdf($newKeyAsset) === 'intact'
+        && $integrityStorage->inspectPdf($oldKeyAsset) === 'authentication_failed',
+        'CERT-I: selective recovery writes a verified PDF using the current key'
+    );
+    ruleExpect(
+        $newKeyDocument->serial === $beforeKeyChange->serial
+        && $newKeyDocument->identity_snapshot_json === $beforeKeyChange->identity_snapshot_json
+        && $newKeyDocument->template_snapshot_json === $beforeKeyChange->template_snapshot_json
+        && (int) $newKeyDocument->revision === (int) $beforeKeyChange->revision + 1
+        && (int) $newKeyDocument->pdf_asset_id !== (int) $beforeKeyChange->pdf_asset_id
+        && (array) ruleRow('certificates', $certificateRootId) === (array) $beforeCertificate
+        && file_get_contents($oldKeyPath) === $oldKeyBytes,
+        'CERT-I: recovery preserves issuance, snapshots and previous ciphertext'
+    );
+    foreach ($downloads as $download) {
+        $file = $download();
+        try {
+            $bytes = stream_get_contents($file['handle']);
+            ruleExpect(
+                hash('sha256', $bytes) === (string) $newKeyAsset->sha256
+                && str_contains($bytes, '/DCTDecode'),
+                'CERT-I: recovered PDF downloads with verified historical logo'
+            );
+        } finally {
+            fclose($file['handle']);
+        }
+    }
+} finally {
+    $siteConfig->set('secret', $originalSecret);
+}
+// Restore the fixture to the original site configuration for subsequent backup tests.
+$renderedDocument = ruleRow('certificate_documents', (int) $beforeKeyChange->id);
+$certificateService->adminRegenerate(
+    $actor,
+    $certificateRootId,
+    (int) $renderedDocument->revision,
+    'Disposable fixture restore original key'
+);
+$renderedDocument = ruleRow('certificate_documents', (int) $beforeKeyChange->id);
+$storedAsset = ruleRow('assets', (int) $renderedDocument->pdf_asset_id);
+ruleExpect(
+    $integrityStorage->inspectPdf($storedAsset) === 'intact',
+    'CERT-I: fixture restored to the original secret for backup verification'
+);
+
 $serviceSource = file_get_contents(JPATH_ADMINISTRATOR . '/components/com_jlms/src/Application/CertificateService.php');
 $sourceTokens = token_get_all((string) $serviceSource);
 $temporaryCalls = array_filter($sourceTokens, static fn($token): bool => is_array($token)
