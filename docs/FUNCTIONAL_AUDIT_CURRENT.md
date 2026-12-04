@@ -8,7 +8,7 @@ Requisiti in perimetro: **214**. Criteri: **763**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
-Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti dall’esecuzione dei test e dall’accettazione manuale.
+Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti dall’esecuzione dei test e dall’accettazione manuale Joomla.
 
 ## Lacune confermate
 
