@@ -282,6 +282,46 @@ if ($mode === 'cleanup') {
         throw new \RuntimeException(('Scheduled cleanup must apply the configured retention window to '
             . 'unreferenced assets.'));
     }
+    // CORE-19: an obstructed blob must survive a failed run and be safely retried.
+    [$retryId, $retryBlob] = $createOrphan(96);
+    $retryBytes = file_get_contents($retryBlob);
+    if (!unlink($retryBlob) || !mkdir($retryBlob, 0700)) {
+        throw new \RuntimeException('Could not simulate a blocked cleanup target.');
+    }
+    $runCleanup = static function () use ($app, $record): int {
+        $task = new \Joomla\Component\Scheduler\Administrator\Task\Task(clone $record);
+        $event = new \Joomla\Component\Scheduler\Administrator\Event\ExecuteTaskEvent(
+            'onExecuteTask',
+            ['subject' => $task, 'params' => (object) ['limit' => 100]]
+        );
+        $app->getDispatcher()->dispatch('onExecuteTask', $event);
+        return (int) ($event->getResultSnapshot()['status'] ?? -1);
+    };
+    $exists = static function (int $id) use ($db): bool {
+        return (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_assets WHERE id=' . $id)->loadResult() === 1;
+    };
+    try {
+        if (
+            $runCleanup() !== \Joomla\Component\Scheduler\Administrator\Task\Status::KNOCKOUT
+            || !$exists($retryId) || !is_dir($retryBlob)
+        ) {
+            throw new \RuntimeException('CORE-19: failed cleanup must preserve the record and target.');
+        }
+    } finally {
+        if (!rmdir($retryBlob) || file_put_contents($retryBlob, $retryBytes) === false) {
+            throw new \RuntimeException('Could not restore the blocked fixture.');
+        }
+    }
+    if (
+        $runCleanup() !== \Joomla\Component\Scheduler\Administrator\Task\Status::OK
+        || $exists($retryId) || file_exists($retryBlob)
+        || $runCleanup() !== \Joomla\Component\Scheduler\Administrator\Task\Status::OK
+        || !$exists($retainedId) || !is_file($retainedBlob)
+        || (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_attachments WHERE course_version_id='
+            . (int) $fixture['version_id'])->loadResult() !== $attached
+    ) {
+        throw new \RuntimeException('CORE-19: cleanup retry and replay must preserve retained and attached assets.');
+    }
     $db->setQuery('DELETE FROM #__jlms_assets WHERE id=' . $retainedId)->execute();
     @unlink($retainedBlob);
     echo "material cleanup passed\n";
