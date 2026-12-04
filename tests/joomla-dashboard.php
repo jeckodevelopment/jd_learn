@@ -386,6 +386,65 @@ try {
 } finally {
     fclose($adminPdf['handle']);
 }
+// CERT-06: both component ACL actions must be present, including after a
+// permission change while the original Joomla identity is still in use.
+$certificateAclAsset = $db->setQuery($db->createQuery()->select('id,rules')
+    ->from('#__assets')->where('name = ' . $db->quote('com_jlms')))->loadObject();
+dashExpect((bool) $certificateAclAsset, 'component ACL asset exists');
+$certificateAclRules = json_decode((string) $certificateAclAsset->rules, true, 32, JSON_THROW_ON_ERROR);
+$certificateAclGroup = (string) $f['group_id'];
+$applyCertificatePermissions = static function (int $manage, int $certify) use (
+    $update,
+    $certificateAclAsset,
+    $certificateAclRules,
+    $certificateAclGroup
+): void {
+    $rules = $certificateAclRules;
+    $rules['core.manage'][$certificateAclGroup] = $manage;
+    $rules['jlms.certificates.manage'][$certificateAclGroup] = $certify;
+    $update('assets', (int) $certificateAclAsset->id, ['rules' => json_encode($rules, JSON_THROW_ON_ERROR)]);
+    \Joomla\CMS\Access\Access::clearStatics();
+};
+try {
+    foreach ([[1, 0], [0, 1], [1, 1], [1, 0]] as [$manage, $certify]) {
+        $applyCertificatePermissions($manage, $certify);
+        $freshOwner = new \Joomla\CMS\User\User((int) $owner->id);
+        $freshOwner->clearAccessRights();
+        dashExpect(
+            $freshOwner->authorise('core.manage', 'com_jlms') === (bool) $manage
+            && $freshOwner->authorise('jlms.certificates.manage', 'com_jlms') === (bool) $certify,
+            'CERT-06: Joomla resolves each independently configured permission'
+        );
+        if ($manage && $certify) {
+            $allowed = $certificates->adminDownload($owner, (int) $certificate->id);
+            try {
+                dashExpect($allowed['mime'] === 'application/pdf', 'CERT-06: delegated manager can download');
+            } finally {
+                fclose($allowed['handle']);
+            }
+            $certificates->adminDetail($owner, (int) $certificate->id);
+            $certificates->adminList($owner, []);
+            $certificates->adminIntegrity($owner);
+        } else {
+            dashDenied(
+                fn() => $certificates->adminDownload($owner, (int) $certificate->id),
+                403,
+                'CERT-06: missing either permission denies download with the same identity'
+            );
+            dashDenied(
+                fn() => $certificates->adminDetail($owner, (int) $certificate->id),
+                403,
+                'CERT-06: missing either permission denies detail'
+            );
+            dashDenied(fn() => $certificates->adminList($owner, []), 403, 'CERT-06: list denied');
+            dashDenied(fn() => $certificates->adminIntegrity($owner), 403, 'CERT-06: diagnostics denied');
+        }
+    }
+} finally {
+    $update('assets', (int) $certificateAclAsset->id, ['rules' => $certificateAclAsset->rules]);
+    \Joomla\CMS\Access\Access::clearStatics();
+    $owner->clearAccessRights();
+}
  // EDGE-01: an existing session object must not bypass a later core account block.
  $preBlockOwner = $owner;
  $update('users', (int)$owner->id, ['block' => 1]);
