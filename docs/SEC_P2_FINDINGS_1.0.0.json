@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "baseline": "1.0.0",
   "candidate": "0.64.18-dev",
   "review_date": "2026-11-21",
@@ -32,7 +32,14 @@
           ]
         }
       ],
-      "test_suite": "PHP 8.3/MySQL 8.4 and PHP 8.4/MariaDB 10.6"
+      "test_suite": "PHP 8.3/MySQL 8.4 and PHP 8.4/MariaDB 10.6",
+      "disposition": {
+        "reviewer": "JD Learn maintainers (recorded repository review)",
+        "date": "2026-11-21",
+        "build": "0.64.18-dev",
+        "rationale": "Global queue audit requires dedicated audit ACL in addition to core.manage.",
+        "verification": "PHP 8.3/MySQL 8.4 and PHP 8.4/MariaDB 10.6"
+      }
     },
     {
       "id": "VIDEO-ROOT",
@@ -62,7 +69,14 @@
           ]
         }
       ],
-      "test_suite": "Joomla PHP/DB matrix"
+      "test_suite": "Joomla PHP/DB matrix",
+      "disposition": {
+        "reviewer": "JD Learn maintainers (recorded repository review)",
+        "date": "2026-11-21",
+        "build": "0.64.18-dev",
+        "rationale": "Current runtime refuses absent or public-root local video storage configuration.",
+        "verification": "Joomla PHP/DB matrix"
+      }
     },
     {
       "id": "VIDEO-LEGACY-STORAGE",
@@ -84,7 +98,14 @@
         }
       ],
       "test_suite": "Host-specific read-only audit; Apache/Nginx GET/HEAD/Range and mitigation before deployment",
-      "release_blocker": true
+      "release_blocker": true,
+      "disposition": {
+        "reviewer": "JD Learn maintainers (recorded repository review)",
+        "date": "2026-11-21",
+        "build": "0.64.18-dev",
+        "rationale": "Earlier versions may have left unencrypted MP4 .blob files inside a web-exposed managed folder. Runtime fix cannot retroactively deny direct static webserver requests.",
+        "verification": "Host-specific read-only audit; Apache/Nginx GET/HEAD/Range and mitigation before deployment"
+      }
     },
     {
       "id": "JOOMLA-CORE-DEPENDENCIES-NOV2026",
@@ -106,7 +127,14 @@
         }
       ],
       "test_suite": "External upstream advisory review; upgrade Joomla dependency patch level before release",
-      "release_blocker": true
+      "release_blocker": true,
+      "disposition": {
+        "reviewer": "JD Learn maintainers (recorded repository review)",
+        "date": "2026-11-21",
+        "build": "0.64.18-dev",
+        "rationale": "Joomla 6.2.1 security/bugfix release published on 2026-11-24; CI now pins the official 6.2.1 package and SHA-256 while the actual installed hosting patch and related dependency advisories remain a separate deployment verification. JD Learn package scanning cannot certify core Joomla dependencies.",
+        "verification": "External upstream advisory review; upgrade Joomla dependency patch level before release"
+      }
     },
     {
       "id": "PHP-PATCH-FLOOR-20261119",
@@ -126,7 +154,14 @@
           ]
         }
       ],
-      "test_suite": "CI runtime patch-level gate"
+      "test_suite": "CI runtime patch-level gate",
+      "disposition": {
+        "reviewer": "JD Learn maintainers (recorded repository review)",
+        "date": "2026-11-21",
+        "build": "0.64.18-dev",
+        "rationale": "CI rejects unpatched PHP 8.3/8.4 before Joomla integration; hosting versions remain external.",
+        "verification": "CI runtime patch-level gate"
+      }
     },
     {
       "id": "DISTRIBUTABLE-ARCHIVE",
@@ -162,7 +197,14 @@
           ]
         }
       ],
-      "test_suite": "CI preflight positive and negative package fixtures"
+      "test_suite": "CI preflight positive and negative package fixtures",
+      "disposition": {
+        "reviewer": "JD Learn maintainers (recorded repository review)",
+        "date": "2026-11-21",
+        "build": "0.64.18-dev",
+        "rationale": "Recursive ZIP inspection and bundled dependency inventory enforced before writing release candidates.",
+        "verification": "CI preflight positive and negative package fixtures"
+      }
     },
     {
       "id": "HISTORICAL-SECRET-SIGNATURES",
@@ -189,7 +231,14 @@
           ]
         }
       ],
-      "test_suite": "CI source and history scan; 3211 blobs reviewed without known signatures in PR 844"
+      "test_suite": "CI source and history scan; 3211 blobs reviewed without known signatures in PR 844",
+      "disposition": {
+        "reviewer": "JD Learn maintainers (recorded repository review)",
+        "date": "2026-11-21",
+        "build": "0.64.18-dev",
+        "rationale": "CI scans reachable current and historical source/workflow blobs for known secret signatures without logging payloads.",
+        "verification": "CI source and history scan; 3211 blobs reviewed without known signatures in PR 844"
+      }
     }
   ]
 }
