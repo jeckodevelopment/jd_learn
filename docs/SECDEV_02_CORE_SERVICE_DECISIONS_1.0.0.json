@@ -661,25 +661,27 @@
       "rationale": "Event dispatcher e plugin group Joomla; JD Learn definisce eventi e contratti dominio video",
       "remaining_verification": "Collaudo plugin terzi reali e accettazione Joomla AC-77",
       "implementation_evidence": [
-        "libraries/jlms/src/Video/VideoProviderRegistry.php",
-        "tests/joomla-smoke.php",
+        "component/administrator/src/Application/PublicationService.php",
+        "docs/TECHNICAL_REFERENCE_1.0.0.md",
         "libraries/jlms/src/Event/CourseTransitionEvent.php",
-        "component/administrator/src/Application/PublicationService.php"
+        "libraries/jlms/src/Video/VideoProviderRegistry.php",
+        "tests/joomla-publication.php",
+        "tests/joomla-smoke.php"
       ],
       "automated_test_evidence": [
-        "tests/joomla-smoke.php",
-        "tests/joomla-publication.php"
+        "tests/joomla-publication.php",
+        "tests/joomla-smoke.php"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
+        "reviewed_on": "2026-12-04",
         "pending_criteria": [],
         "existing_automated_evidence": [
           "tests/provider-contract-example.php",
           "tests/joomla-smoke.php",
           "tests/joomla-publication.php"
         ],
-        "acceptance_mode": "site_and_external",
-        "assessment": "partial_test_coverage",
+        "acceptance_mode": "code_complete_site_pending",
+        "assessment": "code_criteria_implemented",
         "limitation": "Collaudo plugin terzi reali e accettazione Joomla AC-77"
       }
     }
