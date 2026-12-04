@@ -344,7 +344,8 @@ $certificateBulkStatusKeys = [
                             <?php
                             $jobUrl = \Joomla\CMS\Router\Route::_(
                                 'index.php?option=com_jlms&view=dashboard&layout=diagnostics&cert_job_id='
-                                . (int) $job['id']
+                                . (int) $job['id'],
+                                false
                             );
                             ?>
                             <td><a href="<?= $this->escape($jobUrl) ?>"><?= (int) $job['id'] ?></a></td>
