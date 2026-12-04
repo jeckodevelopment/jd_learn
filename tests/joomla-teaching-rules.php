@@ -921,6 +921,26 @@ try {
     fclose($regenerated['handle']);
 }
 
+// CORE-19: exercise the installed native task, not only the recovery service.
+$app->bootComponent('com_scheduler');
+$taskOptions = \Joomla\Component\Scheduler\Administrator\Helper\SchedulerHelper::getTaskOptions();
+$recoveryOption = $taskOptions->findOption('jlms.certificates.recovery');
+ruleExpect($recoveryOption !== null, 'CORE-19: Joomla exposes the certificate recovery routine');
+$runRecovery = static function () use ($app, $recoveryOption): int {
+    $record = (object) [
+        'id' => 0,
+        'type' => 'jlms.certificates.recovery',
+        'params' => '{"limit":1}',
+        'taskOption' => $recoveryOption,
+    ];
+    $task = new \Joomla\Component\Scheduler\Administrator\Task\Task($record);
+    $event = new \Joomla\Component\Scheduler\Administrator\Event\ExecuteTaskEvent(
+        'onExecuteTask',
+        ['subject' => $task, 'params' => (object) ['limit' => 1]]
+    );
+    $app->getDispatcher()->dispatch('onExecuteTask', $event);
+    return (int) ($event->getResultSnapshot()['status'] ?? -1);
+};
 // CERT-H: fixed confirmed scope, selective versus full, lease and crash replay.
 $bulkReason = 'Disposable CERT-H recovery fixture';
 $bulkNonce = bin2hex(random_bytes(16));
@@ -972,7 +992,10 @@ ruleExpect(
 $db->setQuery(
     'UPDATE #__jlms_jobs SET lease_until=DATE_SUB(UTC_TIMESTAMP(6), INTERVAL 1 SECOND) WHERE id=' . $bulkJob
 )->execute();
-$certificateService->processCertificateJobs(1);
+ruleExpect(
+    $runRecovery() === \Joomla\Component\Scheduler\Administrator\Task\Status::OK,
+    'CORE-19: native recovery executes after the expired lease'
+);
 $bulkStatus = $certificateService->adminBulkStatus($actor, $bulkJob);
 ruleExpect(
     $bulkStatus['status'] === 'succeeded' && $bulkStatus['done'] === 1
@@ -984,6 +1007,14 @@ ruleExpect(
     === (int) $renderedDocument->revision,
     'CERT-H: selective skip does not advance document revision'
 );
+ruleExpect(
+    $runRecovery() === \Joomla\Component\Scheduler\Administrator\Task\Status::OK
+    && $certificateService->adminBulkStatus($actor, $bulkJob) === $bulkStatus
+    && (int) ruleRow('certificate_documents', (int) $historicalDocument->id)->revision
+        === (int) $renderedDocument->revision,
+    'CORE-19: repeated native recovery does not alter a finished job or document'
+);
+
 
 $bulkPreview = $certificateService->adminBulkPreview($actor, 'selective', $certificateRootId, $certificateRootId);
 $bulkJob = $certificateService->adminBulkQueue(
