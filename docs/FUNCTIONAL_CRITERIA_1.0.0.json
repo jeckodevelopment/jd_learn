@@ -4170,18 +4170,33 @@
       {
         "id": "idempotent_tasks",
         "label": "Diagnostica e ritentativi sicuri per task non puntuali",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "plugins/task/jlms/src/Extension/Jlms.php",
-          "docs/QUIZ_RUNTIME.md",
+          "component/administrator/src/Infrastructure/SchedulerHealth.php",
+          "component/administrator/src/Infrastructure/MailQueue.php",
+          "tests/joomla-quiz-attempts.php",
+          "tests/materials-fixture.php",
+          "tests/joomla-teaching-rules.php",
+          "tests/joomla-smoke.php",
+          "tests/secdev02-core19-mail-batch-bound.py",
           "docs/MAIL_SCHEDULER_SETUP.md"
         ],
         "review": {
-          "reason": "Il task Scheduler quiz implementa routine idempotenti e dispone di test nativi; diagnostica, ritentativi sicuri e puntualità per tutte le attività restano oltre il perimetro delle prove di quel singolo task.",
+          "reason": "Nel perimetro core AC-18 e AC-73, le routine native Scheduler sono limitate per batch e sicure da ripetere: scadenza quiz senza doppio conteggio, cleanup con errore e recupero senza perdita dei record associati, recupero attestati con lease e replay, coda email con errore sanitizzato, backoff, retry e conservazione dei record sending ambigui e retry futuri. La diagnostica legge le quattro routine dal DB Joomla, rileva ritardi, fallimenti e duplicati senza modifiche. Le CI #47428322039 e #47430969522 sono verdi 4/4. Il cron, il trasporto SMTP e l'accettazione amministrativa sul sito reale restano distinti.",
           "references": [
-            "plugins/task/jlms/src/Extension/Jlms.php#L1-L45",
-            "docs/QUIZ_RUNTIME.md#L48-L58",
-            "docs/MAIL_SCHEDULER_SETUP.md#L27-L29"
+            "plugins/task/jlms/src/Extension/Jlms.php#recoverCertificates",
+            "component/administrator/src/Infrastructure/SchedulerHealth.php#public static function inspect",
+            "component/administrator/src/Infrastructure/MailQueue.php#public function dispatch",
+            "tests/joomla-quiz-attempts.php#duplicate expiry worker does not count twice",
+            "tests/materials-fixture.php#CORE-19: cleanup retry and replay must preserve retained and attached assets.",
+            "tests/joomla-teaching-rules.php#CORE-19: repeated native recovery does not alter a finished job or document",
+            "tests/joomla-smoke.php#CORE-19: controlled transport failure must persist a sanitized backoff.",
+            "tests/joomla-smoke.php#CORE-19: replay must preserve sent, ambiguous and future records.",
+            "tests/joomla-smoke.php#CORE-19: native four-routine diagnostic states must be read-only.",
+            "tests/joomla-smoke.php#CORE-19: duplicate mail task must be visible to diagnostics.",
+            "tests/secdev02-core19-mail-batch-bound.py#CORE-19: 4 enqueue services",
+            "docs/MAIL_SCHEDULER_SETUP.md#CORE-19 — Ritentativi delle attività pianificate"
           ]
         }
       }
