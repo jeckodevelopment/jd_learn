@@ -1,3 +1,5 @@
+**JD Learn 0.70.4-dev — HTTP-03/05:** gli errori JSON di `lesson.begin` e `audio.save` includono un identificativo di correlazione generato dal server, coerente con video e quiz. I log interni degli errori inattesi usano lo stesso identificativo senza esporre eccezioni. Regressioni HTTP 403/405/413; CI e collaudo pendenti. Nessuna promozione dei criteri trasversali prima dell'audit complessivo.
+
 **JD Learn 0.70.3-dev — CORE-13:** distinguere i menu nativi Pagina docente e Corsi di un docente anche a parità di ID; preservare il layout nel selettore lingua. Regressioni su menu autorizzati, layout, URL diretti, breadcrumb e corsi visibili. CI e collaudo manuale pendenti; la riconciliazione del criterio all_routes richiede gli esiti effettivi.
 
 **JD Learn 0.70.2-dev — CORE-13:** i filtri GET del catalogo e della categoria preservano il contesto Itemid/lingua selezionato dal router, senza propagare input arbitrari. Test HTTP SEF/non-SEF; CI e collaudo manuale pendenti. CORE-13 resta Parziale.
