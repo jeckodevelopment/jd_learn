@@ -320,9 +320,9 @@ $certificateBulkStatusKeys = [
                     <?= $this->escape(Text::sprintf(
                         'COM_JLMS_CERT_BULK_STATUS_LINE',
                         (int) $job['id'],
-                        $this->escape(Text_(
+                        Text::_(
                             $certificateBulkStatusKeys[$job['status']] ?? 'COM_JLMS_CERT_BULK_STATUS_FAILED'
-                        )),
+                        ),
                         (int) $job['done'],
                         (int) $job['total']
                     )) ?>
@@ -344,7 +344,8 @@ $certificateBulkStatusKeys = [
                             <?php
                             $jobUrl = \Joomla\CMS\Router\Route::_(
                                 'index.php?option=com_jlms&view=dashboard&layout=diagnostics&cert_job_id='
-                                . (int) $job['id']
+                                . (int) $job['id'],
+                                false
                             );
                             ?>
                             <td><a href="<?= $this->escape($jobUrl) ?>"><?= (int) $job['id'] ?></a></td>
