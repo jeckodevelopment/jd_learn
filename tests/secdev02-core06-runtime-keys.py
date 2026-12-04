@@ -28,7 +28,7 @@ WORKFLOW_RUNTIME_KEYS = {
 }
 TEXT_CALL = re.compile(
     r"""(?:\\?Joomla\\CMS\\Language\\)?Text\s*::\s*"""
-    r"""(?:_|sprintf|plural|script)\s*\(\s*(['"])(COM_JLMS_[A-Z0-9_]+)\1""",
+    r"""(?:_|sprintf|plural|script)\s*\(\s*(['"])((?:COM_JLMS|PLG)_[A-Z0-9_]+)\1""",
 )
 LITERAL = re.compile(r"^([A-Z][A-Z0-9_]+)\s*=")
 # Literal error codes, prebuilt message-key maps and dynamic Text::_('...') lookups
@@ -150,6 +150,71 @@ def inspect(root: Path) -> tuple[list[str], dict]:
             "references": sum(map(len, discovered.values())) + sum(map(len, xml_discovered.values())),
             "computed_text_sites": dynamic_count,
         }
+    plugins_dir = root / "plugins"
+    if plugins_dir.is_dir():
+        plugin_roots = sorted({p.parents[2] for p in plugins_dir.rglob("*.ini")})
+        plg_php_count = 0
+        plg_xml_count = 0
+        plg_key_count = 0
+        plg_ref_count = 0
+        for plugin_root in plugin_roots:
+            plugin_rel = plugin_root.relative_to(root).as_posix()
+            plg_php = list(plugin_root.rglob("*.php"))
+            plg_xml = [p for p in plugin_root.rglob("*.xml") if "language" not in p.parts]
+            plg_php_count += len(plg_php)
+            plg_xml_count += len(plg_xml)
+            plg_locales: dict[str, tuple[set[str], set[str]]] = {}
+            for locale in LOCALES:
+                lang_dir = plugin_root / "language" / locale
+                runtime_set: set[str] = set()
+                all_set: set[str] = set()
+                if lang_dir.is_dir():
+                    for ini_path in sorted(lang_dir.glob("*.ini")):
+                        keys = {
+                            m.group(1)
+                            for line in ini_path.read_text(encoding="utf-8-sig").splitlines()
+                            if (m := LITERAL.match(line))
+                        }
+                        all_set |= keys
+                        if not ini_path.name.endswith(".sys.ini"):
+                            runtime_set |= keys
+                plg_locales[locale] = (runtime_set, all_set)
+            php_keys: dict[str, list[str]] = {}
+            for php_file in plg_php:
+                for key in source_keys(php_file.read_text(encoding="utf-8")):
+                    php_keys.setdefault(key, []).append(str(php_file.relative_to(root)))
+            xml_keys: dict[str, list[str]] = {}
+            for xml_file in plg_xml:
+                for m in re.finditer(r"""(?:PLG|COM_JLMS)_[A-Z0-9_]+""", xml_file.read_text(encoding="utf-8")):
+                    xml_keys.setdefault(m.group(0), []).append(str(xml_file.relative_to(root)))
+            plg_key_count += len(php_keys) + len(xml_keys)
+            plg_ref_count += sum(map(len, php_keys.values())) + sum(map(len, xml_keys.values()))
+            for key, paths in sorted(php_keys.items()):
+                for locale in LOCALES:
+                    runtime_set, all_set = plg_locales[locale]
+                    if key not in runtime_set:
+                        if key in all_set:
+                            failures.append(
+                                f"{plugin_rel}/{locale}: runtime plugin key {key} exists only in .sys.ini"
+                            )
+                        else:
+                            failures.append(
+                                f"{plugin_rel}/{locale}: missing literal plugin key {key} referenced by {paths[0]}"
+                            )
+            for key, paths in sorted(xml_keys.items()):
+                for locale in LOCALES:
+                    _, all_set = plg_locales[locale]
+                    if key not in all_set:
+                        failures.append(
+                            f"{plugin_rel}/{locale}: missing literal plugin XML key {key} referenced by {paths[0]}"
+                        )
+        report["plugins"] = {
+            "plugins": len(plugin_roots),
+            "php_files": plg_php_count,
+            "xml_files": plg_xml_count,
+            "literal_keys": plg_key_count,
+            "references": plg_ref_count,
+        }
     return failures, report
 
 
@@ -203,6 +268,18 @@ def self_test() -> None:
         site_php.write_text("<?php Text::_('COM_JLMS_' . 'MISSING');", encoding="utf-8")
         errors, _ = inspect(root)
         assert any("COM_JLMS_MISSING" in error for error in errors)
+        site_php.write_text("<?php Text::_('COM_JLMS_HELLO');", encoding="utf-8")
+        plg_php = root / "plugins/task/jlms/src/Extension/Jlms.php"
+        plg_php.parent.mkdir(parents=True)
+        plg_php.write_text("<?php Text::_('PLG_TASK_JLMS_RUN');", encoding="utf-8")
+        for locale in LOCALES:
+            plg_lang = root / "plugins/task/jlms/language" / locale
+            plg_lang.mkdir(parents=True)
+            (plg_lang / "plg_task_jlms.ini").write_text('PLG_TASK_JLMS_RUN="Run"\n', encoding="utf-8")
+        assert not inspect(root)[0]
+        (root / "plugins/task/jlms/language/en-GB/plg_task_jlms.ini").write_text("", encoding="utf-8")
+        errors, _ = inspect(root)
+        assert any("missing literal plugin key PLG_TASK_JLMS_RUN" in error for error in errors)
 
 
 
