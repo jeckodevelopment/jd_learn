@@ -6,8 +6,8 @@ It explicitly does NOT clear hosted Joomla, PHP, logs or legacy static files.
 """
 from pathlib import Path
 import json
-import runpy
-import tempfile
+from datetime import date
+import copy
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "docs/SEC_P2_FINDINGS_1.0.0.json"
@@ -17,19 +17,21 @@ REQUIRED = {
     "DISTRIBUTABLE-ARCHIVE", "HISTORICAL-SECRET-SIGNATURES",
 }
 SEVERITIES = {"low", "medium", "high", "critical", "unknown"}
-STATUSES = {"mitigated", "unresolved", "deployment_verification_pending"}
+STATUSES = {"mitigated", "unresolved", "deployment_verification_pending", "false_positive", "not_applicable"}
 SOFTWARE = {"first_party_runtime", "first_party_package", "first_party_source", "ci_runtime"}
 EXTERNAL = {"existing_hosted_installations", "hosted_joomla_platform"}
 
 
 def inspect(root: Path, ledger: dict) -> tuple[int, int]:
-    assert ledger.get("schema") == 1 and ledger.get("baseline") == "1.0.0"
+    assert ledger.get("schema") == 2 and ledger.get("baseline") == "1.0.0"
     assert ledger.get("decision_policy") == (
         "candidate_source_no_confirmed_unresolved_critical_high; "
         "installed_platform_is_separate_release_acceptance"
     )
     findings = ledger.get("findings", [])
-    assert {f.get("id") for f in findings} == REQUIRED
+    ids = [f.get("id") for f in findings]
+    assert len(ids) == len(set(ids)) and REQUIRED <= set(ids)
+    assert all(isinstance(item, str) and item.strip() for item in ids)
     unresolved_source = 0
     external_pending = 0
     for f in findings:
@@ -38,8 +40,15 @@ def inspect(root: Path, ledger: dict) -> tuple[int, int]:
         assert f.get("surface") in SOFTWARE | EXTERNAL
         assert isinstance(f.get("summary"), str) and len(f["summary"]) >= 40
         assert f.get("evidence") and f.get("checks") and f.get("test_suite")
+        decision = f.get("disposition", {})
+        for field in ("reviewer", "date", "build", "rationale", "verification"):
+            assert isinstance(decision.get(field), str) and decision[field].strip(), (f["id"], field)
+        assert date.fromisoformat(decision["date"]).isoformat() == decision["date"]
+        assert len(decision["rationale"]) >= 40 and len(decision["verification"]) >= 10
+        if f["status"] in {"false_positive", "not_applicable"}:
+            assert decision["rationale"] != f["summary"], "Specific exclusion justification required"
         if f["surface"] in SOFTWARE:
-            if f["severity"] in {"high", "critical"} and f["status"] != "mitigated":
+            if f["severity"] in {"high", "critical", "unknown"} and f["status"] == "unresolved":
                 unresolved_source += 1
             assert f["status"] != "deployment_verification_pending"
         else:
@@ -64,7 +73,6 @@ def main():
     source, external = inspect(ROOT, ledger)
     # Negative regressions: an unresolved high finding must not pass, and
     # an unverified hosted risk must never be silently marked mitigated.
-    import copy
     broken = copy.deepcopy(ledger)
     next(f for f in broken["findings"] if f["id"] == "MAILQUEUE-GLOBAL-ACL")["status"] = "unresolved"
     assert inspect(ROOT, broken)[0] == 1
@@ -84,6 +92,35 @@ def main():
         pass
     else:
         raise AssertionError("Missing mitigation guard accepted")
+    # New findings are allowed, but duplicate IDs and undocumented exclusions are not.
+    broken = copy.deepcopy(ledger)
+    finding = copy.deepcopy(broken["findings"][0])
+    finding["id"] = "NEW-CRITICAL-FIXTURE"
+    finding["severity"] = "critical"
+    finding["status"] = "unresolved"
+    broken["findings"].append(finding)
+    assert inspect(ROOT, broken)[0] == 1
+    for status in ("false_positive", "not_applicable"):
+        finding["status"] = status
+        try:
+            inspect(ROOT, broken)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError("Undocumented exclusion accepted")
+        finding["disposition"]["rationale"] = (
+            "Synthetic fixture: the reported execution path is absent from the shipped source."
+        )
+        assert inspect(ROOT, broken)[0] == 0
+        finding["disposition"]["rationale"] = finding["summary"]
+    broken["findings"].pop()
+    broken["findings"].append(copy.deepcopy(broken["findings"][0]))
+    try:
+        inspect(ROOT, broken)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("Duplicate finding accepted")
     print(f"SEC-P2 reviewed: {len(ledger['findings'])} findings, "
           f"{source} unresolved critical/high source, "
           f"{external} externally gated findings")
