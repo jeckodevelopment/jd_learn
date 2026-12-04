@@ -288,8 +288,15 @@ if ($mode === 'cleanup') {
     if (!unlink($retryBlob) || !mkdir($retryBlob, 0700)) {
         throw new \RuntimeException('Could not simulate a blocked cleanup target.');
     }
-    $runCleanup = static function () use ($app, $record): int {
-        $task = new \Joomla\Component\Scheduler\Administrator\Task\Task(clone $record);
+    $runCleanup = static function () use ($app, $option): int {
+        // Joomla's Task constructor decodes params in place; build a fresh record on every run.
+        $record = (object) [
+            'id' => 0,
+            'type' => 'jlms.materials.cleanup',
+            'params' => '{"limit":100}',
+            'taskOption' => $option,
+        ];
+        $task = new \Joomla\Component\Scheduler\Administrator\Task\Task($record);
         $event = new \Joomla\Component\Scheduler\Administrator\Event\ExecuteTaskEvent(
             'onExecuteTask',
             ['subject' => $task, 'params' => (object) ['limit' => 100]]
