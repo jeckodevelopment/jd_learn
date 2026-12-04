@@ -107,9 +107,13 @@ final class AssociationHelper
                     continue;
                 }
             }
+            // Preserve only the supported courses-only teacher layout across languages.
+            $layout = $teacherView && $app->getInput()->getCmd('layout', 'default') === 'courses'
+                ? '&layout=courses' : '';
             // Never carry a source Itemid, enrollment, lesson or attempt into another language.
             $links[$tag] = 'index.php?option=com_jlms&view=' . $view
-                . ($view === 'categories' ? '&parent_id=' : '&id=') . (int) $item->id . '&lang=' . rawurlencode($tag);
+                . ($view === 'categories' ? '&parent_id=' : '&id=') . (int) $item->id
+                . $layout . '&lang=' . rawurlencode($tag);
         }
         return $links;
     }
