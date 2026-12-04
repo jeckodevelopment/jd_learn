@@ -55,3 +55,7 @@ Il test di cambio secret è limitato al processo CI isolato: il ripristino in me
 ## CERT-I — seconda tranche candidata
 
 La PR #1235 è integrata (CI #47346055266, quattro job verdi): il recupero con secret differente è verificato su Joomla disposable. La riconciliazione del criterio resta separata. La seconda tranche esercita la diagnosi e il rifiuto della rigenerazione puntuale e massiva con PDF e logo storico mancanti, conservando integralmente il documento. Estende AUT-04 alla copia, rimozione e ripristino del PNG storico insieme a SQL e PDF cifrato, confrontando i checksum. Il secret dell'installazione disposable resta invariato durante AUT-04; il backup del secret reale deve essere conservato separatamente e protetto. Nessun collaudo di produzione dichiarato.
+
+## CERT-I — regressione HTTP conclusiva candidata
+
+La PR #1236 è integrata (CI #47355703741, quattro job verdi). La regressione finale verifica l'apertura reale della diagnostica e del dettaglio dei job storici attraverso HTTP; corregge la chiamata alla API Joomla di traduzione dello stato del job. I cataloghi runtime IT/EN contengono già le chiavi di diagnostica e recupero massivo. La riconciliazione del criterio key_change_recovery resta separata; l'accettazione manuale Joomla non è dichiarata.
