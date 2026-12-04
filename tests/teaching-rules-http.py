@@ -109,6 +109,18 @@ try:
   expect('no-store' in error_meta.get('Cache-Control', '') and 'private' in error_meta.get('Cache-Control', ''), 'Error response remains private and uncached')
   if status == 405:
    expect(error_meta.get('Allow') == 'GET, HEAD', 'Method error advertises the accepted download methods')
+ # CERT-I: exercise the actual recovery diagnostics and historical job detail over HTTP.
+ diagnostics = '/administrator/index.php?option=com_jlms&view=dashboard&layout=diagnostics&cert_integrity=1'
+ _, diagnostic_html = request(diagnostics)
+ expect('id="jlms-certificate-integrity"' in diagnostic_html, 'Certificate integrity section renders')
+ expect('id="jlms-certificate-bulk-recovery"' in diagnostic_html, 'Bulk recovery section renders')
+ expect('COM_JLMS_CERT_INTEGRITY_TITLE' not in diagnostic_html, 'Integrity title is translated')
+ expect('COM_JLMS_CERT_BULK_TITLE' not in diagnostic_html, 'Bulk recovery title is translated')
+ job_links = [link for link in Page(diagnostic_html).links if 'cert_job_id' in parse_qs(urlparse(link).query)]
+ expect(bool(job_links), 'Historical recovery jobs are linked')
+ _, job_html = request(urljoin('/administrator/', job_links[0]))
+ expect('id="jlms-certificate-bulk-recovery"' in job_html, 'Historical recovery job detail renders')
+ expect('COM_JLMS_CERT_BULK_STATUS_LINE' not in job_html, 'Recovery job detail status is translated')
  path='/administrator/index.php?option=com_jlms&view=curriculum&id='+str(f['course'])+'&version_id='+str(f['version'])+'&edit_rules=1'
  before=state();_,html=request(path);command=form(html,'curriculum.saveTeachingRules')
  expect('id="jlms-teaching-rules-form"' in html and command['fields']['jform[video_threshold]']=='50.25','Native form shows exact persisted threshold')
