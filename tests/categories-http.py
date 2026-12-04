@@ -4,7 +4,7 @@ import runpy
 verify_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify']
 from urllib.request import build_opener, HTTPCookieProcessor
 from urllib.error import HTTPError
-from urllib.parse import urljoin, urlencode
+from urllib.parse import urljoin, urlencode, urlsplit, parse_qs
 from http.cookiejar import CookieJar
 from html.parser import HTMLParser
 import json, os, re, subprocess, sys, time
@@ -24,7 +24,7 @@ class Page(HTMLParser):
    self.meta[a.get('property') or a.get('name')] = a['content']
   if 'id' in a:self.ids.append(a['id'])
   if tag=='a' and 'href' in a:self.anchor=a|{'text':''};self.links.append(self.anchor)
-  if tag=='form':self.form={'action':a.get('action',''),'fields':{}};self.forms.append(self.form)
+  if tag=='form':self.form={'id':a.get('id',''),'action':a.get('action',''),'fields':{}};self.forms.append(self.form)
   if tag=='input' and self.form is not None and 'name' in a:self.form['fields'][a['name']]=a.get('value','')
  def handle_data(self,data):
   if self.anchor is not None:self.anchor['text']+=data
@@ -39,6 +39,17 @@ def expect(ok,message):
  global checks
  if not ok:raise RuntimeError(message)
  checks+=1
+def submit_catalog_filter(url,html,form_id,search):
+ form=next(x for x in Page(html).forms if x['id']==form_id)
+ action=urlsplit(urljoin(url,form['action']))
+ fields=form['fields']|{'filter[search]':search}
+ query=parse_qs(action.query)
+ for name in ('Itemid','lang'):
+  if name in query:
+   expect(fields.get(name)==query[name][0], 'GET catalog filter preserves routed '+name)
+ # Browser GET submission replaces the action query string.
+ target=action._replace(query=urlencode(fields),fragment='').geturl()
+ return get(target)
 def denied(path):
  try:get(path)
  except HTTPError as e:return e.code==404
@@ -53,8 +64,11 @@ try:
   changed,count=re.subn(r'public\s+\$sef\s*=\s*[^;]+;',f'public $sef = {sef};',original)
   if count!=1:raise RuntimeError('SEF fixture missing')
   config.write_text(changed)
-  _,catalog_page=get('/index.php?option=com_jlms&view=courses&lang=en')
+  catalog_url,catalog_page=get('/index.php?option=com_jlms&view=courses&lang=en')
   expect(verify_dom(catalog_page, root='jlms-courses', scoped_class='jlms-course-card') > 0, 'UI-07: catalog CSS customization and unique IDs verified in real Joomla HTML')
+  _,catalog_filtered=submit_catalog_filter(catalog_url,catalog_page,'jlms-catalog-filters','taxonomy-visible-course')
+  expect('id="jlms-courses"' in catalog_filtered and 'taxonomy-visible-course' in catalog_filtered
+   and 'taxonomy-corso-italiano' not in catalog_filtered,'Catalog GET filter preserves language and visible result')
   # CORE-01: only an absent or explicitly zero parent selects the root.
   # Malformed and overflowing IDs must never alias an accessible category.
   for bad_parent in ('-1', 'not-a-number', '999999999999999999999999999999999'):
@@ -68,11 +82,14 @@ try:
   expect(verify_dom(root_page, root='jlms-categories', scoped_class='jlms-category-card') > 0, 'UI-07: public category index preserves scoped cards and unique IDs')
   category_link=next(a['href'] for a in Page(root_page).links if a['text'].strip()=='Taxonomy English')
   if sef:expect('taxonomy-menu-category-en' in category_link,'native category menu selected by router')
-  _,menu_page=get(category_link)
+  menu_url,menu_page=get(category_link)
   expect('id="jlms-category"' in menu_page and 'Taxonomy English' in menu_page,'native category menu opens correct view')
   # CORE-07: both the menu-selected and the legacy numeric category URL
   # must resolve the same accessible content in either Joomla SEF mode.
   en_menu=f['menus']['taxonomy-menu-category-en']
+  _,category_filtered=submit_catalog_filter(menu_url,menu_page,'jlms-category-catalog-filters','taxonomy-visible-course')
+  expect('id="jlms-category"' in category_filtered and 'taxonomy-visible-course' in category_filtered
+   and 'itemid-'+str(en_menu) in category_filtered,'Category GET filter preserves content and actual Joomla menu')
   routed='/index.php?option=com_jlms&view=category&id='+str(f['en'])+'&lang=en&Itemid='+str(en_menu)
   _,routed_page=get(routed)
   expect('id="jlms-category"' in routed_page and 'Taxonomy English' in routed_page,
