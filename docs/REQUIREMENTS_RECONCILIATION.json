@@ -5,8 +5,8 @@
   "ci_run": 46169236261,
   "counts": {
     "Stato implementazione": {
-      "Completata": 54,
-      "Parziale": 171,
+      "Completata": 55,
+      "Parziale": 170,
       "Non iniziata": 24
     },
     "Perimetro 1.0.0": {
@@ -24,8 +24,8 @@
     }
   },
   "implementation_progress": {
-    "percent": 68.12,
-    "development_evidence_floor_percent": 68.12,
+    "percent": 68.27,
+    "development_evidence_floor_percent": 68.27,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -90,11 +90,11 @@
         "label": "Materiali, quiz e attestati",
         "requirements": 17,
         "weight_percent": 7.94,
-        "development_evidence_floor_percent": 83.33,
+        "development_evidence_floor_percent": 85.29,
         "manual_acceptance_coverage_percent": 17.65,
         "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
-        "unverifiable_criteria": 9,
+        "unverifiable_criteria": 8,
         "unassessed_criteria": 0
       },
       {
@@ -151,7 +151,7 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 68.12
+        "percent": 68.27
       },
       {
         "id": "manual_acceptance",
