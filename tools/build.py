@@ -16,6 +16,9 @@ if args.release_version and tuple(map(int,args.release_version.split('.'))) <= t
 # Package acceptance must be blocked even when invoked outside GitHub Actions.
 from provider_doc_gate import validate_provider_guides
 validate_provider_guides(ROOT)
+# SECDEV-07: enforce the findings ledger even for direct package builds.
+subprocess.run([__import__("sys").executable, str(ROOT/"tests/sec-p2-findings-gate.py")], check=True,
+               stdout=subprocess.DEVNULL)
 OUTPUT_VERSION=args.release_version or VERSION
 def source_date():
     if args.release_date:
