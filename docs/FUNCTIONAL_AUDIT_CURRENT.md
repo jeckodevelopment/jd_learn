@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **570**.
+- Implementati: **571**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **188**.
+- Esaminati con esito non verificabile: **187**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -447,10 +447,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/RELEASE_SCOPE_MATRIX.md#L1-L25](../docs/RELEASE_SCOPE_MATRIX.md#L1-L25)
   - [docs/PUBLICATION.md#L27-L54](../docs/PUBLICATION.md#L27-L54)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
-- `EDGE-02/criterion_01` — Anteprima e consultazione. L'anteprima editoriale e la modalità di consultazione hanno gate e test mirati; il criterio complessivo richiede la verifica di ogni vista e assenza di effetti persistenti in tutti i contenuti previsti.
-  - [docs/PUBLICATION.md#L27-L54](../docs/PUBLICATION.md#L27-L54)
-  - [tests/joomla-publication.php#L203-L211](../tests/joomla-publication.php#L203-L211)
-  - [docs/QA_TESTBOOK.md#L579-L583](../docs/QA_TESTBOOK.md#L579-L583)
 - `EDGE-04/criterion_01` — Percorso aggregato. Il servizio aggrega progressi e accesso di un percorso, ma la verifica di tutte le varianti dell'esperienza aggregata e delle relative esclusioni 1.0.0 non è attestata integralmente.
   - [component/administrator/src/Application/PathwayProgress.php#L1-L40](../component/administrator/src/Application/PathwayProgress.php#L1-L40)
   - [component/administrator/src/Application/PathwayService.php#L1-L40](../component/administrator/src/Application/PathwayService.php#L1-L40)
@@ -1503,6 +1499,13 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/site/src/Controller/CertificateController.php#'COM_JLMS_LEARNING_DENIED'](../component/site/src/Controller/CertificateController.php)
   - [tests/joomla-dashboard.php#blocked Joomla account cannot use old direct certificate download URL](../tests/joomla-dashboard.php)
   - [tests/joomla-dashboard.php#reactivated Joomla account can list the same immutable certificate](../tests/joomla-dashboard.php)
+- `EDGE-02/criterion_01` — Anteprima e consultazione. Anteprima pubblica Testo/Documento con opt-in di corso e lezione, accesso editoriale e consultazione iscritta implementati. La candidata aggiunge controllo ID canonici e scope corso/versione corrente sui metadati allegati; confronto delle impronte delle righe didattiche e attestati prima/dopo anteprime e dinieghi. La consultazione non assegna credito o attestati e il video non apre sessioni di tracking. Collaudo manuale AC-78 separato.
+  - [component/site/src/Model/LessonpreviewModel.php#CurriculumService::id](../component/site/src/Model/LessonpreviewModel.php)
+  - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList](../component/administrator/src/Application/MaterialService.php)
+  - [tests/joomla-publication.php#EDGE-02 public preview reads and rejected requests leave learning and certificate rows unchanged](../tests/joomla-publication.php)
+  - [tests/materials-http.py#Public lesson attachment metadata rejects a foreign course scope](../tests/materials-http.py)
+  - [tests/joomla-teaching-rules.php#Consultation enrollment exposes no progress or course completion](../tests/joomla-teaching-rules.php)
+  - [docs/EDGE01_EDGE02_SOFTWARE_CLOSEOUT.md#EDGE-02](../docs/EDGE01_EDGE02_SOFTWARE_CLOSEOUT.md)
 - `EDGE-02/criterion_02` — Anteprime pubbliche solo per lezioni marcate e corso configurato. Il servizio richiede versione pubblica corrente, flag di corso, lezione testuale esplicitamente marcata e disponibilità valida.
   - [component/administrator/src/Application/CatalogService.php#public function publicLessonPreview](../component/administrator/src/Application/CatalogService.php)
   - [tests/joomla-publication.php#publicLessonPreview](../tests/joomla-publication.php)

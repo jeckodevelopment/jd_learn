@@ -7172,18 +7172,24 @@
       {
         "id": "criterion_01",
         "label": "Anteprima e consultazione",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/PUBLICATION.md",
+          "component/site/src/Model/LessonpreviewModel.php",
+          "component/administrator/src/Application/MaterialService.php",
           "tests/joomla-publication.php",
-          "docs/QA_TESTBOOK.md"
+          "tests/materials-http.py",
+          "tests/joomla-teaching-rules.php",
+          "docs/EDGE01_EDGE02_SOFTWARE_CLOSEOUT.md"
         ],
         "review": {
-          "reason": "L'anteprima editoriale e la modalità di consultazione hanno gate e test mirati; il criterio complessivo richiede la verifica di ogni vista e assenza di effetti persistenti in tutti i contenuti previsti.",
+          "reason": "Anteprima pubblica Testo/Documento con opt-in di corso e lezione, accesso editoriale e consultazione iscritta implementati. La candidata aggiunge controllo ID canonici e scope corso/versione corrente sui metadati allegati; confronto delle impronte delle righe didattiche e attestati prima/dopo anteprime e dinieghi. La consultazione non assegna credito o attestati e il video non apre sessioni di tracking. Collaudo manuale AC-78 separato.",
           "references": [
-            "docs/PUBLICATION.md#L27-L54",
-            "tests/joomla-publication.php#L203-L211",
-            "docs/QA_TESTBOOK.md#L579-L583"
+            "component/site/src/Model/LessonpreviewModel.php#CurriculumService::id",
+            "component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList",
+            "tests/joomla-publication.php#EDGE-02 public preview reads and rejected requests leave learning and certificate rows unchanged",
+            "tests/materials-http.py#Public lesson attachment metadata rejects a foreign course scope",
+            "tests/joomla-teaching-rules.php#Consultation enrollment exposes no progress or course completion",
+            "docs/EDGE01_EDGE02_SOFTWARE_CLOSEOUT.md#EDGE-02"
           ]
         }
       },
