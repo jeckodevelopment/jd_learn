@@ -368,3 +368,53 @@ await unrelatedLesson.stop(false);
 await unrelatedLesson.destroy();
 delete globalThis.__jlmsLessonBegin;
 console.log(JSON.stringify({video_lesson_begin_serialization_checks:5,status:'passed'}));
+
+// PRO-05: failure of any supported player must not turn a tracked lesson into
+// a manual completion, nor allow a late ended event to award progress.
+for (const provider of ['youtube', 'vimeo', 'cloudflarestream', 'html5']) {
+  for (const phase of ['grant', 'adapter', 'playback']) {
+    const requests = [];
+    let emit;
+    const failureLesson = new VideoLesson({
+      ...config, policy:'embed', provider,
+      labels:{...config.labels,startup_request:'request failed',startup_provider:'player failed'},
+    }, root, async (url, options) => {
+      requests.push(url);
+      if (url === '/playback' && phase === 'grant') {
+        return {ok:false,status:503,json:async()=>({success:false})};
+      }
+      if (url === '/playback') {
+        return {ok:true,json:async()=>({success:true,data:{
+          provider, session_id:'failure-session', source_revision:1,
+          duration_ms:10000, tracking:true, options:{},
+        }})};
+      }
+      throw Error('A failed player must not request completion or save progress');
+    }, async () => ({create:async (_mount, _grant, onEvent) => {
+      if (phase === 'adapter') throw Error('simulated adapter failure');
+      emit = onEvent;
+      return {sample:async()=>({position_ms:0,duration_ms:10000,rate_milli:1000,playing:false}),destroy(){}};
+    }}));
+    await failureLesson.start();
+    if (phase === 'playback') {
+      assert.equal(failureLesson.stopped,false);
+      emit('error');
+      // Allow the asynchronous teardown to finish before simulating a stale
+      // callback from an SDK whose playback session has already been stopped.
+      await new Promise(resolve=>setTimeout(resolve,0));
+      emit('ended');
+      await failureLesson.chain;
+    }
+    assert.equal(failureLesson.stopped,true,provider + ': ' + phase);
+    assert.equal(failureLesson.tracking,false,provider + ': tracking stops');
+    assert.deepEqual(requests,['/playback'],provider + ': no progress/completion write');
+    assert.equal(elements['#jlms-youtube-finish'].hidden,true);
+    assert.equal(elements['#jlms-player-status'].textContent,
+      phase === 'grant' ? 'request failed' : 'player failed');
+    // Teardown must not turn this deliberately failed session into a save.
+    failureLesson.session=null;
+    failureLesson.queue=[];
+    await failureLesson.destroy();
+  }
+}
+console.log(JSON.stringify({provider_failure_checks:12,status:'passed',environment:'common player lifecycle with SDK doubles'}));
