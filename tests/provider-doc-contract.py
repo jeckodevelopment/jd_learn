@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """PBASE-02: provider-local README coverage tied to distributed Joomla manifest fields."""
 from pathlib import Path
+from re import findall
 from tempfile import TemporaryDirectory
 from shutil import copy2
 import sys
@@ -22,7 +23,6 @@ for name in ("youtube", "vimeo", "cloudflarestream", "html5"):
     assert "collaudo" in guide.lower()
 # PBASE-03: the operational index links every role guide, provider guide,
 # approved contract, example and relevant automated checks to real files.
-from re import findall
 index = ROOT / "docs/VIDEO_PROVIDER_ROLES_1.0.0.md"
 guide_index = index.read_text(encoding="utf-8")
 for section in ("## Amministratore", "## Autore", "## Sviluppatore",
