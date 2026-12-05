@@ -9576,54 +9576,57 @@
       {
         "id": "criterion_01",
         "label": "I task HTTP core della matrice RELEASE_SCOPE_MATRIX.md sono documentati e raggiungibili",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/services/provider.php",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/http-core-contracts.py",
+          "tests/http-smoke.py",
+          "docs/HTTP_CORE_CONTRACTS_1.0.0.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a i task http core della matrice release_scope_matrix.md sono documentati e raggiungibili, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Censimento eseguibile dei 120 task effettivi nei 37 controller, classificazione disgiunta e confronto esatto con allowlist SEC-P1; raggiungibilità del dispatch verificata con richieste reali e regressioni per famiglia. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "component/administrator/services/provider.php#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/http-core-contracts.py#assert set.union(*groups) == actual",
+            "tests/http-smoke.py#http_core_contract_probes",
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md### Inventario effettivo e confine"
           ]
         }
       },
       {
         "id": "criterion_02",
         "label": "Le richieste dirette rispettano autenticazione e autorizzazione per oggetto",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/services/provider.php",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/learning-http.py",
+          "tests/joomla-learning.php",
+          "tests/joomla-manual-enrollment.php",
+          "tests/materials-http.py",
+          "tests/http-smoke.py"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a le richieste dirette rispettano autenticazione e autorizzazione per oggetto, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Accesso corrente e controllo oggetto separati dal trasporto: regressioni di ownership e revoca in sessione, ACL per corso, rifiuto cross-course di materiali e replay amministrativo revocato. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "component/administrator/services/provider.php#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/learning-http.py#group_revocation_same_session",
+            "tests/joomla-learning.php#current group revocation overrides cached identity",
+            "tests/joomla-manual-enrollment.php#revoked operator cannot replay",
+            "tests/materials-http.py#download.rsplit('&id=',1)[0]+'&id='+str(foreign_id)",
+            "tests/http-smoke.py#Delegated restore and publish leave denied sibling intact"
           ]
         }
       },
       {
         "id": "criterion_03",
         "label": "I metodi e codici di errore sono coerenti con il trasporto Joomla MVC",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/services/provider.php",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/http-core-contracts.py",
+          "docs/HTTP_CORE_CONTRACTS_1.0.0.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a i metodi e codici di errore sono coerenti con il trasporto joomla mvc, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Matrice trasversale dei metodi e degli stati 403/404/405; errori JSON con codice controllato e correlazione, convenzioni native per HTML e file. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "component/administrator/services/provider.php#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/http-core-contracts.py#assert status == expected",
+            "tests/http-core-contracts.py#HTTP error correlation must be fresh",
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md### Errori, cache e protezione"
           ]
         }
       }
@@ -9632,18 +9635,18 @@
       {
         "id": "criterion_01",
         "label": "Trasporto Joomla",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "component/administrator/services/provider.php",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/http-core-contracts.py",
+          "tests/http-smoke.py"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a trasporto joomla, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Trasporto MVC integrato con factory, dispatcher e sessione Joomla. Il gate censisce i task e verifica che le famiglie abbiano regressioni installate nella CI. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "component/administrator/services/provider.php#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "component/administrator/services/provider.php#ComponentDispatcherFactory",
+            "tests/http-core-contracts.py#Missing installed regression:",
+            "tests/http-smoke.py#http_core_contract_probes"
           ]
         }
       },
@@ -9684,18 +9687,18 @@
       {
         "id": "criterion_04",
         "label": "Il catalogo delle azioni non introduce gateway pagamento, servizi account paralleli o un cron pubblico",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/services/provider.php",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/HTTP_CORE_CONTRACTS_1.0.0.md",
+          "tests/http-core-contracts.py",
+          "tests/sec-p1-cross-surface-gate.py"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a il catalogo delle azioni non introduce gateway pagamento, servizi account paralleli o un cron pubblico, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Catalogo effettivo senza API esterna, account paralleli, pagamento o cron pubblico; plugin e task Scheduler censiti dal gate SEC-P1, perimetro Web Services differito. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "component/administrator/services/provider.php#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md#Non è introdotto alcun nuovo endpoint REST, account, gateway pagamento o cron pubblico.",
+            "tests/http-core-contracts.py#assert set.union(*groups) == actual",
+            "tests/sec-p1-cross-surface-gate.py#SEC-P1 plugin/task/media review gate"
           ]
         }
       }
@@ -9704,108 +9707,112 @@
       {
         "id": "criterion_01",
         "label": "Metodi e policy",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/services/provider.php",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/http-core-contracts.py"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a metodi e policy, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Policy per task riconciliata con le allowlist; controllo di metodo, CSRF, dispatch, cache e stato persistito delle richieste negate. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "component/administrator/services/provider.php#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/http-core-contracts.py#assert set.union(*groups) == actual",
+            "tests/http-core-contracts.py#assert status == expected",
+            "tests/http-core-contracts.py#HTTP rejected requests changed persisted JD Learn state"
           ]
         }
       },
       {
         "id": "criterion_02",
         "label": "GET per letture, POST per azioni/mutazioni nel trasporto MVC, sessione Joomla, permessi backend e CSRF su POST",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/services/provider.php",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/HTTP_CORE_CONTRACTS_1.0.0.md",
+          "tests/http-core-contracts.py",
+          "tests/sec-p1-controller-gates.py"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a get per letture, post per azioni/mutazioni nel trasporto mvc, sessione joomla, permessi backend e csrf su post, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "96 azioni POST, 13 letture/link, un task a doppio metodo e 10 azioni native Joomla; rifiuti di metodo e CSRF verificati sul dispatch reale. Eccezioni editoriali e consenso monouso documentate; nessuna mutazione didattica GET. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "component/administrator/services/provider.php#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md#| 96 task di azione |",
+            "tests/http-core-contracts.py#check_probe(client, task, \"POST\", 403)",
+            "tests/http-core-contracts.py#check_probe(client, task, \"GET\", 405)",
+            "tests/sec-p1-controller-gates.py#missing explicit CSRF guard"
           ]
         }
       },
       {
         "id": "criterion_03",
         "label": "Tutti gli endpoint controllano oggetto e accesso correnti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/services/provider.php",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/learning-http.py",
+          "tests/joomla-learning.php",
+          "tests/http-smoke.py",
+          "tests/materials-http.py",
+          "tests/joomla-manual-enrollment.php"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a tutti gli endpoint controllano oggetto e accesso correnti, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Revisione del perimetro core con i gate di dispatch, servizi applicativi e regressioni di autorizzazione corrente, scoping per oggetto e revoca; il controllo negativo di trasporto non sostituisce le prove ACL specifiche. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "component/administrator/services/provider.php#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/learning-http.py#group_revocation_same_session",
+            "tests/joomla-learning.php#viewing-level revocation blocks completion replay before any write",
+            "tests/http-smoke.py#Delegated restore and publish leave denied sibling intact",
+            "tests/materials-http.py#download.rsplit('&id=',1)[0]+'&id='+str(foreign_id)",
+            "tests/joomla-manual-enrollment.php#revoked operator cannot replay"
           ]
         }
       },
       {
         "id": "criterion_04",
         "label": "GET non modifica voti, iscrizioni o completamenti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/services/provider.php",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/joomla-quiz-deadline.php",
+          "tests/http-core-contracts.py",
+          "docs/QUIZ_RUNTIME.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a get non modifica voti, iscrizioni o completamenti, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "GET quiz.state non materializza più la scadenza; confronto di tentativo e iscrizione prima/dopo la lettura, POST protetto e worker per la transizione; confronto delle impronte DB per richieste negate. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "component/administrator/services/provider.php#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/joomla-quiz-deadline.php#HTTP-03 expired attempt GET state is read-only",
+            "tests/http-core-contracts.py#HTTP rejected requests changed persisted JD Learn state",
+            "docs/QUIZ_RUNTIME.md#GET è di sola lettura"
           ]
         }
       },
       {
         "id": "criterion_05",
         "label": "Errori con stato HTTP, codice applicativo e correlazione senza informazioni riservate",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/services/provider.php",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/http-core-contracts.py",
+          "tests/learning-http.py",
+          "docs/HTTP_CORE_CONTRACTS_1.0.0.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a errori con stato http, codice applicativo e correlazione senza informazioni riservate, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Errori dei sette handler JSON con schema ridotto code/request_id, identificativi freschi e status HTTP coerenti; risposte HTML/raw con convenzioni Joomla, redazione eccezioni. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "component/administrator/services/provider.php#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/http-core-contracts.py#HTTP error correlation must be fresh",
+            "tests/http-core-contracts.py#assert status == expected",
+            "tests/learning-http.py#HTTP-03/05 JSON error exposes only code and opaque server correlation ID",
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md### Errori, cache e protezione"
           ]
         }
       },
       {
         "id": "criterion_06",
         "label": "Dati personali e token non in cache condivisa",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/services/provider.php",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/http-core-contracts.py",
+          "tests/materials-http.py",
+          "docs/HTTP_CORE_CONTRACTS_1.0.0.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a dati personali e token non in cache condivisa, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "No-store verificato per le richieste della matrice, prima del dispatch amministrativo, e per i download protetti. Configurazioni di cache e reverse proxy effettivi restano collaudo. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "component/administrator/services/provider.php#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/http-core-contracts.py#HTTP cache policy:",
+            "tests/materials-http.py#Protected response headers applied",
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md#Dispatch amministrativi e site impostano private, no-store"
           ]
         }
       }
@@ -9814,54 +9821,59 @@
       {
         "id": "criterion_01",
         "label": "Le azioni HTTP core mantengono idempotenza dove richiesta",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/QUIZ_RUNTIME.md",
-          "component/administrator/src/Application/QuizAttemptService.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/joomla-learning.php",
+          "tests/joomla-video.php",
+          "tests/quiz-attempts-http.py",
+          "tests/joomla-quiz-deadline.php",
+          "tests/joomla-manual-enrollment.php"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a le azioni http core mantengono idempotenza dove richiesta, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Replay idempotenti in quiz e video, ammissione ripetuta, settlement esplicito di scadenza idempotente e revoca che prevale sul replay. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "docs/QUIZ_RUNTIME.md#L1-L25",
-            "component/administrator/src/Application/QuizAttemptService.php#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/joomla-learning.php#HTTP-04 later admission reuses the concurrent result",
+            "tests/joomla-video.php#identical batch replay",
+            "tests/quiz-attempts-http.py#HTTP submit replay idempotent",
+            "tests/joomla-quiz-deadline.php#HTTP-04 explicit expiry settlement is idempotent",
+            "tests/joomla-manual-enrollment.php#revoked operator cannot replay"
           ]
         }
       },
       {
         "id": "criterion_02",
         "label": "Scritture concorrenti non creano iscrizioni o progressi duplicati",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/QUIZ_RUNTIME.md",
-          "component/administrator/src/Application/QuizAttemptService.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/joomla-learning.php",
+          "tests/joomla-manual-enrollment.php"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a scritture concorrenti non creano iscrizioni o progressi duplicati, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Race della prima ammissione con chiavi indipendenti e completamenti concorrenti senza duplicazioni; capacità edizione verificata da due processi. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "docs/QUIZ_RUNTIME.md#L1-L25",
-            "component/administrator/src/Application/QuizAttemptService.php#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/joomla-learning.php#HTTP-04 concurrent admission returns one enrollment across independent keys",
+            "tests/joomla-learning.php#concurrent duplicate completion counts once and rounds down",
+            "tests/joomla-manual-enrollment.php#simultaneous capacity boundary cannot overbook"
           ]
         }
       },
       {
         "id": "criterion_03",
         "label": "Errori e retry preservano lo stato consistente dell'oggetto",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/QUIZ_RUNTIME.md",
-          "component/administrator/src/Application/QuizAttemptService.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/joomla-learning.php",
+          "tests/joomla-manual-enrollment.php",
+          "tests/http-core-contracts.py",
+          "tests/joomla-quiz-deadline.php"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a errori e retry preservano lo stato consistente dell'oggetto, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Rollback su chiave conflittuale e fallimento audit, consistenza delle mutazioni ritentate e assenza di variazioni persistite sulle richieste negate. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "docs/QUIZ_RUNTIME.md#L1-L25",
-            "component/administrator/src/Application/QuizAttemptService.php#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/joomla-learning.php#conflicting start rolls back new enrollment",
+            "tests/joomla-manual-enrollment.php#audit failure rolls back subject enrollment and receipt",
+            "tests/http-core-contracts.py#HTTP rejected requests changed persisted JD Learn state",
+            "tests/joomla-quiz-deadline.php#HTTP-04 explicit expiry settlement is idempotent"
           ]
         }
       }
@@ -9870,18 +9882,19 @@
       {
         "id": "criterion_01",
         "label": "Le risposte HTTP core non espongono segreti né risorse protette",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/services/provider.php",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/learning-http.py",
+          "tests/materials-http.py",
+          "tests/quiz-attempts-http.py"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a le risposte http core non espongono segreti né risorse protette, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Proiezioni JSON ridotte in errore, risorse protette non raggiungibili direttamente, isolamento tra proprietari, nessun accesso al file privato su URL diretto. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "component/administrator/services/provider.php#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/learning-http.py#HTTP-03/05 JSON error exposes only code and opaque server correlation ID",
+            "tests/materials-http.py#request(guest,'/private-materials/'",
+            "tests/materials-http.py#Protected response headers applied",
+            "tests/quiz-attempts-http.py#Start returns public snapshots only"
           ]
         }
       },
@@ -9908,18 +9921,20 @@
       {
         "id": "criterion_03",
         "label": "Errori applicativi espongono codici controllati, senza dettagli privati",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/services/provider.php",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/http-core-contracts.py",
+          "tests/learning-http.py",
+          "component/administrator/src/Controller/CoursemessageController.php",
+          "docs/HTTP_CORE_CONTRACTS_1.0.0.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a errori applicativi espongono codici controllati, senza dettagli privati, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Codici controllati e identificativi casuali distinti; correzione della gestione dei metodi/CSRF per comunicazioni corso senza esporre eccezioni raw. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "component/administrator/services/provider.php#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/http-core-contracts.py#HTTP error correlation must be fresh",
+            "tests/learning-http.py#HTTP-03/05 JSON error returns the controlled application code",
+            "component/administrator/src/Controller/CoursemessageController.php#JINVALID_TOKEN_NOTICE",
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md### Errori, cache e protezione"
           ]
         }
       }
@@ -9928,18 +9943,20 @@
       {
         "id": "criterion_01",
         "label": "Contratti HTTP core verificati con test positivi e negativi",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/http-core-contracts.py",
+          "tests/http-smoke.py",
+          "docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json",
+          "docs/HTTP_CORE_CONTRACTS_1.0.0.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a contratti http core verificati con test positivi e negativi, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Matrice negativa completa per le classi di metodo e dispatch censite, collegata alle suite positive/negative dei flussi core; 29 casi limite tracciati, inclusa HTTP06-29. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "tests/http-core-contracts.py#assert set.union(*groups) == actual",
+            "tests/http-smoke.py#http_core_contract_probes",
+            "docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json#HTTP06-29",
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md### Matrice automatica e invarianti"
           ]
         }
       },

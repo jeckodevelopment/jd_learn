@@ -16,7 +16,7 @@ Il catalogo proposto nella specifica non è un'API distribuita. Il registro eseg
 
 ## Matrice automatica e invarianti
 
-La CI esegue `tests/http-smoke.py` sul Joomla installato; questo richiama `run_probes` in `tests/http-core-contracts.py`. I 242 probe negativi attesi usano una sessione operatore per il backend e una sessione ospite per il site, verificano stato HTTP e no-store; per JSON verificano anche schema, codice controllato e identificativo di correlazione distinto. Il confronto delle impronte dello stato persistito delle tabelle JD Learn prima e dopo l'intera sequenza rifiutata rileva mutazioni accidentali senza stampare contenuti. Questo non è un test positivo di ogni singola azione né una matrice esaustiva ruolo × oggetto × hosting.
+La CI esegue `tests/http-smoke.py` sul Joomla installato; questo richiama `run_probes` in `tests/http-core-contracts.py`. I 242 probe negativi superati su ciascun database usano una sessione operatore per il backend e una sessione ospite per il site, verificano stato HTTP e no-store; per JSON verificano anche schema, codice controllato e identificativo di correlazione distinto. Il confronto delle impronte dello stato persistito delle tabelle JD Learn prima e dopo l'intera sequenza rifiutata rileva mutazioni accidentali senza stampare contenuti. Questo non è un test positivo di ogni singola azione né una matrice esaustiva ruolo × oggetto × hosting.
 
 Il gate strutturale confronta le allowlist di dispatch, il censimento dei metodi e i collegamenti alle suite Joomla realmente eseguite dal workflow. Le prove positive, i permessi record-specific, la revoca durante la sessione e l'isolamento tra account sono forniti dalle suite funzionali indipendenti riportate nel registro FAMILIES e dal threat model SEC-P1. Le prove native dei modelli, delle viste e dei servizi non sono spacciate per richieste HTTP positive di ogni singolo task.
 
@@ -30,7 +30,7 @@ Il test Joomla learning avvia due processi indipendenti sulla prima iscrizione c
 
 ## Riconciliazione software e accettazione
 
-Il perimetro è la baseline 1.0.0 e le azioni effettivamente distribuite, non gli endpoint REST/fase 2 non approvati. La copertura candidata è da verificare con la CI standard 4/4 sul commit della PR; l'esito delle suite reali è distinto dal censimento. Le configurazioni del sito, il reverse proxy, i provider/SMTP reali, i ruoli personalizzati, il test di penetrazione e gli scenari AC-93, AC-104, AC-105, AC-106, AC-108 restano collaudo separato; nessun esito manuale è attribuito.
+Il perimetro è la baseline 1.0.0 e le azioni effettivamente distribuite, non gli endpoint REST/fase 2 non approvati. La CI standard 4/4 della PR #1256 (run [47456759168](https://github.com/jeckodevelopment/jd_learn/actions/runs/47456759168), merge `e39bb19fcd982871352918f71bca0623f6ae829a`) ha superato 242/242 probe su ciascun database, oltre alle suite funzionali complete e Chromium. L'esito delle suite reali è distinto dal censimento. Le configurazioni del sito, il reverse proxy, i provider/SMTP reali, i ruoli personalizzati, il test di penetrazione e gli scenari AC-93, AC-104, AC-105, AC-106, AC-108 restano collaudo separato; nessun esito manuale è attribuito.
 
 - HTTP-01/02: servizi DI e inventario dei task, Joomla MVC, separazione autenticazione e autorizzazione, assenza di gateway/cron/account paralleli.
 - HTTP-03: metodo, CSRF, policy di oggetto, invarianti delle richieste negate, errori JSON, cache.
