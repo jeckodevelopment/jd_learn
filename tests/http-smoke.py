@@ -902,7 +902,7 @@ try:
  expect(sum('id="jlms-pathway-course-' in item for item in pathway_items) == 1,
         'Only the public pathway record gets a stable ID; hidden records have no ID')
  pathway_dom = __import__('runpy').run_path(str(Path(__file__).with_name('frontend-dom-runtime.py')))
- pathway_dom['verify'](pathway_page, root='jlms-pathway')
+ pathway_dom['verify'](pathway_page, root='jlms-pathway', strict_document=True)
  expect('Test course' not in pathway_page and 'This course is not currently available.' in pathway_page,
         'Guest pathway page labels the hidden course without revealing its identity')
  with public_http.open(base+'/index.php?option=com_jlms&view=course&id='+str(course_id),timeout=15) as response:
