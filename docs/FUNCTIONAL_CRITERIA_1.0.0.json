@@ -8166,18 +8166,20 @@
       {
         "id": "criterion_01",
         "label": "Protezione provider",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/VIDEO.md",
           "component/administrator/src/Application/VideoProgressService.php",
-          "tests/cloudflare.php"
+          "tests/joomla-cloudflare.php",
+          "docs/VIDEO.md"
         ],
         "review": {
-          "reason": "Provider e token temporanei sono sottoposti a controlli di autorizzazione in percorsi testati; la protezione completa di tutti i provider, host e richieste su ambienti reali non è conclusa.",
+          "reason": "Il componente rivalida accesso, consenso, provider e sorgente su apertura, rinnovo e salvataggio; rifiuta descrittori di provider/sorgente diversi e grant Stream senza scadenza. Le prove controllate non certificano la disponibilità o la protezione degli account remoti reali.",
           "references": [
-            "docs/VIDEO.md#L11-L19",
-            "component/administrator/src/Application/VideoProgressService.php#L1-L25",
-            "tests/cloudflare.php#L1-L25"
+            "component/administrator/src/Application/VideoProgressService.php#A provider cannot change the authorised source",
+            "component/administrator/src/Application/VideoProgressService.php#public function renew",
+            "tests/joomla-cloudflare.php#foreign enrollment makes no provider call",
+            "tests/joomla-cloudflare.php#EDGE-14: disabled provider preserves lesson and progress without remote calls or implicit completion",
+            "docs/VIDEO.md#Nessun riferimento video"
           ]
         }
       },
@@ -8225,34 +8227,38 @@
       {
         "id": "criterion_04",
         "label": "Non superare una scadenza didattica nota quando il modello di fruizione la rende vincolante",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/QUIZ_RUNTIME.md",
-          "docs/VIDEO.md",
-          "tests/joomla-learning.php"
+          "component/administrator/src/Application/VideoProgressService.php",
+          "tests/joomla-cloudflare.php",
+          "docs/CLOUDFLARE_STREAM.md"
         ],
         "review": {
-          "reason": "Le scadenze didattiche e i timer quiz sono applicati lato server nei flussi corrispondenti; la compatibilità del limite su ogni modello/provider di fruizione non è attestata.",
+          "reason": "La scadenza nota più vicina tra lezione, edizione e iscrizione limita la richiesta Stream e il rinnovo; il componente respinge descrittori temporanei oltre il limite. I provider privi di grant temporaneo restano soggetti ai controlli didattici del componente.",
           "references": [
-            "docs/QUIZ_RUNTIME.md#L21-L23",
-            "docs/VIDEO.md#L43-L53",
-            "tests/joomla-learning.php#L154-L168"
+            "component/administrator/src/Application/VideoProgressService.php#Signed Stream grants must have a finite lifetime",
+            "tests/joomla-cloudflare.php#EDGE-12: earliest lesson, edition or enrollment deadline bounds provider request and grant",
+            "tests/joomla-cloudflare.php#EDGE-12: renewal cannot extend beyond the lesson deadline",
+            "docs/CLOUDFLARE_STREAM.md#TTL default15 minuti"
           ]
         }
       },
       {
         "id": "criterion_05",
         "label": "Token già emesso e buffer mantengono la validità residua",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "docs/CLOUDFLARE_STREAM.md",
-          "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php"
+          "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php",
+          "tests/joomla-cloudflare.php"
         ],
         "review": {
-          "reason": "La guida documenta la vita residua del token e del buffer. Per confermare il comportamento effettivo dopo revoca servono misure su sessione Stream e browser reali.",
+          "reason": "Il contratto non tenta revoca retroattiva del bearer token o buffer; il rinnovo rivalida accesso e protezioni, il server non attribuisce credito dopo scadenza. Durata residua e buffer effettivi sul provider reale restano collaudo AC-28/29.",
           "references": [
             "docs/CLOUDFLARE_STREAM.md#validità residua",
-            "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#min($now + $c"
+            "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#min($now + $c",
+            "tests/joomla-cloudflare.php#expired playback replay cannot mutate prior progress",
+            "tests/joomla-cloudflare.php#EDGE-12: remote privacy change denies renewal without signing or fallback"
           ]
         }
       },
@@ -8295,31 +8301,35 @@
         "label": "Download disabilitato per default",
         "status": "implemented",
         "evidence": [
-          "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php"
+          "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php",
+          "tests/cloudflare.php"
         ],
         "review": {
-          "reason": "La richiesta di firma imposta il download a false e il provider rifiuta una risposta che abilita il download.",
+          "reason": "La firma richiede download disattivato; un claim presente diverso da false, anche null, viene rifiutato.",
           "references": [
             "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#'downloadable' => false",
-            "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#isset($claims['downloadable'])"
+            "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#array_key_exists('downloadable', $claims)",
+            "tests/cloudflare.php#null-download"
           ]
         }
       },
       {
         "id": "criterion_09",
         "label": "Configurazione errata di dominio/privacy produce errore distinto, non ripiego a link pubblico o provider alternativo",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/VIDEO.md",
-          "docs/CLOUDFLARE_STREAM.md",
-          "tests/cloudflare.php"
+          "tests/cloudflare.php",
+          "tests/joomla-cloudflare.php",
+          "tests/video-provider-errors.mjs"
         ],
         "review": {
-          "reason": "Configurazioni errate generano errori distinti e il player adotta controlli conservativi; la verifica di ogni errore di dominio/privacy senza alcun fallback su tutti i provider resta incompleta.",
+          "reason": "Privacy, origini e dominio HLS sono validati prima della firma, con errori distinti e nessun ripiego; l'apertura/rinnovo su provider assente resta negata. Error mapping browser controllato, nessuna verifica live dichiarata.",
           "references": [
-            "docs/VIDEO.md#L23-L25",
-            "docs/CLOUDFLARE_STREAM.md#L1-L25",
-            "tests/cloudflare.php#L1-L25"
+            "tests/cloudflare.php#unsafe origins stop before signing",
+            "tests/cloudflare.php#invalid playback domain or metadata stop before signing",
+            "tests/joomla-cloudflare.php#EDGE-12: remote privacy change denies renewal without signing or fallback",
+            "tests/joomla-cloudflare.php#EDGE-12: mismatched playback host blocks renewal before signing",
+            "tests/video-provider-errors.mjs#PrivacyError"
           ]
         }
       }
@@ -8414,36 +8424,39 @@
       {
         "id": "criterion_06",
         "label": "Account ricreato con stessa email non eredita lo storico",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/ENROLLMENT_ROSTER.md",
-          "component/administrator/src/Application/ManualEnrollmentService.php",
-          "docs/QA_TESTBOOK.md"
+          "tests/joomla-preassignment.php",
+          "component/administrator/src/Application/CertificateService.php"
         ],
         "review": {
-          "reason": "L'identità storica è collegata all'ID utente Joomla, ma non è attestato un test completo che ricrei un account con stessa email e dimostri la non eredità in tutti i dati del rilascio.",
+          "reason": "La fixture Joomla elimina e ricrea un account con la stessa email, verificando nuovo ID, assenza di subject/iscrizioni/storico/attestati, diniego dell'URL precedente e nuovo subject con zero progresso. Identità e accesso dipendono dall'ID, mai dall'email.",
           "references": [
-            "docs/ENROLLMENT_ROSTER.md#L7-L9",
-            "component/administrator/src/Application/ManualEnrollmentService.php#L1-L25",
-            "docs/QA_TESTBOOK.md#L1013-L1013"
+            "tests/joomla-preassignment.php#EDGE-13: same email creates a distinct Joomla identity",
+            "tests/joomla-preassignment.php#EDGE-13: recreated account inherits no subject, enrollment, dashboard history or certificates",
+            "tests/joomla-preassignment.php#EDGE-13: recreated identity cannot open old enrollment",
+            "tests/joomla-preassignment.php#EDGE-13: new admission uses a distinct subject and zero progress",
+            "component/administrator/src/Application/CertificateService.php#e.user_id = :user"
           ]
         }
       },
       {
         "id": "criterion_07",
         "label": "trasferimenti fra identità sono fuori perimetro e non avvengono tramite import",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/PREASSIGNMENT.md",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/ENROLLMENT_ROSTER.md"
+          "docs/RELEASE_SCOPE.md",
+          "component/administrator/src/Application/ManualEnrollmentService.php",
+          "tests/joomla-preassignment.php",
+          "docs/PREASSIGNMENT.md"
         ],
         "review": {
-          "reason": "Le iscrizioni manuali accettano account esistenti e non importano credenziali; un audit esaustivo di trasferimenti d'identità e di ogni possibile import core non è documentato.",
+          "reason": "Import massivo e trasferimenti tra identità non appartengono alla 1.0.0 approvata; il comando singolo lega l'hash all'ID Joomla e un replay cambiato viene negato. Non è introdotto alcun nuovo canale d'importazione.",
           "references": [
-            "docs/PREASSIGNMENT.md#L1-L25",
-            "docs/MANUAL_ENROLLMENT.md#L3-L15",
-            "docs/ENROLLMENT_ROSTER.md#L7-L9"
+            "docs/RELEASE_SCOPE.md#importazioni massive",
+            "component/administrator/src/Application/ManualEnrollmentService.php#'user' => $user",
+            "tests/joomla-preassignment.php#EDGE-13: receipt cannot transfer identities",
+            "docs/PREASSIGNMENT.md#Account ricreato"
           ]
         }
       }
@@ -8452,18 +8465,20 @@
       {
         "id": "criterion_01",
         "label": "Rimozione delle configurazioni",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/script.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md",
-          "docs/QA_TESTBOOK.md"
+          "component/administrator/src/Application/ConfigurationDiagnostics.php",
+          "tests/joomla-learning.php",
+          "tests/joomla-provider-lifecycle.php",
+          "component/script.php"
         ],
         "review": {
-          "reason": "Il pacchetto installa e aggiorna configurazioni note; la rimozione delle configurazioni in disinstallazione e la conservazione selettiva di ogni dato/configurazione non sono verificate su tutte le installazioni supportate.",
+          "reason": "La rimozione di riferimenti nativi e provider non trasforma l'accesso in Public, non elimina sorgenti o storia; l'upgrade e la rimozione del pacchetto in fixture preservano dati didattici e riferimenti video. Il perimetro non promette preservazione di estensioni terze.",
           "references": [
-            "component/script.php#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17",
-            "docs/QA_TESTBOOK.md#L1013-L1013"
+            "component/administrator/src/Application/ConfigurationDiagnostics.php#public static function courseReferences",
+            "tests/joomla-learning.php#EDGE-14: deleted catalogue level blocks enrolled classroom without public fallback",
+            "tests/joomla-provider-lifecycle.php#uninstall retains video references and progress",
+            "component/script.php#Deliberately retain learning data and blobs"
           ]
         }
       },
@@ -8486,72 +8501,80 @@
       {
         "id": "criterion_03",
         "label": "corso non fruibile con avviso amministrativo",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/VIDEO.md",
-          "docs/MATERIALS.md",
-          "docs/QA_TESTBOOK.md"
+          "component/administrator/src/Application/CatalogService.php",
+          "component/administrator/src/Application/ConfigurationDiagnostics.php",
+          "component/administrator/src/View/Dashboard/HtmlView.php",
+          "tests/joomla-learning.php"
         ],
         "review": {
-          "reason": "La fruizione viene bloccata quando i prerequisiti di corso/provider mancano in percorsi specifici; la presenza di un avviso amministrativo corretto in ogni stato non è dimostrata.",
+          "reason": "Catalogo e aula richiedono riferimenti a livelli e categoria esistenti, anche per gli iscritti; diagnostica locale mostra avviso fisso senza identificativi o dati privati. Il ripristino esplicito conserva la storia.",
           "references": [
-            "docs/VIDEO.md#L11-L19",
-            "docs/MATERIALS.md#L3-L5",
-            "docs/QA_TESTBOOK.md#L1013-L1013"
+            "component/administrator/src/Application/CatalogService.php#A deleted native level is invalid configuration",
+            "component/administrator/src/Application/ConfigurationDiagnostics.php#public static function courseReferences",
+            "component/administrator/src/View/Dashboard/HtmlView.php#ConfigurationDiagnostics::courseReferences($db)",
+            "tests/joomla-learning.php#EDGE-14: removed viewing level produces administrative configuration warning",
+            "tests/joomla-learning.php#EDGE-14: wrong category reference produces administrative configuration warning"
           ]
         }
       },
       {
         "id": "criterion_04",
         "label": "Provider disabilitato non cancella i video né consente completamenti manuali impliciti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/VIDEO.md",
-          "docs/QA_TESTBOOK.md",
-          "tests/joomla-video.php"
+          "component/administrator/src/Application/VideoProgressService.php",
+          "tests/joomla-cloudflare.php",
+          "tests/joomla-provider-lifecycle.php",
+          "docs/VIDEO.md"
         ],
         "review": {
-          "reason": "Il codice non deve cancellare video remoti disabilitando un provider e il completamento dipende dal server; le combinazioni di disabilitazione, riattivazione e completamento non risultano testate integralmente.",
+          "reason": "La fixture di registry senza provider nega playback, rinnovo e progressi; la lezione a copertura non può essere completata manualmente. L'upgrade/disinstallazione nativi non cancellano riferimenti e progressi; la regola manuale configurata esplicitamente resta distinta.",
           "references": [
-            "docs/VIDEO.md#L11-L13",
-            "docs/QA_TESTBOOK.md#L628-L644",
-            "tests/joomla-video.php#L116-L169"
+            "component/administrator/src/Application/VideoProgressService.php#private function context",
+            "tests/joomla-cloudflare.php#EDGE-14: disabled provider preserves lesson and progress without remote calls or implicit completion",
+            "tests/joomla-provider-lifecycle.php#installed but disabled",
+            "tests/joomla-provider-lifecycle.php#video source references and progress retained",
+            "docs/VIDEO.md#Con regola `manual`"
           ]
         }
       },
       {
         "id": "criterion_05",
         "label": "Modello attestato usato non eliminabile senza conservare gli snapshot già emessi",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/CERTIFICATES_1.0.0.md",
+          "component/administrator/sql/install.mysql.utf8mb4.sql",
           "tests/joomla-dashboard.php",
-          "docs/QA_TESTBOOK.md"
+          "component/administrator/src/Application/CertificateService.php"
         ],
         "review": {
-          "reason": "Gli attestati emessi conservano snapshot e i template usati hanno controlli di riferimento; la negazione di eliminazione per tutti i modelli effettivamente referenziati non è provata attraverso ogni lifecycle.",
+          "reason": "Il modello usato è protetto dalla FK RESTRICT; la fixture di eliminazione negata verifica la conservazione dello snapshot del documento già emesso, e il rendering usa lo snapshot, non il modello corrente.",
           "references": [
-            "docs/CERTIFICATES_1.0.0.md#L61-L69",
-            "tests/joomla-dashboard.php#L178-L194",
-            "docs/QA_TESTBOOK.md#L1442-L1444"
+            "component/administrator/sql/install.mysql.utf8mb4.sql#FOREIGN KEY (`template_id`) REFERENCES `#__jlms_certificate_templates` (`id`) ON DELETE RESTRICT",
+            "tests/joomla-dashboard.php#EDGE-14: referenced certificate template cannot be physically deleted",
+            "tests/joomla-dashboard.php#EDGE-14: denied template deletion preserves issued template snapshot",
+            "component/administrator/src/Application/CertificateService.php#template_snapshot_json"
           ]
         }
       },
       {
         "id": "criterion_06",
         "label": "Un aggiornamento del pacchetto conserva template email personalizzati, permessi, file di override e identificatori dei documenti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MAIL_TEMPLATES.md",
-          "tests/joomla-course-fields-public.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/joomla-provider-lifecycle.php",
+          "tests/joomla-dashboard.php",
+          "component/administrator/src/Infrastructure/MailTemplateInstaller.php"
         ],
         "review": {
-          "reason": "Upgrade e conservazione dei template email sono documentati e testati per casi selezionati; il criterio include anche ACL, override e document identifiers e richiede una verifica completa su installazioni preesistenti.",
+          "reason": "Il test di upgrade nativo disposable confronta il modello email personalizzato, asset e regole ACL, record attestati/documenti e digest del file override. Rimangono da provare le personalizzazioni dell'installazione reale.",
           "references": [
-            "docs/MAIL_TEMPLATES.md#L372-L372",
-            "tests/joomla-course-fields-public.php#L90-L100",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17"
+            "tests/joomla-provider-lifecycle.php#EDGE-14: upgrade retains custom mail content, ACL rules and issued document identifiers/snapshots",
+            "tests/joomla-provider-lifecycle.php#template override retained",
+            "tests/joomla-dashboard.php#issued certificate identity and ownership survive package upgrade",
+            "component/administrator/src/Infrastructure/MailTemplateInstaller.php#ensureRegistered"
           ]
         }
       }
