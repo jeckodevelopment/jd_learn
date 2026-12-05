@@ -630,7 +630,8 @@ try {
     );
     stateExpect(
         (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_mail_queue')->loadResult() === $pendingMail
-            && (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_manual_enrollments')->loadResult() === $pendingReceipts,
+            && (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_manual_enrollments')
+                ->loadResult() === $pendingReceipts,
         'ISC-01 failed bypass creates no notification or receipt'
     );
 } finally {
