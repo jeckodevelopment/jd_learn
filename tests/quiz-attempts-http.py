@@ -30,16 +30,29 @@ class Page(HTMLParser):
 log=open(root.parent/'quiz-attempts-http.log','w+')
 server=subprocess.Popen(['php','-d','opcache.enable_cli=0','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
 def client():return build_opener(HTTPCookieProcessor(CookieJar()))
-def request(http,path,fields=None,expected=200,private=False):
- try:
-  with http.open(urljoin(base,path),data=None if fields is None else urlencode(fields).encode(),timeout=20) as r:status=r.status;url=r.geturl();body=r.read().decode('utf-8');headers=r.headers
- except HTTPError as error:status=error.code;url=error.geturl();body=error.read().decode('utf-8',errors='replace');headers=error.headers
- if status!=expected:raise RuntimeError('HTTP '+str(status)+' expected '+str(expected)+' for '+path+'; '+re.sub(r'<[^>]+>',' ',body)[-3000:])
- if private:
-  expect('no-store' in headers.get('Cache-Control','').lower() and
-   'noindex' in headers.get('X-Robots-Tag','').lower(),
-   'EDGE-11: historical attempt response is private and not indexable')
- return url,body
+def request(http, path, fields=None, expected=200, private=False):
+    data = None if fields is None else urlencode(fields).encode()
+    try:
+        with http.open(urljoin(base, path), data=data, timeout=20) as response:
+            status = response.status
+            url = response.geturl()
+            body = response.read().decode('utf-8')
+            headers = response.headers
+    except HTTPError as error:
+        status = error.code
+        url = error.geturl()
+        body = error.read().decode('utf-8', errors='replace')
+        headers = error.headers
+    if status != expected:
+        detail = re.sub(r'<[^>]+>', ' ', body)[-3000:]
+        raise RuntimeError(f'HTTP {status} expected {expected} for {path}; {detail}')
+    if private:
+        expect(
+            'no-store' in headers.get('Cache-Control', '').lower()
+            and 'noindex' in headers.get('X-Robots-Tag', '').lower(),
+            'EDGE-11: historical attempt response is private and not indexable',
+        )
+    return url, body
 checks=0
 def expect(ok,message):
  global checks
