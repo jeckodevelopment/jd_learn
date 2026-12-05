@@ -6681,18 +6681,30 @@
       {
         "id": "criterion_01",
         "label": "Editor corso e programma seguono i pattern Joomla previsti dagli scenari AC-129–AC-134",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/AUTHORING.md",
-          "tests/joomla-curriculum-builder.php",
-          "docs/QA_TESTBOOK.md"
+          "tests/courses-ui-http.py",
+          "tests/curriculum-builder-http.py",
+          "tests/http-smoke.py",
+          "tests/joomla-quiz-authoring.php",
+          "component/administrator/tmpl/teachers/default.php",
+          "docs/ADMIN_UX_PLAN.md"
         ],
         "review": {
-          "reason": "Editor e programma usano modelli e form nativi Joomla e dispongono di test su viste specifiche; l'aderenza completa agli scenari AC-129–AC-134 in tutti i flussi resta da verificare nella checklist manuale.",
+          "reason": "Gli scenari AC-129–AC-134 sono implementati: accessi nativi com_fields e campi corso/lezione, elenchi e form con Search Tools, toolbar e navigazione, salvataggio prima dell'apertura del programma, recupero input, banca domande con duplicazione e protezione delle revisioni in uso, dashboard/sidebar autorizzate, filtro e conteggio docenti e traduzioni Opzioni. Le prove HTTP e native esistenti verificano questi comportamenti; il collaudo su Atum, ruoli e viewport reali resta separato. Le decisioni successive approvate sulla navigazione e le categorie native restano invariate.",
           "references": [
-            "docs/AUTHORING.md#L1-L31",
-            "tests/joomla-curriculum-builder.php#L1-L30",
-            "docs/QA_TESTBOOK.md#L1013-L1013"
+            "tests/courses-ui-http.py#Native selection toolbar exposes edit and programme",
+            "tests/courses-ui-http.py#Save-and-open preserves submitted course content",
+            "tests/courses-ui-http.py#Teacher course count links to the matching filtered course list",
+            "tests/curriculum-builder-http.py#Native Joomla lesson field is loaded into the existing editor",
+            "tests/curriculum-builder-http.py#Validation failure preserves editor input",
+            "tests/http-smoke.py#Native custom fields sidebar link missing",
+            "tests/http-smoke.py#Native JD Learn sidebar link missing",
+            "tests/http-smoke.py#Component history tab and group must use the translated label",
+            "tests/joomla-quiz-authoring.php#question used in quiz cannot be deleted",
+            "tests/joomla-quiz-authoring.php#duplicated question receives fresh answer option identities",
+            "component/administrator/tmpl/teachers/default.php#joomla.searchtools.default",
+            "docs/ADMIN_UX_PLAN.md#AC-131 — elenco e form separati per la banca domande"
           ]
         }
       },

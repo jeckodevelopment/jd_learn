@@ -1,3 +1,9 @@
+## SCR-05/07/13 — area personale, salvataggio ed editor Joomla
+
+- AC-26/47: discente senza iscrizioni e discente con corsi non iniziati, in corso e completati; aprire I miei corsi, filtrare/paginare, revocare e ripristinare livello. Lo storico resta disponibile senza contenuti privati, Riprendi/Rivedi solo se autorizzati; lo stato vuoto conduce al catalogo autorizzato.
+- AC-52: modificare una risposta quiz, interrompere la rete, riprovare, verificare stato di errore e conferma solo dopo risposta server; chiudere/rientrare con modifica non confermata, controllare avviso e assenza di persistenza pubblica nel browser; ripetere su player video, rete e browser reali.
+- AC-53/86/119–121/126–127/129–134: da amministratore e ruolo limitato aprire editor/programma, salvare e aprire programma, provocare validazione e verificare input conservati, copia/riordino e pubblicazione di aggiornamento senza mutare storico. Verificare campi nativi, lista docenti e filtro/conteggio, banca domande con duplicazione/rifiuto eliminazione in uso, dashboard/sidebar, Opzioni tradotte IT/EN, ACL, Atum e viewport. Collaudo manuale pendente; nessun esito nuovo attribuito.
+
 ## SCR-01/02/03 — catalogo, categorie e scheda corso (PR #1279)
 
 - AC-85: creare corsi pubblicati con promozione pubblica e con livello catalogo riservato, in categorie pubbliche/restritte e lingue IT/EN. Da guest e da utente autorizzato ripetere ricerca esatta, filtri combinati, ordinamenti, paginazione, cronologia browser, SEF e non-SEF; i corsi riservati non devono comparire nelle card, conteggi o opzioni. Revocare e ripristinare il livello di un antenato; verificare catalogo, categoria e URL diretto senza sessione nuova.

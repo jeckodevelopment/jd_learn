@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **617**.
+- Implementati: **618**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **141**.
+- Esaminati con esito non verificabile: **140**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -337,10 +337,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-learning.php#L1-L30](../tests/joomla-learning.php#L1-L30)
   - [tests/joomla-editor-access.php#L101-L116](../tests/joomla-editor-access.php#L101-L116)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
-- `SCR-13/criterion_01` — Editor corso e programma seguono i pattern Joomla previsti dagli scenari AC-129–AC-134. Editor e programma usano modelli e form nativi Joomla e dispongono di test su viste specifiche; l'aderenza completa agli scenari AC-129–AC-134 in tutti i flussi resta da verificare nella checklist manuale.
-  - [docs/AUTHORING.md#L1-L31](../docs/AUTHORING.md#L1-L31)
-  - [tests/joomla-curriculum-builder.php#L1-L30](../tests/joomla-curriculum-builder.php#L1-L30)
-  - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
 - `EDGE-04/criterion_01` — Percorso aggregato. Il servizio aggrega progressi e accesso di un percorso, ma la verifica di tutte le varianti dell'esperienza aggregata e delle relative esclusioni 1.0.0 non è attestata integralmente.
   - [component/administrator/src/Application/PathwayProgress.php#L1-L40](../component/administrator/src/Application/PathwayProgress.php#L1-L40)
   - [component/administrator/src/Application/PathwayService.php#L1-L40](../component/administrator/src/Application/PathwayService.php#L1-L40)
@@ -1397,6 +1393,19 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-video.php#SCR-08: a now-available alternative becomes visible without relaxing video policy](../tests/joomla-video.php)
   - [tests/joomla-curriculum-builder.php#SCR-08: copying a module remaps the internal alternative to the duplicated lesson](../tests/joomla-curriculum-builder.php)
   - [docs/VIDEO.md#SCR-08 — alternativa formativa interna e volontaria](../docs/VIDEO.md)
+- `SCR-13/criterion_01` — Editor corso e programma seguono i pattern Joomla previsti dagli scenari AC-129–AC-134. Gli scenari AC-129–AC-134 sono implementati: accessi nativi com_fields e campi corso/lezione, elenchi e form con Search Tools, toolbar e navigazione, salvataggio prima dell'apertura del programma, recupero input, banca domande con duplicazione e protezione delle revisioni in uso, dashboard/sidebar autorizzate, filtro e conteggio docenti e traduzioni Opzioni. Le prove HTTP e native esistenti verificano questi comportamenti; il collaudo su Atum, ruoli e viewport reali resta separato. Le decisioni successive approvate sulla navigazione e le categorie native restano invariate.
+  - [tests/courses-ui-http.py#Native selection toolbar exposes edit and programme](../tests/courses-ui-http.py)
+  - [tests/courses-ui-http.py#Save-and-open preserves submitted course content](../tests/courses-ui-http.py)
+  - [tests/courses-ui-http.py#Teacher course count links to the matching filtered course list](../tests/courses-ui-http.py)
+  - [tests/curriculum-builder-http.py#Native Joomla lesson field is loaded into the existing editor](../tests/curriculum-builder-http.py)
+  - [tests/curriculum-builder-http.py#Validation failure preserves editor input](../tests/curriculum-builder-http.py)
+  - [tests/http-smoke.py#Native custom fields sidebar link missing](../tests/http-smoke.py)
+  - [tests/http-smoke.py#Native JD Learn sidebar link missing](../tests/http-smoke.py)
+  - [tests/http-smoke.py#Component history tab and group must use the translated label](../tests/http-smoke.py)
+  - [tests/joomla-quiz-authoring.php#question used in quiz cannot be deleted](../tests/joomla-quiz-authoring.php)
+  - [tests/joomla-quiz-authoring.php#duplicated question receives fresh answer option identities](../tests/joomla-quiz-authoring.php)
+  - [component/administrator/tmpl/teachers/default.php#joomla.searchtools.default](../component/administrator/tmpl/teachers/default.php)
+  - [docs/ADMIN_UX_PLAN.md#AC-131 — elenco e form separati per la banca domande](../docs/ADMIN_UX_PLAN.md)
 - `SCR-13/criterion_02` — Salvataggio e navigazione nel programma non perdono dati non confermati. L’editor controlla lo stato modificato prima di uscire e chiede conferma al browser. Il riordino non viene eseguito su un form con input pendente.
   - [component/media/js/curriculum.js#initUnsavedEditor](../component/media/js/curriculum.js)
   - [component/media/js/curriculum.js#Reordering reloads record revisions](../component/media/js/curriculum.js)
