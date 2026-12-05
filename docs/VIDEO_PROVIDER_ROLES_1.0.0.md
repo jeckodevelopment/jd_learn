@@ -34,6 +34,23 @@ La directory `docs/examples/video-provider-contract/` contiene `ExampleProvider.
 
 Verifiche dell'esempio: `php tests/provider-contract-example.php` testa registrazione lazy, matching della chiave e rifiuto di chiavi duplicate o major version errate. Per test del nuovo provider vero aggiungere prove server, JavaScript browser e collaudo Joomla. Nessun provider esterno è certificato dalla presenza di questa guida.
 
+## Indice delle guide e dei contratti PBASE-03
+
+| Provider incluso | Guida distribuita nel plugin | Prove automatiche di riferimento |
+|---|---|---|
+| YouTube | [README YouTube](../plugins/jlmsvideo/youtube/docs/README.md) | [HTTP](../tests/video-http.py), [adapter JS](../tests/video-player.mjs) |
+| Vimeo | [README Vimeo](../plugins/jlmsvideo/vimeo/docs/README.md) | [HTTP](../tests/video-http.py), [adapter JS](../tests/video-player.mjs) |
+| Cloudflare Stream | [README Stream](../plugins/jlmsvideo/cloudflarestream/docs/README.md), [configurazione](CLOUDFLARE_STREAM.md) | [PHP](../tests/cloudflare.php), [Joomla](../tests/joomla-cloudflare.php), [adapter JS](../tests/video-player.mjs) |
+| HTML5 locale | [README HTML5](../plugins/jlmsvideo/html5/docs/README.md), [configurazione](HTML5_VIDEO.md) | [HTTP](../tests/html5-http.py), [adapter JS](../tests/video-player.mjs) |
+
+Riferimenti comuni: [specifiche dei provider e dizionari](specifications/Sviluppo_sicuro_e_specifiche_plugin_video_1.0.md), [contratto servizi/player](specifications/Servizi_endpoint_LMS_Joomla_1.0.md), [matrice di collaudo provider](specifications/Matrice_collaudo_plugin_video_1.0.csv), [guida operativa](VIDEO.md), [contratto PHP v1](../libraries/jlms/src/Video/VideoProviderInterface.php), [esempio Joomla](examples/video-provider-contract/plugin/src/Extension/Exampleprovider.php), [test esempio](../tests/provider-contract-example.php). I manuali amministrativi offline sono [IT](../component/administrator/help/it-IT/manual.html#operations-video) ed [EN](../component/administrator/help/en-GB/manual.html#operations-video). Non confondere le specifiche approvate (target) con i comportamenti documentati e verificati dei plugin distribuiti.
+
 ## Checklist di manutenzione delle guide
 
 Prima di distribuire una modifica: mantenere documentazione dei quattro provider base sincronizzata con i manifest, rieseguire `python3 tests/provider-doc-contract.py` e `python3 tests/provider-package-gate.py`, verificare PR e build con i controlli della CI, testare installazione/upgrade con credenziali e file privati preservati. Il gate del builder **blocca** documentazione base mancante o campi non descritti ma non verifica la qualità di tutte le procedure.
+
+### Gate obbligatorio per le modifiche ai provider
+
+`tools/provider_change_gate.py` verifica il diff effettivo della PR, anche in bozza. Per modifiche a sorgenti, service provider, asset o configurazione funzionale dei quattro plugin, aggiornare nella stessa PR questa guida contrattuale, `docs/VIDEO.md`, `CHANGELOG.md`, il README distribuito di ciascun provider interessato e almeno un test di regressione pertinente. Per il contratto condiviso (library Video, evento di registrazione, servizi Video, controller Video, diagnostica e JS video) sono obbligatori i tre documenti comuni e un test pertinente. Le sole modifiche documentali, le modifiche estranee al perimetro e le sole variazioni XML di versione/data non impongono modifiche fittizie. Rimozioni di sorgenti sono considerate cambiamenti; cancellare guide/test non soddisfa il gate. Non modificare la baseline approvata solo per superare la CI: aggiornare la descrizione del contratto effettivamente implementato e, quando necessario, formalizzare separatamente una modifica di specifica.
+
+Eseguire `python3 tests/provider-change-gate.py` e `python3 tools/provider_change_gate.py --base-ref origin/main`. Il gate verifica presenza e variazione dei documenti/test, non può stabilirne da solo qualità o pertinenza semantica; la review e l'esecuzione CI restano obbligatorie. I test su servizi remoti e l'accettazione AC-118 restano separati.
