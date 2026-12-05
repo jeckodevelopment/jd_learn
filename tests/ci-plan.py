@@ -21,6 +21,27 @@ class PlanTests(unittest.TestCase):
     def test_documentation_and_shipped_guides_stay_light(self):
         self.assertFalse(self.pr(['README.md', 'docs/NEXT_STEPS.md', 'component/administrator/docs/COURSE_EDITOR.md'])['integration'])
 
+    def test_reconciliation_files_require_full_matrix(self):
+        for path in (
+            'docs/FUNCTIONAL_CRITERIA_1.0.0.json',
+            'docs/IMPLEMENTATION_EVIDENCE.json',
+            'docs/REQUIREMENTS_RECONCILIATION.json',
+            'docs/REQUIREMENTS_STATUS.csv',
+            'docs/FUNCTIONAL_AUDIT_CURRENT.md',
+            'docs/RELEASE_DASHBOARD.md',
+        ):
+            with self.subTest(path=path):
+                result = self.pr([path])
+                self.assertTrue(result['integration'])
+                self.assertEqual(result['scope'], 'full')
+                self.assertEqual(len(result['matrix']['include']), 4)
+                self.assertFalse(self.pr([path], True)['integration'])
+
+    def test_mixed_reconciliation_and_runtime_require_full_matrix(self):
+        result = self.pr(['docs/REQUIREMENTS_STATUS.csv', 'component/jlms.xml'])
+        self.assertTrue(result['integration'])
+        self.assertEqual(result['scope'], 'full')
+
     def test_mixed_changes_run(self):
         self.assertTrue(self.pr(['docs/VIDEO.md', 'plugins/jlmsvideo/youtube/src/Provider/Provider.php'])['integration'])
 
