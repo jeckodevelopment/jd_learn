@@ -150,7 +150,7 @@ if (($argv[2] ?? "") === "retained") {
     exit();
 }
 $users = [];
-foreach (["audit", "race", "stale", "http", "blocked"] as $name) {
+foreach (["audit", "race", "stale", "http", "blocked", "language"] as $name) {
     $u = new \Joomla\CMS\User\User();
     $data = [
         "name" => "CI Preassign " . $name,
@@ -441,6 +441,33 @@ try {
         );
     } finally {
         \Joomla\CMS\User\UserHelper::removeUserFromGroup($id, $group);
+    }
+    // Approval must recheck the learner's language after the original request.
+    $approvalUser = $users["language"];
+    $approvalUserId = (int) $approvalUser->id;
+    $courseMode = $db->setQuery("SELECT enrollment_mode,language FROM #__jlms_courses WHERE id=" . $course)
+        ->loadAssoc();
+    $approval = $component->getEnrollmentApprovalService();
+    \Joomla\CMS\User\UserHelper::addUserToGroup($approvalUserId, $group);
+    try {
+        $setLang(1, 1);
+        $update("jlms_courses", $course, ["enrollment_mode" => "approval", "language" => "en-GB"]);
+        $requestId = $learning->requestApproval($approvalUser, "en-GB", $course, bin2hex(random_bytes(16)));
+        $setLang((int) $languageOnlyLevel->id, 1);
+        preDenied(
+            fn() => $approval->decide($actor, $course, $requestId, 1, "approved", ""),
+            403,
+            "ISC-01 approval rechecks learner language after request",
+        );
+        preExpect(
+            $db->setQuery("SELECT status FROM #__jlms_enrollment_requests WHERE id=" . $requestId)
+                ->loadResult() === "pending" && $counts($approvalUserId)[1] === 0,
+            "ISC-01 denied approval leaves request pending and grants no enrollment",
+        );
+        $approval->decide($actor, $course, $requestId, 1, "rejected", "Fixture cleanup");
+    } finally {
+        $update("jlms_courses", $course, $courseMode);
+        \Joomla\CMS\User\UserHelper::removeUserFromGroup($approvalUserId, $group);
     }
     $setLang($privateLevel, 0);
     preDenied(
