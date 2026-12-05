@@ -109,7 +109,8 @@ try:
  _,done=request(student,urljoin(classroom_url,completion['action']),done_fields)
  expect('value="33"' in done,'Repeated completion does not double count')
  # STU-03: a second independent browser session sees the same account progress.
- second_device=client();login(second_device,'cilearnerhttp')
+ second_device=client()
+ login(second_device,'cilearnerhttp')
  _,second_view=request(second_device,direct)
  expect('id="jlms-progress-meter"' in second_view and 'value="33"' in second_view,
         'STU-03 independent session reads confirmed account progress')
