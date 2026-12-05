@@ -130,6 +130,9 @@ final class LearningService
 
     private function course(User $actor, string $language, int $id): object
     {
+        if (!isset(LearningLanguages::available($actor, $language)[$language])) {
+            throw new \RuntimeException('COM_JLMS_LEARNING_DENIED', 403);
+        }
         $course = $this->catalog->course($actor, $language, $id);
         if (!in_array((int) $course->content_access, array_map('intval', $actor->getAuthorisedViewLevels()), true)) {
             throw new \RuntimeException('COM_JLMS_LEARNING_DENIED', 403);
@@ -139,6 +142,9 @@ final class LearningService
 
     private function enrolledCourse(User $actor, string $language, int $id): object
     {
+        if (!isset(LearningLanguages::available($actor, $language)[$language])) {
+            throw new \RuntimeException('COM_JLMS_LEARNING_DENIED', 403);
+        }
         $course = $this->catalog->enrolledCourse($actor, $language, $id);
         if (!in_array((int) $course->content_access, array_map('intval', $actor->getAuthorisedViewLevels()), true)) {
             throw new \RuntimeException('COM_JLMS_LEARNING_DENIED', 403);
