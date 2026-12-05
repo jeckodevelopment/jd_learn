@@ -304,7 +304,8 @@ $key = attemptKey();
 $a = $service->start($student, 'en-GB', $enrollment, $lesson, $key);
 $aid = $a['attempt']['id'];
 // STA-02: closing boundaries changed after start must not rewrite a timed attempt.
-$originalAttemptTiming = $db->setQuery('SELECT started_at,deadline_at,rules_snapshot_json FROM #__jlms_attempts WHERE id=' . $aid)->loadAssoc();
+$timingQuery = 'SELECT started_at,deadline_at,rules_snapshot_json FROM #__jlms_attempts WHERE id=' . $aid;
+$originalAttemptTiming = $db->setQuery($timingQuery)->loadAssoc();
 foreach ([
     ['#__jlms_enrollments', $enrollment, 'ends_at'],
     ['#__jlms_editions', $editionId, 'ends_at'],
@@ -335,7 +336,7 @@ try {
     $setWindow('#__jlms_courses', $course, 'params_json', $oldParams);
 }
 attemptExpect(
-    $originalAttemptTiming === $db->setQuery('SELECT started_at,deadline_at,rules_snapshot_json FROM #__jlms_attempts WHERE id=' . $aid)->loadAssoc(),
+    $originalAttemptTiming === $db->setQuery($timingQuery)->loadAssoc(),
     'STA-02 persisted timing and rules remain byte-identical'
 );
 // STA-01: default PHP time zone is not the time zone of persisted instants.
@@ -344,7 +345,8 @@ try {
     foreach (['Europe/Rome', 'Pacific/Honolulu'] as $zone) {
         date_default_timezone_set($zone);
         attemptExpect(
-            $service->state($student, 'en-GB', $enrollment, $lesson)['attempt']['deadline'] === $a['attempt']['deadline'],
+            $service->state($student, 'en-GB', $enrollment, $lesson)['attempt']['deadline']
+                === $a['attempt']['deadline'],
             'STA-01 UTC deadline is independent of host timezone ' . $zone
         );
     }
@@ -579,7 +581,8 @@ try {
         date_default_timezone_set($zone);
         $closed = $service->state($student, 'en-GB', $enrollment, $lesson, $expired['attempt']['id']);
         attemptExpect(
-            $closed['attempt']['state'] === 'expired' && $closed['attempt']['deadline'] === $expired['attempt']['deadline'],
+            $closed['attempt']['state'] === 'expired'
+                && $closed['attempt']['deadline'] === $expired['attempt']['deadline'],
             'STA-01 timezone changes cannot reopen expired quizzes'
         );
     }
