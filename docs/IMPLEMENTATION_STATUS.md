@@ -1,3 +1,5 @@
+**JD Learn 0.70.5-dev — PBASE-04:** candidato di chiusura implementativa con [matrice e ciclo di vita dei provider](PBASE04_PROVIDER_LIFECYCLE.md). Prove di installazione, upgrade e rimozione Joomla disposable; accettazione AC-109/117/118 separata.
+
 **JD Learn 0.70.5-dev — PBASE-03:** candidato di chiusura implementativa: indice delle guide dei quattro provider, contratti, manuali per ruoli e test; gate CI per mantenere documentazione, changelog e regressioni allineati alle modifiche. Accettazione AC-118 su Joomla e provider reali non eseguita.
 
 **JD Learn 0.70.5-dev — HTTP-01–06:** lotto unitario: inventario 120 task MVC, protezione cache amministrativa, POST/CSRF espliciti sui form nativi, correlazione JSON in tutti i handler, redazione errori, regressioni HTTP su richieste negate con stato persistito invariato e race di prima iscrizione. Vedere HTTP_CORE_CONTRACTS_1.0.0.md; CI candidata e accettazione manuale pendenti.

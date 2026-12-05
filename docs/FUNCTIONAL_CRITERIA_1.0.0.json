@@ -10952,16 +10952,20 @@
       {
         "id": "criterion_01",
         "label": "Collaudo completo",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "packages/pkg_jlms.xml",
-          "docs/VIDEO.md"
+          "docs/PBASE04_COVERAGE.csv",
+          "tests/provider-lifecycle-contract.py",
+          "docs/PBASE04_PROVIDER_LIFECYCLE.md",
+          ".github/workflows/ci.yml"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Collaudo completo», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Mappa tracciabile dei 40 scenari approvati con prove automatiche esistenti o aggiunte e residui reali espliciti. Gate di copertura controlla corrispondenza uno-a-uno e riferimenti; suite PHP/HTTP/JS e ciclo di vita Joomla sono obbligatori in CI. Chiusura della predisposizione implementativa del collaudo, non esecuzione integrale dei 40 scenari in produzione; AC-109/117/118 restano manuali.",
           "references": [
-            "packages/pkg_jlms.xml#L1-L19",
-            "docs/VIDEO.md#L1-L25"
+            "docs/PBASE04_COVERAGE.csv#PV-COMMON-01",
+            "tests/provider-lifecycle-contract.py#40 scenario references",
+            "docs/PBASE04_PROVIDER_LIFECYCLE.md#Accettazione manuale separata",
+            ".github/workflows/ci.yml#PBASE-04 mixed provider lifecycle"
           ]
         }
       },
@@ -10983,32 +10987,41 @@
       {
         "id": "criterion_03",
         "label": "Verificare incluso/attivo/configurato come stati diversi, dipendenze compatibili e update che preserva stato, segreti esterni, riferimenti, dati e override",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "packages/pkg_jlms.xml",
-          "docs/VIDEO.md"
+          "tests/pbase04-fresh.php",
+          "tests/joomla-provider-lifecycle.php",
+          ".github/workflows/ci.yml",
+          "docs/PBASE04_PROVIDER_LIFECYCLE.md"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Verificare incluso/attivo/configurato come stati diversi, dipendenze compatibili e update che preserva stato, segreti esterni, riferimenti, dati e override», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Prova di installazione pulita del candidato con quattro plugin e libreria comune, default sicuri e nessuna lezione; upgrade nativo con stati misti, controllo distinti stati diagnostici, confronto configurazioni, riferimenti dei quattro provider, progressi, override e risoluzione di segreto esterno fittizio. La matrice completa PHP/database verifica le dipendenze; l'esito CI candidato è condizione del merge. Restano le configurazioni e gli account reali.",
           "references": [
-            "packages/pkg_jlms.xml#L1-L19",
-            "docs/VIDEO.md#L1-L25"
+            "tests/pbase04-fresh.php#pbase04_clean_install",
+            "tests/joomla-provider-lifecycle.php#native mixed-state package upgrade",
+            "tests/joomla-provider-lifecycle.php#external secret retained",
+            ".github/workflows/ci.yml#PBASE-04 clean candidate install and safe defaults",
+            "docs/PBASE04_PROVIDER_LIFECYCLE.md#Prove di installazione"
           ]
         }
       },
       {
         "id": "criterion_04",
         "label": "Nessuna cancellazione remota di video all'installazione/disinstallazione",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "packages/pkg_jlms.xml",
-          "docs/VIDEO.md"
+          "tests/provider-lifecycle-contract.py",
+          "tests/joomla-provider-lifecycle.php",
+          "component/script.php",
+          "docs/PBASE04_PROVIDER_LIFECYCLE.md"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Nessuna cancellazione remota di video all'installazione/disinstallazione», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Il package e i quattro manifest dei provider non dichiarano callback o SQL di rimozione; il componente conserva esplicitamente dati e blob. Gate verifica il confine e prova nativa su Joomla disposable disinstalla il package, verifica rimozione dei provider e conserva riferimenti, progressi, override e segreto esterno fittizio. Nessun account remoto reale è usato; la verifica operativa dei video remoti resta manuale.",
           "references": [
-            "packages/pkg_jlms.xml#L1-L19",
-            "docs/VIDEO.md#L1-L25"
+            "tests/provider-lifecycle-contract.py#No provider-specific install/uninstall script",
+            "tests/joomla-provider-lifecycle.php#native package uninstall",
+            "component/script.php#Deliberately retain learning data and blobs.",
+            "docs/PBASE04_PROVIDER_LIFECYCLE.md#Il ciclo di vita Joomla"
           ]
         }
       }

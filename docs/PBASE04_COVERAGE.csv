@@ -1,0 +1,41 @@
+Scenario,Prove automatiche di riferimento,Collaudo reale residuo
+PV-COMMON-01,tests/pbase04-fresh.php,Installazione pulita reale Joomla
+PV-COMMON-02,tests/pbase04-fresh.php; tests/joomla-provider-lifecycle.php,Default e diagnostica; configurazioni reali
+PV-COMMON-03,tests/provider-contract-example.php,Provider terzo realmente installato e operativo
+PV-COMMON-04,tests/provider-contract-example.php,Registrazione Joomla di plugin terzo
+PV-COMMON-05,tests/video-http.py; tests/joomla-video.php,Ruoli personalizzati
+PV-COMMON-06,tests/video-player.mjs; tests/video-http.py,CMP e browser effettivi
+PV-COMMON-07,tests/joomla-provider-lifecycle.php; tests/install-package.php,Backup e rimozione in installazione reale
+PV-COMMON-08,tests/provider-doc-contract.py; tests/provider-package-gate.py; tests/provider-change-gate.py,Review semantica guide
+PV-YOUTUBE-01,tests/run.php,URL reali e restrizioni
+PV-YOUTUBE-02,tests/video-player.mjs; tests/joomla-video.php,SDK reale
+PV-YOUTUBE-03,tests/video-provider-errors.mjs,Video privato/rimosso reale
+PV-YOUTUBE-04,tests/joomla-video.php; tests/video-http.py,Riproduzione effettiva
+PV-YOUTUBE-05,tests/video-player.mjs; tests/joomla-video.php,Browser desktop/mobile
+PV-YOUTUBE-06,tests/video-player.mjs; tests/video-http.py,CMP reale
+PV-YOUTUBE-07,tests/joo02-template-http.py; tests/video-player.mjs,Template e branding effettivi
+PV-YOUTUBE-08,tests/video-provider-errors.mjs; tests/video-player.mjs,Rete e SDK reali
+PV-VIMEO-01,tests/run.php,Privacy hash reale
+PV-VIMEO-02,tests/video-player.mjs,SDK reale
+PV-VIMEO-03,tests/video-provider-errors.mjs,Dominio consentito/escluso reale
+PV-VIMEO-04,tests/video-provider-errors.mjs,Referrer e CSP effettivi
+PV-VIMEO-05,tests/video-player.mjs; tests/joomla-video.php,"Pausa, seek e ripresa effettivi"
+PV-VIMEO-06,tests/video-player.mjs; tests/video-http.py,CMP reale
+PV-VIMEO-07,tests/video-provider-errors.mjs,Hash errato e video rimosso reali
+PV-VIMEO-08,tests/video-player.mjs; tests/joo02-template-http.py,"Tastiera, sottotitoli e template reale"
+PV-CLOUDFLARESTREAM-01,tests/cloudflare.php; tests/joomla-cloudflare.php,Account/connessione reali
+PV-CLOUDFLARESTREAM-02,tests/cloudflare.php; tests/joomla-cloudflare.php,Video riservato remoto reale
+PV-CLOUDFLARESTREAM-03,tests/joomla-cloudflare.php,Ruoli personalizzati e token reale
+PV-CLOUDFLARESTREAM-04,tests/joomla-cloudflare.php,Revoca e scadenza reali
+PV-CLOUDFLARESTREAM-05,tests/cloudflare.php; tests/joomla-provider-lifecycle.php,Rotazione credenziali reali
+PV-CLOUDFLARESTREAM-06,tests/joomla-cloudflare.php; tests/video-provider-errors.mjs,Indisponibilità remota reale
+PV-CLOUDFLARESTREAM-07,tests/cloudflare.php,Origini e download effettivi
+PV-CLOUDFLARESTREAM-08,tests/joomla-cloudflare.php,Carico di molti player reali
+PV-HTML5-01,tests/html5-http.py,Storage e delivery reali
+PV-HTML5-02,tests/html5-http.py; tests/video-player.mjs,Codec/browser reali
+PV-HTML5-03,tests/html5-http.py,Proxy e Range in produzione
+PV-HTML5-04,tests/html5-http.py,Ruoli e storage personalizzati
+PV-HTML5-05,tests/html5-fixture.php; tests/video-player.mjs,Ripresa nel browser reale
+PV-HTML5-06,tests/html5-fixture.php,Revisione e blob storico reale
+PV-HTML5-07,tests/html5-http.py; tests/pbase04-fresh.php,Delivery disabilitata su sito reale
+PV-HTML5-08,tests/html5-http.py,Benchmark di carico streaming

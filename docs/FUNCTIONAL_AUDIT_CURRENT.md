@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **561**.
+- Implementati: **564**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **197**.
+- Esaminati con esito non verificabile: **194**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -697,15 +697,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [README.md#L1-L25](../README.md#L1-L25)
   - [component/script.php#L1-L25](../component/script.php#L1-L25)
 - `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
-  - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
-- `PBASE-04/criterion_01` — Collaudo completo. Il repository contiene riferimenti pertinenti al criterio «Collaudo completo», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
-  - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
-- `PBASE-04/criterion_03` — Verificare incluso/attivo/configurato come stati diversi, dipendenze compatibili e update che preserva stato, segreti esterni, riferimenti, dati e override. Il repository contiene riferimenti pertinenti al criterio «Verificare incluso/attivo/configurato come stati diversi, dipendenze compatibili e update che preserva stato, segreti esterni, riferimenti, dati e override», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
-  - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
-- `PBASE-04/criterion_04` — Nessuna cancellazione remota di video all'installazione/disinstallazione. Il repository contiene riferimenti pertinenti al criterio «Nessuna cancellazione remota di video all'installazione/disinstallazione», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
   - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
 - `DOC-01/criterion_02` — Primo avvio, configurazione iniziale e dipendenze documentati. Il repository contiene riferimenti pertinenti al criterio «Primo avvio, configurazione iniziale e dipendenze documentati», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
@@ -2057,9 +2048,25 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tools/build.py#validate_provider_guides(ROOT)](../tools/build.py)
   - [tests/provider-package-gate.py#rejected("missing guide")](../tests/provider-package-gate.py)
   - [tests/provider-package-gate.py#rejected("undocumented Joomla manifest field")](../tests/provider-package-gate.py)
+- `PBASE-04/criterion_01` — Collaudo completo. Mappa tracciabile dei 40 scenari approvati con prove automatiche esistenti o aggiunte e residui reali espliciti. Gate di copertura controlla corrispondenza uno-a-uno e riferimenti; suite PHP/HTTP/JS e ciclo di vita Joomla sono obbligatori in CI. Chiusura della predisposizione implementativa del collaudo, non esecuzione integrale dei 40 scenari in produzione; AC-109/117/118 restano manuali.
+  - [docs/PBASE04_COVERAGE.csv#PV-COMMON-01](../docs/PBASE04_COVERAGE.csv)
+  - [tests/provider-lifecycle-contract.py#40 scenario references](../tests/provider-lifecycle-contract.py)
+  - [docs/PBASE04_PROVIDER_LIFECYCLE.md#Accettazione manuale separata](../docs/PBASE04_PROVIDER_LIFECYCLE.md)
+  - [.github/workflows/ci.yml#PBASE-04 mixed provider lifecycle](../.github/workflows/ci.yml)
 - `PBASE-04/criterion_02` — La matrice dedicata Matrice_collaudo_plugin_video_1.0.csv copre contratto comune e quattro provider. La matrice contiene scenari comuni e gruppi separati per YouTube, Vimeo, Cloudflare Stream e HTML5. Le colonne di esito richiedono build ed evidenza.
   - [docs/specifications/Matrice_collaudo_plugin_video_1.0.csv#PV-COMMON-01](../docs/specifications/Matrice_collaudo_plugin_video_1.0.csv)
   - [docs/specifications/Matrice_collaudo_plugin_video_1.0.csv#Plugin/gruppo,Funzionalita](../docs/specifications/Matrice_collaudo_plugin_video_1.0.csv)
+- `PBASE-04/criterion_03` — Verificare incluso/attivo/configurato come stati diversi, dipendenze compatibili e update che preserva stato, segreti esterni, riferimenti, dati e override. Prova di installazione pulita del candidato con quattro plugin e libreria comune, default sicuri e nessuna lezione; upgrade nativo con stati misti, controllo distinti stati diagnostici, confronto configurazioni, riferimenti dei quattro provider, progressi, override e risoluzione di segreto esterno fittizio. La matrice completa PHP/database verifica le dipendenze; l'esito CI candidato è condizione del merge. Restano le configurazioni e gli account reali.
+  - [tests/pbase04-fresh.php#pbase04_clean_install](../tests/pbase04-fresh.php)
+  - [tests/joomla-provider-lifecycle.php#native mixed-state package upgrade](../tests/joomla-provider-lifecycle.php)
+  - [tests/joomla-provider-lifecycle.php#external secret retained](../tests/joomla-provider-lifecycle.php)
+  - [.github/workflows/ci.yml#PBASE-04 clean candidate install and safe defaults](../.github/workflows/ci.yml)
+  - [docs/PBASE04_PROVIDER_LIFECYCLE.md#Prove di installazione](../docs/PBASE04_PROVIDER_LIFECYCLE.md)
+- `PBASE-04/criterion_04` — Nessuna cancellazione remota di video all'installazione/disinstallazione. Il package e i quattro manifest dei provider non dichiarano callback o SQL di rimozione; il componente conserva esplicitamente dati e blob. Gate verifica il confine e prova nativa su Joomla disposable disinstalla il package, verifica rimozione dei provider e conserva riferimenti, progressi, override e segreto esterno fittizio. Nessun account remoto reale è usato; la verifica operativa dei video remoti resta manuale.
+  - [tests/provider-lifecycle-contract.py#No provider-specific install/uninstall script](../tests/provider-lifecycle-contract.py)
+  - [tests/joomla-provider-lifecycle.php#native package uninstall](../tests/joomla-provider-lifecycle.php)
+  - [component/script.php#Deliberately retain learning data and blobs.](../component/script.php)
+  - [docs/PBASE04_PROVIDER_LIFECYCLE.md#Il ciclo di vita Joomla](../docs/PBASE04_PROVIDER_LIFECYCLE.md)
 - `DOC-01/criterion_01` — Guida installazione descrive requisiti minimi Joomla, PHP e database. La sezione di installazione elenca Joomla, PHP, MySQL, MariaDB e motore/codifica richiesti.
   - [README.md#Requisiti documentati](../README.md)
 - `DOC-01/criterion_03` — Procedure di upgrade, backup e rollback documentate. Il README rimanda all’upgrade e la procedura di rilascio distingue la verifica operativa dell’aggiornamento dal ripristino dei siti tramite backup.

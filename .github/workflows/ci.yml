@@ -551,6 +551,19 @@ jobs:
         run: php tests/joomla-pathways.php .runtime/joomla retained
       - name: Verify irreversible enrollment cancellation, one notification and protected course history
         run: php tests/joomla-enrollment-state.php .runtime/joomla cancellation
+      - name: PBASE-04 clean candidate install and safe defaults
+        if: matrix.php == '8.4' && matrix.database == 'mariadb:10.6'
+        run: |
+          mkdir -p .runtime/pbase04-clean
+          unzip -q /tmp/joomla.zip -d .runtime/pbase04-clean
+          php .runtime/pbase04-clean/installation/joomla.php install --site-name="JD Learn PBASE04 CI" --admin-user="CI Operator" --admin-username=cioperator --admin-password="Ci-only-Long-Password-2026" --admin-email=ci@example.invalid --db-type=mysqli --db-host=db --db-user=jlms_ci --db-pass=ci-disposable-password --db-name=jlms_test --db-prefix=pbase04_ --db-encryption=0 --public-folder="" --no-interaction
+          PACKAGE_VERSION="$(python3 -c 'import xml.etree.ElementTree as E; print(E.parse("packages/pkg_jlms.xml").findtext("version"))')-dev"
+          php .runtime/pbase04-clean/cli/joomla.php extension:install --path="$(pwd)/dist/pkg_jlms-${PACKAGE_VERSION}.zip" --no-interaction
+          php tests/pbase04-fresh.php .runtime/pbase04-clean
+      - name: PBASE-04 mixed provider lifecycle and native package removal
+        run: |
+          PACKAGE_VERSION="$(python3 -c 'import xml.etree.ElementTree as E; print(E.parse("packages/pkg_jlms.xml").findtext("version"))')-dev"
+          php tests/joomla-provider-lifecycle.php .runtime/joomla "$(pwd)/dist/pkg_jlms-${PACKAGE_VERSION}.zip"
       - name: Read package version for artifact label
         id: package
         run: |

@@ -1,3 +1,5 @@
+**JD Learn 0.70.5-dev — PBASE-04:** matrice dei 40 scenari con riferimenti automatici e residui manuali; prova di installazione pulita del candidato, upgrade con stati/configurazioni miste, conservazione di riferimenti/progressi/override e segreto esterno, rimozione nativa disposable. Nessuna modifica runtime o bump SemVer; CI candidata.
+
 **JD Learn 0.70.5-dev — PBASE-03:** indice operativo di guide e contratti per i quattro provider, verifica collegamenti e distribuzione dei README, gate PR per aggiornamenti contestuali a manuali/contratto/changelog/test con fixture positive e negative. Nessuna modifica runtime o bump SemVer; CI candidata e collaudo AC-118 distinti.
 
 **JD Learn 0.70.5-dev — HTTP-01–06:** lotto unitario: inventario 120 task MVC, protezione cache amministrativa, POST/CSRF espliciti sui form nativi, errori JSON con correlazione, redazione errori, regressioni HTTP su richieste negate senza mutazioni e race di prima iscrizione. CI candidata e accettazione manuale pendenti.
