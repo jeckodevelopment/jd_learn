@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **609**.
+- Implementati: **610**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **149**.
+- Esaminati con esito non verificabile: **148**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -33,10 +33,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Verifiche ancora necessarie
 
-- `ISC-01/edge_authorization` — Combinazioni complete di vincoli, ruolo e iscrizioni in sospeso. L’ammissione manuale rivalida la disponibilità editoriale e la didattica ricontrolla utente, livello, iscrizione, edizione e accesso. Le fixture non esauriscono tutte le combinazioni di vincoli, ruolo e richieste pending descritte dal criterio; le richieste approval hanno un flusso distinto.
-  - [component/administrator/src/Application/ManualEnrollmentService.php#Administrative assignment does not grant viewing rights](../component/administrator/src/Application/ManualEnrollmentService.php)
-  - [docs/LEARNING.md#richieste/approvazioni restano da implementare](../docs/LEARNING.md)
-  - [tests/joomla-learning.php#edition capacity excludes additional enrollment](../tests/joomla-learning.php)
 - `ISC-05/new_edition` — Nuova edizione distinta dalla riattivazione in tutti i flussi. La pubblicazione crea un’edizione default una sola volta e la riattivazione non estende finestre scadute. Non risulta una prova completa di tutti i flussi che distinguono la creazione esplicita di una nuova edizione dalla semplice riattivazione, incluse assegnazioni, storico e rinnovi concorrenti.
   - [tests/joomla-publication.php#one default edition created](../tests/joomla-publication.php)
   - [tests/joomla-publication.php#republish creates no duplicate edition](../tests/joomla-publication.php)
@@ -665,20 +661,68 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [.github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence](../.github/workflows/ci.yml)
   - [tests/joomla-teaching-rules.php#Restored encrypted PDF decrypts to the original certificate](../tests/joomla-teaching-rules.php)
   - [tests/joomla-teaching-rules.php#Historical certificate remains downloadable after SQL and file recovery](../tests/joomla-teaching-rules.php)
+- `ISC-01/joomla_level` — Livello di accesso corso basato su viewing access levels Joomla. L'ammissione automatica e manuale standard verificano il livello contenuto Joomla, catalogo/categoria, account e lingua. La preassegnazione amministrativa esplicita non modifica gruppi o diritto di fruizione; le operazioni protette rivalidano i livelli correnti. Il collaudo manuale resta separato.
+  - [component/administrator/src/Application/LearningService.php#private function course](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#private function enrolledCourse](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/ManualEnrollmentService.php#Administrative assignment does not grant viewing rights](../component/administrator/src/Application/ManualEnrollmentService.php)
+  - [tests/joomla-learning.php#viewing-level revocation blocks enrollment replay without restoring access](../tests/joomla-learning.php)
+  - [tests/joomla-preassignment.php#preassigned learner cannot resume without level](../tests/joomla-preassignment.php)
+- `ISC-01/auto_enrollment` — Iscrizione didattica automatica all'avvio autorizzato. Il servizio crea o ritrova una sola iscrizione dell'edizione predefinita con lock, controllo ammissioni, capienza, disponibilità e idempotenza. Un replay non ripristina diritti revocati; una richiesta pendente della stessa edizione non diventa un'iscrizione per cambio modalità. Collaudo manuale distinto.
+  - [component/administrator/src/Application/LearningService.php#public function start](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#public function hasPendingAdmission](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-learning.php#edition capacity excludes additional enrollment](../tests/joomla-learning.php)
+  - [tests/joomla-manual-enrollment.php#automatic start racing manual admission yields one enrollment](../tests/joomla-manual-enrollment.php)
+  - [tests/joomla-enrollment-state.php#ISC-01 pending request cannot bypass automatic admission after mode change](../tests/joomla-enrollment-state.php)
+- `ISC-01/manual_enrollment` — Iscrizione amministrativa esplicita con controlli. La singola ammissione amministrativa richiede scope corso, account attivi, anteprima, conferma, motivo, hash e lock dell'edizione, senza assegnazione gruppi. Le regressioni verificano duplicati, revoca operatore, destinatario, concorrenza, capienza e preassegnazione esplicita. Import CSV e flussi articolati restano nella fase differita.
+  - [component/administrator/src/Application/ManualEnrollmentService.php#public function apply](../component/administrator/src/Application/ManualEnrollmentService.php)
+  - [tests/joomla-manual-enrollment.php#management is course scoped](../tests/joomla-manual-enrollment.php)
+  - [tests/joomla-manual-enrollment.php#simultaneous capacity boundary cannot overbook](../tests/joomla-manual-enrollment.php)
+  - [tests/joomla-manual-enrollment.php#identical retry returns one enrollment and receipt](../tests/joomla-manual-enrollment.php)
+  - [tests/joomla-preassignment.php#explicit retry yields one assignment and receipt](../tests/joomla-preassignment.php)
+- `ISC-01/edge_authorization` — Combinazioni complete di vincoli, ruolo e iscrizioni in sospeso. L'operatore e il destinatario sono rivalidati anche dopo il lock; la capienza e l'unicità sono condivise tra ammissioni. La richiesta pendente della stessa edizione blocca automatico, manuale e preassegnazione anche dopo cambio modalità o conferma obsoleta; il catalogo e la scheda mostrano lo stato soltanto al proprietario. La decisione di approvazione ricontrolla diritto Joomla e lingua del destinatario. Le regressioni verificano assenza di iscrizioni, ricevute e notifiche spurie. Il sottoinsieme core è completo; CSV e approvazioni articolate restano fuori perimetro e il collaudo manuale distinto.
+  - [component/administrator/src/Application/LearningService.php#public function hasPendingAdmission](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/ManualEnrollmentService.php#COM_JLMS_MANUAL_REQUEST_PENDING](../component/administrator/src/Application/ManualEnrollmentService.php)
+  - [component/administrator/src/Application/EnrollmentApprovalService.php#The manager's UI language is not a grant for the learner](../component/administrator/src/Application/EnrollmentApprovalService.php)
+  - [tests/joomla-enrollment-state.php#ISC-01 pending request cannot bypass manual admission after mode change](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#ISC-01 stale manual confirmation cannot bypass pending request](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#ISC-01 failed bypass creates no notification or receipt](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#ISC-01 pending request state is not exposed to another account](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-manual-enrollment.php#stale blocked manager cannot create manual admission](../tests/joomla-manual-enrollment.php)
+  - [docs/MANUAL_ENROLLMENT.md#Una richiesta pending della stessa edizione](../docs/MANUAL_ENROLLMENT.md)
+- `ISC-02/states` — Transizioni principali di stato delle iscrizioni. Il servizio applica le transizioni attiva/sospesa e riattivazione con ACL, preview, revisione, conferma, lock e audit; cancellazione non riapre frequenza e richiesta/rifiuto sono eventi distinti. I test HTTP verificano la sospensione, la riattivazione e il replay senza doppia modifica.
+  - [component/administrator/src/Application/EnrollmentStateService.php#public function apply](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [tests/joomla-enrollment-state.php#reactivation resumes same learning history](../tests/joomla-enrollment-state.php)
+  - [tests/enrollment-state-http.py#late retry leaves current state and audit intact](../tests/enrollment-state-http.py)
+- `ISC-02/completion_separate` — Conclusione didattica distinta dallo stato di accesso. La conclusione resta in completed_at indipendente dall'accesso effettivo. Una riattivazione non estende le finestre, non azzera lo storico e non attribuisce livello Joomla; il dashboard mantiene il completamento anche dopo scadenza. Collaudo manuale separato.
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-enrollment-state.php#completed history and expired window preserved](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#reactivation does not extend expired window](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-dashboard.php#completion and expired access retained independently](../tests/joomla-dashboard.php)
 - `ISC-02/state_combinations` — Tutte le transizioni e gli stati con scadenza e annullamento. Il servizio limita le transizioni a active/suspended/cancelled con preview, conferma, revisione e audit. Le fixture verificano cancellazione idempotente, divieto di riattivare cancellati, blocco sui completati/quiz aperti e conservazione dello storico. Le scadenze di accesso sono distinte dallo stato e testate separatamente.
   - [component/administrator/src/Application/EnrollmentStateService.php#public function apply](../component/administrator/src/Application/EnrollmentStateService.php)
   - [tests/joomla-enrollment-state.php#valid cancellation preview](../tests/joomla-enrollment-state.php)
   - [tests/joomla-enrollment-state.php#completed enrollment cannot be cancelled](../tests/joomla-enrollment-state.php)
   - [tests/joomla-dashboard.php#completed history remains visible after window expiry](../tests/joomla-dashboard.php)
+- `ISC-04/identity_access` — Identità, livello Joomla e accesso al corso controllati in fruizione. Ogni accesso protetto ricarica identità e diritti, stato corso e categorie e verifica il livello contenuto. Con filtro lingua attivo anche l'accesso diretto e le mutazioni richiedono la lingua di contenuto autorizzata; la preassegnazione non apre l'aula. Le regressioni verificano revoche senza mutare progressi.
+  - [component/administrator/src/Application/LearningService.php#public function freshActor](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#private function enrolledCourse](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-learning.php#fresh authorization denies classroom after viewing-level revocation](../tests/joomla-learning.php)
+  - [tests/joomla-preassignment.php#ISC-04 direct classroom respects current content language entitlement](../tests/joomla-preassignment.php)
+  - [tests/joomla-preassignment.php#ISC-04 denied language mutation preserves progress](../tests/joomla-preassignment.php)
+- `ISC-04/version_enrollment` — Versione e iscrizione validate prima della fruizione. Il contesto autorizzato controlla proprietario, versione pubblicata e parent corso/edizione, stato e finestra; i riferimenti di lezione estranei sono negati. I test verificano ownership, versioni, ritiro del corso e invarianza dei progressi. Collaudo manuale distinto.
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-learning.php#foreign enrollment hidden](../tests/joomla-learning.php)
+  - [tests/joomla-learning.php#foreign lesson completion rejected](../tests/joomla-learning.php)
+  - [tests/joomla-learning.php#nonpublished lifecycle retains progress](../tests/joomla-learning.php)
 - `ISC-04/prerequisites` — Prerequisiti e disponibilità lezione in tutte le combinazioni. Ogni route protetta usa il controllo server-side dei prerequisiti e della modalità sequenziale nella versione assegnata; il blocco precede la restituzione del contenuto. La specifica corrente documenta inoltre le finestre assolute e relative e il rifiuto dell’ammissione quando una lezione obbligatoria non è raggiungibile.
   - [component/administrator/src/Application/LearningService.php#private function prerequisiteBlocker](../component/administrator/src/Application/LearningService.php)
   - [docs/LEARNING.md#Dalla 0.41.35-dev i prerequisiti espliciti](../docs/LEARNING.md)
   - [component/administrator/src/Application/LearningService.php#schedule_blocked](../component/administrator/src/Application/LearningService.php)
-- `ISC-04/public_preview` — Anteprima pubblica priva di effetti su completamenti/attestati. L’anteprima pubblica legge solo lezioni Testo o Documento correnti, esplicitamente selezionate e disponibili; per Documento consegna soltanto allegati pronti e marcati come anteprima. Il percorso non crea iscrizioni, completamenti o attestati. Restano esclusi Audio/Video, il collaudo Joomla reale e i casi previsti separatamente nella QA.
+- `ISC-04/public_preview` — Anteprima pubblica priva di effetti su completamenti/attestati. L’anteprima pubblica legge soltanto lezioni Testo o Documento correnti, esplicitamente selezionate e disponibili; per Documento consegna solo allegati pronti e marcati come anteprima. Le regressioni confrontano prima/dopo le righe didattiche e attestati e verificano l'assenza di effetti anche in richieste respinte. Audio/Video non sono anteprime pubbliche supportate; collaudo manuale separato.
   - [component/site/src/Model/LessonpreviewModel.php#public function getItem](../component/site/src/Model/LessonpreviewModel.php)
   - [component/administrator/src/Application/CatalogService.php#public function publicLessonPreview](../component/administrator/src/Application/CatalogService.php)
   - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList](../component/administrator/src/Application/MaterialService.php)
-  - [tests/joomla-publication.php#publicLessonPreview](../tests/joomla-publication.php)
+  - [tests/joomla-publication.php#EDGE-02 public preview reads and rejected requests leave learning and certificate rows unchanged](../tests/joomla-publication.php)
   - [tests/materials-http.py#Anonymous document lesson preview lists only its explicitly public attachment](../tests/materials-http.py)
 - `ISC-07/revocation` — Revoca in corso di sessione su token video/download/quiz. Completati e verificati i controlli di autorizzazione correnti su token/telemetria video (incluso replay scaduto), rinnovo Cloudflare, quiz aperti e relativi replay/consegne, download protetti GET/HEAD/Range/PDF nella stessa sessione. L'invalidazione delle sessioni player e' transazionale; CI #45021815907 verde su entrambe le matrici Joomla. Token provider esterni gia rilasciati restano soggetti al proprio TTL, senza nuova autorizzazione LMS dopo revoca.
   - [component/administrator/src/Application/VideoProgressService.php#Even a byte-identical replay](../component/administrator/src/Application/VideoProgressService.php)
