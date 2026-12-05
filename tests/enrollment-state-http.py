@@ -68,6 +68,7 @@ try:
  apply(admin,url,form,{'jform[target_status]':'rejected'},400)
  apply(admin,url,form,{'jform[impact_hash]':'0'*64},409)
  apply(admin,url,form,{'jform[enrollment_id]':str(f['foreign_enrollment'])},404)
+ expect(json.loads(fixture('snapshot'))==before,'SCR-15: rejected state commands preserve the entire snapshot')
  student=client();login(student,'cidashboardother','Ci-only-Dashboard-Password-2026',False)
  resume='/index.php?option=com_jlms&task=enrollment.resume&id='+str(f['http_enrollment'])+'&lang=en'
  request(student,resume)

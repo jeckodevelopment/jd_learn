@@ -684,6 +684,20 @@ try {
         403,
         'learner cannot self-approve'
     );
+    $staleApprovalBefore = $db->setQuery('SELECT * FROM #__jlms_enrollment_requests WHERE id=' . $requestId)
+        ->loadAssoc();
+    $staleQueueBefore = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_mail_queue')->loadResult();
+    stateDenied(
+        fn() => $approval->decide($actor, $course, $requestId, 2, 'approved', 'Stale revision'),
+        409,
+        'SCR-15: stale revision cannot approve a pending request'
+    );
+    stateExpect(
+        $db->setQuery('SELECT * FROM #__jlms_enrollment_requests WHERE id=' . $requestId)
+            ->loadAssoc() === $staleApprovalBefore
+        && (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_mail_queue')->loadResult() === $staleQueueBefore,
+        'SCR-15: stale approval revision leaves request and queue unchanged'
+    );
     $enrollmentApproved = $approval->decide($actor, $course, $requestId, 1, 'approved', 'CI-only approval reason');
     stateExpect($enrollmentApproved > 0, 'approved request creates enrollment');
     stateExpect(
