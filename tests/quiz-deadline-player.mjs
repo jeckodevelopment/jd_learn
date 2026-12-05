@@ -22,7 +22,7 @@ try{
   const attempt={id:1,state:'open',started_at:1000,deadline:1180,revision:post?2:(phase==='conflict'?3:1)};
   return {status:200,ok:true,json:async()=>({data:{server_now:post?1061:1060,time_seconds:180,extension_seconds:120,attempt,questions:[]}})};
  };
- initialiseQuiz({enrollment:2,lesson:3,token:'csrf',server_now:1060,attempt:{id:1,revision:1,state:'open',started_at:1000,deadline:1060},urls:{save:'/save',submit:'/submit',state:'/state'},labels:{saved:'Saved',saving:'Saving',error:'Error',conflict:'Conflict',extended:'Deadline extended'}},{getElementById:id=>nodes[id]??null},{href:'https://example.invalid/quiz',assign:u=>moves.push(u)});
+ initialiseQuiz({enrollment:2,lesson:3,token:'csrf',server_now:1060,attempt:{id:1,revision:1,state:'open',started_at:1000,deadline:1060},urls:{save:'/save',submit:'/submit',state:'/state'},labels:{saved:'Saved',saving:'Saving',error:'Error',conflict:'Conflict',extended:'Deadline extended',deadline:'Attempt deadline'}},{getElementById:id=>nodes[id]??null},{href:'https://example.invalid/quiz',assign:u=>moves.push(u)});
  const warning=()=>{const event={returnValue:undefined,prevented:false,preventDefault(){this.prevented=true;}};windowEvents.get('beforeunload')(event);return event;};
  assert.equal(warning().prevented,false); // No false alarm before an edit.
  input.checked=true;assert.equal(warning().prevented,true); // Browser warns before an unsaved edit is lost.
@@ -34,6 +34,8 @@ try{
  assert.equal(requests[0].options.method,'POST');assert.equal(input.checked,true);
  assert.equal(nodes['jlms-quiz-duration'].textContent,'180');assert.equal(nodes['jlms-quiz-warning'].textContent,'');
  assert.match(nodes['jlms-quiz-extension'].textContent,/120/);assert.equal(moves.length,0);
+ await intervals.find(x=>x.delay===1000).callback();
+ assert.match(nodes['jlms-quiz-timer'].textContent,/1970-01-01 00:19:40 UTC/);
  await events.get('save')();const body=new URLSearchParams(requests[1].options.body);
  assert.equal(body.get('revision'),'1');assert.equal(body.get('answers_json'),'{"10":["first"]}');
  assert.equal(input.checked,true); // Timing synchronization never replaces the answer form.
