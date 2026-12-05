@@ -1,3 +1,9 @@
+## SIC-01/02 — chiusura software candidata 0.70.7-dev
+
+Automatico: `tests/material-policy.php` verifica ZIP con link e FIFO respinti; `tests/materials-http.py` verifica ID non canonici, rifiuto GET/HEAD/Range, proprietario estraneo e download valido. Le suite SEC-P1, HTTP core e SEC-P5 restano obbligatorie nella CI completa.
+
+Collaudo manuale Joomla: In attesa. AC-02/49/67/95: con studenti distinti, docente/editor e amministratore autorizzato verificare accessi al proprio materiale e diniego su altri corsi/iscrizioni e ruoli senza permesso; verificare ID malformato, POST senza token, GET/HEAD/Range. Caricare ZIP regolare, con traversal, link e file speciale: i non validi non devono produrre asset fruibili. Provare storage managed cifrato e root privata esterna, rifiuto root pubblica, scanner obbligatorio clean/infected/unavailable e assenza di accesso statico. Verificare su hosting reale, senza dati personali, patch Joomla/PHP, webserver, file legacy e revisione indipendente. Nessuna certificazione ASVS implicita.
+
 ## NOT-01/02 — notifiche operative e fallimento definitivo (0.70.6-dev)
 
 Automatico: `tests/joomla-smoke.php` usa il dispatcher Scheduler nativo con trasporto controllato: backoff, successo del retry, replay, quinto errore definitivo con redazione di nome, recapito e payload, chiave evento invariata, record sending incerto e retry futuri preservati. CI candidata.
