@@ -410,6 +410,8 @@ $setLang = static function (int $access, int $published) use ($db, $lang): void 
         ->bind(":id", $id, \Joomla\Database\ParameterType::INTEGER);
     $db->setQuery($q)->execute();
 };
+$languageOnlyLevel = (object) ["title" => "CI ISC restricted language", "ordering" => 0, "rules" => "[8]"];
+$db->insertObject("#__viewlevels", $languageOnlyLevel, "id");
 try {
     $setLang($privateLevel, 1);
     preExpect(
@@ -417,6 +419,7 @@ try {
         "language viewing restriction may be preassigned",
     );
     // The learner has the course level but not the selected native content language.
+    $setLang((int) $languageOnlyLevel->id, 1);
     \Joomla\CMS\User\UserHelper::addUserToGroup($id, $group);
     try {
         $beforeLanguage = $db->setQuery("SELECT completed_total FROM #__jlms_enrollments WHERE id=" . $eid)
@@ -447,6 +450,7 @@ try {
     );
 } finally {
     $setLang((int) $lang->access, (int) $lang->published);
+    $db->setQuery("DELETE FROM #__viewlevels WHERE id=" . (int) $languageOnlyLevel->id)->execute();
 }
 $edition = (int) $f["edition"];
 $update("jlms_editions", $edition, ["ends_at" => "2000-01-01 00:00:00"]);
