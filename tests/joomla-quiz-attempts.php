@@ -473,8 +473,18 @@ $assertCause = static function (callable $call, int $status, string $reason): vo
     }
     throw new \RuntimeException('Expected denial: ' . $reason);
 };
-$assertCauseAcross = static function (int $status, string $reason) use (
-    $assertCause, $learning, $service, $student, $enrollment, $lesson, $aid, $answers
+$assertCauseAcross = static function (
+    int $status,
+    string $reason
+) use (
+    $assertCause,
+    $learning,
+    $service,
+    $student,
+    $enrollment,
+    $lesson,
+    $aid,
+    $answers
 ): void {
     $assertCause(fn() => $learning->classroom($student, 'en-GB', $enrollment, $lesson), $status, $reason);
     $assertCause(fn() => $service->state($student, 'en-GB', $enrollment, $lesson), $status, $reason);
