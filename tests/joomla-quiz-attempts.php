@@ -306,12 +306,13 @@ $aid = $a['attempt']['id'];
 // STA-02: closing boundaries changed after start must not rewrite a timed attempt.
 $timingQuery = 'SELECT started_at,deadline_at,rules_snapshot_json FROM #__jlms_attempts WHERE id=' . $aid;
 $originalAttemptTiming = $db->setQuery($timingQuery)->loadAssoc();
-foreach ([
+$closingWindows = [
     ['#__jlms_enrollments', $enrollment, 'ends_at'],
     ['#__jlms_editions', $editionId, 'ends_at'],
     ['#__jlms_lessons', $lesson, 'publish_down'],
     ['#__jlms_courses', $course, 'publish_down'],
-] as [$table, $recordId, $column]) {
+];
+foreach ($closingWindows as [$table, $recordId, $column]) {
     $previous = $db->setQuery('SELECT ' . $column . ' FROM ' . $table . ' WHERE id=' . $recordId)->loadResult();
     try {
         $setWindow($table, $recordId, $column, gmdate('Y-m-d H:i:s', time() - 1));
