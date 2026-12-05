@@ -237,6 +237,8 @@ class CoursesModel extends ListModel
             ->select('DISTINCT edition.course_id')
             ->from('#__jlms_enrollment_requests AS request')
             ->innerJoin('#__jlms_editions AS edition ON edition.id = request.edition_id')
+            ->innerJoin('#__jlms_subjects AS subject ON subject.subject_key = request.subject_key ' .
+                'AND subject.user_id = request.user_id')
             ->innerJoin('#__jlms_courses AS course ON course.id = edition.course_id')
             ->where('request.user_id = :catalogPendingOwner')
             ->where("request.status = 'pending'")
