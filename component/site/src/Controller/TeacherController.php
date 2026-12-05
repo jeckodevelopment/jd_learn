@@ -15,15 +15,21 @@ final class TeacherController extends \Joomla\CMS\MVC\Controller\FormController
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
         }
         if (in_array(strtolower($task), ['save', 'apply', 'cancel'], true)) {
-            if (strtoupper($this->input->getMethod()) !== 'POST') {
-                throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
-            }
-            if (!$this->checkToken('post', false)) {
-                throw new \RuntimeException('JINVALID_TOKEN', 403);
-            }
+            $this->requireFormPost();
         }
         return parent::execute($task);
     }
+
+    private function requireFormPost(): void
+    {
+        if (strtoupper($this->input->getMethod()) !== 'POST') {
+            throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
+        }
+        if (!$this->checkToken('post', false)) {
+            throw new \RuntimeException('JINVALID_TOKEN', 403);
+        }
+    }
+
     public function getModel($name = 'Teacheredit', $prefix = 'Site', $config = ['ignore_request' => true])
     {
         return parent::getModel($name, $prefix, $config);

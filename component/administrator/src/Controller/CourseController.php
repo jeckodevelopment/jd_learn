@@ -12,6 +12,7 @@ final class CourseController extends FormController
 
     public function execute($task)
     {
+        $this->app->setHeader('Cache-Control', 'private, no-store', true);
         if (
             !in_array(strtolower($task), ['add', 'edit', 'apply', 'save', 'cancel', 'loadhistory', 'programme'
             , 'programmerules', 'trash', 'restore', 'purge'], true)
@@ -22,15 +23,21 @@ final class CourseController extends FormController
             $this->registerTask($task, 'save');
         }
         if (in_array(strtolower($task), ['save', 'apply', 'cancel', 'programme', 'programmerules'], true)) {
-            if (strtoupper($this->input->getMethod()) !== 'POST') {
-                throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
-            }
-            if (!$this->checkToken('post', false)) {
-                throw new \RuntimeException('JINVALID_TOKEN', 403);
-            }
+            $this->requireFormPost();
         }
         return parent::execute($task);
     }
+
+    private function requireFormPost(): void
+    {
+        if (strtoupper($this->input->getMethod()) !== 'POST') {
+            throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
+        }
+        if (!$this->checkToken('post', false)) {
+            throw new \RuntimeException('JINVALID_TOKEN', 403);
+        }
+    }
+
 
 
     /** Bulk trash/restore: POST + CSRF + per-course native ACL in the model. */

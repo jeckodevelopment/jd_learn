@@ -12,6 +12,7 @@ final class TeacherController extends FormController
 
     public function execute($task)
     {
+        $this->app->setHeader('Cache-Control', 'private, no-store', true);
         if (
             !in_array(strtolower($task), ['add', 'edit', 'apply', 'save', 'cancel', 'loadhistory', 'trash'
             , 'restore', 'publish', 'unpublish', 'purge'], true)
@@ -19,15 +20,21 @@ final class TeacherController extends FormController
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
         }
         if (in_array(strtolower($task), ['save', 'apply', 'cancel'], true)) {
-            if (strtoupper($this->input->getMethod()) !== 'POST') {
-                throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
-            }
-            if (!$this->checkToken('post', false)) {
-                throw new \RuntimeException('JINVALID_TOKEN', 403);
-            }
+            $this->requireFormPost();
         }
         return parent::execute($task);
     }
+
+    private function requireFormPost(): void
+    {
+        if (strtoupper($this->input->getMethod()) !== 'POST') {
+            throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
+        }
+        if (!$this->checkToken('post', false)) {
+            throw new \RuntimeException('JINVALID_TOKEN', 403);
+        }
+    }
+
 
 
     /** Server-side POST, CSRF and per-record ACL checks for bulk operations. */
