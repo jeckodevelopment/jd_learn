@@ -1,3 +1,5 @@
+**LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Le radici MP4 mancanti o pubbliche e gli upload oltre limite devono fallire senza sostituire la sorgente corrente. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
+
 # Video HTML5 locali
 
 Il provider `plg_jlmsvideo_html5` è incluso nel pacchetto base. Supporta MP4/H.264 a8bit yuv420p con una traccia video e, facoltativamente, una traccia audio AAC. Non effettua transcodifica. Altri container/codec, playlist, video remoti, sottotitoli/trascrizioni gestiti dal componente e CDN/object storage restano da implementare. Questa versione è di sviluppo, non una certificazione per la produzione.
