@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **558**.
+- Implementati: **559**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **200**.
+- Esaminati con esito non verificabile: **199**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -180,10 +180,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `JOO-02/theme_matrix` — Compatibilità completa con template alternativi e tutte le risoluzioni. Il candidato JOO-02 aggiunge due template Joomla, override, stile essenziale e prova Chromium su catalogo reale; esiti CI da verificare. Rimane il collaudo di tutti i layout e template reali.
-  - [docs/FRONTEND_FE12_ACCEPTANCE.md#FE12-08](../docs/FRONTEND_FE12_ACCEPTANCE.md)
-  - [tests/frontend-release-gate.py#NOT VERIFIED: WCAG](../tests/frontend-release-gate.py)
-  - [tests/joo02-template-http.py#def browser_probe](../tests/joo02-template-http.py)
 - `JOO-03/backup_restore` — Backup/rollback e disinstallazione con preservazione dati verificati. La CI verifica l’upgrade retained. Il recupero completo di sito e file dopo rollback, e la preservazione dichiarata in disinstallazione, richiedono esiti operativi.
   - [docs/RELEASE_PROCEDURE.md#Gestione errori e recupero](../docs/RELEASE_PROCEDURE.md)
   - [.github/workflows/ci.yml#Upgrade the full package with retained data](../.github/workflows/ci.yml)
@@ -1035,6 +1031,13 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [packages/pkg_jlms.xml#<updateservers>](../packages/pkg_jlms.xml)
   - [.github/workflows/release.yml#inputs.publish == true](../.github/workflows/release.yml)
   - [docs/RELEASE_PROCEDURE.md#Avvio del workflow](../docs/RELEASE_PROCEDURE.md)
+- `JOO-02/theme_matrix` — Compatibilità completa con template alternativi e tutte le risoluzioni. La PR #1258 integrata (merge 13ca8d5) ha verificato su Joomla installato Cassiopeia e un template indipendente con sidebar, override nativo del catalogo, opt-out WAM senza alterare filtri e contenuti protetti: 18 prove HTTP per ciascuna delle quattro coppie PHP/database (72/72) e sei prove Chromium sul catalogo a 360, 768 e 1280 CSS pixel, CI #47464814369 6/6. È riscontrata l'implementazione della compatibilità e del contratto di personalizzazione; l'accettazione di tutte le viste, risoluzioni, personalizzazioni reali, zoom e accessibilità resta manuale e non attestata.
+  - [docs/FRONTEND_FE12_ACCEPTANCE.md#JOO-02](../docs/FRONTEND_FE12_ACCEPTANCE.md)
+  - [docs/FRONTEND_CSS.md#Stile essenziale e template indipendenti](../docs/FRONTEND_CSS.md)
+  - [tests/joo02-template-http.py#def browser_probe](../tests/joo02-template-http.py)
+  - [tests/joo02-template-http.py#def run(](../tests/joo02-template-http.py)
+  - [tests/http-smoke.py#joo02-template-http.py](../tests/http-smoke.py)
+  - [.github/workflows/ci.yml#Install Chromium for installed-template rendering checks](../.github/workflows/ci.yml)
 - `JOO-04/health` — Monitoraggio ultima esecuzione e task in ritardo in tutti gli scenari. La dashboard amministrativa diagnostica tutte e tre le routine del plugin JD Learn (quiz, pulizia materiali ed email), mostrando ultima/prossima esecuzione, mancanti, disabilitati, duplicati, ritardi superiori a dieci minuti dal next_execution Joomla ed esiti falliti. La classificazione pura e la suite PHP 8.3/8.4 sono verdi; resta distinta l'accettazione manuale del comportamento su Joomla reale.
   - [component/administrator/src/Infrastructure/SchedulerHealth.php#public const TYPES](../component/administrator/src/Infrastructure/SchedulerHealth.php)
   - [component/administrator/src/Infrastructure/SchedulerHealth.php#public static function assess](../component/administrator/src/Infrastructure/SchedulerHealth.php)
