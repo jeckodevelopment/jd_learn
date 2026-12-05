@@ -79,6 +79,15 @@ try:
  expect(asset['status']=='ready' and json.loads(asset['scan_json'])['result']=='not_configured','scanner absence is explicit')
  expect(asset['sha256']==hashlib.sha256(source.read_bytes()).hexdigest(),'stored video hash verified')
  command('edit');edited=state();expect(edited['lesson']['media_asset_id']==first['lesson']['media_asset_id']and edited['lesson']['duration_ms']==10000 and edited['lesson']['source_revision']==first['lesson']['source_revision'],'ordinary edits ignore forged asset/duration fields and preserve the server source')
+ # LES-03/04: bad roots and over-limit replacements leave the existing source intact.
+ for bad_root in ['',str(root/'images')]:
+  command('configure',json.dumps({'video_storage_root':bad_root}))
+  upload('blocked.mp4',replacement.read_bytes(),expected=503)
+  expect(state()['lesson']==edited['lesson'],'Invalid MP4 storage never replaces the existing source')
+ command('configure',json.dumps({'video_storage_root':fixture['video_root'],'video_max_mib':1}))
+ upload('oversized.mp4',b'x'*(1048576+1),expected=413)
+ expect(state()['lesson']==edited['lesson'],'MP4 size policy rejects oversized replacements without data loss')
+ command('configure',json.dumps({'video_max_mib':250}))
  upload('lesson-v2.mp4',replacement.read_bytes());current=state();new_key=current['asset']['storage_key'];movie=replacement.read_bytes()
  expect(new_key!=old_key and (Path(fixture['video_root'])/old_key).read_bytes()==source.read_bytes(),'replacement retains the original immutable blob')
  expect(current['lesson']['source_revision']>first['lesson']['source_revision'],'replacement increments the source revision')

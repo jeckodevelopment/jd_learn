@@ -399,7 +399,7 @@ final class ProtectedMaterialStorage
             throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
         }
         $managed = str_ends_with($asset->storage_key, '.php');
-        if ($managed && !$this->managed()) {
+        if ($managed !== $this->managed()) {
             throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
         }
         $path = $this->assetPath($asset->storage_key);
@@ -478,7 +478,7 @@ final class ProtectedMaterialStorage
         ) {
             return false;
         }
-        if (str_ends_with($asset->storage_key, '.php') && !$this->managed()) {
+        if (str_ends_with($asset->storage_key, '.php') !== $this->managed()) {
             return false;
         }
         $path = $this->assetPath($asset->storage_key);
