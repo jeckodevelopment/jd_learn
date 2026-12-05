@@ -101,8 +101,8 @@ final class CoursepreviewModel extends BaseModel
                         $courseId,
                         $versionId,
                         $lessonId,
-                        $input->getInt('course_material_page'),
-                        $input->getInt('lesson_material_page')
+                        $input->getInt('course_material_page', 0),
+                        $input->getInt('lesson_material_page', 0)
                     );
             }
         } catch (\DomainException $error) {
