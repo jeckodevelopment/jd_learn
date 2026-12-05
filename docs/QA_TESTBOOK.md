@@ -1,3 +1,9 @@
+## EDGE-01/02 — chiusura software candidata 0.70.8-dev
+
+Automatico: `tests/joomla-learning.php`, `tests/learning-http.py`, `tests/joomla-dashboard.php` (proprietà, revoca, corso/categoria, prerequisiti, certificato con account bloccato); `tests/joomla-publication.php` (anteprima pubblica, identificativi malformati, nessuna mutazione di iscrizioni, progressi, sessioni, tentativi e attestati); `tests/materials-http.py` (allegati esplicitamente pubblici, scope corso/versione, download autorizzato); `tests/joomla-teaching-rules.php` (consultazione senza credito e video senza telemetria di progresso).
+
+Collaudo manuale Joomla: In attesa. AC-60/61: studente iscritto/estraneo, categorie ascendenti pubblicate e livelli, accesso promozionale distinto da quello didattico, prerequisiti, finestre, link diretto e account bloccato con attestato preesistente. AC-78: anteprima Testo/Documento abilitata e selezionata, ID errato/estraneo, pubblicabilità autonoma dei materiali, nessuna iscrizione o progresso/tentativo/attestato per anteprima anonima; anteprima editoriale per autore autorizzato; consultazione iscritta senza percentuale e attestato, video senza durata/telemetria di progresso. Il corso senza obblighi è pubblicabile solo dichiarando consultazione. Nessun esito manuale anticipato.
+
 ## SIC-01/02 — chiusura software candidata 0.70.7-dev
 
 Automatico: `tests/material-policy.php` verifica ZIP con link e FIFO respinti; `tests/materials-http.py` verifica ID non canonici, rifiuto GET/HEAD/Range, proprietario estraneo e download valido. Le suite SEC-P1, HTTP core e SEC-P5 restano obbligatorie nella CI completa.

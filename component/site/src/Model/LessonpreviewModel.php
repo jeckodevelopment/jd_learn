@@ -7,6 +7,7 @@ namespace Jlms\Component\Jlms\Site\Model;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\ItemModel;
 use Joomla\CMS\User\User;
+use Jlms\Component\Jlms\Administrator\Application\CurriculumService;
 use Jlms\Component\Jlms\Site\Helper\PublicContentPreparation;
 
 final class LessonpreviewModel extends ItemModel
@@ -17,9 +18,10 @@ final class LessonpreviewModel extends ItemModel
         $actor = new User((int) $app->getIdentity()->id);
         $actor->clearAccessRights();
         $app->loadIdentity($actor);
-        $courseId = $app->getInput()->getInt('course_id', 0);
-        $lessonId = $app->getInput()->getInt('lesson_id', 0);
-        if ($courseId < 1 || $lessonId < 1) {
+        try {
+            $courseId = CurriculumService::id($app->getInput()->get('course_id', null, 'RAW'));
+            $lessonId = CurriculumService::id($app->getInput()->get('lesson_id', null, 'RAW'));
+        } catch (\InvalidArgumentException $error) {
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
         }
         $service = $app->bootComponent('com_jlms')->getCatalogService();

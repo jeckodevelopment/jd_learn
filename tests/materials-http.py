@@ -208,7 +208,9 @@ try:
  public_files={row['title']:row for row in files()}
  command('set-lesson-kind','document')
  lesson_preview='/index.php?option=com_jlms&view=lessonpreview&course_id='+str(fixture['course_id'])+'&lesson_id='+str(fixture['lesson_id'])
+ expect(command('preview-scope')=='preview scope passed','Public lesson attachment metadata rejects a foreign course scope')
  _,document_preview,_=request(guest,lesson_preview)
+ request(guest,lesson_preview+'x',expected=404)
  expect(b'Lesson public sample' in document_preview and b'Public sample' not in document_preview,
   'Anonymous document lesson preview lists only its explicitly public attachment')
  document_link=re.search(rb'href="([^"]*task=attachment\.publiclessonpreview[^"]*)"',document_preview)

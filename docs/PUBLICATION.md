@@ -1,3 +1,5 @@
+**EDGE-02 (0.70.8-dev):** identificativi decimali canonici in anteprima pubblica; le liste dei campioni di lezione verificano anche corso e versione pubblicata corrente, come il download. I test confrontano le impronte delle righe didattiche e degli attestati prima/dopo le anteprime, comprese le richieste rifiutate. Nessun nuovo tipo di lezione pubblica. Il collaudo manuale resta distinto.
+
 # Pubblicazione e catalogo
 
 La prima pubblicazione è disponibile ed è stata confermata dall’utente sul percorso provato. Questa guida descrive l’uso corrente; per funzioni e collaudi mancanti vedere [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
