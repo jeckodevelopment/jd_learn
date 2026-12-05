@@ -1847,10 +1847,10 @@
         "review": {
           "reason": "Il candidato #1271 estende la paginazione alle anteprime pubbliche delle lezioni e alle anteprime editoriali nei due ambiti, con regressioni multipagina e limiti di confine. Restano da attestare le soglie effettive degli hosting supportati e il collaudo Joomla.",
           "references": [
-            "component/administrator/src/Application/MaterialService.php",
-            "tests/materials-http.py",
-            "docs/MATERIALS.md",
-            "docs/QA_TESTBOOK.md"
+            "component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList",
+            "tests/materials-http.py#Editorial preview clamps each out-of-range page to its own last page",
+            "docs/MATERIALS.md#Limiti upload",
+            "docs/QA_TESTBOOK.md#MAT-01"
           ]
         }
       }
@@ -1896,10 +1896,10 @@
         "review": {
           "reason": "Il candidato #1271 copre flag espliciti e proprietà per versione: copia della bozza, mancata esposizione prima della pubblicazione, cambio della versione corrente, revoca dei campioni e conservazione dell’accesso degli iscritti alla versione assegnata. Verifica CI e collaudo Joomla separati.",
           "references": [
-            "component/administrator/src/Application/MaterialService.php",
-            "component/administrator/src/Application/CourseVersionCopy.php",
-            "tests/materials-fixture.php",
-            "tests/materials-http.py"
+            "component/administrator/src/Application/MaterialService.php#public function publicPreviewDownload",
+            "component/administrator/src/Application/CourseVersionCopy.php#foreach ($attachments as $attachment)",
+            "tests/materials-fixture.php#Draft copy must preserve independent preview flags",
+            "tests/materials-http.py#Draft preview changes leave live version unchanged"
           ]
         }
       }
@@ -1944,10 +1944,10 @@
         "review": {
           "reason": "Il candidato #1271 verifica limiti applicativi e PHP (upload_max_filesize e post_max_size), con file di confine e rifiuto senza mutazioni nei due ambiti. Restano da misurare le soglie effettive dei server, proxy e PHP su hosting differenti.",
           "references": [
-            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
-            "component/administrator/src/Controller/MaterialController.php",
-            "tests/materials-http.py",
-            "docs/MATERIALS.md"
+            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function limit",
+            "component/administrator/src/Controller/MaterialController.php#CONTENT_LENGTH",
+            "tests/materials-http.py#PHP upload/post limit rejection has no attachment or blob side effects",
+            "docs/MATERIALS.md#Limiti upload"
           ]
         }
       }

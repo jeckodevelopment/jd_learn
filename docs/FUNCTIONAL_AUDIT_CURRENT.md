@@ -125,15 +125,15 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
   - [tests/video-http.py#HTTP replay is idempotent](../tests/video-http.py)
 - `MAT-01/pagination_limits` — Paginazione e limiti reali upload in entrambi gli ambiti. Il candidato #1271 estende la paginazione alle anteprime pubbliche delle lezioni e alle anteprime editoriali nei due ambiti, con regressioni multipagina e limiti di confine. Restano da attestare le soglie effettive degli hosting supportati e il collaudo Joomla.
-  - [component/administrator/src/Application/MaterialService.php](../component/administrator/src/Application/MaterialService.php)
-  - [tests/materials-http.py](../tests/materials-http.py)
-  - [docs/MATERIALS.md](../docs/MATERIALS.md)
-  - [docs/QA_TESTBOOK.md](../docs/QA_TESTBOOK.md)
+  - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList](../component/administrator/src/Application/MaterialService.php)
+  - [tests/materials-http.py#Editorial preview clamps each out-of-range page to its own last page](../tests/materials-http.py)
+  - [docs/MATERIALS.md#Limiti upload](../docs/MATERIALS.md)
+  - [docs/QA_TESTBOOK.md#MAT-01](../docs/QA_TESTBOOK.md)
 - `MAT-03/hosting_limits` — Limiti effettivi su hosting differenti. Il candidato #1271 verifica limiti applicativi e PHP (upload_max_filesize e post_max_size), con file di confine e rifiuto senza mutazioni nei due ambiti. Restano da misurare le soglie effettive dei server, proxy e PHP su hosting differenti.
-  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
-  - [component/administrator/src/Controller/MaterialController.php](../component/administrator/src/Controller/MaterialController.php)
-  - [tests/materials-http.py](../tests/materials-http.py)
-  - [docs/MATERIALS.md](../docs/MATERIALS.md)
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function limit](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [component/administrator/src/Controller/MaterialController.php#CONTENT_LENGTH](../component/administrator/src/Controller/MaterialController.php)
+  - [tests/materials-http.py#PHP upload/post limit rejection has no attachment or blob side effects](../tests/materials-http.py)
+  - [docs/MATERIALS.md#Limiti upload](../docs/MATERIALS.md)
 - `MAT-05/large_file` — Gestione trasferimento file grandi su hosting reali. Il repository contiene codice e prove per flussi specifici collegati a gestione trasferimento file grandi su hosting reali, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
   - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
   - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
@@ -760,10 +760,10 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-duplication.php#Copied attachments reuse immutable assets with new links](../tests/joomla-duplication.php)
   - [tests/joomla-duplication.php#Course duplication never copies or modifies learning data](../tests/joomla-duplication.php)
 - `MAT-02/public_preview_flags` — Pubblicabilità esplicita coerente con tutte le versioni. Il candidato #1271 copre flag espliciti e proprietà per versione: copia della bozza, mancata esposizione prima della pubblicazione, cambio della versione corrente, revoca dei campioni e conservazione dell’accesso degli iscritti alla versione assegnata. Verifica CI e collaudo Joomla separati.
-  - [component/administrator/src/Application/MaterialService.php](../component/administrator/src/Application/MaterialService.php)
-  - [component/administrator/src/Application/CourseVersionCopy.php](../component/administrator/src/Application/CourseVersionCopy.php)
-  - [tests/materials-fixture.php](../tests/materials-fixture.php)
-  - [tests/materials-http.py](../tests/materials-http.py)
+  - [component/administrator/src/Application/MaterialService.php#public function publicPreviewDownload](../component/administrator/src/Application/MaterialService.php)
+  - [component/administrator/src/Application/CourseVersionCopy.php#foreach ($attachments as $attachment)](../component/administrator/src/Application/CourseVersionCopy.php)
+  - [tests/materials-fixture.php#Draft copy must preserve independent preview flags](../tests/materials-fixture.php)
+  - [tests/materials-http.py#Draft preview changes leave live version unchanged](../tests/materials-http.py)
 - `MAT-04/lesson_preconditions` — Vincoli di lezione e prerequisiti in ogni percorso diretto. Il percorso diretto legge l’allegato e verifica la lezione proprietaria nel contesto dell’iscrizione. Il servizio didattico verifica disponibilità e prerequisiti prima di consegnare il contesto; la preview pubblica ha un percorso distinto.
   - [component/administrator/src/Application/MaterialService.php#public function download](../component/administrator/src/Application/MaterialService.php)
   - [component/administrator/src/Application/LearningService.php#public function resourceContext](../component/administrator/src/Application/LearningService.php)
