@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Select expensive CI only for a review-ready runtime candidate or manual verification."""
+"""Select integration CI for review-ready runtime or requirements candidates."""
 import argparse
 import json
 import os
@@ -12,6 +12,14 @@ STANDARD = [{'php': '8.3', 'database': 'mysql:8.4'},
 FULL = [{'php': php, 'database': database}
         for php in ('8.3', '8.4') for database in ('mysql:8.4', 'mariadb:10.6')]
 DOC_FILES = {'README.md', 'CHANGELOG.md', 'AGENTS.md', 'LICENSE'}
+RECONCILIATION_FILES = {
+    'docs/FUNCTIONAL_CRITERIA_1.0.0.json',
+    'docs/IMPLEMENTATION_EVIDENCE.json',
+    'docs/REQUIREMENTS_RECONCILIATION.json',
+    'docs/REQUIREMENTS_STATUS.csv',
+    'docs/FUNCTIONAL_AUDIT_CURRENT.md',
+    'docs/RELEASE_DASHBOARD.md',
+}
 
 
 def documentation_only(path):
@@ -32,9 +40,18 @@ def plan(event_name, event, files):
         if not isinstance(draft, bool):
             raise ValueError('Missing or invalid draft state')
         scope = 'standard'
+        reconciliation = any(path in RECONCILIATION_FILES for path in files)
         runtime = any(not documentation_only(path) for path in files)
-        integration = not draft and runtime
-        reason = 'Draft: lightweight checks only' if draft else ('Review-ready runtime candidate' if runtime else 'Documentation: lightweight checks only')
+        integration = not draft and (runtime or reconciliation)
+        if draft:
+            reason = 'Draft: lightweight checks only'
+        elif reconciliation:
+            scope = 'full'
+            reason = 'Review-ready requirements reconciliation'
+        elif runtime:
+            reason = 'Review-ready runtime candidate'
+        else:
+            reason = 'Documentation: lightweight checks only'
     else:
         raise ValueError('Unsupported event')
     return {'integration': integration, 'scope': scope, 'reason': reason,
@@ -54,7 +71,7 @@ def main():
         base = event['pull_request']['base']['sha']
         if not isinstance(base, str) or not re.fullmatch(r'[a-f0-9]{40}', base):
             raise ValueError('Invalid base SHA')
-        files = subprocess.check_output(['git', 'diff', '--name-only', '-z', base, 'HEAD']).decode().rstrip('\0').split('\0')
+        files = subprocess.check_output(['git', 'diff', '--name-only', '--no-renames', '-z', base, 'HEAD']).decode().rstrip('\0').split('\0')
         files = [path for path in files if path]
     result = plan(name, event, files)
     print(json.dumps(result))
