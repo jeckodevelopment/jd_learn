@@ -1,8 +1,9 @@
 <?php
 
+/** PBASE-04: run only at the end of the disposable full-package CI fixture. */
+
 declare(strict_types=1);
 
-/** PBASE-04: run only at the end of the disposable full-package CI fixture. */
 
 $root = realpath($argv[1] ?? '');
 $zip = realpath($argv[2] ?? '');
