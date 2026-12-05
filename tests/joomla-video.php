@@ -13,7 +13,7 @@ if (!$root || getenv("JLMS_TEST_DISPOSABLE") !== "1") {
 }
 // Set fixture plugin state before Joomla caches its enabled-plugin list.
 // The retained-data mode must not alter state, so it can detect upgrade regressions.
-if (($argv[2] ?? "") !== "retained") {
+if (!in_array($argv[2] ?? "", ["retained", "manual-worker", "video-worker"], true)) {
     $fixtureDb = new \PDO(getenv("JLMS_TEST_DSN"), getenv("JLMS_TEST_USER"), getenv("JLMS_TEST_PASSWORD"), [
         \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
     ]);
@@ -82,6 +82,46 @@ if (!$userId) {
 $app->loadIdentity($container->get(UserFactoryInterface::class)->loadUserById($userId));
 $component = $app->bootComponent("com_jlms");
 $factory = $component->getMVCFactory();
+
+if (in_array($argv[2] ?? "", ["manual-worker", "video-worker"], true)) {
+    $payload = json_decode($argv[3], true, 16, JSON_THROW_ON_ERROR);
+    $workerStudent = new \Joomla\CMS\User\User($payload["user"]);
+    $workerLearning = $component->getLearningService();
+    echo "ready\n";
+    fflush(STDOUT);
+    if (trim((string) fgets(STDIN)) !== "go") {
+        throw new \RuntimeException("PRO-06 worker barrier failed");
+    }
+    if ($argv[2] === "manual-worker") {
+        $workerLearning->complete(
+            $workerStudent,
+            "en-GB",
+            $payload["enrollment"],
+            $payload["lesson"],
+            $payload["key"]
+        );
+    } else {
+        $workerVideo = new \Jlms\Component\Jlms\Administrator\Application\VideoProgressService(
+            $db,
+            $workerLearning,
+            $component->getCurriculumService(),
+            static fn(): int => $payload["clock"]
+        );
+        $workerVideo->save(
+            $workerStudent,
+            "en-GB",
+            $payload["enrollment"],
+            $payload["lesson"],
+            $payload["session"],
+            $payload["revision"],
+            1,
+            10000,
+            $payload["events"]
+        );
+    }
+    echo "worker passed\n";
+    exit(0);
+}
 
 // LES-04: capacity remains bounded by application and hosting limits.
 $capacityStorage = static fn(
@@ -750,6 +790,154 @@ $manualEnrollmentId = (int) $manualEnrollment;
 $db->setQuery("DELETE FROM #__jlms_progress_sessions WHERE enrollment_id=" . $manualEnrollmentId)->execute();
 $db->setQuery("DELETE FROM #__jlms_lesson_progress WHERE enrollment_id=" . $manualEnrollmentId)->execute();
 $db->setQuery("DELETE FROM #__jlms_enrollments WHERE id=" . $manualEnrollmentId)->execute();
+
+// PRO-06: use a separate student and course so neither the original video
+// history nor the required manual-video regression changes. Both independent
+// workers compete for the same enrollment through different runtime services.
+videoExpect(
+    $model->save([
+        "id" => 0,
+        "revision" => 1,
+        "title" => "Mixed progress race fixture",
+        "alias" => "mixed-progress-race-fixture",
+        "catid" => $catid,
+        "language" => "*",
+        "catalog_access" => 1,
+        "content_access" => $level,
+        "enrollment_mode" => "auto",
+        "certificate_enabled" => "enabled",
+        "presentation_description" => "<p>Mixed completion race.</p>",
+        "summary" => "Mixed completion race",
+    ]),
+    "PRO-06 mixed course saved"
+);
+$raceCourse = (int) $model->getState("course.id");
+$raceVersion = $authoring->createDraft($actor, $raceCourse, 1);
+$raceScope = static fn(): array => [
+    "course_id" => $raceCourse,
+    "version_id" => $raceVersion,
+    "expected_version_revision" => (int) $db
+        ->setQuery("SELECT revision FROM #__jlms_course_versions WHERE id=" . $raceVersion)
+        ->loadResult(),
+];
+$raceModule = $authoring->saveModule($actor, $raceScope() + ["id" => 0, "title" => "Mixed progress"]);
+$raceText = $authoring->saveLesson($actor, $raceScope() + [
+    "id" => 0,
+    "module_id" => $raceModule,
+    "title" => "Manual confirmation",
+    "kind" => "text",
+    "required" => "1",
+    "body" => "<p>Confirm this lesson.</p>",
+]);
+$raceVideo = $authoring->saveLesson($actor, $raceScope() + [
+    "id" => 0,
+    "module_id" => $raceModule,
+    "title" => "Tracked video",
+    "kind" => "video",
+    "required" => "1",
+    "provider_key" => "youtube",
+    "source_reference" => "dQw4w9WgXcQ",
+    "duration_seconds" => "10",
+    "duration_confirmed" => "1",
+    "body" => "<p>Tracked video.</p>",
+]);
+$publication->transition(
+    $actor,
+    $raceCourse,
+    $raceVersion,
+    (int) $db->setQuery("SELECT revision FROM #__jlms_courses WHERE id=" . $raceCourse)->loadResult(),
+    $raceScope()["expected_version_revision"],
+    (int) $publication->transitions($actor, $raceCourse)[0]->id
+);
+$raceStudent = new \Joomla\CMS\User\User();
+videoExpect(
+    $raceStudent->bind([
+        "name" => "CI Mixed Progress",
+        "username" => "civideomixed",
+        "email" => "civideomixed@example.invalid",
+        "password" => "Ci-only-Learner-Password-2026",
+        "password2" => "Ci-only-Learner-Password-2026",
+        "groups" => [2, $group],
+        "block" => 0,
+        "activation" => "",
+    ]) && $raceStudent->save(),
+    "PRO-06 mixed progress student saved"
+);
+$raceStudent = new \Joomla\CMS\User\User((int) $raceStudent->id);
+$raceEnrollment = $learning->start($raceStudent, "en-GB", $raceCourse, bin2hex(random_bytes(16)));
+$raceClock = (int) floor(microtime(true) * 1000) - 9000;
+$raceService = new \Jlms\Component\Jlms\Administrator\Application\VideoProgressService(
+    $db,
+    $learning,
+    $authoring,
+    static function () use (&$raceClock): int {
+        return $raceClock;
+    }
+);
+$raceGrant = $raceService->playback($raceStudent, "en-GB", $raceEnrollment, $raceVideo, true);
+$raceEvents = json_encode([
+    $event(1, "play", 0, 0),
+    $event(2, "pause", 9000, 9000, false),
+], JSON_THROW_ON_ERROR);
+$raceClock += 9000;
+$raceKey = bin2hex(random_bytes(16));
+$raceIdentity = ["user" => (int) $raceStudent->id, "enrollment" => $raceEnrollment];
+$racePayloads = [
+    "manual-worker" => $raceIdentity + ["lesson" => $raceText, "key" => $raceKey],
+    "video-worker" => $raceIdentity + [
+        "lesson" => $raceVideo,
+        "session" => $raceGrant["session_id"],
+        "revision" => $raceGrant["source_revision"],
+        "events" => $raceEvents,
+        "clock" => $raceClock,
+    ],
+];
+videoRaceWorkers($root, $racePayloads);
+$raceSnapshot = static fn(): array => $db->setQuery(
+    "SELECT d.* FROM #__jlms_certificate_documents AS d JOIN #__jlms_certificates AS c"
+    . " ON c.id=d.certificate_id WHERE c.enrollment_id=" . $raceEnrollment . " ORDER BY d.id"
+)->loadAssocList();
+$raceDocuments = $raceSnapshot();
+$raceCompletion = $db->setQuery(
+    "SELECT completed_total, completed_at FROM #__jlms_enrollments WHERE id=" . $raceEnrollment
+)->loadAssoc();
+videoExpect(
+    (int) $raceCompletion["completed_total"] === 2 && $raceCompletion["completed_at"] !== null,
+    "PRO-06 concurrent manual and video endpoints complete the two required lessons once"
+);
+videoExpect(
+    count($raceDocuments) === 1 && $raceDocuments[0]["serial"] !== "",
+    "PRO-06 concurrent manual and video endpoints issue exactly one certificate document"
+);
+$raceMailKey = hash("sha256", "course.completed:" . $raceEnrollment);
+$raceMailCount = static fn(): int => (int) $db->setQuery(
+    "SELECT COUNT(*) FROM #__jlms_mail_queue WHERE event_key=" . $db->quote($raceMailKey)
+)->loadResult();
+videoExpect($raceMailCount() === 1, "PRO-06 concurrent completion queues one course.completed message");
+$learning->complete($raceStudent, "en-GB", $raceEnrollment, $raceText, $raceKey);
+$learning->complete($raceStudent, "en-GB", $raceEnrollment, $raceText, bin2hex(random_bytes(16)));
+videoExpect(
+    $raceService->save(
+        $raceStudent,
+        "en-GB",
+        $raceEnrollment,
+        $raceVideo,
+        $raceGrant["session_id"],
+        $raceGrant["source_revision"],
+        1,
+        10000,
+        $raceEvents
+    )["replay"],
+    "PRO-06 video completion replay after mixed endpoint race"
+);
+videoExpect(
+    $raceSnapshot() === $raceDocuments && $raceMailCount() === 1
+        && $db->setQuery(
+            "SELECT completed_total, completed_at FROM #__jlms_enrollments WHERE id=" . $raceEnrollment
+        )->loadAssoc() === $raceCompletion,
+    "PRO-06 cross-endpoint replays preserve completion and certificate identity"
+);
+$raceService->close($raceStudent, "en-GB", $raceEnrollment, $raceVideo, $raceGrant["session_id"]);
 file_put_contents(
     dirname($root) . "/video-fixture.json",
     json_encode(
