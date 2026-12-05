@@ -29,6 +29,10 @@ $timeAllowanceSummary = Text::_('COM_JLMS_QUIZ_TIME_EXTRA') . ': '
     . (int) $i['extra_time_seconds'] . ' s · '
     . Text::_('COM_JLMS_QUIZ_TIME_NEXT') . ': '
     . (int) $i['next_time_seconds'] . ' s';
+$deadlineSummary = $attempt && $attempt['deadline'] !== null
+    ? Text::_('COM_JLMS_QUIZ_EXTEND_DEADLINE') . ': '
+        . $this->escape(gmdate('Y-m-d H:i:s', (int)$attempt['deadline'])) . ' UTC'
+    : '';
 $windowEndSummary = '';
 if (!$open && $i['start_window_close_at'] !== null) {
     $windowEndSummary = Text::_('COM_JLMS_QUIZ_WINDOW_END') . ': '
@@ -72,10 +76,7 @@ $bestScoreSummary = $i['best']
  endif; ?>
  <p id="jlms-quiz-warning" role="alert" aria-live="assertive"></p>
  <p id="jlms-quiz-status" role="status" aria-live="polite"></p>
- <p id="jlms-quiz-timer" role="timer" aria-live="off"><?php if ($attempt && $attempt['deadline'] !== null) :
-        echo Text::_('COM_JLMS_QUIZ_EXTEND_DEADLINE') . ': '
-            . $this->escape(gmdate('Y-m-d H:i:s', (int)$attempt['deadline'])) . ' UTC';
-    endif; ?></p>
+ <p id="jlms-quiz-timer" role="timer" aria-live="off"><?= $deadlineSummary ?></p>
  <noscript><p><?= Text::_('COM_JLMS_QUIZ_JS_REQUIRED') ?></p></noscript>
  <?php if ($attempt && !$open) : ?>
  <section id="jlms-quiz-result"><h2><?= Text::_('COM_JLMS_QUIZ_RESULT') ?></h2>
