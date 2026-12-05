@@ -1,3 +1,5 @@
+**JD Learn 0.70.5-dev — PBASE-03:** indice operativo di guide e contratti per i quattro provider, verifica collegamenti e distribuzione dei README, gate PR per aggiornamenti contestuali a manuali/contratto/changelog/test con fixture positive e negative. Nessuna modifica runtime o bump SemVer; CI candidata e collaudo AC-118 distinti.
+
 **JD Learn 0.70.5-dev — HTTP-01–06:** lotto unitario: inventario 120 task MVC, protezione cache amministrativa, POST/CSRF espliciti sui form nativi, errori JSON con correlazione, redazione errori, regressioni HTTP su richieste negate senza mutazioni e race di prima iscrizione. CI candidata e accettazione manuale pendenti.
 
 **JD Learn 0.70.4-dev — HTTP-03/05:** gli errori JSON di `lesson.begin` e `audio.save` includono un identificativo di correlazione generato dal server, coerente con video e quiz. I log interni degli errori inattesi usano lo stesso identificativo senza esporre eccezioni. Regressioni HTTP 403/405/413; CI e collaudo pendenti.

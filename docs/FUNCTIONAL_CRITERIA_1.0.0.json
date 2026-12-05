@@ -10844,16 +10844,20 @@
       {
         "id": "criterion_01",
         "label": "Guide e contratti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "README.md",
-          "docs/VIDEO.md"
+          "docs/VIDEO_PROVIDER_ROLES_1.0.0.md",
+          "tests/provider-doc-contract.py",
+          "tools/provider_doc_gate.py",
+          "tests/provider-package-gate.py"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Guide e contratti», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Indice operativo unico per amministratore, autore e sviluppatore con le guide locali dei quattro plugin, specifiche, contratto PHP e browser, matrice di collaudo, esempio di estensione, manuali offline IT/EN e prove pertinenti. Il test di documentazione verifica riferimenti esistenti, capitoli e inclusione dei README nei manifest; il builder rifiuta guide mancanti o non allineate. Accettazione AC-118 distinta.",
           "references": [
-            "README.md#L1-L25",
-            "docs/VIDEO.md#L1-L25"
+            "docs/VIDEO_PROVIDER_ROLES_1.0.0.md#Indice delle guide e dei contratti PBASE-03",
+            "tests/provider-doc-contract.py#PBASE-03: role guides",
+            "tools/provider_doc_gate.py#validate_provider_guides",
+            "tests/provider-package-gate.py#PBASE-03: missing/stale plugin documentation"
           ]
         }
       },
@@ -10909,16 +10913,20 @@
       {
         "id": "criterion_05",
         "label": "Contratto, manuali, changelog e test seguono ogni modifica",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "README.md",
-          "docs/VIDEO.md"
+          "tools/provider_change_gate.py",
+          "tests/provider-change-gate.py",
+          ".github/workflows/ci.yml",
+          "docs/VIDEO_PROVIDER_ROLES_1.0.0.md"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Contratto, manuali, changelog e test seguono ogni modifica», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Gate CI PBASE-03 sul diff effettivo della PR: per modifiche ai plugin o al contratto comune esige aggiornamenti contestuali del contratto operativo, manuale, changelog, guide dei plugin interessati e test pertinenti; distingue modifiche XML solo versione/data, documentazione e codice estraneo. Fixture positive e negative per omissioni, più provider, cancellazioni, test irrilevanti e manifest. La verifica automatica dei file non sostituisce la review semantica né il collaudo Joomla.",
           "references": [
-            "README.md#L1-L25",
-            "docs/VIDEO.md#L1-L25"
+            "tools/provider_change_gate.py#def maintenance_errors",
+            "tests/provider-change-gate.py#class ProviderMaintenanceTest",
+            ".github/workflows/ci.yml#PBASE-03 provider contract maintenance gate",
+            "docs/VIDEO_PROVIDER_ROLES_1.0.0.md#Gate obbligatorio per le modifiche ai provider"
           ]
         }
       },

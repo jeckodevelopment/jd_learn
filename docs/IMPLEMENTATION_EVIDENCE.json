@@ -2,8 +2,8 @@
   "audited_at": "2026-12-03",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 71.47,
-    "development_evidence_floor_percent": 71.47,
+    "percent": 71.62,
+    "development_evidence_floor_percent": 71.62,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -16783,6 +16783,50 @@
         ]
       },
       "note": "72 prove HTTP nelle quattro coppie PHP/database; 6 viewport Chromium. Accettazione manuale separata."
+    },
+    {
+      "requirement": "PBASE-03",
+      "pull_request": 1259,
+      "merged_commit": "41453d42f42b3d423287881ecc2d7cc0343bc235",
+      "ci": {
+        "run_id": 47466683868,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47466683868",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Log del job leggero attestano guide manifest, fixture negative builder e esempio registry; precedente alla nuova manutenzione PR #1260."
     }
   ],
   "latest_feature": {
@@ -17140,5 +17184,20 @@
     "package_artifact_id": 15909830522,
     "package_artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47464814369/artifacts/15909830522",
     "artifact_sha256": "b46f3abd5a51f1c2a6225e8a4be6b1acd58449bbdc348732ee3e72974c6ae42a"
+  },
+  "pbase03_candidate": {
+    "pr": 1260,
+    "criteria": [
+      "criterion_01",
+      "criterion_05"
+    ],
+    "test_files": [
+      "tests/provider-doc-contract.py",
+      "tests/provider-change-gate.py",
+      "tests/provider-package-gate.py",
+      "tests/provider-contract-example.php"
+    ],
+    "manual_acceptance": "Non eseguita",
+    "note": "Evidenza candidata; CI effettiva da verificare prima del merge, non attribuisce accettazione manuale."
   }
 }

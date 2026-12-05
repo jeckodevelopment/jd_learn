@@ -5,8 +5,8 @@
   "ci_run": 46169236261,
   "counts": {
     "Stato implementazione": {
-      "Completata": 65,
-      "Parziale": 160,
+      "Completata": 66,
+      "Parziale": 159,
       "Non iniziata": 24
     },
     "Perimetro 1.0.0": {
@@ -19,13 +19,13 @@
       "Non eseguita": 239
     },
     "Verifica automatica": {
-      "Superata": 194,
-      "Non eseguita": 55
+      "Superata": 195,
+      "Non eseguita": 54
     }
   },
   "implementation_progress": {
-    "percent": 71.47,
-    "development_evidence_floor_percent": 71.47,
+    "percent": 71.62,
+    "development_evidence_floor_percent": 71.62,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -78,11 +78,11 @@
         "label": "Provider e fruizione video",
         "requirements": 18,
         "weight_percent": 8.41,
-        "development_evidence_floor_percent": 71.2,
+        "development_evidence_floor_percent": 73.06,
         "manual_acceptance_coverage_percent": 0,
         "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
-        "unverifiable_criteria": 20,
+        "unverifiable_criteria": 18,
         "unassessed_criteria": 0
       },
       {
@@ -151,7 +151,7 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 71.47
+        "percent": 71.62
       },
       {
         "id": "manual_acceptance",
