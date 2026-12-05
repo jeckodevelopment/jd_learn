@@ -48,3 +48,11 @@ Il limite applicativo è il minimo fra massimo 20 MiB, opzione del componente, u
 ## Verifica della consegna e degli ambiti (MAT-04/05)
 
 La consegna dei materiali rimane PHP protetta, senza dipendenze Nginx (PR #221). GET, HEAD e Range sono subordinati agli stessi controlli di accesso; If-Range corrente consente il trasferimento parziale, un valore obsoleto comporta la risposta completa dopo autorizzazione. L’anteprima inline è limitata a PDF e immagini passive ammesse; gli altri materiali usano il download. I test HTTP della PR #1272 aggiungono casi di ambiti scambiati, revoca, PDF inline e trasferimento multiblocco; la CI del candidato e il collaudo su hosting reale sono evidenze distinte. Consultare il testbook per le prove di limite e configurazione del server. Non sono introdotti offload o nuovi provider storage.
+
+## Ciclo materiali, metadati e privacy (MAT-06/07/08)
+
+Nelle versioni in bozza l'editor può cambiare titolo, descrizione, ordine, stato e finestra di disponibilità senza sostituire i byte dell'asset. Da 0.70.16-dev, svuotare un estremo della finestra memorizza NULL anche quando si sostituisce il file; una modifica parziale mantiene l'istante UTC del campo omesso. Una finestra invertita viene rifiutata. La sostituzione mantiene immutabili i blob precedenti ancora referenziati e l'iscrizione continua a usare la versione assegnata. Lo Scheduler non può eliminare asset ancora referenziati neppure dopo la soglia di retention o dopo la pubblicazione di una nuova versione.
+
+JD Learn non crea un registro applicativo dei singoli download: la lettura autorizzata, HEAD, Range e l'anteprima inline non modificano iscrizione, avanzamento o sessioni di progresso. Un documento obbligatorio è una lezione con una regola propria. I log diagnostici del componente non registrano il contenuto dei file; il titolare gestisce finalità e conservazione dei log del proprio web server/hosting.
+
+La decisione tecnica #221 ha rimosso la delega Nginx per mantenere la portabilità Apache/LiteSpeed. La consegna PHP protetta è verificata; la delegabilità a web server/storage prevista nella specifica MAT-05 non è attualmente distribuita. Tale residuo software non va confuso con il collaudo delle prestazioni di hosting.
