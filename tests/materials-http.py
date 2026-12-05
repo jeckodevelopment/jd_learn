@@ -283,7 +283,8 @@ try:
  _,binary,headers=request(student,download);expect(binary==b'NEW_PRIVATE_NOTES\n','Authorised download is exact')
  for task in ['download','inline','audio']:
   invalid=download.replace('attachment.download','attachment.'+task)+'x'
-  if task=='audio':invalid+='&lesson_id='+str(fixture['lesson_id'])
+  if task=='audio':
+   invalid+='&lesson_id='+str(fixture['lesson_id'])
   for verb,extra in [('GET',{}),('HEAD',{}),('GET',{'Range':'bytes=0-2'})]:
    _,denied,_=request(student,invalid,method=verb,headers=extra,expected=400)
    expect(b'NEW_PRIVATE_NOTES' not in denied,'Malformed material ID fails closed on '+task+' '+verb)
