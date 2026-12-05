@@ -1730,7 +1730,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `EDGE-14/criterion_03` — corso non fruibile con avviso amministrativo. Catalogo e aula richiedono riferimenti a livelli e categoria esistenti, anche per gli iscritti; diagnostica locale mostra avviso fisso senza identificativi o dati privati. Il ripristino esplicito conserva la storia.
   - [component/administrator/src/Application/CatalogService.php#A deleted native level is invalid configuration](../component/administrator/src/Application/CatalogService.php)
   - [component/administrator/src/Application/ConfigurationDiagnostics.php#public static function courseReferences](../component/administrator/src/Application/ConfigurationDiagnostics.php)
-  - [component/administrator/src/View/Dashboard/HtmlView.php#ConfigurationDiagnostics::courseReferences($db)](../component/administrator/src/View/Dashboard/HtmlView.php)
+  - [component/administrator/src/View/Dashboard/HtmlView.php#ConfigurationDiagnostics::courseReferences(](../component/administrator/src/View/Dashboard/HtmlView.php)
   - [tests/joomla-learning.php#EDGE-14: removed viewing level produces administrative configuration warning](../tests/joomla-learning.php)
   - [tests/joomla-learning.php#EDGE-14: wrong category reference produces administrative configuration warning](../tests/joomla-learning.php)
 - `EDGE-14/criterion_04` — Provider disabilitato non cancella i video né consente completamenti manuali impliciti. La fixture di registry senza provider nega playback, rinnovo e progressi; la lezione a copertura non può essere completata manualmente. L'upgrade/disinstallazione nativi non cancellano riferimenti e progressi; la regola manuale configurata esplicitamente resta distinta.

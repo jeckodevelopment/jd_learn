@@ -656,7 +656,10 @@ try {
         404,
         "EDGE-14: deleted catalogue level blocks enrolled classroom without public fallback",
     );
-    $references = \Jlms\Component\Jlms\Administrator\Application\ConfigurationDiagnostics::courseReferences($db);
+    $invalidReferences = \Jlms\Component\Jlms\Administrator\Application\CourseReferenceDiagnostics::hasInvalid($db);
+    $references = \Jlms\Component\Jlms\Administrator\Application\ConfigurationDiagnostics::courseReferences(
+        $invalidReferences
+    );
     learningExpect(
         $references["severity"] === "error",
         "EDGE-14: removed viewing level produces administrative configuration warning",
@@ -672,7 +675,10 @@ try {
         404,
         "EDGE-14: wrong category reference blocks enrolled classroom",
     );
-    $references = \Jlms\Component\Jlms\Administrator\Application\ConfigurationDiagnostics::courseReferences($db);
+    $invalidReferences = \Jlms\Component\Jlms\Administrator\Application\CourseReferenceDiagnostics::hasInvalid($db);
+    $references = \Jlms\Component\Jlms\Administrator\Application\ConfigurationDiagnostics::courseReferences(
+        $invalidReferences
+    );
     learningExpect(
         $references["severity"] === "error",
         "EDGE-14: wrong category reference produces administrative configuration warning",

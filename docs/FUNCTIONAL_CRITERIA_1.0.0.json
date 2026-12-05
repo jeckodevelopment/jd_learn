@@ -8513,7 +8513,7 @@
           "references": [
             "component/administrator/src/Application/CatalogService.php#A deleted native level is invalid configuration",
             "component/administrator/src/Application/ConfigurationDiagnostics.php#public static function courseReferences",
-            "component/administrator/src/View/Dashboard/HtmlView.php#ConfigurationDiagnostics::courseReferences($db)",
+            "component/administrator/src/View/Dashboard/HtmlView.php#ConfigurationDiagnostics::courseReferences(",
             "tests/joomla-learning.php#EDGE-14: removed viewing level produces administrative configuration warning",
             "tests/joomla-learning.php#EDGE-14: wrong category reference produces administrative configuration warning"
           ]
