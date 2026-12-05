@@ -232,6 +232,7 @@ class CurriculumController extends BaseController
         $error = false;
         $data = null;
         $message = '';
+        $request = bin2hex(random_bytes(8));
         try {
             if (strtoupper($this->input->getMethod()) !== 'POST') {
                 throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
@@ -253,7 +254,12 @@ class CurriculumController extends BaseController
                 'COM_JLMS_METHOD_NOT_ALLOWED' => 405,
                 default => 500,
             };
-            $message = Text::_($code === 500 ? 'COM_JLMS_SAVE_FAILED' : $key);
+            $safeKey = $code === 500 ? 'COM_JLMS_SAVE_FAILED' : $key;
+            if ($code === 500) {
+                Log::add('Curriculum ordering failed; correlation=' . $request, Log::ERROR, 'com_jlms');
+            }
+            $data = ['code' => $safeKey, 'request_id' => $request];
+            $message = Text::_($safeKey);
         }
         $this->app->setHeader('status', (string) $code, true);
         http_response_code($code);

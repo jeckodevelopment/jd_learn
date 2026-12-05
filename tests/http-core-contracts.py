@@ -129,7 +129,7 @@ JSON_ERRORS = {
         "audio.save", "lesson.begin", "video.playback", "video.renew",
         "video.save", "video.close", "quiz.start", "quiz.save", "quiz.submit", "quiz.state",
     },
-    "administrator": {"lesson.metadata", "coursepreview.playback"},
+    "administrator": {"lesson.metadata", "coursepreview.playback", "curriculum.saveorder"},
 }
 
 
