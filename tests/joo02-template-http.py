@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """JOO-02: native Joomla template and override regression on the disposable site."""
 
+from html import escape
 import json
 import os
 from pathlib import Path
@@ -8,7 +9,7 @@ import re
 import shutil
 import subprocess
 import tempfile
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urljoin
 from zipfile import ZipFile
 
 
@@ -100,26 +101,38 @@ window.addEventListener('load', () => {
 """
 
 
-def browser_probe(url):
+def browser_probe(root, url):
     browser = shutil.which("chromium")
     if not browser:
         raise RuntimeError("JOO-02 browser requested but Chromium unavailable")
     for width in (360, 768, 1280):
         with tempfile.TemporaryDirectory() as profile:
-            result = subprocess.run(
-                [browser, "--headless", "--no-sandbox", "--disable-dev-shm-usage",
-                 "--disable-background-networking", "--no-first-run",
-                 "--user-data-dir=" + profile, "--window-size=" + str(width) + ",900",
-                 "--virtual-time-budget=2000", "--dump-dom", url],
-                check=True, capture_output=True, text=True, timeout=40,
-            )
+            # Chromium can clamp top-level window sizes. An explicit same-origin
+            # browsing context has the exact viewport required by the test.
+            with tempfile.NamedTemporaryFile(
+                dir=root, suffix=".html", prefix="joo02-", mode="w", encoding="utf-8"
+            ) as frame:
+                frame.write(
+                    '<!doctype html><meta charset="utf-8"><iframe style="border:0" '
+                    'width="' + str(width) + '" height="850" src="' + escape(url, quote=True) +
+                    '" onload="const d=this.contentDocument.documentElement;'
+                    "document.documentElement.dataset.joo02Browser=d.dataset.joo02Browser||'missing';"
+                    'document.documentElement.dataset.joo02Width=d.dataset.joo02Width||0"></iframe>'
+                )
+                frame.flush()
+                wrapper_url = urljoin(url, "/" + Path(frame.name).name)
+                result = subprocess.run(
+                    [browser, "--headless", "--no-sandbox", "--disable-dev-shm-usage",
+                     "--disable-background-networking", "--no-first-run",
+                     "--user-data-dir=" + profile, "--window-size=1440,1000",
+                     "--virtual-time-budget=3000", "--dump-dom", wrapper_url],
+                    check=True, capture_output=True, text=True, timeout=40,
+                )
         if 'data-joo02-browser="pass"' not in result.stdout:
             raise RuntimeError("JOO-02 responsive/custom style probe failed at " + str(width))
-        measured = re.search(r'data-joo02-width="([0-9]+)"', result.stdout)
-        if not measured:
-            raise RuntimeError("JOO-02 browser viewport not observed")
-        print(json.dumps({"joo02_browser_requested_width": width,
-                          "observed_width": int(measured.group(1)), "status": "passed"}))
+        if f'data-joo02-width="{width}"' not in result.stdout:
+            raise RuntimeError("JOO-02 browser viewport does not match " + str(width))
+        print(json.dumps({"joo02_browser_viewport": width, "status": "passed"}))
 
 
 def run(root, get, course_url):
@@ -162,8 +175,18 @@ def run(root, get, course_url):
                     if "Publication fixture" in html:
                         raise RuntimeError("Override changed protected search semantics")
                     if os.environ.get("JLMS_JOO02_BROWSER") == "1":
-                        browser_probe(page_url)
-                    checks += 2
+                        browser_probe(root, page_url)
+                    # Native WAM opt-out: preserve public content and filtering without product CSS.
+                    with override.open("a", encoding="utf-8") as stream:
+                        stream.write("<?php $this->getDocument()->getWebAssetManager()->disableStyle('com_jlms.site'); ?>")
+                    _, essential = get(path)
+                    if (re.search(r"/media/com_jlms/css/site(?:[.]min)?[.]css", essential)
+                            or 'id="jlms-courses"' not in essential
+                            or 'id="jlms-catalog-filters"' not in essential
+                            or 'Publication fixture' not in essential
+                            or 'SECRET_LESSON_BODY' in essential):
+                        raise RuntimeError("Native WAM style opt-out changed functional markup")
+                    checks += 3
                 finally:
                     override.unlink()
         finally:
