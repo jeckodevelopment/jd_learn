@@ -118,9 +118,10 @@ final class EnrollmentApprovalService
                 }
                 $lang = (string) $course->language === '*' ? (string) (\Joomla\CMS\Factory::getApplication()
                     ->getLanguage()->getTag()) : (string) $course->language;
+                // Publication, category hierarchy and Joomla access levels are rechecked for the learner.
                 // The manager's UI language is not a grant for the learner.
                 $languages = LearningLanguages::available($learner, $lang);
-                if ((string) $course->language !== '*' && !isset($languages[$lang])) {
+                if (!$languages || ((string) $course->language !== '*' && !isset($languages[$lang]))) {
                     throw new \RuntimeException('COM_JLMS_LEARNING_DENIED', 403);
                 }
                 $visible = null;
