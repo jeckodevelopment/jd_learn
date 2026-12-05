@@ -30,11 +30,15 @@ class Page(HTMLParser):
 log=open(root.parent/'quiz-attempts-http.log','w+')
 server=subprocess.Popen(['php','-d','opcache.enable_cli=0','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
 def client():return build_opener(HTTPCookieProcessor(CookieJar()))
-def request(http,path,fields=None,expected=200):
+def request(http,path,fields=None,expected=200,private=False):
  try:
-  with http.open(urljoin(base,path),data=None if fields is None else urlencode(fields).encode(),timeout=20) as r:status=r.status;url=r.geturl();body=r.read().decode('utf-8')
- except HTTPError as error:status=error.code;url=error.geturl();body=error.read().decode('utf-8',errors='replace')
+  with http.open(urljoin(base,path),data=None if fields is None else urlencode(fields).encode(),timeout=20) as r:status=r.status;url=r.geturl();body=r.read().decode('utf-8');headers=r.headers
+ except HTTPError as error:status=error.code;url=error.geturl();body=error.read().decode('utf-8',errors='replace');headers=error.headers
  if status!=expected:raise RuntimeError('HTTP '+str(status)+' expected '+str(expected)+' for '+path+'; '+re.sub(r'<[^>]+>',' ',body)[-3000:])
+ if private:
+  expect('no-store' in headers.get('Cache-Control','').lower() and
+   'noindex' in headers.get('X-Robots-Tag','').lower(),
+   'EDGE-11: historical attempt response is private and not indexable')
  return url,body
 checks=0
 def expect(ok,message):
@@ -101,7 +105,7 @@ def check_quiz_routes(student,attempt_id=None):
      if parse_qs(urlsplit(a['href']).query).get('attempt_id')==[str(attempt_id)])
     history_url=urljoin(quiz_url,history)
     check_route(history_url,'quiz')
-    _,history_html=request(student,history_url)
+    _,history_html=request(student,history_url,private=True)
     expect('id="jlms-quiz-result"' in history_html,'routed history opens completed attempt')
     expect('itemid-'+str(menu_id) in history_html,
      'Joomla template uses originating menu for attempt history: '+history_url)
@@ -152,9 +156,17 @@ try:
  _,again=request(student,endpoint('submit'),submit);expect(json.loads(again)['data']['replay'],'HTTP submit replay idempotent')
  _,html=request(student,path);expect('id="jlms-quiz-result"' in html and 'PRIVATE_CORRECT_EXPLANATION' in html,'Closed result releases permitted feedback')
  check_quiz_routes(student,attempt['id'])
+ historical=path+'&attempt_id='+str(attempt['id'])
+ _,historical_html=request(student,historical,private=True)
+ expect('PRIVATE_CORRECT_EXPLANATION' in historical_html,'EDGE-11: authorised historical attempt remains readable')
+ _,guest_history=request(guest,historical,expected=401)
+ expect('PRIVATE_CORRECT_EXPLANATION' not in guest_history,'EDGE-11: anonymous historical URL leaks no feedback')
  access=json.loads((root.parent/'learning-fixture.json').read_text())
  subprocess.run(['php','tests/joomla-learning.php',str(root),'revoke',str(access['http_user_id']),str(access['group_id'])],check=True,capture_output=True)
- try:request(student,endpoint('submit'),submit,expected=403)
+ try:
+  request(student,endpoint('submit'),submit,expected=403)
+  _,revoked_history=request(student,historical,expected=403)
+  expect('PRIVATE_CORRECT_EXPLANATION' not in revoked_history,'EDGE-11: revoked historical URL leaks no feedback')
  finally:subprocess.run(['php','tests/joomla-learning.php',str(root),'grant',str(access['http_user_id']),str(access['group_id'])],check=True,capture_output=True)
  expect(True,'Native HTTP replay rechecks current Joomla level')
  print(json.dumps({'quiz_http_checks':checks,'status':'passed'}))

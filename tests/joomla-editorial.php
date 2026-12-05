@@ -163,13 +163,15 @@ $item = $model->getItem($course);
 editorialExpect($model->save([
     'id' => $course,
     'revision' => (int)$item->revision,
-    'title' => 'Editorially updated course'
+    'title' => 'Editorially updated course',
+    'summary' => 'Editorial presentation updated',
 ]), 'Normal save updates a published course');
 $history = $db->setQuery("SELECT * FROM #__history WHERE item_id='com_jlms.course." . $course .
      "' ORDER BY version_id DESC")->loadObjectList();
 editorialExpect(count($history) > 0, 'Native Joomla history stores course revisions');
 editorialExpect((int)$model->getItem($course)->state === 1, 'Normal save preserves publication state');
 $oldHistory = end($history);
+$oldEditorialData = json_decode($oldHistory->version_data, true, 64, JSON_THROW_ON_ERROR);
 editorialExpect(
     $model->loadHistory((int)$oldHistory->version_id),
     'Native history restores editorial data through the guarded save'
@@ -177,6 +179,13 @@ editorialExpect(
 editorialExpect(
     (int)$model->getItem($course)->current_version_id === $draft,
     'Restoring editorial history does not roll back teaching assignments'
+);
+$restoredEditorial = $model->getItem($course);
+editorialExpect(
+    (int) $restoredEditorial->state === 1
+        && $restoredEditorial->title === $oldEditorialData['title']
+        && $restoredEditorial->summary === $oldEditorialData['summary'],
+    'EDGE-11: native restore restores title and presentation while preserving publication'
 );
 $item = $model->getItem($course);
 editorialExpect($model->save([
@@ -495,6 +504,7 @@ editorialExpect(
     $teacher->save([
         'id' => $teacherId,
         'revision' => (int)$item->revision,
+        'bio' => 'Changed editorial teacher presentation',
         'com_fields' => ['teaching-contact' => 'contact-before-restore@example.invalid']
     ]),
     'Teacher field value changes before Content History restoration'
@@ -506,6 +516,10 @@ editorialExpect(
 editorialExpect(
     (string)$db->setQuery($q)->loadResult() === 'contact@example.invalid',
     'Content History restores the teacher custom field value'
+);
+editorialExpect(
+    $teacher->getItem($teacherId)->bio === 'Teacher presentation',
+    'EDGE-11: native teacher history restores the editorial presentation'
 );
 
 $editorFixture = json_decode(
