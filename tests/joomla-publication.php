@@ -741,6 +741,15 @@ pubExpect($db->setQuery('SELECT structure_hash FROM #__jlms_course_versions WHER
 pubTransition();
 pubExpect((int)$db->setQuery('SELECT COUNT(*) FROM #__jlms_editions WHERE course_id=' . $course)
     ->loadResult() === 1, 'republish creates no duplicate edition');
+// ISC-05: a deliberate new teaching version is distinct from access renewal.
+$editionHistory = static fn(): array => $db->setQuery(
+    'SELECT * FROM #__jlms_editions WHERE course_id=' . (int) $course . ' ORDER BY id'
+)->loadAssocList();
+$enrollmentHistory = static fn(): array => $db->setQuery(
+    'SELECT * FROM #__jlms_enrollments WHERE course_id=' . (int) $course . ' ORDER BY id'
+)->loadAssocList();
+$previousEditions = $editionHistory();
+$previousEnrollments = $enrollmentHistory();
 $nextVersion = $authoring->createDraft($actor, $course, pubRevision('courses', $course));
 $publishChoice = null;
 foreach ($publication->transitions($actor, $course, $nextVersion) as $candidate) {
@@ -780,6 +789,14 @@ pubExpect(
         . 'JOIN #__jlms_editions AS ed ON ed.id=e.edition_id WHERE e.id=') . (int)$learnerEnrollment)
             ->loadResult() === $version,
     'existing learner remains assigned to the original teaching version after update publication'
+);
+$publishedEditions = $editionHistory();
+pubExpect(
+    count($previousEditions) === 1 && count($publishedEditions) === 2
+    && $publishedEditions[0] === $previousEditions[0]
+    && (int) $publishedEditions[1]['course_version_id'] === $nextVersion
+    && $enrollmentHistory() === $previousEnrollments,
+    'ISC-05 new publication creates a separate default edition without resetting existing enrollments'
 );
 // CAT-01: bound literal search patterns must preserve visible '%' and '_'
 // characters, with matching SQL semantics on both MySQL and MariaDB.
