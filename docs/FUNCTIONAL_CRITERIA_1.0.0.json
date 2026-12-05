@@ -2009,18 +2009,18 @@
       },
       {
         "id": "large_file",
-        "label": "Gestione trasferimento file grandi su hosting reali",
-        "status": "missing",
+        "label": "Consegna autorizzata di file grandi mediante streaming PHP a blocchi e Range",
+        "status": "implemented",
         "evidence": [
           "component/administrator/src/Infrastructure/MaterialDownload.php",
           "docs/MATERIALS.md",
           "tests/materials-http.py"
         ],
         "review": {
-          "reason": "PR #1272 integrata: consegna PHP autorizzata multiblocco e Range/If-Range comprovate; la PR #221 ha rimosso la delega Nginx per compatibilità Apache/LiteSpeed. La specifica MAT-05 conserva però la delegabilità a web server/storage, senza backend alternativo distribuito. È una lacuna software distinta dalle prestazioni e dal collaudo ambientale; non alterare la baseline senza decisione esplicita.",
+          "reason": "PR #1272 e #1273 integrate, CI 6/6 verde: trasferimento multiblocco, Range/If-Range e HEAD con autorizzazione e integrità. Decisione esplicita del maintainer del 5 dicembre 2026 (PR #1274) conferma #221: lo streaming PHP sostituisce la delega web server/storage nel perimetro 1.0.0. Le prestazioni effettive e le configurazioni dell’hosting restano collaudi AC-101, non residui software.",
           "references": [
             "component/administrator/src/Infrastructure/MaterialDownload.php#public static function send",
-            "docs/MATERIALS.md#Non sono introdotti offload o nuovi provider storage.",
+            "docs/MATERIALS.md#La decisione tecnica #221, confermata dal maintainer il 5 dicembre 2026",
             "tests/materials-http.py#Multi-chunk protected delivery returns the complete original bytes"
           ]
         }
