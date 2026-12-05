@@ -52,3 +52,7 @@ La chiusura riguarda le transizioni incluse nella 1.0.0, non tutte le combinazio
 Il plugin di sistema `jlmsmenu` già distribuito deve essere attivo per il veto preventivo agli eventi nativi; non si altera la scelta di abilitazione su upgrade. Il vincolo SQL resta una difesa aggiuntiva. Non aggirare il plugin con SQL manuale; il collaudo di Joomla e delle configurazioni effettive rimane distinto.
 
 Per LES-02 restano l'audit dei plugin aggiuntivi e dei contesti non controllati dal componente e la verifica dei link/credenziali arbitrarie; per LES-03 la verifica di alias, proxy e topologie hosting; per LES-04 la capacità reale dello storage/CDN. Tali quattro criteri operativi non vengono promossi dall'esito della CI. Per LIFE restano il collaudo manuale delle transizioni e le decisioni del titolare su retention, export e backup; non si introduce una nuova politica automatica né un trasferimento di identità.
+
+### MAT-01–08 — stato software e collaudo distinti
+
+La ricognizione candidata #1273 chiude i residui software di MAT-01/02/03/04/06/07/08. MAT-05 mantiene la consegna PHP protetta e la lacuna della delega web server/storage richiesta dalla baseline, non distribuita dopo la decisione #221. La classificazione non modifica le descrizioni approvate. Tutti i collaudi reali AC-89/93/100–103/120/125 e le configurazioni del titolare restano separati. La CI completa del candidato deve confermare i nuovi test.

@@ -696,6 +696,28 @@ rejects(
     static fn () => MaterialAvailability::normalize('2026-02-02T12:00:00', '2026-02-02T10:00:00', 'UTC'),
     'material end must be later than its start'
 );
+$storedMaterial = (object) [
+    'publish_up' => '2026-02-02 09:30:00.000000',
+    'publish_down' => '2026-02-02 11:00:00.000000',
+];
+expect(
+    MaterialAvailability::merge(['publish_up' => ''], $storedMaterial, 'Europe/Rome')
+        === ['publish_up' => null, 'publish_down' => '2026-02-02 11:00:00'],
+    'MAT-08: explicit empty date clears the bound and preserves omitted UTC end'
+);
+expect(
+    MaterialAvailability::merge(['publish_down' => '2026-02-02T13:00:00'], $storedMaterial, 'Europe/Rome')
+        === ['publish_up' => '2026-02-02 09:30:00', 'publish_down' => '2026-02-02 12:00:00'],
+    'MAT-08: partial edit converts only the supplied wall time'
+);
+rejects(
+    static fn () => MaterialAvailability::merge(
+        ['publish_up' => '2026-02-02T13:00:00'],
+        $storedMaterial,
+        'Europe/Rome'
+    ),
+    'MAT-08: partial edits must validate the combined window'
+);
 $lessonWindow = LessonAvailability::normalize('2026-02-02T10:30:00', '2026-02-02T12:00:00', 'Europe/Rome');
 expect(
     $lessonWindow['publish_up'] === '2026-02-02 09:30:00' && $lessonWindow['publish_down'] === '2026-02-02 11:00:00',

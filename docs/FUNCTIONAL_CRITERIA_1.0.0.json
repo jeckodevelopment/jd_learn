@@ -1837,20 +1837,19 @@
       {
         "id": "pagination_limits",
         "label": "Paginazione e limiti reali upload in entrambi gli ambiti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "component/administrator/src/Application/MaterialService.php",
           "tests/materials-http.py",
-          "docs/MATERIALS.md",
-          "docs/QA_TESTBOOK.md"
+          "docs/MATERIALS.md"
         ],
         "review": {
-          "reason": "Il candidato #1271 estende la paginazione alle anteprime pubbliche delle lezioni e alle anteprime editoriali nei due ambiti, con regressioni multipagina e limiti di confine. Restano da attestare le soglie effettive degli hosting supportati e il collaudo Joomla.",
+          "reason": "PR #1271 integrata: paginazione effettiva e indipendente nei due ambiti, soglie applicative e PHP con rifiuto senza mutazioni. Le misure di proxy/hosting e l'accettazione Joomla appartengono al collaudo, non allo sviluppo.",
           "references": [
             "component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList",
             "tests/materials-http.py#Editorial preview clamps each out-of-range page to its own last page",
             "docs/MATERIALS.md#Limiti upload",
-            "docs/QA_TESTBOOK.md#MAT-01"
+            "tests/materials-http.py#Oversized upload changes neither attachments nor private storage"
           ]
         }
       }
@@ -1934,7 +1933,7 @@
       {
         "id": "hosting_limits",
         "label": "Limiti effettivi su hosting differenti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
           "component/administrator/src/Controller/MaterialController.php",
@@ -1942,7 +1941,7 @@
           "docs/MATERIALS.md"
         ],
         "review": {
-          "reason": "Il candidato #1271 verifica limiti applicativi e PHP (upload_max_filesize e post_max_size), con file di confine e rifiuto senza mutazioni nei due ambiti. Restano da misurare le soglie effettive dei server, proxy e PHP su hosting differenti.",
+          "reason": "PR #1271 integrata: il limite effettivo del software usa massimo 20 MiB, opzione componente, upload_max_filesize e post_max_size; regressioni di confine e rifiuto senza mutazioni. La misurazione di configurazioni PHP/proxy reali rimane collaudo ambientale.",
           "references": [
             "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function limit",
             "component/administrator/src/Controller/MaterialController.php#CONTENT_LENGTH",
@@ -2011,18 +2010,18 @@
       {
         "id": "large_file",
         "label": "Gestione trasferimento file grandi su hosting reali",
-        "status": "unverifiable",
+        "status": "missing",
         "evidence": [
+          "component/administrator/src/Infrastructure/MaterialDownload.php",
           "docs/MATERIALS.md",
-          "component/administrator/src/Application/MaterialService.php",
-          "docs/QA_TESTBOOK.md"
+          "tests/materials-http.py"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a gestione trasferimento file grandi su hosting reali, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "PR #1272 integrata: consegna PHP autorizzata multiblocco e Range/If-Range comprovate; la PR #221 ha rimosso la delega Nginx per compatibilità Apache/LiteSpeed. La specifica MAT-05 conserva però la delegabilità a web server/storage, senza backend alternativo distribuito. È una lacuna software distinta dalle prestazioni e dal collaudo ambientale; non alterare la baseline senza decisione esplicita.",
           "references": [
-            "docs/MATERIALS.md#L1-L25",
-            "component/administrator/src/Application/MaterialService.php#L1-L25",
-            "docs/QA_TESTBOOK.md#L1-L25"
+            "component/administrator/src/Infrastructure/MaterialDownload.php#public static function send",
+            "docs/MATERIALS.md#Non sono introdotti offload o nuovi provider storage.",
+            "tests/materials-http.py#Multi-chunk protected delivery returns the complete original bytes"
           ]
         }
       }
@@ -2067,18 +2066,21 @@
       {
         "id": "full_lifecycle",
         "label": "Ripristino/upgrade/cleanup in tutte le combinazioni",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
           "component/administrator/src/Application/MaterialService.php",
-          "docs/QA_TESTBOOK.md"
+          "component/administrator/src/Application/EnrollmentStateService.php",
+          "tests/materials-fixture.php",
+          "tests/materials-http.py"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a ripristino/upgrade/cleanup in tutte le combinazioni, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Il ciclo software conserva gli asset e la versione assegnata; il riuso e la sostituzione sono versionati, l'upgrade verifica materiali trattenuti e lo Scheduler esclude riferimenti. La PR #1273 candidata aggiunge cleanup di asset storici invecchiati anche dopo nuova pubblicazione. Le combinazioni reali di hosting, backup e ripristino restano collaudi, non residui software.",
           "references": [
-            "docs/MATERIALS.md#L1-L25",
-            "component/administrator/src/Application/MaterialService.php#L1-L25",
-            "docs/QA_TESTBOOK.md#L1-L25"
+            "component/administrator/src/Application/MaterialService.php#public function purgeOrphaned",
+            "component/administrator/src/Application/EnrollmentStateService.php#Never grants Joomla groups or resets learning history",
+            "tests/materials-fixture.php#Package update lost materials",
+            "tests/materials-fixture.php#MAT-06: aged referenced assets must survive scheduled cleanup and replay",
+            "tests/materials-http.py#MAT-06: historical enrollment keeps the original bytes after cleanup"
           ]
         }
       }
@@ -2105,18 +2107,22 @@
       {
         "id": "retention",
         "label": "Limiti di conservazione log e controlli privacy operativi",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
           "component/administrator/src/Application/MaterialService.php",
-          "docs/QA_TESTBOOK.md"
+          "component/administrator/src/Application/LearningService.php",
+          "component/site/src/Controller/AttachmentController.php",
+          "tests/materials-http.py",
+          "docs/MATERIALS.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a limiti di conservazione log e controlli privacy operativi, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "La consegna legge il contesto autorizzato senza scrivere un registro applicativo dei singoli download; i log d'errore del controller hanno solo correlazione, non un tracking indefinito. Il candidato #1273 confronta righe iscrizione, progressi e sessioni prima/dopo le letture. Log del web server e politica di conservazione del titolare rimangono verifiche operative.",
           "references": [
-            "docs/MATERIALS.md#L1-L25",
-            "component/administrator/src/Application/MaterialService.php#L1-L25",
-            "docs/QA_TESTBOOK.md#L1-L25"
+            "component/administrator/src/Application/MaterialService.php#public function download",
+            "component/administrator/src/Application/LearningService.php#Reused by attachment policy: no lesson body, progress read or credit is produced.",
+            "component/site/src/Controller/AttachmentController.php#Material download failed; correlation=",
+            "tests/materials-http.py#MAT-07: authorized downloads, inline previews, HEAD and Range leave learning records unchanged",
+            "docs/MATERIALS.md#JD Learn non crea un registro applicativo dei singoli download"
           ]
         }
       }
@@ -2152,18 +2158,22 @@
       {
         "id": "lifecycle_hosting",
         "label": "Esercizio end-to-end su installazioni Joomla e storage reali",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
           "component/administrator/src/Application/MaterialService.php",
-          "docs/QA_TESTBOOK.md"
+          "component/administrator/src/Domain/MaterialAvailability.php",
+          "tests/materials-http.py",
+          "docs/FRONTEND_CSS.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a esercizio end-to-end su installazioni joomla e storage reali, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Editor e override nativi già distribuiti; #1273 corregge la persistenza delle date vuote e la conversione di estremi omessi, prova metadati, stato, ordine e sostituzione senza perdere l'asset storico. Lo storage non usa directory pubbliche in chiaro; le configurazioni e gli override di hosting effettivi restano collaudo, non residui implementativi.",
           "references": [
-            "docs/MATERIALS.md#L1-L25",
-            "component/administrator/src/Application/MaterialService.php#L1-L25",
-            "docs/QA_TESTBOOK.md#L1-L25"
+            "component/administrator/src/Application/MaterialService.php#MaterialAvailability::merge",
+            "component/administrator/src/Domain/MaterialAvailability.php#public static function merge",
+            "tests/materials-http.py#MAT-08: native editor persists metadata and state without replacing asset",
+            "tests/materials-http.py#MAT-08: clearing both availability dates persists SQL NULL",
+            "tests/materials-http.py#MAT-08: replacing the file can clear the previous availability window",
+            "docs/FRONTEND_CSS.md#jlms-material__action"
           ]
         }
       }

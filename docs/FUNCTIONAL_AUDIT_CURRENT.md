@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **597**.
-- Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **161**.
+- Implementati: **602**.
+- Mancanti con lacuna accertata: **6**.
+- Esaminati con esito non verificabile: **155**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -12,6 +12,10 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Lacune confermate
 
+- `MAT-05/large_file` — Gestione trasferimento file grandi su hosting reali. PR #1272 integrata: consegna PHP autorizzata multiblocco e Range/If-Range comprovate; la PR #221 ha rimosso la delega Nginx per compatibilità Apache/LiteSpeed. La specifica MAT-05 conserva però la delegabilità a web server/storage, senza backend alternativo distribuito. È una lacuna software distinta dalle prestazioni e dal collaudo ambientale; non alterare la baseline senza decisione esplicita.
+  - [component/administrator/src/Infrastructure/MaterialDownload.php#public static function send](../component/administrator/src/Infrastructure/MaterialDownload.php)
+  - [docs/MATERIALS.md#Non sono introdotti offload o nuovi provider storage.](../docs/MATERIALS.md)
+  - [tests/materials-http.py#Multi-chunk protected delivery returns the complete original bytes](../tests/materials-http.py)
 - `REL-01/criterion_01` — Accettazione funzionale. Non esiste ancora un record di accettazione funzionale completa della candidata 1.0.0 con esiti e riferimenti per i requisiti; l'audit del codice è distinto dall'accettazione.
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3)
@@ -124,32 +128,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/VideoProgressService.php#private static function fingerprint](../component/administrator/src/Application/VideoProgressService.php)
   - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
   - [tests/video-http.py#HTTP replay is idempotent](../tests/video-http.py)
-- `MAT-01/pagination_limits` — Paginazione e limiti reali upload in entrambi gli ambiti. Il candidato #1271 estende la paginazione alle anteprime pubbliche delle lezioni e alle anteprime editoriali nei due ambiti, con regressioni multipagina e limiti di confine. Restano da attestare le soglie effettive degli hosting supportati e il collaudo Joomla.
-  - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList](../component/administrator/src/Application/MaterialService.php)
-  - [tests/materials-http.py#Editorial preview clamps each out-of-range page to its own last page](../tests/materials-http.py)
-  - [docs/MATERIALS.md#Limiti upload](../docs/MATERIALS.md)
-  - [docs/QA_TESTBOOK.md#MAT-01](../docs/QA_TESTBOOK.md)
-- `MAT-03/hosting_limits` — Limiti effettivi su hosting differenti. Il candidato #1271 verifica limiti applicativi e PHP (upload_max_filesize e post_max_size), con file di confine e rifiuto senza mutazioni nei due ambiti. Restano da misurare le soglie effettive dei server, proxy e PHP su hosting differenti.
-  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function limit](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
-  - [component/administrator/src/Controller/MaterialController.php#CONTENT_LENGTH](../component/administrator/src/Controller/MaterialController.php)
-  - [tests/materials-http.py#PHP upload/post limit rejection has no attachment or blob side effects](../tests/materials-http.py)
-  - [docs/MATERIALS.md#Limiti upload](../docs/MATERIALS.md)
-- `MAT-05/large_file` — Gestione trasferimento file grandi su hosting reali. Il repository contiene codice e prove per flussi specifici collegati a gestione trasferimento file grandi su hosting reali, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
-  - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
-  - [docs/QA_TESTBOOK.md#L1-L25](../docs/QA_TESTBOOK.md#L1-L25)
-- `MAT-06/full_lifecycle` — Ripristino/upgrade/cleanup in tutte le combinazioni. Il repository contiene codice e prove per flussi specifici collegati a ripristino/upgrade/cleanup in tutte le combinazioni, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
-  - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
-  - [docs/QA_TESTBOOK.md#L1-L25](../docs/QA_TESTBOOK.md#L1-L25)
-- `MAT-07/retention` — Limiti di conservazione log e controlli privacy operativi. Il repository contiene codice e prove per flussi specifici collegati a limiti di conservazione log e controlli privacy operativi, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
-  - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
-  - [docs/QA_TESTBOOK.md#L1-L25](../docs/QA_TESTBOOK.md#L1-L25)
-- `MAT-08/lifecycle_hosting` — Esercizio end-to-end su installazioni Joomla e storage reali. Il repository contiene codice e prove per flussi specifici collegati a esercizio end-to-end su installazioni joomla e storage reali, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
-  - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
-  - [docs/QA_TESTBOOK.md#L1-L25](../docs/QA_TESTBOOK.md#L1-L25)
 - `CERT-07/failure_replay` — Errore SMTP e replay con garanzia di singola notifica. L’evento attestato ha una chiave stabile per documento e usa la coda. Le fixture non accertano l’accettazione dal trasporto e il comportamento dopo un esito SMTP incerto.
   - [component/administrator/src/Application/CertificateIssuer.php#certificate.available:](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
@@ -759,11 +737,21 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CourseVersionCopy.php#$attachments = array_filter($this->rows](../component/administrator/src/Application/CourseVersionCopy.php)
   - [tests/joomla-duplication.php#Copied attachments reuse immutable assets with new links](../tests/joomla-duplication.php)
   - [tests/joomla-duplication.php#Course duplication never copies or modifies learning data](../tests/joomla-duplication.php)
+- `MAT-01/pagination_limits` — Paginazione e limiti reali upload in entrambi gli ambiti. PR #1271 integrata: paginazione effettiva e indipendente nei due ambiti, soglie applicative e PHP con rifiuto senza mutazioni. Le misure di proxy/hosting e l'accettazione Joomla appartengono al collaudo, non allo sviluppo.
+  - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList](../component/administrator/src/Application/MaterialService.php)
+  - [tests/materials-http.py#Editorial preview clamps each out-of-range page to its own last page](../tests/materials-http.py)
+  - [docs/MATERIALS.md#Limiti upload](../docs/MATERIALS.md)
+  - [tests/materials-http.py#Oversized upload changes neither attachments nor private storage](../tests/materials-http.py)
 - `MAT-02/public_preview_flags` — Pubblicabilità esplicita coerente con tutte le versioni. Il candidato #1271 copre flag espliciti e proprietà per versione: copia della bozza, mancata esposizione prima della pubblicazione, cambio della versione corrente, revoca dei campioni e conservazione dell’accesso degli iscritti alla versione assegnata. Verifica CI e collaudo Joomla separati.
   - [component/administrator/src/Application/MaterialService.php#public function publicPreviewDownload](../component/administrator/src/Application/MaterialService.php)
   - [component/administrator/src/Application/CourseVersionCopy.php#foreach ($attachments as $attachment)](../component/administrator/src/Application/CourseVersionCopy.php)
   - [tests/materials-fixture.php#Draft copy must preserve independent preview flags](../tests/materials-fixture.php)
   - [tests/materials-http.py#Draft preview changes leave live version unchanged](../tests/materials-http.py)
+- `MAT-03/hosting_limits` — Limiti effettivi su hosting differenti. PR #1271 integrata: il limite effettivo del software usa massimo 20 MiB, opzione componente, upload_max_filesize e post_max_size; regressioni di confine e rifiuto senza mutazioni. La misurazione di configurazioni PHP/proxy reali rimane collaudo ambientale.
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function limit](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [component/administrator/src/Controller/MaterialController.php#CONTENT_LENGTH](../component/administrator/src/Controller/MaterialController.php)
+  - [tests/materials-http.py#PHP upload/post limit rejection has no attachment or blob side effects](../tests/materials-http.py)
+  - [docs/MATERIALS.md#Limiti upload](../docs/MATERIALS.md)
 - `MAT-04/lesson_preconditions` — Vincoli di lezione e prerequisiti in ogni percorso diretto. Il percorso diretto legge l’allegato e verifica la lezione proprietaria nel contesto dell’iscrizione. Il servizio didattico verifica disponibilità e prerequisiti prima di consegnare il contesto; la preview pubblica ha un percorso distinto.
   - [component/administrator/src/Application/MaterialService.php#public function download](../component/administrator/src/Application/MaterialService.php)
   - [component/administrator/src/Application/LearningService.php#public function resourceContext](../component/administrator/src/Application/LearningService.php)
@@ -772,6 +760,25 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
   - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
   - [tests/material-policy.php#L1-L25](../tests/material-policy.php#L1-L25)
+- `MAT-06/full_lifecycle` — Ripristino/upgrade/cleanup in tutte le combinazioni. Il ciclo software conserva gli asset e la versione assegnata; il riuso e la sostituzione sono versionati, l'upgrade verifica materiali trattenuti e lo Scheduler esclude riferimenti. La PR #1273 candidata aggiunge cleanup di asset storici invecchiati anche dopo nuova pubblicazione. Le combinazioni reali di hosting, backup e ripristino restano collaudi, non residui software.
+  - [component/administrator/src/Application/MaterialService.php#public function purgeOrphaned](../component/administrator/src/Application/MaterialService.php)
+  - [component/administrator/src/Application/EnrollmentStateService.php#Never grants Joomla groups or resets learning history](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [tests/materials-fixture.php#Package update lost materials](../tests/materials-fixture.php)
+  - [tests/materials-fixture.php#MAT-06: aged referenced assets must survive scheduled cleanup and replay](../tests/materials-fixture.php)
+  - [tests/materials-http.py#MAT-06: historical enrollment keeps the original bytes after cleanup](../tests/materials-http.py)
+- `MAT-07/retention` — Limiti di conservazione log e controlli privacy operativi. La consegna legge il contesto autorizzato senza scrivere un registro applicativo dei singoli download; i log d'errore del controller hanno solo correlazione, non un tracking indefinito. Il candidato #1273 confronta righe iscrizione, progressi e sessioni prima/dopo le letture. Log del web server e politica di conservazione del titolare rimangono verifiche operative.
+  - [component/administrator/src/Application/MaterialService.php#public function download](../component/administrator/src/Application/MaterialService.php)
+  - [component/administrator/src/Application/LearningService.php#Reused by attachment policy: no lesson body, progress read or credit is produced.](../component/administrator/src/Application/LearningService.php)
+  - [component/site/src/Controller/AttachmentController.php#Material download failed; correlation=](../component/site/src/Controller/AttachmentController.php)
+  - [tests/materials-http.py#MAT-07: authorized downloads, inline previews, HEAD and Range leave learning records unchanged](../tests/materials-http.py)
+  - [docs/MATERIALS.md#JD Learn non crea un registro applicativo dei singoli download](../docs/MATERIALS.md)
+- `MAT-08/lifecycle_hosting` — Esercizio end-to-end su installazioni Joomla e storage reali. Editor e override nativi già distribuiti; #1273 corregge la persistenza delle date vuote e la conversione di estremi omessi, prova metadati, stato, ordine e sostituzione senza perdere l'asset storico. Lo storage non usa directory pubbliche in chiaro; le configurazioni e gli override di hosting effettivi restano collaudo, non residui implementativi.
+  - [component/administrator/src/Application/MaterialService.php#MaterialAvailability::merge](../component/administrator/src/Application/MaterialService.php)
+  - [component/administrator/src/Domain/MaterialAvailability.php#public static function merge](../component/administrator/src/Domain/MaterialAvailability.php)
+  - [tests/materials-http.py#MAT-08: native editor persists metadata and state without replacing asset](../tests/materials-http.py)
+  - [tests/materials-http.py#MAT-08: clearing both availability dates persists SQL NULL](../tests/materials-http.py)
+  - [tests/materials-http.py#MAT-08: replacing the file can clear the previous availability window](../tests/materials-http.py)
+  - [docs/FRONTEND_CSS.md#jlms-material__action](../docs/FRONTEND_CSS.md)
 - `NOT-01/coverage` — Copertura completa dei tipi evento, preferenze e localizzazioni. PR #643 aggiunge l’accodamento di com_jlms.course.completed alla prima transizione di completamento quiz con la chiave enrollment-scoped condivisa con lezione/video. La fixture Joomla verifica che venga accodato un solo messaggio. SMTP reale e accettazione manuale restano fuori da questa classificazione implementativa.
   - [component/administrator/src/Application/QuizAttemptService.php#'course.completed:'](../component/administrator/src/Application/QuizAttemptService.php)
   - [tests/joomla-quiz-attempts.php#quiz completion enqueues exactly one course.completed message](../tests/joomla-quiz-attempts.php)
