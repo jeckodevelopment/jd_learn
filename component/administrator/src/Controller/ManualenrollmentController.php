@@ -78,7 +78,8 @@ final class ManualenrollmentController extends BaseController
                     $key,
                     ['COM_JLMS_INVALID_INPUT','COM_JLMS_LOGIN_REQUIRED','COM_JLMS_LEARNING_DENIED'
                     ,'COM_JLMS_LEARNING_WINDOW','COM_JLMS_RESOURCE_NOT_FOUND','JERROR_LAYOUT_PAGE_NOT_FOUND'
-                    ,'COM_JLMS_MANUAL_MODE_PENDING','COM_JLMS_MANUAL_CONFLICT','COM_JLMS_MANUAL_REASON'
+                    ,'COM_JLMS_MANUAL_MODE_PENDING','COM_JLMS_MANUAL_REQUEST_PENDING'
+                    ,'COM_JLMS_COURSE_ADMISSIONS_CLOSED','COM_JLMS_MANUAL_CONFLICT','COM_JLMS_MANUAL_REASON'
                     ,
                     'COM_JLMS_MANUAL_AUDIT_FAILED'],
                     true
