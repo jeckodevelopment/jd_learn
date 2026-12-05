@@ -225,6 +225,17 @@ $item = $model->getItem($course);
 editorialExpect($model->save(['id' => $course,'revision' => (int)$item->revision,'title' => 'Course history current',
     'com_fields' => ['history-reference' => 'HISTORY_FIELD_CURRENT']]), 'A later native field value can be saved ' .
         'before restoring history');
+// EDGE-11: native definitions are current Joomla data, not historical teaching data.
+$db->setQuery(
+    'UPDATE #__fields SET title=' . $db->quote('Current history field definition')
+    . ' WHERE id=' . $historyField
+)->execute();
+$fieldDefinitionBeforeRestore = $db->setQuery(
+    'SELECT * FROM #__fields WHERE id=' . $historyField
+)->loadAssoc();
+$versionsBeforeRestore = $db->setQuery(
+    'SELECT * FROM #__jlms_course_versions WHERE course_id=' . $course . ' ORDER BY id'
+)->loadAssocList();
 $assignedVersion = (int)$db->setQuery('SELECT current_version_id FROM ' .
     '#__jlms_courses WHERE id=' . $course)->loadResult();
 $assignedLearners = $db->setQuery('SELECT * FROM #__jlms_enrollments WHERE ' .
@@ -240,6 +251,18 @@ editorialExpect(
     && $db->setQuery('SELECT * FROM #__jlms_enrollments WHERE course_id=' . $course . ' ORDER BY id')
         ->loadAssocList() === $assignedLearners,
     'Content History field restore preserves the active teaching version and learner assignments'
+);
+editorialExpect(
+    $fieldDefinitionBeforeRestore === $db->setQuery(
+        'SELECT * FROM #__fields WHERE id=' . $historyField
+    )->loadAssoc(),
+    'EDGE-11: editorial restoration does not roll back native field definitions'
+);
+editorialExpect(
+    $versionsBeforeRestore === $db->setQuery(
+        'SELECT * FROM #__jlms_course_versions WHERE course_id=' . $course . ' ORDER BY id'
+    )->loadAssocList(),
+    'EDGE-11: editorial restoration leaves all teaching version rows unchanged'
 );
 
 // Repeatable Joomla fields can have more than one row for a field/item pair.

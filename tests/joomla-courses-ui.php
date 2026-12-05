@@ -435,6 +435,10 @@ $ordinaryList->setState('list.start', 0);
 $ordinaryList->setState('filter.search', 'List UI');
 listExpect(!in_array($ids['Alpha'], array_map(static fn($r): int=>(int)$r->id, $ordinaryList
     ->getItems()), true), 'Ordinary list excludes trashed course');
+// EDGE-09: legacy trash rows may predate the atomic gate closure.
+$db->setQuery(
+    'UPDATE #__jlms_courses SET admissions_open=1, delivery_enabled=1 WHERE id=' . (int) $ids['Alpha']
+)->execute();
 listExpect($courseModel->changeStates([$ids['Alpha']], 0), 'Restore from trash uses a separate action');
 listExpect((int)$db->setQuery('SELECT state FROM #__jlms_courses WHERE id=' . (int)$ids['Alpha'])
     ->loadResult() === 0, 'Restored course is unpublished, never republished');

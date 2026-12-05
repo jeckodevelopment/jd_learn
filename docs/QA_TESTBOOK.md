@@ -1,3 +1,8 @@
+## EDGE-09/11 — regressioni candidate
+
+- AC-82: cestinare un corso con iscritti e ripristinarlo; verificare stato Bozza, ammissioni ed erogazione chiuse, dipendenze e versioni conservate. Ripubblicare solo dopo i normali controlli e riaprire esplicitamente le leve.
+- AC-71/119/120/125: salvare una revisione editoriale con un campo personalizzato, modificare valore e definizione, ripristinare la revisione; verificare valore ripristinato, definizione corrente invariata, versioni e iscrizioni immutate. Provare gli URL storici con account autorizzato e dopo revoca; verificare assenza di indicizzazione autonoma.
+
 ## EDGE-05/08 — chiusura software candidata 0.70.9-dev
 
 Automatico: `tests/quiz-player.mjs` (ACK illeggibile e retry identico, diniego HTTP non JSON, redirect di sessione, quiz senza timer a risposte immutate, arresto dei nuovi invii dopo revoca); `tests/joomla-quiz-attempts.php`, `tests/quiz-attempts-http.py` (proprietà, revoca, conservazione risposte, timer, grace didattica, CAS/replay e concorrenza); `tests/joomla-video.php`, `tests/video-player.mjs` (unione intervalli, resume, replay/budget temporale, offline). CI candidata completa.
