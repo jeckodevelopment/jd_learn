@@ -1,3 +1,9 @@
+## LIFE/LES — riconciliazione conclusiva del perimetro software
+
+- Con il plugin di sistema JD Learn attivo, provare la cancellazione nativa di una categoria cestinata che contiene record diretti o record nelle sottocategorie: nessuna modifica a categorie, associazioni, ACL e storico. Ricollocare esplicitamente le dipendenze; eliminare una categoria vuota.
+- Cambiare nome/email di uno studente e il profilo docente; gli attestati già emessi conservano testo, codice e data. Il nuovo account con email riutilizzata non eredita lo storico. Provare richieste privacy con e senza impedimenti e verificare accesso successivo.
+- LES-01–04: eseguire il collaudo dei tipi di lezione e dei due ambiti materiali; verificare i filtri in presenza di plugin aggiuntivi, hosting/proxy e limiti reali di provider/CDN. Nessuna capacità illimitata implicita.
+
 ## LIFE-02/03/09 — collaudi del lotto
 
 - AC-54/121/125: ricollocare esplicitamente un corso da una categoria con dipendenze; confrontare asset ACL, permessi ereditati, revisione, iscrizioni e versione attiva. Provare collisione di alias, assenza del permesso di creazione nella destinazione e rollback. Tentare eliminazione nativa prima e dopo ricollocazione, anche per categorie annidate.

@@ -18,7 +18,7 @@ EXPECTED = {
     "jlmsvideo/youtube": ("Youtube", ("RegisterVideoProvidersEvent::NAME",)),
     "privacy/jdlearn": ("Jdlearn", ("onPrivacyCollectAdminCapabilities", "onPrivacyExportRequest",
                                        "onPrivacyCanRemoveData", "onPrivacyRemoveData")),
-    "system/jlmsmenu": ("Jlmsmenu", ("onPreprocessMenuItems", "onAfterRoute")),
+    "system/jlmsmenu": ("Jlmsmenu", ("onPreprocessMenuItems", "onAfterRoute", "onContentBeforeDelete", "onTableBeforeDelete")),
     "task/jlms": ("Jlms", ("onTaskOptionsList", "onExecuteTask", "onContentPrepareForm")),
     "user/jdlearnconsent": ("Jdlearnconsent", ("onContentPrepareForm", "onUserAfterSave")),
 }
@@ -45,7 +45,8 @@ for relative, (class_name, events) in EXPECTED.items():
         "jlmsvideo/youtube": {"getSubscribedEvents", "registerProviders"},
         "privacy/jdlearn": {"getSubscribedEvents", "onPrivacyCollectAdminCapabilities",
                              "onPrivacyExportRequest", "onPrivacyCanRemoveData", "onPrivacyRemoveData"},
-        "system/jlmsmenu": {"getSubscribedEvents", "redirectFieldsContextSwitch", "filterAdministratorMenu"},
+        "system/jlmsmenu": {"getSubscribedEvents", "redirectFieldsContextSwitch", "filterAdministratorMenu",
+                            "guardCategoryModelDeletion", "guardCategoryTableDeletion"},
         "task/jlms": {"getSubscribedEvents"},
         "user/jdlearnconsent": {"getSubscribedEvents", "onContentPrepareForm", "onUserAfterSave"},
     }[relative]

@@ -841,6 +841,48 @@ $reassignment = $component->getCategoryReassignmentService();
 // source's own direct records are eligible for explicit reassignment.
 $db->setQuery('UPDATE #__jlms_courses SET catid=' . (int) $moveChild
     . ' WHERE id=' . (int) $hiddenCourse)->execute();
+// LIFE-02: Joomla's native category model and direct table API must refuse
+// deletion before Nested::delete can remove the category's ACL asset.
+PluginHelper::importPlugin('system', 'jlmsmenu', true, $app->getDispatcher());
+$nativeCategoryModel = $app->bootComponent('com_categories')->getMVCFactory()
+    ->createModel('Category', 'Administrator', ['ignore_request' => true]);
+$nativeCategoryModel->setCurrentUser($actor);
+$nativeCategoryModel->setState('category.extension', 'com_jlms.course');
+$nativeCategoryModel->setState('category.component', 'com_jlms');
+$nativeCategoryModel->setState('category.section', 'course');
+$nativeDeletionSnapshot = static function () use ($db): array {
+    return [
+        $db->setQuery('SELECT id, parent_id, lft, rgt, asset_id FROM #__categories ORDER BY id')->loadAssocList(),
+        $db->setQuery('SELECT id, name, parent_id, lft, rgt, rules FROM #__assets ORDER BY id')->loadAssocList(),
+        $db->setQuery('SELECT id, catid, asset_id FROM #__jlms_courses ORDER BY id')->loadAssocList(),
+    ];
+};
+$assertNativeDeletionDenied = static function (int $categoryId) use (
+    $nativeCategoryModel,
+    $nativeDeletionSnapshot
+): void {
+    $before = $nativeDeletionSnapshot();
+    $pks = [$categoryId];
+    catExpect(!$nativeCategoryModel->delete($pks), 'LIFE-02: native category model refuses referenced category');
+    catExpect(
+        $nativeDeletionSnapshot() === $before,
+        'LIFE-09: native model denial leaves categories, ACL tree and course links intact'
+    );
+    $table = $nativeCategoryModel->getTable();
+    catExpect($table->load($categoryId), 'LIFE-02: referenced category remains loadable');
+    $denied = false;
+    try {
+        $table->delete($categoryId);
+    } catch (\RuntimeException $error) {
+        $denied = $error->getCode() === 409;
+    }
+    catExpect($denied, 'LIFE-02: native table guard refuses direct deletion before ACL writes');
+    catExpect(
+        $nativeDeletionSnapshot() === $before,
+        'LIFE-09: direct table denial leaves categories, ACL tree and course links intact'
+    );
+};
+$assertNativeDeletionDenied($moveSource);
 $inspection = $reassignment->inspect($actor, $moveSource);
 catExpect(
     $inspection["references"]["courses"] === 1 && $inspection["targets"]["courses"] !== [],
@@ -1049,6 +1091,8 @@ catExpect(
         ->loadResult() === $moveChild,
     "SCR-02: direct reassignment never silently relocates courses from nested categories",
 );
+// Even when direct references have moved, nested references protect the source.
+$assertNativeDeletionDenied($moveSource);
 $db->setQuery('UPDATE #__jlms_courses SET catid=' . (int) $hidden
     . ' WHERE id=' . (int) $hiddenCourse)->execute();
 
@@ -1056,6 +1100,17 @@ $db->setQuery('UPDATE #__jlms_courses SET catid=' . (int) $hidden
 // the following HTTP suite receives both the original category and ACL ancestry.
 $restoreReview = $reassignment->inspect($actor, $moveTarget);
 $reassignment->reassign($actor, $moveTarget, ['courses' => $child], $restoreReview['review_token']);
+$update($moveTarget, ['published' => -2]);
+$emptyCategoryAsset = (int) $db->setQuery(
+    'SELECT asset_id FROM #__categories WHERE id=' . $moveTarget
+)->loadResult();
+$emptyPks = [$moveTarget];
+catExpect($nativeCategoryModel->delete($emptyPks), 'LIFE-02: native deletion succeeds after explicit relocation');
+catExpect(
+    !(int) $db->setQuery('SELECT COUNT(*) FROM #__categories WHERE id=' . $moveTarget)->loadResult()
+    && !(int) $db->setQuery('SELECT COUNT(*) FROM #__assets WHERE id=' . $emptyCategoryAsset)->loadResult(),
+    'LIFE-02: empty category and its own ACL asset are removed together'
+);
 file_put_contents(
     $fixturePath,
     json_encode(

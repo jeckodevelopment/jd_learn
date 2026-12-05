@@ -351,6 +351,10 @@ $certificate = (object)['enrollment_id' => $completed,'course_version_id' => $ve
 $db->insertObject('#__jlms_certificates', $certificate, 'id');
 $templateSnapshot = (string)$db->setQuery('SELECT template_json FROM #__jlms_certificate_templates WHERE id='
     . $templateId)->loadResult();
+$liveTemplateJson = $templateSnapshot;
+$frozenTemplate = json_decode($templateSnapshot, true, 32, JSON_THROW_ON_ERROR);
+$frozenTemplate['footer'] = 'Historical Teacher Name';
+$templateSnapshot = json_encode($frozenTemplate, JSON_THROW_ON_ERROR);
 $identitySnapshot = json_encode(['user_id' => (int)$owner->id,'name' => 'History Learner',
     'course_id' => (int)$f['course_id'],'course_title' => 'Frozen course title',
     'course_version_id' => $versionId,'completed_at' => $completedAt,'language' => 'en-GB'], JSON_THROW_ON_ERROR);
@@ -391,6 +395,43 @@ dashDenied(fn()=>$certificates->adminDownload($other, (int)$certificate
     ->id), 403, 'foreign student cannot use administrator download');
 dashDenied(fn()=>$certificates->adminDownload(new \Joomla\CMS\User\User(), (int)$certificate
     ->id), 403, 'guest cannot use administrator download');
+// LIFE-02/03: even the first rendering of an already issued document
+// uses its frozen identity and template text, not current names or email.
+$liveOwner = $db->setQuery('SELECT name, email FROM #__users WHERE id=' . (int) $owner->id)->loadAssoc();
+$changedTemplate = json_decode($liveTemplateJson, true, 32, JSON_THROW_ON_ERROR);
+$changedTemplate['footer'] = 'Current Teacher Name';
+try {
+    $update('users', (int) $owner->id, ['name' => 'Current Learner Name', 'email' => 'life03@example.invalid']);
+    $update('jlms_certificate_templates', $templateId, [
+        'template_json' => json_encode($changedTemplate, JSON_THROW_ON_ERROR),
+    ]);
+    $renamedOwner = new \Joomla\CMS\User\User((int) $owner->id);
+    dashExpect(
+        $renamedOwner->name === 'Current Learner Name'
+        && $renamedOwner->email === 'life03@example.invalid'
+        && count($certificates->listForStudent($renamedOwner)) === 1,
+        'LIFE-03: changed account name and email retain ownership by Joomla user ID'
+    );
+    $historicPdf = $certificates->download($renamedOwner, $completed);
+    try {
+        $contents = (string) stream_get_contents($historicPdf['handle']);
+        dashExpect(
+            str_contains($contents, 'History Learner') && str_contains($contents, 'Historical Teacher Name')
+            && !str_contains($contents, 'Current Learner Name') && !str_contains($contents, 'Current Teacher Name'),
+            'LIFE-02/03: historical PDF preserves issued learner name and frozen teacher footer'
+        );
+    } finally {
+        fclose($historicPdf['handle']);
+    }
+    dashExpect(
+        $db->setQuery('SELECT template_snapshot_json FROM #__jlms_certificate_documents WHERE id='
+            . (int) $document->id)->loadResult() === $templateSnapshot,
+        'LIFE-02: changing the current template never rewrites an issued template'
+    );
+} finally {
+    $update('users', (int) $owner->id, $liveOwner);
+    $update('jlms_certificate_templates', $templateId, ['template_json' => $liveTemplateJson]);
+}
 $adminPdf = $certificates->adminDownload($operator, (int)$certificate->id);
 try {
     dashExpect(
