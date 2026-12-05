@@ -108,6 +108,17 @@ try:
  expect('value="33"' in done,'First required lesson persists 33 percent')
  _,done=request(student,urljoin(classroom_url,completion['action']),done_fields)
  expect('value="33"' in done,'Repeated completion does not double count')
+ # STU-03: a second independent browser session sees the same account progress.
+ second_device=client();login(second_device,'cilearnerhttp')
+ _,second_view=request(second_device,direct)
+ expect('id="jlms-progress-meter"' in second_view and 'value="33"' in second_view,
+        'STU-03 independent session reads confirmed account progress')
+ _,second_course=request(second_device,direct+'&lesson_id='+str(fixture['lessons'][1]))
+ second_form=next(f for f in Page(second_course).forms if f['id']=='jlms-complete-form')
+ second_bad={k:v for k,v in second_form['fields'].items() if not re.fullmatch('[a-f0-9]{32}',k)}
+ request(second_device,urljoin(direct,second_form['action']),second_bad,expected=403)
+ _,still_confirmed=request(student,direct)
+ expect('value="33"' in still_confirmed,'STU-03 rejected save preserves confirmed progress in first session')
  # Change group membership outside the web process, keeping the same authenticated cookie/session.
  subprocess.run(['php',str(Path(__file__).with_name('joomla-learning.php')),str(root),'revoke',str(fixture['http_user_id']),str(fixture['group_id'])],check=True,capture_output=True)
  request(student,direct,expected=403)
@@ -120,6 +131,9 @@ try:
   u,h=request(student,direct+'&lesson_id='+str(lesson));form=next(f for f in Page(h).forms if f['id']=='jlms-complete-form')
   _,done=request(student,urljoin(u,form['action']),form['fields'])
  expect('id="jlms-course-completed"' in done and 'value="100"' in done,'All required lessons complete the course')
+ _,second_finished=request(second_device,direct)
+ expect('id="jlms-course-completed"' in second_finished and 'value="100"' in second_finished,
+        'STU-03 second session observes completion without local state')
  print(json.dumps({'learning_http_checks':checks,'status':'passed','group_revocation_same_session':'passed','ownership':'passed','csrf':'passed'}))
 except Exception:
  log.flush();log.seek(0);print(log.read()[-6000:],file=sys.stderr);raise

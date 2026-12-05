@@ -1,3 +1,12 @@
+## STU-01/02/03/05 — area personale, aula e preferenze
+
+- STU-01: AC-03/26: account senza corsi, non iniziati, in corso e completati; tutti i motivi di blocco e azioni IT/EN, revoca/ripristino nella stessa sessione. Attestati e attività dettagliate di correzione/ripetizione fuori da questo sottoinsieme.
+- STU-02: AC-16/32/90: provare aula testo/audio/documento/video, moduli e lezioni, navigazione e materiali, stati e blocchi; viewport e template Joomla reali, tastiera, zoom e indice mobile.
+- STU-03: AC-03/52/91: dispositivi e sessioni Joomla reali, conferma, salvataggio in corso, errore rete, retry, ripresa e conflitti; storico conservato.
+- STU-05: AC-91/93: quattro provider e account reali, velocità e sottotitoli quando esposti, nuova lezione, altro browser con preferenze locali, storage negato, tracce indisponibili, consenso e anteprima senza progressi. Segnalibri e appunti esclusi.
+
+Stato: In attesa. Le regressioni automatiche non sostituiscono il collaudo Joomla/provider reale.
+
 ## SCR-15 — operazioni sensibili sulle iscrizioni
 
 - AC-54/58/83, solo perimetro core: con amministratore, gestore autorizzato e ruolo escluso, verificare ammissione singola, richiesta pendente, revisione obsoleta e doppia decisione; nessuna duplicazione di iscrizione/notifica. Sospendere e riattivare un discente con progressi, revocare accesso/permessi fra anteprima e conferma, ripetere una richiesta identica; rifiuti senza mutazioni, storico e gruppi Joomla invariati. Migrare esplicitamente verso una versione successiva con mappatura non quiz, motivo e conferma; negare anteprima obsoleta o tentativo quiz aperto, conservare storico sorgente, verificare audit/job e replay senza nuovo destinatario. Nessun collaudo manuale nuovo attribuito; operazioni avanzate differite.

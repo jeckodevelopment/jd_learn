@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **618**.
+- Implementati: **621**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **140**.
+- Esaminati con esito non verificabile: **137**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -33,14 +33,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Verifiche ancora necessarie
 
-- `STU-02/mobile` — Indice mobile e adattamento senza scroll eccessivo in tutte le risoluzioni. La guida descrive un indice comprimibile su smartphone e la disposizione responsive. Il criterio specifica tutte le risoluzioni e l’assenza di scroll eccessivo; servono verifiche visuali browser su viewport reali per accertare tali esiti.
-  - [docs/LEARNING.md#Su smartphone l’indice del programma è comprimibile](../docs/LEARNING.md)
-  - [docs/FRONTEND_CSS.md#mobile](../docs/FRONTEND_CSS.md)
-  - [docs/QA_TESTBOOK.md#viewport](../docs/QA_TESTBOOK.md)
-- `STU-03/cross_device` — Coerenza su dispositivo diverso e stati di errore salvataggio. Lo stato didattico è persistito dal server e i client mostrano errori di salvataggio. La preferenza player è invece locale al browser; non è disponibile una prova end-to-end che confronti dispositivi diversi e le rispettive riconciliazioni di errori/retry.
-  - [docs/LEARNER_DASHBOARD.md#Il titolo proviene dallo snapshot](../docs/LEARNER_DASHBOARD.md)
-  - [docs/LEARNING.md#La preferenza velocità video](../docs/LEARNING.md)
-  - [docs/LEARNING.md#La PR #187 usa una chiave di idempotenza](../docs/LEARNING.md)
 - `PRO-03/approval_quiz` — Interazioni di quiz e approvazioni in tutte le combinazioni. Il flusso didattico tratta quiz e accesso sotto ACL correnti; le richieste e approvazioni hanno un servizio amministrativo dedicato. Il criterio richiede l’intera matrice combinata fra approvazione, accesso e interazione quiz; le prove presenti coprono i due rami separati, non tutte le loro interazioni.
   - [component/administrator/src/Application/LearningService.php#COM_JLMS_ENROLLMENT_MODE_PENDING](../component/administrator/src/Application/LearningService.php)
   - [tests/joomla-enrollment-state.php#approval](../tests/joomla-enrollment-state.php)
@@ -239,10 +231,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `CORE-22/release_updates` — Update server e rollback di migrazione in hosting variabili. Il feed e la pipeline esistono. La compatibilità del rollback di dati e migrazioni in hosting diversi richiede esecuzioni documentate.
   - [packages/pkg_jlms.xml#<updateservers>](../packages/pkg_jlms.xml)
   - [docs/RELEASE_PROCEDURE.md#Gestione errori e recupero](../docs/RELEASE_PROCEDURE.md)
-- `STU-05/provider_parity` — Persistenza e comportamento opzioni su ogni provider e dispositivo. Le preferenze sono conservate nello storage locale del browser. I test verificano persistenza e player privi di supporto con sostituti. Manca la prova di ripristino e comportamento sui dispositivi e provider reali.
-  - [component/media/js/video.js#jdlearn.video.speed.v1](../component/media/js/video.js)
-  - [component/media/js/video.js#jdlearn.video.language.v1](../component/media/js/video.js)
-  - [tests/video-player.mjs#player_preference_checks](../tests/video-player.mjs)
 - `ACC-01/wcag_keyboard` — Test WCAG 2.2 AA tastiera, label, focus e lettori di schermo. Il gate strutturale verifica markup e contratti. La navigazione da tastiera, l’ordine del focus e l’uso di lettori di schermo richiedono gli esiti FE-12.
   - [docs/FRONTEND_FE12_ACCEPTANCE.md#Registro di gate](../docs/FRONTEND_FE12_ACCEPTANCE.md)
   - [tests/frontend-release-gate.py#NOT VERIFIED: WCAG](../tests/frontend-release-gate.py)
@@ -726,6 +714,19 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `ISC-08/mixed_pathways` — Percorsi multi-accesso non estendono i permessi sui corsi. Il servizio percorso proietta l'accesso di ogni corso separatamente; un corso riservato resta restricted e uno non visibile non espone titolo o ID. La lettura del percorso e il tentativo diretto dell'ospite non creano iscrizioni né concedono accesso protetto.
   - [component/administrator/src/Application/PathwayService.php#never create enrollments, change view levels, or unlock course content.](../component/administrator/src/Application/PathwayService.php)
   - [tests/joomla-pathways.php#ISC-08 public pathway never grants enrollment or protected course access](../tests/joomla-pathways.php)
+- `STU-02/mobile` — Indice mobile e adattamento senza scroll eccessivo in tutte le risoluzioni. Indice responsive sul contenitore, pulsante con stato ARIA, fallback senza JavaScript, moduli espandibili e sticky desktop sono implementati. La regressione Chromium esercita CSS e JS distribuiti a larghezze mobile, desktop e contenitore ristretto, navigazione da tastiera e fallback senza script. Il collaudo visuale nel template Joomla e su dispositivi reali resta separato.
+  - [component/media/js/classroom-outline.js#const threshold = 768](../component/media/js/classroom-outline.js)
+  - [component/media/css/site.css#@container jlms-classroom (max-width: 48rem)](../component/media/css/site.css)
+  - [component/site/tmpl/classroom/default.php#aria-controls="jlms-classroom-outline"](../component/site/tmpl/classroom/default.php)
+  - [tests/classroom-outline.mjs#FE-03 classroom outline ResizeObserver and media fallback](../tests/classroom-outline.mjs)
+  - [tests/curriculum-browser.mjs#STU-02: actual distributed CSS and JS](../tests/curriculum-browser.mjs)
+- `STU-03/cross_device` — Coerenza su dispositivo diverso e stati di errore salvataggio. Progressi associati all'iscrizione dell'account e ripristinati dal server anche in una nuova sessione indipendente; le regressioni HTTP verificano progresso e completamento condivisi, rifiuto di un salvataggio senza token e invarianza della conferma. La telemetria video conserva il resume più recente e il client distingue salvataggio, errore e conferma con retry idempotente. Il collaudo multi-dispositivo Joomla resta distinto; nessuna modalità offline.
+  - [tests/learning-http.py#STU-03 independent session reads confirmed account progress](../tests/learning-http.py)
+  - [tests/learning-http.py#STU-03 rejected save preserves confirmed progress in first session](../tests/learning-http.py)
+  - [tests/learning-http.py#STU-03 second session observes completion without local state](../tests/learning-http.py)
+  - [tests/joomla-video.php#stale tab cannot overwrite resume](../tests/joomla-video.php)
+  - [tests/video-player.mjs#assert.equal(bodies[0],bodies[1])](../tests/video-player.mjs)
+  - [tests/quiz-player.mjs#L1-L5](../tests/quiz-player.mjs#L1-L5)
 - `STU-04/optional` — Lezioni opzionali escluse dal blocco salvo prerequisiti espliciti. Le lezioni opzionali non entrano nel conteggio del completamento richiesto; i prerequisiti espliciti restano una regola separata. La fixture Joomla verifica che un’attività opzionale non attribuisca credito richiesto.
   - [tests/joomla-learning.php#optional lesson gives no required credit](../tests/joomla-learning.php)
   - [component/administrator/src/Application/LearningService.php#private function prerequisiteBlocker](../component/administrator/src/Application/LearningService.php)
@@ -1057,6 +1058,13 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-publication.php#CORE-23: independent subscriber receives exactly one committed event](../tests/joomla-publication.php)
   - [tests/joomla-publication.php#CORE-23: minimal committed payload and subscriber cannot bypass publication authorization](../tests/joomla-publication.php)
   - [docs/TECHNICAL_REFERENCE_1.0.0.md#Evento pubblico del workflow corso (CORE-23)](../docs/TECHNICAL_REFERENCE_1.0.0.md)
+- `STU-05/provider_parity` — Persistenza e comportamento opzioni su ogni provider e dispositivo. Velocità e lingua opzionali seguono le capacità esposte dagli adapter; preferenze locali al browser, ripristino su nuova istanza, fallback se non supportate o storage negato, parametri iniziali YouTube e Cloudflare Stream, tracce Vimeo/HTML5. Le prove con adapter/SDK controllati verificano il contratto software; dispositivi e account provider reali restano collaudo manuale, non è prevista sincronizzazione delle preferenze tra browser.
+  - [component/media/js/video.js#jdlearn.video.speed.v1](../component/media/js/video.js)
+  - [component/media/js/video.js#jdlearn.video.language.v1](../component/media/js/video.js)
+  - [tests/video-player.mjs#STU-05: restore the browser preference](../tests/video-player.mjs)
+  - [tests/video-player.mjs#A separate browser or blocked storage defaults safely](../tests/video-player.mjs)
+  - [tests/video-player.mjs#ytWithoutPreference](../tests/video-player.mjs)
+  - [tests/video-player.mjs#cfWithoutPreference](../tests/video-player.mjs)
 - `PRO-04/overlap_devices` — Riprese sovrapposte, velocità e concorrenza su browser/provider reali. La telemetria valida tempo e velocità effettiva, unisce gli intervalli e conserva la ripresa confermata. La regressione Joomla candidata copre due sessioni, intervalli sovrapposti, velocità 1,5x/1x/2x e pausa. Dispositivi, SDK e account reali restano collaudo manuale.
   - [component/administrator/src/Domain/VideoTelemetry.php#$expected = $elapsed * $state['rate_milli'] / 1000;](../component/administrator/src/Domain/VideoTelemetry.php)
   - [component/administrator/src/Application/VideoProgressService.php#Coverage::merge(](../component/administrator/src/Application/VideoProgressService.php)

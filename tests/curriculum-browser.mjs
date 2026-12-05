@@ -4,6 +4,15 @@ import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const {chromium} = await import(process.env.JLMS_PLAYWRIGHT_MODULE || 'playwright');
 const script = await readFile(new URL('../component/media/js/curriculum.js', import.meta.url), 'utf8');
+const outlineScript = await readFile(new URL('../component/media/js/classroom-outline.js', import.meta.url), 'utf8');
+const siteCss = await readFile(new URL('../component/media/css/site.css', import.meta.url), 'utf8');
+const classroomHtml = narrow => `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/site.css"></head><body>
+<div style="width:${narrow ? '600px' : '100%'};max-width:100%"><section id="jlms-classroom">
+<div id="jlms-classroom-layout" class="jlms-classroom-layout">
+<button id="jlms-classroom-outline-toggle" class="jlms-classroom-outline-toggle" type="button" aria-controls="jlms-classroom-outline" aria-expanded="true" data-show-label="Show" data-hide-label="Hide" hidden>Show</button>
+<nav id="jlms-classroom-outline"><details open class="jlms-classroom-module"><summary class="jlms-classroom-module__summary">Module</summary><ol><li class="jlms-classroom-lesson"><a href="#lesson" aria-current="page">Current lesson</a></li><li class="jlms-classroom-lesson"><a href="#next">Next lesson</a></li></ol></details></nav>
+<article id="jlms-lesson-content" class="jlms-lesson-content"><div id="jlms-lesson-body"><p>Lesson body</p><div style="height:1800px"></div></div></article>
+</div></section></div><script type="module" src="/classroom-outline.js"></script></body></html>`;
 const html = `<!doctype html><html><body><section id="jlms-admin-curriculum" data-editor-mode="lesson">
 <div class="jlms-focused-editor"><form action="/saved" method="get"><input id="title" name="title" value="Original" required>
 <textarea id="body" name="body">Original text</textarea><button>Save</button></form></div>
@@ -19,6 +28,9 @@ const proposalHtml = quiz => `<!doctype html><html><body>
 <script>window.Joomla={getOptions:key=>key==='com_jlms.prerequisiteProposals'?{10:101,20:103,30:0}:null};</script>
 <script type="module" src="/curriculum.js"></script></section></body></html>`;
 const server = createServer((req,res) => {
+ if (req.url === '/site.css') {res.setHeader('Content-Type','text/css');res.end(siteCss);return;}
+ if (req.url === '/classroom-outline.js') {res.setHeader('Content-Type','text/javascript');res.end(outlineScript);return;}
+ if (req.url === '/classroom' || req.url === '/classroom-narrow') {res.setHeader('Content-Type','text/html');res.end(classroomHtml(req.url.endsWith('narrow')));return;}
  res.setHeader('Content-Type', req.url === '/curriculum.js' ? 'text/javascript' : 'text/html');
  res.end(req.url === '/curriculum.js' ? script : req.url === '/' ? html
   : req.url === '/proposal-lesson' ? proposalHtml(false)
@@ -83,5 +95,31 @@ try {
    await proposalPage.close({runBeforeUnload:false});
   }
  }
+ // STU-02: actual distributed CSS and JS, desktop, mobile and narrow template container.
+ for (const [width,height,narrow,compact] of [[1280,800,false,false],[390,844,false,true],[1280,800,true,true],[320,568,false,true]]) {
+  const page=await browser.newPage({viewport:{width,height}});
+  await page.goto(base+(narrow?'/classroom-narrow':'/classroom'));
+  const toggle=page.locator('#jlms-classroom-outline-toggle'), outline=page.locator('#jlms-classroom-outline');
+  await page.waitForFunction(expected=>document.querySelector('#jlms-classroom-outline-toggle').hidden===!expected,compact);
+  assert.equal(await outline.isVisible(),!compact);checks++;
+  assert.equal(await toggle.isVisible(),compact);checks++;
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);checks++;
+  if(compact){
+   await toggle.focus();await toggle.press('Enter');assert.equal(await outline.isVisible(),true);checks++;
+   assert.equal(await toggle.getAttribute('aria-expanded'),'true');checks++;
+   await toggle.press('Enter');assert.equal(await outline.isVisible(),false);checks++;
+  }else{
+   assert.equal(await outline.evaluate(node=>getComputedStyle(node).position),'sticky');checks++;
+   await page.evaluate(()=>scrollTo(0,500));
+   const rect=await outline.boundingBox();assert.ok(rect.y>=0&&rect.y<height);checks++;
+   assert.equal(await outline.locator('a').last().isVisible(),true);checks++;
+  }
+  await page.close();
+ }
+ const noJs=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false});
+ await noJs.goto(base+'/classroom');
+ assert.equal(await noJs.locator('#jlms-classroom-outline').isVisible(),true);checks++;
+ assert.equal(await noJs.locator('#jlms-classroom-outline-toggle').isVisible(),false);checks++;
+ await noJs.close();
  console.log(JSON.stringify({curriculum_browser_checks:checks,status:'passed',scope:'controlled desktop/mobile viewport fixture; not Joomla visual acceptance'}));
 } finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}

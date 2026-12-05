@@ -1160,18 +1160,22 @@
       {
         "id": "mobile",
         "label": "Indice mobile e adattamento senza scroll eccessivo in tutte le risoluzioni",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/LEARNING.md",
-          "docs/FRONTEND_CSS.md",
-          "docs/QA_TESTBOOK.md"
+          "component/media/js/classroom-outline.js",
+          "component/media/css/site.css",
+          "component/site/tmpl/classroom/default.php",
+          "tests/classroom-outline.mjs",
+          "tests/curriculum-browser.mjs"
         ],
         "review": {
-          "reason": "La guida descrive un indice comprimibile su smartphone e la disposizione responsive. Il criterio specifica tutte le risoluzioni e l’assenza di scroll eccessivo; servono verifiche visuali browser su viewport reali per accertare tali esiti.",
+          "reason": "Indice responsive sul contenitore, pulsante con stato ARIA, fallback senza JavaScript, moduli espandibili e sticky desktop sono implementati. La regressione Chromium esercita CSS e JS distribuiti a larghezze mobile, desktop e contenitore ristretto, navigazione da tastiera e fallback senza script. Il collaudo visuale nel template Joomla e su dispositivi reali resta separato.",
           "references": [
-            "docs/LEARNING.md#Su smartphone l’indice del programma è comprimibile",
-            "docs/FRONTEND_CSS.md#mobile",
-            "docs/QA_TESTBOOK.md#viewport"
+            "component/media/js/classroom-outline.js#const threshold = 768",
+            "component/media/css/site.css#@container jlms-classroom (max-width: 48rem)",
+            "component/site/tmpl/classroom/default.php#aria-controls=\"jlms-classroom-outline\"",
+            "tests/classroom-outline.mjs#FE-03 classroom outline ResizeObserver and media fallback",
+            "tests/curriculum-browser.mjs#STU-02: actual distributed CSS and JS"
           ]
         }
       }
@@ -1198,17 +1202,22 @@
       {
         "id": "cross_device",
         "label": "Coerenza su dispositivo diverso e stati di errore salvataggio",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/LEARNER_DASHBOARD.md",
-          "docs/LEARNING.md"
+          "tests/learning-http.py",
+          "tests/joomla-video.php",
+          "tests/video-player.mjs",
+          "tests/quiz-player.mjs"
         ],
         "review": {
-          "reason": "Lo stato didattico è persistito dal server e i client mostrano errori di salvataggio. La preferenza player è invece locale al browser; non è disponibile una prova end-to-end che confronti dispositivi diversi e le rispettive riconciliazioni di errori/retry.",
+          "reason": "Progressi associati all'iscrizione dell'account e ripristinati dal server anche in una nuova sessione indipendente; le regressioni HTTP verificano progresso e completamento condivisi, rifiuto di un salvataggio senza token e invarianza della conferma. La telemetria video conserva il resume più recente e il client distingue salvataggio, errore e conferma con retry idempotente. Il collaudo multi-dispositivo Joomla resta distinto; nessuna modalità offline.",
           "references": [
-            "docs/LEARNER_DASHBOARD.md#Il titolo proviene dallo snapshot",
-            "docs/LEARNING.md#La preferenza velocità video",
-            "docs/LEARNING.md#La PR #187 usa una chiave di idempotenza"
+            "tests/learning-http.py#STU-03 independent session reads confirmed account progress",
+            "tests/learning-http.py#STU-03 rejected save preserves confirmed progress in first session",
+            "tests/learning-http.py#STU-03 second session observes completion without local state",
+            "tests/joomla-video.php#stale tab cannot overwrite resume",
+            "tests/video-player.mjs#assert.equal(bodies[0],bodies[1])",
+            "tests/quiz-player.mjs#L1-L5"
           ]
         }
       }
@@ -4544,17 +4553,20 @@
       {
         "id": "provider_parity",
         "label": "Persistenza e comportamento opzioni su ogni provider e dispositivo",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "component/media/js/video.js",
           "tests/video-player.mjs"
         ],
         "review": {
-          "reason": "Le preferenze sono conservate nello storage locale del browser. I test verificano persistenza e player privi di supporto con sostituti. Manca la prova di ripristino e comportamento sui dispositivi e provider reali.",
+          "reason": "Velocità e lingua opzionali seguono le capacità esposte dagli adapter; preferenze locali al browser, ripristino su nuova istanza, fallback se non supportate o storage negato, parametri iniziali YouTube e Cloudflare Stream, tracce Vimeo/HTML5. Le prove con adapter/SDK controllati verificano il contratto software; dispositivi e account provider reali restano collaudo manuale, non è prevista sincronizzazione delle preferenze tra browser.",
           "references": [
             "component/media/js/video.js#jdlearn.video.speed.v1",
             "component/media/js/video.js#jdlearn.video.language.v1",
-            "tests/video-player.mjs#player_preference_checks"
+            "tests/video-player.mjs#STU-05: restore the browser preference",
+            "tests/video-player.mjs#A separate browser or blocked storage defaults safely",
+            "tests/video-player.mjs#ytWithoutPreference",
+            "tests/video-player.mjs#cfWithoutPreference"
           ]
         }
       }

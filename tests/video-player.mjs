@@ -310,6 +310,16 @@ speedSelect.value='1.5';await speedLesson.changePlaybackRate();
 assert.equal(appliedSpeed,1.5);assert.equal(savedSpeed,'1.5');assert.equal(speedLesson.queue.at(-1).rate_milli,1500);
 appliedSpeed=1;await speedLesson.record('ratechange');assert.equal(speedSelect.value,'1');
 speedLesson.session=null;speedLesson.queue=[];await speedLesson.destroy();
+// STU-05: restore the browser preference on a fresh lesson, not just the original instance.
+const restoredSpeed=new VideoLesson(config,speedRoot);
+let restoredRate=1;
+await restoredSpeed.configurePlaybackSpeed({playbackRates:async()=>[1,1.5,2],setPlaybackRate:async rate=>{restoredRate=rate;return rate;}});
+assert.equal(restoredRate,1.5);assert.equal(speedSelect.value,'1.5');
+await restoredSpeed.destroy();
+const differentCapabilities=new VideoLesson(config,speedRoot);
+await differentCapabilities.configurePlaybackSpeed({playbackRates:async()=>[0.5,1,2],setPlaybackRate:async rate=>rate});
+assert.equal(speedSelect.value,'1');assert.equal(savedSpeed,'1.5');
+await differentCapabilities.destroy();
 const unsupportedLesson=new VideoLesson(config,speedRoot);
 await unsupportedLesson.configurePlaybackSpeed({playbackRates:async()=>[1],setPlaybackRate:async rate=>rate});
 assert.equal(speedControl.hidden,true);await unsupportedLesson.destroy();
@@ -329,11 +339,28 @@ assert.equal(captionTrack,'fr');assert.equal(elements['#jlms-video-language'].va
 assert.deepEqual(elements['#jlms-video-language'].options.map(option=>option.value),['','en','fr']);
 elements['#jlms-video-language'].value='en';await languageLesson.changeCaptionLanguage();
 assert.equal(captionTrack,'en');assert.equal(captionPreference,'en');
+const freshLanguage=new VideoLesson(config,root);
+await freshLanguage.configureCaptionLanguage({textTracks:async()=>[{id:'en-new',language:'en',label:'English'}],
+  setTextTrack:async id=>{captionTrack=id;}});
+assert.equal(captionTrack,'en-new');assert.equal(elements['#jlms-video-language'].value,'en');
+await freshLanguage.destroy();
+const absentLanguage=new VideoLesson(config,root);
+await absentLanguage.configureCaptionLanguage({textTracks:async()=>[{id:'de',language:'de',label:'Deutsch'}],
+  setTextTrack:async()=>{throw Error('must not select an unavailable saved language');}});
+assert.equal(elements['#jlms-video-language'].value,'');assert.equal(captionPreference,'en');
+await absentLanguage.destroy();
+await languageLesson.configureCaptionLanguage(languageLesson.player);
 elements['#jlms-video-language'].value='';await languageLesson.changeCaptionLanguage();
 assert.equal(captionTrack,'');assert.equal(captionPreference,null);
 await languageLesson.destroy();
+// A separate browser or blocked storage defaults safely; no account progress is involved.
+Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem(){throw Error('blocked');}}});
+const noStorage=new VideoLesson(config,speedRoot);
+await noStorage.configurePlaybackSpeed({playbackRates:async()=>[1,2],setPlaybackRate:async rate=>rate});
+assert.equal(speedSelect.value,'1');assert.equal(speedControl.hidden,false);
+await noStorage.destroy();
 if(previousStorage===undefined) delete globalThis.localStorage; else Object.defineProperty(globalThis,'localStorage',{configurable:true,value:previousStorage});
-console.log(JSON.stringify({player_preference_checks:12,status:'passed',coverage:'dynamic playback speed and caption tracks, local preferences, unsupported player, preview-safe presentation'}));
+console.log(JSON.stringify({player_preference_checks:23,status:'passed',coverage:'dynamic playback speed and caption tracks, local preferences, unsupported player, preview-safe presentation'}));
 
 // A video's playback grant must not overlap the lesson.begin transaction on page load.
 let releaseLessonBegin;
