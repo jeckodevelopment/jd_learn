@@ -1,5 +1,6 @@
 """Real uploads, immutable attachments, native login, protected ranges and scanner failure policy."""
 from pathlib import Path
+import runpy
 from html.parser import HTMLParser
 from html import unescape
 from urllib.request import build_opener,HTTPCookieProcessor,Request
@@ -34,6 +35,7 @@ def expect(ok,message):
  if not ok:raise RuntimeError(message)
  checks+=1
 def client():return build_opener(HTTPCookieProcessor(CookieJar()))
+verify_rendered_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify_rendered']
 def request(http,path,fields=None,expected=200,headers=None,method=None,data=None):
  if fields is not None:data=urlencode(fields).encode()
  req=Request(urljoin(base,path),data=data,headers=headers or {},method=method)
@@ -41,6 +43,8 @@ def request(http,path,fields=None,expected=200,headers=None,method=None,data=Non
   with http.open(req,timeout=25) as r:status=r.status;url=r.geturl();body=r.read();result_headers=r.headers
  except HTTPError as error:status=error.code;url=error.geturl();body=error.read();result_headers=error.headers
  if status!=expected:raise RuntimeError('HTTP '+str(status)+' expected '+str(expected)+' for '+path+'; '+re.sub(r'<[^>]+>',' ',body.decode('utf-8',errors='replace'))[-2000:])
+ if status == 200 and '/administrator/' not in url and 'text/html' in result_headers.get('Content-Type', ''):
+  verify_rendered_dom(body.decode('utf-8', errors='replace'))
  return url,body,result_headers
 private=root.parent/'private-materials';private.mkdir(mode=0o700,exist_ok=True)
 configure(material_storage_root=str(private),material_php_delivery=1,material_scan_required=0,material_max_mib=20,material_orphan_retention_hours=48)
