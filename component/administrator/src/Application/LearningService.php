@@ -341,6 +341,16 @@ final class LearningService
         });
     }
 
+    /** An undecided request in the same edition cannot be bypassed by switching admission mode. */
+    public function hasPendingAdmission(int $userId, int $editionId): bool
+    {
+        $q = $this->db->createQuery()->select('1')->from('#__jlms_enrollment_requests AS r')
+            ->innerJoin('#__jlms_subjects AS s ON s.subject_key = r.subject_key AND s.user_id = r.user_id')
+            ->where('r.user_id = :user')->where('r.edition_id = :edition')->where("r.status = 'pending'")
+            ->bind(':user', $userId, ParameterType::INTEGER)->bind(':edition', $editionId, ParameterType::INTEGER);
+        return (bool) $this->db->setQuery($q, 0, 1)->loadResult();
+    }
+
     public function start(User $identity, string $language, int $courseId, string $key): int
     {
         self::key($key);
@@ -401,6 +411,9 @@ final class LearningService
             if ($id) {
                 $this->authorisedEnrollment($actor, $language, $id, true);
             } else {
+                if ($this->hasPendingAdmission((int) $actor->id, $editionId)) {
+                    throw new \RuntimeException('COM_JLMS_COURSE_APPROVAL_PENDING', 409);
+                }
                 if (!(int) $current->admissions_open) {
                     throw new \RuntimeException('COM_JLMS_COURSE_ADMISSIONS_CLOSED', 409);
                 }
