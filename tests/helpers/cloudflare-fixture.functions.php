@@ -28,6 +28,8 @@ function cloudflareFixture(): array
                 'exp' => $request['exp'] + ($state->tokenMode === 'long' ? 100 : 0)];
             if ($state->tokenMode === 'download') {
                 $claims['downloadable'] = true;
+            } elseif ($state->tokenMode === 'null-download') {
+                $claims['downloadable'] = null;
             }
             $encode = static fn (array $data): string
                 => rtrim(strtr(base64_encode(json_encode($data, JSON_THROW_ON_ERROR)), '+/', '-_'), '=');

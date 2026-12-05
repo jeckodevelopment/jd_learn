@@ -134,6 +134,34 @@ $resolver = new EnvironmentSecretProvider();
 $reference = 'env:' . $secretName;
 $expect($resolver->resolve($reference) === $secret, 'external secret resolves before upgrade');
 
+// EDGE-14: the same native package upgrade must preserve custom mail, ACLs and issued documents.
+$mailKey = 'com_jlms.course.completed';
+$mail = (object) [
+    'template_id' => $mailKey,
+    'language' => '*',
+    'subject' => 'CI custom subject {COURSE_TITLE}',
+    'body' => 'CI custom plain body {COURSE_TITLE}',
+    'htmlbody' => '<p>CI custom HTML {COURSE_TITLE_HTML}</p>',
+];
+$db->updateObject('#__mail_templates', $mail, ['template_id', 'language']);
+$protectedState = static function () use ($db, $mailKey): array {
+    return [
+        'mail' => $db->setQuery(
+            "SELECT * FROM #__mail_templates WHERE template_id=" . $db->quote($mailKey)
+            . " AND language='*'"
+        )->loadAssoc(),
+        'acl' => $db->setQuery(
+            "SELECT id,name,rules FROM #__assets WHERE name='com_jlms' OR name LIKE 'com_jlms.%' ORDER BY id"
+        )->loadAssocList(),
+        'certificates' => $db->setQuery('SELECT * FROM #__jlms_certificates ORDER BY id')->loadAssocList(),
+        'documents' => $db->setQuery('SELECT * FROM #__jlms_certificate_documents ORDER BY id')->loadAssocList(),
+    ];
+};
+$protectedBefore = $protectedState();
+$expect($protectedBefore['mail']['subject'] === $mail->subject, 'custom native mail fixture exists');
+$expect(count($protectedBefore['acl']) > 0, 'native ACL fixture exists');
+$expect(count($protectedBefore['documents']) > 0, 'issued certificate document fixture exists');
+
 try {
     $package = InstallerHelper::unpack($zip, true);
     try {
@@ -155,6 +183,10 @@ try {
     $expect($snapshot() === $history, 'video source references and progress retained');
     $expect(hash_file('sha256', $override) === $overrideDigest, 'template override retained');
     $expect($resolver->resolve($reference) === $secret, 'external secret retained');
+    $expect(
+        $protectedState() === $protectedBefore,
+        'EDGE-14: upgrade retains custom mail content, ACL rules and issued document identifiers/snapshots'
+    );
 
     // End-of-suite destructive check: uninstall only the disposable package.
     // No real provider credentials are configured; manifests have no provider

@@ -204,6 +204,7 @@ final class HtmlView extends BaseHtmlView
                 ->schedulerHealth, $this->providers)
             : [];
         if ($actor->authorise('core.manage', 'com_jlms')) {
+            $this->configurationDiagnostics[] = ConfigurationDiagnostics::courseReferences($db);
             $storageRoot = (string) \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')
                 ->get('material_storage_root', '');
             $this->configurationDiagnostics[] =

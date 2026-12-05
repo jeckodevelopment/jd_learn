@@ -578,6 +578,36 @@ final class ConfigurationDiagnostics
     }
 
     /** Treat labels as translations, never as arbitrary provider-supplied content. */
+    /**
+     * Report broken course references without returning course names or IDs.
+     * Each query needs only the existence of a single invalid record.
+     */
+    public static function courseReferences(\Joomla\Database\DatabaseInterface $db): array
+    {
+        $query = $db->createQuery()->select('1')->from('#__jlms_courses AS c')
+            ->leftJoin('#__categories AS cat ON cat.id = c.catid')
+            ->leftJoin('#__viewlevels AS catalog_level ON catalog_level.id = c.catalog_access')
+            ->leftJoin('#__viewlevels AS content_level ON content_level.id = c.content_access')
+            ->leftJoin('#__viewlevels AS category_level ON category_level.id = cat.access')
+            ->where('c.state <> -2')
+            ->where('(cat.id IS NULL OR cat.extension <> ' . $db->quote('com_jlms.course')
+                . ' OR catalog_level.id IS NULL OR content_level.id IS NULL OR category_level.id IS NULL'
+                . ' OR EXISTS (SELECT 1 FROM #__categories AS ancestor'
+                . ' LEFT JOIN #__viewlevels AS ancestor_level ON ancestor_level.id = ancestor.access'
+                . ' WHERE ancestor.id <> 1 AND ancestor.lft <= cat.lft AND ancestor.rgt >= cat.rgt'
+                . ' AND ancestor_level.id IS NULL))');
+        $invalid = (int) $db->setQuery($query, 0, 1)->loadResult() === 1;
+        return [
+            'kind' => 'course',
+            'labelKey' => 'COM_JLMS_CONFIG_COURSE_REFERENCES_LABEL',
+            'severity' => $invalid ? 'error' : 'ok',
+            'stateKey' => $invalid ? 'COM_JLMS_CONFIG_COURSE_REFERENCES_INVALID'
+                : 'COM_JLMS_CONFIG_COURSE_REFERENCES_READY',
+            'guidanceKey' => $invalid ? 'COM_JLMS_CONFIG_COURSE_REFERENCES_GUIDANCE_INVALID'
+                : 'COM_JLMS_CONFIG_COURSE_REFERENCES_GUIDANCE_READY',
+        ];
+    }
+
     private static function safeLabel(mixed $candidate): string
     {
         return is_string($candidate) && preg_match('/\\A(?:COM_JLMS|PLG_JLMSVIDEO)_[A-Z0-9_]+\\z/D', $candidate)

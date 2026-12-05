@@ -220,6 +220,11 @@ final class CatalogService
                 . 'WHERE catalog_lesson.course_version_id = v.id) AS lesson_count, '
             . 'cat.title AS category_title'))
             ->from('#__jlms_courses AS c')->innerJoin('#__categories AS cat ON cat.id = c.catid')
+            // A deleted native level is invalid configuration, not a Public fallback.
+            // Enrolled learners still need an existing catalogue level, not membership in it.
+            ->innerJoin('#__viewlevels AS catalog_level ON catalog_level.id = c.catalog_access')
+            ->innerJoin('#__viewlevels AS content_level ON content_level.id = c.content_access')
+            ->innerJoin('#__viewlevels AS category_level ON category_level.id = cat.access')
             ->innerJoin('#__jlms_course_versions AS v ON v.id = c.current_version_id AND v.course_id = c.id')
             ->where('v.status = :status')->where('cat.extension = :extension')
             // Lifecycle LCM-01: a withdrawn, archived or trashed course cannot
@@ -245,6 +250,8 @@ final class CatalogService
         $ancestor = $this->db->createQuery()->select('1')->from('#__categories AS ancestor')
             ->where('ancestor.lft <= cat.lft AND ancestor.rgt >= cat.rgt AND ancestor.id <> 1')
             ->where('(ancestor.published <> 1 OR ancestor.access NOT IN (' . implode(',', $levels) . ')'
+                . ' OR NOT EXISTS (SELECT 1 FROM #__viewlevels AS ancestor_level '
+                . 'WHERE ancestor_level.id = ancestor.access)'
                 . ' OR (ancestor.language <> :ancestorAll AND ancestor.language <> :ancestorLanguage))');
         $q->where('NOT EXISTS (' . $ancestor . ')')->bind(':ancestorAll', $all)->bind(':ancestorLanguage', $language);
         if ($categoryId > 0) {

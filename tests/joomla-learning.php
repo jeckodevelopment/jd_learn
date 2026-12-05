@@ -644,6 +644,46 @@ learningDenied(
     "category withdrawal blocks direct classroom",
 );
 fixtureUpdate("categories", (object) ["id" => $catid, "published" => 1]);
+// EDGE-14: removing a native catalogue level must not leave the classroom accessible
+// just because the separate content level is still valid.
+$edgeLevel = (object) ["title" => "CI removed catalogue level", "ordering" => 0, "rules" => "[1]"];
+$db->insertObject("#__viewlevels", $edgeLevel, "id");
+fixtureUpdate("jlms_courses", (object) ["id" => $course, "catalog_access" => (int) $edgeLevel->id]);
+$db->setQuery("DELETE FROM #__viewlevels WHERE id=" . (int) $edgeLevel->id)->execute();
+try {
+    learningDenied(
+        fn() => $learning->classroom($student, "en-GB", $enrollment),
+        404,
+        "EDGE-14: deleted catalogue level blocks enrolled classroom without public fallback",
+    );
+    learningExpect(
+        \Jlms\Component\Jlms\Administrator\Application\ConfigurationDiagnostics::courseReferences($db)
+            ["severity"] === "error",
+        "EDGE-14: removed viewing level produces administrative configuration warning",
+    );
+} finally {
+    fixtureUpdate("jlms_courses", (object) ["id" => $course, "catalog_access" => 1]);
+}
+// The category FK prevents ordinary removal; a wrong-extension category is also invalid.
+fixtureUpdate("jlms_courses", (object) ["id" => $course, "catid" => 1]);
+try {
+    learningDenied(
+        fn() => $learning->classroom($student, "en-GB", $enrollment),
+        404,
+        "EDGE-14: wrong category reference blocks enrolled classroom",
+    );
+    learningExpect(
+        \Jlms\Component\Jlms\Administrator\Application\ConfigurationDiagnostics::courseReferences($db)
+            ["severity"] === "error",
+        "EDGE-14: wrong category reference produces administrative configuration warning",
+    );
+} finally {
+    fixtureUpdate("jlms_courses", (object) ["id" => $course, "catid" => $catid]);
+}
+learningExpect(
+    $learning->classroom($student, "en-GB", $enrollment)["percent"] === 33,
+    "EDGE-14: explicit reference repair preserves existing learning history",
+);
 // LCM-01: publishing state, not promotional scheduling, gates existing classrooms.
 $catalog = $component->getCatalogService();
 $storedProgress = (int) $db

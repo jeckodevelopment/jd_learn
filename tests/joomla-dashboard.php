@@ -362,6 +362,20 @@ $db->insertObject('#__jlms_certificate_documents', $document, 'id');
 $update('jlms_certificates', (int)$certificate->id, ['current_document_id' => (int)$document->id]);
 $certDbSnapshot = $db->setQuery(('SELECT id,serial,issued_at,identity_snapshot_json FROM '
     . '#__jlms_certificate_documents WHERE id=') . (int)$document->id)->loadAssoc();
+// The database protects referenced templates even if an administrator bypasses the UI.
+$templateDeleteDenied = false;
+try {
+    $db->setQuery('DELETE FROM #__jlms_certificate_templates WHERE id=' . $templateId)->execute();
+} catch (\RuntimeException $error) {
+    $templateDeleteDenied = true;
+}
+dashExpect($templateDeleteDenied, 'EDGE-14: referenced certificate template cannot be physically deleted');
+dashExpect(
+    $db->setQuery(
+        'SELECT template_snapshot_json FROM #__jlms_certificate_documents WHERE id=' . (int) $document->id
+    )->loadResult() === $templateSnapshot,
+    'EDGE-14: denied template deletion preserves issued template snapshot'
+);
 dashExpect($certificates->listForStudent($other) === [], 'foreign learner has no access to another issued certificate');
 dashDenied(fn()=>$certificates->download($other, $completed), 404, 'foreign certificate download denied');
 dashDenied(

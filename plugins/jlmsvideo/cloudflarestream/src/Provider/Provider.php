@@ -211,7 +211,7 @@ final class Provider extends AbstractFoundationProvider
         if (
             ($header['alg'] ?? '') !== 'RS256' || ($claims['sub'] ?? '') !== $source->
                 reference || !is_int($claims['exp'] ?? null)
-            || $claims['exp'] > $expiry || $claims['exp'] <= $now + 5 || (isset($claims['downloadable'])
+            || $claims['exp'] > $expiry || $claims['exp'] <= $now + 5 || (array_key_exists('downloadable', $claims)
                     && $claims['downloadable'] !== false)
         ) {
             throw new \RuntimeException('COM_JLMS_VIDEO_PROVIDER_UNAVAILABLE', 503);
