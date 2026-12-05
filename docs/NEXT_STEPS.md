@@ -1,3 +1,5 @@
+**JD Learn 0.70.12-dev — LES-02/03/04 (PR #1268):** chiusura software con filtro dei parametri sensibili e attributi HTML robusto, coerenza del formato con la modalità storage e regressioni su consegna managed, riconfigurazione, limite upload MP4 e conservazione della sorgente. Nessuna promozione dei quattro criteri operativi non verificabili; collaudo Joomla e hosting/CDN reale separati.
+
 **JD Learn 0.70.11-dev — EDGE-12/13/14:** candidata conclusiva PR #1267, 9/9 + 7/7 + 6/6 criteri software. Protezione video senza fallback, validazione dei grant Stream, identità Joomla non trasferibile, diagnostica dei riferimenti nativi e conservazione di storico, documenti, ACL, template mail e override in upgrade. Minimo documentato candidato 73.83%; verifica CI e collaudo Joomla distinti.
 
 **JD Learn 0.70.10-dev — EDGE-09/11:** candidata conclusiva PR #1266, 9/9 + 9/9 criteri software. Ripristino dal cestino a leve chiuse anche per righe pregresse; regressioni di dipendenze, Content History, immutabilità delle versioni e URL storici protetti anche dopo revoca. CI candidata; collaudo Joomla distinto. Minimo documentato candidato 73.10%.

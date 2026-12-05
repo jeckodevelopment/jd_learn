@@ -1,3 +1,5 @@
+**Modalità storage:** i blob `.php` cifrati sono compatibili esclusivamente con lo storage managed; i blob `.blob` in chiaro esclusivamente con una radice privata esterna. Un cambio di modalità non migra i file e non deve consentire letture o confermare cancellazioni incompatibili. Ripristinare la configurazione precedente per recuperare gli asset; non copiare blob in chiaro nella directory pubblica managed. La verifica di alias/proxy reali resta responsabilità dell'hosting.
+
 **SIC-01/02 (0.70.7-dev):** le letture protette usano identificativi decimali canonici; ID malformati non vengono convertiti in altri ID. ZIP con symlink o file speciali Unix sono rifiutati, senza estrazione; la copia managed verifica l’impronta dei byte prima della cifratura. Il controllo ACL e il collaudo hosting/scanner rimangono distinti.
 
 # Materiali protetti

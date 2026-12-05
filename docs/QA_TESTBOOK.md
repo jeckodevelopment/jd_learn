@@ -1,3 +1,9 @@
+## LES-02/03/04 — collaudi conclusivi software
+
+- AC-66/95: provare link innocui, parametri sensibili annidati, frammenti, attributi quotati e duplicati; nessuna destinazione con credenziali deve essere emessa.
+- AC-02/67: consegna managed autorizzata, accesso diretto anonimo GET/HEAD/Range negato; cambiare temporaneamente configurazione e verificare errore sicuro e recupero dopo il ripristino. Non spostare file in chiaro nella directory managed.
+- AC-36/91: rifiuto della radice MP4 assente/pubblica e upload oltre limite senza mutare sorgente/versione; ripristinare la configurazione e verificare la consegna. Capacità CDN e configurazione hosting restano prove operative reali.
+
 ## EDGE-12/13/14 — collaudi candidati
 
 - AC-28/29: aprire e rinnovare un video Stream protetto; verificare scadenza, revoca, dominio/origine e download negati. Disabilitare il provider; nessun fallback, completamento manuale o avanzamento implicito. Ripristinare la configurazione senza perdere lo storico.
