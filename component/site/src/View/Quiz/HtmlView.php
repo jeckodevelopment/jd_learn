@@ -22,7 +22,7 @@ final class HtmlView extends BaseHtmlView
             $urls[$task] = Route::_('index.php?option=com_jlms&task=quiz.' . $task . '&format=json', false);
         }
         $labels = [];
-        foreach (['saved','saving','error','conflict','expired','confirm','answered'] as $key) {
+        foreach (['saved','saving','error','conflict','expired','confirm','answered','access'] as $key) {
             $labels[$key] = Text::_(implode('_', ['COM','JLMS','QUIZ',strtoupper($key)]));
         }
         foreach (['five_minutes','one_minute'] as $key) {

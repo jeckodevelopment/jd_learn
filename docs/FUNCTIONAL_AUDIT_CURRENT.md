@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **571**.
+- Implementati: **572**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **187**.
+- Esaminati con esito non verificabile: **186**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -451,10 +451,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/PathwayProgress.php#L1-L40](../component/administrator/src/Application/PathwayProgress.php#L1-L40)
   - [component/administrator/src/Application/PathwayService.php#L1-L40](../component/administrator/src/Application/PathwayService.php#L1-L40)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `EDGE-08/criterion_01` — Concorrenza e disconnessione. La suite verifica retry immutabile e processi concorrenti in casi quiz selezionati; la gestione completa di disconnessione e tutte le combinazioni di concorrenza dell'intero core non è attestata.
-  - [docs/QUIZ_RUNTIME.md#L19-L23](../docs/QUIZ_RUNTIME.md#L19-L23)
-  - [tests/joomla-quiz-attempts.php#L120-L150](../tests/joomla-quiz-attempts.php#L120-L150)
-  - [tests/quiz-player.mjs#L7-L11](../tests/quiz-player.mjs#L7-L11)
 - `EDGE-09/criterion_08` — Ripristino dal cestino in bozza e controllo di tutte le dipendenze. Il ripristino di un corso può generare una bozza e sono documentati controlli di dipendenza, ma il criterio estende il recupero dal cestino a tutte le dipendenze e scenari; non è attestata la matrice completa.
   - [docs/PUBLICATION.md#L27-L27](../docs/PUBLICATION.md#L27-L27)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
@@ -1607,6 +1603,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/QuizAttemptService.php#private function context](../component/administrator/src/Application/QuizAttemptService.php)
   - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
   - [component/administrator/src/Application/LearningService.php#private function enrolledCourse](../component/administrator/src/Application/LearningService.php)
+- `EDGE-08/criterion_01` — Concorrenza e disconnessione. Quiz con tentativo unico, CAS e replay concorrente; il client mantiene UUID e corpo immutabili dopo errore di rete o ACK positivo illeggibile, interrompe invii su diniego non JSON e verifica accesso anche a risposte immutate. Le suite video coprono replay/offline, unione intervalli e ultima posizione confermata; nessuna prova di presenza o garanzia di dati non confermati dopo crash. Collaudo reale multidispositivo/rete AC-81 separato.
+  - [component/media/js/quiz.js#async function quizResponse](../component/media/js/quiz.js)
+  - [tests/quiz-player.mjs#A committed mutation may lose its JSON acknowledgement](../tests/quiz-player.mjs)
+  - [tests/quiz-player.mjs#An idle untimed attempt must detect revocation](../tests/quiz-player.mjs)
+  - [tests/joomla-quiz-attempts.php#two independent database connections](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
+  - [tests/video-player.mjs#L24-L32](../tests/video-player.mjs#L24-L32)
+  - [docs/EDGE05_EDGE08_SOFTWARE_CLOSEOUT.md#EDGE-08](../docs/EDGE05_EDGE08_SOFTWARE_CLOSEOUT.md)
 - `EDGE-08/criterion_02` — Una sola attività di quiz attiva per la stessa iscrizione/quiz, anche da più dispositivi. Il lock per iscrizione serializza la creazione. La tabella dei tentativi attivi impone una sola riga per iscrizione e quiz. La fixture avvia due processi distinti sulla stessa iscrizione.
   - [component/administrator/src/Application/QuizAttemptService.php#private function active](../component/administrator/src/Application/QuizAttemptService.php)
   - [component/administrator/sql/install.mysql.utf8mb4.sql#PRIMARY KEY (`enrollment_id`,`quiz_id`)](../component/administrator/sql/install.mysql.utf8mb4.sql)
