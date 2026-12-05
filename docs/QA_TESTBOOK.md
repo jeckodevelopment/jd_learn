@@ -1,3 +1,9 @@
+## SCR-01/02/03 — catalogo, categorie e scheda corso (PR #1279)
+
+- AC-85: creare corsi pubblicati con promozione pubblica e con livello catalogo riservato, in categorie pubbliche/restritte e lingue IT/EN. Da guest e da utente autorizzato ripetere ricerca esatta, filtri combinati, ordinamenti, paginazione, cronologia browser, SEF e non-SEF; i corsi riservati non devono comparire nelle card, conteggi o opzioni. Revocare e ripristinare il livello di un antenato; verificare catalogo, categoria e URL diretto senza sessione nuova.
+- AC-60/85: da amministratore ispezionare un ramo con corsi diretti e annidati, provare ricollocazione, riesame obsoleto anche a parità di conteggio e destinazioni non autorizzate. La cancellazione nativa deve rifiutare i riferimenti residui; dopo ricollocazione e gestione dei figli deve riuscire senza eliminare storico didattico. Verificare anche spostamento di categoria sotto un antenato ristretto e ritorno.
+- AC-40/41/42: aprire scheda pubblica con docenti, programma e regole; provare guest, discente autorizzato, richiesta pendente, ripresa e accesso revocato. Controllare soltanto anteprime esplicite Testo/Documento, nessun URL privato, meta social pubblici e comportamento responsive. Nessun esito manuale dichiarato; verifica ambientale e override separati.
+
 ## ISC-01/02/04 — iscrizioni e precedenza degli accessi (PR #1276)
 
 - AC-40/55: con livello autorizzato usare Inizia due volte; verificare una sola iscrizione. Con operatore di corso provare anteprima/conferma manuale, capienza, duplicati e preassegnazione senza gruppi. Revocare il livello fra anteprima e conferma; nessuna ammissione implicita.

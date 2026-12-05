@@ -1,3 +1,5 @@
+**Stato corrente:** SCR-01/02/03 candidata conclusiva PR #1279 (15/15 criteri software), sviluppo documentato candidato 77,61%. Dopo CI completa proseguire con i residui in scope del registro canonico. Collaudo Joomla e override restano separati, copertura 4,67% invariata.
+
 **Stato corrente:** PRO-04/05/06 candidata conclusiva PR #1278 (9/9 criteri software), sviluppo documentato candidato 77,42%. Verificare CI completa prima del merge. Dispositivi, SDK, account provider e rete reali restano collaudo manuale; copertura 4,67% invariata. Import, job e attestazioni avanzate restano fuori perimetro.
 
 **Stato corrente:** ISC-05/08 candidata conclusiva PR #1277, 3/3 + 3/3 criteri software e sviluppo documentato candidato 76,79%. Verificare CI completa prima del merge; proseguire con i residui in scope senza riaprire i lotti per i soli collaudi. Collaudo manuale invariato 4,67%; rinnovi/coorti avanzati fase 2.
