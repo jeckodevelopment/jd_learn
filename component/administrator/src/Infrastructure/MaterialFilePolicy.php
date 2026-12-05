@@ -136,6 +136,16 @@ final class MaterialFilePolicy
             $expanded = 0;
             for ($i = 0; $i < $zip->numFiles; $i++) {
                 $entry = $zip->statIndex($i);
+                if ($entry === false || !$zip->getExternalAttributesIndex($i, $system, $attributes)) {
+                    throw new \RuntimeException("COM_JLMS_FILE_INVALID", 422);
+                }
+                // ZIP attachments are never extracted. Reject Unix links and special files as well.
+                if ($system === \ZipArchive::OPSYS_UNIX) {
+                    $kind = ($attributes >> 16) & 0170000;
+                    if (!in_array($kind, [0, 0100000, 0040000], true)) {
+                        throw new \RuntimeException("COM_JLMS_FILE_INVALID", 422);
+                    }
+                }
                 $name = $entry["name"];
                 if (
                     strlen($name) > 255 ||

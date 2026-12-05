@@ -1,3 +1,5 @@
+**SIC-01/02 (0.70.7-dev):** le letture protette usano identificativi decimali canonici; ID malformati non vengono convertiti in altri ID. ZIP con symlink o file speciali Unix sono rifiutati, senza estrazione; la copia managed verifica l’impronta dei byte prima della cifratura. Il controllo ACL e il collaudo hosting/scanner rimangono distinti.
+
 # Materiali protetti
 
 **Sicurezza dei nomi file (0.64.5-dev):** il caricamento e il download rifiutano i controlli Unicode bidirezionali usati per mascherare visivamente l'estensione, oltre ai percorsi e ai formati eseguibili già vietati. Restano consentiti nomi Unicode legittimi con lettere accentate. Per prove negative e positive consultare [QA_TESTBOOK.md](QA_TESTBOOK.md).

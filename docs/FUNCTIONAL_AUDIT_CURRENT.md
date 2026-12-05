@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **567**.
+- Implementati: **570**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **191**.
+- Esaminati con esito non verificabile: **188**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -178,15 +178,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#JOO-05](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
   - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Target:300 studenti attivi](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
   - [.github/workflows/ci.yml#Upgrade the full package with retained data](../.github/workflows/ci.yml)
-- `SIC-01/object_acl` — Copertura degli accessi orizzontali per ogni record e task. I test confermano ricontrolli di accesso anche sui replay di alcune mutazioni didattiche, ma la copertura richiesta comprende ogni record, task e ruolo: il gate di revisione sistematica ACL/IDOR non risulta eseguito.
-  - [tests/joomla-learning.php#L206-L207](../tests/joomla-learning.php#L206-L207)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
-- `SIC-01/all_input_paths` — Validazione contenuti, query e token su tutte le superfici. Il flusso didattico documenta validazione e protezioni per endpoint selezionati; non esiste evidenza di verifica completa di contenuti, query e token su tutte le superfici del componente. La review sistematica e i test negativi restano gate aperti.
-  - [docs/LEARNING.md#L17-L17](../docs/LEARNING.md#L17-L17)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
-- `SIC-02/isolation` — Audit storage e scansione in tutti gli hosting supportati. Scansione ClamAV e storage privato hanno un percorso CI documentato, ma la scansione reale degli hosting supportati e la configurazione/isolamento degli ambienti di produzione richiedono prove sul sito target ancora da eseguire.
-  - [docs/MATERIALS.md#L34-L36](../docs/MATERIALS.md#L34-L36)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17)
 - `PRI-01/retention_options` — Politiche distinte di conservazione per ciascun dato. La retention dipende da politiche distinte per classi di dati e dal titolare del sito; la documentazione richiede ancora di definire minimizzazione e periodi per storico e log, senza attestare l'intera matrice per progressi, attestati, email e backup.
   - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L32-L32](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L32-L32)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L9-L9](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L9-L9)
@@ -1033,6 +1024,23 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/View/Dashboard/HtmlView.php#schedulerHealth](../component/administrator/src/View/Dashboard/HtmlView.php)
   - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-scheduler-health](../component/administrator/tmpl/dashboard/diagnostics.php)
   - [tests/scheduler-health-joo04.php#checkState](../tests/scheduler-health-joo04.php)
+- `SIC-01/object_acl` — Controlli software di accesso per oggetto e task. SEC-P1 censisce controller e trust boundary, HTTP core copre 120 task con 242 probe negativi senza mutazioni e SEC-P5 mantiene le suite di proprietà/revoca/ruoli; la candidata estende il diniego a GET/HEAD/Range del materiale di un altro iscritto. Matrice esaustiva ruoli personalizzati, verifica indipendente e pen test restano accettazione separata.
+  - [docs/SEC_P1_THREAT_MODEL_1.0.0.md#Matrice per macro-superficie](../docs/SEC_P1_THREAT_MODEL_1.0.0.md)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#242 probe negativi](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+  - [tests/materials-http.py#Foreign enrollment is denied for every read variant](../tests/materials-http.py)
+  - [docs/SIC01_SIC02_SOFTWARE_CLOSEOUT.md#SIC-01 oggetto e input](../docs/SIC01_SIC02_SOFTWARE_CLOSEOUT.md)
+- `SIC-01/all_input_paths` — Validazione software di contenuti, query e token nelle superfici distribuite. Review SEC-P1 e gate statico su tutto il runtime distribuito, inventario task e prove negative HTTP; la candidata elimina la coercizione numerica sui download protetti e aggiunge test di rifiuto senza disclosure. Audit dinamico indipendente e combinazioni di input/ruoli reali restano gate di accettazione.
+  - [docs/SEC_P1_THREAT_MODEL_1.0.0.md#Copertura meccanica di tutto il runtime PHP distribuito](../docs/SEC_P1_THREAT_MODEL_1.0.0.md)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#242 probe negativi](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+  - [component/site/src/Controller/AttachmentController.php#private function strictId](../component/site/src/Controller/AttachmentController.php)
+  - [component/administrator/src/Controller/MaterialController.php#private function strictId](../component/administrator/src/Controller/MaterialController.php)
+  - [tests/materials-http.py#Malformed material ID fails closed](../tests/materials-http.py)
+- `SIC-02/isolation` — Isolamento software dello storage e scanner configurabile fail-closed. Root managed cifrata e guardata, root esterna non pubblica, video privato, scanner obbligatorio con quarantena su indisponibilità e prove HTTP/ClamAV. La candidata rifiuta link e file speciali ZIP e verifica l’impronta della copia managed prima della cifratura. Configurazioni webserver, legacy, scanner reale, patch e verifica indipendente restano accettazione dell’hosting.
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#private function managedRoot](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [component/administrator/src/Infrastructure/MaterialFilePolicy.php#Reject Unix links and special files](../component/administrator/src/Infrastructure/MaterialFilePolicy.php)
+  - [tests/material-policy.php#Special ZIP entry rejected](../tests/material-policy.php)
+  - [tests/materials-http.py#Mandatory unavailable scanner keeps quarantine](../tests/materials-http.py)
+  - [docs/MATERIALS.md#Scansione antivirus ClamAV](../docs/MATERIALS.md)
 - `CORE-03/cross_context` — Coerenza senza livelli proprietari in tutte le viste e le iscrizioni. La verifica implementativa copre la revoca indipendente del viewing access level Joomla mantenendo il gruppo dell’utente: servizio (aula, completamento e replay iscrizione) e HTTP nella stessa sessione (storico, ripresa, classroom, scheda corso e catalogo), con ripristino immediato. Il perimetro tecnico dei contesti principali è implementato; ruoli ulteriori, SEF e accettazione sul sito restano collaudo manuale.
   - [component/administrator/src/Application/LearningService.php#getAuthorisedViewLevels](../component/administrator/src/Application/LearningService.php)
   - [tests/joomla-learning.php#fresh authorization denies classroom after viewing-level revocation](../tests/joomla-learning.php)

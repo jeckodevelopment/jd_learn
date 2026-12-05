@@ -245,6 +245,8 @@ try:
  foreign_admin_download='/administrator/index.php?option=com_jlms&task=material.download&format=raw&course_id='+str(fixture['foreign_course_id'])+'&version_id='+str(fixture['foreign_version_id'])+'&id='
  _,valid_admin,_=request(admin,admin_download+str(private_id))
  expect(valid_admin==b'NEW_PRIVATE_NOTES\n','Admin download works for the correctly scoped attachment')
+ for invalid in [str(private_id)+'x','0','-1','92233720368547758080']:
+  request(admin,admin_download+invalid,expected=400)
  for url in [admin_download+str(foreign_id),foreign_admin_download+str(private_id)]:
   for verb,headers in [('GET',{}),('HEAD',{}),('GET',{'Range':'bytes=0-3'})]:
    _,denied,_=request(admin,url,method=verb,headers=headers,expected=404)
@@ -279,6 +281,13 @@ try:
         'Out-of-range course and lesson material pages clamp to their last available pages')
  download='/index.php?option=com_jlms&task=attachment.download&format=raw&enrollment_id='+str(enrollment)+'&id='+str(first['id'])
  _,binary,headers=request(student,download);expect(binary==b'NEW_PRIVATE_NOTES\n','Authorised download is exact')
+ for task in ['download','inline','audio']:
+  invalid=download.replace('attachment.download','attachment.'+task)+'x'
+  if task=='audio':
+   invalid+='&lesson_id='+str(fixture['lesson_id'])
+  for verb,extra in [('GET',{}),('HEAD',{}),('GET',{'Range':'bytes=0-2'})]:
+   _,denied,_=request(student,invalid,method=verb,headers=extra,expected=400)
+   expect(b'NEW_PRIVATE_NOTES' not in denied,'Malformed material ID fails closed on '+task+' '+verb)
  pdf_id=next(f['id'] for f in files() if f['title']=='PDF handout')
  _,pdf_download,pdf_headers=request(student,download.rsplit('&id=',1)[0]+'&id='+str(pdf_id))
  expect(pdf_download==pdf and pdf_headers.get('Content-Type')=='application/pdf' and "filename*=UTF-8''" in pdf_headers.get('Content-Disposition',''),'PDF and UTF-8 filename delivered exactly')
@@ -292,7 +301,9 @@ try:
  other=client();u,b,_=request(other,'/index.php?option=com_users&view=login');pg=Page(b.decode());login_form=next(f for f in pg.forms if 'username' in f['fields'] and 'password' in f['fields'])
  credentials=dict(login_form['fields']);credentials.update(username='cilearnerother',password='Ci-only-Learner-Password-2026')
  request(other,urljoin(urljoin(u,pg.base or ''),login_form['action']),fields=credentials)
- request(other,download,expected=404)
+ for verb,extra in [('GET',{}),('HEAD',{}),('GET',{'Range':'bytes=0-2'})]:
+  _,denied,_=request(other,download,method=verb,headers=extra,expected=404)
+  expect(b'NEW_PRIVATE_NOTES' not in denied,'Foreign enrollment is denied for every read variant')
  request(guest,download,expected=401)
  request(guest,'/private-materials/'+first['storage_key'],expected=404)
  # Revoke the dedicated entitlement outside the web process, preserving the same session.

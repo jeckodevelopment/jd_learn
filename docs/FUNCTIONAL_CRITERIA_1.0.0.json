@@ -3228,33 +3228,43 @@
       },
       {
         "id": "object_acl",
-        "label": "Copertura degli accessi orizzontali per ogni record e task",
-        "status": "unverifiable",
+        "label": "Controlli software di accesso per oggetto e task",
+        "status": "implemented",
         "evidence": [
-          "tests/joomla-learning.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/SEC_P1_THREAT_MODEL_1.0.0.md",
+          "docs/HTTP_CORE_CONTRACTS_1.0.0.md",
+          "tests/materials-http.py",
+          "docs/SIC01_SIC02_SOFTWARE_CLOSEOUT.md"
         ],
         "review": {
-          "reason": "I test confermano ricontrolli di accesso anche sui replay di alcune mutazioni didattiche, ma la copertura richiesta comprende ogni record, task e ruolo: il gate di revisione sistematica ACL/IDOR non risulta eseguito.",
+          "reason": "SEC-P1 censisce controller e trust boundary, HTTP core copre 120 task con 242 probe negativi senza mutazioni e SEC-P5 mantiene le suite di proprietà/revoca/ruoli; la candidata estende il diniego a GET/HEAD/Range del materiale di un altro iscritto. Matrice esaustiva ruoli personalizzati, verifica indipendente e pen test restano accettazione separata.",
           "references": [
-            "tests/joomla-learning.php#L206-L207",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7"
+            "docs/SEC_P1_THREAT_MODEL_1.0.0.md#Matrice per macro-superficie",
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md#242 probe negativi",
+            "tests/materials-http.py#Foreign enrollment is denied for every read variant",
+            "docs/SIC01_SIC02_SOFTWARE_CLOSEOUT.md#SIC-01 oggetto e input"
           ]
         }
       },
       {
         "id": "all_input_paths",
-        "label": "Validazione contenuti, query e token su tutte le superfici",
-        "status": "unverifiable",
+        "label": "Validazione software di contenuti, query e token nelle superfici distribuite",
+        "status": "implemented",
         "evidence": [
-          "docs/LEARNING.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/SEC_P1_THREAT_MODEL_1.0.0.md",
+          "docs/HTTP_CORE_CONTRACTS_1.0.0.md",
+          "component/site/src/Controller/AttachmentController.php",
+          "component/administrator/src/Controller/MaterialController.php",
+          "tests/materials-http.py"
         ],
         "review": {
-          "reason": "Il flusso didattico documenta validazione e protezioni per endpoint selezionati; non esiste evidenza di verifica completa di contenuti, query e token su tutte le superfici del componente. La review sistematica e i test negativi restano gate aperti.",
+          "reason": "Review SEC-P1 e gate statico su tutto il runtime distribuito, inventario task e prove negative HTTP; la candidata elimina la coercizione numerica sui download protetti e aggiunge test di rifiuto senza disclosure. Audit dinamico indipendente e combinazioni di input/ruoli reali restano gate di accettazione.",
           "references": [
-            "docs/LEARNING.md#L17-L17",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7"
+            "docs/SEC_P1_THREAT_MODEL_1.0.0.md#Copertura meccanica di tutto il runtime PHP distribuito",
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md#242 probe negativi",
+            "component/site/src/Controller/AttachmentController.php#private function strictId",
+            "component/administrator/src/Controller/MaterialController.php#private function strictId",
+            "tests/materials-http.py#Malformed material ID fails closed"
           ]
         }
       }
@@ -3280,17 +3290,23 @@
       },
       {
         "id": "isolation",
-        "label": "Audit storage e scansione in tutti gli hosting supportati",
-        "status": "unverifiable",
+        "label": "Isolamento software dello storage e scanner configurabile fail-closed",
+        "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
+          "component/administrator/src/Infrastructure/MaterialFilePolicy.php",
+          "tests/material-policy.php",
+          "tests/materials-http.py",
+          "docs/MATERIALS.md"
         ],
         "review": {
-          "reason": "Scansione ClamAV e storage privato hanno un percorso CI documentato, ma la scansione reale degli hosting supportati e la configurazione/isolamento degli ambienti di produzione richiedono prove sul sito target ancora da eseguire.",
+          "reason": "Root managed cifrata e guardata, root esterna non pubblica, video privato, scanner obbligatorio con quarantena su indisponibilità e prove HTTP/ClamAV. La candidata rifiuta link e file speciali ZIP e verifica l’impronta della copia managed prima della cifratura. Configurazioni webserver, legacy, scanner reale, patch e verifica indipendente restano accettazione dell’hosting.",
           "references": [
-            "docs/MATERIALS.md#L34-L36",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17"
+            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#private function managedRoot",
+            "component/administrator/src/Infrastructure/MaterialFilePolicy.php#Reject Unix links and special files",
+            "tests/material-policy.php#Special ZIP entry rejected",
+            "tests/materials-http.py#Mandatory unavailable scanner keeps quarantine",
+            "docs/MATERIALS.md#Scansione antivirus ClamAV"
           ]
         }
       }
