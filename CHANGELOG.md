@@ -1,4 +1,4 @@
-**MAT-04/05 — regressioni e riconciliazione (PR #1272 candidata):** estesi i test HTTP di accesso tra ambiti, revoca, PDF inline e consegna multiblocco con HEAD/Range/If-Range. Nessuna modifica runtime né modifica alla versione del pacchetto.
+**JD Learn 0.70.15-dev — MAT-04/05 — regressioni e riconciliazione (PR #1272 candidata):** estesi i test HTTP di accesso tra ambiti, revoca, PDF inline e consegna multiblocco con HEAD/Range/If-Range. Nessuna modifica runtime né modifica alla versione del pacchetto.
 
 **JD Learn 0.70.15-dev — MAT-01/02/03 (candidata in preparazione):** paginazione delle anteprime pubbliche delle lezioni e delle anteprime editoriali con ambiti distinti; regressioni HTTP del limite configurato e del rifiuto senza mutazioni in entrambi gli ambiti. Aggiunte regressioni su pagine effettive, copia dei flag, passaggio tra versioni pubblicate, limiti PHP file e POST; la verifica CI e la riconciliazione dei criteri restano da completare. I limiti dei server reali richiedono collaudo ambientale.
 
