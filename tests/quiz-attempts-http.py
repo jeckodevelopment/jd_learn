@@ -1,5 +1,6 @@
 """Real Joomla frontend identity, CSRF, ownership and mid-session group revocation."""
 from pathlib import Path
+import runpy
 from html.parser import HTMLParser
 from urllib.request import build_opener,HTTPCookieProcessor
 from urllib.error import HTTPError
@@ -30,6 +31,7 @@ class Page(HTMLParser):
 log=open(root.parent/'quiz-attempts-http.log','w+')
 server=subprocess.Popen(['php','-d','opcache.enable_cli=0','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
 def client():return build_opener(HTTPCookieProcessor(CookieJar()))
+verify_rendered_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify_rendered']
 def request(http, path, fields=None, expected=200, private=False):
     data = None if fields is None else urlencode(fields).encode()
     try:
@@ -52,6 +54,8 @@ def request(http, path, fields=None, expected=200, private=False):
             and 'noindex' in headers.get('X-Robots-Tag', '').lower(),
             'EDGE-11: historical attempt response is private and not indexable',
         )
+    if status == 200 and '/administrator/' not in url:
+        verify_rendered_dom(body)
     return url, body
 checks=0
 def expect(ok,message):
