@@ -68,8 +68,8 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
 
     private function categoryDeletionMessage(): string
     {
-        $this->getApplication()->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR);
-        return Text::_('COM_JLMS_CATEGORY_DELETE_HAS_DEPENDENCIES');
+        $this->loadLanguage();
+        return Text::_('PLG_SYSTEM_JLMSMENU_CATEGORY_DELETE_HAS_DEPENDENCIES');
     }
 
     public function redirectFieldsContextSwitch(AfterRouteEvent $event): void
