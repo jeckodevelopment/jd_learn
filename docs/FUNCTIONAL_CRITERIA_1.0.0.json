@@ -7967,18 +7967,18 @@
       {
         "id": "criterion_08",
         "label": "Ripristino dal cestino in bozza e controllo di tutte le dipendenze",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/PUBLICATION.md",
-          "docs/QA_TESTBOOK.md",
-          "component/administrator/src/Application/PublicationService.php"
+          "component/administrator/src/Model/CourseModel.php",
+          "tests/joomla-courses-ui.php"
         ],
         "review": {
-          "reason": "Il ripristino di un corso può generare una bozza e sono documentati controlli di dipendenza, ma il criterio estende il recupero dal cestino a tutte le dipendenze e scenari; non è attestata la matrice completa.",
+          "reason": "Cestino e ripristino conservativo in bozza con leve chiuse, anche su righe pregresse; le dipendenze core note sono preservate e bloccano la purga, il ripristino non equivale a pubblicazione.",
           "references": [
-            "docs/PUBLICATION.md#L27-L27",
-            "docs/QA_TESTBOOK.md#L1013-L1013",
-            "component/administrator/src/Application/PublicationService.php#L1-L25"
+            "component/administrator/src/Model/CourseModel.php#public function changeStates",
+            "component/administrator/src/Model/CourseModel.php#public function purgeEmpty",
+            "tests/joomla-courses-ui.php#EDGE-09: trash, denied purge and restore preserve all known direct dependencies",
+            "tests/joomla-courses-ui.php#EDGE-09: purge impact detects frozen teaching dependencies"
           ]
         }
       },
@@ -8002,18 +8002,19 @@
       {
         "id": "criterion_01",
         "label": "Versioni e revisioni native",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/PUBLICATION.md",
-          "component/administrator/src/Application/PublicationService.php",
-          "docs/REQUIREMENTS_CHANGES.md"
+          "tests/joomla-editorial.php",
+          "tests/joomla-pathways.php",
+          "tests/joomla-programme-restore.php"
         ],
         "review": {
-          "reason": "Modelli e tabelle usano revisioni e versioni Joomla in flussi selezionati; non è attestato il supporto nativo e coerente a versioni/storico per tutte le entità del criterio.",
+          "reason": "Il perimetro editoriale nativo comprende corsi, docenti e percorsi con Content History; la versione didattica separata resta immutabile e il recupero del programma genera una nuova bozza indipendente.",
           "references": [
-            "docs/PUBLICATION.md#L76-L84",
-            "component/administrator/src/Application/PublicationService.php#L1-L25",
-            "docs/REQUIREMENTS_CHANGES.md#L1-L25"
+            "tests/joomla-editorial.php#Native Joomla history stores course revisions",
+            "tests/joomla-editorial.php#Native Content History restores teacher custom fields",
+            "tests/joomla-pathways.php#CORE-16: pathway history can be restored",
+            "tests/joomla-programme-restore.php#Recovery creates the next independent unfrozen draft"
           ]
         }
       },
@@ -8050,18 +8051,19 @@
       {
         "id": "criterion_04",
         "label": "Salvare o ripristinare titolo, presentazione e profilo docente aggiorna i dati correnti secondo ACL, senza cambiare la versione attiva o i risultati assegnati",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/PUBLICATION.md",
-          "tests/joomla-course-fields-public.php",
-          "docs/TEACHERS.md"
+          "tests/joomla-editorial.php",
+          "tests/joomla-teachers.php"
         ],
         "review": {
-          "reason": "Campi editoriali e profili docente sono salvati con ACL in flussi testati e le versioni pubblicate conservano snapshot; l'intera operazione di salvataggio/ripristino senza alterare ogni versione assegnata non è attestata.",
+          "reason": "Salvataggio e ripristino editoriali attraverso i modelli protetti da ACL e checkout; ripristinano titolo e presentazione del corso e profilo docente, lasciando tutte le versioni e le assegnazioni invariate.",
           "references": [
-            "docs/PUBLICATION.md#L76-L84",
-            "tests/joomla-course-fields-public.php#L90-L110",
-            "docs/TEACHERS.md#L3-L9"
+            "tests/joomla-editorial.php#EDGE-11: native restore restores title and presentation while preserving publication",
+            "tests/joomla-editorial.php#EDGE-11: native teacher history restores the editorial presentation",
+            "tests/joomla-editorial.php#EDGE-11: editorial restoration leaves all teaching version rows unchanged",
+            "tests/joomla-editorial.php#CORE-16: course restore is denied during another editor checkout",
+            "tests/joomla-teachers.php#All profile changes preserve course snapshot hash and timestamp"
           ]
         }
       },
@@ -8103,18 +8105,18 @@
       {
         "id": "criterion_07",
         "label": "definizioni e campi decorativi correnti rimangono nel core",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/src/Application/CoursePresentation.php",
-          "tests/joomla-course-presentation.php",
-          "docs/QA_TESTBOOK.md"
+          "component/administrator/src/Application/EditorialFieldHistory.php",
+          "tests/joomla-editorial.php",
+          "tests/joomla-publication.php"
         ],
         "review": {
-          "reason": "La presentazione corrente e i valori decorativi restano affidati a modelli e campi Joomla; non è provata la conservazione di definizioni e valori per ogni entità e variante del core.",
+          "reason": "Le definizioni native dei campi restano nel core; il restore modifica i valori editoriali autorizzati senza ripristinare la definizione né le copie congelate delle versioni.",
           "references": [
-            "component/administrator/src/Application/CoursePresentation.php#L1-L25",
-            "tests/joomla-course-presentation.php#L110-L130",
-            "docs/QA_TESTBOOK.md#L554-L567"
+            "component/administrator/src/Application/EditorialFieldHistory.php#Captures native custom-field values",
+            "tests/joomla-editorial.php#EDGE-11: editorial restoration does not roll back native field definitions",
+            "tests/joomla-publication.php#later editorial field changes do not rewrite the frozen course snapshot"
           ]
         }
       },
@@ -8139,18 +8141,23 @@
       {
         "id": "criterion_09",
         "label": "Gli URL storici rimangono autorizzati e non indicizzabili autonomamente",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/CATEGORIES.md",
-          "plugins/finder/jlms/src/Extension/Jlms.php",
-          "docs/QA_TESTBOOK.md"
+          "component/site/src/Controller/DisplayController.php",
+          "component/administrator/src/Application/QuizAttemptService.php",
+          "tests/quiz-attempts-http.py",
+          "tests/dashboard-http.py",
+          "tests/joomla-courses-ui.php"
         ],
         "review": {
-          "reason": "Il Finder include solo schede promozionali pubbliche e i servizi verificano l'accesso corrente; l'autorizzazione di tutti gli URL storici e l'assenza di indicizzazione autonoma per tutti i percorsi non sono attestate integralmente.",
+          "reason": "I percorsi storici sono vincolati all'iscrizione e alla versione assegnata, con controllo corrente e no-store/noindex; le prove HTTP verificano la pagina risultato in SEF/non-SEF e il diniego a ospite e dopo revoca. Finder indicizza schede promozionali correnti.",
           "references": [
-            "docs/CATEGORIES.md#L17-L17",
-            "plugins/finder/jlms/src/Extension/Jlms.php#L29-L77",
-            "docs/QA_TESTBOOK.md#L1013-L1013"
+            "component/site/src/Controller/DisplayController.php#Private teaching and editing routes must never enter public search indexes",
+            "component/administrator/src/Application/QuizAttemptService.php#private function context",
+            "tests/quiz-attempts-http.py#EDGE-11: historical attempt response is private and not indexable",
+            "tests/quiz-attempts-http.py#EDGE-11: revoked historical URL leaks no feedback",
+            "tests/dashboard-http.py#CORE-21 private view",
+            "tests/joomla-courses-ui.php#Finder index query excludes a restored but unpublished course"
           ]
         }
       }

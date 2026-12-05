@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **572**.
+- Implementati: **577**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **186**.
+- Esaminati con esito non verificabile: **181**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -450,26 +450,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `EDGE-04/criterion_01` — Percorso aggregato. Il servizio aggrega progressi e accesso di un percorso, ma la verifica di tutte le varianti dell'esperienza aggregata e delle relative esclusioni 1.0.0 non è attestata integralmente.
   - [component/administrator/src/Application/PathwayProgress.php#L1-L40](../component/administrator/src/Application/PathwayProgress.php#L1-L40)
   - [component/administrator/src/Application/PathwayService.php#L1-L40](../component/administrator/src/Application/PathwayService.php#L1-L40)
-  - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `EDGE-09/criterion_08` — Ripristino dal cestino in bozza e controllo di tutte le dipendenze. Il ripristino di un corso può generare una bozza e sono documentati controlli di dipendenza, ma il criterio estende il recupero dal cestino a tutte le dipendenze e scenari; non è attestata la matrice completa.
-  - [docs/PUBLICATION.md#L27-L27](../docs/PUBLICATION.md#L27-L27)
-  - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-  - [component/administrator/src/Application/PublicationService.php#L1-L25](../component/administrator/src/Application/PublicationService.php#L1-L25)
-- `EDGE-11/criterion_01` — Versioni e revisioni native. Modelli e tabelle usano revisioni e versioni Joomla in flussi selezionati; non è attestato il supporto nativo e coerente a versioni/storico per tutte le entità del criterio.
-  - [docs/PUBLICATION.md#L76-L84](../docs/PUBLICATION.md#L76-L84)
-  - [component/administrator/src/Application/PublicationService.php#L1-L25](../component/administrator/src/Application/PublicationService.php#L1-L25)
-  - [docs/REQUIREMENTS_CHANGES.md#L1-L25](../docs/REQUIREMENTS_CHANGES.md#L1-L25)
-- `EDGE-11/criterion_04` — Salvare o ripristinare titolo, presentazione e profilo docente aggiorna i dati correnti secondo ACL, senza cambiare la versione attiva o i risultati assegnati. Campi editoriali e profili docente sono salvati con ACL in flussi testati e le versioni pubblicate conservano snapshot; l'intera operazione di salvataggio/ripristino senza alterare ogni versione assegnata non è attestata.
-  - [docs/PUBLICATION.md#L76-L84](../docs/PUBLICATION.md#L76-L84)
-  - [tests/joomla-course-fields-public.php#L90-L110](../tests/joomla-course-fields-public.php#L90-L110)
-  - [docs/TEACHERS.md#L3-L9](../docs/TEACHERS.md#L3-L9)
-- `EDGE-11/criterion_07` — definizioni e campi decorativi correnti rimangono nel core. La presentazione corrente e i valori decorativi restano affidati a modelli e campi Joomla; non è provata la conservazione di definizioni e valori per ogni entità e variante del core.
-  - [component/administrator/src/Application/CoursePresentation.php#L1-L25](../component/administrator/src/Application/CoursePresentation.php#L1-L25)
-  - [tests/joomla-course-presentation.php#L110-L130](../tests/joomla-course-presentation.php#L110-L130)
-  - [docs/QA_TESTBOOK.md#L554-L567](../docs/QA_TESTBOOK.md#L554-L567)
-- `EDGE-11/criterion_09` — Gli URL storici rimangono autorizzati e non indicizzabili autonomamente. Il Finder include solo schede promozionali pubbliche e i servizi verificano l'accesso corrente; l'autorizzazione di tutti gli URL storici e l'assenza di indicizzazione autonoma per tutti i percorsi non sono attestate integralmente.
-  - [docs/CATEGORIES.md#L17-L17](../docs/CATEGORIES.md#L17-L17)
-  - [plugins/finder/jlms/src/Extension/Jlms.php#L29-L77](../plugins/finder/jlms/src/Extension/Jlms.php#L29-L77)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
 - `EDGE-12/criterion_01` — Protezione provider. Provider e token temporanei sono sottoposti a controlli di autorizzazione in percorsi testati; la protezione completa di tutti i provider, host e richieste su ambienti reali non è conclusa.
   - [docs/VIDEO.md#L11-L19](../docs/VIDEO.md#L11-L19)
@@ -1660,15 +1640,31 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CatalogService.php#if (!$forEnrolledLearner)](../component/administrator/src/Application/CatalogService.php)
   - [component/administrator/src/Application/LearningService.php#private function enrolledCourse](../component/administrator/src/Application/LearningService.php)
   - [docs/COURSE_OPERATIONS.md#I quattro comandi sono indipendenti](../docs/COURSE_OPERATIONS.md)
+- `EDGE-09/criterion_08` — Ripristino dal cestino in bozza e controllo di tutte le dipendenze. Cestino e ripristino conservativo in bozza con leve chiuse, anche su righe pregresse; le dipendenze core note sono preservate e bloccano la purga, il ripristino non equivale a pubblicazione.
+  - [component/administrator/src/Model/CourseModel.php#public function changeStates](../component/administrator/src/Model/CourseModel.php)
+  - [component/administrator/src/Model/CourseModel.php#public function purgeEmpty](../component/administrator/src/Model/CourseModel.php)
+  - [tests/joomla-courses-ui.php#EDGE-09: trash, denied purge and restore preserve all known direct dependencies](../tests/joomla-courses-ui.php)
+  - [tests/joomla-courses-ui.php#EDGE-09: purge impact detects frozen teaching dependencies](../tests/joomla-courses-ui.php)
 - `EDGE-09/criterion_09` — Versioni storiche non vengono eliminate automaticamente quando si pubblica la successiva. La pubblicazione mantiene immutabile la versione già attiva. Il cambio di versione aggiorna il riferimento corrente senza purgare le versioni precedenti.
   - [component/administrator/src/Application/PublicationService.php#current_version_id = $versionId](../component/administrator/src/Application/PublicationService.php)
   - [component/administrator/src/Application/PublicationService.php#Republish the current immutable version](../component/administrator/src/Application/PublicationService.php)
+- `EDGE-11/criterion_01` — Versioni e revisioni native. Il perimetro editoriale nativo comprende corsi, docenti e percorsi con Content History; la versione didattica separata resta immutabile e il recupero del programma genera una nuova bozza indipendente.
+  - [tests/joomla-editorial.php#Native Joomla history stores course revisions](../tests/joomla-editorial.php)
+  - [tests/joomla-editorial.php#Native Content History restores teacher custom fields](../tests/joomla-editorial.php)
+  - [tests/joomla-pathways.php#CORE-16: pathway history can be restored](../tests/joomla-pathways.php)
+  - [tests/joomla-programme-restore.php#Recovery creates the next independent unfrozen draft](../tests/joomla-programme-restore.php)
 - `EDGE-11/criterion_02` — Ogni iscrizione conserva una versione didattica. La nuova iscrizione punta alla versione dell’edizione corrente. Le operazioni protette rileggono la versione assegnata all’iscrizione, distinta dalla versione corrente del catalogo.
   - [component/administrator/src/Application/LearningService.php#public function start](../component/administrator/src/Application/LearningService.php)
   - [component/administrator/src/Application/LearningService.php#row('course_versions', (int) $enrollment->course_version_id)](../component/administrator/src/Application/LearningService.php)
 - `EDGE-11/criterion_03` — le revisioni editoriali sono gestite da Joomla Content History. Il modello implementa il contratto versioning di Joomla e usa il salvataggio/ripristino Content History per i dati editoriali.
   - [component/administrator/src/Model/CourseModel.php#function saveHistory](../component/administrator/src/Model/CourseModel.php)
   - [component/administrator/src/Model/CourseModel.php#function loadHistory](../component/administrator/src/Model/CourseModel.php)
+- `EDGE-11/criterion_04` — Salvare o ripristinare titolo, presentazione e profilo docente aggiorna i dati correnti secondo ACL, senza cambiare la versione attiva o i risultati assegnati. Salvataggio e ripristino editoriali attraverso i modelli protetti da ACL e checkout; ripristinano titolo e presentazione del corso e profilo docente, lasciando tutte le versioni e le assegnazioni invariate.
+  - [tests/joomla-editorial.php#EDGE-11: native restore restores title and presentation while preserving publication](../tests/joomla-editorial.php)
+  - [tests/joomla-editorial.php#EDGE-11: native teacher history restores the editorial presentation](../tests/joomla-editorial.php)
+  - [tests/joomla-editorial.php#EDGE-11: editorial restoration leaves all teaching version rows unchanged](../tests/joomla-editorial.php)
+  - [tests/joomla-editorial.php#CORE-16: course restore is denied during another editor checkout](../tests/joomla-editorial.php)
+  - [tests/joomla-teachers.php#All profile changes preserve course snapshot hash and timestamp](../tests/joomla-teachers.php)
 - `EDGE-11/criterion_05` — Ripristinare una struttura con requisiti diversi prepara una nuova versione in bozza. Il ripristino del programma valida origine e permessi e copia la struttura in una nuova versione bozza con riferimenti rimappati.
   - [component/administrator/src/Application/CurriculumService.php#public function restoreVersion](../component/administrator/src/Application/CurriculumService.php)
   - [component/administrator/src/Application/CourseVersionCopy.php#public function copy](../component/administrator/src/Application/CourseVersionCopy.php)
@@ -1677,10 +1673,21 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-course-fields-public.php#L90-L100](../tests/joomla-course-fields-public.php#L90-L100)
   - [tests/joomla-course-fields-public.php#L127-L140](../tests/joomla-course-fields-public.php#L127-L140)
   - [docs/QA_TESTBOOK.md#L554-L567](../docs/QA_TESTBOOK.md#L554-L567)
+- `EDGE-11/criterion_07` — definizioni e campi decorativi correnti rimangono nel core. Le definizioni native dei campi restano nel core; il restore modifica i valori editoriali autorizzati senza ripristinare la definizione né le copie congelate delle versioni.
+  - [component/administrator/src/Application/EditorialFieldHistory.php#Captures native custom-field values](../component/administrator/src/Application/EditorialFieldHistory.php)
+  - [tests/joomla-editorial.php#EDGE-11: editorial restoration does not roll back native field definitions](../tests/joomla-editorial.php)
+  - [tests/joomla-publication.php#later editorial field changes do not rewrite the frozen course snapshot](../tests/joomla-publication.php)
 - `EDGE-11/criterion_08` — Categoria, livelli e disponibilità sono controllati correntemente, senza concedere diritti storici. Il contesto storico di fruizione continua a controllare livelli e categorie correnti. La fixture prova la revoca nella sessione e il diniego su stati inattivi.
   - [component/administrator/src/Application/CatalogService.php#private function courseQuery](../component/administrator/src/Application/CatalogService.php)
   - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
   - [tests/joomla-dashboard.php#old actor object cannot bypass current revocation](../tests/joomla-dashboard.php)
+- `EDGE-11/criterion_09` — Gli URL storici rimangono autorizzati e non indicizzabili autonomamente. I percorsi storici sono vincolati all'iscrizione e alla versione assegnata, con controllo corrente e no-store/noindex; le prove HTTP verificano la pagina risultato in SEF/non-SEF e il diniego a ospite e dopo revoca. Finder indicizza schede promozionali correnti.
+  - [component/site/src/Controller/DisplayController.php#Private teaching and editing routes must never enter public search indexes](../component/site/src/Controller/DisplayController.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#private function context](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/quiz-attempts-http.py#EDGE-11: historical attempt response is private and not indexable](../tests/quiz-attempts-http.py)
+  - [tests/quiz-attempts-http.py#EDGE-11: revoked historical URL leaks no feedback](../tests/quiz-attempts-http.py)
+  - [tests/dashboard-http.py#CORE-21 private view](../tests/dashboard-http.py)
+  - [tests/joomla-courses-ui.php#Finder index query excludes a restored but unpublished course](../tests/joomla-courses-ui.php)
 - `EDGE-12/criterion_02` — Default Stream: token temporaneo 15 minuti, rinnovo anticipato con nuova verifica autorizzativa. Il provider usa 900 secondi per impostazione iniziale, calcola l’anticipo e il rinnovo torna attraverso il controllo corrente di accesso del componente.
   - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#token_ttl_seconds](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
   - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#renew_after_seconds](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)

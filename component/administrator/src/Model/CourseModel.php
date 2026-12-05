@@ -748,10 +748,9 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
                     'modified_at' => Factory::getDate()->toSql(),
                     'modified_by' => (int) $actor->id,
                 ];
-                if ($target === -2) {
-                    $update->admissions_open = 0;
-                    $update->delivery_enabled = 0;
-                }
+                // Also enforce the closed gates on restore of legacy/inconsistent trash rows.
+                $update->admissions_open = 0;
+                $update->delivery_enabled = 0;
                 $db->updateObject('#__jlms_courses', $update, 'id');
             }
             $db->transactionCommit();

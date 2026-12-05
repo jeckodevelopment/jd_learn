@@ -401,6 +401,32 @@ $learningBefore = [
  $db->setQuery('SELECT COUNT(*) FROM #__jlms_enrollments WHERE course_id=' . (int)$ids['Alpha'])->loadResult(),
  $db->setQuery('SELECT COUNT(*) FROM #__jlms_course_versions WHERE course_id=' . (int)$ids['Alpha'])->loadResult(),
 ];
+// EDGE-09: snapshot every known direct core dependency, not just row counts.
+$edge09Dependencies = static function () use ($db, $ids): array {
+    $data = [];
+    $tables = [
+        'course_versions', 'editions', 'enrollments', 'course_teachers', 'pathway_courses',
+        'course_operations', 'mail_queue', 'course_announcement_campaigns',
+    ];
+    foreach ($tables as $table) {
+        $rows = $db->setQuery(
+            'SELECT * FROM ' . $db->quoteName('#__jlms_' . $table)
+            . ' WHERE course_id=' . (int) $ids['Alpha']
+        )->loadAssocList();
+        sort($rows);
+        $data[$table] = $rows;
+    }
+    $data['associations'] = $db->setQuery(
+        "SELECT * FROM #__associations WHERE context='com_jlms.item' AND id=" . (int) $ids['Alpha']
+        . ' ORDER BY ' . $db->quoteName('key')
+    )->loadAssocList();
+    $data['history'] = $db->setQuery(
+        "SELECT * FROM #__history WHERE item_id='com_jlms.course." . (int) $ids['Alpha']
+        . "' ORDER BY version_id"
+    )->loadAssocList();
+    return $data;
+};
+$edge09Before = $edge09Dependencies();
 $finderStates = [];
 $finderWitness = static function ($event) use (&$finderStates, $db, $ids): void {
     if ($event->getContext() !== 'com_jlms.course' || (int)$event->getItem()->id !== (int)$ids['Alpha']) {
@@ -419,7 +445,15 @@ listExpect($db->setQuery('SELECT admissions_open, delivery_enabled FROM #__jlms_
 listExpect(count($finderStates) === 1 && (int)$finderStates[0]['state'] === -2
     && (int)$finderStates[0]['admissions_open'] === 0 && (int)$finderStates[0]['delivery_enabled'] ===
          0, 'Finder refresh after trash observes committed state and closed gates');
-listExpect(!$courseModel->purgeEmpty($ids['Alpha']), 'Purge rejects trashed course with frozen teaching version');
+$blockedImpact = $courseModel->purgeImpact($ids['Alpha']);
+listExpect(
+    !$blockedImpact['eligible'] && (int) $blockedImpact['references']['#__jlms_course_versions'] > 0,
+    'EDGE-09: purge impact detects frozen teaching dependencies'
+);
+listExpect(
+    !$courseModel->purgeEmpty($ids['Alpha'], (int) $blockedImpact['revision']),
+    'Purge rejects trashed course with frozen teaching version even with current revision'
+);
 listExpect((int)$db->setQuery('SELECT COUNT(*) FROM #__jlms_courses WHERE id=' . (int)$ids['Alpha'])
     ->loadResult() === 1, 'Denied purge leaves trashed course intact');
 $trashedList = $factory->createModel('Courses', 'Administrator', ['ignore_request' => true]);
@@ -435,6 +469,10 @@ $ordinaryList->setState('list.start', 0);
 $ordinaryList->setState('filter.search', 'List UI');
 listExpect(!in_array($ids['Alpha'], array_map(static fn($r): int=>(int)$r->id, $ordinaryList
     ->getItems()), true), 'Ordinary list excludes trashed course');
+// EDGE-09: legacy trash rows may predate the atomic gate closure.
+$db->setQuery(
+    'UPDATE #__jlms_courses SET admissions_open=1, delivery_enabled=1 WHERE id=' . (int) $ids['Alpha']
+)->execute();
 listExpect($courseModel->changeStates([$ids['Alpha']], 0), 'Restore from trash uses a separate action');
 listExpect((int)$db->setQuery('SELECT state FROM #__jlms_courses WHERE id=' . (int)$ids['Alpha'])
     ->loadResult() === 0, 'Restored course is unpublished, never republished');
@@ -452,6 +490,10 @@ listExpect([
  $db->setQuery('SELECT COUNT(*) FROM #__jlms_enrollments WHERE course_id=' . (int)$ids['Alpha'])->loadResult(),
  $db->setQuery('SELECT COUNT(*) FROM #__jlms_course_versions WHERE course_id=' . (int)$ids['Alpha'])->loadResult(),
 ] === $learningBefore, 'Bulk transitions preserve enrollment/version history');
+listExpect(
+    $edge09Dependencies() === $edge09Before,
+    'EDGE-09: trash, denied purge and restore preserve all known direct dependencies'
+);
 listExpect(!$courseModel->changeStates([$ids['Alpha']], 0), 'Restoring a course not in the trash is rejected');
 listExpect(
     !$courseModel->changeStates([$ids['Alpha'],$ids['Alpha']], -2),
