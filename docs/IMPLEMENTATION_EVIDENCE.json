@@ -16915,6 +16915,96 @@
         ]
       },
       "note": "Matrice completa verificata e integrata; collaudo manuale Joomla distinto. La PR #1270 è un candidato successivo."
+    },
+    {
+      "requirement": "MAT-01/02/03",
+      "pull_request": 1271,
+      "merged_commit": "801d42eb56c5abe6e03032e293dba483aec1780c",
+      "ci": {
+        "run_id": 47548506267,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47548506267",
+        "status": "completed",
+        "conclusion": "success",
+        "tested_head": "4e04058f165691a84f971a7cbc0b3cb464f0c8a7",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Matrice completa verificata sul candidato integrato. Accettazione Joomla non eseguita; nessuna promozione dei collaudi."
+    },
+    {
+      "requirement": "MAT-04/05",
+      "pull_request": 1272,
+      "merged_commit": "a521d7dcd5e396208fb73d949c3b5007d3449e7b",
+      "ci": {
+        "run_id": 47550620267,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47550620267",
+        "status": "completed",
+        "conclusion": "success",
+        "tested_head": "ca3ff960150a507a66e5e119e61f11c806175068",
+        "jobs": [
+          {
+            "name": "PHP 8.4 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Matrice completa verificata sul candidato integrato. Accettazione Joomla non eseguita; nessuna promozione dei collaudi."
     }
   ],
   "latest_feature": {
