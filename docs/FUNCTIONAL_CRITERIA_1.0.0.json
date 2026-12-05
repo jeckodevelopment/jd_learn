@@ -769,7 +769,8 @@
           "component/administrator/src/Application/EnrollmentApprovalService.php",
           "tests/joomla-enrollment-state.php",
           "tests/joomla-manual-enrollment.php",
-          "docs/MANUAL_ENROLLMENT.md"
+          "docs/MANUAL_ENROLLMENT.md",
+          "tests/joomla-preassignment.php"
         ],
         "review": {
           "reason": "L'operatore e il destinatario sono rivalidati anche dopo il lock; la capienza e l'unicità sono condivise tra ammissioni. La richiesta pendente della stessa edizione blocca automatico, manuale e preassegnazione anche dopo cambio modalità o conferma obsoleta; il catalogo e la scheda mostrano lo stato soltanto al proprietario. La decisione di approvazione ricontrolla diritto Joomla e lingua del destinatario. Le regressioni verificano assenza di iscrizioni, ricevute e notifiche spurie. Il sottoinsieme core è completo; CSV e approvazioni articolate restano fuori perimetro e il collaudo manuale distinto.",
@@ -782,7 +783,8 @@
             "tests/joomla-enrollment-state.php#ISC-01 failed bypass creates no notification or receipt",
             "tests/joomla-enrollment-state.php#ISC-01 pending request state is not exposed to another account",
             "tests/joomla-manual-enrollment.php#stale blocked manager cannot create manual admission",
-            "docs/MANUAL_ENROLLMENT.md#Una richiesta pending della stessa edizione"
+            "docs/MANUAL_ENROLLMENT.md#Una richiesta pending della stessa edizione",
+            "tests/joomla-preassignment.php#ISC-01 approval rechecks learner language after request"
           ]
         }
       }
