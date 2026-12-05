@@ -556,6 +556,18 @@ learningExpect(
     $learning->classroom($student, "en-GB", $enrollment)["percent"] === 33,
     "optional lesson gives no required credit",
 );
+// ISC-05: renewal of Joomla access is not a new training edition.
+$renewalEnrollmentRows = static fn(): array => $db->setQuery(
+    'SELECT * FROM #__jlms_enrollments WHERE user_id=' . (int) $student->id
+        . ' AND course_id=' . (int) $course . ' ORDER BY id'
+)->loadAssocList();
+$renewalEditionRows = static fn(): array => $db->setQuery(
+    'SELECT * FROM #__jlms_editions WHERE course_id=' . (int) $course . ' ORDER BY id'
+)->loadAssocList();
+$renewalProgressRows = static fn(): array => $db->setQuery(
+    'SELECT * FROM #__jlms_lesson_progress WHERE enrollment_id=' . (int) $enrollment . ' ORDER BY lesson_id'
+)->loadAssocList();
+$beforeRenewal = [$renewalEnrollmentRows(), $renewalEditionRows(), $renewalProgressRows()];
 // Revoke a core group while keeping the same User object with its old cached access levels.
 $student->getAuthorisedViewLevels();
 \Joomla\CMS\User\UserHelper::removeUserFromGroup((int) $student->id, $learningGroup);
@@ -578,6 +590,16 @@ learningDenied(
 learningExpect(
     $learning->classroom($student, "en-GB", $enrollment)["percent"] === 33,
     "restoring group retains history",
+);
+$renewalKey = bin2hex(random_bytes(16));
+learningExpect(
+    $learning->start($student, "en-GB", $course, $renewalKey) === $enrollment
+        && $learning->start($student, "en-GB", $course, $renewalKey) === $enrollment,
+    "ISC-05: fresh start and replay after entitlement restoration keep the original enrollment",
+);
+learningExpect(
+    [$renewalEnrollmentRows(), $renewalEditionRows(), $renewalProgressRows()] === $beforeRenewal,
+    "ISC-05: restored access does not create an edition or reset the persisted learning history",
 );
 $viewLevelRules = $db->setQuery(
     "SELECT rules FROM #__viewlevels WHERE id=" . $learningLevel,
