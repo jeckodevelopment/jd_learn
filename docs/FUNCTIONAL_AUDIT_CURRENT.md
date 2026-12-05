@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **610**.
+- Implementati: **611**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **148**.
+- Esaminati con esito non verificabile: **147**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -33,10 +33,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Verifiche ancora necessarie
 
-- `ISC-05/new_edition` — Nuova edizione distinta dalla riattivazione in tutti i flussi. La pubblicazione crea un’edizione default una sola volta e la riattivazione non estende finestre scadute. Non risulta una prova completa di tutti i flussi che distinguono la creazione esplicita di una nuova edizione dalla semplice riattivazione, incluse assegnazioni, storico e rinnovi concorrenti.
-  - [tests/joomla-publication.php#one default edition created](../tests/joomla-publication.php)
-  - [tests/joomla-publication.php#republish creates no duplicate edition](../tests/joomla-publication.php)
-  - [tests/joomla-enrollment-state.php#reactivation does not extend expired window](../tests/joomla-enrollment-state.php)
 - `STU-02/mobile` — Indice mobile e adattamento senza scroll eccessivo in tutte le risoluzioni. La guida descrive un indice comprimibile su smartphone e la disposizione responsive. Il criterio specifica tutte le risoluzioni e l’assenza di scroll eccessivo; servono verifiche visuali browser su viewport reali per accertare tali esiti.
   - [docs/LEARNING.md#Su smartphone l’indice del programma è comprimibile](../docs/LEARNING.md)
   - [docs/FRONTEND_CSS.md#mobile](../docs/FRONTEND_CSS.md)
@@ -725,6 +721,13 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList](../component/administrator/src/Application/MaterialService.php)
   - [tests/joomla-publication.php#EDGE-02 public preview reads and rejected requests leave learning and certificate rows unchanged](../tests/joomla-publication.php)
   - [tests/materials-http.py#Anonymous document lesson preview lists only its explicitly public attachment](../tests/materials-http.py)
+- `ISC-05/new_edition` — Nuova edizione distinta dalla riattivazione in tutti i flussi. Nel perimetro 1.0.0 la pubblicazione esplicita di una nuova versione crea una distinta edizione default; ripubblicare la stessa versione non la duplica. Il ripristino del livello Joomla e la riattivazione individuale mantengono iscrizione, edizione e progressi; il servizio di stato non estende le finestre. L'avvio e il replay nella stessa edizione ritrovano l'iscrizione originale. Coorti, rinnovi formativi avanzati e nuove edizioni indipendenti dalla pubblicazione restano fase 2 secondo il perimetro approvato.
+  - [component/administrator/src/Application/PublicationService.php](../component/administrator/src/Application/PublicationService.php)
+  - [component/administrator/src/Application/LearningService.php](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/EnrollmentStateService.php](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [tests/joomla-publication.php](../tests/joomla-publication.php)
+  - [tests/joomla-learning.php](../tests/joomla-learning.php)
+  - [tests/joomla-enrollment-state.php](../tests/joomla-enrollment-state.php)
 - `ISC-07/revocation` — Revoca in corso di sessione su token video/download/quiz. Completati e verificati i controlli di autorizzazione correnti su token/telemetria video (incluso replay scaduto), rinnovo Cloudflare, quiz aperti e relativi replay/consegne, download protetti GET/HEAD/Range/PDF nella stessa sessione. L'invalidazione delle sessioni player e' transazionale; CI #45021815907 verde su entrambe le matrici Joomla. Token provider esterni gia rilasciati restano soggetti al proprio TTL, senza nuova autorizzazione LMS dopo revoca.
   - [component/administrator/src/Application/VideoProgressService.php#Even a byte-identical replay](../component/administrator/src/Application/VideoProgressService.php)
   - [component/administrator/src/Application/EnrollmentStateService.php#Revoking an enrollment also invalidates already-issued server player](../component/administrator/src/Application/EnrollmentStateService.php)
@@ -736,12 +739,19 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-quiz-attempts.php#previously saved answers survive access revocation](../tests/joomla-quiz-attempts.php)
   - [tests/materials-http.py#Restored entitlement recovers protected download without data loss](../tests/materials-http.py)
   - [tests/joomla-video.php#revoked access even on replay](../tests/joomla-video.php)
-- `ISC-08/lesson_scope` — Restrizioni di lezione non possono ampliare l'accesso al corso. I contesti per quiz, video, audio e materiali protetti risolvono un’iscrizione autorizzata prima di risolvere una lezione, vincolata alla versione assegnata. Disponibilità e prerequisiti possono restringere ulteriormente quel contesto.
+- `ISC-08/lesson_scope` — Restrizioni di lezione non possono ampliare l'accesso al corso. I contesti per quiz, video, audio e materiali protetti risolvono un’iscrizione autorizzata prima di risolvere una lezione, vincolata alla versione assegnata. Disponibilità e prerequisiti possono restringere ulteriormente quel contesto. Le anteprime esplicite Testo/Documento sono un'eccezione di sola lettura separata: la fixture confronta integralmente le righe didattiche e gli attestati prima/dopo. Le richieste protette continuano a verificare il livello corrente e il parent.
   - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
   - [component/administrator/src/Application/LearningService.php#public function quizContext](../component/administrator/src/Application/LearningService.php)
   - [component/administrator/src/Application/LearningService.php#public function videoContext](../component/administrator/src/Application/LearningService.php)
   - [component/administrator/src/Application/LearningService.php#public function audioLessonContext](../component/administrator/src/Application/LearningService.php)
   - [component/administrator/src/Application/LearningService.php#public function resourceContext](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/CatalogService.php](../component/administrator/src/Application/CatalogService.php)
+  - [tests/joomla-publication.php](../tests/joomla-publication.php)
+  - [tests/joomla-learning.php](../tests/joomla-learning.php)
+  - [tests/materials-http.py](../tests/materials-http.py)
+- `ISC-08/mixed_pathways` — Percorsi multi-accesso non estendono i permessi sui corsi. Il servizio percorso proietta l'accesso di ogni corso separatamente; un corso riservato resta restricted e uno non visibile non espone titolo o ID. La lettura del percorso e il tentativo diretto dell'ospite non creano iscrizioni né concedono accesso protetto.
+  - [component/administrator/src/Application/PathwayService.php](../component/administrator/src/Application/PathwayService.php)
+  - [tests/joomla-pathways.php](../tests/joomla-pathways.php)
 - `STU-04/optional` — Lezioni opzionali escluse dal blocco salvo prerequisiti espliciti. Le lezioni opzionali non entrano nel conteggio del completamento richiesto; i prerequisiti espliciti restano una regola separata. La fixture Joomla verifica che un’attività opzionale non attribuisca credito richiesto.
   - [tests/joomla-learning.php#optional lesson gives no required credit](../tests/joomla-learning.php)
   - [component/administrator/src/Application/LearningService.php#private function prerequisiteBlocker](../component/administrator/src/Application/LearningService.php)
