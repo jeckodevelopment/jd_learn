@@ -42,7 +42,7 @@ final class MailqueueController extends BaseController
             $this->app->enqueueMessage(Text::_('COM_JLMS_MAIL_QUEUE_RECONCILE_SUCCESS'), 'message');
         } catch (\Throwable $error) {
             $key = $error->getMessage();
-            $message = str_starts_with($key, 'COM_JLMS_') || str_starts_with($key, 'JERROR_')
+            $message = preg_match('/\A(?:COM_JLMS|JERROR)_[A-Z_]+\z/D', $key)
                 ? Text::_($key) : Text::_('COM_JLMS_MAIL_QUEUE_RECONCILE_FAILED');
             $this->app->enqueueMessage($message, 'warning');
         }

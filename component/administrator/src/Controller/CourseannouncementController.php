@@ -46,9 +46,9 @@ final class CourseannouncementController extends BaseController
             $queued = $service->notify($this->app->getIdentity(), $courseId);
             $this->app->enqueueMessage(Text::sprintf('COM_JLMS_COURSE_ANNOUNCEMENT_QUEUED', $queued), 'message');
         } catch (\Throwable $error) {
-            $message = str_starts_with($error->getMessage(), 'COM_JLMS_') || str_starts_with($error
-                ->getMessage(), 'JERROR_')
-                ? Text::_($error->getMessage()) : Text::_('COM_JLMS_COURSE_ANNOUNCEMENT_QUEUE_FAILED');
+            $key = $error->getMessage();
+            $message = preg_match('/\A(?:COM_JLMS|JERROR)_[A-Z_]+\z/D', $key)
+                ? Text::_($key) : Text::_('COM_JLMS_COURSE_ANNOUNCEMENT_QUEUE_FAILED');
             $this->app->enqueueMessage($message, 'warning');
         }
         $this->setRedirect($route);

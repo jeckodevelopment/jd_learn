@@ -151,7 +151,7 @@ final class CoursemessageController extends BaseController
             $key = 'COM_JLMS_INVALID_INPUT';
             $code = 400;
         }
-        if (in_array($code, [400,401,403,404,409,413,422], true) && str_starts_with($key, 'COM_JLMS_')) {
+        if (in_array($code, [400,401,403,404,409,413,422], true) && preg_match('/\ACOM_JLMS_[A-Z_]+\z/D', $key)) {
             throw new \RuntimeException(Text::_($key), $code);
         }
         \Joomla\CMS\Log\Log::add('Course communication failed; correlation='
