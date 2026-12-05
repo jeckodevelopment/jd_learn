@@ -134,3 +134,7 @@ La PR #571, che sostituiva in loco l'iframe YouTube alla fine della lezione, è 
 ### P0 — riapertura delle lezioni già completate
 
 Confermato in collaudo reale: il video mai completato parte, mentre la lezione completata può mostrare «Lezione video completata» e terminare subito per il seek automatico a `resume_ms` prossimo alla durata. Il grant di playback espone `lesson_completed` e, per lezioni completate, `resume_ms=0`; il frontend non applica mai il seek di ripresa quando `lesson_completed=true`. Le lezioni in corso mantengono la ripresa salvata. La riapertura **non** azzera copertura, storico, completamento, iscrizione o attestato e non duplica il conteggio. Il collaudo browser reale rimane necessario prima della chiusura P0.
+
+## Protezioni di fruizione EDGE-12/14
+
+I grant sono verificati rispetto al provider richiesto e alla revisione della sorgente. Stream richiede una scadenza esplicita compatibile con il termine di accesso; un claim `downloadable` presente deve essere esattamente `false` (anche `null` è rifiutato). A ogni rinnovo vengono ricontrollate autorizzazione e protezione remota. Un provider mancante, disabilitato o non conforme non consente fallback pubblico, nuove sessioni, avanzamento o completamento implicito. I test automatizzati usano un provider simulato; il collaudo con Stream reale rimane distinto.

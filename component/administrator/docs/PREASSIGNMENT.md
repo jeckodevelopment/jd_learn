@@ -31,3 +31,7 @@ I nuovi Action Logs `com_jlms.manualenrollment` includono `preassignment_request
 Il form, checkbox, sessione e token sono nativi Joomla. Aggiornare gli override amministrativi del layout manualenrollment per conservare selezione, campo nascosto, avviso, conferma e token. ID nuovo `jlms-manual-access-warning`, classe core `alert alert-warning`, stato accessibile `role=status`; nessun CSS globale aggiunto. Il runtime non si affida alla presenza del checkbox o dell’avviso HTML per decidere l’accesso.
 
 Le prove dell’incremento verificano default invariato, avviso/opt-in, hash compatibili, rifiuto di account/contenuti/lingue indisponibili, capienza/retry simultanei, rollback senza audit, ammissione senza gruppi, accesso negato, successiva attribuzione/revoca esterna e conservazione dei progressi/audit. Esiti effettivi nelle Actions della PR0.20. Non equivale a completamento dell’import CSV, di ISC-01 o del collaudo completo del prodotto.
+
+## Identità Joomla (EDGE-13)
+
+Account ricreato con la stessa email: un nuovo identificativo Joomla non eredita iscrizioni, progressi, soggetti storici, attestati o ricevute precedenti. Una nuova ammissione registra una nuova identità e parte da zero. Non è previsto il trasferimento dello storico tra account; gli import avanzati rimangono fuori dalla baseline 1.0.0.

@@ -56,3 +56,7 @@ Prima di distribuire una modifica: mantenere documentazione dei quattro provider
 Eseguire `python3 tests/provider-change-gate.py` e `python3 tools/provider_change_gate.py --base-ref origin/main`. Il gate verifica presenza e variazione dei documenti/test, non può stabilirne da solo qualità o pertinenza semantica; la review e l'esecuzione CI restano obbligatorie. I test su servizi remoti e l'accettazione AC-118 restano separati.
 
 Per l'inventario dei 40 scenari, le verifiche di installazione pulita, upgrade con stati misti e rimozione nativa, vedere [PBASE-04 — ciclo di vita](PBASE04_PROVIDER_LIFECYCLE.md). Le prove automatiche e il collaudo operativo sono distinti.
+
+## Protezioni di fruizione EDGE-12/14
+
+I grant sono verificati rispetto al provider richiesto e alla revisione della sorgente. Stream richiede una scadenza esplicita compatibile con il termine di accesso; un claim `downloadable` presente deve essere esattamente `false` (anche `null` è rifiutato). A ogni rinnovo vengono ricontrollate autorizzazione e protezione remota. Un provider mancante, disabilitato o non conforme non consente fallback pubblico, nuove sessioni, avanzamento o completamento implicito. I test automatizzati usano un provider simulato; il collaudo con Stream reale rimane distinto.

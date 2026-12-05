@@ -302,3 +302,7 @@ Il profilo di consegna determina il supporto Range e lo espone nelle capacità e
 - Cloudflare protezione Stream: https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/
 
 Le fonti documentano meccanismi e capacità; i vincoli del pacchetto, i servizi del progetto e le prove indicate sono requisiti originali da implementare e collaudare sulla release target.
+
+## Protezioni di fruizione EDGE-12/14
+
+I grant sono verificati rispetto al provider richiesto e alla revisione della sorgente. Stream richiede una scadenza esplicita compatibile con il termine di accesso; un claim `downloadable` presente deve essere esattamente `false` (anche `null` è rifiutato). A ogni rinnovo vengono ricontrollate autorizzazione e protezione remota. Un provider mancante, disabilitato o non conforme non consente fallback pubblico, nuove sessioni, avanzamento o completamento implicito. I test automatizzati usano un provider simulato; il collaudo con Stream reale rimane distinto.
