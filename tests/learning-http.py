@@ -69,6 +69,24 @@ try:
  # JSON lesson begin uses the same Joomla CSRF boundary and never returns a successful write.
  _,begin_denied=request(guest,'/index.php?option=com_jlms&task=lesson.begin',{},expected=403)
  expect('COM_JLMS' in begin_denied or 'JINVALID_TOKEN' in begin_denied,'HTTP-06 lesson begin uses JSON error contract')
+ # HTTP-03/05: JSON errors provide a server-generated correlation ID and a controlled code.
+ error_requests = set()
+ for task in ('lesson.begin', 'audio.save'):
+  for fields, status, code in (
+      (None, 405, 'COM_JLMS_METHOD_NOT_ALLOWED'),
+      ({}, 403, 'JINVALID_TOKEN'),
+      ({'padding': 'x' * 4200}, 413, 'COM_JLMS_INVALID_INPUT'),
+  ):
+   _, body = request(guest, '/index.php?option=com_jlms&task=' + task, fields, expected=status)
+   response = json.loads(body)
+   data = response['data']
+   expect(response['success'] is False and data['code'] == code,
+          'HTTP-03/05 JSON error returns the controlled application code')
+   expect(set(data) == {'code', 'request_id'} and re.fullmatch(r'[0-9a-f]{16}', data['request_id']),
+          'HTTP-03/05 JSON error exposes only code and opaque server correlation ID')
+   expect(data['request_id'] not in error_requests,
+          'HTTP-03/05 each error response has a fresh correlation ID')
+   error_requests.add(data['request_id'])
  student=client();login(student,'cilearnerhttp')
  url,html=request(student,course);page=Page(html);form=next((f for f in page.forms if f['id']=='jlms-start-form'),None)
  expect(form is not None,'Authorised student sees start form')

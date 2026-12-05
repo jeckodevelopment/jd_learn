@@ -50,3 +50,8 @@ Le prove automatiche si eseguono nelle combinazioni Joomla/PHP/database della CI
 Per completare **HTTP-06/criterion_01** occorre la chiusura dell'accettazione trasversale di tutti gli endpoint, ruoli e stati. Per **HTTP-06/criterion_03**, il registro strutturato `docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json` e il gate `tests/http-06-edge-acceptance.py` collegano i casi limite di `RELEASE_SCOPE_MATRIX.md` alle suite CI e separano i casi di fase 2; l'esecuzione manuale finale sul pacchetto candidato `1.0.0` (`AC-104`, `AC-93`) resta tracciata separatamente.
 
 **Collaudo su sito Joomla:** verificare che le richieste negate non producano side effect nel database, stato iscrizione, progresso, code o sessioni; ripetere con anonimo, studente, docente e operatore secondo i permessi. Non includere URL del sito di prova o identificativi di persone nelle prove pubbliche.
+
+
+## Correlazione degli errori JSON (HTTP-03/05)
+
+Per `lesson.begin` e `audio.save` il payload di errore `data` espone esclusivamente `code` e `request_id`, identificativo casuale esadecimale a 16 caratteri generato dal server per la richiesta. L'identificativo non è un token di accesso; gli errori inattesi usano lo stesso valore nel log interno, senza registrare messaggi di eccezione o payload. Stato HTTP e messaggio tradotto restano invariati. `tests/learning-http.py` verifica codici 403, 405 e 413, schema ridotto e unicità degli identificativi. CI candidata in attesa; le altre superfici HTTP restano oggetto di audit.
