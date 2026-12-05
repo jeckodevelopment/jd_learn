@@ -161,6 +161,10 @@ try:
  expect(len(data['questions'])==2 and 'correct' not in data['questions'][0] and 'PRIVATE_CORRECT_EXPLANATION' not in body,'Start returns public snapshots only')
  _,replay=request(student,endpoint('start'),start);expect(json.loads(replay)['data']['attempt']['id']==attempt['id'],'Native HTTP start replay')
  _,html=request(student,path);expect('id="jlms-quiz-questions"' in html and 'id="jlms-quiz-submit"' in html and 'PRIVATE_CORRECT_EXPLANATION' not in html,'Native MVC active view and CSS hooks')
+ if attempt['deadline'] is not None:
+  from datetime import datetime, timezone
+  expected_deadline=datetime.fromtimestamp(attempt['deadline'], timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
+  expect(expected_deadline in html,'STA-01 server-rendered deadline has explicit UTC timezone')
  payload={**common,'attempt_id':attempt['id'],'revision':attempt['revision'],'mutation_id':str(uuid.uuid4()),'answers_json':json.dumps({q['id']:['first','second'] if q['kind']=='multiple' else ['first'] for q in data['questions']})}
  _,saved=request(student,endpoint('save'),payload);saved=json.loads(saved)['data'];expect(saved['attempt']['revision']==2,'HTTP save increments revision')
  request(student,endpoint('save'),{**payload,'mutation_id':str(uuid.uuid4())},expected=409)
@@ -177,7 +181,9 @@ try:
  access=json.loads((root.parent/'learning-fixture.json').read_text())
  subprocess.run(['php','tests/joomla-learning.php',str(root),'revoke',str(access['http_user_id']),str(access['group_id'])],check=True,capture_output=True)
  try:
-  request(student,endpoint('submit'),submit,expected=403)
+  _,denied=request(student,endpoint('submit'),submit,expected=403)
+  expect(json.loads(denied)['data']['code']=='COM_JLMS_LEARNING_DENIED','STA-03 JSON revocation reason')
+  request(student,path.replace('view=quiz','view=classroom'),expected=403)
   _,revoked_history=request(student,historical,expected=403)
   expect('PRIVATE_CORRECT_EXPLANATION' not in revoked_history,'EDGE-11: revoked historical URL leaks no feedback')
  finally:subprocess.run(['php','tests/joomla-learning.php',str(root),'grant',str(access['http_user_id']),str(access['group_id'])],check=True,capture_output=True)

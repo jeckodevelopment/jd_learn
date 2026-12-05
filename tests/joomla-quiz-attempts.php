@@ -187,6 +187,10 @@ $tfLesson = $quizzes->save($actor, $scope() + array_replace($base, ['title' => '
 $subset = $quizzes->save($actor, $scope() + array_replace($base, ['title' => 'Subset quiz','required' =>
      '0','max_attempts' => '0','retry_minutes' => '0','questions' => [...$base['questions'],
     ['revision_id' => $tfRevision,'points' => '7']]]));
+$untimed = $quizzes->save($actor, $scope() + array_replace($base, [
+    'title' => 'Untimed window quiz', 'required' => '0', 'time_minutes' => '0',
+    'max_attempts' => '0', 'retry_minutes' => '0',
+]));
 $certificateParams = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
 $certificateSetting = $certificateParams->get('certificate_enabled', 0);
 $certificateParams->set('certificate_enabled', 1);
@@ -303,6 +307,62 @@ attemptExpect(
 $key = attemptKey();
 $a = $service->start($student, 'en-GB', $enrollment, $lesson, $key);
 $aid = $a['attempt']['id'];
+// STA-02: closing boundaries changed after start must not rewrite a timed attempt.
+$timingQuery = 'SELECT started_at,deadline_at,rules_snapshot_json FROM #__jlms_attempts WHERE id=' . $aid;
+$originalAttemptTiming = $db->setQuery($timingQuery)->loadAssoc();
+attemptExpect(
+    str_starts_with($originalAttemptTiming['started_at'], gmdate('Y-m-d H:i:s', $now))
+        && str_starts_with($originalAttemptTiming['deadline_at'], gmdate('Y-m-d H:i:s', $now + 60)),
+    'STA-01 persisted start and deadline use UTC SQL instants'
+);
+$closingWindows = [
+    ['#__jlms_enrollments', $enrollment, 'ends_at'],
+    ['#__jlms_editions', $editionId, 'ends_at'],
+    ['#__jlms_lessons', $lesson, 'publish_down'],
+    ['#__jlms_courses', $course, 'publish_down'],
+];
+foreach ($closingWindows as [$table, $recordId, $column]) {
+    $previous = $db->setQuery('SELECT ' . $column . ' FROM ' . $table . ' WHERE id=' . $recordId)->loadResult();
+    try {
+        $setWindow($table, $recordId, $column, gmdate('Y-m-d H:i:s', time() - 1));
+        $resumed = $service->state($student, 'en-GB', $enrollment, $lesson);
+        attemptExpect(
+            $resumed['attempt']['id'] === $aid && $resumed['attempt']['state'] === 'open'
+            && $resumed['attempt']['deadline'] === $a['attempt']['deadline'],
+            'STA-02 immutable open timer after changing ' . $column
+        );
+    } finally {
+        $setWindow($table, $recordId, $column, $previous);
+    }
+}
+$calendarParams['calendar']['ends_at'] = gmdate('Y-m-d H:i:s', time() - 1);
+try {
+    $setWindow('#__jlms_courses', $course, 'params_json', json_encode($calendarParams, JSON_THROW_ON_ERROR));
+    attemptExpect(
+        $service->state($student, 'en-GB', $enrollment, $lesson)['attempt']['deadline'] === $a['attempt']['deadline'],
+        'STA-02 course calendar changes cannot rewrite an open timer'
+    );
+} finally {
+    $setWindow('#__jlms_courses', $course, 'params_json', $oldParams);
+}
+attemptExpect(
+    $originalAttemptTiming === $db->setQuery($timingQuery)->loadAssoc(),
+    'STA-02 persisted timing and rules remain byte-identical'
+);
+// STA-01: default PHP time zone is not the time zone of persisted instants.
+$originalZone = date_default_timezone_get();
+try {
+    foreach (['Europe/Rome', 'Pacific/Honolulu'] as $zone) {
+        date_default_timezone_set($zone);
+        attemptExpect(
+            $service->state($student, 'en-GB', $enrollment, $lesson)['attempt']['deadline']
+                === $a['attempt']['deadline'],
+            'STA-01 UTC deadline is independent of host timezone ' . $zone
+        );
+    }
+} finally {
+    date_default_timezone_set($originalZone);
+}
 attemptExpect(
     count($a['questions']) === 2 && $a['attempt']['max_points'] === 5 && $a['attempt']['deadline'] === $now + 60,
     'server snapshot and timer'
@@ -404,9 +464,47 @@ $beforeRevokeAttempt = $db->
 $beforeRevokeAnswers = $db->setQuery(('SELECT aa.* FROM #__jlms_attempt_answers AS aa INNER JOIN '
 . '#__jlms_attempt_questions AS q ON q.id=aa.attempt_question_id WHERE ' .
     'q.attempt_id=') . (int)$aid . ' ORDER BY aa.attempt_question_id')->loadAssocList();
+$assertCause = static function (callable $call, int $status, string $reason): void {
+    try {
+        $call();
+    } catch (\RuntimeException $error) {
+        attemptExpect($error->getCode() === $status && $error->getMessage() === $reason, 'STA-03 ' . $reason);
+        return;
+    }
+    throw new \RuntimeException('Expected denial: ' . $reason);
+};
+$assertCauseAcross = static function (
+    int $status,
+    string $reason
+) use (
+    $assertCause,
+    $learning,
+    $service,
+    $student,
+    $enrollment,
+    $lesson,
+    $aid,
+    $answers
+): void {
+    $assertCause(fn() => $learning->classroom($student, 'en-GB', $enrollment, $lesson), $status, $reason);
+    $assertCause(fn() => $service->state($student, 'en-GB', $enrollment, $lesson), $status, $reason);
+    $assertCause(
+        fn() => $service->mutate($student, 'en-GB', $enrollment, $lesson, $aid, 2, attemptKey(), $answers, false),
+        $status,
+        $reason
+    );
+};
+$deliveryBefore = $db->setQuery('SELECT delivery_enabled FROM #__jlms_courses WHERE id=' . $course)->loadResult();
+try {
+    $setWindow('#__jlms_courses', $course, 'delivery_enabled', 0);
+    $assertCauseAcross(403, 'COM_JLMS_COURSE_DELIVERY_SUSPENDED');
+} finally {
+    $setWindow('#__jlms_courses', $course, 'delivery_enabled', $deliveryBefore);
+}
 $student->getAuthorisedViewLevels();
 \Joomla\CMS\User\UserHelper::removeUserFromGroup((int)$student->id, $group);
 try {
+    $assertCauseAcross(403, 'COM_JLMS_LEARNING_DENIED');
     attemptReject(
         fn()=>$service->mutate($student, 'en-GB', $enrollment, $lesson, $aid, 1, $mut, $answers, false),
         403,
@@ -525,6 +623,20 @@ attemptExpect(
          $expired['best']['score_points'] === 5,
     'late answers ignored and best score retained'
 );
+$originalZone = date_default_timezone_get();
+try {
+    foreach (['Europe/Rome', 'America/New_York'] as $zone) {
+        date_default_timezone_set($zone);
+        $closed = $service->state($student, 'en-GB', $enrollment, $lesson, $expired['attempt']['id']);
+        attemptExpect(
+            $closed['attempt']['state'] === 'expired'
+                && $closed['attempt']['deadline'] === $expired['attempt']['deadline'],
+            'STA-01 timezone changes cannot reopen expired quizzes'
+        );
+    }
+} finally {
+    date_default_timezone_set($originalZone);
+}
 attemptExpect(
     $expired['feedback_available'] && $expired['remaining_attempts'] === 0,
     'feedback after finite exhaustion'
@@ -642,6 +754,49 @@ attemptReject(
     'attempt from another quiz cannot be submitted through this lesson'
 );
 $service->mutate($student, 'en-GB', $enrollment, $subset, $validationId, 1, attemptKey(), '{}', true);
+// STA-02: no temporal grace without a timer.
+$previousEnd = $db->setQuery('SELECT ends_at FROM #__jlms_enrollments WHERE id=' . $enrollment)->loadResult();
+$originalUntimedEnd = $now + 10;
+$setWindow('#__jlms_enrollments', $enrollment, 'ends_at', gmdate('Y-m-d H:i:s', $originalUntimedEnd));
+$untimedAttempt = $service->start($student, 'en-GB', $enrollment, $untimed, attemptKey());
+$untimedId = $untimedAttempt['attempt']['id'];
+attemptExpect($untimedAttempt['attempt']['deadline'] === null, 'STA-02 untimed quiz has no timer');
+try {
+    $setWindow('#__jlms_enrollments', $enrollment, 'ends_at', gmdate('Y-m-d H:i:s', time() - 1));
+    $assertCause(
+        fn() => $learning->classroom($student, 'en-GB', $enrollment, $untimed),
+        403,
+        'COM_JLMS_LEARNING_WINDOW'
+    );
+    $assertCause(
+        fn() => $service->state($student, 'en-GB', $enrollment, $untimed),
+        403,
+        'COM_JLMS_LEARNING_WINDOW'
+    );
+    $assertCause(
+        fn() => $service->mutate($student, 'en-GB', $enrollment, $untimed, $untimedId, 1, attemptKey(), '{}', false),
+        403,
+        'COM_JLMS_LEARNING_WINDOW'
+    );
+} finally {
+    $setWindow('#__jlms_enrollments', $enrollment, 'ends_at', $previousEnd);
+}
+attemptExpect(
+    $service->state($student, 'en-GB', $enrollment, $untimed)['attempt']['revision'] === 1,
+    'STA-02 denied untimed mutation preserves revision'
+);
+$now = $originalUntimedEnd;
+$assertCause(
+    fn() => $service->state($student, 'en-GB', $enrollment, $untimed),
+    403,
+    'COM_JLMS_LEARNING_WINDOW'
+);
+$assertCause(
+    fn() => $service->mutate($student, 'en-GB', $enrollment, $untimed, $untimedId, 1, attemptKey(), '{}', true),
+    403,
+    'COM_JLMS_LEARNING_WINDOW'
+);
+// STA-02 the original untimed boundary is not extended by subsequent calendar edits.
 // Separate user for timer grace and native scheduler execution; no test mutates a customer's site.
 $otherEnrollment = $learning->start($other, 'en-GB', $course, bin2hex(random_bytes(16)));
 $a = $service->start($other, 'en-GB', $otherEnrollment, $lesson, attemptKey());

@@ -49,12 +49,12 @@ try {
  const elements={'jlms-quiz':{},'jlms-quiz-form':form,'jlms-quiz-status':status,'jlms-quiz-timer':{},'jlms-quiz-save':{addEventListener:(event,callback)=>events.set('save',callback)}};
  const document={getElementById:id=>elements[id]??null};
  const moves=[];const location={href:'https://example.invalid/index.php?option=com_jlms&view=quiz&id=2&lesson_id=3&attempt_id=1',assign:url=>moves.push(url)};
- const options={urls:{save:'/save',submit:'/submit',state:'/state'},enrollment:2,lesson:3,token:'csrf',server_now:1000,attempt:{id:1,revision:1,state:'open',deadline:null},labels:{saved:'Saved',saving:'Saving',error:'Error',conflict:'Conflict',access:'Access unavailable',confirm:'Submit?'}};
- let conflictMode=false, holdSave=false, releaseSave, denyRead=false, serverRevision=1, reads=0;
+ const options={urls:{save:'/save',submit:'/submit',state:'/state'},enrollment:2,lesson:3,token:'csrf',server_now:1000,attempt:{id:1,revision:1,state:'open',deadline:null},labels:{saved:'Saved',saving:'Saving',error:'Error',conflict:'Conflict',access:'Access unavailable',window:'Window closed',delivery_suspended:'Delivery suspended',confirm:'Submit?'}};
+ let conflictMode=false, holdSave=false, releaseSave, denyRead=false, denialCode=null, serverRevision=1, reads=0;
  globalThis.fetch=async(url,request)=>{
   if(request.method!=='POST'){
    reads++;
-   if(denyRead)return {status:403,ok:false,json:async()=>{throw new SyntaxError('HTML denial');}};
+   if(denyRead)return {status:403,ok:false,json:async()=>{if(denialCode)return {error:true,data:{code:denialCode}};throw new SyntaxError('HTML denial');}};
    return {status:200,ok:true,json:async()=>({data:{server_now:1000,attempt:{id:1,revision:serverRevision,state:'open',deadline:null}}})};
   }
   saved.push({url,body:new URLSearchParams(request.body)});
@@ -86,7 +86,14 @@ try {
  input.checked=true;idleAutosave();events.get('save')();await flush();
  await events.get('submit')({preventDefault(){}});
  assert.equal(saved.length,writesAfterDenial);
- console.log(JSON.stringify({quiz_view_adapter_checks:14,status:'passed'}));
+ // STA-03 known educational and delivery denials are distinct and halt the tab.
+ for(const [code,label] of [['COM_JLMS_LEARNING_WINDOW','Window closed'],['COM_JLMS_COURSE_DELIVERY_SUSPENDED','Delivery suspended']]){
+  denialCode=code;input.checked=false;initialiseQuiz(options,document,location);
+  const poll=intervals.filter(x=>x.ms===20000).at(-1).callback;
+  poll();await flush();assert.equal(status.textContent,label);
+  input.checked=true;events.get('save')();await flush();assert.equal(saved.length,writesAfterDenial);
+ }
+ console.log(JSON.stringify({quiz_view_adapter_checks:18,status:'passed'}));
 } finally {
  for(const [key,descriptor] of Object.entries(originals)){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}
 }

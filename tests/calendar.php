@@ -74,5 +74,14 @@ calendarCheck(
     !Schedule::within($start, $end, new DateTimeImmutable($end, new DateTimeZone('UTC'))),
     'End excluded at exact microsecond'
 );
+// STA-01: an exclusive UTC end remains closed across the repeated local DST hour.
+$dstEnd = '2027-10-31 00:30:00';
+$afterDst = new DateTimeImmutable('2027-10-31 01:15:00', new DateTimeZone('UTC'));
+foreach (['Europe/Rome', 'America/New_York', 'UTC'] as $zone) {
+    calendarCheck(
+        !Schedule::within(null, $dstEnd, $afterDst->setTimezone(new DateTimeZone($zone))),
+        'STA-01 DST fallback cannot reopen a closed UTC window'
+    );
+}
 calendarCheck(Schedule::fromSnapshot('{"_schema":1,"summary":"Legacy"}') === null, 'Old snapshots require no backfill');
 echo json_encode(['calendar_domain_checks' => $checks,'status' => 'passed']) . PHP_EOL;

@@ -5534,18 +5534,24 @@
       {
         "id": "uniform_time",
         "label": "Istanti memorizzati in formato temporale uniforme",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/QUIZ_RUNTIME.md",
-          "tests/joomla-quiz-deadline.php",
-          "docs/LEARNING.md"
+          "component/administrator/src/Application/CourseSchedule.php",
+          "component/administrator/src/Domain/LessonAvailability.php",
+          "component/administrator/src/Application/QuizAttemptService.php",
+          "tests/joomla-quiz-attempts.php",
+          "tests/calendar.php",
+          "tests/joomla-quiz-deadline.php"
         ],
         "review": {
-          "reason": "Il quiz memorizza e applica deadline in UTC e le guide documentano tempi server; l'uniformità di ogni istante persistito nell'intero perimetro core non è stata ricondotta a una verifica completa.",
+          "reason": "Le finestre core sono convertite in UTC tramite CourseSchedule e LessonAvailability; i tentativi e le proroghe persistono istanti UTC. La regressione legge direttamente gli istanti SQL del tentativo e verifica che il fuso host non li reinterpreti. Collaudo manuale separato.",
           "references": [
-            "docs/QUIZ_RUNTIME.md#L21-L23",
-            "tests/joomla-quiz-deadline.php#L1-L30",
-            "docs/LEARNING.md#L17-L23"
+            "component/administrator/src/Application/CourseSchedule.php#public static function toUtc",
+            "component/administrator/src/Domain/LessonAvailability.php#public static function normalize",
+            "component/administrator/src/Application/QuizAttemptService.php#private static function date",
+            "tests/joomla-quiz-attempts.php#STA-01 persisted start and deadline use UTC SQL instants",
+            "tests/calendar.php#Host timezone does not affect conversion",
+            "tests/joomla-quiz-deadline.php#append-only deadline history survives upgrade"
           ]
         }
       },
@@ -5569,36 +5575,43 @@
       {
         "id": "timezone_display",
         "label": "Fuso orario esplicitato in messaggi e scadenze",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/QUIZ_DEADLINE_EXTENSION.md",
-          "docs/QUIZ_RUNTIME.md",
-          "tests/joomla-quiz-deadline.php"
+          "docs/CALENDAR.md",
+          "component/site/tmpl/quiz/default.php",
+          "component/media/js/quiz.js",
+          "tests/quiz-deadline-player.mjs",
+          "tests/quiz-attempts-http.py",
+          "component/administrator/src/Domain/LessonAvailability.php"
         ],
         "review": {
-          "reason": "Alcuni messaggi di scadenza espongono UTC e fuso del corso; la verifica di un fuso esplicito in tutti i messaggi e le scadenze del rilascio non è attestata.",
+          "reason": "Le scadenze calendario e di rilascio usano il fuso esplicito del corso; la scadenza del tentativo, il prossimo avvio e la chiusura didattica sono mostrati in UTC. Il client aggiorna la scadenza dopo una proroga e il rendering HTTP espone lo stesso istante. Collaudo Joomla IT/EN separato.",
           "references": [
-            "docs/QUIZ_DEADLINE_EXTENSION.md#L9-L11",
-            "docs/QUIZ_RUNTIME.md#L21-L21",
-            "tests/joomla-quiz-deadline.php#L1-L30"
+            "docs/CALENDAR.md#la scheda mostra sempre fuso e offset",
+            "component/site/tmpl/quiz/default.php#$deadlineSummary",
+            "component/media/js/quiz.js#toISOString()",
+            "tests/quiz-deadline-player.mjs#1970-01-01 00:19:40 UTC",
+            "tests/quiz-attempts-http.py#STA-01 server-rendered deadline has explicit UTC timezone",
+            "component/administrator/src/Domain/LessonAvailability.php#public static function displayEffectiveStart"
           ]
         }
       },
       {
         "id": "dst",
         "label": "Cambio fuso o ora legale non riapre attività scadute nel perimetro core",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/QUIZ_RUNTIME.md",
-          "docs/QUIZ_DEADLINE_EXTENSION.md",
-          "tests/joomla-quiz-time.php"
+          "tests/calendar.php",
+          "tests/joomla-quiz-attempts.php",
+          "component/administrator/src/Application/QuizAttemptService.php"
         ],
         "review": {
-          "reason": "Le scadenze core sono basate su UTC e ci sono test con orologio controllato, ma non è documentata l'esecuzione di una matrice completa di cambio fuso/ora legale per tutte le attività scadute.",
+          "reason": "Il dominio confronta istanti UTC con fine esclusiva, rifiuta input locali ambigui e verifica il cambio d'ora legale. Il quiz chiuso resta scaduto dopo il cambio del fuso PHP; il timer usa il clock server e le risposte tardive non cambiano l'esito. Collaudo manuale separato.",
           "references": [
-            "docs/QUIZ_RUNTIME.md#L21-L23",
-            "docs/QUIZ_DEADLINE_EXTENSION.md#L19-L27",
-            "tests/joomla-quiz-time.php#L1-L30"
+            "tests/calendar.php#STA-01 DST fallback cannot reopen a closed UTC window",
+            "tests/calendar.php#DST ambiguous local time rejected",
+            "tests/joomla-quiz-attempts.php#STA-01 timezone changes cannot reopen expired quizzes",
+            "component/administrator/src/Application/QuizAttemptService.php#private function expireIfDue"
           ]
         }
       }
@@ -5607,18 +5620,21 @@
       {
         "id": "immutable_window",
         "label": "Finestre di disponibilità applicate al tentativo conservate",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/QUIZ_DEADLINE_EXTENSION.md",
-          "tests/joomla-quiz-time.php",
-          "docs/QUIZ_RUNTIME.md"
+          "component/administrator/src/Application/QuizAttemptService.php",
+          "tests/joomla-quiz-attempts.php",
+          "tests/joomla-quiz-deadline.php"
         ],
         "review": {
-          "reason": "Il tentativo conserva uno snapshot delle regole e le prove includono upgrade e modifiche di deadline; non è attestata l'applicazione immutabile delle finestre a tutte le combinazioni di modifica globale/corso e tentativo.",
+          "reason": "All'avvio si conserva la chiusura UTC applicata nello snapshot delle regole. Il timer assegnato non viene ricalcolato quando cambiano finestre di iscrizione, edizione, lezione, pubblicazione o calendario; solo la proroga autorizzata modifica la deadline. Senza timer restano vincolanti la finestra corrente e quella originaria, con fallback alla corrente per snapshot preesistenti. Regressioni su immutabilità e confini; collaudo manuale separato.",
           "references": [
-            "docs/QUIZ_DEADLINE_EXTENSION.md#L19-L27",
-            "tests/joomla-quiz-time.php#L1-L30",
-            "docs/QUIZ_RUNTIME.md#L58-L58"
+            "component/administrator/src/Application/QuizAttemptService.php#window_close_at",
+            "component/administrator/src/Application/QuizAttemptService.php#private function assertOpenAttemptWindow",
+            "tests/joomla-quiz-attempts.php#STA-02 immutable open timer after changing",
+            "tests/joomla-quiz-attempts.php#STA-02 persisted timing and rules remain byte-identical",
+            "tests/joomla-quiz-attempts.php#STA-02 the original untimed boundary is not extended",
+            "tests/joomla-quiz-deadline.php#append-only deadline history survives upgrade"
           ]
         }
       },
@@ -5686,18 +5702,26 @@
       {
         "id": "distinct_reasons",
         "label": "Messaggi distinti per revoca, indisponibilità corso, scadenza e timer",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/QUIZ_RUNTIME.md",
-          "component/administrator/src/Application/QuizAttemptService.php",
-          "tests/joomla-quiz-attempts.php"
+          "component/site/src/Model/QuizModel.php",
+          "component/site/src/Model/ClassroomModel.php",
+          "component/site/src/Controller/QuizController.php",
+          "component/media/js/quiz.js",
+          "component/site/tmpl/quiz/default.php",
+          "tests/quiz-player.mjs",
+          "tests/quiz-attempts-http.py"
         ],
         "review": {
-          "reason": "Il runtime distingue scadenza del quiz e revoca dell'accesso in flussi specifici; non è provata la distinzione di tutti i messaggi per revoca, disponibilità corso, scadenza e timer in ogni contesto utente.",
+          "reason": "I dinieghi di autorizzazione, sospensione erogazione, finestra didattica e lezione chiusa preservano il codice controllato nelle viste e nel JSON. Il client mappa i motivi noti a messaggi localizzati e interrompe nuove mutazioni; il 404 resta generico per non esporre risorse nascoste. Il risultato del quiz scaduto espone il motivo timer. Collaudo manuale separato.",
           "references": [
-            "docs/QUIZ_RUNTIME.md#L21-L23",
-            "component/administrator/src/Application/QuizAttemptService.php#L1-L40",
-            "tests/joomla-quiz-attempts.php#L1-L30"
+            "component/site/src/Model/QuizModel.php#COM_JLMS_COURSE_DELIVERY_SUSPENDED",
+            "component/site/src/Model/ClassroomModel.php#COM_JLMS_COURSE_DELIVERY_SUSPENDED",
+            "component/site/src/Controller/QuizController.php#JERROR_LAYOUT_PAGE_NOT_FOUND",
+            "component/media/js/quiz.js#COM_JLMS_COURSE_DELIVERY_SUSPENDED",
+            "component/site/tmpl/quiz/default.php#COM_JLMS_QUIZ_EXPIRED",
+            "tests/quiz-player.mjs#STA-03 known educational and delivery denials",
+            "tests/quiz-attempts-http.py#STA-03 JSON revocation reason"
           ]
         }
       },
@@ -5738,18 +5762,23 @@
       {
         "id": "cross_context",
         "label": "Verifica delle transizioni fra aula, quiz, iscrizione e accesso",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/QUIZ_RUNTIME.md",
+          "component/administrator/src/Application/LearningService.php",
+          "component/administrator/src/Application/QuizAttemptService.php",
           "tests/joomla-quiz-attempts.php",
+          "tests/quiz-attempts-http.py",
           "tests/joomla-enrollment-state.php"
         ],
         "review": {
-          "reason": "Quiz, iscrizione e accesso applicano controlli correnti in test mirati; resta da provare la matrice completa delle transizioni fra aula, quiz, iscrizione e accessi diretti.",
+          "reason": "La stessa autorizzazione corrente governa aula, stato quiz, salvataggio, consegna e replay. Le regressioni sul medesimo tentativo verificano sospensione erogazione, revoca livello, finestra scaduta senza timer e invarianza delle risposte; i test HTTP verificano aula, storico e replay dopo revoca. Il worker chiude solo risposte autorizzate già persistite. Collaudo Joomla e ambiente reale separati.",
           "references": [
-            "docs/QUIZ_RUNTIME.md#L23-L23",
-            "tests/joomla-quiz-attempts.php#L206-L231",
-            "tests/joomla-enrollment-state.php#L1-L30"
+            "component/administrator/src/Application/LearningService.php#private function authorisedEnrollment",
+            "component/administrator/src/Application/QuizAttemptService.php#private function context",
+            "tests/joomla-quiz-attempts.php#$assertCauseAcross",
+            "tests/joomla-quiz-attempts.php#STA-02 denied untimed mutation preserves revision",
+            "tests/quiz-attempts-http.py#STA-03 JSON revocation reason",
+            "tests/joomla-enrollment-state.php#LCM-01 lifecycle denial"
           ]
         }
       }

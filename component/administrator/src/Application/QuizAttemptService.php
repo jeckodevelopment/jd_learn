@@ -186,11 +186,32 @@ final class QuizAttemptService
     }
 
     /** Do not consume an attempt when its full advertised timer cannot fit. */
-    private function assertQuizStartWindow(object $enrollment, object $lesson, int $now, int $duration): void
+    private function assertQuizStartWindow(object $enrollment, object $lesson, int $now, int $duration): ?int
     {
         $end = $this->quizClosingAt($enrollment, $lesson);
         if ($end !== null && ($end <= $now || ($duration > 0 && $duration > $end - $now))) {
             throw new \RuntimeException('COM_JLMS_LEARNING_WINDOW', 403);
+        }
+        return $end;
+    }
+
+    /** An untimed attempt has no frozen deadline that can justify temporal grace. */
+    private function assertOpenAttemptWindow(
+        User $identity,
+        string $language,
+        object $attempt,
+        object $enrollment,
+        object $lesson,
+        int $now
+    ): void {
+        if ($attempt->status === 'open' && $attempt->deadline_at === null) {
+            $this->learning->quizContext($identity, $language, (int)$enrollment->id, (int)$lesson->id);
+            $this->assertQuizStartWindow($enrollment, $lesson, $now, 0);
+            $rules = json_decode($attempt->rules_snapshot_json, true, 16, JSON_THROW_ON_ERROR);
+            $originalClose = $rules['window_close_at'] ?? null;
+            if ($originalClose !== null && $originalClose <= $now) {
+                throw new \RuntimeException('COM_JLMS_LEARNING_WINDOW', 403);
+            }
         }
     }
 
@@ -204,11 +225,13 @@ final class QuizAttemptService
             $replay = $this->startLedger((int)$actor->id, $key, $enrollment, $lesson);
             if ($replay) {
                 $a = $this->attempt($replay, $enrollment, $quizId);
+                $this->assertOpenAttemptWindow($identity, $language, $a, $e, $l, $now);
                 $this->expireIfDue($a, $e, $l, $now);
                 return $this->dto($a, $e, $l, $quiz, $identity, $language);
             }
             $a = $this->active($enrollment, $quizId);
             if ($a) {
+                $this->assertOpenAttemptWindow($identity, $language, $a, $e, $l, $now);
                 $this->expireIfDue($a, $e, $l, $now);
                 $this->startLedger((int)$actor->id, $key, $enrollment, $lesson, (int)$a->id);
                 return $this->dto($a, $e, $l, $quiz, $identity, $language);
@@ -223,7 +246,7 @@ final class QuizAttemptService
             ) {
                 throw new \RuntimeException('COM_JLMS_QUIZ_LIMIT', 409);
             }
-            $this->assertQuizStartWindow($e, $l, $now, (int)$rules['time_seconds']);
+            $rules['window_close_at'] = $this->assertQuizStartWindow($e, $l, $now, (int)$rules['time_seconds']);
             if ($rules['mode'] === 'random') {
                 $pool = array_slice(self::shuffle($pool), 0, $rules['draw_count']);
             }
@@ -367,6 +390,7 @@ final class QuizAttemptService
 ): array {
             [, $e,$l,$quiz] = $this->context($identity, $language, $enrollment, $lesson);
             $a = $this->attempt($attempt, $enrollment, (int)$quiz->id);
+            $this->assertOpenAttemptWindow($identity, $language, $a, $e, $l, ($this->clock)());
             if ($a->status === 'invalidated') {
                 throw new \RuntimeException('COM_JLMS_QUIZ_CANCELLED', 409);
             }
@@ -627,6 +651,9 @@ final class QuizAttemptService
                 $id = (int)$this->db->setQuery($q)->loadResult();
                 $a = $id ? $this->attempt($id, $enrollment, $quizId) : null;
             }
+            if ($a) {
+                $this->assertOpenAttemptWindow($identity, $language, $a, $e, $l, ($this->clock)());
+            }
             return $this->dto($a, $e, $l, $quiz, $identity, $language, !$compact);
         });
     }
@@ -663,15 +690,17 @@ final class QuizAttemptService
         $now = ($this->clock)();
         $next = $history['last_closed'] === null ? $now : $history['last_closed'] + $rules['retry_seconds'];
         $eligible = !$active;
+        $windowClosed = false;
         try {
             if (!$active) {
                 $this->learning->quizContext($identity, $language, $enrollment, (int)$l->id, false, false);
             }
         } catch (\RuntimeException $error) {
-            if ($error->getMessage() !== 'COM_JLMS_LEARNING_WINDOW') {
+            if (!in_array($error->getMessage(), ['COM_JLMS_LEARNING_WINDOW', 'COM_JLMS_LESSON_CLOSED'], true)) {
                 throw $error;
             }
             $eligible = false;
+            $windowClosed = true;
         }
         // The start action and its preview use the same strict, no-truncation
         // rule. Recheck under enrollment lock when POST actually starts.
@@ -682,6 +711,7 @@ final class QuizAttemptService
             $insufficientWindow = $closingAt !== null && $closingAt > $now
                 && $nextRules['time_seconds'] > 0 && $nextRules['time_seconds'] > $closingAt - $now;
             if ($closingAt !== null && ($closingAt <= $now || $insufficientWindow)) {
+                $windowClosed = $windowClosed || $closingAt <= $now;
                 $eligible = false;
             }
         }
@@ -698,7 +728,7 @@ final class QuizAttemptService
                  $history['used'],'remaining_attempts' => $remaining,
             'next_attempt_at' => $next,'start_window_close_at' => $closingAt,
             'remaining_window_seconds' => $closingAt === null ? null : max(0, $closingAt - $now),
-            'start_window_insufficient' => $insufficientWindow,
+            'start_window_insufficient' => $insufficientWindow,'start_window_closed' => $windowClosed,
             'can_start' => !$active && $eligible && ($remaining === null || $remaining > 0) && $next <= $now,
             'active_attempt_id' => $active ? (int)$active->id : null,'attempt' => null,'questions' => []
                 ,'feedback_available' => false,

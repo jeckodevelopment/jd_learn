@@ -10,7 +10,8 @@ async function quizResponse(response) {
         const error = new Error('Quiz request failed'); error.status = response.status; throw error;
     }
     if (!response.ok || result?.error) {
-        const error = new Error(result?.message || 'Quiz request failed'); error.status = response.status; throw error;
+        const error = new Error(result?.message || 'Quiz request failed'); error.status = response.status;
+        error.code = result?.data?.code; throw error;
     }
     if (!result?.data?.attempt) throw new Error('Quiz acknowledgement incomplete');
     return result.data;
@@ -72,7 +73,10 @@ export function initialiseQuiz(options, document = globalThis.document, location
             halted = true; pending = null; submitQueued = false;
             for (const control of form.querySelectorAll('input, button, select, textarea')) control.disabled = true;
         }
-        message([401,403,404].includes(error.status) ? 'access' : error.status === 409 ? 'conflict' : 'error');
+        const reason = error.status === 403 ? ({COM_JLMS_LEARNING_WINDOW: 'window',
+            COM_JLMS_LESSON_CLOSED: 'lesson_closed', COM_JLMS_LESSON_NOT_YET_AVAILABLE: 'lesson_not_yet',
+            COM_JLMS_COURSE_DELIVERY_SUSPENDED: 'delivery_suspended'})[error.code] : null;
+        message(reason && labels[reason] ? reason : error.status === 404 && labels.unavailable ? 'unavailable' : [401,403,404].includes(error.status) ? 'access' : error.status === 409 ? 'conflict' : 'error');
     };
     const reload = () => { navigatingInternally = true; const url = new URL(location.href); url.searchParams.delete('attempt_id'); location.assign(url.href); };
     const applyTiming = data => {
@@ -169,7 +173,8 @@ export function initialiseQuiz(options, document = globalThis.document, location
         const warning = quizWarning(left, previousLeft, (attempt.deadline ?? 0) - (attempt.started_at ?? 0));
         if (warning && document.getElementById('jlms-quiz-warning')) document.getElementById('jlms-quiz-warning').textContent = labels[warning];
         if (left !== null) previousLeft = left;
-        document.getElementById('jlms-quiz-timer').textContent = left === null ? '' : `${Math.floor(left / 60)}:${String(left % 60).padStart(2,'0')}`;
+        const deadline = attempt.deadline === null ? '' : new Date(attempt.deadline * 1000).toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
+        document.getElementById('jlms-quiz-timer').textContent = left === null ? '' : `${Math.floor(left / 60)}:${String(left % 60).padStart(2,'0')} · ${labels.deadline ?? ''}: ${deadline}`;
         if (left === 0 && !busy && !pollBusy && clockNow() >= pollAfter) {
             // Read the authoritative deadline, sending no new answers at local expiry.
             await sync();
