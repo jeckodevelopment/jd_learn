@@ -5,5 +5,5 @@
  <namespace path="src">Jlms\Plugin\System\Jlmsmenu</namespace>
  <scriptfile>installer.php</scriptfile>
  <files><filename>installer.php</filename><folder plugin="jlmsmenu">services</folder><folder>src</folder><folder>language</folder></files>
- <languages><language tag="it-IT">language/it-IT/plg_system_jlmsmenu.sys.ini</language><language tag="en-GB">language/en-GB/plg_system_jlmsmenu.sys.ini</language></languages>
+ <languages><language tag="it-IT">language/it-IT/plg_system_jlmsmenu.ini</language><language tag="en-GB">language/en-GB/plg_system_jlmsmenu.ini</language><language tag="it-IT">language/it-IT/plg_system_jlmsmenu.sys.ini</language><language tag="en-GB">language/en-GB/plg_system_jlmsmenu.sys.ini</language></languages>
 </extension>
