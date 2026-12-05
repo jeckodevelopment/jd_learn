@@ -59,7 +59,6 @@ POST = {
 READ = {
     "site": {
         "enrollment": "resume",
-        "quiz": "state",
         "attachment": "publicpreview publiclessonpreview preview audio download inline",
         "media": "stream",
         "certificate": "download",
@@ -70,6 +69,7 @@ READ = {
         "certificate": "download",
     },
 }
+DUAL = {"site": {"quiz": "state"}, "administrator": {}}
 # Native Joomla editing may check out a record; loadhistory uses core history
 # authorization and token checks. These are not student learning mutations.
 NATIVE = {
@@ -148,7 +148,7 @@ def validate() -> None:
         if client == "site":
             actual -= {"enrollment.begin", "enrollment.complete"}
             actual |= {"lesson.begin", "lesson.complete"}
-        groups = [tasks(group[client]) for group in (POST, READ, NATIVE)]
+        groups = [tasks(group[client]) for group in (POST, READ, DUAL, NATIVE)]
         assert set.union(*groups) == actual, f"HTTP task inventory drift: {client}"
         assert sum(len(group) for group in groups) == len(actual), f"Duplicate HTTP policy: {client}"
         assert set(FAMILIES[client]) == {task.split(".")[0] for task in actual}
@@ -213,6 +213,9 @@ def run_probes(root: Path, base: str, admin_client, guest_client) -> int:
             probe(client, task, "POST", 403)
         for task in sorted(tasks(READ[client])):
             probe(client, task, "POST", 405)
+        for task in sorted(tasks(DUAL[client])):
+            probe(client, task, "PUT", 405)
+            probe(client, task, "POST", 403)
         for controller in sorted(FAMILIES[client]):
             probe(client, controller + ".unrecognised", "GET", 404)
     after = subprocess.check_output(snapshot, text=True)

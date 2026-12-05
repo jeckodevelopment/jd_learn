@@ -593,7 +593,8 @@ final class QuizAttemptService
         int $enrollment,
         int $lesson,
         int $attempt = 0,
-        bool $compact = false
+        bool $compact = false,
+        bool $settle = false
     ): array {
         return $this->transaction(function () use (
             $identity,
@@ -601,12 +602,14 @@ final class QuizAttemptService
             $enrollment,
             $lesson,
             $attempt,
-            $compact
+            $compact,
+            $settle
 ): array {
             [, $e,$l,$quiz] = $this->context($identity, $language, $enrollment, $lesson);
             $quizId = (int)$quiz->id;
             $active = $this->active($enrollment, $quizId);
-            if ($active) {
+            // Reading state must never change grades or completion.
+            if ($settle && $active && $attempt === (int) $active->id) {
                 $this->expireIfDue($active, $e, $l, ($this->clock)());
             }
             if ($attempt) {
