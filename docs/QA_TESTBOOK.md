@@ -2,7 +2,7 @@
 
 - AC-54/121/125: ricollocare esplicitamente un corso da una categoria con dipendenze; confrontare asset ACL, permessi ereditati, revisione, iscrizioni e versione attiva. Provare collisione di alias, assenza del permesso di creazione nella destinazione e rollback. Tentare eliminazione nativa prima e dopo ricollocazione, anche per categorie annidate.
 - AC-54: rinominare account e modificare email; verificare storico e attestati già emessi. Eliminare e ricreare l'account con la stessa email: nessun riallaccio automatico. Provare archivio/ripristino con richiesta diretta obsoleta o non autorizzata.
-- AC-63: con una richiesta privacy Joomla autorizzata, verificare blocco in presenza di dipendenze di conservazione, dissociazione dell'utente, timestamp e negazione dell'accesso successivo. Ripetere la rimozione; verificare idempotenza e assenza di alterazioni di altri utenti. Conservazione, export e backup secondo la policy del titolare.
+- AC-63: con una richiesta privacy Joomla autorizzata, verificare blocco in presenza di dipendenze di conservazione, dissociazione dell'utente, timestamp e negazione dell'accesso successivo. Ripetere la rimozione; verificare idempotenza e assenza di alterazioni di altri utenti. Conservazione, export e backup secondo la policy del titolare. Verificare che un blocco di conservazione non produca dissociazioni parziali, neppure dopo una nuova richiesta.
 
 ## LES-02/03/04 — collaudi conclusivi software
 
