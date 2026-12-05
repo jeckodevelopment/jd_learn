@@ -76,7 +76,7 @@ export function initialiseQuiz(options, document = globalThis.document, location
         const reason = error.status === 403 ? ({COM_JLMS_LEARNING_WINDOW: 'window',
             COM_JLMS_LESSON_CLOSED: 'lesson_closed', COM_JLMS_LESSON_NOT_YET_AVAILABLE: 'lesson_not_yet',
             COM_JLMS_COURSE_DELIVERY_SUSPENDED: 'delivery_suspended'})[error.code] : null;
-        message(reason && labels[reason] ? reason : [401,403,404].includes(error.status) ? 'access' : error.status === 409 ? 'conflict' : 'error');
+        message(reason && labels[reason] ? reason : error.status === 404 && labels.unavailable ? 'unavailable' : [401,403,404].includes(error.status) ? 'access' : error.status === 409 ? 'conflict' : 'error');
     };
     const reload = () => { navigatingInternally = true; const url = new URL(location.href); url.searchParams.delete('attempt_id'); location.assign(url.href); };
     const applyTiming = data => {
