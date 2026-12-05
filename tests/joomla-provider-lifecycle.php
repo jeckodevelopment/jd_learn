@@ -138,17 +138,17 @@ $expect($resolver->resolve($reference) === $secret, 'external secret resolves be
 $mailKey = 'com_jlms.course.completed';
 $mail = (object) [
     'template_id' => $mailKey,
-    'language' => '*',
+    'language' => '',
     'subject' => 'CI custom subject {COURSE_TITLE}',
     'body' => 'CI custom plain body {COURSE_TITLE}',
-    'htmlbody' => '<p>CI custom HTML {COURSE_TITLE_HTML}</p>',
+    'htmlbody' => '<p>CI custom HTML {COURSE_TITLE}</p>',
 ];
 $db->updateObject('#__mail_templates', $mail, ['template_id', 'language']);
 $protectedState = static function () use ($db, $mailKey): array {
     return [
         'mail' => $db->setQuery(
             "SELECT * FROM #__mail_templates WHERE template_id=" . $db->quote($mailKey)
-            . " AND language='*'"
+            . " AND language=''"
         )->loadAssoc(),
         'acl' => $db->setQuery(
             "SELECT id,name,rules FROM #__assets WHERE name='com_jlms' OR name LIKE 'com_jlms.%' ORDER BY id"
