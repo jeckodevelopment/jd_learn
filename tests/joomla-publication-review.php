@@ -219,13 +219,23 @@ $denyLifecycle = static function (callable $attempt, string $reason) use ($expec
 };
 $denyLifecycle(
     static fn () => $publication->transition(
-        $guest, $course, $version, $rev('courses', $course), $rev('course_versions', $version), (int) $archive->id
+        $guest,
+        $course,
+        $version,
+        $rev('courses', $course),
+        $rev('course_versions', $version),
+        (int) $archive->id
     ),
     'JERROR_ALERTNOAUTHOR'
 );
 $denyLifecycle(
     static fn () => $publication->transition(
-        $actor, $course, $version, $rev('courses', $course) + 1, $rev('course_versions', $version), (int) $archive->id
+        $actor,
+        $course,
+        $version,
+        $rev('courses', $course) + 1,
+        $rev('course_versions', $version),
+        (int) $archive->id
     ),
     'COM_JLMS_REVISION_CONFLICT'
 );
