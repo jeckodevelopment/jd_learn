@@ -2,8 +2,8 @@
   "audited_at": "2026-12-03",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 71.23,
-    "development_evidence_floor_percent": 71.23,
+    "percent": 71.47,
+    "development_evidence_floor_percent": 71.47,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -17076,5 +17076,25 @@
     "package_sha256": "ca68b64922f50c42c7d2b655a13d847d9a7b4720527a6e16fd461fe53b521852",
     "manual_acceptance": "pending site reproduction and AC-68/124; issue remains open",
     "status": "partial; regression not reproduced in controlled Joomla CI"
+  },
+  "joo02_template_matrix": {
+    "pr": 1258,
+    "merge_commit": "13ca8d5eec02c560e2abe59502250c5940e5536e",
+    "tested_head": "ea2c135efb944d2ecffcc0d873c726f8d332820c",
+    "ci_run": 47464814369,
+    "ci_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47464814369",
+    "jobs_passed": 6,
+    "http_checks_per_database_pair": 18,
+    "http_checks_total": 72,
+    "browser_checks": 6,
+    "viewports_css_px": [
+      360,
+      768,
+      1280
+    ],
+    "manual_acceptance": "Non eseguita",
+    "package_artifact_id": 15909830522,
+    "package_artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47464814369/artifacts/15909830522",
+    "artifact_sha256": "b46f3abd5a51f1c2a6225e8a4be6b1acd58449bbdc348732ee3e72974c6ae42a"
   }
 }
