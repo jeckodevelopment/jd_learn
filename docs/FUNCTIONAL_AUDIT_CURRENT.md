@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **603**.
+- Implementati: **609**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **155**.
+- Esaminati con esito non verificabile: **149**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -359,30 +359,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-learning.php#L1-L30](../tests/joomla-learning.php#L1-L30)
   - [tests/joomla-editor-access.php#L101-L116](../tests/joomla-editor-access.php#L101-L116)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
-- `STA-01/uniform_time` — Istanti memorizzati in formato temporale uniforme. Il quiz memorizza e applica deadline in UTC e le guide documentano tempi server; l'uniformità di ogni istante persistito nell'intero perimetro core non è stata ricondotta a una verifica completa.
-  - [docs/QUIZ_RUNTIME.md#L21-L23](../docs/QUIZ_RUNTIME.md#L21-L23)
-  - [tests/joomla-quiz-deadline.php#L1-L30](../tests/joomla-quiz-deadline.php#L1-L30)
-  - [docs/LEARNING.md#L17-L23](../docs/LEARNING.md#L17-L23)
-- `STA-01/timezone_display` — Fuso orario esplicitato in messaggi e scadenze. Alcuni messaggi di scadenza espongono UTC e fuso del corso; la verifica di un fuso esplicito in tutti i messaggi e le scadenze del rilascio non è attestata.
-  - [docs/QUIZ_DEADLINE_EXTENSION.md#L9-L11](../docs/QUIZ_DEADLINE_EXTENSION.md#L9-L11)
-  - [docs/QUIZ_RUNTIME.md#L21-L21](../docs/QUIZ_RUNTIME.md#L21-L21)
-  - [tests/joomla-quiz-deadline.php#L1-L30](../tests/joomla-quiz-deadline.php#L1-L30)
-- `STA-01/dst` — Cambio fuso o ora legale non riapre attività scadute nel perimetro core. Le scadenze core sono basate su UTC e ci sono test con orologio controllato, ma non è documentata l'esecuzione di una matrice completa di cambio fuso/ora legale per tutte le attività scadute.
-  - [docs/QUIZ_RUNTIME.md#L21-L23](../docs/QUIZ_RUNTIME.md#L21-L23)
-  - [docs/QUIZ_DEADLINE_EXTENSION.md#L19-L27](../docs/QUIZ_DEADLINE_EXTENSION.md#L19-L27)
-  - [tests/joomla-quiz-time.php#L1-L30](../tests/joomla-quiz-time.php#L1-L30)
-- `STA-02/immutable_window` — Finestre di disponibilità applicate al tentativo conservate. Il tentativo conserva uno snapshot delle regole e le prove includono upgrade e modifiche di deadline; non è attestata l'applicazione immutabile delle finestre a tutte le combinazioni di modifica globale/corso e tentativo.
-  - [docs/QUIZ_DEADLINE_EXTENSION.md#L19-L27](../docs/QUIZ_DEADLINE_EXTENSION.md#L19-L27)
-  - [tests/joomla-quiz-time.php#L1-L30](../tests/joomla-quiz-time.php#L1-L30)
-  - [docs/QUIZ_RUNTIME.md#L58-L58](../docs/QUIZ_RUNTIME.md#L58-L58)
-- `STA-03/distinct_reasons` — Messaggi distinti per revoca, indisponibilità corso, scadenza e timer. Il runtime distingue scadenza del quiz e revoca dell'accesso in flussi specifici; non è provata la distinzione di tutti i messaggi per revoca, disponibilità corso, scadenza e timer in ogni contesto utente.
-  - [docs/QUIZ_RUNTIME.md#L21-L23](../docs/QUIZ_RUNTIME.md#L21-L23)
-  - [component/administrator/src/Application/QuizAttemptService.php#L1-L40](../component/administrator/src/Application/QuizAttemptService.php#L1-L40)
-  - [tests/joomla-quiz-attempts.php#L1-L30](../tests/joomla-quiz-attempts.php#L1-L30)
-- `STA-03/cross_context` — Verifica delle transizioni fra aula, quiz, iscrizione e accesso. Quiz, iscrizione e accesso applicano controlli correnti in test mirati; resta da provare la matrice completa delle transizioni fra aula, quiz, iscrizione e accessi diretti.
-  - [docs/QUIZ_RUNTIME.md#L23-L23](../docs/QUIZ_RUNTIME.md#L23-L23)
-  - [tests/joomla-quiz-attempts.php#L206-L231](../tests/joomla-quiz-attempts.php#L206-L231)
-  - [tests/joomla-enrollment-state.php#L1-L30](../tests/joomla-enrollment-state.php#L1-L30)
 - `SCR-01/acl_results` — Nessuna informazione promozionale riservata nei risultati. Il servizio del catalogo filtra la visibilità pubblica secondo stato, accesso, lingua e categorie; la prova di assenza di ogni informazione promozionale riservata in tutte le varianti di risultato non è completa.
   - [component/administrator/src/Application/CatalogService.php#L1-L40](../component/administrator/src/Application/CatalogService.php#L1-L40)
   - [docs/CATEGORIES.md#L17-L17](../docs/CATEGORIES.md#L17-L17)
@@ -1116,10 +1092,36 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/site/src/Controller/EnrollmentController.php#public function start](../component/site/src/Controller/EnrollmentController.php)
   - [component/administrator/src/Application/LearningService.php#public function start](../component/administrator/src/Application/LearningService.php)
   - [component/administrator/src/Application/LearningService.php#private function course](../component/administrator/src/Application/LearningService.php)
+- `STA-01/uniform_time` — Istanti memorizzati in formato temporale uniforme. Le finestre core sono convertite in UTC tramite CourseSchedule e LessonAvailability; i tentativi e le proroghe persistono istanti UTC. La regressione legge direttamente gli istanti SQL del tentativo e verifica che il fuso host non li reinterpreti. Collaudo manuale separato.
+  - [component/administrator/src/Application/CourseSchedule.php#public static function toUtc](../component/administrator/src/Application/CourseSchedule.php)
+  - [component/administrator/src/Domain/LessonAvailability.php#public static function normalize](../component/administrator/src/Domain/LessonAvailability.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#private static function date](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#STA-01 persisted start and deadline use UTC SQL instants](../tests/joomla-quiz-attempts.php)
+  - [tests/calendar.php#Host timezone does not affect conversion](../tests/calendar.php)
+  - [tests/joomla-quiz-deadline.php#append-only deadline history survives upgrade](../tests/joomla-quiz-deadline.php)
 - `STA-01/server_clock` — Scadenze determinate dall'orologio server e non dal browser. Il servizio assegna e valuta il timer con l’orologio iniettato lato server. Il worker chiude un tentativo scaduto anche senza browser.
   - [component/administrator/src/Application/QuizAttemptService.php#private function expireIfDue](../component/administrator/src/Application/QuizAttemptService.php)
   - [component/administrator/src/Application/QuizAttemptService.php#public function expireDue](../component/administrator/src/Application/QuizAttemptService.php)
   - [tests/joomla-quiz-attempts.php#scheduled routine closes due attempt without browser](../tests/joomla-quiz-attempts.php)
+- `STA-01/timezone_display` — Fuso orario esplicitato in messaggi e scadenze. Le scadenze calendario e di rilascio usano il fuso esplicito del corso; la scadenza del tentativo, il prossimo avvio e la chiusura didattica sono mostrati in UTC. Il client aggiorna la scadenza dopo una proroga e il rendering HTTP espone lo stesso istante. Collaudo Joomla IT/EN separato.
+  - [docs/CALENDAR.md#la scheda mostra sempre fuso e offset](../docs/CALENDAR.md)
+  - [component/site/tmpl/quiz/default.php#$deadlineSummary](../component/site/tmpl/quiz/default.php)
+  - [component/media/js/quiz.js#toISOString()](../component/media/js/quiz.js)
+  - [tests/quiz-deadline-player.mjs#1970-01-01 00:19:40 UTC](../tests/quiz-deadline-player.mjs)
+  - [tests/quiz-attempts-http.py#STA-01 server-rendered deadline has explicit UTC timezone](../tests/quiz-attempts-http.py)
+  - [component/administrator/src/Domain/LessonAvailability.php#public static function displayEffectiveStart](../component/administrator/src/Domain/LessonAvailability.php)
+- `STA-01/dst` — Cambio fuso o ora legale non riapre attività scadute nel perimetro core. Il dominio confronta istanti UTC con fine esclusiva, rifiuta input locali ambigui e verifica il cambio d'ora legale. Il quiz chiuso resta scaduto dopo il cambio del fuso PHP; il timer usa il clock server e le risposte tardive non cambiano l'esito. Collaudo manuale separato.
+  - [tests/calendar.php#STA-01 DST fallback cannot reopen a closed UTC window](../tests/calendar.php)
+  - [tests/calendar.php#DST ambiguous local time rejected](../tests/calendar.php)
+  - [tests/joomla-quiz-attempts.php#STA-01 timezone changes cannot reopen expired quizzes](../tests/joomla-quiz-attempts.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#private function expireIfDue](../component/administrator/src/Application/QuizAttemptService.php)
+- `STA-02/immutable_window` — Finestre di disponibilità applicate al tentativo conservate. All'avvio si conserva la chiusura UTC applicata nello snapshot delle regole. Il timer assegnato non viene ricalcolato quando cambiano finestre di iscrizione, edizione, lezione, pubblicazione o calendario; solo la proroga autorizzata modifica la deadline. Senza timer restano vincolanti la finestra corrente e quella originaria, con fallback alla corrente per snapshot preesistenti. Regressioni su immutabilità e confini; collaudo manuale separato.
+  - [component/administrator/src/Application/QuizAttemptService.php#window_close_at](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#private function assertOpenAttemptWindow](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#STA-02 immutable open timer after changing](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-quiz-attempts.php#STA-02 persisted timing and rules remain byte-identical](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-quiz-attempts.php#STA-02 the original untimed boundary is not extended](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-quiz-deadline.php#append-only deadline history survives upgrade](../tests/joomla-quiz-deadline.php)
 - `STA-02/deadline_start` — Non consentire un tentativo quando il tempo residuo viola il limite dichiarato. Il controllo di durata era già presente nel servizio e ora è accompagnato da un'anteprima funzionale: il DTO espone la chiusura e il tempo residuo; il test Joomla prova iscrizione, edizione, lezione, corso, calendario e durata individualizzata. Il POST rifiuta il tempo insufficiente sotto lock senza consumare un tentativo; collaudo manuale ancora da eseguire.
   - [component/administrator/src/Application/QuizAttemptService.php#assertQuizStartWindow](../component/administrator/src/Application/QuizAttemptService.php)
   - [component/administrator/src/Application/LearningService.php#quizContext](../component/administrator/src/Application/LearningService.php)
@@ -1135,6 +1137,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/QuizDeadlineService.php#previous_deadline](../component/administrator/src/Application/QuizDeadlineService.php)
   - [component/administrator/src/Application/QuizDeadlineService.php#quiz_deadline_extended](../component/administrator/src/Application/QuizDeadlineService.php)
   - [tests/joomla-quiz-deadline.php#concurrent answer save invalidates](../tests/joomla-quiz-deadline.php)
+- `STA-03/distinct_reasons` — Messaggi distinti per revoca, indisponibilità corso, scadenza e timer. I dinieghi di autorizzazione, sospensione erogazione, finestra didattica e lezione chiusa preservano il codice controllato nelle viste e nel JSON. Il client mappa i motivi noti a messaggi localizzati e interrompe nuove mutazioni; il 404 resta generico per non esporre risorse nascoste. Il risultato del quiz scaduto espone il motivo timer. Collaudo manuale separato.
+  - [component/site/src/Model/QuizModel.php#COM_JLMS_COURSE_DELIVERY_SUSPENDED](../component/site/src/Model/QuizModel.php)
+  - [component/site/src/Model/ClassroomModel.php#COM_JLMS_COURSE_DELIVERY_SUSPENDED](../component/site/src/Model/ClassroomModel.php)
+  - [component/site/src/Controller/QuizController.php#JERROR_LAYOUT_PAGE_NOT_FOUND](../component/site/src/Controller/QuizController.php)
+  - [component/media/js/quiz.js#COM_JLMS_COURSE_DELIVERY_SUSPENDED](../component/media/js/quiz.js)
+  - [component/site/tmpl/quiz/default.php#COM_JLMS_QUIZ_EXPIRED](../component/site/tmpl/quiz/default.php)
+  - [tests/quiz-player.mjs#STA-03 known educational and delivery denials](../tests/quiz-player.mjs)
+  - [tests/quiz-attempts-http.py#STA-03 JSON revocation reason](../tests/quiz-attempts-http.py)
 - `STA-03/revocation_priority` — Revoca prevale sulle nuove risposte e mutazioni. La mutazione verifica il contesto e i livelli correnti prima del replay, della lettura del tentativo e delle scritture. La stessa eccezione di finestra per un quiz già avviato non disattiva il controllo del livello.
   - [component/administrator/src/Application/QuizAttemptService.php#public function mutate](../component/administrator/src/Application/QuizAttemptService.php)
   - [component/administrator/src/Application/QuizAttemptService.php#private function context](../component/administrator/src/Application/QuizAttemptService.php)
@@ -1143,6 +1153,13 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/QuizAttemptService.php#private function grade](../component/administrator/src/Application/QuizAttemptService.php)
   - [tests/joomla-quiz-attempts.php#bounded worker expires saved answers for blocked account](../tests/joomla-quiz-attempts.php)
   - [tests/joomla-quiz-attempts.php#duplicate expiry worker does not count twice](../tests/joomla-quiz-attempts.php)
+- `STA-03/cross_context` — Verifica delle transizioni fra aula, quiz, iscrizione e accesso. La stessa autorizzazione corrente governa aula, stato quiz, salvataggio, consegna e replay. Le regressioni sul medesimo tentativo verificano sospensione erogazione, revoca livello, finestra scaduta senza timer e invarianza delle risposte; i test HTTP verificano aula, storico e replay dopo revoca. Il worker chiude solo risposte autorizzate già persistite. Collaudo Joomla e ambiente reale separati.
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#private function context](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#$assertCauseAcross](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-quiz-attempts.php#STA-02 denied untimed mutation preserves revision](../tests/joomla-quiz-attempts.php)
+  - [tests/quiz-attempts-http.py#STA-03 JSON revocation reason](../tests/quiz-attempts-http.py)
+  - [tests/joomla-enrollment-state.php#LCM-01 lifecycle denial](../tests/joomla-enrollment-state.php)
 - `SCR-01/url_filters` — Ricerca, filtri e ordinamento persistono in URL, anche back/forward. La ricerca e tutti i filtri supportati sono normalizzati lato server e inviati via form GET nelle viste catalogo e categoria; CatalogPagination registra esplicitamente le sole chiavi ammesse nell'URL dei link Joomla anche sulle pagine successive e nelle sottocategorie. Le URL restano navigabili con la cronologia del browser senza stato di sessione. La fixture PHP verifica la conservazione e l'esclusione dei parametri sconosciuti; l'accettazione manuale Joomla resta non eseguita.
   - [component/site/src/Helper/CatalogPagination.php#setAdditionalUrlParam('filter', $safe)](../component/site/src/Helper/CatalogPagination.php)
   - [component/site/src/View/Courses/HtmlView.php#CatalogPagination::apply(](../component/site/src/View/Courses/HtmlView.php)
