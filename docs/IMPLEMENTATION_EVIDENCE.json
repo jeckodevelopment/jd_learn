@@ -2,8 +2,8 @@
   "audited_at": "2026-12-03",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 71.47,
-    "development_evidence_floor_percent": 71.47,
+    "percent": 71.62,
+    "development_evidence_floor_percent": 71.62,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -17140,5 +17140,20 @@
     "package_artifact_id": 15909830522,
     "package_artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47464814369/artifacts/15909830522",
     "artifact_sha256": "b46f3abd5a51f1c2a6225e8a4be6b1acd58449bbdc348732ee3e72974c6ae42a"
+  },
+  "pbase03_candidate": {
+    "pr": 1260,
+    "criteria": [
+      "criterion_01",
+      "criterion_05"
+    ],
+    "test_files": [
+      "tests/provider-doc-contract.py",
+      "tests/provider-change-gate.py",
+      "tests/provider-package-gate.py",
+      "tests/provider-contract-example.php"
+    ],
+    "manual_acceptance": "Non eseguita",
+    "note": "Evidenza candidata; CI effettiva da verificare prima del merge, non attribuisce accettazione manuale."
   }
 }
