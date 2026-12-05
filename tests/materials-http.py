@@ -67,6 +67,16 @@ def act_material(task,attachment):
  url,body,_=admin_page();forms=Page(body.decode()).forms
  form=next(f for f in forms if f['fields'].get('task')=='material.'+task and f['fields'].get('jform[id]')==str(attachment))
  return request(admin,urljoin(url,form['action']),fields=form['fields'])
+def edit_material(attachment,changes,expected=200):
+ url,body,_=admin_page()
+ form=next(f for f in Page(body.decode()).forms if f['fields'].get('task')=='material.save'
+           and f['fields'].get('jform[id]')==str(attachment))
+ fields=dict(form['fields'])
+ fields.update({'jform[title]':'Course handout','jform[description]':'Edited metadata',
+                'jform[state]':'1','jform[ordering]':'0','jform[preview]':'0',
+                'jform[publish_up]':'','jform[publish_down]':''})
+ fields.update(changes)
+ return request(admin,urljoin(url,form['action']),fields=fields,expected=expected)
 def publish(expected=200):
  u,b,_=request(admin,'/administrator/index.php?option=com_jlms&view=curriculum&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id']))
  h=b.decode();form=next(f for f in Page(h).forms if f['id']=='jlms-publication-form');fields=dict(form['fields'])
@@ -172,7 +182,25 @@ try:
   act_material('delete',boundary_file['id'])
  upload('notes.txt',b'OLD_PRIVATE_NOTES\n','Course handout')
  first=files()[0];old_key=first['storage_key'];old_hash=first['sha256']
+ # MAT-08: edit real metadata, ordering and publication state without touching the blob.
+ edit_material(first['id'],{'jform[state]':'0','jform[ordering]':'17',
+                            'jform[publish_up]':'2099-01-01T10:00:00',
+                            'jform[publish_down]':'2099-01-02T10:00:00'})
+ edited=files()[0]
+ expect(int(edited['state'])==0 and int(edited['ordering'])==17
+        and edited['description']=='Edited metadata' and edited['asset_id']==first['asset_id']
+        and int(edited['revision'])==int(first['revision'])+1 and edited['publish_up'] is not None
+        and edited['publish_down'] is not None,'MAT-08: native editor persists metadata and state without replacing asset')
+ edit_material(first['id'],{})
+ cleared=files()[0]
+ expect(cleared['publish_up'] is None and cleared['publish_down'] is None
+        and int(cleared['state'])==1 and int(cleared['ordering'])==0,
+        'MAT-08: clearing both availability dates persists SQL NULL')
+ edit_material(first['id'],{'jform[publish_up]':'2099-01-01T10:00:00',
+                            'jform[publish_down]':'2099-01-02T10:00:00'})
  upload('notes-v2.txt',b'NEW_PRIVATE_NOTES\n','Course handout',replace=first['id'])
+ expect(files()[0]['publish_up'] is None and files()[0]['publish_down'] is None,
+        'MAT-08: replacing the file can clear the previous availability window')
  first=files()[0]
  expect(first['storage_key']!=old_key and (private/old_key).exists() and hashlib.sha256((private/old_key).read_bytes()).hexdigest()==old_hash,'Replacement preserves immutable old blob')
  upload('lesson.txt',b'LESSON_PRIVATE_NOTES\n','Lesson handout',lesson=fixture['lesson_id'])
@@ -358,6 +386,7 @@ try:
  expect(b'Course handout' in last_classroom_material_page and b'Lesson handout' in last_classroom_material_page,
         'Out-of-range course and lesson material pages clamp to their last available pages')
  download='/index.php?option=com_jlms&task=attachment.download&format=raw&enrollment_id='+str(enrollment)+'&id='+str(first['id'])
+ learner_snapshot=command('learner-material-snapshot',enrollment)
  _,binary,headers=request(student,download);expect(binary==b'NEW_PRIVATE_NOTES\n','Authorised download is exact')
  for task in ['download','inline','audio']:
   invalid=download.replace('attachment.download','attachment.'+task)+'x'
@@ -386,6 +415,8 @@ try:
  _,suffix,_=request(student,download,headers={'Range':'bytes=-6'},expected=206);expect(suffix==b'NOTES\n','Suffix range is correct')
  request(student,download,headers={'Range':'bytes=999999-1000000'},expected=416)
  _,head,headers=request(student,download,method='HEAD');expect(head==b'' and int(headers.get('Content-Length'))==len(binary),'HEAD carries correct metadata and no body')
+ expect(command('learner-material-snapshot',enrollment)==learner_snapshot,
+        'MAT-07: authorized downloads, inline previews, HEAD and Range leave learning records unchanged')
  foreign_id=json.loads(command('inspect'))['foreign_files'][0]['id']
  request(student,download.rsplit('&id=',1)[0]+'&id='+str(foreign_id),expected=404)
  other=client();u,b,_=request(other,'/index.php?option=com_users&view=login');pg=Page(b.decode());login_form=next(f for f in pg.forms if 'username' in f['fields'] and 'password' in f['fields'])
@@ -462,6 +493,10 @@ try:
  expect(new_public==b'LESSON_PUBLIC_SAMPLE_CONTENT\n','Copied explicit lesson sample is public only in the new current version')
  _,still_old,_=request(student,download)
  expect(still_old==binary,'Existing enrollment retains authorized material from its assigned version')
+ expect(command('cleanup')=='material cleanup passed',
+        'MAT-06: scheduled cleanup after version publication preserves historical references')
+ _,after_cleanup,_=request(student,download)
+ expect(after_cleanup==binary,'MAT-06: historical enrollment keeps the original bytes after cleanup')
  command('hidden',str(fixture['course_id']))
  request(guest,public_url+str(sample['id']),expected=404)
  request(guest,new_sample_url,expected=404)
