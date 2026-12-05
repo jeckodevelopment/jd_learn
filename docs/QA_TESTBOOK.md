@@ -1,3 +1,9 @@
+## EDGE-12/13/14 — collaudi candidati
+
+- AC-28/29: aprire e rinnovare un video Stream protetto; verificare scadenza, revoca, dominio/origine e download negati. Disabilitare il provider; nessun fallback, completamento manuale o avanzamento implicito. Ripristinare la configurazione senza perdere lo storico.
+- AC-40/55: creare un account, iscriverlo, registrare progresso, eliminarlo e ricrearlo con la stessa email. Il nuovo ID non vede lo storico precedente; nuova iscrizione con progresso zero. Una ricevuta precedente non può essere trasferita.
+- AC-84: su un sito di prova rimuovere un livello di accesso usato dal corso; accesso negato anche agli iscritti e diagnostica visibile. Riparare il riferimento. Verificare che un modello attestato referenziato non sia eliminabile e che l'upgrade conservi documenti, ACL, override e modelli email personalizzati.
+
 ## EDGE-09/11 — regressioni candidate
 
 - AC-82: cestinare un corso con iscritti e ripristinarlo; verificare stato Bozza, ammissioni ed erogazione chiuse, dipendenze e versioni conservate. Ripubblicare solo dopo i normali controlli e riaprire esplicitamente le leve.
