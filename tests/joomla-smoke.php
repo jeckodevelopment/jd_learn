@@ -1369,6 +1369,28 @@ try {
     ) {
         throw new \RuntimeException('CORE-19: replay must preserve sent, ambiguous and future records.');
     }
+    // NOT-02: a fifth transport failure is terminal and redacts delivery data.
+    $retryId = $fixtureIds['retry'];
+    $db->setQuery(
+        'UPDATE #__jlms_mail_queue SET attempts=4, available_at=DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 SECOND)'
+        . ' WHERE id=' . $retryId
+    )->execute();
+    $tracker->fail = true;
+    if ($runMail() !== \Joomla\Component\Scheduler\Administrator\Task\Status::KNOCKOUT) {
+        throw new \RuntimeException('NOT-02: fifth transport failure must report failure.');
+    }
+    $terminal = $readMail($retryId);
+    if (
+        $terminal->state !== 'failed' || (int) $terminal->attempts !== 5 || $terminal->claimed_at !== null
+        || $terminal->recipient_email !== '' || $terminal->recipient_name !== ''
+        || $terminal->template_data !== '{}' || $terminal->event_key !== $future->event_key
+        || $terminal->last_error !== 'Delivery failed; transport details are withheld.'
+        || $tracker->calls !== 3 || $readMail($fixtureIds['sending']) != $ambiguous
+        || $runMail() !== \Joomla\Component\Scheduler\Administrator\Task\Status::OK
+        || $tracker->calls !== 3 || $readMail($retryId) != $terminal
+    ) {
+        throw new \RuntimeException('NOT-02: exhausted delivery must redact data and never replay.');
+    }
 } finally {
     Factory::$mailer = $originalMailer;
     foreach ($fixtureIds as $fixtureId) {

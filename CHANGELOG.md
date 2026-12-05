@@ -1,3 +1,5 @@
+**JD Learn 0.70.6-dev — NOT-01/02:** candidato di consolidamento delle notifiche operative e dell’outbox: al quinto errore di trasporto elimina nome, recapito e payload della riga definitivamente fallita, mantenendo chiave idempotente, stato, tentativi e diagnostico generico. Nessuna modifica alle procedure di recupero dei template o agli invii incerti. CI candidata e collaudo SMTP reale pendenti; criteri e percentuale non promossi prima delle evidenze.
+
 **JD Learn 0.70.5-dev — PBASE-04:** matrice dei 40 scenari con riferimenti automatici e residui manuali; prova di installazione pulita del candidato, upgrade con stati/configurazioni miste, conservazione di riferimenti/progressi/override e segreto esterno, rimozione nativa disposable. Nessuna modifica runtime o bump SemVer; CI candidata.
 
 **JD Learn 0.70.5-dev — PBASE-03:** indice operativo di guide e contratti per i quattro provider, verifica collegamenti e distribuzione dei README, gate PR per aggiornamenti contestuali a manuali/contratto/changelog/test con fixture positive e negative. Nessuna modifica runtime o bump SemVer; CI candidata e collaudo AC-118 distinti.

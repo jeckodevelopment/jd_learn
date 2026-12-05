@@ -387,6 +387,12 @@ final class MailQueue
                     ->where("state = 'sending'")
                     ->bind(':error', $safeError)
                     ->bind(':id', $id, ParameterType::INTEGER);
+                // Exhausted transport failures cannot be manually retried. Keep the
+                // technical event key and outcome, but not the message or recipient details.
+                if (!$retry && !$invalidTemplate) {
+                    $update->set("recipient_email = ''")->set("recipient_name = ''")
+                        ->set("template_data = '{}'");
+                }
                 $this->db->setQuery($update)->execute();
                 $failed++;
                 continue;

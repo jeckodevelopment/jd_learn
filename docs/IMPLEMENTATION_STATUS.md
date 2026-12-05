@@ -1,3 +1,5 @@
+**JD Learn 0.70.6-dev — NOT-01/02:** candidato di consolidamento delle notifiche operative e dell’outbox: al quinto errore di trasporto elimina nome, recapito e payload della riga definitivamente fallita, mantenendo chiave idempotente, stato, tentativi e diagnostico generico. Nessuna modifica alle procedure di recupero dei template o agli invii incerti. CI candidata e collaudo SMTP reale pendenti; criteri e percentuale non promossi prima delle evidenze.
+
 **JD Learn 0.70.5-dev — PBASE-04:** candidato di chiusura implementativa con [matrice e ciclo di vita dei provider](PBASE04_PROVIDER_LIFECYCLE.md). Prove di installazione, upgrade e rimozione Joomla disposable; accettazione AC-109/117/118 separata.
 
 **JD Learn 0.70.5-dev — PBASE-03:** candidato di chiusura implementativa: indice delle guide dei quattro provider, contratti, manuali per ruoli e test; gate CI per mantenere documentazione, changelog e regressioni allineati alle modifiche. Accettazione AC-118 su Joomla e provider reali non eseguita.

@@ -1,3 +1,9 @@
+## NOT-01/02 — notifiche operative e fallimento definitivo (0.70.6-dev)
+
+Automatico: `tests/joomla-smoke.php` usa il dispatcher Scheduler nativo con trasporto controllato: backoff, successo del retry, replay, quinto errore definitivo con redazione di nome, recapito e payload, chiave evento invariata, record sending incerto e retry futuri preservati. CI candidata.
+
+Collaudo Joomla/SMTP: In attesa. Con account IT/EN verificare iscrizione, approvazione/rifiuto, promemoria scadenza, completamento via quiz e disponibilità attestato; modificare un template Joomla e verificare preferenze globali/per corso e assenza di invio promozionale implicito. Su ambiente isolato rendere indisponibile il mailer, verificare completamento e download attestato, ripristinare il trasporto prima dell’ultimo tentativo e verificare una sola consegna. Per un’altra notifica esaurire i cinque tentativi: in Coda email resta lo stato fallito e il diagnostico generico, senza recapito/payload, e il task non la riprende. Verificare che un errore template correggibile mantenga il percorso di retry manuale già autorizzato; un sending incerto richiede riconciliazione esplicita, non un reinvio cieco. Operatore senza jlms.audit.view: accesso negato. Registrare esiti e retention approvata dal titolare separatamente.
+
 ## CERT-H — anteprima e accodamento del recupero attestati
 
 Verifica automatica: la suite dashboard HTTP controlla che gli amministratori autorizzati vedano la sezione di recupero, il modulo POST di anteprima e il token CSRF. La matrice PHP esegue i job persistiti e i controlli di scope/revisione, idempotenza, lease e retry. CI completa verde #47230042004 (PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6); gate CSV #47228909053.
