@@ -80,6 +80,48 @@ def verify(html, root_id, alternate=False):
         raise RuntimeError("Repeated JD Learn IDs: " + str(ids))
 
 
+BROWSER_PROBE = """
+<script>
+window.addEventListener('load', () => {
+    const view = document.getElementById('jlms-courses');
+    const card = view.querySelector('.jlms-course-card');
+    const style = getComputedStyle(view);
+    const cardStyle = getComputedStyle(card);
+    const alternate = !!document.getElementById('joo02-template');
+    const ok = view.scrollWidth <= view.clientWidth + 2
+        && card.getBoundingClientRect().width <= view.clientWidth + 2
+        && (!alternate || (style.color === 'rgb(18, 52, 86)'
+            && cardStyle.backgroundColor === 'rgb(234, 241, 248)'
+            && cardStyle.borderTopLeftRadius === '16px'));
+    document.documentElement.setAttribute('data-joo02-browser', ok ? 'pass' : 'fail');
+    document.documentElement.setAttribute('data-joo02-width', String(window.innerWidth));
+});
+</script>
+"""
+
+
+def browser_probe(url):
+    browser = shutil.which("chromium")
+    if not browser:
+        raise RuntimeError("JOO-02 browser requested but Chromium unavailable")
+    for width in (360, 768, 1280):
+        with tempfile.TemporaryDirectory() as profile:
+            result = subprocess.run(
+                [browser, "--headless", "--no-sandbox", "--disable-dev-shm-usage",
+                 "--disable-background-networking", "--no-first-run",
+                 "--user-data-dir=" + profile, "--window-size=" + str(width) + ",900",
+                 "--virtual-time-budget=2000", "--dump-dom", url],
+                check=True, capture_output=True, text=True, timeout=40,
+            )
+        if 'data-joo02-browser="pass"' not in result.stdout:
+            raise RuntimeError("JOO-02 responsive/custom style probe failed at " + str(width))
+        measured = re.search(r'data-joo02-width="([0-9]+)"', result.stdout)
+        if not measured:
+            raise RuntimeError("JOO-02 browser viewport not observed")
+        print(json.dumps({"joo02_browser_requested_width": width,
+                          "observed_width": int(measured.group(1)), "status": "passed"}))
+
+
 def run(root, get, course_url):
     if os.environ.get("JLMS_TEST_DISPOSABLE") != "1":
         raise RuntimeError("Disposable Joomla site required")
@@ -109,16 +151,18 @@ def run(root, get, course_url):
                 shutil.copyfile(source, override)
                 try:
                     with override.open("a", encoding="utf-8") as stream:
-                        stream.write('\n<span id="joo02-layout-proof" hidden></span>\n')
+                        stream.write('\n<span id="joo02-layout-proof" hidden></span>\n' + BROWSER_PROBE)
                     query = urlencode({"filter[search]": "Publication fixture"})
                     path = routes[0][0] + "&" + query
-                    _, html = get(path)
+                    page_url, html = get(path)
                     verify(html, "jlms-courses", alternate)
                     if 'id="joo02-layout-proof"' not in html or "Publication fixture" not in html:
                         raise RuntimeError("Native override or catalog filter failed")
                     _, html = get(routes[0][0] + "&" + urlencode({"filter[search]": "SECRET_LESSON_BODY"}))
                     if "Publication fixture" in html:
                         raise RuntimeError("Override changed protected search semantics")
+                    if os.environ.get("JLMS_JOO02_BROWSER") == "1":
+                        browser_probe(page_url)
                     checks += 2
                 finally:
                     override.unlink()
