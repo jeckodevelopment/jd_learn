@@ -1,8 +1,9 @@
 <?php
 
+/** Clean candidate package installation on a second disposable Joomla prefix. */
+
 declare(strict_types=1);
 
-/** Clean candidate package installation on a second disposable Joomla prefix. */
 $root = realpath($argv[1] ?? '');
 if (!$root || getenv('JLMS_TEST_DISPOSABLE') !== '1') {
     throw new RuntimeException('Disposable Joomla site required.');
@@ -29,9 +30,11 @@ foreach ($rows as $row) {
         throw new RuntimeException('PBASE-04: installed manifest or guide missing: ' . $key);
     }
     $defaults = $manifest->xpath('//field[@name="playback_enabled"]');
-    if (count($defaults) !== 1 || (string) $defaults[0]['default'] !== '0'
+    if (
+        count($defaults) !== 1 || (string) $defaults[0]['default'] !== '0'
         || (int) ($params['playback_enabled'] ?? 0) !== 0
-        || !empty($params['api_token_ref']) || !empty($params['account_id'])) {
+        || !empty($params['api_token_ref']) || !empty($params['account_id'])
+    ) {
         throw new RuntimeException('PBASE-04: unsafe clean provider default: ' . $key);
     }
 }
