@@ -1,7 +1,7 @@
 ## STA-01/02/03 — scadenze e precedenza delle autorizzazioni (PR #1275)
 
 - AC-06/51: iniziare un quiz a tempo, leggere scadenza UTC e timer, cambiare fuso utente e ripetere ai cambi d'ora legale; l'istante assegnato e l'esito scaduto non cambiano. Applicare una proroga autorizzata, verificare audit e nuova scadenza.
-- AC-51: durante un tentativo chiudere separatamente le finestre di iscrizione, edizione, lezione, pubblicazione e calendario corso. Verificare che il timer assegnato resti invariato, che una nuova partenza sia negata e che la deroga temporale non si estenda a quiz senza timer.
+- AC-51: durante un tentativo chiudere separatamente le finestre di iscrizione, edizione, lezione, pubblicazione e calendario corso. Verificare che il timer assegnato resti invariato, che una nuova partenza sia negata e che la deroga temporale non si estenda a quiz senza timer; prolungare una finestra dopo l'avvio di un quiz senza timer e verificare che la chiusura originaria rimanga vincolante.
 - AC-51/59: revocare il livello d'accesso o sospendere il corso mentre il quiz è aperto; l'aula e le richieste quiz devono rispettare l'autorizzazione corrente, le nuove risposte devono essere negate e quelle già autorizzate preservate. Verificare messaggi distinti per revoca, corso sospeso, finestra chiusa e timer esaurito, in IT/EN. Nessun esito manuale dichiarato.
 
 ## MAT-06/07/08 — ciclo materiali e riconciliazione software (PR #1273)
