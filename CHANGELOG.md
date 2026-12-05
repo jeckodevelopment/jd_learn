@@ -1,3 +1,5 @@
+**Riconciliazione documentale MAT-05 (PR #1274, 5 dicembre 2026):** decisione approvata di mantenere la consegna PHP protetta a blocchi, senza Nginx o delega web server/storage nella 1.0.0. MAT-01–08 completati a livello software. Nessuna modifica runtime né bump di versione; collaudi Joomla separati.
+
 **JD Learn 0.70.16-dev — MAT-06/07/08 (PR #1273 candidata):** corretta la modifica e la sostituzione dei materiali con date vuote; preservati in UTC gli estremi omessi. Aggiunte regressioni HTTP e PHP su metadati/stato/ordine, retention e riferimenti storici, e assenza di mutazioni di iscrizioni, progressi e sessioni per letture. Riconciliazione implementativa MAT-01–08 separata dal collaudo.
 
 **JD Learn 0.70.15-dev — MAT-04/05 — regressioni e riconciliazione (PR #1272 candidata):** estesi i test HTTP di accesso tra ambiti, revoca, PDF inline e consegna multiblocco con HEAD/Range/If-Range. Nessuna modifica runtime né modifica alla versione del pacchetto.

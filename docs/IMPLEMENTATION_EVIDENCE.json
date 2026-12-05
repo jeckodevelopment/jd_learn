@@ -2,8 +2,8 @@
   "audited_at": "2026-12-03",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 75.66,
-    "development_evidence_floor_percent": 75.66,
+    "percent": 75.82,
+    "development_evidence_floor_percent": 75.82,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -17005,6 +17005,56 @@
         ]
       },
       "note": "Matrice completa verificata sul candidato integrato. Accettazione Joomla non eseguita; nessuna promozione dei collaudi."
+    },
+    {
+      "requirement": "MAT-06/07/08 e riconciliazione MAT-01–05",
+      "pull_request": 1273,
+      "merged_commit": "b888cdcb0cf500453e3eeab71cc891bf3afa0725",
+      "ci": {
+        "run_id": 47553739920,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47553739920",
+        "status": "completed",
+        "conclusion": "success",
+        "tested_head": "420298bffc740ad120aa1899585305ac9367e7e6",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "package": {
+        "version": "0.70.16-dev",
+        "artifact_id": 15946609917,
+        "sha256": "2a88144979910a92faf56b82e855b2f091aad1631403e1d63e9df66a3cfcfcfd"
+      },
+      "note": "Matrice completa 6/6 verde e gate CSV 47553554737. Accettazione Joomla non eseguita."
     }
   ],
   "latest_feature": {

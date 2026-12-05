@@ -55,4 +55,4 @@ Per LES-02 restano l'audit dei plugin aggiuntivi e dei contesti non controllati 
 
 ### MAT-01–08 — stato software e collaudo distinti
 
-La ricognizione candidata #1273 chiude i residui software di MAT-01/02/03/04/06/07/08. MAT-05 mantiene la consegna PHP protetta e la lacuna della delega web server/storage richiesta dalla baseline, non distribuita dopo la decisione #221. La classificazione non modifica le descrizioni approvate. Tutti i collaudi reali AC-89/93/100–103/120/125 e le configurazioni del titolare restano separati. La CI completa del candidato deve confermare i nuovi test.
+MAT-01–08: nessun residuo software nel perimetro 1.0.0; #1273 integrata, CI completa verde. Decisione del maintainer del 5 dicembre 2026 (PR #1274): conferma #221, consegna PHP protetta a blocchi al posto della delega web server/storage; Nginx e moduli specifici esclusi. La specifica e la matrice requisito-test recepiscono questa decisione. Tutti i collaudi reali AC-89/93/100–103/120/125 e le configurazioni del titolare restano separati.

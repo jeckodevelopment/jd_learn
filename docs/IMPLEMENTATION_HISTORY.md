@@ -1,3 +1,9 @@
+## 5 dicembre 2026 — MAT-06/07/08 e chiusura MAT-05
+
+[PR #1273](https://github.com/jeckodevelopment/jd_learn/pull/1273) integrata in main con squash `b888cdcb0cf500453e3eeab71cc891bf3afa0725`; candidato `420298bffc740ad120aa1899585305ac9367e7e6`, [CI finale 6/6 verde](https://github.com/jeckodevelopment/jd_learn/actions/runs/47553739920) e [gate CSV verde](https://github.com/jeckodevelopment/jd_learn/actions/runs/47553554737). [Pacchetto 0.70.16-dev](https://github.com/jeckodevelopment/jd_learn/actions/runs/47553739920/artifacts/15946609917), ZIP interno `pkg_jlms-0.70.16-dev.zip`, SHA-256 `2a88144979910a92faf56b82e855b2f091aad1631403e1d63e9df66a3cfcfcfd`. Nessun collaudo manuale attribuito.
+
+[PR #1274](https://github.com/jeckodevelopment/jd_learn/pull/1274): decisione del maintainer di escludere Nginx e delega web server/storage; MAT-05 riconciliato con la consegna PHP protetta distribuita, senza modifica runtime. MAT-01–08 completati; minimo documentato candidato 75,82%, collaudo invariato 4,67%.
+
 ## 5 dicembre 2026 — MAT-01–05: evidenze post-merge
 
 [PR #1271](https://github.com/jeckodevelopment/jd_learn/pull/1271) integrata in main con merge `801d42eb56c5abe6e03032e293dba483aec1780c`; candidato `4e04058f165691a84f971a7cbc0b3cb464f0c8a7`, [CI finale verde](https://github.com/jeckodevelopment/jd_learn/actions/runs/47548506267) e [gate CSV verde](https://github.com/jeckodevelopment/jd_learn/actions/runs/47548506216). Paginazione e limiti software nei due ambiti, flag e versioni verificati; soglie e scanner effettivi restano collaudi ambientali.

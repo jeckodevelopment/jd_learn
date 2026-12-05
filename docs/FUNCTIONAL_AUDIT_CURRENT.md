@@ -2,8 +2,8 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **602**.
-- Mancanti con lacuna accertata: **6**.
+- Implementati: **603**.
+- Mancanti con lacuna accertata: **5**.
 - Esaminati con esito non verificabile: **155**.
 - Da esaminare: **0**.
 
@@ -12,10 +12,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Lacune confermate
 
-- `MAT-05/large_file` — Gestione trasferimento file grandi su hosting reali. PR #1272 integrata: consegna PHP autorizzata multiblocco e Range/If-Range comprovate; la PR #221 ha rimosso la delega Nginx per compatibilità Apache/LiteSpeed. La specifica MAT-05 conserva però la delegabilità a web server/storage, senza backend alternativo distribuito. È una lacuna software distinta dalle prestazioni e dal collaudo ambientale; non alterare la baseline senza decisione esplicita.
-  - [component/administrator/src/Infrastructure/MaterialDownload.php#public static function send](../component/administrator/src/Infrastructure/MaterialDownload.php)
-  - [docs/MATERIALS.md#Non sono introdotti offload o nuovi provider storage.](../docs/MATERIALS.md)
-  - [tests/materials-http.py#Multi-chunk protected delivery returns the complete original bytes](../tests/materials-http.py)
 - `REL-01/criterion_01` — Accettazione funzionale. Non esiste ancora un record di accettazione funzionale completa della candidata 1.0.0 con esiti e riferimenti per i requisiti; l'audit del codice è distinto dall'accettazione.
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3)
@@ -756,6 +752,10 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/MaterialService.php#public function download](../component/administrator/src/Application/MaterialService.php)
   - [component/administrator/src/Application/LearningService.php#public function resourceContext](../component/administrator/src/Application/LearningService.php)
   - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewDownload](../component/administrator/src/Application/MaterialService.php)
+- `MAT-05/large_file` — Consegna autorizzata di file grandi mediante streaming PHP a blocchi e Range. PR #1272 e #1273 integrate, CI 6/6 verde: trasferimento multiblocco, Range/If-Range e HEAD con autorizzazione e integrità. Decisione esplicita del maintainer del 5 dicembre 2026 (PR #1274) conferma #221: lo streaming PHP sostituisce la delega web server/storage nel perimetro 1.0.0. Le prestazioni effettive e le configurazioni dell’hosting restano collaudi AC-101, non residui software.
+  - [component/administrator/src/Infrastructure/MaterialDownload.php#public static function send](../component/administrator/src/Infrastructure/MaterialDownload.php)
+  - [docs/MATERIALS.md#La decisione tecnica #221, confermata dal maintainer il 5 dicembre 2026](../docs/MATERIALS.md)
+  - [tests/materials-http.py#Multi-chunk protected delivery returns the complete original bytes](../tests/materials-http.py)
 - `MAT-06/protected_deletion` — Cancellazione definitiva condizionata dai riferimenti storici. La pulizia è limitata a file orfani non referenziati e controlla le relazioni storiche prima di eliminare record/blob; il testbook verifica anche che materiali ancora collegati restino disponibili.
   - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
   - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)

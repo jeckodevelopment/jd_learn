@@ -1056,7 +1056,7 @@ Il prodotto rimane neutro: nessun dominio, marchio, emittente, periodo di conser
 
 **MAT-04 — Controlli di accesso.** Materiali generali subordinati al corso/versione, account, livello Joomla e iscrizione attiva; materiali della lezione anche alla sua disponibilita e ai prerequisiti. Pubblicabilita in anteprima soltanto esplicita, senza apertura implicita della libreria. Download rivalida ogni volta l'oggetto proprietario; nessun accesso mediante ID manipolato o path dal client.
 
-**MAT-05 — Consegna.** Storage protetto e download controllato, MIME/Content-Disposition corretti, nosniff e cache non pubblica. Consegna di file grandi delegabile al web server/storage dopo autorizzazione. Anteprima PDF/immagini opzionale, non lettore universale per tutti i formati. Copie gia scaricate dall'utente non revocabili dal LMS.
+**MAT-05 — Consegna.** Storage protetto e download controllato, MIME/Content-Disposition corretti, nosniff e cache non pubblica. Consegna di file grandi tramite streaming PHP protetto a blocchi dopo autorizzazione, con HEAD e Range/If-Range; nessuna dipendenza da Nginx o delega a web server/storage richiesta per la 1.0.0. Anteprima PDF/immagini opzionale, non lettore universale per tutti i formati. Copie gia scaricate dall'utente non revocabili dal LMS.
 
 **MAT-06 — Versioni e rimozione.** Sostituzione con nuova revisione immutabile, senza sovrascrivere blob storici; cancellazione fisica solo senza riferimenti e secondo politica. Materiali di una lezione e del corso seguono la versione assegnata allo studente. Nessuna cancellazione dei contenuti per reset o rimozione del singolo studente.
 
