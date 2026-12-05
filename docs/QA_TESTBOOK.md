@@ -1,3 +1,9 @@
+## MAT-04/05 — accesso e consegna materiali (PR #1272)
+
+- AC-101: pubblicare due campioni espliciti, uno di corso e uno di lezione Testo/Documento. Provare gli URL GET/HEAD/Range con ID di ambito scambiati, materiali privati, fuori finestra e versioni non correnti; nessun byte protetto deve essere restituito. Revocare il catalogo e ripetere.
+- Studente autorizzato: aprire un PDF inline e scaricare un allegato normale; tentare inline di un formato non ammesso. Ripetere dopo revoca del livello Joomla e con un altro account. Nessuna lettura attribuisce progresso.
+- Su hosting Apache/LiteSpeed: verificare trasferimento vicino al limite effettivo, ripresa Range, If-Range corrente e obsoleto, HEAD senza corpo, integrità dei byte, MIME, Content-Disposition, nosniff e cache privata. Verificare anche storage non accessibile direttamente. La fixture HTTP multiblocco non prova soglie reali, offload o prestazioni del server; non è possibile revocare copie scaricate.
+
 ## LIFE/LES — riconciliazione conclusiva del perimetro software
 
 - Con il plugin di sistema JD Learn attivo, provare la cancellazione nativa di una categoria cestinata che contiene record diretti o record nelle sottocategorie: nessuna modifica a categorie, associazioni, ACL e storico. Ricollocare esplicitamente le dipendenze; eliminare una categoria vuota.
