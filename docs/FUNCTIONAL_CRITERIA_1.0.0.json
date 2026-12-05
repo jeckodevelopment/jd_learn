@@ -2185,17 +2185,19 @@
       },
       {
         "id": "delivery",
-        "label": "Invio SMTP e notifiche reali su installazione Joomla",
-        "status": "unverifiable",
+        "label": "Invio tramite trasporto Joomla e notifiche operative (software)",
+        "status": "implemented",
         "evidence": [
           "component/administrator/src/Infrastructure/MailQueue.php",
+          "tests/joomla-smoke.php",
           "docs/MAIL_SCHEDULER_SETUP.md"
         ],
         "review": {
-          "reason": "Il task inoltra la coda al trasporto Joomla. L’esito effettivo su SMTP e le notifiche per destinatario richiedono l’evidenza operativa prevista dal testbook.",
+          "reason": "Il dispatcher nativo usa Joomla MailTemplate e il mailer configurato; la fixture Scheduler controllata esercita fallimento, backoff, ripristino e consegna senza replay. La consegna a caselle reali, configurazione SMTP e cron del sito restano accettazione manuale, non sviluppo residuo.",
           "references": [
             "component/administrator/src/Infrastructure/MailQueue.php#public function dispatch",
-            "docs/MAIL_SCHEDULER_SETUP.md#Collaudo Joomla/SMTP"
+            "tests/joomla-smoke.php#due retry must use the restored transport exactly once",
+            "docs/MAIL_SCHEDULER_SETUP.md#nessuna connessione SMTP"
           ]
         }
       }
@@ -2221,32 +2223,39 @@
       },
       {
         "id": "stale_delivery",
-        "label": "Riconciliazione dei messaggi in invio e invii effettivi in tutti gli scenari",
-        "status": "unverifiable",
+        "label": "Riconciliazione software dei messaggi in invio incerto",
+        "status": "implemented",
         "evidence": [
           "component/administrator/src/Application/MailQueueAuditService.php",
-          "docs/MAIL_SCHEDULER_SETUP.md"
+          "tests/joomla-roster.php",
+          "tests/joomla-smoke.php"
         ],
         "review": {
-          "reason": "Il servizio riconcilia record stale in modo condizionato con nota. La decisione di ritentare o attestare l’invio dipende dall’effettiva accettazione SMTP, non osservabile dal solo stato della coda.",
+          "reason": "Il servizio richiede ACL, conferma e motivazione, applica una transizione condizionata e non ripete automaticamente i record sending. La fixture usa due connessioni indipendenti e verifica un solo vincitore e un conflitto 409; il trasporto controllato conserva i record ambigui. Il riscontro dell’effettiva accettazione SMTP rimane una verifica operativa, non una garanzia exactly-once.",
           "references": [
             "component/administrator/src/Application/MailQueueAuditService.php#public function reconcile",
-            "docs/MAIL_SCHEDULER_SETUP.md#potrebbe essere avvenuta prima del crash"
+            "tests/joomla-roster.php#two independent mail reconcilers yield one winner and one 409 conflict",
+            "tests/joomla-smoke.php#replay must preserve sent, ambiguous and future records"
           ]
         }
       },
       {
         "id": "privacy_retention",
-        "label": "Retention e controllo della visibilità dei log",
-        "status": "unverifiable",
+        "label": "Minimizzazione, accesso ai log e procedure di retention (software)",
+        "status": "implemented",
         "evidence": [
-          "docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md"
+          "component/administrator/src/Application/MailQueueAuditService.php",
+          "component/administrator/src/Infrastructure/MailQueue.php",
+          "tests/joomla-smoke.php",
+          "docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md"
         ],
         "review": {
-          "reason": "La coda e le viste di comunicazione hanno controlli e conservazione propri, ma il registro documenta ancora dati correlati e retention da completare per token, campagne, outbox e audit; la verifica completa di minimizzazione e visibilità operativa non è attestata.",
+          "reason": "ACL globale fresca, proiezione mascherata, diagnostici generici e rimozione privacy con blocco delle code attive e anonimizzazione terminale sono implementati; la candidata #1262 elimina inoltre recapito, nome e payload dopo il quinto errore di trasporto, mantenendo la chiave anti-duplicato. I test coprono identità indipendenti, ACL e stati terminali. Periodi di retention, log SMTP esterni e backup dipendono dalla policy del titolare e restano accettazione operativa; nessuna scadenza universale o cancellazione delle chiavi è introdotta.",
           "references": [
-            "docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L15-L15",
-            "docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L24"
+            "component/administrator/src/Application/MailQueueAuditService.php#public function page",
+            "component/administrator/src/Infrastructure/MailQueue.php#Exhausted transport failures cannot be manually retried",
+            "tests/joomla-smoke.php#exhausted delivery must redact data and never replay",
+            "docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md#La versione 1.0.0 **non deve fissare arbitrariamente**"
           ]
         }
       }

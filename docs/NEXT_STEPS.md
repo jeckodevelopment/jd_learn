@@ -1,4 +1,4 @@
-**NOT-01/02 — candidato 0.70.6-dev:** verificare la regressione del quinto errore e completare la riconciliazione software dei criteri misti. Restano distinti SMTP reale, policy di retention del titolare e accettazione Joomla (AC-13/57). Non riaccodare automaticamente invii incerti né modificare la chiave di deduplica.
+**NOT-01/02 — candidato 0.70.6-dev:** verificare la CI completa della candidata conclusiva #1262 (4/4 + 4/4 criteri software); nessun ulteriore lotto software previsto per NOT-01/02. Restano distinti SMTP reale, policy di retention del titolare e accettazione Joomla (AC-13/57). Non riaccodare automaticamente invii incerti né modificare la chiave di deduplica.
 
 **JD Learn 0.70.5-dev — HTTP-01–06:** lotto unitario: inventario 120 task MVC, protezione cache amministrativa, POST/CSRF espliciti sui form nativi, correlazione JSON in tutti i handler, redazione errori, regressioni HTTP su richieste negate con stato persistito invariato e race di prima iscrizione. Vedere HTTP_CORE_CONTRACTS_1.0.0.md; CI candidata e accettazione manuale pendenti.
 

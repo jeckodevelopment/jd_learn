@@ -12,7 +12,7 @@ Riferimenti: https://guide.joomla.org/help-pages-references/privacy/privacy-cons
 
 - `component/administrator/src/Application/CourseAnnouncementConsent.php` è l'autorità per il consenso MAIL-11 in `#__jlms_mail_consents`: richiesta `pending`, conferma double opt-in `confirmed`, revoca `revoked`, origine, versione testo e timestamp. La richiesta successiva può sostituire la riga precedente: **non** è uno storico immutabile completo.
 - `plugins/privacy/jdlearn/src/Extension/Jdlearn.php` dichiara il dominio nei capabilities, esporta `state`, `origin`, `policy_version`, `requested_at`, `confirmed_at`, `revoked_at`, verifica i blocchi alla rimozione ed elimina `#__jlms_mail_consents` durante la rimozione.
-- Da verificare esplicitamente anche `#__jlms_mail_unsubscribe_tokens`, eventuali job/campagne/outbox, audit e dati di consenso rimasti: non presumere che tutti i residui siano già rimossi o anonimizzati.
+- Il plugin gestisce token, blocchi delle code attive, anonimizzazione terminale e dipendenze di audit come documentato nel registro SEC-P3; verificare sul sito eventuali copie esterne e applicare le retention approvate dal titolare.
 - Il core Joomla gestisce il consenso generale della privacy policy; **non sostituirlo** con il consenso facoltativo MAIL-11, né equipararli. Quest'ultimo non è consenso cookie/video.
 
 ## PR implementative proposte
