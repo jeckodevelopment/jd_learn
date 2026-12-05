@@ -12,6 +12,10 @@ Il test HTTP ha identificato un 404 della directory `teachers` causato dalla sua
 
 La tranche FE-12 HTTP estende `tests/http-smoke.py` con rendering effettivo delle tre viste pubbliche `categories`, `pathways`, `teachers` sul Joomla disposable installato in CI. Controlla radici DOM, titolo di pagina, stylesheet WAM e assenza della stringa di prova per contenuti di lezioni protette. Non verifica CSS visuale, accessibilità completa, ACL multi-ruolo o template terzi; i dieci esiti manuali restano pendenti.
 
+## JOO-02 — Verifica implementativa candidata
+
+`tests/joo02-template-http.py`, richiamato da `tests/http-smoke.py`, installa un template indipendente nella Joomla disposable, verifica catalogo, categorie, percorsi, docenti e scheda corso con Cassiopeia e con il template alternativo, prova l'override nativo del catalogo e controlla che i filtri non espongano i contenuti protetti. Ripristina lo stile predefinito. Il job PHP 8.4/MariaDB 10.6 esegue inoltre Chromium sulla pagina Joomla effettiva per verificare larghezze e personalizzazione CSS. L'esito del nuovo candidato deve ancora essere osservato. Non è accettazione manuale, né certificazione di tutti i template, viewport o WCAG.
+
 ## Copertura e limiti
 
 - **Gate strutturale CI:** `python3 tests/frontend-release-gate.py` verifica le viste/menu nativi, traduzioni IT/EN, router, registrazione Web Asset Manager, radici DOM, privacy SEO delle viste personali, alcuni contratti CSS e i test prerequisiti. Rimangono attive le suite Joomla e HTTP già previste dalla CI. Controlli strutturali non dimostrano ACL runtime né correttezza del rendering.
