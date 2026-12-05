@@ -19,6 +19,21 @@ final class MaterialAvailability
         return ['publish_up' => $start, 'publish_down' => $end];
     }
 
+    /** Preserve omitted UTC values; only explicitly supplied wall times are converted. */
+    public static function merge(array $input, object $link, string $timezone): array
+    {
+        $start = array_key_exists('publish_up', $input)
+            ? CourseSchedule::toUtc(self::wall($input['publish_up']), $timezone)
+            : self::storedValue($link->publish_up);
+        $end = array_key_exists('publish_down', $input)
+            ? CourseSchedule::toUtc(self::wall($input['publish_down']), $timezone)
+            : self::storedValue($link->publish_down);
+        if (!self::validStored($start, $end)) {
+            throw new \InvalidArgumentException('COM_JLMS_CALENDAR_RANGE');
+        }
+        return ['publish_up' => $start, 'publish_down' => $end];
+    }
+
     public static function validStored(mixed $publishUp, mixed $publishDown): bool
     {
         $start = self::storedValue($publishUp);
