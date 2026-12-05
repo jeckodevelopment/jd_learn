@@ -489,7 +489,7 @@ final class LearningService
         return $lesson;
     }
 
-    private function assertLessonAvailable(object $lesson, object $enrollment): void
+    private function assertLessonAvailable(object $lesson, object $enrollment, bool $allowClosed = false): void
     {
         $state = LessonAvailability::state(
             $lesson->publish_up,
@@ -500,7 +500,7 @@ final class LearningService
         if ($state === 'upcoming' || $state === 'awaiting_start') {
             throw new \RuntimeException('COM_JLMS_LESSON_NOT_YET_AVAILABLE', 403);
         }
-        if ($state === 'closed') {
+        if ($state === 'closed' && !$allowClosed) {
             throw new \RuntimeException('COM_JLMS_LESSON_CLOSED', 403);
         }
     }
@@ -575,7 +575,7 @@ final class LearningService
             $allowExpiredWindow
         );
         $lesson = $this->lesson((int) $version->id, $lessonId);
-        $this->assertLessonAvailable($lesson, $enrollment);
+        $this->assertLessonAvailable($lesson, $enrollment, $allowExpiredWindow);
         $this->assertPrerequisitesComplete($enrollmentId, $lessonId, $version);
         if ($lesson->kind !== 'quiz') {
             throw new \RuntimeException('COM_JLMS_LEARNING_DENIED', 403);
