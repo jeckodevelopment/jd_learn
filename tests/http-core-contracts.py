@@ -180,6 +180,7 @@ def run_probes(root: Path, base: str, admin_client, guest_client) -> int:
     before = subprocess.check_output(snapshot, text=True)
     count = 0
     identifiers = set()
+    failures = []
 
     def probe(client: str, task: str, method: str, expected: int) -> None:
         nonlocal count
@@ -207,19 +208,27 @@ def run_probes(root: Path, base: str, admin_client, guest_client) -> int:
             identifiers.add(data["request_id"])
         count += 1
 
+    def check_probe(client: str, task: str, method: str, expected: int) -> None:
+        try:
+            probe(client, task, method, expected)
+        except (AssertionError, ValueError, KeyError, TypeError) as error:
+            failures.append(f"{client} {task} {method}: {type(error).__name__}: {error}")
+
     for client in POST:
         for task in sorted(tasks(POST[client])):
-            probe(client, task, "GET", 405)
-            probe(client, task, "POST", 403)
+            check_probe(client, task, "GET", 405)
+            check_probe(client, task, "POST", 403)
         for task in sorted(tasks(READ[client])):
-            probe(client, task, "POST", 405)
+            check_probe(client, task, "POST", 405)
         for task in sorted(tasks(DUAL[client])):
-            probe(client, task, "PUT", 405)
-            probe(client, task, "POST", 403)
+            check_probe(client, task, "PUT", 405)
+            check_probe(client, task, "POST", 403)
         for controller in sorted(FAMILIES[client]):
-            probe(client, controller + ".unrecognised", "GET", 404)
+            check_probe(client, controller + ".unrecognised", "GET", 404)
     after = subprocess.check_output(snapshot, text=True)
-    assert before == after, "HTTP rejected requests changed persisted JD Learn state"
+    if before != after:
+        failures.append("HTTP rejected requests changed persisted JD Learn state")
+    assert not failures, "HTTP contract failures:\n" + "\n".join(failures)
     return count
 
 

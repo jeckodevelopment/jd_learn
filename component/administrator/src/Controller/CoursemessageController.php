@@ -23,10 +23,10 @@ final class CoursemessageController extends BaseController
     private function read(): array
     {
         if (strtoupper($this->input->getMethod()) !== 'POST') {
-            throw new \RuntimeException(Text::_('COM_JLMS_METHOD_NOT_ALLOWED'), 405);
+            throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
         }
         if (!$this->checkToken('post', false)) {
-            throw new \RuntimeException(Text::_('JINVALID_TOKEN_NOTICE'), 403);
+            throw new \RuntimeException('JINVALID_TOKEN_NOTICE', 403);
         }
         if ((int)$this->input->server->get('CONTENT_LENGTH', 0, 'UINT') > 65536) {
             throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 413);
@@ -151,7 +151,10 @@ final class CoursemessageController extends BaseController
             $key = 'COM_JLMS_INVALID_INPUT';
             $code = 400;
         }
-        if (in_array($code, [400,401,403,404,409,413,422], true) && preg_match('/\ACOM_JLMS_[A-Z_]+\z/D', $key)) {
+        if (
+            in_array($code, [400,401,403,404,405,409,413,422], true)
+            && (preg_match('/\ACOM_JLMS_[A-Z_]+\z/D', $key) || $key === 'JINVALID_TOKEN_NOTICE')
+        ) {
             throw new \RuntimeException(Text::_($key), $code);
         }
         \Joomla\CMS\Log\Log::add('Course communication failed; correlation='
