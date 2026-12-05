@@ -626,6 +626,24 @@ $again = $service->detail($guest, 'en-GB', $pathwayId);
 $after = (int)$db->setQuery('SELECT COUNT(*) FROM #__jlms_enrollments WHERE user_id=' . (int)$operator->id
     . ' AND course_id=' . (int)$courseId)->loadResult();
 $check($before === $after, 'reading a pathway never changes enrollment or access');
+// ISC-08: a publicly visible pathway is not an entitlement to its courses.
+$pathwayEnrollmentRows = static fn(): array => $db->setQuery(
+    'SELECT * FROM #__jlms_enrollments WHERE course_id IN (' . (int) $courseId
+        . ',' . (int) $hiddenCourseId . ') ORDER BY id'
+)->loadAssocList();
+$pathwayBefore = $pathwayEnrollmentRows();
+$guestAccess = $service->detail($guest, 'en-GB', $pathwayId);
+$pathwayDenied = false;
+try {
+    $component->getLearningService()->start($guest, 'en-GB', $courseId, bin2hex(random_bytes(16)));
+} catch (RuntimeException $error) {
+    $pathwayDenied = in_array($error->getCode(), [401, 403, 404], true);
+}
+$check(
+    $guestAccess['courses'][0]['access'] === 'restricted'
+    && $pathwayDenied && $pathwayEnrollmentRows() === $pathwayBefore,
+    'ISC-08 public pathway never grants enrollment or protected course access'
+);
 $rejected = ['id' => 0,'revision' => 1,'title' => 'Rejected pathway','alias'
     => 'rejected-ci-pathway','description' => '','catid' => $categoryId,
     'access' => 1,'language' => '*','state' => 1,'courses' => [['course_id' => $courseId,'ordering'
