@@ -8,7 +8,7 @@ I conteggi di [REQUIREMENTS_RECONCILIATION.json](REQUIREMENTS_RECONCILIATION.jso
 
 Le tre dimensioni sono indipendenti:
 
-- **Stato implementazione**: Non iniziata / Parziale / Completata nel sottoinsieme approvato per 1.0.0. Non trasformare automaticamente Parziale in Completata soltanto perché la CI passa.
+- **Stato implementazione**: Non iniziata / Parziale / Completata nel sottoinsieme approvato per 1.0.0. Non trasformare automaticamente Parziale in Completata soltanto perché la CI passa. Una volta accertata l'assenza di residui software, registrare **Completata** anche se `Accettazione Joomla` è `Non eseguita` o la copertura automatica non è integrale. I criteri ambientali (configurazioni, prestazioni, hosting, collaudi) non devono abbassare l'indicatore di sviluppo quando il comportamento software è dimostrato; conservare tali verifiche nelle colonne dedicate. Una funzionalità richiesta ma non distribuita resta invece una lacuna software, anche se la CI esistente è verde. Non riscrivere il perimetro approvato per eliminare una lacuna.
 - **Verifica automatica**: Non eseguita / Superata / Fallita, con copertura ed evidenza specifiche. Una vecchia esecuzione CI non prova il codice appena modificato.
 - **Accettazione Joomla**: Non eseguita / Parziale / Superata / Fallita. Superata richiede un report esplicito del testbook ed evidenza associata; non è dedotta da una PR o da un test fixture.
 
@@ -104,7 +104,7 @@ alle evidenze automatiche e all'accettazione manuale Joomla.I conteggi di [REQUI
 
 Le tre dimensioni sono indipendenti:
 
-- **Stato implementazione**: Non iniziata / Parziale / Completata nel sottoinsieme approvato per 1.0.0. Non trasformare automaticamente Parziale in Completata soltanto perché la CI passa.
+- **Stato implementazione**: Non iniziata / Parziale / Completata nel sottoinsieme approvato per 1.0.0. Non trasformare automaticamente Parziale in Completata soltanto perché la CI passa. Una volta accertata l'assenza di residui software, registrare **Completata** anche se `Accettazione Joomla` è `Non eseguita` o la copertura automatica non è integrale. I criteri ambientali (configurazioni, prestazioni, hosting, collaudi) non devono abbassare l'indicatore di sviluppo quando il comportamento software è dimostrato; conservare tali verifiche nelle colonne dedicate. Una funzionalità richiesta ma non distribuita resta invece una lacuna software, anche se la CI esistente è verde. Non riscrivere il perimetro approvato per eliminare una lacuna.
 - **Verifica automatica**: Non eseguita / Superata / Fallita, con copertura ed evidenza specifiche. Una vecchia esecuzione CI non prova il codice appena modificato.
 - **Accettazione Joomla**: Non eseguita / Parziale / Superata / Fallita. Superata richiede un report esplicito del testbook ed evidenza associata; non è dedotta da una PR o da un test fixture.
 
