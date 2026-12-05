@@ -407,7 +407,7 @@ final class MaterialService
                          $availability['publish_up'], 'publish_down' => $availability['publish_down'],
                     'revision' => (int) $attachment->revision + 1, 'modified_by' => (int) $actor->id
                         , 'modified_at' => $now];
-                $this->db->updateObject('#__jlms_attachments', $update, 'id');
+                $this->db->updateObject('#__jlms_attachments', $update, 'id', true);
                 $id = $replaceId;
             } else {
                 $q = $this->db->createQuery()
@@ -573,19 +573,13 @@ final class MaterialService
                 if ($preview === '1' && $link->lesson_id !== null) {
                     $this->assertPublicPreviewLesson((int) $link->course_version_id, (int) $link->lesson_id);
                 }
-                $availability = array_key_exists('publish_up', $input) || array_key_exists('publish_down', $input)
-                    ? MaterialAvailability::normalize(
-                        $input['publish_up'] ?? $link->publish_up,
-                        $input['publish_down'] ?? $link->publish_down,
-                        CourseSchedule::read($course)['timezone']
-                    )
-                    : ['publish_up' => $link->publish_up, 'publish_down' => $link->publish_down];
+                $availability = MaterialAvailability::merge($input, $link, CourseSchedule::read($course)['timezone']);
                 $update = (object) ['id' => $id, 'title' => trim($title), 'description' => $description
                     , 'state' => (int) $state, 'preview' => (int) $preview,
                     'publish_up' => $availability['publish_up'], 'publish_down' => $availability['publish_down'],
                     'ordering' => (int) $order, 'revision' => (int) $link->revision + 1, 'modified_by' =>
                          (int) $actor->id, 'modified_at' => gmdate('Y-m-d H:i:s')];
-                $this->db->updateObject('#__jlms_attachments', $update, 'id');
+                $this->db->updateObject('#__jlms_attachments', $update, 'id', true);
             } else {
                 throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
             }
