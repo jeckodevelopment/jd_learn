@@ -181,7 +181,9 @@ try:
  access=json.loads((root.parent/'learning-fixture.json').read_text())
  subprocess.run(['php','tests/joomla-learning.php',str(root),'revoke',str(access['http_user_id']),str(access['group_id'])],check=True,capture_output=True)
  try:
-  request(student,endpoint('submit'),submit,expected=403)
+  _,denied=request(student,endpoint('submit'),submit,expected=403)
+  expect(json.loads(denied)['data']['code']=='COM_JLMS_LEARNING_DENIED','STA-03 JSON revocation reason')
+  request(student,path.replace('view=quiz','view=classroom'),expected=403)
   _,revoked_history=request(student,historical,expected=403)
   expect('PRIVATE_CORRECT_EXPLANATION' not in revoked_history,'EDGE-11: revoked historical URL leaks no feedback')
  finally:subprocess.run(['php','tests/joomla-learning.php',str(root),'grant',str(access['http_user_id']),str(access['group_id'])],check=True,capture_output=True)
