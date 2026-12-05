@@ -745,10 +745,12 @@ attemptReject(
 );
 $service->mutate($student, 'en-GB', $enrollment, $subset, $validationId, 1, attemptKey(), '{}', true);
 // STA-02: no temporal grace without a timer.
+$previousEnd = $db->setQuery('SELECT ends_at FROM #__jlms_enrollments WHERE id=' . $enrollment)->loadResult();
+$originalUntimedEnd = $now + 10;
+$setWindow('#__jlms_enrollments', $enrollment, 'ends_at', gmdate('Y-m-d H:i:s', $originalUntimedEnd));
 $untimedAttempt = $service->start($student, 'en-GB', $enrollment, $untimed, attemptKey());
 $untimedId = $untimedAttempt['attempt']['id'];
 attemptExpect($untimedAttempt['attempt']['deadline'] === null, 'STA-02 untimed quiz has no timer');
-$previousEnd = $db->setQuery('SELECT ends_at FROM #__jlms_enrollments WHERE id=' . $enrollment)->loadResult();
 try {
     $setWindow('#__jlms_enrollments', $enrollment, 'ends_at', gmdate('Y-m-d H:i:s', time() - 1));
     $assertCause(
@@ -773,7 +775,18 @@ attemptExpect(
     $service->state($student, 'en-GB', $enrollment, $untimed)['attempt']['revision'] === 1,
     'STA-02 denied untimed mutation preserves revision'
 );
-$service->mutate($student, 'en-GB', $enrollment, $untimed, $untimedId, 1, attemptKey(), '{}', true);
+$now = $originalUntimedEnd;
+$assertCause(
+    fn() => $service->state($student, 'en-GB', $enrollment, $untimed),
+    403,
+    'COM_JLMS_LEARNING_WINDOW'
+);
+$assertCause(
+    fn() => $service->mutate($student, 'en-GB', $enrollment, $untimed, $untimedId, 1, attemptKey(), '{}', true),
+    403,
+    'COM_JLMS_LEARNING_WINDOW'
+);
+// STA-02 the original untimed boundary is not extended by subsequent calendar edits.
 // Separate user for timer grace and native scheduler execution; no test mutates a customer's site.
 $otherEnrollment = $learning->start($other, 'en-GB', $course, bin2hex(random_bytes(16)));
 $a = $service->start($other, 'en-GB', $otherEnrollment, $lesson, attemptKey());
