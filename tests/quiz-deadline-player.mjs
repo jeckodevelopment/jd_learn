@@ -18,7 +18,7 @@ try{
  const form={querySelectorAll:s=>s==='[data-question-id]'?[field]:[],addEventListener:(e,cb)=>events.set(e,cb)};
  const nodes={'jlms-quiz':{},'jlms-quiz-form':form,'jlms-quiz-status':{textContent:''},'jlms-quiz-timer':{textContent:''},'jlms-quiz-warning':{textContent:'Old warning'},'jlms-quiz-extension':{textContent:''},'jlms-quiz-duration':{textContent:'60'},'jlms-quiz-save':{addEventListener:(e,cb)=>events.set('save',cb)}};
  let phase='extend';globalThis.fetch=async(url,options)=>{
-  requests.push({url:String(url),options});const post=options.method==='POST';
+  requests.push({url:String(url),options});const post=options.method==='POST' && new URL(String(url), 'https://example.invalid').pathname !== '/state';
   const attempt={id:1,state:'open',started_at:1000,deadline:1180,revision:post?2:(phase==='conflict'?3:1)};
   return {status:200,ok:true,json:async()=>({data:{server_now:post?1061:1060,time_seconds:180,extension_seconds:120,attempt,questions:[]}})};
  };
@@ -28,8 +28,10 @@ try{
  input.checked=true;assert.equal(warning().prevented,true); // Browser warns before an unsaved edit is lost.
  // An unsaved answer must survive learning that the manager extended the deadline.
  await intervals.find(x=>x.delay===1000).callback();
- assert.equal(requests.length,1);assert.equal(new URL(requests[0].url).searchParams.get('compact'),'1');
- assert.equal(requests[0].options.method,undefined);assert.equal(input.checked,true);
+ assert.equal(requests.length,1);assert.equal(new URLSearchParams(requests[0].options.body).get('compact'),'1');
+ assert.equal(new URLSearchParams(requests[0].options.body).get('csrf'),'1');
+ assert.equal(new URLSearchParams(requests[0].options.body).has('answers_json'),false);
+ assert.equal(requests[0].options.method,'POST');assert.equal(input.checked,true);
  assert.equal(nodes['jlms-quiz-duration'].textContent,'180');assert.equal(nodes['jlms-quiz-warning'].textContent,'');
  assert.match(nodes['jlms-quiz-extension'].textContent,/120/);assert.equal(moves.length,0);
  await events.get('save')();const body=new URLSearchParams(requests[1].options.body);
