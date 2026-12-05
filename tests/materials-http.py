@@ -127,7 +127,8 @@ try:
  upload('notes.txt',b'Course notes\n',expected=503)
  configure(material_storage_root=str(private),material_max_mib=1)
  for scope in (0,fixture['lesson_id']):
-  before_files=files();before_blobs=set(private.iterdir())
+  before_files=files()
+  before_blobs=set(private.iterdir())
   upload('too-large.txt',b'x'*(1048576+1),lesson=scope,expected=413)
   expect(files()==before_files and set(private.iterdir())==before_blobs,'Oversized upload changes neither attachments nor private storage')
   upload('boundary.txt',b'x'*1048575+b'\n','Boundary size',lesson=scope)
@@ -136,7 +137,8 @@ try:
   act_material('delete',boundary_file['id'])
  configure(material_max_mib=20)
  for scope in (0,fixture['lesson_id']):
-  before_files=files();before_blobs=set(private.iterdir())
+  before_files=files()
+  before_blobs=set(private.iterdir())
   # PHP file-size and entire multipart body limits are independent.
   for length in (2097153,3145729):
    upload('php-too-large.txt',b'x'*(length-1)+b'\n',lesson=scope,expected=413)
@@ -360,7 +362,8 @@ try:
  command('configure',json.dumps({'material_scan_required':0}))
  # MAT-01/02: native working copy, independent preview flags and actual second pages.
  copied=json.loads(command('pagination-draft'))
- new_version=copied['version'];new_lesson=copied['lesson']
+ new_version=copied['version']
+ new_lesson=copied['lesson']
  new_preview='/administrator/index.php?option=com_jlms&view=coursepreview&id='+str(fixture['course_id'])+'&version_id='+str(new_version)+'&lesson_id='+str(new_lesson)
  _,first_editor,_=request(admin,new_preview)
  expect(b'MAT course page 01' in first_editor and b'MAT lesson page 01' in first_editor
