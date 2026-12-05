@@ -276,6 +276,23 @@ if ($mode === 'cleanup') {
         $db->insertObject('#__jlms_assets', $asset, 'id');
         return [(int)$asset->id,$blob];
     };
+    // Age actual referenced assets beyond the retention threshold: historical
+    // references, rather than a recent creation date, must protect them.
+    $referenced = $db->setQuery(
+        'SELECT DISTINCT f.id, f.storage_key, f.created_at FROM #__jlms_assets AS f '
+        . 'JOIN #__jlms_attachments AS a ON a.asset_id = f.id WHERE a.course_version_id='
+        . (int) $fixture['version_id'] . " AND f.storage = 'local'"
+    )->loadObjectList();
+    if (!$referenced) {
+        throw new \RuntimeException('Expected referenced material assets in cleanup fixture');
+    }
+    foreach ($referenced as $asset) {
+        $aged = (object) [
+            'id' => (int) $asset->id,
+            'created_at' => gmdate('Y-m-d H:i:s', time() - 96 * 3600),
+        ];
+        $db->updateObject('#__jlms_assets', $aged, 'id');
+    }
     [$expiredId,$expiredBlob] = $createOrphan(96);
     [$retainedId,$retainedBlob] = $createOrphan(30);
     $app->bootComponent('com_scheduler');
@@ -349,6 +366,13 @@ if ($mode === 'cleanup') {
             . (int) $fixture['version_id'])->loadResult() !== $attached
     ) {
         throw new \RuntimeException('CORE-19: cleanup retry and replay must preserve retained and attached assets.');
+    }
+    foreach ($referenced as $asset) {
+        if (!$exists((int) $asset->id) || !is_file($rootPath . DIRECTORY_SEPARATOR . $asset->storage_key)) {
+            throw new \RuntimeException('MAT-06: aged referenced assets must survive scheduled cleanup and replay');
+        }
+        $original = (object) ['id' => (int) $asset->id, 'created_at' => $asset->created_at];
+        $db->updateObject('#__jlms_assets', $original, 'id');
     }
     $db->setQuery('DELETE FROM #__jlms_assets WHERE id=' . $retainedId)->execute();
     @unlink($retainedBlob);
@@ -453,7 +477,7 @@ if ($mode === 'learner-material-snapshot') {
         throw new \RuntimeException('Material snapshot requires the disposable learner enrollment');
     }
     $progress = $db->setQuery('SELECT * FROM #__jlms_lesson_progress WHERE enrollment_id='
-        . $id . ' ORDER BY id')->loadAssocList();
+        . $id . ' ORDER BY lesson_id')->loadAssocList();
     $sessions = $db->setQuery('SELECT * FROM #__jlms_progress_sessions WHERE enrollment_id='
         . $id . ' ORDER BY id')->loadAssocList();
     echo json_encode([$enrollment, $progress, $sessions], JSON_THROW_ON_ERROR) . PHP_EOL;
