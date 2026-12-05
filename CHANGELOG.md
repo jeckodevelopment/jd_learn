@@ -1,3 +1,5 @@
+**JD Learn 0.70.5-dev — HTTP-01–06:** lotto unitario: inventario 120 task MVC, protezione cache amministrativa, POST/CSRF espliciti sui form nativi, errori JSON con correlazione, redazione errori, regressioni HTTP su richieste negate senza mutazioni e race di prima iscrizione. CI candidata e accettazione manuale pendenti.
+
 **JD Learn 0.70.4-dev — HTTP-03/05:** gli errori JSON di `lesson.begin` e `audio.save` includono un identificativo di correlazione generato dal server, coerente con video e quiz. I log interni degli errori inattesi usano lo stesso identificativo senza esporre eccezioni. Regressioni HTTP 403/405/413; CI e collaudo pendenti.
 
 **JD Learn 0.70.3-dev — CORE-13:** distinguere i menu nativi Pagina docente e Corsi di un docente anche a parità di ID; preservare il layout nel selettore lingua. Regressioni su menu autorizzati, layout, URL diretti, breadcrumb e corsi visibili. CI e collaudo manuale pendenti; la riconciliazione del criterio all_routes richiede gli esiti effettivi.
