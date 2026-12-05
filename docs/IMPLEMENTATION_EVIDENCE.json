@@ -16739,6 +16739,50 @@
         ]
       },
       "note": "242 probe per DB, 85 learning, 31 learning HTTP, 91 quiz HTTP, 34 quiz deadline, 126 categorie per DB; ClamAV avviato su un ambiente, artefatto su un ambiente. Accettazione manuale distinta."
+    },
+    {
+      "requirement": "JOO-02",
+      "pull_request": 1258,
+      "merged_commit": "13ca8d5eec02c560e2abe59502250c5940e5536e",
+      "ci": {
+        "run_id": 47464814369,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47464814369",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "72 prove HTTP nelle quattro coppie PHP/database; 6 viewport Chromium. Accettazione manuale separata."
     }
   ],
   "latest_feature": {
