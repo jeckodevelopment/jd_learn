@@ -4,7 +4,6 @@
 
 declare(strict_types=1);
 
-
 $root = realpath($argv[1] ?? '');
 $zip = realpath($argv[2] ?? '');
 if (!$root || !$zip || getenv('JLMS_TEST_DISPOSABLE') !== '1') {
