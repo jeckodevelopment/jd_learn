@@ -1,3 +1,9 @@
+## 5 dicembre 2026 — MAT-01–05: evidenze post-merge
+
+[PR #1271](https://github.com/jeckodevelopment/jd_learn/pull/1271) integrata in main con merge `801d42eb56c5abe6e03032e293dba483aec1780c`; candidato `4e04058f165691a84f971a7cbc0b3cb464f0c8a7`, [CI finale verde](https://github.com/jeckodevelopment/jd_learn/actions/runs/47548506267) e [gate CSV verde](https://github.com/jeckodevelopment/jd_learn/actions/runs/47548506216). Paginazione e limiti software nei due ambiti, flag e versioni verificati; soglie e scanner effettivi restano collaudi ambientali.
+
+[PR #1272](https://github.com/jeckodevelopment/jd_learn/pull/1272) integrata in main con squash `a521d7dcd5e396208fb73d949c3b5007d3449e7b`; candidato `ca3ff960150a507a66e5e119e61f11c806175068`, [CI finale 6/6 verde](https://github.com/jeckodevelopment/jd_learn/actions/runs/47550620267) e [gate CSV verde](https://github.com/jeckodevelopment/jd_learn/actions/runs/47550616259). Il retry del job PHP 8.4/MySQL dopo HTTP 500 del download lingua italiano è riuscito sul medesimo candidato. [Pacchetto 0.70.15-dev](https://github.com/jeckodevelopment/jd_learn/actions/runs/47550620267/artifacts/15945847531) (estrarre una volta, ZIP interno `pkg_jlms-0.70.15-dev.zip`, SHA-256 `2e15683c2398f484ba7c09bb19e2af6ff20298cb402732e99887f25536c5b3df`). Nessuna accettazione manuale attribuita.
+
 ## 28 novembre 2026 — CORE-13: associazioni lingua dei profili docente ([PR #1108 integrata](https://github.com/jeckodevelopment/jd_learn/pull/1108))
 
 Merge squash: `4c62e390bbae51e2268f67754effc2f0d2003f4b`. Il gestore Joomla Associazioni multilingua include il tipo `com_jlms.teacher`; l'helper pubblico restituisce soltanto profili tradotti visibili per lingua, pubblicazione, ACL e categoria. Il contratto sui tipi nativi è stato aggiornato. Guide, registro requisiti e audit funzionale sono allineati.
