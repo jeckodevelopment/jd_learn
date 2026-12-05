@@ -9827,7 +9827,9 @@
           "tests/joomla-video.php",
           "tests/quiz-attempts-http.py",
           "tests/joomla-quiz-deadline.php",
-          "tests/joomla-manual-enrollment.php"
+          "tests/joomla-manual-enrollment.php",
+          "component/administrator/src/Application/LearningService.php",
+          "component/administrator/src/Application/QuizAttemptService.php"
         ],
         "review": {
           "reason": "Replay idempotenti in quiz e video, ammissione ripetuta, settlement esplicito di scadenza idempotente e revoca che prevale sul replay. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
@@ -9836,7 +9838,9 @@
             "tests/joomla-video.php#identical batch replay",
             "tests/quiz-attempts-http.py#HTTP submit replay idempotent",
             "tests/joomla-quiz-deadline.php#HTTP-04 explicit expiry settlement is idempotent",
-            "tests/joomla-manual-enrollment.php#revoked operator cannot replay"
+            "tests/joomla-manual-enrollment.php#revoked operator cannot replay",
+            "component/administrator/src/Application/LearningService.php#private function transaction",
+            "component/administrator/src/Application/QuizAttemptService.php#public function state("
           ]
         }
       },
@@ -9846,14 +9850,16 @@
         "status": "implemented",
         "evidence": [
           "tests/joomla-learning.php",
-          "tests/joomla-manual-enrollment.php"
+          "tests/joomla-manual-enrollment.php",
+          "component/administrator/src/Application/LearningService.php"
         ],
         "review": {
           "reason": "Race della prima ammissione con chiavi indipendenti e completamenti concorrenti senza duplicazioni; capacità edizione verificata da due processi. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
             "tests/joomla-learning.php#HTTP-04 concurrent admission returns one enrollment across independent keys",
             "tests/joomla-learning.php#concurrent duplicate completion counts once and rounds down",
-            "tests/joomla-manual-enrollment.php#simultaneous capacity boundary cannot overbook"
+            "tests/joomla-manual-enrollment.php#simultaneous capacity boundary cannot overbook",
+            "component/administrator/src/Application/LearningService.php#First transactional read: same serialization point as manual admission."
           ]
         }
       },
@@ -9865,7 +9871,9 @@
           "tests/joomla-learning.php",
           "tests/joomla-manual-enrollment.php",
           "tests/http-core-contracts.py",
-          "tests/joomla-quiz-deadline.php"
+          "tests/joomla-quiz-deadline.php",
+          "component/administrator/src/Application/LearningService.php",
+          "component/administrator/src/Application/QuizAttemptService.php"
         ],
         "review": {
           "reason": "Rollback su chiave conflittuale e fallimento audit, consistenza delle mutazioni ritentate e assenza di variazioni persistite sulle richieste negate. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
@@ -9873,7 +9881,9 @@
             "tests/joomla-learning.php#conflicting start rolls back new enrollment",
             "tests/joomla-manual-enrollment.php#audit failure rolls back subject enrollment and receipt",
             "tests/http-core-contracts.py#HTTP rejected requests changed persisted JD Learn state",
-            "tests/joomla-quiz-deadline.php#HTTP-04 explicit expiry settlement is idempotent"
+            "tests/joomla-quiz-deadline.php#HTTP-04 explicit expiry settlement is idempotent",
+            "component/administrator/src/Application/LearningService.php#private function transaction",
+            "component/administrator/src/Application/QuizAttemptService.php#public function state("
           ]
         }
       }

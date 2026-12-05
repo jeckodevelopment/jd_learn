@@ -1893,15 +1893,20 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/quiz-attempts-http.py#HTTP submit replay idempotent](../tests/quiz-attempts-http.py)
   - [tests/joomla-quiz-deadline.php#HTTP-04 explicit expiry settlement is idempotent](../tests/joomla-quiz-deadline.php)
   - [tests/joomla-manual-enrollment.php#revoked operator cannot replay](../tests/joomla-manual-enrollment.php)
+  - [component/administrator/src/Application/LearningService.php#private function transaction](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#public function state(](../component/administrator/src/Application/QuizAttemptService.php)
 - `HTTP-04/criterion_02` — Scritture concorrenti non creano iscrizioni o progressi duplicati. Race della prima ammissione con chiavi indipendenti e completamenti concorrenti senza duplicazioni; capacità edizione verificata da due processi. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
   - [tests/joomla-learning.php#HTTP-04 concurrent admission returns one enrollment across independent keys](../tests/joomla-learning.php)
   - [tests/joomla-learning.php#concurrent duplicate completion counts once and rounds down](../tests/joomla-learning.php)
   - [tests/joomla-manual-enrollment.php#simultaneous capacity boundary cannot overbook](../tests/joomla-manual-enrollment.php)
+  - [component/administrator/src/Application/LearningService.php#First transactional read: same serialization point as manual admission.](../component/administrator/src/Application/LearningService.php)
 - `HTTP-04/criterion_03` — Errori e retry preservano lo stato consistente dell'oggetto. Rollback su chiave conflittuale e fallimento audit, consistenza delle mutazioni ritentate e assenza di variazioni persistite sulle richieste negate. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
   - [tests/joomla-learning.php#conflicting start rolls back new enrollment](../tests/joomla-learning.php)
   - [tests/joomla-manual-enrollment.php#audit failure rolls back subject enrollment and receipt](../tests/joomla-manual-enrollment.php)
   - [tests/http-core-contracts.py#HTTP rejected requests changed persisted JD Learn state](../tests/http-core-contracts.py)
   - [tests/joomla-quiz-deadline.php#HTTP-04 explicit expiry settlement is idempotent](../tests/joomla-quiz-deadline.php)
+  - [component/administrator/src/Application/LearningService.php#private function transaction](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#public function state(](../component/administrator/src/Application/QuizAttemptService.php)
 - `HTTP-05/criterion_01` — Le risposte HTTP core non espongono segreti né risorse protette. Proiezioni JSON ridotte in errore, risorse protette non raggiungibili direttamente, isolamento tra proprietari, nessun accesso al file privato su URL diretto. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
   - [tests/learning-http.py#HTTP-03/05 JSON error exposes only code and opaque server correlation ID](../tests/learning-http.py)
   - [tests/materials-http.py#request(guest,'/private-materials/'](../tests/materials-http.py)
