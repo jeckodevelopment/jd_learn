@@ -445,9 +445,24 @@ if ($mode === 'preview-scope') {
     echo "preview scope passed\n";
     exit(0);
 }
+if ($mode === 'learner-material-snapshot') {
+    $id = (int) ($argv[3] ?? 0);
+    $fixture = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
+    $enrollment = $db->setQuery('SELECT * FROM #__jlms_enrollments WHERE id=' . $id)->loadAssoc();
+    if (!$enrollment || (int) $enrollment['user_id'] !== (int) $fixture['http_user_id']) {
+        throw new \RuntimeException('Material snapshot requires the disposable learner enrollment');
+    }
+    $progress = $db->setQuery('SELECT * FROM #__jlms_lesson_progress WHERE enrollment_id='
+        . $id . ' ORDER BY id')->loadAssocList();
+    $sessions = $db->setQuery('SELECT * FROM #__jlms_progress_sessions WHERE enrollment_id='
+        . $id . ' ORDER BY id')->loadAssocList();
+    echo json_encode([$enrollment, $progress, $sessions], JSON_THROW_ON_ERROR) . PHP_EOL;
+    exit(0);
+}
 if ($mode === 'inspect') {
     $fixture = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
-    $rows = $db->setQuery(('SELECT a.id, a.title, a.lesson_id, a.preview, a.asset_id, '
+    $rows = $db->setQuery(('SELECT a.id, a.title, a.lesson_id, a.preview, a.asset_id, a.description, a.ordering, '
+        . 'a.state, a.publish_up, a.publish_down, a.revision, '
         . 'f.status, f.storage_key, f.sha256, f.scan_json FROM '
         . '#__jlms_attachments AS a JOIN #__jlms_assets AS f ON '
         . 'f.id=a.asset_id WHERE a.course_version_id=') . (int)$fixture['version_id'] . ' ORDER BY a.id')
