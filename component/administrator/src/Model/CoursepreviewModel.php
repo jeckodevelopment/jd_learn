@@ -96,7 +96,14 @@ final class CoursepreviewModel extends BaseModel
                     'body' => $filter->clean((string) $record->body, 'html'),
                 ];
                 $lesson->preview_materials = $app->bootComponent('com_jlms')->getMaterialService()
-                    ->previewLists($actor, $courseId, $versionId, $lessonId);
+                    ->previewLists(
+                        $actor,
+                        $courseId,
+                        $versionId,
+                        $lessonId,
+                        $input->getInt('course_material_page'),
+                        $input->getInt('lesson_material_page')
+                    );
             }
         } catch (\DomainException $error) {
             $denied = $error->getMessage() === 'JERROR_ALERTNOAUTHOR';

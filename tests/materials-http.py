@@ -125,7 +125,14 @@ try:
  configure(material_storage_root=str(root/'images'))
  upload('notes.txt',b'Course notes\n',expected=503)
  configure(material_storage_root=str(private),material_max_mib=1)
- upload('too-large.txt',b'x'*(1048576+1),expected=413)
+ for scope in (0,fixture['lesson_id']):
+  before_files=files();before_blobs=set(private.iterdir())
+  upload('too-large.txt',b'x'*(1048576+1),lesson=scope,expected=413)
+  expect(files()==before_files and set(private.iterdir())==before_blobs,'Oversized upload changes neither attachments nor private storage')
+  upload('boundary.txt',b'x'*1048575+b'\n','Boundary size',lesson=scope)
+  boundary_file=next(row for row in files() if row['title']=='Boundary size')
+  expect((private/boundary_file['storage_key']).stat().st_size==1048576,'Exact configured limit is accepted in each scope')
+  act_material('delete',boundary_file['id'])
  configure(material_max_mib=20)
  upload('notes.txt',b'OLD_PRIVATE_NOTES\n','Course handout')
  first=files()[0];old_key=first['storage_key'];old_hash=first['sha256']
@@ -214,6 +221,9 @@ try:
  _,preview_page,_=request(admin,preview_url)
  expect(b'id="jlms-preview-course-materials"' in preview_page and b'Course handout' in preview_page and b'Public sample' not in preview_page and b'Future public sample' not in preview_page,
   'Student-style editorial preview shows available course materials for a text lesson, excluding public-only and future assets')
+ _,last_editorial_page,_=request(admin,preview_url+'&course_material_page=10000&lesson_material_page=10000')
+ expect(b'Course handout' in last_editorial_page and b'Public sample' not in last_editorial_page,
+        'Out-of-range editorial material pages clamp without exposing public-only attachments')
  public_files={row['title']:row for row in files()}
  command('set-lesson-kind','document')
  lesson_preview='/index.php?option=com_jlms&view=lessonpreview&course_id='+str(fixture['course_id'])+'&lesson_id='+str(fixture['lesson_id'])
@@ -222,6 +232,9 @@ try:
  request(guest,lesson_preview+'x',expected=404)
  expect(b'Lesson public sample' in document_preview and b'Public sample' not in document_preview,
   'Anonymous document lesson preview lists only its explicitly public attachment')
+ _,last_lesson_preview,_=request(guest,lesson_preview+'&lesson_material_page=10000')
+ expect(b'Lesson public sample' in last_lesson_preview and b'Course handout' not in last_lesson_preview,
+        'Out-of-range public lesson material page clamps without exposing private attachments')
  document_link=re.search(rb'href="([^"]*task=attachment\.publiclessonpreview[^"]*)"',document_preview)
  expect(document_link is not None,'Document lesson preview links through the public sample delivery action')
  document_path=urlparse(unescape(document_link.group(1).decode())).path+'?'+urlparse(unescape(document_link.group(1).decode())).query

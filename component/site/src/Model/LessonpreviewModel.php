@@ -34,7 +34,12 @@ final class LessonpreviewModel extends ItemModel
             $lesson
         );
         $materials = $app->bootComponent('com_jlms')->getMaterialService()
-            ->publicLessonPreviewList($courseId, (int) $course->current_version_id, $lessonId);
+            ->publicLessonPreviewList(
+                $courseId,
+                (int) $course->current_version_id,
+                $lessonId,
+                $app->getInput()->getInt('lesson_material_page')
+            );
         return ['course' => $course, 'lesson' => $lesson, 'materials' => $materials];
     }
 }

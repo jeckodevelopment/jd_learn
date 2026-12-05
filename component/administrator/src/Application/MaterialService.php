@@ -200,8 +200,9 @@ final class MaterialService
     }
 
     /** Public samples explicitly attached to one public text or document lesson. */
-    public function publicLessonPreviewList(int $courseId, int $versionId, int $lessonId): array
+    public function publicLessonPreviewList(int $courseId, int $versionId, int $lessonId, int $page = 0): array
     {
+        $page = max(0, min(10000, $page));
         $now = gmdate('Y-m-d H:i:s');
         $published = 'published';
         $q = $this->db->createQuery()->from('#__jlms_attachments AS a')
@@ -221,9 +222,11 @@ final class MaterialService
             ->bind(':version', $versionId, ParameterType::INTEGER)->bind(':lesson', $lessonId, ParameterType::INTEGER)
             ->bind(':nowUp', $now)->bind(':nowDown', $now);
         $total = (int) $this->db->setQuery((clone $q)->select('COUNT(*)'))->loadResult();
+        $page = min($page, max(0, (int) ceil($total / 20) - 1));
         $items = $this->db->setQuery((clone $q)->select(('a.id, a.title, a.description, a.ordering, '
-            . 'f.original_name, f.mime_type, f.byte_size'))->order('a.ordering, a.id'), 0, 20)->loadObjectList();
-        return ['items' => $items, 'total' => $total, 'page' => 0, 'limit' => 20];
+            . 'f.original_name, f.mime_type, f.byte_size'))->order('a.ordering, a.id'), $page * 20, 20)
+            ->loadObjectList();
+        return ['items' => $items, 'total' => $total, 'page' => $page, 'limit' => 20];
     }
 
     /** Public delivery is gated by catalog visibility and the selected text or document lesson. */
@@ -254,17 +257,24 @@ final class MaterialService
     }
 
     /** Available course files for any lesson and lesson files for document/audio editorial previews. */
-    public function previewLists(User $identity, int $courseId, int $versionId, int $lessonId): array
-    {
+    public function previewLists(
+        User $identity,
+        int $courseId,
+        int $versionId,
+        int $lessonId,
+        int $coursePage = 0,
+        int $lessonPage = 0
+    ): array {
+
         $this->author($identity, $courseId, $versionId);
         $lesson = $this->row('lessons', $lessonId);
         if ((int) $lesson->course_version_id !== $versionId) {
             throw new \RuntimeException('COM_JLMS_RESOURCE_NOT_FOUND', 404);
         }
         $lessonItems = in_array($lesson->kind, ['document', 'audio'], true)
-            ? $this->listing($versionId, $lessonId, 0, false)
+            ? $this->listing($versionId, $lessonId, $lessonPage, false)
             : ['items' => [], 'total' => 0, 'page' => 0, 'limit' => 20];
-        return ['course' => $this->listing($versionId, null, 0, false), 'lesson' => $lessonItems];
+        return ['course' => $this->listing($versionId, null, $coursePage, false), 'lesson' => $lessonItems];
     }
 
     /** Serve only an attachment linked to this course version and the selected lesson/course. */

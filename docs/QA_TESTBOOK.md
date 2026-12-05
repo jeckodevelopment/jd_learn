@@ -3521,3 +3521,8 @@ Stato: test automatici della prima tranche in CI; collaudo operativo Joomla in a
 - Verificare admission idempotente, lease con fencing, checkpoint, retry e replay audit dopo commit.
 - Verificare recupero selettivo solo degli asset anomali e rigenerazione completa esplicita; escludere pending e revocati.
 - Confermare che la seconda tranche applichi ACL fresca, CSRF, conferma esplicita e stato paginato senza esporre PII nei log.
+
+
+## MAT-01–03 — paginazione anteprime e limiti upload (0.70.15-dev)
+
+Stato: In attesa. Su Joomla disposable, creare almeno 21 materiali di corso e 21 della stessa lezione; verificare pagina iniziale, successiva, precedente e offset oltre l’ultima in gestione, aula e anteprime. Selezionare solo una parte per la preview pubblica e verificare che file privati e versioni non correnti non compaiano né siano consegnati. Impostare 1 MiB e caricare file di testo validi di 1 MiB e 1 MiB + 1 byte in entrambi gli ambiti: il primo è accettato entro le soglie PHP, il secondo è rifiutato, senza collegamento o blob. Ripetere con upload_max_filesize e post_max_size inferiori al limite JD Learn su hosting supportati, registrando configurazione e risultato. Non dedurre il collaudo reale dalla CI.
