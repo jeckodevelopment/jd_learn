@@ -11,6 +11,10 @@ Override Joomla: `templates/NOME/html/com_jlms/courses/default.php`; preservare 
 
 Aggiornare questa guida a ogni introduzione/modifica di stili e layout. Non modificare i file del core o del componente installato per una personalizzazione del sito.
 
+## Stile essenziale e template indipendenti (JOO-02)
+
+Un template può personalizzare le variabili sulla radice della vista, per esempio `#jlms-courses { --jlms-color-text: #123456; --jlms-color-surface: #eaf1f8; --jlms-radius: 1rem; font-family: serif; }`. Per uno stile essenziale il layout override può disattivare il solo foglio grafico tramite `$this->getDocument()->getWebAssetManager()->disableStyle('com_jlms.site');` e fornire i propri stili, inclusi focus, ridisposizione e leggibilità. Non disattivare gli script funzionali né alterare le verifiche di accesso; mantenere gli ID e i dati documentati. Il test di integrazione `tests/joo02-template-http.py` verifica il catalogo con due template, override e opt-out WAM; Chromium verifica il catalogo in tre viewport. Le altre viste, interazioni e accessibilità complete restano nel collaudo FE-12.
+
 ## Ingresso amministrativo
 
 La dashboard amministrativa usa `#jlms-admin-dashboard` e il foglio WAM `com_jlms.admin-dashboard` (`admin-dashboard.css`), limitato alla disposizione responsive dei quattro pannelli. Le quickicon utilizzano il layout nativo `joomla.quickicons.icon` e i colori di stato del template Atum; i link conservano gli ID `jlms-admin-shortcut-*`. I dettagli diagnostici in sola lettura sono disponibili nel layout `dashboard/diagnostics.php` con radice `#jlms-admin-dashboard-diagnostics`, raggiungibile da Attività pianificate. Gli override amministrativi seguono il percorso Joomla standard `administrator/templates/NOME/html/com_jlms/dashboard/`.

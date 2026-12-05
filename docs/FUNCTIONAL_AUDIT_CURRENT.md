@@ -180,9 +180,10 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `JOO-02/theme_matrix` — Compatibilità completa con template alternativi e tutte le risoluzioni. Il registro FE-12 distingue la prova documentale e HTTP dalla compatibilità visuale. Rimangono le esecuzioni con template e risoluzioni differenti.
+- `JOO-02/theme_matrix` — Compatibilità completa con template alternativi e tutte le risoluzioni. Il candidato JOO-02 aggiunge due template Joomla, override, stile essenziale e prova Chromium su catalogo reale; esiti CI da verificare. Rimane il collaudo di tutti i layout e template reali.
   - [docs/FRONTEND_FE12_ACCEPTANCE.md#FE12-08](../docs/FRONTEND_FE12_ACCEPTANCE.md)
   - [tests/frontend-release-gate.py#NOT VERIFIED: WCAG](../tests/frontend-release-gate.py)
+  - [tests/joo02-template-http.py#def browser_probe](../tests/joo02-template-http.py)
 - `JOO-03/backup_restore` — Backup/rollback e disinstallazione con preservazione dati verificati. La CI verifica l’upgrade retained. Il recupero completo di sito e file dopo rollback, e la preservazione dichiarata in disinstallazione, richiedono esiti operativi.
   - [docs/RELEASE_PROCEDURE.md#Gestione errori e recupero](../docs/RELEASE_PROCEDURE.md)
   - [.github/workflows/ci.yml#Upgrade the full package with retained data](../.github/workflows/ci.yml)

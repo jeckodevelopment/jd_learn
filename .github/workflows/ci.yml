@@ -288,7 +288,12 @@ jobs:
         run: php tests/joomla-calendar.php .runtime/joomla
       - name: Course editor native scoped ACL, cache, category creation and checkout
         run: php tests/joomla-editor-access.php .runtime/joomla
+      - name: Install Chromium for installed-template rendering checks
+        if: matrix.php == '8.4' && matrix.database == 'mariadb:10.6'
+        run: apt-get install -y --no-install-recommends chromium
       - name: Render public and authenticated admin pages over HTTP
+        env:
+          JLMS_JOO02_BROWSER: ${{ matrix.php == '8.4' && matrix.database == 'mariadb:10.6' && '1' || '0' }}
         run: python3 tests/http-smoke.py .runtime/joomla
       - name: Native question and quiz forms over HTTP
         run: python3 tests/quiz-authoring-http.py .runtime/joomla

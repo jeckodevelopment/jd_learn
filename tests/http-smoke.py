@@ -214,6 +214,8 @@ try:
  print(json.dumps({'fe12_real_joomla_public_views':3,
                    'checks':['DOM','heading','WAM stylesheet','protected lesson exclusion'],
                    'status':'passed','scope':'real disposable Joomla HTTP, not visual or manual acceptance'}))
+ # JOO-02: actual template selection and native overrides on the installed site.
+ __import__('runpy').run_path(str(Path(__file__).with_name('joo02-template-http.py')))['run'](root, get, public_course_url)
  url,html=get('/administrator/index.php')
  page=Page(html)
  form=next((f for f in page.forms if 'username' in f['fields'] and 'passwd' in f['fields']),None)
