@@ -543,7 +543,7 @@ $recreateAccount = static function (string $suffix) use ($group): \Joomla\CMS\Us
     if (!$account->bind($data) || !$account->save()) {
         throw new \RuntimeException("EDGE-13 account fixture creation failed");
     }
-    return $account;
+    return new \Joomla\CMS\User\User((int) $account->id);
 };
 $original = $recreateAccount("old");
 $originalId = (int) $original->id;
