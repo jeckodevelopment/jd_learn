@@ -187,6 +187,10 @@ $tfLesson = $quizzes->save($actor, $scope() + array_replace($base, ['title' => '
 $subset = $quizzes->save($actor, $scope() + array_replace($base, ['title' => 'Subset quiz','required' =>
      '0','max_attempts' => '0','retry_minutes' => '0','questions' => [...$base['questions'],
     ['revision_id' => $tfRevision,'points' => '7']]]));
+$untimed = $quizzes->save($actor, $scope() + array_replace($base, [
+    'title' => 'Untimed window quiz', 'required' => '0', 'time_minutes' => '0',
+    'max_attempts' => '0', 'retry_minutes' => '0',
+]));
 $certificateParams = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
 $certificateSetting = $certificateParams->get('certificate_enabled', 0);
 $certificateParams->set('certificate_enabled', 1);
@@ -740,6 +744,36 @@ attemptReject(
     'attempt from another quiz cannot be submitted through this lesson'
 );
 $service->mutate($student, 'en-GB', $enrollment, $subset, $validationId, 1, attemptKey(), '{}', true);
+// STA-02: no temporal grace without a timer.
+$untimedAttempt = $service->start($student, 'en-GB', $enrollment, $untimed, attemptKey());
+$untimedId = $untimedAttempt['attempt']['id'];
+attemptExpect($untimedAttempt['attempt']['deadline'] === null, 'STA-02 untimed quiz has no timer');
+$previousEnd = $db->setQuery('SELECT ends_at FROM #__jlms_enrollments WHERE id=' . $enrollment)->loadResult();
+try {
+    $setWindow('#__jlms_enrollments', $enrollment, 'ends_at', gmdate('Y-m-d H:i:s', time() - 1));
+    $assertCause(
+        fn() => $learning->classroom($student, 'en-GB', $enrollment, $untimed),
+        403,
+        'COM_JLMS_LEARNING_WINDOW'
+    );
+    $assertCause(
+        fn() => $service->state($student, 'en-GB', $enrollment, $untimed),
+        403,
+        'COM_JLMS_LEARNING_WINDOW'
+    );
+    $assertCause(
+        fn() => $service->mutate($student, 'en-GB', $enrollment, $untimed, $untimedId, 1, attemptKey(), '{}', false),
+        403,
+        'COM_JLMS_LEARNING_WINDOW'
+    );
+} finally {
+    $setWindow('#__jlms_enrollments', $enrollment, 'ends_at', $previousEnd);
+}
+attemptExpect(
+    $service->state($student, 'en-GB', $enrollment, $untimed)['attempt']['revision'] === 1,
+    'STA-02 denied untimed mutation preserves revision'
+);
+$service->mutate($student, 'en-GB', $enrollment, $untimed, $untimedId, 1, attemptKey(), '{}', true);
 // Separate user for timer grace and native scheduler execution; no test mutates a customer's site.
 $otherEnrollment = $learning->start($other, 'en-GB', $course, bin2hex(random_bytes(16)));
 $a = $service->start($other, 'en-GB', $otherEnrollment, $lesson, attemptKey());
