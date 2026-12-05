@@ -91,6 +91,19 @@ class Reconciliation(unittest.TestCase):
   self.assertEqual(row['Accettazione Joomla'], 'Non eseguita')
   self.assertEqual(row['Criteri completi superati'], 'No')
   self.check()
+ def test_stu01_02_03_05_software_closure_preserves_manual_results(self):
+  inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
+  for requirement, expected in [('STU-01', 4), ('STU-02', 3), ('STU-03', 3), ('STU-05', 2)]:
+   with self.subTest(requirement=requirement):
+    units = inventory[requirement]
+    row = next(r for r in self.rows if r['Requisito'] == requirement)
+    self.assertEqual(len(units), expected)
+    self.assertTrue(all(unit['status'] == 'implemented' and unit['evidence'] for unit in units))
+    self.assertEqual(row['Stato implementazione'], 'Completata')
+    self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
+    self.assertEqual(row['Accettazione Joomla'], 'Non eseguita')
+    self.assertEqual(row['Criteri completi superati'], 'No')
+  self.check()
  def test_doc04_reclassified_technical_evidence_separate_from_joomla_acceptance(self):
   row=next(r for r in self.rows if r['Requisito']=='DOC-04')
   units=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']['DOC-04']
