@@ -306,6 +306,11 @@ $aid = $a['attempt']['id'];
 // STA-02: closing boundaries changed after start must not rewrite a timed attempt.
 $timingQuery = 'SELECT started_at,deadline_at,rules_snapshot_json FROM #__jlms_attempts WHERE id=' . $aid;
 $originalAttemptTiming = $db->setQuery($timingQuery)->loadAssoc();
+attemptExpect(
+    str_starts_with($originalAttemptTiming['started_at'], gmdate('Y-m-d H:i:s', $now))
+        && str_starts_with($originalAttemptTiming['deadline_at'], gmdate('Y-m-d H:i:s', $now + 60)),
+    'STA-01 persisted start and deadline use UTC SQL instants'
+);
 $closingWindows = [
     ['#__jlms_enrollments', $enrollment, 'ends_at'],
     ['#__jlms_editions', $editionId, 'ends_at'],
@@ -455,9 +460,37 @@ $beforeRevokeAttempt = $db->
 $beforeRevokeAnswers = $db->setQuery(('SELECT aa.* FROM #__jlms_attempt_answers AS aa INNER JOIN '
 . '#__jlms_attempt_questions AS q ON q.id=aa.attempt_question_id WHERE ' .
     'q.attempt_id=') . (int)$aid . ' ORDER BY aa.attempt_question_id')->loadAssocList();
+$assertCause = static function (callable $call, int $status, string $reason): void {
+    try {
+        $call();
+    } catch (\RuntimeException $error) {
+        attemptExpect($error->getCode() === $status && $error->getMessage() === $reason, 'STA-03 ' . $reason);
+        return;
+    }
+    throw new \RuntimeException('Expected denial: ' . $reason);
+};
+$assertCauseAcross = static function (int $status, string $reason) use (
+    $assertCause, $learning, $service, $student, $enrollment, $lesson, $aid, $answers
+): void {
+    $assertCause(fn() => $learning->classroom($student, 'en-GB', $enrollment, $lesson), $status, $reason);
+    $assertCause(fn() => $service->state($student, 'en-GB', $enrollment, $lesson), $status, $reason);
+    $assertCause(
+        fn() => $service->mutate($student, 'en-GB', $enrollment, $lesson, $aid, 2, attemptKey(), $answers, false),
+        $status,
+        $reason
+    );
+};
+$deliveryBefore = $db->setQuery('SELECT delivery_enabled FROM #__jlms_courses WHERE id=' . $course)->loadResult();
+try {
+    $setWindow('#__jlms_courses', $course, 'delivery_enabled', 0);
+    $assertCauseAcross(403, 'COM_JLMS_COURSE_DELIVERY_SUSPENDED');
+} finally {
+    $setWindow('#__jlms_courses', $course, 'delivery_enabled', $deliveryBefore);
+}
 $student->getAuthorisedViewLevels();
 \Joomla\CMS\User\UserHelper::removeUserFromGroup((int)$student->id, $group);
 try {
+    $assertCauseAcross(403, 'COM_JLMS_LEARNING_DENIED');
     attemptReject(
         fn()=>$service->mutate($student, 'en-GB', $enrollment, $lesson, $aid, 1, $mut, $answers, false),
         403,
