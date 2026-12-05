@@ -152,10 +152,8 @@ foreach ($this->preview['lessons'] as $entry) {
             <?php elseif (in_array($lesson->kind, ['document', 'audio'], true)) : ?>
                 <p class="alert alert-info" role="status"><?= Text::_('COM_JLMS_COURSE_PREVIEW_MEDIA_READY') ?></p>
                 <?php if ($lesson->kind === 'audio') : ?>
-                    <?php $audioFiles = array_values(array_filter(
-                        $materials['lesson']['items'] ?? [],
-                        static fn ($file): bool => in_array($file->mime_type, ['audio/mpeg', 'audio/ogg'], true)
-                    )); ?>
+                    <?php $audioFiles = $materials['audio'] ?? [];
+                    $audioIds = array_map(static fn ($file): int => (int) $file->id, $audioFiles); ?>
                     <section id="jlms-preview-audio-region" aria-label="<?= $this->escape($lesson->title) ?>">
                         <?php if ($audioFiles) :
                             ?><audio id="jlms-preview-audio" controls preload="metadata"
@@ -179,8 +177,7 @@ foreach ($this->preview['lessons'] as $entry) {
                     <h3><?= Text::_('COM_JLMS_LESSON_MATERIALS') ?></h3>
                     <?php foreach ($lessonFiles as $file) :
                         if (
-                            $lesson->kind === 'audio' && in_array($file->mime_type, ['audio/mpeg'
-                            , 'audio/ogg'], true)
+                            $lesson->kind === 'audio' && in_array((int) $file->id, $audioIds, true)
                         ) {
                             continue;
                         } ?>

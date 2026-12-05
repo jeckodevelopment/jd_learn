@@ -36,7 +36,7 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
  <form id="jlms-material-upload"
     enctype="multipart/form-data"
     method="post"
-    action="<?= $link('index.php?option=com_jlms') ?>">
+    action="<?= $link('index.php?option=com_jlms&task=material.upload') ?>">
         <?php if ($this->replacement) :
             ?><h2><?= Text::_('COM_JLMS_REPLACE_MATERIAL') ?></h2><input type="hidden"
     name="jform[lesson_id]"

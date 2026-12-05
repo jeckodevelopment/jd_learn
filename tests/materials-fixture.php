@@ -149,7 +149,7 @@ if ($mode === 'publish-material-fixture') {
     $fixturePath = dirname($root) . '/materials-fixture.json';
     $fixture = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
     $courseId = (int) $fixture['course_id'];
-    $versionId = (int) $fixture['version_id'];
+    $versionId = (int) ($argv[3] ?? $fixture['version_id']);
     $publication = $component->getPublicationService();
     $actor = $app->getIdentity();
     $revision = static function (string $table, int $id) use ($db): int {
@@ -185,13 +185,17 @@ if ($mode === 'publish-material-fixture') {
     if (!$transition) {
         throw new \RuntimeException('Materials fixture has no publish transition.');
     }
+    $fingerprint = isset($argv[3])
+        ? $publication->updateImpact($actor, $courseId, $versionId, (int) $transition->id)['fingerprint']
+        : null;
     $publication->transition(
         $actor,
         $courseId,
         $versionId,
         $revision('courses', $courseId),
         $revision('course_versions', $versionId),
-        (int) $transition->id
+        (int) $transition->id,
+        $fingerprint
     );
     $status = (string) $db->setQuery(
         'SELECT status FROM #__jlms_course_versions WHERE id=' . $versionId
@@ -358,6 +362,71 @@ if ($mode === 'hidden') {
     }
     $db->setQuery('UPDATE #__jlms_courses SET state = 0 WHERE id = ' . $courseId)->execute();
     echo "course hidden\n";
+    exit(0);
+}
+if ($mode === 'pagination-draft') {
+    // This disposable fixture creates list volumes directly; real HTTP uploads
+    // and version publication are exercised separately in materials-http.py.
+    $fixture = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
+    $courseId = (int) $fixture['course_id'];
+    $currentId = (int) $fixture['version_id'];
+    $revision = (int) $db->setQuery('SELECT revision FROM #__jlms_courses WHERE id=' . $courseId)->loadResult();
+    $actor = $app->getIdentity();
+    $draft = $component->getCurriculumService()->createDraft($actor, $courseId, $revision);
+    $lesson = (int) $db->setQuery('SELECT id FROM #__jlms_lessons WHERE course_version_id=' . $draft)->loadResult();
+    $copied = $db->setQuery('SELECT id, title, preview, lesson_id FROM #__jlms_attachments WHERE course_version_id='
+        . $draft)->loadAssocList('title');
+    $sample = $copied['Public sample'];
+    $lessonSample = $copied['Lesson public sample'];
+    if ((int) $sample['preview'] !== 1 || (int) $lessonSample['preview'] !== 1
+        || (int) $lessonSample['lesson_id'] !== $lesson || $lesson === (int) $fixture['lesson_id']
+        || (int) $copied['Course handout']['preview'] !== 0
+    ) {
+        throw new \RuntimeException('Draft copy must preserve independent preview flags and remap lesson ownership');
+    }
+    $materials = $component->getMaterialService();
+    if ($materials->publicPreviewList($courseId, $draft)['total'] !== 0
+        || $materials->publicLessonPreviewList($courseId, $draft, $lesson)['total'] !== 0
+        || $materials->publicPreviewList($courseId, $currentId)['total'] < 1
+    ) {
+        throw new \RuntimeException('Draft preview flags must not expose the new version before publication');
+    }
+    $storage = new \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage(
+        static fn(): \Joomla\Registry\Registry => \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')
+    );
+    $now = gmdate('Y-m-d H:i:s');
+    $source = tempnam(dirname($root), 'mat-page-');
+    if ($source === false) {
+        throw new \RuntimeException('Cannot create pagination fixture');
+    }
+    try {
+        $ordering = 100;
+        foreach (['course' => [null, 0], 'lesson' => [$lesson, 0], 'public' => [$lesson, 1]] as $group => $scope) {
+            for ($i = 1; $i <= 20; $i++) {
+                $title = sprintf('MAT %s page %02d', $group, $i);
+                file_put_contents($source, $title . PHP_EOL);
+                $staged = $storage->stage($source, 'pagination.txt');
+                $asset = (object) ($staged + $storage->scan((object) $staged) + [
+                    'asset_revision' => 1, 'created_by' => (int) $actor->id, 'modified_by' => (int) $actor->id,
+                    'created_at' => $now, 'modified_at' => $now,
+                ]);
+                $db->insertObject('#__jlms_assets', $asset, 'id');
+                $link = (object) [
+                    'course_version_id' => $draft, 'lesson_id' => $scope[0], 'asset_id' => (int) $asset->id,
+                    'title' => $title, 'description' => '', 'ordering' => $ordering++, 'state' => 1,
+                    'preview' => $scope[1], 'revision' => 1, 'created_by' => (int) $actor->id,
+                    'modified_by' => (int) $actor->id, 'created_at' => $now, 'modified_at' => $now,
+                ];
+                $db->insertObject('#__jlms_attachments', $link, 'id');
+            }
+        }
+    } finally {
+        unlink($source);
+    }
+    echo json_encode([
+        'version' => $draft, 'lesson' => $lesson, 'sample' => (int) $sample['id'],
+        'lesson_sample' => (int) $lessonSample['id'],
+    ], JSON_THROW_ON_ERROR);
     exit(0);
 }
 if ($mode === 'preview-scope') {

@@ -93,7 +93,7 @@ final class MaterialService
         $this->db->updateObject('#__jlms_course_versions', $update, 'id');
     }
 
-    private function listing(int $versionId, ?int $lessonId, int $page, bool $admin): array
+    private function listing(int $versionId, ?int $lessonId, int $page, bool $admin, bool $audioOnly = false): array
     {
         $page = max(0, min(10000, $page));
         $q = $this->db->createQuery()->from('#__jlms_attachments AS a')
@@ -103,6 +103,9 @@ final class MaterialService
             $q->where('a.lesson_id IS NULL');
         } elseif ($lessonId > 0) {
             $q->where('a.lesson_id = :lesson')->bind(':lesson', $lessonId, ParameterType::INTEGER);
+        }
+        if ($audioOnly) {
+            $q->where("f.mime_type IN ('audio/mpeg', 'audio/ogg')");
         }
         if (!$admin) {
             $now = gmdate('Y-m-d H:i:s');
@@ -274,7 +277,11 @@ final class MaterialService
         $lessonItems = in_array($lesson->kind, ['document', 'audio'], true)
             ? $this->listing($versionId, $lessonId, $lessonPage, false)
             : ['items' => [], 'total' => 0, 'page' => 0, 'limit' => 20];
-        return ['course' => $this->listing($versionId, null, $coursePage, false), 'lesson' => $lessonItems];
+        return [
+            'course' => $this->listing($versionId, null, $coursePage, false),
+            'lesson' => $lessonItems,
+            'audio' => $lesson->kind === 'audio' ? $this->listing($versionId, $lessonId, 0, false, true)['items'] : [],
+        ];
     }
 
     /** Serve only an attachment linked to this course version and the selected lesson/course. */
