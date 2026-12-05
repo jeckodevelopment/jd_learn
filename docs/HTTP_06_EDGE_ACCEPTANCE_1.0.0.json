@@ -7,365 +7,615 @@
     {
       "id": "HTTP06-01",
       "area": "Iscrizioni e roster essenziali",
-      "requirements": ["HTTP-06", "ISC-01", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "ISC-01",
+        "AC-104"
+      ],
       "route_or_task": "GET index.php?option=com_jlms&task=enrollment.start",
       "edge_condition": "GET method on POST-only enrollment start endpoint",
       "expected_outcome": "405 rejected without creating enrollment",
       "ci_command": "python3 tests/learning-http.py .runtime/joomla",
       "test_file": "tests/learning-http.py",
-      "assertions": ["enrollment.start", "405"],
+      "assertions": [
+        "enrollment.start",
+        "405"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-02",
       "area": "Iscrizioni e roster essenziali",
-      "requirements": ["HTTP-06", "ISC-01", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "ISC-01",
+        "AC-104"
+      ],
       "route_or_task": "GET index.php?option=com_jlms&task=enrollment.request",
       "edge_condition": "GET method on POST-only enrollment request endpoint",
       "expected_outcome": "405 rejected without creating request",
       "ci_command": "python3 tests/learning-http.py .runtime/joomla",
       "test_file": "tests/learning-http.py",
-      "assertions": ["enrollment.request", "405"],
+      "assertions": [
+        "enrollment.request",
+        "405"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-03",
       "area": "Lezioni, completamento e progressi",
-      "requirements": ["HTTP-06", "PRO-01", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "PRO-01",
+        "AC-104"
+      ],
       "route_or_task": "GET index.php?option=com_jlms&task=lesson.complete",
       "edge_condition": "GET method on POST-only lesson completion endpoint",
       "expected_outcome": "405 rejected without completing lesson",
       "ci_command": "python3 tests/learning-http.py .runtime/joomla",
       "test_file": "tests/learning-http.py",
-      "assertions": ["lesson.complete", "405"],
+      "assertions": [
+        "lesson.complete",
+        "405"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-04",
       "area": "Lezioni, completamento e progressi",
-      "requirements": ["HTTP-06", "STU-02", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "STU-02",
+        "AC-104"
+      ],
       "route_or_task": "GET index.php?option=com_jlms&task=lesson.begin",
       "edge_condition": "GET method on POST-only lesson begin endpoint",
       "expected_outcome": "405 rejected without starting session",
       "ci_command": "python3 tests/learning-http.py .runtime/joomla",
       "test_file": "tests/learning-http.py",
-      "assertions": ["lesson.begin", "405"],
+      "assertions": [
+        "lesson.begin",
+        "405"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-05",
       "area": "Iscrizioni e roster essenziali",
-      "requirements": ["HTTP-06", "SEC-P1", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "SEC-P1",
+        "AC-104"
+      ],
       "route_or_task": "POST enrollment.start / enrollment.request / lesson.complete",
       "edge_condition": "POST without valid Joomla CSRF token",
       "expected_outcome": "403 rejected without state mutation",
       "ci_command": "python3 tests/learning-http.py .runtime/joomla",
       "test_file": "tests/learning-http.py",
-      "assertions": ["enrollment.start", "lesson.complete", "403"],
+      "assertions": [
+        "enrollment.start",
+        "lesson.complete",
+        "403"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-06",
       "area": "Lezioni, completamento e progressi",
-      "requirements": ["HTTP-06", "SEC-P1", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "SEC-P1",
+        "AC-104"
+      ],
       "route_or_task": "POST index.php?option=com_jlms&task=lesson.begin&format=json",
       "edge_condition": "POST without valid Joomla CSRF token",
       "expected_outcome": "403 JSON error without session start",
       "ci_command": "python3 tests/learning-http.py .runtime/joomla",
       "test_file": "tests/learning-http.py",
-      "assertions": ["lesson.begin", "403"],
+      "assertions": [
+        "lesson.begin",
+        "403"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-07",
       "area": "Lezioni, completamento e progressi",
-      "requirements": ["HTTP-06", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "AC-104"
+      ],
       "route_or_task": "enrollment.unrecognised / lesson.unrecognised",
       "edge_condition": "Unknown controller task dispatched",
       "expected_outcome": "404 fail-closed",
       "ci_command": "python3 tests/learning-http.py .runtime/joomla",
       "test_file": "tests/learning-http.py",
-      "assertions": ["404"],
+      "assertions": [
+        "404"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-08",
       "area": "Provider video e materiali",
-      "requirements": ["HTTP-06", "VID-04", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "VID-04",
+        "AC-104"
+      ],
       "route_or_task": "GET video.playback / video.save / video.renew / video.close",
       "edge_condition": "GET method on POST-only video endpoints",
       "expected_outcome": "405 JSON error with no provider secrets",
       "ci_command": "python3 tests/video-http.py .runtime/joomla",
       "test_file": "tests/video-http.py",
-      "assertions": ["no media/provider secrets in rejected video response", "405"],
+      "assertions": [
+        "no media/provider secrets in rejected video response",
+        "405"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-09",
       "area": "Provider video e materiali",
-      "requirements": ["HTTP-06", "SEC-P1", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "SEC-P1",
+        "AC-104"
+      ],
       "route_or_task": "POST video.playback / video.save / video.renew / video.close",
       "edge_condition": "Same-session POST without Joomla CSRF token",
       "expected_outcome": "403 JSON error",
       "ci_command": "python3 tests/video-http.py .runtime/joomla",
       "test_file": "tests/video-http.py",
-      "assertions": ["Same-session POST without a Joomla token is rejected", "expected=403", "HTTP-06 CSRF failure is JSON for video "],
+      "assertions": [
+        "Same-session POST without a Joomla token is rejected",
+        "expected=403",
+        "HTTP-06 CSRF failure is JSON for video "
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-10",
       "area": "Provider video e materiali",
-      "requirements": ["HTTP-06", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "AC-104"
+      ],
       "route_or_task": "video.unknown",
       "edge_condition": "Unknown video controller task",
       "expected_outcome": "404 fail-closed",
       "ci_command": "python3 tests/video-http.py .runtime/joomla",
       "test_file": "tests/video-http.py",
-      "assertions": ["404"],
+      "assertions": [
+        "404"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-11",
       "area": "Iscrizioni e roster essenziali",
-      "requirements": ["HTTP-06", "ISC-01", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "ISC-01",
+        "AC-104"
+      ],
       "route_or_task": "POST index.php?option=com_jlms&task=enrollment.start",
       "edge_condition": "Idempotent replay with identical idempotency key and group revocation",
       "expected_outcome": "Same enrollment returned, no duplicates; revocation blocks access",
       "ci_command": "python3 tests/learning-http.py .runtime/joomla",
       "test_file": "tests/learning-http.py",
-      "assertions": ["group revocation", "ownership"],
+      "assertions": [
+        "group revocation",
+        "ownership"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-12",
       "area": "Provider video e materiali",
-      "requirements": ["HTTP-06", "PRO-04", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "PRO-04",
+        "AC-104"
+      ],
       "route_or_task": "POST index.php?option=com_jlms&task=video.save",
       "edge_condition": "Replay, stale revision, oversized payload, post-close write",
       "expected_outcome": "Idempotency, 409 on stale revision/closed session, 413 on oversized payload",
       "ci_command": "python3 tests/video-http.py .runtime/joomla",
       "test_file": "tests/video-http.py",
-      "assertions": ["409", "413"],
+      "assertions": [
+        "409",
+        "413"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-13",
       "area": "Iscrizioni e roster essenziali",
-      "requirements": ["HTTP-06", "STU-01", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "STU-01",
+        "AC-104"
+      ],
       "route_or_task": "POST index.php?option=com_jlms&task=enrollment.resume",
       "edge_condition": "POST method on GET-only resume endpoint",
       "expected_outcome": "405 without operational redirect",
       "ci_command": "python3 tests/learning-http.py .runtime/joomla",
       "test_file": "tests/learning-http.py",
-      "assertions": ["enrollment.resume", "405"],
+      "assertions": [
+        "enrollment.resume",
+        "405"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-14",
       "area": "Lezioni, completamento e progressi",
-      "requirements": ["HTTP-06", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "AC-104"
+      ],
       "route_or_task": "POST index.php?option=com_jlms&task=lesson.begin",
       "edge_condition": "Oversized payload (> 4096 bytes)",
       "expected_outcome": "413 controlled JSON error",
       "ci_command": "python3 tests/learning-http.py .runtime/joomla",
       "test_file": "tests/learning-http.py",
-      "assertions": ["lesson.begin", "413"],
+      "assertions": [
+        "lesson.begin",
+        "413"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-15",
       "area": "Provider video e materiali",
-      "requirements": ["HTTP-06", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "AC-104"
+      ],
       "route_or_task": "POST index.php?option=com_jlms&task=video.save",
       "edge_condition": "Oversized payload (> 75000 bytes)",
       "expected_outcome": "413 JSON error without media reference",
       "ci_command": "python3 tests/video-http.py .runtime/joomla",
       "test_file": "tests/video-http.py",
-      "assertions": ["413", "no media/provider secrets in rejected video response"],
+      "assertions": [
+        "413",
+        "no media/provider secrets in rejected video response"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-16",
       "area": "Catalogo, scheda corso e area studente",
-      "requirements": ["HTTP-06", "CAT-01", "CAT-02", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "CAT-01",
+        "CAT-02",
+        "AC-104"
+      ],
       "route_or_task": "GET catalog / course / teacher / pathways views",
       "edge_condition": "Unpublished, restricted ACL, or filter roundtrip on public views",
       "expected_outcome": "Restricted items hidden/denied; authorized catalog filters work",
       "ci_command": "python3 tests/http-smoke.py .runtime/joomla",
       "test_file": "tests/http-smoke.py",
-      "assertions": ["scr01_http_catalog_filter_roundtrip", "fe12_real_joomla_public_views"],
+      "assertions": [
+        "scr01_http_catalog_filter_roundtrip",
+        "fe12_real_joomla_public_views"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-17",
       "area": "Catalogo, scheda corso e area studente",
-      "requirements": ["HTTP-06", "CORE-01", "CORE-13", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "CORE-01",
+        "CORE-13",
+        "AC-104"
+      ],
       "route_or_task": "GET categories & multilingual associations (SEF=0 and SEF=1)",
       "edge_condition": "Unpublished/ACL-restricted targets and category hierarchy boundaries",
       "expected_outcome": "404/filtered out for unauthorized targets across SEF modes",
       "ci_command": "python3 tests/categories-http.py .runtime/joomla",
       "test_file": "tests/categories-http.py",
-      "assertions": ["category_http_checks", "404"],
+      "assertions": [
+        "category_http_checks",
+        "404"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-18",
       "area": "Catalogo, scheda corso e area studente",
-      "requirements": ["HTTP-06", "CORE-13", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "CORE-13",
+        "AC-104"
+      ],
       "route_or_task": "GET multilingual course/teacher associations (SEF=0 and SEF=1)",
       "edge_condition": "Association resolution with mixed language, ACL, and state",
       "expected_outcome": "Only authorized published associations exposed",
       "ci_command": "python3 tests/associations-http.py .runtime/joomla",
       "test_file": "tests/associations-http.py",
-      "assertions": ["native_multilingual_http_checks", "sef_modes"],
+      "assertions": [
+        "native_multilingual_http_checks",
+        "sef_modes"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-19",
       "area": "Catalogo, scheda corso e area studente",
-      "requirements": ["HTTP-06", "CORE-21", "STU-01", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "CORE-21",
+        "STU-01",
+        "AC-104"
+      ],
       "route_or_task": "GET learner dashboard / mycertificates / preferences (SEF=0 and SEF=1)",
       "edge_condition": "Private cache headers, cross-context revocation, archived/unpublished courses",
       "expected_outcome": "no-store/noindex enforced; revoked access blocks classroom while preserving history",
       "ci_command": "python3 tests/dashboard-http.py .runtime/joomla",
       "test_file": "tests/dashboard-http.py",
-      "assertions": ["core21_private_http_cases", "dashboard_http_checks"],
+      "assertions": [
+        "core21_private_http_cases",
+        "dashboard_http_checks"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-20",
       "area": "Provider video e materiali",
-      "requirements": ["HTTP-06", "MAT-01", "MAT-02", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "MAT-01",
+        "MAT-02",
+        "AC-104"
+      ],
       "route_or_task": "GET/POST protected material download & upload",
       "edge_condition": "Anonymous/non-enrolled blob access, IDOR, CSRF, quarantine, Range",
       "expected_outcome": "403/404 fail-closed on unauthorized/quarantined/IDOR; Range supported for authorized",
       "ci_command": "python3 tests/materials-http.py .runtime/joomla",
       "test_file": "tests/materials-http.py",
-      "assertions": ["Managed private blob stays inaccessible to anonymous", "CSRF must fail", "IDOR regression"],
+      "assertions": [
+        "Managed private blob stays inaccessible to anonymous",
+        "CSRF must fail",
+        "IDOR regression"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-21",
       "area": "Provider video e materiali",
-      "requirements": ["HTTP-06", "VID-01", "PVD-04", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "VID-01",
+        "PVD-04",
+        "AC-104"
+      ],
       "route_or_task": "GET/POST media.stream & videofile.upload (HTML5)",
       "edge_condition": "Byte-range 206/416, wrong method 405, unauthorized 403/404, stale state 409",
       "expected_outcome": "206/416 valid Range; 403/404/405/409 fail-closed",
       "ci_command": "python3 tests/html5-http.py .runtime/joomla",
       "test_file": "tests/html5-http.py",
-      "assertions": ["media.stream", "206", "416", "405"],
+      "assertions": [
+        "media.stream",
+        "206",
+        "416",
+        "405"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-22",
       "area": "Iscrizioni e roster essenziali",
-      "requirements": ["HTTP-06", "REP-02", "AC-128", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "REP-02",
+        "AC-128",
+        "AC-104"
+      ],
       "route_or_task": "GET administrator enrollments roster",
       "edge_condition": "Out-of-scope course, unauthorized role, invalid sort/filter",
       "expected_outcome": "403/400 fail-closed; no quiz/certificate/KPI leakage",
       "ci_command": "python3 tests/roster-http.py .runtime/joomla",
       "test_file": "tests/roster-http.py",
-      "assertions": ["roster_http_checks", "403", "400"],
+      "assertions": [
+        "roster_http_checks",
+        "403",
+        "400"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-23",
       "area": "Iscrizioni e roster essenziali",
-      "requirements": ["HTTP-06", "ISC-02", "LIFE-01", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "ISC-02",
+        "LIFE-01",
+        "AC-104"
+      ],
       "route_or_task": "POST administrator enrollmentstate.apply & manualenrollment.apply",
       "edge_condition": "Missing CSRF, wrong method, invalid transition/capacity, expired window reactivation",
       "expected_outcome": "403/405/400/409 fail-closed without extending expired windows",
       "ci_command": "python3 tests/enrollment-state-http.py .runtime/joomla",
       "test_file": "tests/enrollment-state-http.py",
-      "assertions": ["enrollment_state_http_checks", "native Joomla CSRF token", "405", "409"],
+      "assertions": [
+        "enrollment_state_http_checks",
+        "native Joomla CSRF token",
+        "405",
+        "409"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-24",
       "area": "Iscrizioni e roster essenziali",
-      "requirements": ["HTTP-06", "ISC-01", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "ISC-01",
+        "AC-104"
+      ],
       "route_or_task": "POST administrator manualenrollment.apply",
       "edge_condition": "Edition capacity reached, invalid ACL, wrong method, missing CSRF",
       "expected_outcome": "400/403/405/409 fail-closed",
       "ci_command": "python3 tests/manual-enrollment-http.py .runtime/joomla",
       "test_file": "tests/manual-enrollment-http.py",
-      "assertions": ["manual_enrollment_http_checks", "403", "405", "409"],
+      "assertions": [
+        "manual_enrollment_http_checks",
+        "403",
+        "405",
+        "409"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-25",
       "area": "Gestione e aggiornamento corsi",
-      "requirements": ["HTTP-06", "AUT-01", "AUT-04", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "AUT-01",
+        "AUT-04",
+        "AC-104"
+      ],
       "route_or_task": "POST administrator curriculum.transition / restoreVersion / saveTeachingRules",
       "edge_condition": "Wrong method 405, missing ACL 403, stale/concurrent state 409, certificate download 206/416",
       "expected_outcome": "Fail-closed 403/405/409; immutable published history preserved",
       "ci_command": "python3 tests/publication-impact-http.py .runtime/joomla",
       "test_file": "tests/publication-impact-http.py",
-      "assertions": ["publication_impact_http_checks", "403", "405", "409"],
+      "assertions": [
+        "publication_impact_http_checks",
+        "403",
+        "405",
+        "409"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-26",
       "area": "Gestione e aggiornamento corsi",
-      "requirements": ["HTTP-06", "AUT-02", "CORE-16", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "AUT-02",
+        "CORE-16",
+        "AC-104"
+      ],
       "route_or_task": "POST administrator curriculum.restoreVersion & curriculum builder",
       "edge_condition": "Checkout conflict, unauthorized restore, wrong method",
       "expected_outcome": "403/405/409 fail-closed without mutating live version",
       "ci_command": "python3 tests/programme-restore-http.py .runtime/joomla",
       "test_file": "tests/programme-restore-http.py",
-      "assertions": ["programme_restore_http_checks", "403", "405"],
+      "assertions": [
+        "programme_restore_http_checks",
+        "403",
+        "405"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-27",
       "area": "Usabilità viste backend richiesta l’8 novembre",
-      "requirements": ["HTTP-06", "QUI-02", "AC-131", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "QUI-02",
+        "AC-131",
+        "AC-104"
+      ],
       "route_or_task": "GET/POST administrator question bank & quiz authoring",
       "edge_condition": "CSRF token enforcement, unauthorized authoring, hard-delete outside trash",
       "expected_outcome": "Fail-closed on unauthorized/missing CSRF",
       "ci_command": "python3 tests/quiz-authoring-http.py .runtime/joomla",
       "test_file": "tests/quiz-authoring-http.py",
-      "assertions": ["quiz_authoring_http_checks", "editor form includes a Joomla CSRF token"],
+      "assertions": [
+        "quiz_authoring_http_checks",
+        "editor form includes a Joomla CSRF token"
+      ],
       "manual_acceptance": "pending"
     },
     {
       "id": "HTTP06-28",
       "area": "Lezioni, completamento e progressi",
-      "requirements": ["HTTP-06", "PRO-03", "AC-104"],
+      "requirements": [
+        "HTTP-06",
+        "PRO-03",
+        "AC-104"
+      ],
       "route_or_task": "POST site quiz attempt save / submit",
       "edge_condition": "Idempotent submit replay, CSRF, group revocation, ownership mismatch",
       "expected_outcome": "Idempotent replay; 403/404 on revocation/ownership/CSRF",
       "ci_command": "python3 tests/quiz-attempts-http.py .runtime/joomla",
       "test_file": "tests/quiz-attempts-http.py",
-      "assertions": ["HTTP submit replay idempotent", "CSRF", "revocation", "ownership"],
+      "assertions": [
+        "HTTP submit replay idempotent",
+        "CSRF",
+        "revocation",
+        "ownership"
+      ],
+      "manual_acceptance": "pending"
+    },
+    {
+      "id": "HTTP06-29",
+      "area": "Requisiti trasversali e rilascio",
+      "requirements": [
+        "HTTP-01",
+        "HTTP-02",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05",
+        "HTTP-06",
+        "AC-104"
+      ],
+      "route_or_task": "120 Joomla MVC tasks: 96 POST actions, 14 read/link tasks, 10 native tasks",
+      "edge_condition": "Wrong method, missing CSRF, unknown task, error correlation, rejected request state",
+      "expected_outcome": "241 rejected probes, no-store, safe JSON, unchanged persisted JD Learn state",
+      "ci_command": "python3 tests/http-smoke.py .runtime/joomla",
+      "test_file": "tests/http-smoke.py",
+      "assertions": [
+        "http_core_contract_probes",
+        "run_probes"
+      ],
       "manual_acceptance": "pending"
     }
   ],
   "deferred_phase2": [
     {
       "id": "HTTP06-P2-01",
-      "catalog_ids": ["EP-051", "EP-052"],
+      "catalog_ids": [
+        "EP-051",
+        "EP-052"
+      ],
       "task": "enrollments.importPreview / enrollments.importCommit",
       "status": "deferred_phase2",
       "rationale": "CSV bulk enrollment import is deferred to Phase 2 per docs/RELEASE_SCOPE_MATRIX.md."
     },
     {
       "id": "HTTP06-P2-02",
-      "catalog_ids": ["EP-053", "EP-054", "EP-055", "EP-056"],
+      "catalog_ids": [
+        "EP-053",
+        "EP-054",
+        "EP-055",
+        "EP-056"
+      ],
       "task": "report.course / report.export / jobs.get / job.download",
       "status": "deferred_phase2",
       "rationale": "KPI dashboards, analytics, and CSV report exports are deferred to Phase 2 per docs/RELEASE_SCOPE_MATRIX.md."
     },
     {
       "id": "HTTP06-P2-03",
-      "catalog_ids": ["EP-025"],
+      "catalog_ids": [
+        "EP-025"
+      ],
       "task": "certificate.verify",
       "status": "deferred_phase2",
       "rationale": "Public certificate verification endpoint is deferred to Phase 2 per docs/RELEASE_SCOPE_MATRIX.md."
     },
     {
       "id": "HTTP06-P2-04",
-      "catalog_ids": ["EP-050"],
+      "catalog_ids": [
+        "EP-050"
+      ],
       "task": "enrollment.reset",
       "status": "deferred_phase2",
       "rationale": "Administrative progress reset/reevaluation (PRO-07) is deferred to Phase 2 per docs/RELEASE_SCOPE_MATRIX.md."

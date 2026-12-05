@@ -55,3 +55,8 @@ Per completare **HTTP-06/criterion_01** occorre la chiusura dell'accettazione tr
 ## Correlazione degli errori JSON (HTTP-03/05)
 
 Per `lesson.begin` e `audio.save` il payload di errore `data` espone esclusivamente `code` e `request_id`, identificativo casuale esadecimale a 16 caratteri generato dal server per la richiesta. L'identificativo non è un token di accesso; gli errori inattesi usano lo stesso valore nel log interno, senza registrare messaggi di eccezione o payload. Stato HTTP e messaggio tradotto restano invariati. `tests/learning-http.py` verifica codici 403, 405 e 413, schema ridotto e unicità degli identificativi. CI candidata in attesa; le altre superfici HTTP restano oggetto di audit.
+
+
+## Lotto HTTP-01–06
+
+HTTP06-29 collega la matrice trasversale dei task reali e degli invarianti dello stato al test Joomla HTTP. Vedere [HTTP_CORE_CONTRACTS_1.0.0.md](HTTP_CORE_CONTRACTS_1.0.0.md) per metodi, eccezioni native, copertura e limiti. CI candidata e accettazione manuale separate.
