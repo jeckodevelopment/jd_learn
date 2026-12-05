@@ -157,7 +157,7 @@ if ($mode !== "") {
             ]);
     } elseif ($mode === "configure") {
         $changes = json_decode($argv[3] ?? "{}", true, 16, JSON_THROW_ON_ERROR);
-        if (array_diff(array_keys($changes), ["material_scan_required", "material_clamd_socket"])) {
+        if (array_diff(array_keys($changes), ["material_scan_required", "material_clamd_socket", "video_storage_root", "video_max_mib"])) {
             throw new \RuntimeException("Unapproved fixture option");
         }
         $params = json_decode(
