@@ -3089,18 +3089,23 @@
       {
         "id": "theme_matrix",
         "label": "Compatibilità completa con template alternativi e tutte le risoluzioni",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "docs/FRONTEND_FE12_ACCEPTANCE.md",
-          "tests/frontend-release-gate.py",
-          "tests/joo02-template-http.py"
+          "docs/FRONTEND_CSS.md",
+          "tests/joo02-template-http.py",
+          "tests/http-smoke.py",
+          ".github/workflows/ci.yml"
         ],
         "review": {
-          "reason": "Il candidato JOO-02 aggiunge due template Joomla, override, stile essenziale e prova Chromium su catalogo reale; esiti CI da verificare. Rimane il collaudo di tutti i layout e template reali.",
+          "reason": "La PR #1258 integrata (merge 13ca8d5) ha verificato su Joomla installato Cassiopeia e un template indipendente con sidebar, override nativo del catalogo, opt-out WAM senza alterare filtri e contenuti protetti: 18 prove HTTP per ciascuna delle quattro coppie PHP/database (72/72) e sei prove Chromium sul catalogo a 360, 768 e 1280 CSS pixel, CI #47464814369 6/6. È riscontrata l'implementazione della compatibilità e del contratto di personalizzazione; l'accettazione di tutte le viste, risoluzioni, personalizzazioni reali, zoom e accessibilità resta manuale e non attestata.",
           "references": [
-            "docs/FRONTEND_FE12_ACCEPTANCE.md#FE12-08",
-            "tests/frontend-release-gate.py#NOT VERIFIED: WCAG",
-            "tests/joo02-template-http.py#def browser_probe"
+            "docs/FRONTEND_FE12_ACCEPTANCE.md#JOO-02",
+            "docs/FRONTEND_CSS.md#Stile essenziale e template indipendenti",
+            "tests/joo02-template-http.py#def browser_probe",
+            "tests/joo02-template-http.py#def run(",
+            "tests/http-smoke.py#joo02-template-http.py",
+            ".github/workflows/ci.yml#Install Chromium for installed-template rendering checks"
           ]
         }
       }
