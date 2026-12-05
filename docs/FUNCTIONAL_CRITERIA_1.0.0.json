@@ -7722,7 +7722,7 @@
             "tests/quiz-player.mjs#An idle untimed attempt must detect revocation",
             "tests/joomla-quiz-attempts.php#two independent database connections",
             "tests/joomla-video.php#cross-tab interval union completes exactly",
-            "tests/video-player.mjs",
+            "tests/video-player.mjs#L24-L32",
             "docs/EDGE05_EDGE08_SOFTWARE_CLOSEOUT.md#EDGE-08"
           ]
         }

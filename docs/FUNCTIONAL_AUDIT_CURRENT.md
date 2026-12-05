@@ -1609,7 +1609,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/quiz-player.mjs#An idle untimed attempt must detect revocation](../tests/quiz-player.mjs)
   - [tests/joomla-quiz-attempts.php#two independent database connections](../tests/joomla-quiz-attempts.php)
   - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
-  - [tests/video-player.mjs](../tests/video-player.mjs)
+  - [tests/video-player.mjs#L24-L32](../tests/video-player.mjs#L24-L32)
   - [docs/EDGE05_EDGE08_SOFTWARE_CLOSEOUT.md#EDGE-08](../docs/EDGE05_EDGE08_SOFTWARE_CLOSEOUT.md)
 - `EDGE-08/criterion_02` — Una sola attività di quiz attiva per la stessa iscrizione/quiz, anche da più dispositivi. Il lock per iscrizione serializza la creazione. La tabella dei tentativi attivi impone una sola riga per iscrizione e quiz. La fixture avvia due processi distinti sulla stessa iscrizione.
   - [component/administrator/src/Application/QuizAttemptService.php#private function active](../component/administrator/src/Application/QuizAttemptService.php)
