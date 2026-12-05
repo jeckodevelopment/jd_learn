@@ -2,8 +2,8 @@
   "audited_at": "2026-12-03",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 71.62,
-    "development_evidence_floor_percent": 71.62,
+    "percent": 71.97,
+    "development_evidence_floor_percent": 71.97,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -17199,5 +17199,21 @@
     ],
     "manual_acceptance": "Non eseguita",
     "note": "Evidenza candidata; CI effettiva da verificare prima del merge, non attribuisce accettazione manuale."
+  },
+  "pbase04_candidate": {
+    "pr": 1261,
+    "criteria": [
+      "criterion_01",
+      "criterion_03",
+      "criterion_04"
+    ],
+    "scenario_count": 40,
+    "test_files": [
+      "tests/pbase04-fresh.php",
+      "tests/joomla-provider-lifecycle.php",
+      "tests/provider-lifecycle-contract.py"
+    ],
+    "manual_acceptance": "Non eseguita",
+    "note": "Evidenza candidata; CI effettiva da verificare prima del merge. Nessuna certificazione di servizi remoti o accettazione operativa."
   }
 }
