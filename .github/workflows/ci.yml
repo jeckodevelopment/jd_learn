@@ -42,6 +42,13 @@ jobs:
         run: |
           python3 tests/pr-requirements-coverage.py
           python3 scripts/check_pr_requirements_coverage.py --base-ref "origin/$JD_LEARN_BASE_REF" --pr "$JD_LEARN_PR_NUMBER"
+      - name: PBASE-03 provider contract maintenance gate
+        if: github.event_name == 'pull_request'
+        env:
+          JD_LEARN_BASE_REF: ${{ github.base_ref }}
+        run: |
+          python3 tests/provider-change-gate.py
+          python3 tools/provider_change_gate.py --base-ref "origin/$JD_LEARN_BASE_REF"
       - name: Enforce PR content and metadata
         if: github.event_name == 'pull_request'
         env:
