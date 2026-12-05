@@ -1,3 +1,21 @@
+/** Preserve authoritative HTTP denials even when Joomla returns an HTML error or login page. */
+async function quizResponse(response) {
+    if (response.redirected) {
+        const error = new Error('Quiz authorization unavailable'); error.status = 401; throw error;
+    }
+    let result;
+    try { result = await response.json(); }
+    catch (cause) {
+        if (response.ok) throw cause; // An unreadable successful response is an uncertain acknowledgement.
+        const error = new Error('Quiz request failed'); error.status = response.status; throw error;
+    }
+    if (!response.ok || result?.error) {
+        const error = new Error(result?.message || 'Quiz request failed'); error.status = response.status; throw error;
+    }
+    if (!result?.data?.attempt) throw new Error('Quiz acknowledgement incomplete');
+    return result.data;
+}
+
 /** Serialised mutations retain their UUID and exact body across network retries. No answer keys or local storage. */
 export class QuizTransport {
     constructor(urls, common, request = globalThis.fetch.bind(globalThis), pause = ms => new Promise(r => setTimeout(r, ms))) {
@@ -9,10 +27,11 @@ export class QuizTransport {
             let response;
             try { response = await this.request(this.urls[operation], {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}, body}); }
             catch (error) { if (retry >= 3) throw error; await this.pause(Math.min(8000, 1000 * 2 ** retry)); continue; }
-            if (response.status >= 500 && retry < 3) { await this.pause(Math.min(8000, 1000 * 2 ** retry)); continue; }
-            const result = await response.json();
-            if (!response.ok || result.error) { const error = new Error(result.message || 'Quiz request failed'); error.status = response.status; throw error; }
-            return result.data;
+            try { return await quizResponse(response); }
+            catch (error) {
+                if (retry >= 3 || (error.status !== undefined && error.status < 500)) throw error;
+                await this.pause(Math.min(8000, 1000 * 2 ** retry));
+            }
         }
     }
 }
@@ -49,8 +68,11 @@ export function initialiseQuiz(options, document = globalThis.document, location
     const message = key => { status.textContent = labels[key] + (key === 'saved' ? ' ' + savedAt.toLocaleTimeString() : ''); };
     const fail = error => {
         // An uncertain mutation stays immutable until retried; a confirmed rejection stops this tab.
-        if ([400,401,403,404,409,413,422,429].includes(error.status)) { halted = true; pending = null; }
-        message(error.status === 409 ? 'conflict' : 'error');
+        if ([400,401,403,404,409,413,422,429].includes(error.status)) {
+            halted = true; pending = null; submitQueued = false;
+            for (const control of form.querySelectorAll('input, button, select, textarea')) control.disabled = true;
+        }
+        message([401,403,404].includes(error.status) ? 'access' : error.status === 409 ? 'conflict' : 'error');
     };
     const reload = () => { navigatingInternally = true; const url = new URL(location.href); url.searchParams.delete('attempt_id'); location.assign(url.href); };
     const applyTiming = data => {
@@ -79,13 +101,12 @@ export function initialiseQuiz(options, document = globalThis.document, location
                 for (const [key, value] of Object.entries(values)) url.searchParams.set(key, value);
                 response = await globalThis.fetch(url, {credentials:'same-origin', cache:'no-store'});
             }
-            const result = await response.json();
-            if (!response.ok || result.error) { const error = new Error('Quiz state unavailable'); error.status = response.status; throw error; }
-            const next = result.data.attempt;
+            const data = await quizResponse(response);
+            const next = data.attempt;
             if (next.state !== 'open') { reload(); return true; }
             if (next.id !== attempt.id || next.revision !== attempt.revision) { const error = new Error('Quiz changed'); error.status = 409; throw error; }
             // No answer values or baseline are replaced by a read. Dirty selections remain in the form.
-            applyTiming(result.data); pollBackoff = 1; return true;
+            applyTiming(data); pollBackoff = 1; return true;
         } catch (error) { fail(error); pollBackoff = Math.min(30, pollBackoff * 2); return false; }
         finally { pollAfter = clockNow() + pollBackoff; pollBusy = false; flushQueuedSubmit(); }
     };
@@ -106,7 +127,7 @@ export function initialiseQuiz(options, document = globalThis.document, location
                 if (attempt.state !== 'open') { reload(); return true; }
             }
             const answers = read();
-            if (!submit && answers === baseline) { if (attempt.deadline === null || await sync()) message('saved'); return true; }
+            if (!submit && answers === baseline) { if (await sync()) message('saved'); return !halted; }
             const payload = {attempt_id: attempt.id, revision: attempt.revision, mutation_id: uuid(), answers_json: answers};
             pending = {operation: submit ? 'submit' : 'save', payload};
             const data = await transport.send(pending.operation, pending.payload); pending = null; baseline = answers; applyTiming(data); savedAt = new Date(data.server_now * 1000);

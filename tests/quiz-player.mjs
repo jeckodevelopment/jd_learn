@@ -14,7 +14,25 @@ assert.equal(calls,3);assert.equal(new Set(bodies).size,1);
 let rejected=0;
 const conflict=new QuizTransport({save:'/save'},{},async()=>{rejected++;return {status:409,ok:false,json:async()=>({error:true,message:'Conflict'})};},async()=>{});
 await assert.rejects(()=>conflict.send('save',payload),e=>e.status===409);assert.equal(rejected,1);
-console.log(JSON.stringify({quiz_transport_checks:5,status:'passed'}));
+// A committed mutation may lose its JSON acknowledgement; retries must be byte-identical.
+const unreadableBodies=[];
+const unreadable=new QuizTransport({submit:'/submit'},{},async (url,opts)=>{
+ unreadableBodies.push(opts.body);
+ if(unreadableBodies.length===1)return {status:200,ok:true,json:async()=>{throw new SyntaxError('truncated');}};
+ return {status:200,ok:true,json:async()=>({data:{attempt:{revision:2,state:'submitted'}}})};
+},async()=>{});
+assert.equal((await unreadable.send('submit',payload)).attempt.state,'submitted');
+assert.equal(unreadableBodies.length,2);assert.equal(new Set(unreadableBodies).size,1);
+for(const [response,expected] of [
+ [{status:403,ok:false,json:async()=>{throw new SyntaxError('HTML denial');}},403],
+ [{status:200,ok:true,redirected:true,json:async()=>{throw new SyntaxError('login page');}},401],
+]){
+ let attempts=0;
+ const denied=new QuizTransport({save:'/save'},{},async()=>{attempts++;return response;},async()=>{});
+ await assert.rejects(()=>denied.send('save',payload),e=>e.status===expected);
+ assert.equal(attempts,1);
+}
+console.log(JSON.stringify({quiz_transport_checks:12,status:'passed'}));
 
 // Exercise the actual view adapter with a small DOM and transport double, without claiming browser certification.
 const {initialiseQuiz} = await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
@@ -31,19 +49,24 @@ try {
  const elements={'jlms-quiz':{},'jlms-quiz-form':form,'jlms-quiz-status':status,'jlms-quiz-timer':{},'jlms-quiz-save':{addEventListener:(event,callback)=>events.set('save',callback)}};
  const document={getElementById:id=>elements[id]??null};
  const moves=[];const location={href:'https://example.invalid/index.php?option=com_jlms&view=quiz&id=2&lesson_id=3&attempt_id=1',assign:url=>moves.push(url)};
- const options={urls:{save:'/save',submit:'/submit',state:'/state'},enrollment:2,lesson:3,token:'csrf',server_now:1000,attempt:{id:1,revision:1,state:'open',deadline:null},labels:{saved:'Saved',saving:'Saving',error:'Error',conflict:'Conflict',confirm:'Submit?'}};
- let conflictMode=false, holdSave=false, releaseSave;
+ const options={urls:{save:'/save',submit:'/submit',state:'/state'},enrollment:2,lesson:3,token:'csrf',server_now:1000,attempt:{id:1,revision:1,state:'open',deadline:null},labels:{saved:'Saved',saving:'Saving',error:'Error',conflict:'Conflict',access:'Access unavailable',confirm:'Submit?'}};
+ let conflictMode=false, holdSave=false, releaseSave, denyRead=false, serverRevision=1, reads=0;
  globalThis.fetch=async(url,request)=>{
-  if(request.method==='POST')saved.push({url,body:new URLSearchParams(request.body)});
+  if(request.method!=='POST'){
+   reads++;
+   if(denyRead)return {status:403,ok:false,json:async()=>{throw new SyntaxError('HTML denial');}};
+   return {status:200,ok:true,json:async()=>({data:{server_now:1000,attempt:{id:1,revision:serverRevision,state:'open',deadline:null}}})};
+  }
+  saved.push({url,body:new URLSearchParams(request.body)});
   if(conflictMode)return {status:409,ok:false,json:async()=>({error:true,message:'Conflict'})};
   if(holdSave)return await new Promise(resolve=>{releaseSave=resolve;});
-  const revision=Number(new URLSearchParams(request.body).get('revision'))+1;
+  const revision=Number(new URLSearchParams(request.body).get('revision'))+1;serverRevision=revision;
   return {status:200,ok:true,json:async()=>({data:{server_now:1010,attempt:{id:1,revision,state:'open',deadline:null}}})};
  };
  initialiseQuiz(options,document,location);
  const autosave=intervals.find(x=>x.ms===20000).callback;
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
- autosave();await flush();assert.equal(saved.length,0); // Unchanged answers do not cause a write.
+ autosave();await flush();assert.equal(saved.length,0);assert.equal(reads,1); // Untimed quiz still checks authorization without a write.
  input.checked=true;autosave();await flush();
  assert.equal(saved.length,1);assert.equal(saved[0].body.get('revision'),'1');assert.equal(saved[0].body.get('answers_json'),'{"10":["first"]}');
  input.checked=false;holdSave=true;autosave();await flush();assert.equal(saved.length,2);
@@ -54,7 +77,16 @@ try {
  input.checked=true;conflictMode=true;events.get('save')();await flush();
  assert.equal(saved[3].body.get('revision'),'4');assert.equal(saved[3].body.get('answers_json'),'{"10":["first"]}');assert.equal(status.textContent,'Conflict');
  input.checked=true;autosave();await flush();assert.equal(saved.length,4);assert.equal(moves.length,1); // Stale tab stops without overwriting.
- console.log(JSON.stringify({quiz_view_adapter_checks:10,status:'passed'}));
+ // An idle untimed attempt must detect revocation, then never transmit edited answers.
+ conflictMode=false;denyRead=true;input.checked=false;serverRevision=1;
+ initialiseQuiz(options,document,location);
+ const idleAutosave=intervals.filter(x=>x.ms===20000).at(-1).callback;
+ idleAutosave();await flush();assert.equal(status.textContent,'Access unavailable');
+ const writesAfterDenial=saved.length;
+ input.checked=true;idleAutosave();events.get('save')();await flush();
+ await events.get('submit')({preventDefault(){}});
+ assert.equal(saved.length,writesAfterDenial);
+ console.log(JSON.stringify({quiz_view_adapter_checks:14,status:'passed'}));
 } finally {
  for(const [key,descriptor] of Object.entries(originals)){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}
 }
