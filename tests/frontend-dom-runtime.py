@@ -7,6 +7,8 @@ the rendered ancestor/descendant structure.
 """
 from collections import Counter
 from html.parser import HTMLParser
+import json
+from pathlib import Path
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
@@ -58,7 +60,8 @@ def verify(markup, *, root, scoped_class=None, strict_document=False):
         for attribute in ("for", "aria-labelledby", "aria-describedby", "aria-controls",
                           "aria-owns", "aria-activedescendant"):
             for target in attrs.get(attribute, "").split():
-                if target.startswith("jlms-"):
+                if target.startswith("jlms-") or (attribute == "for"
+                        and element["tag"] == "label" and root in element["ancestors"]):
                     assert ids[target] == 1, ("Unresolved JD Learn ID reference", attribute, target)
                     if attribute == "for" and element["tag"] == "label":
                         match = next(item for item in page.elements if item["id"] == target)
@@ -70,6 +73,20 @@ def verify(markup, *, root, scoped_class=None, strict_document=False):
                    if scoped_class in element["classes"] and root in element["ancestors"]]
         assert matches, ("CSS customization selector missing from real DOM", root, scoped_class)
     return len(page.ids)
+
+def verify_rendered(markup):
+    """Check all native frontend views encountered by the disposable HTTP suites."""
+    if "<" not in markup or "jlms-" not in markup:
+        return 0
+    registry = json.loads((Path(__file__).resolve().parents[1]
+                           / "docs/FRONTEND_DOM_CONTRACTS_1.0.0.json").read_text())
+    roots = {item["root"] for item in registry["views"].values()}
+    rendered = roots.intersection(Document(markup).ids)
+    if not rendered:
+        return 0
+    assert len(rendered) == 1, ("Multiple component view roots", sorted(rendered))
+    return verify(markup, root=next(iter(rendered)), strict_document=True)
+
 
 if __name__ == "__main__":
     samples = [
