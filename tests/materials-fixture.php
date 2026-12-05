@@ -378,14 +378,16 @@ if ($mode === 'pagination-draft') {
         . $draft)->loadAssocList('title');
     $sample = $copied['Public sample'];
     $lessonSample = $copied['Lesson public sample'];
-    if ((int) $sample['preview'] !== 1 || (int) $lessonSample['preview'] !== 1
+    if (
+        (int) $sample['preview'] !== 1 || (int) $lessonSample['preview'] !== 1
         || (int) $lessonSample['lesson_id'] !== $lesson || $lesson === (int) $fixture['lesson_id']
         || (int) $copied['Course handout']['preview'] !== 0
     ) {
         throw new \RuntimeException('Draft copy must preserve independent preview flags and remap lesson ownership');
     }
     $materials = $component->getMaterialService();
-    if ($materials->publicPreviewList($courseId, $draft)['total'] !== 0
+    if (
+        $materials->publicPreviewList($courseId, $draft)['total'] !== 0
         || $materials->publicLessonPreviewList($courseId, $draft, $lesson)['total'] !== 0
         || $materials->publicPreviewList($courseId, $currentId)['total'] < 1
     ) {
