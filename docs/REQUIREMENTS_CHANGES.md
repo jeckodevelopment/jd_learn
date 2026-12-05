@@ -151,3 +151,8 @@ La dashboard amministrativa presenta in ordine i collegamenti rapidi concordati:
 **Origine:** issue [#172](https://github.com/jeckodevelopment/jd_learn/issues/172), che rileva Abidjan nel selettore invece dell’uso della configurazione globale Joomla.
 
 **Criterio:** per un nuovo corso, la form mostra e seleziona **Usa globali**; il modello interpreta le date col fuso IANA di configurazione globale e lo persiste al salvataggio. Corsi esistenti con fuso esplicito, date UTC e cronologia restano invariati. La PR [#192](https://github.com/jeckodevelopment/jd_learn/pull/192) implementa la correzione; CI standard 4/4 superata. Il test manuale Joomla è pendente e registrato nel [testbook](QA_TESTBOOK.md#pr-192--fuso-globale-per-nuovi-corsi).
+
+
+## 5 dicembre 2026 — MAT-05, consegna dei materiali
+
+Decisione del maintainer del 5 dicembre 2026 (PR #1274): confermata la #221; la consegna PHP protetta a blocchi sostituisce la delega web server/storage nella baseline MAT-05, senza Nginx né moduli specifici. Restano invariati i controlli di accesso, integrità, header e i collaudi AC-101 su hosting reale.
