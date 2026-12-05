@@ -163,8 +163,18 @@ def run(root, get, course_url):
                 source = root / "components/com_jlms/tmpl/courses/default.php"
                 shutil.copyfile(source, override)
                 try:
+                    # Keep the override immutable while PHP's HTTP server is running.
+                    # Use a separate URL for the essential-style request, so cached
+                    # HTML or cached PHP bytecode cannot reuse the previous mode.
                     with override.open("a", encoding="utf-8") as stream:
-                        stream.write('\n<span id="joo02-layout-proof" hidden></span>\n' + BROWSER_PROBE)
+                        stream.write(
+                            '\n<span id="joo02-layout-proof" hidden></span>\n'
+                            + "<?php if (\\Joomla\\CMS\\Factory::getApplication()->getInput()"
+                            "->getInt('joo02_essential', 0) === 1) { "
+                            "$this->getDocument()->getWebAssetManager()->disableStyle('com_jlms.site'); "
+                            "echo '<span id=\"joo02-essential-proof\" hidden></span>'; } ?>\n"
+                            + BROWSER_PROBE
+                        )
                     query = urlencode({"filter[search]": "Publication fixture"})
                     path = routes[0][0] + "&" + query
                     page_url, html = get(path)
@@ -177,16 +187,26 @@ def run(root, get, course_url):
                     if os.environ.get("JLMS_JOO02_BROWSER") == "1":
                         browser_probe(root, page_url)
                     # Native WAM opt-out: preserve public content and filtering without product CSS.
-                    with override.open("a", encoding="utf-8") as stream:
-                        stream.write("<?php $this->getDocument()->getWebAssetManager()->disableStyle('com_jlms.site'); ?>")
-                    _, essential = get(path)
-                    if (re.search(r"/media/com_jlms/css/site(?:[.]min)?[.]css", essential)
-                            or 'id="jlms-courses"' not in essential
-                            or 'id="jlms-catalog-filters"' not in essential
-                            or 'Publication fixture' not in essential
-                            or 'SECRET_LESSON_BODY' in essential):
-                        raise RuntimeError("Native WAM style opt-out changed functional markup")
-                    checks += 3
+                    _, essential = get(path + "&joo02_essential=1")
+                    assertions = {
+                        "correct_template": alternate == ('id="joo02-template"' in essential),
+                        "override_executed": 'id="joo02-essential-proof"' in essential,
+                        "style_disabled": not re.search(r"/media/com_jlms/css/site(?:[.]min)?[.]css", essential),
+                        "catalog_root": 'id="jlms-courses"' in essential,
+                        "filter_form": 'id="jlms-catalog-filters"' in essential,
+                        "published_course": 'Publication fixture' in essential,
+                        "protected_content_excluded": 'SECRET_LESSON_BODY' not in essential,
+                    }
+                    failures = [name for name, passed in assertions.items() if not passed]
+                    if failures:
+                        raise RuntimeError(
+                            "JOO-02 essential mode (" + template + "): " + ", ".join(failures)
+                        )
+                    _, normal = get(path)
+                    verify(normal, "jlms-courses", alternate)
+                    if 'id="joo02-essential-proof"' in normal:
+                        raise RuntimeError("Essential mode leaked into the normal catalogue request")
+                    checks += 4
                 finally:
                     override.unlink()
         finally:
