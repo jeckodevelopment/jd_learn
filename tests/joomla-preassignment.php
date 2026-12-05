@@ -416,6 +416,29 @@ try {
         !$service->editor($manager, $course, (int) $users["audit"]->id, "en-GB", true)["impact"]["has_current_access"],
         "language viewing restriction may be preassigned",
     );
+    // The learner has the course level but not the selected native content language.
+    \Joomla\CMS\User\UserHelper::addUserToGroup($id, $group);
+    try {
+        $beforeLanguage = $db->setQuery("SELECT completed_total FROM #__jlms_enrollments WHERE id=" . $eid)
+            ->loadResult();
+        preDenied(
+            fn() => $learning->classroom($owner, "en-GB", $eid, (int) $f["lesson"]),
+            403,
+            "ISC-04 direct classroom respects current content language entitlement",
+        );
+        preDenied(
+            fn() => $learning->complete($owner, "en-GB", $eid, (int) $f["lesson"], bin2hex(random_bytes(16))),
+            403,
+            "ISC-04 direct progress mutation respects current content language entitlement",
+        );
+        preExpect(
+            $beforeLanguage === $db->setQuery("SELECT completed_total FROM #__jlms_enrollments WHERE id=" . $eid)
+                ->loadResult(),
+            "ISC-04 denied language mutation preserves progress",
+        );
+    } finally {
+        \Joomla\CMS\User\UserHelper::removeUserFromGroup($id, $group);
+    }
     $setLang($privateLevel, 0);
     preDenied(
         fn() => $service->editor($manager, $course, (int) $users["audit"]->id, "en-GB", true),
