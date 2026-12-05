@@ -61,9 +61,9 @@ function fixtureStudent(string $username): \Joomla\CMS\User\User
     return new \Joomla\CMS\User\User((int) $user->id);
 }
 
-function learningWorkers(array $lessonIds): void
+function learningWorkers(array $lessonIds, string $mode = "worker"): array
 {
-    global $student, $enrollment, $root;
+    global $student, $enrollment, $root, $course;
     $workers = [];
     foreach ($lessonIds as $lessonId) {
         $pipes = [];
@@ -72,9 +72,9 @@ function learningWorkers(array $lessonIds): void
                 PHP_BINARY,
                 dirname(__DIR__) . '/joomla-learning.php',
                 $root,
-                "worker",
+                $mode,
                 (string) $student->id,
-                (string) $enrollment,
+                (string) ($mode === "start-worker" ? $course : $enrollment),
                 (string) $lessonId,
                 bin2hex(random_bytes(16)),
             ],
@@ -97,13 +97,16 @@ function learningWorkers(array $lessonIds): void
         fwrite($pipes[0], "go\n");
         fclose($pipes[0]);
     }
+    $results = [];
     foreach ($workers as [$process, $pipes]) {
         $out = stream_get_contents($pipes[1]);
         $err = stream_get_contents($pipes[2]);
         fclose($pipes[1]);
         fclose($pipes[2]);
         if (proc_close($process) !== 0) {
-            throw new \RuntimeException("Concurrent completion failed: " . $out . " " . $err);
+            throw new \RuntimeException("Concurrent learning operation failed: " . $out . " " . $err);
         }
+        $results[] = trim($out);
     }
+    return $results;
 }

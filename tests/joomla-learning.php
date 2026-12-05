@@ -14,7 +14,7 @@ if (!$root || getenv("JLMS_TEST_DISPOSABLE") !== "1") {
 // Set fixture plugin state before Joomla caches its enabled-plugin list.
 // Retained checks must not alter state. Workers inherit the parent's committed setup;
 // rewriting extension settings concurrently can deadlock before the test barrier.
-if (!in_array($argv[2] ?? "", ["retained", "worker"], true)) {
+if (!in_array($argv[2] ?? "", ["retained", "worker", "start-worker"], true)) {
     $fixtureDb = new \PDO(getenv("JLMS_TEST_DSN"), getenv("JLMS_TEST_USER"), getenv("JLMS_TEST_PASSWORD"), [
         \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
     ]);
@@ -96,12 +96,17 @@ if (($argv[2] ?? "") === "retained") {
     echo json_encode(["learning_upgrade" => "passed", "required_completed" => 3], JSON_THROW_ON_ERROR) . PHP_EOL;
     exit(0);
 }
-if (($argv[2] ?? "") === "worker") {
+if (in_array($argv[2] ?? "", ["worker", "start-worker"], true)) {
     echo "ready\n";
     fflush(STDOUT);
     fgets(STDIN);
-    $learning->complete(new \Joomla\CMS\User\User((int) $argv[3]), "en-GB", (int) $argv[4], (int) $argv[5], $argv[6]);
-    echo "worker passed\n";
+    $workerActor = new \Joomla\CMS\User\User((int) $argv[3]);
+    if ($argv[2] === "start-worker") {
+        echo $learning->start($workerActor, "en-GB", (int) $argv[4], $argv[6]) . PHP_EOL;
+    } else {
+        $learning->complete($workerActor, "en-GB", (int) $argv[4], (int) $argv[5], $argv[6]);
+        echo "worker passed\n";
+    }
     exit(0);
 }
 if (in_array($argv[2] ?? "", ["revoke", "grant"], true)) {
@@ -214,8 +219,15 @@ $publication->transition(
     $scope()["expected_version_revision"],
     (int) $publication->transitions($actor, $course)[0]->id,
 );
+// Independent workers race a first admission using different idempotency keys.
+$admissions = learningWorkers([0, 0], "start-worker");
+learningExpect(
+    count($admissions) === 2 && (int) $admissions[0] > 0 && $admissions[0] === $admissions[1],
+    "HTTP-04 concurrent admission returns one enrollment across independent keys"
+);
 $key = bin2hex(random_bytes(16));
 $enrollment = $learning->start($student, "en-GB", $course, $key);
+learningExpect((int) $admissions[0] === $enrollment, "HTTP-04 later admission reuses the concurrent result");
 learningExpect($learning->start($student, "en-GB", $course, $key) === $enrollment, "same start key reuses enrollment");
 learningExpect(
     $learning->start($student, "en-GB", $course, bin2hex(random_bytes(16))) === $enrollment,
