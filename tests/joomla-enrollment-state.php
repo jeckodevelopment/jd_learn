@@ -596,6 +596,27 @@ try {
             409,
             'ISC-01 stale manual confirmation cannot bypass pending request'
         );
+        $app->loadIdentity($requestUser);
+        try {
+            $courseModel = $factory->createModel('Course', 'Site', ['ignore_request' => true]);
+            $coursesModel = $factory->createModel('Courses', 'Site', ['ignore_request' => true]);
+            stateExpect(
+                $courseModel->hasPendingApproval($course, $requestOwnerId),
+                'ISC-01 course detail retains pending state after mode change'
+            );
+            $cards = [(object) ['id' => $course, 'enrollment_mode' => $mode]];
+            stateExpect(
+                $coursesModel->getCardPendingApprovals($cards, []) === [$course => true],
+                'ISC-01 catalogue card retains pending state after mode change'
+            );
+            $app->loadIdentity($owner);
+            stateExpect(
+                $coursesModel->getCardPendingApprovals($cards, []) === [],
+                'ISC-01 pending request state is not exposed to another account'
+            );
+        } finally {
+            $app->loadIdentity($actor);
+        }
         stateExpect(
             $pendingSnapshot === $db->setQuery('SELECT * FROM #__jlms_enrollment_requests WHERE id=' . $requestId)
                 ->loadAssoc(),
