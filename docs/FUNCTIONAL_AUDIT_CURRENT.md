@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **621**.
+- Implementati: **623**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **137**.
+- Esaminati con esito non verificabile: **135**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -240,14 +240,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `ACC-01/captions` — Sottotitoli e trascrizioni in ogni player e contenuto reale. Trascrizione locale e controlli traccia sono documentati con supporto variabile per provider. La disponibilità e qualità sul contenuto reale vanno verificate per ciascun player.
   - [docs/VIDEO.md#La trascrizione della lezione video](../docs/VIDEO.md)
   - [tests/video-player.mjs#player_preference_checks](../tests/video-player.mjs)
-- `UI-02/uniqueness` — Audit completo assenza di ID duplicati e navigazione etichette. Due fixture HTTP controllano ID unici su viste e condizioni selezionate. Serve la verifica estesa a tutte le configurazioni, più la navigazione di label e riferimenti ARIA nelle viste renderizzate.
-  - [tests/categories-http.py#public view has no duplicate IDs](../tests/categories-http.py)
-  - [tests/dashboard-http.py#local nav does not duplicate IDs](../tests/dashboard-http.py)
-  - [docs/FRONTEND_FE12_ACCEPTANCE.md#Registro di gate](../docs/FRONTEND_FE12_ACCEPTANCE.md)
-- `UI-03/all_tokens` — Copertura tipografia, griglie, superfici, colori e overrides per tutte le schermate. Il foglio di stile definisce token e contratti per viste specifiche, ma non è stata misurata la copertura visiva di tipografia, superfici, griglie e overrides su tutte le schermate distribuite e sui temi target.
-  - [docs/FRONTEND_CSS.md#L1-L10](../docs/FRONTEND_CSS.md#L1-L10)
-  - [docs/FRONTEND_CSS.md#L90-L93](../docs/FRONTEND_CSS.md#L90-L93)
-  - [tests/http-smoke.py#L1-L20](../tests/http-smoke.py#L1-L20)
 - `UI-04/cascade_overrides` — Verifica specificità e override con temi Joomla alternativi. L’inventario individua token e radici di stili, mentre il registro di accettazione richiede ancora verifica su template diversi.
   - [docs/FRONTEND_CONTRACT_INVENTORY.md#CSS: baseline da preservare](../docs/FRONTEND_CONTRACT_INVENTORY.md)
   - [docs/FRONTEND_FE12_ACCEPTANCE.md#FE12-08](../docs/FRONTEND_FE12_ACCEPTANCE.md)
@@ -1080,6 +1072,19 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/FRONTEND_CONTRACT_INVENTORY.md#Viste aggiuntive distribuite](../docs/FRONTEND_CONTRACT_INVENTORY.md)
   - [component/site/tmpl/lessonpreview/default.php#jlms](../component/site/tmpl/lessonpreview/default.php)
   - [component/site/tmpl/mailconsentrevoke/default.php#jlms](../component/site/tmpl/mailconsentrevoke/default.php)
+- `UI-02/uniqueness` — Audit completo assenza di ID duplicati e navigazione etichette. Audit delle 17 viste e quattro partial distribuiti: ID dinamici basati sulle chiavi dei record o su stati semantici, non sulla posizione; i corsi riservati nel percorso non espongono ID. Il controllo riutilizzato nelle suite Joomla frontend verifica collisioni sull'intero documento e riferimenti label/ARIA dei controlli JD Learn. Il package non distribuisce moduli; moduli e override di terze parti e difetti del markup Joomla nativo (guidetour Atum) restano collaudo ambientale, non responsabilità del codice JD Learn. CI candidata e accettazione manuale distinte.
+  - [component/site/tmpl/pathway/default.php#jlms-pathway-course-<?= (int) $course['id'] ?>](../component/site/tmpl/pathway/default.php)
+  - [tests/frontend-dom-runtime.py#def verify_rendered](../tests/frontend-dom-runtime.py)
+  - [tests/frontend-dom-contracts.py#actual_partials](../tests/frontend-dom-contracts.py)
+  - [tests/dashboard-http.py#verify_rendered_dom](../tests/dashboard-http.py)
+  - [tests/learning-http.py#verify_rendered_dom](../tests/learning-http.py)
+  - [tests/quiz-attempts-http.py#verify_rendered_dom](../tests/quiz-attempts-http.py)
+  - [tests/joo02-template-http.py#strict_document=True](../tests/joo02-template-http.py)
+- `UI-03/all_tokens` — Copertura tipografia, griglie, superfici, colori e overrides per tutte le schermate. Le 17 viste distribuite condividono token CSS per tipografia, colori/superfici, raggio, bordi, ombre, larghezza e spaziatura delle griglie, con fallback locali compatibili e selettori radice a bassa specificità. Il gate strutturale copre tutte le radici registrate; la prova Chromium su template Joomla alternativo verifica i valori calcolati e l'isolamento dal template ospitante. Override e resa visiva su installazioni reali restano accettazione separata; CI candidata non ancora attestata.
+  - [component/media/css/site.css#UI-03: shared theme controls](../component/media/css/site.css)
+  - [tests/frontend-css-contract.py#shared_scope](../tests/frontend-css-contract.py)
+  - [tests/joo02-template-http.py#gridStyle.rowGap](../tests/joo02-template-http.py)
+  - [docs/FRONTEND_CSS.md#UI-03 — token grafici condivisi](../docs/FRONTEND_CSS.md)
 - `UI-07/versioned_maps` — Mappe DOM per ogni vista e compatibilità dei contratti pubblici. Tutte le 17 viste e i quattro partial distribuiti hanno mappe DOM versionate con percorsi di override, ID/classi letterali e relazioni di inclusione verificate dal gate CI. Sono coperti i due selettori CSS autonomi, la presenza di partial non registrati, la collisione di ID fra vista/partial e i casi negativi di collisione con moduli Joomla nel parser HTML. Il package non distribuisce moduli propri. Compatibilità visuale con override/template/moduli esterni e varianti condizionali non osservate resta da collaudare manualmente e non è dichiarata superata.
   - [docs/FRONTEND_DOM_CONTRACTS_1.0.0.json#"partials"](../docs/FRONTEND_DOM_CONTRACTS_1.0.0.json)
   - [docs/UI_07_DOM_CONTRACT_1.0.0.md#Inventario completo dei partial](../docs/UI_07_DOM_CONTRACT_1.0.0.md)
