@@ -5,7 +5,8 @@ Politica operativa del 7 novembre 2026. Cambia il momento e l’ampiezza della v
 | Fase | Controlli | Integrazioni |
 |---|---|---|
 | PR in bozza, anche con più commit | Test della selezione CI, build, struttura, traduzioni e tracciabilità | Non avviate |
-| PR di sola documentazione | Gli stessi controlli leggeri, anche sulle guide incluse nel pacchetto | Non avviate |
+| PR di sola documentazione ordinaria | Gli stessi controlli leggeri, anche sulle guide incluse nel pacchetto | Non avviate |
+| Riconciliazione dei requisiti pronta | Controlli leggeri, tutte le quattro coppie PHP/database, Chromium | Quattro ambienti più browser |
 | Candidato runtime pronto per il merge | Controlli leggeri, intera suite implementata su PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6, prova Chromium | Due ambienti più browser |
 | Milestone/rilascio o rischio di compatibilità | Avvio manuale con matrix=full: tutte le quattro coppie PHP/database più browser | Quattro ambienti più browser |
 | Merge in main | Riutilizzo degli esiti del candidato verificato | Nessuna ripetizione automatica |
@@ -20,15 +21,15 @@ Aprire la PR in bozza e compilare il modello: descrivere il cambiamento, indicar
 
 Se occorrono altre modifiche di implementazione dopo l’avvio, riportare prima la PR in bozza e raggruppare le correzioni; il passaggio successivo a pronta avvia la nuova verifica necessaria. Anche un push accidentale su una PR già pronta invalida il precedente candidato e viene verificato: non si deve poter considerare valido un esito su codice superato. La concorrenza annulla l’esecuzione obsoleta sullo stesso riferimento.
 
-Prima del merge controllare esiti reali e commit verificato, confronto con il candidato e assenza di cambiamenti rilevanti della base. Se codice, test, build, workflow o base runtime sono cambiati, verificare il nuovo candidato. Una registrazione degli esiti che modifica solo documentazione esterna al pacchetto può riutilizzare le prove precedenti dopo confronto esplicito; indicare sempre il commit realmente provato. Non dichiarare passati i job saltati.
+Prima del merge controllare esiti reali e commit verificato, confronto con il candidato e assenza di cambiamenti rilevanti della base. Se codice, test, build, workflow o base runtime sono cambiati, verificare il nuovo candidato. Le modifiche ai registri canonici, alle evidenze o ai report di riconciliazione richiedono sempre la matrice completa sul candidato pronto; gli esiti precedenti restano riferiti al commit realmente provato. Non dichiarare passati i job saltati.
 
 Per avviare la copertura estesa: Actions → JD Learn verification → Run workflow → selezionare il branch/candidato e matrix=full. Il risultato manuale deve riferirsi al codice da integrare e va registrato; il workflow manuale richiede il file presente nel branch predefinito. Una verifica standard non certifica le due coppie incrociate omesse. Nessuna schedulazione notturna implicita.
 
 ## Selezione e limiti
 
-`tools/ci_plan.py` classifica come documentazione solo docs/, README.md, CHANGELOG.md, AGENTS.md, LICENSE e component/administrator/docs/. Tutti i percorsi sconosciuti e le modifiche a CI/test/build sono trattati come runtime da verificare. I controlli leggeri costruiscono e controllano comunque il pacchetto. Il filtro è una politica CI, non una protezione sostitutiva dei permessi o del controllo prima del merge.
+`tools/ci_plan.py` classifica come documentazione solo docs/, README.md, CHANGELOG.md, AGENTS.md, LICENSE e component/administrator/docs/. Fanno eccezione i sei file di riconciliazione: `docs/FUNCTIONAL_CRITERIA_1.0.0.json`, `docs/IMPLEMENTATION_EVIDENCE.json`, `docs/REQUIREMENTS_RECONCILIATION.json`, `docs/REQUIREMENTS_STATUS.csv`, `docs/FUNCTIONAL_AUDIT_CURRENT.md` e `docs/RELEASE_DASHBOARD.md`. Qualsiasi modifica a uno di questi file impone la matrice completa e Chromium sul candidato pronto, anche se la PR ha label documentation. La selezione non dipende dal titolo o dalle label; le rinomine sono rilevate come rimozione e aggiunta. Tutti i percorsi sconosciuti e le modifiche a CI/test/build sono trattati come runtime da verificare. I controlli leggeri costruiscono e controllano comunque il pacchetto. Il filtro è una politica CI, non una protezione sostitutiva dei permessi o del controllo prima del merge.
 
-I cinque job precedenti erano quattro ambienti di compatibilità e una prova browser; non cinque test equivalenti. Nei candidati ordinari restano tre job costosi e un job leggero. L’intera suite implementata rimane nei due ambienti standard; la matrice completa resta disponibile prima dei passaggi di qualità. La prova browser corrente usa una fixture controllata e non sostituisce il collaudo completo Joomla/provider reali.
+I cinque job precedenti erano quattro ambienti di compatibilità e una prova browser; non cinque test equivalenti. Nei candidati runtime senza modifiche ai sei file restano tre job costosi e un job leggero; nelle riconciliazioni sono previsti cinque job costosi e un job leggero. L’intera suite implementata rimane nei due ambienti standard; la matrice completa resta disponibile prima dei passaggi di qualità. La prova browser corrente usa una fixture controllata e non sostituisce il collaudo completo Joomla/provider reali.
 
 ## Consumi GitHub
 
