@@ -38,7 +38,7 @@ final class LessonpreviewModel extends ItemModel
                 $courseId,
                 (int) $course->current_version_id,
                 $lessonId,
-                $app->getInput()->getInt('lesson_material_page')
+                $app->getInput()->getInt('lesson_material_page', 0)
             );
         return ['course' => $course, 'lesson' => $lesson, 'materials' => $materials];
     }
