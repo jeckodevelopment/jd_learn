@@ -32,12 +32,12 @@ $base = 'index.php?option=com_jlms&view=lessonpreview&course_id=' . (int) $cours
   <nav aria-label="<?= Text::_('COM_JLMS_PUBLIC_PREVIEW_MATERIALS') ?>">
             <?php if ($paging['page'] > 0) : ?>
         <a href="<?= Route::_($base . '&lesson_material_page=' . ($paging['page'] - 1)) ?>"><?= Text::_('JPREV') ?></a>
-    <?php endif; ?>
+            <?php endif; ?>
             <?php if (($paging['page'] + 1) * $paging['limit'] < $paging['total']) : ?>
         <a href="<?= Route::_($base . '&lesson_material_page=' . ($paging['page'] + 1)) ?>"><?= Text::_('JNEXT') ?></a>
-    <?php endif; ?>
+            <?php endif; ?>
   </nav>
-  <?php endif; ?>
+        <?php endif; ?>
  </section>
  <?php endif; ?>
  <p><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course
