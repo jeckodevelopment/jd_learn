@@ -53,7 +53,7 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
         $table = $event->getArgument('subject');
         if (
             $table instanceof Category
-            && $this->categoryDeletionBlocked($table, (int) $event->getArgument('pk'))
+            && $this->categoryDeletionBlocked((int) $event->getArgument('pk'))
         ) {
             throw new \RuntimeException($this->categoryDeletionMessage(), 409);
         }
