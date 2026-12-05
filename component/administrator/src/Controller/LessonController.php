@@ -20,6 +20,7 @@ final class LessonController extends CurriculumController
         $data = null;
         $code = 200;
         $message = '';
+        $request = bin2hex(random_bytes(8));
         try {
             if (strtoupper($this->input->getMethod()) !== 'POST') {
                 throw new \DomainException('COM_JLMS_METHOD_NOT_ALLOWED');
@@ -54,10 +55,20 @@ final class LessonController extends CurriculumController
                 'COM_JLMS_VIDEO_EDITOR_CONFIG_REQUIRED','COM_JLMS_VIDEO_EDITOR_POLICY_BLOCKED'=>422,
                 default=>503,
             };
-            $message = \Joomla\CMS\Language\Text::_($code ===
-                 503 ? 'COM_JLMS_VIDEO_METADATA_FAILED' : ($key ===
-                 'SOURCE_INVALID' ? 'COM_JLMS_SOURCE_INVALID' : $key));
-            $data = null;
+            $safeKey = $code === 503 ? 'COM_JLMS_VIDEO_METADATA_FAILED' : match ($key) {
+                'SOURCE_INVALID' => 'COM_JLMS_SOURCE_INVALID',
+                'INVALID_ID' => 'COM_JLMS_INVALID_INPUT',
+                default => $key,
+            };
+            if ($code === 503) {
+                \Joomla\CMS\Log\Log::add(
+                    'Lesson metadata failed; correlation=' . $request,
+                    \Joomla\CMS\Log\Log::ERROR,
+                    'com_jlms'
+                );
+            }
+            $message = \Joomla\CMS\Language\Text::_($safeKey);
+            $data = ['code' => $safeKey, 'request_id' => $request];
         }
         $this->app->setHeader('status', (string)$code, true);
         http_response_code($code);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Administrator\Controller;
 
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Log\Log;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Response\JsonResponse;
 
@@ -24,6 +25,7 @@ final class CoursepreviewController extends BaseController
         $code = 200;
         $data = null;
         $message = '';
+        $request = bin2hex(random_bytes(8));
         try {
             if (strtoupper($this->input->getMethod()) !== 'POST') {
                 throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
@@ -42,12 +44,22 @@ final class CoursepreviewController extends BaseController
                 (int) $error->getCode() === 409 => 409,
                 default => 503,
             };
-            $message = Text::_($key === 'JINVALID_TOKEN' ? 'JINVALID_TOKEN' : ($code === 403 ? 'JERROR_ALERTNOAUTHOR'
-                : ($code === 404 ? 'COM_JLMS_RESOURCE_NOT_FOUND' : (
-                    $code === 405 ? 'COM_JLMS_METHOD_NOT_ALLOWED' : 'COM_JLMS_VIDEO_UNAVAILABLE'))));
+            $safeKey = match ($code) {
+                403 => $key === 'JINVALID_TOKEN' ? 'JINVALID_TOKEN' : 'JERROR_ALERTNOAUTHOR',
+                404 => 'COM_JLMS_RESOURCE_NOT_FOUND',
+                405 => 'COM_JLMS_METHOD_NOT_ALLOWED',
+                409 => 'COM_JLMS_REVISION_CONFLICT',
+                default => 'COM_JLMS_VIDEO_UNAVAILABLE',
+            };
+            if ($code === 503) {
+                Log::add('Course preview failed; correlation=' . $request, Log::ERROR, 'com_jlms');
+            }
+            $data = ['code' => $safeKey, 'request_id' => $request];
+            $message = Text::_($safeKey);
         }
         $this->app->setHeader('Cache-Control', 'private, no-store', true);
         $this->app->setHeader('Content-Type', 'application/json; charset=utf-8', true);
+        $this->app->setHeader('status', (string) $code, true);
         http_response_code($code);
         $this->app->sendHeaders();
         echo new JsonResponse($data, $message, $code !== 200, true);

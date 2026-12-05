@@ -281,6 +281,22 @@ deadlineReject(
     409,
     'deadline boundary blocks extension even before worker closure'
 );
+$lateId = (int) $late['attempt']['id'];
+$beforeRead = $db->setQuery('SELECT * FROM #__jlms_attempts WHERE id=' . $lateId)->loadObject();
+$beforeEnrollment = $db->setQuery('SELECT * FROM #__jlms_enrollments WHERE id=' . $enrollment)->loadObject();
+$read = $runtime->state($u, 'en-GB', $enrollment, $lesson, $lateId, true);
+deadlineExpect(
+    $read['attempt']['state'] === 'open'
+    && $beforeRead == $db->setQuery('SELECT * FROM #__jlms_attempts WHERE id=' . $lateId)->loadObject()
+    && $beforeEnrollment == $db->setQuery('SELECT * FROM #__jlms_enrollments WHERE id=' . $enrollment)->loadObject(),
+    'HTTP-03 expired attempt GET state is read-only'
+);
+$settled = $runtime->state($u, 'en-GB', $enrollment, $lesson, $lateId, true, true);
+$replayed = $runtime->state($u, 'en-GB', $enrollment, $lesson, $lateId, true, true);
+deadlineExpect(
+    $settled['attempt']['state'] === 'expired' && $settled['attempt'] === $replayed['attempt'],
+    'HTTP-04 explicit expiry settlement is idempotent'
+);
 // Verify native course denial and revocation on an already successful replay.
 $managerGroup = (int)$db->setQuery("SELECT id FROM #__usergroups WHERE title='CI assessment time manager'")
     ->loadResult();

@@ -25,8 +25,9 @@ final class QuizController extends BaseController
         $this->app->setHeader('Content-Type', 'application/json; charset=utf-8', true);
         $request = bin2hex(random_bytes(8));
         try {
-            $read = $operation === 'state';
-            if (strtoupper($this->input->getMethod()) !== ($read ? 'GET' : 'POST')) {
+            $method = strtoupper($this->input->getMethod());
+            $read = $operation === 'state' && $method === 'GET';
+            if (!$read && $method !== 'POST') {
                 throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
             }
             if ((int)$this->input->server->get('CONTENT_LENGTH', 0, 'UINT') > 1048576) {
@@ -53,8 +54,10 @@ final class QuizController extends BaseController
             }
             $data = match ($operation) {
                 'start'=>$service->start(...[...$args,$input->getString('mutation_id', '')]),
-                'state'=>$service->state(...[...$args,$input->getInt('attempt_id', 0),$input->
-                    getInt('compact', 0) === 1]),
+                'state'=>$service->state(
+                    ...[...$args, $read ? $input->getInt('attempt_id', 0) : $integer('attempt_id'),
+                        $input->getInt('compact', 0) === 1, !$read]
+                ),
                 default=>$service->mutate(...[...$args,$integer('attempt_id'),$integer('revision'),$input
                     ->getString('mutation_id', ''),$answers,$operation === 'submit']),
             };

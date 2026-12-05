@@ -68,9 +68,18 @@ export function initialiseQuiz(options, document = globalThis.document, location
         pollBusy = true;
         try {
             const url = new URL(options.urls.state, location.href);
-            url.searchParams.set('enrollment_id', options.enrollment); url.searchParams.set('lesson_id', options.lesson);
-            url.searchParams.set('attempt_id', attempt.id); url.searchParams.set('compact', '1');
-            const response = await globalThis.fetch(url, {credentials:'same-origin', cache:'no-store'}); const result = await response.json();
+            const values = {enrollment_id: options.enrollment, lesson_id: options.lesson, attempt_id: attempt.id, compact: '1'};
+            let response;
+            if (attempt.deadline !== null && clockNow() >= attempt.deadline) {
+                // Explicit CSRF-protected settlement; never send unacknowledged answers.
+                const body = new URLSearchParams({...values, [options.token]: 1}).toString();
+                response = await globalThis.fetch(url, {method:'POST', credentials:'same-origin', cache:'no-store',
+                    headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'}, body});
+            } else {
+                for (const [key, value] of Object.entries(values)) url.searchParams.set(key, value);
+                response = await globalThis.fetch(url, {credentials:'same-origin', cache:'no-store'});
+            }
+            const result = await response.json();
             if (!response.ok || result.error) { const error = new Error('Quiz state unavailable'); error.status = response.status; throw error; }
             const next = result.data.attempt;
             if (next.state !== 'open') { reload(); return true; }

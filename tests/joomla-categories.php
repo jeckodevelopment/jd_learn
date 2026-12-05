@@ -90,6 +90,8 @@ $checks = 0;
 // unrelated tasks must 404 *before* BaseController can route inherited methods.
 $controllerClass = \Jlms\Component\Jlms\Administrator\Controller\CategoryreassignmentController::class;
 $guardedController = (new \ReflectionClass($controllerClass))->newInstanceWithoutConstructor();
+// Dispatch now sets the same private cache policy as a real MVC request.
+(new \ReflectionProperty($controllerClass, 'app'))->setValue($guardedController, $app);
 foreach (["display", "save", "delete", "purge", "getModel", "__construct", "reassignother"] as $badTask) {
     $denied = false;
     try {

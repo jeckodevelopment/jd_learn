@@ -61,8 +61,13 @@ try:
  before=state();html,command=editor();fields=command['fields']
  expect('id="jlms-video-metadata"' in html and fields['jform[duration_mode]']=='auto','Native lesson defaults to automatic duration with preview region')
  expect('type="checkbox" name="jform[duration_confirmed]"' not in html,'No routine manual duration confirmation checkbox')
- request('/administrator/index.php?option=com_jlms&task=lesson.metadata&format=json',expected=405)
- request('/administrator/index.php?option=com_jlms&format=json',{'task':'lesson.metadata'},expected=403)
+ _, denied_method = request('/administrator/index.php?option=com_jlms&task=lesson.metadata&format=json', expected=405)
+ _, denied_token = request('/administrator/index.php?option=com_jlms&format=json', {'task': 'lesson.metadata'}, expected=403)
+ for body, key in ((denied_method, 'COM_JLMS_METHOD_NOT_ALLOWED'), (denied_token, 'JINVALID_TOKEN')):
+  response = json.loads(body)
+  expect(response['success'] is False and response['data']['code'] == key
+         and re.fullmatch(r'[0-9a-f]{16}', response['data']['request_id']),
+         'HTTP-03/05 metadata errors preserve controlled code and server correlation')
  def metadata(values,expected=200):
   _,body=request('/administrator/index.php?option=com_jlms&format=json',values|{'task':'lesson.metadata'},expected);return json.loads(body)
  metadata(fields|{'jform[source_reference]':'https://evil.example/private'},422)

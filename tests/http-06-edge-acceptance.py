@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json"
 WORKFLOW = ROOT / ".github/workflows/ci.yml"
 
-REQUIRED_BASELINE_IDS = {f"HTTP06-{i:02d}" for i in range(1, 16)}
+REQUIRED_BASELINE_IDS = {f"HTTP06-{i:02d}" for i in range(1, 30)}
 
 
 def inspect(manifest: dict, workflow: str, root: Path = ROOT) -> None:
@@ -27,7 +27,7 @@ def inspect(manifest: dict, workflow: str, root: Path = ROOT) -> None:
     assert "RELEASE_SCOPE_MATRIX.md" in purpose and "manual Joomla acceptance" in purpose
 
     core_cases = manifest.get("core_cases")
-    assert isinstance(core_cases, list) and len(core_cases) >= 28, "Missing core HTTP edge cases"
+    assert isinstance(core_cases, list) and len(core_cases) >= 29, "Missing core HTTP edge cases"
 
     deferred = manifest.get("deferred_phase2")
     assert isinstance(deferred, list) and len(deferred) >= 4, "Missing deferred_phase2 entries"

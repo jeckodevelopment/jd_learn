@@ -34,12 +34,12 @@ Servizi DI: `QuizSnapshotService` valida/congela il pool; `QuizAttemptService` i
 
 | Task `index.php?option=com_jlms&format=json&task=…` | Metodo | Dati oltre alla sessione Joomla |
 |---|---|---|
-| `quiz.state` | GET | `enrollment_id`, `lesson_id`, `attempt_id` opzionale |
+| `quiz.state` | GET / POST | `enrollment_id`, `lesson_id`; `attempt_id` opzionale in GET, obbligatorio con token CSRF in POST |
 | `quiz.start` | POST | `enrollment_id`, `lesson_id`, `mutation_id` UUIDv4 e token CSRF |
 | `quiz.save` | POST | Come start, più `attempt_id`, `revision`, `answers_json` |
 | `quiz.submit` | POST | Come save; il server calcola e chiude |
 
-`answers_json` è una mappa ID domanda snapshot → array ID opzioni; array vuoto cancella una selezione, chiavi omesse lasciano le risposte salvate. Identificativi di domanda della banca non sostituiscono quelli dello snapshot. La lettura può materializzare la chiusura di un tentativo scaduto. Errori controllati400/401/403/404/405/409/413/422/429; errori imprevisti generici con correlazione, senza SQL, risposte o dati privati nei log. Questi sono task del sito autenticati con sessione: non sono ancora il plugin Joomla Web Services previsto dalla specifica.
+`answers_json` è una mappa ID domanda snapshot → array ID opzioni; array vuoto cancella una selezione, chiavi omesse lasciano le risposte salvate. Identificativi di domanda della banca non sostituiscono quelli dello snapshot. GET è di sola lettura: non materializza la chiusura. POST con CSRF chiude esclusivamente il tentativo indicato se effettivamente scaduto, senza acquisire risposte nuove. Errori controllati400/401/403/404/405/409/413/422/429; errori imprevisti generici con correlazione, senza SQL, risposte o dati privati nei log. Questi sono task del sito autenticati con sessione: non sono ancora il plugin Joomla Web Services previsto dalla specifica.
 
 Limiti: pool1–200, somma definizioni4MiB controllata con aggregazione SQL prima del caricamento; singola definizione256KiB; risposte512KiB, corpo HTTP1MiB,50.000 mutazioni per tentativo, storico20voci, worker massimo100tentativi. Il runtime non interroga l'intera banca per estrarre. I salvataggi aperti leggono soltanto gli identificatori delle opzioni tramite proiezioni JSON SQL e restituiscono una conferma senza ritrasmettere prompt/opzioni o chiavi di correzione. Questi limiti riducono il lavoro di una richiesta, non costituiscono certificazione di carico300/500studenti.
 
@@ -49,7 +49,7 @@ Il pacchetto distribuisce anche `plg_task_jlms`, plugin Joomla Scheduler con rou
 
 La routine seleziona per indice stato/deadline/ID, apre una transazione per tentativo e continua dopo un errore registrando soltanto una correlazione casuale. Il log dell'attività contiene conteggi, senza risposte o identità. Restituisce lo stato nativo OK oppure KNOCKOUT in presenza di errori. Se c'è altro lavoro lo segnala nel log e la successiva esecuzione processa il seguito; dimensionare frequenza/limite sulla coda. Esecuzioni duplicate non duplicano voti o completamento.
 
-Anche con attività inattiva la prima richiesta successiva applica la scadenza, ma non viene promessa una chiusura in background finché il gestore non configura l'esecuzione. La chiusura può materializzarsi dopo la deadline: la data didattica e le risposte ammesse restano quelle della deadline.
+Anche con attività inattiva la prima sincronizzazione POST o altra mutazione pertinente applica la scadenza, ma non viene promessa una chiusura in background finché il gestore non configura l'esecuzione. La chiusura può materializzarsi dopo la deadline: la data didattica e le risposte ammesse restano quelle della deadline.
 
 ## Limiti e verifica
 

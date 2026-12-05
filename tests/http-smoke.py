@@ -220,6 +220,9 @@ try:
  if not form:raise RuntimeError('Native Joomla admin login form was not found')
  fields=form['fields'];fields.update(username='cioperator',passwd='Ci-only-Long-Password-2026')
  with http.open(urljoin(urljoin(url,page.base or ''),form['action']),data=urlencode(fields).encode(),timeout=20) as r:r.read()
+ contracts = __import__('runpy').run_path(str(Path(__file__).with_name('http-core-contracts.py')))
+ contract_count = contracts['run_probes'](root, base, http, build_opener(HTTPCookieProcessor(CookieJar())))
+ print(json.dumps({'http_core_contract_probes': contract_count, 'status': 'passed'}))
  options_url,options_html=get('/administrator/index.php?option=com_config&view=component&component=com_jlms')
  options_title=re.search(r'<title>(.*?)</title>',options_html,re.S)
  if not options_title or 'JD Learn: Options' not in unescape(options_title.group(1)) or 'com_jlms_configuration' in options_html:

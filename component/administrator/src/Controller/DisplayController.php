@@ -12,6 +12,7 @@ final class DisplayController extends BaseController
 
     public function display($cachable = false, $urlparams = [])
     {
+        $this->app->setHeader('Cache-Control', 'private, no-store', true);
         $view = $this->input->getCmd('view', 'dashboard');
         if (
             !in_array($view, ['dashboard', 'courses', 'course', 'curriculum', 'publicationreview'
