@@ -42,8 +42,11 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
   <p class="jlms-pathway-sequence__intro"><?= Text::_('COM_JLMS_PATHWAY_SEQUENCE_INFO') ?></p>
   <ol id="jlms-pathway-courses" class="jlms-pathway-timeline">
   <?php foreach ($this->item['courses'] as $index => $course) : ?>
-   <li<?php if ($course['id'] !== null) : ?>
-    id="jlms-pathway-course-<?= (int) $course['id'] ?>"<?php endif; ?> class="jlms-pathway-timeline__item">
+   <li class="jlms-pathway-timeline__item"
+        <?php if ($course['id'] !== null) : ?>
+        id="jlms-pathway-course-<?= (int) $course['id'] ?>"
+        <?php endif; ?>
+   >
     <div class="jlms-card jlms-pathway-timeline__card">
      <p class="jlms-pathway-timeline__step"><?= Text::sprintf('COM_JLMS_PATHWAY_STEP', (int) $index + 1) ?></p>
         <?php if ($course['id'] !== null) : ?>
