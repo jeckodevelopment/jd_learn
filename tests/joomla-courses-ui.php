@@ -404,10 +404,11 @@ $learningBefore = [
 // EDGE-09: snapshot every known direct core dependency, not just row counts.
 $edge09Dependencies = static function () use ($db, $ids): array {
     $data = [];
-    foreach ([
+    $tables = [
         'course_versions', 'editions', 'enrollments', 'course_teachers', 'pathway_courses',
         'course_operations', 'mail_queue', 'course_announcement_campaigns',
-    ] as $table) {
+    ];
+    foreach ($tables as $table) {
         $rows = $db->setQuery(
             'SELECT * FROM ' . $db->quoteName('#__jlms_' . $table)
             . ' WHERE course_id=' . (int) $ids['Alpha']
