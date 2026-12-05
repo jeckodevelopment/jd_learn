@@ -303,6 +303,54 @@ attemptExpect(
 $key = attemptKey();
 $a = $service->start($student, 'en-GB', $enrollment, $lesson, $key);
 $aid = $a['attempt']['id'];
+// STA-02: closing boundaries changed after start must not rewrite a timed attempt.
+$originalAttemptTiming = $db->setQuery('SELECT started_at,deadline_at,rules_snapshot_json FROM #__jlms_attempts WHERE id=' . $aid)->loadAssoc();
+foreach ([
+    ['#__jlms_enrollments', $enrollment, 'ends_at'],
+    ['#__jlms_editions', $editionId, 'ends_at'],
+    ['#__jlms_lessons', $lesson, 'publish_down'],
+    ['#__jlms_courses', $course, 'publish_down'],
+] as [$table, $recordId, $column]) {
+    $previous = $db->setQuery('SELECT ' . $column . ' FROM ' . $table . ' WHERE id=' . $recordId)->loadResult();
+    try {
+        $setWindow($table, $recordId, $column, gmdate('Y-m-d H:i:s', time() - 1));
+        $resumed = $service->state($student, 'en-GB', $enrollment, $lesson);
+        attemptExpect(
+            $resumed['attempt']['id'] === $aid && $resumed['attempt']['state'] === 'open'
+            && $resumed['attempt']['deadline'] === $a['attempt']['deadline'],
+            'STA-02 immutable open timer after changing ' . $column
+        );
+    } finally {
+        $setWindow($table, $recordId, $column, $previous);
+    }
+}
+$calendarParams['calendar']['ends_at'] = gmdate('Y-m-d H:i:s', time() - 1);
+try {
+    $setWindow('#__jlms_courses', $course, 'params_json', json_encode($calendarParams, JSON_THROW_ON_ERROR));
+    attemptExpect(
+        $service->state($student, 'en-GB', $enrollment, $lesson)['attempt']['deadline'] === $a['attempt']['deadline'],
+        'STA-02 course calendar changes cannot rewrite an open timer'
+    );
+} finally {
+    $setWindow('#__jlms_courses', $course, 'params_json', $oldParams);
+}
+attemptExpect(
+    $originalAttemptTiming === $db->setQuery('SELECT started_at,deadline_at,rules_snapshot_json FROM #__jlms_attempts WHERE id=' . $aid)->loadAssoc(),
+    'STA-02 persisted timing and rules remain byte-identical'
+);
+// STA-01: default PHP time zone is not the time zone of persisted instants.
+$originalZone = date_default_timezone_get();
+try {
+    foreach (['Europe/Rome', 'Pacific/Honolulu'] as $zone) {
+        date_default_timezone_set($zone);
+        attemptExpect(
+            $service->state($student, 'en-GB', $enrollment, $lesson)['attempt']['deadline'] === $a['attempt']['deadline'],
+            'STA-01 UTC deadline is independent of host timezone ' . $zone
+        );
+    }
+} finally {
+    date_default_timezone_set($originalZone);
+}
 attemptExpect(
     count($a['questions']) === 2 && $a['attempt']['max_points'] === 5 && $a['attempt']['deadline'] === $now + 60,
     'server snapshot and timer'
@@ -525,6 +573,19 @@ attemptExpect(
          $expired['best']['score_points'] === 5,
     'late answers ignored and best score retained'
 );
+$originalZone = date_default_timezone_get();
+try {
+    foreach (['Europe/Rome', 'America/New_York'] as $zone) {
+        date_default_timezone_set($zone);
+        $closed = $service->state($student, 'en-GB', $enrollment, $lesson, $expired['attempt']['id']);
+        attemptExpect(
+            $closed['attempt']['state'] === 'expired' && $closed['attempt']['deadline'] === $expired['attempt']['deadline'],
+            'STA-01 timezone changes cannot reopen expired quizzes'
+        );
+    }
+} finally {
+    date_default_timezone_set($originalZone);
+}
 attemptExpect(
     $expired['feedback_available'] && $expired['remaining_attempts'] === 0,
     'feedback after finite exhaustion'
