@@ -16783,6 +16783,50 @@
         ]
       },
       "note": "72 prove HTTP nelle quattro coppie PHP/database; 6 viewport Chromium. Accettazione manuale separata."
+    },
+    {
+      "requirement": "PBASE-03",
+      "pull_request": 1259,
+      "merged_commit": "41453d42f42b3d423287881ecc2d7cc0343bc235",
+      "ci": {
+        "run_id": 47466683868,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47466683868",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Log del job leggero attestano guide manifest, fixture negative builder e esempio registry; precedente alla nuova manutenzione PR #1260."
     }
   ],
   "latest_feature": {
