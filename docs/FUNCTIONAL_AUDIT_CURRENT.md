@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **559**.
+- Implementati: **561**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **199**.
+- Esaminati con esito non verificabile: **197**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -698,12 +698,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/script.php#L1-L25](../component/script.php#L1-L25)
 - `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
-  - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
-- `PBASE-03/criterion_01` — Guide e contratti. Il repository contiene riferimenti pertinenti al criterio «Guide e contratti», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [README.md#L1-L25](../README.md#L1-L25)
-  - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
-- `PBASE-03/criterion_05` — Contratto, manuali, changelog e test seguono ogni modifica. Il repository contiene riferimenti pertinenti al criterio «Contratto, manuali, changelog e test seguono ogni modifica», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [README.md#L1-L25](../README.md#L1-L25)
   - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
 - `PBASE-04/criterion_01` — Collaudo completo. Il repository contiene riferimenti pertinenti al criterio «Collaudo completo», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
@@ -2038,6 +2032,11 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [plugins/jlmsvideo/html5/docs/README.md#plg_jlmsvideo_html5](../plugins/jlmsvideo/html5/docs/README.md)
   - [tools/provider_doc_gate.py#validate_provider_guides](../tools/provider_doc_gate.py)
   - [tests/provider-doc-contract.py#PBASE-02](../tests/provider-doc-contract.py)
+- `PBASE-03/criterion_01` — Guide e contratti. Indice operativo unico per amministratore, autore e sviluppatore con le guide locali dei quattro plugin, specifiche, contratto PHP e browser, matrice di collaudo, esempio di estensione, manuali offline IT/EN e prove pertinenti. Il test di documentazione verifica riferimenti esistenti, capitoli e inclusione dei README nei manifest; il builder rifiuta guide mancanti o non allineate. Accettazione AC-118 distinta.
+  - [docs/VIDEO_PROVIDER_ROLES_1.0.0.md#Indice delle guide e dei contratti PBASE-03](../docs/VIDEO_PROVIDER_ROLES_1.0.0.md)
+  - [tests/provider-doc-contract.py#PBASE-03: role guides](../tests/provider-doc-contract.py)
+  - [tools/provider_doc_gate.py#validate_provider_guides](../tools/provider_doc_gate.py)
+  - [tests/provider-package-gate.py#PBASE-03: missing/stale plugin documentation](../tests/provider-package-gate.py)
 - `PBASE-03/criterion_02` — Il documento Sviluppo_sicuro_e_specifiche_plugin_video_1.0.md contiene le schede e i dizionari dei parametri. Il documento dedica una sezione a ciascun provider e un dizionario dei parametri comuni e specifici a tutti e quattro.
   - [docs/specifications/Sviluppo_sicuro_e_specifiche_plugin_video_1.0.md#5. Plugin YouTube](../docs/specifications/Sviluppo_sicuro_e_specifiche_plugin_video_1.0.md)
   - [docs/specifications/Sviluppo_sicuro_e_specifiche_plugin_video_1.0.md#8. Plugin HTML5](../docs/specifications/Sviluppo_sicuro_e_specifiche_plugin_video_1.0.md)
@@ -2049,6 +2048,11 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/VIDEO_PROVIDER_ROLES_1.0.0.md### Amministratore](../docs/VIDEO_PROVIDER_ROLES_1.0.0.md)
   - [docs/examples/video-provider-contract/plugin/src/Extension/Exampleprovider.php#final class Exampleprovider](../docs/examples/video-provider-contract/plugin/src/Extension/Exampleprovider.php)
   - [tests/provider-contract-example.php#PBASE-03: registry and Joomla plugin skeleton contract OK](../tests/provider-contract-example.php)
+- `PBASE-03/criterion_05` — Contratto, manuali, changelog e test seguono ogni modifica. Gate CI PBASE-03 sul diff effettivo della PR: per modifiche ai plugin o al contratto comune esige aggiornamenti contestuali del contratto operativo, manuale, changelog, guide dei plugin interessati e test pertinenti; distingue modifiche XML solo versione/data, documentazione e codice estraneo. Fixture positive e negative per omissioni, più provider, cancellazioni, test irrilevanti e manifest. La verifica automatica dei file non sostituisce la review semantica né il collaudo Joomla.
+  - [tools/provider_change_gate.py#def maintenance_errors](../tools/provider_change_gate.py)
+  - [tests/provider-change-gate.py#class ProviderMaintenanceTest](../tests/provider-change-gate.py)
+  - [.github/workflows/ci.yml#PBASE-03 provider contract maintenance gate](../.github/workflows/ci.yml)
+  - [docs/VIDEO_PROVIDER_ROLES_1.0.0.md#Gate obbligatorio per le modifiche ai provider](../docs/VIDEO_PROVIDER_ROLES_1.0.0.md)
 - `PBASE-03/criterion_06` — assenza di documentazione di un plugin base blocca l'accettazione del pacchetto. Il builder standalone invoca il gate per tutti e quattro i plugin prima della produzione del pacchetto. Le prove negative simulano guida mancante, sezione obbligatoria assente e campo manifest non documentato e confermano che nessuno ZIP viene prodotto. L'accettazione manuale Joomla è distinta.
   - [tools/build.py#validate_provider_guides(ROOT)](../tools/build.py)
   - [tests/provider-package-gate.py#rejected("missing guide")](../tests/provider-package-gate.py)
