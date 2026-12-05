@@ -850,17 +850,18 @@ $publication->transition(
     (int) $publication->transitions($actor, $raceCourse)[0]->id
 );
 $raceStudent = new \Joomla\CMS\User\User();
+$raceStudentData = [
+    "name" => "CI Mixed Progress",
+    "username" => "civideomixed",
+    "email" => "civideomixed@example.invalid",
+    "password" => "Ci-only-Learner-Password-2026",
+    "password2" => "Ci-only-Learner-Password-2026",
+    "groups" => [2, $group],
+    "block" => 0,
+    "activation" => "",
+];
 videoExpect(
-    $raceStudent->bind([
-        "name" => "CI Mixed Progress",
-        "username" => "civideomixed",
-        "email" => "civideomixed@example.invalid",
-        "password" => "Ci-only-Learner-Password-2026",
-        "password2" => "Ci-only-Learner-Password-2026",
-        "groups" => [2, $group],
-        "block" => 0,
-        "activation" => "",
-    ]) && $raceStudent->save(),
+    $raceStudent->bind($raceStudentData) && $raceStudent->save(),
     "PRO-06 mixed progress student saved"
 );
 $raceStudent = new \Joomla\CMS\User\User((int) $raceStudent->id);
