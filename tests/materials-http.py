@@ -45,7 +45,8 @@ def request(http,path,fields=None,expected=200,headers=None,method=None,data=Non
 private=root.parent/'private-materials';private.mkdir(mode=0o700,exist_ok=True)
 configure(material_storage_root=str(private),material_php_delivery=1,material_scan_required=0,material_max_mib=20,material_orphan_retention_hours=48)
 log=open(root.parent/'materials-http.log','w+')
-server=subprocess.Popen(['php','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
+server=subprocess.Popen(['php','-d','upload_max_filesize=2M','-d','post_max_size=3M',
+ '-d','display_errors=0','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
 scanner=None
 admin=client();student=client();guest=client()
 def admin_page(course=None,version=None,replace=0,scope=0):
@@ -125,8 +126,28 @@ try:
  configure(material_storage_root=str(root/'images'))
  upload('notes.txt',b'Course notes\n',expected=503)
  configure(material_storage_root=str(private),material_max_mib=1)
- upload('too-large.txt',b'x'*(1048576+1),expected=413)
+ for scope in (0,fixture['lesson_id']):
+  before_files=files()
+  before_blobs=set(private.iterdir())
+  upload('too-large.txt',b'x'*(1048576+1),lesson=scope,expected=413)
+  expect(files()==before_files and set(private.iterdir())==before_blobs,'Oversized upload changes neither attachments nor private storage')
+  upload('boundary.txt',b'x'*1048575+b'\n','Boundary size',lesson=scope)
+  boundary_file=next(row for row in files() if row['title']=='Boundary size')
+  expect((private/boundary_file['storage_key']).stat().st_size==1048576,'Exact configured limit is accepted in each scope')
+  act_material('delete',boundary_file['id'])
  configure(material_max_mib=20)
+ for scope in (0,fixture['lesson_id']):
+  before_files=files()
+  before_blobs=set(private.iterdir())
+  # PHP file-size and entire multipart body limits are independent.
+  for length in (2097153,3145729):
+   upload('php-too-large.txt',b'x'*(length-1)+b'\n',lesson=scope,expected=413)
+   expect(files()==before_files and set(private.iterdir())==before_blobs,
+          'PHP upload/post limit rejection has no attachment or blob side effects')
+  upload('php-boundary.txt',b'x'*2097151+b'\n','PHP boundary',lesson=scope)
+  boundary_file=next(row for row in files() if row['title']=='PHP boundary')
+  expect((private/boundary_file['storage_key']).stat().st_size==2097152,'PHP upload limit accepted exactly')
+  act_material('delete',boundary_file['id'])
  upload('notes.txt',b'OLD_PRIVATE_NOTES\n','Course handout')
  first=files()[0];old_key=first['storage_key'];old_hash=first['sha256']
  upload('notes-v2.txt',b'NEW_PRIVATE_NOTES\n','Course handout',replace=first['id'])
@@ -214,6 +235,9 @@ try:
  _,preview_page,_=request(admin,preview_url)
  expect(b'id="jlms-preview-course-materials"' in preview_page and b'Course handout' in preview_page and b'Public sample' not in preview_page and b'Future public sample' not in preview_page,
   'Student-style editorial preview shows available course materials for a text lesson, excluding public-only and future assets')
+ _,last_editorial_page,_=request(admin,preview_url+'&course_material_page=10000&lesson_material_page=10000')
+ expect(b'Course handout' in last_editorial_page and b'Public sample' not in last_editorial_page,
+        'Out-of-range editorial material pages clamp without exposing public-only attachments')
  public_files={row['title']:row for row in files()}
  command('set-lesson-kind','document')
  lesson_preview='/index.php?option=com_jlms&view=lessonpreview&course_id='+str(fixture['course_id'])+'&lesson_id='+str(fixture['lesson_id'])
@@ -222,6 +246,9 @@ try:
  request(guest,lesson_preview+'x',expected=404)
  expect(b'Lesson public sample' in document_preview and b'Public sample' not in document_preview,
   'Anonymous document lesson preview lists only its explicitly public attachment')
+ _,last_lesson_preview,_=request(guest,lesson_preview+'&lesson_material_page=10000')
+ expect(b'Lesson public sample' in last_lesson_preview and b'Course handout' not in last_lesson_preview,
+        'Out-of-range public lesson material page clamps without exposing private attachments')
  document_link=re.search(rb'href="([^"]*task=attachment\.publiclessonpreview[^"]*)"',document_preview)
  expect(document_link is not None,'Document lesson preview links through the public sample delivery action')
  document_path=urlparse(unescape(document_link.group(1).decode())).path+'?'+urlparse(unescape(document_link.group(1).decode())).query
@@ -333,8 +360,56 @@ try:
  request(student,download,expected=503);(private/key).write_bytes(original)
  expect(command('cleanup')=='material cleanup passed','Native scheduler applies configured retention and preserves newer unreferenced assets')
  command('configure',json.dumps({'material_scan_required':0}))
+ # MAT-01/02: native working copy, independent preview flags and actual second pages.
+ copied=json.loads(command('pagination-draft'))
+ new_version=copied['version']
+ new_lesson=copied['lesson']
+ new_preview='/administrator/index.php?option=com_jlms&view=coursepreview&id='+str(fixture['course_id'])+'&version_id='+str(new_version)+'&lesson_id='+str(new_lesson)
+ _,first_editor,_=request(admin,new_preview)
+ expect(b'MAT course page 01' in first_editor and b'MAT lesson page 01' in first_editor
+        and b'MAT course page 20' not in first_editor and b'MAT lesson page 20' not in first_editor
+        and b'MAT public page' not in first_editor,'Editorial preview first pages exclude public-only materials')
+ expect(b'course_material_page=1' in first_editor and b'lesson_material_page=1' in first_editor,
+        'Editorial preview exposes independent next-page navigation')
+ _,course_second,_=request(admin,new_preview+'&course_material_page=1')
+ expect(b'MAT course page 20' in course_second and b'MAT course page 01' not in course_second
+        and b'MAT lesson page 01' in course_second,'Paging course does not advance the lesson list')
+ _,lesson_second,_=request(admin,new_preview+'&course_material_page=1&lesson_material_page=1')
+ expect(b'MAT course page 20' in lesson_second and b'MAT lesson page 20' in lesson_second
+        and b'MAT lesson page 01' not in lesson_second,'Both editorial scopes reach real second pages')
+ _,clamped_editor,_=request(admin,new_preview+'&course_material_page=10000&lesson_material_page=10000')
+ expect(b'MAT course page 20' in clamped_editor and b'MAT lesson page 20' in clamped_editor,
+        'Editorial preview clamps each out-of-range page to its own last page')
+ # The draft copy has its own attachment IDs: changing its flag cannot change live visibility.
+ request(guest,public_url+str(copied['sample']),expected=404)
+ upload('private-sample.txt',b'NEW_PRIVATE_SAMPLE\n','Public sample',replace=copied['sample'],
+        course=fixture['course_id'],version=new_version,preview=0)
+ _,old_public,_=request(guest,public_url+str(sample['id']))
+ expect(old_public==b'PUBLIC_SAMPLE_CONTENT\n','Draft preview changes leave live version unchanged')
+ expect(command('publish-material-fixture',new_version)=='materials fixture published','Publish updated working copy with impact review')
+ request(guest,public_url+str(sample['id']),expected=404)
+ request(guest,public_url+str(copied['sample']),expected=404)
+ request(guest,lesson_preview,expected=404)
+ new_lesson_preview='/index.php?option=com_jlms&view=lessonpreview&course_id='+str(fixture['course_id'])+'&lesson_id='+str(new_lesson)
+ _,first_public,_=request(guest,new_lesson_preview)
+ expect(b'MAT public page 01' in first_public and b'MAT public page 20' not in first_public
+        and b'MAT lesson page' not in first_public and b'lesson_material_page=1' in first_public,
+        'First public lesson page has only public attachments and next-page navigation')
+ _,second_public,_=request(guest,new_lesson_preview+'&lesson_material_page=1')
+ expect(b'MAT public page 20' in second_public and b'MAT public page 01' not in second_public
+        and b'MAT lesson page' not in second_public and b'lesson_material_page=0' in second_public,
+        'Public lesson second page has the final public material and previous navigation')
+ _,last_public,_=request(guest,new_lesson_preview+'&lesson_material_page=10000')
+ expect(b'MAT public page 20' in last_public and b'MAT public page 01' not in last_public,
+        'Public lesson page clamps to its actual last page')
+ new_sample_url='/index.php?option=com_jlms&task=attachment.publiclessonpreview&format=raw&course_id='+str(fixture['course_id'])+'&lesson_id='+str(new_lesson)+'&id='+str(copied['lesson_sample'])
+ _,new_public,_=request(guest,new_sample_url)
+ expect(new_public==b'LESSON_PUBLIC_SAMPLE_CONTENT\n','Copied explicit lesson sample is public only in the new current version')
+ _,still_old,_=request(student,download)
+ expect(still_old==binary,'Existing enrollment retains authorized material from its assigned version')
  command('hidden',str(fixture['course_id']))
  request(guest,public_url+str(sample['id']),expected=404)
+ request(guest,new_sample_url,expected=404)
  print(json.dumps({'materials_http_checks':checks,'status':'passed','ranges':'passed','quarantine':'passed','revocation_same_session':'passed'}))
 except Exception:
  log.flush();log.seek(0);print(log.read()[-6000:],file=sys.stderr);raise

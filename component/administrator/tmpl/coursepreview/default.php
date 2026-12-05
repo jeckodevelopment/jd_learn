@@ -76,7 +76,33 @@ foreach ($this->preview['lessons'] as $entry) {
             <h2><?= $this->escape($lesson->title) ?></h2>
             <?= $lesson->body /* Filtered with a strict tag allowlist and no attributes. */ ?>
             <?php $materials = $lesson->preview_materials ?? ['course' => ['items' => []], 'lesson' => ['items'
-                => []]]; ?>
+                => []]];
+            $pagingUrl = static function (string $group, int $page) use ($base, $lesson, $materials, $access): string {
+                $query = [
+                    'lesson_id' => (int) $lesson->id,
+                    'course_material_page' => (int) ($materials['course']['page'] ?? 0),
+                    'lesson_material_page' => (int) ($materials['lesson']['page'] ?? 0),
+                    'access_levels' => $access['selected'],
+                ];
+                $query[$group . '_material_page'] = $page;
+                return Route::_($base . '&' . http_build_query($query, '', '&', PHP_QUERY_RFC3986));
+            };
+            $renderPaging = static function (string $group, string $label) use ($materials, $pagingUrl): void {
+                $paging = $materials[$group];
+                if (($paging['total'] ?? 0) <= ($paging['limit'] ?? 20)) {
+                    return;
+                }
+                ?>
+                <nav aria-label="<?= Text::_($label) ?>">
+                    <?php if ($paging['page'] > 0) : ?>
+                        <a href="<?= $pagingUrl($group, $paging['page'] - 1) ?>"><?= Text::_('JPREV') ?></a>
+                    <?php endif; ?>
+                    <?php if (($paging['page'] + 1) * $paging['limit'] < $paging['total']) : ?>
+                        <a href="<?= $pagingUrl($group, $paging['page'] + 1) ?>"><?= Text::_('JNEXT') ?></a>
+                    <?php endif; ?>
+                </nav>
+                <?php
+            }; ?>
             <?php if (!empty($materials['course']['items'])) : ?>
                 <section id="jlms-preview-course-materials" class="jlms-material-list">
                     <h3><?= Text::_('COM_JLMS_COURSE_MATERIALS') ?></h3>
@@ -99,6 +125,7 @@ foreach ($this->preview['lessons'] as $entry) {
                                 ? ' target="_blank" rel="noopener"' : '' ?>><?= Text::_('COM_JLMS_DOWNLOAD') ?></a>
                         </article>
                     <?php endforeach; ?>
+                    <?php $renderPaging('course', 'COM_JLMS_COURSE_MATERIALS'); ?>
                 </section>
             <?php endif; ?>
             <?php if ($lesson->kind === 'video') : ?>
@@ -125,10 +152,8 @@ foreach ($this->preview['lessons'] as $entry) {
             <?php elseif (in_array($lesson->kind, ['document', 'audio'], true)) : ?>
                 <p class="alert alert-info" role="status"><?= Text::_('COM_JLMS_COURSE_PREVIEW_MEDIA_READY') ?></p>
                 <?php if ($lesson->kind === 'audio') : ?>
-                    <?php $audioFiles = array_values(array_filter(
-                        $materials['lesson']['items'] ?? [],
-                        static fn ($file): bool => in_array($file->mime_type, ['audio/mpeg', 'audio/ogg'], true)
-                    )); ?>
+                    <?php $audioFiles = $materials['audio'] ?? [];
+                    $audioIds = array_map(static fn ($file): int => (int) $file->id, $audioFiles); ?>
                     <section id="jlms-preview-audio-region" aria-label="<?= $this->escape($lesson->title) ?>">
                         <?php if ($audioFiles) :
                             ?><audio id="jlms-preview-audio" controls preload="metadata"
@@ -152,8 +177,7 @@ foreach ($this->preview['lessons'] as $entry) {
                     <h3><?= Text::_('COM_JLMS_LESSON_MATERIALS') ?></h3>
                     <?php foreach ($lessonFiles as $file) :
                         if (
-                            $lesson->kind === 'audio' && in_array($file->mime_type, ['audio/mpeg'
-                            , 'audio/ogg'], true)
+                            $lesson->kind === 'audio' && in_array((int) $file->id, $audioIds, true)
                         ) {
                             continue;
                         } ?>
@@ -175,6 +199,7 @@ foreach ($this->preview['lessons'] as $entry) {
                                 ? ' target="_blank" rel="noopener"' : '' ?>><?= Text::_('COM_JLMS_DOWNLOAD') ?></a>
                         </article>
                     <?php endforeach; ?>
+                    <?php $renderPaging('lesson', 'COM_JLMS_LESSON_MATERIALS'); ?>
                 </section>
                 <?php endif; ?>
             <?php elseif ($lesson->kind !== 'text') : ?>

@@ -1839,15 +1839,18 @@
         "label": "Paginazione e limiti reali upload in entrambi gli ambiti",
         "status": "unverifiable",
         "evidence": [
+          "component/administrator/src/Application/MaterialService.php",
+          "tests/materials-http.py",
           "docs/MATERIALS.md",
           "docs/QA_TESTBOOK.md"
         ],
         "review": {
-          "reason": "Upload e paginazione hanno limiti server in ambiti documentati, ma non è attestata la verifica dei limiti reali in entrambi gli ambiti su hosting supportati e con file di confine.",
+          "reason": "Il candidato #1271 estende la paginazione alle anteprime pubbliche delle lezioni e alle anteprime editoriali nei due ambiti, con regressioni multipagina e limiti di confine. Restano da attestare le soglie effettive degli hosting supportati e il collaudo Joomla.",
           "references": [
-            "docs/MATERIALS.md#L3-L5",
-            "docs/MATERIALS.md#L23-L29",
-            "docs/QA_TESTBOOK.md#L1183-L1186"
+            "component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList",
+            "tests/materials-http.py#Editorial preview clamps each out-of-range page to its own last page",
+            "docs/MATERIALS.md#Limiti upload",
+            "docs/QA_TESTBOOK.md#MAT-01"
           ]
         }
       }
@@ -1883,18 +1886,20 @@
       {
         "id": "public_preview_flags",
         "label": "Pubblicabilità esplicita coerente con tutte le versioni",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
-          "tests/joomla-publication.php",
-          "tests/joomla-curriculum.php"
+          "component/administrator/src/Application/MaterialService.php",
+          "component/administrator/src/Application/CourseVersionCopy.php",
+          "tests/materials-fixture.php",
+          "tests/materials-http.py"
         ],
         "review": {
-          "reason": "Anteprima pubblica richiede flag espliciti di corso, lezione e allegato e i test verificano casi selezionati; la coerenza di ogni combinazione con tutte le versioni non è attestata.",
+          "reason": "Il candidato #1271 copre flag espliciti e proprietà per versione: copia della bozza, mancata esposizione prima della pubblicazione, cambio della versione corrente, revoca dei campioni e conservazione dell’accesso degli iscritti alla versione assegnata. Verifica CI e collaudo Joomla separati.",
           "references": [
-            "docs/MATERIALS.md#L15-L29",
-            "tests/joomla-publication.php#L203-L211",
-            "tests/joomla-curriculum.php#L121-L121"
+            "component/administrator/src/Application/MaterialService.php#public function publicPreviewDownload",
+            "component/administrator/src/Application/CourseVersionCopy.php#foreach ($attachments as $attachment)",
+            "tests/materials-fixture.php#Draft copy must preserve independent preview flags",
+            "tests/materials-http.py#Draft preview changes leave live version unchanged"
           ]
         }
       }
@@ -1931,14 +1936,18 @@
         "label": "Limiti effettivi su hosting differenti",
         "status": "unverifiable",
         "evidence": [
-          "component/administrator/src/Application/MaterialService.php",
-          "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php"
+          "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
+          "component/administrator/src/Controller/MaterialController.php",
+          "tests/materials-http.py",
+          "docs/MATERIALS.md"
         ],
         "review": {
-          "reason": "I limiti vengono applicati durante staging e upload. Le soglie effettive di web server, proxy e PHP devono essere misurate su hosting differenti.",
+          "reason": "Il candidato #1271 verifica limiti applicativi e PHP (upload_max_filesize e post_max_size), con file di confine e rifiuto senza mutazioni nei due ambiti. Restano da misurare le soglie effettive dei server, proxy e PHP su hosting differenti.",
           "references": [
-            "component/administrator/src/Application/MaterialService.php#UPLOAD_ERR_INI_SIZE",
-            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function limit"
+            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function limit",
+            "component/administrator/src/Controller/MaterialController.php#CONTENT_LENGTH",
+            "tests/materials-http.py#PHP upload/post limit rejection has no attachment or blob side effects",
+            "docs/MATERIALS.md#Limiti upload"
           ]
         }
       }
