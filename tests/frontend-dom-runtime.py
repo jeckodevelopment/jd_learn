@@ -23,6 +23,7 @@ class Document(HTMLParser):
         ancestor_ids = tuple(a["id"] for a in self.stack if a["id"])
         element = {
             "tag": tag,
+            "attrs": attr,
             "id": attr.get("id", ""),
             "classes": set(attr.get("class", "").split()),
             "ancestors": ancestor_ids,
@@ -44,12 +45,26 @@ class Document(HTMLParser):
                 del self.stack[position:]
                 return
 
-def verify(markup, *, root, scoped_class=None):
+def verify(markup, *, root, scoped_class=None, strict_document=False):
     page = Document(markup)
     ids = Counter(page.ids)
-    duplicates = sorted(key for key, count in ids.items() if key.startswith("jlms-") and count > 1)
+    duplicates = sorted(key for key, count in ids.items()
+                        if count > 1 and (strict_document or key.startswith("jlms-")))
     assert not duplicates, ("Duplicate JD Learn IDs on the rendered page", duplicates)
     assert ids[root] == 1, ("Expected exactly one JD Learn root", root, ids[root])
+    # Resolve ID references against the full rendered document, not a subtree.
+    for element in page.elements:
+        attrs = element["attrs"]
+        for attribute in ("for", "aria-labelledby", "aria-describedby", "aria-controls",
+                          "aria-owns", "aria-activedescendant"):
+            for target in attrs.get(attribute, "").split():
+                if target.startswith("jlms-"):
+                    assert ids[target] == 1, ("Unresolved JD Learn ID reference", attribute, target)
+                    if attribute == "for" and element["tag"] == "label":
+                        match = next(item for item in page.elements if item["id"] == target)
+                        assert match["tag"] in {"button", "input", "meter", "output", "progress",
+                                                "select", "textarea"}, ("Non-labelable target", target)
+                        assert not (match["tag"] == "input" and match["attrs"].get("type") == "hidden")
     if scoped_class:
         matches = [element for element in page.elements
                    if scoped_class in element["classes"] and root in element["ancestors"]]
@@ -99,4 +114,20 @@ if __name__ == "__main__":
         pass
     else:
         raise AssertionError("Duplicate shared partial ID was accepted")
+    valid = ('<main id="jlms-root"><label for="jlms-progress">Progress</label>'
+             '<progress id="jlms-progress"></progress>'
+             '<button aria-controls="jlms-panel">Toggle</button>'
+             '<div id="jlms-panel"></div></main>')
+    verify(valid, root="jlms-root", strict_document=True)
+    for invalid in (
+        valid.replace('id="jlms-progress"', 'id="other-progress"'),
+        valid.replace('id="jlms-panel"', 'id="other-panel"'),
+        valid.replace('<progress id="jlms-progress"></progress>', '<div id="jlms-progress"></div>'),
+        valid + '<aside id="host-module"></aside><aside id="host-module"></aside>',
+    ):
+        try:
+            verify(invalid, root="jlms-root", strict_document=True)
+        except AssertionError:
+            continue
+        raise AssertionError("Invalid UI-02 DOM fixture was accepted")
     print("UI-07 rendered DOM: duplicate-ID, module/partial collisions and two independent CSS customization fixtures passed")
