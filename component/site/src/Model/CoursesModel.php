@@ -221,8 +221,7 @@ class CoursesModel extends ListModel
         foreach ($items as $item) {
             $courseId = (int) $item->id;
             if (
-                $courseId > 0 && (string) $item->enrollment_mode === 'approval'
-                && !isset($enrollmentStates[$courseId])
+                $courseId > 0 && !isset($enrollmentStates[$courseId])
             ) {
                 $courseIds[] = $courseId;
             }
