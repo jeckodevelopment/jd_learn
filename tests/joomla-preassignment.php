@@ -553,6 +553,12 @@ $learning->complete($original, "en-GB", $originalEnrollment, (int) $f["lesson"],
 $oldSubject = $db->setQuery(
     "SELECT subject_key FROM #__jlms_enrollments WHERE id=" . $originalEnrollment,
 )->loadResult();
+preExpect(is_string($oldSubject) && $oldSubject !== "", "EDGE-13: original enrollment has a subject");
+preExpect(
+    (int) $db->setQuery("SELECT completed_total FROM #__jlms_enrollments WHERE id=" . $originalEnrollment)
+        ->loadResult() === 1,
+    "EDGE-13: original identity earned progress before deletion",
+);
 preExpect($original->delete(), "EDGE-13: original Joomla account removed");
 $replacement = $recreateAccount("new");
 $replacementId = (int) $replacement->id;
