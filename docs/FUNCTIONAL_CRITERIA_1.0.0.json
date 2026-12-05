@@ -3092,13 +3092,15 @@
         "status": "unverifiable",
         "evidence": [
           "docs/FRONTEND_FE12_ACCEPTANCE.md",
-          "tests/frontend-release-gate.py"
+          "tests/frontend-release-gate.py",
+          "tests/joo02-template-http.py"
         ],
         "review": {
-          "reason": "Il registro FE-12 distingue la prova documentale e HTTP dalla compatibilità visuale. Rimangono le esecuzioni con template e risoluzioni differenti.",
+          "reason": "Il candidato JOO-02 aggiunge due template Joomla, override, stile essenziale e prova Chromium su catalogo reale; esiti CI da verificare. Rimane il collaudo di tutti i layout e template reali.",
           "references": [
             "docs/FRONTEND_FE12_ACCEPTANCE.md#FE12-08",
-            "tests/frontend-release-gate.py#NOT VERIFIED: WCAG"
+            "tests/frontend-release-gate.py#NOT VERIFIED: WCAG",
+            "tests/joo02-template-http.py#def browser_probe"
           ]
         }
       }
