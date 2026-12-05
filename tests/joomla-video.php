@@ -492,12 +492,19 @@ videoExpect($expiredCount === 0, "authorised playback purges expired player sess
 $c = $service->playback($student, "en-GB", $enrollment, $lesson, true);
 videoExpect($b["options"]["reference"] === "dQw4w9WgXcQ" && !isset($b["playback_token"]), "safe descriptor");
 videoFixtureUpdate("jlms_courses", (object) ["id" => $course, "state" => 1, "publish_down" => null], true);
-$event = static fn(int $id, string $type, int $p, int $t, bool $playing = true): array => [
+$event = static fn(
+    int $id,
+    string $type,
+    int $p,
+    int $t,
+    bool $playing = true,
+    int $rate = 1000
+): array => [
     "id" => $id,
     "type" => $type,
     "position_ms" => $p,
     "client_ms" => $t,
-    "rate_milli" => 1000,
+    "rate_milli" => $rate,
     "playing" => $playing,
 ];
 $batch = json_encode([$event(1, "play", 0, 0), $event(2, "position", 5000, 5000)], JSON_THROW_ON_ERROR);
@@ -649,12 +656,21 @@ $student->getAuthorisedViewLevels();
 \Joomla\CMS\User\UserHelper::removeUserFromGroup((int) $student->id, $group);
 videoDenied(fn() => $save($b, 1, $batch), 403, "revoked access even on replay");
 \Joomla\CMS\User\UserHelper::addUserToGroup((int) $student->id, $group);
-$now += 4000;
-$otherBatch = json_encode([$event(1, "play", 5000, 0), $event(2, "position", 9000, 4000)], JSON_THROW_ON_ERROR);
+$now += 4500;
+// PRO-04: an independent playback session replays 3000-5000 ms at 1.5x,
+// then watches new content to 9000 ms. Only the union counts.
+$otherBatch = json_encode([
+    $event(1, "play", 3000, 0, true, 1500),
+    $event(2, "position", 6000, 2000, true, 1500),
+    $event(3, "ratechange", 6000, 2000, true, 1000),
+    $event(4, "position", 8000, 4000, true, 1000),
+    $event(5, "ratechange", 8000, 4000, true, 2000),
+    $event(6, "pause", 9000, 4500, false, 2000),
+], JSON_THROW_ON_ERROR);
 $r = $save($c, 1, $otherBatch);
 videoExpect(
     $r["covered_ms"] === 9000 && $r["lesson_completed"] && $r["course_completed"],
-    "cross-tab interval union completes exactly",
+    "cross-tab interval union completes exactly with overlap and playback-rate changes",
 );
 videoExpect($r["resume_conflict"] && $r["resume_ms"] === 5000, "stale tab cannot overwrite resume");
 $now += 1000;
