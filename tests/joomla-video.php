@@ -87,7 +87,8 @@ if (in_array($argv[2] ?? "", ["manual-worker", "video-worker"], true)) {
     $payload = json_decode($argv[3], true, 16, JSON_THROW_ON_ERROR);
     $workerStudent = new \Joomla\CMS\User\User($payload["user"]);
     $workerLearning = $component->getLearningService();
-    echo "ready\n";
+    // The CLI pipe must not mark HTTP headers as sent before Joomla starts its session.
+    fwrite(STDOUT, "ready\n");
     fflush(STDOUT);
     if (trim((string) fgets(STDIN)) !== "go") {
         throw new \RuntimeException("PRO-06 worker barrier failed");
