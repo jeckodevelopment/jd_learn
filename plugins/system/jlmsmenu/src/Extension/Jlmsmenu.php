@@ -13,10 +13,13 @@ use Joomla\CMS\Table\Category;
 use Jlms\Component\Jlms\Administrator\Application\CategoryReassignmentService;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Router\Route;
+use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Event\SubscriberInterface;
 
 final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
 {
+    use DatabaseAwareTrait;
+
     public static function getSubscribedEvents(): array
     {
         return [
@@ -33,7 +36,7 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
         $table = $event->getItem();
         if (
             $event->getContext() !== 'com_categories.category' || !$table instanceof Category
-            || !$this->categoryDeletionBlocked($table, (int) $table->id)
+            || !$this->categoryDeletionBlocked((int) $table->id)
         ) {
             return;
         }
@@ -56,14 +59,14 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
         }
     }
 
-    private function categoryDeletionBlocked(Category $table, int $id): bool
+    private function categoryDeletionBlocked(int $id): bool
     {
         if ($id < 2) {
             return false;
         }
         // The persisted category, rather than request input or the table object's
         // possibly stale extension property, determines whether the guard applies.
-        return (new CategoryReassignmentService($table->getDatabase()))->blocksNativeDeletion($id);
+        return (new CategoryReassignmentService($this->getDatabase()))->blocksNativeDeletion($id);
     }
 
     private function categoryDeletionMessage(): string
