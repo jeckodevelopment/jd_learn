@@ -1,5 +1,6 @@
 """Real Joomla frontend identity, CSRF, ownership and mid-session group revocation."""
 from pathlib import Path
+import runpy
 from html.parser import HTMLParser
 from urllib.request import build_opener,HTTPCookieProcessor
 from urllib.error import HTTPError
@@ -23,11 +24,14 @@ class Page(HTMLParser):
 log=open(root.parent/'video-http.log','w+')
 server=subprocess.Popen(['php','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
 def client():return build_opener(HTTPCookieProcessor(CookieJar()))
+verify_rendered_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify_rendered']
 def request(http,path,fields=None,expected=200):
  try:
   with http.open(urljoin(base,path),data=None if fields is None else urlencode(fields).encode(),timeout=20) as r:status=r.status;url=r.geturl();body=r.read().decode('utf-8')
  except HTTPError as error:status=error.code;url=error.geturl();body=error.read().decode('utf-8',errors='replace')
  if status!=expected:raise RuntimeError('HTTP '+str(status)+' expected '+str(expected)+' for '+path+'; '+re.sub(r'<[^>]+>',' ',body)[-3000:])
+ if status == 200 and '/administrator/' not in url:
+  verify_rendered_dom(body)
  return url,body
 checks=0
 def expect(ok,message):

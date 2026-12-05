@@ -1,5 +1,6 @@
 """Native profile fields, teacher menu layouts and linked-account editing in a disposable site."""
 from pathlib import Path
+import runpy
 from html.parser import HTMLParser
 from urllib.request import build_opener,HTTPCookieProcessor
 from urllib.error import HTTPError
@@ -29,12 +30,15 @@ class Page(HTMLParser):
 base='http://127.0.0.1:8093'
 server=subprocess.Popen(['php','-S','127.0.0.1:8093','-t',str(root)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 client=build_opener(HTTPCookieProcessor(CookieJar()))
+verify_rendered_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify_rendered']
 def request(path,fields=None,expected=200):
  try:
   with client.open(urljoin(base,path),data=None if fields is None else urlencode(fields).encode(),timeout=20) as response:
    status=response.status;url=response.geturl();body=response.read().decode('utf-8')
  except HTTPError as error:status=error.code;url=error.geturl();body=error.read().decode('utf-8')
  if status!=expected:raise RuntimeError(f'Unexpected HTTP {status}, expected {expected}: {body[-1500:]}')
+ if status == 200 and '/administrator/' not in url:
+  verify_rendered_dom(body)
  return url,body
 checks=0
 def expect(ok,message):

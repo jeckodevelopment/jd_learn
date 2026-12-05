@@ -1,4 +1,4 @@
-**Stato corrente 0.70.18-dev — STU-01/02/03/05 (candidata):** 4/4 + 3/3 + 3/3 + 2/2 criteri software nel perimetro 1.0.0; area personale, indice responsive, progressi multi-sessione, preferenze player locali e fallback. Sviluppo documentato candidato 78,27%, collaudo manuale invariato 4,67%. Nessuna modifica runtime; CI candidata in attesa.
+**Stato corrente 0.71.0-dev — UI-01/02/03 (PR #1283 candidata):** 6/6 criteri software nel perimetro 1.0.0; contratti DOM, ID per record, token grafici per le 17 viste e regressioni HTTP/Chromium. Sviluppo documentato candidato 78,74%; collaudo manuale invariato 4,67%. CI candidata in attesa; gli override basati sugli indici dei passi del percorso devono adottare il contratto per record documentato.
 
 **Stato corrente 0.70.18-dev — SCR-15 (PR #1281 integrata):** 4/4 criteri software nel perimetro 1.0.0. Ammissione, sospensione/riattivazione e migrazione esplicita non quiz; regressioni su revisioni obsolete, rifiuti senza mutazioni e conferma/motivo della migrazione. Sviluppo documentato 77,73% invariato, collaudo manuale invariato 4,67%. Nessuna modifica runtime; CI candidata in attesa.
 

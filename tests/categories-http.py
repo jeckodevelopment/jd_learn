@@ -34,8 +34,14 @@ class Page(HTMLParser):
   if tag=='a':self.anchor=None
   if tag=='form':self.form=None
 http=build_opener(HTTPCookieProcessor(CookieJar()))
+verify_rendered_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify_rendered']
 def get(path):
- with http.open(urljoin(base,path),timeout=20)as r:return r.geturl(),r.read().decode('utf-8')
+ with http.open(urljoin(base,path),timeout=20)as r:
+  url=r.geturl()
+  body=r.read().decode('utf-8')
+ if '/administrator/' not in url:
+  verify_rendered_dom(body)
+ return url,body
 def fixture(mode):subprocess.run(['php','tests/categories-http-fixture.php',str(root),mode],check=True)
 def expect(ok,message):
  global checks

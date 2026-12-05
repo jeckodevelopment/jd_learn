@@ -5,6 +5,7 @@ Run: python3 tests/frontend-css-contract.py
 No Joomla fixture required; browser/override acceptance remains manual.
 """
 from pathlib import Path
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 LAYOUTS = {
@@ -36,3 +37,16 @@ assert 'data-enrollment-id=' in (ROOT / "component/site/tmpl/dashboard/_courses.
 assert "require __DIR__ . '/../dashboard/_courses.php'" in (ROOT / "component/site/tmpl/mycourses/default.php").read_text()
 assert 'jlms-dashboard-summary' in (ROOT / "component/site/tmpl/dashboard/default.php").read_text()
 print("FE-10 shared CSS hooks and existing classroom JS contract: OK")
+
+# UI-03: the shared low-specificity theme scope must include every native root.
+registry = json.loads((ROOT / "docs/FRONTEND_DOM_CONTRACTS_1.0.0.json").read_text())
+shared_scope = css.split("/* UI-03:", 1)[1].split("{", 1)[0]
+for view in registry["views"].values():
+    assert "#" + view["root"] in shared_scope, view["root"]
+for token in ("font-family", "font-size", "line-height", "content-max-width", "grid-gap",
+              "border-width", "color-border", "shadow", "font-size-small", "font-weight-strong"):
+    assert "var(--jlms-" + token in css, token
+pathway = (ROOT / "component/site/tmpl/pathway/default.php").read_text()
+assert "jlms-pathway-course-<?= (int) $course['id'] ?>" in pathway
+assert "jlms-pathway-course-<?= (int) $index ?>" not in pathway
+assert "jlms-pathway-course-progress-<?= (int) $course['id'] ?>" in pathway

@@ -29,11 +29,14 @@ class Page(HTMLParser):
  def handle_endtag(self,tag):
   if tag=='form':self.form=None
 def client():return build_opener(HTTPCookieProcessor(CookieJar()))
+verify_rendered_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify_rendered']
 def request(http,path,data=None,expected=200):
  try:
   with http.open(urljoin(base,path),data=None if data is None else urlencode(data).encode(),timeout=20)as r:status=r.status;url=r.geturl();headers=r.headers;text=r.read().decode('utf-8')
  except HTTPError as e:status=e.code;url=e.geturl();headers=e.headers;text=e.read().decode('utf-8',errors='replace')
  if status!=expected:raise RuntimeError('HTTP '+str(status)+' expected '+str(expected)+'; '+re.sub('<[^>]+>',' ',text)[-4000:])
+ if status == 200 and '/administrator/' not in url:
+  verify_rendered_dom(text)
  return url,text,headers
 def expect(ok,message):
  global checks

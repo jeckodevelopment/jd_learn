@@ -896,8 +896,13 @@ try:
   pathway_page=response.read().decode('utf-8')
  expect('id="jlms-pathway"' in pathway_page and 'CI learning pathway' in pathway_page and 'Publication fixture' in pathway_page,
         'Public pathway sheet renders ordered course association')
- expect('id="jlms-pathway-progress-label"' not in pathway_page and 'id="jlms-pathway-course-1"' in pathway_page,
+ pathway_items = re.findall(r'<li\b[^>]*class="jlms-pathway-timeline__item"[^>]*>', pathway_page)
+ expect('id="jlms-pathway-progress-label"' not in pathway_page and len(pathway_items) == 2,
         'Guest pathway page hides personal progress and keeps the unavailable course position')
+ expect(sum('id="jlms-pathway-course-' in item for item in pathway_items) == 1,
+        'Only the public pathway record gets a stable ID; hidden records have no ID')
+ pathway_dom = __import__('runpy').run_path(str(Path(__file__).with_name('frontend-dom-runtime.py')))
+ pathway_dom['verify'](pathway_page, root='jlms-pathway', strict_document=True)
  expect('Test course' not in pathway_page and 'This course is not currently available.' in pathway_page,
         'Guest pathway page labels the hidden course without revealing its identity')
  with public_http.open(base+'/index.php?option=com_jlms&view=course&id='+str(course_id),timeout=15) as response:

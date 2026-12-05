@@ -1,4 +1,4 @@
-**Stato corrente:** STU-01/02/03/05 candidata conclusiva (12/12 criteri software), sviluppo documentato candidato 78,27%. Dopo CI completa proseguire con i residui in scope; collaudo manuale indipendente 4,67%. Preferenze player locali, non sincronizzate tra browser; segnalibri e appunti restano fase 2.
+**Stato corrente:** UI-01/02/03 candidata conclusiva PR #1283 (6/6 criteri software), sviluppo documentato candidato 78,74%. Prima del merge verificare CI completa; proseguire con i residui in scope senza confondere i collaudi manuali, invariati al 4,67%. Verificare su Joomla i token grafici, le etichette, gli ID globali e gli override di template reali.
 
 **Stato corrente:** SCR-15 candidata conclusiva (4/4 criteri software già presenti), sviluppo documentato 77,73% invariato. Dopo CI completa proseguire con i residui in scope del registro canonico; non riaprire i lotti chiusi per il solo collaudo. Copertura manuale invariata 4,67%.
 
