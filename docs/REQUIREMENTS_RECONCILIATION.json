@@ -5,8 +5,8 @@
   "ci_run": 46169236261,
   "counts": {
     "Stato implementazione": {
-      "Completata": 67,
-      "Parziale": 158,
+      "Completata": 69,
+      "Parziale": 156,
       "Non iniziata": 24
     },
     "Perimetro 1.0.0": {
@@ -24,8 +24,8 @@
     }
   },
   "implementation_progress": {
-    "percent": 71.97,
-    "development_evidence_floor_percent": 71.97,
+    "percent": 72.32,
+    "development_evidence_floor_percent": 72.32,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -102,11 +102,11 @@
         "label": "Email e notifiche",
         "requirements": 13,
         "weight_percent": 6.07,
-        "development_evidence_floor_percent": 71.15,
+        "development_evidence_floor_percent": 76.92,
         "manual_acceptance_coverage_percent": 15.38,
         "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
-        "unverifiable_criteria": 10,
+        "unverifiable_criteria": 7,
         "unassessed_criteria": 0
       },
       {
@@ -151,7 +151,7 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 71.97
+        "percent": 72.32
       },
       {
         "id": "manual_acceptance",

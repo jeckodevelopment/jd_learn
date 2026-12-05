@@ -23,3 +23,8 @@ La PR #319, integrata in 0.56.12-dev, aggiunge una casella facoltativa e non pre
 ## Modello di comunicazione già installato
 
 Nelle comunicazioni agli iscritti il compositore converte automaticamente `{NAME}`, `{COURSE}`, `{SITENAME}` e le rispettive varianti `_HTML` nella copia locale precaricata da Joomla. Usa i segnaposto canonici elencati nell'editor. Se compare un errore 422, sostituisci i segnaposto indicati con quelli disponibili per la comunicazione.
+
+
+### NOT-02 — minimizzazione dopo esaurimento dei tentativi (0.70.6-dev)
+
+Dopo il quinto errore di trasporto, la riga passa a `failed` e non è più ritentabile: vengono azzerati recapito, nome e payload, preservando chiave evento, tentativi, stato e diagnostico generico. I retry ancora disponibili, gli errori di modello recuperabili e gli invii `sending` incerti non vengono redatti da questa transizione. Non viene introdotta una scadenza universale né una cancellazione delle chiavi di deduplica. SMTP reale e retention approvata dal titolare rimangono verifiche distinte.

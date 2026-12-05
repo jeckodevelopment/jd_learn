@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **564**.
+- Implementati: **567**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **194**.
+- Esaminati con esito non verificabile: **191**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -145,15 +145,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
   - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
   - [docs/QA_TESTBOOK.md#L1-L25](../docs/QA_TESTBOOK.md#L1-L25)
-- `NOT-01/delivery` — Invio SMTP e notifiche reali su installazione Joomla. Il task inoltra la coda al trasporto Joomla. L’esito effettivo su SMTP e le notifiche per destinatario richiedono l’evidenza operativa prevista dal testbook.
-  - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
-  - [docs/MAIL_SCHEDULER_SETUP.md#Collaudo Joomla/SMTP](../docs/MAIL_SCHEDULER_SETUP.md)
-- `NOT-02/stale_delivery` — Riconciliazione dei messaggi in invio e invii effettivi in tutti gli scenari. Il servizio riconcilia record stale in modo condizionato con nota. La decisione di ritentare o attestare l’invio dipende dall’effettiva accettazione SMTP, non osservabile dal solo stato della coda.
-  - [component/administrator/src/Application/MailQueueAuditService.php#public function reconcile](../component/administrator/src/Application/MailQueueAuditService.php)
-  - [docs/MAIL_SCHEDULER_SETUP.md#potrebbe essere avvenuta prima del crash](../docs/MAIL_SCHEDULER_SETUP.md)
-- `NOT-02/privacy_retention` — Retention e controllo della visibilità dei log. La coda e le viste di comunicazione hanno controlli e conservazione propri, ma il registro documenta ancora dati correlati e retention da completare per token, campagne, outbox e audit; la verifica completa di minimizzazione e visibilità operativa non è attestata.
-  - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L15-L15](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L15-L15)
-  - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L24](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L24)
 - `CERT-07/failure_replay` — Errore SMTP e replay con garanzia di singola notifica. L’evento attestato ha una chiave stabile per documento e usa la coda. Le fixture non accertano l’accettazione dal trasporto e il comportamento dopo un esito SMTP incerto.
   - [component/administrator/src/Application/CertificateIssuer.php#certificate.available:](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
@@ -885,6 +876,19 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `NOT-01/coverage` — Copertura completa dei tipi evento, preferenze e localizzazioni. PR #643 aggiunge l’accodamento di com_jlms.course.completed alla prima transizione di completamento quiz con la chiave enrollment-scoped condivisa con lezione/video. La fixture Joomla verifica che venga accodato un solo messaggio. SMTP reale e accettazione manuale restano fuori da questa classificazione implementativa.
   - [component/administrator/src/Application/QuizAttemptService.php#'course.completed:'](../component/administrator/src/Application/QuizAttemptService.php)
   - [tests/joomla-quiz-attempts.php#quiz completion enqueues exactly one course.completed message](../tests/joomla-quiz-attempts.php)
+- `NOT-01/delivery` — Invio tramite trasporto Joomla e notifiche operative (software). Il dispatcher nativo usa Joomla MailTemplate e il mailer configurato; la fixture Scheduler controllata esercita fallimento, backoff, ripristino e consegna senza replay. La consegna a caselle reali, configurazione SMTP e cron del sito restano accettazione manuale, non sviluppo residuo.
+  - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [tests/joomla-smoke.php#due retry must use the restored transport exactly once](../tests/joomla-smoke.php)
+  - [docs/MAIL_SCHEDULER_SETUP.md#nessuna connessione SMTP](../docs/MAIL_SCHEDULER_SETUP.md)
+- `NOT-02/stale_delivery` — Riconciliazione software dei messaggi in invio incerto. Il servizio richiede ACL, conferma e motivazione, applica una transizione condizionata e non ripete automaticamente i record sending. La fixture usa due connessioni indipendenti e verifica un solo vincitore e un conflitto 409; il trasporto controllato conserva i record ambigui. Il riscontro dell’effettiva accettazione SMTP rimane una verifica operativa, non una garanzia exactly-once.
+  - [component/administrator/src/Application/MailQueueAuditService.php#public function reconcile](../component/administrator/src/Application/MailQueueAuditService.php)
+  - [tests/joomla-roster.php#two independent mail reconcilers yield one winner and one 409 conflict](../tests/joomla-roster.php)
+  - [tests/joomla-smoke.php#replay must preserve sent, ambiguous and future records](../tests/joomla-smoke.php)
+- `NOT-02/privacy_retention` — Minimizzazione, accesso ai log e procedure di retention (software). ACL globale fresca, proiezione mascherata, diagnostici generici e rimozione privacy con blocco delle code attive e anonimizzazione terminale sono implementati; la candidata #1262 elimina inoltre recapito, nome e payload dopo il quinto errore di trasporto, mantenendo la chiave anti-duplicato. I test coprono identità indipendenti, ACL e stati terminali. Periodi di retention, log SMTP esterni e backup dipendono dalla policy del titolare e restano accettazione operativa; nessuna scadenza universale o cancellazione delle chiavi è introdotta.
+  - [component/administrator/src/Application/MailQueueAuditService.php#public function page](../component/administrator/src/Application/MailQueueAuditService.php)
+  - [component/administrator/src/Infrastructure/MailQueue.php#Exhausted transport failures cannot be manually retried](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [tests/joomla-smoke.php#exhausted delivery must redact data and never replay](../tests/joomla-smoke.php)
+  - [docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md#La versione 1.0.0 **non deve fissare arbitrariamente**](../docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md)
 - `CERT-01/negative` — Nessuna emissione nei percorsi disabilitati con tutte le modalità. L’emissione automatica condivide il controllo di modalità learning, abilitazione nello snapshot, preferenze correnti e modello attivo. Il recupero esplicito con motivazione è un ingresso amministrativo distinto.
   - [component/administrator/src/Application/CertificateIssuer.php#public function issueForCompletedEnrollment](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Application/CertificateIssuer.php#explicitAdminRecovery](../component/administrator/src/Application/CertificateIssuer.php)
