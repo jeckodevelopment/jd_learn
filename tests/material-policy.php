@@ -45,6 +45,19 @@ materialExpect(
     MaterialFilePolicy::inspect($root . '/safe.zip', 'notes.zip')['mime_type'] === 'application/zip',
     'ZIP accepted without extraction'
 );
+// Unix archive entries must be ordinary files or directories, not links or devices.
+foreach (['link' => 0120777, 'fifo' => 0010644] as $entryName => $mode) {
+    $special = $root . '/' . $entryName . '.zip';
+    materialZip($special, [$entryName => 'fixture payload']);
+    $zip = new \ZipArchive();
+    materialExpect($zip->open($special) === true, 'Open archive for metadata fixture');
+    materialExpect(
+        $zip->setExternalAttributesName($entryName, \ZipArchive::OPSYS_UNIX, $mode << 16),
+        'Set Unix file type fixture'
+    );
+    materialExpect($zip->close(), 'Close archive metadata fixture');
+    materialReject(fn () => MaterialFilePolicy::inspect($special, 'special.zip'), 'Special ZIP entry rejected');
+}
 materialZip($root . '/traversal.zip', ['../evil.txt' => 'no']);
 materialReject(
     fn () => MaterialFilePolicy::inspect($root . '/traversal.zip', 'evil.zip'),

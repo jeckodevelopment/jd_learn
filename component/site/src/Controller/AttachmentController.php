@@ -52,7 +52,7 @@ final class AttachmentController extends BaseController
         } catch (\Throwable $error) {
             $known = ['COM_JLMS_RESOURCE_NOT_FOUND', 'COM_JLMS_INVALID_INPUT', 'JERROR_LAYOUT_PAGE_NOT_FOUND'
                 , 'COM_JLMS_STORAGE_UNAVAILABLE', 'COM_JLMS_MATERIAL_NOT_READY', 'COM_JLMS_DELIVERY_DISABLED'
-                , 'COM_JLMS_RANGE_INVALID'];
+                , 'COM_JLMS_RANGE_INVALID', 'COM_JLMS_INVALID_INPUT'];
             if (in_array($error->getMessage(), $known, true)) {
                 throw new \RuntimeException(Text::_($error->getMessage()), $error->getCode());
             }
@@ -90,7 +90,7 @@ final class AttachmentController extends BaseController
         } catch (\Throwable $error) {
             $known = ['COM_JLMS_RESOURCE_NOT_FOUND', 'COM_JLMS_INVALID_INPUT', 'JERROR_LAYOUT_PAGE_NOT_FOUND'
                 , 'COM_JLMS_STORAGE_UNAVAILABLE', 'COM_JLMS_MATERIAL_NOT_READY', 'COM_JLMS_DELIVERY_DISABLED'
-                , 'COM_JLMS_RANGE_INVALID'];
+                , 'COM_JLMS_RANGE_INVALID', 'COM_JLMS_INVALID_INPUT'];
             if (in_array($error->getMessage(), $known, true)) {
                 throw new \RuntimeException(Text::_($error->getMessage()), $error->getCode());
             }
@@ -141,21 +141,31 @@ final class AttachmentController extends BaseController
             $file = $this->app->bootComponent('com_jlms')->getMaterialService()->audioDownload(
                 $this->app->getIdentity(),
                 $this->app->getLanguage()->getTag(),
-                $this->input->getInt('enrollment_id', 0),
-                $this->input->getInt('lesson_id', 0),
-                $this->input->getInt('id', 0)
+                $this->strictId('enrollment_id'),
+                $this->strictId('lesson_id'),
+                $this->strictId('id')
             );
             MaterialDownload::send($this->app, $file);
         } catch (\Throwable $error) {
             $known = ['COM_JLMS_LOGIN_REQUIRED', 'COM_JLMS_LEARNING_DENIED', 'COM_JLMS_LEARNING_WINDOW'
                 , 'COM_JLMS_RESOURCE_NOT_FOUND',
                 'COM_JLMS_STORAGE_UNAVAILABLE', 'COM_JLMS_MATERIAL_NOT_READY', 'COM_JLMS_DELIVERY_DISABLED'
-                    , 'COM_JLMS_RANGE_INVALID'];
+                    , 'COM_JLMS_RANGE_INVALID', 'COM_JLMS_INVALID_INPUT'];
             if (in_array($error->getMessage(), $known, true)) {
                 throw new \RuntimeException(Text::_($error->getMessage()), $error->getCode());
             }
             Log::add('Audio delivery failed; correlation=' . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
             throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
+        }
+    }
+
+    /** Reject malformed identifiers rather than coercing them to another object ID. */
+    private function strictId(string $key): int
+    {
+        try {
+            return CurriculumService::id($this->input->get($key, null, 'RAW'));
+        } catch (\InvalidArgumentException $error) {
+            throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
         }
     }
 
@@ -169,14 +179,14 @@ final class AttachmentController extends BaseController
             $file = $this->app->bootComponent('com_jlms')->getMaterialService()->download(
                 $this->app->getIdentity(),
                 $this->app->getLanguage()->getTag(),
-                $this->input->getInt('enrollment_id', 0),
-                $this->input->getInt('id', 0)
+                $this->strictId('enrollment_id'),
+                $this->strictId('id')
             );
             MaterialDownload::send($this->app, $file);
         } catch (\Throwable $error) {
             $known = ['COM_JLMS_LOGIN_REQUIRED', 'COM_JLMS_LEARNING_DENIED', 'COM_JLMS_LEARNING_WINDOW',
                 'COM_JLMS_RESOURCE_NOT_FOUND', 'JERROR_LAYOUT_PAGE_NOT_FOUND', 'COM_JLMS_STORAGE_UNAVAILABLE',
-                'COM_JLMS_MATERIAL_NOT_READY', 'COM_JLMS_DELIVERY_DISABLED', 'COM_JLMS_RANGE_INVALID'];
+                'COM_JLMS_MATERIAL_NOT_READY', 'COM_JLMS_DELIVERY_DISABLED', 'COM_JLMS_RANGE_INVALID', 'COM_JLMS_INVALID_INPUT'];
             if (in_array($error->getMessage(), $known, true)) {
                 throw new \RuntimeException(Text::_($error->getMessage()), $error->getCode());
             }
@@ -195,14 +205,14 @@ final class AttachmentController extends BaseController
             $file = $this->app->bootComponent('com_jlms')->getMaterialService()->inlinePreview(
                 $this->app->getIdentity(),
                 $this->app->getLanguage()->getTag(),
-                $this->input->getInt('enrollment_id', 0),
-                $this->input->getInt('id', 0)
+                $this->strictId('enrollment_id'),
+                $this->strictId('id')
             );
             MaterialDownload::send($this->app, $file);
         } catch (\Throwable $error) {
             $known = ['COM_JLMS_LOGIN_REQUIRED', 'COM_JLMS_LEARNING_DENIED', 'COM_JLMS_LEARNING_WINDOW',
                 'COM_JLMS_RESOURCE_NOT_FOUND', 'COM_JLMS_STORAGE_UNAVAILABLE', 'COM_JLMS_MATERIAL_NOT_READY',
-                'COM_JLMS_DELIVERY_DISABLED', 'COM_JLMS_RANGE_INVALID'];
+                'COM_JLMS_DELIVERY_DISABLED', 'COM_JLMS_RANGE_INVALID', 'COM_JLMS_INVALID_INPUT'];
             if (in_array($error->getMessage(), $known, true)) {
                 throw new \RuntimeException(Text::_($error->getMessage()), $error->getCode());
             }

@@ -217,7 +217,10 @@ final class ProtectedMaterialStorage
                 // GCM authenticates the bytes and hides private content even if a
                 // reverse proxy misserves a PHP file as a static download.
                 $plain = stream_get_contents($input, $metadata['byte_size'] + 1);
-                if ($plain === false || strlen($plain) !== $metadata['byte_size']) {
+                if (
+                    $plain === false || strlen($plain) !== $metadata['byte_size']
+                    || !hash_equals($metadata['sha256'], hash('sha256', $plain))
+                ) {
                     throw new \RuntimeException('COM_JLMS_FILE_INVALID', 422);
                 }
                 $iv = random_bytes(12);

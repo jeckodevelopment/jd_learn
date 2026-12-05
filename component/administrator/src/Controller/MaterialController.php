@@ -92,6 +92,9 @@ final class MaterialController extends BaseController
 
     private function failure(\Throwable $error): never
     {
+        if ($error instanceof \InvalidArgumentException && $error->getMessage() === 'COM_JLMS_INVALID_INPUT') {
+            throw new \RuntimeException(Text::_('COM_JLMS_INVALID_INPUT'), 400);
+        }
         $known = ['COM_JLMS_FILE_INVALID', 'COM_JLMS_FILE_SIZE', 'COM_JLMS_STORAGE_UNAVAILABLE',
         'COM_JLMS_DELIVERY_DISABLED',
             'COM_JLMS_RESOURCE_NOT_FOUND', 'COM_JLMS_LEARNING_DENIED', 'COM_JLMS_LOGIN_REQUIRED',
@@ -131,6 +134,16 @@ final class MaterialController extends BaseController
         $this->perform('scan');
     }
 
+    /** Reject malformed identifiers rather than coercing them to another object ID. */
+    private function strictId(string $key): int
+    {
+        try {
+            return CurriculumService::id($this->input->get($key, null, 'RAW'));
+        } catch (\InvalidArgumentException $error) {
+            throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
+        }
+    }
+
     public function download(): void
     {
         if (!in_array(strtoupper($this->input->getMethod()), ['GET', 'HEAD'], true)) {
@@ -139,9 +152,9 @@ final class MaterialController extends BaseController
         try {
             $file = $this->app->bootComponent('com_jlms')->getMaterialService()->adminDownload(
                 $this->app->getIdentity(),
-                $this->input->getInt('course_id', 0),
-                $this->input->getInt('version_id', 0),
-                $this->input->getInt('id', 0)
+                $this->strictId('course_id'),
+                $this->strictId('version_id'),
+                $this->strictId('id')
             );
             MaterialDownload::send($this->app, $file);
         } catch (\Throwable $error) {
