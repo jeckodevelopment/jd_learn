@@ -168,10 +168,10 @@ try {
     $removed = $remover->uninstall('package', $packageId);
     // Joomla's native adapter can return integer success rather than bool.
     $expect($removed === true || $removed === 1, 'native package uninstall');
-    $expect(
-        (int) $db->setQuery("SELECT COUNT(*) FROM #__extensions WHERE extension_id=" . $packageId)->loadResult() === 0,
-        'package extension removed'
-    );
+    $remainingPackage = (int) $db->setQuery(
+        "SELECT COUNT(*) FROM #__extensions WHERE extension_id=" . $packageId
+    )->loadResult();
+    $expect($remainingPackage === 0, 'package extension removed');
     $expect($rows() === [], 'four providers removed with package');
     $expect($snapshot() === $history, 'uninstall retains video references and progress');
     $expect(hash_file('sha256', $override) === $overrideDigest, 'uninstall retains template override');
