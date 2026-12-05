@@ -86,7 +86,7 @@ try:
  # LES-03: the Joomla-managed private folder is inside the document root,
  # but its immutable .php blob must not be disclosed over direct HTTP.
  configure(material_storage_root='')
- upload('managed-probe.txt',b'MANAGED_HTTP_PRIVATE_PROBE_2026\\n','Managed private HTTP probe')
+ upload('managed-probe.txt',b'MANAGED_HTTP_PRIVATE_PROBE_2026\n','Managed private HTTP probe')
  managed_file=next(row for row in files() if row['title']=='Managed private HTTP probe')
  managed_path=root/'media'/'com_jlms'/'private'/managed_file['storage_key']
  expect(managed_path.is_file() and managed_path.suffix=='.php',
@@ -107,6 +107,15 @@ try:
          'Managed private blob stays inaccessible to anonymous '+method+' requests')
   expect(denied_headers.get('Content-Range') is None,
          'Managed private blob never exposes a byte-range response')
+ managed_download='/administrator/index.php?option=com_jlms&task=material.download&format=raw&course_id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&id='+str(managed_file['id'])
+ _,managed_body,_=request(admin,managed_download)
+ expect(managed_body==b'MANAGED_HTTP_PRIVATE_PROBE_2026\n','Managed material is decrypted only on authorized delivery')
+ configure(material_storage_root=str(private))
+ request(admin,managed_download,expected=503)
+ configure(material_storage_root='')
+ _,restored_managed,_=request(admin,managed_download)
+ expect(restored_managed==managed_body,'Restoring the original storage mode recovers the immutable material')
+ expect(command('storage-mode')=='storage mode passed','Mismatched storage modes cannot acknowledge deletion')
  act_material('delete',managed_file['id'])
  configure(material_storage_root=str(private))
  # No public fallback and no uploads with executable disguises.

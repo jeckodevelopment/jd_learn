@@ -31,3 +31,7 @@ L'ultima CI completa pertinente a LES-02 è [#45053968452](https://github.com/je
 3. **LES-04**: provare dimensionamento reale dei provider e del percorso storage/CDN scelto, con limiti documentati e un carico coerente con l'utenza prevista; non attribuire a JD Learn capacità di transcodifica e distribuzione non incluse.
 
 Queste verifiche restano aperte nell'asse di accettazione: non creare falsi criteri `implemented`, non dichiarare manual test `Eseguito` e non modificare la percentuale globale senza riconciliazione nel registro funzionale.
+
+## Riesame del 5 dicembre 2026
+
+Chiusura software LES-02/03/04: controllo dei parametri sensibili indipendente da `max_input_vars`, chiavi annidate, attributi HTML quotati e duplicati; rifiuto della modalità storage non coerente con il formato del blob anche in cancellazione; prove HTTP su consegna managed, ripristino configurazione, radice MP4 mancante/pubblica e limite di dimensione senza alterazione della sorgente. Restano le quattro verifiche operative già identificate, senza promuovere esiti non dimostrati.

@@ -1,3 +1,5 @@
+**LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Le radici MP4 mancanti o pubbliche e gli upload oltre limite devono fallire senza sostituire la sorgente corrente. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
+
 # JD Learn — HTML5 privato (plugin base)
 
 Plugin `plg_jlmsvideo_html5`, gruppo `jlmsvideo`, contratto provider v1, incluso nel pacchetto. La versione dei manifest ZIP viene normalizzata dal builder.

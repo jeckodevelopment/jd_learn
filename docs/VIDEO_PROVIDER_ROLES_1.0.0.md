@@ -1,3 +1,5 @@
+**LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Le radici MP4 mancanti o pubbliche e gli upload oltre limite devono fallire senza sostituire la sorgente corrente. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
+
 # Provider video — guida per amministratore, autore e sviluppatore (1.0.0)
 
 Questa guida descrive le **funzioni implementate**, non opzioni pianificate. Fonti: `docs/VIDEO.md`, `docs/CLOUDFLARE_STREAM.md`, `docs/HTML5_VIDEO.md`, i manifest di `plugins/jlmsvideo/{youtube,vimeo,cloudflarestream,html5}` e il contratto `libraries/jlms/src/Video/VideoProviderInterface.php`.

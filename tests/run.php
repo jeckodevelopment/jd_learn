@@ -62,6 +62,25 @@ expect(
     'LES-02 unsafe unquoted outgoing URLs are stripped without losing anchor text'
 );
 
+$longQuery = str_repeat('ordinary=1&', 1100) . 'nested%5BaccessToken%5D=TEST_CREDENTIAL';
+expect(
+    \Jlms\Component\Jlms\Administrator\Application\EditorialLinkSafety::containsSensitiveParameters(
+        'https://example.invalid/?' . $longQuery
+    ),
+    'LES-02 credential detection is independent of PHP max_input_vars and nested keys'
+);
+$quotedLinks = \Jlms\Component\Jlms\Administrator\Application\EditorialLinkSafety::secure(
+    '<a title="a > b" href="https://example.invalid/?auth=TEST_CREDENTIAL">Secret</a>'
+    . '<a href="/safe" href="https://example.invalid/#token=TEST_CREDENTIAL">Duplicate</a>'
+    . '<a href="https://example.invalid/?safe=1;api_key=TEST_CREDENTIAL">Separator</a>'
+    . '<a title="href=literal" href="/safe">Public</a>'
+);
+expect(
+    !str_contains($quotedLinks, 'TEST_CREDENTIAL') && substr_count($quotedLinks, 'href="/safe"') === 2
+    && str_contains($quotedLinks, 'title="href=literal"'),
+    'LES-02 quoted attribute delimiters, duplicates and alternate query separators are checked'
+);
+
 $storagePathCheck = new \ReflectionMethod(
     \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage::class,
     'isAbsolutePath'

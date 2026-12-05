@@ -65,16 +65,22 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-course-presentation.php#Active markup, tracking images and unsafe attributes removed even for super user](../tests/joomla-course-presentation.php)
   - [tests/joomla-learning.php#delivery strips active markup](../tests/joomla-learning.php)
   - [docs/VIDEO.md#Non inserire credenziali nelle sorgenti](../docs/VIDEO.md)
-- `LES-02/external_credentials` — Nessuna credenziale trasmessa ai link esterni. La documentazione vieta credenziali nelle sorgenti e il playback Cloudflare tiene il segreto API lato server. Non risulta una scansione completa di tutti i tipi di link esterni e di tutte le superfici editoriali per provare l’assenza di credenziali incorporate.
+- `LES-02/external_credentials` — Nessuna credenziale trasmessa ai link esterni. Il filtro condiviso verifica tutti i parametri senza dipendere da max_input_vars, chiavi annidate e attributi quotati o duplicati; la policy non attesta tutte le superfici di plugin Joomla esterni o credenziali arbitrarie non riconoscibili.
   - [docs/VIDEO.md#Non inserire credenziali nelle sorgenti](../docs/VIDEO.md)
   - [docs/CLOUDFLARE_STREAM.md#La credenziale amministrativa](../docs/CLOUDFLARE_STREAM.md)
   - [tests/video-http.py#Authorised consent POST returns safe playback descriptor](../tests/video-http.py)
-- `LES-03/public_storage` — Audit assenza di fallback pubblico per tutte le configurazioni hosting. Il percorso esterno rifiuta la radice pubblica. La modalità gestita usa un contenitore cifrato con un guard. Per escludere esposizioni in tutte le topologie supportate serve la verifica dell’hosting e dei proxy.
+  - [tests/run.php#LES-02 credential detection is independent of PHP max_input_vars and nested keys](../tests/run.php)
+  - [tests/run.php#LES-02 quoted attribute delimiters, duplicates and alternate query separators are checked](../tests/run.php)
+- `LES-03/public_storage` — Audit assenza di fallback pubblico per tutte le configurazioni hosting. La modalità managed rifiuta blob in chiaro e la modalità esterna rifiuta blob cifrati; la consegna autorizzata, il cambio di configurazione e il ripristino sono coperti dalle regressioni. La verifica di alias, proxy e topologie hosting reali resta necessaria.
   - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function root](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
   - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#reverse proxy misserves](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
-- `LES-04/capacity_policy` — Validazione operativa dei limiti storage e CDN su ambienti reali. Il codice applica limiti operativi in alcuni flussi e la documentazione esplicita limiti e prerequisiti del provider. La validazione di storage/CDN su hosting reali richiede un ambiente e configurazioni che le prove simulate del repository non attestano.
+  - [tests/materials-http.py#Restoring the original storage mode recovers the immutable material](../tests/materials-http.py)
+  - [tests/materials-fixture.php#LES-03 storage mode mismatch must not acknowledge deletion](../tests/materials-fixture.php)
+  - [tests/html5-http.py#Invalid MP4 storage never replaces the existing source](../tests/html5-http.py)
+- `LES-04/capacity_policy` — Validazione operativa dei limiti storage e CDN su ambienti reali. I limiti applicativi di upload MP4 e la conservazione della sorgente in caso di rifiuto sono coperti dalle regressioni HTTP; capacità storage e CDN reali richiedono verifica operativa.
   - [docs/VIDEO.md#benchmark 300/500 studenti](../docs/VIDEO.md)
   - [docs/CLOUDFLARE_STREAM.md#Carichi elevati](../docs/CLOUDFLARE_STREAM.md)
+  - [tests/html5-http.py#MP4 size policy rejects oversized replacements without data loss](../tests/html5-http.py)
 - `VID-01/provider_parity` — Equivalenza delle capacità opzionali e attributi UI su tutti i provider reali. Il selettore deriva le opzioni dai valori dichiarati dal player. La fixture verifica velocità e tracce con sorgenti simulate. La disponibilità effettiva varia per sorgente e va rilevata sui quattro provider reali.
   - [component/media/js/video.js#configurePlaybackSpeed](../component/media/js/video.js)
   - [tests/video-player.mjs#dynamic playback speed and caption tracks](../tests/video-player.mjs)

@@ -68,6 +68,23 @@ $factory = $component->getMVCFactory();
 
 
 $mode = $argv[2] ?? '';
+if ($mode === 'storage-mode') {
+    $managed = new \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage(
+        static fn(): \Joomla\Registry\Registry => new \Joomla\Registry\Registry()
+    );
+    $external = new \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage(
+        static fn(): \Joomla\Registry\Registry => new \Joomla\Registry\Registry([
+            'material_storage_root' => dirname($root) . '/private-materials',
+        ])
+    );
+    $plain = (object) ['storage' => 'local', 'storage_key' => str_repeat('a', 64) . '.blob'];
+    $guarded = (object) ['storage' => 'local', 'storage_key' => str_repeat('b', 64) . '.php'];
+    if ($managed->remove($plain) || $external->remove($guarded)) {
+        throw new \RuntimeException('LES-03 storage mode mismatch must not acknowledge deletion.');
+    }
+    echo 'storage mode passed' . PHP_EOL;
+    exit(0);
+}
 if ($mode === 'set-lesson-kind') {
     $fixturePath = dirname($root) . '/materials-fixture.json';
     $fixture = json_decode(
