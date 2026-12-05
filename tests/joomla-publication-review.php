@@ -196,7 +196,51 @@ $finderLifecycleWitness = static function ($event) use (&$finderLifecycle, $db, 
     $finderLifecycle[] = $snapshot;
 };
 $app->getDispatcher()->addListener('onFinderAfterSave', $finderLifecycleWitness);
+// LIFE-03/09: test the service directly, not just the available UI choices.
+$lifecycleSnapshot = static function () use ($db, $course, $version, $stage): array {
+    return [
+        $db->setQuery('SELECT * FROM #__jlms_courses WHERE id=' . $course)->loadAssoc(),
+        $db->setQuery('SELECT * FROM #__jlms_course_versions WHERE id=' . $version)->loadAssoc(),
+        $db->setQuery('SELECT a.* FROM #__assets a INNER JOIN #__jlms_courses c ON c.asset_id=a.id'
+            . ' WHERE c.id=' . $course)->loadAssoc(),
+        $stage(),
+    ];
+};
+$denyLifecycle = static function (callable $attempt, string $reason) use ($expect, $lifecycleSnapshot): void {
+    $before = $lifecycleSnapshot();
+    $denied = false;
+    try {
+        $attempt();
+    } catch (DomainException $error) {
+        $denied = $error->getMessage() === $reason;
+    }
+    $expect($denied, 'LIFE-03: direct transition rejected: ' . $reason);
+    $expect($lifecycleSnapshot() === $before, 'LIFE-09: denied transition preserves record, version and ACL');
+};
+$denyLifecycle(
+    static fn () => $publication->transition(
+        $guest,
+        $course,
+        $version,
+        $rev('courses', $course),
+        $rev('course_versions', $version),
+        (int) $archive->id
+    ),
+    'JERROR_ALERTNOAUTHOR'
+);
+$denyLifecycle(
+    static fn () => $publication->transition(
+        $actor,
+        $course,
+        $version,
+        $rev('courses', $course) + 1,
+        $rev('course_versions', $version),
+        (int) $archive->id
+    ),
+    'COM_JLMS_REVISION_CONFLICT'
+);
 $transition($archive, $version);
+$denyLifecycle(static fn () => $transition($archive, $version), 'COM_JLMS_WORKFLOW_REJECTED');
 $row = $db->setQuery(('SELECT state,current_version_id,admissions_open,delivery_enabled '
     . 'FROM #__jlms_courses WHERE id=') . $course)->loadObject();
 $expect(
@@ -233,6 +277,7 @@ foreach ($restoreChoices as $candidate) {
 }
 $expect($restore !== null, 'archived course offers an explicit restore transition');
 $transition($restore, $version);
+$denyLifecycle(static fn () => $transition($restore, $version), 'COM_JLMS_WORKFLOW_REJECTED');
 $row = $db->setQuery(('SELECT state,current_version_id,admissions_open,delivery_enabled '
     . 'FROM #__jlms_courses WHERE id=') . $course)->loadObject();
 $expect(

@@ -271,6 +271,7 @@ $asset->loadByName($destinationCategoryAsset);
 $destinationRulesBefore = $asset->rules;
 $destinationRules = json_decode($destinationRulesBefore, true);
 $destinationRules['core.edit'][(string) $group] = true;
+$destinationRules['core.create'][(string) $group] = true;
 $asset->rules = json_encode($destinationRules, JSON_THROW_ON_ERROR);
 $asset->store();
 try {

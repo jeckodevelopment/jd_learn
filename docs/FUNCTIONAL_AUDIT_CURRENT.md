@@ -426,26 +426,26 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/TEACHERS.md#L3-L5](../docs/TEACHERS.md#L3-L5)
   - [component/administrator/src/Application/TeacherProfiles.php#L1-L40](../component/administrator/src/Application/TeacherProfiles.php#L1-L40)
   - [tests/joomla-teachers.php#L1-L30](../tests/joomla-teachers.php#L1-L30)
-- `LIFE-02/criterion_02` — Non consentire la cancellazione definitiva di una categoria con corsi senza scelta esplicita di ricollocazione, né lasciare riferimenti orfani. Il servizio richiede una destinazione valida per le dipendenze e aggiorna le relazioni in transazione. Per qualificare ogni cancellazione definitiva restano da tracciare gli ingressi nativi e i casi concorrenti.
+- `LIFE-02/criterion_02` — Non consentire la cancellazione definitiva di una categoria con corsi senza scelta esplicita di ricollocazione, né lasciare riferimenti orfani. Il servizio riallinea categoria, asset ACL nativo e revisione in transazione; la regressione include collisioni e rollback. Restano da attestare tutti gli ingressi nativi di cancellazione definitiva e i casi concorrenti.
   - [component/administrator/src/Application/CategoryReassignmentService.php#public function inspect](../component/administrator/src/Application/CategoryReassignmentService.php)
   - [component/administrator/src/Application/CategoryReassignmentService.php#public function reassign](../component/administrator/src/Application/CategoryReassignmentService.php)
 - `LIFE-02/criterion_05` — le assegnazioni operative e il nome già presente in attestati storici sono gestiti separatamente. Le assegnazioni operative e gli snapshot dei docenti nei corsi sono gestiti separatamente nei flussi implementati; non è documentata una prova completa di conservazione del nome storico in ogni ciclo di assegnazione e upgrade.
   - [component/administrator/src/Application/TeacherProfiles.php#L1-L40](../component/administrator/src/Application/TeacherProfiles.php#L1-L40)
   - [docs/TEACHERS.md#L1-L14](../docs/TEACHERS.md#L1-L14)
   - [tests/joomla-course-presentation.php#L179-L190](../tests/joomla-course-presentation.php#L179-L190)
-- `LIFE-03/criterion_01` — Le transizioni del lifecycle core corrispondono alla matrice RELEASE_SCOPE_MATRIX.md. Transizioni specifiche sono state testate nel modello Joomla, ma non è stata confrontata in modo completo ogni transizione core con RELEASE_SCOPE_MATRIX.md.
+- `LIFE-03/criterion_01` — Le transizioni del lifecycle core corrispondono alla matrice RELEASE_SCOPE_MATRIX.md. Le regressioni del lotto includono pubblicazione, archiviazione, ripristino e dissociazione privacy dell'identità. Resta il confronto completo di ogni transizione core con RELEASE_SCOPE_MATRIX.md.
   - [docs/PUBLICATION.md#L27-L27](../docs/PUBLICATION.md#L27-L27)
   - [docs/RELEASE_SCOPE_MATRIX.md#L1-L25](../docs/RELEASE_SCOPE_MATRIX.md#L1-L25)
   - [tests/joomla-publication.php#L1-L30](../tests/joomla-publication.php#L1-L30)
-- `LIFE-03/criterion_02` — Le transizioni sono controllate lato server anche tramite richieste dirette. I servizi applicano controlli server-side per operazioni protette selezionate; non è attestata la negazione tramite richieste dirette per ogni transizione di lifecycle del perimetro.
+- `LIFE-03/criterion_02` — Le transizioni sono controllate lato server anche tramite richieste dirette. I servizi applicano controlli server-side; le nuove regressioni verificano richieste dirette non autorizzate o obsolete e il divieto di riprendere un'iscrizione dissociata. Non tutte le transizioni core sono attestate.
   - [component/administrator/src/Application/ManualEnrollmentService.php#L1-L40](../component/administrator/src/Application/ManualEnrollmentService.php#L1-L40)
   - [tests/manual-enrollment-http.py#L1-L30](../tests/manual-enrollment-http.py#L1-L30)
   - [docs/RELEASE_SCOPE_MATRIX.md#L1-L25](../docs/RELEASE_SCOPE_MATRIX.md#L1-L25)
-- `LIFE-09/criterion_01` — Le condizioni di accesso core restano coerenti durante le transizioni di lifecycle. I controlli di accesso sono ricontrollati in diversi passaggi di lifecycle e fruizione; non è dimostrata la coerenza di tutte le condizioni d'accesso durante ogni transizione core.
+- `LIFE-09/criterion_01` — Le condizioni di accesso core restano coerenti durante le transizioni di lifecycle. La rimozione privacy ricontrolla i vincoli di conservazione sotto lock e dissocia l'identità senza trasferire lo storico; le regressioni verificano l'accesso successivo. Restano da attestare tutte le condizioni di accesso del lifecycle core.
   - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#L1-L30](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php#L1-L30)
   - [docs/LEARNING.md#L35-L41](../docs/LEARNING.md#L35-L41)
   - [docs/RELEASE_SCOPE_MATRIX.md#L1-L25](../docs/RELEASE_SCOPE_MATRIX.md#L1-L25)
-- `LIFE-09/criterion_02` — Le operazioni negate non modificano dati né autorizzazioni. Sono presenti test che verificano richieste negate senza mutare progressi e iscrizioni in scenari specifici; la prova per tutte le operazioni negate e autorizzazioni non è completa.
+- `LIFE-09/criterion_02` — Le operazioni negate non modificano dati né autorizzazioni. Le regressioni verificano rollback di ricollocazione, transizioni negate e blocchi di conservazione privacy. La prova per tutte le operazioni negate e autorizzazioni non è completa.
   - [tests/joomla-learning.php#L223-L234](../tests/joomla-learning.php#L223-L234)
   - [tests/joomla-manual-enrollment.php#L1-L30](../tests/joomla-manual-enrollment.php#L1-L30)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)

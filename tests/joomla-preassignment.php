@@ -589,6 +589,50 @@ preExpect(
     && (int) $newHistory["completed_total"] === 0,
     "EDGE-13: new admission uses a distinct subject and zero progress",
 );
+// LIFE-03 / LIFE-09: native privacy removal detaches a real enrollment, not only mail metadata.
+$db->setQuery(
+    "UPDATE #__jlms_mail_queue SET state='sent' WHERE recipient_user_id=" . $replacementId
+)->execute();
+$privacy = new \Jlms\Plugin\Privacy\Jdlearn\Extension\Jdlearn(
+    (array) \Joomla\CMS\Plugin\PluginHelper::getPlugin("privacy", "jdlearn"),
+);
+$privacy->setApplication($app);
+$privacy->setDatabase($db);
+$request = new \Joomla\Component\Privacy\Administrator\Table\RequestTable($db);
+$check = new \Joomla\CMS\Event\Privacy\CanRemoveDataEvent(
+    "onPrivacyCanRemoveData",
+    ["subject" => $request, "user" => $replacement],
+);
+$privacy->onPrivacyCanRemoveData($check);
+$removal = new \Joomla\CMS\Event\Privacy\RemoveDataEvent(
+    "onPrivacyRemoveData",
+    ["subject" => $request, "user" => $replacement],
+);
+$privacy->onPrivacyRemoveData($removal);
+$detached = $db->setQuery(
+    "SELECT user_id,subject_key,completed_total FROM #__jlms_enrollments WHERE id=" . $newEnrollment,
+)->loadAssoc();
+$subject = $db->setQuery(
+    "SELECT user_id,anonymised_at FROM #__jlms_subjects WHERE subject_key=" . $db->quote($newHistory["subject_key"]),
+)->loadAssoc();
+preExpect(
+    $detached["user_id"] === null && $detached["subject_key"] === $newHistory["subject_key"]
+    && (int) $detached["completed_total"] === 0 && $subject["user_id"] === null
+    && !empty($subject["anonymised_at"]),
+    "LIFE-03/09: removal detaches identity and timestamps anonymisation without rewriting learning history",
+);
+$privacy->onPrivacyRemoveData($removal);
+preExpect(
+    $db->setQuery(
+        "SELECT anonymised_at FROM #__jlms_subjects WHERE subject_key=" . $db->quote($newHistory["subject_key"]),
+    )->loadResult() === $subject["anonymised_at"],
+    "LIFE-09: repeated removal retains original anonymisation date",
+);
+preDenied(
+    fn() => $learning->resumeTarget($replacement, "en-GB", $newEnrollment),
+    404,
+    "LIFE-09: detached enrollment is no longer accessible",
+);
 file_put_contents(
     $path,
     json_encode(

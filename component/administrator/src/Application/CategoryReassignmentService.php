@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Administrator\Application;
 
+use Jlms\Component\Jlms\Administrator\Infrastructure\CategoryAssetRelocation;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Event\Finder\AfterSaveEvent;
 use Joomla\CMS\Factory;
@@ -112,6 +113,7 @@ final class CategoryReassignmentService
                 static function (object $target) use ($actor, $reference): bool {
                     $asset = $reference['extension'] . '.category.' . (int) $target->id;
                     return (empty($target->checked_out) || (int) $target->checked_out === (int) $actor->id)
+                        && $actor->authorise('core.create', $asset)
                         && ($actor->authorise('core.edit', $asset)
                             || ((int) $target->created_user_id === (int) $actor->id && $actor
                             ->authorise('core.edit.own', $asset)));
@@ -173,6 +175,7 @@ final class CategoryReassignmentService
                 throw new \InvalidArgumentException('COM_JLMS_CATEGORY_REASSIGN_INVALID_TARGET');
             }
             $this->assertManage($actor, $destination, 'core.edit');
+            $this->assertManage($actor, $destination, 'core.create');
             $resolved[$key] = [
                 'table' => $reference['table'],
                 'extension' => $reference['extension'],
@@ -192,11 +195,35 @@ final class CategoryReassignmentService
         $courseIds = [];
         $this->db->transactionStart();
         try {
+            // Serialize with native authoring transactions, then lock the
+            // category section before refreshing the review and destinations.
+            $this->db->setQuery("SELECT id FROM #__assets WHERE name='com_jlms' FOR UPDATE")->loadResult()
+                ?: throw new \RuntimeException('JERROR_ALERTNOAUTHOR', 403);
+            $section = (string) $source->extension;
+            $categoryLock = $this->db->createQuery()->select('id')->from('#__categories')
+                ->where('extension = :extension')->order('id')
+                ->bind(':extension', $section);
+            $categoryLock->setQuery((string) $categoryLock . ' FOR UPDATE');
+            $this->db->setQuery($categoryLock)->loadColumn();
+            $current = $this->inspect($actor, $categoryId);
+            if (!hash_equals($current['review_token'], $reviewToken)) {
+                throw new \RuntimeException('COM_JLMS_CATEGORY_REASSIGN_STALE', 409);
+            }
             foreach ($resolved as $key => $item) {
+                $destination = $this->category($item['target']);
+                if (
+                    $destination->extension !== $item['extension']
+                    || ((int) $destination->lft > (int) $current['category']->lft
+                        && (int) $destination->rgt < (int) $current['category']->rgt)
+                ) {
+                    throw new \InvalidArgumentException('COM_JLMS_CATEGORY_REASSIGN_INVALID_TARGET');
+                }
+                $this->assertManage($actor, $destination, 'core.edit');
+                $this->assertManage($actor, $destination, 'core.create');
                 // Lock and validate *every* affected record, not only the source/destination
                 // category. Explicit record ACL denies and another editor's checkout win.
                 $rowsQuery = $this->db->createQuery()
-                    ->select('id, created_by, checked_out')
+                    ->select('id, asset_id, created_by, checked_out')
                     ->from($this->db->quoteName($item['table']))
                     ->where('catid = :source')
                     ->order('id ASC')
@@ -219,17 +246,33 @@ final class CategoryReassignmentService
                         throw new \RuntimeException('JERROR_ALERTNOAUTHOR', 403);
                     }
                 }
+                foreach ($rows as $row) {
+                    CategoryAssetRelocation::move(
+                        $this->db,
+                        (int) $row->asset_id,
+                        $item['extension'] . '.' . (int) $row->id,
+                        (int) $destination->asset_id,
+                        $item['extension'] . '.category.' . (int) $destination->id
+                    );
+                }
                 if ($key === 'courses') {
                     $courseIds = $lockedIds;
                 }
                 $query = $this->db->createQuery()
                     ->update($this->db->quoteName($item['table']))
                     ->set($this->db->quoteName('catid') . ' = :target')
+                    ->set('revision = revision + 1')
+                    ->set('modified_by = :actor')
+                    ->set('modified_at = :modified')
                     ->where($this->db->quoteName('catid') . ' = :source');
                 $targetId = $item['target'];
                 $sourceId = $categoryId;
+                $actorId = (int) $actor->id;
+                $modified = gmdate('Y-m-d H:i:s');
                 $query->bind(':target', $targetId, ParameterType::INTEGER)
-                    ->bind(':source', $sourceId, ParameterType::INTEGER);
+                    ->bind(':source', $sourceId, ParameterType::INTEGER)
+                    ->bind(':actor', $actorId, ParameterType::INTEGER)
+                    ->bind(':modified', $modified);
                 $this->db->setQuery($query)->execute();
                 if ($this->db->getAffectedRows() !== $item['expected']) {
                     throw new \RuntimeException('COM_JLMS_CATEGORY_REASSIGN_STALE');
@@ -241,6 +284,9 @@ final class CategoryReassignmentService
             throw $error;
         }
 
+        // A subsequent authorization check must see the new native asset ancestry.
+        \Joomla\CMS\Access\Access::clearStatics();
+        $actor->clearAccessRights();
         if (isset($resolved['courses']) && ComponentHelper::isEnabled('com_finder')) {
             $this->reindexCourses($courseIds);
         }

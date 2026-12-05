@@ -6866,7 +6866,7 @@
           "component/administrator/src/Application/CategoryReassignmentService.php"
         ],
         "review": {
-          "reason": "Il servizio richiede una destinazione valida per le dipendenze e aggiorna le relazioni in transazione. Per qualificare ogni cancellazione definitiva restano da tracciare gli ingressi nativi e i casi concorrenti.",
+          "reason": "Il servizio riallinea categoria, asset ACL nativo e revisione in transazione; la regressione include collisioni e rollback. Restano da attestare tutti gli ingressi nativi di cancellazione definitiva e i casi concorrenti.",
           "references": [
             "component/administrator/src/Application/CategoryReassignmentService.php#public function inspect",
             "component/administrator/src/Application/CategoryReassignmentService.php#public function reassign"
@@ -6937,7 +6937,7 @@
           "tests/joomla-publication.php"
         ],
         "review": {
-          "reason": "Transizioni specifiche sono state testate nel modello Joomla, ma non è stata confrontata in modo completo ogni transizione core con RELEASE_SCOPE_MATRIX.md.",
+          "reason": "Le regressioni del lotto includono pubblicazione, archiviazione, ripristino e dissociazione privacy dell'identità. Resta il confronto completo di ogni transizione core con RELEASE_SCOPE_MATRIX.md.",
           "references": [
             "docs/PUBLICATION.md#L27-L27",
             "docs/RELEASE_SCOPE_MATRIX.md#L1-L25",
@@ -6955,7 +6955,7 @@
           "docs/RELEASE_SCOPE_MATRIX.md"
         ],
         "review": {
-          "reason": "I servizi applicano controlli server-side per operazioni protette selezionate; non è attestata la negazione tramite richieste dirette per ogni transizione di lifecycle del perimetro.",
+          "reason": "I servizi applicano controlli server-side; le nuove regressioni verificano richieste dirette non autorizzate o obsolete e il divieto di riprendere un'iscrizione dissociata. Non tutte le transizioni core sono attestate.",
           "references": [
             "component/administrator/src/Application/ManualEnrollmentService.php#L1-L40",
             "tests/manual-enrollment-http.py#L1-L30",
@@ -6992,7 +6992,7 @@
           "docs/RELEASE_SCOPE_MATRIX.md"
         ],
         "review": {
-          "reason": "I controlli di accesso sono ricontrollati in diversi passaggi di lifecycle e fruizione; non è dimostrata la coerenza di tutte le condizioni d'accesso durante ogni transizione core.",
+          "reason": "La rimozione privacy ricontrolla i vincoli di conservazione sotto lock e dissocia l'identità senza trasferire lo storico; le regressioni verificano l'accesso successivo. Restano da attestare tutte le condizioni di accesso del lifecycle core.",
           "references": [
             "plugins/privacy/jdlearn/src/Extension/Jdlearn.php#L1-L30",
             "docs/LEARNING.md#L35-L41",
@@ -7010,7 +7010,7 @@
           "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
         ],
         "review": {
-          "reason": "Sono presenti test che verificano richieste negate senza mutare progressi e iscrizioni in scenari specifici; la prova per tutte le operazioni negate e autorizzazioni non è completa.",
+          "reason": "Le regressioni verificano rollback di ricollocazione, transizioni negate e blocchi di conservazione privacy. La prova per tutte le operazioni negate e autorizzazioni non è completa.",
           "references": [
             "tests/joomla-learning.php#L223-L234",
             "tests/joomla-manual-enrollment.php#L1-L30",

@@ -18,3 +18,7 @@ Starting with package 0.41.21, the plugin's own Joomla installer enables it on a
 6. Repeat with a user who has no JD Learn data and confirm the plugin allows Joomla's normal removal flow.
 
 The database integration suite covers schema/package installation and removal/export behavior against the Joomla runtime; these site-level checks remain necessary for the deployed privacy workflow and retention policy.
+
+## Rimozione e concorrenza
+
+La rimozione ricontrolla i vincoli di conservazione dopo il lock dell'identità e delle iscrizioni; in presenza di mail ancora da consegnare non effettua una dissociazione parziale. Il subject dissociato registra `anonymised_at` una sola volta. I vincoli relativi ad attestati, job ed export non sono aggirati: la conservazione e la gestione dei backup seguono la politica del titolare.

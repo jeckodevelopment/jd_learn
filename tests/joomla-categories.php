@@ -979,8 +979,62 @@ try {
     $db->setQuery('UPDATE #__jlms_courses SET catid=' . $moveSource . ' WHERE id=' . $course)->execute();
     $db->setQuery('UPDATE #__jlms_courses SET catid=' . $moveChild . ' WHERE id=' . $hiddenCourse)->execute();
 }
+// LIFE-02/09: a collision at the destination must roll back even the
+// native ACL nested-set update, not merely the record's category ID.
+$courseRecord = static fn (): array => $db->setQuery(
+    'SELECT catid, alias, language, revision, asset_id FROM #__jlms_courses WHERE id=' . $course
+)->loadAssoc();
+$assetTree = static fn (): array => $db->setQuery(
+    'SELECT id, parent_id, lft, rgt, level, rules FROM #__assets ORDER BY id'
+)->loadAssocList();
+$courseBefore = $courseRecord();
+$treeBefore = $assetTree();
+$foreignBefore = $db->setQuery('SELECT catid, alias, language FROM #__jlms_courses WHERE id=' . $italianCourse)
+    ->loadAssoc();
+$conflict = (object) [
+    'id' => $italianCourse, 'catid' => $moveTarget,
+    'alias' => $courseBefore['alias'], 'language' => $courseBefore['language'],
+];
+$db->updateObject('#__jlms_courses', $conflict, 'id');
+try {
+    $inspection = $reassignment->inspect($actor, $moveSource);
+    $collisionRejected = false;
+    try {
+        $reassignment->reassign($actor, $moveSource, ['courses' => $moveTarget], $inspection['review_token']);
+    } catch (\RuntimeException) {
+        $collisionRejected = true;
+    }
+    catExpect($collisionRejected, 'LIFE-02: duplicate destination alias rejects relocation');
+    catExpect(
+        $courseRecord() === $courseBefore && $assetTree() === $treeBefore,
+        'LIFE-09: failed category relocation rolls back the complete ACL tree and record'
+    );
+} finally {
+    $restoreForeign = (object) (['id' => $italianCourse] + $foreignBefore);
+    $db->updateObject('#__jlms_courses', $restoreForeign, 'id');
+}
 $inspection = $reassignment->inspect($actor, $moveSource);
 $reassignment->reassign($actor, $moveSource, ["courses" => $moveTarget], $inspection["review_token"]);
+$targetAsset = $db->setQuery('SELECT asset_id FROM #__categories WHERE id=' . $moveTarget)->loadResult();
+$assetAfter = $db->setQuery(
+    'SELECT a.id, a.parent_id, a.lft, a.rgt, a.level, a.rules, p.lft AS parent_lft,'
+    . ' p.rgt AS parent_rgt, p.level AS parent_level FROM #__assets a'
+    . ' INNER JOIN #__assets p ON p.id=a.parent_id WHERE a.id=' . (int) $courseBefore['asset_id']
+)->loadAssoc();
+$assetBefore = array_column($treeBefore, null, 'id')[(int) $courseBefore['asset_id']];
+catExpect(
+    (int) $assetAfter['id'] === (int) $courseBefore['asset_id']
+    && (int) $assetAfter['parent_id'] === (int) $targetAsset
+    && (int) $assetAfter['lft'] > (int) $assetAfter['parent_lft']
+    && (int) $assetAfter['rgt'] < (int) $assetAfter['parent_rgt']
+    && (int) $assetAfter['level'] === (int) $assetAfter['parent_level'] + 1
+    && $assetAfter['rules'] === $assetBefore['rules'],
+    'LIFE-02: relocated course retains its native ACL identity and inherits the destination category'
+);
+catExpect(
+    (int) $courseRecord()['revision'] === (int) $courseBefore['revision'] + 1,
+    'LIFE-09: category relocation invalidates stale editorial revisions'
+);
 catExpect(
     (int) $db->setQuery("SELECT catid FROM #__jlms_courses WHERE id=" . (int) $course)->loadResult() === $moveTarget,
     "explicit reassignment changes the course category",
@@ -998,8 +1052,10 @@ catExpect(
 $db->setQuery('UPDATE #__jlms_courses SET catid=' . (int) $hidden
     . ' WHERE id=' . (int) $hiddenCourse)->execute();
 
-// Restore the shared course fixture for the following HTTP category-view suite.
-$db->setQuery("UPDATE #__jlms_courses SET catid=" . (int) $child . " WHERE id=" . (int) $course)->execute();
+// Restore the shared course fixture through the real relocation service so
+// the following HTTP suite receives both the original category and ACL ancestry.
+$restoreReview = $reassignment->inspect($actor, $moveTarget);
+$reassignment->reassign($actor, $moveTarget, ['courses' => $child], $restoreReview['review_token']);
 file_put_contents(
     $fixturePath,
     json_encode(

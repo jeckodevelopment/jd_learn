@@ -209,7 +209,7 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
         $user = $event->getUser();
         $status = new Status();
 
-        if (!$user) {
+        if (!$user || (int) $user->id <= 0) {
             $event->addResult($status);
             return;
         }
@@ -226,7 +226,7 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
     {
         $user = $event->getUser();
 
-        if (!$user) {
+        if (!$user || (int) $user->id <= 0) {
             return;
         }
 
@@ -240,6 +240,17 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
         $db->transactionStart();
 
         try {
+            // Serialize with the learner's persisted identity and enrollment
+            // producers (including certificate issuance). Recheck dependencies
+            // after taking the locks, before redacting any data.
+            $db->setQuery('SELECT id FROM #__users WHERE id=' . $userId . ' FOR UPDATE')->loadResult();
+            $db->setQuery('SELECT subject_key FROM #__jlms_subjects WHERE user_id=' . $userId
+                . ' FOR UPDATE')->loadColumn();
+            $db->setQuery('SELECT id FROM #__jlms_enrollments WHERE user_id=' . $userId
+                . ' ORDER BY id FOR UPDATE')->loadColumn();
+            if ($this->hasRemovalDependencies($userId)) {
+                throw new \RuntimeException('JD Learn privacy removal is blocked by retained records.');
+            }
             // Preserve non-personal delivery state while redacting terminal mail
             // rows. Active rows are rejected by the shared retention gate.
             $db->setQuery($db->createQuery()
@@ -253,6 +264,15 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
                 ->set($db->quoteName('last_error') . ' = NULL')
                 ->where($db->quoteName('recipient_user_id') . ' = ' . $userId)
                 ->where($db->quoteName('state') . " NOT IN ('pending','retry','sending')"))->execute();
+            // The UPDATE is a current read. If a previously terminal row
+            // became deliverable in the meantime, roll back rather than
+            // leave recipient data attached to a removed account.
+            $remainingMail = $db->createQuery()->select('id')->from('#__jlms_mail_queue')
+                ->where('recipient_user_id = ' . $userId);
+            $remainingMail->setQuery((string) $remainingMail . ' FOR UPDATE');
+            if ($db->setQuery($remainingMail)->loadResult()) {
+                throw new \RuntimeException('JD Learn privacy removal is blocked by retained records.');
+            }
             // Remove pending, expired and used unsubscribe tokens explicitly.
             // The consent FK also cascades, but this covers orphaned historical rows.
             $db->setQuery($db->createQuery()
@@ -337,12 +357,15 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
                 }
             }
 
-            foreach (['#__jlms_teachers', '#__jlms_subjects'] as $profileTable) {
-                $db->setQuery($db->createQuery()
-                    ->update($db->quoteName($profileTable))
-                    ->set($db->quoteName('user_id') . ' = NULL')
-                    ->where($db->quoteName('user_id') . ' = ' . $userId))->execute();
-            }
+            $db->setQuery($db->createQuery()
+                ->update('#__jlms_teachers')
+                ->set($db->quoteName('user_id') . ' = NULL')
+                ->where($db->quoteName('user_id') . ' = ' . $userId))->execute();
+            $db->setQuery($db->createQuery()
+                ->update('#__jlms_subjects')
+                ->set($db->quoteName('user_id') . ' = NULL')
+                ->set($db->quoteName('anonymised_at') . ' = COALESCE(anonymised_at, UTC_TIMESTAMP(6))')
+                ->where($db->quoteName('user_id') . ' = ' . $userId))->execute();
 
             $db->setQuery($db->createQuery()
                 ->update($db->quoteName('#__jlms_assessment_revisions'))
