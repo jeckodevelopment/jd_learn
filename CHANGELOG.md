@@ -1,4 +1,6 @@
-**JD Learn 0.70.17-dev — STA-01/02/03 (candidata in preparazione):** scadenze UTC esplicite, timer congelato anche con chiusura della lezione, accesso corrente e motivi distinti nei messaggi quiz; regressioni temporali e HTTP. I sei residui sono riconciliati con evidenze per 12/12 criteri STA; CI candidata e collaudo Joomla separati.
+**JD Learn 0.70.18-dev — ISC-01/02/04 (PR #1276):** chiusura software dei tre lotti nel perimetro 1.0.0 (11/11 criteri). Impedito il bypass di richieste pendenti dopo cambio modalità o conferma manuale obsoleta; stato in attesa coerente tra scheda e catalogo. Verifiche correnti del livello lingua Joomla anche su aula e mutazioni dirette; approvazione controlla le lingue del destinatario. Riconciliazione e regressioni native; collaudo manuale separato.
+
+**JD Learn 0.70.17-dev — STA-01/02/03 (PR #1275 integrata, CI 6/6 verde):** scadenze UTC esplicite, timer congelato anche con chiusura della lezione, accesso corrente e motivi distinti nei messaggi quiz; regressioni temporali e HTTP. I sei residui sono riconciliati con evidenze per 12/12 criteri STA; CI candidata e collaudo Joomla separati.
 
 **Riconciliazione documentale MAT-05 (PR #1274, 5 dicembre 2026):** decisione approvata di mantenere la consegna PHP protetta a blocchi, senza Nginx o delega web server/storage nella 1.0.0. MAT-01–08 completati a livello software. Nessuna modifica runtime né bump di versione; collaudi Joomla separati.
 
