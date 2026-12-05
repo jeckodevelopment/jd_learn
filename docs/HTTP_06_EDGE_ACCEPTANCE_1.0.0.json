@@ -567,9 +567,9 @@
         "HTTP-06",
         "AC-104"
       ],
-      "route_or_task": "120 Joomla MVC tasks: 96 POST actions, 14 read/link tasks, 10 native tasks",
+      "route_or_task": "120 Joomla MVC tasks: 96 POST actions, 13 read-only and 1 dual-method/link tasks, 10 native tasks",
       "edge_condition": "Wrong method, missing CSRF, unknown task, error correlation, rejected request state",
-      "expected_outcome": "241 rejected probes, no-store, safe JSON, unchanged persisted JD Learn state",
+      "expected_outcome": "242 rejected probes, no-store, safe JSON, unchanged persisted JD Learn state",
       "ci_command": "python3 tests/http-smoke.py .runtime/joomla",
       "test_file": "tests/http-smoke.py",
       "assertions": [

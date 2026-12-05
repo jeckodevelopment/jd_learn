@@ -15,7 +15,7 @@ Il catalogo proposto nella specifica non è un'API distribuita. Il registro eseg
 
 ## Matrice automatica e invarianti
 
-La CI esegue `tests/http-smoke.py` sul Joomla installato; questo richiama `run_probes` in `tests/http-core-contracts.py`. I 241 probe negativi attesi usano una sessione operatore per il backend e una sessione ospite per il site, verificano stato HTTP e no-store; per JSON verificano anche schema, codice controllato e identificativo di correlazione distinto. Il confronto delle impronte dello stato persistito delle tabelle JD Learn prima e dopo l'intera sequenza rifiutata rileva mutazioni accidentali senza stampare contenuti. Questo non è un test positivo di ogni singola azione né una matrice esaustiva ruolo × oggetto × hosting.
+La CI esegue `tests/http-smoke.py` sul Joomla installato; questo richiama `run_probes` in `tests/http-core-contracts.py`. I 242 probe negativi attesi usano una sessione operatore per il backend e una sessione ospite per il site, verificano stato HTTP e no-store; per JSON verificano anche schema, codice controllato e identificativo di correlazione distinto. Il confronto delle impronte dello stato persistito delle tabelle JD Learn prima e dopo l'intera sequenza rifiutata rileva mutazioni accidentali senza stampare contenuti. Questo non è un test positivo di ogni singola azione né una matrice esaustiva ruolo × oggetto × hosting.
 
 Il gate strutturale confronta le allowlist di dispatch, il censimento dei metodi e i collegamenti alle suite Joomla realmente eseguite dal workflow. Le prove positive, i permessi record-specific, la revoca durante la sessione e l'isolamento tra account sono forniti dalle suite funzionali indipendenti riportate nel registro FAMILIES e dal threat model SEC-P1. Le prove native dei modelli, delle viste e dei servizi non sono spacciate per richieste HTTP positive di ogni singolo task.
 
@@ -36,3 +36,5 @@ Il perimetro è la baseline 1.0.0 e le azioni effettivamente distribuite, non gl
 - HTTP-04: prima iscrizione concorrente, completamento concorrente, retry/CAS, conflitti, revoca e consistenza.
 - HTTP-05: proiezione dati, autorizzazioni e protezione dei file, errori controllati e gestori nativi.
 - HTTP-06: inventario verificabile e prove negative trasversali unite alle regressioni positive e negative dei singoli flussi.
+
+La lettura GET di `quiz.state` non modifica voti, progressi o attestati. Alla scadenza il player invia POST con CSRF e identificativo del tentativo, senza nuove risposte; la chiusura è idempotente e rispetta proroghe già registrate.
