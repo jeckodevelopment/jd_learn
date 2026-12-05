@@ -1,3 +1,10 @@
+## MAT-06/07/08 — ciclo materiali e riconciliazione software (PR #1273)
+
+- AC-102/120/125: pubblicare una versione, creare una nuova bozza e sostituire/rimuovere un collegamento; pubblicare la nuova versione. Lo studente già iscritto deve continuare a scaricare i byte storici. Eseguire Scheduler con asset orfani scaduti e asset storici ancora referenziati; eliminare solo gli orfani. Ripetere dopo upgrade; verificare backup/ripristino con la policy del sito.
+- AC-102/89: aprire PDF, scaricare materiali extra di entrambi gli ambiti, riprendere Range e ripetere HEAD; percentuale, attività e sessioni di apprendimento non devono cambiare. Un documento obbligatorio si completa solo con la regola della lezione. Verificare separatamente finalità e retention dei log dell'hosting.
+- AC-100/93: da editor con permesso materiali cambiare titolo, descrizione, stato, ordine e date in una bozza; svuotare uno o entrambi gli estremi, verificare campo assente e rifiuto di un intervallo invertito. Sostituire il file lasciando vuote le date; nessuna finestra residua. Verificare immutabilità della versione pubblicata e CSS/override nativi in aula/scheda corso, senza accessi diretti al filesystem. Ripetere su hosting supportato e con scanner configurato.
+- MAT-01–04: restano i collaudi manuali e ambientali indicati nei rispettivi scenari; nessun esito dichiarato. MAT-05: la delega web server/storage non è distribuita dopo #221 e costituisce un residuo software; i test PHP protetti non attestano delega o prestazioni del server reale.
+
 ## MAT-04/05 — accesso e consegna materiali (PR #1272)
 
 - AC-101: pubblicare due campioni espliciti, uno di corso e uno di lezione Testo/Documento. Provare gli URL GET/HEAD/Range con ID di ambito scambiati, materiali privati, fuori finestra e versioni non correnti; nessun byte protetto deve essere restituito. Revocare il catalogo e ripetere.
