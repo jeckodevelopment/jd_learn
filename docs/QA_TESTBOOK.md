@@ -3558,3 +3558,10 @@ Stato: In attesa. Su Joomla disposable, creare almeno 21 materiali di corso e 21
 - AC-26: con uno studente già iscritto e con progresso, revocare/ripristinare il livello Joomla e riprendere la stessa iscrizione. Sospendere e riattivare dal roster; edizione, versione, percentuale, tentativi e attestati storici rimangono invariati. La riattivazione non estende la finestra. Ripubblicare la stessa versione: nessuna nuova edizione. Pubblicarne una nuova: edizione default distinta e storico precedente conservato.
 - AC-60/79: associare a un percorso pubblicato due corsi con livelli differenti; con un account autorizzato soltanto a uno, verificare che l'altro non permetta avvio, URL aula, completamento o materiali protetti. Provare le anteprime esplicitamente selezionate Testo/Documento come ospite: nessuna iscrizione, progresso o attestato; i normali URL protetti restano negati. Ripetere con revoca del livello nella sessione corrente.
 - Esito manuale: in attesa. Coorti e rinnovi formativi avanzati non sono inclusi nella 1.0.0.
+
+## PRO-04/05/06 — progressi e concorrenza (PR #1278)
+
+- AC-44: con due sessioni/dispositivi sullo stesso video, guardare intervalli sovrapposti a velocità diverse (1x, 1,5x, 2x se supportate), mettere in pausa, saltare e riprendere. Verificare unione senza doppio credito, soglia esatta e conflitto della ripresa obsoleta senza regressione del progresso.
+- AC-05/30: per YouTube, Vimeo, Cloudflare Stream e HTML5 provare capacità incomplete, rifiuto del grant, errore temporaneo del player, consenso revocato e evento ended tardivo. Nessun credito né conversione implicita in regola manuale; ripristinare il provider e verificare la regola editoriale.
+- AC-07/37/81: con corso a due lezioni obbligatorie testo/video e attestato attivo, completare simultaneamente da sessioni indipendenti; ripetere le richieste dopo perdita di rete. Una sola conclusione, un solo attestato e una sola notifica; contatori, data e storico invariati. Ripetere con quiz e browser/dispositivi reali.
+- Esito manuale: in attesa; le regressioni CI non equivalgono a collaudo Joomla su ambienti/provider reali.

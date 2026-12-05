@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **611**.
+- Implementati: **615**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **147**.
+- Esaminati con esito non verificabile: **143**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -45,14 +45,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/LearningService.php#COM_JLMS_ENROLLMENT_MODE_PENDING](../component/administrator/src/Application/LearningService.php)
   - [tests/joomla-enrollment-state.php#approval](../tests/joomla-enrollment-state.php)
   - [tests/joomla-quiz-attempts.php#attempt from another quiz cannot be submitted through this lesson](../tests/joomla-quiz-attempts.php)
-- `PRO-06/cert_no_duplicates` — Unicità attestati e completamenti fra endpoint concorrenti. Le transizioni di completamento sono protette da chiave idempotente e i test verificano l’unicità della coda quiz; l’emissione attestati ha un vincolo/servizio proprio. Non è stata dimostrata la deduplicazione fra tutti gli endpoint di completamento e l’emissione concorrente dell’attestato nei diversi percorsi.
-  - [component/administrator/src/Application/QuizAttemptService.php#course.completed:](../component/administrator/src/Application/QuizAttemptService.php)
-  - [component/administrator/src/Application/CertificateIssuer.php#certificate.available:](../component/administrator/src/Application/CertificateIssuer.php)
-  - [tests/joomla-quiz-attempts.php#quiz completion enqueues exactly one course.completed message](../tests/joomla-quiz-attempts.php)
-- `PRO-06/multi_device` — Concorrenza reale di dispositivi diversi. La CI usa processi concorrenti e il server serializza gli aggiornamenti per iscrizione. Il criterio chiede coerenza su dispositivi reali diversi e stati d’errore del browser; la concorrenza dei processi simulati non sostituisce quel collaudo multipiattaforma.
-  - [docs/QUIZ_RUNTIME.md#due processi concorrenti](../docs/QUIZ_RUNTIME.md)
-  - [docs/LEARNING.md#La stessa lezione completata da più schede conta una volta](../docs/LEARNING.md)
-  - [docs/LEARNING.md#funzionamento offline](../docs/LEARNING.md)
 - `LES-02/arbitrary_embeds` — Blocco script e iframe arbitrari in tutti i contesti di editor. I test dimostrano la rimozione di script, iframe, immagini di tracciamento e attributi attivi dalla presentazione corso e dal corpo lezione. Il criterio copre tutti i contesti dell’editor, incluse le estensioni/contenuti Joomla aggiuntivi; manca una verifica completa di tali ingressi e delle configurazioni installate.
   - [tests/joomla-course-presentation.php#Active markup, tracking images and unsafe attributes removed even for super user](../tests/joomla-course-presentation.php)
   - [tests/joomla-learning.php#delivery strips active markup](../tests/joomla-learning.php)
@@ -251,12 +243,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/media/js/video.js#jdlearn.video.speed.v1](../component/media/js/video.js)
   - [component/media/js/video.js#jdlearn.video.language.v1](../component/media/js/video.js)
   - [tests/video-player.mjs#player_preference_checks](../tests/video-player.mjs)
-- `PRO-04/overlap_devices` — Riprese sovrapposte, velocità e concorrenza su browser/provider reali. Il backend ha una prova su più sessioni di unione intervalli e conflitto di posizione. Non esercita due dispositivi reali con pause e velocità applicate dai provider.
-  - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
-  - [tests/video-player.mjs#player_preference_checks](../tests/video-player.mjs)
-- `PRO-05/provider_fallbacks` — Ogni provider non tracciabile e fallback senza completamento spurio. Il player valida capacità, policy e provider e rifiuta condizioni non supportate; la prova di fallback senza completamento spurio per ogni provider non è completa, e la guida richiede ancora prove reali con i provider.
-  - [docs/VIDEO.md#L23-L25](../docs/VIDEO.md#L23-L25)
-  - [tests/video-player.mjs#L216-L216](../tests/video-player.mjs#L216-L216)
 - `ACC-01/wcag_keyboard` — Test WCAG 2.2 AA tastiera, label, focus e lettori di schermo. Il gate strutturale verifica markup e contratti. La navigazione da tastiera, l’ordine del focus e l’uso di lettori di schermo richiedono gli esiti FE-12.
   - [docs/FRONTEND_FE12_ACCEPTANCE.md#Registro di gate](../docs/FRONTEND_FE12_ACCEPTANCE.md)
   - [tests/frontend-release-gate.py#NOT VERIFIED: WCAG](../tests/frontend-release-gate.py)
@@ -760,6 +746,22 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-learning.php#future required lesson displays its release time without exposing content](../tests/joomla-learning.php)
   - [component/administrator/src/Application/LearningService.php#schedule_blocked](../component/administrator/src/Application/LearningService.php)
   - [docs/LEARNING.md#Apertura assoluta e relativa si intersecano](../docs/LEARNING.md)
+- `PRO-06/cert_no_duplicates` — Unicità attestati e completamenti fra endpoint concorrenti. I produttori condividono la serializzazione per iscrizione, la chiave course.completed e l'emittente unico. La regressione candidata fa concorrere conferma manuale e copertura video su due processi Joomla e controlla documento, contatore, data e outbox invariati anche al replay; i fixture testo e quiz verificano le rispettive emissioni. Import/job e attestazioni avanzate restano fuori perimetro.
+  - [component/administrator/src/Application/LearningService.php#course.completed:](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#course.completed:](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#course.completed:](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/QuizReviewService.php#issueForCompletedEnrollment](../component/administrator/src/Application/QuizReviewService.php)
+  - [component/administrator/src/Application/CertificateIssuer.php#Called within the producer's transaction.](../component/administrator/src/Application/CertificateIssuer.php)
+  - [tests/joomla-video.php#PRO-06 concurrent manual and video endpoints issue exactly one certificate document](../tests/joomla-video.php)
+  - [tests/joomla-video.php#PRO-06 cross-endpoint replays preserve completion and certificate identity](../tests/joomla-video.php)
+  - [tests/joomla-learning.php#CERT-04: concurrent required text completions issue exactly one document](../tests/joomla-learning.php)
+  - [tests/joomla-quiz-attempts.php#CERT-02: first passing quiz issues exactly one certificate document](../tests/joomla-quiz-attempts.php)
+- `PRO-06/multi_device` — Concorrenza reale di dispositivi diversi. Le richieste di sessioni e processi indipendenti sono serializzate dal server, con replay idempotenti, contatori unici e conflitti di ripresa conservati; il client ritenta lo stesso batch senza duplicazione. Dispositivi, browser, rete e SDK reali restano collaudi manuali separati.
+  - [tests/joomla-video.php#repeated stale writes cannot replace the newer resume](../tests/joomla-video.php)
+  - [tests/joomla-video.php#PRO-06 cross-endpoint replays preserve completion and certificate identity](../tests/joomla-video.php)
+  - [tests/joomla-learning.php#concurrent distinct requirements complete course once](../tests/joomla-learning.php)
+  - [tests/video-player.mjs#assert.equal(bodies[0],bodies[1]);](../tests/video-player.mjs)
+  - [docs/VIDEO.md#Schede concorrenti uniscono la copertura](../docs/VIDEO.md)
 - `LES-01/versioned_full_scope` — Combinazioni complete con allegati e versioni assegnate. La copia di una versione associa gli allegati al nuovo identificativo di versione e rimappa quelli collegati alle lezioni copiate; i test di duplicazione verificano la parità degli allegati e il mancato trasferimento dei dati di apprendimento.
   - [component/administrator/src/Application/CourseVersionCopy.php#$attachments = array_filter($this->rows](../component/administrator/src/Application/CourseVersionCopy.php)
   - [tests/joomla-duplication.php#Copied attachments reuse immutable assets with new links](../tests/joomla-duplication.php)
@@ -1067,6 +1069,17 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-publication.php#CORE-23: independent subscriber receives exactly one committed event](../tests/joomla-publication.php)
   - [tests/joomla-publication.php#CORE-23: minimal committed payload and subscriber cannot bypass publication authorization](../tests/joomla-publication.php)
   - [docs/TECHNICAL_REFERENCE_1.0.0.md#Evento pubblico del workflow corso (CORE-23)](../docs/TECHNICAL_REFERENCE_1.0.0.md)
+- `PRO-04/overlap_devices` — Riprese sovrapposte, velocità e concorrenza su browser/provider reali. La telemetria valida tempo e velocità effettiva, unisce gli intervalli e conserva la ripresa confermata. La regressione Joomla candidata copre due sessioni, intervalli sovrapposti, velocità 1,5x/1x/2x e pausa. Dispositivi, SDK e account reali restano collaudo manuale.
+  - [component/administrator/src/Domain/VideoTelemetry.php#$expected = $elapsed * $state['rate_milli'] / 1000;](../component/administrator/src/Domain/VideoTelemetry.php)
+  - [component/administrator/src/Application/VideoProgressService.php#Coverage::merge(](../component/administrator/src/Application/VideoProgressService.php)
+  - [tests/joomla-video.php#cross-tab interval union completes exactly with overlap and playback-rate changes](../tests/joomla-video.php)
+  - [tests/video-player.mjs#player_preference_checks](../tests/video-player.mjs)
+- `PRO-05/provider_fallbacks` — Ogni provider non tracciabile e fallback senza completamento spurio. Pubblicazione e grant controllano le capacità dichiarate ed effettive; il player comune arresta il tracciamento per errori senza convertire la regola editoriale in manuale. Test unitari sui quattro provider e regressioni candidate su rifiuto grant, errore adapter/runtime ed ended tardivo. Collaudo reale in attesa.
+  - [component/administrator/src/Application/PublicationService.php#&& !(($capabilities = $provider->getCapabilities($normal))->position](../component/administrator/src/Application/PublicationService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#if ($trackingRequired && !($actual->position && $actual->duration && $actual->seek))](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/media/js/video.js#handleAdapterEvent(event, reason)](../component/media/js/video.js)
+  - [tests/run.php#nontrackable provider blocks learning but not consultation:](../tests/run.php)
+  - [tests/video-player.mjs#provider_failure_checks](../tests/video-player.mjs)
 - `UI-01/all_views` — Inventario completo di ID/classi su tutte le viste della 1.0.0. L'inventario contratti frontend comprende già la sezione Viste aggiuntive distribuite, con lessonpreview e mailconsentrevoke, radici DOM e hook da preservare. La segnalazione di omissione era obsoleta. Non si considera eseguita l'accettazione manuale degli override.
   - [docs/FRONTEND_CONTRACT_INVENTORY.md#Viste aggiuntive distribuite](../docs/FRONTEND_CONTRACT_INVENTORY.md)
   - [component/site/tmpl/lessonpreview/default.php#jlms](../component/site/tmpl/lessonpreview/default.php)

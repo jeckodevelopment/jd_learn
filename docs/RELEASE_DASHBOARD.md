@@ -4,8 +4,8 @@ Generato da `tools/functional_audit.py --sync`; verificato da `--check`. Fonte: 
 
 ## Sviluppo documentato (minimo confermato)
 
-**76.79%** — media a peso uguale della quota di criteri `implemented` documentati per ciascun requisito in scope (214 requisiti).
-Il registro contiene 611 criteri implementati con evidenza, 5 lacune accertate, 147 non verificabili e 0 non ancora esaminati. I criteri non verificabili/non esaminati non entrano nel numeratore: il valore è un minimo supportato dalle evidenze, non una stima del codice che potrebbe esistere senza riscontro.
+**77.42%** — media a peso uguale della quota di criteri `implemented` documentati per ciascun requisito in scope (214 requisiti).
+Il registro contiene 615 criteri implementati con evidenza, 5 lacune accertate, 143 non verificabili e 0 non ancora esaminati. I criteri non verificabili/non esaminati non entrano nel numeratore: il valore è un minimo supportato dalle evidenze, non una stima del codice che potrebbe esistere senza riscontro.
 
 La percentuale funzionale globale rigorosa resta **non determinabile** finché i criteri non verificabili non vengono risolti.
 
@@ -14,7 +14,7 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 | Macroarea | Peso | Sviluppo comprovato | Collaudo avviato | Accettati | Lacune | Non verificabili |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Catalogo, frontend e navigazione | 10.75% | 86.23% | 13.04% | 0.00% | 0 | 8 |
-| Corsi, versioni e pubblicazione | 9.35% | 91.67% | 0.00% | 0.00% | 0 | 5 |
+| Corsi, versioni e pubblicazione | 9.35% | 98.33% | 0.00% | 0.00% | 0 | 1 |
 | Iscrizioni, lezioni e progressi | 8.88% | 85.96% | 5.26% | 0.00% | 0 | 7 |
 | Provider e fruizione video | 8.41% | 77.22% | 0.00% | 0.00% | 0 | 15 |
 | Materiali, quiz e attestati | 7.94% | 97.06% | 17.65% | 0.00% | 0 | 1 |
