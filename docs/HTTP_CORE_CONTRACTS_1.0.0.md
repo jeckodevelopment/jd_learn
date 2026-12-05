@@ -7,7 +7,8 @@ Il catalogo proposto nella specifica non è un'API distribuita. Il registro eseg
 | Famiglia | Metodo e autorizzazione | Prova |
 | --- | --- | --- |
 | 96 task di azione | POST, token Joomla e controllo distinto di identità/oggetto nel modello/servizio | GET 405, POST senza token 403 nella matrice HTTP |
-| 14 task di lettura/link | GET; GET/HEAD per consegna materiali e documenti; conferma consenso monouso come eccezione documentata | POST 405; prove funzionali dedicate |
+| 13 task di sola lettura/link | GET; GET/HEAD per consegna materiali e documenti; conferma consenso monouso come eccezione documentata | POST 405; prove funzionali dedicate |
+| 1 task a doppio metodo (`quiz.state`) | GET senza mutazioni; POST con CSRF per chiusura alla scadenza | PUT 405, POST senza token 403, regressione con clock controllato |
 | 10 task nativi Joomla | add/edit, loadhistory, display: mantengono il ciclo editoriale, checkout e autorizzazioni core | regressioni form, Content History, ACL e viste |
 | Dispatch sconosciuto | rifiuto 404 prima della logica applicativa | un task sconosciuto per ciascuna delle 35 famiglie |
 

@@ -69,6 +69,10 @@ try:
  _,b,_=request(student,public);html=b.decode();expect('id="jlms-quiz-extension"'in html and 'HTTP_PRIVATE_EXTENSION_REASON'not in html,'Learner sees timing extension without internal reason')
  state='/index.php?option=com_jlms&task=quiz.state&format=json&enrollment_id='+str(f['http_enrollment'])+'&lesson_id='+str(f['http_lesson'])+'&compact=1'
  _,body,_=request(student,state);data=json.loads(body)['data'];expect(data['questions']==[] and data['extension_seconds']==60 and data['time_seconds']==120 and data['attempt']['revision']==1,'Compact authenticated state reflects extended deadline and unchanged answer revision')
+ post_state = '/index.php?option=com_jlms&task=quiz.state&format=json'
+ settlement = {'enrollment_id': f['http_enrollment'], 'lesson_id': f['http_lesson'], 'attempt_id': f['http_attempt'], 'compact': 1}
+ _,rejected,_ = request(student, post_state, fields=settlement, expected=403)
+ expect(json.loads(rejected)['data']['code'] == 'JINVALID_TOKEN', 'Expiry settlement requires Joomla CSRF')
  _,guest_body,_=request(guest,state,expected=401)
  request(student,'/index.php?option=com_jlms&task=quizextend.apply&format=json',fields={},expected=404)
  print(json.dumps({'quiz_deadline_http_checks':checks,'status':'passed'}))
