@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import subprocess
 import tempfile
@@ -55,7 +56,7 @@ def install_template(root, directory):
     index = """<?php defined('_JEXEC') or die; ?>
 <!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1">
 <jdoc:include type="metas" /><jdoc:include type="styles" /><jdoc:include type="scripts" />
-<style>body{margin:0;font:16px sans-serif}#joo02-host{display:grid;grid-template-columns:minmax(0,1fr) 12rem;gap:1rem;padding:1rem}#joo02-main{min-width:0}#jlms-courses{--jlms-color-text:#123456;--jlms-color-surface:#eaf1f8;--jlms-radius:1rem;font-family:serif}@media(max-width:650px){#joo02-host{grid-template-columns:minmax(0,1fr)}}</style>
+<style>body{margin:0;font:16px sans-serif}#joo02-host{display:grid;grid-template-columns:minmax(0,1fr) 12rem;gap:1rem;padding:1rem}#joo02-main{min-width:0}#jlms-courses{--jlms-color-text:#123456;--jlms-color-surface:#eaf1f8;--jlms-radius:1rem;--jlms-font-family:serif;--jlms-font-size:15px;--jlms-grid-gap:13px;--jlms-border-width:2px;--jlms-shadow:0 2px 6px #0002;--jlms-content-max-width:65rem}@media(max-width:650px){#joo02-host{grid-template-columns:minmax(0,1fr)}}</style>
 </head><body><header id="joo02-template">Alternative template</header><div id="joo02-host"><main id="joo02-main"><jdoc:include type="message" /><jdoc:include type="component" /></main><aside id="joo02-sidebar">Sidebar</aside></div></body></html>"""
     package = directory / "template.zip"
     with ZipFile(package, "w") as archive:
@@ -76,9 +77,8 @@ def verify(html, root_id, alternate=False):
         raise RuntimeError("Unexpected active Joomla template")
     if not re.search(r"/media/com_jlms/css/site(?:[.]min)?[.]css", html):
         raise RuntimeError("Missing native WAM stylesheet")
-    ids = re.findall(r'\bid="(jlms-[^"]+)"', html)
-    if len(ids) != len(set(ids)):
-        raise RuntimeError("Repeated JD Learn IDs: " + str(ids))
+    dom = runpy.run_path(str(Path(__file__).with_name("frontend-dom-runtime.py")))
+    dom["verify"](html, root=root_id, strict_document=True)
 
 
 BROWSER_PROBE = """
@@ -88,12 +88,21 @@ window.addEventListener('load', () => {
     const card = view.querySelector('.jlms-course-card');
     const style = getComputedStyle(view);
     const cardStyle = getComputedStyle(card);
+    const gridStyle = getComputedStyle(view.querySelector('.jlms-course-grid'));
+    const host = document.getElementById('joo02-sidebar');
     const alternate = !!document.getElementById('joo02-template');
     const ok = view.scrollWidth <= view.clientWidth + 2
         && card.getBoundingClientRect().width <= view.clientWidth + 2
         && (!alternate || (style.color === 'rgb(18, 52, 86)'
             && cardStyle.backgroundColor === 'rgb(234, 241, 248)'
-            && cardStyle.borderTopLeftRadius === '16px'));
+            && cardStyle.borderTopLeftRadius === '16px'
+            && style.fontFamily === 'serif'
+            && style.fontSize === '15px'
+            && style.maxWidth === '1040px'
+            && gridStyle.rowGap === '13px'
+            && cardStyle.borderTopWidth === '2px'
+            && cardStyle.boxShadow !== 'none'
+            && host && getComputedStyle(host).fontSize === '16px'));
     document.documentElement.setAttribute('data-joo02-browser', ok ? 'pass' : 'fail');
     document.documentElement.setAttribute('data-joo02-width', String(window.innerWidth));
 });
