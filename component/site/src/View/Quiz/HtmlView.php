@@ -29,6 +29,11 @@ final class HtmlView extends BaseHtmlView
             $labels[$key] = Text::_(implode('_', ['COM','JLMS','QUIZ','WARNING',strtoupper($key)]));
         }
         $labels['extended'] = Text::_('COM_JLMS_QUIZ_EXTEND_UPDATED');
+        $labels['deadline'] = Text::_('COM_JLMS_QUIZ_EXTEND_DEADLINE');
+        $labels['window'] = Text::_('COM_JLMS_LEARNING_WINDOW');
+        $labels['lesson_closed'] = Text::_('COM_JLMS_LESSON_CLOSED');
+        $labels['lesson_not_yet'] = Text::_('COM_JLMS_LESSON_NOT_YET_AVAILABLE');
+        $labels['delivery_suspended'] = Text::_('COM_JLMS_COURSE_DELIVERY_SUSPENDED');
         $doc->addScriptOptions('com_jlms.quiz', ['enrollment' => $this->item['enrollment_id'],
             'lesson' => $this->item['lesson_id'],
             'attempt' => $this->item['attempt'],'server_now' => $this->item['server_now'],
