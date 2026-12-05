@@ -157,6 +157,12 @@ assert "->save(" not in view and "->store(" not in view
 assert "ConfigurationDiagnostics::inheritance(" in view
 assert "public static function inheritance(" in diagnostics_code
 assert "->setQuery(" not in diagnostics_code
+# The EDGE-14 existence probe is isolated from diagnostic presentation and reads a single scalar.
+reference_probe = (ROOT / "component/administrator/src/Application/CourseReferenceDiagnostics.php").read_text()
+assert "CourseReferenceDiagnostics::hasInvalid($db)" in view
+assert "->setQuery($query, 0, 1)->loadResult()" in reference_probe
+assert "->select('1')" in reference_probe
+assert all(sink not in reference_probe for sink in ("->execute(", "->insert(", "->update(", "->delete("))
 assert "MailPreferences::EVENTS" in diagnostics_code
 assert "array_slice($courseOptions, 0, 500)" in view
 assert "array_slice($menuOptions, 0, 500)" in view

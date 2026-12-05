@@ -133,11 +133,16 @@ cfExpect($request['url'] === 'https://api.cloudflare.com/client/v4/accounts/' . 
     32
 ) . '/token', 'fixed API account/video path');
 cfExpect(json_decode($request['body'], true)['downloadable'] === false, 'downloads disabled');
-foreach (['none','foreign','long','download'] as $mode) {
+foreach (['none','foreign','long','download','null-download'] as $mode) {
     $state->tokenMode = $mode;
     cfDenied(fn()=>$p->createPlaybackDescriptor($source, $context), 'COM_JLMS_VIDEO_PROVIDER_UNAVAILABLE');
 }
 $state->tokenMode = 'valid';
+$grantOptions = $grant->playerOptions;
+cfExpect(
+    array_diff(array_keys($grantOptions), ['domain', 'token', 'autoplay', 'renew_after_seconds']) === [],
+    'EDGE-12: Stream descriptor exposes no poster, download link or public reference'
+);
 $deadline = $now->modify('+25 seconds');
 $grant = $p->createPlaybackDescriptor($source, new PlaybackContext(1, 2, 3, 'it-IT', 0, 'grant', $now, $deadline));
 cfExpect($grant->expiresAt->getTimestamp() === $deadline->getTimestamp(), 'access window clamps token expiry');

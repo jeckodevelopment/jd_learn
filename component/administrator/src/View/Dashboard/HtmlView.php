@@ -12,6 +12,7 @@ use Joomla\CMS\Router\Route;
 use Jlms\Component\Jlms\Administrator\Application\DashboardProviderStatus;
 use Jlms\Component\Jlms\Administrator\Application\CourseEditorAccess;
 use Jlms\Component\Jlms\Administrator\Application\ConfigurationDiagnostics;
+use Jlms\Component\Jlms\Administrator\Application\CourseReferenceDiagnostics;
 use Joomla\Database\DatabaseInterface;
 
 final class HtmlView extends BaseHtmlView
@@ -204,6 +205,9 @@ final class HtmlView extends BaseHtmlView
                 ->schedulerHealth, $this->providers)
             : [];
         if ($actor->authorise('core.manage', 'com_jlms')) {
+            $this->configurationDiagnostics[] = ConfigurationDiagnostics::courseReferences(
+                CourseReferenceDiagnostics::hasInvalid($db)
+            );
             $storageRoot = (string) \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')
                 ->get('material_storage_root', '');
             $this->configurationDiagnostics[] =

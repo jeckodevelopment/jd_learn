@@ -527,6 +527,68 @@ preExpect(
             ->loadAssocList(),
     "preassignment never changes native group memberships",
 );
+// EDGE-13: a real Joomla delete/recreate with the same email is a different identity.
+$recreateAccount = static function (string $suffix) use ($group): \Joomla\CMS\User\User {
+    $account = new \Joomla\CMS\User\User();
+    $data = [
+        "name" => "CI separate identity",
+        "username" => "cirecreated" . $suffix,
+        "email" => "cirecreated@example.invalid",
+        "password" => "Ci-only-Preassign-Password-2026",
+        "password2" => "Ci-only-Preassign-Password-2026",
+        "groups" => [2, $group],
+        "block" => 0,
+        "activation" => "",
+    ];
+    if (!$account->bind($data) || !$account->save()) {
+        throw new \RuntimeException("EDGE-13 account fixture creation failed");
+    }
+    return new \Joomla\CMS\User\User((int) $account->id);
+};
+$original = $recreateAccount("old");
+$originalId = (int) $original->id;
+$originalCommand = preCommand($service->editor($manager, $course, $originalId, "en-GB", true));
+$originalEnrollment = $service->apply($manager, ...$originalCommand);
+$learning->complete($original, "en-GB", $originalEnrollment, (int) $f["lesson"], bin2hex(random_bytes(16)));
+$oldSubject = $db->setQuery(
+    "SELECT subject_key FROM #__jlms_enrollments WHERE id=" . $originalEnrollment,
+)->loadResult();
+preExpect(is_string($oldSubject) && $oldSubject !== "", "EDGE-13: original enrollment has a subject");
+preExpect(
+    (int) $db->setQuery("SELECT completed_total FROM #__jlms_enrollments WHERE id=" . $originalEnrollment)
+        ->loadResult() === 1,
+    "EDGE-13: original identity earned progress before deletion",
+);
+preExpect($original->delete(), "EDGE-13: original Joomla account removed");
+$replacement = $recreateAccount("new");
+$replacementId = (int) $replacement->id;
+preExpect($replacementId !== $originalId, "EDGE-13: same email creates a distinct Joomla identity");
+preExpect(
+    $counts($replacementId) === [0, 0, 0]
+    && $db->setQuery($component->getDashboardService()->query($replacement))->loadObjectList() === []
+    && $component->getCertificateService()->listForStudent($replacement) === [],
+    "EDGE-13: recreated account inherits no subject, enrollment, dashboard history or certificates",
+);
+preDenied(
+    fn() => $learning->resumeTarget($replacement, "en-GB", $originalEnrollment),
+    404,
+    "EDGE-13: recreated identity cannot open old enrollment",
+);
+$rebound = $originalCommand;
+$rebound[1] = $replacementId;
+preDenied(fn() => $service->apply($manager, ...$rebound), 409, "EDGE-13: receipt cannot transfer identities");
+$newEnrollment = $service->apply(
+    $manager,
+    ...preCommand($service->editor($manager, $course, $replacementId, "en-GB", true)),
+);
+$newHistory = $db->setQuery(
+    "SELECT subject_key,completed_total FROM #__jlms_enrollments WHERE id=" . $newEnrollment,
+)->loadAssoc();
+preExpect(
+    $newEnrollment !== $originalEnrollment && $newHistory["subject_key"] !== $oldSubject
+    && (int) $newHistory["completed_total"] === 0,
+    "EDGE-13: new admission uses a distinct subject and zero progress",
+);
 file_put_contents(
     $path,
     json_encode(

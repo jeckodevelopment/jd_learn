@@ -577,6 +577,20 @@ final class ConfigurationDiagnostics
         ];
     }
 
+    /** Project the read-only course reference probe into a safe diagnostic. */
+    public static function courseReferences(bool $invalid): array
+    {
+        return [
+            'kind' => 'course',
+            'labelKey' => 'COM_JLMS_CONFIG_COURSE_REFERENCES_LABEL',
+            'severity' => $invalid ? 'error' : 'ok',
+            'stateKey' => $invalid ? 'COM_JLMS_CONFIG_COURSE_REFERENCES_INVALID'
+                : 'COM_JLMS_CONFIG_COURSE_REFERENCES_READY',
+            'guidanceKey' => $invalid ? 'COM_JLMS_CONFIG_COURSE_REFERENCES_GUIDANCE_INVALID'
+                : 'COM_JLMS_CONFIG_COURSE_REFERENCES_GUIDANCE_READY',
+        ];
+    }
+
     /** Treat labels as translations, never as arbitrary provider-supplied content. */
     private static function safeLabel(mixed $candidate): string
     {

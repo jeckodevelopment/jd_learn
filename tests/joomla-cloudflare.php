@@ -245,6 +245,18 @@ streamExpect(
     "progress saves without provider HTTP",
 );
 $now += 37000;
+// A remote privacy change must block renewal even though a previous token was issued.
+$remote->protected = false;
+$beforePrivacy = count($remote->calls);
+streamDenied(
+    fn() => $service->renew($student, "en-GB", $enrollment, $lesson, $session, $revision, true),
+    "COM_JLMS_VIDEO_REMOTE_UNPROTECTED",
+);
+streamExpect(
+    array_column(array_slice($remote->calls, $beforePrivacy), "method") === ["GET"],
+    "EDGE-12: remote privacy change denies renewal without signing or fallback",
+);
+$remote->protected = true;
 $sessionBeforeUnsafe = $db->setQuery(
     "SELECT player_state_json FROM #__jlms_progress_sessions WHERE id=" . $db->quote($session),
 )->loadResult();
@@ -259,6 +271,44 @@ streamExpect(
     "EDGE-12: wildcard origin blocks renewal before signing",
 );
 $remote->origins = ["school.example"];
+$disabledRegistry = new VideoProviderRegistry();
+$disabledAuthoring = new CurriculumService(
+    $db,
+    static fn(string $body): string => \Joomla\CMS\Component\ComponentHelper::filterText($body),
+    static fn() => $disabledRegistry,
+);
+$disabledVideo = new VideoProgressService($db, $learning, $disabledAuthoring, static fn(): int => $now);
+$disabledBefore = $db->setQuery(
+    "SELECT * FROM #__jlms_lessons WHERE id=" . $lesson,
+)->loadAssoc();
+$disabledProgress = $db->setQuery(
+    "SELECT * FROM #__jlms_lesson_progress WHERE enrollment_id=" . $enrollment . " AND lesson_id=" . $lesson,
+)->loadAssoc();
+$beforeDisabled = count($remote->calls);
+streamDenied(
+    fn() => $disabledVideo->playback($student, "en-GB", $enrollment, $lesson, true),
+    "COM_JLMS_VIDEO_UNAVAILABLE",
+);
+streamDenied(
+    fn() => $disabledVideo->renew($student, "en-GB", $enrollment, $lesson, $session, $revision, true),
+    "COM_JLMS_VIDEO_UNAVAILABLE",
+);
+streamDenied(
+    fn() => $disabledVideo->save($student, "en-GB", $enrollment, $lesson, $session, $revision, 1, 10000, $batch),
+    "COM_JLMS_VIDEO_UNAVAILABLE",
+);
+streamDenied(
+    fn() => $learning->complete($student, "en-GB", $enrollment, $lesson, bin2hex(random_bytes(16))),
+    "COM_JLMS_LEARNING_DENIED",
+);
+streamExpect(
+    count($remote->calls) === $beforeDisabled
+    && $disabledBefore === $db->setQuery("SELECT * FROM #__jlms_lessons WHERE id=" . $lesson)->loadAssoc()
+    && $disabledProgress === $db->setQuery(
+        "SELECT * FROM #__jlms_lesson_progress WHERE enrollment_id=" . $enrollment . " AND lesson_id=" . $lesson,
+    )->loadAssoc(),
+    "EDGE-14: disabled provider preserves lesson and progress without remote calls or implicit completion",
+);
 $remote->hls = "https://other.example/" . str_repeat("b", 32) . "/manifest/video.m3u8";
 $beforeUnsafe = count($remote->calls);
 streamDenied(

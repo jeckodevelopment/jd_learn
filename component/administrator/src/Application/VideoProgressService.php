@@ -135,6 +135,15 @@ final class VideoProgressService
             new \DateTimeImmutable(self::date(($this->clock)()), new \DateTimeZone('UTC')),
             $expiry
         ));
+        // A provider cannot change the authorised source or substitute another player.
+        // Signed Stream grants must have a finite lifetime bounded by the teaching window.
+        if (
+            $descriptor->provider !== $video->providerKey || $descriptor->sourceRevision !== $video->revision
+            || ($lesson->provider_key === 'cloudflarestream' && $descriptor->expiresAt === null)
+            || ($expiry !== null && $descriptor->expiresAt !== null && $descriptor->expiresAt > $expiry)
+        ) {
+            throw new \RuntimeException('COM_JLMS_VIDEO_PROVIDER_UNAVAILABLE', 503);
+        }
         $actual = $descriptor->capabilities;
         if ($trackingRequired && !($actual->position && $actual->duration && $actual->seek)) {
             throw new \RuntimeException('COM_JLMS_VIDEO_UNAVAILABLE', 503);

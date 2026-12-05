@@ -27,3 +27,7 @@ Registrare ogni esito in `docs/QA_TESTBOOK.md`, scenario issue #113 / AC-132.
 ## Verifica delle azioni di navigazione amministrativa
 
 Revisione statica dei 31 layout amministrativi dell'inventario CORE-05/20, mirata ai link di ritorno/annullamento della pagina e accesso al gestore Scheduler. Spostati in toolbar i ritorni della diagnostica, del dettaglio attestato, dell'anteprima di eliminazione definitiva (con filtro cestino), della revisione pubblicazione (con ID corso/versione) e l'accesso a Scheduler nella diagnostica e nella coda email (con ACL). Le azioni locali a un form o a una riga, incluse le modifiche contestuali del programma e la sostituzione di materiali, restano nella relativa area operativa. I link della dashboard restano quickicon. La revisione statica non sostituisce il collaudo di tutte le toolbar e combinazioni ACL in Joomla.
+
+## Integrità dei riferimenti nativi (EDGE-14)
+
+La diagnostica segnala corsi con categoria o livello di accesso inesistente o non valido, anche quando il corso ha già iscritti. La fruizione resta chiusa fino alla riparazione della configurazione. Il controllo è in sola lettura e non modifica riferimenti, iscrizioni o progressi.
