@@ -79,6 +79,14 @@ try:
   _,zero_root=get('/index.php?option=com_jlms&view=categories&lang=en&parent_id=0')
   expect('id="jlms-categories"' in zero_root,
          'CORE-01: explicit root parent_id=0 continues to work')
+  # SCR-01: an explicit search must not turn a restricted or wrong-language
+  # promotional record into a public course card. Search text itself can be
+  # reflected in the form, so inspect course links rather than raw HTML.
+  for private_title in ('HIDDEN_TAXONOMY_COURSE', 'taxonomy-corso-italiano'):
+   _,private_results=submit_catalog_filter(catalog_url,catalog_page,'jlms-catalog-filters',private_title)
+   expect('id="jlms-courses"' in private_results and not any(
+    private_title.lower() in link['text'].lower() for link in Page(private_results).links
+   ), 'SCR-01: private promotional search never exposes a course link')
   _,root_page=get('/index.php?option=com_jlms&view=categories&lang=en')
   expect('id="jlms-categories"' in root_page and 'Taxonomy English' in root_page and 'PRIVATE_QUESTION_CATEGORY' not in root_page,'root list scoped and visible')
   expect(verify_dom(root_page, root='jlms-categories', scoped_class='jlms-category-card') > 0, 'UI-07: public category index preserves scoped cards and unique IDs')
@@ -142,6 +150,10 @@ try:
   expect(denied('/index.php?option=com_jlms&view=course&id='+str(f['course'])+'&lang=en'),
          'CORE-03/07: ancestor ACL revocation denies direct course URL despite public alias')
   expect(denied('/index.php?option=com_jlms&view=categories&parent_id='+str(f['child'])+'&lang=en'),'restricted ancestor denies child-index URL')
+  _,revoked_catalog=get('/index.php?option=com_jlms&view=courses&lang=en')
+  expect(not any('taxonomy-visible-course' in link['text'].lower()
+   for link in Page(revoked_catalog).links),
+   'SCR-01: ancestor ACL revocation removes the previously visible course from catalogue results')
   fixture('restore_parent')
   _,restored_menu=get(routed)
   expect('id="jlms-category"' in restored_menu and 'Taxonomy English' in restored_menu,

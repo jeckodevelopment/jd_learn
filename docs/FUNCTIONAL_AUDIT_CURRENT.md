@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **615**.
+- Implementati: **617**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **143**.
+- Esaminati con esito non verificabile: **141**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -337,14 +337,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-learning.php#L1-L30](../tests/joomla-learning.php#L1-L30)
   - [tests/joomla-editor-access.php#L101-L116](../tests/joomla-editor-access.php#L101-L116)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
-- `SCR-01/acl_results` — Nessuna informazione promozionale riservata nei risultati. Il servizio del catalogo filtra la visibilità pubblica secondo stato, accesso, lingua e categorie; la prova di assenza di ogni informazione promozionale riservata in tutte le varianti di risultato non è completa.
-  - [component/administrator/src/Application/CatalogService.php#L1-L40](../component/administrator/src/Application/CatalogService.php#L1-L40)
-  - [docs/CATEGORIES.md#L17-L17](../docs/CATEGORIES.md#L17-L17)
-  - [tests/joomla-publication.php#L203-L211](../tests/joomla-publication.php#L203-L211)
-- `SCR-02/dependencies` — Eliminazione e spostamento con riepilogo dipendenze corsi. Il modello categoria usa dati e vincoli Joomla e i test coprono la cancellazione di categorie collegate; il riepilogo completo delle dipendenze in ogni eliminazione/spostamento di corsi richiesto dal criterio non risulta attestato.
-  - [component/site/src/Model/CategoryModel.php#L1-L28](../component/site/src/Model/CategoryModel.php#L1-L28)
-  - [tests/joomla-categories.php#L1-L30](../tests/joomla-categories.php#L1-L30)
-  - [docs/CATEGORIES.md#L31-L35](../docs/CATEGORIES.md#L31-L35)
 - `SCR-13/criterion_01` — Editor corso e programma seguono i pattern Joomla previsti dagli scenari AC-129–AC-134. Editor e programma usano modelli e form nativi Joomla e dispongono di test su viste specifiche; l'aderenza completa agli scenari AC-129–AC-134 in tutti i flussi resta da verificare nella checklist manuale.
   - [docs/AUTHORING.md#L1-L31](../docs/AUTHORING.md#L1-L31)
   - [tests/joomla-curriculum-builder.php#L1-L30](../tests/joomla-curriculum-builder.php#L1-L30)
@@ -1262,6 +1254,25 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/site/tmpl/courses/default.php#jlms-catalog-load-error](../component/site/tmpl/courses/default.php)
   - [component/site/tmpl/courses/default.php#jlms-catalog-retry](../component/site/tmpl/courses/default.php)
   - [tests/frontend-catalog-options.py#SCR-01/empty_error](../tests/frontend-catalog-options.py)
+- `SCR-01/acl_results` — Nessuna informazione promozionale riservata nei risultati. Il catalogo e la vista categoria condividono la query promozionale autorizzata per livello catalogo, stato/versione corrente, finestra, lingua e categoria/antenati; i filtri aggiungono soltanto condizioni restrittive e le scelte di tassonomia derivano dalla stessa proiezione. Le regressioni Joomla verificano la ricerca esplicita di titoli riservati e di altra lingua, la revoca del ramo e il rifiuto degli URL diretti. La scheda promozionale esplicitamente autorizzata non concede accesso ai contenuti. Collaudo manuale e override separati.
+  - [component/administrator/src/Application/CatalogService.php#private function courseQuery](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/CatalogService.php#->whereIn('c.catalog_access', $levels)](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/CatalogService.php#public function publicCourseCategories](../component/administrator/src/Application/CatalogService.php)
+  - [component/site/src/Model/CoursesModel.php#protected function getListQuery](../component/site/src/Model/CoursesModel.php)
+  - [component/site/src/Model/CategoryModel.php#return parent::getListQuery();](../component/site/src/Model/CategoryModel.php)
+  - [tests/joomla-categories.php#SCR-01: a forged search for a hidden course title does not expose its promotional record](../tests/joomla-categories.php)
+  - [tests/categories-http.py#SCR-01: private promotional search never exposes a course link](../tests/categories-http.py)
+  - [tests/categories-http.py#SCR-01: ancestor ACL revocation removes the previously visible course from catalogue results](../tests/categories-http.py)
+- `SCR-02/dependencies` — Eliminazione e spostamento con riepilogo dipendenze corsi. Il servizio amministrativo ispeziona riferimenti diretti e annidati con autorizzazione corrente, propone destinazioni ammissibili e vincola la ricollocazione esplicita al riepilogo confermato, verificando la membership dei record bloccati. Il trasferimento riguarda soltanto riferimenti diretti e conserva versioni e storico; la cancellazione nativa viene rifiutata prima delle mutazioni ACL in presenza di dipendenze dirette o annidate. Il test Joomla prova anche spostamento del ramo e visibilità ereditata, riepilogo obsoleto e cancellazione dopo ricollocazione. Collaudo amministrativo manuale separato.
+  - [component/administrator/src/Application/CategoryReassignmentService.php#public function blocksNativeDeletion](../component/administrator/src/Application/CategoryReassignmentService.php)
+  - [component/administrator/src/Application/CategoryReassignmentService.php#public function inspect](../component/administrator/src/Application/CategoryReassignmentService.php)
+  - [component/administrator/src/Application/CategoryReassignmentService.php#public function reassign](../component/administrator/src/Application/CategoryReassignmentService.php)
+  - [tests/joomla-categories.php#SCR-02: inspection separates directly movable courses from nested dependency counts](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#SCR-02: stale, missing and forged review tokens are rejected](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#SCR-02: direct reassignment never silently relocates courses from nested categories](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#LIFE-02: native deletion succeeds after explicit relocation](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#native category move changes current inherited visibility](../tests/joomla-categories.php)
+  - [docs/CATEGORIES.md#Riepilogo del ramo prima di spostare o eliminare](../docs/CATEGORIES.md)
 - `SCR-02/no_granted_access` — Elenco categoria non concede automaticamente accesso ai corsi. La categoria seleziona i corsi tramite la query di visibilità. L’accesso didattico richiede ancora il livello di contenuto e un’iscrizione autorizzata.
   - [component/site/src/Model/CoursesModel.php#protected function getListQuery](../component/site/src/Model/CoursesModel.php)
   - [component/administrator/src/Application/CatalogService.php#private function courseQuery](../component/administrator/src/Application/CatalogService.php)
