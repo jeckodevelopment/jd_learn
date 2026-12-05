@@ -1,3 +1,5 @@
+**Stato corrente:** ISC-05/08 candidata conclusiva PR #1277, 3/3 + 3/3 criteri software e sviluppo documentato candidato 76,79%. Verificare CI completa prima del merge; proseguire con i residui in scope senza riaprire i lotti per i soli collaudi. Collaudo manuale invariato 4,67%; rinnovi/coorti avanzati fase 2.
+
 **Stato corrente:** ISC-01/02/04 software riconciliati nella PR #1276 (11/11); candidata 0.70.18-dev al 76,64% di evidenza documentata, collaudo manuale 4,67% invariato. Dopo verifica CI completa, proseguire con i residui in scope nel registro canonico; non riaprire questi lotti per i soli collaudi. STA-01/02/03 già integrati (#1275, CI 6/6 verde).
 
 **JD Learn 0.70.16-dev — MAT-01–08:** tutti i lotti materiali sono implementati; #1273 integrata e CI 6/6 verde. MAT-05: decisione del maintainer del 5 dicembre 2026 (PR #1274) conferma #221, consegna PHP protetta a blocchi senza Nginx o delega web server/storage nel perimetro 1.0.0. Sviluppo documentato 75,82%; collaudo manuale invariato 4,67%, AC-101 e verifiche ambientali pendenti.

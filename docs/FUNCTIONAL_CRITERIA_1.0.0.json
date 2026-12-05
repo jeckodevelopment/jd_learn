@@ -947,16 +947,23 @@
       {
         "id": "new_edition",
         "label": "Nuova edizione distinta dalla riattivazione in tutti i flussi",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
+          "component/administrator/src/Application/PublicationService.php",
+          "component/administrator/src/Application/LearningService.php",
+          "component/administrator/src/Application/EnrollmentStateService.php",
           "tests/joomla-publication.php",
+          "tests/joomla-learning.php",
           "tests/joomla-enrollment-state.php"
         ],
         "review": {
-          "reason": "La pubblicazione crea un’edizione default una sola volta e la riattivazione non estende finestre scadute. Non risulta una prova completa di tutti i flussi che distinguono la creazione esplicita di una nuova edizione dalla semplice riattivazione, incluse assegnazioni, storico e rinnovi concorrenti.",
+          "reason": "Nel perimetro 1.0.0 la pubblicazione esplicita di una nuova versione crea una distinta edizione default; ripubblicare la stessa versione non la duplica. Il ripristino del livello Joomla e la riattivazione individuale mantengono iscrizione, edizione e progressi; il servizio di stato non estende le finestre. L'avvio e il replay nella stessa edizione ritrovano l'iscrizione originale. Coorti, rinnovi formativi avanzati e nuove edizioni indipendenti dalla pubblicazione restano fase 2 secondo il perimetro approvato.",
           "references": [
-            "tests/joomla-publication.php#one default edition created",
-            "tests/joomla-publication.php#republish creates no duplicate edition",
+            "component/administrator/src/Application/PublicationService.php#'default-v' . (int) $version->version_no",
+            "component/administrator/src/Application/LearningService.php#public function start",
+            "component/administrator/src/Application/EnrollmentStateService.php#public function apply",
+            "tests/joomla-publication.php#ISC-05 new publication creates a separate default edition without resetting existing enrollments",
+            "tests/joomla-learning.php#ISC-05: restored access does not create an edition or reset the persisted learning history",
             "tests/joomla-enrollment-state.php#reactivation does not extend expired window"
           ]
         }
@@ -1050,16 +1057,24 @@
         "label": "Restrizioni di lezione non possono ampliare l'accesso al corso",
         "status": "implemented",
         "evidence": [
-          "component/administrator/src/Application/LearningService.php"
+          "component/administrator/src/Application/LearningService.php",
+          "component/administrator/src/Application/CatalogService.php",
+          "tests/joomla-publication.php",
+          "tests/joomla-learning.php",
+          "tests/materials-http.py"
         ],
         "review": {
-          "reason": "I contesti per quiz, video, audio e materiali protetti risolvono un’iscrizione autorizzata prima di risolvere una lezione, vincolata alla versione assegnata. Disponibilità e prerequisiti possono restringere ulteriormente quel contesto.",
+          "reason": "I contesti per quiz, video, audio e materiali protetti risolvono un’iscrizione autorizzata prima di risolvere una lezione, vincolata alla versione assegnata. Disponibilità e prerequisiti possono restringere ulteriormente quel contesto. Le anteprime esplicite Testo/Documento sono un'eccezione di sola lettura separata: la fixture confronta integralmente le righe didattiche e gli attestati prima/dopo. Le richieste protette continuano a verificare il livello corrente e il parent.",
           "references": [
             "component/administrator/src/Application/LearningService.php#private function authorisedEnrollment",
             "component/administrator/src/Application/LearningService.php#public function quizContext",
             "component/administrator/src/Application/LearningService.php#public function videoContext",
             "component/administrator/src/Application/LearningService.php#public function audioLessonContext",
-            "component/administrator/src/Application/LearningService.php#public function resourceContext"
+            "component/administrator/src/Application/LearningService.php#public function resourceContext",
+            "component/administrator/src/Application/CatalogService.php#public function publicLessonPreview",
+            "tests/joomla-publication.php#EDGE-02 public preview reads and rejected requests leave learning and certificate rows unchanged",
+            "tests/joomla-learning.php#foreign lesson hidden",
+            "tests/materials-http.py#Restored entitlement recovers protected download without data loss"
           ]
         }
       },
@@ -1070,7 +1085,14 @@
         "evidence": [
           "component/administrator/src/Application/PathwayService.php",
           "tests/joomla-pathways.php"
-        ]
+        ],
+        "review": {
+          "reason": "Il servizio percorso proietta l'accesso di ogni corso separatamente; un corso riservato resta restricted e uno non visibile non espone titolo o ID. La lettura del percorso e il tentativo diretto dell'ospite non creano iscrizioni né concedono accesso protetto.",
+          "references": [
+            "component/administrator/src/Application/PathwayService.php#never create enrollments, change view levels, or unlock course content.",
+            "tests/joomla-pathways.php#ISC-08 public pathway never grants enrollment or protected course access"
+          ]
+        }
       }
     ],
     "STU-01": [
