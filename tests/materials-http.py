@@ -147,6 +147,28 @@ try:
   upload('php-boundary.txt',b'x'*2097151+b'\n','PHP boundary',lesson=scope)
   boundary_file=next(row for row in files() if row['title']=='PHP boundary')
   expect((private/boundary_file['storage_key']).stat().st_size==2097152,'PHP upload limit accepted exactly')
+  # MAT-05: transfer a file spanning multiple sender chunks, including a cross-chunk range.
+  boundary_url=('/administrator/index.php?option=com_jlms&task=material.download&format=raw'
+                +'&course_id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])
+                +'&id='+str(boundary_file['id']))
+  _,whole,delivery_headers=request(admin,boundary_url)
+  expect(whole==b'x'*2097151+b'\n' and delivery_headers.get('Content-Length')=='2097152',
+         'Multi-chunk protected delivery returns the complete original bytes')
+  expect(delivery_headers.get('X-Content-Type-Options')=='nosniff'
+         and 'no-store' in delivery_headers.get('Cache-Control',''),
+         'Multi-chunk delivery preserves private response headers')
+  _,span,range_headers=request(admin,boundary_url,headers={'Range':'bytes=65534-131073'},expected=206)
+  expect(span==whole[65534:131074] and range_headers.get('Content-Range')=='bytes 65534-131073/2097152',
+         'Range crossing chunk boundaries returns exactly the requested bytes')
+  etag=delivery_headers.get('ETag')
+  expect(bool(etag),'Protected transfer includes a stable entity tag')
+  _,tail,_=request(admin,boundary_url,headers={'Range':'bytes=-2','If-Range':etag},expected=206)
+  expect(tail==whole[-2:],'Current If-Range permits an exact partial transfer')
+  _,fallback,_=request(admin,boundary_url,headers={'Range':'bytes=-2','If-Range':'"stale"'})
+  expect(fallback==whole,'Stale If-Range returns the full authorized representation')
+  _,head,head_headers=request(admin,boundary_url,method='HEAD',headers={'Range':'bytes=0-1'})
+  expect(head==b'' and head_headers.get('Content-Length')=='2097152',
+         'HEAD ignores Range and returns full length without content')
   act_material('delete',boundary_file['id'])
  upload('notes.txt',b'OLD_PRIVATE_NOTES\n','Course handout')
  first=files()[0];old_key=first['storage_key'];old_hash=first['sha256']
@@ -294,6 +316,24 @@ try:
  _,denied,_=request(admin,preview_foreign,expected=404)
  expect(b'FOREIGN_PRIVATE_NOTES' not in denied,'Foreign attachment cannot be read through editorial preview')
  for forbidden in [private_id,lesson_id,foreign_id]:request(guest,public_url+str(forbidden),expected=404)
+ # MAT-04: no public endpoint may change the attachment's owner scope.
+ lesson_public_url=('/index.php?option=com_jlms&task=attachment.publiclessonpreview&format=raw'
+                    +'&course_id='+str(fixture['course_id'])+'&lesson_id='+str(fixture['lesson_id'])+'&id=')
+ lesson_sample_id=public_files['Lesson public sample']['id']
+ for wrong_url in [lesson_public_url+str(private_id),lesson_public_url+str(lesson_id),
+                   lesson_public_url+str(foreign_id),lesson_public_url+str(sample['id']),
+                   public_url+str(lesson_sample_id),public_url+str(future_sample['id'])]:
+  for verb,extra in [('GET',{}),('HEAD',{}),('GET',{'Range':'bytes=0-2'})]:
+   _,denied,_=request(guest,wrong_url,method=verb,headers=extra,expected=404)
+   expect(b'PRIVATE_NOTES' not in denied and b'PUBLIC_SAMPLE_CONTENT' not in denied,
+          'Public material owner and availability gates apply to '+verb)
+ _,lesson_part,lesson_headers=request(guest,lesson_public_url+str(lesson_sample_id),
+                                     headers={'Range':'bytes=0-5'},expected=206)
+ expect(lesson_part==b'LESSON' and 'no-store' in lesson_headers.get('Cache-Control',''),
+        'Explicit public lesson material permits only the requested bytes')
+ _,lesson_head,lesson_headers=request(guest,lesson_public_url+str(lesson_sample_id),method='HEAD')
+ expect(lesson_head==b'' and lesson_headers.get('Content-Length')==str(len(document_body)),
+        'Explicit public lesson material HEAD discloses metadata without body')
  request(guest,public_url+str(sample['id']),method='POST',expected=405)
  _,head_body,head_headers=request(guest,public_url+str(sample['id']),method='HEAD')
  expect(head_body==b'' and head_headers.get('Content-Length')==str(len(b'PUBLIC_SAMPLE_CONTENT\n')),'Public preview HEAD returns metadata without a response body')
@@ -329,6 +369,18 @@ try:
  pdf_id=next(f['id'] for f in files() if f['title']=='PDF handout')
  _,pdf_download,pdf_headers=request(student,download.rsplit('&id=',1)[0]+'&id='+str(pdf_id))
  expect(pdf_download==pdf and pdf_headers.get('Content-Type')=='application/pdf' and "filename*=UTF-8''" in pdf_headers.get('Content-Disposition',''),'PDF and UTF-8 filename delivered exactly')
+ inline_url=download.replace('attachment.download','attachment.inline')
+ inline_pdf=inline_url.rsplit('&id=',1)[0]+'&id='+str(pdf_id)
+ _,inline_body,inline_headers=request(student,inline_pdf)
+ expect(inline_body==pdf and inline_headers.get('Content-Disposition','').startswith('inline;')
+        and inline_headers.get('Content-Type')=='application/pdf'
+        and inline_headers.get('X-Content-Type-Options')=='nosniff'
+        and 'no-store' in inline_headers.get('Cache-Control',''),'Authorized passive PDF preview has safe headers')
+ _,pdf_range,_=request(student,inline_pdf,headers={'Range':'bytes=0-7'},expected=206)
+ expect(pdf_range==pdf[:8],'Inline PDF honors the authorized byte range')
+ for verb,extra in [('GET',{}),('HEAD',{}),('GET',{'Range':'bytes=0-2'})]:
+  _,denied,_=request(student,inline_url,method=verb,headers=extra,expected=404)
+  expect(b'NEW_PRIVATE_NOTES' not in denied,'Non-passive material cannot use inline delivery on '+verb)
  expect(headers.get('X-Content-Type-Options')=='nosniff' and 'attachment;' in headers.get('Content-Disposition','') and 'no-store' in headers.get('Cache-Control',''),'Protected response headers applied')
  _,part,headers=request(student,download,headers={'Range':'bytes=0-2'},expected=206);expect(part==b'NEW' and headers.get('Content-Range','').startswith('bytes 0-2/'),'Partial download is correct')
  _,suffix,_=request(student,download,headers={'Range':'bytes=-6'},expected=206);expect(suffix==b'NOTES\n','Suffix range is correct')
@@ -351,6 +403,9 @@ try:
  request(student,download,method='HEAD',expected=403)
  request(student,download.rsplit('&id=',1)[0]+'&id='+str(pdf_id),expected=403)
  request(student,download,expected=403)
+ for verb,extra in [('GET',{}),('HEAD',{}),('GET',{'Range':'bytes=0-2'})]:
+  _,denied,_=request(student,inline_pdf,method=verb,headers=extra,expected=403)
+  expect(b'%PDF-' not in denied,'Revoked entitlement also blocks inline PDF on '+verb)
  subprocess.run(['php',str(learning_script),str(root),'grant',str(fixture['http_user_id']),str(fixture['group_id'])],check=True,capture_output=True)
  _,restored_content,_=request(student,download)
  expect(restored_content==binary,'Restored entitlement recovers protected download without data loss')
@@ -410,6 +465,10 @@ try:
  command('hidden',str(fixture['course_id']))
  request(guest,public_url+str(sample['id']),expected=404)
  request(guest,new_sample_url,expected=404)
+ for verb,extra in [('HEAD',{}),('GET',{'Range':'bytes=0-2'})]:
+  _,denied,_=request(guest,new_sample_url,method=verb,headers=extra,expected=404)
+  expect(b'LESSON_PUBLIC_SAMPLE_CONTENT' not in denied,
+         'Hidden catalog denies all public lesson delivery variants')
  print(json.dumps({'materials_http_checks':checks,'status':'passed','ranges':'passed','quarantine':'passed','revocation_same_session':'passed'}))
 except Exception:
  log.flush();log.seek(0);print(log.read()[-6000:],file=sys.stderr);raise
