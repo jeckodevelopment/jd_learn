@@ -2,8 +2,8 @@
   "audited_at": "2026-12-03",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 73.83,
-    "development_evidence_floor_percent": 73.83,
+    "percent": 74.89,
+    "development_evidence_floor_percent": 74.89,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -16827,6 +16827,94 @@
         ]
       },
       "note": "Log del job leggero attestano guide manifest, fixture negative builder e esempio registry; precedente alla nuova manutenzione PR #1260."
+    },
+    {
+      "requirement": "LES-02/03/04",
+      "pull_request": 1268,
+      "merged_commit": "7373c12ca31bda310dd00648458fceb27f230178",
+      "ci": {
+        "run_id": 47532651746,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47532651746",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Matrice completa verificata e integrata; collaudo manuale Joomla distinto. La PR #1270 è un candidato successivo."
+    },
+    {
+      "requirement": "LIFE-02/03/09",
+      "pull_request": 1269,
+      "merged_commit": "8727270ec8874ef4870c8a14fa8a863bee4b0300",
+      "ci": {
+        "run_id": 47536514287,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47536514287",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Matrice completa verificata e integrata; collaudo manuale Joomla distinto. La PR #1270 è un candidato successivo."
     }
   ],
   "latest_feature": {
