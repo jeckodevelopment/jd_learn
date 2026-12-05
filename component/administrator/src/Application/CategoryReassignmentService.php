@@ -41,6 +41,34 @@ final class CategoryReassignmentService
     {
     }
 
+    /** Refuse native Joomla deletion before its nested table can remove the ACL asset. */
+    public function blocksNativeDeletion(int $categoryId): bool
+    {
+        $query = $this->db->createQuery()->select('id, extension, lft, rgt')->from('#__categories')
+            ->where('id = :category')->bind(':category', $categoryId, ParameterType::INTEGER);
+        $source = $this->db->setQuery($query)->loadObject();
+        if (!$source) {
+            return false;
+        }
+        foreach (self::REFERENCES as $reference) {
+            if ($source->extension !== $reference['extension']) {
+                continue;
+            }
+            $left = (int) $source->lft;
+            $right = (int) $source->rgt;
+            // Direct references and children must be reviewed explicitly; the
+            // native deletion path cannot silently reparent a referenced subtree.
+            $query = $this->db->createQuery()->select('item.id')
+                ->from($this->db->quoteName($reference['table']) . ' AS item')
+                ->innerJoin('#__categories AS c ON c.id = item.catid')
+                ->where('c.lft >= :left')->where('c.rgt <= :right')
+                ->bind(':left', $left, ParameterType::INTEGER)
+                ->bind(':right', $right, ParameterType::INTEGER);
+            return (bool) $this->db->setQuery($query, 0, 1)->loadResult();
+        }
+        return false;
+    }
+
     /**
      * @return array{
      *     category:object, references:array<string,int>, descendant_references:array<string,int>,
