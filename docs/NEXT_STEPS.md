@@ -1,4 +1,4 @@
-**JD Learn 0.70.17-dev — STA-01/02/03 (PR #1275, candidata):** scadenza UTC esposta nel quiz, protezione del timer già assegnato alla chiusura delle finestre didattiche, motivi di diniego distinti e controlli correnti di autorizzazione. Regressioni PHP, HTTP e JavaScript aggiunte; Riconciliazione candidata: 12/12 criteri implementati, minimo documentato 76,52%; CI completa da verificare prima del merge. Collaudo manuale invariato (4,67%).
+**Stato corrente:** ISC-01/02/04 software riconciliati nella PR #1276 (11/11); candidata 0.70.18-dev al 76,64% di evidenza documentata, collaudo manuale 4,67% invariato. Dopo verifica CI completa, proseguire con i residui in scope nel registro canonico; non riaprire questi lotti per i soli collaudi. STA-01/02/03 già integrati (#1275, CI 6/6 verde).
 
 **JD Learn 0.70.16-dev — MAT-01–08:** tutti i lotti materiali sono implementati; #1273 integrata e CI 6/6 verde. MAT-05: decisione del maintainer del 5 dicembre 2026 (PR #1274) conferma #221, consegna PHP protetta a blocchi senza Nginx o delega web server/storage nel perimetro 1.0.0. Sviluppo documentato 75,82%; collaudo manuale invariato 4,67%, AC-101 e verifiche ambientali pendenti.
 
@@ -106,7 +106,7 @@
 
 **Main aggiornato al 2/12/2026:** il registro contiene 214 requisiti e 757 criteri; sviluppo documentato minimo 66,68% (521 implementati, 6 lacune accertate, 230 non verificabili); accettazione manuale Joomla 4,67%, distinta. DOC-03/criterion_03 è stato riconciliato con le illustrazioni integrate (#1130); SCR-06/criterion_01 e SCR-08/criterion_05 risultano implementati sulla base del codice e dei controlli CI (#1132 e questa riconciliazione). CORE-11/content_events resta non verificabile nonostante le tranche #1118, #1127, #1128 e #1131: la copertura complessiva e il collaudo Joomla restano aperti.
 
-**ISC-04 — anteprima Documento (PR #1171):** aggiunto supporto per lezioni Documento e allegati pubblici selezionati; CI superata su PHP 8.3/MySQL 8.4, PHP 8.4/MariaDB 10.6 e Chromium. Restano escluse le anteprime Audio/Video e l’accettazione manuale Joomla; la matrice dei criteri resta Parziale.
+**ISC-04 — anteprima Documento (PR #1171):** aggiunto supporto per lezioni Documento e allegati pubblici selezionati; CI superata su PHP 8.3/MySQL 8.4, PHP 8.4/MariaDB 10.6 e Chromium. Audio/Video non sono anteprime pubbliche supportate; ISC-04 è completo a livello software. Eseguire i collaudi Joomla separati.
 
 **MAIL-03 — copertura del producer notifiche (PR [#1121 integrata](https://github.com/jeckodevelopment/jd_learn/pull/1121), 29/11/2026):** la regressione Joomla disposable copre il guard senza migrazione e l’accodamento idempotente dopo migrazione didatticamente significativa. CI standard 4/4 e gate CSV superati. Nessuna modifica runtime, promozione di criteri o variazione percentuale; accettazione Joomla/SMTP resta pendente.
 
