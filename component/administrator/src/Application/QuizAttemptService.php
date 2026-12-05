@@ -186,12 +186,13 @@ final class QuizAttemptService
     }
 
     /** Do not consume an attempt when its full advertised timer cannot fit. */
-    private function assertQuizStartWindow(object $enrollment, object $lesson, int $now, int $duration): void
+    private function assertQuizStartWindow(object $enrollment, object $lesson, int $now, int $duration): ?int
     {
         $end = $this->quizClosingAt($enrollment, $lesson);
         if ($end !== null && ($end <= $now || ($duration > 0 && $duration > $end - $now))) {
             throw new \RuntimeException('COM_JLMS_LEARNING_WINDOW', 403);
         }
+        return $end;
     }
 
     /** An untimed attempt has no frozen deadline that can justify temporal grace. */
@@ -206,6 +207,11 @@ final class QuizAttemptService
         if ($attempt->status === 'open' && $attempt->deadline_at === null) {
             $this->learning->quizContext($identity, $language, (int)$enrollment->id, (int)$lesson->id);
             $this->assertQuizStartWindow($enrollment, $lesson, $now, 0);
+            $rules = json_decode($attempt->rules_snapshot_json, true, 16, JSON_THROW_ON_ERROR);
+            $originalClose = $rules['window_close_at'] ?? null;
+            if ($originalClose !== null && $originalClose <= $now) {
+                throw new \RuntimeException('COM_JLMS_LEARNING_WINDOW', 403);
+            }
         }
     }
 
@@ -240,7 +246,7 @@ final class QuizAttemptService
             ) {
                 throw new \RuntimeException('COM_JLMS_QUIZ_LIMIT', 409);
             }
-            $this->assertQuizStartWindow($e, $l, $now, (int)$rules['time_seconds']);
+            $rules['window_close_at'] = $this->assertQuizStartWindow($e, $l, $now, (int)$rules['time_seconds']);
             if ($rules['mode'] === 'random') {
                 $pool = array_slice(self::shuffle($pool), 0, $rules['draw_count']);
             }
