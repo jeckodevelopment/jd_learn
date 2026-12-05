@@ -42,7 +42,8 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
   <p class="jlms-pathway-sequence__intro"><?= Text::_('COM_JLMS_PATHWAY_SEQUENCE_INFO') ?></p>
   <ol id="jlms-pathway-courses" class="jlms-pathway-timeline">
   <?php foreach ($this->item['courses'] as $index => $course) : ?>
-   <li id="jlms-pathway-course-<?= (int) $index ?>" class="jlms-pathway-timeline__item">
+   <li<?php if ($course['id'] !== null) : ?>
+    id="jlms-pathway-course-<?= (int) $course['id'] ?>"<?php endif; ?> class="jlms-pathway-timeline__item">
     <div class="jlms-card jlms-pathway-timeline__card">
      <p class="jlms-pathway-timeline__step"><?= Text::sprintf('COM_JLMS_PATHWAY_STEP', (int) $index + 1) ?></p>
         <?php if ($course['id'] !== null) : ?>
@@ -67,10 +68,10 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
                     && $course['percent'] !== null
 ) : ?>
         <label for="jlms-pathway-course-progress-<?=
-             (int) $index ?>"><?=
+             (int) $course['id'] ?>"><?=
              Text::_('COM_JLMS_LEARNING_PROGRESS') ?>: <?=
              (int) $course['percent'] ?>%</label>
-        <progress id="jlms-pathway-course-progress-<?= (int) $index ?>"
+        <progress id="jlms-pathway-course-progress-<?= (int) $course['id'] ?>"
     max="100"
     value="<?= (int) $course['percent'] ?>"><?= (int) $course['percent'] ?>%</progress>
                 <?php elseif ($course['access'] === 'unavailable' && !empty($course['delivery_suspended'])) : ?>
