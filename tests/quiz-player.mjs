@@ -32,7 +32,16 @@ for(const [response,expected] of [
  await assert.rejects(()=>denied.send('save',payload),e=>e.status===expected);
  assert.equal(attempts,1);
 }
-console.log(JSON.stringify({quiz_transport_checks:12,status:'passed'}));
+// SCR-07: exhaustion never manufactures a successful acknowledgement or mutates the retry body.
+const exhaustedBodies=[],exhaustedPauses=[];
+const exhausted=new QuizTransport({save:'/save'},{token:1},async (url,opts)=>{
+ exhaustedBodies.push(opts.body);throw new Error('offline');
+},async ms=>exhaustedPauses.push(ms));
+await assert.rejects(()=>exhausted.send('save',payload),/offline/);
+assert.equal(exhaustedBodies.length,4);
+assert.equal(new Set(exhaustedBodies).size,1);
+assert.deepEqual(exhaustedPauses,[1000,2000,4000]);
+console.log(JSON.stringify({quiz_transport_checks:16,status:'passed'}));
 
 // Exercise the actual view adapter with a small DOM and transport double, without claiming browser certification.
 const {initialiseQuiz} = await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));

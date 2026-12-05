@@ -79,6 +79,8 @@ try:
  expect(visible(teacher_filtered)==[f['courses']['Alpha'],f['courses']['Bravo']],'Native teacher filter returns only courses assigned to that profile')
  teacher_url,teacher_html=request('/administrator/index.php?option=com_jlms&view=teachers')
  expect('COM_JLMS_TEACHERS' not in teacher_html and 'Teachers' in re.search(r'<title[^>]*>(.*?)</title>',teacher_html,re.S).group(1),'Teacher heading and browser title use the translated label')
+ teacher_form=next(x for x in Page(teacher_html).forms if 'boxchecked' in x['fields'])
+ expect(all(name in teacher_form['fields'] for name in ['filter[search]','filter[published]','filter[language]','list[fullordering]','list[limit]']),'SCR-13: teacher list uses native Search Tools and pagination')
  teacher_link=next((x for x in Page(teacher_html).links if parse_qs(urlparse(x).query).get('view')==['courses'] and parse_qs(urlparse(x).query).get('filter[teacher_id]')==[str(f['teacher_id'])]),None)
  expect(teacher_link is not None,'Teacher course count links to the matching filtered course list')
  _,linked_courses=request(teacher_link)
