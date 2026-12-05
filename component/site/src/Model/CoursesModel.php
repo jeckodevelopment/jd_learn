@@ -233,6 +233,7 @@ class CoursesModel extends ListModel
         if (count($courseIds) > 50) {
             throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
         }
+        $ownerId = (int) $actor->id;
         $query = $this->getDatabase()->createQuery()
             ->select('DISTINCT edition.course_id')
             ->from('#__jlms_enrollment_requests AS request')
@@ -244,7 +245,7 @@ class CoursesModel extends ListModel
             ->where("request.status = 'pending'")
             ->where('edition.course_version_id = course.current_version_id')
             ->whereIn('edition.course_id', $courseIds)
-            ->bind(':catalogPendingOwner', (int) $actor->id, \Joomla\Database\ParameterType::INTEGER);
+            ->bind(':catalogPendingOwner', $ownerId, \Joomla\Database\ParameterType::INTEGER);
         $result = [];
         foreach ($this->getDatabase()->setQuery($query)->loadColumn() as $courseId) {
             $result[(int) $courseId] = true;
