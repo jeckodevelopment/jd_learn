@@ -3552,3 +3552,9 @@ Stato: test automatici della prima tranche in CI; collaudo operativo Joomla in a
 ## MAT-01–03 — paginazione anteprime e limiti upload (0.70.15-dev)
 
 Stato: In attesa. Su Joomla disposable, creare almeno 21 materiali di corso e 21 della stessa lezione; verificare pagina iniziale, successiva, precedente e offset oltre l’ultima in gestione, aula e anteprime. Selezionare solo una parte per la preview pubblica e verificare che file privati e versioni non correnti non compaiano né siano consegnati. Impostare 1 MiB e caricare file di testo validi di 1 MiB e 1 MiB + 1 byte in entrambi gli ambiti: il primo è accettato entro le soglie PHP, il secondo è rifiutato, senza collegamento o blob. Ripetere con upload_max_filesize e post_max_size inferiori al limite JD Learn su hosting supportati, registrando configurazione e risultato. Non dedurre il collaudo reale dalla CI.
+
+## ISC-05/08 — rinnovo accesso e livelli Joomla (PR #1277)
+
+- AC-26: con uno studente già iscritto e con progresso, revocare/ripristinare il livello Joomla e riprendere la stessa iscrizione. Sospendere e riattivare dal roster; edizione, versione, percentuale, tentativi e attestati storici rimangono invariati. La riattivazione non estende la finestra. Ripubblicare la stessa versione: nessuna nuova edizione. Pubblicarne una nuova: edizione default distinta e storico precedente conservato.
+- AC-60/79: associare a un percorso pubblicato due corsi con livelli differenti; con un account autorizzato soltanto a uno, verificare che l'altro non permetta avvio, URL aula, completamento o materiali protetti. Provare le anteprime esplicitamente selezionate Testo/Documento come ospite: nessuna iscrizione, progresso o attestato; i normali URL protetti restano negati. Ripetere con revoca del livello nella sessione corrente.
+- Esito manuale: in attesa. Coorti e rinnovi formativi avanzati non sono inclusi nella 1.0.0.
