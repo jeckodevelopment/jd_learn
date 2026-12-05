@@ -689,6 +689,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-enrollment-state.php#ISC-01 pending request state is not exposed to another account](../tests/joomla-enrollment-state.php)
   - [tests/joomla-manual-enrollment.php#stale blocked manager cannot create manual admission](../tests/joomla-manual-enrollment.php)
   - [docs/MANUAL_ENROLLMENT.md#Una richiesta pending della stessa edizione](../docs/MANUAL_ENROLLMENT.md)
+  - [tests/joomla-preassignment.php#ISC-01 approval rechecks learner language after request](../tests/joomla-preassignment.php)
 - `ISC-02/states` — Transizioni principali di stato delle iscrizioni. Il servizio applica le transizioni attiva/sospesa e riattivazione con ACL, preview, revisione, conferma, lock e audit; cancellazione non riapre frequenza e richiesta/rifiuto sono eventi distinti. I test HTTP verificano la sospensione, la riattivazione e il replay senza doppia modifica.
   - [component/administrator/src/Application/EnrollmentStateService.php#public function apply](../component/administrator/src/Application/EnrollmentStateService.php)
   - [tests/joomla-enrollment-state.php#reactivation resumes same learning history](../tests/joomla-enrollment-state.php)
