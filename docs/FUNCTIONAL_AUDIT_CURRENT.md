@@ -1428,21 +1428,35 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/EnrollmentRosterService.php#public function filterOptions](../component/administrator/src/Application/EnrollmentRosterService.php)
   - [tests/joomla-roster.php#completion filter independent of expiration](../tests/joomla-roster.php)
   - [tests/joomla-roster.php#native list total and pagination](../tests/joomla-roster.php)
-- `SCR-15/criterion_01` — Ammissione singola con controllo stato e autorizzazione. La decisione di ammissione autorizza l’operatore nel corso, vincola la richiesta alla sua edizione e richiede stato pendente e revisione corrente. Per approvare ricontrolla pubblicazione, ammissioni, edizione e accesso del discente.
+- `SCR-15/criterion_01` — Ammissione singola con controllo stato e autorizzazione. La decisione di ammissione autorizza l’operatore nel corso, vincola la richiesta alla sua edizione e richiede stato pendente e revisione corrente. Per approvare ricontrolla pubblicazione, ammissioni, edizione e accesso del discente. Le regressioni native verificano autorizzazione, revisione obsoleta prima della decisione, ammissione singola e notifica non duplicata; l'ammissione manuale resta protetta da conferma e fingerprint.
   - [component/administrator/src/Application/EnrollmentApprovalService.php#public function decide](../component/administrator/src/Application/EnrollmentApprovalService.php)
   - [component/administrator/src/Application/EnrollmentApprovalService.php#Publication, category hierarchy](../component/administrator/src/Application/EnrollmentApprovalService.php)
-- `SCR-15/criterion_02` — Sospensione singola con conservazione dello storico. La mutazione individuale verifica l’ambito e registra un evento audit. Modifica lo stato e la revisione dell’iscrizione lasciando intatti i dati di completamento e attività.
+  - [tests/joomla-enrollment-state.php#approved admission active exactly once](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#repeat decision must conflict](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#SCR-15: stale approval revision leaves request and queue unchanged](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-manual-enrollment.php#invalid confirmations and stale preview have no writes](../tests/joomla-manual-enrollment.php)
+- `SCR-15/criterion_02` — Sospensione singola con conservazione dello storico. La mutazione individuale verifica l’ambito e registra un evento audit. Modifica lo stato e la revisione dell’iscrizione lasciando intatti i dati di completamento e attività. Le regressioni verificano invalidazione delle sessioni player, assenza di mutazioni dopo richieste rifiutate e replay senza duplicare eventi.
   - [component/administrator/src/Application/EnrollmentStateService.php#private function scope](../component/administrator/src/Application/EnrollmentStateService.php)
   - [component/administrator/src/Application/EnrollmentStateService.php#previous_status](../component/administrator/src/Application/EnrollmentStateService.php)
   - [component/administrator/src/Application/EnrollmentStateService.php#updateObject](../component/administrator/src/Application/EnrollmentStateService.php)
-- `SCR-15/criterion_03` — Riattivazione singola senza riaprire accessi impropri. La riattivazione richiede iscrizione sospesa e corso pubblicato con erogazione attiva. L’applicazione ricontrolla il piano dopo i lock di corso e iscrizione, con il corso e l’iscrizione autorizzati.
+  - [tests/joomla-enrollment-state.php#suspension invalidates persistent player session](../tests/joomla-enrollment-state.php)
+  - [tests/enrollment-state-http.py#SCR-15: rejected state commands preserve the entire snapshot](../tests/enrollment-state-http.py)
+  - [tests/enrollment-state-http.py#duplicate POST does not duplicate event revision or audit](../tests/enrollment-state-http.py)
+- `SCR-15/criterion_03` — Riattivazione singola senza riaprire accessi impropri. La riattivazione richiede iscrizione sospesa e corso pubblicato con erogazione attiva. L’applicazione ricontrolla il piano dopo i lock di corso e iscrizione, con il corso e l’iscrizione autorizzati. Le regressioni verificano il rifiuto in assenza di entitlement corrente, il recupero dello stesso storico e la sicurezza del replay tardivo.
   - [component/administrator/src/Application/EnrollmentStateService.php#private function scope](../component/administrator/src/Application/EnrollmentStateService.php)
   - [component/administrator/src/Application/EnrollmentStateService.php#course_delivery_enabled === 1](../component/administrator/src/Application/EnrollmentStateService.php)
   - [component/administrator/src/Application/EnrollmentStateService.php#public function apply](../component/administrator/src/Application/EnrollmentStateService.php)
-- `SCR-15/criterion_04` — Migrazione didattica esplicita non quiz con consenso amministrativo e tracciabilità. La migrazione richiede conferma e fingerprint, filtra le lezioni quiz, conserva il record di origine, crea il nuovo riferimento e registra l’audit.
+  - [tests/joomla-enrollment-state.php#reactivation does not grant missing entitlement](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#reactivation resumes same learning history](../tests/joomla-enrollment-state.php)
+  - [tests/enrollment-state-http.py#late retry leaves current state and audit intact](../tests/enrollment-state-http.py)
+- `SCR-15/criterion_04` — Migrazione didattica esplicita non quiz con consenso amministrativo e tracciabilità. La migrazione richiede conferma e fingerprint, filtra le lezioni quiz, conserva il record di origine, crea il nuovo riferimento e registra l’audit. Le regressioni verificano conferma e motivazione obbligatorie, invarianza della sorgente dopo rifiuto, conservazione del progresso e replay idempotente con job immutabile.
   - [component/administrator/src/Controller/EnrollmentmigrationController.php#confirmation](../component/administrator/src/Controller/EnrollmentmigrationController.php)
   - [component/administrator/src/Application/EnrollmentMigrationService.php#kind <> 'quiz'](../component/administrator/src/Application/EnrollmentMigrationService.php)
   - [component/administrator/src/Application/EnrollmentMigrationService.php#course_version_enrollment_migrated](../component/administrator/src/Application/EnrollmentMigrationService.php)
+  - [tests/joomla-enrollment-migration.php#SCR-15: denied migration leaves source and migration records unchanged](../tests/joomla-enrollment-migration.php)
+  - [tests/joomla-enrollment-migration.php#original lesson progress remains byte-for-byte unchanged](../tests/joomla-enrollment-migration.php)
+  - [tests/joomla-enrollment-migration.php#identical retry returns the same target enrollment](../tests/joomla-enrollment-migration.php)
+  - [tests/joomla-enrollment-migration.php#single migration is recorded as a completed immutable job](../tests/joomla-enrollment-migration.php)
 - `SCR-16/criterion_01` — Configurazione/diagnostica. La dashboard amministrativa unifica i controlli read-only di configurazione e diagnostica su Scheduler, provider, storage, template email e opzioni operative; le fixture PHP e i gate strutturali verificano gli stati e le proiezioni prive di valori riservati. Gli override puntuali, l'hosting e le integrazioni esterne restano criteri separati.
   - [component/administrator/src/View/Dashboard/HtmlView.php#L100-L155](../component/administrator/src/View/Dashboard/HtmlView.php#L100-L155)
   - [component/administrator/src/Application/ConfigurationDiagnostics.php#L22-L230](../component/administrator/src/Application/ConfigurationDiagnostics.php#L22-L230)

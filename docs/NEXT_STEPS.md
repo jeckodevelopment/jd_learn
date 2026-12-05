@@ -1,3 +1,5 @@
+**Stato corrente:** SCR-15 candidata conclusiva (4/4 criteri software già presenti), sviluppo documentato 77,73% invariato. Dopo CI completa proseguire con i residui in scope del registro canonico; non riaprire i lotti chiusi per il solo collaudo. Copertura manuale invariata 4,67%.
+
 **Stato corrente:** SCR-05/07/13 candidata conclusiva (15/15 criteri software), sviluppo documentato candidato 77,73%. Dopo CI completa proseguire con i residui in scope del registro canonico; non riaprire i lotti chiusi per il solo collaudo. Copertura manuale invariata 4,67%.
 
 **Stato corrente:** SCR-01/02/03 candidata conclusiva PR #1279 (15/15 criteri software), sviluppo documentato candidato 77,61%. Dopo CI completa proseguire con i residui in scope del registro canonico. Collaudo Joomla e override restano separati, copertura 4,67% invariata.

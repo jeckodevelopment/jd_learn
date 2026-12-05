@@ -494,6 +494,33 @@ $beforeProgress = (array) $db
     ->loadObject();
 $sourceBefore = migrationRow("enrollments", $enrollment);
 $key = "2e6d0f21-8c37-4a42-b57a-185fe9d0c001";
+$sourceMigrationCount = static fn(): int => (int) $db
+    ->setQuery("SELECT COUNT(*) FROM #__jlms_enrollment_migrations WHERE source_enrollment_id=" . $enrollment)
+    ->loadResult();
+$deniedMigrationCount = $sourceMigrationCount();
+foreach ([[false, "Learner requested transfer", 400], [true, "", 422]] as [$confirmed, $reason, $code]) {
+    migrationDenied(
+        fn() => $service->apply(
+            $actor,
+            $course,
+            $enrollment,
+            (int) $sourceBefore->revision,
+            $mapping,
+            $reason,
+            $key,
+            $plan["hash"],
+            $confirmed,
+        ),
+        $code,
+        "SCR-15: migration requires explicit confirmation and a reason",
+    );
+}
+migrationExpect(
+    (array) migrationRow("enrollments", $enrollment) === (array) $sourceBefore
+    && $sourceMigrationCount() === $deniedMigrationCount,
+    "SCR-15: denied migration leaves source and migration records unchanged",
+);
+
 migrationDenied(
     fn() => $service->apply(
         $actor,
