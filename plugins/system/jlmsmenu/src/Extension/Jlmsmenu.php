@@ -6,6 +6,11 @@ namespace Jlms\Plugin\System\Jlmsmenu\Extension;
 
 use Joomla\CMS\Event\Application\AfterRouteEvent;
 use Joomla\CMS\Event\Menu\PreprocessMenuItemsEvent;
+use Joomla\CMS\Event\Model\BeforeDeleteEvent as ModelBeforeDeleteEvent;
+use Joomla\CMS\Event\Table\BeforeDeleteEvent as TableBeforeDeleteEvent;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Table\Category;
+use Jlms\Component\Jlms\Administrator\Application\CategoryReassignmentService;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Router\Route;
 use Joomla\Event\SubscriberInterface;
@@ -17,7 +22,54 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
         return [
             'onPreprocessMenuItems' => 'filterAdministratorMenu',
             'onAfterRoute' => 'redirectFieldsContextSwitch',
+            'onContentBeforeDelete' => 'guardCategoryModelDeletion',
+            'onTableBeforeDelete' => 'guardCategoryTableDeletion',
         ];
+    }
+
+    /** Veto the native model before it can delete associations or the ACL tree. */
+    public function guardCategoryModelDeletion(ModelBeforeDeleteEvent $event): void
+    {
+        $table = $event->getItem();
+        if (
+            $event->getContext() !== 'com_categories.category' || !$table instanceof Category
+            || !$this->categoryDeletionBlocked($table, (int) $table->id)
+        ) {
+            return;
+        }
+
+        $message = $this->categoryDeletionMessage();
+        $table->setError($message);
+        $this->getApplication()->enqueueMessage($message, 'error');
+        $event->addResult(false);
+    }
+
+    /** Native Nested::delete removes the asset first; the table event must throw, not merely return false. */
+    public function guardCategoryTableDeletion(TableBeforeDeleteEvent $event): void
+    {
+        $table = $event->getArgument('subject');
+        if (
+            $table instanceof Category
+            && $this->categoryDeletionBlocked($table, (int) $event->getArgument('pk'))
+        ) {
+            throw new \RuntimeException($this->categoryDeletionMessage(), 409);
+        }
+    }
+
+    private function categoryDeletionBlocked(Category $table, int $id): bool
+    {
+        if ($id < 2) {
+            return false;
+        }
+        // The persisted category, rather than request input or the table object's
+        // possibly stale extension property, determines whether the guard applies.
+        return (new CategoryReassignmentService($table->getDatabase()))->blocksNativeDeletion($id);
+    }
+
+    private function categoryDeletionMessage(): string
+    {
+        $this->getApplication()->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR);
+        return Text::_('COM_JLMS_CATEGORY_DELETE_HAS_DEPENDENCIES');
     }
 
     public function redirectFieldsContextSwitch(AfterRouteEvent $event): void
