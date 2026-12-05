@@ -118,8 +118,29 @@ final class EnrollmentApprovalService
                 }
                 $lang = (string) $course->language === '*' ? (string) (\Joomla\CMS\Factory::getApplication()
                     ->getLanguage()->getTag()) : (string) $course->language;
-                // Publication, category hierarchy and Joomla access levels are rechecked for the learner.
-                $visible = $this->catalog->course($learner, $lang, $courseId);
+                // The manager's UI language is not a grant for the learner.
+                $languages = LearningLanguages::available($learner, $lang);
+                if ((string) $course->language !== '*' && !isset($languages[$lang])) {
+                    throw new \RuntimeException('COM_JLMS_LEARNING_DENIED', 403);
+                }
+                $visible = null;
+                $candidates = isset($languages[$lang]) ? [$lang => true] + $languages : $languages;
+                foreach (array_keys($candidates) as $candidate) {
+                    if ((string) $course->language !== '*' && $candidate !== $lang) {
+                        continue;
+                    }
+                    try {
+                        $visible = $this->catalog->course($learner, $candidate, $courseId);
+                        break;
+                    } catch (\RuntimeException $error) {
+                        if ($error->getCode() !== 404 || $error->getMessage() !== 'JERROR_LAYOUT_PAGE_NOT_FOUND') {
+                            throw $error;
+                        }
+                    }
+                }
+                if ($visible === null) {
+                    throw new \RuntimeException('COM_JLMS_RESOURCE_NOT_FOUND', 404);
+                }
                 if (
                     !in_array((int) $visible->content_access, array_map('intval', $learner
                     ->getAuthorisedViewLevels()), true)
