@@ -44,3 +44,7 @@ Per il collaudo sul sito di prova, abilita **Scansione antivirus obbligatoria**,
 ## Limiti upload
 
 Il limite applicativo è il minimo fra massimo 20 MiB, opzione del componente, upload_max_filesize e post_max_size al netto della riserva multipart. Il form invia il task anche nella query, affinché PHP possa svuotare il POST oltre soglia senza perdere la destinazione del controllo 413. Il server o proxy può rifiutare prima di Joomla; configurare e collaudare i limiti reali. I rifiuti prima dello staging non creano blob o collegamenti.
+
+## Verifica della consegna e degli ambiti (MAT-04/05)
+
+La consegna dei materiali rimane PHP protetta, senza dipendenze Nginx (PR #221). GET, HEAD e Range sono subordinati agli stessi controlli di accesso; If-Range corrente consente il trasferimento parziale, un valore obsoleto comporta la risposta completa dopo autorizzazione. L’anteprima inline è limitata a PDF e immagini passive ammesse; gli altri materiali usano il download. I test HTTP della PR #1272 aggiungono casi di ambiti scambiati, revoca, PDF inline e trasferimento multiblocco; la CI del candidato e il collaudo su hosting reale sono evidenze distinte. Consultare il testbook per le prove di limite e configurazione del server. Non sono introdotti offload o nuovi provider storage.
