@@ -1,12 +1,12 @@
 # Iscrizione manuale singola
 
-Dal backend **Corsi → Iscritti → Iscrizione manuale** si apre `view=manualenrollment&id=ID_CORSO`. Il form Joomla seleziona l’ID di un account esistente e una lingua sito installata, poi prepara un’anteprima. Non crea account/password, non assegna gruppi, non invia messaggi e non importa CSV.
+Dal backend **Corsi → Iscritti → Iscrizione manuale** si apre `view=manualenrollment&id=ID_CORSO`. Il form Joomla seleziona l’ID di un account esistente e una lingua sito installata, poi prepara un’anteprima. Non crea account/password, non assegna gruppi e non importa CSV. La conferma operativa segue i template e le preferenze di notifica, non è una comunicazione promozionale.
 
 ## Ammissione e perimetro
 
 Servono account operatore attivo, `core.manage` sul componente e `jlms.enrollments.manage` sul singolo corso, ricontrollati anche sui reinvii. Il destinatario viene ricaricato dai conti Joomla: deve esistere ed essere attivo. Nel percorso standard deve già essere autorizzato per catalogo, categoria/antenati, lingua e contenuti. La [preassegnazione esplicita](PREASSIGNMENT.md) consente l’assegnazione senza i livelli correnti, con avviso e fruizione ancora protetta. Il form non espone un elenco globale di account, email o gruppi: nel form attuale l’operatore indica l’ID nativo. Il selettore ricercabile resta da completare.
 
-La destinazione è esclusivamente la versione pubblicata corrente con regole già supportate e la sua edizione `default-vN`, aperta e nella finestra valida. Non sono ammessi ID arbitrari di versione/edizione. Sono supportati corsi in modalità auto o explicit; approval rimane chiusa finché il flusso richieste/approvazioni non sarà implementato. La lingua selezionata deve consentire la consultazione del corso e rispettare le disponibilità native quando il filtro lingua è attivo; non traduce il corso né trasferisce progressi.
+La destinazione è esclusivamente la versione pubblicata corrente con regole già supportate e la sua edizione `default-vN`, aperta e nella finestra valida. Non sono ammessi ID arbitrari di versione/edizione. Sono supportati corsi in modalità auto o explicit; approval richiede il flusso dedicato di richiesta e decisione nel roster. Una richiesta pending della stessa edizione blocca anche ammissioni auto/explicit o preassegnazioni, incluse conferme preparate prima della richiesta. Il blocco è ricontrollato sotto lock; nessuna conversione automatica. La lingua selezionata deve consentire la consultazione del corso e rispettare le disponibilità native quando il filtro lingua è attivo; non traduce il corso né trasferisce progressi.
 
 L’anteprima mostra account, corso, versione/edizione, occupazione/capienza ed eventuale iscrizione esistente. Non carica corpi di lezioni, risposte, regole di valutazione o URL media. Un’iscrizione già presente nella stessa edizione, anche sospesa/annullata/completata, non viene duplicata, riattivata o resettata. Per la sospensione usare il flusso dedicato, per una nuova frequenza servirà una nuova edizione. I posti occupati seguono la stessa regola di Inizia: tutte le iscrizioni tranne cancelled consumano capienza.
 
@@ -34,7 +34,7 @@ Override amministrativo `html/com_jlms/manualenrollment/default.php`. ID stabili
 
 ## Collaudo e limiti
 
-Prove su sito effimero: diritti per corso, destinatario senza livello/bloccato, lingua e disponibilità, nessuna scrittura nell’anteprima, rollback completo senza audit, replay e revoche, iscrizione già sospesa, richieste simultanee, capienza, corsa con Inizia, accesso studente e conservazione di origine/registrazione/audit all’aggiornamento. Esiti della suite corrente nel [registro delle prove](IMPLEMENTATION_EVIDENCE.json). ISC-01 e gestione completa iscrizioni restano parziali: import CSV, selettori ricercabili, approvazioni, edizioni/coorti aggiuntive e notifiche sono ancora pendenti, come collaudi browser/accessibilità completi, patch corrente Joomla e carico300/500.
+Prove su sito effimero: diritti per corso, destinatario senza livello/bloccato, lingua e disponibilità, nessuna scrittura nell’anteprima, rollback completo senza audit, replay e revoche, iscrizione già sospesa, richieste simultanee, capienza, corsa con Inizia, accesso studente e conservazione di origine/registrazione/audit all’aggiornamento. Esiti della suite nella CI della repository. ISC-01 nel perimetro software 1.0.0 è distinto da import CSV, approvazioni articolate ed edizioni aggiuntive, rinviati secondo la mappatura approvata. Il collaudo manuale Joomla e ambientale resta separato.
 
 ## Preassegnazione
 
