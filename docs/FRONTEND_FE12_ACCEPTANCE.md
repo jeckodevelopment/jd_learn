@@ -14,7 +14,7 @@ La tranche FE-12 HTTP estende `tests/http-smoke.py` con rendering effettivo dell
 
 ## JOO-02 — Verifica implementativa candidata
 
-`tests/joo02-template-http.py`, richiamato da `tests/http-smoke.py`, installa un template indipendente nella Joomla disposable, verifica catalogo, categorie, percorsi, docenti e scheda corso con Cassiopeia e con il template alternativo, prova l'override nativo del catalogo e controlla che i filtri non espongano i contenuti protetti. Ripristina lo stile predefinito. Il job PHP 8.4/MariaDB 10.6 esegue inoltre Chromium sulla pagina Joomla effettiva per verificare larghezze e personalizzazione CSS. L'esito del nuovo candidato deve ancora essere osservato. Non è accettazione manuale, né certificazione di tutti i template, viewport o WCAG.
+`tests/joo02-template-http.py`, richiamato da `tests/http-smoke.py`, installa un template indipendente nella Joomla disposable, verifica catalogo, categorie, percorsi, docenti e scheda corso con Cassiopeia e con il template alternativo, prova l'override nativo del catalogo e controlla che i filtri non espongano i contenuti protetti. Ripristina lo stile predefinito. Il job PHP 8.4/MariaDB 10.6 esegue inoltre Chromium sulla pagina Joomla effettiva per verificare la resa del catalogo a 360, 768 e 1280 CSS pixel e personalizzazione CSS. L'override verifica anche la modalità essenziale mediante disattivazione del solo asset WAM `com_jlms.site`. L'esito del nuovo candidato deve ancora essere osservato. Non è accettazione manuale, né certificazione di tutti i template, viewport o WCAG.
 
 ## Copertura e limiti
 
