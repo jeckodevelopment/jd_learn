@@ -1,3 +1,5 @@
+**JD Learn 0.70.17-dev — STA-01/02/03 (candidata in preparazione):** scadenze UTC esplicite, timer congelato anche con chiusura della lezione, accesso corrente e motivi distinti nei messaggi quiz; regressioni temporali e HTTP. Riconciliazione dei criteri e CI da completare; collaudo Joomla separato.
+
 **Riconciliazione documentale MAT-05 (PR #1274, 5 dicembre 2026):** decisione approvata di mantenere la consegna PHP protetta a blocchi, senza Nginx o delega web server/storage nella 1.0.0. MAT-01–08 completati a livello software. Nessuna modifica runtime né bump di versione; collaudi Joomla separati.
 
 **JD Learn 0.70.16-dev — MAT-06/07/08 (PR #1273 candidata):** corretta la modifica e la sostituzione dei materiali con date vuote; preservati in UTC gli estremi omessi. Aggiunte regressioni HTTP e PHP su metadati/stato/ordine, retention e riferimenti storici, e assenza di mutazioni di iscrizioni, progressi e sessioni per letture. Riconciliazione implementativa MAT-01–08 separata dal collaudo.
