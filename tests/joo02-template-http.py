@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""JOO-02: native Joomla template and override regression on the disposable site."""
+
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+from urllib.parse import urlencode
+from zipfile import ZipFile
+
+
+TEMPLATE = "joo02fixture"
+VIEWS = {
+    "courses": "jlms-courses",
+    "categories": "jlms-categories",
+    "pathways": "jlms-pathways",
+    "teachers": "jlms-teachers",
+}
+STYLE_PHP = r"""
+$db = new PDO(getenv('JLMS_TEST_DSN'), getenv('JLMS_TEST_USER'),
+    getenv('JLMS_TEST_PASSWORD'), [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+if ($argv[1] === 'read') {
+    echo json_encode($db->query("SELECT id, home FROM joomla_template_styles WHERE client_id=0")
+        ->fetchAll(PDO::FETCH_ASSOC), JSON_THROW_ON_ERROR);
+} elseif ($argv[1] === 'select') {
+    $id = $db->query("SELECT id FROM joomla_template_styles WHERE client_id=0
+        AND template='joo02fixture'")->fetchColumn();
+    if (!$id) { throw new RuntimeException('Fixture template not installed'); }
+    $db->exec("UPDATE joomla_template_styles SET home='0' WHERE client_id=0 AND home='1'");
+    $db->prepare("UPDATE joomla_template_styles SET home='1' WHERE id=?")->execute([$id]);
+} elseif ($argv[1] === 'restore') {
+    $db->exec("UPDATE joomla_template_styles SET home='0' WHERE client_id=0 AND template='joo02fixture'");
+    $update = $db->prepare("UPDATE joomla_template_styles SET home=? WHERE id=? AND client_id=0");
+    foreach (json_decode($argv[2], true, 32, JSON_THROW_ON_ERROR) as $row) {
+        $update->execute([$row['home'], $row['id']]);
+    }
+}
+"""
+
+
+def style(operation, *args):
+    return subprocess.check_output(["php", "-r", STYLE_PHP, operation, *args], text=True)
+
+
+def install_template(root, directory):
+    manifest = """<?xml version="1.0" encoding="utf-8"?>
+<extension type="template" client="site" method="upgrade">
+  <name>joo02fixture</name><version>1.0.0</version>
+  <files><filename>index.php</filename><filename>templateDetails.xml</filename></files>
+</extension>"""
+    index = """<?php defined('_JEXEC') or die; ?>
+<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<jdoc:include type="metas" /><jdoc:include type="styles" /><jdoc:include type="scripts" />
+<style>body{margin:0;font:16px sans-serif}#joo02-host{display:grid;grid-template-columns:minmax(0,1fr) 12rem;gap:1rem;padding:1rem}#joo02-main{min-width:0}#jlms-courses{--jlms-color-text:#123456;--jlms-color-surface:#eaf1f8;--jlms-radius:1rem;font-family:serif}@media(max-width:650px){#joo02-host{grid-template-columns:minmax(0,1fr)}}</style>
+</head><body><header id="joo02-template">Alternative template</header><div id="joo02-host"><main id="joo02-main"><jdoc:include type="message" /><jdoc:include type="component" /></main><aside id="joo02-sidebar">Sidebar</aside></div></body></html>"""
+    package = directory / "template.zip"
+    with ZipFile(package, "w") as archive:
+        archive.writestr("templateDetails.xml", manifest)
+        archive.writestr("index.php", index)
+    subprocess.run(
+        ["php", str(root / "cli/joomla.php"), "extension:install", "--path=" + str(package), "--no-interaction"],
+        check=True,
+    )
+
+
+def verify(html, root_id, alternate=False):
+    if html.count('id="' + root_id + '"') != 1:
+        raise RuntimeError("Missing or repeated root: " + root_id)
+    if "SECRET_LESSON_BODY" in html:
+        raise RuntimeError("Protected lesson body leaked through a template")
+    if alternate != ('id="joo02-template"' in html):
+        raise RuntimeError("Unexpected active Joomla template")
+    if not re.search(r"/media/com_jlms/css/site(?:[.]min)?[.]css", html):
+        raise RuntimeError("Missing native WAM stylesheet")
+    ids = re.findall(r'\bid="(jlms-[^"]+)"', html)
+    if len(ids) != len(set(ids)):
+        raise RuntimeError("Repeated JD Learn IDs: " + str(ids))
+
+
+def run(root, get, course_url):
+    if os.environ.get("JLMS_TEST_DISPOSABLE") != "1":
+        raise RuntimeError("Disposable Joomla site required")
+    root = Path(root).resolve()
+    routes = [(f"/index.php?option=com_jlms&view={view}", root_id) for view, root_id in VIEWS.items()]
+    routes.append((course_url, "jlms-course"))
+    previous = style("read")
+    if not (root / "templates/cassiopeia/index.php").is_file():
+        raise RuntimeError("Cassiopeia missing")
+    checks = 0
+    with tempfile.TemporaryDirectory() as temp:
+        install_template(root, Path(temp))
+        try:
+            for alternate in (False, True):
+                if alternate:
+                    style("select")
+                for path, root_id in routes:
+                    _, html = get(path)
+                    verify(html, root_id, alternate)
+                    checks += 1
+                template = TEMPLATE if alternate else "cassiopeia"
+                override = root / "templates" / template / "html/com_jlms/courses/default.php"
+                if override.exists():
+                    raise RuntimeError("Refusing to overwrite an existing layout override")
+                override.parent.mkdir(parents=True, exist_ok=True)
+                source = root / "components/com_jlms/tmpl/courses/default.php"
+                shutil.copyfile(source, override)
+                try:
+                    with override.open("a", encoding="utf-8") as stream:
+                        stream.write('\n<span id="joo02-layout-proof" hidden></span>\n')
+                    query = urlencode({"filter[search]": "Publication fixture"})
+                    path = routes[0][0] + "&" + query
+                    _, html = get(path)
+                    verify(html, "jlms-courses", alternate)
+                    if 'id="joo02-layout-proof"' not in html or "Publication fixture" not in html:
+                        raise RuntimeError("Native override or catalog filter failed")
+                    _, html = get(routes[0][0] + "&" + urlencode({"filter[search]": "SECRET_LESSON_BODY"}))
+                    if "Publication fixture" in html:
+                        raise RuntimeError("Override changed protected search semantics")
+                    checks += 2
+                finally:
+                    override.unlink()
+        finally:
+            style("restore", previous)
+    print(json.dumps({"joo02_native_template_http_checks": checks, "status": "passed",
+                      "scope": "Cassiopeia and installed independent template, public routes and catalog override"}))
