@@ -1,3 +1,10 @@
+## UI-01/02/03 — contratti frontend e personalizzazione
+
+- AC-32/93: ospite, discente e docente, tutte le viste core, due template Joomla indipendenti (uno con moduli laterali), stile essenziale tramite opt-out WAM, override e token globali/per vista. Personalizzare tipografia, superficie, bordo, ombra, raggio, larghezza e gap; verificare che non cambino il template ospitante. Ripetere a 360/768/1280 px, zoom 200%, tastiera e IT/EN.
+- AC-33: percorso con corsi pubblici e riservati; riordinare i record, verificare gli ID stabili dei corsi visibili, label e progress associati, passi riservati anonimi senza ID, stessa numerazione editoriale. Provare gli altri elenchi, aula/quiz, preferenze, form Joomla, due istanze di moduli terzi e assenza di collisioni nel documento. Segnalare separatamente markup di Joomla o estensioni esterne non posseduto da JD Learn; nessuna modifica al core.
+
+Stato: In attesa. Le regressioni automatiche HTTP, statiche e Chromium non certificano la resa di tutti i template e il collaudo Joomla.
+
 ## STU-01/02/03/05 — area personale, aula e preferenze
 
 - STU-01: AC-03/26: account senza corsi, non iniziati, in corso e completati; tutti i motivi di blocco e azioni IT/EN, revoca/ripristino nella stessa sessione. Attestati e attività dettagliate di correzione/ripetizione fuori da questo sottoinsieme.
