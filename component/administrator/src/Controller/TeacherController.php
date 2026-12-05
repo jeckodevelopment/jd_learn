@@ -18,6 +18,14 @@ final class TeacherController extends FormController
         ) {
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
         }
+        if (in_array(strtolower($task), ['save', 'apply', 'cancel'], true)) {
+            if (strtoupper($this->input->getMethod()) !== 'POST') {
+                throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
+            }
+            if (!$this->checkToken('post', false)) {
+                throw new \RuntimeException('JINVALID_TOKEN', 403);
+            }
+        }
         return parent::execute($task);
     }
 

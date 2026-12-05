@@ -24,7 +24,10 @@ final class MailconsentController extends BaseController
     public function request(): void
     {
         $this->app->setHeader('Cache-Control', 'private, no-store', true);
-        if (strtoupper($this->input->getMethod()) !== 'POST' || !$this->checkToken('post', false)) {
+        if (strtoupper($this->input->getMethod()) !== 'POST') {
+            throw new \RuntimeException(Text::_('COM_JLMS_METHOD_NOT_ALLOWED'), 405);
+        }
+        if (!$this->checkToken('post', false)) {
             throw new \RuntimeException(Text::_('JINVALID_TOKEN_NOTICE'), 403);
         }
         $user = $this->app->getIdentity();
@@ -54,6 +57,9 @@ final class MailconsentController extends BaseController
         $this->app->setHeader('Cache-Control', 'no-store', true);
         $this->app->setHeader('Referrer-Policy', 'no-referrer', true);
         $this->app->setHeader('X-Robots-Tag', 'noindex, nofollow', true);
+        if (strtoupper($this->input->getMethod()) !== 'GET') {
+            throw new \RuntimeException(Text::_('COM_JLMS_METHOD_NOT_ALLOWED'), 405);
+        }
         $token = $this->input->getString('token', '');
         $ok = $this->app->bootComponent('com_jlms')->getCourseAnnouncementConsent()->confirm($token);
         $this->app->enqueueMessage(
@@ -68,7 +74,10 @@ final class MailconsentController extends BaseController
         $this->app->setHeader('Cache-Control', 'private, no-store', true);
         $this->app->setHeader('Referrer-Policy', 'no-referrer', true);
         $this->app->setHeader('X-Robots-Tag', 'noindex, nofollow', true);
-        if (strtoupper($this->input->getMethod()) !== 'POST' || !$this->checkToken('post', false)) {
+        if (strtoupper($this->input->getMethod()) !== 'POST') {
+            throw new \RuntimeException(Text::_('COM_JLMS_METHOD_NOT_ALLOWED'), 405);
+        }
+        if (!$this->checkToken('post', false)) {
             throw new \RuntimeException(Text::_('JINVALID_TOKEN_NOTICE'), 403);
         }
 
@@ -84,7 +93,10 @@ final class MailconsentController extends BaseController
     public function revoke(): void
     {
         $this->app->setHeader('Cache-Control', 'private, no-store', true);
-        if (strtoupper($this->input->getMethod()) !== 'POST' || !$this->checkToken('post', false)) {
+        if (strtoupper($this->input->getMethod()) !== 'POST') {
+            throw new \RuntimeException(Text::_('COM_JLMS_METHOD_NOT_ALLOWED'), 405);
+        }
+        if (!$this->checkToken('post', false)) {
             throw new \RuntimeException(Text::_('JINVALID_TOKEN_NOTICE'), 403);
         }
         $user = $this->app->getIdentity();

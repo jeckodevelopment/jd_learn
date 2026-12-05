@@ -21,6 +21,14 @@ final class CourseController extends FormController
         if (in_array(strtolower($task), ['programme', 'programmerules'], true)) {
             $this->registerTask($task, 'save');
         }
+        if (in_array(strtolower($task), ['save', 'apply', 'cancel', 'programme', 'programmerules'], true)) {
+            if (strtoupper($this->input->getMethod()) !== 'POST') {
+                throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
+            }
+            if (!$this->checkToken('post', false)) {
+                throw new \RuntimeException('JINVALID_TOKEN', 403);
+            }
+        }
         return parent::execute($task);
     }
 
