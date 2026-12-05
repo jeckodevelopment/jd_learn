@@ -141,6 +141,9 @@ final class ManualEnrollmentService
             throw new \RuntimeException('COM_JLMS_LEARNING_WINDOW', 403);
         }
         $editionId = (int) $edition->id;
+        if ($this->learning->hasPendingAdmission($userId, $editionId)) {
+            throw new \RuntimeException('COM_JLMS_MANUAL_REQUEST_PENDING', 409);
+        }
         $this->learning->assertEnrollmentScheduleReachable(
             $courseId,
             $versionId,

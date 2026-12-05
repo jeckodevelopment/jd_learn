@@ -67,7 +67,7 @@ final class HtmlView extends BaseHtmlView
             $states = Factory::getApplication()->bootComponent('com_jlms')->getDashboardService()
                 ->catalogStates($actor, Factory::getApplication()->getLanguage()->getTag(), [$courseId]);
             $this->enrollmentState = $states[$courseId] ?? null;
-            if ($this->enrollmentState === null && $this->item['course']->enrollment_mode === 'approval') {
+            if ($this->enrollmentState === null) {
                 $this->pendingApproval = $this->getModel()->hasPendingApproval($courseId, (int) $actor->id);
             }
         }

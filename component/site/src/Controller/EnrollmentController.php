@@ -70,7 +70,8 @@ class EnrollmentController extends BaseController
         } catch (\Throwable $error) {
             $known = ['COM_JLMS_LOGIN_REQUIRED', 'COM_JLMS_LEARNING_DENIED', 'COM_JLMS_LEARNING_WINDOW',
                 'COM_JLMS_RESOURCE_NOT_FOUND', 'COM_JLMS_INVALID_INPUT', 'COM_JLMS_IDEMPOTENCY_CONFLICT',
-                'COM_JLMS_ENROLLMENT_MODE_PENDING', 'COM_JLMS_EDITION_FULL', 'JERROR_LAYOUT_PAGE_NOT_FOUND'];
+                'COM_JLMS_ENROLLMENT_MODE_PENDING', 'COM_JLMS_COURSE_APPROVAL_PENDING',
+                'COM_JLMS_COURSE_ADMISSIONS_CLOSED', 'COM_JLMS_EDITION_FULL', 'JERROR_LAYOUT_PAGE_NOT_FOUND'];
             if (in_array($error->getMessage(), $known, true)) {
                 $code = $error->getCode();
                 throw new \RuntimeException(Text::_($error->getMessage()), in_array($code, [

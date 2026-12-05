@@ -5,8 +5,8 @@
   "ci_run": 46169236261,
   "counts": {
     "Stato implementazione": {
-      "Completata": 97,
-      "Parziale": 128,
+      "Completata": 100,
+      "Parziale": 125,
       "Non iniziata": 24
     },
     "Perimetro 1.0.0": {
@@ -24,8 +24,8 @@
     }
   },
   "implementation_progress": {
-    "percent": 76.52,
-    "development_evidence_floor_percent": 76.52,
+    "percent": 76.64,
+    "development_evidence_floor_percent": 76.64,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -66,11 +66,11 @@
         "label": "Iscrizioni, lezioni e progressi",
         "requirements": 19,
         "weight_percent": 8.88,
-        "development_evidence_floor_percent": 82.89,
+        "development_evidence_floor_percent": 84.21,
         "manual_acceptance_coverage_percent": 5.26,
         "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
-        "unverifiable_criteria": 9,
+        "unverifiable_criteria": 8,
         "unassessed_criteria": 0
       },
       {
@@ -151,7 +151,7 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 76.52
+        "percent": 76.64
       },
       {
         "id": "manual_acceptance",

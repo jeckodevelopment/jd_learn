@@ -1,3 +1,10 @@
+## ISC-01/02/04 — iscrizioni e precedenza degli accessi (PR #1276)
+
+- AC-40/55: con livello autorizzato usare Inizia due volte; verificare una sola iscrizione. Con operatore di corso provare anteprima/conferma manuale, capienza, duplicati e preassegnazione senza gruppi. Revocare il livello fra anteprima e conferma; nessuna ammissione implicita.
+- In modalità approval inviare richiesta; cambiare modalità in auto o explicit con richiesta ancora pendente. Scheda e catalogo mostrano attesa, nessuna ammissione automatica/manuale/preassegnazione o conferma obsoleta; nessuna notifica o ricevuta aggiuntiva. Ripristinare approval e decidere esplicitamente; il destinatario deve ancora avere accesso.
+- AC-11/51: sospendere, riattivare, cancellare un'iscrizione non completata e senza quiz aperti; verificare che scadenza, conclusione, storico e gruppi Joomla restino distinti. Ripetere conferma; nessun evento duplicato.
+- AC-02/60: negare il livello del corso o della lingua contenuto e provare aula diretta, ripresa e completamento; nessuna esposizione di contenuto o modifica progressi. Ripristinare accesso e verificare versione/parent e prerequisiti; anteprime pubbliche Testo/Documento non creano iscrizioni, progressi o attestati. Ripetere IT/EN. Esiti manuali preesistenti ISC-01 conservati; nessun nuovo esito attribuito.
+
 ## STA-01/02/03 — scadenze e precedenza delle autorizzazioni (PR #1275)
 
 - AC-06/51: iniziare un quiz a tempo, leggere scadenza UTC e timer, cambiare fuso utente e ripetere ai cambi d'ora legale; l'istante assegnato e l'esito scaduto non cambiano. Applicare una proroga autorizzata, verificare audit e nuova scadenza.

@@ -529,6 +529,14 @@ if (!$requestUser->bind($requestData) || !$requestUser->save()) {
 }
 $requestUser = new \Joomla\CMS\User\User((int)$requestUser->id);
 $modeBefore = (string)$db->setQuery('SELECT enrollment_mode FROM #__jlms_courses WHERE id=' . $course)->loadResult();
+$manualAdmission = $component->getManualEnrollmentService();
+$requestOwnerId = (int) $requestUser->id;
+$db->setQuery("UPDATE #__jlms_courses SET enrollment_mode='auto' WHERE id=" . $course)->execute();
+$beforePending = $manualAdmission->editor($actor, $course, $requestOwnerId, 'en-GB');
+$staleAdmission = [
+    $course, $requestOwnerId, 'en-GB', 'Stale admission preview', stateKey(),
+    $beforePending['impact']['hash'], true,
+];
 $db->setQuery("UPDATE #__jlms_courses SET enrollment_mode='approval' WHERE id=" . $course)->execute();
 try {
     $requestId = $learning->requestApproval($requestUser, 'en-GB', $course, stateKey());
@@ -556,6 +564,75 @@ try {
         fn()=>$learning->start($requestUser, 'en-GB', $course, stateKey()),
         409,
         'approval is not bypassed by automatic start'
+    );
+    stateDenied(
+        fn() => $manualAdmission->editor($actor, $course, $requestOwnerId, 'en-GB'),
+        409,
+        'ISC-01 approval mode excludes manual admission'
+    );
+    $pendingSnapshot = $db->setQuery('SELECT * FROM #__jlms_enrollment_requests WHERE id=' . $requestId)->loadAssoc();
+    $pendingMail = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_mail_queue')->loadResult();
+    $pendingReceipts = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_manual_enrollments')->loadResult();
+    foreach (['auto', 'explicit'] as $mode) {
+        $db->setQuery('UPDATE #__jlms_courses SET enrollment_mode=' . $db->quote($mode) . ' WHERE id=' . $course)
+            ->execute();
+        stateDenied(
+            fn() => $learning->start($requestUser, 'en-GB', $course, stateKey()),
+            409,
+            'ISC-01 pending request cannot bypass automatic admission after mode change'
+        );
+        stateDenied(
+            fn() => $manualAdmission->editor($actor, $course, $requestOwnerId, 'en-GB'),
+            409,
+            'ISC-01 pending request cannot bypass manual admission after mode change'
+        );
+        stateDenied(
+            fn() => $manualAdmission->editor($actor, $course, $requestOwnerId, 'en-GB', true),
+            409,
+            'ISC-01 pending request cannot bypass opt-in preassignment'
+        );
+        stateDenied(
+            fn() => $manualAdmission->apply($actor, ...$staleAdmission),
+            409,
+            'ISC-01 stale manual confirmation cannot bypass pending request'
+        );
+        $app->loadIdentity($requestUser);
+        try {
+            $courseModel = $factory->createModel('Course', 'Site', ['ignore_request' => true]);
+            $coursesModel = $factory->createModel('Courses', 'Site', ['ignore_request' => true]);
+            stateExpect(
+                $courseModel->hasPendingApproval($course, $requestOwnerId),
+                'ISC-01 course detail retains pending state after mode change'
+            );
+            $cards = [(object) ['id' => $course, 'enrollment_mode' => $mode]];
+            stateExpect(
+                $coursesModel->getCardPendingApprovals($cards, []) === [$course => true],
+                'ISC-01 catalogue card retains pending state after mode change'
+            );
+            $app->loadIdentity($owner);
+            stateExpect(
+                $coursesModel->getCardPendingApprovals($cards, []) === [],
+                'ISC-01 pending request state is not exposed to another account'
+            );
+        } finally {
+            $app->loadIdentity($actor);
+        }
+        stateExpect(
+            $pendingSnapshot === $db->setQuery('SELECT * FROM #__jlms_enrollment_requests WHERE id=' . $requestId)
+                ->loadAssoc(),
+            'ISC-01 failed bypass preserves pending request'
+        );
+    }
+    stateExpect(
+        (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_enrollments WHERE user_id=' . $requestOwnerId .
+            ' AND course_id=' . $course)->loadResult() === 0,
+        'ISC-01 failed bypass creates no enrollment'
+    );
+    stateExpect(
+        (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_mail_queue')->loadResult() === $pendingMail
+            && (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_manual_enrollments')
+                ->loadResult() === $pendingReceipts,
+        'ISC-01 failed bypass creates no notification or receipt'
     );
 } finally {
     $db->setQuery("UPDATE #__jlms_courses SET enrollment_mode=" . $db->quote($modeBefore) . " WHERE id="

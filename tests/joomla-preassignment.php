@@ -150,7 +150,7 @@ if (($argv[2] ?? "") === "retained") {
     exit();
 }
 $users = [];
-foreach (["audit", "race", "stale", "http", "blocked"] as $name) {
+foreach (["audit", "race", "stale", "http", "blocked", "language"] as $name) {
     $u = new \Joomla\CMS\User\User();
     $data = [
         "name" => "CI Preassign " . $name,
@@ -410,12 +410,65 @@ $setLang = static function (int $access, int $published) use ($db, $lang): void 
         ->bind(":id", $id, \Joomla\Database\ParameterType::INTEGER);
     $db->setQuery($q)->execute();
 };
+$languageOnlyLevel = (object) ["title" => "CI ISC restricted language", "ordering" => 0, "rules" => "[8]"];
+$db->insertObject("#__viewlevels", $languageOnlyLevel, "id");
 try {
     $setLang($privateLevel, 1);
     preExpect(
         !$service->editor($manager, $course, (int) $users["audit"]->id, "en-GB", true)["impact"]["has_current_access"],
         "language viewing restriction may be preassigned",
     );
+    // The learner has the course level but not the selected native content language.
+    $setLang((int) $languageOnlyLevel->id, 1);
+    \Joomla\CMS\User\UserHelper::addUserToGroup($id, $group);
+    try {
+        $beforeLanguage = $db->setQuery("SELECT completed_total FROM #__jlms_enrollments WHERE id=" . $eid)
+            ->loadResult();
+        preDenied(
+            fn() => $learning->classroom($owner, "en-GB", $eid, (int) $f["lesson"]),
+            403,
+            "ISC-04 direct classroom respects current content language entitlement",
+        );
+        preDenied(
+            fn() => $learning->complete($owner, "en-GB", $eid, (int) $f["lesson"], bin2hex(random_bytes(16))),
+            403,
+            "ISC-04 direct progress mutation respects current content language entitlement",
+        );
+        preExpect(
+            $beforeLanguage === $db->setQuery("SELECT completed_total FROM #__jlms_enrollments WHERE id=" . $eid)
+                ->loadResult(),
+            "ISC-04 denied language mutation preserves progress",
+        );
+    } finally {
+        \Joomla\CMS\User\UserHelper::removeUserFromGroup($id, $group);
+    }
+    // Approval must recheck the learner's language after the original request.
+    $approvalUser = $users["language"];
+    $approvalUserId = (int) $approvalUser->id;
+    $courseMode = $db->setQuery("SELECT enrollment_mode,language FROM #__jlms_courses WHERE id=" . $course)
+        ->loadAssoc();
+    $approval = $component->getEnrollmentApprovalService();
+    \Joomla\CMS\User\UserHelper::addUserToGroup($approvalUserId, $group);
+    try {
+        $setLang(1, 1);
+        $update("jlms_courses", $course, ["enrollment_mode" => "approval", "language" => "en-GB"]);
+        $requestId = $learning->requestApproval($approvalUser, "en-GB", $course, bin2hex(random_bytes(16)));
+        $setLang((int) $languageOnlyLevel->id, 1);
+        preDenied(
+            fn() => $approval->decide($actor, $course, $requestId, 1, "approved", ""),
+            403,
+            "ISC-01 approval rechecks learner language after request",
+        );
+        preExpect(
+            $db->setQuery("SELECT status FROM #__jlms_enrollment_requests WHERE id=" . $requestId)
+                ->loadResult() === "pending" && $counts($approvalUserId)[1] === 0,
+            "ISC-01 denied approval leaves request pending and grants no enrollment",
+        );
+        $approval->decide($actor, $course, $requestId, 1, "rejected", "Fixture cleanup");
+    } finally {
+        $update("jlms_courses", $course, $courseMode);
+        \Joomla\CMS\User\UserHelper::removeUserFromGroup($approvalUserId, $group);
+    }
     $setLang($privateLevel, 0);
     preDenied(
         fn() => $service->editor($manager, $course, (int) $users["audit"]->id, "en-GB", true),
@@ -424,6 +477,7 @@ try {
     );
 } finally {
     $setLang((int) $lang->access, (int) $lang->published);
+    $db->setQuery("DELETE FROM #__viewlevels WHERE id=" . (int) $languageOnlyLevel->id)->execute();
 }
 $edition = (int) $f["edition"];
 $update("jlms_editions", $edition, ["ends_at" => "2000-01-01 00:00:00"]);

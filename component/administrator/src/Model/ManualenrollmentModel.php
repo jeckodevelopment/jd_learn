@@ -70,6 +70,8 @@ final class ManualenrollmentModel extends FormModel
                         "COM_JLMS_LEARNING_WINDOW",
                         "COM_JLMS_RESOURCE_NOT_FOUND",
                         "COM_JLMS_MANUAL_MODE_PENDING",
+                        "COM_JLMS_MANUAL_REQUEST_PENDING",
+                        "COM_JLMS_COURSE_ADMISSIONS_CLOSED",
                         "JERROR_LAYOUT_PAGE_NOT_FOUND",
                     ],
                     true,
