@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **588**.
+- Implementati: **596**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **170**.
+- Esaminati con esito non verificabile: **162**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -422,37 +422,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/AUTHORING.md#L1-L31](../docs/AUTHORING.md#L1-L31)
   - [tests/joomla-curriculum-builder.php#L1-L30](../tests/joomla-curriculum-builder.php#L1-L30)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `LIFE-02/criterion_01` — Categoria e docenti. Categorie e docenti sono integrati con i modelli nativi e profili associati, ma la copertura completa di assegnazioni/consultazioni per tutte le categorie e i ruoli previsti non è stata attestata.
-  - [docs/TEACHERS.md#L3-L5](../docs/TEACHERS.md#L3-L5)
-  - [component/administrator/src/Application/TeacherProfiles.php#L1-L40](../component/administrator/src/Application/TeacherProfiles.php#L1-L40)
-  - [tests/joomla-teachers.php#L1-L30](../tests/joomla-teachers.php#L1-L30)
-- `LIFE-02/criterion_02` — Non consentire la cancellazione definitiva di una categoria con corsi senza scelta esplicita di ricollocazione, né lasciare riferimenti orfani. Il servizio riallinea categoria, asset ACL nativo e revisione in transazione; la regressione include collisioni e rollback. Restano da attestare tutti gli ingressi nativi di cancellazione definitiva e i casi concorrenti.
-  - [component/administrator/src/Application/CategoryReassignmentService.php#public function inspect](../component/administrator/src/Application/CategoryReassignmentService.php)
-  - [component/administrator/src/Application/CategoryReassignmentService.php#public function reassign](../component/administrator/src/Application/CategoryReassignmentService.php)
-- `LIFE-02/criterion_05` — le assegnazioni operative e il nome già presente in attestati storici sono gestiti separatamente. Le assegnazioni operative e gli snapshot dei docenti nei corsi sono gestiti separatamente nei flussi implementati; non è documentata una prova completa di conservazione del nome storico in ogni ciclo di assegnazione e upgrade.
-  - [component/administrator/src/Application/TeacherProfiles.php#L1-L40](../component/administrator/src/Application/TeacherProfiles.php#L1-L40)
-  - [docs/TEACHERS.md#L1-L14](../docs/TEACHERS.md#L1-L14)
-  - [tests/joomla-course-presentation.php#L179-L190](../tests/joomla-course-presentation.php#L179-L190)
-- `LIFE-03/criterion_01` — Le transizioni del lifecycle core corrispondono alla matrice RELEASE_SCOPE_MATRIX.md. Le regressioni del lotto includono pubblicazione, archiviazione, ripristino e dissociazione privacy dell'identità. Resta il confronto completo di ogni transizione core con RELEASE_SCOPE_MATRIX.md.
-  - [docs/PUBLICATION.md#L27-L27](../docs/PUBLICATION.md#L27-L27)
-  - [docs/RELEASE_SCOPE_MATRIX.md#L1-L25](../docs/RELEASE_SCOPE_MATRIX.md#L1-L25)
-  - [tests/joomla-publication.php#L1-L30](../tests/joomla-publication.php#L1-L30)
-- `LIFE-03/criterion_02` — Le transizioni sono controllate lato server anche tramite richieste dirette. I servizi applicano controlli server-side; le nuove regressioni verificano richieste dirette non autorizzate o obsolete e il divieto di riprendere un'iscrizione dissociata. Non tutte le transizioni core sono attestate.
-  - [component/administrator/src/Application/ManualEnrollmentService.php#L1-L40](../component/administrator/src/Application/ManualEnrollmentService.php#L1-L40)
-  - [tests/manual-enrollment-http.py#L1-L30](../tests/manual-enrollment-http.py#L1-L30)
-  - [docs/RELEASE_SCOPE_MATRIX.md#L1-L25](../docs/RELEASE_SCOPE_MATRIX.md#L1-L25)
-- `LIFE-09/criterion_01` — Le condizioni di accesso core restano coerenti durante le transizioni di lifecycle. La rimozione privacy ricontrolla i vincoli di conservazione sotto lock e dissocia l'identità senza trasferire lo storico; le regressioni verificano l'accesso successivo. Restano da attestare tutte le condizioni di accesso del lifecycle core.
-  - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#L1-L30](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php#L1-L30)
-  - [docs/LEARNING.md#L35-L41](../docs/LEARNING.md#L35-L41)
-  - [docs/RELEASE_SCOPE_MATRIX.md#L1-L25](../docs/RELEASE_SCOPE_MATRIX.md#L1-L25)
-- `LIFE-09/criterion_02` — Le operazioni negate non modificano dati né autorizzazioni. Le regressioni verificano rollback di ricollocazione, transizioni negate e blocchi di conservazione privacy. La prova per tutte le operazioni negate e autorizzazioni non è completa.
-  - [tests/joomla-learning.php#L223-L234](../tests/joomla-learning.php#L223-L234)
-  - [tests/joomla-manual-enrollment.php#L1-L30](../tests/joomla-manual-enrollment.php#L1-L30)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
-- `LIFE-09/criterion_03` — Le eccezioni e i limiti core sono riconciliati con RELEASE_SCOPE_MATRIX.md. I limiti delle transizioni core sono documentati in più guide e nella matrice di release, ma la riconciliazione di tutte le eccezioni richieste non è stata chiusa.
-  - [docs/RELEASE_SCOPE_MATRIX.md#L1-L25](../docs/RELEASE_SCOPE_MATRIX.md#L1-L25)
-  - [docs/PUBLICATION.md#L27-L54](../docs/PUBLICATION.md#L27-L54)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
 - `EDGE-04/criterion_01` — Percorso aggregato. Il servizio aggrega progressi e accesso di un percorso, ma la verifica di tutte le varianti dell'esperienza aggregata e delle relative esclusioni 1.0.0 non è attestata integralmente.
   - [component/administrator/src/Application/PathwayProgress.php#L1-L40](../component/administrator/src/Application/PathwayProgress.php#L1-L40)
   - [component/administrator/src/Application/PathwayService.php#L1-L40](../component/administrator/src/Application/PathwayService.php#L1-L40)
@@ -1394,6 +1363,17 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Model/CourseModel.php#Remove only this item](../component/administrator/src/Model/CourseModel.php)
   - [component/administrator/language/it-IT/com_jlms.ini#COM_JLMS_COURSE_PURGE_CONFIRM](../component/administrator/language/it-IT/com_jlms.ini)
   - [tests/joomla-courses-ui.php#Confirmed purge removes only this course editorial revisions](../tests/joomla-courses-ui.php)
+- `LIFE-02/criterion_01` — Categoria e docenti. Il perimetro software distingue le categorie native dei corsi e le assegnazioni di profili docente senza tassonomia pubblica; i modelli, le proiezioni autorizzate e le regressioni coprono associazioni, accesso e visibilità. Collaudo dei ruoli configurati sul sito separato.
+  - [docs/TEACHERS.md#Le schede pubbliche mostrano il profilo corrente](../docs/TEACHERS.md)
+  - [tests/joomla-teachers.php#Guest only sees authorised public teacher](../tests/joomla-teachers.php)
+  - [tests/joomla-teachers.php#Native course list filters by assigned teacher](../tests/joomla-teachers.php)
+  - [tests/joomla-categories.php#category dependency review includes trashed sources](../tests/joomla-categories.php)
+- `LIFE-02/criterion_02` — Non consentire la cancellazione definitiva di una categoria con corsi senza scelta esplicita di ricollocazione, né lasciare riferimenti orfani. Il servizio richiede la ricollocazione esplicita, sposta record e asset ACL in transazione e aggiorna le revisioni. Il veto preventivo sul modello e sulla tabella Joomla blocca la cancellazione con riferimenti diretti o annidati prima delle mutazioni; le FK impediscono riferimenti orfani. Il plugin di sistema distribuito deve essere attivo.
+  - [component/administrator/src/Application/CategoryReassignmentService.php#public function blocksNativeDeletion](../component/administrator/src/Application/CategoryReassignmentService.php)
+  - [plugins/system/jlmsmenu/src/Extension/Jlmsmenu.php#public function guardCategoryModelDeletion](../plugins/system/jlmsmenu/src/Extension/Jlmsmenu.php)
+  - [plugins/system/jlmsmenu/src/Extension/Jlmsmenu.php#public function guardCategoryTableDeletion](../plugins/system/jlmsmenu/src/Extension/Jlmsmenu.php)
+  - [tests/joomla-categories.php#LIFE-02: native table guard refuses direct deletion before ACL writes](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#LIFE-02: native deletion succeeds after explicit relocation](../tests/joomla-categories.php)
 - `LIFE-02/criterion_03` — Il docente si gestisce tramite profilo e associazione ai corsi, senza tassonomia docente visibile. Il gestore usa profili Joomla specifici e associazioni al corso. La presentazione pubblica proietta i profili autorizzati senza usare un tag come identità del docente.
   - [component/administrator/src/Application/TeacherProfiles.php#public static function assignment](../component/administrator/src/Application/TeacherProfiles.php)
   - [component/administrator/src/Application/TeacherProfiles.php#public static function current](../component/administrator/src/Application/TeacherProfiles.php)
@@ -1402,10 +1382,44 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Model/TeacherModel.php#public function changeStates](../component/administrator/src/Model/TeacherModel.php)
   - [tests/joomla-teachers.php#teacher lifecycle never changes linked Joomla user status](../tests/joomla-teachers.php)
   - [tests/joomla-teachers.php#teacher lifecycle preserves immutable course snapshot](../tests/joomla-teachers.php)
+- `LIFE-02/criterion_05` — le assegnazioni operative e il nome già presente in attestati storici sono gestiti separatamente. Le associazioni operative dei docenti non riscrivono le versioni pubblicate. I nomi già presenti nel documento emesso sono conservati negli snapshot immutabili: la regressione del renderer differito usa il nome docente nel footer congelato e non introduce un nuovo campo dinamico. La rigenerazione legge gli snapshot originali.
+  - [component/administrator/src/Application/TeacherProfiles.php#Live availability gates historical text](../component/administrator/src/Application/TeacherProfiles.php)
+  - [tests/joomla-teachers.php#teacher lifecycle preserves immutable course snapshot](../tests/joomla-teachers.php)
+  - [component/administrator/src/Application/CertificateService.php#Replace only the PDF binary from the original immutable issuance snapshots](../component/administrator/src/Application/CertificateService.php)
+  - [tests/joomla-dashboard.php#LIFE-02/03: historical PDF preserves issued learner name and frozen teacher footer](../tests/joomla-dashboard.php)
+- `LIFE-03/criterion_01` — Le transizioni del lifecycle core corrispondono alla matrice RELEASE_SCOPE_MATRIX.md. La matrice di release esplicita le transizioni incluse: categorie e docenti, pubblicazione/ritiro/archivio/ripristino/cestino, ammissione singola e sospensione/riattivazione, identità e rimozione privacy. Il software mantiene i confini di tali transizioni, senza anticipare operazioni avanzate rinviate; collaudo Joomla separato.
+  - [docs/RELEASE_SCOPE_MATRIX.md#Riconciliazione software LIFE-02/03/09 e LES-01–04](../docs/RELEASE_SCOPE_MATRIX.md)
+  - [tests/joomla-publication-review.php#archive closes both admissions and lesson delivery](../tests/joomla-publication-review.php)
+  - [tests/joomla-enrollment-state.php#individual reactivation gated by course state and delivery](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-preassignment.php#LIFE-03/09: removal detaches identity](../tests/joomla-preassignment.php)
+- `LIFE-03/criterion_02` — Le transizioni sono controllate lato server anche tramite richieste dirette. Le mutazioni core usano guardie lato server di identità, ACL, stato e revisione. Le prove dirette coprono richieste workflow negate o obsolete, ammissione e cambio stato, rimozione privacy e accesso a iscrizioni dissociate; il cambio di nome/email non trasferisce l'identità. Non è un'attestazione di ogni estensione esterna.
+  - [tests/joomla-publication-review.php#LIFE-03: direct transition rejected](../tests/joomla-publication-review.php)
+  - [tests/joomla-enrollment-state.php#direct reactivation rejected for inactive course](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-preassignment.php#EDGE-13: recreated identity cannot open old enrollment](../tests/joomla-preassignment.php)
+  - [tests/joomla-preassignment.php#LIFE-09: detached enrollment is no longer accessible](../tests/joomla-preassignment.php)
+  - [tests/joomla-dashboard.php#LIFE-03: changed account name and email retain ownership](../tests/joomla-dashboard.php)
 - `LIFE-03/criterion_03` — I riferimenti didattici e lo storico sopravvivono alle transizioni consentite. Il lifecycle aggiorna solo stato e gate, e i percorsi di ripristino preservano la versione didattica. La fixture conserva progressi e storico attestati per i corsi inattivi.
   - [component/administrator/src/Model/CourseModel.php#Reversible, atomic bulk lifecycle transitions](../component/administrator/src/Model/CourseModel.php)
   - [tests/joomla-dashboard.php#inactive course keeps owner title](../tests/joomla-dashboard.php)
   - [tests/joomla-dashboard.php#archiving never changes certificate identity](../tests/joomla-dashboard.php)
+- `LIFE-09/criterion_01` — Le condizioni di accesso core restano coerenti durante le transizioni di lifecycle. Le transizioni del perimetro core ricalcolano accesso e disponibilità: categoria e docente non pubblicati, archivio e ripristino a gate chiusi, iscrizione sospesa e identità dissociata. Lo storico degli attestati resta separato dall'accesso alle lezioni. Le policy operative del titolare non sono incluse nel punteggio software.
+  - [docs/RELEASE_SCOPE_MATRIX.md#Riconciliazione software LIFE-02/03/09 e LES-01–04](../docs/RELEASE_SCOPE_MATRIX.md)
+  - [tests/joomla-categories.php#trashing a category hides its course](../tests/joomla-categories.php)
+  - [tests/joomla-publication-review.php#restore never automatically reopens admissions or delivery](../tests/joomla-publication-review.php)
+  - [tests/joomla-enrollment-state.php#suspension denies classroom resume](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-preassignment.php#LIFE-09: detached enrollment is no longer accessible](../tests/joomla-preassignment.php)
+  - [tests/joomla-dashboard.php#certificate availability does not re-enable lessons](../tests/joomla-dashboard.php)
+- `LIFE-09/criterion_02` — Le operazioni negate non modificano dati né autorizzazioni. Nel perimetro core le guardie negano le mutazioni prima della scrittura oppure eseguono rollback atomico; regressioni mirate confrontano record, revisioni, storico e asset ACL per cancellazioni categorie, transizioni, revoca permessi, iscrizioni e rimozione privacy bloccata. Non si presume una verifica esaustiva delle installazioni esterne.
+  - [tests/joomla-categories.php#LIFE-09: direct table denial leaves categories, ACL tree and course links intact](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#LIFE-09: failed category relocation rolls back](../tests/joomla-categories.php)
+  - [tests/joomla-publication-review.php#LIFE-09: denied transition preserves record, version and ACL](../tests/joomla-publication-review.php)
+  - [tests/joomla-enrollment-state.php#blocked state operations preserve history and enrollment](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-smoke.php#Direct privacy erasure ignored pending mail queue](../tests/joomla-smoke.php)
+- `LIFE-09/criterion_03` — Le eccezioni e i limiti core sono riconciliati con RELEASE_SCOPE_MATRIX.md. La matrice di release riconcilia esplicitamente le transizioni incluse, i limiti di conservazione, il veto per dipendenze documentali/job/outbox/mail e la distinzione tra accesso didattico e storico. Privacy, backup, export e retention reali rimangono responsabilità operativa documentata; nessun automatismo fuori perimetro.
+  - [docs/RELEASE_SCOPE_MATRIX.md#Riconciliazione software LIFE-02/03/09 e LES-01–04](../docs/RELEASE_SCOPE_MATRIX.md)
+  - [docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md#Il titolare deve approvare conservazione](../docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md)
+  - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#private function hasRemovalDependencies](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php)
+  - [tests/joomla-preassignment.php#LIFE-09: repeated removal retains original anonymisation date](../tests/joomla-preassignment.php)
 - `EDGE-01/criterion_01` — Catena di accesso. La catena di avvio e aula usa iscrizione Joomla, route protette e controllo server del servizio; il test HTTP apre l'aula autenticata e nega accesso non valido.
   - [docs/LEARNING.md#L17-L23](../docs/LEARNING.md#L17-L23)
   - [tests/learning-http.py#L62-L74](../tests/learning-http.py#L62-L74)
