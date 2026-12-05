@@ -1,3 +1,9 @@
+## EDGE-05/08 — chiusura software candidata 0.70.9-dev
+
+Automatico: `tests/quiz-player.mjs` (ACK illeggibile e retry identico, diniego HTTP non JSON, redirect di sessione, quiz senza timer a risposte immutate, arresto dei nuovi invii dopo revoca); `tests/joomla-quiz-attempts.php`, `tests/quiz-attempts-http.py` (proprietà, revoca, conservazione risposte, timer, grace didattica, CAS/replay e concorrenza); `tests/joomla-video.php`, `tests/video-player.mjs` (unione intervalli, resume, replay/budget temporale, offline). CI candidata completa.
+
+Collaudo manuale Joomla: In attesa. AC-59: perdere livello o bloccare account durante quiz con e senza timer, anche a risposte immutate; confermare diniego e nessuna nuova trasmissione; risposte già salvate conservate; scadenza server chiude solo i tentativi con timer; ripristino richiede ricaricamento. Distinguere scadenza didattica da revoca. AC-81: due schede/dispositivi sullo stesso quiz, salvataggi concorrenti, conflitto e consegna; interrompere la rete durante salvataggio/consegna, ripristinarla e verificare stesso tentativo e nessun doppio accredito; ripetere su video con intervalli sovrapposti, replay, seek e posizione di ripresa più recente. Nessuna garanzia di persistenza dell'ultimo tratto non confermato dopo chiusura/crash e nessuna certificazione di presenza. Nessun esito manuale anticipato.
+
 ## EDGE-01/02 — chiusura software candidata 0.70.8-dev
 
 Automatico: `tests/joomla-learning.php`, `tests/learning-http.py`, `tests/joomla-dashboard.php` (proprietà, revoca, corso/categoria, prerequisiti, certificato con account bloccato); `tests/joomla-publication.php` (anteprima pubblica, identificativi malformati, nessuna mutazione di iscrizioni, progressi, sessioni, tentativi e attestati); `tests/materials-http.py` (allegati esplicitamente pubblici, scope corso/versione, download autorizzato); `tests/joomla-teaching-rules.php` (consultazione senza credito e video senza telemetria di progresso).

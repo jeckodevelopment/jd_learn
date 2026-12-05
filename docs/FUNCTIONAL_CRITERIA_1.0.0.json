@@ -7705,18 +7705,25 @@
       {
         "id": "criterion_01",
         "label": "Concorrenza e disconnessione",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/QUIZ_RUNTIME.md",
+          "component/media/js/quiz.js",
+          "tests/quiz-player.mjs",
           "tests/joomla-quiz-attempts.php",
-          "tests/quiz-player.mjs"
+          "tests/joomla-video.php",
+          "tests/video-player.mjs",
+          "docs/EDGE05_EDGE08_SOFTWARE_CLOSEOUT.md"
         ],
         "review": {
-          "reason": "La suite verifica retry immutabile e processi concorrenti in casi quiz selezionati; la gestione completa di disconnessione e tutte le combinazioni di concorrenza dell'intero core non è attestata.",
+          "reason": "Quiz con tentativo unico, CAS e replay concorrente; il client mantiene UUID e corpo immutabili dopo errore di rete o ACK positivo illeggibile, interrompe invii su diniego non JSON e verifica accesso anche a risposte immutate. Le suite video coprono replay/offline, unione intervalli e ultima posizione confermata; nessuna prova di presenza o garanzia di dati non confermati dopo crash. Collaudo reale multidispositivo/rete AC-81 separato.",
           "references": [
-            "docs/QUIZ_RUNTIME.md#L19-L23",
-            "tests/joomla-quiz-attempts.php#L120-L150",
-            "tests/quiz-player.mjs#L7-L11"
+            "component/media/js/quiz.js#async function quizResponse",
+            "tests/quiz-player.mjs#A committed mutation may lose its JSON acknowledgement",
+            "tests/quiz-player.mjs#An idle untimed attempt must detect revocation",
+            "tests/joomla-quiz-attempts.php#two independent database connections",
+            "tests/joomla-video.php#cross-tab interval union completes exactly",
+            "tests/video-player.mjs",
+            "docs/EDGE05_EDGE08_SOFTWARE_CLOSEOUT.md#EDGE-08"
           ]
         }
       },
