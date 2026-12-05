@@ -8,6 +8,7 @@ final class ModuleController extends CurriculumController
 {
     public function execute($task)
     {
+        $this->app->setHeader('Cache-Control', 'private, no-store', true);
         if (!in_array(strtolower($task), ['save', 'delete', 'reorder', 'duplicate'], true)) {
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
         }

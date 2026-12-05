@@ -16,6 +16,7 @@ final class CategoryreassignmentController extends BaseController
      */
     public function execute($task)
     {
+        $this->app->setHeader('Cache-Control', 'private, no-store', true);
         if (strtolower((string) $task) !== 'reassign') {
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
         }
