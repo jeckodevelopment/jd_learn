@@ -495,6 +495,21 @@ try {
     $app->getDispatcher()->removeListener('onContentPrepare', $courseViewListener);
     $app->getInput()->set('id', $previousCourseViewId);
 }
+// Compare the persisted learning state, not just row counts, around public preview reads.
+$previewLearningState = static function () use ($db): array {
+    $state = [];
+    foreach (
+        ['enrollments', 'lesson_progress', 'progress_sessions', 'attempts', 'certificates',
+            'certificate_documents'] as $table
+    ) {
+        $rows = $db->setQuery('SELECT * FROM #__jlms_' . $table)->loadAssocList();
+        $encoded = array_map(static fn (array $row): string => json_encode($row, JSON_THROW_ON_ERROR), $rows);
+        sort($encoded, SORT_STRING);
+        $state[$table] = hash('sha256', implode("\n", $encoded));
+    }
+    return $state;
+};
+$beforePublicPreview = $previewLearningState();
 $previewCounts = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_enrollments WHERE course_id=' . $course)
     ->loadResult();
 $previewAttemptCounts = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_attempts')->loadResult();
@@ -636,6 +651,17 @@ try {
         'CORE-11 public lesson preview passes only public editorial metadata to content plugins'
     );
 
+    foreach (['course_id' => $course, 'lesson_id' => $lesson] as $key => $validId) {
+        $previewInput->set($key, (string) $validId . 'x');
+        $malformedPreviewRejected = false;
+        try {
+            $previewModel->getItem();
+        } catch (\RuntimeException $error) {
+            $malformedPreviewRejected = $error->getCode() === 404;
+        }
+        pubExpect($malformedPreviewRejected, 'EDGE-02 malformed preview ID cannot select another object');
+        $previewInput->set($key, $validId);
+    }
     $previewInput->set('lesson_id', $lesson + 99999);
     $unavailablePreviewRejected = false;
     try {
@@ -656,6 +682,11 @@ try {
     $previewInput->set('lesson_id', $previousPreviewLessonId);
     $app->loadIdentity($previewIdentity);
 }
+
+pubExpect(
+    $previewLearningState() === $beforePublicPreview,
+    'EDGE-02 public preview reads and rejected requests leave learning and certificate rows unchanged'
+);
 
 $learnerEnrollment = $component->getLearningService()->start($actor, 'en-GB', $course, str_repeat('r', 40));
 $classroom = $component->getLearningService()->classroom($actor, 'en-GB', $learnerEnrollment, $lesson);

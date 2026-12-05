@@ -203,16 +203,21 @@ final class MaterialService
     public function publicLessonPreviewList(int $courseId, int $versionId, int $lessonId): array
     {
         $now = gmdate('Y-m-d H:i:s');
+        $published = 'published';
         $q = $this->db->createQuery()->from('#__jlms_attachments AS a')
             ->innerJoin('#__jlms_assets AS f ON f.id = a.asset_id')
             ->innerJoin(("#__jlms_lessons AS l ON l.id = a.lesson_id AND l.course_version_id "
                 . "= a.course_version_id AND l.kind IN ('text', 'document') AND l.preview = 1"))
+            ->innerJoin(('#__jlms_course_versions AS v ON v.id = a.course_version_id AND '
+                . 'v.course_id = :course AND v.status = :published'))
+            ->innerJoin('#__jlms_courses AS c ON c.id = v.course_id AND c.current_version_id = v.id AND c.state = 1')
             ->where('a.course_version_id = :version')
                 ->where('a.lesson_id = :lesson')
                 ->where('a.preview = 1 AND a.state = 1')
             ->where("f.status = 'ready'")
             ->where(('(a.publish_up IS NULL OR a.publish_up <= :nowUp) AND '
                 . '(a.publish_down IS NULL OR a.publish_down > :nowDown)'))
+            ->bind(':course', $courseId, ParameterType::INTEGER)->bind(':published', $published)
             ->bind(':version', $versionId, ParameterType::INTEGER)->bind(':lesson', $lessonId, ParameterType::INTEGER)
             ->bind(':nowUp', $now)->bind(':nowDown', $now);
         $total = (int) $this->db->setQuery((clone $q)->select('COUNT(*)'))->loadResult();

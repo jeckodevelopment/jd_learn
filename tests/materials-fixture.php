@@ -343,6 +343,20 @@ if ($mode === 'hidden') {
     echo "course hidden\n";
     exit(0);
 }
+if ($mode === 'preview-scope') {
+    $fixture = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
+    $materials = $component->getMaterialService();
+    $courseId = (int) $fixture['course_id'];
+    $versionId = (int) $fixture['version_id'];
+    $lessonId = (int) $fixture['lesson_id'];
+    $valid = $materials->publicLessonPreviewList($courseId, $versionId, $lessonId);
+    $foreign = $materials->publicLessonPreviewList((int) $fixture['foreign_course_id'], $versionId, $lessonId);
+    if ($valid['total'] < 1 || $foreign['total'] !== 0 || $foreign['items'] !== []) {
+        throw new \RuntimeException('EDGE-02 lesson preview list must enforce the current course/version scope');
+    }
+    echo "preview scope passed\n";
+    exit(0);
+}
 if ($mode === 'inspect') {
     $fixture = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
     $rows = $db->setQuery(('SELECT a.id, a.title, a.lesson_id, a.preview, a.asset_id, '
