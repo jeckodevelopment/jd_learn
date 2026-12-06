@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **633**.
+- Implementati: **635**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **125**.
+- Esaminati con esito non verificabile: **123**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -100,13 +100,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CertificateIssuer.php#certificate.available:](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
   - [docs/MAIL_SCHEDULER_SETUP.md#potrebbe essere avvenuta prima del crash](../docs/MAIL_SCHEDULER_SETUP.md)
-- `MAIL-09/delivery_conflict` — Idempotenza completa e backoff su errori SMTP reali. Il dispatcher reclama le righe e applica retry con backoff. I casi di accettazione remota incerta e recupero senza consegna doppia richiedono un trasporto SMTP testato.
-  - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
-  - [component/administrator/src/Infrastructure/MailQueue.php#$delay = min(3600](../component/administrator/src/Infrastructure/MailQueue.php)
-  - [docs/MAIL_SCHEDULER_SETUP.md#potrebbe essere avvenuta prima del crash](../docs/MAIL_SCHEDULER_SETUP.md)
-- `MAIL-10/retention` — Retention e minimizzazione PII in ogni contesto. Il repository contiene riferimenti pertinenti al criterio «Retention e minimizzazione PII in ogni contesto», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [component/administrator/src/Application/MailQueueAuditService.php#L1-L25](../component/administrator/src/Application/MailQueueAuditService.php#L1-L25)
-  - [docs/MAIL_TEMPLATES.md#L1-L25](../docs/MAIL_TEMPLATES.md#L1-L25)
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
@@ -922,10 +915,11 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CourseCommunicationService.php#public function preview](../component/administrator/src/Application/CourseCommunicationService.php)
   - [component/administrator/src/Application/CourseCommunicationService.php#private function activeIds](../component/administrator/src/Application/CourseCommunicationService.php)
   - [component/administrator/src/Application/CourseCommunicationService.php#private function recipient](../component/administrator/src/Application/CourseCommunicationService.php)
-- `MAIL-07/teacher_acl` — Docente limitato al proprio corso e protezione indirizzi. La composizione autorizza il corso con il roster. Per il docente senza gestione generale occorre assegnazione attiva al corso. La lista di composizione rimuove gli indirizzi prima di passare dati al layout.
-  - [component/administrator/src/Application/CourseCommunicationService.php#private function authorized](../component/administrator/src/Application/CourseCommunicationService.php)
-  - [component/administrator/src/Application/CourseCommunicationService.php#unset($row->email)](../component/administrator/src/Application/CourseCommunicationService.php)
+- `MAIL-07/teacher_acl` — Docente limitato al proprio corso e protezione indirizzi. L'ACL di corso è verificata con identità fresca: il docente senza core.manage deve essere assegnato al corso con profilo pubblicato. Il binding usa una variabile stabile e la fixture nativa verifica docente non assegnato, assegnato, corso estraneo e profilo non pubblicato. Il layout di composizione non riceve indirizzi; il worker riapplica l'autorizzazione e filtra i destinatari.
   - [component/administrator/src/Application/EnrollmentRosterService.php#public function course](../component/administrator/src/Application/EnrollmentRosterService.php)
+  - [component/administrator/src/Application/CourseCommunicationService.php#unset($row->email)](../component/administrator/src/Application/CourseCommunicationService.php)
+  - [component/administrator/src/Application/CourseCommunicationService.php#public function process](../component/administrator/src/Application/CourseCommunicationService.php)
+  - [tests/joomla-roster.php#MAIL-07 assigned teacher sees only the authorized course recipients](../tests/joomla-roster.php)
 - `MAIL-08/double_submit` — Controlli su doppio invio, test destinatario e conteggi corretti. Nuova anteprima crea un UUID v4 e lo conserva in sessione per attore/corso; refresh e POST ripetuti riusano la stessa chiave di invio di prova, deduplicata dall'indice univoco dell'outbox. Una nuova anteprima esplicita genera una nuova operazione; destinatario test ristretto all'attore, conteggio e conferma finale indipendenti. CI 0.60.9-dev verde, collaudo Joomla/SMTP ancora da eseguire.
   - [component/administrator/src/Application/CourseMessageMutation.php#public static function create](../component/administrator/src/Application/CourseMessageMutation.php)
   - [component/administrator/src/Controller/CoursemessageController.php#CourseMessageMutation::create()](../component/administrator/src/Controller/CoursemessageController.php)
@@ -933,6 +927,21 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/tmpl/coursemessage/default.php#$mutation=$preview](../component/administrator/tmpl/coursemessage/default.php)
   - [component/administrator/src/Application/CourseCommunicationService.php#CourseMessageMutation::testEventKey](../component/administrator/src/Application/CourseCommunicationService.php)
   - [tests/course-message-idempotency.php#MAIL-08:](../tests/course-message-idempotency.php)
+- `MAIL-09/delivery_conflict` — Idempotenza completa e backoff su errori SMTP reali. Outbox con chiave univoca per evento, presa in carico condizionale su stato, disponibilità e massimo cinque tentativi; retry con backoff e diagnostica minimizzata. Le fixture native verificano il task Joomla con trasporto controllato, retry futuro, replay, tentativo esaurito, redazione terminale e riconciliazione concorrente del claim. Il codice non ritenta automaticamente una riga sending dopo crash. Non esiste garanzia exactly-once sul server SMTP remoto in presenza di esito di trasporto ambiguo; consegna e cron reali sono collaudo operativo.
+  - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [component/administrator/src/Infrastructure/MailQueue.php#where('attempts < 5')](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [component/administrator/src/Application/MailQueueAuditService.php#public function reconcile](../component/administrator/src/Application/MailQueueAuditService.php)
+  - [tests/joomla-smoke.php#MAIL-09 exhausted retry cannot be claimed](../tests/joomla-smoke.php)
+  - [tests/joomla-smoke.php#CORE-19: due retry must use the restored transport exactly once.](../tests/joomla-smoke.php)
+  - [tests/joomla-roster.php#CI parallel SMTP claim](../tests/joomla-roster.php)
+  - [docs/MAIL_SCHEDULER_SETUP.md#potrebbe essere avvenuta prima del crash](../docs/MAIL_SCHEDULER_SETUP.md)
+- `MAIL-10/retention` — Retention e minimizzazione PII in ogni contesto. Conservazione configurabile 1–365 giorni per i dati personali dei record terminali, default tecnico 30 da adeguare alla policy del titolare. Pulizia limitata allo stesso budget Scheduler con condizione atomica di stato/scadenza, preserva chiave evento, esiti e tentativi; esclude pending/retry/sending, redige dati destinatario, note e autore di riconciliazione e dettagli diagnostici non canonici. La UI non offre il recupero del template con recapito redatto e l'UPDATE condizionale impedisce il race. Fixture DB su batch, replay e dati attivi/recenti; privacy Joomla mantiene i suoi controlli. Policy del sito, backup e SMTP non accettati.
+  - [component/administrator/src/Infrastructure/MailQueue.php#public function redactExpiredAudit](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [component/administrator/config.xml#name="mail_audit_retention_days"](../component/administrator/config.xml)
+  - [component/administrator/src/Application/MailQueueAuditService.php#where('recipient_email = :recipient')](../component/administrator/src/Application/MailQueueAuditService.php)
+  - [component/administrator/tmpl/mailqueue/default.php#recipient_masked !== ''](../component/administrator/tmpl/mailqueue/default.php)
+  - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#Preserve non-personal delivery state](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php)
+  - [tests/joomla-smoke.php#MAIL-10 retention must be idempotent](../tests/joomla-smoke.php)
 - `JOO-01/update_server` — Update server e governance di distribuzione release. Il package espone il feed HTTPS. Il workflow separa preparazione, pubblicazione controllata e verifica dell’asset con checksum. Il collaudo dell’aggiornamento reale resta un gate.
   - [packages/pkg_jlms.xml#<updateservers>](../packages/pkg_jlms.xml)
   - [.github/workflows/release.yml#inputs.publish == true](../.github/workflows/release.yml)
