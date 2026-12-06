@@ -119,6 +119,7 @@ final class LocalVideoService
                 'video_transcript',
                 'video_threshold_basis_points',
                 'video_alternative_lesson_id',
+                'video_poster_asset_id',
             ]));
             $params['video_duration_confirmed'] = true;
             $params['local_video'] = $metadata;

@@ -163,6 +163,11 @@ foreach ($item['outline'] as $entry) {
    </aside>
             <?php endif; ?>
    <p id="jlms-player-status" role="status" aria-live="polite"></p>
+            <?php if (!empty($selected->video_poster_attachment_id)) : ?>
+   <img id="jlms-video-poster" class="img-fluid" alt=""
+      src="<?= Route::_('index.php?option=com_jlms&task=attachment.inline&format=raw&id=' .
+        (int) $selected->video_poster_attachment_id . '&enrollment_id=' . (int) $item['enrollment_id']) ?>">
+            <?php endif; ?>
    <div id="jlms-player" class="jlms-player" data-title="<?= $this->escape($selected->title) ?>"></div>
             <?php if ($selected->provider_key === 'youtube' && $selected->completion_rule === 'video_coverage') : ?>
                 <?php $nextVideoLessonAvailable = $nextLesson !== null

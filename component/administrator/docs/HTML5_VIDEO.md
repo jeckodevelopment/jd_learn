@@ -2,6 +2,8 @@
 
 # Video HTML5 locali — incremento 0.8
 
+Il caricamento/sostituzione dell'MP4 mantiene trascrizione, soglia per lezione, alternativa e locandina locale già configurate. La locandina è un'immagine privata dei materiali della stessa lezione, servita mediante il controller inline protetto; viene usata anche dal player HTML5 nativo.
+
 Il provider `plg_jlmsvideo_html5` è incluso nel pacchetto base. Supporta MP4/H.264 a8bit yuv420p con una traccia video e, facoltativamente, una traccia audio AAC. Non effettua transcodifica. Altri container/codec, playlist, video remoti, sottotitoli/trascrizioni gestiti dal componente e CDN/object storage restano da implementare. Questa versione è di sviluppo, non una certificazione per la produzione.
 
 ## Configurazione

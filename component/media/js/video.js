@@ -12,6 +12,7 @@ export class VideoLesson {
     this.queue = []; this.pending = null; this.id = 0; this.sequence = 1; this.stopped = true; this.tracking = true;
     this.chain = Promise.resolve(); this.generation = 0;
     this.status = root.querySelector('#jlms-player-status');
+    this.poster = root.querySelector('#jlms-video-poster');
     this.youtubeFinish = root.querySelector('#jlms-youtube-finish');
     this.youtubeEnded = false;
     this.rateSelect = root.querySelector('#jlms-video-speed');
@@ -195,6 +196,10 @@ export class VideoLesson {
       const player = await adapter.create(this.root.querySelector('#jlms-player'), grant, (event, reason) => this.handleAdapterEvent(event, reason), this.aborter.signal);
       if (this.stopped || generation !== this.generation || !this.allowed()) { await player.destroy(); return; }
       this.player = player;
+      if (this.poster && this.config.provider === 'html5') {
+        const media = this.root.querySelector('#jlms-player').querySelector?.('video');
+        if (media) media.poster = this.poster.src;
+      }
       await this.configurePlaybackSpeed(player);
       await this.configureCaptionLanguage(player);
       // A completed lesson can always be rewatched from the beginning without
@@ -203,6 +208,7 @@ export class VideoLesson {
       if (this.tracking) await this.record('seeked');
       if (this.stopped || generation !== this.generation) return;
       if (this.tracking) { this.sampler = setInterval(() => this.record('position'), 1000); this.schedule(); this.scheduleRenew(); }
+      if (this.poster) this.poster.hidden = true;
       this.message('ready');
     } catch (error) {
       if (generation === this.generation) {
@@ -300,6 +306,7 @@ export class VideoLesson {
     const player = this.player; this.player = null;
     try { await player?.destroy(); } catch { /* Teardown must continue. */ }
     this.root.querySelector('#jlms-player').replaceChildren();
+    if (this.poster) this.poster.hidden = false;
     this.tracking = false;
     const rateControl = this.root.querySelector('#jlms-video-speed-control');
     if (rateControl) rateControl.hidden = true;
