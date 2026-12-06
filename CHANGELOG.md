@@ -1,3 +1,5 @@
+**0.73.7-dev — Diagnostica (PR #1308):** PATCH compatibile. Pannello di recupero massivo richiudibile, campi allineati, indicatore di apertura e badge degli esiti nelle verifiche; procedure suddivise in passi e avvertenze. Permessi e operazioni invariati.
+
 **0.73.6-dev — amministrazione (PR #1307):** PATCH compatibile. Etichetta dedicata alla foto del docente, opzioni dei filtri Corsi e Percorsi tradotte, ritorno alla dashboard dagli Attestati tramite toolbar Joomla. Nessun cambio a filtri, permessi, dati o schema.
 
 **0.73.5-dev — CORE-01/02/03 (PR #1297 candidata):** PATCH compatibile. Rimossi selettore, filtro, colonna e ordinamento categorie docente; rifiutata l'iniezione della categoria tecnica nei salvataggi HTTP. Preservati contenitori, ACL, tag e accesso nativo. Riconciliazione software 6/6; nessuna modifica schema; CI e collaudo Joomla/MFA/provider separati.
