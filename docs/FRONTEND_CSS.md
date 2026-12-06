@@ -354,3 +354,5 @@ La mappa verificabile delle 17 viste pubbliche, dei relativi ID/classi statici e
 
 
 Il modulo GET del catalogo e quello della categoria preservano Itemid e lingua presenti nella rotta generata da Joomla, oltre al perimetro categoria già previsto. L'invio del filtro non deve cambiare il menu attivo o ampliare il perimetro ACL.
+
+La locandina facoltativa `#jlms-video-poster` usa un'immagine privata della lezione; il player la nasconde quando pronto senza coprire i controlli del provider.

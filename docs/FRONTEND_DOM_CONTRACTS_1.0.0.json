@@ -355,6 +355,7 @@
         "jlms-video-alternative",
         "jlms-video-language",
         "jlms-video-language-control",
+        "jlms-video-poster",
         "jlms-video-region",
         "jlms-video-speed",
         "jlms-video-speed-control",
