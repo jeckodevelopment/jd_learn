@@ -1194,3 +1194,7 @@ Riordinare moduli e lezioni tramite trascinamento dei fratelli e comandi utilizz
 | ID | Scenario | Risultato atteso |
 |---|---|---|
 | AC-127 | Creare, modificare, duplicare, spostare ed eliminare elementi dal programma contestuale; aggiungere video/quiz/materiali nel modulo o nella lezione selezionata; riordinare con trascinamento e tastiera, senza JS, con errori/concorrenza e su mobile | Un solo editor richiesto, contesto conservato, ordine persistente o errore con ripristino; input recuperabile; nessuna scrittura da GET, fuori scope, senza ACL/token o sullo storico; programmi pubblicati e risultati invariati; collaudo browser/accessibilità esplicito |
+
+## Addendum approvato 6 dicembre 2026 — requisiti grafici frontend nativo
+
+La prima stabile include il design system e il redesign delle 17 viste e del layout alternativo docente approvati in #1310. I nuovi requisiti UI-08–UI-27 e scenari AC-135–154 sono dettagliati nel [registro UI](../FRONTEND_UI_REQUIREMENTS_1.0.0.md) e nella matrice requisito-test. Restano invariati UI-01–07, le autorizzazioni e il motore didattico; il solo redesign del quiz esistente non introduce funzionalità congelate. Criteri e verifiche sono distinti; nessun esito implementativo o manuale è implicito nella presente approvazione.

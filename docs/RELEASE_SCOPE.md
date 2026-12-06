@@ -12,6 +12,11 @@
 - **Amministrazione intuitiva:** schermate di corsi, programma e docenti conformi ai pattern standard backend Joomla; accesso alle viste native dei campi corso/lezione; lista e form banca domande separati con creazione, duplicazione ed eliminazione delle domande esistenti come eccezione limitata esplicitamente approvata. Navigazione e voci principali di JD Learn nella sidebar Joomla.
 - **Requisiti trasversali di rilascio:** installazione e aggiornamento del pacchetto, ACL, protezione dei dati, privacy/consenso, accessibilità, lingua, affidabilità e documentazione necessarie a usare in sicurezza le funzionalità incluse.
 
+
+## Addendum approvato 6 dicembre 2026 — frontend nativo
+
+Il redesign visuale delle 17 viste e del layout alternativo docente rientra esplicitamente nella 1.0.0: UI-08–UI-27 (Visual-01–09; AC-135–154). [Requisiti grafici UI-08–UI-27](FRONTEND_UI_REQUIREMENTS_1.0.0.md) integra la specifica 1.5 senza riscrivere gli ID precedenti. UI-17 riguarda soltanto la presentazione e l'usabilità del flusso quiz esistente, non lo sblocco di nuovi comportamenti didattici della fase 2. UI-15 non introduce funzionalità avanzate degli attestati. Il completamento implementativo richiede riscontri per ogni criterio; il collaudo visuale è separato.
+
 ## Fase 2: sviluppo sospeso per la prima versione
 
 - **Quiz e banca domande:** le funzionalità didattiche quiz restano congelate. Eccezione approvata l’8 novembre 2026: rendere usabile l’amministrazione della banca esistente con elenco e form separati e azioni di creazione, duplicazione ed eliminazione, usando i pattern standard Joomla (AC-131). Nessun nuovo tipo di domanda, comportamento di valutazione o flusso studente rientra nell’eccezione. Il codice esistente si conserva; restano ammesse correzioni di blocchi, sicurezza e integrità.

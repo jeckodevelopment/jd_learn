@@ -1,3 +1,7 @@
+## RF-2026-12-06 — redesign frontend nativo
+
+Decisione del committente: rendere il frontend approvato in #1310 un obbligo esplicito della release stabile, separato dai contratti UI-01–07. Aggiunti UI-08–UI-27 (Visual-01–09; AC-135–154), 69 criteri software inizialmente non esaminati. Nessun criterio preesistente cancellato, nessun esito CI o manuale attribuito. La baseline grafica è [Requisiti grafici UI-08–UI-27](FRONTEND_UI_REQUIREMENTS_1.0.0.md). Il quiz resta limitato alla UI del motore esistente. 
+
 # Registro delle modifiche ai requisiti
 
 ## STAB-02 — Banca domande: filtri e intestazione azioni (PR #194)
