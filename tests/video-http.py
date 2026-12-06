@@ -96,7 +96,9 @@ try:
   video_error(csrf_denied,'JINVALID_TOKEN')
   expect(json.loads(csrf_denied)['success'] is False,'HTTP-06 CSRF failure is JSON for video '+operation)
  bad=dict(fields);bad.pop(options['token']);request(student,options['urls']['playback'],bad,expected=403)
- bad=dict(fields);bad['consent']='0';_,consent_denied=request(student,options['urls']['playback'],bad,expected=403)
+ bad = dict(fields)
+ bad['consent'] = '0'
+ _, consent_denied = request(student, options['urls']['playback'], bad, expected=403)
  video_error(consent_denied,'COM_JLMS_VIDEO_CONSENT_REQUIRED')
  _,body=request(student,options['urls']['playback'],fields);grant=json.loads(body)['data']
  expect(grant['provider']=='youtube' and grant['options']['reference']=='dQw4w9WgXcQ','Authorised consent POST returns safe playback descriptor')
