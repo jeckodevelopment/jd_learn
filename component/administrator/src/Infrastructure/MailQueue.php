@@ -632,15 +632,24 @@ final class MailQueue
         } catch (\Throwable) {
             return false;
         }
-        if ($enrollmentId < 1) {
+        $courseId = (int) ($row->course_id ?? 0);
+        $recipientId = (int) ($row->recipient_user_id ?? 0);
+        $email = (string) ($row->recipient_email ?? '');
+        $eventKey = (string) ($row->event_key ?? '');
+        if ($enrollmentId < 1 || $courseId < 1 || $recipientId < 1 || $eventKey === '') {
             return false;
         }
         $query = $this->db->createQuery()->select('e.id')->from('#__jlms_enrollments AS e')
             ->innerJoin('#__jlms_editions AS ed ON ed.id = e.edition_id')
             ->innerJoin('#__users AS u ON u.id = e.user_id')->where('e.id = :id')->where("e.status = 'active'")
             ->where('e.completed_at IS NULL')->where('u.block = 0')->where('LOWER(u.email) = LOWER(:email)')
+            ->where('e.course_id = :course')->where('e.user_id = :recipient')
             ->where('COALESCE(e.ends_at, ed.ends_at) > UTC_TIMESTAMP(6)')
-            ->bind(':id', $enrollmentId, ParameterType::INTEGER)->bind(':email', (string) $row->recipient_email);
+            ->where("SHA2(CONCAT('course.expiring:', e.id, ':', COALESCE(e.ends_at, ed.ends_at)), 256) = :eventKey")
+            ->bind(':id', $enrollmentId, ParameterType::INTEGER)
+            ->bind(':course', $courseId, ParameterType::INTEGER)
+            ->bind(':recipient', $recipientId, ParameterType::INTEGER)
+            ->bind(':eventKey', $eventKey)->bind(':email', $email);
         return (bool) $this->db->setQuery($query)->loadResult();
     }
 

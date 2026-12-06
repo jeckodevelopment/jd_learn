@@ -58,7 +58,7 @@ final class MailPreferences
      */
     public static function noticePreferenceSql(string $event, bool $globalEnabled): string
     {
-        if (!in_array($event, ['lesson_release', 'course_update'], true)) {
+        if (!in_array($event, ['lesson_release', 'course_update', 'expiry'], true)) {
             throw new \InvalidArgumentException('COM_JLMS_MAIL_PREFERENCE_INVALID');
         }
         $raw = "COALESCE(NULLIF(c.params_json, ''), '{}')";

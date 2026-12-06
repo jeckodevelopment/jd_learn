@@ -239,7 +239,7 @@ La PR #338 è integrata: la coda salva un messaggio generico, la vista di audit 
 
 ## MAIL-04 — promemoria operativo scadenza corso
 
-Il template `com_jlms.course.expiring` usa il mailer globale e i Mail Templates nativi Joomla. È inviato una sola volta per iscrizione e scadenza, soltanto se la funzione è abilitata globalmente e l’override del corso lo consente. La soglia è configurabile tra 1 e 30 giorni (default 3); la funzione è disabilitata globalmente per impostazione predefinita. Il task di invio ri-verifica che l’iscrizione sia ancora attiva, incompleta e non scaduta prima della consegna. Variabili: `{NAME}`, `{COURSE}`, `{COURSE_ENDS_AT}`, `{COURSE_URL}`, `{SITENAME}`.
+Il template `com_jlms.course.expiring` usa il mailer globale e i Mail Templates nativi Joomla. È inviato una sola volta per iscrizione e scadenza, se la preferenza effettiva lo consente: l’impostazione globale è il valore predefinito e l’override esplicito del corso prevale. La soglia è configurabile tra 1 e 30 giorni (default 3); la funzione è disabilitata globalmente per impostazione predefinita. Il task di invio ri-verifica che l’iscrizione sia ancora attiva, incompleta e non scaduta prima della consegna; verifica inoltre corso, identità del destinatario e corrispondenza della scadenza con l’evento accodato. Una scadenza modificata rende obsoleto il messaggio precedente. Variabili: `{NAME}`, `{COURSE}`, `{COURSE_ENDS_AT}`, `{COURSE_URL}`, `{SITENAME}`.
 
 
 ## Accesso rapido ai modelli dalla dashboard JD Learn

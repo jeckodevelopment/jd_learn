@@ -1271,7 +1271,7 @@ foreach ($events as $event) {
     }
 }
 // MAIL-03: discovery predicates must match the PHP decision on both DB engines.
-foreach (['lesson_release', 'course_update'] as $event) {
+foreach (['lesson_release', 'course_update', 'expiry'] as $event) {
     $cases = [
         null, '', '{}', '[]', 'null', '{"mail_preferences":null}',
         '{"mail_preferences":"invalid"}', '{"mail_preferences":true}',
@@ -1326,6 +1326,37 @@ foreach ([true, false] as $globallyEnabled) {
         if ($allowed !== $expected) {
             throw new \RuntimeException('CORE-18/19 expiry SQL disagrees with course override semantics');
         }
+    }
+}
+// MAIL-04: run the actual discovery window against a fixed UTC microsecond
+// clock on the disposable Joomla MySQL/MariaDB connection.
+$window = new \ReflectionMethod(
+    \Jlms\Component\Jlms\Administrator\Application\CourseExpiryReminderService::class,
+    'deadlineWindowSql'
+);
+$reference = "CAST('2026-01-15 12:00:00.000000' AS DATETIME(6))";
+$cases = [
+    [3, null, null, false],
+    [3, '2026-01-15 11:59:59.999999', null, false],
+    [3, '2026-01-15 12:00:00.000000', null, false],
+    [3, '2026-01-15 12:00:00.000001', null, true],
+    [3, null, '2026-01-18 12:00:00.000000', true],
+    [3, '2026-01-18 12:00:00.000001', '2026-01-16 12:00:00.000000', false],
+    [3, '2026-01-16 12:00:00.000000', '2026-01-20 12:00:00.000000', true],
+    [0, '2026-01-16 12:00:00.000000', null, true],
+    [0, '2026-01-16 12:00:00.000001', null, false],
+    [31, '2026-02-14 12:00:00.000000', null, true],
+    [31, '2026-02-14 12:00:00.000001', null, false],
+];
+foreach ($cases as [$days, $enrollmentEnd, $editionEnd, $expected]) {
+    $sql = str_replace('UTC_TIMESTAMP(6)', $reference, $window->invoke(null, $days));
+    $enrollmentLiteral = $enrollmentEnd === null ? 'NULL' : $db->quote($enrollmentEnd);
+    $editionLiteral = $editionEnd === null ? 'NULL' : $db->quote($editionEnd);
+    $query = 'SELECT CASE WHEN (' . $sql . ') THEN 1 ELSE 0 END'
+        . ' FROM (SELECT CAST(' . $enrollmentLiteral . ' AS DATETIME(6)) AS ends_at) AS e'
+        . ' CROSS JOIN (SELECT CAST(' . $editionLiteral . ' AS DATETIME(6)) AS ends_at) AS ed';
+    if ((bool) $db->setQuery($query)->loadResult() !== $expected) {
+        throw new \RuntimeException('MAIL-04 expiry window boundary mismatch');
     }
 }
 $managerNotice = new \Jlms\Component\Jlms\Administrator\Application\EnrollmentManagerNotice($db);
