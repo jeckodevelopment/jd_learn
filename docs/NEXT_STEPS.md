@@ -1,3 +1,5 @@
+**CORE-01/02/03 — PR #1297 candidata:** 6/6 criteri software; verificare CI completa prima del merge. Collaudare AC-19/22/25/38/60/121/125 su Joomla con gerarchie, lingua, ACL, profili docente preesistenti, MFA/provider e revoca/ripristino accessi; proseguire con i residui effettivi della baseline.
+
 **CFG-05/06 — PR #1296 candidata:** 4/4 criteri software; verificare la matrice CI completa prima del merge. Collaudare AC-93 e AC-132 e le verifiche ambientali nei gate tecnici (installazione, sicurezza, WCAG, provider, prestazioni). Proseguire con i residui effettivi della baseline.
 
 **CFG-01/02/03/04 — PR #1295 candidata:** riconciliazione 8/8; eseguire CI completa prima del merge. Collaudare AC-61/80, AC-48/71, AC-30/52/84 e AC-93 su Joomla come in QA_TESTBOOK, mantenendo separata l'accettazione. Proseguire con i residui effettivi della baseline.
