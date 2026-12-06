@@ -131,29 +131,39 @@
       "service": "Layout e override",
       "decision": "native",
       "rationale": "Joomla carica layout e template override; JD Learn espone classi e asset specifici",
-      "remaining_verification": "Override di ogni vista e modulo distribuito",
+      "remaining_verification": "Collaudo manuale dei template reali e viewport AC-21/34; software coperto dalla CI Joomla.",
       "implementation_evidence": [
         "component/media/css/site.css",
         "docs/FRONTEND_CSS.md",
-        "tests/secdev02-core-native-contracts.py"
+        "tests/secdev02-core-native-contracts.py",
+        "tests/core05-native-override-loader.php",
+        "tests/associations-http.py",
+        "tests/learning-http.py",
+        "tests/core05-06-upgrade-overrides.py"
       ],
       "automated_test_evidence": [
-        "tests/secdev02-core-native-contracts.py"
+        "tests/secdev02-core-native-contracts.py",
+        "tests/core05-native-override-loader.php",
+        "tests/associations-http.py",
+        "tests/learning-http.py",
+        "tests/core05-06-upgrade-overrides.py"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "layout_coverage"
-        ],
+        "reviewed_on": "2026-12-06",
+        "pending_criteria": [],
         "existing_automated_evidence": [
           "tests/frontend-css-contract.py",
           "tests/frontend-dom-runtime.py",
           "tests/secdev02-core05-overrides-inventory.py",
-          "tests/secdev02-core05-layout-inventory.py"
+          "tests/secdev02-core05-layout-inventory.py",
+          "tests/core05-native-override-loader.php",
+          "tests/associations-http.py",
+          "tests/learning-http.py",
+          "tests/core05-06-upgrade-overrides.py"
         ],
-        "acceptance_mode": "ci_plus_site",
-        "assessment": "partial_test_coverage",
-        "limitation": "Override di ogni vista e modulo distribuito"
+        "acceptance_mode": "code_complete_site_pending",
+        "assessment": "code_criteria_implemented",
+        "limitation": "Collaudo manuale dei template reali e viewport AC-21/34; software coperto dalla CI Joomla."
       }
     },
     {
@@ -161,28 +171,41 @@
       "service": "Lingue",
       "decision": "native",
       "rationale": "Language e language override Joomla rendono l'interfaccia localizzabile; JD Learn fornisce stringhe IT/EN",
-      "remaining_verification": "Copertura totale stringhe e messaggi",
+      "remaining_verification": "Collaudo manuale AC-20/62 di lingua e override, SMTP e modelli personalizzati sul sito reale.",
       "implementation_evidence": [
         "component/administrator/language/it-IT/com_jlms.ini",
         "component/site/language/en-GB/com_jlms.ini",
-        "tests/secdev02-core-native-contracts.py"
+        "tests/secdev02-core-native-contracts.py",
+        "component/administrator/src/Infrastructure/MailTemplateInstaller.php",
+        "component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php",
+        "component/administrator/src/Infrastructure/CertificatePdf.php",
+        "tests/mail-template-variables.php",
+        "tests/joomla-associations.php",
+        "tests/certificate-pdf.php",
+        "tests/core05-06-upgrade-overrides.py"
       ],
       "automated_test_evidence": [
-        "tests/secdev02-core-native-contracts.py"
+        "tests/secdev02-core-native-contracts.py",
+        "tests/mail-template-variables.php",
+        "tests/joomla-associations.php",
+        "tests/certificate-pdf.php",
+        "tests/core05-06-upgrade-overrides.py"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "strings"
-        ],
+        "reviewed_on": "2026-12-06",
+        "pending_criteria": [],
         "existing_automated_evidence": [
           "tests/secdev02-core06-locale-integrity.py",
           "tests/secdev02-core-native-contracts.py",
-          "tests/secdev02-core06-runtime-keys.py"
+          "tests/secdev02-core06-runtime-keys.py",
+          "tests/mail-template-variables.php",
+          "tests/joomla-associations.php",
+          "tests/certificate-pdf.php",
+          "tests/core05-06-upgrade-overrides.py"
         ],
-        "acceptance_mode": "ci_plus_site",
-        "assessment": "partial_test_coverage",
-        "limitation": "Copertura totale stringhe e messaggi"
+        "acceptance_mode": "code_complete_site_pending",
+        "assessment": "code_criteria_implemented",
+        "limitation": "Collaudo manuale AC-20/62 di lingua e override, SMTP e modelli personalizzati sul sito reale."
       }
     },
     {

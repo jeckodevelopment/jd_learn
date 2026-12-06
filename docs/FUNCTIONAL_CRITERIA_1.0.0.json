@@ -4025,8 +4025,8 @@
           "reason": "PR #1306: il loader nativo Joomla ha risolto tutti i 53 layout distribuiti (22 site, 31 administrator, inclusi quattro partial condivisi) in tutte le quattro configurazioni PHP/database, run #47693296270. Le prove HTTP di scheda e aula preservano il confine ACL e il fallback. PR #1311 aggiunge la regressione di persistenza di due template override e quattro Language Overrides dopo l'upgrade reale del package; prova candidata richiesta prima del merge. Nessun modulo autonomo distribuito. Le personalizzazioni del template effettivo e il collaudo visivo manuale AC-21/34 rimangono separati.",
           "references": [
             "tests/core05-native-override-loader.php#CORE-05 native Joomla layout override verified",
-            "tests/associations-http.py#CORE05",
-            "tests/learning-http.py#CORE05",
+            "tests/associations-http.py#CORE-05 native course override",
+            "tests/learning-http.py#CORE-05 native classroom override retains owner content",
             "tests/core05-06-upgrade-overrides.py#all six native overrides survived the actual package update",
             "docs/SECDEV_02_CORE05_LAYOUT_INVENTORY_1.0.0.json#joomla_override_contract"
           ]

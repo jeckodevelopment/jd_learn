@@ -20,16 +20,6 @@ ROOT = Path(__file__).resolve().parents[1]
 # reviewed against merged native Joomla / HTTP integration regressions.
 # format: source file, ((executable test, exact scenario marker), ...)
 CASES = {
-    "CORE-05/layout_coverage": (
-        "component/media/css/site.css",
-        ("tests/secdev02-core05-layout-inventory.py", "layout inventory drift"),
-        ("tests/secdev02-core05-layout-inventory.py", "module layout inventory drift"),
-    ),
-    "CORE-06/strings": (
-        "component/site/language/it-IT/com_jlms.ini",
-        ("tests/secdev02-core06-runtime-keys.py", "missing literal UI key"),
-        ("tests/secdev02-core06-runtime-keys.py", "static_joined_keys("),
-    ),
     "CORE-07/menu_matrix": (
         "component/site/src/Controller/DisplayController.php",
         ("tests/categories-http.py", "CORE-07: explicit menu Itemid selects the authorised English category"),
@@ -53,6 +43,20 @@ CASES = {
         "component/administrator/src/Model/CourseModel.php",
         ("tests/joomla-courses-ui.php", "CORE-20: malformed admin filter and total fail closed: "),
         ("tests/joomla-courses-ui.php", "CORE-20: clearing malformed filter restores valid list and total: "),
+    ),
+}
+# Reconciled software criteria retain executable evidence; site QA remains separate.
+COMPLETED_CASES = {
+    "CORE-05/layout_coverage": (
+        "component/media/css/site.css",
+        ("tests/core05-native-override-loader.php", "CORE-05 native Joomla layout override verified"),
+        ("tests/core05-06-upgrade-overrides.py", "all six native overrides survived the actual package update"),
+    ),
+    "CORE-06/strings": (
+        "component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php",
+        ("tests/mail-template-variables.php", "CORE-06 missing native localized mail default"),
+        ("tests/joomla-associations.php", "CORE-06 native default mail language resolution verified in IT/EN"),
+        ("tests/certificate-pdf.php", "CORE-06 frozen heading"),
     ),
 }
 # CORE-23 software evidence is reconciled by PR #1244. Its real-plugin
@@ -103,8 +107,8 @@ def inspect(root: Path, cases: dict = CASES,
         errors.append("Historical residual ledger differs from the canonical CORE inventory")
     if set(cases) & set(external) or set(cases) | set(external) != set(expected):
         errors.append("Every pending CORE criterion must be assigned to development or site exactly once")
-    if len(cases) != 6 or len(external) != 4:
-        errors.append("Technical/site separation must be reviewed: expected 6/4")
+    if len(cases) != 4 or len(external) != 4:
+        errors.append("Technical/site separation must be reviewed: expected 4/4")
     if {x["id"] for x in criteria["requirements"]["SECDEV-02"]} != EXPECTED_SECDEV:
         errors.append("SECDEV-02 general criteria inventory drifted")
     if any(x["status"] != "unverifiable" for x in criteria["requirements"]["SECDEV-02"][:3]):
@@ -123,7 +127,12 @@ def inspect(root: Path, cases: dict = CASES,
         if gate not in workflow:
             errors.append("Mandatory API, PSR-12, package or CORE CI gate absent: " + gate)
 
-    for key, evidence in cases.items():
+    for key in COMPLETED_CASES:
+        service, criterion = key.split("/", 1)
+        unit = next((u for u in criteria["requirements"][service] if u["id"] == criterion), {})
+        if unit.get("status") != "implemented" or key in expected:
+            errors.append(f"{key}: reconciled software criterion not implemented")
+    for key, evidence in {**cases, **COMPLETED_CASES}.items():
         source, *tests = evidence
         if len(tests) < 2 or len(set(tests)) != len(tests):
             errors.append(f"{key}: at least two distinct technical scenarios are required")
@@ -166,10 +175,10 @@ def self_test() -> None:
     failures, _ = inspect(ROOT)
     assert not failures, failures
     evidence = deepcopy(CASES)
-    evidence["CORE-05/layout_coverage"] = (
-        evidence["CORE-05/layout_coverage"][0],
-        ("tests/secdev02-core05-layout-inventory.py", "NONEXISTENT_CORE_ASSERTION"),
-        evidence["CORE-05/layout_coverage"][2],
+    evidence["CORE-07/menu_matrix"] = (
+        evidence["CORE-07/menu_matrix"][0],
+        ("tests/categories-http.py", "NONEXISTENT_CORE_ASSERTION"),
+        evidence["CORE-07/menu_matrix"][2],
     )
     assert any("scenario missing" in x for x in inspect(ROOT, evidence)[0])
     evidence = deepcopy(CASES)
