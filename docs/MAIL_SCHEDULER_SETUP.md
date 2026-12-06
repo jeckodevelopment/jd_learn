@@ -40,6 +40,22 @@ La dashboard espone anche un pannello Stato delle attività pianificate JD Learn
 
 Il controllo descrive l'ultima esecuzione, **non** dimostra consegna SMTP né disponibilità del runner Joomla (CLI/cron o Lazy Scheduler). La configurazione del trasporto e dell'esecuzione è esterna a JD Learn.
 
+## Prima configurazione delle attività JD Learn
+
+In **JD Learn → Diagnostica del componente → Stato delle attività pianificate** trovi lo stato effettivo delle istanze Joomla e le frequenze iniziali suggerite. La schermata è in sola lettura. Non crea attività, non modifica eventuali schedulazioni personalizzate e non avvia routine. Solo il task email viene preconfigurato dal pacchetto completo, a 5 minuti e in stato disabilitato.
+
+1. In **Sistema → Plugin** verifica che **Task - JD Learn** sia abilitato. In **Sistema → Attività pianificate** riusa l’istanza del tipo che ti serve; non duplicare quella esistente. Crea le altre istanze soltanto se usi la funzione corrispondente.
+2. Scegli la frequenza e abilita ogni istanza in Joomla dopo aver verificato i prerequisiti:
+
+| Tipo | Scopo e frequenza di partenza |
+| --- | --- |
+| `jlms.quiz.expire` | Chiude i quiz scaduti. Ogni minuto sui siti che usano quiz a tempo. |
+| `jlms.materials.cleanup` | Pulisce i file privati orfani. Una volta al giorno, dopo controlli di storage, conservazione e backup. |
+| `jlms.mail.dispatch` | Invia notifiche in coda. Ogni 5 minuti dopo un test del trasporto email di Joomla. |
+| `jlms.certificates.recovery` | Elabora i job di recupero in coda. Ogni 5 minuti se usi il recupero massivo, dopo verifica dello storage protetto e dei backup. |
+
+3. Controlla la configurazione dell’esecutore Joomla e torna in Diagnostica per verificare prossima e ultima esecuzione. Le frequenze sono suggerimenti, non impostazioni applicate sul sito. Per eseguire le attività senza dipendere dagli accessi al sito, configura il runner CLI/cron nativo Joomla.
+
 ## Collaudo manuale obbligatorio
 
 1. Installare il pacchetto completo su Joomla 6 pulito: verificare un solo task `jlms.mail.dispatch` disabilitato, frequenza 5 minuti, senza invii spontanei.
