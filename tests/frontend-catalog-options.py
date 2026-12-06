@@ -270,3 +270,13 @@ assert 'name="limitstart"' not in category_layout.split('id="jlms-category-catal
 assert 'name="limitstart"' not in template.split('id="jlms-catalog-filters"')[1].split("</form>")[0]
 assert "setState('list.start', max(0, Factory::getApplication()->getInput()->getInt('limitstart', 0)))" in model
 assert "subcategories_limitstart" in category_view
+
+# Visual-02: native filter disclosure and menu heading remain presentation only.
+assert 'class="jlms-catalog-disclosure"' in template
+assert "$this->filtersActive ? ' open' : ''" in template
+assert '$this->escape($this->pageHeading)' in template
+assert "get('page_heading', '')" in view
+assert "(string) $menu->title" in view
+assert 'aspect-ratio: 16 / 9' in css
+assert '.jlms-course-card__action' in css and 'margin-block-start: auto' in css
+assert 'jlms-teacher-avatar--fallback' in template

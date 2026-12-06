@@ -121,6 +121,11 @@ window.addEventListener('load', () => {
         && avatarStyle.width === avatarStyle.height
         && avatarStyle.display === 'inline-grid';
     fallback.remove();
+    const disclosure = view.querySelector('.jlms-catalog-disclosure');
+    const activeDisclosure = disclosure && disclosure.open;
+    const cover = card.querySelector('.jlms-course-card__cover');
+    const coverRect = cover && cover.getBoundingClientRect();
+    const coverOk = !!coverRect && Math.abs(coverRect.width / coverRect.height - 16 / 9) < 0.03;
     const filter = view.querySelector('#jlms-catalog-search');
     filter.focus({preventScroll: true});
     const query = new URLSearchParams(location.search).get('filter[search]');
@@ -151,7 +156,7 @@ window.addEventListener('load', () => {
     hostControl.remove();
     const host = document.getElementById('joo02-sidebar');
     const alternate = !!document.getElementById('joo02-template');
-    const ok = primitiveOk && avatarOk && formOk && nativeOk && hostOk && view.scrollWidth <= view.clientWidth + 2
+    const ok = activeDisclosure && coverOk && primitiveOk && avatarOk && formOk && nativeOk && hostOk && view.scrollWidth <= view.clientWidth + 2
         && card.getBoundingClientRect().width <= view.clientWidth + 2
         && (!alternate || (style.color === 'rgb(18, 52, 86)'
             && cardStyle.backgroundColor === 'rgb(234, 241, 248)'
@@ -245,10 +250,15 @@ def run(root, get, course_url):
                             "echo '<span id=\"joo02-essential-proof\" hidden></span>'; } ?>\n"
                             + BROWSER_PROBE
                         )
+                    _, initial = get(routes[0][0])
+                    if not re.search(r'<details class="jlms-catalog-disclosure">', initial):
+                        raise RuntimeError("Visual-02: default catalogue filters must be collapsed")
                     query = urlencode({"filter[search]": "Publication fixture"})
                     path = routes[0][0] + "&" + query
                     page_url, html = get(path)
                     verify(html, "jlms-courses", alternate)
+                    if not re.search(r'<details class="jlms-catalog-disclosure" open>', html):
+                        raise RuntimeError("Visual-02: active search must open catalogue filters")
                     if 'id="joo02-layout-proof"' not in html or "Publication fixture" not in html:
                         raise RuntimeError("Native override or catalog filter failed")
                     _, html = get(routes[0][0] + "&" + urlencode({"filter[search]": "SECRET_LESSON_BODY"}))

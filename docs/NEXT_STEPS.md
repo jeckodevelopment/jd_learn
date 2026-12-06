@@ -1,4 +1,4 @@
-**Visual-02 — candidata:** verificare UI-09 e UI-10 su codice e CI completa; mantenere AC-136/137 separati. Dopo integrazione e riconciliazione procedere a Visual-03 (UI-11/12).
+**Visual-02 — candidata #1315:** verificare UI-09 e UI-10 su codice e CI completa; mantenere AC-136/137 separati. Dopo integrazione e riconciliazione procedere a Visual-03 (UI-11/12).
 
 **CORE-04/05/06 — PR #1311 candidata:** 7/7 criteri implementativi riconciliati. Verificare CI integrale del candidato e mantenere il collaudo manuale AC-49/61/123, AC-21/34, AC-20/62 separato; nessun esito nuovo anticipato.
 
