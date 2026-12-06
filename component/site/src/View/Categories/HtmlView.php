@@ -26,7 +26,7 @@ final class HtmlView extends BaseHtmlView
             CategoryNavigationHelper::addPath((int) $this->parent->id);
         }
         $this->getDocument()->setTitle($this->parent ? $this->parent->title : Text::_('COM_JLMS_CATEGORIES'));
-        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.site');
+        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         parent::display($tpl);
     }
 }
