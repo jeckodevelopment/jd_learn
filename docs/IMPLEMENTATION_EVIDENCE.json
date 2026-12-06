@@ -1,5 +1,5 @@
 {
-  "audited_at": "2026-12-03",
+  "audited_at": "2026-12-06",
   "product": "JD Learn",
   "current_implementation_estimate": {
     "percent": 80.06,
@@ -12,23 +12,23 @@
       "requirements_passed": 0,
       "requirements_failed": 0,
       "coverage_percent": 4.67,
-      "fully_accepted_percent": 0.0
+      "fully_accepted_percent": 0
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
   },
-  "version": "0.66.0-dev",
-  "code_baseline": "80e2160f5680e76d0e4802cb14e4f38e19b0004a",
+  "version": "0.73.0-dev",
+  "code_baseline": "60b070c0d02df8117a25d4927250e0be11d28fab",
   "baseline": "docs/specifications/Matrice_requisiti_test_LMS_1.0.csv",
   "specification": "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
   "ci": {
-    "run_id": 47230042004,
-    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47230042004",
+    "run_id": 47657283951,
+    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47657283951",
     "status": "completed",
     "conclusion": "success",
     "standard_jobs": 4,
-    "tested_head": "39a2d8aedb620a02d092dad5a8127e9d11d97d09",
-    "merged_commit": "bdc1839d4af739aed5b069a24ddb78dfb4f2793c",
+    "tested_head": "05aa0102e28a21b1ef25a0f6e0b118b01d91b409",
+    "merged_commit": "60b070c0d02df8117a25d4927250e0be11d28fab",
     "jobs": [
       {
         "name": "Candidate plan and lightweight checks",
@@ -41,6 +41,11 @@
         "conclusion": "success"
       },
       {
+        "name": "PHP 8.3 / mariadb:10.6",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
         "name": "PHP 8.3 / mysql:8.4",
         "status": "completed",
         "conclusion": "success"
@@ -49,28 +54,33 @@
         "name": "PHP 8.4 / mariadb:10.6",
         "status": "completed",
         "conclusion": "success"
+      },
+      {
+        "name": "PHP 8.4 / mysql:8.4",
+        "status": "completed",
+        "conclusion": "success"
       }
     ],
     "requirements_gate": {
-      "run_id": 47228909053,
-      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47228909053",
+      "run_id": 47657233559,
+      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47657233559",
       "status": "completed",
       "conclusion": "success",
-      "note": "Gate requisiti e tracciabilità superato per PR #1233."
+      "note": "Gate matrice requisiti superato per PR #1289."
     }
   },
   "package": {
-    "artifact_id": 15776521468,
-    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037875/artifacts/15776521468",
-    "artifact_name": "JD-Learn-0.66.0-dev",
-    "installable_package": "pkg_jlms-0.66.0-dev.zip",
-    "artifact_sha256": "5f0eeb5227461c0f0a34986f6c6eda50b7817b0fcda2a2881856f509f7f19edd",
-    "artifact_size_bytes": 908114,
+    "artifact_id": 15991156888,
+    "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47657283951/artifacts/15991156888",
+    "artifact_name": "JD-Learn-0.73.0-dev",
+    "installable_package": "pkg_jlms-0.73.0-dev.zip",
+    "artifact_sha256": "0efdbec22e8118c11dcab15373348a5caf900f4695a827307785ec3935fd47b5",
+    "artifact_size_bytes": 942162,
     "wrapper_zip": true,
-    "sha256": null,
-    "size_bytes": null,
-    "expires_at": "2026-12-17T21:34:52Z",
-    "notes": "Digest e dimensione si riferiscono all'artefatto wrapper Actions; il checksum e la dimensione dello ZIP Joomla interno non sono stati ricalcolati indipendentemente. Estrarre il wrapper una volta e installare pkg_jlms-0.66.0-dev.zip."
+    "sha256": "abadd6744f78cea32c9fa37ec2cd4fb1e23c25a871b61c34ffab444028891d4a",
+    "size_bytes": 942389,
+    "expires_at": "2026-12-20T13:56:03Z",
+    "notes": "L’artefatto Actions è uno ZIP wrapper; estrarlo una volta per ottenere il pacchetto Joomla. SHA-256 e dimensione del pacchetto interno sono stati verificati dopo l’estrazione."
   },
   "release_process": {
     "issue": 160,
@@ -17093,16 +17103,16 @@
     }
   ],
   "latest_feature": {
-    "requirement": "CERT-03/historical_logo",
-    "pull_request": 1223,
-    "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1223",
-    "tested_head": "34d10e73ac4df7ed46e2e515ae941284a8da1c71",
-    "runtime_baseline": "c959323387a3b7963639692d6d878b13662fbe91",
-    "summary": "Copia immutabile in chiaro e deduplicata per checksum SHA-256 del logo raster storico; snapshot verificato al rendering e alla rigenerazione. Correzione query di lock; CI standard 4/4.",
-    "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47207037875",
-    "artifact_id": 15776521468,
+    "requirement": "VID-07/VID-08",
+    "pull_request": 1289,
+    "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1289",
+    "tested_head": "05aa0102e28a21b1ef25a0f6e0b118b01d91b409",
+    "runtime_baseline": "60b070c0d02df8117a25d4927250e0be11d28fab",
+    "summary": "Chiusura implementativa provider video e invalidazione delle sessioni di progresso dopo sostituzione della sorgente; criterio operativo VID-07 e accettazione Joomla restano da verificare in ambiente reale.",
+    "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47657283951",
+    "artifact_id": 15991156888,
     "manual_acceptance": "pending; see docs/QA_TESTBOOK.md",
-    "status": "software criterion implemented; Joomla manual acceptance pending"
+    "status": "software implementation merged; manual and provider operational acceptance pending"
   },
   "imp_09_mail_d_11_2_3": {
     "pull_request": 321,
