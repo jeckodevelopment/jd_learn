@@ -63,6 +63,43 @@ try:
     for _ in range(40):
         try: get('/administrator/index.php'); break
         except OSError: time.sleep(.2)
+    # CORE-05/06: exercise the native template and language override loaders
+    # together on actual translated course pages. Never replace site-owned files.
+    template = root / 'templates/cassiopeia/html/com_jlms/course/default.php'
+    source = root / 'components/com_jlms/tmpl/course/default.php'
+    overrides = {
+        root / 'language/overrides/en-GB.override.ini': 'CORE06 English catalogue link',
+        root / 'language/overrides/it-IT.override.ini': 'CORE06 Italian catalogue link',
+    }
+    created = []
+    try:
+        for path in [template, *overrides]:
+            if path.exists():
+                raise RuntimeError('Refusing to overwrite existing Joomla override: ' + str(path))
+        template.parent.mkdir(parents=True, exist_ok=True)
+        with template.open('x', encoding='utf-8') as output:
+            created.append(template)
+            output.write(source.read_text(encoding='utf-8') + '\n<!-- core05-native-course-override -->\n')
+        for path, label in overrides.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open('x', encoding='utf-8') as output:
+                created.append(path)
+                output.write('COM_JLMS_ALL_COURSES="' + label + '"\n')
+        for language, course_id, label, other_label in [
+            ('en', fixture['en'], 'CORE06 English catalogue link', 'CORE06 Italian catalogue link'),
+            ('it', fixture['it'], 'CORE06 Italian catalogue link', 'CORE06 English catalogue link'),
+        ]:
+            _, rendered = get('/index.php?option=com_jlms&view=course&id=' + str(course_id) + '&lang=' + language)
+            expect('<!-- core05-native-course-override -->' in rendered, 'CORE-05 native course override ' + language)
+            expect('id="jlms-course"' in rendered, 'CORE-05 retains native course DOM ' + language)
+            expect(label in rendered and other_label not in rendered, 'CORE-06 native language override ' + language)
+            expect('PRIVATE_TRANSLATION_BODY' not in rendered, 'CORE-04/05 override does not expose protected lesson ' + language)
+    finally:
+        for path in reversed(created):
+            path.unlink()
+    _, restored = get('/index.php?option=com_jlms&view=course&id=' + str(fixture['en']) + '&lang=en')
+    expect('core05-native-course-override' not in restored and 'CORE06 English catalogue link' not in restored,
+           'CORE-05/06 fallback to shipped layout and language after removal')
     for sef in [0, 1]:
         changed, count = re.subn(r'public\s+\$sef\s*=\s*[^;]+;', f'public $sef = {sef};', original)
         if count != 1: raise RuntimeError('SEF configuration fixture missing')
