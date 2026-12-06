@@ -27,7 +27,6 @@ final class LessonReleaseNotice
     {
         $limit = max(1, min(1000, $limit));
         $global = (bool) ComponentHelper::getParams('com_jlms')->get('mail_lesson_release_enabled', false);
-        $override = "JSON_UNQUOTE(JSON_EXTRACT(c.params_json, '$.mail_preferences.lesson_release'))";
         // Filter due releases in SQL before applying the bounded task limit. Otherwise
         // disabled or old rows could permanently starve eligible enrollments.
         $effective = "CASE WHEN l.release_after_days > 0 THEN " .
@@ -61,8 +60,7 @@ final class LessonReleaseNotice
             ->where('(' . $effective . ') > e.created_at')
             ->where('(' . $effective . ') > v.published_at')
             ->where('(l.publish_down IS NULL OR l.publish_down > UTC_TIMESTAMP(6))')
-            ->where($global ? '(' . $override . " IS NULL OR " . $override . " IN ('inherit', 'enabled'))"
-                : $override . " = 'enabled'")
+            ->where(MailPreferences::noticePreferenceSql('lesson_release', $global))
             ->order('e.id, l.id');
         $rows = $this->db->setQuery($query, 0, $limit)->loadObjectList();
         $queue = new MailQueue($this->db);
