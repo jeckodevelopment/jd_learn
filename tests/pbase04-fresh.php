@@ -44,6 +44,18 @@ if ((int) $db->query("SELECT COUNT(*) FROM pbase04_jlms_lessons")->fetchColumn()
 if (!is_file($root . '/libraries/jlms/bootstrap.php')) {
     throw new RuntimeException('PBASE-04: shared library not installed.');
 }
+// Only the opt-in email task is seeded; all other routines are available
+// without writing active scheduled instances to a fresh Joomla site.
+$tasks = $db->query(
+    "SELECT type,state,execution_rules FROM pbase04_scheduler_tasks WHERE type LIKE 'jlms.%'"
+)->fetchAll(PDO::FETCH_ASSOC);
+if (count($tasks) !== 1 || $tasks[0]['type'] !== 'jlms.mail.dispatch' || (int) $tasks[0]['state'] !== 0) {
+    throw new RuntimeException('JOO-04: clean installation must seed only the disabled email task.');
+}
+$rule = json_decode($tasks[0]['execution_rules'], true, 16, JSON_THROW_ON_ERROR);
+if ($rule['rule-type'] !== 'interval-minutes' || (int) $rule['interval-minutes'] !== 5) {
+    throw new RuntimeException('JOO-04: clean installation must preserve the five minute email interval.');
+}
 echo json_encode([
     'pbase04_clean_install' => 'passed',
     'providers' => 4,
