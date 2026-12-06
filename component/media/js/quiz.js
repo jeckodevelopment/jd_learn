@@ -155,8 +155,11 @@ export function initialiseQuiz(options, document = globalThis.document, location
         if (!await save(true)) submitted = false;
     });
     document.getElementById('jlms-quiz-save')?.addEventListener('click', () => save());
-    for (const button of form.querySelectorAll('.jlms-quiz-clear')) button.addEventListener('click', () => {
-        for (const input of button.closest('fieldset').querySelectorAll('input')) input.checked = false;
+    // The class remains a compatibility fallback for previously installed overrides.
+    for (const button of new Set([...form.querySelectorAll('[data-jlms-quiz-clear]'), ...form.querySelectorAll('.jlms-quiz-clear')])) button.addEventListener('click', () => {
+        const question = button.closest('[data-question-id]');
+        if (!question) return;
+        for (const input of question.querySelectorAll('input[type="radio"], input[type="checkbox"]')) input.checked = false;
     });
     document.getElementById('jlms-quiz-start')?.addEventListener('click', async event => {
         if (busy || halted) return; busy = true; event.currentTarget.disabled = true;
