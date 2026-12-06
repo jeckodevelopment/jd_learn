@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **623**.
+- Implementati: **626**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **135**.
+- Esaminati con esito non verificabile: **132**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -240,16 +240,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `ACC-01/captions` — Sottotitoli e trascrizioni in ogni player e contenuto reale. Trascrizione locale e controlli traccia sono documentati con supporto variabile per provider. La disponibilità e qualità sul contenuto reale vanno verificate per ciascun player.
   - [docs/VIDEO.md#La trascrizione della lezione video](../docs/VIDEO.md)
   - [tests/video-player.mjs#player_preference_checks](../tests/video-player.mjs)
-- `UI-04/cascade_overrides` — Verifica specificità e override con temi Joomla alternativi. L’inventario individua token e radici di stili, mentre il registro di accettazione richiede ancora verifica su template diversi.
-  - [docs/FRONTEND_CONTRACT_INVENTORY.md#CSS: baseline da preservare](../docs/FRONTEND_CONTRACT_INVENTORY.md)
-  - [docs/FRONTEND_FE12_ACCEPTANCE.md#FE12-08](../docs/FRONTEND_FE12_ACCEPTANCE.md)
-- `UI-05/override_matrix` — Personalizzazione completa senza modifica alle autorizzazioni su tutti i template. Il registro prevede override per vista e verifiche di autorizzazione. La compatibilità effettiva dei comportamenti dopo override richiede una prova Joomla.
-  - [docs/FRONTEND_FE12_ACCEPTANCE.md#FE12-08](../docs/FRONTEND_FE12_ACCEPTANCE.md)
-  - [docs/FRONTEND_CONTRACT_INVENTORY.md#Criteri di compatibilità](../docs/FRONTEND_CONTRACT_INVENTORY.md)
-- `UI-06/semantic_hooks` — Assenza di dipendenze di classi decorative e tenuta ARIA dopo override. I contratti documentano hook stabili e regioni ARIA per viste selezionate; l'assenza di dipendenze decorative e la tenuta dopo override richiedono verifiche automatizzate/manuali su tutte le viste e override, non attestate integralmente.
-  - [docs/FRONTEND_CSS.md#L90-L93](../docs/FRONTEND_CSS.md#L90-L93)
-  - [docs/FRONTEND_CSS.md#L113-L113](../docs/FRONTEND_CSS.md#L113-L113)
-  - [tests/video-player.mjs#L1-L20](../tests/video-player.mjs#L1-L20)
 - `PERF-01/concurrency_target` — Carico simultaneo di centinaia di studenti definito e misurato con dataset reale. Il disegno specifica volumi di 300 e 500 studenti e dimensione dei dati. Per confermare il risultato occorre eseguire e registrare il benchmark con quei carichi.
   - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Target:300 studenti attivi](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
   - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-01 — Definizione del carico](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
@@ -1085,6 +1075,26 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/frontend-css-contract.py#shared_scope](../tests/frontend-css-contract.py)
   - [tests/joo02-template-http.py#gridStyle.rowGap](../tests/joo02-template-http.py)
   - [docs/FRONTEND_CSS.md#UI-03 — token grafici condivisi](../docs/FRONTEND_CSS.md)
+- `UI-04/cascade_overrides` — Verifica specificità e override con temi Joomla alternativi. CSS grafico con scope :where e bersagli a specificità di classe; asset WAM essenziale indipendente per tutte le 17 viste, regressione Joomla/Chromium su cascata e opt-out. Il collaudo di temi reali resta separato.
+  - [component/media/css/site.css#UI-04: view scopes use :where()](../component/media/css/site.css)
+  - [component/media/css/essential.css#functional safety layer](../component/media/css/essential.css)
+  - [tests/frontend-css-contract.py#UI-04: all installed views load the independent safety asset](../tests/frontend-css-contract.py)
+  - [tests/joo02-template-http.py#cardStyle.paddingTop === '7px'](../tests/joo02-template-http.py)
+  - [tests/joo02-template-http.py#essential_retained](../tests/joo02-template-http.py)
+  - [docs/FRONTEND_CSS.md#UI-04 — cascata e stile essenziale](../docs/FRONTEND_CSS.md)
+- `UI-05/override_matrix` — Personalizzazione completa senza modifica alle autorizzazioni su tutti i template. Le 17 viste hanno percorsi di override nativi; i quattro partial personali sono risolti indipendentemente con fallback al file distribuito, senza cambiare servizi ACL. Regressioni su template indipendenti, override isolati e due account; verifica ambientale separata.
+  - [component/site/src/Helper/DashboardPartials.php#public static function resolve](../component/site/src/Helper/DashboardPartials.php)
+  - [tests/dashboard-http.py#UI-05: each personal view supports an independent native override](../tests/dashboard-http.py)
+  - [tests/dashboard-http.py#UI-05: independent user cannot obtain owner history](../tests/dashboard-http.py)
+  - [tests/joo02-template-http.py#Native override or catalog filter failed](../tests/joo02-template-http.py)
+  - [docs/FRONTEND_CSS.md#UI-05 — override e sottolayout condivisi](../docs/FRONTEND_CSS.md)
+- `UI-06/semantic_hooks` — Assenza di dipendenze di classi decorative e tenuta ARIA dopo override. Hook data-jlms dedicati per stato lezione e cancellazione risposte, indipendenti da classe e posizione nel layout nativo; fallback legacy e regressioni JS di entrambi i percorsi. ID funzionali, label/ARIA e autorizzazioni server preservati; verifica WCAG e override esterni separata.
+  - [component/media/js/lesson-progress.js#Prefer the explicit behaviour hook](../component/media/js/lesson-progress.js)
+  - [component/media/js/quiz.js#const clearButtons](../component/media/js/quiz.js)
+  - [tests/frontend-progress-feedback.mjs#explicit hook works without legacy layout](../tests/frontend-progress-feedback.mjs)
+  - [tests/quiz-player.mjs#native data hook clears choices without a class or fieldset](../tests/quiz-player.mjs)
+  - [tests/frontend-contract-hooks.py#Native behaviour hooks must remain present independently of legacy CSS/DOM fallbacks](../tests/frontend-contract-hooks.py)
+  - [docs/FRONTEND_CSS.md#UI-06 — comportamento e responsabilità di accessibilità](../docs/FRONTEND_CSS.md)
 - `UI-07/versioned_maps` — Mappe DOM per ogni vista e compatibilità dei contratti pubblici. Tutte le 17 viste e i quattro partial distribuiti hanno mappe DOM versionate con percorsi di override, ID/classi letterali e relazioni di inclusione verificate dal gate CI. Sono coperti i due selettori CSS autonomi, la presenza di partial non registrati, la collisione di ID fra vista/partial e i casi negativi di collisione con moduli Joomla nel parser HTML. Il package non distribuisce moduli propri. Compatibilità visuale con override/template/moduli esterni e varianti condizionali non osservate resta da collaudare manualmente e non è dichiarata superata.
   - [docs/FRONTEND_DOM_CONTRACTS_1.0.0.json#"partials"](../docs/FRONTEND_DOM_CONTRACTS_1.0.0.json)
   - [docs/UI_07_DOM_CONTRACT_1.0.0.md#Inventario completo dei partial](../docs/UI_07_DOM_CONTRACT_1.0.0.md)
