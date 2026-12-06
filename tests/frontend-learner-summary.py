@@ -29,7 +29,7 @@ assert "require __DIR__ . '/_courses.php'" not in page
 assert "require __DIR__ . '/_certificates.php'" not in page
 assert "require __DIR__ . '/_preferences.php'" not in page
 assert "getPagesLinks()" not in page
-assert "require __DIR__ . '/../dashboard/_courses.php'" in courses
+assert "require DashboardPartials::resolve('dashboard/_courses.php', __DIR__)" in courses
 assert "overview='/index.php?option=com_jlms&view=dashboard&lang=en'" in http
 assert "dashboard='/index.php?option=com_jlms&view=mycourses&lang=en'" in http
 assert "jlms-dashboard-summary" in http
