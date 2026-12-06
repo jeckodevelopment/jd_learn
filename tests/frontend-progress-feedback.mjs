@@ -30,7 +30,7 @@ async function scenario(result, hasCompleteForm = false) {
   const context = {
     Joomla: { getOptions: () => config },
     document: { querySelector(selector) { return selector === '#jlms-lesson-progress-status' ? status :
-      selector === '#jlms-classroom-lesson-12 > span' ? row :
+      selector === '[data-jlms-lesson-state="12"]' ? row :
       selector === '#jlms-complete-form' && hasCompleteForm ? completeForm : null; } },
     URLSearchParams,
     AbortController,
