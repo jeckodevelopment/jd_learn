@@ -1177,6 +1177,20 @@ Automazione: tests/frontend-preferences.py richiamato da tools/check.py. Il coll
 
 ---
 
+## VID-04/05/06 — accettazione video e token (implementazione software riconciliata)
+
+**Stato:** implementazione core completata; accettazione provider/CMP reale ancora in attesa. Le fixture CI non usano account, credenziali, rete o browser provider reali.
+
+**Collaudo manuale Joomla da eseguire sulla build candidata:**
+
+1. Configurare un plugin Cloudflare Stream attivo con API token custodito solo nel server, video VOD con `requireSignedURLs=true` e `allowedOrigins` limitato all'hostname esatto. Accedere come studente autorizzato e verificare riproduzione, nessun link di download, e assenza di credenziali amministrative da descrittore, markup, storage browser e messaggi visibili.
+2. Annotare TTL configurato (60–3600 s), scadenza riportata e anticipo del rinnovo. Attendere un rinnovo autorizzato e verificare che preservi posizione/progresso; revocare il livello d'accesso durante la visione e verificare che un rinnovo successivo sia negato. Registrare il tempo massimo residuo del token già emesso; non attendersi revoca istantanea del token o dei byte già ricevuti.
+3. Con una CMP realmente installata e un profilo browser pulito, controllare Network prima del consenso, dopo rifiuto, dopo consenso e dopo revoca. Prima del consenso o dopo la revoca non devono essere create nuove istanze iframe/SDK; il comportamento del provider e i buffer già trasferiti non sono una prova di revoca istantanea.
+4. Ripetere per YouTube, Vimeo e Cloudflare con video di prova che rappresentino rete non disponibile, riferimento rimosso, embed negato/restrizione di dominio e, per Vimeo, privacy/password. Verificare i messaggi IT/EN previsti, nessun errore non filtrato e nessun progresso/completamento attribuito all'errore.
+5. Ripetere con account senza iscrizione, iscrizione sospesa e access level revocato. Nuova riproduzione e rinnovo devono essere negati senza fallback pubblico o perdita dello storico già salvato.
+
+Registrare build, provider, browser, policy CMP e risultato per ogni passaggio, senza salvare segreti o token nelle evidenze. Nessun esito manuale è stato dichiarato.
+
 ## IMP-05 — capability contract provider video
 
 1. Installare il pacchetto candidato su Joomla di prova e verificare che i quattro plugin video risultino disponibili e che soltanto quelli intenzionalmente usati siano abilitati.
