@@ -6,6 +6,7 @@ No Joomla fixture required; browser/override acceptance remains manual.
 """
 from pathlib import Path
 import json
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 LAYOUTS = {
@@ -61,7 +62,6 @@ for name, view in registry["views"].items():
     assert "#" + view["root"] in essential, name
     source = (ROOT / "component/site/src/View" / name.title() / "HtmlView.php").read_text()
     assert "useStyle('com_jlms.essential')->useStyle('com_jlms.site')" in source, name
-import re
 for prelude in re.findall(r"([^{}]+)\{", re.sub(r"/\*.*?\*/", "", css, flags=re.S)):
     if prelude.strip().startswith("@"):
         continue
