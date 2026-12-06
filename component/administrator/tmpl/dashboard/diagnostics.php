@@ -159,7 +159,8 @@ $certificateBulkStatusKeys = [
                 </tr></thead>
                 <tbody>
                 <?php foreach ($this->configurationDiagnostics as $check) :
-                    [$badgeClass, $badgeLabel] = $diagnosticSeverity[$check['severity']] ?? $diagnosticSeverity['warning'];
+                    [$badgeClass, $badgeLabel] = $diagnosticSeverity[$check['severity']]
+                        ?? $diagnosticSeverity['warning'];
                     ?>
                     <tr data-jlms-configuration-kind="<?= $this->escape($check['kind']) ?>"
     data-jlms-configuration-severity="<?= $this->escape($check['severity']) ?>">
@@ -288,8 +289,10 @@ $certificateBulkStatusKeys = [
     <?php endif; ?>
 
     <?php if ($this->canInspectCertificates) : ?>
-    <?php $bulkExpanded = $this->certificateBulkPreview !== null || $this->certificateBulkStatus !== null
-        || $this->certificateBulkHistoryRequested; ?>
+        <?php
+        $bulkExpanded = $this->certificateBulkPreview !== null || $this->certificateBulkStatus !== null
+            || $this->certificateBulkHistoryRequested;
+        ?>
     <details id="jlms-certificate-bulk-recovery" class="card mb-3"<?= $bulkExpanded ? ' open' : '' ?>>
         <summary class="card-header h5 mb-0 jlms-diagnostics-summary">
             <span class="icon-chevron-right jlms-diagnostics-chevron" aria-hidden="true"></span>
