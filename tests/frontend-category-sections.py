@@ -11,7 +11,9 @@ meta=ET.parse(root/"component/site/tmpl/category/default.xml").getroot()
 for key in ("category_show_subcategories","category_show_courses"):
     field=meta.find("./fields[@name='params']/fieldset/field[@name='"+key+"']")
     assert field is not None and field.get("default")==""
-    assert {(v.get("value"),v.text) for v in field.findall("option")}=={("","JGLOBAL_USE_GLOBAL"),("1","JYES"),("0","JNO")}
+    # Joomla ListField provides the empty inherited option and effective global label.
+    assert field.get("useglobal") == "com_jlms"
+    assert {(v.get("value"), v.text) for v in field.findall("option")} == {("1", "JYES"), ("0", "JNO")}
     assert key in opt
 assert "getMenu()->getActive()" in opt
 assert "($menu->query['option'] ?? '') === 'com_jlms'" in opt
