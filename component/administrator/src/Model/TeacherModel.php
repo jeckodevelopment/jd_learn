@@ -37,7 +37,7 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
             ['control' => 'jform', 'load_data' => $loadData]
         );
         if ($form && !$this->getCurrentUser()->authorise('jlms.teachers.manage', 'com_jlms')) {
-            foreach (['user_id', 'catid', 'state', 'access', 'language', 'tags'] as $field) {
+            foreach (['user_id', 'state', 'access', 'language', 'tags'] as $field) {
                 $form->setFieldAttribute($field, 'disabled', 'true');
                 $form->setFieldAttribute($field, 'required', 'false');
                 $form->setFieldAttribute($field, 'filter', 'unset');
@@ -145,9 +145,8 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
                     ->select('id')
                     ->from('#__categories')
                     ->where("extension='com_jlms.teacher' AND alias='jd-learn-teachers'");
-                // The native category selector is optional on New Teacher.
-                // Unselected options send 0/empty; use the established
-                // default category without accepting invalid category IDs.
+                // The editor omits the technical category. Preserve the native
+                // default for ordinary creation and validate legacy internal callers.
                 if (!isset($data['catid']) || $data['catid'] === '' || (string) $data['catid'] === '0') {
                     $data['catid'] = (int) $db->setQuery($query)->loadResult();
                 }

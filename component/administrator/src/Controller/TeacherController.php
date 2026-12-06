@@ -22,7 +22,18 @@ final class TeacherController extends FormController
         if (in_array(strtolower($task), ['save', 'apply', 'cancel'], true)) {
             $this->requireFormPost();
         }
+        if (in_array(strtolower($task), ['save', 'apply'], true)) {
+            $this->discardTechnicalCategory();
+        }
         return parent::execute($task);
+    }
+
+    private function discardTechnicalCategory(): void
+    {
+        // Legacy technical categories are not editable through teacher forms.
+        $data = $this->input->post->get('jform', [], 'array');
+        unset($data['catid']);
+        $this->input->post->set('jform', $data);
     }
 
     private function requireFormPost(): void

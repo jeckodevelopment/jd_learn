@@ -466,8 +466,8 @@ editorialExpect($teacher->save($data), 'Teacher creation still defaults to nativ
 $teacherId = (int)$teacher->getState('teacher.id');
 $teacherForm = $teacher->getForm([], false);
 editorialExpect(
-    $teacherForm->getField('catid') !== false && $teacherForm->getField('tags') !== false,
-    'CORE-01/09/20: native teacher form exposes optional category and tag fields'
+    $teacherForm->getField('catid') === false && $teacherForm->getField('tags') !== false,
+    'CORE-01/09/20: teacher form hides technical category and retains native tags'
 );
 $q = $db->createQuery()->select('value')->from('#__fields_values')->where('field_id=:field AND item_id=:item')->bind(
     ':field',

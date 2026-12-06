@@ -10,10 +10,10 @@ use Jlms\Component\Jlms\Administrator\Application\CourseEditorAccess;
 
 final class TeachersModel extends PaginatedListModel
 {
-    private const FILTERS = ['search', 'published', 'category_id', 'access', 'language', 'created_by'];
+    private const FILTERS = ['search', 'published', 'access', 'language', 'created_by'];
     private const ORDERS = [
         'a.id', 'a.title', 'a.state', 'a.created_by', 'a.language', 'a.modified_at', 'course_count',
-        'category_title', 'access_title',
+        'access_title',
     ];
 
     public function __construct($config = [], $factory = null)
@@ -82,11 +82,10 @@ final class TeachersModel extends PaginatedListModel
         }
         $courseCounts->group('teacher_id');
         $query = $db->createQuery()->select(('a.id, a.title, a.state, a.revision, a.created_by, a.modified_at, '
-            . 'a.language, a.catid, a.access, cat.title AS category_title, vl.title AS access_title, '
+            . 'a.language, a.access, vl.title AS access_title, '
             . 'author.name AS author_name, lang.title AS '
             . 'language_title, COALESCE(teacher_courses.course_count, 0) AS course_count'))
             ->from($db->quoteName('#__jlms_teachers', 'a'))
-            ->leftJoin("#__categories AS cat ON cat.id = a.catid AND cat.extension = 'com_jlms.teacher'")
             ->leftJoin('#__viewlevels AS vl ON vl.id = a.access')
             ->leftJoin($db->quoteName('#__users', 'author') . ' ON author.id = a.created_by')
             ->leftJoin($db->quoteName('#__languages', 'lang') . ' ON lang.lang_code = a.language')
@@ -122,17 +121,6 @@ final class TeachersModel extends PaginatedListModel
                     $query->where("(a.title LIKE :title ESCAPE '!' OR a.alias LIKE :alias ESCAPE '!')")
                         ->bind(':title', $search)->bind(':alias', $search);
                 }
-            } elseif ($name === 'category_id') {
-                if (!preg_match('/^[1-9][0-9]{0,9}$/D', $value)) {
-                    $query->where('1=0');
-                    continue;
-                }
-                $categoryId = (int) $value;
-                $query->innerJoin(
-                    "#__categories AS selected_category ON selected_category.id = :category_id"
-                    . " AND selected_category.extension = 'com_jlms.teacher'"
-                )->where('cat.lft >= selected_category.lft AND cat.rgt <= selected_category.rgt')
-                    ->bind(':category_id', $categoryId, ParameterType::INTEGER);
             } elseif ($name === 'access') {
                 if (!preg_match('/^[1-9][0-9]{0,9}$/D', $value)) {
                     $query->where('1=0');

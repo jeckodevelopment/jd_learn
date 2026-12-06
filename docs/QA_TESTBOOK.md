@@ -1,3 +1,7 @@
+## CORE-01/02/03 — integrazione nativa Joomla (PR #1297)
+
+Stato: In attesa. AC-19/60/121/125: creare categorie corsi/percorsi con gerarchia, lingua e ACL; riordinare, cestinare/ripristinare e ricollocare senza perdita di dati; creare e modificare docenti senza categoria visibile, verificare assenza di filtro/colonna/ordinamento categoria e conservazione della categoria tecnica e ACL dei profili preesistenti dopo upgrade. AC-22/25/38: login e recupero credenziali tramite com_users, MFA/provider configurati, blocco e revoca/ripristino del livello Joomla nella stessa sessione; verificare catalogo, aula, iscrizione, download, cronologia e ricerca senza modifica dello storico. Registrare build, account, ruoli, ambiente e risultato effettivo. Il riuso dei servizi Joomla non attribuisce accettazione manuale.
+
 ## CFG-05/06 — completezza e gate (PR #1296)
 
 Stato: In attesa. AC-93: con il package candidato installato, confrontare otto tavole, guide IT/EN, ACL, stati, override e procedure con i flussi in scope; verificare con due ruoli accessi e URL diretti, incluso AC-132 dashboard/sidebar. Eseguire i gate distinti install/upgrade/restore, sicurezza/privacy, WCAG, quattro provider e prestazioni (300/500 utenti e soglie del profilo approvato), registrando build, ambiente, scenario ed esito. Vedere CFG_05_06_RELEASE_COMPLETENESS.md; il gate strutturale non attribuisce accettazione manuale.

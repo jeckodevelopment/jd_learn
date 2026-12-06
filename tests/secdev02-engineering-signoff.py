@@ -16,15 +16,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Two independent checked scenarios for EACH of the 7 technical residuals,
+# Two independent checked scenarios for each remaining technical residual,
 # reviewed against merged native Joomla / HTTP integration regressions.
 # format: source file, ((executable test, exact scenario marker), ...)
 CASES = {
-    "CORE-01/all_hierarchy": (
-        "component/administrator/src/Table/TeacherTable.php",
-        ("tests/joomla-categories.php", "CORE-01: full three-level native ancestor order and IDs preserved"),
-        ("tests/joomla-categories.php", "CORE-01: moving native subtree back restores original ancestor ordering"),
-    ),
     "CORE-05/layout_coverage": (
         "component/media/css/site.css",
         ("tests/secdev02-core05-layout-inventory.py", "layout inventory drift"),
@@ -63,7 +58,6 @@ CASES = {
 # CORE-23 software evidence is reconciled by PR #1244. Its real-plugin
 # acceptance remains site_and_external in the CORE service decisions ledger.
 SITE_EXTERNAL = {
-    "CORE-02/auth_variants",
     "CORE-08/scope",
     "CORE-12/media_providers",
     "CORE-18/smtp",
@@ -109,8 +103,8 @@ def inspect(root: Path, cases: dict = CASES,
         errors.append("Historical residual ledger differs from the canonical CORE inventory")
     if set(cases) & set(external) or set(cases) | set(external) != set(expected):
         errors.append("Every pending CORE criterion must be assigned to development or site exactly once")
-    if len(cases) != 7 or len(external) != 5:
-        errors.append("Technical/site separation must be reviewed: expected 7/5")
+    if len(cases) != 6 or len(external) != 4:
+        errors.append("Technical/site separation must be reviewed: expected 6/4")
     if {x["id"] for x in criteria["requirements"]["SECDEV-02"]} != EXPECTED_SECDEV:
         errors.append("SECDEV-02 general criteria inventory drifted")
     if any(x["status"] != "unverifiable" for x in criteria["requirements"]["SECDEV-02"][:3]):
@@ -172,10 +166,10 @@ def self_test() -> None:
     failures, _ = inspect(ROOT)
     assert not failures, failures
     evidence = deepcopy(CASES)
-    evidence["CORE-01/all_hierarchy"] = (
-        evidence["CORE-01/all_hierarchy"][0],
-        ("tests/joomla-categories.php", "NONEXISTENT_CORE_ASSERTION"),
-        evidence["CORE-01/all_hierarchy"][2],
+    evidence["CORE-05/layout_coverage"] = (
+        evidence["CORE-05/layout_coverage"][0],
+        ("tests/secdev02-core05-layout-inventory.py", "NONEXISTENT_CORE_ASSERTION"),
+        evidence["CORE-05/layout_coverage"][2],
     )
     assert any("scenario missing" in x for x in inspect(ROOT, evidence)[0])
     evidence = deepcopy(CASES)

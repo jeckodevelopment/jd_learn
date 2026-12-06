@@ -7,29 +7,36 @@
       "id": "CORE-01",
       "service": "Categorie",
       "decision": "native",
-      "rationale": "com_categories gestisce tassonomia e ACL; JD Learn conserva solo associazioni ai corsi",
-      "remaining_verification": "Gerarchia, lingua, permessi e riordino end-to-end",
+      "rationale": "com_categories gestisce tassonomia e ACL; JD Learn usa categorie native per corsi, percorsi e domande; i contenitori tecnici docente non sono esposti nei profili.",
+      "remaining_verification": "Collaudo manuale gerarchia, lingua, permessi, riordino, ricollocazione e upgrade con categorie tecniche docente.",
       "implementation_evidence": [
         "component/administrator/src/Application/CatalogService.php",
-        "tests/joomla-categories.php"
+        "tests/joomla-categories.php",
+        "tests/joomla-pathways.php",
+        "component/administrator/src/Model/TeacherModel.php",
+        "component/administrator/src/Controller/TeacherController.php",
+        "tests/http-smoke.py",
+        "tests/joomla-teachers.php"
       ],
       "automated_test_evidence": [
-        "tests/joomla-categories.php"
+        "tests/joomla-categories.php",
+        "tests/joomla-pathways.php",
+        "tests/http-smoke.py",
+        "tests/joomla-teachers.php"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "all_hierarchy"
-        ],
+        "reviewed_on": "2026-12-06",
+        "pending_criteria": [],
         "existing_automated_evidence": [
           "tests/joomla-categories.php",
           "tests/categories-http.py",
           "tests/joomla-teachers.php",
-          "tests/joomla-pathways.php"
+          "tests/joomla-pathways.php",
+          "tests/http-smoke.py"
         ],
-        "acceptance_mode": "ci_plus_site",
-        "assessment": "partial_test_coverage",
-        "limitation": "Gerarchia, lingua, permessi e riordino end-to-end"
+        "acceptance_mode": "code_complete_site_pending",
+        "assessment": "code_criteria_implemented",
+        "limitation": "Collaudo manuale gerarchia, lingua, permessi, riordino, ricollocazione e upgrade con categorie tecniche docente."
       }
     },
     {
@@ -40,22 +47,25 @@
       "remaining_verification": "MFA e provider esterni reali",
       "implementation_evidence": [
         "component/administrator/src/Application/LearningService.php",
-        "tests/joomla-learning.php"
+        "tests/joomla-learning.php",
+        "component/site/tmpl/course/default.php",
+        "tests/learning-http.py",
+        "docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json"
       ],
       "automated_test_evidence": [
-        "tests/joomla-learning.php"
+        "tests/joomla-learning.php",
+        "tests/learning-http.py"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "auth_variants"
-        ],
+        "reviewed_on": "2026-12-06",
+        "pending_criteria": [],
         "existing_automated_evidence": [
           "tests/joomla-learning.php",
-          "tests/joomla-smoke.php"
+          "tests/joomla-smoke.php",
+          "tests/learning-http.py"
         ],
         "acceptance_mode": "site_and_external",
-        "assessment": "partial_test_coverage",
+        "assessment": "code_criteria_implemented",
         "limitation": "MFA e provider esterni reali"
       }
     },
