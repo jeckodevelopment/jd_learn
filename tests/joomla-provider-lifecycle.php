@@ -205,7 +205,7 @@ try {
             )->loadAssocList(),
             'attempts' => $db->setQuery('SELECT * FROM #__jlms_attempts ORDER BY id')->loadAssocList(),
             'answers' => $db->setQuery(
-                'SELECT * FROM #__jlms_attempt_answers ORDER BY attempt_id,attempt_question_id'
+                'SELECT * FROM #__jlms_attempt_answers ORDER BY attempt_question_id'
             )->loadAssocList(),
             'certificates' => $db->setQuery('SELECT * FROM #__jlms_certificates ORDER BY id')->loadAssocList(),
             'documents' => $db->setQuery('SELECT * FROM #__jlms_certificate_documents ORDER BY id')->loadAssocList(),
