@@ -81,7 +81,7 @@ def verify(html, root_id, alternate=False):
     dom["verify"](html, root=root_id, strict_document=True)
 
 
-BROWSER_PROBE = """
+BROWSER_PROBE = r"""
 <script>
 window.addEventListener('load', () => {
     const view = document.getElementById('jlms-courses');
@@ -89,9 +89,69 @@ window.addEventListener('load', () => {
     const style = getComputedStyle(view);
     const cardStyle = getComputedStyle(card);
     const gridStyle = getComputedStyle(view.querySelector('.jlms-course-grid'));
+    const action = card.querySelector('.jlms-course-card__action');
+    const sample = document.createElement('span');
+    sample.style.color = 'var(--jlms-color-on-primary, #fff)';
+    sample.style.backgroundColor = 'var(--jlms-color-primary)';
+    view.append(sample);
+    const expectedColor = getComputedStyle(sample).color;
+    const expectedBackground = getComputedStyle(sample).backgroundColor;
+    sample.remove();
+    const actionStyle = action && getComputedStyle(action);
+    const luminance = color => {
+        const channels = color.match(/\d+(?:\.\d+)?/g).slice(0, 3).map(channel => {
+            const value = Number(channel) / 255;
+            return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    };
+    const primaryContrast = actionStyle && [luminance(actionStyle.color),
+        luminance(actionStyle.backgroundColor)].sort((a, b) => a - b);
+    const primitiveOk = !!actionStyle
+        && (primaryContrast[1] + 0.05) / (primaryContrast[0] + 0.05) >= 4.5
+        && actionStyle.color === expectedColor
+        && actionStyle.backgroundColor === expectedBackground
+        && parseFloat(actionStyle.minBlockSize) >= 40;
+    const fallback = document.createElement('span');
+    fallback.className = 'jlms-teacher-avatar jlms-teacher-avatar--fallback';
+    fallback.textContent = 'AB';
+    view.append(fallback);
+    const avatarStyle = getComputedStyle(fallback);
+    const avatarOk = avatarStyle.borderRadius === '50%'
+        && avatarStyle.width === avatarStyle.height
+        && avatarStyle.display === 'inline-grid';
+    fallback.remove();
+    const filter = view.querySelector('#jlms-catalog-search');
+    filter.focus({preventScroll: true});
+    const query = new URLSearchParams(location.search).get('filter[search]');
+    const formOk = !!query && document.activeElement === filter && filter.matches(':focus-visible')
+        && getComputedStyle(filter).outlineStyle === 'solid'
+        && parseFloat(getComputedStyle(filter).outlineWidth) >= 3
+        && Array.from(filter.labels).some(label => label.textContent.trim())
+        && new FormData(filter.form).get('filter[search]') === query;
+    filter.blur();
+    const details = document.createElement('details');
+    details.innerHTML = '<summary>More information</summary><label>Progress '
+        + '<progress max="100" value="60">60%</progress></label>';
+    view.append(details);
+    const summary = details.querySelector('summary');
+    const progress = details.querySelector('progress');
+    const initiallyHidden = !details.open && !progress.checkVisibility();
+    summary.click();
+    const disclosureOk = initiallyHidden && details.open
+        && summary.textContent.trim() && progress.labels.length === 1
+        && progress.position === 0.6 && progress.getBoundingClientRect().height > 0;
+    summary.click();
+    const nativeOk = disclosureOk && !details.open;
+    details.remove();
+    const hostControl = document.createElement('button');
+    hostControl.className = 'jlms-button';
+    document.body.append(hostControl);
+    const hostOk = getComputedStyle(hostControl).backgroundColor !== expectedBackground;
+    hostControl.remove();
     const host = document.getElementById('joo02-sidebar');
     const alternate = !!document.getElementById('joo02-template');
-    const ok = view.scrollWidth <= view.clientWidth + 2
+    const ok = primitiveOk && avatarOk && formOk && nativeOk && hostOk && view.scrollWidth <= view.clientWidth + 2
         && card.getBoundingClientRect().width <= view.clientWidth + 2
         && (!alternate || (style.color === 'rgb(18, 52, 86)'
             && cardStyle.backgroundColor === 'rgb(234, 241, 248)'

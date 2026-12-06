@@ -12568,32 +12568,61 @@
       {
         "id": "visual_01",
         "label": "Token grafici ereditabili e fallback Cassiopeia; varianti e contrasto",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/media/css/site.css",
+          "tests/frontend-css-contract.py",
+          "tests/joo02-template-http.py",
+          "docs/FRONTEND_CSS.md"
+        ]
       },
       {
         "id": "visual_02",
         "label": "Primitive riusabili per schede, pulsanti, avatar e segnaposto locali",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/media/css/site.css",
+          "tests/frontend-css-contract.py",
+          "tests/joo02-template-http.py"
+        ]
       },
       {
         "id": "visual_03",
         "label": "Stati testuali e iconografici, progress nativo, form e accordion accessibili",
-        "status": "unassessed",
-        "evidence": []
+        "status": "unverifiable",
+        "evidence": [
+          "component/media/css/site.css",
+          "tests/joo02-template-http.py",
+          "docs/FRONTEND_CSS.md"
+        ],
+        "review": {
+          "reason": "Rilevati focus, filtri nativi, progress e disclosure; resta da dimostrare l’utilizzo coerente di testo e icone per gli stati sulle viste reali. L’opt-in CSS non dimostra l’adozione.",
+          "references": [
+            "component/media/css/site.css#Visual-01: shared presentation primitives",
+            "tests/joo02-template-http.py#const nativeOk",
+            "docs/FRONTEND_CSS.md#Visual-01 — primitive grafiche condivise"
+          ]
+        }
       },
       {
         "id": "visual_04",
         "label": "Stili confinati, modalità essenziale e override preservati",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/media/css/site.css",
+          "component/media/css/essential.css",
+          "tests/frontend-css-contract.py",
+          "tests/joo02-template-http.py"
+        ]
       },
       {
         "id": "visual_05",
         "label": "Regressioni strutturali e browser per primitive e cascata",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "tests/frontend-css-contract.py",
+          "tests/joo02-template-http.py"
+        ]
       }
     ],
     "UI-09": [

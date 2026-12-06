@@ -2,10 +2,10 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **645**.
+- Implementati: **649**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **113**.
-- Da esaminare: **69**.
+- Esaminati con esito non verificabile: **114**.
+- Da esaminare: **64**.
 
 Percentuale funzionale globale: **non determinabile**.
 Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti dall’esecuzione dei test e dall’accettazione manuale Joomla.
@@ -455,6 +455,10 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `SEC-P5/criterion_04` — Decisione go/no-go motivata e registrata. Il gate finale prevede una decisione motivata legata alla build e ai risultati. La procedura di release è predisposta e la separata decisione go/no-go resta da registrare.
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#go/no-go](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md)
   - [docs/RELEASE_PROCEDURE.md#gate IMP-10](../docs/RELEASE_PROCEDURE.md)
+- `UI-08/visual_03` — Stati testuali e iconografici, progress nativo, form e accordion accessibili. Rilevati focus, filtri nativi, progress e disclosure; resta da dimostrare l’utilizzo coerente di testo e icone per gli stati sulle viste reali. L’opt-in CSS non dimostra l’adozione.
+  - [component/media/css/site.css#Visual-01: shared presentation primitives](../component/media/css/site.css)
+  - [tests/joo02-template-http.py#const nativeOk](../tests/joo02-template-http.py)
+  - [docs/FRONTEND_CSS.md#Visual-01 — primitive grafiche condivise](../docs/FRONTEND_CSS.md)
 
 ## Implementazione riscontrata
 
