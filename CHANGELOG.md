@@ -1,3 +1,5 @@
+**0.73.6-dev — amministrazione (PR #1307):** PATCH compatibile. Etichetta dedicata alla foto del docente, opzioni dei filtri Corsi e Percorsi tradotte, ritorno alla dashboard dagli Attestati tramite toolbar Joomla. Nessun cambio a filtri, permessi, dati o schema.
+
 **0.73.5-dev — CORE-01/02/03 (PR #1297 candidata):** PATCH compatibile. Rimossi selettore, filtro, colonna e ordinamento categorie docente; rifiutata l'iniezione della categoria tecnica nei salvataggi HTTP. Preservati contenitori, ACL, tag e accesso nativo. Riconciliazione software 6/6; nessuna modifica schema; CI e collaudo Joomla/MFA/provider separati.
 
 **CFG-05/06 — riconciliazione e gate (PR #1296):** mappa delle tavole e viste correnti, ripristino scenario AC-132 e gate strutturale dei contratti e delle verifiche tecniche. Nessuna modifica runtime, schema o versione; collaudo della candidata separato.

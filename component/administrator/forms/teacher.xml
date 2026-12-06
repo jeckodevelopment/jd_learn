@@ -5,7 +5,7 @@
  <field name="alias" type="text" label="JFIELD_ALIAS_LABEL" maxlength="180" filter="string" />
  <field name="tags" type="tag" label="COM_JLMS_TEACHER_TAGS" multiple="true" />
  <field name="bio" type="textarea" label="COM_JLMS_TEACHER_BIO" rows="6" filter="raw" />
- <field name="image" type="media" label="COM_JLMS_COURSE_IMAGE" description="COM_JLMS_COURSE_IMAGE_HELP" types="images" filter="raw" />
+ <field name="image" type="media" label="COM_JLMS_TEACHER_IMAGE" description="COM_JLMS_COURSE_IMAGE_HELP" types="images" filter="raw" />
  <field name="image_alt" type="text" label="COM_JLMS_COURSE_IMAGE_ALT" maxlength="500" filter="raw" />
  <field name="image_decorative" type="radio" layout="joomla.form.field.radio.switcher" label="COM_JLMS_COURSE_IMAGE_DECORATIVE" default="0" filter="raw"><option value="0">JNO</option><option value="1">JYES</option></field>
  <field name="website" type="text" label="COM_JLMS_TEACHER_WEBSITE" maxlength="2048" filter="raw" />

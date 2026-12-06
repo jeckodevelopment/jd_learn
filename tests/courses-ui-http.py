@@ -55,8 +55,26 @@ try:
  # Regression: PR #475 initially made Attestati return HTTP 500 because
  # populateState() called getState() before Joomla marked state initialized.
  certificate_path='/administrator/index.php?option=com_jlms&view=certificates'
- _,cert_html=request(certificate_path)
+ cert_url,cert_html=request(certificate_path)
  expect('id="jlms-admin-certificates"' in cert_html,'Certificate administrator view renders HTTP 200')
+ expect('back-to-dashboard' in cert_html and 'Back to dashboard' in cert_html,
+        'Certificate list exposes a translated dashboard button in the Joomla toolbar')
+ cert_page=Page(cert_html)
+ dashboard_link=next((x for x in cert_page.links
+                      if parse_qs(urlparse(x).query).get('option')==['com_jlms']
+                      and parse_qs(urlparse(x).query).get('view')==['dashboard']),None)
+ expect(dashboard_link is not None,'Certificate list links to the JD Learn dashboard')
+ dashboard_url=urljoin(urljoin(cert_url,cert_page.base or ''),dashboard_link)
+ expect(urlparse(dashboard_url).path=='/administrator/index.php',
+        'Certificate dashboard link resolves in the administrator client')
+ _,dashboard_html=request(dashboard_url)
+ expect('id="jlms-admin-dashboard"' in dashboard_html,'Dashboard link opens the JD Learn dashboard')
+ _,pathways_html=request('/administrator/index.php?option=com_jlms&view=pathways')
+ expect('name="filter[pathway_state]"' in pathways_html and 'All except trashed' in pathways_html
+        and 'JGLOBAL_FILTER_SELECT_STATUS' not in pathways_html,'Pathway default state is translated')
+ _,teacher_edit_html=request('/administrator/index.php?option=com_jlms&task=teacher.add')
+ expect('Teacher photo' in teacher_edit_html and 'Course cover' not in teacher_edit_html,
+        'Teacher editor shows a dedicated photo label')
  expect('id="adminForm"' in cert_html and 'name="filter[search]"' in cert_html
         and 'name="filter[status]"' in cert_html and 'name="list[fullordering]"' in cert_html,
         'Certificate list native Search Tools are available')
@@ -74,6 +92,8 @@ try:
  page=Page(html);admin_form=next(x for x in page.forms if 'boxchecked' in x['fields'])
  expect(all(name in admin_form['fields'] for name in ['filter[search]','filter[published]','filter[category_id]','filter[access]','filter[author_id]','filter[teacher_id]','filter[language]','list[fullordering]','list[limit]']),'Native search, filters, sort and limit fields are present')
  expect('List UI assigned teacher' in html,'Teacher filter options are rendered with the available teacher profile')
+ expect(len(re.findall(r'<option\b[^>]*>\s*Select teacher\s*</option>',html))==1 and 'COM_JLMS_TEACHER_FILTER_SELECT' not in html,
+        'Teacher filter renders one translated placeholder, from the native XML option')
  expect(html.count('<joomla-field-fancy-select')>=4,'Category, access, author and teacher Search Tools use Joomla searchable selectors')
  _,teacher_filtered=listing({'filter[teacher_id]':str(f['teacher_id'])})
  expect(visible(teacher_filtered)==[f['courses']['Alpha'],f['courses']['Bravo']],'Native teacher filter returns only courses assigned to that profile')

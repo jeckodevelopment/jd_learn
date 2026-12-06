@@ -23,7 +23,7 @@ final class TeacherfilterField extends ListField
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $actor = CourseEditorAccess::fresh(Factory::getApplication()->getIdentity());
         $courseIds = CourseEditorAccess::editableIds($db, $actor);
-        $options = [HTMLHelper::_('select.option', '', 'COM_JLMS_TEACHER_FILTER_SELECT')];
+        $options = [];
         if (!$courseIds) {
             return array_merge(parent::getOptions(), $options);
         }
