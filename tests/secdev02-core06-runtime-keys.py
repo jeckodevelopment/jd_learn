@@ -75,7 +75,12 @@ def static_joined_keys(source: str) -> set[str]:
 
 
 def translatable_literal_pool(source: str) -> set[str]:
-    """Static literal error/status and computed Text key map candidates."""
+    """Static error/status values and key maps, not the default-mail namespace guard."""
+    # The guard recognizes a namespace, not a key. Complete default keys in the
+    # installer and all of their localized values still go through their gates.
+    source = re.sub(
+        r"""str_starts_with\(\$value,\s*(['"])COM_JLMS_MAIL_DEFAULT_\1\)""", "", source
+    )
     return {match.group(2) for match in KEY_LITERALS.finditer(source)}
 
 
@@ -233,6 +238,12 @@ def self_test() -> None:
     assert not static_joined_keys("Text::_('COM_JLMS_' . $suffix)")
     assert not static_joined_keys("Text::_('OTHER_' . 'KEY')")
     assert translatable_literal_pool("$error = 'COM_JLMS_BAD_REQUEST';") == {"COM_JLMS_BAD_REQUEST"}
+    guard = "str_starts_with($value, 'COM_JLMS_MAIL_DEFAULT_')"
+    assert not translatable_literal_pool(guard)
+    assert translatable_literal_pool(guard + "; Text::_('COM_JLMS_MAIL_DEFAULT_');") == {
+        "COM_JLMS_MAIL_DEFAULT_"
+    }
+
     assert translatable_literal_pool("['bad' => 'COM_JLMS_ERROR']") == {"COM_JLMS_ERROR"}
     assert not translatable_literal_pool("['bad' => 'OTHER_PREFIX_ERROR']")
     assert extract_xml_keys('<option value="0">COM_JLMS_OPTION</option>') == {'COM_JLMS_OPTION'}
