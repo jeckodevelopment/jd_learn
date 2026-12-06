@@ -50,3 +50,19 @@ pathway = (ROOT / "component/site/tmpl/pathway/default.php").read_text()
 assert "jlms-pathway-course-<?= (int) $course['id'] ?>" in pathway
 assert "jlms-pathway-course-<?= (int) $index ?>" not in pathway
 assert "jlms-pathway-course-progress-<?= (int) $course['id'] ?>" in pathway
+
+# UI-04: all installed views load the independent safety asset before site styles.
+essential = (ROOT / "component/media/css/essential.css").read_text()
+assert "focus-visible" in essential and "max-inline-size: 100%" in essential
+assert essential.count("!important") == 1 and '[hidden]:not([hidden="until-found"])' in essential
+asset = json.loads((ROOT / "component/media/joomla.asset.json").read_text())
+assert any(v["name"] == "com_jlms.essential" and v["uri"] == "com_jlms/essential.css" for v in asset["assets"])
+for name, view in registry["views"].items():
+    assert "#" + view["root"] in essential, name
+    source = (ROOT / "component/site/src/View" / name.title() / "HtmlView.php").read_text()
+    assert "useStyle('com_jlms.essential')->useStyle('com_jlms.site')" in source, name
+import re
+for prelude in re.findall(r"([^{}]+)\{", re.sub(r"/\*.*?\*/", "", css, flags=re.S)):
+    if prelude.strip().startswith("@"):
+        continue
+    assert not re.search(r"#jlms-[\w-]+", re.sub(r":where\([^()]*\)", "", prelude)), prelude
