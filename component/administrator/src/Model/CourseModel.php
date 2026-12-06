@@ -662,14 +662,15 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
                 , 'COM_JLMS_CALENDAR_RANGE', 'COM_JLMS_CALENDAR_DST','COM_JLMS_COURSE_CHECKED_OUT'
                 ,'COM_JLMS_COURSE_IMAGE_INVALID','COM_JLMS_COURSE_IMAGE_ALT_REQUIRED',
                 'COM_JLMS_COURSE_SUMMARY_TOO_LONG', 'COM_JLMS_COURSE_ALIAS_DUPLICATE', 'COM_JLMS_INVALID_COURSE',
-                'COM_JLMS_INVALID_ACCESS', 'JLIB_DATABASE_ERROR_CATEGORY_REQUIRED', 'COM_JLMS_SAVE_FAILED'];
+                'COM_JLMS_INVALID_ACCESS', 'JLIB_DATABASE_ERROR_CATEGORY_REQUIRED', 'COM_JLMS_SAVE_FAILED',
+                'COM_JLMS_MAIL_PREFERENCE_INVALID', 'COM_JLMS_CERTIFICATE_PREFERENCE_INVALID'];
             if (!in_array($error->getMessage(), $known, true)) {
                 // Private diagnostics omit SQL, values and exception messages.
-                try {
-                    \Joomla\CMS\Log\Log::add($error::class . ' at ' . basename($error->getFile()) . ':' . $error
-                        ->getLine(), \Joomla\CMS\Log\Log::ERROR, 'com_jlms');
-                } catch (\Throwable) {
-                }
+                \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::logFailure(
+                    $error,
+                    bin2hex(random_bytes(8)),
+                    'Course save failed'
+                );
             }
             $this->setError(Text::_(in_array($error->getMessage(), $known, true) ? $error->getMessage() :
                  'COM_JLMS_SAVE_FAILED'));
