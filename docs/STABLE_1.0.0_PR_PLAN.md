@@ -1,4 +1,4 @@
-**CORE-04/05/06 — PR #1306 candidata (06/12/2026):** CORE-04 riconciliato 3/3; 34 descrizioni delle variabili mail native IT/EN e prove Joomla per tutti i layout distribuiti, scheda e aula, oltre a gate XML esteso. CI completa richiesta; CORE-05/06 non ancora promossi, collaudo manuale separato.
+**CORE-04/05/06 — PR #1311 candidata (06/12/2026):** 7/7 criteri software. CI #1306 completa verde, nuova regressione upgrade, 17 Mail Templates bilingui e testi PDF localizzati; registri e report sincronizzati. CI nuova candidata obbligatoria; collaudo manuale separato.
 
 **CORE-01/02/03 — PR #1297 candidata (06/12/2026):** chiusura software 6/6: categorie native con gerarchie/ACL, rimozione della classificazione docente visibile conservando contenitori tecnici, integrazione identità e viewing access levels Joomla. Regressioni PHP/HTTP e gate di tracciabilità aggiornati; CI completa richiesta. Collaudi AC-19/22/25/38/60/121/125 distinti, ancora in attesa. Minimo documentato candidato 83,10%.
 
