@@ -443,6 +443,64 @@ if (
 ) {
     throw new \RuntimeException('Upgrade regression: tags, editor content or idempotency lost.');
 }
+// MAIL-01: every native template preserves localized editor content and non-tag options.
+$db->transactionStart();
+try {
+    foreach (\Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller::templateIds() as $id) {
+        $base = $db->setQuery($db->createQuery()->select('*')->from('#__mail_templates')
+            ->where('template_id = ' . $db->quote($id))
+            ->where('language = ' . $db->quote('')))->loadObject();
+        if (!$base) {
+            throw new \RuntimeException('MAIL-01 default template missing: ' . $id);
+        }
+        foreach (['it-IT', 'en-GB'] as $lang) {
+            $query = $db->createQuery()->select('*')->from('#__mail_templates')
+                ->where('template_id = ' . $db->quote($id))
+                ->where('language = ' . $db->quote($lang));
+            $existing = $db->setQuery($query)->loadObject();
+            $fixture = clone ($existing ?? $base);
+            $fixture->language = $lang;
+            $fixture->subject = 'Edited ' . $lang . ' {NAME}';
+            $fixture->body = 'Edited plain text ' . $lang . ' {COURSE}';
+            $fixture->htmlbody = '<p>Edited HTML ' . $lang . ' {SITENAME_HTML}</p>';
+            $params = json_decode((string) $fixture->params, true, 64, JSON_THROW_ON_ERROR);
+            $params['tags'] = ['NAME', 'COURSE', 'SITENAME_HTML'];
+            $params['jdlearn_test_custom_option'] = 'preserve-' . $lang;
+            $fixture->params = json_encode($params, JSON_THROW_ON_ERROR);
+            if ($existing) {
+                $db->updateObject('#__mail_templates', $fixture, ['template_id', 'language']);
+            } else {
+                $db->insertObject('#__mail_templates', $fixture);
+            }
+        }
+    }
+    \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller::ensureRegistered();
+    \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateTagUpdater::synchronize($db);
+    foreach (\Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller::templateIds() as $id) {
+        foreach (['it-IT', 'en-GB'] as $lang) {
+            $row = $db->setQuery($db->createQuery()->select('*')->from('#__mail_templates')
+                ->where('template_id = ' . $db->quote($id))
+                ->where('language = ' . $db->quote($lang)))->loadObject();
+            $params = json_decode((string) $row->params, true, 64, JSON_THROW_ON_ERROR);
+            $canonical = \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller::tagsFor($id);
+            if (
+                $row->subject !== 'Edited ' . $lang . ' {USER_FULLNAME}'
+                || $row->body !== 'Edited plain text ' . $lang . ' {COURSE_TITLE}'
+                || $row->htmlbody !== '<p>Edited HTML ' . $lang . ' {SITE_NAME_HTML}</p>'
+                || ($params['jdlearn_test_custom_option'] ?? null) !== 'preserve-' . $lang
+                || array_diff($canonical, $params['tags']) !== []
+                || array_intersect(['NAME', 'COURSE', 'SITENAME_HTML'], $params['tags']) !== []
+            ) {
+                throw new \RuntimeException('MAIL-01 localized upgrade lost editor content: ' . $id . '/' . $lang);
+            }
+        }
+    }
+    if (\Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateTagUpdater::synchronize($db) !== 0) {
+        throw new \RuntimeException('MAIL-01 localized template synchronization is not idempotent.');
+    }
+} finally {
+    $db->transactionRollback();
+}
 $menuRootLink = (string) $db->setQuery($db->getQuery(true)->select($db->quoteName('link'))->from($db
     ->quoteName('#__menu'))->where($db->quoteName('id') . ' = ' . $menuParent))->loadResult();
 if ($menuRootLink !== 'index.php?option=com_jlms&view=dashboard') {
