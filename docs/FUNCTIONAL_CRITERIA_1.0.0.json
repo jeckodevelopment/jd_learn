@@ -2883,16 +2883,18 @@
       {
         "id": "custom_upgrade",
         "label": "Conservazione personalizzazioni IT/EN su tutti gli upgrade",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "component/administrator/src/Infrastructure/MailTemplateInstaller.php",
-          "docs/MAIL_TEMPLATES.md"
+          "component/administrator/src/Infrastructure/MailTemplateTagUpdater.php",
+          "tests/joomla-smoke.php"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Conservazione personalizzazioni IT/EN su tutti gli upgrade», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "La registrazione nativa preserva righe preesistenti; l'aggiornamento normalizza soltanto i placeholder legacy e conserva oggetto, testo, HTML e opzioni. Fixture DB su ogni modello e traduzioni IT/EN con ripetizione idempotente; collaudo su installazione reale separato.",
           "references": [
-            "component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25",
-            "docs/MAIL_TEMPLATES.md#L1-L25"
+            "component/administrator/src/Infrastructure/MailTemplateInstaller.php#public static function ensureRegistered",
+            "component/administrator/src/Infrastructure/MailTemplateTagUpdater.php#public static function synchronize",
+            "tests/joomla-smoke.php#MAIL-01 localized upgrade lost editor content"
           ]
         }
       }
@@ -2939,32 +2941,43 @@
       {
         "id": "no_editorial_noise",
         "label": "Nessuna notifica per salvataggi ordinari in ogni variante",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/src/Application/LessonReleaseNotice.php",
-          "component/administrator/src/Infrastructure/MailQueue.php"
+          "component/administrator/src/Application/PublicationImpact.php",
+          "component/administrator/src/Application/CourseVersionChangeNotice.php",
+          "tests/joomla-publication-review.php"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Nessuna notifica per salvataggi ordinari in ogni variante», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Una pubblicazione o modifica editoriale senza migrazione non crea notifiche; anche la migrazione tra versioni didatticamente identiche viene soppressa. La fixture nativa verifica entrambi i casi e la decisione negativa non contiene dati di destinatario.",
           "references": [
-            "component/administrator/src/Application/LessonReleaseNotice.php#L1-L25",
-            "component/administrator/src/Infrastructure/MailQueue.php#L1-L25"
+            "component/administrator/src/Application/PublicationImpact.php#public function significantVersionChange",
+            "component/administrator/src/Application/CourseVersionChangeNotice.php#private function rememberNoChange",
+            "tests/joomla-publication-review.php#ordinary publication edits without a learner migration do not queue course-update notices",
+            "tests/joomla-publication-review.php#cosmetic learner migration is evaluated without an email"
           ]
         }
       },
       {
         "id": "bulk_performance",
         "label": "Validazione carichi e preferenze di notifica",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
+          "component/administrator/src/Application/MailPreferences.php",
           "component/administrator/src/Application/LessonReleaseNotice.php",
-          "component/administrator/src/Infrastructure/MailQueue.php"
+          "component/administrator/src/Application/CourseVersionChangeNotice.php",
+          "tests/joomla-smoke.php",
+          "tests/joomla-publication-review.php",
+          "tests/secdev02-core19-mail-batch-bound.py"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Validazione carichi e preferenze di notifica», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Le discovery di lezioni e aggiornamenti applicano preferenze validate prima del limite e mantengono il limite Scheduler; la decisione negativa su versioni immutabili evita di bloccare i batch successivi. La fixture DB verifica parità PHP/SQL, batch unitario e idempotenza; carico del sito e SMTP reali restano accettazione ambientale.",
           "references": [
-            "component/administrator/src/Application/LessonReleaseNotice.php#L1-L25",
-            "component/administrator/src/Infrastructure/MailQueue.php#L1-L25"
+            "component/administrator/src/Application/MailPreferences.php#public static function noticePreferenceSql",
+            "component/administrator/src/Application/LessonReleaseNotice.php#MailPreferences::noticePreferenceSql",
+            "component/administrator/src/Application/CourseVersionChangeNotice.php#private function rememberNoChange",
+            "tests/joomla-smoke.php#MAIL-03 SQL/PHP preference mismatch",
+            "tests/joomla-publication-review.php#the next bounded run advances past a suppressed migration",
+            "tests/secdev02-core19-mail-batch-bound.py#CourseVersionChangeNotice"
           ]
         }
       }
