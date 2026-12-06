@@ -1,4 +1,4 @@
-**Visual-01 — candidata:** verificare la CI completa e le primitive condivise su Cassiopeia/template alternativo. Completare il collaudo visuale secondo FRONTEND_VISUAL_ACCEPTANCE; solo dopo integrazione procedere a Visual-02 (catalogo e scheda corso) seguendo FRONTEND_REDESIGN_PR_PLAN. Non chiudere per sola modifica estetica criteri funzionali o collaudi.
+**Visual-01 — PR #1312 candidata:** verificare la CI completa e le primitive condivise su Cassiopeia/template alternativo. Completare il collaudo visuale secondo FRONTEND_VISUAL_ACCEPTANCE; solo dopo integrazione procedere a Visual-02 (catalogo e scheda corso) seguendo FRONTEND_REDESIGN_PR_PLAN. Non chiudere per sola modifica estetica criteri funzionali o collaudi.
 
 **CORE-04/05/06 — PR #1306 candidata:** verificare in CI loader nativo dei 53 layout, override scheda/aula, localizzazione delle 34 descrizioni variabili mail e gate XML. La revisione complessiva delle stringhe e dei testi predefiniti dei modelli resta da riconciliare. Collaudi AC-49/61/123, AC-21/34, AC-20/62 separati.
 

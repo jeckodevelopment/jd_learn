@@ -390,14 +390,14 @@
   accent-color: var(--jlms-color-primary);
 }
 :where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) .jlms-teacher-avatar {
-  inline-size: var(--jlms-avatar-size, 2rem);
-  block-size: var(--jlms-avatar-size, 2rem);
-  flex: 0 0 var(--jlms-avatar-size, 2rem);
+  inline-size: var(--jlms-avatar-size, var(--jlms-avatar-default-size, 2rem));
+  block-size: var(--jlms-avatar-size, var(--jlms-avatar-default-size, 2rem));
+  flex: 0 0 var(--jlms-avatar-size, var(--jlms-avatar-default-size, 2rem));
   border-radius: 50%;
   object-fit: cover;
 }
 :where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) .jlms-course-teacher__identity {
-  --jlms-avatar-size: 2.5rem;
+  --jlms-avatar-default-size: 2.5rem;
   display: inline-flex;
   align-items: center;
   gap: .55rem;

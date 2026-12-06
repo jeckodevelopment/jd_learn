@@ -1,4 +1,4 @@
-## Visual-01 — design system frontend nativo
+## Visual-01 — design system frontend nativo (PR #1312 candidata)
 
 Stato: In attesa. AC-32/34/90/93: installare il pacchetto candidato su Joomla con Cassiopeia e un secondo template. Provare catalogo, area personale e aula a 360/768/1280 CSS px e in contenitore con sidebar, verificando bordo/raggio/spazi, azioni primarie/secondarie, avatar, progress e focus tastiera. Impostare token custom globali e per vista e verificare contrasto, CTA, nessuna contaminazione dei controlli esterni e funzionamento con asset site disabilitato. Verificare che titoli lunghi, form e accordion non generino overflow e che hook player/quiz, routing e ACL siano invariati. Registrare viewport, template, versione, screenshot anonimizzati ed esito effettivo. Il probe Chromium integra ma non sostituisce questo collaudo.
 
