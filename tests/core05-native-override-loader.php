@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Application\SiteApplication;
+use Joomla\CMS\Document\FactoryInterface as DocumentFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\LanguageFactoryInterface;
 use Joomla\CMS\Session\Session;
@@ -44,6 +45,8 @@ $app = $container->get($client === 'administrator' ? AdministratorApplication::c
 Factory::$application = $app;
 $app->loadLanguage($container->get(LanguageFactoryInterface::class)->createLanguage('en-GB', false));
 $app->createExtensionNamespaceMap();
+$document = $container->get(DocumentFactoryInterface::class)->createDocument('html');
+$app->loadDocument($document);
 $db = $container->get(DatabaseInterface::class);
 $userId = (int) $db->setQuery("SELECT id FROM #__users WHERE username = 'cioperator'")->loadResult();
 if (!$userId) {
@@ -88,6 +91,7 @@ try {
             'base_path' => JPATH_COMPONENT,
             'layout' => $layout,
         ]);
+        $view->setDocument($document);
         if ($view->loadTemplate() !== $marker) {
             throw new \RuntimeException('Native Joomla layout override not selected: ' . $relative);
         }
