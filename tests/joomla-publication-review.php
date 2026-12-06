@@ -523,8 +523,10 @@ $setNoticePreference = static function (string $preference) use ($db, $course): 
 };
 $setNoticePreference('disabled');
 $disabledResult = $updateNotice->enqueueDue(1);
-$expect($disabledResult['processed'] === 0 && $noticeCount() === 0,
-    'disabled course-update preferences are filtered before the batch limit');
+$expect(
+    $disabledResult['processed'] === 0 && $noticeCount() === 0,
+    'disabled course-update preferences are filtered before the batch limit'
+);
 $setNoticePreference('enabled');
 $cosmeticResult = $updateNotice->enqueueDue(1);
 $expect(
@@ -539,8 +541,10 @@ $decision = $db->setQuery($db->createQuery()->select('status')
     ->where('channel = ' . $db->quote('mail.course_update')))->loadResult();
 $expect($decision === 'suppressed', 'immutable no-change decision is recorded without learner data');
 $noticeResult = $updateNotice->enqueueDue(1);
-$expect($noticeResult['processed'] === 1 && $noticeResult['queued'] === 1,
-    'the next bounded run advances past a suppressed migration');
+$expect(
+    $noticeResult['processed'] === 1 && $noticeResult['queued'] === 1,
+    'the next bounded run advances past a suppressed migration'
+);
 $expectedNoticeKey = $noticeEventKey((int)$migration->id);
 $notice = $db->setQuery('SELECT template_id, recipient_user_id, recipient_email, template_data FROM '
     . '#__jlms_mail_queue WHERE event_key = ' . $db->quote($expectedNoticeKey))->loadObject();
