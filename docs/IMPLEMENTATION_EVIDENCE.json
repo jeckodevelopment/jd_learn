@@ -2,8 +2,8 @@
   "audited_at": "2026-12-06",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 83.1,
-    "development_evidence_floor_percent": 83.1,
+    "percent": 83.57,
+    "development_evidence_floor_percent": 83.57,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -17503,5 +17503,25 @@
     ],
     "manual_acceptance": "Non eseguita",
     "integration_ci": "pending"
+  },
+  "core04_05_06_final_candidate": {
+    "pr": 1311,
+    "previous_pr": 1306,
+    "previous_full_ci": 47693296270,
+    "requirements": [
+      "CORE-04",
+      "CORE-05",
+      "CORE-06"
+    ],
+    "software_criteria": "7/7 candidate",
+    "manual_acceptance": "Non eseguita; separata",
+    "new_ci": "pending",
+    "tests": [
+      "tests/core05-native-override-loader.php",
+      "tests/core05-06-upgrade-overrides.py",
+      "tests/mail-template-variables.php",
+      "tests/joomla-associations.php",
+      "tests/certificate-pdf.php"
+    ]
   }
 }
