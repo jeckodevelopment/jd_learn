@@ -5,6 +5,7 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
 
 $filterAction = Route::_('index.php?option=com_jlms&view=mycourses');
 // A browser submitting a GET form replaces the action query string.
@@ -13,7 +14,7 @@ parse_str((string) parse_url(html_entity_decode($filterAction, ENT_QUOTES, 'UTF-
 ?>
 <section id="jlms-dashboard" class="jlms-dashboard jlms-my-courses-view">
  <?php $currentView = 'mycourses';
-    require __DIR__ . '/../dashboard/_personal_navigation.php'; ?>
+    require DashboardPartials::resolve('dashboard/_personal_navigation.php', __DIR__); ?>
  <header id="jlms-dashboard-header">
   <h1><?= Text::_('COM_JLMS_MY_COURSES') ?></h1>
   <p><?= Text::_('COM_JLMS_DASHBOARD_INTRO') ?></p>
@@ -29,7 +30,7 @@ parse_str((string) parse_url(html_entity_decode($filterAction, ENT_QUOTES, 'UTF-
   <?php endif; ?>
   <button type="submit" class="btn btn-secondary"><?= Text::_('COM_JLMS_DASHBOARD_FILTER') ?></button>
  </form>
- <?php require __DIR__ . '/../dashboard/_courses.php'; ?>
+ <?php require DashboardPartials::resolve('dashboard/_courses.php', __DIR__); ?>
  <nav id="jlms-dashboard-pagination" aria-label="<?= Text::_('COM_JLMS_PAGINATION') ?>"><?= $this->pagination
      ->getPagesLinks() ?></nav>
  <?php if ($this->items) :
