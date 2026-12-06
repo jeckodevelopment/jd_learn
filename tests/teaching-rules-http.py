@@ -113,13 +113,17 @@ try:
  diagnostics = '/administrator/index.php?option=com_jlms&view=dashboard&layout=diagnostics&cert_integrity=1'
  _, diagnostic_html = request(diagnostics)
  expect('id="jlms-certificate-integrity"' in diagnostic_html, 'Certificate integrity section renders')
- expect('id="jlms-certificate-bulk-recovery"' in diagnostic_html, 'Bulk recovery section renders')
+ recovery_panel = re.search(r'<details\b[^>]*id="jlms-certificate-bulk-recovery"[^>]*>', diagnostic_html)
+ expect(recovery_panel is not None and not re.search(r'\bopen\b', recovery_panel.group(0)),
+        'Bulk recovery renders as a closed accordion by default')
  expect('COM_JLMS_CERT_INTEGRITY_TITLE' not in diagnostic_html, 'Integrity title is translated')
  expect('COM_JLMS_CERT_BULK_TITLE' not in diagnostic_html, 'Bulk recovery title is translated')
  job_links = [link for link in Page(diagnostic_html).links if 'cert_job_id' in parse_qs(urlparse(link).query)]
  expect(bool(job_links), 'Historical recovery jobs are linked')
  _, job_html = request(urljoin('/administrator/', job_links[0]))
- expect('id="jlms-certificate-bulk-recovery"' in job_html, 'Historical recovery job detail renders')
+ job_panel = re.search(r'<details\b[^>]*id="jlms-certificate-bulk-recovery"[^>]*>', job_html)
+ expect(job_panel is not None and re.search(r'\bopen\b', job_panel.group(0)),
+        'Historical job detail opens the recovery accordion')
  expect('COM_JLMS_CERT_BULK_STATUS_LINE' not in job_html, 'Recovery job detail status is translated')
  path='/administrator/index.php?option=com_jlms&view=curriculum&id='+str(f['course'])+'&version_id='+str(f['version'])+'&edit_rules=1'
  before=state();_,html=request(path);command=form(html,'curriculum.saveTeachingRules')
