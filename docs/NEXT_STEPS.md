@@ -1,3 +1,5 @@
+**MAIL-01/02/03:** candidata conclusiva #1291, 7/7 criteri software; verificare CI completa prima del merge. Collaudare conservazione template IT/EN in upgrade, transizioni operative, preferenze, migrazioni e Scheduler su Joomla/SMTP reale, con carico rappresentativo. Proseguire con i residui effettivi della baseline; non dedurre accettazione dai test automatici.
+
 **VID-04/05/06/07/08 — software implementato (06/12/2026):** VID-04/05/06 e VID-07 mantengono i criteri operativi non verificabili senza account provider, hosting, browser e CMP reali; VID-08 è riconciliato 3/3 con regressione sulle sessioni video obsolete. Eseguire e registrare AC-25/27/28/29/30/31/93 in `docs/QA_TESTBOOK.md`; nessuna accettazione è presunta. Sviluppo minimo documentato 80,06%; accettazione manuale 4,67% invariata.
 
 **VID-01/02/03:** candidata 0.73.0-dev (#1287); collaudo Joomla su provider e browser reali distinto dalla riconciliazione software. Verificare CI candidata prima del merge.
