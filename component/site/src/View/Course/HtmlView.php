@@ -95,7 +95,7 @@ final class HtmlView extends BaseHtmlView
         }
         PublicBreadcrumbHelper::addDetail('course', (int) $this->item['course']->id, (string) $this
             ->item['course']->title);
-        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.site');
+        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         parent::display($tpl);
     }
 }
