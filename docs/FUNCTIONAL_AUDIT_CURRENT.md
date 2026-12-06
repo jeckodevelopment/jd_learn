@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **632**.
+- Implementati: **633**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **126**.
+- Esaminati con esito non verificabile: **125**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -100,9 +100,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CertificateIssuer.php#certificate.available:](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
   - [docs/MAIL_SCHEDULER_SETUP.md#potrebbe essere avvenuta prima del crash](../docs/MAIL_SCHEDULER_SETUP.md)
-- `MAIL-04/threshold` — Scheduler e soglie su tutti i casi temporali. Il repository contiene riferimenti pertinenti al criterio «Scheduler e soglie su tutti i casi temporali», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [component/administrator/src/Application/CourseExpiryReminderService.php#L1-L25](../component/administrator/src/Application/CourseExpiryReminderService.php#L1-L25)
-  - [plugins/task/jlms/src/Extension/Jlms.php#L1-L25](../plugins/task/jlms/src/Extension/Jlms.php#L1-L25)
 - `MAIL-09/delivery_conflict` — Idempotenza completa e backoff su errori SMTP reali. Il dispatcher reclama le righe e applica retry con backoff. I casi di accettazione remota incerta e recupero senza consegna doppia richiedono un trasporto SMTP testato.
   - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
   - [component/administrator/src/Infrastructure/MailQueue.php#$delay = min(3600](../component/administrator/src/Infrastructure/MailQueue.php)
@@ -906,6 +903,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-smoke.php#MAIL-03 SQL/PHP preference mismatch](../tests/joomla-smoke.php)
   - [tests/joomla-publication-review.php#the next bounded run advances past a suppressed migration](../tests/joomla-publication-review.php)
   - [tests/secdev02-core19-mail-batch-bound.py#CourseVersionChangeNotice](../tests/secdev02-core19-mail-batch-bound.py)
+- `MAIL-04/threshold` — Scheduler e soglie su tutti i casi temporali. La discovery applica una finestra UTC strettamente futura e inclusiva alla soglia normalizzata 1–30 giorni, con scadenza individuale prioritaria e fallback edizione. Il filtro preferenze è coerente con PHP prima del limite e la chiave idempotente esclude gli avvisi già accodati. Le fixture Joomla esercitano confini al microsecondo, batch unitario e guardia pre-SMTP per scadenze modificate e completamento. Collaudo SMTP e Scheduler reale separati.
+  - [component/administrator/src/Application/CourseExpiryReminderService.php#private static function deadlineWindowSql](../component/administrator/src/Application/CourseExpiryReminderService.php)
+  - [component/administrator/src/Application/MailPreferences.php#public static function noticePreferenceSql](../component/administrator/src/Application/MailPreferences.php)
+  - [component/administrator/src/Infrastructure/MailQueue.php#private function expiryEligible](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [plugins/task/jlms/src/Extension/Jlms.php#protected function dispatchMail](../plugins/task/jlms/src/Extension/Jlms.php)
+  - [tests/joomla-smoke.php#MAIL-04 expiry window boundary mismatch](../tests/joomla-smoke.php)
+  - [tests/joomla-publication-review.php#MAIL-04 changed deadline invalidates the queued reminder](../tests/joomla-publication-review.php)
+  - [tests/secdev02-core19-expiry-reminders.py#def inspect(](../tests/secdev02-core19-expiry-reminders.py)
 - `MAIL-05/inheritance` — Ereditarietà delle preferenze per tutti gli eventi. Tutti i 16 eventi del catalogo sono verificati nella fixture Joomla con valore globale ON/OFF, override inherit/enabled/disabled, merge conservativo e rimozione override. Il gate di preflight confronta la lista eventi con i 15 campi globali e per corso, riservando l'annuncio al flusso separato con doppio opt-in; la mappa corrotta fallisce in modo sicuro. Questa è prova implementativa della precedenza, non collaudo SMTP o accettazione Joomla manuale.
   - [component/administrator/src/Application/MailPreferences.php#public static function enabled(](../component/administrator/src/Application/MailPreferences.php)
   - [component/administrator/forms/course.xml#name="mail_manager_request"](../component/administrator/forms/course.xml)

@@ -2995,16 +2995,26 @@
       {
         "id": "threshold",
         "label": "Scheduler e soglie su tutti i casi temporali",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "component/administrator/src/Application/CourseExpiryReminderService.php",
-          "plugins/task/jlms/src/Extension/Jlms.php"
+          "component/administrator/src/Application/MailPreferences.php",
+          "component/administrator/src/Infrastructure/MailQueue.php",
+          "plugins/task/jlms/src/Extension/Jlms.php",
+          "tests/joomla-smoke.php",
+          "tests/joomla-publication-review.php",
+          "tests/secdev02-core19-expiry-reminders.py"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Scheduler e soglie su tutti i casi temporali», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "La discovery applica una finestra UTC strettamente futura e inclusiva alla soglia normalizzata 1–30 giorni, con scadenza individuale prioritaria e fallback edizione. Il filtro preferenze è coerente con PHP prima del limite e la chiave idempotente esclude gli avvisi già accodati. Le fixture Joomla esercitano confini al microsecondo, batch unitario e guardia pre-SMTP per scadenze modificate e completamento. Collaudo SMTP e Scheduler reale separati.",
           "references": [
-            "component/administrator/src/Application/CourseExpiryReminderService.php#L1-L25",
-            "plugins/task/jlms/src/Extension/Jlms.php#L1-L25"
+            "component/administrator/src/Application/CourseExpiryReminderService.php#private static function deadlineWindowSql",
+            "component/administrator/src/Application/MailPreferences.php#public static function noticePreferenceSql",
+            "component/administrator/src/Infrastructure/MailQueue.php#private function expiryEligible",
+            "plugins/task/jlms/src/Extension/Jlms.php#protected function dispatchMail",
+            "tests/joomla-smoke.php#MAIL-04 expiry window boundary mismatch",
+            "tests/joomla-publication-review.php#MAIL-04 changed deadline invalidates the queued reminder",
+            "tests/secdev02-core19-expiry-reminders.py#def inspect("
           ]
         }
       }

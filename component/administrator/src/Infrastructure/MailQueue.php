@@ -62,6 +62,7 @@ final class MailQueue
         }
         $settings = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
         $globalEnabled = (bool) $settings->get('mail_' . $event . '_enabled', !in_array($event, [
+            'expiry',
             'lesson_release',
             'course_update',
             'manager_request'
