@@ -25,7 +25,7 @@ Un template può personalizzare le variabili sulla radice della vista, per esemp
 
 Il CSS grafico `com_jlms.site` usa `:where(#jlms-...)` per confinare le regole e selettori attributo `[id="jlms-..."]` per bersagli specifici: gli ID pubblici conservano la compatibilità DOM, senza elevare la specificità del foglio base. Non sono introdotti framework globali né stili inline. L'unico `!important` nell'asset essenziale protegge il significato nativo di `hidden` (escluso `until-found`). Non è un controllo di accesso.
 
-Caricare il CSS di personalizzazione con WAM dopo gli asset base, ad esempio nel template Joomla:
+Caricare il CSS di personalizzazione con WAM dopo gli asset base, ad esempio nel layout override Joomla:
 
 ```php
 $wa = $this->getDocument()->getWebAssetManager();
