@@ -119,6 +119,15 @@ $id = (int) $this->item->id;
   <?php endif; ?>
  </section>
  <?= HTMLHelper::_('uitab.endTab') ?>
+ <?= HTMLHelper::_('uitab.addTab', 'jlms-course-tabs', 'jlms-course-notifications', Text::_('COM_JLMS_COURSE_MAIL_PREFERENCES')) ?>
+ <section id="jlms-course-notification-settings" aria-label="<?= Text::_('COM_JLMS_COURSE_MAIL_PREFERENCES') ?>">
+  <?php foreach ($this->form->getFieldset('notifications') as $field) :
+      if ($field->fieldname !== 'certificate_enabled') :
+          echo $field->renderField();
+      endif;
+  endforeach; ?>
+ </section>
+ <?= HTMLHelper::_('uitab.endTab') ?>
  <?php if ($this->form->getFieldsets('com_fields')) : ?>
         <?= HTMLHelper::_(
             'uitab.addTab',
