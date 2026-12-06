@@ -1,3 +1,5 @@
+**CORE-04/05/06 — PR #1306 in preparazione:** riconciliazione ACL 3/3; completare le evidenze CORE-05/layout_coverage e CORE-06/strings prima di rendere pronta la PR. Eseguire CI completa con quattro coppie PHP/database e Chromium. Collaudo AC-49/61/123, AC-21/34, AC-20/62 separato.
+
 **CORE-01/02/03 — PR #1297 candidata:** 6/6 criteri software; verificare CI completa prima del merge. Collaudare AC-19/22/25/38/60/121/125 su Joomla con gerarchie, lingua, ACL, profili docente preesistenti, MFA/provider e revoca/ripristino accessi; proseguire con i residui effettivi della baseline.
 
 **CFG-05/06 — PR #1296 candidata:** 4/4 criteri software; verificare la matrice CI completa prima del merge. Collaudare AC-93 e AC-132 e le verifiche ambientali nei gate tecnici (installazione, sicurezza, WCAG, provider, prestazioni). Proseguire con i residui effettivi della baseline.
