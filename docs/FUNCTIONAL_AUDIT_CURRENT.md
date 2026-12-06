@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **635**.
+- Implementati: **639**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **123**.
+- Esaminati con esito non verificabile: **119**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -121,22 +121,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PRI-03/no_external_telemetry` — Verifica globale dei tracciamenti esterni e poster remoti. La documentazione dei video applica consenso e caricamento differito degli SDK in contesti coperti, ma richiede ancora test reali su provider, CSP e consenso; una verifica globale di tutti i poster e tracciamenti esterni non è attestata.
   - [docs/VIDEO.md#L23-L23](../docs/VIDEO.md#L23-L23)
   - [docs/QA_TESTBOOK.md#L579-L579](../docs/QA_TESTBOOK.md#L579-L579)
-- `CFG-01/precedence_matrix` — Ordine di precedenza per tutte le configurazioni e opzioni menu. Sono implementate precedenze specifiche, tra cui la durata quiz prorogata e i controlli di accesso correnti; non è stata verificata la matrice di precedenza di tutte le configurazioni globali e opzioni menu.
-  - [docs/QUIZ_DEADLINE_EXTENSION.md#L9-L27](../docs/QUIZ_DEADLINE_EXTENSION.md#L9-L27)
-  - [docs/QUIZ_RUNTIME.md#L21-L23](../docs/QUIZ_RUNTIME.md#L21-L23)
-  - [docs/RELEASE_SCOPE_MATRIX.md#L1-L25](../docs/RELEASE_SCOPE_MATRIX.md#L1-L25)
-- `CFG-02/snapshot_all` — Snapshot di tentativi/attestati su upgrade e modifiche globali. Tentativi e attestati conservano snapshot in percorsi verificati, ma non è attestata la copertura di tutti gli snapshot durante upgrade e modifica di impostazioni globali.
-  - [docs/PUBLICATION.md#L76-L84](../docs/PUBLICATION.md#L76-L84)
-  - [docs/CERTIFICATES_1.0.0.md#L39-L42](../docs/CERTIFICATES_1.0.0.md#L39-L42)
-  - [tests/joomla-quiz-attempts.php#L1-L30](../tests/joomla-quiz-attempts.php#L1-L30)
-- `CFG-03/error_taxonomy` — Tassonomia errori completa, log di correlazione e non divulgazione. Provider, quiz e mail hanno messaggi e log controllati in flussi specifici; manca la prova di una tassonomia unificata completa, correlazione e non divulgazione per ogni errore del componente.
-  - [docs/VIDEO.md#L25-L25](../docs/VIDEO.md#L25-L25)
-  - [docs/MANUAL_ENROLLMENT.md#L25-L27](../docs/MANUAL_ENROLLMENT.md#L25-L27)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
-- `CFG-04/full_manual` — Completezza manuali autore, studente, ACL, backup e recovery. Sono pubblicate guide per autore, studente e amministratore in aree specifiche; non è attestata la completezza di un manuale con ACL, backup e procedure di recovery per l'intero prodotto.
-  - [README.md#L29-L39](../README.md#L29-L39)
-  - [docs/AUTHORING.md#L1-L31](../docs/AUTHORING.md#L1-L31)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17)
 - `CFG-05/complete_trace` — Corrispondenza completa mockup, checklist, stati e criteri implementati. Le specifiche, il testbook e il registro definiscono tracciabilità parziale; non è stata verificata la corrispondenza completa fra mockup, checklist, stati e criteri implementati per tutti i requisiti.
   - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#L1-L20](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#L1-L20)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
@@ -988,6 +972,30 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/material-policy.php#Special ZIP entry rejected](../tests/material-policy.php)
   - [tests/materials-http.py#Mandatory unavailable scanner keeps quarantine](../tests/materials-http.py)
   - [docs/MATERIALS.md#Scansione antivirus ClamAV](../docs/MATERIALS.md)
+- `CFG-01/precedence_matrix` — Ordine di precedenza per tutte le configurazioni e opzioni menu. Precedenze core riconciliate: override quiz, soglia lezione/versione, fuso, notifiche e certificati; tutti gli override corso sono salvati e il menu Joomla espone l'ereditarietà senza alterare ACL o regole didattiche.
+  - [docs/CFG_01_04_CONFIGURATION_CONTRACT.md#CFG-01 — Precedenze](../docs/CFG_01_04_CONFIGURATION_CONTRACT.md)
+  - [component/administrator/src/Model/CourseModel.php#COM_JLMS_CFG_MAIL_INHERIT_EFFECTIVE](../component/administrator/src/Model/CourseModel.php)
+  - [component/site/tmpl/courses/default.xml#useglobal="com_jlms"](../component/site/tmpl/courses/default.xml)
+  - [component/site/tmpl/category/default.xml#useglobal="com_jlms"](../component/site/tmpl/category/default.xml)
+  - [tests/joomla-publication.php#CFG-01: course override survives reload](../tests/joomla-publication.php)
+  - [tests/frontend-menu-inheritance.py#useglobal](../tests/frontend-menu-inheritance.py)
+- `CFG-02/snapshot_all` — Snapshot di tentativi/attestati su upgrade e modifiche globali. Policy effettiva di attestazione inclusa nella revisione e nel congelamento; prove native su default globale, versione assegnata, tentativi e attestati storici. Accessi e permessi rimangono correnti; migrazione esplicita.
+  - [docs/CFG_01_04_CONFIGURATION_CONTRACT.md#CFG-02 — Congelamento](../docs/CFG_01_04_CONFIGURATION_CONTRACT.md)
+  - [component/administrator/src/Application/PublicationImpact.php#Review the same effective policy](../component/administrator/src/Application/PublicationImpact.php)
+  - [tests/joomla-publication.php#CFG-02: global default affects new publication](../tests/joomla-publication.php)
+  - [tests/joomla-quiz-attempts.php#L1-L30](../tests/joomla-quiz-attempts.php#L1-L30)
+  - [tests/joomla-learning.php#CFG-02](../tests/joomla-learning.php)
+- `CFG-03/error_taxonomy` — Tassonomia errori completa, log di correlazione e non divulgazione. Confini learner HTML, JSON e download condividono una allowlist di chiavi/status e correlazione tecnica senza payload; 404 neutro, provider e conflitti distinti; rifiuti amministrativi specifici conservati.
+  - [docs/CFG_01_04_CONFIGURATION_CONTRACT.md#CFG-03 — Tassonomia](../docs/CFG_01_04_CONFIGURATION_CONTRACT.md)
+  - [component/administrator/src/Application/PublicLearningError.php#public static function classify](../component/administrator/src/Application/PublicLearningError.php)
+  - [component/administrator/src/Application/PublicLearningError.php#public static function logFailure](../component/administrator/src/Application/PublicLearningError.php)
+  - [tests/run.php#PublicLearningError](../tests/run.php)
+  - [component/administrator/src/Controller/ManualenrollmentController.php#L1-L20](../component/administrator/src/Controller/ManualenrollmentController.php#L1-L20)
+- `CFG-04/full_manual` — Completezza manuali autore, studente, ACL, backup e recovery. Manuali offline IT/EN distribuiti con capitoli autore, studente, ACL, hosting/task, provider, override, sicurezza, backup e ripristino; verifica automatica ancore e contenuti. Collaudi con siti/provider reali distinti.
+  - [docs/CFG_01_04_CONFIGURATION_CONTRACT.md#CFG-04 — Distribuzione](../docs/CFG_01_04_CONFIGURATION_CONTRACT.md)
+  - [component/administrator/help/it-IT/manual.html#operations-learner](../component/administrator/help/it-IT/manual.html)
+  - [component/administrator/help/en-GB/manual.html#operations-learner](../component/administrator/help/en-GB/manual.html)
+  - [tests/doc02-admin-manual.py#ten matching offline](../tests/doc02-admin-manual.py)
 - `CORE-03/cross_context` — Coerenza senza livelli proprietari in tutte le viste e le iscrizioni. La verifica implementativa copre la revoca indipendente del viewing access level Joomla mantenendo il gruppo dell’utente: servizio (aula, completamento e replay iscrizione) e HTTP nella stessa sessione (storico, ripresa, classroom, scheda corso e catalogo), con ripristino immediato. Il perimetro tecnico dei contesti principali è implementato; ruoli ulteriori, SEF e accettazione sul sito restano collaudo manuale.
   - [component/administrator/src/Application/LearningService.php#getAuthorisedViewLevels](../component/administrator/src/Application/LearningService.php)
   - [tests/joomla-learning.php#fresh authorization denies classroom after viewing-level revocation](../tests/joomla-learning.php)
