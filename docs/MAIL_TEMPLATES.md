@@ -1,3 +1,7 @@
+## Conservazione delle personalizzazioni localizzate (MAIL-01)
+
+L'installer registra i soli modelli mancanti. La sincronizzazione preserva oggetto, corpo testo, HTML e opzioni dell'amministratore per ogni lingua, normalizzando esclusivamente i placeholder legacy esatti e i metadati dei tag. La regressione Joomla usa tutti i template e IT/EN, incluse personalizzazioni e seconda sincronizzazione idempotente. Il collaudo dell'upgrade reale e la resa SMTP restano distinti.
+
 ## MAIL-08 — invio di prova idempotente su refresh (0.60.9-dev, 19/11/2026)
 
 L'invio di prova dal pannello **Comunicazioni corso** riutilizza lo stesso identificativo UUID v4 per la medesima anteprima anche in seguito a refresh/redirect. L'identificativo viene assegnato **dal server** alla conferma dell'anteprima e salvato nella sessione Joomla per utente e corso. Un nuovo clic su **Anteprima** genera un nuovo identificativo; l'invio di prova della stessa anteprima, anche tramite POST ripetuti o refresh, conserva l'event key deterministica e sfrutta l'unicità su `#__jlms_mail_queue.event_key`. Non è previsto il rinvio automatico di un messaggio SMTP con esito incerto o in stato `sending`.
