@@ -1,3 +1,5 @@
+**Redesign frontend nativo — UI-08–27:** 20 requisiti aggiuntivi in scope 1.0.0, 69 criteri software da riconciliare. Seguire [piano Visual-01–09](FRONTEND_REDESIGN_PR_PLAN.md); mantenere UI-01–07 invariati e separare collaudo visuale e avanzamento implementativo. #1312 deve essere riallineata a UI-08 dopo la formalizzazione.
+
 **CORE-04/05/06 — PR #1311 candidata (06/12/2026):** 7/7 criteri software. CI #1306 completa verde, nuova regressione upgrade, 17 Mail Templates bilingui e testi PDF localizzati; registri e report sincronizzati. CI nuova candidata obbligatoria; collaudo manuale separato.
 
 **CORE-01/02/03 — PR #1297 candidata (06/12/2026):** chiusura software 6/6: categorie native con gerarchie/ACL, rimozione della classificazione docente visibile conservando contenitori tecnici, integrazione identità e viewing access levels Joomla. Regressioni PHP/HTTP e gate di tracciabilità aggiornati; CI completa richiesta. Collaudi AC-19/22/25/38/60/121/125 distinti, ancora in attesa. Minimo documentato candidato 83,10%.

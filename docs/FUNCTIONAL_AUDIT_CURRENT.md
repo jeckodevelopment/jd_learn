@@ -1,11 +1,11 @@
 # Audit funzionale JD Learn 1.0.0
 
-Requisiti in perimetro: **214**. Criteri: **763**.
+Requisiti in perimetro: **234**. Criteri: **832**.
 
 - Implementati: **645**.
 - Mancanti con lacuna accertata: **5**.
 - Esaminati con esito non verificabile: **113**.
-- Da esaminare: **0**.
+- Da esaminare: **69**.
 
 Percentuale funzionale globale: **non determinabile**.
 Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti dall’esecuzione dei test e dall’accettazione manuale Joomla.
