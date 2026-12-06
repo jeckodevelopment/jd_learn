@@ -584,14 +584,11 @@ try:
  if 'COM_JLMS_TEACHER_FIELDS' in h or 'option=com_fields&amp;view=fields&amp;context=com_jlms.teacher' in h:raise RuntimeError('Teacher custom fields access must be in the sidebar, not the list view')
  u,h=get('/administrator/index.php?option=com_jlms&task=teacher.add')
  teacher_form=next(f for f in Page(h).forms if 'jform[bio]' in f['fields'])
- # CORE-01/09/20: the native category selector is now present but optional.
- category_select=re.search(r'<select\b[^>]*name=["\']jform\[catid\]["\'][^>]*>',h)
- if not category_select or 'jform[catid]' not in teacher_form['fields']:
-  raise RuntimeError('Native teacher category selector must be present')
- if re.search(r'\srequired(?:\s|=|>)',category_select.group(0),flags=re.I):
-  raise RuntimeError('Teacher creation must not require choosing a category')
+ # CORE-01: no editable category; the technical default is server-selected.
+ if 'jform[catid]' in teacher_form['fields'] or 'name="jform[catid]"' in h:
+  raise RuntimeError('Technical teacher category must not be exposed')
  teacher_fields=dict(teacher_form['fields']);teacher_fields.update({'task':'teacher.apply','jform[title]':'HTTP teacher','jform[alias]':'http-teacher',
-  'jform[state]':'1','jform[access]':'1','jform[language]':'*','jform[bio]':'HTTP teacher biography <script>plain text</script>',
+  'jform[catid]':'2147483647','jform[state]':'1','jform[access]':'1','jform[language]':'*','jform[bio]':'HTTP teacher biography <script>plain text</script>',
   'jform[image]':'','jform[image_alt]':'','jform[image_decorative]':'0','jform[website]':'https://example.invalid/http-teacher','jform[user_id]':'0'})
  with http.open(urljoin(u,teacher_form['action']),data=urlencode(teacher_fields).encode(),timeout=20) as response:
   u=response.geturl();h=response.read().decode('utf-8')
@@ -602,10 +599,12 @@ try:
  with http.open(urljoin(u,teacher_form['action']),data=urlencode(teacher_fields).encode(),timeout=20) as response:
   h=response.read().decode('utf-8')
  if 'HTTP teacher' not in h or 'id="jlms-admin-teachers"' not in h:raise RuntimeError('Native teacher save/close failed')
- for ordering in ('category_title ASC','category_title DESC','access_title ASC','access_title DESC'):
+ if 'name="filter[category_id]"' in h or any(f'value="{x}"' in h for x in ('category_title ASC','category_title DESC')):
+  raise RuntimeError('Technical teacher category filters and sort must not be exposed')
+ for ordering in ('access_title ASC','access_title DESC'):
   if f'value="{ordering}"' not in h:
    raise RuntimeError('Native teacher metadata sort option missing: '+ordering)
- print(json.dumps({'teacher_metadata_sort_options':4,'status':'passed'}))
+ print(json.dumps({'teacher_metadata_sort_options':2,'status':'passed'}))
 
  # Start from the same native New Course UI as an administrator, not a service-created published fixture.
  checks=0
