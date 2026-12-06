@@ -9,6 +9,7 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\Log\Log;
+use Jlms\Component\Jlms\Administrator\Infrastructure\CertificatePdf;
 
 /** Creates one immutable certificate issuance record for a persisted course completion. */
 final class CertificateIssuer
@@ -120,6 +121,7 @@ final class CertificateIssuer
             }
             return false;
         }
+        $templateSnapshot['pdf_labels'] = CertificatePdf::snapshotLabels((string) $row->language);
         $templateSnapshotJson = json_encode($templateSnapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         $certificate = (object) ['enrollment_id' => $enrollmentId, 'course_version_id' => $courseVersionId,
             'template_id' => (int) $templateRow->id, 'current_document_id' => null, 'issued_at' => $completedAt

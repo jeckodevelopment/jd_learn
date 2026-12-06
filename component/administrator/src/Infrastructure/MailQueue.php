@@ -313,7 +313,7 @@ final class MailQueue
                 }
                 $data = json_decode((string) $row->template_data, true, 32, JSON_THROW_ON_ERROR);
                 $templateId = (string) $row->template_id;
-                $language = (string) $row->language;
+                $language = MailTemplateLanguageFactory::locale((string) $row->language);
                 if ($templateId === 'com_jlms.course.message' && array_key_exists('__course_message_snapshot', $data)) {
                     // Send the exact editor snapshot from the confirmed job. The
                     // global Joomla template may have changed after queueing.
@@ -350,18 +350,22 @@ final class MailQueue
                         $invalidTemplate = true;
                         throw new \RuntimeException('JD Learn mail template not registered.');
                     }
+                    try {
+                        $parts = MailTemplateLanguageFactory::parts($selected, $language);
+                    } catch (\Throwable $invalid) {
+                        $invalidTemplate = true;
+                        throw $invalid;
+                    }
                     $unresolved = MailTemplatePlaceholderValidator::unresolved(
                         $templateId,
                         $data,
-                        (string) $selected->subject,
-                        (string) $selected->body,
-                        (string) $selected->htmlbody
+                        ...array_values($parts)
                     );
                     if ($unresolved !== []) {
                         $invalidTemplate = true;
                         throw new \RuntimeException('JD Learn mail template has unresolved placeholders.');
                     }
-                    $mail = new MailTemplate($templateId, $language);
+                    $mail = MailTemplateLanguageFactory::mail($templateId, $language);
                     $mail->addRecipient((string) $row->recipient_email, (string) $row->recipient_name);
                     $mail->addTemplateData($data);
                     $mail->addUnsafeTags(MailTemplateVariableCatalog::tagsRequiringHtmlEscape($templateId));

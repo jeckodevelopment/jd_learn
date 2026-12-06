@@ -5,58 +5,58 @@
   "ci_run": 46169236261,
   "counts": {
     "Stato implementazione": {
-      "Completata": 154,
-      "Parziale": 71,
-      "Non iniziata": 24
+      "Completata": 156,
+      "Parziale": 70,
+      "Non iniziata": 43
     },
     "Perimetro 1.0.0": {
-      "1.0.0": 174,
+      "1.0.0": 194,
       "Misto": 40,
       "Fase 2": 35
     },
     "Accettazione Joomla": {
       "Parziale": 10,
-      "Non eseguita": 239
+      "Non eseguita": 259
     },
     "Verifica automatica": {
       "Superata": 197,
-      "Non eseguita": 52
+      "Non eseguita": 72
     }
   },
   "implementation_progress": {
-    "percent": 83.1,
-    "development_evidence_floor_percent": 83.1,
-    "manual_acceptance_coverage_percent": 4.67,
+    "percent": 76.77,
+    "development_evidence_floor_percent": 76.77,
+    "manual_acceptance_coverage_percent": 4.27,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
-      "requirements_not_run": 204,
+      "requirements_not_run": 224,
       "requirements_partial": 10,
       "requirements_passed": 0,
       "requirements_failed": 0,
-      "coverage_percent": 4.67,
-      "fully_accepted_percent": 0
+      "coverage_percent": 4.27,
+      "fully_accepted_percent": 0.0
     },
     "macroareas": [
       {
         "id": "catalogue",
         "label": "Catalogo, frontend e navigazione",
-        "requirements": 23,
-        "weight_percent": 10.75,
-        "development_evidence_floor_percent": 100,
-        "manual_acceptance_coverage_percent": 13.04,
-        "manual_fully_accepted_percent": 0,
+        "requirements": 43,
+        "weight_percent": 18.38,
+        "development_evidence_floor_percent": 55.35,
+        "manual_acceptance_coverage_percent": 6.98,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
-        "unverifiable_criteria": 0,
-        "unassessed_criteria": 0
+        "unverifiable_criteria": 1,
+        "unassessed_criteria": 64
       },
       {
         "id": "authoring",
         "label": "Corsi, versioni e pubblicazione",
         "requirements": 20,
-        "weight_percent": 9.35,
+        "weight_percent": 8.55,
         "development_evidence_floor_percent": 98.33,
-        "manual_acceptance_coverage_percent": 0,
-        "manual_fully_accepted_percent": 0,
+        "manual_acceptance_coverage_percent": 0.0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 1,
         "unassessed_criteria": 0
@@ -65,10 +65,10 @@
         "id": "learning",
         "label": "Iscrizioni, lezioni e progressi",
         "requirements": 19,
-        "weight_percent": 8.88,
+        "weight_percent": 8.12,
         "development_evidence_floor_percent": 92.11,
         "manual_acceptance_coverage_percent": 5.26,
-        "manual_fully_accepted_percent": 0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 4,
         "unassessed_criteria": 0
@@ -77,10 +77,10 @@
         "id": "video",
         "label": "Provider e fruizione video",
         "requirements": 18,
-        "weight_percent": 8.41,
+        "weight_percent": 7.69,
         "development_evidence_floor_percent": 79.07,
-        "manual_acceptance_coverage_percent": 0,
-        "manual_fully_accepted_percent": 0,
+        "manual_acceptance_coverage_percent": 0.0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 14,
         "unassessed_criteria": 0
@@ -89,10 +89,10 @@
         "id": "materials",
         "label": "Materiali, quiz e attestati",
         "requirements": 17,
-        "weight_percent": 7.94,
+        "weight_percent": 7.26,
         "development_evidence_floor_percent": 97.06,
         "manual_acceptance_coverage_percent": 17.65,
-        "manual_fully_accepted_percent": 0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 1,
         "unassessed_criteria": 0
@@ -101,10 +101,10 @@
         "id": "communications",
         "label": "Email e notifiche",
         "requirements": 13,
-        "weight_percent": 6.07,
+        "weight_percent": 5.56,
         "development_evidence_floor_percent": 96.15,
         "manual_acceptance_coverage_percent": 15.38,
-        "manual_fully_accepted_percent": 0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 1,
         "unassessed_criteria": 0
@@ -113,22 +113,22 @@
         "id": "integration",
         "label": "Joomla, ACL e configurazione",
         "requirements": 38,
-        "weight_percent": 17.76,
-        "development_evidence_floor_percent": 83.55,
+        "weight_percent": 16.24,
+        "development_evidence_floor_percent": 86.18,
         "manual_acceptance_coverage_percent": 2.63,
-        "manual_fully_accepted_percent": 0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
-        "unverifiable_criteria": 15,
+        "unverifiable_criteria": 13,
         "unassessed_criteria": 0
       },
       {
         "id": "security",
         "label": "Privacy, sicurezza e compatibilità",
         "requirements": 51,
-        "weight_percent": 23.83,
+        "weight_percent": 21.79,
         "development_evidence_floor_percent": 68.02,
-        "manual_acceptance_coverage_percent": 0,
-        "manual_fully_accepted_percent": 0,
+        "manual_acceptance_coverage_percent": 0.0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 55,
         "unassessed_criteria": 0
@@ -137,10 +137,10 @@
         "id": "delivery",
         "label": "Packaging, documentazione e reporting",
         "requirements": 15,
-        "weight_percent": 7.01,
+        "weight_percent": 6.41,
         "development_evidence_floor_percent": 53.33,
-        "manual_acceptance_coverage_percent": 0,
-        "manual_fully_accepted_percent": 0,
+        "manual_acceptance_coverage_percent": 0.0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 5,
         "unverifiable_criteria": 24,
         "unassessed_criteria": 0
@@ -151,12 +151,12 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 83.1
+        "percent": 76.77
       },
       {
         "id": "manual_acceptance",
         "label": "Collaudo manuale Joomla (requisiti con esito almeno parziale)",
-        "percent": 4.67
+        "percent": 4.27
       }
     ],
     "historical_macroarea_estimate": {

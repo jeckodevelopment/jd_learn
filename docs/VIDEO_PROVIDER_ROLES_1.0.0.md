@@ -70,3 +70,7 @@ La locandina è un asset privato associato alla lezione/versione, non una capaci
 ## CFG-03 — errori di riproduzione e correlazione
 
 Il controller video usa `PublicLearningError` per le coppie chiave/stato ammesse: metodo 405, sessione/consenso/accesso 401/403, risorsa non divulgabile 404 neutro, conflitto 409, payload 413/422, limite 429 e provider indisponibile 503. Le risposte JSON di errore contengono `code` e `request_id`; il log tecnico dei guasti server usa lo stesso identificativo e non include credenziali, sorgente video o payload. La classificazione non modifica le autorizzazioni, i grant o la progressione. La regressione `tests/video-http.py` verifica codici, identificativi distinti e assenza di riferimenti/credenziali nelle risposte negate; la riproduzione con servizi reali rimane un collaudo separato.
+
+## CORE-06 — etichetta sottotitoli
+
+Il player condiviso riceve la voce per disattivare i sottotitoli dai cataloghi Joomla IT/EN (`COM_JLMS_VIDEO_CAPTIONS_OFF`). Se un'integrazione non fornisce questa etichetta, usa il messaggio di errore localizzato già presente nella configurazione, non una stringa inglese incorporata in JavaScript. Le tracce e le preferenze esposte dai provider non cambiano.

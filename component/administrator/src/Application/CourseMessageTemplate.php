@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Administrator\Application;
 
 use Joomla\CMS\Mail\MailTemplate;
+use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateLanguageFactory;
 use Joomla\CMS\Filter\InputFilter;
 use Joomla\CMS\Language\Text;
 use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplatePlaceholderValidator;
@@ -27,11 +28,7 @@ final class CourseMessageTemplate
             throw new \RuntimeException('COM_JLMS_COMMUNICATION_TEMPLATE_MISSING', 422);
         }
 
-        return [
-            'subject' => (string) $template->subject,
-            'body' => (string) $template->body,
-            'htmlbody' => (string) $template->htmlbody,
-        ];
+        return MailTemplateLanguageFactory::parts($template, $language);
     }
 
     /**

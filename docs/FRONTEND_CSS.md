@@ -23,7 +23,7 @@ Le viste native usano un unico strato grafico `com_jlms.site`; `com_jlms.essenti
 
 Hook grafici opt-in: `.jlms-button`, `.jlms-button--secondary`, `.jlms-button--text` (usare variante con classe base); `.jlms-teacher-avatar` e `.jlms-teacher-avatar--fallback` (renderizzare iniziali locali solo con nome pubblico autorizzato); `.jlms-state--success/error/warning/neutral` e `.jlms-notice` (sempre accompagnati da testo/semantica). Le classi legacy delle card, azioni catalogo e area personale, pulsanti Joomla, progress nativo e summary esistente ricevono gli stili condivisi. Non trasformare classi estetiche in hook funzionali. I nuovi componenti non inventano stati o dati: la composizione e i fallback dei singoli layout saranno adottati nei rispettivi lotti Visual-02–08. Non sono stati aggiunti campi, traduzioni o comportamenti al motore.
 
-Verifiche: `tests/frontend-css-contract.py` e probe browser di `tests/joo02-template-http.py` su Cassiopeia e template indipendente; accettazione visuale manuale in [FRONTEND_VISUAL_ACCEPTANCE.md](FRONTEND_VISUAL_ACCEPTANCE.md). Nessuna dichiarazione di conformità WCAG sulla sola base del gate.
+Verifiche UI-08: `tests/frontend-css-contract.py` e probe browser di `tests/joo02-template-http.py` su Cassiopeia e template indipendente, con contrasto della CTA, focus, form GET, progress e disclosure nativi; accettazione visuale manuale in [FRONTEND_VISUAL_ACCEPTANCE.md](FRONTEND_VISUAL_ACCEPTANCE.md). Nessuna dichiarazione di conformità WCAG sulla sola base del gate.
 
 ### UI-03 — token grafici condivisi
 

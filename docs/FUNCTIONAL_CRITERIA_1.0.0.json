@@ -4013,17 +4013,22 @@
       {
         "id": "layout_coverage",
         "label": "Override verificati per tutte le viste e i moduli distribuiti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/FRONTEND_CSS.md",
-          "tests/http-smoke.py"
+          "tests/core05-native-override-loader.php",
+          "tests/associations-http.py",
+          "tests/learning-http.py",
+          "tests/core05-06-upgrade-overrides.py",
+          "docs/SECDEV_02_CORE05_LAYOUT_INVENTORY_1.0.0.json"
         ],
         "review": {
-          "reason": "Il contratto CSS descrive override e hook per diverse viste e alcuni test automatici ne controllano parti; non risultano verificati tutti gli override delle viste e dei moduli distribuiti sui template/viewport supportati.",
+          "reason": "PR #1306: il loader nativo Joomla ha risolto tutti i 53 layout distribuiti (22 site, 31 administrator, inclusi quattro partial condivisi) in tutte le quattro configurazioni PHP/database, run #47693296270. Le prove HTTP di scheda e aula preservano il confine ACL e il fallback. PR #1311 aggiunge la regressione di persistenza di due template override e quattro Language Overrides dopo l'upgrade reale del package; prova candidata richiesta prima del merge. Nessun modulo autonomo distribuito. Le personalizzazioni del template effettivo e il collaudo visivo manuale AC-21/34 rimangono separati.",
           "references": [
-            "docs/FRONTEND_CSS.md#L90-L93",
-            "docs/FRONTEND_CSS.md#L113-L113",
-            "tests/http-smoke.py#L1-L25"
+            "tests/core05-native-override-loader.php#CORE-05 native Joomla layout override verified",
+            "tests/associations-http.py#CORE-05 native course override",
+            "tests/learning-http.py#CORE-05 native classroom override retains owner content",
+            "tests/core05-06-upgrade-overrides.py#all six native overrides survived the actual package update",
+            "docs/SECDEV_02_CORE05_LAYOUT_INVENTORY_1.0.0.json#joomla_override_contract"
           ]
         }
       }
@@ -4042,18 +4047,26 @@
       {
         "id": "strings",
         "label": "Copertura di tutte le stringhe, errori, email, contenuti e schermate",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/language/it-IT/com_jlms.ini",
-          "component/site/language/en-GB/com_jlms.ini",
-          "docs/MULTILINGUAL.md"
+          "component/administrator/src/Infrastructure/MailTemplateInstaller.php",
+          "component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php",
+          "tests/mail-template-variables.php",
+          "tests/joomla-associations.php",
+          "component/administrator/src/Infrastructure/CertificatePdf.php",
+          "tests/certificate-pdf.php",
+          "tests/secdev02-core06-runtime-keys.py"
         ],
         "review": {
-          "reason": "Sono presenti cataloghi lingua italiani e inglesi e controlli su flussi localizzati selezionati; la completezza richiesta comprende tutti gli errori, email, contenuti e schermate e necessita di una revisione integrale non documentata.",
+          "reason": "PR #1306, CI completa #47693296270: cataloghi IT/EN, cinque descrizioni menu ripristinate, 34 descrizioni delle variabili email native, gate di chiavi PHP/XML e override lingua HTTP. PR #1311 sposta anche oggetto/testo/HTML dei 17 modelli predefiniti nei cataloghi Joomla (51 chiavi per lingua), applica la risoluzione per lingua a preview, controllo token e invio, converte soltanto i default invariati, preserva i testi personalizzati; localizza le etichette PDF con snapshot immutabile e rimuove il fallback inglese hardcoded del player. Test candidato dei cataloghi e delle due lingue alternate, persistenza override e snapshot PDF richiesti in CI. Revisione delle 53 viste PHP e nove script UI effettuata sui testi letterali; collaudo manuale AC-20/62 e SMTP reale distinto. Nessun esito nuovo attribuito prima del run.",
           "references": [
-            "component/administrator/language/it-IT/com_jlms.ini#L1-L20",
-            "component/site/language/en-GB/com_jlms.ini#L1-L20",
-            "docs/MULTILINGUAL.md#L32-L32"
+            "component/administrator/src/Infrastructure/MailTemplateInstaller.php#localizeUntouchedDefaults",
+            "component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php#function parts",
+            "tests/mail-template-variables.php#CORE-06 missing native localized mail default",
+            "tests/joomla-associations.php#CORE-06 native default mail language resolution verified in IT/EN",
+            "component/administrator/src/Infrastructure/CertificatePdf.php#snapshotLabels",
+            "tests/certificate-pdf.php#CORE-06 frozen heading",
+            "tests/secdev02-core06-runtime-keys.py#extract_xml_keys"
           ]
         }
       }
@@ -12549,6 +12562,489 @@
             "component/administrator/src/Model/CourseModel.php#public function purgeEmpty"
           ]
         }
+      }
+    ],
+    "UI-08": [
+      {
+        "id": "visual_01",
+        "label": "Token grafici ereditabili e fallback Cassiopeia; varianti e contrasto",
+        "status": "implemented",
+        "evidence": [
+          "component/media/css/site.css",
+          "tests/frontend-css-contract.py",
+          "tests/joo02-template-http.py",
+          "docs/FRONTEND_CSS.md"
+        ]
+      },
+      {
+        "id": "visual_02",
+        "label": "Primitive riusabili per schede, pulsanti, avatar e segnaposto locali",
+        "status": "implemented",
+        "evidence": [
+          "component/media/css/site.css",
+          "tests/frontend-css-contract.py",
+          "tests/joo02-template-http.py"
+        ]
+      },
+      {
+        "id": "visual_03",
+        "label": "Stati testuali e iconografici, progress nativo, form e accordion accessibili",
+        "status": "unverifiable",
+        "evidence": [
+          "component/media/css/site.css",
+          "tests/joo02-template-http.py",
+          "docs/FRONTEND_CSS.md"
+        ],
+        "review": {
+          "reason": "Rilevati focus, filtri nativi, progress e disclosure; resta da dimostrare l’utilizzo coerente di testo e icone per gli stati sulle viste reali. L’opt-in CSS non dimostra l’adozione.",
+          "references": [
+            "component/media/css/site.css#Visual-01: shared presentation primitives",
+            "tests/joo02-template-http.py#const nativeOk",
+            "docs/FRONTEND_CSS.md#Visual-01 — primitive grafiche condivise"
+          ]
+        }
+      },
+      {
+        "id": "visual_04",
+        "label": "Stili confinati, modalità essenziale e override preservati",
+        "status": "implemented",
+        "evidence": [
+          "component/media/css/site.css",
+          "component/media/css/essential.css",
+          "tests/frontend-css-contract.py",
+          "tests/joo02-template-http.py"
+        ]
+      },
+      {
+        "id": "visual_05",
+        "label": "Regressioni strutturali e browser per primitive e cascata",
+        "status": "implemented",
+        "evidence": [
+          "tests/frontend-css-contract.py",
+          "tests/joo02-template-http.py"
+        ]
+      }
+    ],
+    "UI-09": [
+      {
+        "id": "visual_01",
+        "label": "Titolo da menu, ricerca e filtri in accordion con parametri e paginazione Joomla",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Griglia 3/2/1 in funzione del contenitore e variante elenco preservata",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Schede con cover 16:9 o fallback, categoria, titolo, sintesi, docente e metadati disponibili",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_04",
+        "label": "CTA allineate e stati vuoti/filtri attivi; routing e ACL preservati",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-10": [
+      {
+        "id": "visual_01",
+        "label": "Intestazione unica, docente e copertina intera, descrizione e metadati disponibili",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Layout circa 70/30 con pannello sticky ove possibile e riordino mobile",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "CTA coerenti con accesso/iscrizione/progresso effettivi",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_04",
+        "label": "Programma accordion e anteprime autorizzate senza fuga di contenuti",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-11": [
+      {
+        "id": "visual_01",
+        "label": "Intestazione compatta e progresso didattico distinto dal playback",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Contenuto sinistro e programma destro sticky richiudibile, mobile inizialmente chiuso",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Modulo corrente aperto, stati e navigazione manuale autorizzata",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_04",
+        "label": "Contenuto multimediale/testuale/quiz e materiali con accessi esistenti",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_05",
+        "label": "Feedback salvataggio reale, errori persistenti e hook preservati",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-12": [
+      {
+        "id": "visual_01",
+        "label": "Intestazione contestuale, docente, durata e label neutra",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Riuso delle primitive aula per contenuti autorizzati e consenso provider",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Nessun tracciamento, completamento o materiale riservato; CTA alla scheda",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-13": [
+      {
+        "id": "visual_01",
+        "label": "Titolo menu, quattro contatori e destinazioni autorizzate con dati reali",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Ripresa dell'ultimo corso accessibile con docente, lezione e progresso",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Anteprima corsi da iniziare e ultimi attestati disponibili; percorsi se proiettati",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_04",
+        "label": "Stati vuoti condizionali e layout adattivo senza statistiche inventate",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-14": [
+      {
+        "id": "visual_01",
+        "label": "Filtri per stato, ordinamento attività e paginazione secondo proiezioni",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Righe adattive con cover, docente, stato e progresso",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Azioni autorizzate, storico anche senza accesso, attestati disponibili e stati vuoti",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-15": [
+      {
+        "id": "visual_01",
+        "label": "Griglia adattiva con grafica vettoriale locale neutra, titolo, data e codice",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Stati effettivi di emissione/disponibilità, ordinamento e paginazione supportati",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Download proprio protetto, stato vuoto e assenza di azioni amministrative",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-16": [
+      {
+        "id": "visual_01",
+        "label": "Titolo menu e form a colonna singola con controlli accessibili",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Consensi facoltativi distinti dai messaggi operativi; salvataggio esplicito",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Feedback ed errori contestuali senza duplicare account o introdurre preferenze",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-17": [
+      {
+        "id": "visual_01",
+        "label": "Presentazione di condizioni reali e avvio/ripresa consentiti",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Risposte leggibili e selezionabili, navigazione secondo motore esistente, timer server",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Consegna esplicita, feedback di salvataggio ed errori; preservare scadenze",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_04",
+        "label": "Esito reale, revisione autorizzata con colore/testo/icona, storico se supportato; nessun nuovo tipo o grading",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-18": [
+      {
+        "id": "visual_01",
+        "label": "Titolo, filtri configurabili ove supportati e griglia 3/2/1",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Cover dedicata o fallback, categoria, sintesi e metadati affidabili",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "CTA contestuale, stati vuoti e nessuna iscrizione cumulativa nuova",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-19": [
+      {
+        "id": "visual_01",
+        "label": "Intestazione, cover integra e descrizione",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Timeline verticale ordinata con schede e azioni autorizzate",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Progresso personale server solo autenticato, nessuna inferenza o prerequisito artificiale",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-20": [
+      {
+        "id": "visual_01",
+        "label": "Griglia adattiva, titoli e sintesi con immagini facoltative",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Variante compatta senza immagine, allineamento delle schede miste",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Navigazione gerarchica e conteggi esclusivamente autorizzati",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-21": [
+      {
+        "id": "visual_01",
+        "label": "Intestazione, cover integra e descrizione condizionale",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Sottocategorie compatte e catalogo con card condivise",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Parametri e paginazioni supportati, sezioni indipendenti e stati vuoti; ACL preservate",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-22": [
+      {
+        "id": "visual_01",
+        "label": "Griglia adattiva con avatar circolare o iniziali locali e nome pubblico",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Sintesi e conteggi autorizzati, ordinamento/ricerca/paginazione supportati",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "CTA profilo e opzioni menu disponibili; nessuna esposizione di account",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-23": [
+      {
+        "id": "visual_01",
+        "label": "Profilo con avatar, nome, biografia e metadati autorizzati, mobile verticale",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Card corsi condivise senza ripetere docente corrente; co-docenti pubblicabili",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Layout alternativo teacher/courses con intestazione compatta, ricerca e paginazione supportate",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-24": [
+      {
+        "id": "visual_01",
+        "label": "Form Joomla per nome pubblico/biografia e foto se autorizzata",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Anteprima, valida/salva/annulla e feedback contestuali",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Accesso limitato al profilo autorizzato; sanitizzazione e nessuna gestione account/corsi",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-25": [
+      {
+        "id": "visual_01",
+        "label": "Pannello compatto con conferma, successo e link non valido",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Flusso sicuro esistente, idempotenza e nessuna mutazione GET",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Testi chiari, alternativa utile e nessuna esposizione di dati o ostacoli",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-26": [
+      {
+        "id": "visual_01",
+        "label": "Riuso effettivo delle primitive in tutte le viste distribuite e layout alternativo",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Titoli, testi localizzati, azioni, stati, spazi e gerarchie coerenti",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Nessun elemento proprietario globale o asset decorativo remoto; contratti DOM/JS/ACL preservati",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-27": [
+      {
+        "id": "visual_01",
+        "label": "Layout adattivi al contenitore e viewport stretti senza overflow; contenuti lunghi e stati minimi",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Focus, tastiera, semantica, contrasto e stati non affidati al solo colore",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Compatibilità Cassiopeia, template indipendente, override e stile essenziale",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_04",
+        "label": "Gate automatici di regressione UI e fixture per 17 viste e layout alternativo; manuale distinto",
+        "status": "unassessed",
+        "evidence": []
       }
     ]
   }

@@ -1,18 +1,18 @@
 # JD Learn — Piano PR redesign frontend nativo
 
-Approvazione progettuale 6 dicembre 2026. Perimetro: 17 viste e layout alternativo teacher/courses; redesign incrementale, non riscrittura. [Design system](FRONTEND_DESIGN_SYSTEM.md), [specifiche viste](FRONTEND_VIEW_DESIGN.md), [accettazione](FRONTEND_VISUAL_ACCEPTANCE.md). Questo piano dettaglia i work item FE esistenti; non aggiunge ID requisito canonici, non modifica percentuali, non dichiara completamento.
+Approvazione progettuale 6 dicembre 2026. Perimetro: 17 viste e layout alternativo teacher/courses; redesign incrementale, non riscrittura. [Design system](FRONTEND_DESIGN_SYSTEM.md), [specifiche viste](FRONTEND_VIEW_DESIGN.md), [accettazione](FRONTEND_VISUAL_ACCEPTANCE.md). Il piano attua i requisiti canonici UI-08–UI-27, approvati il 6 dicembre 2026 e dettagliati in [Requisiti grafici UI-08–UI-27](FRONTEND_UI_REQUIREMENTS_1.0.0.md). La progettazione non attesta implementazione.
 
 | Lotto proposto | Ambito | Dipendenze |
 | --- | --- | --- |
-| Visual-01 | Audit layout/tokens, componenti comuni, card, avatar, stato, barra, form, filtri | Contratti UI/FE esistenti; candidata [#1312](https://github.com/jeckodevelopment/jd_learn/pull/1312), UI-01/03/04/05/06/07 |
-| Visual-02 | Catalogo e scheda corso | Visual-01 |
-| Visual-03 | Aula e anteprima | Visual-01/02 |
-| Visual-04 | Dashboard, miei corsi, attestati, preferenze | Visual-01 |
-| Visual-05 | Quiz e stati del tentativo | Visual-03, contratti motore |
-| Visual-06 | Percorsi e categorie | Visual-01/02 |
-| Visual-07 | Docenti, profilo, layout corsi, modifica docente | Visual-01/02 |
-| Visual-08 | Revoca consenso e consolidamento trasversale | Visual-01/04 |
-| Visual-09 | Audit visuale e compatibilità, correzioni, accettazione finale | Lotti precedenti |
+| Visual-01 (UI-08) | Audit layout/tokens, componenti comuni, card, avatar, stato, barra, form, filtri | Contratti UI/FE esistenti; candidata [#1312](https://github.com/jeckodevelopment/jd_learn/pull/1312) |
+| Visual-02 (UI-09/10) | Catalogo e scheda corso | Visual-01 (UI-08) |
+| Visual-03 (UI-11/12) | Aula e anteprima | Visual-01/02 |
+| Visual-04 (UI-13–16) | Dashboard, miei corsi, attestati, preferenze | Visual-01 (UI-08) |
+| Visual-05 (UI-17) | Quiz e stati del tentativo | Visual-03, contratti motore |
+| Visual-06 (UI-18–21) | Percorsi e categorie | Visual-01/02 |
+| Visual-07 (UI-22–24) | Docenti, profilo, layout corsi, modifica docente | Visual-01/02 |
+| Visual-08 (UI-25/26) | Revoca consenso e consolidamento trasversale | Visual-01/04 |
+| Visual-09 (UI-27) | Audit visuale e compatibilità, correzioni, accettazione finale | Lotti precedenti |
 
 Una PR coerente e revisionabile per lotto, eventuali suddivisioni motivate; priorità e mapping canonico da stabilire prima dei runtime. FE-01–FE-12 restano work item UX esistenti. Non introdurre funzionalità non approvate o rivendicare la chiusura di requisiti dalla sola documentazione.
 
@@ -23,4 +23,4 @@ Verificare codice, XML menu, servizi, matrice e contratti prima di ogni PR. Elem
 Consultare AGENTS, CI_POLICY, piano stabile, matrice, contratto DOM/CSS e guida override. Aprire draft, applicare milestone 1.0.0, una priorità, body completo e casi Joomla concreti. Per modifiche runtime aggiornare matrice con PR effettiva, audit generati, guide e changelog secondo regole. Conservare hook e migrare atomicamente se indispensabile. Verificare CI sul candidato reale; per runtime non mergiare senza job PHP8.3/MySQL8.4, PHP8.4/MariaDB10.6 e Chromium previsti, full matrix quando richiesta. PR documentali seguono policy lightweight; integrazioni saltate non sono passate. Non aggirare controlli. Riportare progresso implementativo separato da approvazione visuale e fornire pacchetto verificato secondo AGENTS.
 
 ## Stato
-17/17 viste approvate progettualmente il 6 dicembre 2026; implementazione redesign non certificata; collaudo grafico da svolgere. Nessuna variazione al conteggio della release per l'approvazione dei mockup. Le decisioni grafiche sono consolidate nella presente serie documentale, non nei file di runtime.
+17/17 viste approvate progettualmente il 6 dicembre 2026; implementazione redesign non certificata; collaudo grafico da svolgere. La baseline include ora 20 requisiti visuali aggiuntivi, da riconciliare prima di attribuire completamenti. Le decisioni grafiche sono consolidate nella presente serie documentale, non nei file di runtime.
