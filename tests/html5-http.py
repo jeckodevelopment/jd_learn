@@ -61,10 +61,13 @@ def upload(name,content,expected=200,no_token=False):
 def materials_page():
  return request(admin,'/administrator/index.php?option=com_jlms&view=materials&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&material_scope='+str(fixture['lesson_id']))
 def upload_poster(content):
- url,body,_=materials_page();form=next(f for f in Page(body.decode()).forms if f['id']=='jlms-material-upload')
+ url,body,_=materials_page()
+ form=next(f for f in Page(body.decode()).forms if f['id']=='jlms-material-upload')
  fields=form['fields']|{'jform[title]':'Private poster','jform[description]':'','jform[lesson_id]':str(fixture['lesson_id']),'jform[replace_id]':'0','jform[preview]':'0','jform[publish_up]':'','jform[publish_down]':''}
- boundary='JDPoster'+uuid.uuid4().hex;parts=[]
- for key,value in fields.items():parts.append(('--'+boundary+'\r\nContent-Disposition: form-data; name="'+key+'"\r\n\r\n'+str(value)+'\r\n').encode())
+ boundary='JDPoster'+uuid.uuid4().hex
+ parts=[]
+ for key,value in fields.items():
+  parts.append(('--'+boundary+'\r\nContent-Disposition: form-data; name="'+key+'"\r\n\r\n'+str(value)+'\r\n').encode())
  parts.append(('--'+boundary+'\r\nContent-Disposition: form-data; name="jform[upload]"; filename="poster.png"\r\nContent-Type: image/png\r\n\r\n').encode()+content+b'\r\n')
  parts.append(('--'+boundary+'--\r\n').encode())
  return request(admin,urljoin(url,form['action']),data=b''.join(parts),headers={'Content-Type':'multipart/form-data; boundary='+boundary})
@@ -96,14 +99,17 @@ try:
  expect(asset['sha256']==hashlib.sha256(source.read_bytes()).hexdigest(),'stored video hash verified')
  initial_params=json.loads(first['lesson']['params_json'])
  expect(initial_params['video_threshold_basis_points']==8500 and 'Initial transcript' in initial_params['video_transcript'],'initial upload preserves editorial threshold and transcript')
- poster_root=root.parent/'html5-materials';poster_root.mkdir(mode=0o700,exist_ok=True)
+ poster_root=root.parent/'html5-materials'
+ poster_root.mkdir(mode=0o700,exist_ok=True)
  command('configure',json.dumps({'material_storage_root':str(poster_root),'material_php_delivery':1,'material_scan_required':0}))
  poster_bytes=b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMQMgkDAAD4AJ3MaiF4AAAAAElFTkSuQmCC')
  upload_poster(poster_bytes)
  poster=next(p for p in state()['poster_candidates'] if p['title']=='Private poster')
  invalid=subprocess.run(['php',str(script),str(root),'edit','2147483647'],capture_output=True,text=True)
  expect(invalid.returncode!=0 and not json.loads(state()['lesson']['params_json']).get('video_poster_asset_id'),'forged poster rejected')
- command('edit',poster['asset_id']);edited=state();expect(edited['lesson']['media_asset_id']==first['lesson']['media_asset_id']and edited['lesson']['duration_ms']==10000 and edited['lesson']['source_revision']==first['lesson']['source_revision'],'ordinary edits ignore forged asset/duration fields and preserve the server source')
+ command('edit',poster['asset_id'])
+ edited=state()
+ expect(edited['lesson']['media_asset_id']==first['lesson']['media_asset_id']and edited['lesson']['duration_ms']==10000 and edited['lesson']['source_revision']==first['lesson']['source_revision'],'ordinary edits ignore forged asset/duration fields and preserve the server source')
  # LES-03/04: bad roots and over-limit replacements leave the existing source intact.
  for bad_root in ['',str(root/'images')]:
   command('configure',json.dumps({'video_storage_root':bad_root}))
@@ -165,7 +171,10 @@ try:
  _,body,_=request(student,config['urls']['playback'],fields=fields);grant=json.loads(body)['data'];media=grant['options']['url']
  expect(new_key not in media and 'media.stream'in media,'descriptor uses a protected controller rather than a storage URL')
  request(guest,media,expected=401)
- other=client();login(other,'cilearnerother');request(other,media,expected=404);request(other,poster_url,expected=404)
+ other=client()
+ login(other,'cilearnerother')
+ request(other,media,expected=404)
+ request(other,poster_url,expected=404)
  _,body,headers=request(student,media,headers={'Range':'bytes=0-31'},expected=206)
  expect(body==movie[:32] and headers['Content-Range']=='bytes 0-31/'+str(len(movie)),'bounded PHP delivery supports exact single ranges')
  expect(headers['Content-Type']=='video/mp4'and headers['Content-Disposition'].startswith('inline')and 'no-store'in headers['Cache-Control'],'protected inline headers')
