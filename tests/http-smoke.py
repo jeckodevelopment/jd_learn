@@ -350,7 +350,8 @@ try:
   raise RuntimeError('Scheduler onboarding must cover every bundled task type exactly once')
  for marker in ('id="jlms-admin-scheduler-setup"','First Scheduler configuration',
                 'only the email task is preconfigured','If using bulk recovery'):
-  if marker not in diagnostic_html:raise RuntimeError('Scheduler onboarding is missing '+marker)
+  if marker not in diagnostic_html:
+   raise RuntimeError('Scheduler onboarding is missing '+marker)
  if 'COM_JLMS_SCHEDULER_SETUP_' in diagnostic_html:
   raise RuntimeError('Scheduler onboarding must use localized labels')
  if 'quickicon-linkadd' not in html:
