@@ -12,15 +12,17 @@
       "implementation_evidence": [
         "component/administrator/src/Application/CatalogService.php",
         "tests/joomla-categories.php",
-        "component/administrator/forms/teacher.xml",
+        "tests/joomla-pathways.php",
         "component/administrator/src/Model/TeacherModel.php",
-        "component/administrator/src/Model/TeachersModel.php"
+        "component/administrator/src/Controller/TeacherController.php",
+        "tests/http-smoke.py",
+        "tests/joomla-teachers.php"
       ],
       "automated_test_evidence": [
         "tests/joomla-categories.php",
-        "tests/joomla-teachers.php",
         "tests/joomla-pathways.php",
-        "tests/http-smoke.py"
+        "tests/http-smoke.py",
+        "tests/joomla-teachers.php"
       ],
       "reconciliation": {
         "reviewed_on": "2026-12-06",
@@ -46,7 +48,9 @@
       "implementation_evidence": [
         "component/administrator/src/Application/LearningService.php",
         "tests/joomla-learning.php",
-        "component/site/tmpl/course/default.php"
+        "component/site/tmpl/course/default.php",
+        "tests/learning-http.py",
+        "docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json"
       ],
       "automated_test_evidence": [
         "tests/joomla-learning.php",
