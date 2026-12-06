@@ -1270,6 +1270,34 @@ foreach ($events as $event) {
         throw new \RuntimeException('MAIL-05 inherit must remove local override: ' . $event);
     }
 }
+// MAIL-03: discovery predicates must match the PHP decision on both DB engines.
+foreach (['lesson_release', 'course_update'] as $event) {
+    $cases = [
+        null, '', '{}', '[]', 'null', '{"mail_preferences":null}',
+        '{"mail_preferences":"invalid"}', '{"mail_preferences":true}',
+        '{"mail_preferences":[]}', '{"mail_preferences":{}}',
+    ];
+    foreach (['inherit', 'enabled', 'disabled', 'invalid', 'ENABLED', null, true, 1, []] as $setting) {
+        $cases[] = json_encode(['mail_preferences' => [$event => $setting]], JSON_THROW_ON_ERROR);
+    }
+    foreach ([true, false] as $global) {
+        $sql = $preferences::noticePreferenceSql($event, $global);
+        foreach ($cases as $paramsJson) {
+            $literal = $paramsJson === null ? 'NULL' : $db->quote($paramsJson);
+            $query = 'SELECT CASE WHEN (' . $sql . ') THEN 1 ELSE 0 END'
+                . ' FROM (SELECT ' . $literal . ' AS params_json) AS c';
+            $actual = (bool) $db->setQuery($query)->loadResult();
+            if ($actual !== $preferences::enabled($event, $global, $paramsJson)) {
+                throw new \RuntimeException('MAIL-03 SQL/PHP preference mismatch: ' . $event);
+            }
+        }
+        $query = 'SELECT CASE WHEN (' . $sql . ') THEN 1 ELSE 0 END'
+            . ' FROM (SELECT ' . $db->quote('{invalid-json') . ' AS params_json) AS c';
+        if ((bool) $db->setQuery($query)->loadResult()) {
+            throw new \RuntimeException('MAIL-03 malformed preference JSON must fail closed.');
+        }
+    }
+}
 // CORE-18/19: execute the Scheduler's expiry preference SQL on the actual
 // Joomla MySQL/MariaDB connection and compare to MailPreferences semantics.
 // The global switch is a default, not an absolute veto on explicit opt-in.
