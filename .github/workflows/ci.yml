@@ -494,11 +494,15 @@ jobs:
           cp -p .runtime/aut04-pdf-backup/certificate.blob ".runtime/joomla/media/com_jlms/private/$PDF_KEY"
           cp -p .runtime/aut04-pdf-backup/historical-logo.png ".runtime/joomla/$LOGO_PATH"
           php tests/joomla-teaching-rules.php .runtime/joomla asset-retained
+      - name: CORE-05/06 preserve native template and language overrides during update
+        run: python3 tests/core05-06-upgrade-overrides.py .runtime/joomla prepare
       - name: Upgrade the full package with retained data and enabled providers
         run: |
           PACKAGE_VERSION="$(python3 -c 'import xml.etree.ElementTree as E; print(E.parse("packages/pkg_jlms.xml").findtext("version"))')-dev"
           php tests/install-package.php .runtime/joomla "$(pwd)/dist/pkg_jlms-${PACKAGE_VERSION}.zip" disabled-upgrade
           php tests/joomla-smoke.php .runtime/joomla retained
+      - name: CORE-05/06 verify native overrides survive package update
+        run: python3 tests/core05-06-upgrade-overrides.py .runtime/joomla verify
       - name: Verify completed student history survives package update
         run: php tests/joomla-learning.php .runtime/joomla retained
       - name: Verify material associations survive package update

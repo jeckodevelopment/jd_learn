@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **643**.
+- Implementati: **645**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **115**.
+- Esaminati con esito non verificabile: **113**.
 - Da esaminare: **69**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -121,14 +121,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PRI-03/no_external_telemetry` — Verifica globale dei tracciamenti esterni e poster remoti. La documentazione dei video applica consenso e caricamento differito degli SDK in contesti coperti, ma richiede ancora test reali su provider, CSP e consenso; una verifica globale di tutti i poster e tracciamenti esterni non è attestata.
   - [docs/VIDEO.md#L23-L23](../docs/VIDEO.md#L23-L23)
   - [docs/QA_TESTBOOK.md#L579-L579](../docs/QA_TESTBOOK.md#L579-L579)
-- `CORE-05/layout_coverage` — Override verificati per tutte le viste e i moduli distribuiti. Il contratto CSS descrive override e hook per diverse viste e alcuni test automatici ne controllano parti; non risultano verificati tutti gli override delle viste e dei moduli distribuiti sui template/viewport supportati.
-  - [docs/FRONTEND_CSS.md#L90-L93](../docs/FRONTEND_CSS.md#L90-L93)
-  - [docs/FRONTEND_CSS.md#L113-L113](../docs/FRONTEND_CSS.md#L113-L113)
-  - [tests/http-smoke.py#L1-L25](../tests/http-smoke.py#L1-L25)
-- `CORE-06/strings` — Copertura di tutte le stringhe, errori, email, contenuti e schermate. Sono presenti cataloghi lingua italiani e inglesi e controlli su flussi localizzati selezionati; la completezza richiesta comprende tutti gli errori, email, contenuti e schermate e necessita di una revisione integrale non documentata.
-  - [component/administrator/language/it-IT/com_jlms.ini#L1-L20](../component/administrator/language/it-IT/com_jlms.ini#L1-L20)
-  - [component/site/language/en-GB/com_jlms.ini#L1-L20](../component/site/language/en-GB/com_jlms.ini#L1-L20)
-  - [docs/MULTILINGUAL.md#L32-L32](../docs/MULTILINGUAL.md#L32-L32)
 - `CORE-07/menu_matrix` — Tutti i filtri lingua e menu multilingua autorizzati. Associazioni native e filtri lingua sono implementati e i test verificano scenari concreti di lingua, ACL e navigazione SEF; non attestano l'intera matrice di tutte le voci menu autorizzate e configurazioni Joomla.
   - [tests/joomla-associations.php#L132-L176](../tests/joomla-associations.php#L132-L176)
   - [docs/MULTILINGUAL.md#L24-L32](../docs/MULTILINGUAL.md#L24-L32)
@@ -1023,6 +1015,20 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Model/TeacherModel.php#TeacherProfiles::canEdit($actor, $record)](../component/administrator/src/Model/TeacherModel.php)
   - [tests/joomla-editor-access.php#CORE-04: edit-own authorizes editing the delegated editor’s own teacher profile](../tests/joomla-editor-access.php)
   - [tests/joomla-editor-access.php#CORE-04: edit-own cannot modify another owner’s teacher profile](../tests/joomla-editor-access.php)
+- `CORE-05/layout_coverage` — Override verificati per tutte le viste e i moduli distribuiti. PR #1306: il loader nativo Joomla ha risolto tutti i 53 layout distribuiti (22 site, 31 administrator, inclusi quattro partial condivisi) in tutte le quattro configurazioni PHP/database, run #47693296270. Le prove HTTP di scheda e aula preservano il confine ACL e il fallback. PR #1311 aggiunge la regressione di persistenza di due template override e quattro Language Overrides dopo l'upgrade reale del package; prova candidata richiesta prima del merge. Nessun modulo autonomo distribuito. Le personalizzazioni del template effettivo e il collaudo visivo manuale AC-21/34 rimangono separati.
+  - [tests/core05-native-override-loader.php#CORE-05 native Joomla layout override verified](../tests/core05-native-override-loader.php)
+  - [tests/associations-http.py#CORE-05 native course override](../tests/associations-http.py)
+  - [tests/learning-http.py#CORE-05 native classroom override retains owner content](../tests/learning-http.py)
+  - [tests/core05-06-upgrade-overrides.py#all six native overrides survived the actual package update](../tests/core05-06-upgrade-overrides.py)
+  - [docs/SECDEV_02_CORE05_LAYOUT_INVENTORY_1.0.0.json#joomla_override_contract](../docs/SECDEV_02_CORE05_LAYOUT_INVENTORY_1.0.0.json)
+- `CORE-06/strings` — Copertura di tutte le stringhe, errori, email, contenuti e schermate. PR #1306, CI completa #47693296270: cataloghi IT/EN, cinque descrizioni menu ripristinate, 34 descrizioni delle variabili email native, gate di chiavi PHP/XML e override lingua HTTP. PR #1311 sposta anche oggetto/testo/HTML dei 17 modelli predefiniti nei cataloghi Joomla (51 chiavi per lingua), applica la risoluzione per lingua a preview, controllo token e invio, converte soltanto i default invariati, preserva i testi personalizzati; localizza le etichette PDF con snapshot immutabile e rimuove il fallback inglese hardcoded del player. Test candidato dei cataloghi e delle due lingue alternate, persistenza override e snapshot PDF richiesti in CI. Revisione delle 53 viste PHP e nove script UI effettuata sui testi letterali; collaudo manuale AC-20/62 e SMTP reale distinto. Nessun esito nuovo attribuito prima del run.
+  - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#localizeUntouchedDefaults](../component/administrator/src/Infrastructure/MailTemplateInstaller.php)
+  - [component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php#function parts](../component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php)
+  - [tests/mail-template-variables.php#CORE-06 missing native localized mail default](../tests/mail-template-variables.php)
+  - [tests/joomla-associations.php#CORE-06 native default mail language resolution verified in IT/EN](../tests/joomla-associations.php)
+  - [component/administrator/src/Infrastructure/CertificatePdf.php#snapshotLabels](../component/administrator/src/Infrastructure/CertificatePdf.php)
+  - [tests/certificate-pdf.php#CORE-06 frozen heading](../tests/certificate-pdf.php)
+  - [tests/secdev02-core06-runtime-keys.py#extract_xml_keys](../tests/secdev02-core06-runtime-keys.py)
 - `CORE-10/teacher_scoping` — Campi docente e lezione con ACL e lingua in tutti gli scenari. I tre contesti di presentazione dei campi sono coperti nel perimetro software 1.0.0: i campi corso usano i filtri nativi Joomla per accesso e lingua; i campi lezione congelati applicano viewing level e lingua effettiva; i profili docente filtrano esplicitamente entrambi. Le fixture verificano accesso Public/Registered e contenuti IT/EN. CI #46169236261 verde 4/4. Il collaudo Joomla sul sito e il ripristino Content History restano separati.
   - [component/site/src/Helper/CourseFields.php#native helper applies publication](../component/site/src/Helper/CourseFields.php)
   - [tests/course-fields-public-http.py#FIELDS_PRIVATE_VALUE](../tests/course-fields-public-http.py)

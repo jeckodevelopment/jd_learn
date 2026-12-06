@@ -2,8 +2,8 @@
   "audited_at": "2026-12-06",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 76,
-    "development_evidence_floor_percent": 76,
+    "percent": 76.43,
+    "development_evidence_floor_percent": 76.43,
     "manual_acceptance_coverage_percent": 4.27,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -12,7 +12,7 @@
       "requirements_passed": 0,
       "requirements_failed": 0,
       "coverage_percent": 4.27,
-      "fully_accepted_percent": 0
+      "fully_accepted_percent": 0.0
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -17100,6 +17100,51 @@
         ]
       },
       "note": "Snapshot delle preferenze effettive alla pubblicazione; CI standard 4/4 e gate CSV 44054725984 superati. Accettazione Joomla non eseguita."
+    },
+    {
+      "requirement": "CORE-04/05/06 — regressioni preliminari",
+      "pull_request": 1306,
+      "merged_commit": "ad32b2d0e338eb984287f4a9faf8d2afb3609a51",
+      "ci": {
+        "run_id": 47693296270,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47693296270",
+        "status": "completed",
+        "conclusion": "success",
+        "tested_head": "75b105c041d00c99fd7660634784c6d5443b3888",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "CI #1306 completa effettivamente superata. Nessun esito attribuito alla nuova candidata #1311; accettazione manuale separata."
     }
   ],
   "latest_feature": {
@@ -17503,5 +17548,25 @@
     ],
     "manual_acceptance": "Non eseguita",
     "integration_ci": "pending"
+  },
+  "core04_05_06_final_candidate": {
+    "pr": 1311,
+    "previous_pr": 1306,
+    "previous_full_ci": 47693296270,
+    "requirements": [
+      "CORE-04",
+      "CORE-05",
+      "CORE-06"
+    ],
+    "software_criteria": "7/7 candidate",
+    "manual_acceptance": "Non eseguita; separata",
+    "new_ci": "pending",
+    "tests": [
+      "tests/core05-native-override-loader.php",
+      "tests/core05-06-upgrade-overrides.py",
+      "tests/mail-template-variables.php",
+      "tests/joomla-associations.php",
+      "tests/certificate-pdf.php"
+    ]
   }
 }

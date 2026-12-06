@@ -33,7 +33,44 @@ use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplatePlaceholderVali
 use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateTagUpdater;
 
 $method = new ReflectionMethod(MailTemplateInstaller::class, 'definitions');
-$definitions = $method->invoke(null);
+$keyDefinitions = $method->invoke(null);
+$localizedDefinitions = [];
+foreach (['it-IT', 'en-GB'] as $locale) {
+    $catalog = parse_ini_file(
+        __DIR__ . '/../component/administrator/language/' . $locale . '/com_jlms.ini',
+        false,
+        INI_SCANNER_RAW
+    );
+    foreach ($keyDefinitions as $id => [$subjectKey, $bodyKey, $tags, $htmlKey]) {
+        $parts = [];
+        foreach ([$subjectKey, $bodyKey, $htmlKey] as $key) {
+            if (!str_starts_with($key, 'COM_JLMS_MAIL_DEFAULT_') || empty($catalog[$key])) {
+                throw new RuntimeException('CORE-06 missing native localized mail default: ' . $key);
+            }
+            $parts[] = str_replace(['\"', '\n', '\t'], ['"', "\n", "\t"], $catalog[$key]);
+        }
+        foreach ($parts as $part) {
+            preg_match_all('/\{([A-Z][A-Z0-9_]*)\}/', $part, $tokens);
+            if (array_diff($tokens[1], $tags)) {
+                throw new RuntimeException('CORE-06 undeclared localized mail token: ' . $id);
+            }
+        }
+        $localizedDefinitions[$locale][$id] = [$parts[0], $parts[1], $tags, $parts[2]];
+    }
+}
+foreach ($localizedDefinitions['it-IT'] as $id => $italian) {
+    $english = $localizedDefinitions['en-GB'][$id];
+    foreach ([0, 1, 3] as $field) {
+        preg_match_all('/\{[A-Z][A-Z0-9_]*\}/', $italian[$field], $it);
+        preg_match_all('/\{[A-Z][A-Z0-9_]*\}/', $english[$field], $en);
+        sort($it[0]);
+        sort($en[0]);
+        if ($it[0] !== $en[0]) {
+            throw new RuntimeException('CORE-06 localized mail placeholder parity: ' . $id);
+        }
+    }
+}
+$definitions = $localizedDefinitions['it-IT'];
 if (count($definitions) < 10) {
     throw new RuntimeException('Unexpected mail template catalog size.');
 }

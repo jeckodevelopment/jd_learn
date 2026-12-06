@@ -223,7 +223,12 @@ for p in ROOT.rglob('*.ini'):
 used=set()
 for folder in ['component','plugins']:
  for p in (ROOT/folder).rglob('*'):
-  if p.suffix in ['.php','.xml']:used.update(re.findall(r'\b(?:COM_JLMS|PLG_JLMSVIDEO|PLG_PRIVACY_JDLEARN)_[A-Z0-9_]+\b',p.read_text()))
+  if p.suffix in ['.php','.xml']:
+   source = p.read_text()
+   if p.name == 'MailTemplateLanguageFactory.php':
+    # This guard matches a namespace; the full default keys live in the installer.
+    source = re.sub(r"""str_starts_with\(\$value,\s*(['"])COM_JLMS_MAIL_DEFAULT_\1\)""", '', source)
+   used.update(re.findall(r'\b(?:COM_JLMS|PLG_JLMSVIDEO|PLG_PRIVACY_JDLEARN)_[A-Z0-9_]+\b',source))
 # Installer error codes are caught explicitly and listed in the implementation status; still translate them.
 assert used<=keys,sorted(used-keys)
 lesson_notice=(ROOT/'component/administrator/src/Application/LessonReleaseNotice.php').read_text()
@@ -655,7 +660,12 @@ for p in ROOT.rglob('*.ini'):
 used=set()
 for folder in ['component','plugins']:
  for p in (ROOT/folder).rglob('*'):
-  if p.suffix in ['.php','.xml']:used.update(re.findall(r'\b(?:COM_JLMS|PLG_JLMSVIDEO|PLG_PRIVACY_JDLEARN)_[A-Z0-9_]+\b',p.read_text()))
+  if p.suffix in ['.php','.xml']:
+   source = p.read_text()
+   if p.name == 'MailTemplateLanguageFactory.php':
+    # This guard matches a namespace; the full default keys live in the installer.
+    source = re.sub(r"""str_starts_with\(\$value,\s*(['"])COM_JLMS_MAIL_DEFAULT_\1\)""", '', source)
+   used.update(re.findall(r'\b(?:COM_JLMS|PLG_JLMSVIDEO|PLG_PRIVACY_JDLEARN)_[A-Z0-9_]+\b',source))
 # Installer error codes are caught explicitly and listed in the implementation status; still translate them.
 assert used<=keys,sorted(used-keys)
 lesson_notice=(ROOT/'component/administrator/src/Application/LessonReleaseNotice.php').read_text()

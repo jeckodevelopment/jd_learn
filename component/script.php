@@ -99,6 +99,7 @@ return new class () implements InstallerScriptInterface
         \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller::ensureRegistered();
         require_once JPATH_ADMINISTRATOR . '/components/com_jlms/src/Infrastructure/MailTemplateTagUpdater.php';
         \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateTagUpdater::synchronize($db);
+        \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller::localizeUntouchedDefaults($db);
         require_once JPATH_ADMINISTRATOR . '/components/com_jlms/src/Infrastructure/CertificateTemplateInstaller.php';
         \Jlms\Component\Jlms\Administrator\Infrastructure\CertificateTemplateInstaller::ensureDefault($db);
         return true;

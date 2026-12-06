@@ -51,3 +51,7 @@ CORE-13: il selettore lingua preserva il solo layout `courses` del docente, senz
 ## CORE-06 — personalizzazione delle descrizioni delle variabili email
 
 La guida amministrativa alle variabili dei modelli email usa le chiavi `COM_JLMS_MAIL_TOKEN_*_DESC` nei cataloghi Joomla IT/EN. Personalizzare la descrizione in Sistema → Override lingua (client Amministratore); tipo tecnico e nome del segnaposto non cambiano. I modelli email già salvati e i loro contenuti editoriali non vengono riscritti. Il gate delle chiavi XML controlla anche le opzioni come testo degli elementi, oltre agli attributi.
+
+## CORE-06 — default nativi localizzati e aggiornamenti
+
+I 17 modelli predefiniti registrano chiavi `COM_JLMS_MAIL_DEFAULT_*` per oggetto, testo e HTML nei cataloghi amministrativi IT/EN. Joomla risolve le chiavi nella lingua del destinatario; anteprima e validazione dei segnaposto usano la medesima risoluzione. In Sistema → Modelli email si possono continuare a modificare i contenuti per lingua; gli override lingua sono applicabili alle chiavi dei default. Durante upgrade si convertono soltanto i singoli campi della riga predefinita ancora identici al precedente testo italiano; testi differenti, righe localizzate, parametri, allegati e preferenze restano invariati. Nessun invio SMTP reale implicato dalla CI.

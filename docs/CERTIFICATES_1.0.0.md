@@ -140,3 +140,7 @@ La directory delle risorse è distinta dallo storage PDF e va inclusa nei backup
 
 ### CERT-H — primo incremento candidato
 La PR #1232 aggiunge il motore di job persistiti per recupero selettivo o rigenerazione completa, con lease, checkpoint e retry per documento. Questa tranche non implementa l'interfaccia operativa né chiude i criteri CERT-H; restano necessari conferma amministrativa, ACL/CSRF, stato paginato e prove di concorrenza e revoca.
+
+## CORE-06 — etichette PDF e immutabilità
+
+Le sei etichette predefinite del PDF risiedono nei cataloghi amministrativi IT/EN (`COM_JLMS_CERT_PDF_DEFAULT_*`). L'emissione congela i valori risolti nella lingua dell'identità didattica in `template_snapshot_json.pdf_labels`, senza modificare il formato dei documenti già emessi. I vecchi snapshot senza etichette usano i valori predefiniti distribuiti, identici ai testi storici: non modificare queste chiavi legacy nelle future release; gli override locali agiscono soltanto su nuove emissioni. Le intestazioni e i piè di pagina configurati continuano ad avere precedenza.

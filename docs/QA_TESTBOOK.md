@@ -1,6 +1,8 @@
-## CORE-04/05/06 — integrazione nativa Joomla (PR #1306, in preparazione)
+## CORE-04/05/06 — integrazione nativa Joomla (PR #1306 / #1311, collaudo in attesa)
 
 Stato: In attesa. AC-49/61/123: provare con docente proprietario e delegato, negare modifica di profili altrui e campi amministrativi; provare selezioni miste con rollback integrale. AC-21/34: personalizzare scheda corso e aula usando due override indipendenti, mantenere hook e controlli funzionali; reinstallare il pacchetto e verificare che entrambi persistano. AC-20/62: creare tramite Language Overrides Joomla una traduzione per COM_JLMS_ALL_COURSES distinta in IT/EN; verificare il link nella lingua attiva, cancellare l'override e verificare il fallback. Provare anche errori, schermate backend e modelli mail. La prova automatica in tests/associations-http.py crea soltanto file temporanei sul sito disposable e verifica il rendering delle due schede corso, l'isolamento tra lingue, assenza del corpo lezione protetto e fallback dopo rimozione. Il suo esito effettivo è da acquisire in CI. Nessun criterio viene promosso da questa prima tranche; collaudo manuale separato.
+
+PR #1311: AC-20/62 — in Joomla → Sistema → Modelli email, verificare i default IT/EN, Language Overrides per oggetto/corpo/HTML e conservazione dei campi personalizzati dopo upgrade. Verificare che un attestato nuovo acquisisca le etichette nella lingua congelata e che quello già emesso non cambi dopo un override; provare due personalizzazioni indipendenti di template e quattro override lingua site/admin IT/EN dopo upgrade. Nessuna accettazione manuale attribuita.
 
 ## CORE-01/02/03 — integrazione nativa Joomla (PR #1297)
 
