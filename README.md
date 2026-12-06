@@ -1,8 +1,8 @@
 # JD Learn
 
-**Versione sorgente corrente:** `0.73.3-dev`. Il changelog registra le modifiche della versione; questo riepilogo non sostituisce le evidenze dell'audit funzionale.
+**Versione sorgente corrente:** `0.73.4-dev`. Il changelog registra le modifiche della versione; questo riepilogo non sostituisce le evidenze dell'audit funzionale.
 
-**Stato sviluppo documentato (6/12/2026):** la ricognizione copre 214 requisiti e 763 criteri della baseline 1.0.0: **635 implementati, 5 lacune accertate e 123 non verificabili**. Il minimo di evidenze di sviluppo è **81,23%**; la percentuale funzionale globale resta non calcolabile finché persistono criteri non verificabili. L'accettazione Joomla è distinta: 10 requisiti avviati, 204 non eseguiti e nessuno completato. Lo stato aggiornato delle evidenze è in [Release Dashboard](docs/RELEASE_DASHBOARD.md), [audit](docs/FUNCTIONAL_AUDIT_CURRENT.md) e [matrice](docs/REQUIREMENTS_STATUS.csv). La versione `-dev` non è una release stabile e la distribuzione deve riferirsi all'artefatto e checksum effettivi della medesima CI.
+**Stato sviluppo documentato (6/12/2026):** la ricognizione copre 214 requisiti e 763 criteri della baseline 1.0.0: **639 implementati, 5 lacune accertate e 119 non verificabili**. Il minimo di evidenze di sviluppo è **82,17%**; la percentuale funzionale globale resta non calcolabile finché persistono criteri non verificabili. L'accettazione Joomla è distinta: 10 requisiti avviati, 204 non eseguiti e nessuno completato. Lo stato aggiornato delle evidenze è in [Release Dashboard](docs/RELEASE_DASHBOARD.md), [audit](docs/FUNCTIONAL_AUDIT_CURRENT.md) e [matrice](docs/REQUIREMENTS_STATUS.csv). La versione `-dev` non è una release stabile e la distribuzione deve riferirsi all'artefatto e checksum effettivi della medesima CI.
 
 **JD Learn** è un componente e-learning per Joomla 6 che integra corsi, lezioni, percorsi, iscrizioni e fruizione didattica nell'ecosistema nativo Joomla. È in sviluppo verso la **prima release stabile 1.0.0**: le build `-dev` sono destinate a sviluppo e collaudo, non alla produzione.
 
@@ -20,6 +20,8 @@ L'implementazione non equivale al collaudo: la prima stabile sarà pubblicata so
 ## Stato dello sviluppo e ultime integrazioni
 
 Il [report dell’audit funzionale](docs/FUNCTIONAL_AUDIT_CURRENT.md) distingue criteri implementati, lacune confermate e verifiche residue. Al 22/11/2026 la baseline integrata conta 485 implementati, 15 mancanti e 257 non verificabili, con copertura implementativa minima del 61,92%. La percentuale globale rigorosa non è determinabile fino alla risoluzione delle verifiche non disponibili. Le modifiche versionate sono nel [Changelog](CHANGELOG.md); i collaudi manuali sono tracciati separatamente.
+
+Il [contratto CFG-01–04](docs/CFG_01_04_CONFIGURATION_CONTRACT.md) descrive precedenze, storico, classificazione errori e manuali distribuiti.
 
 ## Installazione e sviluppo
 
