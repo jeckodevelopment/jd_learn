@@ -6,6 +6,26 @@
 
 Il caricamento e la sostituzione del file MP4 locale aggiornano soltanto i metadati della sorgente: mantengono trascrizione editoriale, soglia della singola lezione e attività formativa alternativa già salvate nella bozza. La durata rimane derivata dal nuovo file e la revisione della sorgente viene incrementata. Le versioni pubblicate restano immutabili.
 
+## VID-07 — gestione delle sorgenti ospitate dal provider
+
+Nel rilascio 1 l'operatore carica e amministra il video nel portale del provider, quindi l'autore collega la lezione usando soltanto un identificativo o URL riconosciuto dal plugin. YouTube e Vimeo non richiedono credenziali amministrative per la sola riproduzione; Cloudflare Stream usa la credenziale tecnica server-side descritta in `CLOUDFLARE_STREAM.md`. La checklist di pubblicazione legge e valida la sorgente tramite l'adapter ufficiale e la lega alla revisione della lezione. Non accetta embed arbitrari o credenziali nella lezione.
+
+L'upload diretto dal LMS, il selettore dell'intera libreria remota, la sincronizzazione editoriale e la gestione amministrativa dei portali dal LMS non fanno parte del rilascio 1. La scelta del video nel portale, i permessi dell'account e le impostazioni hosting/provider vanno collaudati con un account reale: i fixture e la diagnostica locale non attestano tali permessi.
+
+## VID-08 — identità, sostituzione ed equivalenza delle risorse
+
+Il progresso video è legato all'iscrizione, alla lezione/versione assegnata e alla revisione della sorgente. Le sessioni concorrenti dello **stesso** video autorizzato possono unire gli intervalli fruiti; un replay idempotente non duplica il progresso. Le equivalenze di risorsa seguono questa matrice:
+
+| Caso | Comportamento implementato |
+|---|---|
+| Stessa lezione, versione, provider, sorgente e revisione | La posizione e la copertura già confermate restano valide e possono essere riprese da una nuova sessione autorizzata. |
+| Provider, ID/URL, opzioni o durata della sorgente cambiano in bozza | Il salvataggio incrementa `source_revision`; le sessioni precedenti non possono scrivere sulla nuova sorgente. La pubblicazione usa il normale workflow AUT-04; il progresso storico resta associato alla vecchia versione. |
+| MP4 locale sostituito | Il nuovo asset resta distinto e immutabile, la revisione della sorgente avanza e i grant/sessioni precedenti non si applicano ai nuovi byte. |
+| Nuova lezione o nuova versione didattica | Nuova identità didattica e progresso separato. Gli iscritti esistenti conservano la versione assegnata; nessun progresso viene trasferito automaticamente ai nuovi video. |
+| Equivalenza esplicita nella migrazione AUT-04 | Solo una mappatura presentata in anteprima e confermata dall'operatore può trasferire un completamento ammesso. Le equivalenze salvate non vengono applicate implicitamente e non attribuiscono copertura video parziale alla nuova sorgente. |
+
+Il test Joomla VID-08 cambia l'ID remoto dopo il rilascio di un grant: il vecchio grant e una nuova sessione sulla revisione sostituita devono essere rifiutati, e la riga di progresso precedente deve restare identica. `tests/html5-http.py` copre anche la nuova revisione e l'immutabilità degli asset su sostituzione MP4; `tests/joomla-enrollment-migration.php` copre la sola applicazione esplicita delle equivalenze didattiche.
+
 ## SCR-08 — alternativa formativa interna e volontaria (lotto 26/11/2026)
 
 Nell'editor di una lezione video l'autore può selezionare **Attività formativa alternativa (facoltativa)**: una lezione **testo, documento oppure audio** già presente nella stessa bozza. La scelta predefinita è **Nessuna alternativa configurata**. Non si può indicare il video stesso, un altro video, un contenuto di un altro corso/versione né un URL esterno arbitrario. Il server valida la scelta nella transazione di salvataggio e nuovamente prima della pubblicazione; copie di moduli e versioni rimappano i riferimenti interni delle lezioni. Non serve una nuova tabella o una migrazione: il riferimento è conservato nei parametri della lezione video.

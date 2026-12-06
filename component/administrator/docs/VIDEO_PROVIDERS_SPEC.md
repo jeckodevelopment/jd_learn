@@ -120,6 +120,10 @@ Il contratto PHP e frontend è definito anche in Servizi_endpoint_LMS_Joomla_1.0
 
 Codici comuni previsti: SOURCE_INVALID, PROVIDER_DISABLED, CONFIGURATION_REQUIRED, CAPABILITY_UNSUPPORTED, CONSENT_REQUIRED, ACCESS_DENIED, REMOTE_UNAVAILABLE, MEDIA_NOT_FOUND, EMBED_NOT_ALLOWED, PLAYBACK_EXPIRED. Non esporre dettagli remoti riservati a un utente non autorizzato. Le traduzioni sono file lingua Joomla, non testi incorporati negli SDK.
 
+### VID-07/08 — sorgenti ospitate e identità del progresso
+
+Nel rilascio 1 i video si caricano e si amministrano nel portale del provider; l'autore collega poi una singola sorgente con l'identificativo o URL previsto dall'adapter. Upload dal LMS, selezione remota dell'intera libreria e sincronizzazione editoriale non sono inclusi. La sostituzione cambia la revisione della sorgente o crea una nuova versione del corso: sessioni già emesse non possono scrivere sulla nuova risorsa e il progresso rimane associato alla versione storica. Solo una migrazione AUT-04 esplicitamente sottoposta a anteprima e confermata può trasferire un completamento consentito; una equivalenza non attribuisce intervalli fruiti sul nuovo video. I dettagli operativi e la matrice delle equivalenze sono nel manuale progetto `docs/VIDEO.md`, sezioni VID-07/08.
+
 ## 5. Plugin YouTube
 
 **Identità:** youtube · pacchetto di lavoro plg_jlmsvideo_youtube · incluso nel base.

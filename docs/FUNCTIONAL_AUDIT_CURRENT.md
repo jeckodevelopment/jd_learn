@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **628**.
+- Implementati: **629**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **130**.
+- Esaminati con esito non verificabile: **129**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -96,10 +96,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/CLOUDFLARE_STREAM.md#Configurazione](../docs/CLOUDFLARE_STREAM.md)
   - [docs/CLOUDFLARE_STREAM.md#Nessuna chiave reale o chiamata Cloudflare viene utilizzata in CI](../docs/CLOUDFLARE_STREAM.md)
   - [docs/VIDEO.md#richiedono ancora un ambiente di collaudo](../docs/VIDEO.md)
-- `VID-08/equivalence` — Tutte le equivalenze di risorsa impediscono il riuso improprio dei progressi. Il servizio lega la sessione video a un fingerprint della sorgente e i test coprono replay e cambi di revisione. Non è documentata la matrice completa delle equivalenze fra tutte le varianti di risorsa/provider e non riuso dei progressi.
-  - [component/administrator/src/Application/VideoProgressService.php#private static function fingerprint](../component/administrator/src/Application/VideoProgressService.php)
-  - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
-  - [tests/video-http.py#HTTP replay is idempotent](../tests/video-http.py)
 - `CERT-07/failure_replay` — Errore SMTP e replay con garanzia di singola notifica. L’evento attestato ha una chiave stabile per documento e usa la coda. Le fixture non accertano l’accettazione dal trasporto e il comportamento dopo un esito SMTP incerto.
   - [component/administrator/src/Application/CertificateIssuer.php#certificate.available:](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
@@ -730,6 +726,12 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CourseVersionCopy.php#$attachments = array_filter($this->rows](../component/administrator/src/Application/CourseVersionCopy.php)
   - [tests/joomla-duplication.php#Copied attachments reuse immutable assets with new links](../tests/joomla-duplication.php)
   - [tests/joomla-duplication.php#Course duplication never copies or modifies learning data](../tests/joomla-duplication.php)
+- `VID-08/equivalence` — Tutte le equivalenze di risorsa impediscono il riuso improprio dei progressi. La matrice completa è ora documentata e accompagnata da regressioni: la continuità vale solo per la stessa lezione/versione e revisione; sostituzione remota e MP4 invalida i grant precedenti; nuove identità/versioni non ereditano automaticamente progresso; AUT-04 trasferisce solo equivalenze esplicite dopo anteprima e conferma. La prova muta l'ID remoto mentre esiste una sessione e verifica diniego 409 senza alterare la riga di progresso. Il solo collaudo con provider/hosting reali resta separato.
+  - [docs/VIDEO.md#VID-08 — identità, sostituzione ed equivalenza delle risorse](../docs/VIDEO.md)
+  - [component/administrator/src/Application/VideoProgressService.php#private static function fingerprint](../component/administrator/src/Application/VideoProgressService.php)
+  - [tests/joomla-video.php#VID-08 replaced provider source rejects an old playback grant](../tests/joomla-video.php)
+  - [tests/html5-http.py#replacement increments the source revision](../tests/html5-http.py)
+  - [tests/joomla-enrollment-migration.php#saved equivalences are never applied implicitly](../tests/joomla-enrollment-migration.php)
 - `MAT-01/pagination_limits` — Paginazione e limiti reali upload in entrambi gli ambiti. PR #1271 integrata: paginazione effettiva e indipendente nei due ambiti, soglie applicative e PHP con rifiuto senza mutazioni. Le misure di proxy/hosting e l'accettazione Joomla appartengono al collaudo, non allo sviluppo.
   - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList](../component/administrator/src/Application/MaterialService.php)
   - [tests/materials-http.py#Editorial preview clamps each out-of-range page to its own last page](../tests/materials-http.py)
