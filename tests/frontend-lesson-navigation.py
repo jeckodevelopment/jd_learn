@@ -27,7 +27,7 @@ for lang in ('it-IT', 'en-GB'):
     data = (ROOT / f"component/site/language/{lang}/com_jlms.ini").read_text()
     for key in ("COM_JLMS_LESSON_NAVIGATION", "COM_JLMS_PREVIOUS_LESSON", "COM_JLMS_NEXT_LESSON"):
         assert data.count(key + '=') == 1, (lang, key)
-assert '#jlms-classroom .jlms-lesson-navigation' in CSS
+assert ':where(#jlms-classroom) .jlms-lesson-navigation' in CSS
 assert '@container jlms-classroom (max-width: 34rem)' in CSS
-assert '#jlms-classroom .jlms-lesson-navigation__link:focus-visible' in CSS
+assert ':where(#jlms-classroom) .jlms-lesson-navigation__link:focus-visible' in CSS
 print("FE-04 manual adjacent navigation, ACL states and i18n: OK")

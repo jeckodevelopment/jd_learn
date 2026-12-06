@@ -39,7 +39,8 @@ final class HtmlView extends BaseHtmlView
             'lesson' => $this->item['lesson_id'],
             'attempt' => $this->item['attempt'],'server_now' => $this->item['server_now'],
                 'token' => \Joomla\CMS\Session\Session::getFormToken(),'urls' => $urls,'labels' => $labels]);
-        $doc->getWebAssetManager()->useStyle('com_jlms.site')->useScript('com_jlms.quiz');
+        $doc->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site')
+            ->useScript('com_jlms.quiz');
         parent::display($tpl);
     }
 }

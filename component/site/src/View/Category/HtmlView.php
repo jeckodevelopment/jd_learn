@@ -120,7 +120,7 @@ final class HtmlView extends BaseHtmlView
             $this->getDocument()->setMetaData('robots', 'noindex, nofollow');
             $app->setHeader('X-Robots-Tag', 'noindex, nofollow', true);
         }
-        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.site');
+        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         parent::display($tpl);
     }
 }

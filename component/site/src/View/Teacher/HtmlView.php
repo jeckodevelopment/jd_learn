@@ -46,7 +46,7 @@ final class HtmlView extends \Joomla\CMS\MVC\View\HtmlView
         $this->pagination = $this->get('Pagination');
         $this->getDocument()->setTitle($this->profile->title);
         PublicBreadcrumbHelper::addDetail('teacher', (int) $this->profile->id, (string) $this->profile->title);
-        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.site');
+        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         return parent::display($tpl);
     }
 }

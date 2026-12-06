@@ -27,6 +27,7 @@ final class HtmlView extends \Joomla\CMS\MVC\View\HtmlView
         }
         \Joomla\CMS\Factory::getApplication()->setHeader('Cache-Control', 'private, no-store', true);
         \Joomla\CMS\Factory::getApplication()->setHeader('X-Robots-Tag', 'noindex, nofollow', true);
+        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         $this->getDocument()->setMetaData('robots', 'noindex, nofollow');
         return parent::display($tpl);
     }

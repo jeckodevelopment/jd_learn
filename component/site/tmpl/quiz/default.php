@@ -108,7 +108,7 @@ $bestScoreSummary = $i['best']
         <?php endforeach; ?>
         <?php if ($open) :
             ?><button type="button"
-    class="btn btn-link jlms-quiz-clear"><?= Text::_('COM_JLMS_QUIZ_CLEAR') ?></button><?php
+    class="btn btn-link jlms-quiz-clear" data-jlms-quiz-clear><?= Text::_('COM_JLMS_QUIZ_CLEAR') ?></button><?php
         endif; ?>
         <?php if ($i['feedback_available']) :
             ?><div class="jlms-quiz-question__feedback">

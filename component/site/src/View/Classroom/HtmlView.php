@@ -80,7 +80,7 @@ final class HtmlView extends BaseHtmlView
         $this->mutationKey = bin2hex(random_bytes(16));
         $this->getDocument()->setTitle($this->item['title']);
         $this->getDocument()->setMetaData('robots', 'noindex, nofollow');
-        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.site');
+        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         $this->getDocument()->getWebAssetManager()->useScript('com_jlms.classroomOutline');
         if (
             empty($this->item['lesson']->prerequisite_blocked) && empty($this->item['lesson']->schedule_blocked)

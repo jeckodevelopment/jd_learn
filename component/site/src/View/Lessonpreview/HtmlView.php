@@ -18,7 +18,7 @@ final class HtmlView extends BaseHtmlView
         $this->getDocument()->setTitle(Text::sprintf('COM_JLMS_PUBLIC_LESSON_PREVIEW_TITLE', $this
             ->item['lesson']->title));
         $this->getDocument()->setMetaData('robots', 'noindex, nofollow');
-        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.site');
+        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         Factory::getApplication()->setHeader('Cache-Control', 'private, no-store', true);
         parent::display($tpl);
     }

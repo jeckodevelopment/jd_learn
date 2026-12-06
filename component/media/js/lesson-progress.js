@@ -84,7 +84,10 @@ if (config && Number.isInteger(Number(config.enrollment)) && Number.isInteger(Nu
   // A video playback session writes the same enrollment/progress rows. Expose the
   // bounded lesson-start receipt so video.js can avoid overlapping transactions.
   const beginReceipt = send(0).then(result => {
-    const row = document.querySelector(`#jlms-classroom-lesson-${Number(config.lesson)} > span`);
+    const lessonId = Number(config.lesson);
+    // Prefer the explicit behaviour hook. Keep the legacy selector for existing overrides.
+    const row = document.querySelector(`[data-jlms-lesson-state="${lessonId}"]`)
+      ?? document.querySelector(`#jlms-classroom-lesson-${lessonId} > span`);
     if (!completing) {
       if (row) row.textContent = result.data?.state === 'completed'
         ? (config.labels?.completed || '') : (config.labels?.inProgress || '');

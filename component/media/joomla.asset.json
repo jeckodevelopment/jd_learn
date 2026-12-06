@@ -1,8 +1,13 @@
 {
   "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
   "name": "com_jlms",
-  "version": "0.71.0",
+  "version": "0.72.0",
   "assets": [
+    {
+      "name": "com_jlms.essential",
+      "type": "style",
+      "uri": "com_jlms/essential.css"
+    },
     {
       "name": "com_jlms.site",
       "type": "style",

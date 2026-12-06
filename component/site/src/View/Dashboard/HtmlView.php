@@ -27,7 +27,7 @@ final class HtmlView extends BaseHtmlView
 
         $this->getDocument()->setTitle(Text::_('COM_JLMS_MY_TRAINING'));
         $this->getDocument()->setMetaData('robots', 'noindex, nofollow');
-        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.site');
+        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         parent::display($tpl);
     }
 }

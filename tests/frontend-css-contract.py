@@ -6,6 +6,7 @@ No Joomla fixture required; browser/override acceptance remains manual.
 """
 from pathlib import Path
 import json
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 LAYOUTS = {
@@ -34,7 +35,7 @@ for hook in ("#jlms-classroom-outline-toggle", "#jlms-classroom-outline", "aria-
     assert hook in js, hook
 assert 'data-course-id=' in (ROOT / "component/site/tmpl/courses/default.php").read_text()
 assert 'data-enrollment-id=' in (ROOT / "component/site/tmpl/dashboard/_courses.php").read_text()
-assert "require __DIR__ . '/../dashboard/_courses.php'" in (ROOT / "component/site/tmpl/mycourses/default.php").read_text()
+assert "require DashboardPartials::resolve('dashboard/_courses.php', __DIR__)" in (ROOT / "component/site/tmpl/mycourses/default.php").read_text()
 assert 'jlms-dashboard-summary' in (ROOT / "component/site/tmpl/dashboard/default.php").read_text()
 print("FE-10 shared CSS hooks and existing classroom JS contract: OK")
 
@@ -50,3 +51,18 @@ pathway = (ROOT / "component/site/tmpl/pathway/default.php").read_text()
 assert "jlms-pathway-course-<?= (int) $course['id'] ?>" in pathway
 assert "jlms-pathway-course-<?= (int) $index ?>" not in pathway
 assert "jlms-pathway-course-progress-<?= (int) $course['id'] ?>" in pathway
+
+# UI-04: all installed views load the independent safety asset before site styles.
+essential = (ROOT / "component/media/css/essential.css").read_text()
+assert "focus-visible" in essential and "max-inline-size: 100%" in essential
+assert essential.count("!important") == 1 and '[hidden]:not([hidden="until-found"])' in essential
+asset = json.loads((ROOT / "component/media/joomla.asset.json").read_text())
+assert any(v["name"] == "com_jlms.essential" and v["uri"] == "com_jlms/essential.css" for v in asset["assets"])
+for name, view in registry["views"].items():
+    assert "#" + view["root"] in essential, name
+    source = (ROOT / "component/site/src/View" / name.title() / "HtmlView.php").read_text()
+    assert "useStyle('com_jlms.essential')->useStyle('com_jlms.site')" in source, name
+for prelude in re.findall(r"([^{}]+)\{", re.sub(r"/\*.*?\*/", "", css, flags=re.S)):
+    if prelude.strip().startswith("@"):
+        continue
+    assert not re.search(r"#jlms-[\w-]+", re.sub(r":where\([^()]*\)", "", prelude)), prelude

@@ -6,10 +6,11 @@ declare(strict_types=1);
 
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
 ?>
 <section id="jlms-dashboard" class="jlms-dashboard jlms-learner-overview">
  <?php $currentView = 'dashboard';
-    require __DIR__ . '/../dashboard/_personal_navigation.php'; ?>
+    require DashboardPartials::resolve('dashboard/_personal_navigation.php', __DIR__); ?>
  <header id="jlms-dashboard-header">
   <h1><?= Text::_('COM_JLMS_MY_TRAINING') ?></h1>
   <p><?= Text::_('COM_JLMS_MY_TRAINING_INTRO') ?></p>
