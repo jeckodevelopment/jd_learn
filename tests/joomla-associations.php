@@ -99,6 +99,14 @@ foreach (['it-IT', 'en-GB', 'it-IT'] as $locale) {
     }
 }
 $probe = 'COM_JLMS_MAIL_DEFAULT_COURSE_COMPLETED_SUBJECT';
+$mailFactory = new $mailLanguage($container->get(\Joomla\CMS\Language\LanguageFactoryInterface::class));
+$withoutLanguagePack = $mailFactory->createLanguage('zz-ZZ');
+if (
+    $withoutLanguagePack->getTag() !== 'zz-ZZ'
+    || $withoutLanguagePack->_($probe) !== 'Course completed: {COURSE_TITLE}'
+) {
+    throw new \RuntimeException('CORE-06 missing Joomla language pack must retain the tag and English fallback.');
+}
 if (
     $mailLanguage::text($probe, 'it-IT') === $mailLanguage::text($probe, 'en-GB')
     || $mailLanguage::text($probe, 'it-IT') !== 'Corso completato: {COURSE_TITLE}'

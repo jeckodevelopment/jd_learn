@@ -7,6 +7,7 @@ namespace Jlms\Component\Jlms\Administrator\Infrastructure;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Language\LanguageFactoryInterface;
+use Joomla\CMS\Language\LanguageHelper;
 use Joomla\CMS\Mail\MailTemplate;
 use Joomla\Database\DatabaseInterface;
 
@@ -42,7 +43,19 @@ final class MailTemplateLanguageFactory implements LanguageFactoryInterface
 
     public function createLanguage($lang, $debug = false): Language
     {
-        $language = $this->native->createLanguage($lang, $debug);
+        $tag = LanguageHelper::isValidTag($lang) ? $lang : 'en-GB';
+        if (LanguageHelper::getMetadata($tag) !== null) {
+            $language = $this->native->createLanguage($tag, $debug);
+        } else {
+            // JD Learn can ship a component catalog without a Joomla language pack.
+            // Joomla's mail helper also calls getTag(), which assumes pack metadata.
+            $language = new class ($tag, $debug) extends Language {
+                public function getTag(): string
+                {
+                    return $this->metadata['tag'] ?? $this->lang;
+                }
+            };
+        }
         self::loadCatalog($language);
         return $language;
     }
