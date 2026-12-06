@@ -34,6 +34,7 @@
       "static_classes": [
         "jlms-card",
         "jlms-catalog",
+        "jlms-catalog-disclosure",
         "jlms-course-card",
         "jlms-course-card__action",
         "jlms-course-card__admission",
@@ -50,7 +51,8 @@
         "jlms-course-card__teachers",
         "jlms-course-card__title",
         "jlms-state-icon",
-        "jlms-teacher-avatar"
+        "jlms-teacher-avatar",
+        "jlms-teacher-avatar--fallback"
       ]
     },
     "course": {
@@ -124,7 +126,8 @@
         "jlms-module__lessons",
         "jlms-module__summary",
         "jlms-module__title",
-        "jlms-teacher-avatar"
+        "jlms-teacher-avatar",
+        "jlms-teacher-avatar--fallback"
       ]
     },
     "pathways": {
