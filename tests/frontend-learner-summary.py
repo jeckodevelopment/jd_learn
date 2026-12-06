@@ -33,7 +33,7 @@ assert "require __DIR__ . '/../dashboard/_courses.php'" in courses
 assert "overview='/index.php?option=com_jlms&view=dashboard&lang=en'" in http
 assert "dashboard='/index.php?option=com_jlms&view=mycourses&lang=en'" in http
 assert "jlms-dashboard-summary" in http
-assert "#jlms-dashboard .jlms-summary-stats" in css
+assert ":where(#jlms-dashboard) .jlms-summary-stats" in css
 for lang in ("it-IT", "en-GB"):
     ini = read(f"component/site/language/{lang}/com_jlms.ini")
     sys = read(f"component/site/language/{lang}/com_jlms.sys.ini")
