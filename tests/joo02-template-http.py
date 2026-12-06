@@ -56,7 +56,7 @@ def install_template(root, directory):
     index = """<?php defined('_JEXEC') or die; ?>
 <!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1">
 <jdoc:include type="metas" /><jdoc:include type="styles" /><jdoc:include type="scripts" />
-<style>body{margin:0;font:16px sans-serif}#joo02-host{display:grid;grid-template-columns:minmax(0,1fr) 12rem;gap:1rem;padding:1rem}#joo02-main{min-width:0}#jlms-courses{--jlms-color-text:#123456;--jlms-color-surface:#eaf1f8;--jlms-radius:1rem;--jlms-font-family:serif;--jlms-font-size:15px;--jlms-grid-gap:13px;--jlms-border-width:2px;--jlms-shadow:0 2px 6px #0002;--jlms-content-max-width:65rem}@media(max-width:650px){#joo02-host{grid-template-columns:minmax(0,1fr)}}</style>
+<style>body{margin:0;font:16px sans-serif}#joo02-host{display:grid;grid-template-columns:minmax(0,1fr) 12rem;gap:1rem;padding:1rem}#joo02-main{min-width:0}#jlms-courses .jlms-course-card{padding:7px}#jlms-courses{--jlms-color-text:#123456;--jlms-color-surface:#eaf1f8;--jlms-radius:1rem;--jlms-font-family:serif;--jlms-font-size:15px;--jlms-grid-gap:13px;--jlms-border-width:2px;--jlms-shadow:0 2px 6px #0002;--jlms-content-max-width:65rem}@media(max-width:650px){#joo02-host{grid-template-columns:minmax(0,1fr)}}</style>
 </head><body><header id="joo02-template">Alternative template</header><div id="joo02-host"><main id="joo02-main"><jdoc:include type="message" /><jdoc:include type="component" /></main><aside id="joo02-sidebar">Sidebar</aside></div></body></html>"""
     package = directory / "template.zip"
     with ZipFile(package, "w") as archive:
@@ -101,6 +101,7 @@ window.addEventListener('load', () => {
             && style.maxWidth === '1040px'
             && gridStyle.rowGap === '13px'
             && cardStyle.borderTopWidth === '2px'
+            && cardStyle.paddingTop === '7px'
             && cardStyle.boxShadow !== 'none'
             && host && getComputedStyle(host).fontSize === '16px'));
     document.documentElement.setAttribute('data-joo02-browser', ok ? 'pass' : 'fail');
@@ -201,6 +202,7 @@ def run(root, get, course_url):
                         "correct_template": alternate == ('id="joo02-template"' in essential),
                         "override_executed": 'id="joo02-essential-proof"' in essential,
                         "style_disabled": not re.search(r"/media/com_jlms/css/site(?:[.]min)?[.]css", essential),
+                        "essential_retained": bool(re.search(r"/media/com_jlms/css/essential(?:[.]min)?[.]css", essential)),
                         "catalog_root": 'id="jlms-courses"' in essential,
                         "filter_form": 'id="jlms-catalog-filters"' in essential,
                         "published_course": 'Publication fixture' in essential,
