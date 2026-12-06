@@ -10,7 +10,7 @@ use Joomla\CMS\Log\Log;
 final class PublicLearningError
 {
     private const ERRORS = [
-        'COM_JLMS_INVALID_INPUT' => [400, 413],
+        'COM_JLMS_INVALID_INPUT' => [400, 413, 422],
         'COM_JLMS_METHOD_NOT_ALLOWED' => [405],
         'JINVALID_TOKEN' => [403],
         'COM_JLMS_LOGIN_REQUIRED' => [401],
@@ -51,6 +51,11 @@ final class PublicLearningError
         'COM_JLMS_FILE_SIZE' => [413],
         'COM_JLMS_MATERIAL_NOT_READY' => [503],
         'COM_JLMS_STORAGE_UNAVAILABLE' => [503],
+        'COM_JLMS_DELIVERY_DISABLED' => [503],
+        'COM_JLMS_RANGE_INVALID' => [416],
+        'COM_JLMS_FILE_INVALID' => [422],
+        'COM_JLMS_CERTIFICATE_UNAVAILABLE' => [409, 503],
+        'COM_JLMS_CERTIFICATE_RENDER_FAILED' => [503],
     ];
 
     /** @return array{0: string, 1: int} */
@@ -82,6 +87,19 @@ final class PublicLearningError
             self::logFailure($error, $request, $operation, $key);
         }
         return [$key, $code];
+    }
+
+    /** Convert a caught error at an HTML/download boundary without exposing its previous exception. */
+    public static function asException(
+        \Throwable $error,
+        string $operation,
+        \Joomla\CMS\Application\CMSApplication $app,
+        bool $invalidInput = false
+    ): \RuntimeException {
+        $request = bin2hex(random_bytes(8));
+        [$key, $code] = self::respond($error, $request, $operation, $invalidInput);
+        $app->setHeader('X-JLMS-Request-Id', $request, true);
+        return new \RuntimeException(\Joomla\CMS\Language\Text::_($key), $code);
     }
 
     public static function logFailure(
