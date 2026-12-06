@@ -3867,16 +3867,27 @@
       {
         "id": "all_hierarchy",
         "label": "Gerarchia, permessi, lingua e ordinamento in ogni contesto",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/CATEGORIES.md",
-          "tests/joomla-categories.php"
+          "component/administrator/src/Application/CatalogService.php",
+          "tests/joomla-categories.php",
+          "tests/joomla-pathways.php",
+          "component/administrator/src/Model/TeacherModel.php",
+          "component/administrator/src/Controller/TeacherController.php",
+          "tests/http-smoke.py",
+          "tests/joomla-teachers.php"
         ],
         "review": {
-          "reason": "Sono riscontrabili integrazione nativa delle categorie, gerarchia e un set di test dedicato; la matrice richiesta include però permessi, lingua e ordinamento in ogni contesto, non attestati da una verifica completa end-to-end.",
+          "reason": "Le categorie e gli asset nativi Joomla mantengono gerarchia, ordinamento, lingua e ACL dei contesti di classificazione pertinenti. Il catalogo controlla ogni antenato; le regressioni verificano riordino/spostamento e i filtri di ramo nei percorsi. La PR #1297 elimina la categoria docente da form e lista e ignora l'iniezione via POST, senza migrare i contenitori tecnici o alterare le ACL preesistenti. Collaudo reale e ricollocazioni su installazioni esistenti restano separati.",
           "references": [
-            "docs/CATEGORIES.md#L3-L9",
-            "tests/joomla-categories.php#L1-L30"
+            "component/administrator/src/Application/CatalogService.php#public function categoryQuery",
+            "tests/joomla-categories.php#CORE-01: full three-level native ancestor order and IDs preserved",
+            "tests/joomla-categories.php#CORE-01: moving native subtree back restores original ancestor ordering",
+            "tests/joomla-pathways.php#CORE-01: pathway parent includes descendant pathways",
+            "component/administrator/src/Model/TeacherModel.php#The editor omits the technical category",
+            "component/administrator/src/Controller/TeacherController.php#Legacy technical categories are not editable through teacher forms",
+            "tests/http-smoke.py#Technical teacher category must not be exposed",
+            "tests/joomla-teachers.php#CORE-01: stale category filter is ignored"
           ]
         }
       }
@@ -3894,16 +3905,20 @@
       {
         "id": "auth_variants",
         "label": "MFA, recupero account e provider configurati in tutti i percorsi",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "tests/joomla-learning.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "component/site/tmpl/course/default.php",
+          "component/administrator/src/Application/LearningService.php",
+          "tests/learning-http.py",
+          "docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json"
         ],
         "review": {
-          "reason": "I controlli applicativi ricontrollano l'identità e l'accesso Joomla in flussi selezionati. MFA, recupero account e provider d'identità sono configurazioni del sito e non è disponibile una prova di tutti i percorsi/supporti d'autenticazione del deployment.",
+          "reason": "Il login di accesso al corso rimanda a com_users con ritorno alla risorsa; account, registrazione, attivazione, recupero credenziali, profilo, MFA e provider restano servizi Joomla nativi. LearningService ricarica identità e diritti e le regressioni HTTP usano il login core. Nessuna credenziale o provider parallelo JD Learn è richiesto. Le prove con MFA e IdP effettivamente configurati restano accettazione ambientale; non sono dichiarate eseguite.",
           "references": [
-            "tests/joomla-learning.php#L206-L207",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7"
+            "component/site/tmpl/course/default.php#option=com_users&view=login&return=",
+            "component/administrator/src/Application/LearningService.php#clearAccessRights",
+            "tests/learning-http.py#option=com_users&view=login",
+            "docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json#com_users gestisce identità, sessioni, MFA e recupero"
           ]
         }
       }
