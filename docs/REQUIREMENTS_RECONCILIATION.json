@@ -34,7 +34,7 @@
       "requirements_passed": 0,
       "requirements_failed": 0,
       "coverage_percent": 4.67,
-      "fully_accepted_percent": 0.0
+      "fully_accepted_percent": 0
     },
     "macroareas": [
       {
@@ -42,9 +42,9 @@
         "label": "Catalogo, frontend e navigazione",
         "requirements": 23,
         "weight_percent": 10.75,
-        "development_evidence_floor_percent": 100.0,
+        "development_evidence_floor_percent": 100,
         "manual_acceptance_coverage_percent": 13.04,
-        "manual_fully_accepted_percent": 0.0,
+        "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
         "unassessed_criteria": 0
@@ -55,8 +55,8 @@
         "requirements": 20,
         "weight_percent": 9.35,
         "development_evidence_floor_percent": 98.33,
-        "manual_acceptance_coverage_percent": 0.0,
-        "manual_fully_accepted_percent": 0.0,
+        "manual_acceptance_coverage_percent": 0,
+        "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
         "unverifiable_criteria": 1,
         "unassessed_criteria": 0
@@ -68,7 +68,7 @@
         "weight_percent": 8.88,
         "development_evidence_floor_percent": 92.11,
         "manual_acceptance_coverage_percent": 5.26,
-        "manual_fully_accepted_percent": 0.0,
+        "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
         "unverifiable_criteria": 4,
         "unassessed_criteria": 0
@@ -79,8 +79,8 @@
         "requirements": 18,
         "weight_percent": 8.41,
         "development_evidence_floor_percent": 79.07,
-        "manual_acceptance_coverage_percent": 0.0,
-        "manual_fully_accepted_percent": 0.0,
+        "manual_acceptance_coverage_percent": 0,
+        "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
         "unverifiable_criteria": 14,
         "unassessed_criteria": 0
@@ -92,7 +92,7 @@
         "weight_percent": 7.94,
         "development_evidence_floor_percent": 97.06,
         "manual_acceptance_coverage_percent": 17.65,
-        "manual_fully_accepted_percent": 0.0,
+        "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
         "unverifiable_criteria": 1,
         "unassessed_criteria": 0
@@ -104,7 +104,7 @@
         "weight_percent": 6.07,
         "development_evidence_floor_percent": 76.92,
         "manual_acceptance_coverage_percent": 15.38,
-        "manual_fully_accepted_percent": 0.0,
+        "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
         "unverifiable_criteria": 7,
         "unassessed_criteria": 0
@@ -116,7 +116,7 @@
         "weight_percent": 17.76,
         "development_evidence_floor_percent": 73.03,
         "manual_acceptance_coverage_percent": 2.63,
-        "manual_fully_accepted_percent": 0.0,
+        "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
         "unverifiable_criteria": 23,
         "unassessed_criteria": 0
@@ -127,8 +127,8 @@
         "requirements": 51,
         "weight_percent": 23.83,
         "development_evidence_floor_percent": 68.02,
-        "manual_acceptance_coverage_percent": 0.0,
-        "manual_fully_accepted_percent": 0.0,
+        "manual_acceptance_coverage_percent": 0,
+        "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
         "unverifiable_criteria": 55,
         "unassessed_criteria": 0
@@ -139,8 +139,8 @@
         "requirements": 15,
         "weight_percent": 7.01,
         "development_evidence_floor_percent": 53.33,
-        "manual_acceptance_coverage_percent": 0.0,
-        "manual_fully_accepted_percent": 0.0,
+        "manual_acceptance_coverage_percent": 0,
+        "manual_fully_accepted_percent": 0,
         "missing_criteria": 5,
         "unverifiable_criteria": 24,
         "unassessed_criteria": 0
