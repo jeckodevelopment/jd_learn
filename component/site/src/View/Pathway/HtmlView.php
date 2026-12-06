@@ -43,7 +43,7 @@ final class HtmlView extends BaseHtmlView
             );
         }
         PublicBreadcrumbHelper::addDetail('pathway', (int) $pathway->id, (string) $pathway->title);
-        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.site');
+        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         parent::display($tpl);
     }
 }
