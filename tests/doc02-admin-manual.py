@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SECTIONS = ("video", "mail", "certificates", "security")
+SECTIONS = ("video", "mail", "certificates", "security", "recovery")
 class Manual(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -31,4 +31,7 @@ for language in ("it-IT", "en-GB"):
         assert marker in body, (language, marker)
     for marker in ("SQL", "consent", "back up") if language == "en-GB" else ("SQL", "consenso", "backup"):
         assert marker.lower() in body.lower(), (language, marker)
-print("DOC-02: four matching offline IT/EN chapters, valid anchors and security guidance")
+    recovery = body.split('<article id="operations-recovery">', 1)[1].split('</article>', 1)[0]
+    for marker in ("database", "Scheduler", "checksum", "secret", "SQL", "Cloudflare Stream", "HTML5"):
+        assert marker.lower() in recovery.lower(), (language, marker)
+print("DOC-02/CFG-04: five matching offline IT/EN chapters, valid anchors and recovery guidance")
