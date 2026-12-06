@@ -1,3 +1,11 @@
+## UI-04/05/06 — cascata, override e comportamento (PR #1284)
+
+- AC-21/32/75: in due template Joomla, caricare un CSS con dipendenza WAM e personalizzare una scheda con selettore ID/classe senza !important; verificare griglia, focus, layout stretto e stile essenziale con solo l'asset grafico disabilitato. Player, materiali, form e toggle restano utilizzabili; il documento interno dell'iframe esterno non è personalizzabile via CSS del sito.
+- AC-21/32: sovrascrivere ciascun default.php delle viste personali senza copiare i quattro partial, poi personalizzare solo un partial nel template. Ospite negato, due studenti isolati, no-store e protezioni dei materiali invariate; verificare template figlio, upgrade e ripristino.
+- AC-90: aula con stato lezione dentro un contenitore aggiuntivo; quiz con pulsante privo della classe grafica ma dotato di data-jlms-quiz-clear; preservare label, ARIA, focus, tastiera, feedback, timer e salvataggio. Provare anche un override legacy e i quattro provider video, IT/EN, zoom 200% e mobile.
+
+Stato: In attesa. Le regressioni automatiche su fixture e Chromium sono distinte dal collaudo manuale Joomla e dai provider reali.
+
 ## UI-01/02/03 — contratti frontend e personalizzazione
 
 - AC-32/93: ospite, discente e docente, tutte le viste core, due template Joomla indipendenti (uno con moduli laterali), stile essenziale tramite opt-out WAM, override e token globali/per vista. Personalizzare tipografia, superficie, bordo, ombra, raggio, larghezza e gap; verificare che non cambino il template ospitante. Ripetere a 360/768/1280 px, zoom 200%, tastiera e IT/EN.
