@@ -733,9 +733,10 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAT-07/retention` — Limiti di conservazione log e controlli privacy operativi. La consegna legge il contesto autorizzato senza scrivere un registro applicativo dei singoli download; i log d'errore del controller hanno solo correlazione, non un tracking indefinito. Il candidato #1273 confronta righe iscrizione, progressi e sessioni prima/dopo le letture. Log del web server e politica di conservazione del titolare rimangono verifiche operative.
   - [component/administrator/src/Application/MaterialService.php#public function download](../component/administrator/src/Application/MaterialService.php)
   - [component/administrator/src/Application/LearningService.php#Reused by attachment policy: no lesson body, progress read or credit is produced.](../component/administrator/src/Application/LearningService.php)
-  - [component/site/src/Controller/AttachmentController.php#Material download failed; correlation=](../component/site/src/Controller/AttachmentController.php)
+  - [component/site/src/Controller/AttachmentController.php#'Material download failed'](../component/site/src/Controller/AttachmentController.php)
   - [tests/materials-http.py#MAT-07: authorized downloads, inline previews, HEAD and Range leave learning records unchanged](../tests/materials-http.py)
   - [docs/MATERIALS.md#JD Learn non crea un registro applicativo dei singoli download](../docs/MATERIALS.md)
+  - [component/administrator/src/Application/PublicLearningError.php#public static function logFailure](../component/administrator/src/Application/PublicLearningError.php)
 - `MAT-08/lifecycle_hosting` — Esercizio end-to-end su installazioni Joomla e storage reali. Editor e override nativi già distribuiti; #1273 corregge la persistenza delle date vuote e la conversione di estremi omessi, prova metadati, stato, ordine e sostituzione senza perdere l'asset storico. Lo storage non usa directory pubbliche in chiaro; le configurazioni e gli override di hosting effettivi restano collaudo, non residui implementativi.
   - [component/administrator/src/Application/MaterialService.php#MaterialAvailability::merge](../component/administrator/src/Application/MaterialService.php)
   - [component/administrator/src/Domain/MaterialAvailability.php#public static function merge](../component/administrator/src/Domain/MaterialAvailability.php)
@@ -1253,13 +1254,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/QuizDeadlineService.php#quiz_deadline_extended](../component/administrator/src/Application/QuizDeadlineService.php)
   - [tests/joomla-quiz-deadline.php#concurrent answer save invalidates](../tests/joomla-quiz-deadline.php)
 - `STA-03/distinct_reasons` — Messaggi distinti per revoca, indisponibilità corso, scadenza e timer. I dinieghi di autorizzazione, sospensione erogazione, finestra didattica e lezione chiusa preservano il codice controllato nelle viste e nel JSON. Il client mappa i motivi noti a messaggi localizzati e interrompe nuove mutazioni; il 404 resta generico per non esporre risorse nascoste. Il risultato del quiz scaduto espone il motivo timer. Collaudo manuale separato.
-  - [component/site/src/Model/QuizModel.php#COM_JLMS_COURSE_DELIVERY_SUSPENDED](../component/site/src/Model/QuizModel.php)
-  - [component/site/src/Model/ClassroomModel.php#COM_JLMS_COURSE_DELIVERY_SUSPENDED](../component/site/src/Model/ClassroomModel.php)
+  - [component/site/src/Model/QuizModel.php#PublicLearningError::asException](../component/site/src/Model/QuizModel.php)
+  - [component/site/src/Model/ClassroomModel.php#PublicLearningError::asException](../component/site/src/Model/ClassroomModel.php)
   - [component/site/src/Controller/QuizController.php#JERROR_LAYOUT_PAGE_NOT_FOUND](../component/site/src/Controller/QuizController.php)
   - [component/media/js/quiz.js#COM_JLMS_COURSE_DELIVERY_SUSPENDED](../component/media/js/quiz.js)
   - [component/site/tmpl/quiz/default.php#COM_JLMS_QUIZ_EXPIRED](../component/site/tmpl/quiz/default.php)
   - [tests/quiz-player.mjs#STA-03 known educational and delivery denials](../tests/quiz-player.mjs)
   - [tests/quiz-attempts-http.py#STA-03 JSON revocation reason](../tests/quiz-attempts-http.py)
+  - [component/administrator/src/Application/PublicLearningError.php#'COM_JLMS_COURSE_DELIVERY_SUSPENDED'](../component/administrator/src/Application/PublicLearningError.php)
 - `STA-03/revocation_priority` — Revoca prevale sulle nuove risposte e mutazioni. La mutazione verifica il contesto e i livelli correnti prima del replay, della lettura del tentativo e delle scritture. La stessa eccezione di finestra per un quiz già avviato non disattiva il controllo del livello.
   - [component/administrator/src/Application/QuizAttemptService.php#public function mutate](../component/administrator/src/Application/QuizAttemptService.php)
   - [component/administrator/src/Application/QuizAttemptService.php#private function context](../component/administrator/src/Application/QuizAttemptService.php)
@@ -1638,9 +1640,10 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `EDGE-01/criterion_08` — Un account Joomla bloccato non scarica attestati tramite vecchi collegamenti. Il servizio attestati rilegge lo stato corrente di blocco dell'utente dalla tabella core Joomla prima di ogni elenco e download, senza fidarsi dell'oggetto di sessione potenzialmente obsoleto. Il controller localizza il diniego 403. Il test d'integrazione blocca l'utente dopo il login e verifica sia l'URL diretto sia la lista, più la riattivazione. Collaudo manuale Joomla pendente.
   - [component/administrator/src/Application/CertificateService.php#private function assertCurrentStudent](../component/administrator/src/Application/CertificateService.php)
   - [component/administrator/src/Application/CertificateService.php#$userId = $this->assertCurrentStudent($identity);](../component/administrator/src/Application/CertificateService.php)
-  - [component/site/src/Controller/CertificateController.php#'COM_JLMS_LEARNING_DENIED'](../component/site/src/Controller/CertificateController.php)
+  - [component/site/src/Controller/CertificateController.php#PublicLearningError::asException](../component/site/src/Controller/CertificateController.php)
   - [tests/joomla-dashboard.php#blocked Joomla account cannot use old direct certificate download URL](../tests/joomla-dashboard.php)
   - [tests/joomla-dashboard.php#reactivated Joomla account can list the same immutable certificate](../tests/joomla-dashboard.php)
+  - [component/administrator/src/Application/PublicLearningError.php#'COM_JLMS_LEARNING_DENIED'](../component/administrator/src/Application/PublicLearningError.php)
 - `EDGE-02/criterion_01` — Anteprima e consultazione. Anteprima pubblica Testo/Documento con opt-in di corso e lezione, accesso editoriale e consultazione iscritta implementati. La candidata aggiunge controllo ID canonici e scope corso/versione corrente sui metadati allegati; confronto delle impronte delle righe didattiche e attestati prima/dopo anteprime e dinieghi. La consultazione non assegna credito o attestati e il video non apre sessioni di tracking. Collaudo manuale AC-78 separato.
   - [component/site/src/Model/LessonpreviewModel.php#CurriculumService::id](../component/site/src/Model/LessonpreviewModel.php)
   - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList](../component/administrator/src/Application/MaterialService.php)
