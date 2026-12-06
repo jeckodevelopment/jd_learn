@@ -1486,6 +1486,17 @@ try {
     ) {
         throw new \RuntimeException('CORE-19: replay must preserve sent, ambiguous and future records.');
     }
+    // MAIL-09: an exhausted legacy retry is never claimed for a sixth attempt.
+    $retryId = $fixtureIds['retry'];
+    $db->setQuery('UPDATE #__jlms_mail_queue SET attempts=5, available_at=UTC_TIMESTAMP(6) WHERE id='
+        . $retryId)->execute();
+    $exhausted = $readMail($retryId);
+    if (
+        $runMail() !== \Joomla\Component\Scheduler\Administrator\Task\Status::OK
+        || $tracker->calls !== 2 || $readMail($retryId) != $exhausted
+    ) {
+        throw new \RuntimeException('MAIL-09 exhausted retry cannot be claimed');
+    }
     // NOT-02: a fifth transport failure is terminal and redacts delivery data.
     $retryId = $fixtureIds['retry'];
     $db->setQuery(

@@ -493,6 +493,43 @@ rosterExpect(
     'authorized course communication lists active enrollment'
 );
 rosterExpect(!in_array((int)$f['italian'], $recipientIds, true), 'communication list excludes foreign enrollment ID');
+foreach ($recipientScope['recipients'] as $recipient) {
+    rosterExpect(!property_exists($recipient, 'email'), 'MAIL-07 communication editor omits recipient address');
+}
+// MAIL-07: test the teacher-only ACL branch without the component management grant.
+$teacherUserId = (int) $user->id;
+$teacherRecord = (object) [
+    'user_id' => $teacherUserId,
+    'catid' => (int) $db->setQuery('SELECT catid FROM #__jlms_courses WHERE id=' . $course)->loadResult(),
+    'title' => 'CI assigned communication teacher',
+    'alias' => 'ci-assigned-communication-teacher-' . bin2hex(random_bytes(4)),
+    'access' => 1,
+    'state' => 1,
+    'params_json' => '{}',
+    'created_at' => gmdate('Y-m-d H:i:s'),
+    'modified_at' => gmdate('Y-m-d H:i:s'),
+];
+$db->insertObject('#__jlms_teachers', $teacherRecord, 'id');
+$teacherProfileId = (int) $teacherRecord->id;
+try {
+    \Joomla\CMS\User\UserHelper::removeUserFromGroup($teacherUserId, $backendGroup);
+    rosterDenied(fn() => $communication->editor($user, $course), 403, 'MAIL-07 unassigned teacher is denied');
+    $assignment = (object) ['course_id' => $course, 'teacher_id' => $teacherProfileId, 'ordering' => 1];
+    $db->insertObject('#__jlms_course_teachers', $assignment);
+    $teacherScope = $communication->editor($user, $course);
+    rosterExpect(
+        array_column($teacherScope['recipients'], 'enrollment_id')
+            === array_column($recipientScope['recipients'], 'enrollment_id'),
+        'MAIL-07 assigned teacher sees only the authorized course recipients'
+    );
+    rosterDenied(fn() => $communication->editor($user, $otherCourse), 403, 'MAIL-07 teacher denied foreign course');
+    $db->setQuery('UPDATE #__jlms_teachers SET state=0 WHERE id=' . $teacherProfileId)->execute();
+    rosterDenied(fn() => $communication->editor($user, $course), 403, 'MAIL-07 unpublished teacher is denied');
+} finally {
+    $db->setQuery('DELETE FROM #__jlms_course_teachers WHERE teacher_id=' . $teacherProfileId)->execute();
+    $db->setQuery('DELETE FROM #__jlms_teachers WHERE id=' . $teacherProfileId)->execute();
+    \Joomla\CMS\User\UserHelper::addUserToGroup($teacherUserId, $backendGroup);
+}
 rosterDenied(
     fn()=>$communication->editor($user, $otherCourse),
     403,

@@ -29,11 +29,12 @@ final class EnrollmentRosterService
         $administrator = $actor->authorise('core.manage', 'com_jlms');
         $teacher = false;
         if (!$administrator && $courseAccess) {
+            $actorId = (int) $actor->id;
             $assignment = $this->db->createQuery()->select('COUNT(*)')
                 ->from('#__jlms_course_teachers AS ct')->innerJoin('#__jlms_teachers AS t ON t.id=ct.teacher_id')
                 ->where('ct.course_id=:course')->where('t.user_id=:user')->where('t.state=1')
                 ->bind(':course', $courseId, ParameterType::INTEGER)
-                    ->bind(':user', (int)$actor->id, ParameterType::INTEGER);
+                ->bind(':user', $actorId, ParameterType::INTEGER);
             $teacher = (int) $this->db->setQuery($assignment)->loadResult() > 0;
         }
         if (!$courseAccess || (!$administrator && !$teacher)) {
