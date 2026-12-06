@@ -232,7 +232,7 @@ if ($teacherImage !== '') : ?>
                 <?= Text::_($learningLabel) ?>
                 <?php if ($enrollment['access'] !== 'available') : ?>
               · <?= Text::_($accessLabel) ?>
-            <?php endif; ?>
+                <?php endif; ?>
      </p>
             <?php endif; ?>
             <?php if ($enrollment === null && !empty($this->cardPendingApprovals[(int) $item->id])) : ?>
