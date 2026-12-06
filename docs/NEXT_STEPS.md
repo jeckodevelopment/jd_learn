@@ -1,4 +1,4 @@
-**VID-04/05/06 — implementazione software completata (06/12/2026):** non restano lacune runtime core. La matrice separa i criteri supportati da prove di codice/fixture dai controlli non verificabili senza account Cloudflare, hosting, browser e CMP reali. Prossimo passo per questi requisiti: eseguire gli scenari AC-25/28/29/30 in `docs/QA_TESTBOOK.md` e registrare gli esiti osservati; nessuna accettazione è presunta. Nessun incremento del minimo documentato 79,91% perché i criteri riconciliati erano già conteggiati e quelli ambientali restano non verificabili.
+**VID-04/05/06/07/08 — software implementato (06/12/2026):** VID-04/05/06 e VID-07 mantengono i criteri operativi non verificabili senza account provider, hosting, browser e CMP reali; VID-08 è riconciliato 3/3 con regressione sulle sessioni video obsolete. Eseguire e registrare AC-25/27/28/29/30/31/93 in `docs/QA_TESTBOOK.md`; nessuna accettazione è presunta. Sviluppo minimo documentato 80,06%; accettazione manuale 4,67% invariata.
 
 **VID-01/02/03:** candidata 0.73.0-dev (#1287); collaudo Joomla su provider e browser reali distinto dalla riconciliazione software. Verificare CI candidata prima del merge.
 

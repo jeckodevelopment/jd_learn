@@ -1930,18 +1930,22 @@
       {
         "id": "equivalence",
         "label": "Tutte le equivalenze di risorsa impediscono il riuso improprio dei progressi",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
+          "docs/VIDEO.md",
           "component/administrator/src/Application/VideoProgressService.php",
           "tests/joomla-video.php",
-          "tests/video-http.py"
+          "tests/html5-http.py",
+          "tests/joomla-enrollment-migration.php"
         ],
         "review": {
-          "reason": "Il servizio lega la sessione video a un fingerprint della sorgente e i test coprono replay e cambi di revisione. Non è documentata la matrice completa delle equivalenze fra tutte le varianti di risorsa/provider e non riuso dei progressi.",
+          "reason": "La matrice completa è ora documentata e accompagnata da regressioni: la continuità vale solo per la stessa lezione/versione e revisione; sostituzione remota e MP4 invalida i grant precedenti; nuove identità/versioni non ereditano automaticamente progresso; AUT-04 trasferisce solo equivalenze esplicite dopo anteprima e conferma. La prova muta l'ID remoto mentre esiste una sessione e verifica diniego 409 senza alterare la riga di progresso. Il solo collaudo con provider/hosting reali resta separato.",
           "references": [
+            "docs/VIDEO.md#VID-08 — identità, sostituzione ed equivalenza delle risorse",
             "component/administrator/src/Application/VideoProgressService.php#private static function fingerprint",
-            "tests/joomla-video.php#cross-tab interval union completes exactly",
-            "tests/video-http.py#HTTP replay is idempotent"
+            "tests/joomla-video.php#VID-08 replaced provider source rejects an old playback grant",
+            "tests/html5-http.py#replacement increments the source revision",
+            "tests/joomla-enrollment-migration.php#saved equivalences are never applied implicitly"
           ]
         }
       }

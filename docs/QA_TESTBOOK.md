@@ -1191,6 +1191,13 @@ Automazione: tests/frontend-preferences.py richiamato da tools/check.py. Il coll
 
 Registrare build, provider, browser, policy CMP e risultato per ogni passaggio, senza salvare segreti o token nelle evidenze. Nessun esito manuale è stato dichiarato.
 
+## VID-07/08 — sorgenti ospitate e sostituzione video (implementazione software riconciliata)
+
+- **AC-27 / VID-07:** con provider e permessi reali predisposti, caricare un video nel portale ufficiale e collegare la lezione tramite il solo ID/URL supportato. Verificare anteprima, metadati, pubblicazione e riproduzione autorizzata. Per Cloudflare controllare permessi minimi della credenziale server-side e configurazione del video; non inserire segreti nell'editor. Confermare che upload diretto e selettore completo della libreria non sono promessi nel rilascio 1. Registrare provider, permessi e risultato senza includere chiavi o token.
+- **AC-31 / VID-08:** con un discente iscritto e progresso salvato, aprire il video da due sessioni e verificare ripresa/unione solo per la stessa lezione, versione e sorgente. In una bozza cambiare l'ID/URL, pubblicare con il workflow AUT-04 e verificare che la sessione precedente non scriva sul nuovo video e che lo storico dell'iscritto resti sulla versione originale. Ripetere sostituendo un MP4 locale: asset storico conservato e nuova revisione. Un nuovo iscritto deve partire dalla nuova versione senza ricevere copertura precedente. Provare una migrazione soltanto tramite anteprima e conferma esplicita; senza tale scelta nessuna equivalenza deve trasferire il completamento. Registrare build, versioni, identità delle sorgenti oscurate e risultati.
+
+Stato: collaudo provider/hosting e Joomla reale in attesa. Le regressioni CI coprono la sostituzione simulata, gli asset MP4 immutabili e i dinieghi delle sessioni obsolete, ma non attestano account provider, CDN o hosting reali. Nessun esito manuale è stato dichiarato.
+
 ## IMP-05 — capability contract provider video
 
 1. Installare il pacchetto candidato su Joomla di prova e verificare che i quattro plugin video risultino disponibili e che soltanto quelli intenzionalmente usati siano abilitati.

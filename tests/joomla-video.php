@@ -565,6 +565,50 @@ $r = $save($b, 1, $batch);
 videoExpect($r["covered_ms"] === 5000 && !$r["lesson_completed"], "first valid interval");
 videoExpect($save($b, 1, $batch)["replay"], "identical batch replay");
 
+// VID-08: replacing the provider resource advances its identity revision. An
+// already-issued grant cannot write against the replacement, and existing
+// coverage is not silently rebound to the new source.
+$identitySourceBefore = $db->setQuery(
+    "SELECT provider_key, source_json, source_revision FROM #__jlms_lessons WHERE id=" . (int) $lesson,
+)->loadAssoc();
+$identityProgressBefore = $db->setQuery(
+    "SELECT source_revision, coverage_json, covered_ms, resume_ms, state, completed_at, revision " .
+        "FROM #__jlms_lesson_progress WHERE enrollment_id=" . (int) $enrollment . " AND lesson_id=" . (int) $lesson,
+)->loadAssoc();
+$replacementSource = json_decode($identitySourceBefore["source_json"], true, 16, JSON_THROW_ON_ERROR);
+$replacementSource["reference"] = "M7lc1UVf-VE";
+$replacementIdentity = (object) [
+    "id" => $lesson,
+    "source_json" => json_encode($replacementSource, JSON_THROW_ON_ERROR),
+    "source_revision" => (int) $identitySourceBefore["source_revision"] + 1,
+];
+$db->updateObject("#__jlms_lessons", $replacementIdentity, "id");
+try {
+    videoDenied(fn() => $save($b, 2, $batch), 409, "VID-08 replaced provider source rejects an old playback grant");
+    videoDenied(
+        fn() => $service->playback($student, "en-GB", $enrollment, $lesson, true),
+        409,
+        "VID-08 replacement cannot silently reuse progress from the prior source revision",
+    );
+    $identityProgressAfter = $db->setQuery(
+        "SELECT source_revision, coverage_json, covered_ms, resume_ms, state, completed_at, revision " .
+            "FROM #__jlms_lesson_progress WHERE enrollment_id=" . (int) $enrollment . " AND lesson_id=" .
+            (int) $lesson,
+    )->loadAssoc();
+    videoExpect(
+        $identityProgressAfter === $identityProgressBefore,
+        "VID-08 stale source attempts leave prior progress unchanged",
+    );
+} finally {
+    $restoreIdentity = (object) [
+        "id" => $lesson,
+        "source_json" => $identitySourceBefore["source_json"],
+        "source_revision" => (int) $identitySourceBefore["source_revision"],
+    ];
+    $db->updateObject("#__jlms_lessons", $restoreIdentity, "id");
+}
+videoExpect($save($b, 1, $batch)["replay"], "VID-08 restoring the isolated fixture preserves its original grant");
+
 // LCM-01: a pre-existing session cannot bypass archive/withdrawal/trash using
 // an idempotent replay, a fresh sequence or a fresh playback request. Test with
 // deliberately stale open flags: course state must gate access independently.
