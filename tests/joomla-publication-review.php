@@ -375,9 +375,9 @@ $expect(
 );
 
 /* MAIL-03: significant course-version updates are queued only after a learner migration. */
-$noticeParams = json_decode((string) $db->setQuery(
-    'SELECT params_json FROM #__jlms_courses WHERE id = ' . (int) $course
-)->loadResult(), true, 32, JSON_THROW_ON_ERROR);
+$rawNoticeParams = $db->setQuery('SELECT params_json FROM #__jlms_courses WHERE id = ' . (int) $course)
+    ->loadResult();
+$noticeParams = json_decode((string) $rawNoticeParams, true, 32, JSON_THROW_ON_ERROR);
 $noticeParams['mail_preferences']['course_update'] = 'enabled';
 $db->setQuery('UPDATE #__jlms_courses SET params_json = ' . $db->quote(json_encode(
     $noticeParams,
