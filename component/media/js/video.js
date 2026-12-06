@@ -118,7 +118,7 @@ export class VideoLesson {
       const selected = saved && (byLanguage.has(saved) ? saved : [...byLanguage.keys()].find(language => language.split('-')[0] === saved.split('-')[0]))
         || [...byLanguage].find(([, track]) => track.active)?.[0] || '';
       select.replaceChildren();
-      const off = document.createElement('option'); off.value = ''; off.textContent = this.config.labels.captions_off || 'Off'; select.append(off);
+      const off = document.createElement('option'); off.value = ''; off.textContent = this.config.labels.captions_off || this.config.labels.error; select.append(off);
       for (const [language, track] of byLanguage) {
         const option = document.createElement('option'); option.value = language;
         option.textContent = track.label || language; select.append(option);

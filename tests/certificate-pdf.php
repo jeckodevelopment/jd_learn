@@ -58,3 +58,19 @@ $iso = CertificatePdf::render([
 ], []);
 certificatePdfExpect(str_contains($iso, 'November 13, 2026'), 'Valid ISO completion date rejected');
 echo "Certificate PDF generation and escaping checks passed\n";
+
+
+// New documents freeze the resolved labels; later changes to site language
+// overrides cannot change the contents of an already issued PDF.
+$frozen = CertificatePdf::packagedLabels('en-GB');
+$frozen['heading'] = 'CORE-06 frozen heading';
+$frozen['completion'] = 'CORE-06 frozen completion';
+$frozen['date'] = 'CORE-06 frozen date:';
+$localized = CertificatePdf::render(
+    ['name' => 'Student', 'course_title' => 'Course', 'serial' => 'XYZ',
+        'completed_at' => '2026-11-13 12:00:00', 'language' => 'en-GB'],
+    ['pdf_labels' => $frozen]
+);
+certificatePdfExpect(str_contains($localized, 'CORE-06 frozen heading'), 'Frozen heading not rendered');
+certificatePdfExpect(str_contains($localized, 'CORE-06 frozen completion'), 'Frozen completion not rendered');
+certificatePdfExpect(str_contains($localized, 'CORE-06 frozen date:'), 'Frozen date label not rendered');
