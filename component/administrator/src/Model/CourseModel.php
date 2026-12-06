@@ -113,6 +113,32 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
         }
         parent::preprocessForm($form, $data, $group);
         $form->setFieldAttribute('calendar_timezone', 'default', '');
+        $settings = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
+        foreach (\Jlms\Component\Jlms\Administrator\Application\MailPreferences::EVENTS as $event) {
+            if ($event === 'announcement') {
+                continue;
+            }
+            $default = !in_array($event, ['expiry', 'lesson_release', 'course_update', 'manager_request'], true);
+            $enabled = (bool) $settings->get('mail_' . $event . '_enabled', $default);
+            $form->setFieldAttribute(
+                'mail_' . $event,
+                'description',
+                Text::sprintf('COM_JLMS_CFG_MAIL_INHERIT_EFFECTIVE', Text::_($enabled ? 'JYES' : 'JNO'))
+            );
+        }
+        $form->setFieldAttribute(
+            'certificate_enabled',
+            'description',
+            Text::sprintf(
+                'COM_JLMS_CFG_CERTIFICATE_INHERIT_EFFECTIVE',
+                Text::_((bool) $settings->get('certificate_enabled', 0) ? 'JYES' : 'JNO')
+            )
+        );
+        $form->setFieldAttribute(
+            'calendar_timezone',
+            'description',
+            Text::sprintf('COM_JLMS_CFG_CALENDAR_EFFECTIVE', $this->siteTimezone())
+        );
     }
 
     private function associationMembers(int $id): array
@@ -350,7 +376,8 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
             , 'enrollment_mode', 'summary', 'catalog_position', 'revision', 'associations', 'teacher_ids'
             , 'com_fields', 'tags', 'mail_manager_request', 'mail_course_update', 'mail_lesson_release'
             , 'mail_teacher_assignment', 'mail_enrollment', 'mail_completion', 'mail_suspension'
-            , 'mail_reactivation', 'mail_certificate', 'mail_communication', 'mail_expiry', 'certificate_enabled'];
+            , 'mail_reactivation', 'mail_certificate', 'mail_communication', 'mail_expiry', 'certificate_enabled',
+             'mail_approval', 'mail_rejection', 'mail_request', 'mail_cancellation'];
         foreach (CoursePresentation::FIELDS as $field) {
             $allowed[] = 'presentation_' . $field;
         }
@@ -635,14 +662,15 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
                 , 'COM_JLMS_CALENDAR_RANGE', 'COM_JLMS_CALENDAR_DST','COM_JLMS_COURSE_CHECKED_OUT'
                 ,'COM_JLMS_COURSE_IMAGE_INVALID','COM_JLMS_COURSE_IMAGE_ALT_REQUIRED',
                 'COM_JLMS_COURSE_SUMMARY_TOO_LONG', 'COM_JLMS_COURSE_ALIAS_DUPLICATE', 'COM_JLMS_INVALID_COURSE',
-                'COM_JLMS_INVALID_ACCESS', 'JLIB_DATABASE_ERROR_CATEGORY_REQUIRED', 'COM_JLMS_SAVE_FAILED'];
+                'COM_JLMS_INVALID_ACCESS', 'JLIB_DATABASE_ERROR_CATEGORY_REQUIRED', 'COM_JLMS_SAVE_FAILED',
+                'COM_JLMS_MAIL_PREFERENCE_INVALID', 'COM_JLMS_CERTIFICATE_PREFERENCE_INVALID'];
             if (!in_array($error->getMessage(), $known, true)) {
                 // Private diagnostics omit SQL, values and exception messages.
-                try {
-                    \Joomla\CMS\Log\Log::add($error::class . ' at ' . basename($error->getFile()) . ':' . $error
-                        ->getLine(), \Joomla\CMS\Log\Log::ERROR, 'com_jlms');
-                } catch (\Throwable) {
-                }
+                \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::logFailure(
+                    $error,
+                    bin2hex(random_bytes(8)),
+                    'Course save failed'
+                );
             }
             $this->setError(Text::_(in_array($error->getMessage(), $known, true) ? $error->getMessage() :
                  'COM_JLMS_SAVE_FAILED'));

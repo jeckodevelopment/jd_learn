@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Site\Controller;
 
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Log\Log;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Response\JsonResponse;
 use Jlms\Component\Jlms\Administrator\Application\CurriculumService;
@@ -49,20 +48,12 @@ final class AudioController extends BaseController
             );
             $response = new JsonResponse(['resume_ms' => $saved], null, false, true);
         } catch (\Throwable $error) {
-            $code = (int) $error->getCode();
-            $key = $error->getMessage();
-            if ($error instanceof \InvalidArgumentException) {
-                $key = 'COM_JLMS_INVALID_INPUT';
-                $code = 400;
-            }
-            if (
-                !in_array($code, [400, 401, 403, 404, 405, 409, 413], true)
-                || (!preg_match('/\ACOM_JLMS_[A-Z_]+\z/D', $key) && $key !== 'JINVALID_TOKEN')
-            ) {
-                Log::add('Audio progress save failed; correlation=' . $request, Log::ERROR, 'com_jlms');
-                $key = 'COM_JLMS_SAVE_FAILED';
-                $code = 500;
-            }
+            [$key, $code] = \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::respond(
+                $error,
+                $request,
+                'Audio progress save failed',
+                true
+            );
             $this->app->setHeader('status', (string) $code, true);
             http_response_code($code);
             $response = new JsonResponse(['code' => $key, 'request_id' => $request], Text::_($key), true, true);

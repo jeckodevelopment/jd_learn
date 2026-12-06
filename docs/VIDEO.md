@@ -164,3 +164,7 @@ Confermato in collaudo reale: il video mai completato parte, mentre la lezione c
 ## Protezioni di fruizione EDGE-12/14
 
 I grant sono verificati rispetto al provider richiesto e alla revisione della sorgente. Stream richiede una scadenza esplicita compatibile con il termine di accesso; un claim `downloadable` presente deve essere esattamente `false` (anche `null` è rifiutato). A ogni rinnovo vengono ricontrollate autorizzazione e protezione remota. Un provider mancante, disabilitato o non conforme non consente fallback pubblico, nuove sessioni, avanzamento o completamento implicito. I test automatizzati usano un provider simulato; il collaudo con Stream reale rimane distinto.
+
+## CFG-03 — errori di riproduzione e correlazione
+
+Il controller video usa `PublicLearningError` per le coppie chiave/stato ammesse: metodo 405, sessione/consenso/accesso 401/403, risorsa non divulgabile 404 neutro, conflitto 409, payload 413/422, limite 429 e provider indisponibile 503. Le risposte JSON di errore contengono `code` e `request_id`; il log tecnico dei guasti server usa lo stesso identificativo e non include credenziali, sorgente video o payload. La classificazione non modifica le autorizzazioni, i grant o la progressione. La regressione `tests/video-http.py` verifica codici, identificativi distinti e assenza di riferimenti/credenziali nelle risposte negate; la riproduzione con servizi reali rimane un collaudo separato.

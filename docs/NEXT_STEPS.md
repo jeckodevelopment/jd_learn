@@ -1,3 +1,5 @@
+**CFG-01/02/03/04 — PR #1295 candidata:** riconciliazione 8/8; eseguire CI completa prima del merge. Collaudare AC-61/80, AC-48/71, AC-30/52/84 e AC-93 su Joomla come in QA_TESTBOOK, mantenendo separata l'accettazione. Proseguire con i residui effettivi della baseline.
+
 **0.73.3-dev — MAIL-07/09/10 (PR #1293 candidata):** 7/7 criteri software nel perimetro 1.0.0. Docente assegnato senza core.manage verificato, claim con limite tentativi, audit canonico, retention terminale configurabile e protezione dai retry concorrenti. Sviluppo documentato candidato 81,23% (635 implementati, 5 mancanti, 123 non verificabili); collaudo manuale invariato 4,67%. CI del candidato da verificare; policy del titolare e SMTP/cron reali separati.
 
 **0.73.2-dev — MAIL-04/05/06 (PR #1292 candidata):** 6/6 criteri software nel perimetro 1.0.0; soglie UTC, filtro preferenze prima del limite, idempotenza e scadenze obsolete prima di SMTP; MAIL-05/06 riconciliati. Sviluppo documentato candidato 80,84% (633 implementati, 5 mancanti, 125 non verificabili); collaudo manuale invariato 4,67%. CI del candidato da verificare; SMTP e Scheduler reali separati.

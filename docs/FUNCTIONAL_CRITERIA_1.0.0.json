@@ -2248,16 +2248,18 @@
           "component/administrator/src/Application/LearningService.php",
           "component/site/src/Controller/AttachmentController.php",
           "tests/materials-http.py",
-          "docs/MATERIALS.md"
+          "docs/MATERIALS.md",
+          "component/administrator/src/Application/PublicLearningError.php"
         ],
         "review": {
           "reason": "La consegna legge il contesto autorizzato senza scrivere un registro applicativo dei singoli download; i log d'errore del controller hanno solo correlazione, non un tracking indefinito. Il candidato #1273 confronta righe iscrizione, progressi e sessioni prima/dopo le letture. Log del web server e politica di conservazione del titolare rimangono verifiche operative.",
           "references": [
             "component/administrator/src/Application/MaterialService.php#public function download",
             "component/administrator/src/Application/LearningService.php#Reused by attachment policy: no lesson body, progress read or credit is produced.",
-            "component/site/src/Controller/AttachmentController.php#Material download failed; correlation=",
+            "component/site/src/Controller/AttachmentController.php#'Material download failed'",
             "tests/materials-http.py#MAT-07: authorized downloads, inline previews, HEAD and Range leave learning records unchanged",
-            "docs/MATERIALS.md#JD Learn non crea un registro applicativo dei singoli download"
+            "docs/MATERIALS.md#JD Learn non crea un registro applicativo dei singoli download",
+            "component/administrator/src/Application/PublicLearningError.php#public static function logFailure"
           ]
         }
       }
@@ -3666,18 +3668,24 @@
       {
         "id": "precedence_matrix",
         "label": "Ordine di precedenza per tutte le configurazioni e opzioni menu",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/QUIZ_DEADLINE_EXTENSION.md",
-          "docs/QUIZ_RUNTIME.md",
-          "docs/RELEASE_SCOPE_MATRIX.md"
+          "docs/CFG_01_04_CONFIGURATION_CONTRACT.md",
+          "component/administrator/src/Model/CourseModel.php",
+          "component/site/tmpl/courses/default.xml",
+          "component/site/tmpl/category/default.xml",
+          "tests/joomla-publication.php",
+          "tests/frontend-menu-inheritance.py"
         ],
         "review": {
-          "reason": "Sono implementate precedenze specifiche, tra cui la durata quiz prorogata e i controlli di accesso correnti; non è stata verificata la matrice di precedenza di tutte le configurazioni globali e opzioni menu.",
+          "reason": "Precedenze core riconciliate: override quiz, soglia lezione/versione, fuso, notifiche e certificati; tutti gli override corso sono salvati e il menu Joomla espone l'ereditarietà senza alterare ACL o regole didattiche.",
           "references": [
-            "docs/QUIZ_DEADLINE_EXTENSION.md#L9-L27",
-            "docs/QUIZ_RUNTIME.md#L21-L23",
-            "docs/RELEASE_SCOPE_MATRIX.md#L1-L25"
+            "docs/CFG_01_04_CONFIGURATION_CONTRACT.md#CFG-01 — Precedenze",
+            "component/administrator/src/Model/CourseModel.php#COM_JLMS_CFG_MAIL_INHERIT_EFFECTIVE",
+            "component/site/tmpl/courses/default.xml#useglobal=\"com_jlms\"",
+            "component/site/tmpl/category/default.xml#useglobal=\"com_jlms\"",
+            "tests/joomla-publication.php#CFG-01: course override survives reload",
+            "tests/frontend-menu-inheritance.py#useglobal"
           ]
         }
       }
@@ -3695,18 +3703,22 @@
       {
         "id": "snapshot_all",
         "label": "Snapshot di tentativi/attestati su upgrade e modifiche globali",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/PUBLICATION.md",
-          "docs/CERTIFICATES_1.0.0.md",
-          "tests/joomla-quiz-attempts.php"
+          "docs/CFG_01_04_CONFIGURATION_CONTRACT.md",
+          "component/administrator/src/Application/PublicationImpact.php",
+          "tests/joomla-publication.php",
+          "tests/joomla-quiz-attempts.php",
+          "tests/joomla-learning.php"
         ],
         "review": {
-          "reason": "Tentativi e attestati conservano snapshot in percorsi verificati, ma non è attestata la copertura di tutti gli snapshot durante upgrade e modifica di impostazioni globali.",
+          "reason": "Policy effettiva di attestazione inclusa nella revisione e nel congelamento; prove native su default globale, versione assegnata, tentativi e attestati storici. Accessi e permessi rimangono correnti; migrazione esplicita.",
           "references": [
-            "docs/PUBLICATION.md#L76-L84",
-            "docs/CERTIFICATES_1.0.0.md#L39-L42",
-            "tests/joomla-quiz-attempts.php#L1-L30"
+            "docs/CFG_01_04_CONFIGURATION_CONTRACT.md#CFG-02 — Congelamento",
+            "component/administrator/src/Application/PublicationImpact.php#Review the same effective policy",
+            "tests/joomla-publication.php#CFG-02: global default affects new publication",
+            "tests/joomla-quiz-attempts.php#L1-L30",
+            "tests/joomla-learning.php#CFG-02"
           ]
         }
       }
@@ -3724,18 +3736,21 @@
       {
         "id": "error_taxonomy",
         "label": "Tassonomia errori completa, log di correlazione e non divulgazione",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/VIDEO.md",
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/CFG_01_04_CONFIGURATION_CONTRACT.md",
+          "component/administrator/src/Application/PublicLearningError.php",
+          "tests/run.php",
+          "component/administrator/src/Controller/ManualenrollmentController.php"
         ],
         "review": {
-          "reason": "Provider, quiz e mail hanno messaggi e log controllati in flussi specifici; manca la prova di una tassonomia unificata completa, correlazione e non divulgazione per ogni errore del componente.",
+          "reason": "Confini learner HTML, JSON e download condividono una allowlist di chiavi/status e correlazione tecnica senza payload; 404 neutro, provider e conflitti distinti; rifiuti amministrativi specifici conservati.",
           "references": [
-            "docs/VIDEO.md#L25-L25",
-            "docs/MANUAL_ENROLLMENT.md#L25-L27",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7"
+            "docs/CFG_01_04_CONFIGURATION_CONTRACT.md#CFG-03 — Tassonomia",
+            "component/administrator/src/Application/PublicLearningError.php#public static function classify",
+            "component/administrator/src/Application/PublicLearningError.php#public static function logFailure",
+            "tests/run.php#PublicLearningError",
+            "component/administrator/src/Controller/ManualenrollmentController.php#L1-L20"
           ]
         }
       }
@@ -3753,18 +3768,20 @@
       {
         "id": "full_manual",
         "label": "Completezza manuali autore, studente, ACL, backup e recovery",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "README.md",
-          "docs/AUTHORING.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/CFG_01_04_CONFIGURATION_CONTRACT.md",
+          "component/administrator/help/it-IT/manual.html",
+          "component/administrator/help/en-GB/manual.html",
+          "tests/doc02-admin-manual.py"
         ],
         "review": {
-          "reason": "Sono pubblicate guide per autore, studente e amministratore in aree specifiche; non è attestata la completezza di un manuale con ACL, backup e procedure di recovery per l'intero prodotto.",
+          "reason": "Manuali offline IT/EN distribuiti con capitoli autore, studente, ACL, hosting/task, provider, override, sicurezza, backup e ripristino; verifica automatica ancore e contenuti. Collaudi con siti/provider reali distinti.",
           "references": [
-            "README.md#L29-L39",
-            "docs/AUTHORING.md#L1-L31",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17"
+            "docs/CFG_01_04_CONFIGURATION_CONTRACT.md#CFG-04 — Distribuzione",
+            "component/administrator/help/it-IT/manual.html#operations-learner",
+            "component/administrator/help/en-GB/manual.html#operations-learner",
+            "tests/doc02-admin-manual.py#ten matching offline"
           ]
         }
       }
@@ -5938,18 +5955,20 @@
           "component/media/js/quiz.js",
           "component/site/tmpl/quiz/default.php",
           "tests/quiz-player.mjs",
-          "tests/quiz-attempts-http.py"
+          "tests/quiz-attempts-http.py",
+          "component/administrator/src/Application/PublicLearningError.php"
         ],
         "review": {
           "reason": "I dinieghi di autorizzazione, sospensione erogazione, finestra didattica e lezione chiusa preservano il codice controllato nelle viste e nel JSON. Il client mappa i motivi noti a messaggi localizzati e interrompe nuove mutazioni; il 404 resta generico per non esporre risorse nascoste. Il risultato del quiz scaduto espone il motivo timer. Collaudo manuale separato.",
           "references": [
-            "component/site/src/Model/QuizModel.php#COM_JLMS_COURSE_DELIVERY_SUSPENDED",
-            "component/site/src/Model/ClassroomModel.php#COM_JLMS_COURSE_DELIVERY_SUSPENDED",
+            "component/site/src/Model/QuizModel.php#PublicLearningError::asException",
+            "component/site/src/Model/ClassroomModel.php#PublicLearningError::asException",
             "component/site/src/Controller/QuizController.php#JERROR_LAYOUT_PAGE_NOT_FOUND",
             "component/media/js/quiz.js#COM_JLMS_COURSE_DELIVERY_SUSPENDED",
             "component/site/tmpl/quiz/default.php#COM_JLMS_QUIZ_EXPIRED",
             "tests/quiz-player.mjs#STA-03 known educational and delivery denials",
-            "tests/quiz-attempts-http.py#STA-03 JSON revocation reason"
+            "tests/quiz-attempts-http.py#STA-03 JSON revocation reason",
+            "component/administrator/src/Application/PublicLearningError.php#'COM_JLMS_COURSE_DELIVERY_SUSPENDED'"
           ]
         }
       },
@@ -7511,16 +7530,18 @@
         "evidence": [
           "component/administrator/src/Application/CertificateService.php",
           "component/site/src/Controller/CertificateController.php",
-          "tests/joomla-dashboard.php"
+          "tests/joomla-dashboard.php",
+          "component/administrator/src/Application/PublicLearningError.php"
         ],
         "review": {
           "reason": "Il servizio attestati rilegge lo stato corrente di blocco dell'utente dalla tabella core Joomla prima di ogni elenco e download, senza fidarsi dell'oggetto di sessione potenzialmente obsoleto. Il controller localizza il diniego 403. Il test d'integrazione blocca l'utente dopo il login e verifica sia l'URL diretto sia la lista, più la riattivazione. Collaudo manuale Joomla pendente.",
           "references": [
             "component/administrator/src/Application/CertificateService.php#private function assertCurrentStudent",
             "component/administrator/src/Application/CertificateService.php#$userId = $this->assertCurrentStudent($identity);",
-            "component/site/src/Controller/CertificateController.php#'COM_JLMS_LEARNING_DENIED'",
+            "component/site/src/Controller/CertificateController.php#PublicLearningError::asException",
             "tests/joomla-dashboard.php#blocked Joomla account cannot use old direct certificate download URL",
-            "tests/joomla-dashboard.php#reactivated Joomla account can list the same immutable certificate"
+            "tests/joomla-dashboard.php#reactivated Joomla account can list the same immutable certificate",
+            "component/administrator/src/Application/PublicLearningError.php#'COM_JLMS_LEARNING_DENIED'"
           ]
         }
       }

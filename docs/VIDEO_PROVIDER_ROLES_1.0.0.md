@@ -66,3 +66,7 @@ I grant sono verificati rispetto al provider richiesto e alla revisione della so
 ## Locandina locale e responsabilità condivise (VID-01/02/03)
 
 La locandina è un asset privato associato alla lezione/versione, non una capacità del provider né una sorgente di tracking. Il componente valida selezione e accesso, la mostra prima della disponibilità del player e la nasconde quando pronto senza alterare i controlli nativi. Per HTML5 la locandina può essere impostata anche sull'elemento video. La sostituzione MP4 aggiorna i soli metadati sorgente e conserva i parametri editoriali. Le capacità opzionali effettive rimangono soggette al provider e al collaudo con sorgenti reali.
+
+## CFG-03 — errori di riproduzione e correlazione
+
+Il controller video usa `PublicLearningError` per le coppie chiave/stato ammesse: metodo 405, sessione/consenso/accesso 401/403, risorsa non divulgabile 404 neutro, conflitto 409, payload 413/422, limite 429 e provider indisponibile 503. Le risposte JSON di errore contengono `code` e `request_id`; il log tecnico dei guasti server usa lo stesso identificativo e non include credenziali, sorgente video o payload. La classificazione non modifica le autorizzazioni, i grant o la progressione. La regressione `tests/video-http.py` verifica codici, identificativi distinti e assenza di riferimenti/credenziali nelle risposte negate; la riproduzione con servizi reali rimane un collaudo separato.
