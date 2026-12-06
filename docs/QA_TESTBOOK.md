@@ -1,3 +1,7 @@
+## CFG-04 — manuale distribuito e ripristino (PR #1294)
+
+- AC-93: aprire il manuale amministratore offline in italiano e inglese, raggiungere il capitolo backup/aggiornamento/ripristino dall'indice e verificare il collegamento di ritorno. Su un clone isolato (invii e servizi esterni disattivati), seguire la procedura di recupero coerente di database, file, configurazione Joomla e storage privato; verificare accessi distinti, storico didattico, materiali, attestati, provider e code prima della riattivazione. Stato: In attesa. Il test strutturale non attesta un restore reale.
+
 ## MAIL-07/09/10 — chiusura implementativa candidata
 
 Collaudo manuale non eseguito. Docente con permesso sul corso ma senza gestione generale: provare assegnazione, profilo non pubblicato, corso estraneo e revoca; nessun indirizzo nel selettore. Amministratore autorizzato: filtrare tutti i modelli, simulare rifiuto SMTP prima dell'accettazione, verificare backoff, limite cinque tentativi, recupero di sending incerto solo dopo riscontro esterno. Configurare conservazione 1–365 giorni secondo policy; preparare record terminali vecchi e recenti e record attivi/incerti, avviare Scheduler e verificare minimizzazione limitata/idempotente, chiavi evento preservate e nessun retry su payload redatto. SMTP e backup reali separati.
