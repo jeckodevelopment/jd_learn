@@ -26,6 +26,7 @@ final class HtmlView extends BaseHtmlView
         $this->token = $this->completed ? '' : $app->input->get->getString('token', '');
         $this->canSubmit = !$this->completed && preg_match('/^[A-Za-z0-9_-]{40,50}$/', $this->token) === 1;
         $this->getDocument()->setTitle(Text::_('COM_JLMS_MAIL_CONSENT_LINK_TITLE'));
+        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         $this->getDocument()->setMetaData('robots', 'noindex, nofollow');
         parent::display($tpl);
     }
