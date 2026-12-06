@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **649**.
+- Implementati: **650**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **114**.
+- Esaminati con esito non verificabile: **113**.
 - Da esaminare: **64**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -455,10 +455,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `SEC-P5/criterion_04` — Decisione go/no-go motivata e registrata. Il gate finale prevede una decisione motivata legata alla build e ai risultati. La procedura di release è predisposta e la separata decisione go/no-go resta da registrare.
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#go/no-go](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md)
   - [docs/RELEASE_PROCEDURE.md#gate IMP-10](../docs/RELEASE_PROCEDURE.md)
-- `UI-08/visual_03` — Stati testuali e iconografici, progress nativo, form e accordion accessibili. Rilevati focus, filtri nativi, progress e disclosure; resta da dimostrare l’utilizzo coerente di testo e icone per gli stati sulle viste reali. L’opt-in CSS non dimostra l’adozione.
-  - [component/media/css/site.css#Visual-01: shared presentation primitives](../component/media/css/site.css)
-  - [tests/joo02-template-http.py#const nativeOk](../tests/joo02-template-http.py)
-  - [docs/FRONTEND_CSS.md#Visual-01 — primitive grafiche condivise](../docs/FRONTEND_CSS.md)
 
 ## Implementazione riscontrata
 
@@ -2514,3 +2510,19 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Controller/CourseController.php#private function lifecycle](../component/administrator/src/Controller/CourseController.php)
   - [component/administrator/src/Model/CourseModel.php#public function changeStates](../component/administrator/src/Model/CourseModel.php)
   - [component/administrator/src/Model/CourseModel.php#public function purgeEmpty](../component/administrator/src/Model/CourseModel.php)
+- `UI-08/visual_03` — Stati testuali e iconografici, progress nativo, form e accordion accessibili. Adozione nelle viste native di catalogo, percorso, area personale, aula, quiz e revoca: icone decorative con aria-hidden e testo tradotto, stato aula sincronizzato dopo risposta positiva; regressioni strutturali, JS e HTTP dei markup reali. Focus, progress nativo, form e disclosure già verificati dal probe Visual-01. Accettazione visuale AC-135 separata.
+  - [component/media/css/site.css#UI-08: explicit decorative state icons](../component/media/css/site.css)
+  - [component/site/tmpl/courses/default.php#data-jlms-state-display](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/pathway/default.php#data-jlms-state-display](../component/site/tmpl/pathway/default.php)
+  - [component/site/tmpl/dashboard/_courses.php#data-jlms-state-display](../component/site/tmpl/dashboard/_courses.php)
+  - [component/site/tmpl/classroom/default.php#data-jlms-lesson-state](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/quiz/default.php#data-jlms-state-display](../component/site/tmpl/quiz/default.php)
+  - [component/site/tmpl/mailconsentrevoke/default.php#data-jlms-state-display](../component/site/tmpl/mailconsentrevoke/default.php)
+  - [component/media/js/lesson-progress.js#display.dataset.jlmsStateDisplay](../component/media/js/lesson-progress.js)
+  - [tests/frontend-css-contract.py#UI-08: state decoration](../tests/frontend-css-contract.py)
+  - [tests/frontend-progress-feedback.mjs#success.display.dataset.jlmsStateDisplay](../tests/frontend-progress-feedback.mjs)
+  - [tests/learning-http.py#UI-08: completion indicator](../tests/learning-http.py)
+  - [tests/dashboard-http.py#UI-08: rendered learner states](../tests/dashboard-http.py)
+  - [tests/quiz-attempts-http.py#UI-08: passed result](../tests/quiz-attempts-http.py)
+  - [tests/joo02-template-http.py#const nativeOk](../tests/joo02-template-http.py)
+  - [docs/FRONTEND_CSS.md#Indicatori di stato nativi](../docs/FRONTEND_CSS.md)

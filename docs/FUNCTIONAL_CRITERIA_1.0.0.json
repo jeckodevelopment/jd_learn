@@ -12589,18 +12589,42 @@
       {
         "id": "visual_03",
         "label": "Stati testuali e iconografici, progress nativo, form e accordion accessibili",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "component/media/css/site.css",
+          "component/site/tmpl/courses/default.php",
+          "component/site/tmpl/pathway/default.php",
+          "component/site/tmpl/dashboard/_courses.php",
+          "component/site/tmpl/classroom/default.php",
+          "component/site/tmpl/quiz/default.php",
+          "component/site/tmpl/mailconsentrevoke/default.php",
+          "component/media/js/lesson-progress.js",
+          "tests/frontend-css-contract.py",
+          "tests/frontend-progress-feedback.mjs",
+          "tests/learning-http.py",
+          "tests/dashboard-http.py",
+          "tests/quiz-attempts-http.py",
           "tests/joo02-template-http.py",
           "docs/FRONTEND_CSS.md"
         ],
         "review": {
-          "reason": "Rilevati focus, filtri nativi, progress e disclosure; resta da dimostrare l’utilizzo coerente di testo e icone per gli stati sulle viste reali. L’opt-in CSS non dimostra l’adozione.",
+          "reason": "Adozione nelle viste native di catalogo, percorso, area personale, aula, quiz e revoca: icone decorative con aria-hidden e testo tradotto, stato aula sincronizzato dopo risposta positiva; regressioni strutturali, JS e HTTP dei markup reali. Focus, progress nativo, form e disclosure già verificati dal probe Visual-01. Accettazione visuale AC-135 separata.",
           "references": [
-            "component/media/css/site.css#Visual-01: shared presentation primitives",
+            "component/media/css/site.css#UI-08: explicit decorative state icons",
+            "component/site/tmpl/courses/default.php#data-jlms-state-display",
+            "component/site/tmpl/pathway/default.php#data-jlms-state-display",
+            "component/site/tmpl/dashboard/_courses.php#data-jlms-state-display",
+            "component/site/tmpl/classroom/default.php#data-jlms-lesson-state",
+            "component/site/tmpl/quiz/default.php#data-jlms-state-display",
+            "component/site/tmpl/mailconsentrevoke/default.php#data-jlms-state-display",
+            "component/media/js/lesson-progress.js#display.dataset.jlmsStateDisplay",
+            "tests/frontend-css-contract.py#UI-08: state decoration",
+            "tests/frontend-progress-feedback.mjs#success.display.dataset.jlmsStateDisplay",
+            "tests/learning-http.py#UI-08: completion indicator",
+            "tests/dashboard-http.py#UI-08: rendered learner states",
+            "tests/quiz-attempts-http.py#UI-08: passed result",
             "tests/joo02-template-http.py#const nativeOk",
-            "docs/FRONTEND_CSS.md#Visual-01 — primitive grafiche condivise"
+            "docs/FRONTEND_CSS.md#Indicatori di stato nativi"
           ]
         }
       },

@@ -176,6 +176,8 @@ try:
  _,done=request(student,endpoint('submit'),submit);done=json.loads(done)['data'];expect(done['attempt']['passed'] and done['course_completed'] and done['feedback_available'],'HTTP submit grades and completes')
  _,again=request(student,endpoint('submit'),submit);expect(json.loads(again)['data']['replay'],'HTTP submit replay idempotent')
  _,html=request(student,path);expect('id="jlms-quiz-result"' in html and 'PRIVATE_CORRECT_EXPLANATION' in html,'Closed result releases permitted feedback')
+ expect('data-jlms-state-display="success"' in html and 'class="jlms-state-icon" aria-hidden="true"' in html,
+        'UI-08: passed result retains text with decorative state indicator')
  check_quiz_routes(student,attempt['id'])
  historical=path+'&attempt_id='+str(attempt['id'])
  _,historical_html=request(student,historical,private=True)

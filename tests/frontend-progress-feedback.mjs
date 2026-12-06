@@ -10,7 +10,11 @@ async function scenario(result, hasCompleteForm = false, legacy = false) {
     dataset: {}, attributes: {}, textContent: '',
     setAttribute(name, value) { this.attributes[name] = value; }
   };
-  const row = { textContent: '' };
+  const display = { dataset: { jlmsStateDisplay: 'neutral' } };
+  const row = { textContent: '', closest(selector) {
+    assert.equal(selector, '[data-jlms-state-display]');
+    return legacy ? null : display;
+  } };
   const completionHandlers = {};
   const completionButton = { disabled: false };
   const completeForm = {
@@ -54,13 +58,15 @@ async function scenario(result, hasCompleteForm = false, legacy = false) {
   vm.runInNewContext(source, context);
   assert.equal(status.dataset.state, 'saving');
   await flush();
-  return { status, row, delays, requestCount, completionHandlers, completionButton, globalHandlers };
+  return { status, row, display, delays, requestCount, completionHandlers, completionButton, globalHandlers };
 }
 
 const success = await scenario('success');
 assert.equal(success.requestCount, 1);
 assert.equal(success.status.textContent, 'Started');
 assert.equal(success.row.textContent, 'In progress', 'explicit hook works without legacy layout');
+assert.equal(success.display.dataset.jlmsStateDisplay, 'active');
+
 const legacy = await scenario('success', false, true);
 assert.equal(legacy.row.textContent, 'In progress', 'legacy override retains progress feedback');
 assert.equal(success.status.dataset.state, 'saved');

@@ -83,3 +83,12 @@ assert "--cassiopeia-color-primary" in css
 assert "forced-colors: active" in foundation
 assert "appearance: none" not in foundation and "!important" not in foundation
 print("Visual-01 shared design primitives and compatibility: OK")
+
+# UI-08: state decoration is adopted in the real layouts, not only opt-in CSS.
+for path in ("courses/default.php", "pathway/default.php", "dashboard/_courses.php",
+             "classroom/default.php", "quiz/default.php", "mailconsentrevoke/default.php"):
+    source = (ROOT / "component/site/tmpl" / path).read_text()
+    assert 'data-jlms-state-display=' in source, path
+    assert 'class="jlms-state-icon" aria-hidden="true"' in source, path
+for state in ("success", "active", "warning", "error"):
+    assert '[data-jlms-state-display="' + state + '"] > .jlms-state-icon::before' in css, state

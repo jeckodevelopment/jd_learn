@@ -155,6 +155,8 @@ try:
   u,h=request(student,direct+'&lesson_id='+str(lesson));form=next(f for f in Page(h).forms if f['id']=='jlms-complete-form')
   _,done=request(student,urljoin(u,form['action']),form['fields'])
  expect('id="jlms-course-completed"' in done and 'value="100"' in done,'All required lessons complete the course')
+ expect('id="jlms-course-completed" role="status" data-jlms-state-display="success"' in done
+        and 'class="jlms-state-icon" aria-hidden="true"' in done, 'UI-08: completion indicator has visible text and decorative icon')
  _,second_finished=request(second_device,direct)
  expect('id="jlms-course-completed"' in second_finished and 'value="100"' in second_finished,
         'STU-03 second session observes completion without local state')

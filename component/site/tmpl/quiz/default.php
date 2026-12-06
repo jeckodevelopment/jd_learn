@@ -80,7 +80,10 @@ $bestScoreSummary = $i['best']
  <noscript><p><?= Text::_('COM_JLMS_QUIZ_JS_REQUIRED') ?></p></noscript>
  <?php if ($attempt && !$open) : ?>
  <section id="jlms-quiz-result"><h2><?= Text::_('COM_JLMS_QUIZ_RESULT') ?></h2>
-<p><?= $attemptResultSummary ?></p>
+<p data-jlms-state-display="<?= $attempt['state'] === 'invalidated'
+    ? 'warning' : ($attempt['passed'] ? 'success' : 'error') ?>">
+       <span class="jlms-state-icon" aria-hidden="true"></span>
+        <?= $attemptResultSummary ?></p>
         <?php if ($attempt['state'] === 'expired') : ?>
             <p><?= Text::_('COM_JLMS_QUIZ_EXPIRED') ?></p>
         <?php endif; ?>

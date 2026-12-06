@@ -49,6 +49,7 @@
         "jlms-course-card__teacher",
         "jlms-course-card__teachers",
         "jlms-course-card__title",
+        "jlms-state-icon",
         "jlms-teacher-avatar"
       ]
     },
@@ -181,7 +182,8 @@
         "jlms-pathway-timeline__state",
         "jlms-pathway-timeline__step",
         "jlms-pathway-timeline__summary",
-        "jlms-pathway-timeline__title"
+        "jlms-pathway-timeline__title",
+        "jlms-state-icon"
       ]
     },
     "categories": {
@@ -390,6 +392,7 @@
         "jlms-material__preview",
         "jlms-material__title",
         "jlms-player",
+        "jlms-state-icon",
         "jlms-youtube-finish",
         "jlms-youtube-finish__message",
         "jlms-youtube-finish__next"
@@ -429,7 +432,8 @@
         "jlms-quiz-question",
         "jlms-quiz-question__feedback",
         "jlms-quiz-question__option",
-        "jlms-quiz-question__prompt"
+        "jlms-quiz-question__prompt",
+        "jlms-state-icon"
       ]
     },
     "teacher": {
@@ -501,7 +505,8 @@
         "jlms-mail-consent-revoke-form"
       ],
       "static_classes": [
-        "jlms-mail-consent-revoke"
+        "jlms-mail-consent-revoke",
+        "jlms-state-icon"
       ]
     }
   },
@@ -544,7 +549,8 @@
         "jlms-my-course__action",
         "jlms-my-course__next-action",
         "jlms-my-course__progress",
-        "jlms-my-course__title"
+        "jlms-my-course__title",
+        "jlms-state-icon"
       ]
     },
     "_certificates": {

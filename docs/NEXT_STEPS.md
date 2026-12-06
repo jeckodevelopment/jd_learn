@@ -1,4 +1,4 @@
-**Visual-01 / UI-08 — PR #1312 candidata:** verificare la CI completa e le primitive condivise su Cassiopeia/template alternativo. Completare il collaudo visuale secondo FRONTEND_VISUAL_ACCEPTANCE; solo dopo integrazione procedere a Visual-02 (catalogo e scheda corso) seguendo FRONTEND_REDESIGN_PR_PLAN. Non chiudere per sola modifica estetica criteri funzionali o collaudi.
+**Visual-01 / UI-08 — PR #1314 candidata conclusiva:** verificare la CI completa; AC-135 resta collaudo manuale separato. Dopo merge, procedere a Visual-02 (UI-09 e UI-10: catalogo e scheda corso).
 
 **CORE-04/05/06 — PR #1311 candidata:** 7/7 criteri implementativi riconciliati. Verificare CI integrale del candidato e mantenere il collaudo manuale AC-49/61/123, AC-21/34, AC-20/62 separato; nessun esito nuovo anticipato.
 
