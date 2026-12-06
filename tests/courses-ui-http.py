@@ -88,7 +88,7 @@ try:
  page=Page(html);admin_form=next(x for x in page.forms if 'boxchecked' in x['fields'])
  expect(all(name in admin_form['fields'] for name in ['filter[search]','filter[published]','filter[category_id]','filter[access]','filter[author_id]','filter[teacher_id]','filter[language]','list[fullordering]','list[limit]']),'Native search, filters, sort and limit fields are present')
  expect('List UI assigned teacher' in html,'Teacher filter options are rendered with the available teacher profile')
- expect(html.count('Select teacher')==1 and 'COM_JLMS_TEACHER_FILTER_SELECT' not in html,
+ expect(len(re.findall(r'<option\b[^>]*>\s*Select teacher\s*</option>',html))==1 and 'COM_JLMS_TEACHER_FILTER_SELECT' not in html,
         'Teacher filter renders one translated placeholder, from the native XML option')
  expect(html.count('<joomla-field-fancy-select')>=4,'Category, access, author and teacher Search Tools use Joomla searchable selectors')
  _,teacher_filtered=listing({'filter[teacher_id]':str(f['teacher_id'])})

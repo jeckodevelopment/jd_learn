@@ -7,6 +7,7 @@ namespace Jlms\Component\Jlms\Administrator\View\Certificates;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Joomla\CMS\Router\Route;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 
 final class HtmlView extends BaseHtmlView
@@ -38,6 +39,10 @@ final class HtmlView extends BaseHtmlView
         }
         $this->getDocument()->setTitle(Text::_('COM_JLMS_CERTIFICATES'));
         ToolbarHelper::title(Text::_('COM_JLMS_CERTIFICATES'), 'certificate');
+        $this->getDocument()->getToolbar()
+            ->linkButton('back-to-dashboard', 'COM_JLMS_DASHBOARD_BACK')
+            ->icon('icon-arrow-left')
+            ->url(Route::link('administrator', 'index.php?option=com_jlms&view=dashboard'));
         ToolbarHelper::help('certificates', true);
         parent::display($tpl);
     }

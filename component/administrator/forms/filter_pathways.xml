@@ -2,7 +2,7 @@
 <form>
  <fields name="filter">
   <field name="search" type="text" inputmode="search" label="JSEARCH_FILTER" description="COM_JLMS_COURSES_SEARCH_HELP" hint="JSEARCH_FILTER" maxlength="200" />
-  <field name="pathway_state" type="list" label="JSTATUS" default="active" validate="options"><option value="active">JGLOBAL_FILTER_SELECT_STATUS</option><option value="published">JPUBLISHED</option><option value="unpublished">JUNPUBLISHED</option><option value="archived">JARCHIVED</option><option value="trashed">JTRASHED</option></field>
+  <field name="pathway_state" type="list" label="JSTATUS" default="active" validate="options"><option value="active">COM_JLMS_PATHWAY_STATE_ACTIVE</option><option value="published">JPUBLISHED</option><option value="unpublished">JUNPUBLISHED</option><option value="archived">JARCHIVED</option><option value="trashed">JTRASHED</option></field>
   <field name="category_id" type="category" extension="com_jlms.pathway" label="JCATEGORY" layout="joomla.form.field.list-fancy-select"><option value="">JOPTION_SELECT_CATEGORY</option></field>
   <field name="access" type="accesslevel" label="JGRID_HEADING_ACCESS" layout="joomla.form.field.list-fancy-select"><option value="">JOPTION_SELECT_ACCESS</option></field>
   <field name="language" type="contentlanguage" label="JGRID_HEADING_LANGUAGE"><option value="">JOPTION_SELECT_LANGUAGE</option><option value="*">JALL</option></field>
