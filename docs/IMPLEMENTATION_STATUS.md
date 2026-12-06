@@ -1,4 +1,4 @@
-**Versione sorgente corrente:** `0.73.6-dev`. I correttivi amministrativi della PR #1307 non cambiano la copertura dei requisiti né lo stato del collaudo manuale.
+**Versione sorgente corrente:** `0.73.8-dev`. La guida Scheduler della PR #1309 non cambia la copertura dei requisiti né lo stato del collaudo manuale.
 
 **0.73.5-dev — CORE-01/02/03 (PR #1297 candidata):** 6/6 criteri software nel perimetro 1.0.0. Rimossa la tassonomia docente dal form e dalla lista; categorie tecniche, ACL e storico preservati. Riuso nativo com_users e livelli Joomla riconciliato, senza duplicare account, MFA o gruppi. Sviluppo documentato candidato 83,10% (643 implementati, 5 mancanti, 115 non verificabili); collaudo manuale invariato 4,67%. CI del candidato da verificare; nessun cambio schema.
 

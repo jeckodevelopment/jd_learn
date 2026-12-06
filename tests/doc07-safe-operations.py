@@ -20,21 +20,19 @@ assert "if ($actor->authorise('core.manage', 'com_scheduler'))" in view
 assert 'id="jlms-admin-safe-operations"' in page
 assert 'data-jlms-safe-operation=' in page
 assert 'foreach ($this->safeOperations as $operation)' in page
-assert "Text::_($safeOperationText[$operation][0])" in page
-assert "Text::_($safeOperationText[$operation][1])" in page
+assert "Text::_($titleKey)" in page
+assert "Text::_($stepKey)" in page
+assert "Text::_($cautionKey)" in page
 assert 'method="post"' not in page[page.index('id="jlms-admin-safe-operations"'):]
 assert 'task=' not in page[page.index('id="jlms-admin-safe-operations"'):]
 for locale in ("it-IT", "en-GB"):
     lang = (ROOT / "component/administrator/language" / locale / "com_jlms.ini").read_text()
-    for key in ("TITLE", "INTRO", "NOTE"):
+    for key in ("TITLE", "INTRO", "NOTE", "CAUTION"):
         assert len(re.findall(r"^COM_JLMS_SAFE_OPERATIONS_" + key + "=", lang, re.M)) == 1, (locale, key)
     for op in operations:
-        for suffix in ("TITLE", "STEPS"):
+        for suffix in ("TITLE", "STEP_1", "STEP_2", "STEP_3", "CAUTION"):
             key = f"COM_JLMS_SAFE_OPERATIONS_{op}_{suffix}"
-            assert len(re.findall(r"^" + key + "=", lang, re.M)) == 1, (locale, key)
-        line = next(x for x in lang.splitlines() if x.startswith(f"COM_JLMS_SAFE_OPERATIONS_{op}_STEPS="))
-        assert all(f"{n}." in line for n in ("1", "2", "3")), (locale, op)
-        assert len(line) > 140, (locale, op, "actionable procedures required")
+            assert re.search(r"^" + key + r'="[^"]+"$', lang, re.M), (locale, key)
 # DOC-07 configuration tests are read-only, role-scoped, and render only
 # a known localization key and a controlled severity, never secrets or paths.
 assert "public array $configurationDiagnostics = [];" in view
@@ -43,6 +41,9 @@ assert "$actor->authorise('core.manage', 'com_jlms')" in view
 assert 'id="jlms-admin-configuration-diagnostics"' in page
 diagnostic = page.split('id="jlms-admin-configuration-diagnostics"', 1)[1].split('</details>', 1)[0]
 assert 'data-jlms-configuration-kind=' in diagnostic
+assert 'jlms-diagnostics-chevron' in diagnostic
+assert all(f"'{severity}' =>" in page for severity in ('ok', 'warning', 'error'))
+assert 'Text::_($badgeLabel)' in diagnostic
 assert "Text::_($check['guidanceKey'])" in diagnostic
 assert "COM_JLMS_CF_LIFETIME_CONFIGURED" in diagnostic
 assert "(int) $check['tokenLifetimeSeconds']" in diagnostic
