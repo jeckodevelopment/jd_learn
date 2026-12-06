@@ -491,11 +491,12 @@ final class HtmlView extends BaseHtmlView
                 . 'showon="kind:video" filter="integer" default="0" />');
             $posterField->addChild('option', 'COM_JLMS_VIDEO_POSTER_NONE')->addAttribute('value', '0');
             $posterAssets = [];
-            foreach (VideoPoster::choices(
+            $posterChoices = VideoPoster::choices(
                 Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class),
                 (int) $version->id,
                 $editLesson
-            ) as $poster) {
+            );
+            foreach ($posterChoices as $poster) {
                 $assetId = (int) $poster->asset_id;
                 if (isset($posterAssets[$assetId])) {
                     continue;
