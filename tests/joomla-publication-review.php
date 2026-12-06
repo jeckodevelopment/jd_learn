@@ -375,8 +375,12 @@ $expect(
 );
 
 /* MAIL-03: significant course-version updates are queued only after a learner migration. */
+$rawNoticeParams = $db->setQuery('SELECT params_json FROM #__jlms_courses WHERE id = ' . (int) $course)
+    ->loadResult();
+$noticeParams = json_decode((string) $rawNoticeParams, true, 32, JSON_THROW_ON_ERROR);
+$noticeParams['mail_preferences']['course_update'] = 'enabled';
 $db->setQuery('UPDATE #__jlms_courses SET params_json = ' . $db->quote(json_encode(
-    ['mail_preferences' => ['course_update' => 'enabled']],
+    $noticeParams,
     JSON_THROW_ON_ERROR
 )) . ', delivery_enabled = 1 WHERE id = ' . (int)$course)->execute();
 $noticeEventKey = static fn(int $migrationId): string => hash(
@@ -390,6 +394,17 @@ $ordinaryNoticeResult = $updateNotice->enqueueDue(10);
 $expect(
     $noticeCount() === 0 && $ordinaryNoticeResult['queued'] === 0 && $ordinaryNoticeResult['failed'] === 0,
     'ordinary publication edits without a learner migration do not queue course-update notices'
+);
+// Publish an unchanged teaching clone through the native review workflow.
+$cosmetic = $authoring->createDraft($actor, $course, $rev('courses', $course));
+$activeVersion = $cosmetic;
+$transition($choice('review', 1), $cosmetic);
+$cosmeticApproval = $choice('publish', 1);
+$cosmeticImpact = $publication->updateImpact($actor, $course, $cosmetic, (int) $cosmeticApproval->id);
+$transition($cosmeticApproval, $cosmetic, $cosmeticImpact['fingerprint']);
+$expect(
+    !$changeDetector->significantVersionChange($draft, $cosmetic),
+    'an unchanged teaching clone is not a significant learner update'
 );
 $now = gmdate('Y-m-d H:i:s');
 $edition = static function (
@@ -484,6 +499,18 @@ $job = (object)[
     'finished_at' => $now,
 ];
 $db->insertObject('#__jlms_jobs', $job, 'id');
+// Insert a no-change migration first. It must not starve a later real event
+// even when the Scheduler's discovery cap is one.
+$cosmeticSource = $enrollment($draft, $edition($draft, 'cosmetic-source'), 'migrated');
+$cosmeticTarget = $enrollment($cosmetic, $edition($cosmetic, 'cosmetic-target'), 'active');
+$cosmeticMigration = (object) [
+    'source_enrollment_id' => $cosmeticSource,
+    'target_enrollment_id' => $cosmeticTarget,
+    'job_id' => (int) $job->id,
+    'mapping_snapshot_json' => '{}',
+    'created_at' => $now,
+];
+$db->insertObject('#__jlms_enrollment_migrations', $cosmeticMigration, 'id');
 $migration = (object)[
     'source_enrollment_id' => $sourceEnrollment,
     'target_enrollment_id' => $targetEnrollment,
@@ -493,7 +520,36 @@ $migration = (object)[
 ];
 $db->insertObject('#__jlms_enrollment_migrations', $migration, 'id');
 $updateNotice = new \Jlms\Component\Jlms\Administrator\Application\CourseVersionChangeNotice($db);
-$noticeResult = $updateNotice->enqueueDue(10);
+$setNoticePreference = static function (string $preference) use ($db, $course, $noticeParams): void {
+    $noticeParams['mail_preferences']['course_update'] = $preference;
+    $params = json_encode($noticeParams, JSON_THROW_ON_ERROR);
+    $db->setQuery('UPDATE #__jlms_courses SET params_json = ' . $db->quote($params)
+        . ' WHERE id = ' . (int) $course)->execute();
+};
+$setNoticePreference('disabled');
+$disabledResult = $updateNotice->enqueueDue(1);
+$expect(
+    $disabledResult['processed'] === 0 && $noticeCount() === 0,
+    'disabled course-update preferences are filtered before the batch limit'
+);
+$setNoticePreference('enabled');
+$cosmeticResult = $updateNotice->enqueueDue(1);
+$expect(
+    $cosmeticResult['processed'] === 1 && $cosmeticResult['queued'] === 0
+        && $cosmeticResult['failed'] === 0 && $noticeCount() === 0,
+    'cosmetic learner migration is evaluated without an email'
+);
+$comparisonKey = hash('sha256', 'course.version.comparison:v1:' . $draft . ':' . $cosmetic);
+$decision = $db->setQuery($db->createQuery()->select('status')
+    ->from('#__jlms_delivery_receipts')
+    ->where('event_key = ' . $db->quote($comparisonKey))
+    ->where('channel = ' . $db->quote('mail.course_update')))->loadResult();
+$expect($decision === 'suppressed', 'immutable no-change decision is recorded without learner data');
+$noticeResult = $updateNotice->enqueueDue(1);
+$expect(
+    $noticeResult['processed'] === 1 && $noticeResult['queued'] === 1,
+    'the next bounded run advances past a suppressed migration'
+);
 $expectedNoticeKey = $noticeEventKey((int)$migration->id);
 $notice = $db->setQuery('SELECT template_id, recipient_user_id, recipient_email, template_data FROM '
     . '#__jlms_mail_queue WHERE event_key = ' . $db->quote($expectedNoticeKey))->loadObject();

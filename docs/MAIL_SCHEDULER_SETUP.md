@@ -1,3 +1,7 @@
+## Discovery limitata delle notifiche di rilascio e variazione (MAIL-03)
+
+Le preferenze globali e locali vengono valutate prima del limite del batch, con semantica SQL/PHP coerente e rifiuto delle configurazioni invalide. Una migrazione tra due versioni pubblicate prive di variazioni didattiche non produce alcun messaggio: la decisione negativa è idempotente e riutilizzabile per la stessa coppia immutabile, in `#__jlms_delivery_receipts` (canale `mail.course_update`, chiave hash versionata e stato `suppressed`; nessun dato destinatario o payload). Non viene creato un record di coda né modificato il trasporto SMTP. Il limite configurato nello Scheduler resta invariato; verificare separatamente il carico e la consegna su Joomla reale.
+
 ## Diagnostica sicura dei messaggi falliti e codice di uscita 5
 
 Il codice di uscita **5** dello Scheduler segnala l'esito negativo del task: da solo non individua la causa dell'invio. In JD Learn il task ritorna esito negativo se un invio o un'attività di preparazione fallisce; un messaggio in stato **Fallito** potrebbe aver raggiunto il limite di tentativi oppure essere stato scartato per un modello non valido.

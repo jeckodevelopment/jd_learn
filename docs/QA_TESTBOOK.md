@@ -3633,3 +3633,11 @@ Stato: In attesa. Su Joomla disposable, creare almeno 21 materiali di corso e 21
 - AC-05/30: per YouTube, Vimeo, Cloudflare Stream e HTML5 provare capacità incomplete, rifiuto del grant, errore temporaneo del player, consenso revocato e evento ended tardivo. Nessun credito né conversione implicita in regola manuale; ripristinare il provider e verificare la regola editoriale.
 - AC-07/37/81: con corso a due lezioni obbligatorie testo/video e attestato attivo, completare simultaneamente da sessioni indipendenti; ripetere le richieste dopo perdita di rete. Una sola conclusione, un solo attestato e una sola notifica; contatori, data e storico invariati. Ripetere con quiz e browser/dispositivi reali.
 - Esito manuale: in attesa; le regressioni CI non equivalgono a collaudo Joomla su ambienti/provider reali.
+
+## MAIL-01/02/03 — verifica candidata PR #1291
+
+Stato manuale: **Non eseguita**. Fixture disposable: `tests/joomla-smoke.php` e `tests/joomla-publication-review.php`.
+
+- MAIL-01: personalizzare oggetto, testo, HTML e opzioni di modelli IT/EN tramite Joomla; aggiornare il pacchetto senza disinstallare. Verificare che soltanto i placeholder legacy vengano normalizzati; ripetere l'upgrade e confrontare il contenuto.
+- MAIL-02: studente e gestore eseguono richiesta, conferma, iscrizione amministrativa, sospensione, riattivazione, annullamento e completamento da quiz e lezione. Controllare una notifica per transizione reale, nessun duplicato sui retry, lingua, destinatario e consegna SMTP.
+- MAIL-03: attivare/disattivare preferenze globali e locali, programmare rilascio assoluto e relativo e modificare una scheda editoriale. Solo gli iscritti autorizzati interessati devono ricevere l'avviso. Pubblicare una copia didatticamente identica e una significativa; migrare gli iscritti e impostare limite Scheduler a uno. La prima migrazione non genera mail, quella significativa viene elaborata nel batch successivo. Ripetere, revocare ACL e verificare assenza di duplicati e invii non autorizzati. Provare carico rappresentativo e SMTP reale separatamente.

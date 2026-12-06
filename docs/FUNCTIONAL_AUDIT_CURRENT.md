@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **629**.
+- Implementati: **632**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **129**.
+- Esaminati con esito non verificabile: **126**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -100,15 +100,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CertificateIssuer.php#certificate.available:](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
   - [docs/MAIL_SCHEDULER_SETUP.md#potrebbe essere avvenuta prima del crash](../docs/MAIL_SCHEDULER_SETUP.md)
-- `MAIL-01/custom_upgrade` — Conservazione personalizzazioni IT/EN su tutti gli upgrade. Il repository contiene riferimenti pertinenti al criterio «Conservazione personalizzazioni IT/EN su tutti gli upgrade», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
-  - [docs/MAIL_TEMPLATES.md#L1-L25](../docs/MAIL_TEMPLATES.md#L1-L25)
-- `MAIL-03/no_editorial_noise` — Nessuna notifica per salvataggi ordinari in ogni variante. Il repository contiene riferimenti pertinenti al criterio «Nessuna notifica per salvataggi ordinari in ogni variante», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [component/administrator/src/Application/LessonReleaseNotice.php#L1-L25](../component/administrator/src/Application/LessonReleaseNotice.php#L1-L25)
-  - [component/administrator/src/Infrastructure/MailQueue.php#L1-L25](../component/administrator/src/Infrastructure/MailQueue.php#L1-L25)
-- `MAIL-03/bulk_performance` — Validazione carichi e preferenze di notifica. Il repository contiene riferimenti pertinenti al criterio «Validazione carichi e preferenze di notifica», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [component/administrator/src/Application/LessonReleaseNotice.php#L1-L25](../component/administrator/src/Application/LessonReleaseNotice.php#L1-L25)
-  - [component/administrator/src/Infrastructure/MailQueue.php#L1-L25](../component/administrator/src/Infrastructure/MailQueue.php#L1-L25)
 - `MAIL-04/threshold` — Scheduler e soglie su tutti i casi temporali. Il repository contiene riferimenti pertinenti al criterio «Scheduler e soglie su tutti i casi temporali», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Application/CourseExpiryReminderService.php#L1-L25](../component/administrator/src/Application/CourseExpiryReminderService.php#L1-L25)
   - [plugins/task/jlms/src/Extension/Jlms.php#L1-L25](../plugins/task/jlms/src/Extension/Jlms.php#L1-L25)
@@ -895,10 +886,26 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#CERT-I — seconda tranche candidata](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
   - [.github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence](../.github/workflows/ci.yml)
   - [tests/teaching-rules-http.py#Historical recovery job detail renders](../tests/teaching-rules-http.py)
+- `MAIL-01/custom_upgrade` — Conservazione personalizzazioni IT/EN su tutti gli upgrade. La registrazione nativa preserva righe preesistenti; l'aggiornamento normalizza soltanto i placeholder legacy e conserva oggetto, testo, HTML e opzioni. Fixture DB su ogni modello e traduzioni IT/EN con ripetizione idempotente; collaudo su installazione reale separato.
+  - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#public static function ensureRegistered](../component/administrator/src/Infrastructure/MailTemplateInstaller.php)
+  - [component/administrator/src/Infrastructure/MailTemplateTagUpdater.php#public static function synchronize](../component/administrator/src/Infrastructure/MailTemplateTagUpdater.php)
+  - [tests/joomla-smoke.php#MAIL-01 localized upgrade lost editor content](../tests/joomla-smoke.php)
 - `MAIL-02/event_matrix` — Copertura di tutte le transizioni e deduplicazione. Il ramo quiz ora produce l’evento di completamento corso in modo idempotente nella stessa transazione del progresso; il test Joomla controlla un solo evento dopo il quiz conclusivo. L’invio SMTP effettivo resta da accettare separatamente.
   - [component/administrator/src/Application/QuizAttemptService.php#course.completed:](../component/administrator/src/Application/QuizAttemptService.php)
   - [tests/joomla-quiz-attempts.php#quiz completion enqueues exactly one course.completed message](../tests/joomla-quiz-attempts.php)
   - [component/administrator/src/Application/LearningService.php#course.completed:](../component/administrator/src/Application/LearningService.php)
+- `MAIL-03/no_editorial_noise` — Nessuna notifica per salvataggi ordinari in ogni variante. Una pubblicazione o modifica editoriale senza migrazione non crea notifiche; anche la migrazione tra versioni didatticamente identiche viene soppressa. La fixture nativa verifica entrambi i casi e la decisione negativa non contiene dati di destinatario.
+  - [component/administrator/src/Application/PublicationImpact.php#public function significantVersionChange](../component/administrator/src/Application/PublicationImpact.php)
+  - [component/administrator/src/Application/CourseVersionChangeNotice.php#private function rememberNoChange](../component/administrator/src/Application/CourseVersionChangeNotice.php)
+  - [tests/joomla-publication-review.php#ordinary publication edits without a learner migration do not queue course-update notices](../tests/joomla-publication-review.php)
+  - [tests/joomla-publication-review.php#cosmetic learner migration is evaluated without an email](../tests/joomla-publication-review.php)
+- `MAIL-03/bulk_performance` — Validazione carichi e preferenze di notifica. Le discovery di lezioni e aggiornamenti applicano preferenze validate prima del limite e mantengono il limite Scheduler; la decisione negativa su versioni immutabili evita di bloccare i batch successivi. La fixture DB verifica parità PHP/SQL, batch unitario e idempotenza; carico del sito e SMTP reali restano accettazione ambientale.
+  - [component/administrator/src/Application/MailPreferences.php#public static function noticePreferenceSql](../component/administrator/src/Application/MailPreferences.php)
+  - [component/administrator/src/Application/LessonReleaseNotice.php#MailPreferences::noticePreferenceSql](../component/administrator/src/Application/LessonReleaseNotice.php)
+  - [component/administrator/src/Application/CourseVersionChangeNotice.php#private function rememberNoChange](../component/administrator/src/Application/CourseVersionChangeNotice.php)
+  - [tests/joomla-smoke.php#MAIL-03 SQL/PHP preference mismatch](../tests/joomla-smoke.php)
+  - [tests/joomla-publication-review.php#the next bounded run advances past a suppressed migration](../tests/joomla-publication-review.php)
+  - [tests/secdev02-core19-mail-batch-bound.py#CourseVersionChangeNotice](../tests/secdev02-core19-mail-batch-bound.py)
 - `MAIL-05/inheritance` — Ereditarietà delle preferenze per tutti gli eventi. Tutti i 16 eventi del catalogo sono verificati nella fixture Joomla con valore globale ON/OFF, override inherit/enabled/disabled, merge conservativo e rimozione override. Il gate di preflight confronta la lista eventi con i 15 campi globali e per corso, riservando l'annuncio al flusso separato con doppio opt-in; la mappa corrotta fallisce in modo sicuro. Questa è prova implementativa della precedenza, non collaudo SMTP o accettazione Joomla manuale.
   - [component/administrator/src/Application/MailPreferences.php#public static function enabled(](../component/administrator/src/Application/MailPreferences.php)
   - [component/administrator/forms/course.xml#name="mail_manager_request"](../component/administrator/forms/course.xml)
