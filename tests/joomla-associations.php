@@ -114,7 +114,6 @@ if (
 ) {
     throw new \RuntimeException('CORE-06 alternating recipient mail locales were not isolated.');
 }
-echo "CORE-06 native default mail language resolution verified in IT/EN\n";
 
 \Joomla\CMS\Log\Log::addLogger(['logger' => 'callback','callback' => static function ($entry): void {
     fwrite(STDERR, 'Model diagnostic: ' . $entry->message . PHP_EOL);
@@ -592,4 +591,5 @@ file_put_contents($fixturePath, json_encode([
         JSON_THROW_ON_ERROR
     ),
 ], JSON_THROW_ON_ERROR));
+fwrite(STDERR, "CORE-06 native default mail language resolution verified in IT/EN\n");
 echo json_encode(['native_association_checks' => $checks,'status' => 'passed'], JSON_THROW_ON_ERROR) . PHP_EOL;
