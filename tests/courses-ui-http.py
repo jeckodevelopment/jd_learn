@@ -55,15 +55,19 @@ try:
  # Regression: PR #475 initially made Attestati return HTTP 500 because
  # populateState() called getState() before Joomla marked state initialized.
  certificate_path='/administrator/index.php?option=com_jlms&view=certificates'
- _,cert_html=request(certificate_path)
+ cert_url,cert_html=request(certificate_path)
  expect('id="jlms-admin-certificates"' in cert_html,'Certificate administrator view renders HTTP 200')
  expect('back-to-dashboard' in cert_html and 'Back to dashboard' in cert_html,
         'Certificate list exposes a translated dashboard button in the Joomla toolbar')
- dashboard_link=next((x for x in Page(cert_html).links
+ cert_page=Page(cert_html)
+ dashboard_link=next((x for x in cert_page.links
                       if parse_qs(urlparse(x).query).get('option')==['com_jlms']
                       and parse_qs(urlparse(x).query).get('view')==['dashboard']),None)
  expect(dashboard_link is not None,'Certificate list links to the JD Learn dashboard')
- _,dashboard_html=request(dashboard_link)
+ dashboard_url=urljoin(urljoin(cert_url,cert_page.base or ''),dashboard_link)
+ expect(urlparse(dashboard_url).path=='/administrator/index.php',
+        'Certificate dashboard link resolves in the administrator client')
+ _,dashboard_html=request(dashboard_url)
  expect('id="jlms-admin-dashboard"' in dashboard_html,'Dashboard link opens the JD Learn dashboard')
  _,pathways_html=request('/administrator/index.php?option=com_jlms&view=pathways')
  expect('name="filter[pathway_state]"' in pathways_html and 'All except trashed' in pathways_html
