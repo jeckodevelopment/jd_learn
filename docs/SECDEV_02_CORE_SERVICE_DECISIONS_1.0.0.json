@@ -139,7 +139,8 @@
         "tests/core05-native-override-loader.php",
         "tests/associations-http.py",
         "tests/learning-http.py",
-        "tests/core05-06-upgrade-overrides.py"
+        "tests/core05-06-upgrade-overrides.py",
+        "docs/SECDEV_02_CORE05_LAYOUT_INVENTORY_1.0.0.json"
       ],
       "automated_test_evidence": [
         "tests/secdev02-core-native-contracts.py",
@@ -178,18 +179,18 @@
         "tests/secdev02-core-native-contracts.py",
         "component/administrator/src/Infrastructure/MailTemplateInstaller.php",
         "component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php",
-        "component/administrator/src/Infrastructure/CertificatePdf.php",
         "tests/mail-template-variables.php",
         "tests/joomla-associations.php",
+        "component/administrator/src/Infrastructure/CertificatePdf.php",
         "tests/certificate-pdf.php",
-        "tests/core05-06-upgrade-overrides.py"
+        "tests/secdev02-core06-runtime-keys.py"
       ],
       "automated_test_evidence": [
         "tests/secdev02-core-native-contracts.py",
         "tests/mail-template-variables.php",
         "tests/joomla-associations.php",
         "tests/certificate-pdf.php",
-        "tests/core05-06-upgrade-overrides.py"
+        "tests/secdev02-core06-runtime-keys.py"
       ],
       "reconciliation": {
         "reviewed_on": "2026-12-06",
