@@ -61,7 +61,7 @@ final class LessonReleaseNotice
             ->where('(' . $effective . ') > e.created_at')
             ->where('(' . $effective . ') > v.published_at')
             ->where('(l.publish_down IS NULL OR l.publish_down > UTC_TIMESTAMP(6))')
-            ->where($global ? '(' . $override . " IS NULL OR " . $override . " <> 'disabled')"
+            ->where($global ? '(' . $override . " IS NULL OR " . $override . " IN ('inherit', 'enabled'))"
                 : $override . " = 'enabled'")
             ->order('e.id, l.id');
         $rows = $this->db->setQuery($query, 0, $limit)->loadObjectList();
