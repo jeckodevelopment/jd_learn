@@ -1,3 +1,5 @@
+**CFG-04 — incremento documentale (PR #1294):** manuali amministratore offline IT/EN con procedura di backup, upgrade e ripristino coerenti, test delle ancore e dei contenuti minimi. Nessuna modifica PHP, schema o versione; CFG-01–04 restano parziali, collaudo manuale separato.
+
 **0.73.3-dev — MAIL-07/09/10 (PR #1293 candidata):** PATCH compatibile. Binding ACL del docente assegnato, limite tentativi nel claim, filtro audit canonico, conservazione configurabile e minimizzazione terminale per batch senza cancellare la chiave evento; protezione del recupero concorrente. Riconciliazione 7/7 criteri software; nessun cambio schema.
 
 **0.73.2-dev — MAIL-04/05/06 (PR #1292 candidata):** PATCH compatibile. Promemoria di scadenza con filtro preferenze coerente, confini UTC, deduplicazione e controllo dell'evento prima di SMTP; riconciliazione software 6/6, nessun cambio schema.
