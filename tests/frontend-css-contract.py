@@ -34,7 +34,7 @@ for hook in ("#jlms-classroom-outline-toggle", "#jlms-classroom-outline", "aria-
     assert hook in js, hook
 assert 'data-course-id=' in (ROOT / "component/site/tmpl/courses/default.php").read_text()
 assert 'data-enrollment-id=' in (ROOT / "component/site/tmpl/dashboard/_courses.php").read_text()
-assert "require __DIR__ . '/../dashboard/_courses.php'" in (ROOT / "component/site/tmpl/mycourses/default.php").read_text()
+assert "require DashboardPartials::resolve('dashboard/_courses.php', __DIR__)" in (ROOT / "component/site/tmpl/mycourses/default.php").read_text()
 assert 'jlms-dashboard-summary' in (ROOT / "component/site/tmpl/dashboard/default.php").read_text()
 print("FE-10 shared CSS hooks and existing classroom JS contract: OK")
 
