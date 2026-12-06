@@ -37,7 +37,7 @@ final class CourseCommunicationService
         $query = $this->db->createQuery()->select('e.id AS enrollment_id,u.name,u.username,u.email')
             ->from('#__jlms_enrollments AS e')->innerJoin('#__users AS u ON u.id=e.user_id')
             ->where('e.course_id=:course')->where("e.status='active'")->where('u.block=0')
-            ->bind(':course', $courseId, ParameterType::INTEGER)->order('u.name,u.id');
+            ->bind(':course', $courseId, ParameterType::INTEGER)->order('u.name,u.id,e.id');
         $recipients = [];
         foreach ($this->db->setQuery($query, 0, 2000)->loadObjectList() as $row) {
             if (!filter_var((string) $row->email, FILTER_VALIDATE_EMAIL)) {

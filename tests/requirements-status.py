@@ -11,6 +11,19 @@ class Reconciliation(unittest.TestCase):
   self.evidence=json.loads((ROOT/'docs/IMPLEMENTATION_EVIDENCE.json').read_text())
  def check(self):status.check_reconciliation(self.rows,self.evidence)
  def test_implemented_does_not_require_human_acceptance(self):self.check()
+ def test_core04_05_06_software_closure_separate_from_manual_acceptance(self):
+  inventory=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
+  for requirement, expected in [('CORE-04',3),('CORE-05',2),('CORE-06',2)]:
+   with self.subTest(requirement=requirement):
+    units=inventory[requirement]
+    row=next(r for r in self.rows if r['Requisito']==requirement)
+    self.assertEqual(len(units),expected)
+    self.assertTrue(all(unit['status']=='implemented' and unit['evidence'] for unit in units))
+    self.assertEqual(row['Stato implementazione'],'Completata')
+    self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
+    self.assertEqual(row['Accettazione Joomla'],'Non eseguita')
+    self.assertEqual(row['Criteri completi superati'],'No')
+  self.check()
  def test_les01_stu04_core_implementation_completed_without_acceptance(self):
   inventory=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
   for requirement,expected in [('LES-01',4),('STU-04',3)]:

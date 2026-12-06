@@ -391,3 +391,7 @@ Durante installazione/upgrade, la sincronizzazione dei Mail Templates aggiorna n
 
 
 **NOT-01/02 — candidata conclusiva #1262:** 4/4 + 4/4 criteri software con trasporto Joomla, retry limitato, riconciliazione condizionata, ACL e minimizzazione terminale; al quinto errore di trasporto sono rimossi nome, recapito e payload senza eliminare la chiave evento. SMTP reale, cron, backup e retention del titolare non sono certificati dalla CI.
+
+## CORE-06 — default nativi localizzati e aggiornamenti
+
+I 17 modelli predefiniti registrano chiavi `COM_JLMS_MAIL_DEFAULT_*` per oggetto, testo e HTML nei cataloghi amministrativi IT/EN. Joomla risolve le chiavi nella lingua del destinatario; anteprima e validazione dei segnaposto usano la medesima risoluzione. In Sistema → Modelli email si possono continuare a modificare i contenuti per lingua; gli override lingua sono applicabili alle chiavi dei default. Durante upgrade si convertono soltanto i singoli campi della riga predefinita ancora identici al precedente testo italiano; testi differenti, righe localizzate, parametri, allegati e preferenze restano invariati. Nessun invio SMTP reale implicato dalla CI.

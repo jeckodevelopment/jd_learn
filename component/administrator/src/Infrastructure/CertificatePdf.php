@@ -10,22 +10,64 @@ final class CertificatePdf
     private const WIDTH = 841.89;
     private const HEIGHT = 595.28;
 
+
+    private const LABEL_KEYS = [
+        'heading' => 'COM_JLMS_CERT_PDF_DEFAULT_HEADING',
+        'subheading' => 'COM_JLMS_CERT_PDF_DEFAULT_SUBHEADING',
+        'footer' => 'COM_JLMS_CERT_PDF_DEFAULT_FOOTER',
+        'completion' => 'COM_JLMS_CERT_PDF_DEFAULT_COMPLETION',
+        'date' => 'COM_JLMS_CERT_PDF_DEFAULT_DATE',
+        'serial' => 'COM_JLMS_CERT_PDF_DEFAULT_SERIAL',
+    ];
+
+    /** Legacy snapshots use these immutable packaged values, not mutable overrides. */
+    public static function packagedLabels(string $locale): array
+    {
+        $locale = str_starts_with(strtolower($locale), 'en') ? 'en-GB' : 'it-IT';
+        $path = dirname(__DIR__, 2) . '/language/' . $locale . '/com_jlms.ini';
+        $catalog = parse_ini_string(file_get_contents($path), false, INI_SCANNER_RAW);
+        $labels = [];
+        foreach (self::LABEL_KEYS as $field => $key) {
+            if (empty($catalog[$key])) {
+                throw new \RuntimeException('COM_JLMS_CERTIFICATE_RENDER_FAILED', 503);
+            }
+            $labels[$field] = $catalog[$key];
+        }
+        return $labels;
+    }
+
+    /** Freeze current Joomla language overrides for newly issued certificates. */
+    public static function snapshotLabels(string $locale): array
+    {
+        $locale = str_starts_with(strtolower($locale), 'en') ? 'en-GB' : 'it-IT';
+        $labels = self::packagedLabels($locale);
+        $language = \Joomla\CMS\Factory::getContainer()
+            ->get(\Joomla\CMS\Language\LanguageFactoryInterface::class)->createLanguage($locale, false);
+        $language->load('com_jlms', JPATH_ADMINISTRATOR, $locale, true)
+            || $language->load('com_jlms', JPATH_ADMINISTRATOR . '/components/com_jlms', $locale, true);
+        foreach (self::LABEL_KEYS as $field => $key) {
+            $value = trim($language->_($key));
+            if ($value !== '' && $value !== $key) {
+                $labels[$field] = mb_substr($value, 0, 255);
+            }
+        }
+        return $labels;
+    }
+
     /** @param array<string, mixed> $identity @param array<string, mixed> $template */
     public static function render(array $identity, array $template, ?string $logoFile = null): string
     {
         $english = str_starts_with(strtolower((string) ($identity["language"] ?? "it")), "en");
-        $heading =
-            trim((string) ($template["heading"] ?? "")) ?:
-            ($english
-                ? "Certificate of completion"
-                : "Attestato di completamento");
-        $subheading =
-            trim((string) ($template["subheading"] ?? "")) ?:
-            ($english
-                ? "has successfully completed the course"
-                : "ha completato il corso");
-        $footer =
-            trim((string) ($template["footer"] ?? "")) ?: ($english ? "Issued by JD Learn" : "Rilasciato da JD Learn");
+        $labels = self::packagedLabels($english ? 'en-GB' : 'it-IT');
+        foreach ($labels as $key => $default) {
+            $value = $template['pdf_labels'][$key] ?? null;
+            if (is_string($value) && trim($value) !== '') {
+                $labels[$key] = $value;
+            }
+        }
+        $heading = trim((string) ($template["heading"] ?? "")) ?: $labels['heading'];
+        $subheading = trim((string) ($template["subheading"] ?? "")) ?: $labels['subheading'];
+        $footer = trim((string) ($template["footer"] ?? "")) ?: $labels['footer'];
         $name = trim((string) ($identity["name"] ?? ""));
         $course = trim((string) ($identity["course_title"] ?? ""));
         $serial = trim((string) ($identity["serial"] ?? ""));
@@ -58,10 +100,10 @@ final class CertificatePdf
         $content .= self::center($heading, 457, 25, $accent, true);
         $content .= self::center($subheading, 409, 15, [0.22, 0.25, 0.28]);
         $content .= self::center($name, 348, 28, [0.12, 0.15, 0.18], true, 48);
-        $content .= self::center($english ? "for completing" : "per aver completato", 306, 13, [0.32, 0.34, 0.36]);
+        $content .= self::center($labels['completion'], 306, 13, [0.32, 0.34, 0.36]);
         $content .= self::center($course, 268, 20, [0.16, 0.19, 0.22], true, 62);
-        $content .= self::center(($english ? "Completed on " : "Completato il ") . $date, 190, 13, [0.25, 0.28, 0.3]);
-        $content .= self::center(($english ? "Certificate code: " : "Codice attestato: ") . $serial, 145, 10, [
+        $content .= self::center($labels['date'] . ' ' . $date, 190, 13, [0.25, 0.28, 0.3]);
+        $content .= self::center($labels['serial'] . ' ' . $serial, 145, 10, [
             0.38,
             0.4,
             0.42,

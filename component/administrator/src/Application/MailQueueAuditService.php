@@ -6,6 +6,7 @@ namespace Jlms\Component\Jlms\Administrator\Application;
 
 use Joomla\CMS\User\User;
 use Joomla\CMS\Mail\MailTemplate;
+use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateLanguageFactory;
 use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplatePlaceholderValidator;
 use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller;
 use Joomla\Database\DatabaseInterface;
@@ -107,9 +108,10 @@ final class MailQueueAuditService
                             $unresolved = MailTemplatePlaceholderValidator::unresolved(
                                 (string) $row->template_id,
                                 $context,
-                                (string) $mailTemplate->subject,
-                                (string) $mailTemplate->body,
-                                (string) $mailTemplate->htmlbody
+                                ...array_values(MailTemplateLanguageFactory::parts(
+                                    $mailTemplate,
+                                    (string) $row->language
+                                ))
                             );
                             // Names are uppercase ASCII tokens, never values or exception messages.
                             $row->diagnostic_tokens = array_slice($unresolved, 0, 12);
@@ -232,9 +234,7 @@ final class MailQueueAuditService
                 || MailTemplatePlaceholderValidator::unresolved(
                     (string) $row->template_id,
                     $values,
-                    (string) $template->subject,
-                    (string) $template->body,
-                    (string) $template->htmlbody
+                    ...array_values(MailTemplateLanguageFactory::parts($template, (string) $row->language))
                 ) !== []
             ) {
                 throw new \RuntimeException('COM_JLMS_MAIL_QUEUE_TEMPLATE_STILL_INVALID', 409);

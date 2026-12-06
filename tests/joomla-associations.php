@@ -77,6 +77,44 @@ if (!$userId) {
 $app->loadIdentity($container->get(UserFactoryInterface::class)->loadUserById($userId));
 $component = $app->bootComponent('com_jlms');
 $factory = $component->getMVCFactory();
+
+// CORE-06: installed native language objects resolve every default mail field
+// for both locales, including alternating recipients within the same process.
+$mailDefaults = \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller::class;
+$mailLanguage = \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateLanguageFactory::class;
+$definitions = (new \ReflectionMethod($mailDefaults, 'definitions'))->invoke(null);
+foreach (['it-IT', 'en-GB', 'it-IT'] as $locale) {
+    foreach ($definitions as $id => [$subject, $body, $tags, $html]) {
+        $template = (object) ['subject' => $subject, 'body' => $body, 'htmlbody' => $html];
+        $parts = $mailLanguage::parts($template, $locale);
+        foreach ($parts as $field => $part) {
+            if ($part === '' || $part === $template->{$field}) {
+                throw new \RuntimeException('CORE-06 missing installed mail translation: ' . $locale . '/' . $id);
+            }
+            preg_match_all('/\{([A-Z][A-Z0-9_]*)\}/', $part, $matches);
+            if (array_diff($matches[1], $tags)) {
+                throw new \RuntimeException('CORE-06 invalid installed localized mail token: ' . $id);
+            }
+        }
+    }
+}
+$probe = 'COM_JLMS_MAIL_DEFAULT_COURSE_COMPLETED_SUBJECT';
+$mailFactory = new $mailLanguage($container->get(\Joomla\CMS\Language\LanguageFactoryInterface::class));
+$withoutLanguagePack = $mailFactory->createLanguage('zz-ZZ');
+if (
+    $withoutLanguagePack->getTag() !== 'zz-ZZ'
+    || $withoutLanguagePack->_($probe) !== 'Course completed: {COURSE_TITLE}'
+) {
+    throw new \RuntimeException('CORE-06 missing Joomla language pack must retain the tag and English fallback.');
+}
+if (
+    $mailLanguage::text($probe, 'it-IT') === $mailLanguage::text($probe, 'en-GB')
+    || $mailLanguage::text($probe, 'it-IT') !== 'Corso completato: {COURSE_TITLE}'
+    || $mailLanguage::text($probe, 'en-GB') !== 'Course completed: {COURSE_TITLE}'
+) {
+    throw new \RuntimeException('CORE-06 alternating recipient mail locales were not isolated.');
+}
+
 \Joomla\CMS\Log\Log::addLogger(['logger' => 'callback','callback' => static function ($entry): void {
     fwrite(STDERR, 'Model diagnostic: ' . $entry->message . PHP_EOL);
 }], \Joomla\CMS\Log\Log::ALL, ['com_jlms']);
@@ -553,4 +591,5 @@ file_put_contents($fixturePath, json_encode([
         JSON_THROW_ON_ERROR
     ),
 ], JSON_THROW_ON_ERROR));
+fwrite(STDERR, "CORE-06 native default mail language resolution verified in IT/EN\n");
 echo json_encode(['native_association_checks' => $checks,'status' => 'passed'], JSON_THROW_ON_ERROR) . PHP_EOL;

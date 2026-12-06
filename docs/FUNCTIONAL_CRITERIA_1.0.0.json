@@ -4013,17 +4013,22 @@
       {
         "id": "layout_coverage",
         "label": "Override verificati per tutte le viste e i moduli distribuiti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/FRONTEND_CSS.md",
-          "tests/http-smoke.py"
+          "tests/core05-native-override-loader.php",
+          "tests/associations-http.py",
+          "tests/learning-http.py",
+          "tests/core05-06-upgrade-overrides.py",
+          "docs/SECDEV_02_CORE05_LAYOUT_INVENTORY_1.0.0.json"
         ],
         "review": {
-          "reason": "Il contratto CSS descrive override e hook per diverse viste e alcuni test automatici ne controllano parti; non risultano verificati tutti gli override delle viste e dei moduli distribuiti sui template/viewport supportati.",
+          "reason": "PR #1306: il loader nativo Joomla ha risolto tutti i 53 layout distribuiti (22 site, 31 administrator, inclusi quattro partial condivisi) in tutte le quattro configurazioni PHP/database, run #47693296270. Le prove HTTP di scheda e aula preservano il confine ACL e il fallback. PR #1311 aggiunge la regressione di persistenza di due template override e quattro Language Overrides dopo l'upgrade reale del package; prova candidata richiesta prima del merge. Nessun modulo autonomo distribuito. Le personalizzazioni del template effettivo e il collaudo visivo manuale AC-21/34 rimangono separati.",
           "references": [
-            "docs/FRONTEND_CSS.md#L90-L93",
-            "docs/FRONTEND_CSS.md#L113-L113",
-            "tests/http-smoke.py#L1-L25"
+            "tests/core05-native-override-loader.php#CORE-05 native Joomla layout override verified",
+            "tests/associations-http.py#CORE-05 native course override",
+            "tests/learning-http.py#CORE-05 native classroom override retains owner content",
+            "tests/core05-06-upgrade-overrides.py#all six native overrides survived the actual package update",
+            "docs/SECDEV_02_CORE05_LAYOUT_INVENTORY_1.0.0.json#joomla_override_contract"
           ]
         }
       }
@@ -4042,18 +4047,26 @@
       {
         "id": "strings",
         "label": "Copertura di tutte le stringhe, errori, email, contenuti e schermate",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/language/it-IT/com_jlms.ini",
-          "component/site/language/en-GB/com_jlms.ini",
-          "docs/MULTILINGUAL.md"
+          "component/administrator/src/Infrastructure/MailTemplateInstaller.php",
+          "component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php",
+          "tests/mail-template-variables.php",
+          "tests/joomla-associations.php",
+          "component/administrator/src/Infrastructure/CertificatePdf.php",
+          "tests/certificate-pdf.php",
+          "tests/secdev02-core06-runtime-keys.py"
         ],
         "review": {
-          "reason": "Sono presenti cataloghi lingua italiani e inglesi e controlli su flussi localizzati selezionati; la completezza richiesta comprende tutti gli errori, email, contenuti e schermate e necessita di una revisione integrale non documentata.",
+          "reason": "PR #1306, CI completa #47693296270: cataloghi IT/EN, cinque descrizioni menu ripristinate, 34 descrizioni delle variabili email native, gate di chiavi PHP/XML e override lingua HTTP. PR #1311 sposta anche oggetto/testo/HTML dei 17 modelli predefiniti nei cataloghi Joomla (51 chiavi per lingua), applica la risoluzione per lingua a preview, controllo token e invio, converte soltanto i default invariati, preserva i testi personalizzati; localizza le etichette PDF con snapshot immutabile e rimuove il fallback inglese hardcoded del player. Test candidato dei cataloghi e delle due lingue alternate, persistenza override e snapshot PDF richiesti in CI. Revisione delle 53 viste PHP e nove script UI effettuata sui testi letterali; collaudo manuale AC-20/62 e SMTP reale distinto. Nessun esito nuovo attribuito prima del run.",
           "references": [
-            "component/administrator/language/it-IT/com_jlms.ini#L1-L20",
-            "component/site/language/en-GB/com_jlms.ini#L1-L20",
-            "docs/MULTILINGUAL.md#L32-L32"
+            "component/administrator/src/Infrastructure/MailTemplateInstaller.php#localizeUntouchedDefaults",
+            "component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php#function parts",
+            "tests/mail-template-variables.php#CORE-06 missing native localized mail default",
+            "tests/joomla-associations.php#CORE-06 native default mail language resolution verified in IT/EN",
+            "component/administrator/src/Infrastructure/CertificatePdf.php#snapshotLabels",
+            "tests/certificate-pdf.php#CORE-06 frozen heading",
+            "tests/secdev02-core06-runtime-keys.py#extract_xml_keys"
           ]
         }
       }
