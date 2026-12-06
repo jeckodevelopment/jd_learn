@@ -463,7 +463,6 @@ teacherExpect(count($publicRow) === 1 && (int)$publicRow[0]->course_count === 1,
 $teacherMetadataList = $factory->createModel('Teachers', 'Administrator', ['ignore_request' => true]);
 $teacherMetadataList->setCurrentUser($actor);
 $teacherMetadataList->setState('list.limit', 100);
-$teacherMetadataList->setState('filter.category_id', (string) $teacherCategory);
 $teacherMetadataRows = $teacherMetadataList->getItems();
 teacherExpect(is_array($teacherMetadataRows), 'CORE-20: teacher metadata list query succeeds');
 $teacherMetadataById = [];
@@ -473,11 +472,11 @@ foreach ($teacherMetadataRows as $row) {
 $accessNames = $db->setQuery('SELECT id, title FROM #__viewlevels WHERE id IN (1, 2)')->loadAssocList('id');
 teacherExpect(
     isset($teacherMetadataById[$public], $teacherMetadataById[$private])
-    && $teacherMetadataById[$public]->category_title === 'CI Teachers'
-    && $teacherMetadataById[$private]->category_title === 'CI Teachers'
+    && !property_exists($teacherMetadataById[$public], 'category_title')
+    && !property_exists($teacherMetadataById[$private], 'category_title')
     && $teacherMetadataById[$public]->access_title === $accessNames[1]['title']
     && $teacherMetadataById[$private]->access_title === $accessNames[2]['title'],
-    'CORE-20: teacher category and access display their native Joomla titles'
+    'CORE-01/20: technical category absent and access retains native Joomla title'
 );
 $teacherMetadataIds = static function () use ($teacherMetadataList, $public, $private): array {
     $items = $teacherMetadataList->getItems();
@@ -487,12 +486,8 @@ $teacherMetadataIds = static function () use ($teacherMetadataList, $public, $pr
         [$public, $private]
     ));
 };
-$metadataTieIds = [$public, $private];
-sort($metadataTieIds);
 foreach (['ASC', 'DESC'] as $direction) {
-    $teacherMetadataList->setState('list.ordering', 'category_title');
     $teacherMetadataList->setState('list.direction', $direction);
-    teacherExpect($teacherMetadataIds() === $metadataTieIds, 'CORE-20: category ties keep deterministic ID order');
     $teacherMetadataList->setState('list.ordering', 'access_title');
     $expectedAccessIds = array_map('intval', $db->setQuery(
         'SELECT a.id FROM #__jlms_teachers AS a JOIN #__viewlevels AS v ON v.id = a.access'
@@ -518,30 +513,22 @@ $filteredTeacherIds = static function () use ($teacherFilterList, $public, $priv
 };
 $expectedTeacherIds = [$public, $private];
 sort($expectedTeacherIds);
-$teacherFilterList->setState('filter.category_id', (string) $teacherParentCategory);
-teacherExpect($filteredTeacherIds() === $expectedTeacherIds, 'CORE-01: teacher parent includes descendant profiles');
-$teacherFilterList->setState('filter.category_id', (string) $teacherCategory);
-teacherExpect($filteredTeacherIds() === $expectedTeacherIds, 'CORE-20: category filter matches both fixtures');
 $teacherFilterList->setState('filter.category_id', '1');
-teacherExpect($teacherFilterList->getItems() === [], 'CORE-01: global category root cannot match teacher profiles');
-$teacherFilterList->setState('filter.category_id', (string) $teacherParentCategory);
+teacherExpect($filteredTeacherIds() === $expectedTeacherIds, 'CORE-01: stale category filter is ignored');
 $teacherFilterList->setState('filter.access', '1');
-teacherExpect($filteredTeacherIds() === [$public], 'CORE-20: category and public access filters combine');
+teacherExpect($filteredTeacherIds() === [$public], 'CORE-20: native access filter remains available');
 $teacherFilterList->setState('filter.access', '2');
 teacherExpect($filteredTeacherIds() === [$private], 'CORE-20: changed access filter cannot reuse old results');
 $teacherFilterList->setState('filter.language', '*');
 $teacherFilterList->setState('filter.created_by', (string) $actor->id);
 teacherExpect($filteredTeacherIds() === [$private], 'CORE-20: language and author bindings stay independent');
-$teacherFilterList->setState('filter.category_id', (string) $catid);
-teacherExpect($teacherFilterList->getItems() === [], 'CORE-20: foreign course category does not match teachers');
 $teacherFilterList->setState('filter.category_id', '1 OR 1=1');
-teacherExpect($teacherFilterList->getItems() === [], 'CORE-20: malformed category filter fails closed');
-$teacherFilterList->setState('filter.category_id', (string) $teacherCategory);
+teacherExpect($filteredTeacherIds() === [$private], 'CORE-01: obsolete category input does not affect ACL filters');
 $teacherFilterList->setState('filter.access', '1 OR 1=1');
 teacherExpect($teacherFilterList->getItems() === [], 'CORE-20: malformed access filter fails closed');
 $teacherFilterList->setState('filter.access', ['1', '2']);
 teacherExpect($teacherFilterList->getItems() === [], 'CORE-20: non-scalar access filter fails closed');
-foreach (['category_id', 'access', 'language', 'created_by'] as $name) {
+foreach (['access', 'language', 'created_by'] as $name) {
     $teacherFilterList->setState('filter.' . $name, '');
 }
 teacherExpect($filteredTeacherIds() === $expectedTeacherIds, 'CORE-20: reset restores the unfiltered teacher list');
