@@ -61,7 +61,7 @@ Questa tabella è una **mappa delle dipendenze**, non autorizza a rinominare uni
 4. **Collaudare in Joomla:** CSS personalizzato sul template, override precedenti, SEF, IT/EN, ACL, categorie con contenuti riservati, video/audio/quiz e vista stretta con moduli laterali.
 5. **Tracciare:** per ogni PR runtime, aggiornare `REQUIREMENTS_STATUS.csv`, changelog, testbook e contratto CSS; distinguere il progresso implementativo dall'accettazione.
 
-**Residuo FE-10 dopo questa ricognizione:** valutazione della cascata e dei token CSS globali, audit degli hook JS non frontend e verifica visuale su più template Joomla; le funzionalità FE-01–FE-09 restano pianificate separatamente.
+**UI-04/05/06:** cascata a bassa specificità, asset essenziale indipendente per tutte le viste, override autonomi dei partial personali, nuovi hook semantici con fallback legacy. La verifica visuale e ambientale su template reali resta collaudo manuale; vedere FRONTEND_CSS.md.
 
 
 FE-06 candidata: partial site/tmpl/dashboard/_personal_navigation.php condiviso dalle quattro viste personali; #jlms-personal-navigation, .jlms-personal-navigation__list, .jlms-personal-navigation__link e .jlms-personal-navigation__current; impostazione menu show_personal_navigation=0 per default; senza JavaScript. Collaudo Joomla pendente.
@@ -83,4 +83,4 @@ La mappa versione 1.0.0 in [FRONTEND_DOM_CONTRACTS_1.0.0.json](FRONTEND_DOM_CONT
 
 Il registro `FRONTEND_DOM_CONTRACTS_1.0.0.json` inventaria **17 layout di vista e quattro partial condivisi**, ciascuno con ID/classi letterali e mappa delle viste consumatrici. `tests/frontend-dom-contracts.py` verifica drift, nuovi file non registrati, collisioni di ID dei partial nella stessa pagina e assenza di moduli bundled nel manifest. `tests/frontend-dom-runtime.py` include fixture con componenti, partial e moduli Joomla esterni che riutilizzano uno stesso ID: la collisione deve essere respinta anche se il modulo si trova fuori dalla root del componente. Le due personalizzazioni CSS A/B sono contratti separati e conservano i selector legacy.
 
-Gli ID dinamici dipendono dalle chiavi dei record e non devono essere costruiti da titoli/localizzazioni. Le regioni condizionali e i plugin di terze parti richiedono ancora collaudo su installazioni Joomla effettive. Questo **completa la mappa implementativa UI-07**, senza dichiarare l'accettazione manuale su override o temi esterni.
+La risoluzione dei quattro partial condivisi usa DashboardPartials::resolve; un override isolato non richiede la copia dei file distribuiti e i partial possono essere sostituiti indipendentemente. Gli ID dinamici dipendono dalle chiavi dei record e non devono essere costruiti da titoli/localizzazioni. Le regioni condizionali e i plugin di terze parti richiedono ancora collaudo su installazioni Joomla effettive. Questo **completa la mappa implementativa UI-07**, senza dichiarare l'accettazione manuale su override o temi esterni.
