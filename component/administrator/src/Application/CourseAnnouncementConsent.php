@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Administrator\Application;
 
-use Joomla\CMS\Mail\MailTemplate;
+use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateLanguageFactory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 
@@ -104,7 +104,7 @@ final class CourseAnnouncementConsent
             0,
             true
         );
-        $mail = new MailTemplate('com_jlms.course.consent', '*');
+        $mail = MailTemplateLanguageFactory::mail('com_jlms.course.consent', '*');
         $mail->addRecipient($email, $name);
         $mail->addTemplateData(['USER_FULLNAME' => htmlspecialchars($name, ENT_QUOTES, 'UTF-8'),
             'CONFIRM_URL' => $url, 'SITE_NAME' => htmlspecialchars(

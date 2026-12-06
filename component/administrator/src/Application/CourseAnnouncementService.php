@@ -6,6 +6,7 @@ namespace Jlms\Component\Jlms\Administrator\Application;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Mail\MailTemplate;
+use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateLanguageFactory;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\User;
@@ -164,7 +165,7 @@ final class CourseAnnouncementService
         }
 
         $tags = [
-            "USER_FULLNAME" => $language === "it-IT" ? "Studente" : "Learner",
+            "USER_FULLNAME" => MailTemplateLanguageFactory::text("COM_JLMS_MAIL_PREVIEW_LEARNER", $language),
             "COURSE_TITLE" => $title,
             "COURSE_TITLE_HTML" => $titleHtml,
             "COURSE_IMAGE_HTML" => $imageHtml,
@@ -193,9 +194,10 @@ final class CourseAnnouncementService
             "UNSUBSCRIBE_URL_HTML",
             "UNSUBSCRIBE_URL_TEXT",
         ]);
-        $result["subject"] = $renderer->render((string) $template->subject, $tags);
-        $result["body_text"] = $renderer->render((string) $template->body, $tags);
-        $result["body_html"] = $renderer->render((string) $template->htmlbody, $tags, true);
+        $parts = MailTemplateLanguageFactory::parts($template, $language);
+        $result["subject"] = $renderer->render($parts["subject"], $tags);
+        $result["body_text"] = $renderer->render($parts["body"], $tags);
+        $result["body_html"] = $renderer->render($parts["htmlbody"], $tags, true);
         $result["eligible"] = true;
         $result["eligible_count"] = $this->confirmedRecipientCount();
         $result["language"] = $language;
