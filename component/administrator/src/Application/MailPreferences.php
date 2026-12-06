@@ -52,6 +52,31 @@ final class MailPreferences
         return json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
     }
 
+    /**
+     * Restrict notice discovery before LIMIT using the same three-state semantics
+     * as enabled(). The fixed alias c is the course row in both notice producers.
+     */
+    public static function noticePreferenceSql(string $event, bool $globalEnabled): string
+    {
+        if (!in_array($event, ['lesson_release', 'course_update'], true)) {
+            throw new \InvalidArgumentException('COM_JLMS_MAIL_PREFERENCE_INVALID');
+        }
+        $raw = "COALESCE(NULLIF(c.params_json, ''), '{}')";
+        $json = "(CASE WHEN JSON_VALID($raw) THEN $raw ELSE '{}' END)";
+        $preferences = "JSON_EXTRACT($json, '$.mail_preferences')";
+        $override = "JSON_EXTRACT($json, '$.mail_preferences.$event')";
+        $type = "JSON_TYPE($override)";
+        $value = "CAST(JSON_UNQUOTE($override) AS BINARY)";
+        $eligible = "($type = 'STRING' AND $value = 'enabled')";
+        if ($globalEnabled) {
+            $eligible = "($eligible OR $override IS NULL OR $type = 'NULL'"
+                . " OR ($type = 'STRING' AND $value = 'inherit'))";
+        }
+        return "JSON_VALID($raw) AND JSON_TYPE($json) IN ('OBJECT','ARRAY')"
+            . " AND ($preferences IS NULL OR JSON_TYPE($preferences) IN ('OBJECT','ARRAY','NULL'))"
+            . " AND $eligible";
+    }
+
     public static function enabled(string $event, bool $globalEnabled, ?string $courseParams): bool
     {
         if (!in_array($event, self::EVENTS, true)) {
