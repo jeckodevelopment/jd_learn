@@ -149,6 +149,7 @@ if ($mode !== "") {
                 "title" => "Local lesson edited",
                 "video_transcript" => "<p>Edited transcript</p>",
                 "video_threshold_percent" => "90",
+                "video_poster_asset_id" => $argv[3] ?? 0,
                 "kind" => "video",
                 "required" => "1",
                 "body" => "",
@@ -159,7 +160,7 @@ if ($mode !== "") {
             ]);
     } elseif ($mode === "configure") {
         $changes = json_decode($argv[3] ?? "{}", true, 16, JSON_THROW_ON_ERROR);
-        $allowed = ["material_scan_required", "material_clamd_socket", "video_storage_root", "video_max_mib"];
+        $allowed = ["material_scan_required", "material_clamd_socket", "video_storage_root", "video_max_mib", "material_storage_root", "material_php_delivery"];
         if (array_diff(array_keys($changes), $allowed)) {
             throw new \RuntimeException("Unapproved fixture option");
         }
@@ -256,6 +257,7 @@ if ($mode !== "") {
         [
             "lesson" => $row,
             "asset" => $asset,
+            "poster_candidates" => \Jlms\Component\Jlms\Administrator\Application\VideoPoster::choices($db, $version, $lesson),
             "version" => $db->setQuery("SELECT * FROM #__jlms_course_versions WHERE id=" . $version)->loadObject(),
         ],
         JSON_THROW_ON_ERROR,

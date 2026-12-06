@@ -167,6 +167,27 @@ final class PublicationReadiness
                     }
                 }
                 $lessonParams = json_decode((string) ($lesson->params_json ?? "{}"), true);
+                $posterId = (int) ($lessonParams["video_poster_asset_id"] ?? 0);
+                if ($posterId > 0) {
+                    $validPoster = false;
+                    foreach ($attachments as $attachment) {
+                        if (
+                            (int) ($attachment->lesson_id ?? 0) === (int) $lesson->id &&
+                            (int) ($attachment->asset_id ?? 0) === $posterId &&
+                            ($attachment->status ?? "") === "ready" &&
+                            ($attachment->storage ?? "") === "local" &&
+                            (int) ($attachment->state ?? 0) === 1 &&
+                            (int) ($attachment->preview ?? 0) === 0 &&
+                            in_array($attachment->mime_type ?? "", ["image/jpeg", "image/png", "image/webp"], true)
+                        ) {
+                            $validPoster = true;
+                            break;
+                        }
+                    }
+                    if (!$validPoster) {
+                        $blockers[] = "COM_JLMS_VIDEO_POSTER_INVALID";
+                    }
+                }
                 $duration = (int) ($lesson->duration_ms ?? 0);
                 $durationReady =
                     $duration >= 1000 &&
