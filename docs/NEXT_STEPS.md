@@ -1,3 +1,5 @@
+**CERT-01/05:** completati sul piano software (2/2 e 3/3), matrice riconciliata; verificare separatamente AC-09/47 su Joomla, incluse preferenze, consultazione, ACL, HEAD e ripetibilità. Nessun incremento percentuale: criteri già conteggiati. Proseguire con i residui effettivi della baseline.
+
 **Stato corrente:** UI-04/05/06 candidata conclusiva PR #1284 (6/6 criteri software); sviluppo documentato candidato 79,44%. Prima del merge verificare CI completa; proseguire con i residui in scope senza confondere i collaudi manuali, invariati al 4,67%. Provare cascata, opt-out WAM, sottolayout autonomi e hook JS negli override.
 
 **UI-01/02/03 integrata PR #1283 (6/6 criteri software), sviluppo documentato candidato 78,74%. Prima del merge verificare CI completa; proseguire con i residui in scope senza confondere i collaudi manuali, invariati al 4,67%. Verificare su Joomla i token grafici, le etichette, gli ID globali e gli override di template reali.

@@ -1,5 +1,7 @@
 # Attestati essenziali — perimetro JD Learn 1.0.0
 
+**CERT-01 / CERT-05 — riconciliazione implementativa (06/12/2026):** 2/2 e 3/3 criteri software già `implemented` nel registro funzionale; matrice riallineata a Completata. Configurazione globale/override e blocco emissione, snapshot alla pubblicazione, download autenticato del titolare, GET/HEAD, no-store, asset protetto e riutilizzo documento pronto. Evidenze: PR #556 (CI 4/4, run #44054726011), #490 e #566; registro funzionale e codice corrente. Nessuna modifica runtime né cambio versione. Sviluppo documentato 79,44% invariato, 626 criteri implementati; accettazione manuale 4,67% invariata (CERT-01 non eseguita, CERT-05 parziale).
+
 **Decisione approvata: 12 novembre 2026.** La prima versione stabile include l'emissione di attestati PDF di completamento del corso. Il perimetro è distinto da **JD Learn Credentials / Open Badges**, che rimane successivo alla 1.0.0. Requisiti approvati il 12 novembre 2026 per la prima stabile. CERT-A (PR #300), CERT-B (PR #302), CERT-C (PR #304) e CERT-D (PR #307) sono integrate; l'avanzamento è misurato dal registro funzionale canonico. CERT-02 e CERT-04 sono riconciliati nella PR #1214 come implementati 2/2 nel perimetro software, con accettazione manuale separata. L'accettazione Joomla resta distinta dalla presenza del codice.
 
 ## Requisiti CERT-01–CERT-08
