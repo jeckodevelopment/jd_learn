@@ -6,11 +6,56 @@ declare(strict_types=1);
 use Joomla\CMS\Language\Text;
 use Jlms\Component\Jlms\Administrator\Infrastructure\SchedulerHealth;
 $safeOperationText = [
-    'STORAGE' => ['COM_JLMS_SAFE_OPERATIONS_STORAGE_TITLE', 'COM_JLMS_SAFE_OPERATIONS_STORAGE_STEPS'],
-    'MAIL' => ['COM_JLMS_SAFE_OPERATIONS_MAIL_TITLE', 'COM_JLMS_SAFE_OPERATIONS_MAIL_STEPS'],
-    'CERTIFICATES' => ['COM_JLMS_SAFE_OPERATIONS_CERTIFICATES_TITLE', 'COM_JLMS_SAFE_OPERATIONS_CERTIFICATES_STEPS'],
-    'COURSE' => ['COM_JLMS_SAFE_OPERATIONS_COURSE_TITLE', 'COM_JLMS_SAFE_OPERATIONS_COURSE_STEPS'],
-    'SCHEDULER' => ['COM_JLMS_SAFE_OPERATIONS_SCHEDULER_TITLE', 'COM_JLMS_SAFE_OPERATIONS_SCHEDULER_STEPS'],
+    'STORAGE' => [
+        'COM_JLMS_SAFE_OPERATIONS_STORAGE_TITLE',
+        [
+            'COM_JLMS_SAFE_OPERATIONS_STORAGE_STEP_1',
+            'COM_JLMS_SAFE_OPERATIONS_STORAGE_STEP_2',
+            'COM_JLMS_SAFE_OPERATIONS_STORAGE_STEP_3',
+        ],
+        'COM_JLMS_SAFE_OPERATIONS_STORAGE_CAUTION',
+    ],
+    'MAIL' => [
+        'COM_JLMS_SAFE_OPERATIONS_MAIL_TITLE',
+        [
+            'COM_JLMS_SAFE_OPERATIONS_MAIL_STEP_1',
+            'COM_JLMS_SAFE_OPERATIONS_MAIL_STEP_2',
+            'COM_JLMS_SAFE_OPERATIONS_MAIL_STEP_3',
+        ],
+        'COM_JLMS_SAFE_OPERATIONS_MAIL_CAUTION',
+    ],
+    'CERTIFICATES' => [
+        'COM_JLMS_SAFE_OPERATIONS_CERTIFICATES_TITLE',
+        [
+            'COM_JLMS_SAFE_OPERATIONS_CERTIFICATES_STEP_1',
+            'COM_JLMS_SAFE_OPERATIONS_CERTIFICATES_STEP_2',
+            'COM_JLMS_SAFE_OPERATIONS_CERTIFICATES_STEP_3',
+        ],
+        'COM_JLMS_SAFE_OPERATIONS_CERTIFICATES_CAUTION',
+    ],
+    'COURSE' => [
+        'COM_JLMS_SAFE_OPERATIONS_COURSE_TITLE',
+        [
+            'COM_JLMS_SAFE_OPERATIONS_COURSE_STEP_1',
+            'COM_JLMS_SAFE_OPERATIONS_COURSE_STEP_2',
+            'COM_JLMS_SAFE_OPERATIONS_COURSE_STEP_3',
+        ],
+        'COM_JLMS_SAFE_OPERATIONS_COURSE_CAUTION',
+    ],
+    'SCHEDULER' => [
+        'COM_JLMS_SAFE_OPERATIONS_SCHEDULER_TITLE',
+        [
+            'COM_JLMS_SAFE_OPERATIONS_SCHEDULER_STEP_1',
+            'COM_JLMS_SAFE_OPERATIONS_SCHEDULER_STEP_2',
+            'COM_JLMS_SAFE_OPERATIONS_SCHEDULER_STEP_3',
+        ],
+        'COM_JLMS_SAFE_OPERATIONS_SCHEDULER_CAUTION',
+    ],
+];
+$diagnosticSeverity = [
+    'ok' => ['bg-success text-white', 'COM_JLMS_CONFIG_DIAGNOSTICS_OK'],
+    'warning' => ['bg-warning text-dark', 'COM_JLMS_CONFIG_DIAGNOSTICS_WARNING'],
+    'error' => ['bg-danger text-white', 'COM_JLMS_CONFIG_DIAGNOSTICS_ERROR'],
 ];
 $schedulerHealthKeys = [
     'missing' => 'COM_JLMS_SCHEDULER_HEALTH_MISSING',
@@ -99,7 +144,8 @@ $certificateBulkStatusKeys = [
 
     <?php if ($this->configurationDiagnostics) : ?>
     <details id="jlms-admin-configuration-diagnostics" class="card mb-3">
-        <summary class="card-header h5 mb-0">
+        <summary class="card-header h5 mb-0 jlms-diagnostics-summary">
+            <span class="icon-chevron-right jlms-diagnostics-chevron" aria-hidden="true"></span>
             <?= $this->escape(Text::_('COM_JLMS_CONFIG_DIAGNOSTICS_TITLE')) ?>
         </summary>
         <div class="card-body">
@@ -112,11 +158,18 @@ $certificateBulkStatusKeys = [
                     <th scope="col"><?= $this->escape(Text::_('COM_JLMS_CONFIG_DIAGNOSTICS_REMEDY')) ?></th>
                 </tr></thead>
                 <tbody>
-                <?php foreach ($this->configurationDiagnostics as $check) : ?>
+                <?php foreach ($this->configurationDiagnostics as $check) :
+                    [$badgeClass, $badgeLabel] = $diagnosticSeverity[$check['severity']] ?? $diagnosticSeverity['warning'];
+                    ?>
                     <tr data-jlms-configuration-kind="<?= $this->escape($check['kind']) ?>"
     data-jlms-configuration-severity="<?= $this->escape($check['severity']) ?>">
                         <th scope="row"><?= $this->escape(Text::_($check['labelKey'])) ?></th>
-                        <td><?= $this->escape(Text::_($check['stateKey'])) ?></td>
+                        <td>
+                            <span class="badge <?= $this->escape($badgeClass) ?>">
+                                <?= $this->escape(Text::_($badgeLabel)) ?>
+                            </span>
+                            <div class="mt-1"><?= $this->escape(Text::_($check['stateKey'])) ?></div>
+                        </td>
                         <td>
                             <?= $this->escape(Text::_($check['guidanceKey'])) ?>
                             <?php
@@ -235,8 +288,13 @@ $certificateBulkStatusKeys = [
     <?php endif; ?>
 
     <?php if ($this->canInspectCertificates) : ?>
-    <section id="jlms-certificate-bulk-recovery" class="card mb-3">
-        <h2 class="card-header h5 mb-0"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_TITLE')) ?></h2>
+    <?php $bulkExpanded = $this->certificateBulkPreview !== null || $this->certificateBulkStatus !== null
+        || $this->certificateBulkHistoryRequested; ?>
+    <details id="jlms-certificate-bulk-recovery" class="card mb-3"<?= $bulkExpanded ? ' open' : '' ?>>
+        <summary class="card-header h5 mb-0 jlms-diagnostics-summary">
+            <span class="icon-chevron-right jlms-diagnostics-chevron" aria-hidden="true"></span>
+            <?= $this->escape(Text::_('COM_JLMS_CERT_BULK_TITLE')) ?>
+        </summary>
         <div class="card-body">
             <p><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_NOTE')) ?></p>
             <?php if ($this->certificateBulkPreview) : ?>
@@ -273,32 +331,32 @@ $certificateBulkStatusKeys = [
                 );
                 ?>
                 <form method="post" action="<?= $this->escape($previewUrl) ?>" class="row g-3">
-                    <div class="col-md-3">
+                    <div class="col-12 col-md-4 d-flex flex-column">
                         <label class="form-label" for="jlms-cert-bulk-mode">
                             <?= $this->escape(Text::_('COM_JLMS_CERT_BULK_MODE')) ?>
                         </label>
-                        <select class="form-select" name="mode" id="jlms-cert-bulk-mode" required>
+                        <select class="form-select mt-auto" name="mode" id="jlms-cert-bulk-mode" required>
                             <option value="selective">
                                 <?= $this->escape(Text::_('COM_JLMS_CERT_BULK_MODE_SELECTIVE')) ?>
                             </option>
                             <option value="full"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_MODE_FULL')) ?></option>
                         </select>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-12 col-md-4 d-flex flex-column">
                         <label class="form-label" for="jlms-cert-bulk-first">
                             <?= $this->escape(Text::_('COM_JLMS_CERT_BULK_FIRST_ID')) ?>
                         </label>
-                        <input class="form-control" type="number" min="1" max="2147483647"
+                        <input class="form-control mt-auto" type="number" min="1" max="2147483647"
                                value="1" name="first" id="jlms-cert-bulk-first" required>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-12 col-md-4 d-flex flex-column">
                         <label class="form-label" for="jlms-cert-bulk-last">
                             <?= $this->escape(Text::_('COM_JLMS_CERT_BULK_LAST_ID')) ?>
                         </label>
-                        <input class="form-control" type="number" min="0" max="2147483647"
+                        <input class="form-control mt-auto" type="number" min="0" max="2147483647"
                                value="0" name="last" id="jlms-cert-bulk-last">
                     </div>
-                    <div class="col-md-9">
+                    <div class="col-12">
                         <label class="form-label" for="jlms-cert-bulk-reason">
                             <?= $this->escape(Text::_('COM_JLMS_CERT_BULK_REASON')) ?>
                         </label>
@@ -392,23 +450,34 @@ $certificateBulkStatusKeys = [
                 </a>
             <?php endif; ?>
         </div>
-    </section>
+    </details>
     <?php endif; ?>
 
     <?php if ($this->safeOperations) : ?>
     <section id="jlms-admin-safe-operations" class="card mb-3">
         <h2 class="card-header h5 mb-0"><?= $this->escape(Text::_('COM_JLMS_SAFE_OPERATIONS_TITLE')) ?></h2>
         <div class="card-body">
-        <p class="small"><?= $this->escape(Text::_('COM_JLMS_SAFE_OPERATIONS_INTRO')) ?></p>
-        <ol>
-        <?php foreach ($this->safeOperations as $operation) : ?>
-            <li data-jlms-safe-operation="<?= $this->escape($operation) ?>">
-                <strong><?= $this->escape(Text::_($safeOperationText[$operation][0])) ?></strong>
-                <p><?= $this->escape(Text::_($safeOperationText[$operation][1])) ?></p>
-            </li>
-        <?php endforeach; ?>
-        </ol>
-        <p class="small"><?= $this->escape(Text::_('COM_JLMS_SAFE_OPERATIONS_NOTE')) ?></p>
+            <p><?= $this->escape(Text::_('COM_JLMS_SAFE_OPERATIONS_INTRO')) ?></p>
+            <div class="row g-3">
+            <?php foreach ($this->safeOperations as $operation) : ?>
+                <?php [$titleKey, $stepKeys, $cautionKey] = $safeOperationText[$operation]; ?>
+                <section class="col-12 col-xl-6" data-jlms-safe-operation="<?= $this->escape($operation) ?>">
+                    <div class="border rounded p-3 h-100">
+                        <h3 class="h6"><?= $this->escape(Text::_($titleKey)) ?></h3>
+                        <ol class="mb-2">
+                        <?php foreach ($stepKeys as $stepKey) : ?>
+                            <li><?= $this->escape(Text::_($stepKey)) ?></li>
+                        <?php endforeach; ?>
+                        </ol>
+                        <p class="mb-0">
+                            <strong><?= $this->escape(Text::_('COM_JLMS_SAFE_OPERATIONS_CAUTION')) ?></strong>
+                            <?= $this->escape(Text::_($cautionKey)) ?>
+                        </p>
+                    </div>
+                </section>
+            <?php endforeach; ?>
+            </div>
+            <p class="small mt-3 mb-0"><?= $this->escape(Text::_('COM_JLMS_SAFE_OPERATIONS_NOTE')) ?></p>
         </div>
     </section>
     <?php endif; ?>

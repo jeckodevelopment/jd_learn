@@ -32,6 +32,7 @@ final class HtmlView extends BaseHtmlView
     public array $certificateBulkJobs = [];
     public ?array $certificateBulkPreview = null;
     public ?array $certificateBulkStatus = null;
+    public bool $certificateBulkHistoryRequested = false;
 
     public function display($tpl = null)
     {
@@ -361,6 +362,8 @@ final class HtmlView extends BaseHtmlView
             }
             if ($this->canInspectCertificates) {
                 $certificateService = Factory::getApplication()->bootComponent('com_jlms')->getCertificateService();
+                $this->certificateBulkHistoryRequested = Factory::getApplication()->getInput()
+                    ->exists('cert_job_offset');
                 $this->certificateBulkJobs = $certificateService->adminBulkJobs(
                     $actor,
                     20,
