@@ -616,8 +616,10 @@ $db->setQuery('UPDATE #__jlms_editions SET ends_at = DATE_ADD(UTC_TIMESTAMP(), I
 $expect(!$guard->invoke($queue, $secondRow), 'MAIL-04 changed deadline invalidates the queued reminder');
 $newKey = $expiryKey($targetEnrollment);
 $expect($newKey !== $secondKey, 'MAIL-04 changed deadline has a distinct event key');
-$expect($expiry->enqueueDue(1)['queued'] === 1 && $expiryRow($newKey) !== null,
-    'MAIL-04 a new deadline can produce one new reminder');
+$expect(
+    $expiry->enqueueDue(1)['queued'] === 1 && $expiryRow($newKey) !== null,
+    'MAIL-04 a new deadline can produce one new reminder'
+);
 $newRow = $expiryRow($newKey);
 $db->setQuery('UPDATE #__jlms_enrollments SET completed_at = UTC_TIMESTAMP() WHERE id = '
     . $targetEnrollment)->execute();
