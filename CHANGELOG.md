@@ -1,3 +1,5 @@
+**0.73.7-dev — CORE-04/05/06 (PR #1306 candidata):** PATCH compatibile. Le 34 descrizioni dei segnaposto email sono chiavi native IT/EN personalizzabili con Language Overrides; gate XML esteso anche alle opzioni non quotate. Test nativo di risoluzione di tutti i 53 layout distribuiti e prove HTTP di scheda corso/aula e lingua; nessuna modifica a schema, modelli email salvati o ACL. CORE-04 riconciliato 3/3; CORE-05/06 restano in verifica. CI completa e collaudo manuale distinti.
+
 **0.73.6-dev — amministrazione (PR #1307):** PATCH compatibile. Etichetta dedicata alla foto del docente, opzioni dei filtri Corsi e Percorsi tradotte, ritorno alla dashboard dagli Attestati tramite toolbar Joomla. Nessun cambio a filtri, permessi, dati o schema.
 
 **0.73.5-dev — CORE-01/02/03 (PR #1297 candidata):** PATCH compatibile. Rimossi selettore, filtro, colonna e ordinamento categorie docente; rifiutata l'iniezione della categoria tecnica nei salvataggi HTTP. Preservati contenitori, ACL, tag e accesso nativo. Riconciliazione software 6/6; nessuna modifica schema; CI e collaudo Joomla/MFA/provider separati.

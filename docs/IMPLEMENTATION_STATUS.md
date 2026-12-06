@@ -1,4 +1,4 @@
-**CORE-04/05/06 — PR #1306 in preparazione:** CORE-04 riconciliato a Completata (3/3 criteri già implementati); CORE-05 e CORE-06 restano parziali. Nuove prove native di override su scheda e aula, e Language Overrides IT/EN. CI completa da acquisire; collaudo manuale e avanzamento numerico invariati.
+**0.73.7-dev — CORE-04/05/06 (PR #1306 candidata):** PATCH compatibile. Le 34 descrizioni dei segnaposto email sono chiavi native IT/EN personalizzabili con Language Overrides; gate XML esteso anche alle opzioni non quotate. Test nativo di risoluzione di tutti i 53 layout distribuiti e prove HTTP di scheda corso/aula e lingua; nessuna modifica a schema, modelli email salvati o ACL. CORE-04 riconciliato 3/3; CORE-05/06 restano in verifica. CI completa e collaudo manuale distinti.
 
 **Versione sorgente corrente:** `0.73.6-dev`. I correttivi amministrativi della PR #1307 non cambiano la copertura dei requisiti né lo stato del collaudo manuale.
 

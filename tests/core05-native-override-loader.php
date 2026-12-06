@@ -29,13 +29,10 @@ $_SERVER['SCRIPT_NAME'] = $entry;
 $_SERVER['PHP_SELF'] = $entry;
 $_SERVER['SCRIPT_FILENAME'] = $root . $entry;
 
-\define('_JEXEC', 1);
-\define('JPATH_BASE', $base);
+require __DIR__ . '/helpers/core05-native-override.bootstrap-defines-01.php';
 require $base . '/includes/defines.php';
 require $base . '/includes/framework.php';
-\define('JPATH_COMPONENT', $base . '/components/com_jlms');
-\define('JPATH_COMPONENT_ADMINISTRATOR', JPATH_ADMINISTRATOR . '/components/com_jlms');
-\define('JPATH_COMPONENT_SITE', JPATH_SITE . '/components/com_jlms');
+require __DIR__ . '/helpers/core05-native-override.bootstrap-defines-02.php';
 
 $container = Factory::getContainer();
 $session = 'session.web.' . $client;
