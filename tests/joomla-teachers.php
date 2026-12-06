@@ -191,9 +191,9 @@ teacherExpect(
 );
 $nativeForm = $teacherModel->getForm([], false);
 teacherExpect(
-    $nativeForm !== false && $nativeForm->getField('catid') !== false
+    $nativeForm !== false && $nativeForm->getField('catid') === false
     && $nativeForm->getField('tags') !== false,
-    'CORE-01/09/20: native teacher category and tag selectors available'
+    'CORE-01/09/20: technical teacher category hidden and native tags available'
 );
 teacherExpect(
     $teacher->tags instanceof \Joomla\CMS\Helper\TagsHelper,
