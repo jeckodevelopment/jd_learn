@@ -1,6 +1,6 @@
 # JD Learn
 
-**Versione sorgente corrente:** `0.73.7-dev`. Il changelog registra le modifiche della versione; questo riepilogo non sostituisce le evidenze dell'audit funzionale.
+**Versione sorgente corrente:** `0.73.8-dev`. Il changelog registra le modifiche della versione; questo riepilogo non sostituisce le evidenze dell'audit funzionale.
 
 **Stato sviluppo documentato (6/12/2026):** la ricognizione copre 214 requisiti e 763 criteri della baseline 1.0.0: **643 implementati, 5 lacune accertate e 115 non verificabili**. Il minimo di evidenze di sviluppo è **83,10%**; la percentuale funzionale globale resta non calcolabile finché persistono criteri non verificabili. L'accettazione Joomla è distinta: 10 requisiti avviati, 204 non eseguiti e nessuno completato. Lo stato aggiornato delle evidenze è in [Release Dashboard](docs/RELEASE_DASHBOARD.md), [audit](docs/FUNCTIONAL_AUDIT_CURRENT.md) e [matrice](docs/REQUIREMENTS_STATUS.csv). La versione `-dev` non è una release stabile e la distribuzione deve riferirsi all'artefatto e checksum effettivi della medesima CI.
 

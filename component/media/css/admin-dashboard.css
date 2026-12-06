@@ -30,3 +30,24 @@
     #jlms-admin-dashboard .jlms-dashboard-people { grid-area: 2 / 1; }
     #jlms-admin-dashboard .jlms-dashboard-configuration { grid-area: 2 / 2; }
 }
+
+#jlms-admin-dashboard-diagnostics .jlms-diagnostics-summary {
+    display: flex;
+    align-items: baseline;
+    gap: .625rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+#jlms-admin-dashboard-diagnostics .jlms-diagnostics-summary::-webkit-details-marker {
+    display: none;
+}
+
+#jlms-admin-dashboard-diagnostics details[open] > .jlms-diagnostics-summary .jlms-diagnostics-chevron {
+    transform: rotate(90deg);
+}
+
+#jlms-admin-dashboard-diagnostics .jlms-diagnostics-summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}
