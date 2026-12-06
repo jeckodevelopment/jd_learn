@@ -79,7 +79,7 @@ def translatable_literal_pool(source: str) -> set[str]:
     return {match.group(2) for match in KEY_LITERALS.finditer(source)}
 
 
-def xml_keys(source: str) -> set[str]:
+def extract_xml_keys(source: str) -> set[str]:
     """XML option element text is not necessarily quoted like an attribute."""
     return set(re.findall(r"\bCOM_JLMS_[A-Z0-9_]+\b", source))
 
@@ -130,7 +130,7 @@ def inspect(root: Path) -> tuple[list[str], dict]:
         xml_discovered: dict[str, list[str]] = {}
         for filename in xml_sources:
             source = filename.read_text(encoding="utf-8")
-            for key in xml_keys(source):
+            for key in extract_xml_keys(source):
                 xml_discovered.setdefault(key, []).append(str(filename.relative_to(root)))
         # Site menu item XML is rendered in the administrator's menu editor.
         xml_client = "administrator" if client == "site" else client
@@ -235,7 +235,7 @@ def self_test() -> None:
     assert translatable_literal_pool("$error = 'COM_JLMS_BAD_REQUEST';") == {"COM_JLMS_BAD_REQUEST"}
     assert translatable_literal_pool("['bad' => 'COM_JLMS_ERROR']") == {"COM_JLMS_ERROR"}
     assert not translatable_literal_pool("['bad' => 'OTHER_PREFIX_ERROR']")
-    assert xml_keys('<option value="0">COM_JLMS_OPTION</option>') == {'COM_JLMS_OPTION'}
+    assert extract_xml_keys('<option value="0">COM_JLMS_OPTION</option>') == {'COM_JLMS_OPTION'}
     with tempfile.TemporaryDirectory() as d:
         root = Path(d)
         for client in CLIENTS:
