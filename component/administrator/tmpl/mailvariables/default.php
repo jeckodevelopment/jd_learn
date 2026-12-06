@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 \defined('_JEXEC') or die;
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 
-$mailLanguage = Factory::getApplication()->getLanguage()->getTag();
 $mailCatalog = \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateVariableCatalog::class;
 $mailIds = \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller::templateIds();
 ?>
@@ -33,11 +31,11 @@ $mailIds = \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstall
      <th scope="col"><?= $this->escape(Text::_('COM_JLMS_MAIL_VARIABLE_GUIDE_DESCRIPTION')) ?></th>
     </tr></thead>
     <tbody>
-        <?php foreach ($mailCatalog::forTemplate($mailId, $mailLanguage) as $name => $details) : ?>
+        <?php foreach ($mailCatalog::forTemplate($mailId) as $name => $details) : ?>
      <tr>
       <td><code><?= $this->escape('{' . $name . '}') ?></code></td>
       <td><?= $this->escape($details['type']) ?></td>
-      <td><?= $this->escape($details['description']) ?></td>
+      <td><?= $this->escape(Text::_($details['description'])) ?></td>
      </tr>
         <?php endforeach; ?>
     </tbody>

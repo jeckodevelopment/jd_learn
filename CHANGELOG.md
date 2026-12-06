@@ -1,4 +1,6 @@
-**0.73.8-dev — attività pianificate (PR #1309):** PATCH compatibile. Diagnostica con guida iniziale per i quattro tipi di attività Joomla, frequenze consigliate, prerequisiti e stati rilevati. Nessuna attivazione o modifica automatica delle attività.
+**0.73.9-dev — attività pianificate (PR #1309):** PATCH compatibile. Diagnostica con guida iniziale per i quattro tipi di attività Joomla, frequenze consigliate, prerequisiti e stati rilevati. Nessuna attivazione o modifica automatica delle attività.
+
+**0.73.8-dev — CORE-04/05/06 (PR #1306 candidata):** PATCH compatibile. Le 34 descrizioni dei segnaposto email sono chiavi native IT/EN personalizzabili con Language Overrides; cinque descrizioni menu aggiunte nei cataloghi amministrativi e gate XML esteso anche alle opzioni non quotate. Test nativo di risoluzione di tutti i 53 layout distribuiti e prove HTTP di scheda corso/aula e lingua; nessuna modifica a schema, modelli email salvati o ACL. CORE-04 riconciliato 3/3; CORE-05/06 restano in verifica. CI completa e collaudo manuale distinti.
 
 **0.73.7-dev — Diagnostica (PR #1308):** PATCH compatibile. Pannello di recupero massivo richiudibile, campi allineati, indicatore di apertura e badge degli esiti nelle verifiche; procedure suddivise in passi e avvertenze. Permessi e operazioni invariati.
 

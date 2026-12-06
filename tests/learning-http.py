@@ -104,6 +104,25 @@ try:
  enrollment=int(re.search(r'data-enrollment-id="([1-9][0-9]*)"',html).group(1))
  direct='/index.php?option=com_jlms&view=classroom&id='+str(enrollment)
  request(guest,direct,expected=401)
+ # CORE-05: independently override the classroom through Joomla's native loader.
+ override=root/'templates/cassiopeia/html/com_jlms/classroom/default.php'
+ source=root/'components/com_jlms/tmpl/classroom/default.php'
+ override.parent.mkdir(parents=True,exist_ok=True)
+ with override.open('x',encoding='utf-8') as output:
+  try:
+   output.write(source.read_text(encoding='utf-8')+'\n<!-- core05-classroom-override -->\n')
+   output.flush()
+   _,custom=request(student,direct)
+   expect('<!-- core05-classroom-override -->' in custom and 'LEARNING_PRIVATE_BODY_1' in custom,
+    'CORE-05 native classroom override retains owner content')
+   expect(any(f['id']=='jlms-complete-form' for f in Page(custom).forms),
+    'CORE-05 native classroom override retains completion form')
+   request(guest,direct,expected=401)
+  finally:
+   override.unlink()
+ _,restored=request(student,direct)
+ expect('core05-classroom-override' not in restored and 'id="jlms-classroom"' in restored,
+  'CORE-05 fallback to distributed classroom after removal')
  again_url,again=request(student,urljoin(url,form['action']),fields)
  expect(int(re.search(r'data-enrollment-id="([1-9][0-9]*)"',again).group(1))==enrollment,'Repeated start uses same enrollment')
  page=Page(html);completion=next(f for f in page.forms if f['id']=='jlms-complete-form')
