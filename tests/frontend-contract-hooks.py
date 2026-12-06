@@ -25,7 +25,7 @@ PAIRS = {
         "layout": "classroom",
         "ids": {"jlms-lesson-progress-status"},
         "dynamic": {"jlms-classroom-lesson-"},
-        "attrs": set(),
+        "attrs": {"data-jlms-lesson-state"},
     },
     "audio-progress.js": {
         "layout": "classroom",
@@ -50,7 +50,7 @@ PAIRS = {
             "jlms-quiz-save", "jlms-quiz-start", "jlms-quiz-timer",
         },
         "classes": {"jlms-quiz-clear"},
-        "attrs": {"data-question-id"},
+        "attrs": {"data-question-id", "data-jlms-quiz-clear"},
     },
 }
 for file, spec in PAIRS.items():
@@ -107,3 +107,7 @@ assert 'method="post"' in revoke and "HTMLHelper::_('form.token')" in revoke
 assert 'name="token"' in revoke
 assert (ROOT / "docs/FRONTEND_CONTRACT_INVENTORY.md").is_file()
 print(f"FE-10 frontend inventory contracts: {len(roots)} views, {len(PAIRS)} JS modules, OK")
+
+# Native behaviour hooks must remain present independently of legacy CSS/DOM fallbacks.
+for script, attr in [('lesson-progress.js', 'data-jlms-lesson-state'), ('quiz.js', 'data-jlms-quiz-clear')]:
+    assert '[' + attr in (JS / script).read_text(encoding='utf-8'), (script, attr)
