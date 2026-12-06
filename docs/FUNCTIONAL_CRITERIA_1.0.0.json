@@ -12550,6 +12550,460 @@
           ]
         }
       }
+    ],
+    "UI-08": [
+      {
+        "id": "visual_01",
+        "label": "Token grafici ereditabili e fallback Cassiopeia; varianti e contrasto",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Primitive riusabili per schede, pulsanti, avatar e segnaposto locali",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Stati testuali e iconografici, progress nativo, form e accordion accessibili",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_04",
+        "label": "Stili confinati, modalità essenziale e override preservati",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_05",
+        "label": "Regressioni strutturali e browser per primitive e cascata",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-09": [
+      {
+        "id": "visual_01",
+        "label": "Titolo da menu, ricerca e filtri in accordion con parametri e paginazione Joomla",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Griglia 3/2/1 in funzione del contenitore e variante elenco preservata",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Schede con cover 16:9 o fallback, categoria, titolo, sintesi, docente e metadati disponibili",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_04",
+        "label": "CTA allineate e stati vuoti/filtri attivi; routing e ACL preservati",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-10": [
+      {
+        "id": "visual_01",
+        "label": "Intestazione unica, docente e copertina intera, descrizione e metadati disponibili",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Layout circa 70/30 con pannello sticky ove possibile e riordino mobile",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "CTA coerenti con accesso/iscrizione/progresso effettivi",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_04",
+        "label": "Programma accordion e anteprime autorizzate senza fuga di contenuti",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-11": [
+      {
+        "id": "visual_01",
+        "label": "Intestazione compatta e progresso didattico distinto dal playback",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Contenuto sinistro e programma destro sticky richiudibile, mobile inizialmente chiuso",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Modulo corrente aperto, stati e navigazione manuale autorizzata",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_04",
+        "label": "Contenuto multimediale/testuale/quiz e materiali con accessi esistenti",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_05",
+        "label": "Feedback salvataggio reale, errori persistenti e hook preservati",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-12": [
+      {
+        "id": "visual_01",
+        "label": "Intestazione contestuale, docente, durata e label neutra",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Riuso delle primitive aula per contenuti autorizzati e consenso provider",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Nessun tracciamento, completamento o materiale riservato; CTA alla scheda",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-13": [
+      {
+        "id": "visual_01",
+        "label": "Titolo menu, quattro contatori e destinazioni autorizzate con dati reali",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Ripresa dell'ultimo corso accessibile con docente, lezione e progresso",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Anteprima corsi da iniziare e ultimi attestati disponibili; percorsi se proiettati",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_04",
+        "label": "Stati vuoti condizionali e layout adattivo senza statistiche inventate",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-14": [
+      {
+        "id": "visual_01",
+        "label": "Filtri per stato, ordinamento attività e paginazione secondo proiezioni",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Righe adattive con cover, docente, stato e progresso",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Azioni autorizzate, storico anche senza accesso, attestati disponibili e stati vuoti",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-15": [
+      {
+        "id": "visual_01",
+        "label": "Griglia adattiva con grafica vettoriale locale neutra, titolo, data e codice",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Stati effettivi di emissione/disponibilità, ordinamento e paginazione supportati",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Download proprio protetto, stato vuoto e assenza di azioni amministrative",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-16": [
+      {
+        "id": "visual_01",
+        "label": "Titolo menu e form a colonna singola con controlli accessibili",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Consensi facoltativi distinti dai messaggi operativi; salvataggio esplicito",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Feedback ed errori contestuali senza duplicare account o introdurre preferenze",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-17": [
+      {
+        "id": "visual_01",
+        "label": "Presentazione di condizioni reali e avvio/ripresa consentiti",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Risposte leggibili e selezionabili, navigazione secondo motore esistente, timer server",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Consegna esplicita, feedback di salvataggio ed errori; preservare scadenze",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_04",
+        "label": "Esito reale, revisione autorizzata con colore/testo/icona, storico se supportato; nessun nuovo tipo o grading",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-18": [
+      {
+        "id": "visual_01",
+        "label": "Titolo, filtri configurabili ove supportati e griglia 3/2/1",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Cover dedicata o fallback, categoria, sintesi e metadati affidabili",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "CTA contestuale, stati vuoti e nessuna iscrizione cumulativa nuova",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-19": [
+      {
+        "id": "visual_01",
+        "label": "Intestazione, cover integra e descrizione",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Timeline verticale ordinata con schede e azioni autorizzate",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Progresso personale server solo autenticato, nessuna inferenza o prerequisito artificiale",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-20": [
+      {
+        "id": "visual_01",
+        "label": "Griglia adattiva, titoli e sintesi con immagini facoltative",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Variante compatta senza immagine, allineamento delle schede miste",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Navigazione gerarchica e conteggi esclusivamente autorizzati",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-21": [
+      {
+        "id": "visual_01",
+        "label": "Intestazione, cover integra e descrizione condizionale",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Sottocategorie compatte e catalogo con card condivise",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Parametri e paginazioni supportati, sezioni indipendenti e stati vuoti; ACL preservate",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-22": [
+      {
+        "id": "visual_01",
+        "label": "Griglia adattiva con avatar circolare o iniziali locali e nome pubblico",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Sintesi e conteggi autorizzati, ordinamento/ricerca/paginazione supportati",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "CTA profilo e opzioni menu disponibili; nessuna esposizione di account",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-23": [
+      {
+        "id": "visual_01",
+        "label": "Profilo con avatar, nome, biografia e metadati autorizzati, mobile verticale",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Card corsi condivise senza ripetere docente corrente; co-docenti pubblicabili",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Layout alternativo teacher/courses con intestazione compatta, ricerca e paginazione supportate",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-24": [
+      {
+        "id": "visual_01",
+        "label": "Form Joomla per nome pubblico/biografia e foto se autorizzata",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Anteprima, valida/salva/annulla e feedback contestuali",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Accesso limitato al profilo autorizzato; sanitizzazione e nessuna gestione account/corsi",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-25": [
+      {
+        "id": "visual_01",
+        "label": "Pannello compatto con conferma, successo e link non valido",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Flusso sicuro esistente, idempotenza e nessuna mutazione GET",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Testi chiari, alternativa utile e nessuna esposizione di dati o ostacoli",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-26": [
+      {
+        "id": "visual_01",
+        "label": "Riuso effettivo delle primitive in tutte le viste distribuite e layout alternativo",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Titoli, testi localizzati, azioni, stati, spazi e gerarchie coerenti",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Nessun elemento proprietario globale o asset decorativo remoto; contratti DOM/JS/ACL preservati",
+        "status": "unassessed",
+        "evidence": []
+      }
+    ],
+    "UI-27": [
+      {
+        "id": "visual_01",
+        "label": "Layout adattivi al contenitore e viewport stretti senza overflow; contenuti lunghi e stati minimi",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_02",
+        "label": "Focus, tastiera, semantica, contrasto e stati non affidati al solo colore",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_03",
+        "label": "Compatibilità Cassiopeia, template indipendente, override e stile essenziale",
+        "status": "unassessed",
+        "evidence": []
+      },
+      {
+        "id": "visual_04",
+        "label": "Gate automatici di regressione UI e fixture per 17 viste e layout alternativo; manuale distinto",
+        "status": "unassessed",
+        "evidence": []
+      }
     ]
   }
 }
