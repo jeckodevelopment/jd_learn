@@ -494,7 +494,7 @@ final class HtmlView extends BaseHtmlView
             $posterChoices = VideoPoster::choices(
                 Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class),
                 (int) $version->id,
-                $editLesson
+                (int) $editLesson
             );
             foreach ($posterChoices as $poster) {
                 $assetId = (int) $poster->asset_id;
