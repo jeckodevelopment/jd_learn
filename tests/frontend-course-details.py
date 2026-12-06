@@ -45,9 +45,9 @@ assert re.search(r"->select\(\s*\(*\s*'id, module_id, title, kind, required, pre
 assert 'l.body' not in outline and "l.video" not in outline
 assert "TeacherProfiles::current(" in outline
 
-for css in ("#jlms-course-layout", "grid-template-areas: \"main sidebar\" \"supplement sidebar\"",
-            'grid-template-areas: "main" "sidebar" "supplement"', '#jlms-course-sidebar',
+for css in ('[id="jlms-course-layout"]', "grid-template-areas: \"main sidebar\" \"supplement sidebar\"",
+            'grid-template-areas: "main" "sidebar" "supplement"', '[id="jlms-course-sidebar"]',
             "position: sticky", "position: static", "@container jlms-course-page",
-            "#jlms-course-outline .jlms-module__summary:focus-visible"):
+            ":where(#jlms-course-outline) .jlms-module__summary:focus-visible"):
     assert css in STYLE, css
 print("FE-02 public course detail layout and protection contracts: OK")
