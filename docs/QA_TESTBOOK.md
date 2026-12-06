@@ -1,3 +1,10 @@
+## JOO-01/03/05 — installazione, recupero e prestazioni
+
+- AC-14/76: installare il package, verificare update site, eseguire upgrade con dati/plugin esistenti, archiviare DB e storage/configurazione, disinstallare solo su clone, ripristinare insieme DB e file; verificare iscrizioni, progressi, quiz, PDF e logo, ACL, override e configurazioni.
+- AC-36/37: eseguire il profilo 17.4 su ambiente dichiarato, 300 studenti attivi per 60 minuti e 500 per 10 minuti; misurare p95, errori, query, cache fredda/calda, backlog e isolamento. La fixture SQL non sostituisce il benchmark HTTP concorrente.
+
+Stato: In attesa. Nessuna accettazione manuale attribuita.
+
 ## UI-04/05/06 — cascata, override e comportamento (PR #1284)
 
 - AC-21/32/75: in due template Joomla, caricare un CSS con dipendenza WAM e personalizzare una scheda con selettore ID/classe senza !important; verificare griglia, focus, layout stretto e stile essenziale con solo l'asset grafico disabilitato. Player, materiali, form e toggle restano utilizzabili; il documento interno dell'iframe esterno non è personalizzabile via CSS del sito.

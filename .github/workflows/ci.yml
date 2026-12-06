@@ -233,6 +233,8 @@ jobs:
         run: php tests/material-policy.php
       - name: Execute schema and integrity tests on the real database
         run: php tests/database.php
+      - name: JOO-05 indexed queries on a representative dataset
+        run: php tests/joo05-scale.php
       - name: Structural and reproducible package checks
         run: |
           JD_LEARN_PACKAGE_DATE="$(date -u +%Y-%m-%d)"

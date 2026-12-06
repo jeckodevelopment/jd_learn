@@ -5,8 +5,8 @@
   "ci_run": 46169236261,
   "counts": {
     "Stato implementazione": {
-      "Completata": 124,
-      "Parziale": 101,
+      "Completata": 127,
+      "Parziale": 98,
       "Non iniziata": 24
     },
     "Perimetro 1.0.0": {
@@ -24,8 +24,8 @@
     }
   },
   "implementation_progress": {
-    "percent": 79.44,
-    "development_evidence_floor_percent": 79.44,
+    "percent": 79.91,
+    "development_evidence_floor_percent": 79.91,
     "manual_acceptance_coverage_percent": 4.67,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -114,11 +114,11 @@
         "label": "Joomla, ACL e configurazione",
         "requirements": 38,
         "weight_percent": 17.76,
-        "development_evidence_floor_percent": 70.39,
+        "development_evidence_floor_percent": 73.03,
         "manual_acceptance_coverage_percent": 2.63,
         "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
-        "unverifiable_criteria": 25,
+        "unverifiable_criteria": 23,
         "unassessed_criteria": 0
       },
       {
@@ -151,7 +151,7 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 79.44
+        "percent": 79.91
       },
       {
         "id": "manual_acceptance",

@@ -197,6 +197,23 @@ try {
     $expect($packageId > 0, 'native package extension exists');
     $remover = new Installer();
     $remover->setDatabase($db);
+    $educationalState = static function () use ($db): array {
+        return [
+            'enrollments' => $db->setQuery('SELECT * FROM #__jlms_enrollments ORDER BY id')->loadAssocList(),
+            'progress' => $db->setQuery(
+                'SELECT * FROM #__jlms_lesson_progress ORDER BY enrollment_id,lesson_id'
+            )->loadAssocList(),
+            'attempts' => $db->setQuery('SELECT * FROM #__jlms_attempts ORDER BY id')->loadAssocList(),
+            'answers' => $db->setQuery(
+                'SELECT * FROM #__jlms_attempt_answers ORDER BY attempt_question_id'
+            )->loadAssocList(),
+            'certificates' => $db->setQuery('SELECT * FROM #__jlms_certificates ORDER BY id')->loadAssocList(),
+            'documents' => $db->setQuery('SELECT * FROM #__jlms_certificate_documents ORDER BY id')->loadAssocList(),
+        ];
+    };
+    $learningBeforeRemoval = $educationalState();
+    $expect(count($learningBeforeRemoval['enrollments']) > 0, 'JOO-03: enrollment fixture exists');
+    $expect(count($learningBeforeRemoval['attempts']) > 0, 'JOO-03: quiz fixture exists');
     $removed = $remover->uninstall('package', $packageId);
     // Joomla's native adapter can return integer success rather than bool.
     $expect($removed === true || $removed === 1, 'native package uninstall');
@@ -206,6 +223,7 @@ try {
     $expect($remainingPackage === 0, 'package extension removed');
     $expect($rows() === [], 'four providers removed with package');
     $expect($snapshot() === $history, 'uninstall retains video references and progress');
+    $expect($educationalState() === $learningBeforeRemoval, 'JOO-03: uninstall retains educational records');
     $expect(hash_file('sha256', $override) === $overrideDigest, 'uninstall retains template override');
     $expect($resolver->resolve($reference) === $secret, 'uninstall retains external environment secret');
 } finally {

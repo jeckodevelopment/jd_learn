@@ -1,3 +1,5 @@
+**JOO-01/03/05:** candidata conclusiva 7/7; eseguire la CI completa. Accettazione AC-14/36/37/76 (backup/restore, aggiornamento, hosting e carico reale) separata; proseguire con i residui effettivi della baseline.
+
 **CERT-01/05:** completati sul piano software (2/2 e 3/3), matrice riconciliata; verificare separatamente AC-09/47 su Joomla, incluse preferenze, consultazione, ACL, HEAD e ripetibilità. Nessun incremento percentuale: criteri già conteggiati. Proseguire con i residui effettivi della baseline.
 
 **Stato corrente:** UI-04/05/06 candidata conclusiva PR #1284 (6/6 criteri software); sviluppo documentato candidato 79,44%. Prima del merge verificare CI completa; proseguire con i residui in scope senza confondere i collaudi manuali, invariati al 4,67%. Provare cascata, opt-out WAM, sottolayout autonomi e hook JS negli override.

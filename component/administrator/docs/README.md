@@ -1,5 +1,7 @@
 # Documentazione JD Learn
 
+[Installazione, disinstallazione, recupero e prestazioni](JOO_INSTALL_RECOVERY_PERFORMANCE.md).
+
 Manuali amministratore inclusi nel pacchetto e utilizzabili senza rete: [Italiano](../help/it-IT/manual.html) e [English](../help/en-GB/manual.html). Le 29 viste amministrative dispongono del pulsante Joomla **Guida** e di un collegamento al capitolo corrispondente della propria lingua. L'inventario e le prove statiche sono in `docs/ADMIN_HELP_COVERAGE.md`; l'accettazione manuale sull'interfaccia Joomla rimane da eseguire.
 
 Il componente è in sviluppo. Sono disponibili gestione corsi, programma, aggiornamenti con riepilogo/conferma, recupero del programma storico come nuova bozza, lezioni testo/video/quiz, iscrizioni e progressi persistenti. La versione attiva e gli iscritti storici rimangono separati dalle bozze. Guida amministrativa: [COURSE_EDITOR.md](COURSE_EDITOR.md); pubblicazione e versioni: [PUBLICATION.md](PUBLICATION.md).

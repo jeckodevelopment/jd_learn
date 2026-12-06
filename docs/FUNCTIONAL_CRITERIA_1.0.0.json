@@ -3293,16 +3293,20 @@
       {
         "id": "backup_restore",
         "label": "Backup/rollback e disinstallazione con preservazione dati verificati",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/RELEASE_PROCEDURE.md",
-          ".github/workflows/ci.yml"
+          "docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md",
+          "component/script.php",
+          ".github/workflows/ci.yml",
+          "tests/joomla-provider-lifecycle.php"
         ],
         "review": {
-          "reason": "La CI verifica l’upgrade retained. Il recupero completo di sito e file dopo rollback, e la preservazione dichiarata in disinstallazione, richiedono esiti operativi.",
+          "reason": "La procedura documentata distingue la disinstallazione conservativa dei dati didattici dal backup coerente; la CI esegue dump, perdita controllata e ripristino di database, PDF cifrato e logo storico, oltre alla rimozione nativa del package con verifica di iscrizioni, progressi, quiz e attestati. Il ripristino del sito reale resta accettazione separata.",
           "references": [
-            "docs/RELEASE_PROCEDURE.md#Gestione errori e recupero",
-            ".github/workflows/ci.yml#Upgrade the full package with retained data"
+            "docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#Disinstallazione e recupero",
+            "component/script.php#No destructive uninstall SQL",
+            ".github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence",
+            "tests/joomla-provider-lifecycle.php#JOO-03: uninstall retains educational records"
           ]
         }
       }
@@ -3352,18 +3356,24 @@
       {
         "id": "load",
         "label": "Benchmark centinaia di studenti simultanei, sicurezza cache e query",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
-          "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md",
+          "docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md",
+          "tests/joo05-scale.php",
+          "component/administrator/src/Application/DashboardService.php",
+          "component/administrator/sql/install.mysql.utf8mb4.sql",
+          "tests/dashboard-http.py",
           ".github/workflows/ci.yml"
         ],
         "review": {
-          "reason": "La progettazione fissa carico, dataset e soglie. I controlli d’integrazione coprono correttezza dei flussi, mentre servono misure di scala, query e cache.",
+          "reason": "Il perimetro software impiega paginazione, letture owner-scoped e indici per dashboard/report, code indicizzate e video remoto separato. La prova SQL a 10.000 soggetti, 500 corsi e 100.000 iscrizioni verifica piani indicizzati, pagine disgiunte e isolamento; i test HTTP verificano no-store. Il carico concorrente 300/500 e le soglie temporali restano collaudo sull'hosting, non una capacità attestata.",
           "references": [
-            "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#JOO-05",
-            "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Target:300 studenti attivi",
-            ".github/workflows/ci.yml#Upgrade the full package with retained data"
+            "docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#Prestazioni e collaudo",
+            "tests/joo05-scale.php#JOO-05 indexed query plans",
+            "component/administrator/src/Application/DashboardService.php#One bounded lookup per language",
+            "component/administrator/sql/install.mysql.utf8mb4.sql#KEY `ix_job_claim`",
+            "tests/dashboard-http.py#CORE-21 no-store missing",
+            ".github/workflows/ci.yml#JOO-05 indexed queries on a representative dataset"
           ]
         }
       }
