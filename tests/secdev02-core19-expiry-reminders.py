@@ -19,11 +19,10 @@ def inspect(source: str) -> list[str]:
         "identical expiry event discriminator": "'course.expiring:', e.id, ':'",
         "identical deadline fallback": "COALESCE(e.ends_at, ed.ends_at)",
         "exclude duplicate before LIMIT": "->where('existing.id IS NULL')",
-        "do not batch disabled course settings": "$.mail_preferences.expiry",
+        "do not batch disabled course settings": "MailPreferences::noticePreferenceSql('expiry', $globallyEnabled)",
         "global switch is not an unconditional veto": "$globallyEnabled = (bool) $params->get('mail_expiry_enabled', false);",
         "explicit course opt-in when site default is off": "eligiblePreferenceSql($globallyEnabled)",
         "SQL policy branches by global default": "$globallyEnabled",
-        "opt-in explicit policy": "$preference . \" = 'enabled'\"",
         "PHP policy uses real global default": "MailPreferences::enabled('expiry', $globallyEnabled",
         "retry-safe event key in PHP": "hash('sha256', 'course.expiring:'",
         "bounded workload": "max(1, min(5000, $limit))",
@@ -44,9 +43,9 @@ def inspect(source: str) -> list[str]:
     ):
         faults.append("deduplication runs after the scheduler LIMIT")
     if (
-        "$.mail_preferences.expiry" in source
+        "MailPreferences::noticePreferenceSql('expiry', $globallyEnabled)" in source
         and "setQuery($query, 0, $limit)" in source
-        and source.index("$.mail_preferences.expiry")
+        and source.index("MailPreferences::noticePreferenceSql('expiry', $globallyEnabled)")
         >= source.index("setQuery($query, 0, $limit)")
     ):
         faults.append("preference filtering runs after LIMIT")
@@ -58,10 +57,9 @@ def self_test() -> None:
         "existing.event_key = SHA2(CONCAT("
         "'course.expiring:', e.id, ':', COALESCE(e.ends_at, ed.ends_at))"
         "->where('existing.id IS NULL')"
-        "$.mail_preferences.expiry"
+        "MailPreferences::noticePreferenceSql('expiry', $globallyEnabled)"
         "$globallyEnabled = (bool) $params->get('mail_expiry_enabled', false);"
         "eligiblePreferenceSql($globallyEnabled)"
-        "$preference . \" = 'enabled'\""
         "MailPreferences::enabled('expiry', $globallyEnabled"
         "max(1, min(5000, $limit))"
         "setQuery($query, 0, $limit)"
@@ -69,7 +67,7 @@ def self_test() -> None:
     )
     assert not inspect(base)
     assert inspect(base.replace("->where('existing.id IS NULL')", ""))
-    assert inspect(base.replace("$.mail_preferences.expiry", ""))
+    assert inspect(base.replace("MailPreferences::noticePreferenceSql('expiry', $globallyEnabled)", ""))
     assert inspect(base.replace("SHA2(CONCAT(", "SHA1(CONCAT("))
     assert inspect(base.replace("max(1, min(5000, $limit))", "$limit"))
     assert inspect(base + "if (!(bool) $params->get('mail_expiry_enabled', false))")

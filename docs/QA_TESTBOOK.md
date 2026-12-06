@@ -1,3 +1,7 @@
+## MAIL-04/05/06 — chiusura implementativa candidata
+
+Collaudo manuale non eseguito. Su Joomla predisporre iscritti attivi, completati e sospesi, scadenze di corso/edizione, override ON/OFF e soglie 1/3/30 giorni. Eseguire il task mail più volte, prorogare una scadenza prima del dispatch e verificare assenza di doppioni e avvisi obsoleti; provare selezione manuale di soli iscritti autorizzati e invio SMTP reale.
+
 ## JOO-01/03/05 — installazione, recupero e prestazioni
 
 - AC-14/76: installare il package, verificare update site, eseguire upgrade con dati/plugin esistenti, archiviare DB e storage/configurazione, disinstallare solo su clone, ripristinare insieme DB e file; verificare iscrizioni, progressi, quiz, PDF e logo, ACL, override e configurazioni.

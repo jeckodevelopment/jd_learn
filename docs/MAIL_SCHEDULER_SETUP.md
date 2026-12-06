@@ -1,3 +1,7 @@
+## MAIL-04 — finestra di promemoria e scadenza modificata
+
+Il task applica una finestra UTC strettamente futura e inclusiva alla soglia configurata, normalizzata a 1–30 giorni. La preferenza effettiva precede il limite del batch. Prima dell'invio viene verificata la corrispondenza della scadenza con la chiave dell'evento; una proroga rende obsoleto il messaggio precedente.
+
 ## Discovery limitata delle notifiche di rilascio e variazione (MAIL-03)
 
 Le preferenze globali e locali vengono valutate prima del limite del batch, con semantica SQL/PHP coerente e rifiuto delle configurazioni invalide. Una migrazione tra due versioni pubblicate prive di variazioni didattiche non produce alcun messaggio: la decisione negativa è idempotente e riutilizzabile per la stessa coppia immutabile, in `#__jlms_delivery_receipts` (canale `mail.course_update`, chiave hash versionata e stato `suppressed`; nessun dato destinatario o payload). Non viene creato un record di coda né modificato il trasporto SMTP. Il limite configurato nello Scheduler resta invariato; verificare separatamente il carico e la consegna su Joomla reale.

@@ -21,11 +21,16 @@ final class CourseExpiryReminderService
      */
     private static function eligiblePreferenceSql(bool $globallyEnabled): string
     {
-        $preference = "JSON_UNQUOTE(JSON_EXTRACT(c.params_json, '$.mail_preferences.expiry'))";
+        return MailPreferences::noticePreferenceSql('expiry', $globallyEnabled);
+    }
 
-        return $globallyEnabled
-            ? '(' . $preference . " IS NULL OR " . $preference . " IN ('inherit', 'enabled'))"
-            : $preference . " = 'enabled'";
+    /** The Scheduler uses UTC and a strictly future, inclusive upper bound. */
+    private static function deadlineWindowSql(int $days): string
+    {
+        $days = max(1, min(30, $days));
+
+        return 'COALESCE(e.ends_at, ed.ends_at) > UTC_TIMESTAMP(6)'
+            . ' AND COALESCE(e.ends_at, ed.ends_at) <= DATE_ADD(UTC_TIMESTAMP(6), INTERVAL ' . $days . ' DAY)';
     }
 
     /** @return array{queued:int,failed:int,processed:int} */
@@ -33,8 +38,7 @@ final class CourseExpiryReminderService
     {
         $params = ComponentHelper::getParams('com_jlms');
         $globallyEnabled = (bool) $params->get('mail_expiry_enabled', false);
-        $days = max(1, min(30, (int) $params->get('mail_expiry_days', 3)));
-        $until = 'DATE_ADD(UTC_TIMESTAMP(6), INTERVAL ' . $days . ' DAY)';
+        $days = (int) $params->get('mail_expiry_days', 3);
         $query = $this->db->createQuery()->select('e.id AS enrollment_id, e.course_id, e.ends_at AS enrollment_ends_at,
                 ed.ends_at AS edition_ends_at, u.id AS learner_user_id, u.name AS learner_name,'
                 . ' u.email AS learner_email, u.params AS user_params,
@@ -52,8 +56,7 @@ final class CourseExpiryReminderService
             ->where(self::eligiblePreferenceSql($globallyEnabled))
             ->where('u.block = 0')->where("e.status = 'active'")->where('e.completed_at IS NULL')
             ->where('(e.ends_at IS NOT NULL OR ed.ends_at IS NOT NULL)')
-            ->where('COALESCE(e.ends_at, ed.ends_at) > UTC_TIMESTAMP(6)')
-            ->where('COALESCE(e.ends_at, ed.ends_at) <= ' . $until)
+            ->where(self::deadlineWindowSql($days))
             ->order('COALESCE(e.ends_at, ed.ends_at), e.id');
         $limit = max(1, min(5000, $limit));
         $rows = $this->db->setQuery($query, 0, $limit)->loadObjectList();

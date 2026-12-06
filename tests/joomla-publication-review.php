@@ -570,4 +570,59 @@ $expect(
 $updateNotice->enqueueDue(10);
 $expect($noticeCount() === 1, 'course-update notice is idempotent across scheduler retries');
 
+// MAIL-04: exercise the real reminder producer, bounded discovery and pre-SMTP guard.
+$expiry = new \Jlms\Component\Jlms\Administrator\Application\CourseExpiryReminderService($db);
+$expiryParams = $noticeParams;
+$expiryParams['mail_preferences']['expiry'] = 'enabled';
+$db->setQuery('UPDATE #__jlms_courses SET params_json = '
+    . $db->quote(json_encode($expiryParams, JSON_THROW_ON_ERROR)) . ' WHERE id = ' . $course)->execute();
+$db->setQuery('UPDATE #__jlms_editions SET ends_at = DATE_ADD(UTC_TIMESTAMP(), INTERVAL 2 HOUR)'
+    . ' WHERE id = ' . $targetEdition)->execute();
+$db->setQuery('UPDATE #__jlms_enrollments SET ends_at = DATE_ADD(UTC_TIMESTAMP(), INTERVAL 1 HOUR)'
+    . ' WHERE id = ' . $cosmeticTarget)->execute();
+$expiryKey = static function (int $enrollmentId) use ($db): string {
+    return (string) $db->setQuery(
+        "SELECT SHA2(CONCAT('course.expiring:', e.id, ':', COALESCE(e.ends_at, ed.ends_at)), 256)"
+        . ' FROM #__jlms_enrollments e JOIN #__jlms_editions ed ON ed.id = e.edition_id'
+        . ' WHERE e.id = ' . $enrollmentId
+    )->loadResult();
+};
+$expiryRow = static function (string $key) use ($db): ?object {
+    return $db->setQuery('SELECT * FROM #__jlms_mail_queue WHERE event_key = ' . $db->quote($key))->loadObject();
+};
+$firstKey = $expiryKey($cosmeticTarget);
+$secondKey = $expiryKey($targetEnrollment);
+$firstExpiry = $expiry->enqueueDue(1);
+$expect(
+    $firstExpiry['queued'] === 1 && $firstExpiry['failed'] === 0 && $expiryRow($firstKey) !== null
+        && $expiryRow($secondKey) === null,
+    'MAIL-04 first bounded batch selects the earliest individual deadline'
+);
+$secondExpiry = $expiry->enqueueDue(1);
+$secondRow = $expiryRow($secondKey);
+$expect(
+    $secondExpiry['queued'] === 1 && $secondExpiry['failed'] === 0 && $secondRow !== null,
+    'MAIL-04 second bounded batch advances to the edition deadline'
+);
+$expect($expiry->enqueueDue(1)['queued'] === 0, 'MAIL-04 replay does not duplicate reminders');
+$queue = new \Jlms\Component\Jlms\Administrator\Infrastructure\MailQueue($db);
+$guard = new \ReflectionMethod($queue, 'expiryEligible');
+$expect($guard->invoke($queue, $secondRow), 'MAIL-04 current reminder passes the pre-SMTP guard');
+$wrongRecipient = clone $secondRow;
+$wrongRecipient->recipient_user_id = 0;
+$expect(!$guard->invoke($queue, $wrongRecipient), 'MAIL-04 missing recipient identity is rejected');
+$db->setQuery('UPDATE #__jlms_editions SET ends_at = DATE_ADD(UTC_TIMESTAMP(), INTERVAL 3 HOUR)'
+    . ' WHERE id = ' . $targetEdition)->execute();
+$expect(!$guard->invoke($queue, $secondRow), 'MAIL-04 changed deadline invalidates the queued reminder');
+$newKey = $expiryKey($targetEnrollment);
+$expect($newKey !== $secondKey, 'MAIL-04 changed deadline has a distinct event key');
+$expect(
+    $expiry->enqueueDue(1)['queued'] === 1 && $expiryRow($newKey) !== null,
+    'MAIL-04 a new deadline can produce one new reminder'
+);
+$newRow = $expiryRow($newKey);
+$db->setQuery('UPDATE #__jlms_enrollments SET completed_at = UTC_TIMESTAMP() WHERE id = '
+    . $targetEnrollment)->execute();
+$expect(!$guard->invoke($queue, $newRow), 'MAIL-04 completed learner is rejected before SMTP');
+
 echo json_encode(['publication_review_checks' => $checks,'status' => 'passed'], JSON_THROW_ON_ERROR) . PHP_EOL;
