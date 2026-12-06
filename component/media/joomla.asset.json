@@ -4,6 +4,11 @@
   "version": "0.71.0",
   "assets": [
     {
+      "name": "com_jlms.essential",
+      "type": "style",
+      "uri": "com_jlms/essential.css"
+    },
+    {
       "name": "com_jlms.site",
       "type": "style",
       "uri": "com_jlms/site.css"
