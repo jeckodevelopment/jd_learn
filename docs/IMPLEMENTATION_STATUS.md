@@ -1,3 +1,5 @@
+**0.73.4-dev — CFG-05/06 (PR #1296 candidata):** 4/4 criteri software, tracciabilità delle otto tavole e tutte le viste DOM; ripristinato AC-132 nel catalogo, collegate le sette superfici di verifica ai gate CI, incluse prove di scala JOO-05. Sviluppo documentato candidato 82,63% (641 implementati, 5 mancanti, 117 non verificabili); collaudo manuale invariato 4,67%. CI del candidato in attesa; nessuna modifica runtime/schema/versione.
+
 **0.73.4-dev — CFG-01/02/03/04 (PR #1295 candidata):** 8/8 criteri implementativi nel perimetro 1.0.0, precedenze e preferenze, snapshot e review, classificazione errori e manuali distribuiti. Sviluppo documentato candidato 82,17% (639 implementati, 5 mancanti, 119 non verificabili); collaudo manuale invariato 4,67%. CI del candidato da verificare. Nessuna modifica schema.
 
 **0.73.3-dev — CFG-04 (PR #1294 integrata):** capitolo di ripristino nei manuali amministratore offline IT/EN distribuiti e verifica strutturale; CFG-01–04 restano parziali, nessuna promozione dei criteri. Sviluppo documentato 81,23%, collaudo manuale invariato 4,67%. Nessuna modifica PHP o schema.

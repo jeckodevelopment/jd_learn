@@ -1,3 +1,5 @@
+**CFG-05/06 — riconciliazione e gate (PR #1296):** mappa delle tavole e viste correnti, ripristino scenario AC-132 e gate strutturale dei contratti e delle verifiche tecniche. Nessuna modifica runtime, schema o versione; collaudo della candidata separato.
+
 **0.73.4-dev — CFG-01/02/03/04 (PR #1295 candidata):** PATCH compatibile. Valori ereditati e override corso, revisione policy attestati e snapshot, errori pubblici correlati e manuali offline IT/EN per tutti i ruoli. Riconciliazione software 8/8; nessuna modifica schema; CI e collaudo manuale distinti.
 
 **CFG-04 — incremento documentale (PR #1294):** manuali amministratore offline IT/EN con procedura di backup, upgrade e ripristino coerenti, test delle ancore e dei contenuti minimi. Nessuna modifica PHP, schema o versione; CFG-01–04 restano parziali, collaudo manuale separato.
