@@ -1514,6 +1514,59 @@ try {
         $db->setQuery('DELETE FROM #__jlms_mail_queue WHERE id=' . $fixtureId)->execute();
     }
 }
+// MAIL-10: bounded terminal retention preserves technical deduplication and active claims.
+$retentionQueue = new \Jlms\Component\Jlms\Administrator\Infrastructure\MailQueue($db);
+$retentionIds = [];
+try {
+    foreach (['sent', 'failed', 'skipped', 'sending', 'retry', 'pending', 'recent'] as $fixtureState) {
+        $old = gmdate('Y-m-d H:i:s', time() - 40 * 86400);
+        $recent = gmdate('Y-m-d H:i:s');
+        $record = (object) [
+            'event_key' => bin2hex(random_bytes(32)), 'template_id' => $templateId, 'course_id' => $id,
+            'recipient_user_id' => (int) $fixtureRecipient->id, 'language' => 'en-GB',
+            'recipient_email' => $fixtureRecipient->email, 'recipient_name' => 'MAIL-10 fixture',
+            'template_data' => $templateData, 'state' => $fixtureState === 'recent' ? 'failed' : $fixtureState,
+            'available_at' => $fixtureState === 'recent' ? $recent : $old, 'created_at' => $old,
+            'attempts' => 1, 'reconciliation_by' => (int) $fixtureRecipient->id,
+            'reconciliation_note' => 'Disposable private audit note',
+            'last_error' => 'Historical private error detail',
+        ];
+        $db->insertObject('#__jlms_mail_queue', $record, 'id');
+        $retentionIds[$fixtureState] = (int) $record->id;
+    }
+    $retentionBefore = [];
+    foreach ($retentionIds as $state => $rowId) {
+        $retentionBefore[$state] = $readMail($rowId);
+    }
+    if ($retentionQueue->redactExpiredAudit(30, 1) !== 1) {
+        throw new \RuntimeException('MAIL-10 retention must respect the batch limit');
+    }
+    $retentionQueue->redactExpiredAudit(30, 100);
+    foreach ($retentionIds as $state => $rowId) {
+        $row = $readMail($rowId);
+        $before = $retentionBefore[$state];
+        if (in_array($state, ['sent', 'failed', 'skipped'], true)) {
+            if (
+                $row->recipient_user_id !== null || $row->recipient_email !== '' || $row->recipient_name !== ''
+                || $row->template_data !== '{}' || $row->reconciliation_by !== null
+                || $row->reconciliation_note !== null || $row->last_error !== null
+                || $row->event_key !== $before->event_key || $row->state !== $before->state
+                || $row->attempts !== $before->attempts
+            ) {
+                throw new \RuntimeException('MAIL-10 terminal retention preserves deduplication without PII');
+            }
+        } elseif ($row != $before) {
+            throw new \RuntimeException('MAIL-10 retention must preserve live and recent records');
+        }
+    }
+    if ($retentionQueue->redactExpiredAudit(30, 100) !== 0) {
+        throw new \RuntimeException('MAIL-10 retention must be idempotent');
+    }
+} finally {
+    foreach ($retentionIds as $rowId) {
+        $db->setQuery('DELETE FROM #__jlms_mail_queue WHERE id=' . $rowId)->execute();
+    }
+}
 // CORE-19: read native scheduler records for all four routines without changing them.
 $schedulerHealth = \Jlms\Component\Jlms\Administrator\Infrastructure\SchedulerHealth::class;
 $nativeMailTask = $db->setQuery(

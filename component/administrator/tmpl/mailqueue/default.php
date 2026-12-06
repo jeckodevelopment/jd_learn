@@ -173,6 +173,7 @@ for="jlms-mail-queue-retry-confirm-<?=
        </details>
             <?php elseif (
             (string) $row->state === 'failed' && (int) $row->attempts < 5
+            && $row->recipient_masked !== ''
             && $row->diagnostic_key === 'COM_JLMS_MAIL_QUEUE_DIAGNOSTIC_TEMPLATE'
             && in_array((string) $row->template_id, ['com_jlms.enrollment.confirmed',
             'com_jlms.course.completed'], true)

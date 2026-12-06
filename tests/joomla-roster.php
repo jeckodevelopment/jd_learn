@@ -284,6 +284,10 @@ try {
         is_array($mailPage['rows']) && is_int($mailPage['total']),
         'explicit component-level audit grant allows global outbox listing'
     );
+    foreach (\Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller::templateIds() as $template) {
+        $filtered = $mailAudit->page($courseManager, ['template' => $template], 0, 10);
+        rosterExpect($filtered['filters']['template'] === $template, 'MAIL-10 accepts every canonical template filter');
+    }
     foreach ($mailPage['rows'] as $outboxRow) {
         foreach (['recipient_email','recipient_name','template_data','last_error','language'] as $sensitiveField) {
             rosterExpect(
