@@ -1,3 +1,5 @@
+**VID-01/02/03:** candidata 0.73.0-dev (#1287); collaudo Joomla su provider e browser reali distinto dalla riconciliazione software. Verificare CI candidata prima del merge.
+
 **JOO-01/03/05:** candidata conclusiva 7/7; eseguire la CI completa. Accettazione AC-14/36/37/76 (backup/restore, aggiornamento, hosting e carico reale) separata; proseguire con i residui effettivi della baseline.
 
 **CERT-01/05:** completati sul piano software (2/2 e 3/3), matrice riconciliata; verificare separatamente AC-09/47 su Joomla, incluse preferenze, consultazione, ACL, HEAD e ripetibilità. Nessun incremento percentuale: criteri già conteggiati. Proseguire con i residui effettivi della baseline.

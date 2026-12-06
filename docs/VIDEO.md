@@ -2,6 +2,10 @@
 
 # Lezioni video
 
+**Locandina locale (VID-02).** Dopo aver salvato una lezione video, caricare un JPEG, PNG o WebP come materiale privato della stessa lezione, quindi selezionarlo nel campo Locandina locale. Sono ammessi soltanto asset pronti e collegati alla lezione/versione corrente, mai URL esterni. In aula l'immagine usa la consegna inline autenticata dei materiali, senza contatti con il provider; viene mostrata mentre il player non è disponibile e nascosta quando il player è pronto. Per HTML5 è anche la locandina del player nativo. Il campo segue la copia della lezione con i suoi materiali: l'identità dell'asset resta immutabile, il collegamento è ricercato nel programma corrente. Una locandina cancellata o sostituita deve essere riselezionata o rimossa prima della pubblicazione. Le finestre dei materiali e le autorizzazioni correnti restano applicate.
+
+Il caricamento e la sostituzione del file MP4 locale aggiornano soltanto i metadati della sorgente: mantengono trascrizione editoriale, soglia della singola lezione e attività formativa alternativa già salvate nella bozza. La durata rimane derivata dal nuovo file e la revisione della sorgente viene incrementata. Le versioni pubblicate restano immutabili.
+
 ## SCR-08 — alternativa formativa interna e volontaria (lotto 26/11/2026)
 
 Nell'editor di una lezione video l'autore può selezionare **Attività formativa alternativa (facoltativa)**: una lezione **testo, documento oppure audio** già presente nella stessa bozza. La scelta predefinita è **Nessuna alternativa configurata**. Non si può indicare il video stesso, un altro video, un contenuto di un altro corso/versione né un URL esterno arbitrario. Il server valida la scelta nella transazione di salvataggio e nuovamente prima della pubblicazione; copie di moduli e versioni rimappano i riferimenti interni delle lezioni. Non serve una nuova tabella o una migrazione: il riferimento è conservato nei parametri della lezione video.

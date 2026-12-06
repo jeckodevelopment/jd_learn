@@ -10,6 +10,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Router\Route;
 use Jlms\Component\Jlms\Administrator\Application\CourseSchedule;
+use Jlms\Component\Jlms\Administrator\Application\VideoPoster;
 use Jlms\Component\Jlms\Administrator\Domain\LessonAvailability;
 use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
 use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
@@ -320,6 +321,7 @@ final class HtmlView extends BaseHtmlView
                     $lessonData = array_replace($common, ['id' => $lesson->id, 'revision' => $lesson->revision,
                         'title' => $lesson->title, 'module_id' => $lesson->module_id, 'body' => $lesson->body,
                         'audio_transcript' => $audioTranscript, 'video_transcript' => $videoTranscript,
+                        'video_poster_asset_id' => VideoPoster::selected($lessonParams),
                         'public_preview' => (int) $lesson->preview,
                         'kind' => $lesson->kind, 'required' => $lesson->required,
                         'video_alternative_lesson_id' => is_int($lessonParams['video_alternative_lesson_id'] ?? null)
@@ -418,7 +420,7 @@ final class HtmlView extends BaseHtmlView
                         ,'source_reference','privacy_hash','duration_mode','duration_seconds'
                         , 'video_alternative_lesson_id'
                         ,'duration_confirmed','video_threshold_percent','video_completion_rule'
-                        ,'audio_transcript','video_transcript'
+                        ,'audio_transcript','video_transcript','video_poster_asset_id'
                         ,'required','kind','required_lesson_ids','publish_up','publish_down'
                         ,'release_after_days','public_preview']));
                     if ($this->editorMode === 'module') {
@@ -484,6 +486,31 @@ final class HtmlView extends BaseHtmlView
                         'adapter_error' => 'COM_JLMS_VIDEO_METADATA_ADAPTER_ERROR',
                         'player_error' => 'COM_JLMS_VIDEO_METADATA_PLAYER_ERROR'])]);
             }
+            $posterField = new \SimpleXMLElement('<field name="video_poster_asset_id" type="list" '
+                . 'label="COM_JLMS_VIDEO_POSTER" description="COM_JLMS_VIDEO_POSTER_HELP" '
+                . 'showon="kind:video" filter="integer" default="0" />');
+            $posterField->addChild('option', 'COM_JLMS_VIDEO_POSTER_NONE')->addAttribute('value', '0');
+            $posterAssets = [];
+            $posterChoices = VideoPoster::choices(
+                Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class),
+                (int) $version->id,
+                (int) $editLesson
+            );
+            foreach ($posterChoices as $poster) {
+                $assetId = (int) $poster->asset_id;
+                if (isset($posterAssets[$assetId])) {
+                    continue;
+                }
+                $posterAssets[$assetId] = true;
+                $option = $posterField->addChild('option', htmlspecialchars($poster->title, ENT_XML1));
+                $option->addAttribute('value', (string) $assetId);
+            }
+            $selectedPoster = (int) ($lessonData['video_poster_asset_id'] ?? 0);
+            if ($selectedPoster > 0 && !isset($posterAssets[$selectedPoster])) {
+                $posterField->addChild('option', 'COM_JLMS_VIDEO_POSTER_INVALID')
+                    ->addAttribute('value', (string) $selectedPoster);
+            }
+            $this->lessonForm->setField($posterField);
             $this->moduleForm->bind($moduleData);
             $this->lessonForm->bind($lessonData);
             if ($editLesson) {

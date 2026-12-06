@@ -35,7 +35,7 @@ PAIRS = {
     "video.js": {
         "layout": "classroom",
         "ids": {
-            "jlms-player", "jlms-player-status", "jlms-video-region",
+            "jlms-player", "jlms-player-status", "jlms-video-region", "jlms-video-poster",
             "jlms-video-speed", "jlms-video-speed-control",
             "jlms-video-language", "jlms-video-language-control",
             "jlms-progress-meter",

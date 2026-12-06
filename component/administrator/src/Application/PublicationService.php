@@ -390,6 +390,18 @@ final class PublicationService
                     ) {
                         throw new \DomainException('COM_JLMS_PUBLICATION_UNSUPPORTED');
                     }
+                    $posterAsset = $params['video_poster_asset_id'] ?? 0;
+                    if (
+                        !is_int($posterAsset) || $posterAsset < 0
+                        || ($posterAsset > 0 && !VideoPoster::attachment(
+                            $this->db,
+                            $materialVersionId,
+                            $materialLessonId,
+                            $posterAsset
+                        ))
+                    ) {
+                        throw new \DomainException('COM_JLMS_VIDEO_POSTER_INVALID');
+                    }
                     if (
                         !is_string($lesson->provider_key) || !preg_match(
                             '/\A[a-z][a-z0-9_]{1,63}\z/D',
@@ -466,7 +478,9 @@ final class PublicationService
                     'source_sha256' => hash('sha256', (string) $lesson->source_json), 'body_sha256' =>
                          hash('sha256', (string) $lesson->body),
                     ...(($lesson->kind === 'video' && $videoAlternative > 0)
-                        ? ['video_alternative_lesson_id' => $videoAlternative] : [])];
+                        ? ['video_alternative_lesson_id' => $videoAlternative] : []),
+                    ...(($lesson->kind === 'video' && $posterAsset > 0)
+                        ? ['video_poster_asset_id' => $posterAsset] : [])];
                 $lessonSnapshot = (object) ['id' => (int) $lesson->id, 'fields_snapshot_json' => $lesson
                     ->fields_snapshot_json];
                 $this->db->updateObject('#__jlms_lessons', $lessonSnapshot, 'id');

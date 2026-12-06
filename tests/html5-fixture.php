@@ -8,12 +8,37 @@ $root = realpath($argv[1] ?? "");
 if (!$root || getenv("JLMS_TEST_DISPOSABLE") !== "1") {
     throw new \RuntimeException("Disposable Joomla site required.");
 }
-// Set fixture plugin state before Joomla caches its enabled-plugin list.
+$mode = $argv[2] ?? "";
 // The retained-data mode must not alter state, so it can detect upgrade regressions.
-if (($argv[2] ?? "") !== "retained") {
+if ($mode !== "retained") {
     $fixtureDb = new \PDO(getenv("JLMS_TEST_DSN"), getenv("JLMS_TEST_USER"), getenv("JLMS_TEST_PASSWORD"), [
         \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
     ]);
+
+    // These actions must not run the fixture bootstrap, which also changes params.
+    if ($mode === "snapshot-params") {
+        $params = $fixtureDb
+            ->query("SELECT params FROM joomla_extensions WHERE type='component' AND element='com_jlms'")
+            ->fetchColumn();
+        if (!is_string($params)) {
+            throw new \RuntimeException("Fixture component parameters missing");
+        }
+        echo json_encode($params, JSON_THROW_ON_ERROR);
+        exit(0);
+    }
+    if ($mode === "restore-params") {
+        $params = json_decode($argv[3] ?? "", false, 16, JSON_THROW_ON_ERROR);
+        if (!is_string($params)) {
+            throw new \RuntimeException("Invalid fixture component parameter snapshot");
+        }
+        $statement = $fixtureDb->prepare(
+            "UPDATE joomla_extensions SET params=? WHERE type='component' AND element='com_jlms'",
+        );
+        $statement->execute([$params]);
+        exit(0);
+    }
+
+    // Set fixture plugin state before Joomla caches its enabled-plugin list.
     $fixtureDb->exec("UPDATE joomla_extensions SET enabled=1 WHERE type='plugin' AND folder='jlmsvideo'");
     $fixtureDb->exec(
         "UPDATE joomla_extensions SET " .
@@ -44,7 +69,7 @@ if (($argv[2] ?? "") !== "retained") {
         "video_delivery_mode" => "php_bounded",
         "video_max_mib" => 250,
     ];
-    if (($argv[2] ?? "") === "") {
+    if ($mode === "") {
         $params["material_scan_required"] = 0;
     }
     $params["video_external_policy"] = "blocked";
@@ -107,7 +132,6 @@ $app->loadIdentity($container->get(UserFactoryInterface::class)->loadUserById($u
 $component = $app->bootComponent("com_jlms");
 $factory = $component->getMVCFactory();
 
-$mode = $argv[2] ?? "";
 $fixturePath = dirname($root) . "/html5-fixture.json";
 $learningFixture = json_decode(
     file_get_contents(dirname($root) . "/learning-fixture.json"),
@@ -147,6 +171,9 @@ if ($mode !== "") {
                 "revision" => (int) $row->revision,
                 "module_id" => (int) $row->module_id,
                 "title" => "Local lesson edited",
+                "video_transcript" => "<p>Edited transcript</p>",
+                "video_threshold_percent" => "90",
+                "video_poster_asset_id" => $argv[3] ?? 0,
                 "kind" => "video",
                 "required" => "1",
                 "body" => "",
@@ -157,7 +184,10 @@ if ($mode !== "") {
             ]);
     } elseif ($mode === "configure") {
         $changes = json_decode($argv[3] ?? "{}", true, 16, JSON_THROW_ON_ERROR);
-        $allowed = ["material_scan_required", "material_clamd_socket", "video_storage_root", "video_max_mib"];
+        $allowed = [
+            "material_scan_required", "material_clamd_socket", "video_storage_root",
+            "video_max_mib", "material_storage_root", "material_php_delivery",
+        ];
         if (array_diff(array_keys($changes), $allowed)) {
             throw new \RuntimeException("Unapproved fixture option");
         }
@@ -254,6 +284,11 @@ if ($mode !== "") {
         [
             "lesson" => $row,
             "asset" => $asset,
+            "poster_candidates" => \Jlms\Component\Jlms\Administrator\Application\VideoPoster::choices(
+                $db,
+                $version,
+                $lesson,
+            ),
             "version" => $db->setQuery("SELECT * FROM #__jlms_course_versions WHERE id=" . $version)->loadObject(),
         ],
         JSON_THROW_ON_ERROR,
@@ -300,6 +335,8 @@ $lesson = $authoring->saveLesson(
         "id" => 0,
         "module_id" => $module,
         "title" => "Local lesson",
+        "video_transcript" => "<p>Initial transcript</p>",
+        "video_threshold_percent" => "85",
         "kind" => "video",
         "required" => "1",
         "body" => "",

@@ -193,7 +193,8 @@ final class CurriculumService
     /** @return list<object> */
     private function publicationAttachments(int $versionId): array
     {
-        $query = $this->db->createQuery()->select(('f.status, f.scan_json, a.id, a.lesson_id, a.state, a.preview, '
+        $query = $this->db->createQuery()->select(('f.status, f.scan_json, f.storage, f.mime_type, '
+            . 'a.id, a.asset_id, a.lesson_id, a.state, a.preview, '
             . 'a.publish_up, a.publish_down'))
             ->from($this->db->quoteName('#__jlms_attachments', 'a'))
             ->innerJoin($this->db->quoteName('#__jlms_assets', 'f') . ' ON f.id = a.asset_id')
@@ -753,6 +754,11 @@ final class CurriculumService
         } elseif ($kind !== 'video' && $thresholdSubmitted && $input['video_threshold_percent'] !== '') {
             throw new \DomainException('COM_JLMS_INVALID_INPUT');
         }
+        $posterId = array_key_exists('video_poster_asset_id', $input)
+            ? self::id($input['video_poster_asset_id'], true) : null;
+        if ($kind !== 'video' && $posterId > 0) {
+            throw new \DomainException('COM_JLMS_VIDEO_POSTER_INVALID');
+        }
         $alternativeLessonId = self::id($input['video_alternative_lesson_id'] ?? 0, true);
         if ($kind !== 'video' && $alternativeLessonId !== 0) {
             throw new \DomainException('COM_JLMS_VIDEO_ALTERNATIVE_INVALID');
@@ -778,6 +784,7 @@ final class CurriculumService
             $transcript,
             $requiredLessons,
             $alternativeLessonId,
+            $posterId,
             $thresholdSubmitted,
             $threshold
 ): int {
@@ -862,6 +869,9 @@ final class CurriculumService
                     $fields['params_json'] = json_encode($params, JSON_THROW_ON_ERROR);
                 }
                 $fields = self::withVideoAlternative($fields, $alternativeLessonId);
+                $oldParams = json_decode((string) $lesson->params_json, true, 16, JSON_THROW_ON_ERROR);
+                $effectivePoster = $posterId ?? VideoPoster::selected($oldParams);
+                $fields = $this->withVideoPoster($fields, $versionId, $id, $effectivePoster);
                 $this->update('lessons', $lesson, $fields, $actor);
             } else {
                 if ($fields['kind'] === 'video' && $threshold !== null) {
@@ -873,6 +883,7 @@ final class CurriculumService
                     $fields['params_json'] = json_encode($params, JSON_THROW_ON_ERROR);
                 }
                 $fields = self::withVideoAlternative($fields, $alternativeLessonId);
+                $fields = $this->withVideoPoster($fields, $versionId, 0, $posterId ?? 0);
                 $fields = array_replace($fields, LessonAvailability::normalize($input['publish_up'] ??
                      null, $input['publish_down'] ?? null, $timezone));
                 $fields['release_after_days'] =
@@ -920,6 +931,25 @@ final class CurriculumService
             $params['video_alternative_lesson_id'] = $alternativeLessonId;
         } else {
             unset($params['video_alternative_lesson_id']);
+        }
+        $fields['params_json'] = json_encode($params, JSON_THROW_ON_ERROR);
+        return $fields;
+    }
+
+    /** Select an immutable asset only through a private image attachment of this lesson. */
+    private function withVideoPoster(array $fields, int $versionId, int $lessonId, int $assetId): array
+    {
+        if ($fields['kind'] !== 'video') {
+            return $fields;
+        }
+        if ($assetId > 0 && !VideoPoster::attachment($this->db, $versionId, $lessonId, $assetId)) {
+            throw new \DomainException('COM_JLMS_VIDEO_POSTER_INVALID');
+        }
+        $params = json_decode((string) $fields['params_json'], true, 16, JSON_THROW_ON_ERROR);
+        if ($assetId > 0) {
+            $params['video_poster_asset_id'] = $assetId;
+        } else {
+            unset($params['video_poster_asset_id']);
         }
         $fields['params_json'] = json_encode($params, JSON_THROW_ON_ERROR);
         return $fields;

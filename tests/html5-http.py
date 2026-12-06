@@ -1,6 +1,8 @@
 """Native MP4 upload and Joomla access checks using protected PHP byte delivery."""
 from pathlib import Path
 from html.parser import HTMLParser
+from html import unescape
+from base64 import b64decode
 from urllib.request import build_opener,HTTPCookieProcessor,Request
 from urllib.error import HTTPError
 from urllib.parse import urljoin,urlencode
@@ -39,6 +41,10 @@ def request(http,path,fields=None,expected=200,headers=None,method=None,data=Non
  if status!=expected:raise RuntimeError('HTTP '+str(status)+' expected '+str(expected)+' for '+path+'; '+re.sub(r'<[^>]+>',' ',body.decode('utf-8',errors='replace'))[-2000:])
  return url,body,result_headers
 
+# Preserve the shared Joomla settings for the retained-data checks after this suite.
+params_snapshot=command('snapshot-params')
+original_params=json.loads(json.loads(params_snapshot) or '{}')
+
 log=open(root.parent/'html5-http.log','w+')
 server=subprocess.Popen(['php','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
 scanner=None
@@ -56,6 +62,23 @@ def upload(name,content,expected=200,no_token=False):
  parts.append(('--'+boundary+'\r\nContent-Disposition: form-data; name="jform[upload]"; filename="'+name+'"\r\nContent-Type: video/mp4\r\n\r\n').encode()+content+b'\r\n')
  parts.append(('--'+boundary+'--\r\n').encode())
  return request(admin,urljoin(url,form['action']),data=b''.join(parts),headers={'Content-Type':'multipart/form-data; boundary='+boundary},expected=expected)
+def materials_page():
+ return request(admin,'/administrator/index.php?option=com_jlms&view=materials&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&material_scope='+str(fixture['lesson_id']))
+def upload_poster(content):
+ url,body,_=materials_page()
+ form=next(f for f in Page(body.decode()).forms if f['id']=='jlms-material-upload')
+ fields=form['fields']|{'jform[title]':'Private poster','jform[description]':'','jform[lesson_id]':str(fixture['lesson_id']),'jform[replace_id]':'0','jform[preview]':'0','jform[publish_up]':'','jform[publish_down]':''}
+ boundary='JDPoster'+uuid.uuid4().hex
+ parts=[]
+ for key,value in fields.items():
+  parts.append(('--'+boundary+'\r\nContent-Disposition: form-data; name="'+key+'"\r\n\r\n'+str(value)+'\r\n').encode())
+ parts.append(('--'+boundary+'\r\nContent-Disposition: form-data; name="jform[upload]"; filename="poster.png"\r\nContent-Type: image/png\r\n\r\n').encode()+content+b'\r\n')
+ parts.append(('--'+boundary+'--\r\n').encode())
+ return request(admin,urljoin(url,form['action']),data=b''.join(parts),headers={'Content-Type':'multipart/form-data; boundary='+boundary})
+def scan_poster(attachment):
+ url,body,_=materials_page()
+ form=next(f for f in Page(body.decode()).forms if f['fields'].get('task')=='material.scan' and f['fields'].get('jform[id]')==str(attachment))
+ return request(admin,urljoin(url,form['action']),fields=form['fields'])
 def login(http,username):
  u,b,_=request(http,'/index.php?option=com_users&view=login');page=Page(b.decode());form=next(f for f in page.forms if 'username'in f['fields'] and 'password'in f['fields'])
  fields=form['fields']|{'username':username,'password':'Ci-only-Learner-Password-2026'}
@@ -78,7 +101,20 @@ try:
  expect(first['lesson']['duration_ms']==10000 and asset['mime_type']=='video/mp4','real ffprobe detected the duration and media type')
  expect(asset['status']=='ready' and json.loads(asset['scan_json'])['result']=='not_configured','scanner absence is explicit')
  expect(asset['sha256']==hashlib.sha256(source.read_bytes()).hexdigest(),'stored video hash verified')
- command('edit');edited=state();expect(edited['lesson']['media_asset_id']==first['lesson']['media_asset_id']and edited['lesson']['duration_ms']==10000 and edited['lesson']['source_revision']==first['lesson']['source_revision'],'ordinary edits ignore forged asset/duration fields and preserve the server source')
+ initial_params=json.loads(first['lesson']['params_json'])
+ expect(initial_params['video_threshold_basis_points']==8500 and 'Initial transcript' in initial_params['video_transcript'],'initial upload preserves editorial threshold and transcript')
+ # Reuse the material suite's root so both existing files and the poster survive the upgrade.
+ poster_root=Path(original_params.get('material_storage_root') or root.parent/'html5-materials')
+ poster_root.mkdir(mode=0o700,exist_ok=True)
+ command('configure',json.dumps({'material_storage_root':str(poster_root),'material_php_delivery':1,'material_scan_required':0}))
+ poster_bytes=b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMQMgkDAAD4AJ3MaiF4AAAAAElFTkSuQmCC')
+ upload_poster(poster_bytes)
+ poster=next(p for p in state()['poster_candidates'] if p['title']=='Private poster')
+ invalid=subprocess.run(['php',str(script),str(root),'edit','2147483647'],capture_output=True,text=True)
+ expect(invalid.returncode!=0 and not json.loads(state()['lesson']['params_json']).get('video_poster_asset_id'),'forged poster rejected')
+ command('edit',poster['asset_id'])
+ edited=state()
+ expect(edited['lesson']['media_asset_id']==first['lesson']['media_asset_id']and edited['lesson']['duration_ms']==10000 and edited['lesson']['source_revision']==first['lesson']['source_revision'],'ordinary edits ignore forged asset/duration fields and preserve the server source')
  # LES-03/04: bad roots and over-limit replacements leave the existing source intact.
  for bad_root in ['',str(root/'images')]:
   command('configure',json.dumps({'video_storage_root':bad_root}))
@@ -91,6 +127,10 @@ try:
  upload('lesson-v2.mp4',replacement.read_bytes());current=state();new_key=current['asset']['storage_key'];movie=replacement.read_bytes()
  expect(new_key!=old_key and (Path(fixture['video_root'])/old_key).read_bytes()==source.read_bytes(),'replacement retains the original immutable blob')
  expect(current['lesson']['source_revision']>first['lesson']['source_revision'],'replacement increments the source revision')
+ current_params=json.loads(current['lesson']['params_json'])
+ expect(current_params['video_threshold_basis_points']==9000 and 'Edited transcript' in current_params['video_transcript'],'replacement preserves edited threshold and transcript')
+ expect(current_params['video_poster_asset_id']==int(poster['asset_id']),'replacement preserves the selected poster')
+ expect(current_params['local_video']['sha256']==current['asset']['sha256'],'replacement refreshes file-derived metadata')
  # Mandatory unavailable scanning must block publication; a later clean scan can promote the same immutable file.
  command('configure',json.dumps({'material_scan_required':1,'material_clamd_socket':str(root.parent/'missing-html5-clamd.sock')}))
  _,scan_page,_=admin_page();scan_form=next(f for f in Page(scan_page.decode()).forms if f['fields'].get('task')=='videofile.scan')
@@ -108,6 +148,7 @@ try:
  _,scan_page,_=admin_page();scan_form=next(f for f in Page(scan_page.decode()).forms if f['fields'].get('task')=='videofile.scan')
  request(admin,urljoin(base,scan_form['action']),fields=scan_form['fields'])
  expect(state()['asset']['status']=='ready' and json.loads(state()['asset']['scan_json'])['result']=='clean','clean protocol scan promotes the private video')
+ scan_poster(poster['id'])
  command('publish');published=state();stamp=published['version']['structure_hash'];version_revision=published['version']['revision']
  # Published replacements must not be accepted even with a real upload and a valid native token.
  _,admin_html,_=admin_page();expect('id="jlms-video-upload-' not in admin_html.decode(),'published lesson exposes no upload form')
@@ -117,6 +158,12 @@ try:
  expect(after_scan['version']['structure_hash']==stamp and after_scan['version']['revision']==version_revision,'security rescan leaves teaching version and hash immutable')
  login(student,'cilearnerhttp');u,b,_=request(student,'/index.php?option=com_jlms&view=course&id='+str(fixture['course_id']))
  form=next(f for f in Page(b.decode()).forms if f['id']=='jlms-start-form');classroom,b,_=request(student,urljoin(u,form['action']),fields=form['fields']);html=b.decode()
+ poster_match=re.search(r'<img id="jlms-video-poster"[^>]*src="([^"]+)"',html)
+ expect(poster_match is not None,'authorized classroom shows local poster')
+ poster_url=unescape(poster_match.group(1))
+ _,poster_body,poster_headers=request(student,poster_url)
+ expect(poster_body==poster_bytes and poster_headers['Content-Type'].startswith('image/png'),'protected poster returns original image bytes')
+ request(guest,poster_url,expected=401)
  expect('id="jlms-video-region"'in html and new_key not in html and 'task=media.stream'not in html,'classroom contains no physical key or media URL before explicit load')
  config=None
  for block in re.findall(r'<script[^>]*>(.*?)</script>',html,re.S):
@@ -129,7 +176,10 @@ try:
  _,body,_=request(student,config['urls']['playback'],fields=fields);grant=json.loads(body)['data'];media=grant['options']['url']
  expect(new_key not in media and 'media.stream'in media,'descriptor uses a protected controller rather than a storage URL')
  request(guest,media,expected=401)
- other=client();login(other,'cilearnerother');request(other,media,expected=404)
+ other=client()
+ login(other,'cilearnerother')
+ request(other,media,expected=404)
+ request(other,poster_url,expected=404)
  _,body,headers=request(student,media,headers={'Range':'bytes=0-31'},expected=206)
  expect(body==movie[:32] and headers['Content-Range']=='bytes 0-31/'+str(len(movie)),'bounded PHP delivery supports exact single ranges')
  expect(headers['Content-Type']=='video/mp4'and headers['Content-Disposition'].startswith('inline')and 'no-store'in headers['Cache-Control'],'protected inline headers')
@@ -149,6 +199,7 @@ try:
  _,body,_=request(student,protected,method='HEAD');expect(body==b'','protected PHP HEAD sends no body')
  subprocess.run(['php',str(Path(__file__).with_name('joomla-learning.php')),str(root),'revoke',str(fixture['http_user_id']),str(fixture['group_id'])],check=True,capture_output=True)
  request(student,protected,headers={'Range':'bytes=64-95'},expected=403)
+ request(student,poster_url,expected=403)
  subprocess.run(['php',str(Path(__file__).with_name('joomla-learning.php')),str(root),'grant',str(fixture['http_user_id']),str(fixture['group_id'])],check=True,capture_output=True)
  _,body,_=request(student,protected,headers={'Range':'bytes=64-95'},expected=206);expect(body==movie[64:96],'restored entitlement resumes with the same browser session')
  # Loading and ranges do not award progress. Ordered, wall-time-bounded samples still govern completion.
@@ -169,3 +220,6 @@ finally:
   try:process.wait(timeout=5)
   except subprocess.TimeoutExpired:process.kill();process.wait()
  log.close()
+ command('restore-params',params_snapshot)
+ if command('snapshot-params')!=params_snapshot:
+  raise RuntimeError('HTML5 suite did not restore the Joomla component settings')

@@ -803,8 +803,19 @@ final class LearningService
         // Show only a configured internal alternative from the active version.
         // A locked/scheduled target is not advertised, including its title.
         $videoAlternative = null;
+        $videoPosterAttachment = 0;
         if (!$blocker && !$scheduleBlocked && $lesson->kind === 'video') {
             $params = json_decode((string) ($lesson->params_json ?? '{}'), true, 16, JSON_THROW_ON_ERROR);
+            $posterAsset = VideoPoster::selected($params);
+            if ($posterAsset > 0) {
+                $videoPosterAttachment = VideoPoster::attachment(
+                    $this->db,
+                    $versionId,
+                    (int) $lesson->id,
+                    $posterAsset,
+                    true
+                );
+            }
             $alternativeId = is_array($params) ? ($params['video_alternative_lesson_id'] ?? 0) : 0;
             if (is_int($alternativeId) && $alternativeId > 0 && $alternativeId !== (int) $lesson->id) {
                 foreach ($outline as $entry) {
@@ -836,6 +847,7 @@ final class LearningService
                 'completion_rule' => $lesson->completion_rule,
                 'resume_ms' => (int) ($lesson->resume_ms ?? 0), 'audio_transcript' => $audioTranscript,
                 'video_transcript' => $videoTranscript,
+                'video_poster_attachment_id' => $videoPosterAttachment,
                 'body' => CoursePresentation::html(\Joomla\CMS\Filter\InputFilter::getInstance([], [], 1, 1)
                     ->clean((string) ($lesson->body ?? ''), 'HTML')),
                 'custom_fields' => $customFields],

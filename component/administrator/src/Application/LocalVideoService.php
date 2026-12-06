@@ -113,6 +113,16 @@ final class LocalVideoService
                 , 'modified_by' => (int) $actor->id,
                 'created_at' => $now, 'modified_at' => $now]);
             $this->db->insertObject('#__jlms_assets', $asset, 'id');
+            // The uploaded file owns source metadata, not the editorial lesson settings.
+            $previous = json_decode((string) $l->params_json, true, 16, JSON_THROW_ON_ERROR);
+            $params = array_intersect_key($previous, array_flip([
+                'video_transcript',
+                'video_threshold_basis_points',
+                'video_alternative_lesson_id',
+                'video_poster_asset_id',
+            ]));
+            $params['video_duration_confirmed'] = true;
+            $params['local_video'] = $metadata;
             $update = (object) ['id' => $lesson, 'media_asset_id' => (int) $asset->id, 'duration_ms' =>
                  $staged['duration_ms'],
                 'source_json' => json_encode([
@@ -122,8 +132,7 @@ final class LocalVideoService
                     'asset_sha256' => $asset->sha256,
                     'options' => []
                 ], JSON_THROW_ON_ERROR),
-                'params_json' => json_encode(['video_duration_confirmed' => true, 'local_video' =>
-                     $metadata], JSON_THROW_ON_ERROR),
+                'params_json' => json_encode($params, JSON_THROW_ON_ERROR),
                 'source_revision' => (int) $l->source_revision + 1, 'revision' => (int) $l->revision + 1,
                 'modified_by' => (int) $actor->id, 'modified_at' => $now];
             $this->db->updateObject('#__jlms_lessons', $update, 'id');

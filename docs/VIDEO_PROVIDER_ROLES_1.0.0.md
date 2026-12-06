@@ -62,3 +62,7 @@ Per l'inventario dei 40 scenari, le verifiche di installazione pulita, upgrade c
 ## Protezioni di fruizione EDGE-12/14
 
 I grant sono verificati rispetto al provider richiesto e alla revisione della sorgente. Stream richiede una scadenza esplicita compatibile con il termine di accesso; un claim `downloadable` presente deve essere esattamente `false` (anche `null` è rifiutato). A ogni rinnovo vengono ricontrollate autorizzazione e protezione remota. Un provider mancante, disabilitato o non conforme non consente fallback pubblico, nuove sessioni, avanzamento o completamento implicito. I test automatizzati usano un provider simulato; il collaudo con Stream reale rimane distinto.
+
+## Locandina locale e responsabilità condivise (VID-01/02/03)
+
+La locandina è un asset privato associato alla lezione/versione, non una capacità del provider né una sorgente di tracking. Il componente valida selezione e accesso, la mostra prima della disponibilità del player e la nasconde quando pronto senza alterare i controlli nativi. Per HTML5 la locandina può essere impostata anche sull'elemento video. La sostituzione MP4 aggiorna i soli metadati sorgente e conserva i parametri editoriali. Le capacità opzionali effettive rimangono soggette al provider e al collaudo con sorgenti reali.

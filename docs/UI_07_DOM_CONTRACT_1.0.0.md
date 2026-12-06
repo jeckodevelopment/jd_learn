@@ -56,3 +56,5 @@ Nessun modulo Joomla è distribuito come parte del package base (il manifest `pa
 I selector CSS A (`#jlms-courses .jlms-course-card`) e B (`#jlms-dashboard .jlms-my-course`) rimangono indipendenti, senza rimozione di hook preesistenti. Una modifica incompatibile a ID, classi o `data-*` richiede prima la strategia di alias/migrazione, l'aggiornamento della mappa e della guida, nonché un changelog e una versione contrattuale esplicita. Un override di template non può aggirare ACL, CSRF o accesso alle risorse private.
 
 **Implementazione del contratto DOM:** le 17 mappe di vista, i quattro partial, le dipendenze di inclusione, le personalizzazioni indipendenti e i casi negativi di collisione sono coperti da test automatici. **Accettazione Joomla ancora aperta:** verificare su template reali le varianti condizionali, componenti e moduli insieme, browser/mobile, CSS nel contesto della cascata e accessibilità con gli scenari AC-34 e AC-93. Non attribuire a queste verifiche statiche un risultato manuale o una certificazione WCAG.
+
+- Aggiunta compatibile: `#jlms-video-poster` opzionale nell'aula, non modifica gli identificatori esistenti.

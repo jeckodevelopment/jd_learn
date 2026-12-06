@@ -10,6 +10,7 @@ const elements = Object.fromEntries(['#jlms-player-status','#jlms-player','#jlms
   .map(k => [k, {textContent:'',addEventListener(){},replaceChildren(){}}]));
 elements['#jlms-video-language']={value:'',options:[],addEventListener(){},removeEventListener(){},replaceChildren(){this.options=[];},append(option){this.options.push(option);}};
 elements['#jlms-youtube-finish']={hidden:true};
+elements['#jlms-video-poster']={hidden:false};
 const root = {querySelector:k=>elements[k]};
 let calls = 0;
 const config = {policy:'site_consent',provider:'youtube',enrollment:1,lesson:2,token:'csrf',
@@ -80,11 +81,14 @@ const automatic = new VideoLesson({...config, policy:'site_consent'}, root, unde
 });
 await automatic.start();
 assert.deepEqual(startup, []);
+assert.equal(elements['#jlms-video-poster'].hidden,false,'Local poster remains visible before provider consent');
 automatic.config.policy = 'embed';
 await automatic.start();
 assert.deepEqual(startup, ['/playback','https://school.example/media/plg_jlmsvideo_youtube/js/player.js']);
 assert.equal(automatic.stopped, false);
+assert.equal(elements['#jlms-video-poster'].hidden,true,'Provider controls are not covered by the poster');
 await automatic.stop(false);
+assert.equal(elements['#jlms-video-poster'].hidden,false,'Poster returns on teardown');
 // Regression PR #573: reopening a completed lesson must never seek to its
 // persisted last position; a partially watched lesson still resumes normally.
 for (const [completed, expectedSeeks] of [[true, []], [false, [3000]]]) {

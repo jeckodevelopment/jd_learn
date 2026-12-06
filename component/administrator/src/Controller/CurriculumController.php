@@ -138,7 +138,8 @@ class CurriculumController extends BaseController
                     'COM_JLMS_PREREQUISITE_CYCLE'
                     , 'COM_JLMS_PUBLICATION_EMPTY', 'COM_JLMS_PUBLICATION_UNSUPPORTED'
                     , 'COM_JLMS_PUBLICATION_PLUGIN_REQUIRED', 'COM_JLMS_WORKFLOW_REJECTED'
-                    , 'COM_JLMS_MATERIAL_NOT_READY', 'COM_JLMS_TEACHER_INVALID', 'COM_JLMS_COURSE_IMAGE_INVALID'
+                    , 'COM_JLMS_MATERIAL_NOT_READY', 'COM_JLMS_TEACHER_INVALID', 'COM_JLMS_COURSE_IMAGE_INVALID',
+                    'COM_JLMS_VIDEO_POSTER_INVALID'
                     , 'COM_JLMS_COURSE_IMAGE_ALT_REQUIRED', 'COM_JLMS_CALENDAR_INVALID'
                     , 'COM_JLMS_CALENDAR_RANGE', 'COM_JLMS_CALENDAR_DST'];
             $this->setMessage(Text::_(in_array($key, $known, true) ? $key : 'COM_JLMS_INVALID_INPUT'), 'error');
