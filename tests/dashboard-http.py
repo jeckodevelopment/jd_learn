@@ -112,6 +112,41 @@ try:
   return code,headers,body
  empty=client()
  login(empty,'cidashboardempty')
+ # UI-05: each personal view supports an independent native override, and a
+ # shared partial can be overridden without copying its calling layout.
+ template_root=root/'templates/cassiopeia/html/com_jlms'
+ source_root=root/'components/com_jlms/tmpl'
+ def override_file(relative):
+  path=template_root/relative
+  if path.exists():raise RuntimeError('Refusing to overwrite an existing template override: '+str(path))
+  path.parent.mkdir(parents=True,exist_ok=True)
+  path.write_text((source_root/relative).read_text()+'\n<!-- ui05-native-override -->\n')
+  return path
+ for view,root_id in [('dashboard','jlms-dashboard'),('mycourses','jlms-my-courses'),
+                      ('mycertificates','jlms-my-certificates-view'),('preferences','jlms-preferences-view')]:
+  path=override_file(view+'/default.php')
+  try:
+   url='/index.php?option=com_jlms&view='+view+'&lang=en&limit=50&limitstart=0'
+   _,rendered,headers=request(student,url)
+   expect('<!-- ui05-native-override -->' in rendered and root_id in Page(rendered).ids,
+    'UI-05: standalone native personal layout '+view)
+   expect('no-store' in headers.get('Cache-Control',''),'UI-05: private override retains no-store')
+   request(guest,url,expected=401)
+   if view=='mycourses':
+    expect(f['active'] in enrollments(rendered) and f['other_enrollment'] not in enrollments(rendered),
+     'UI-05: override retains owner-only history')
+    _,other,_=request(empty,url)
+    expect(not enrollments(other),'UI-05: independent user cannot obtain owner history')
+  finally:
+   path.unlink()
+ path=override_file('dashboard/_courses.php')
+ try:
+  _,rendered,_=request(student,dashboard+'&limit=50&limitstart=0')
+  expect('<!-- ui05-native-override -->' in rendered and f['active'] in enrollments(rendered),
+   'UI-05: native standalone shared partial override')
+  request(guest,dashboard,expected=401)
+ finally:
+  path.unlink()
  private_cases=0
  matrix_failures=[]
  def matrix_check(ok,message):
