@@ -41,8 +41,8 @@ assert "COM_JLMS_COURSE_DELIVERY_SUSPENDED" in detail
 assert "COM_JLMS_PATHWAY_COURSE_RESTRICTED" in detail
 assert "'delivery_suspended' => $deliverySuspended" in service
 assert "task=enrollment.start" not in detail and 'task=enrollment.start' not in catalog
-assert '#jlms-pathway .jlms-pathway-timeline' in css
-assert '#jlms-pathways .jlms-pathway-card__cover' in css
+assert ':where(#jlms-pathway) .jlms-pathway-timeline' in css
+assert ':where(#jlms-pathways) .jlms-pathway-card__cover' in css
 metadata=ET.parse(root/'component/site/tmpl/pathway/default.xml').getroot()
 assert metadata.find("./fields[@name='request']/fieldset/field[@name='id']") is not None
 for lang in ('it-IT','en-GB'):
