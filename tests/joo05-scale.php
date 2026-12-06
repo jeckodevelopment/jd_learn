@@ -1,8 +1,8 @@
 <?php
 
-declare(strict_types=1);
-
 /** JOO-05: representative data volume in the disposable schema only. */
+
+declare(strict_types=1);
 
 if (
     getenv('JLMS_TEST_DISPOSABLE') !== '1'
@@ -74,7 +74,10 @@ try {
     }
     $expect((int) $db->query('SELECT COUNT(*) FROM ci_jlms_courses')->fetchColumn() === 500, '500 courses');
     $expect((int) $db->query('SELECT COUNT(*) FROM ci_jlms_subjects')->fetchColumn() === 10000, '10000 subjects');
-    $expect((int) $db->query('SELECT COUNT(*) FROM ci_jlms_enrollments')->fetchColumn() === 100000, '100000 enrollments');
+    $expect(
+        (int) $db->query('SELECT COUNT(*) FROM ci_jlms_enrollments')->fetchColumn() === 100000,
+        '100000 enrollments'
+    );
 
     $owner = $firstUser + 4321;
     // Same owner filter, joins and ordering as DashboardService::query.
