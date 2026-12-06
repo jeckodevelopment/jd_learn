@@ -118,7 +118,8 @@ try:
  source_root=root/'components/com_jlms/tmpl'
  def override_file(relative):
   path=template_root/relative
-  if path.exists():raise RuntimeError('Refusing to overwrite an existing template override: '+str(path))
+  if path.exists():
+   raise RuntimeError('Refusing to overwrite an existing template override: '+str(path))
   path.parent.mkdir(parents=True,exist_ok=True)
   path.write_text((source_root/relative).read_text()+'\n<!-- ui05-native-override -->\n')
   return path
