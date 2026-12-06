@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SECTIONS = ("video", "mail", "certificates", "security", "recovery")
+SECTIONS = ("video", "mail", "certificates", "security", "recovery", "author", "learner", "acl", "hosting", "overrides")
 class Manual(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -34,4 +34,14 @@ for language in ("it-IT", "en-GB"):
     recovery = body.split('<article id="operations-recovery">', 1)[1].split('</article>', 1)[0]
     for marker in ("database", "Scheduler", "checksum", "secret", "SQL", "Cloudflare Stream", "HTML5"):
         assert marker.lower() in recovery.lower(), (language, marker)
-print("DOC-02/CFG-04: five matching offline IT/EN chapters, valid anchors and recovery guidance")
+    for section, markers in {
+        "acl": ("core.manage", "core.execute.transition", "jlms.enrollments.manage", "jlms.certificates.revoke"),
+        "hosting": ("PHP 8.3", "MySQL 8.0.13", "MariaDB 10.6", "Scheduler", "Cloudflare Stream", "HTML5"),
+        "overrides": ("html/com_jlms/", "--jlms-color-primary", "CSRF", "WAM"),
+        "author": ("quiz", "video"),
+        "learner": ("quiz", "video"),
+    }.items():
+        chapter = body.split(f'<article id="operations-{section}">', 1)[1].split('</article>', 1)[0]
+        for marker in markers:
+            assert marker.lower() in chapter.lower(), (language, section, marker)
+print("DOC-02/CFG-04: ten matching offline IT/EN chapters, valid anchors and role/hosting/ACL guidance")
