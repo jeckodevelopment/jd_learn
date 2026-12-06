@@ -262,7 +262,7 @@ La specifica vincolante per la **1.0.0** è [MAIL_TEMPLATES_1.0.0_APPROVED.md](M
 
 ## MAIL-E — catalogo tipizzato delle variabili effettivamente disponibili
 
-Il registro read-only `MailTemplateVariableCatalog::forTemplate($templateId, $language)` legge l'elenco dei tag direttamente da `MailTemplateInstaller::tagsFor()` e restituisce per ogni segnaposto **tipo** e **descrizione IT/EN**. I test PHP assicurano che ogni segnaposto registrato in ogni template abbia una descrizione in entrambe le lingue e che l'elenco dei tag non diverga da quello nativo Joomla. Questo è un primo incremento infrastrutturale: **non aggiunge ancora variabili nei payload e non espone automaticamente una guida nella schermata amministrativa Joomla**.
+Il registro read-only `MailTemplateVariableCatalog::forTemplate($templateId)` legge l'elenco dei tag direttamente da `MailTemplateInstaller::tagsFor()` e restituisce per ogni segnaposto **tipo** e **chiave della descrizione**. La vista risolve la chiave tramite `Text::_()` nei cataloghi Joomla IT/EN, consentendo anche Language Overrides senza modificare il package. I test PHP assicurano che ogni segnaposto registrato in ogni template abbia una descrizione in entrambe le lingue e che l'elenco dei tag non diverga da quello nativo Joomla. Questo è un primo incremento infrastrutturale: **non aggiunge ancora variabili nei payload e non espone automaticamente una guida nella schermata amministrativa Joomla**.
 
 ### Riferimento per gli amministratori (template attualmente registrati)
 
