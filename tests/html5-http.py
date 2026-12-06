@@ -41,6 +41,10 @@ def request(http,path,fields=None,expected=200,headers=None,method=None,data=Non
  if status!=expected:raise RuntimeError('HTTP '+str(status)+' expected '+str(expected)+' for '+path+'; '+re.sub(r'<[^>]+>',' ',body.decode('utf-8',errors='replace'))[-2000:])
  return url,body,result_headers
 
+# Preserve the shared Joomla settings for the retained-data checks after this suite.
+params_snapshot=command('snapshot-params')
+original_params=json.loads(json.loads(params_snapshot) or '{}')
+
 log=open(root.parent/'html5-http.log','w+')
 server=subprocess.Popen(['php','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
 scanner=None
@@ -99,7 +103,8 @@ try:
  expect(asset['sha256']==hashlib.sha256(source.read_bytes()).hexdigest(),'stored video hash verified')
  initial_params=json.loads(first['lesson']['params_json'])
  expect(initial_params['video_threshold_basis_points']==8500 and 'Initial transcript' in initial_params['video_transcript'],'initial upload preserves editorial threshold and transcript')
- poster_root=root.parent/'html5-materials'
+ # Reuse the material suite's root so both existing files and the poster survive the upgrade.
+ poster_root=Path(original_params.get('material_storage_root') or root.parent/'html5-materials')
  poster_root.mkdir(mode=0o700,exist_ok=True)
  command('configure',json.dumps({'material_storage_root':str(poster_root),'material_php_delivery':1,'material_scan_required':0}))
  poster_bytes=b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMQMgkDAAD4AJ3MaiF4AAAAAElFTkSuQmCC')
@@ -215,3 +220,6 @@ finally:
   try:process.wait(timeout=5)
   except subprocess.TimeoutExpired:process.kill();process.wait()
  log.close()
+ command('restore-params',params_snapshot)
+ if command('snapshot-params')!=params_snapshot:
+  raise RuntimeError('HTML5 suite did not restore the Joomla component settings')
