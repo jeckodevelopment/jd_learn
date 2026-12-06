@@ -1,3 +1,5 @@
+**0.73.4-dev — CFG-01/02/03/04 (PR #1295 candidata):** PATCH compatibile. Valori ereditati e override corso, revisione policy attestati e snapshot, errori pubblici correlati e manuali offline IT/EN per tutti i ruoli. Riconciliazione software 8/8; nessuna modifica schema; CI e collaudo manuale distinti.
+
 **CFG-04 — incremento documentale (PR #1294):** manuali amministratore offline IT/EN con procedura di backup, upgrade e ripristino coerenti, test delle ancore e dei contenuti minimi. Nessuna modifica PHP, schema o versione; CFG-01–04 restano parziali, collaudo manuale separato.
 
 **0.73.3-dev — MAIL-07/09/10 (PR #1293 candidata):** PATCH compatibile. Binding ACL del docente assegnato, limite tentativi nel claim, filtro audit canonico, conservazione configurabile e minimizzazione terminale per batch senza cancellare la chiave evento; protezione del recupero concorrente. Riconciliazione 7/7 criteri software; nessun cambio schema.
