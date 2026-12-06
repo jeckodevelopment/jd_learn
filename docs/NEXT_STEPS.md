@@ -1,3 +1,5 @@
+**CORE-04/05/06 — PR #1306 candidata:** verificare in CI loader nativo dei 53 layout, override scheda/aula, localizzazione delle 34 descrizioni variabili mail e gate XML. La revisione complessiva delle stringhe e dei testi predefiniti dei modelli resta da riconciliare. Collaudi AC-49/61/123, AC-21/34, AC-20/62 separati.
+
 **CORE-01/02/03 — PR #1297 candidata:** 6/6 criteri software; verificare CI completa prima del merge. Collaudare AC-19/22/25/38/60/121/125 su Joomla con gerarchie, lingua, ACL, profili docente preesistenti, MFA/provider e revoca/ripristino accessi; proseguire con i residui effettivi della baseline.
 
 **CFG-05/06 — PR #1296 candidata:** 4/4 criteri software; verificare la matrice CI completa prima del merge. Collaudare AC-93 e AC-132 e le verifiche ambientali nei gate tecnici (installazione, sicurezza, WCAG, provider, prestazioni). Proseguire con i residui effettivi della baseline.

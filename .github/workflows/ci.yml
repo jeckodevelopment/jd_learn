@@ -389,6 +389,10 @@ jobs:
         run: php tests/joomla-associations.php .runtime/joomla
       - name: Native language switcher, association manager and SEF routing over HTTP
         run: python3 tests/associations-http.py .runtime/joomla
+      - name: CORE-05 native Joomla override resolution for all distributed layouts
+        run: |
+          php tests/core05-native-override-loader.php .runtime/joomla site
+          php tests/core05-native-override-loader.php .runtime/joomla administrator
       - name: Native categories, scoped translations, current access and hierarchy lifecycle
         run: php tests/joomla-categories.php .runtime/joomla
       - name: Category public views, pagination, native forms and multilingual SEF navigation

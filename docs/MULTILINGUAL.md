@@ -47,3 +47,7 @@ Le associazioni delle categorie e le viste dedicate sono aggiunte nella 0.15: ve
 
 
 CORE-13: il selettore lingua preserva il solo layout `courses` del docente, senza riutilizzare l'Itemid della lingua di partenza. I menu diretti distinguono ID e layout; i test HTTP coprono le due varianti e le traduzioni visibili in entrambe le modalità SEF.
+
+## CORE-06 — personalizzazione delle descrizioni delle variabili email
+
+La guida amministrativa alle variabili dei modelli email usa le chiavi `COM_JLMS_MAIL_TOKEN_*_DESC` nei cataloghi Joomla IT/EN. Personalizzare la descrizione in Sistema → Override lingua (client Amministratore); tipo tecnico e nome del segnaposto non cambiano. I modelli email già salvati e i loro contenuti editoriali non vengono riscritti. Il gate delle chiavi XML controlla anche le opzioni come testo degli elementi, oltre agli attributi.

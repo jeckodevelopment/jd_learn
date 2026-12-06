@@ -43,12 +43,20 @@ foreach ($definitions as $id => [$subject, $body, $tags, $html]) {
         throw new RuntimeException('Duplicate tags: ' . $id);
     }
     foreach (['it-IT', 'en-GB'] as $locale) {
-        $catalog = MailTemplateVariableCatalog::forTemplate($id, $locale);
+        $catalog = MailTemplateVariableCatalog::forTemplate($id);
         if (array_keys($catalog) !== $tags) {
             throw new RuntimeException('Catalog and declared tags disagree: ' . $id);
         }
+        $language = parse_ini_file(
+            __DIR__ . '/../component/administrator/language/' . $locale . '/com_jlms.ini',
+            false,
+            INI_SCANNER_RAW
+        );
         foreach ($catalog as $entry) {
-            if ($entry['description'] === '' || $entry['type'] === '') {
+            if (
+                !is_array($language) || empty($language[$entry['description']])
+                || $entry['type'] === ''
+            ) {
                 throw new RuntimeException('Missing catalog metadata: ' . $id);
             }
         }
@@ -262,12 +270,10 @@ foreach (
 foreach (['it-IT', 'en-GB'] as $locale) {
     if (
         MailTemplateVariableCatalog::forTemplate(
-            'com_jlms.enrollment.confirmed',
-            $locale
+            'com_jlms.enrollment.confirmed'
         )['ENROLLMENT_DATE']['type'] !== 'date'
         || MailTemplateVariableCatalog::forTemplate(
-            'com_jlms.course.completed',
-            $locale
+            'com_jlms.course.completed'
         )['COMPLETION_DATE']['type'] !== 'date'
     ) {
         throw new RuntimeException('Missing typed localized date variables: ' . $locale);
@@ -356,7 +362,7 @@ foreach (['com_jlms.course.completed', 'com_jlms.enrollment.reactivated'] as $te
         throw new RuntimeException('Authenticated dashboard URL must be available in text and HTML: ' . $templateId);
     }
     foreach (['it-IT', 'en-GB'] as $locale) {
-        if (MailTemplateVariableCatalog::forTemplate($templateId, $locale)['DASHBOARD_URL']['type'] !== 'url') {
+        if (MailTemplateVariableCatalog::forTemplate($templateId)['DASHBOARD_URL']['type'] !== 'url') {
             throw new RuntimeException('Missing localized dashboard URL metadata: ' . $templateId);
         }
     }
@@ -385,7 +391,8 @@ $guideView = file_get_contents(__DIR__ . '/../component/administrator/src/View/M
 if (
     $guide === false || !str_contains($guide, 'MailTemplateInstaller::templateIds()')
     || !str_contains($guide, 'MailTemplateVariableCatalog::class')
-    || !str_contains($guide, 'forTemplate($mailId, $mailLanguage)')
+    || !str_contains($guide, 'forTemplate($mailId)')
+    || !str_contains($guide, "Text::_(\$details['description'])")
     || !str_contains($guide, 'jlms-mail-variable-guide')
 ) {
     throw new RuntimeException('Standalone variable guide must use the registered catalog.');

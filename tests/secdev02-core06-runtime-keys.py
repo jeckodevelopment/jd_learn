@@ -79,6 +79,11 @@ def translatable_literal_pool(source: str) -> set[str]:
     return {match.group(2) for match in KEY_LITERALS.finditer(source)}
 
 
+def extract_xml_keys(source: str) -> set[str]:
+    """XML option element text is not necessarily quoted like an attribute."""
+    return set(re.findall(r"\bCOM_JLMS_[A-Z0-9_]+\b", source))
+
+
 def inspect(root: Path) -> tuple[list[str], dict]:
     failures: list[str] = []
     report: dict[str, dict] = {}
@@ -125,7 +130,7 @@ def inspect(root: Path) -> tuple[list[str], dict]:
         xml_discovered: dict[str, list[str]] = {}
         for filename in xml_sources:
             source = filename.read_text(encoding="utf-8")
-            for key in source_keys(source) | translatable_literal_pool(source) | static_joined_keys(source):
+            for key in extract_xml_keys(source):
                 xml_discovered.setdefault(key, []).append(str(filename.relative_to(root)))
         # Site menu item XML is rendered in the administrator's menu editor.
         xml_client = "administrator" if client == "site" else client
@@ -230,6 +235,7 @@ def self_test() -> None:
     assert translatable_literal_pool("$error = 'COM_JLMS_BAD_REQUEST';") == {"COM_JLMS_BAD_REQUEST"}
     assert translatable_literal_pool("['bad' => 'COM_JLMS_ERROR']") == {"COM_JLMS_ERROR"}
     assert not translatable_literal_pool("['bad' => 'OTHER_PREFIX_ERROR']")
+    assert extract_xml_keys('<option value="0">COM_JLMS_OPTION</option>') == {'COM_JLMS_OPTION'}
     with tempfile.TemporaryDirectory() as d:
         root = Path(d)
         for client in CLIENTS:
@@ -247,10 +253,11 @@ def self_test() -> None:
         assert not errors and all(r["literal_keys"] == 1 for r in report.values())
         administrator_xml = root / "component/administrator/config.xml"
         administrator_xml.write_text(
-            '<config><field label="COM_JLMS_XML_OPTION" /></config>', encoding="utf-8"
+            '<config><field label="COM_JLMS_XML_OPTION"><option value="0">COM_JLMS_BARE_OPTION</option></field></config>', encoding="utf-8"
         )
         errors, _ = inspect(root)
         assert any("COM_JLMS_XML_OPTION" in error and "administrator/it-IT" in error for error in errors)
+        assert any("COM_JLMS_BARE_OPTION" in error and "administrator/en-GB" in error for error in errors)
         administrator_xml.unlink()
         missing = root / "component/site/language/it-IT/com_jlms.ini"
         missing.write_text('COM_JLMS_DIFFERENT="No"\n', encoding="utf-8")

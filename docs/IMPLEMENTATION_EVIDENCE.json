@@ -17488,5 +17488,20 @@
     ],
     "manual_acceptance": "Non eseguita",
     "note": "Evidenza candidata; CI effettiva da verificare prima del merge. Nessuna certificazione di servizi remoti o accettazione operativa."
+  },
+  "core04_05_06_candidate": {
+    "pull_request": 1306,
+    "requirements": [
+      "CORE-04",
+      "CORE-05",
+      "CORE-06"
+    ],
+    "status": "draft; CORE-04 status reconciled to existing 3/3 implemented criteria; CORE-05/06 remaining criteria not promoted",
+    "test_files": [
+      "tests/associations-http.py",
+      "tests/learning-http.py"
+    ],
+    "manual_acceptance": "Non eseguita",
+    "integration_ci": "pending"
   }
 }
