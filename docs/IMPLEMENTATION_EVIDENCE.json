@@ -17055,6 +17055,41 @@
         "sha256": "2a88144979910a92faf56b82e855b2f091aad1631403e1d63e9df66a3cfcfcfd"
       },
       "note": "Matrice completa 6/6 verde e gate CSV 47553554737. Accettazione Joomla non eseguita."
+    },
+    {
+      "requirement": "CERT-01",
+      "pull_request": 556,
+      "merged_commit": "e05a3f8120519db536f755aeed20af25565581f7",
+      "ci": {
+        "run_id": 44054726011,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/44054726011",
+        "status": "completed",
+        "conclusion": "success",
+        "tested_head": "50250b4516df2d73a0af747c8a7ea9f138a4482c",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "note": "Snapshot delle preferenze effettive alla pubblicazione; CI standard 4/4 e gate CSV 44054725984 superati. Accettazione Joomla non eseguita."
     }
   ],
   "latest_feature": {
