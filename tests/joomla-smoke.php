@@ -1188,15 +1188,33 @@ if (($argv[2] ?? '') === 'retained') {
 }
 
 $managerTemplate = \Joomla\CMS\Mail\MailTemplate::getTemplate('com_jlms.enrollment.manager_request', '*');
-if (!$managerTemplate || !str_contains((string) $managerTemplate->subject, '{COURSE_TITLE}')) {
+if (!$managerTemplate || !str_contains(
+    \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateLanguageFactory::parts(
+        $managerTemplate,
+        'en-GB'
+    )['subject'],
+    '{COURSE_TITLE}'
+)) {
     throw new \RuntimeException('Manager notification Mail Template not installed.');
 }
 $courseUpdatedTemplate = \Joomla\CMS\Mail\MailTemplate::getTemplate('com_jlms.course.updated', '*');
-if (!$courseUpdatedTemplate || !str_contains((string) $courseUpdatedTemplate->subject, '{COURSE_TITLE}')) {
+if (!$courseUpdatedTemplate || !str_contains(
+    \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateLanguageFactory::parts(
+        $courseUpdatedTemplate,
+        'en-GB'
+    )['subject'],
+    '{COURSE_TITLE}'
+)) {
     throw new \RuntimeException('Significant course update template not installed.');
 }
 $lessonTemplate = \Joomla\CMS\Mail\MailTemplate::getTemplate('com_jlms.lesson.available', '*');
-if (!$lessonTemplate || !str_contains((string) $lessonTemplate->subject, '{LESSON_TITLE}')) {
+if (!$lessonTemplate || !str_contains(
+    \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateLanguageFactory::parts(
+        $lessonTemplate,
+        'en-GB'
+    )['subject'],
+    '{LESSON_TITLE}'
+)) {
     throw new \RuntimeException('Lesson release Mail Template not registered in Joomla.');
 }
 $categoryModel = $app->bootComponent('com_categories')->getMVCFactory()->createModel(
