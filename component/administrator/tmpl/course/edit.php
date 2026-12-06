@@ -126,11 +126,7 @@ $id = (int) $this->item->id;
      Text::_('COM_JLMS_COURSE_MAIL_PREFERENCES')
  ) ?>
  <section id="jlms-course-notification-settings" aria-label="<?= Text::_('COM_JLMS_COURSE_MAIL_PREFERENCES') ?>">
-  <?php foreach ($this->form->getFieldset('notifications') as $field) :
-      if ($field->fieldname !== 'certificate_enabled') :
-          echo $field->renderField();
-      endif;
-  endforeach; ?>
+  <?= $this->form->renderFieldset('notifications') ?>
  </section>
  <?= HTMLHelper::_('uitab.endTab') ?>
  <?php if ($this->form->getFieldsets('com_fields')) : ?>
