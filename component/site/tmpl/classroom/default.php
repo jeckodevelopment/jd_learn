@@ -57,7 +57,7 @@ foreach ($item['outline'] as $entry) {
     max="100"
     value="<?= (int) $item['percent'] ?>"><?= (int) $item['percent'] ?>%</progress>
         <?php if ($item['completed_at']) :
-            ?><p id="jlms-course-completed" role="status"><?= Text::_('COM_JLMS_LEARNING_COMPLETED') ?></p><?php
+            ?><p id="jlms-course-completed" role="status" data-jlms-state-display="success"><span class="jlms-state-icon" aria-hidden="true"></span><?= Text::_('COM_JLMS_LEARNING_COMPLETED') ?></p><?php
         endif; ?>
  </section>
  <?php else :
@@ -96,7 +96,15 @@ foreach ($item['outline'] as $entry) {
     '&lesson_id=' . (int) $entry->id) ?>"<?=
         (int) $selected->id === (int) $entry->id ? ' aria-current="page"' : '' ?>><?=
         $this->escape($entry->title) ?></a>
-   <span data-jlms-lesson-state="<?= (int) $entry->id ?>">
+   <span data-jlms-state-display="<?= match (true) {
+       $entry->schedule_state === 'upcoming',
+       $entry->schedule_state === 'awaiting_start',
+       $entry->schedule_state === 'closed',
+       !empty($entry->prerequisite_blocked) => 'warning',
+       $entry->state === 'completed' => 'success',
+       $entry->state === 'started' => 'active',
+       default => 'neutral',
+   } ?>"><span class="jlms-state-icon" aria-hidden="true"></span><span data-jlms-lesson-state="<?= (int) $entry->id ?>">
         <?php if ($entry->schedule_state === 'upcoming') : ?>
             <?= Text::sprintf('COM_JLMS_LESSON_UPCOMING', $this->escape($entry->schedule_available_at)) ?>
         <?php elseif ($entry->schedule_state === 'awaiting_start') : ?>
@@ -108,7 +116,7 @@ foreach ($item['outline'] as $entry) {
         <?php else : ?>
             <?= Text::_($entryProgressKey) ?>
         <?php endif; ?>
-   </span>
+   </span></span>
   </li>
  <?php endforeach; ?>
  <?php if ($currentModule) :

@@ -65,7 +65,12 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
                     default => 'COM_JLMS_PATHWAY_COURSE_STATE_NOT_ENROLLED',
                 };
     ?>
-       <p class="jlms-pathway-timeline__state"><?= Text::_($stateKey) ?></p>
+       <p class="jlms-pathway-timeline__state"
+          data-jlms-state-display="<?= match ($course['learning_state']) {
+              'completed' => 'success',
+              'in_progress' => 'active',
+              default => 'neutral',
+          } ?>"><span class="jlms-state-icon" aria-hidden="true"></span><?= Text::_($stateKey) ?></p>
                 <?php if (
                 $course['access'] === 'available' && $course['learning_state'] !== 'not_enrolled'
                     && $course['percent'] !== null
@@ -78,9 +83,9 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
     max="100"
     value="<?= (int) $course['percent'] ?>"><?= (int) $course['percent'] ?>%</progress>
                 <?php elseif ($course['access'] === 'unavailable' && !empty($course['delivery_suspended'])) : ?>
-        <p><?= Text::_('COM_JLMS_COURSE_DELIVERY_SUSPENDED') ?></p>
+        <p data-jlms-state-display="warning"><span class="jlms-state-icon" aria-hidden="true"></span><?= Text::_('COM_JLMS_COURSE_DELIVERY_SUSPENDED') ?></p>
                 <?php elseif ($course['access'] !== 'available') : ?>
-        <p><?= Text::_('COM_JLMS_PATHWAY_COURSE_RESTRICTED') ?></p>
+        <p data-jlms-state-display="warning"><span class="jlms-state-icon" aria-hidden="true"></span><?= Text::_('COM_JLMS_PATHWAY_COURSE_RESTRICTED') ?></p>
                 <?php endif; ?>
             <?php endif; ?>
         <?php else :

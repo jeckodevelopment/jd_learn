@@ -89,8 +89,12 @@ if (config && Number.isInteger(Number(config.enrollment)) && Number.isInteger(Nu
     const row = document.querySelector(`[data-jlms-lesson-state="${lessonId}"]`)
       ?? document.querySelector(`#jlms-classroom-lesson-${lessonId} > span`);
     if (!completing) {
-      if (row) row.textContent = result.data?.state === 'completed'
-        ? (config.labels?.completed || '') : (config.labels?.inProgress || '');
+      if (row) {
+        const completed = result.data?.state === 'completed';
+        row.textContent = completed ? (config.labels?.completed || '') : (config.labels?.inProgress || '');
+        const display = row.closest?.('[data-jlms-state-display]');
+        if (display) display.dataset.jlmsStateDisplay = completed ? 'success' : 'active';
+      }
       feedback(result.data?.state === 'completed'
         ? (config.labels?.completed || '') : (config.labels?.started || ''), 'saved');
     }
