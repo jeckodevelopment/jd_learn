@@ -152,7 +152,7 @@ expect(
 );
 // CFG-03: exact safe key/status pairs, never arbitrary exception text or unknown translation keys.
 $errorPolicy = \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::class;
-foreach ([
+$publicErrors = [
     ['COM_JLMS_INVALID_INPUT', 400],
     ['COM_JLMS_RESOURCE_NOT_FOUND', 404],
     ['COM_JLMS_PREREQUISITES_INCOMPLETE', 403],
@@ -162,7 +162,8 @@ foreach ([
     ['COM_JLMS_QUIZ_CONFLICT', 409],
     ['COM_JLMS_VIDEO_PROVIDER_UNAVAILABLE', 503],
     ['COM_JLMS_RANGE_INVALID', 416],
-] as [$key, $code]) {
+];
+foreach ($publicErrors as [$key, $code]) {
     expect(
         $errorPolicy::classify(new \RuntimeException($key, $code)) === [$key, $code],
         'CFG-03: distinct public error classification'
@@ -173,12 +174,13 @@ expect(
         === ['COM_JLMS_RESOURCE_NOT_FOUND', 404],
     'CFG-03: hidden and absent resources share the same public error'
 );
-foreach ([
+$privateErrors = [
     new \RuntimeException('SQL connection: secret-token and correct-answer', 503),
     new \RuntimeException('COM_JLMS_PRIVATE_RECORD_PRESENT', 404),
     new \RuntimeException('COM_JLMS_VIDEO_PROVIDER_UNAVAILABLE', 400),
     new \LogicException('unexpected failure'),
-] as $privateError) {
+];
+foreach ($privateErrors as $privateError) {
     expect(
         $errorPolicy::classify($privateError) === ['COM_JLMS_SAVE_FAILED', 500],
         'CFG-03: unknown errors and mismatched statuses are redacted'
