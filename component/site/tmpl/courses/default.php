@@ -225,12 +225,12 @@ if ($teacherImage !== '') : ?>
                     'in_progress' => 'active',
                     default => 'neutral',
                 };
-                ?>
+    ?>
      <p class="jlms-course-card__learning-state"
         data-jlms-state-display="<?= $learningDisplayState ?>">
        <span class="jlms-state-icon" aria-hidden="true"></span>
-       <?= Text::_($learningLabel) ?>
-            <?php if ($enrollment['access'] !== 'available') : ?>
+                <?= Text::_($learningLabel) ?>
+                <?php if ($enrollment['access'] !== 'available') : ?>
               · <?= Text::_($accessLabel) ?>
             <?php endif; ?>
      </p>
@@ -238,7 +238,7 @@ if ($teacherImage !== '') : ?>
             <?php if ($enrollment === null && !empty($this->cardPendingApprovals[(int) $item->id])) : ?>
      <p class="jlms-course-card__pending" role="status" data-jlms-state-display="warning">
        <span class="jlms-state-icon" aria-hidden="true"></span>
-       <?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
+                <?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
             <?php endif; ?>
             <?php $canEnroll = $enrollment === null
                 && empty($this->cardPendingApprovals[(int) $item->id])

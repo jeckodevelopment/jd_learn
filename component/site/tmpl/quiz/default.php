@@ -83,7 +83,7 @@ $bestScoreSummary = $i['best']
 <p data-jlms-state-display="<?= $attempt['state'] === 'invalidated'
     ? 'warning' : ($attempt['passed'] ? 'success' : 'error') ?>">
        <span class="jlms-state-icon" aria-hidden="true"></span>
-       <?= $attemptResultSummary ?></p>
+        <?= $attemptResultSummary ?></p>
         <?php if ($attempt['state'] === 'expired') : ?>
             <p><?= Text::_('COM_JLMS_QUIZ_EXPIRED') ?></p>
         <?php endif; ?>

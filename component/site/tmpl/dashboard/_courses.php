@@ -17,11 +17,11 @@ use Joomla\CMS\Router\Route;
             'in_progress' => 'active',
             default => 'neutral',
         };
-        ?>
+    ?>
   <section id="jlms-dashboard-<?= str_replace('_', '-', $state) ?>"
     class="jlms-dashboard-group"><h2 data-jlms-state-display="<?= $groupDisplayState ?>">
        <span class="jlms-state-icon" aria-hidden="true"></span>
-       <?= Text::_(implode('_', ['COM', 'JLMS', 'DASHBOARD', strtoupper($state)])) ?></h2>
+        <?= Text::_(implode('_', ['COM', 'JLMS', 'DASHBOARD', strtoupper($state)])) ?></h2>
    <div class="jlms-my-course-grid"><?php foreach ($cards as $item) : ?>
     <article id="jlms-my-course-<?= (int) $item['id'] ?>"
     class="jlms-card jlms-my-course"
@@ -31,7 +31,7 @@ use Joomla\CMS\Router\Route;
      <p class="jlms-my-course__access"
         data-jlms-state-display="<?= $item['access'] === 'available' ? 'success' : 'warning' ?>">
        <span class="jlms-state-icon" aria-hidden="true"></span>
-       <?=
+        <?=
         Text::_(implode('_', ['COM', 'JLMS', 'DASHBOARD', 'ACCESS', strtoupper($item['access'])])) ?></p>
         <?php if ($item['access'] !== 'available' && !empty($item['next_action'])) : ?>
       <p class="jlms-my-course__next-action"><?= Text::_($item['next_action']) ?></p>

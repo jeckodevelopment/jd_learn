@@ -59,7 +59,7 @@ foreach ($item['outline'] as $entry) {
         <?php if ($item['completed_at']) :
             ?><p id="jlms-course-completed" role="status" data-jlms-state-display="success">
        <span class="jlms-state-icon" aria-hidden="true"></span>
-       <?= Text::_('COM_JLMS_LEARNING_COMPLETED') ?></p><?php
+            <?= Text::_('COM_JLMS_LEARNING_COMPLETED') ?></p><?php
         endif; ?>
  </section>
  <?php else :
@@ -90,7 +90,7 @@ foreach ($item['outline'] as $entry) {
             $entry->state === 'started' => 'active',
             default => 'neutral',
         };
-        ?>
+    ?>
         <?php if ((int) $entry->module_id !== $currentModule) : ?>
             <?php if ($currentModule) :
                 ?></ol></details><?php

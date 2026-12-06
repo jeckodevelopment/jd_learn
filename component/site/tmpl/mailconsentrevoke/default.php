@@ -13,7 +13,7 @@ use Joomla\CMS\Router\Route;
  <?php if ($this->completed) : ?>
   <p id="jlms-mail-consent-link-completed" data-jlms-state-display="success">
        <span class="jlms-state-icon" aria-hidden="true"></span>
-       <?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_COMPLETED') ?></p>
+        <?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_COMPLETED') ?></p>
  <?php elseif ($this->canSubmit) : ?>
   <p><?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_EXPLANATION') ?></p>
   <form id="jlms-mail-consent-revoke-form"
