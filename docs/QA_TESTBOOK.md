@@ -1,3 +1,7 @@
+## CFG-01–04 — lotto unico (PR #1295)
+
+Stato: In attesa. AC-61/80: con ACL distinte, variare globali e override email/attestati, soglia lezione/versione e menu; verificare valore ereditato, salvataggio, ripristino inherit, prerequisiti e proroga autorizzata. AC-48/71: pubblicare, assegnare iscritti, cambiare default e riesaminare impronta, pubblicare nuova versione e verificare storico, tentativi e attestati già emessi; provare migrazione esplicita e revoca accesso. AC-30/52/84: provocare validazione, contenuto assente/riservato, prerequisito, sessione/accesso negato, conflitto e guasto provider; verificare HTTP, messaggio, request_id e log redatto, nessuna divulgazione. AC-93: verificare capitoli offline IT/EN autore, discente, ACL, hosting/task, provider, override e recupero isolato. Seguire il contratto CFG_01_04_CONFIGURATION_CONTRACT.md; test automatici non equivalgono a collaudo manuale.
+
 ## CFG-04 — manuale distribuito e ripristino (PR #1294)
 
 - AC-93: aprire il manuale amministratore offline in italiano e inglese, raggiungere il capitolo backup/aggiornamento/ripristino dall'indice e verificare il collegamento di ritorno. Su un clone isolato (invii e servizi esterni disattivati), seguire la procedura di recupero coerente di database, file, configurazione Joomla e storage privato; verificare accessi distinti, storico didattico, materiali, attestati, provider e code prima della riattivazione. Stato: In attesa. Il test strutturale non attesta un restore reale.
