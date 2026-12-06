@@ -1,3 +1,5 @@
+**0.73.5-dev — CORE-01/02/03 (PR #1297 candidata):** PATCH compatibile. Rimossi selettore, filtro, colonna e ordinamento categorie docente; rifiutata l'iniezione della categoria tecnica nei salvataggi HTTP. Preservati contenitori, ACL, tag e accesso nativo. Riconciliazione software 6/6; nessuna modifica schema; CI e collaudo Joomla/MFA/provider separati.
+
 **CFG-05/06 — riconciliazione e gate (PR #1296):** mappa delle tavole e viste correnti, ripristino scenario AC-132 e gate strutturale dei contratti e delle verifiche tecniche. Nessuna modifica runtime, schema o versione; collaudo della candidata separato.
 
 **0.73.4-dev — CFG-01/02/03/04 (PR #1295 candidata):** PATCH compatibile. Valori ereditati e override corso, revisione policy attestati e snapshot, errori pubblici correlati e manuali offline IT/EN per tutti i ruoli. Riconciliazione software 8/8; nessuna modifica schema; CI e collaudo manuale distinti.
