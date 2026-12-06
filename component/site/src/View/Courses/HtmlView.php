@@ -99,7 +99,7 @@ final class HtmlView extends BaseHtmlView
             $this->pagination = null;
         }
         $this->getDocument()->setTitle(Text::_('COM_JLMS_COURSES'));
-        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.site');
+        $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         parent::display($tpl);
     }
 }
