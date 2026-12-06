@@ -770,7 +770,10 @@ $cfgNextEnabled = !$cfgFrozenRules['certificate_enabled'];
 $cfgParams->set('certificate_enabled', $cfgNextEnabled ? 1 : 0);
 try {
     $nextImpact = $publication->updateImpact($actor, $course, $nextVersion, (int)$publishChoice->id);
-    pubExpect(is_array($nextImpact) && isset($nextImpact['fingerprint']), 'new version publication impact can be reviewed');
+    pubExpect(
+        is_array($nextImpact) && isset($nextImpact['fingerprint']),
+        'new version publication impact can be reviewed'
+    );
     $publication->transition(
         $actor,
         $course,
