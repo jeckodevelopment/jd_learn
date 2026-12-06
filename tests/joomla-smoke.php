@@ -458,7 +458,7 @@ try {
                 ->where('template_id = ' . $db->quote($id))
                 ->where('language = ' . $db->quote($lang));
             $existing = $db->setQuery($query)->loadObject();
-            $fixture = clone ($existing ?? $base);
+            $fixture = $existing ? clone $existing : clone $base;
             $fixture->language = $lang;
             $fixture->subject = 'Edited ' . $lang . ' {NAME}';
             $fixture->body = 'Edited plain text ' . $lang . ' {COURSE}';
