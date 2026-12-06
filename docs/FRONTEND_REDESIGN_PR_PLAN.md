@@ -4,7 +4,7 @@ Approvazione progettuale 6 dicembre 2026. Perimetro: 17 viste e layout alternati
 
 | Lotto proposto | Ambito | Dipendenze |
 | --- | --- | --- |
-| Visual-01 (UI-08) | Audit layout/tokens, componenti comuni, card, avatar, stato, barra, form, filtri | Contratti UI/FE esistenti; candidata [#1312](https://github.com/jeckodevelopment/jd_learn/pull/1312) |
+| Visual-01 (UI-08) | Audit layout/tokens, componenti comuni, card, avatar, stato, barra, form, filtri | Contratti UI/FE esistenti; [#1312](https://github.com/jeckodevelopment/jd_learn/pull/1312) integrata; candidata conclusiva [#1314](https://github.com/jeckodevelopment/jd_learn/pull/1314) |
 | Visual-02 (UI-09/10) | Catalogo e scheda corso | Visual-01 (UI-08) |
 | Visual-03 (UI-11/12) | Aula e anteprima | Visual-01/02 |
 | Visual-04 (UI-13–16) | Dashboard, miei corsi, attestati, preferenze | Visual-01 (UI-08) |

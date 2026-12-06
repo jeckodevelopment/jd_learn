@@ -356,6 +356,8 @@ try:
   expect('no-store' in summary_headers.get('Cache-Control','') and 'noindex' in summary_headers.get('X-Robots-Tag',''),'summary is private and not indexed')
   expect('jlms-dashboard-my-courses-link' in summary_page.ids and 'jlms-dashboard-catalog' in summary_page.ids,'summary keeps existing navigation')
   expect('jlms-dashboard'in page.ids and'jlms-my-courses'in page.ids,'private dashboard CSS regions')
+  expect('data-jlms-state-display="success"' in html and 'data-jlms-state-display="warning"' in html
+         and 'class="jlms-state-icon" aria-hidden="true"' in html, 'UI-08: rendered learner states distinguish access and completion')
   expect(verify_dom(html, root='jlms-dashboard', scoped_class='jlms-my-course') > 0, 'UI-07: student CSS customization selector supported by rendered DOM')
   expect(len(page.ids)==len(set(page.ids)),'no duplicate public IDs')
   expect('no-store'in headers.get('Cache-Control','')and'noindex'in headers.get('X-Robots-Tag','')and'noindex, nofollow'in html,'private non-indexable response')

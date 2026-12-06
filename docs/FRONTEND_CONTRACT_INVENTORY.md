@@ -86,3 +86,7 @@ Il registro `FRONTEND_DOM_CONTRACTS_1.0.0.json` inventaria **17 layout di vista 
 La risoluzione dei quattro partial condivisi usa DashboardPartials::resolve; un override isolato non richiede la copia dei file distribuiti e i partial possono essere sostituiti indipendentemente. Gli ID dinamici dipendono dalle chiavi dei record e non devono essere costruiti da titoli/localizzazioni. Le regioni condizionali e i plugin di terze parti richiedono ancora collaudo su installazioni Joomla effettive. Questo **completa la mappa implementativa UI-07**, senza dichiarare l'accettazione manuale su override o temi esterni.
 
 - `video.js`: `#jlms-video-poster` (opzionale), immagine locale protetta; visibile prima dell'avvio e durante il ripristino del player.
+
+## UI-08 — indicatori di stato condivisi
+
+Il markup nativo di catalogo, percorso, miei corsi, aula, quiz e revoca consenso usa `.jlms-state-icon` con `aria-hidden="true"` e `data-jlms-state-display` sul contenitore. Il testo tradotto rimane presente; `data-jlms-lesson-state` conserva la funzione originaria. Il contenitore grafico è opzionale negli override precedenti, e nessun nuovo ID è introdotto.
