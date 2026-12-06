@@ -105,6 +105,8 @@ Dall'interfaccia Actions scaricare `JD-Learn-<version>-dev`, estrarre il conteni
 
 ### C. Backup, upgrade e rollback in ambiente di prova
 
+Consultare anche [la procedura JOO-01/03/05](JOO_INSTALL_RECOVERY_PERFORMANCE.md): la disinstallazione conserva le tabelle didattiche, ma non garantisce la conservazione di file e configurazioni nativi; il ripristino richiede un backup coerente.
+
 1. Registrare versione e stato dei plugin, esportare **database e file**, incluse le directory private gestite; custodire i backup fuori dalla directory servita dal web. Definire un punto di ripristino prima di iniziare.
 2. Installare il **package completo**, mai singoli child ZIP in ordine arbitrario. Verificare manifest, schemi, task Scheduler, privacy, provider attivi e configurazioni senza riabilitare automaticamente plugin disattivati.
 3. Provare corso pubblicato, iscrizione, aula, progressi, anteprima e attestato contro i dati preesistenti. Annotare risultati ed errori in `docs/QA_TESTBOOK.md` e nel gate release.

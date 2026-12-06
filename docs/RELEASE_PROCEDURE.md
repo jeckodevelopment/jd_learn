@@ -43,6 +43,8 @@ Il builder originale `python3 tools/build.py` continua a produrre i pacchetti di
 
 ## Gestione errori e recupero
 
+Per la politica di disinstallazione conservativa, il backup coerente di DB/files/configurazione e le verifiche di ripristino vedere [JOO-01/03/05 — installazione, recupero e prestazioni](JOO_INSTALL_RECOVERY_PERFORMANCE.md).
+
 - Build/validazione fallita: nessuna pubblicazione, correggere e ripetere.
 - GitHub Release riuscita ma asset non verificabile: interrompere; feed pubblico invariato. Investigare URL e permessi del repository. **Non** ritentare un tag esistente senza valutazione manuale.
 - FTPS o verifica finale falliti: fermarsi, controllare lo stato reale remoto prima di qualsiasi retry. Il feed può essere già stato pubblicato se fallisce la sola verifica HTTPS, quindi controllare cache/redirect e stato effettivo.

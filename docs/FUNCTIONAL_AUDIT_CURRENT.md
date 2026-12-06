@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **626**.
+- Implementati: **628**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **132**.
+- Esaminati con esito non verificabile: **130**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -126,13 +126,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `JOO-03/backup_restore` — Backup/rollback e disinstallazione con preservazione dati verificati. La CI verifica l’upgrade retained. Il recupero completo di sito e file dopo rollback, e la preservazione dichiarata in disinstallazione, richiedono esiti operativi.
-  - [docs/RELEASE_PROCEDURE.md#Gestione errori e recupero](../docs/RELEASE_PROCEDURE.md)
-  - [.github/workflows/ci.yml#Upgrade the full package with retained data](../.github/workflows/ci.yml)
-- `JOO-05/load` — Benchmark centinaia di studenti simultanei, sicurezza cache e query. La progettazione fissa carico, dataset e soglie. I controlli d’integrazione coprono correttezza dei flussi, mentre servono misure di scala, query e cache.
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#JOO-05](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
-  - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Target:300 studenti attivi](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
-  - [.github/workflows/ci.yml#Upgrade the full package with retained data](../.github/workflows/ci.yml)
 - `PRI-01/retention_options` — Politiche distinte di conservazione per ciascun dato. La retention dipende da politiche distinte per classi di dati e dal titolare del sito; la documentazione richiede ancora di definire minimizzazione e periodi per storico e log, senza attestare l'intera matrice per progressi, attestati, email e backup.
   - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L32-L32](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L32-L32)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L9-L9](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L9-L9)
@@ -937,12 +930,24 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joo02-template-http.py#def run(](../tests/joo02-template-http.py)
   - [tests/http-smoke.py#joo02-template-http.py](../tests/http-smoke.py)
   - [.github/workflows/ci.yml#Install Chromium for installed-template rendering checks](../.github/workflows/ci.yml)
+- `JOO-03/backup_restore` — Backup/rollback e disinstallazione con preservazione dati verificati. La procedura documentata distingue la disinstallazione conservativa dei dati didattici dal backup coerente; la CI esegue dump, perdita controllata e ripristino di database, PDF cifrato e logo storico, oltre alla rimozione nativa del package con verifica di iscrizioni, progressi, quiz e attestati. Il ripristino del sito reale resta accettazione separata.
+  - [docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#Disinstallazione e recupero](../docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md)
+  - [component/script.php#No destructive uninstall SQL](../component/script.php)
+  - [.github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence](../.github/workflows/ci.yml)
+  - [tests/joomla-provider-lifecycle.php#JOO-03: uninstall retains educational records](../tests/joomla-provider-lifecycle.php)
 - `JOO-04/health` — Monitoraggio ultima esecuzione e task in ritardo in tutti gli scenari. La dashboard amministrativa diagnostica tutte e tre le routine del plugin JD Learn (quiz, pulizia materiali ed email), mostrando ultima/prossima esecuzione, mancanti, disabilitati, duplicati, ritardi superiori a dieci minuti dal next_execution Joomla ed esiti falliti. La classificazione pura e la suite PHP 8.3/8.4 sono verdi; resta distinta l'accettazione manuale del comportamento su Joomla reale.
   - [component/administrator/src/Infrastructure/SchedulerHealth.php#public const TYPES](../component/administrator/src/Infrastructure/SchedulerHealth.php)
   - [component/administrator/src/Infrastructure/SchedulerHealth.php#public static function assess](../component/administrator/src/Infrastructure/SchedulerHealth.php)
   - [component/administrator/src/View/Dashboard/HtmlView.php#schedulerHealth](../component/administrator/src/View/Dashboard/HtmlView.php)
   - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-scheduler-health](../component/administrator/tmpl/dashboard/diagnostics.php)
   - [tests/scheduler-health-joo04.php#checkState](../tests/scheduler-health-joo04.php)
+- `JOO-05/load` — Benchmark centinaia di studenti simultanei, sicurezza cache e query. Il perimetro software impiega paginazione, letture owner-scoped e indici per dashboard/report, code indicizzate e video remoto separato. La prova SQL a 10.000 soggetti, 500 corsi e 100.000 iscrizioni verifica piani indicizzati, pagine disgiunte e isolamento; i test HTTP verificano no-store. Il carico concorrente 300/500 e le soglie temporali restano collaudo sull'hosting, non una capacità attestata.
+  - [docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#Prestazioni e collaudo](../docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md)
+  - [tests/joo05-scale.php#JOO-05 indexed query plans](../tests/joo05-scale.php)
+  - [component/administrator/src/Application/DashboardService.php#One bounded lookup per language](../component/administrator/src/Application/DashboardService.php)
+  - [component/administrator/sql/install.mysql.utf8mb4.sql#KEY `ix_job_claim`](../component/administrator/sql/install.mysql.utf8mb4.sql)
+  - [tests/dashboard-http.py#CORE-21 no-store missing](../tests/dashboard-http.py)
+  - [.github/workflows/ci.yml#JOO-05 indexed queries on a representative dataset](../.github/workflows/ci.yml)
 - `SIC-01/object_acl` — Controlli software di accesso per oggetto e task. SEC-P1 censisce controller e trust boundary, HTTP core copre 120 task con 242 probe negativi senza mutazioni e SEC-P5 mantiene le suite di proprietà/revoca/ruoli; la candidata estende il diniego a GET/HEAD/Range del materiale di un altro iscritto. Matrice esaustiva ruoli personalizzati, verifica indipendente e pen test restano accettazione separata.
   - [docs/SEC_P1_THREAT_MODEL_1.0.0.md#Matrice per macro-superficie](../docs/SEC_P1_THREAT_MODEL_1.0.0.md)
   - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#242 probe negativi](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
