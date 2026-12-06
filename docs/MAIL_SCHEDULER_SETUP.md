@@ -1,3 +1,7 @@
+## MAIL-07/09/10 — ACL, dispatch e conservazione dei dati terminali
+
+Il docente privo di gestione generale è autorizzato soltanto per un corso assegnato, con profilo pubblicato e permesso sul corso; la composizione omette gli indirizzi. Il task usa claim atomici, disponibilità e massimo cinque tentativi; lo stato `sending` incerto non è rilanciato automaticamente. Il trasporto SMTP non garantisce exactly-once in caso di esito remoto ambiguo: verificare esternamente prima di riconciliare. Nella configurazione email del componente impostare `mail_audit_retention_days` (1–365 giorni, default tecnico 30 da adeguare alla policy del titolare). Il task redige per batch dati del destinatario, note e autore di riconciliazione e dettagli diagnostici non canonici dei soli record `sent`, `failed`, `skipped` oltre soglia calcolata dall'ultima data pertinente. Conserva chiave evento, stato, tentativi e tempi, non cancella la riga e non tocca `pending`, `retry`, `sending`. I template con payload già redatto non sono ritentabili. La pulizia non è la policy generale di conservazione di Joomla, dei backup o dei log SMTP; la durata va approvata sul sito.
+
 ## MAIL-04 — finestra di promemoria e scadenza modificata
 
 Il task applica una finestra UTC strettamente futura e inclusiva alla soglia configurata, normalizzata a 1–30 giorni. La preferenza effettiva precede il limite del batch. Prima dell'invio viene verificata la corrispondenza della scadenza con la chiave dell'evento; una proroga rende obsoleto il messaggio precedente.

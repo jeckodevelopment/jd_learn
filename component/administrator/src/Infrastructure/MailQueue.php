@@ -216,7 +216,8 @@ final class MailQueue
         $skipped = 0;
         $limit = max(1, min(100, $limit));
         $q = $this->db->createQuery()->select('id')->from('#__jlms_mail_queue')
-            ->where("state IN ('pending','retry')")->where('available_at <= UTC_TIMESTAMP(6)')
+            ->where("state IN ('pending','retry')")->where('attempts < 5')
+            ->where('available_at <= UTC_TIMESTAMP(6)')
             ->order('id ASC')->setLimit($limit);
         $ids = array_map('intval', $this->db->setQuery($q)->loadColumn());
 
@@ -227,7 +228,7 @@ final class MailQueue
                 // same eligibility. Another task may have rescheduled this
                 // message after we read the candidate IDs.
                 ->where('id = :id')->where("state IN ('pending','retry')")
-                ->where('available_at <= UTC_TIMESTAMP(6)')
+                ->where('attempts < 5')->where('available_at <= UTC_TIMESTAMP(6)')
                 ->bind(':id', $id, ParameterType::INTEGER);
             $this->db->setQuery($claim)->execute();
             if ($this->db->getAffectedRows() !== 1) {
@@ -381,7 +382,7 @@ final class MailQueue
                 $update = $this->db->createQuery()->update('#__jlms_mail_queue')
                     ->set($retry ? "state = 'retry'" : "state = 'failed'")
                     ->set($retry ? 'available_at = DATE_ADD(UTC_TIMESTAMP(6), INTERVAL ' . $delay .
-                         ' SECOND)' : 'available_at = available_at')
+                         ' SECOND)' : 'available_at = UTC_TIMESTAMP(6)')
                     // Transport exceptions can contain addresses, SMTP responses, or provider details.
                     // Keep the outbox diagnostic useful without persisting them.
                     ->set('last_error = :error')->set('claimed_at = NULL')->where('id = :id')
@@ -414,10 +415,50 @@ final class MailQueue
             . "(SELECT 1 FROM #__jlms_mail_queue AS queued WHERE queued.course_id "
             . "= campaign.course_id AND queued.template_id = "
             . "'com_jlms.course.published' AND queued.state IN ('pending','retry','sending'))"))->execute();
+        $params = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
+        $this->redactExpiredAudit((int) $params->get('mail_audit_retention_days', 30), $limit);
+
         return ['sent' => $sent, 'failed' => $failed, 'skipped' => $skipped, 'processed' => count($ids)];
     }
 
 
+
+    /**
+     * Remove terminal personal data after the configured retention period.
+     * Preserve technical event keys and outcomes; never touch an unresolved claim
+     * or a deliverable message. Repeat eligibility in the UPDATE for retry races.
+     */
+    public function redactExpiredAudit(int $days, int $limit = 25): int
+    {
+        $days = max(1, min(365, $days));
+        $limit = max(1, min(100, $limit));
+        $terminal = "state IN ('sent','failed','skipped')";
+        $cutoff = 'GREATEST(created_at, available_at, COALESCE(sent_at, created_at), '
+            . 'COALESCE(claimed_at, created_at), COALESCE(reconciliation_at, created_at))'
+            . ' <= DATE_SUB(UTC_TIMESTAMP(6), INTERVAL ' . $days . ' DAY)';
+        $markers = "('Mail template is missing or contains unavailable placeholders.', "
+            . "'Delivery failed; transport details are withheld.', 'Manual reconciliation recorded.')";
+        $personal = "(recipient_user_id IS NOT NULL OR recipient_consent_at IS NOT NULL "
+            . "OR recipient_email <> '' OR recipient_name <> '' OR template_data <> '{}' "
+            . 'OR reconciliation_by IS NOT NULL OR reconciliation_note IS NOT NULL '
+            . 'OR (last_error IS NOT NULL AND last_error NOT IN ' . $markers . '))';
+        $query = $this->db->createQuery()->select('id')->from('#__jlms_mail_queue')
+            ->where($terminal)->where($cutoff)->where($personal)->order('id ASC')->setLimit($limit);
+        $ids = array_map('intval', $this->db->setQuery($query)->loadColumn());
+        if ($ids === []) {
+            return 0;
+        }
+
+        $update = $this->db->createQuery()->update('#__jlms_mail_queue')
+            ->set('recipient_user_id = NULL')->set('recipient_consent_at = NULL')
+            ->set("recipient_email = ''")->set("recipient_name = ''")->set("template_data = '{}'")
+            ->set('reconciliation_by = NULL')->set('reconciliation_note = NULL')
+            ->set('last_error = CASE WHEN last_error IN ' . $markers . ' THEN last_error ELSE NULL END')
+            ->where('id IN (' . implode(',', $ids) . ')')->where($terminal)->where($cutoff)->where($personal);
+        $this->db->setQuery($update)->execute();
+
+        return $this->db->getAffectedRows();
+    }
 
     /** Pending status, course authorization, recipient address and preferences are fresh. */
     private function managerRequestEligible(object $row): bool

@@ -7,6 +7,7 @@ namespace Jlms\Component\Jlms\Administrator\Application;
 use Joomla\CMS\User\User;
 use Joomla\CMS\Mail\MailTemplate;
 use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplatePlaceholderValidator;
+use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 
@@ -14,21 +15,6 @@ use Joomla\Database\ParameterType;
 final class MailQueueAuditService
 {
     private const STATES = ['pending', 'retry', 'sending', 'sent', 'failed', 'skipped'];
-    private const TEMPLATES = [
-        'com_jlms.teacher.assigned',
-        'com_jlms.enrollment.requested',
-        'com_jlms.enrollment.approved',
-        'com_jlms.enrollment.rejected',
-        'com_jlms.enrollment.confirmed',
-        'com_jlms.course.completed',
-        'com_jlms.certificate.available',
-        'com_jlms.enrollment.suspended',
-        'com_jlms.enrollment.reactivated',
-        'com_jlms.course.message',
-        'com_jlms.course.published',
-        'com_jlms.course.expiring',
-        'com_jlms.course.consent',
-    ];
     private const STALE_MINUTES = 15;
 
     public function __construct(private readonly DatabaseInterface $db)
@@ -53,7 +39,7 @@ final class MailQueueAuditService
         if ($state !== '' && !in_array($state, self::STATES, true)) {
             throw new \InvalidArgumentException('COM_JLMS_MAIL_QUEUE_FILTER_INVALID');
         }
-        if ($template !== '' && !in_array($template, self::TEMPLATES, true)) {
+        if ($template !== '' && !in_array($template, MailTemplateInstaller::templateIds(), true)) {
             throw new \InvalidArgumentException('COM_JLMS_MAIL_QUEUE_FILTER_INVALID');
         }
 
@@ -108,6 +94,7 @@ final class MailQueueAuditService
             if (
                 $row->diagnostic_key === 'COM_JLMS_MAIL_QUEUE_DIAGNOSTIC_TEMPLATE'
                 && in_array((string) $row->state, ['retry', 'failed'], true)
+                && $row->recipient_masked !== ''
             ) {
                 try {
                     $mailTemplate = MailTemplate::getTemplate((string) $row->template_id, (string) $row->language)
@@ -258,6 +245,7 @@ final class MailQueueAuditService
 
         $retry = 'retry';
         $action = 'retry';
+        $recipient = (string) $row->recipient_email;
         // The free-text justification already belongs to reconciliation_note.
         // Do not duplicate potentially sensitive operator text in last_error.
         $lastError = 'Manual reconciliation recorded.';
@@ -268,7 +256,9 @@ final class MailQueueAuditService
             ->set('reconciliation_note = :note')->set('last_error = :lastError')
             ->where('id = :id')->where("state = 'failed'")
             ->where('last_error = :marker')->where('attempts < 5')
+            ->where('recipient_email = :recipient')
             ->where("template_id IN ('com_jlms.enrollment.confirmed', 'com_jlms.course.completed')")
+            ->bind(':recipient', $recipient)
             ->bind(':retry', $retry)->bind(':action', $action)
             ->bind(':actor', $actorId, ParameterType::INTEGER)
             ->bind(':note', $note)->bind(':lastError', $lastError)
