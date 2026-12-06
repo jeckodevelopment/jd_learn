@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Site\Controller;
 
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Log\Log;
 use Joomla\CMS\Response\JsonResponse;
 use Jlms\Component\Jlms\Administrator\Application\CurriculumService;
 
@@ -47,20 +46,12 @@ final class LessonController extends EnrollmentController
             );
             $response = new JsonResponse(['state' => $state], null, false, true);
         } catch (\Throwable $error) {
-            $code = (int) $error->getCode();
-            $key = $error->getMessage();
-            if ($error instanceof \InvalidArgumentException) {
-                $key = 'COM_JLMS_INVALID_INPUT';
-                $code = 400;
-            }
-            $known = ['COM_JLMS_LOGIN_REQUIRED', 'COM_JLMS_LEARNING_DENIED', 'COM_JLMS_RESOURCE_NOT_FOUND',
-                'COM_JLMS_LESSON_NOT_YET_AVAILABLE', 'COM_JLMS_LESSON_CLOSED', 'COM_JLMS_PREREQUISITES_INCOMPLETE',
-                'COM_JLMS_INVALID_INPUT', 'COM_JLMS_METHOD_NOT_ALLOWED', 'JINVALID_TOKEN'];
-            if (!in_array($key, $known, true) || !in_array($code, [400, 401, 403, 404, 405, 409, 413], true)) {
-                Log::add('Lesson start failed; correlation=' . $request, Log::ERROR, 'com_jlms');
-                $key = 'COM_JLMS_SAVE_FAILED';
-                $code = 500;
-            }
+            [$key, $code] = \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::respond(
+                $error,
+                $request,
+                'Lesson start failed',
+                true
+            );
             $this->app->setHeader('status', (string) $code, true);
             http_response_code($code);
             $response = new JsonResponse(['code' => $key, 'request_id' => $request], Text::_($key), true, true);

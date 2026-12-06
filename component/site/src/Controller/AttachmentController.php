@@ -6,7 +6,6 @@ namespace Jlms\Component\Jlms\Site\Controller;
 
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Log\Log;
 use Jlms\Component\Jlms\Administrator\Infrastructure\MaterialDownload;
 use Jlms\Component\Jlms\Administrator\Application\CurriculumService;
 
@@ -50,15 +49,11 @@ final class AttachmentController extends BaseController
                 ->current_version_id, $attachmentId);
             MaterialDownload::send($this->app, $file);
         } catch (\Throwable $error) {
-            $known = ['COM_JLMS_RESOURCE_NOT_FOUND', 'COM_JLMS_INVALID_INPUT', 'JERROR_LAYOUT_PAGE_NOT_FOUND'
-                , 'COM_JLMS_STORAGE_UNAVAILABLE', 'COM_JLMS_MATERIAL_NOT_READY', 'COM_JLMS_DELIVERY_DISABLED'
-                , 'COM_JLMS_RANGE_INVALID', 'COM_JLMS_INVALID_INPUT'];
-            if (in_array($error->getMessage(), $known, true)) {
-                throw new \RuntimeException(Text::_($error->getMessage()), $error->getCode());
-            }
-            Log::add('Public preview material delivery failed; correlation='
-                . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
-            throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
+            throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(
+                $error,
+                'Public preview material delivery failed',
+                $this->app
+            );
         }
     }
 
@@ -88,15 +83,11 @@ final class AttachmentController extends BaseController
                 ->current_version_id, $ids[1], $ids[2]);
             MaterialDownload::send($this->app, $file);
         } catch (\Throwable $error) {
-            $known = ['COM_JLMS_RESOURCE_NOT_FOUND', 'COM_JLMS_INVALID_INPUT', 'JERROR_LAYOUT_PAGE_NOT_FOUND'
-                , 'COM_JLMS_STORAGE_UNAVAILABLE', 'COM_JLMS_MATERIAL_NOT_READY', 'COM_JLMS_DELIVERY_DISABLED'
-                , 'COM_JLMS_RANGE_INVALID', 'COM_JLMS_INVALID_INPUT'];
-            if (in_array($error->getMessage(), $known, true)) {
-                throw new \RuntimeException(Text::_($error->getMessage()), $error->getCode());
-            }
-            Log::add('Public lesson preview material delivery failed; correlation='
-                . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
-            throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
+            throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(
+                $error,
+                'Public lesson preview material delivery failed',
+                $this->app
+            );
         }
     }
 
@@ -119,15 +110,11 @@ final class AttachmentController extends BaseController
                 ->getIdentity(), ...$ids);
             MaterialDownload::send($this->app, $file);
         } catch (\Throwable $error) {
-            $known = ['COM_JLMS_LOGIN_REQUIRED', 'COM_JLMS_LEARNING_DENIED', 'COM_JLMS_RESOURCE_NOT_FOUND',
-                'COM_JLMS_STORAGE_UNAVAILABLE', 'COM_JLMS_MATERIAL_NOT_READY', 'COM_JLMS_DELIVERY_DISABLED',
-                'COM_JLMS_RANGE_INVALID', 'COM_JLMS_INVALID_INPUT'];
-            if (in_array($error->getMessage(), $known, true)) {
-                throw new \RuntimeException(Text::_($error->getMessage()), $error->getCode());
-            }
-            Log::add('Editorial preview material delivery failed; correlation='
-                . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
-            throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
+            throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(
+                $error,
+                'Editorial preview material delivery failed',
+                $this->app
+            );
         }
     }
 
@@ -147,15 +134,11 @@ final class AttachmentController extends BaseController
             );
             MaterialDownload::send($this->app, $file);
         } catch (\Throwable $error) {
-            $known = ['COM_JLMS_LOGIN_REQUIRED', 'COM_JLMS_LEARNING_DENIED', 'COM_JLMS_LEARNING_WINDOW'
-                , 'COM_JLMS_RESOURCE_NOT_FOUND',
-                'COM_JLMS_STORAGE_UNAVAILABLE', 'COM_JLMS_MATERIAL_NOT_READY', 'COM_JLMS_DELIVERY_DISABLED'
-                    , 'COM_JLMS_RANGE_INVALID', 'COM_JLMS_INVALID_INPUT'];
-            if (in_array($error->getMessage(), $known, true)) {
-                throw new \RuntimeException(Text::_($error->getMessage()), $error->getCode());
-            }
-            Log::add('Audio delivery failed; correlation=' . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
-            throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
+            throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(
+                $error,
+                'Audio delivery failed',
+                $this->app
+            );
         }
     }
 
@@ -184,15 +167,11 @@ final class AttachmentController extends BaseController
             );
             MaterialDownload::send($this->app, $file);
         } catch (\Throwable $error) {
-            $known = ['COM_JLMS_LOGIN_REQUIRED', 'COM_JLMS_LEARNING_DENIED', 'COM_JLMS_LEARNING_WINDOW',
-                'COM_JLMS_RESOURCE_NOT_FOUND', 'JERROR_LAYOUT_PAGE_NOT_FOUND', 'COM_JLMS_STORAGE_UNAVAILABLE',
-                'COM_JLMS_MATERIAL_NOT_READY', 'COM_JLMS_DELIVERY_DISABLED', 'COM_JLMS_RANGE_INVALID',
-                'COM_JLMS_INVALID_INPUT'];
-            if (in_array($error->getMessage(), $known, true)) {
-                throw new \RuntimeException(Text::_($error->getMessage()), $error->getCode());
-            }
-            Log::add('Material download failed; correlation=' . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
-            throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
+            throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(
+                $error,
+                'Material download failed',
+                $this->app
+            );
         }
     }
 
@@ -211,15 +190,11 @@ final class AttachmentController extends BaseController
             );
             MaterialDownload::send($this->app, $file);
         } catch (\Throwable $error) {
-            $known = ['COM_JLMS_LOGIN_REQUIRED', 'COM_JLMS_LEARNING_DENIED', 'COM_JLMS_LEARNING_WINDOW',
-                'COM_JLMS_RESOURCE_NOT_FOUND', 'COM_JLMS_STORAGE_UNAVAILABLE', 'COM_JLMS_MATERIAL_NOT_READY',
-                'COM_JLMS_DELIVERY_DISABLED', 'COM_JLMS_RANGE_INVALID', 'COM_JLMS_INVALID_INPUT'];
-            if (in_array($error->getMessage(), $known, true)) {
-                throw new \RuntimeException(Text::_($error->getMessage()), $error->getCode());
-            }
-            Log::add('Inline material delivery failed; correlation='
-                . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
-            throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
+            throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(
+                $error,
+                'Inline material delivery failed',
+                $this->app
+            );
         }
     }
 }

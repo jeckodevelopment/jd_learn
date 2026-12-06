@@ -7,7 +7,6 @@ namespace Jlms\Component\Jlms\Site\Controller;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Response\JsonResponse;
-use Joomla\CMS\Log\Log;
 
 /** Session authenticated endpoints. JSON responses never redirect to a login HTML page. */
 final class VideoController extends BaseController
@@ -64,16 +63,11 @@ final class VideoController extends BaseController
             };
             $response = new JsonResponse($data, null, false, true);
         } catch (\Throwable $error) {
-            $code = (int) $error->getCode();
-            $key = $error->getMessage();
-            $safe = in_array($code, [400,401,403,404,405,409,413,422,429,503], true)
-                && (preg_match('/\ACOM_JLMS_[A-Z_]+\z/D', $key) || in_array($key, ['JINVALID_TOKEN',
-                    'JERROR_LAYOUT_PAGE_NOT_FOUND'], true));
-            if (!$safe) {
-                Log::add('Video operation failed; correlation=' . $request, Log::ERROR, 'com_jlms');
-                $key = 'COM_JLMS_SAVE_FAILED';
-                $code = 500;
-            }
+            [$key, $code] = \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::respond(
+                $error,
+                $request,
+                'Video operation failed'
+            );
             $this->app->setHeader('status', (string) $code, true);
             http_response_code($code);
             $response = new JsonResponse(['code' => $key, 'request_id' => $request], Text::_($key), true, true);

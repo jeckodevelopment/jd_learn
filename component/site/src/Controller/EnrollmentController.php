@@ -68,17 +68,12 @@ class EnrollmentController extends BaseController
             $this->setRedirect(Route::_('index.php?option=com_jlms&view=classroom&id=' . $id . '&lesson_id='
                 . $lessonId, false));
         } catch (\Throwable $error) {
-            $known = ['COM_JLMS_LOGIN_REQUIRED', 'COM_JLMS_LEARNING_DENIED', 'COM_JLMS_LEARNING_WINDOW',
-                'COM_JLMS_RESOURCE_NOT_FOUND', 'COM_JLMS_INVALID_INPUT', 'COM_JLMS_IDEMPOTENCY_CONFLICT',
-                'COM_JLMS_ENROLLMENT_MODE_PENDING', 'COM_JLMS_COURSE_APPROVAL_PENDING',
-                'COM_JLMS_COURSE_ADMISSIONS_CLOSED', 'COM_JLMS_EDITION_FULL', 'JERROR_LAYOUT_PAGE_NOT_FOUND'];
-            if (in_array($error->getMessage(), $known, true)) {
-                $code = $error->getCode();
-                throw new \RuntimeException(Text::_($error->getMessage()), in_array($code, [
-                    400, 401, 403, 404, 409], true) ? $code : 400);
-            }
-            Log::add('Learning mutation failed; correlation=' . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
-            throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
+            throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(
+                $error,
+                'Learning mutation failed',
+                $this->app,
+                true
+            );
         }
     }
 
@@ -107,17 +102,12 @@ class EnrollmentController extends BaseController
             $this->app->enqueueMessage(Text::_('COM_JLMS_ENROLLMENT_REQUEST_RECEIVED'), 'message');
             $this->setRedirect(Route::_('index.php?option=com_jlms&view=course&id=' . $courseId, false));
         } catch (\Throwable $error) {
-            $known = ['COM_JLMS_LOGIN_REQUIRED', 'COM_JLMS_LEARNING_DENIED', 'COM_JLMS_LEARNING_WINDOW',
-                'COM_JLMS_RESOURCE_NOT_FOUND', 'COM_JLMS_INVALID_INPUT', 'COM_JLMS_IDEMPOTENCY_CONFLICT',
-                'COM_JLMS_ENROLLMENT_REQUEST_ALREADY_DECIDED', 'COM_JLMS_ENROLLMENT_MODE_PENDING',
-                'COM_JLMS_COURSE_ADMISSIONS_CLOSED', 'JERROR_LAYOUT_PAGE_NOT_FOUND'];
-            if (in_array($error->getMessage(), $known, true)) {
-                $code = (int) $error->getCode();
-                throw new \RuntimeException(Text::_($error->getMessage()), in_array($code, [
-                    400, 401, 403, 404, 409], true) ? $code : 400);
-            }
-            Log::add('Enrollment request failed; correlation=' . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
-            throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
+            throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(
+                $error,
+                'Enrollment request failed',
+                $this->app,
+                true
+            );
         }
     }
 
@@ -141,14 +131,12 @@ class EnrollmentController extends BaseController
                 . $target['enrollment_id'] . '&lesson_id=' . $target['lesson_id'] . '&lang='
                     . rawurlencode($target['language']), false));
         } catch (\Throwable $error) {
-            $known = ['COM_JLMS_LOGIN_REQUIRED', 'COM_JLMS_LEARNING_DENIED', 'COM_JLMS_LEARNING_WINDOW',
-                'COM_JLMS_RESOURCE_NOT_FOUND', 'COM_JLMS_INVALID_INPUT', 'JERROR_LAYOUT_PAGE_NOT_FOUND'];
-            if (in_array($error->getMessage(), $known, true)) {
-                throw new \RuntimeException(Text::_($error->getMessage()), in_array($error
-                    ->getCode(), [400, 401, 403, 404], true) ? $error->getCode() : 400);
-            }
-            Log::add('Resume target failed; correlation=' . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
-            throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
+            throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(
+                $error,
+                'Resume target failed',
+                $this->app,
+                true
+            );
         }
     }
 }

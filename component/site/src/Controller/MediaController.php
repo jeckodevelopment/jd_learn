@@ -6,7 +6,6 @@ namespace Jlms\Component\Jlms\Site\Controller;
 
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Log\Log;
 use Jlms\Component\Jlms\Administrator\Infrastructure\MaterialDownload;
 use Jlms\Component\Jlms\Administrator\Application\CurriculumService;
 
@@ -61,16 +60,11 @@ final class MediaController extends BaseController
             }
             throw new \RuntimeException('COM_JLMS_DELIVERY_DISABLED', 503);
         } catch (\Throwable $error) {
-            $key = $error->getMessage();
-            $code = (int) $error->getCode();
-            if (
-                in_array($code, [400,401,403,404,405,409,416,422,503], true)
-                && preg_match('/\ACOM_JLMS_[A-Z_]+\z/D', $key)
-            ) {
-                throw new \RuntimeException(Text::_($key), $code);
-            }
-            Log::add('Local video delivery failed; correlation=' . bin2hex(random_bytes(8)), Log::ERROR, 'com_jlms');
-            throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
+            throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(
+                $error,
+                'Local video delivery failed',
+                $this->app
+            );
         }
     }
 }

@@ -66,9 +66,24 @@ try:
   except json.JSONDecodeError:pass
  expect(options is not None,'Native Joomla script options contain safe player settings')
  fields={'enrollment_id':fixture['enrollment_id'],'lesson_id':fixture['lesson_id'],'consent':'1',options['token']:'1'}
+ # CFG-03: shared public error contract, including correlation and redaction.
+ error_requests=set()
+ def video_error(body,code):
+  response=json.loads(body)
+  expect(response['success'] is False,'CFG-03 rejected video operation')
+  data=response['data']
+  expect(set(data)=={'code','request_id'} and data['code']==code,
+         'CFG-03 exact public video error contract')
+  expect(re.fullmatch(r'[0-9a-f]{16}',data['request_id']) is not None,
+         'CFG-03 opaque correlation identifier')
+  expect(data['request_id'] not in error_requests,'CFG-03 distinct request identifiers')
+  error_requests.add(data['request_id'])
+  expect('dQw4w9WgXcQ' not in body and 'Bearer ' not in body,
+         'CFG-03 no media reference or provider credentials in errors')
  # HTTP-06: all JSON video tasks refuse GET before processing state/consent.
  for operation in ('playback','save','renew','close'):
   _,get_denied=request(student,options['urls'][operation],expected=405)
+  video_error(get_denied,'COM_JLMS_METHOD_NOT_ALLOWED')
   denied_json=json.loads(get_denied)
   expect(denied_json['success'] is False and denied_json['data']['code']=='COM_JLMS_METHOD_NOT_ALLOWED',
          'HTTP-06 GET video '+operation+' returns safe Joomla JSON contract')
@@ -78,9 +93,13 @@ try:
  # Same-session POST without a Joomla token is rejected for each mutating task.
  for operation in ('playback','save','renew','close'):
   _,csrf_denied=request(student,options['urls'][operation],{'enrollment_id':fixture['enrollment_id'],'lesson_id':fixture['lesson_id']},expected=403)
+  video_error(csrf_denied,'JINVALID_TOKEN')
   expect(json.loads(csrf_denied)['success'] is False,'HTTP-06 CSRF failure is JSON for video '+operation)
  bad=dict(fields);bad.pop(options['token']);request(student,options['urls']['playback'],bad,expected=403)
- bad=dict(fields);bad['consent']='0';request(student,options['urls']['playback'],bad,expected=403)
+ bad = dict(fields)
+ bad['consent'] = '0'
+ _, consent_denied = request(student, options['urls']['playback'], bad, expected=403)
+ video_error(consent_denied,'COM_JLMS_VIDEO_CONSENT_REQUIRED')
  _,body=request(student,options['urls']['playback'],fields);grant=json.loads(body)['data']
  expect(grant['provider']=='youtube' and grant['options']['reference']=='dQw4w9WgXcQ','Authorised consent POST returns safe playback descriptor')
  other=client();login(other,'cilearnerother')
@@ -97,6 +116,7 @@ try:
  request(student,options['urls']['renew'],save|{'consent':'1'},expected=409)
  bad=save|{'events_json':'x'*65537}
  _,oversized=request(student,options['urls']['save'],bad,expected=413)
+ video_error(oversized,'COM_JLMS_VIDEO_EVENTS_INVALID')
  oversize_json=json.loads(oversized)
  expect(oversize_json['success'] is False and oversize_json['data']['code']=='COM_JLMS_VIDEO_EVENTS_INVALID',
         'HTTP-06 oversized video.save returns safe JSON without processing events')

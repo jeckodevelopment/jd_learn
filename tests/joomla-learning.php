@@ -868,6 +868,21 @@ $certKey = bin2hex(random_bytes(16));
 $learning->complete($student, "en-GB", $certEnrollment, $certLessons[1], $certKey);
 $learning->complete($student, "en-GB", $certEnrollment, $certLessons[1], $certKey);
 learningExpect($certRows() === $certSnapshot, "CERT-04: text completion replay preserves the document");
+// CFG-02: changing valid global certificate presentation and policy cannot rewrite an issued document.
+$cfgParams = \Joomla\CMS\Component\ComponentHelper::getParams("com_jlms");
+$cfgSaved = [];
+foreach (["certificate_enabled" => 0, "certificate_heading" => "CFG-02 changed heading"] as $field => $value) {
+    $cfgSaved[$field] = $cfgParams->get($field);
+    $cfgParams->set($field, $value);
+}
+try {
+    $learning->complete($student, "en-GB", $certEnrollment, $certLessons[1], $certKey);
+    learningExpect($certRows() === $certSnapshot, "CFG-02: valid settings cannot rewrite issued snapshots");
+} finally {
+    foreach ($cfgSaved as $field => $value) {
+        $cfgParams->set($field, $value);
+    }
+}
 $db->transactionStart();
 try {
     $db->setQuery("UPDATE #__jlms_courses SET params_json='invalid' WHERE id=" . $certCourse)->execute();

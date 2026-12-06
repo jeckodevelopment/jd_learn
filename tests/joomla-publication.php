@@ -762,17 +762,42 @@ foreach ($publication->transitions($actor, $course, $nextVersion) as $candidate)
     }
 }
 pubExpect((bool)$publishChoice, 'new teaching version has a publish transition');
-$nextImpact = $publication->updateImpact($actor, $course, $nextVersion, (int)$publishChoice->id);
-pubExpect(is_array($nextImpact) && isset($nextImpact['fingerprint']), 'new version publication impact can be reviewed');
-$publication->transition(
-    $actor,
-    $course,
-    $nextVersion,
-    pubRevision('courses', $course),
-    pubRevision('course_versions', $nextVersion),
-    (int)$publishChoice->id,
-    (string)$nextImpact['fingerprint']
-);
+// CFG-02: changing an inherited global default affects only the next published version.
+$cfgParams = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
+$cfgOriginal = $cfgParams->get('certificate_enabled', 0);
+$cfgFrozenRules = json_decode((string) $frozen->rules_json, true, 32, JSON_THROW_ON_ERROR);
+$cfgNextEnabled = !$cfgFrozenRules['certificate_enabled'];
+$cfgParams->set('certificate_enabled', $cfgNextEnabled ? 1 : 0);
+try {
+    $nextImpact = $publication->updateImpact($actor, $course, $nextVersion, (int)$publishChoice->id);
+    pubExpect(
+        is_array($nextImpact) && isset($nextImpact['fingerprint']),
+        'new version publication impact can be reviewed'
+    );
+    $publication->transition(
+        $actor,
+        $course,
+        $nextVersion,
+        pubRevision('courses', $course),
+        pubRevision('course_versions', $nextVersion),
+        (int)$publishChoice->id,
+        (string)$nextImpact['fingerprint']
+    );
+    $cfgOld = $db->setQuery('SELECT * FROM #__jlms_course_versions WHERE id=' . $version)->loadObject();
+    $cfgNewRules = json_decode(
+        (string) $db->setQuery('SELECT rules_json FROM #__jlms_course_versions WHERE id=' . $nextVersion)->loadResult(),
+        true,
+        32,
+        JSON_THROW_ON_ERROR
+    );
+    pubExpect(
+        $cfgOld->rules_json === $frozen->rules_json && $cfgOld->structure_hash === $frozen->structure_hash
+        && $cfgNewRules['certificate_enabled'] === $cfgNextEnabled,
+        'CFG-02: global default affects new publication, not assigned teaching rules or structure hash'
+    );
+} finally {
+    $cfgParams->set('certificate_enabled', $cfgOriginal);
+}
 $nextSnapshot = json_decode((string)$db
     ->setQuery('SELECT fields_snapshot_json FROM #__jlms_course_versions WHERE id=' . $nextVersion)
     ->loadResult(), true, 32, JSON_THROW_ON_ERROR);
@@ -826,6 +851,32 @@ foreach (
         (int) $db->setQuery($query)->loadResult() === $expected,
         'SECDEV-03/CAT-01: bound search is literal on the actual database'
     );
+}
+// CFG-01: every distributed course notification override must survive native model save and reload.
+$cfgModel = $factory->createModel('Course', 'Administrator', ['ignore_request' => true]);
+$cfgData = $data;
+$cfgData['title'] = 'Configuration inheritance fixture';
+$cfgData['alias'] = 'configuration-inheritance-fixture';
+$cfgOverrides = [];
+foreach (\Jlms\Component\Jlms\Administrator\Application\MailPreferences::EVENTS as $event) {
+    if ($event !== 'announcement') {
+        $cfgOverrides['mail_' . $event] = 'disabled';
+    }
+}
+pubExpect($cfgModel->save($cfgData + $cfgOverrides), 'CFG-01: native course preference save');
+$cfgId = (int) $cfgModel->getState('course.id');
+$cfgItem = $cfgModel->getItem($cfgId);
+foreach ($cfgOverrides as $field => $value) {
+    pubExpect($cfgItem->$field === $value, 'CFG-01: course override survives reload: ' . $field);
+}
+$cfgInherit = array_fill_keys(array_keys($cfgOverrides), 'inherit');
+pubExpect(
+    $cfgModel->save(['id' => $cfgId, 'revision' => $cfgItem->revision] + $cfgInherit),
+    'CFG-01: restoring inheritance via native model save'
+);
+$cfgItem = $cfgModel->getItem($cfgId);
+foreach ($cfgInherit as $field => $value) {
+    pubExpect($cfgItem->$field === $value, 'CFG-01: inheritance restored: ' . $field);
 }
 echo json_encode(['publication_checks' => $checks,'status' => 'passed','course_id'
     => $course], JSON_THROW_ON_ERROR) . PHP_EOL;

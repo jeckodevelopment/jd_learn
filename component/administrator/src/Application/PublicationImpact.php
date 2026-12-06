@@ -209,6 +209,12 @@ final class PublicationImpact
         }
         $rulesBefore = self::canonical(json_decode($source->rules_json, true, 32, JSON_THROW_ON_ERROR));
         $rulesAfter = self::canonical(json_decode($draft->rules_json, true, 32, JSON_THROW_ON_ERROR));
+        // Review the same effective policy that publication freezes, including inherited defaults.
+        $globalCertificates = (bool) \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')
+            ->get('certificate_enabled', 0);
+        $rulesAfter['certificate_enabled'] = ($rulesAfter['mode'] ?? 'learning') === 'learning'
+            && CertificatePreferences::enabled($globalCertificates, (string) ($course->params_json ?? '{}'));
+        $rulesAfter = self::canonical($rulesAfter);
         $oldThreshold = $rulesBefore['video_threshold_basis_points'] ?? 9000;
         $newThreshold = $rulesAfter['video_threshold_basis_points'] ?? 9000;
         $thresholdChange = is_int($oldThreshold) && is_int($newThreshold) && $oldThreshold >= 1

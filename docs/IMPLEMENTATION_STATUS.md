@@ -1,4 +1,6 @@
-**0.73.3-dev — CFG-04 (PR #1294 candidata):** capitolo di ripristino nei manuali amministratore offline IT/EN distribuiti e verifica strutturale; CFG-01–04 restano parziali, nessuna promozione dei criteri. Sviluppo documentato 81,23%, collaudo manuale invariato 4,67%. Nessuna modifica PHP o schema.
+**0.73.4-dev — CFG-01/02/03/04 (PR #1295 candidata):** 8/8 criteri implementativi nel perimetro 1.0.0, precedenze e preferenze, snapshot e review, classificazione errori e manuali distribuiti. Sviluppo documentato candidato 82,17% (639 implementati, 5 mancanti, 119 non verificabili); collaudo manuale invariato 4,67%. CI del candidato da verificare. Nessuna modifica schema.
+
+**0.73.3-dev — CFG-04 (PR #1294 integrata):** capitolo di ripristino nei manuali amministratore offline IT/EN distribuiti e verifica strutturale; CFG-01–04 restano parziali, nessuna promozione dei criteri. Sviluppo documentato 81,23%, collaudo manuale invariato 4,67%. Nessuna modifica PHP o schema.
 
 **0.73.3-dev — MAIL-07/09/10 (PR #1293 candidata):** 7/7 criteri software nel perimetro 1.0.0. Docente assegnato senza core.manage verificato, claim con limite tentativi, audit canonico, retention terminale configurabile e protezione dai retry concorrenti. Sviluppo documentato candidato 81,23% (635 implementati, 5 mancanti, 123 non verificabili); collaudo manuale invariato 4,67%. CI del candidato da verificare; policy del titolare e SMTP/cron reali separati.
 

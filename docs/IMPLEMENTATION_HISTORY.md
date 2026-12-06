@@ -1,3 +1,7 @@
+## 6 dicembre 2026 — CFG-04 parziale e lotto CFG-01–04
+
+[PR #1294](https://github.com/jeckodevelopment/jd_learn/pull/1294) integrata in main con squash `d294fc39d9d4eb158914345adb78c429a2952837`; [CI finale 6/6](https://github.com/jeckodevelopment/jd_learn/actions/runs/47672098896), [gate CSV](https://github.com/jeckodevelopment/jd_learn/actions/runs/47672040890), [pacchetto 0.73.3-dev](https://github.com/jeckodevelopment/jd_learn/actions/runs/47672098896/artifacts/15996838671), ZIP interno SHA-256 `e54abad8c8eb36de8237ae59ef5bbc5b06672b1d26d71a59e3d5f7a9b98009fc`. La PR era limitata al ripristino nei manuali. [PR #1295](https://github.com/jeckodevelopment/jd_learn/pull/1295) candidata per il lotto unico, patch 0.73.4-dev; esiti finali nel thread PR. Collaudo manuale non attribuito.
+
 ## 5 dicembre 2026 — MAT-06/07/08 e chiusura MAT-05
 
 [PR #1273](https://github.com/jeckodevelopment/jd_learn/pull/1273) integrata in main con squash `b888cdcb0cf500453e3eeab71cc891bf3afa0725`; candidato `420298bffc740ad120aa1899585305ac9367e7e6`, [CI finale 6/6 verde](https://github.com/jeckodevelopment/jd_learn/actions/runs/47553739920) e [gate CSV verde](https://github.com/jeckodevelopment/jd_learn/actions/runs/47553554737). [Pacchetto 0.70.16-dev](https://github.com/jeckodevelopment/jd_learn/actions/runs/47553739920/artifacts/15946609917), ZIP interno `pkg_jlms-0.70.16-dev.zip`, SHA-256 `2a88144979910a92faf56b82e855b2f091aad1631403e1d63e9df66a3cfcfcfd`. Nessun collaudo manuale attribuito.

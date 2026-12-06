@@ -513,6 +513,16 @@ final class HtmlView extends BaseHtmlView
             $this->lessonForm->setField($posterField);
             $this->moduleForm->bind($moduleData);
             $this->lessonForm->bind($lessonData);
+            if ($this->teachingRules !== null) {
+                $this->lessonForm->setFieldAttribute(
+                    'video_threshold_percent',
+                    'description',
+                    Text::sprintf(
+                        'COM_JLMS_CFG_LESSON_THRESHOLD_EFFECTIVE',
+                        TeachingRules::percent($this->teachingRules['video_threshold_basis_points'])
+                    )
+                );
+            }
             if ($editLesson) {
                 $this->lessonForm->setFieldAttribute('module_id', 'readonly', 'true');
             }
