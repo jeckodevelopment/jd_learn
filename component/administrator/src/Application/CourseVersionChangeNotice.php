@@ -43,7 +43,6 @@ final class CourseVersionChangeNotice
     {
         $limit = max(1, min(500, $limit));
         $global = (bool) ComponentHelper::getParams('com_jlms')->get('mail_course_update_enabled', false);
-        $override = "JSON_UNQUOTE(JSON_EXTRACT(c.params_json, '$.mail_preferences.course_update'))";
         $query = $this->db->createQuery()->select(
             'm.id AS migration_id, m.source_enrollment_id, m.target_enrollment_id, ' .
             'source.course_version_id AS source_version_id, target.course_version_id AS target_version_id, ' .
@@ -76,8 +75,7 @@ final class CourseVersionChangeNotice
             ->where('m.created_at <= UTC_TIMESTAMP(6)')
             ->where('(target.starts_at IS NULL OR target.starts_at <= UTC_TIMESTAMP(6))')
             ->where('(target.ends_at IS NULL OR target.ends_at > UTC_TIMESTAMP(6))')
-            ->where($global ? '(' . $override . " IS NULL OR " . $override . " IN ('inherit', 'enabled'))"
-                : $override . " = 'enabled'")
+            ->where(MailPreferences::noticePreferenceSql('course_update', $global))
             ->order('m.id');
         $rows = $this->db->setQuery($query, 0, $limit)->loadObjectList();
         $changes = new PublicationImpact($this->db);
