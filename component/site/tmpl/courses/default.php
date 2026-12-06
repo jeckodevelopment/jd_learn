@@ -220,21 +220,25 @@ if ($teacherImage !== '') : ?>
                 'pending' => 'COM_JLMS_DASHBOARD_ACCESS_PENDING',
                 'not_open' => 'COM_JLMS_DASHBOARD_ACCESS_NOT_OPEN',
                 ][$enrollment['access']] ?? 'COM_JLMS_DASHBOARD_ACCESS_UNAVAILABLE';
+                $learningDisplayState = match ($enrollment['learning_state']) {
+                    'completed' => 'success',
+                    'in_progress' => 'active',
+                    default => 'neutral',
+                };
                 ?>
      <p class="jlms-course-card__learning-state"
-        data-jlms-state-display="<?= match ($enrollment['learning_state']) {
-            'completed' => 'success',
-            'in_progress' => 'active',
-            default => 'neutral',
-        } ?>"><span class="jlms-state-icon" aria-hidden="true"></span><?= Text::_($learningLabel) ?><?php if (
-        $enrollment['access']
-         !== 'available'
-) :
-    ?> · <?= Text::_($accessLabel) ?><?php
-                                                 endif; ?></p>
+        data-jlms-state-display="<?= $learningDisplayState ?>">
+       <span class="jlms-state-icon" aria-hidden="true"></span>
+       <?= Text::_($learningLabel) ?>
+            <?php if ($enrollment['access'] !== 'available') : ?>
+              · <?= Text::_($accessLabel) ?>
+            <?php endif; ?>
+     </p>
             <?php endif; ?>
             <?php if ($enrollment === null && !empty($this->cardPendingApprovals[(int) $item->id])) : ?>
-     <p class="jlms-course-card__pending" role="status" data-jlms-state-display="warning"><span class="jlms-state-icon" aria-hidden="true"></span><?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
+     <p class="jlms-course-card__pending" role="status" data-jlms-state-display="warning">
+       <span class="jlms-state-icon" aria-hidden="true"></span>
+       <?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
             <?php endif; ?>
             <?php $canEnroll = $enrollment === null
                 && empty($this->cardPendingApprovals[(int) $item->id])
