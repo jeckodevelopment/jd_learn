@@ -1,4 +1,4 @@
-**Redesign frontend nativo — UI-08–27:** 20 requisiti aggiuntivi in scope 1.0.0, 69 criteri software da riconciliare. Seguire [piano Visual-01–09](FRONTEND_REDESIGN_PR_PLAN.md); mantenere UI-01–07 invariati e separare collaudo visuale e avanzamento implementativo. #1312 deve essere riallineata a UI-08 dopo la formalizzazione. 
+**Redesign frontend nativo — UI-08–27:** 20 requisiti aggiuntivi in scope 1.0.0, 69 criteri software da riconciliare. Seguire [piano Visual-01–09](FRONTEND_REDESIGN_PR_PLAN.md); mantenere UI-01–07 invariati e separare collaudo visuale e avanzamento implementativo. #1312 deve essere riallineata a UI-08 dopo la formalizzazione.
 
 **CORE-04/05/06 — PR #1306 candidata (06/12/2026):** CORE-04 riconciliato 3/3; 34 descrizioni delle variabili mail native IT/EN e prove Joomla per tutti i layout distribuiti, scheda e aula, oltre a gate XML esteso. CI completa richiesta; CORE-05/06 non ancora promossi, collaudo manuale separato.
 
