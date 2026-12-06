@@ -53,7 +53,9 @@ try {
  globalThis.clearInterval=()=>{};globalThis.addEventListener=()=>{};globalThis.confirm=()=>true;
  const input={value:'first',checked:false};const events=new Map(),saved=[];
  const field={dataset:{questionId:'10'},querySelectorAll:selector=>selector==='input:checked'?(input.checked?[input]:[]):[input]};
- const form={querySelectorAll:selector=>selector==='[data-question-id]'?[field]:[],addEventListener:(event,callback)=>events.set(event,callback)};
+ const clearButton={addEventListener:(event,callback)=>events.set('clear',callback),closest:selector=>{assert.equal(selector,'[data-question-id]');return field;}};
+ let nativeClear=true;
+ const form={querySelectorAll:selector=>selector==='[data-question-id]'?[field]:selector==='[data-jlms-quiz-clear]'&&nativeClear?[clearButton]:selector==='.jlms-quiz-clear'&&!nativeClear?[clearButton]:[],addEventListener:(event,callback)=>events.set(event,callback)};
  const status={textContent:''};
  const elements={'jlms-quiz':{},'jlms-quiz-form':form,'jlms-quiz-status':status,'jlms-quiz-timer':{},'jlms-quiz-save':{addEventListener:(event,callback)=>events.set('save',callback)}};
  const document={getElementById:id=>elements[id]??null};
@@ -73,6 +75,7 @@ try {
   return {status:200,ok:true,json:async()=>({data:{server_now:1010,attempt:{id:1,revision,state:'open',deadline:null}}})};
  };
  initialiseQuiz(options,document,location);
+ input.checked=true;events.get('clear')();assert.equal(input.checked,false,'native data hook clears choices without a class or fieldset');
  const autosave=intervals.find(x=>x.ms===20000).callback;
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
  autosave();await flush();assert.equal(saved.length,0);assert.equal(reads,1); // Untimed quiz still checks authorization without a write.
@@ -88,7 +91,8 @@ try {
  input.checked=true;autosave();await flush();assert.equal(saved.length,4);assert.equal(moves.length,1); // Stale tab stops without overwriting.
  // An idle untimed attempt must detect revocation, then never transmit edited answers.
  conflictMode=false;denyRead=true;input.checked=false;serverRevision=1;
- initialiseQuiz(options,document,location);
+ nativeClear=false;events.delete('clear');initialiseQuiz(options,document,location);
+ input.checked=true;events.get('clear')();assert.equal(input.checked,false,'legacy override clear hook remains compatible');
  const idleAutosave=intervals.filter(x=>x.ms===20000).at(-1).callback;
  idleAutosave();await flush();assert.equal(status.textContent,'Access unavailable');
  const writesAfterDenial=saved.length;
