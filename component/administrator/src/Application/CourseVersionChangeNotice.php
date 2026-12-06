@@ -48,7 +48,7 @@ final class CourseVersionChangeNotice
             ->where('m.created_at <= UTC_TIMESTAMP(6)')
             ->where('(target.starts_at IS NULL OR target.starts_at <= UTC_TIMESTAMP(6))')
             ->where('(target.ends_at IS NULL OR target.ends_at > UTC_TIMESTAMP(6))')
-            ->where($global ? '(' . $override . " IS NULL OR " . $override . " <> 'disabled')"
+            ->where($global ? '(' . $override . " IS NULL OR " . $override . " IN ('inherit', 'enabled'))"
                 : $override . " = 'enabled'")
             ->order('m.id');
         $rows = $this->db->setQuery($query, 0, $limit)->loadObjectList();
