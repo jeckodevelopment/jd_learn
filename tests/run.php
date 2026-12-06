@@ -150,6 +150,45 @@ expect(
     && !in_array('UNSUBSCRIBE_URL_HTML', $announcementUnsafe, true),
     'course announcement only escapes untrusted raw text, not prepared HTML or escaped links'
 );
+// CFG-03: exact safe key/status pairs, never arbitrary exception text or unknown translation keys.
+$errorPolicy = \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::class;
+foreach ([
+    ['COM_JLMS_INVALID_INPUT', 400],
+    ['COM_JLMS_RESOURCE_NOT_FOUND', 404],
+    ['COM_JLMS_PREREQUISITES_INCOMPLETE', 403],
+    ['COM_JLMS_LEARNING_DENIED', 403],
+    ['JINVALID_TOKEN', 403],
+    ['COM_JLMS_LOGIN_REQUIRED', 401],
+    ['COM_JLMS_QUIZ_CONFLICT', 409],
+    ['COM_JLMS_VIDEO_PROVIDER_UNAVAILABLE', 503],
+    ['COM_JLMS_RANGE_INVALID', 416],
+] as [$key, $code]) {
+    expect(
+        $errorPolicy::classify(new \RuntimeException($key, $code)) === [$key, $code],
+        'CFG-03: distinct public error classification'
+    );
+}
+expect(
+    $errorPolicy::classify(new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404))
+        === ['COM_JLMS_RESOURCE_NOT_FOUND', 404],
+    'CFG-03: hidden and absent resources share the same public error'
+);
+foreach ([
+    new \RuntimeException('SQL connection: secret-token and correct-answer', 503),
+    new \RuntimeException('COM_JLMS_PRIVATE_RECORD_PRESENT', 404),
+    new \RuntimeException('COM_JLMS_VIDEO_PROVIDER_UNAVAILABLE', 400),
+    new \LogicException('unexpected failure'),
+] as $privateError) {
+    expect(
+        $errorPolicy::classify($privateError) === ['COM_JLMS_SAVE_FAILED', 500],
+        'CFG-03: unknown errors and mismatched statuses are redacted'
+    );
+}
+expect(
+    $errorPolicy::classify(new \InvalidArgumentException('private input'), true)
+        === ['COM_JLMS_INVALID_INPUT', 400],
+    'CFG-03: validation errors never return raw input'
+);
 $mailPrefsClass = \Jlms\Component\Jlms\Administrator\Application\MailPreferences::class;
 $mailParams = $mailPrefsClass::merge(['mail_enrollment' => 'disabled'], '{"unrelated_setting":"retain-me"}');
 expect(
