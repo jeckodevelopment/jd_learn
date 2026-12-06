@@ -2248,16 +2248,18 @@
           "component/administrator/src/Application/LearningService.php",
           "component/site/src/Controller/AttachmentController.php",
           "tests/materials-http.py",
-          "docs/MATERIALS.md"
+          "docs/MATERIALS.md",
+          "component/administrator/src/Application/PublicLearningError.php"
         ],
         "review": {
           "reason": "La consegna legge il contesto autorizzato senza scrivere un registro applicativo dei singoli download; i log d'errore del controller hanno solo correlazione, non un tracking indefinito. Il candidato #1273 confronta righe iscrizione, progressi e sessioni prima/dopo le letture. Log del web server e politica di conservazione del titolare rimangono verifiche operative.",
           "references": [
             "component/administrator/src/Application/MaterialService.php#public function download",
             "component/administrator/src/Application/LearningService.php#Reused by attachment policy: no lesson body, progress read or credit is produced.",
-            "component/site/src/Controller/AttachmentController.php#Material download failed; correlation=",
+            "component/site/src/Controller/AttachmentController.php#'Material download failed'",
             "tests/materials-http.py#MAT-07: authorized downloads, inline previews, HEAD and Range leave learning records unchanged",
-            "docs/MATERIALS.md#JD Learn non crea un registro applicativo dei singoli download"
+            "docs/MATERIALS.md#JD Learn non crea un registro applicativo dei singoli download",
+            "component/administrator/src/Application/PublicLearningError.php#public static function logFailure"
           ]
         }
       }
@@ -5953,18 +5955,20 @@
           "component/media/js/quiz.js",
           "component/site/tmpl/quiz/default.php",
           "tests/quiz-player.mjs",
-          "tests/quiz-attempts-http.py"
+          "tests/quiz-attempts-http.py",
+          "component/administrator/src/Application/PublicLearningError.php"
         ],
         "review": {
           "reason": "I dinieghi di autorizzazione, sospensione erogazione, finestra didattica e lezione chiusa preservano il codice controllato nelle viste e nel JSON. Il client mappa i motivi noti a messaggi localizzati e interrompe nuove mutazioni; il 404 resta generico per non esporre risorse nascoste. Il risultato del quiz scaduto espone il motivo timer. Collaudo manuale separato.",
           "references": [
-            "component/site/src/Model/QuizModel.php#COM_JLMS_COURSE_DELIVERY_SUSPENDED",
-            "component/site/src/Model/ClassroomModel.php#COM_JLMS_COURSE_DELIVERY_SUSPENDED",
+            "component/site/src/Model/QuizModel.php#PublicLearningError::asException",
+            "component/site/src/Model/ClassroomModel.php#PublicLearningError::asException",
             "component/site/src/Controller/QuizController.php#JERROR_LAYOUT_PAGE_NOT_FOUND",
             "component/media/js/quiz.js#COM_JLMS_COURSE_DELIVERY_SUSPENDED",
             "component/site/tmpl/quiz/default.php#COM_JLMS_QUIZ_EXPIRED",
             "tests/quiz-player.mjs#STA-03 known educational and delivery denials",
-            "tests/quiz-attempts-http.py#STA-03 JSON revocation reason"
+            "tests/quiz-attempts-http.py#STA-03 JSON revocation reason",
+            "component/administrator/src/Application/PublicLearningError.php#'COM_JLMS_COURSE_DELIVERY_SUSPENDED'"
           ]
         }
       },
@@ -7526,16 +7530,18 @@
         "evidence": [
           "component/administrator/src/Application/CertificateService.php",
           "component/site/src/Controller/CertificateController.php",
-          "tests/joomla-dashboard.php"
+          "tests/joomla-dashboard.php",
+          "component/administrator/src/Application/PublicLearningError.php"
         ],
         "review": {
           "reason": "Il servizio attestati rilegge lo stato corrente di blocco dell'utente dalla tabella core Joomla prima di ogni elenco e download, senza fidarsi dell'oggetto di sessione potenzialmente obsoleto. Il controller localizza il diniego 403. Il test d'integrazione blocca l'utente dopo il login e verifica sia l'URL diretto sia la lista, più la riattivazione. Collaudo manuale Joomla pendente.",
           "references": [
             "component/administrator/src/Application/CertificateService.php#private function assertCurrentStudent",
             "component/administrator/src/Application/CertificateService.php#$userId = $this->assertCurrentStudent($identity);",
-            "component/site/src/Controller/CertificateController.php#'COM_JLMS_LEARNING_DENIED'",
+            "component/site/src/Controller/CertificateController.php#PublicLearningError::asException",
             "tests/joomla-dashboard.php#blocked Joomla account cannot use old direct certificate download URL",
-            "tests/joomla-dashboard.php#reactivated Joomla account can list the same immutable certificate"
+            "tests/joomla-dashboard.php#reactivated Joomla account can list the same immutable certificate",
+            "component/administrator/src/Application/PublicLearningError.php#'COM_JLMS_LEARNING_DENIED'"
           ]
         }
       }
