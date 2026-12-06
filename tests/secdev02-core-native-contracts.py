@@ -165,10 +165,14 @@ def validate(root: Path) -> list[str]:
     for token in ("TaggableTableInterface", "use TaggableTableTrait;", "com_jlms.teacher"):
         if token not in teacher_table:
             errors.append(f"CORE-09: teacher Joomla tagging contract removed: {token}")
-    for token in ('name="catid" type="category"', 'extension="com_jlms.teacher"',
-                  'name="tags" type="tag"'):
-        if token not in teacher_form:
-            errors.append(f"CORE-01/09/20: teacher native form field missing: {token}")
+    if 'name="catid"' in teacher_form or 'extension="com_jlms.teacher"' in teacher_form:
+        errors.append("CORE-01: technical category must not be exposed in the teacher form")
+    if 'name="tags" type="tag"' not in teacher_form:
+        errors.append("CORE-09: native teacher tag field missing")
+    teacher_filters = (root / "component/administrator/forms/filter_teachers.xml").read_text(encoding="utf-8")
+    teacher_list = (root / "component/administrator/tmpl/teachers/default.php").read_text(encoding="utf-8")
+    if 'name="category_id"' in teacher_filters or "category_title" in teacher_filters + teacher_list:
+        errors.append("CORE-01: technical category must not be exposed in the teacher list")
     for token in ("'catid', 'state', 'access', 'language', 'tags'", "'tags',",
                   "getTagIds((int) $item->id, $this->typeAlias)"):
         if token not in admin_teacher:
