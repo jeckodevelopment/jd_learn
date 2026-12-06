@@ -156,7 +156,9 @@ export function initialiseQuiz(options, document = globalThis.document, location
     });
     document.getElementById('jlms-quiz-save')?.addEventListener('click', () => save());
     // The class remains a compatibility fallback for previously installed overrides.
-    for (const button of new Set([...form.querySelectorAll('[data-jlms-quiz-clear]'), ...form.querySelectorAll('.jlms-quiz-clear')])) button.addEventListener('click', () => {
+    const clearButtons = form.querySelectorAll('[data-jlms-quiz-clear]');
+    const buttons = clearButtons.length ? clearButtons : form.querySelectorAll('.jlms-quiz-clear');
+    for (const button of buttons) button.addEventListener('click', () => {
         const question = button.closest('[data-question-id]');
         if (!question) return;
         for (const input of question.querySelectorAll('input[type="radio"], input[type="checkbox"]')) input.checked = false;
