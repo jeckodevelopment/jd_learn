@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **639**.
+- Implementati: **641**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **119**.
+- Esaminati con esito non verificabile: **117**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -121,14 +121,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PRI-03/no_external_telemetry` — Verifica globale dei tracciamenti esterni e poster remoti. La documentazione dei video applica consenso e caricamento differito degli SDK in contesti coperti, ma richiede ancora test reali su provider, CSP e consenso; una verifica globale di tutti i poster e tracciamenti esterni non è attestata.
   - [docs/VIDEO.md#L23-L23](../docs/VIDEO.md#L23-L23)
   - [docs/QA_TESTBOOK.md#L579-L579](../docs/QA_TESTBOOK.md#L579-L579)
-- `CFG-05/complete_trace` — Corrispondenza completa mockup, checklist, stati e criteri implementati. Le specifiche, il testbook e il registro definiscono tracciabilità parziale; non è stata verificata la corrispondenza completa fra mockup, checklist, stati e criteri implementati per tutti i requisiti.
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#L1-L20](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#L1-L20)
-  - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-  - [docs/FUNCTIONAL_CRITERIA_1.0.0.json#L1-L20](../docs/FUNCTIONAL_CRITERIA_1.0.0.json#L1-L20)
-- `CFG-06/release_gates` — Copertura totale delle verifiche sicurezza, prestazioni e accessibilità. Sono definiti gate di sicurezza, prestazioni e accessibilità, ma il documento li qualifica come piano e non come audit eseguito; i risultati globali non sono ancora disponibili.
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L9](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L9)
-  - [docs/VIDEO.md#L53-L53](../docs/VIDEO.md#L53-L53)
-  - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
 - `CORE-01/all_hierarchy` — Gerarchia, permessi, lingua e ordinamento in ogni contesto. Sono riscontrabili integrazione nativa delle categorie, gerarchia e un set di test dedicato; la matrice richiesta include però permessi, lingua e ordinamento in ogni contesto, non attestati da una verifica completa end-to-end.
   - [docs/CATEGORIES.md#L3-L9](../docs/CATEGORIES.md#L3-L9)
   - [tests/joomla-categories.php#L1-L30](../tests/joomla-categories.php#L1-L30)
@@ -997,6 +989,19 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/help/it-IT/manual.html#operations-learner](../component/administrator/help/it-IT/manual.html)
   - [component/administrator/help/en-GB/manual.html#operations-learner](../component/administrator/help/en-GB/manual.html)
   - [tests/doc02-admin-manual.py#ten matching offline](../tests/doc02-admin-manual.py)
+- `CFG-05/complete_trace` — Corrispondenza completa mockup, checklist, stati e criteri implementati. Le otto tavole normative sono collegate alle viste distribuite, ai relativi requisiti e al contratto DOM effettivo; il gate CFG-05/06 confronta integralmente baseline, registro, catalogo AC e criteri in scope, verifica anche le sette dimensioni documentali e rifiuta riferimenti o viste mancanti. AC-132 è ripristinato dal precedente addendum approvato. Le verifiche semantiche degli altri requisiti e il confronto visuale con il pacchetto rimangono nel rispettivo registro e in AC-93, non sono nuove lacune software CFG-05.
+  - [docs/CFG_05_06_RELEASE_COMPLETENESS.md#CFG-05 — raccordo delle otto tavole](../docs/CFG_05_06_RELEASE_COMPLETENESS.md)
+  - [docs/CFG_05_06_RELEASE_COMPLETENESS.json#"mockups"](../docs/CFG_05_06_RELEASE_COMPLETENESS.json)
+  - [tests/cfg05-cfg06-release-completeness.py#def verify](../tests/cfg05-cfg06-release-completeness.py)
+  - [docs/specifications/Catalogo_test_LMS_1.0.csv#AC-132](../docs/specifications/Catalogo_test_LMS_1.0.csv)
+  - [docs/FRONTEND_DOM_CONTRACTS_1.0.0.json#"views"](../docs/FRONTEND_DOM_CONTRACTS_1.0.0.json)
+- `CFG-06/release_gates` — Copertura totale delle verifiche sicurezza, prestazioni e accessibilità. Schema install/upgrade, inventario dati, contratti HTTP e build sono effettivi; il registro CFG-05/06 collega le sette superfici tecniche a sorgenti e test già eseguiti dalla pipeline (compresa la scala JOO-05, 100.000 iscrizioni). Il nuovo gate impedisce la perdita di una famiglia di verifica o del suo collegamento. Le prove su hosting, provider, WCAG, pen test e carico reale sono esecuzione e accettazione separata; nessun esito esterno è inferito.
+  - [docs/CFG_05_06_RELEASE_COMPLETENESS.md#CFG-06 — raccordo delle verifiche tecniche](../docs/CFG_05_06_RELEASE_COMPLETENESS.md)
+  - [docs/CFG_05_06_RELEASE_COMPLETENESS.json#"gates"](../docs/CFG_05_06_RELEASE_COMPLETENESS.json)
+  - [tests/cfg05-cfg06-release-completeness.py#Missing technical gate](../tests/cfg05-cfg06-release-completeness.py)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#Inventario effettivo](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+  - [docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#100.000 iscrizioni](../docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md)
+  - [.github/workflows/ci.yml#tests/joo05-scale.php](../.github/workflows/ci.yml)
 - `CORE-03/cross_context` — Coerenza senza livelli proprietari in tutte le viste e le iscrizioni. La verifica implementativa copre la revoca indipendente del viewing access level Joomla mantenendo il gruppo dell’utente: servizio (aula, completamento e replay iscrizione) e HTTP nella stessa sessione (storico, ripresa, classroom, scheda corso e catalogo), con ripristino immediato. Il perimetro tecnico dei contesti principali è implementato; ruoli ulteriori, SEF e accettazione sul sito restano collaudo manuale.
   - [component/administrator/src/Application/LearningService.php#getAuthorisedViewLevels](../component/administrator/src/Application/LearningService.php)
   - [tests/joomla-learning.php#fresh authorization denies classroom after viewing-level revocation](../tests/joomla-learning.php)

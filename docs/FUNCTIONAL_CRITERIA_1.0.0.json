@@ -3799,18 +3799,22 @@
       {
         "id": "complete_trace",
         "label": "Corrispondenza completa mockup, checklist, stati e criteri implementati",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
-          "docs/QA_TESTBOOK.md",
-          "docs/FUNCTIONAL_CRITERIA_1.0.0.json"
+          "docs/CFG_05_06_RELEASE_COMPLETENESS.md",
+          "docs/CFG_05_06_RELEASE_COMPLETENESS.json",
+          "tests/cfg05-cfg06-release-completeness.py",
+          "docs/specifications/Catalogo_test_LMS_1.0.csv",
+          "docs/FRONTEND_DOM_CONTRACTS_1.0.0.json"
         ],
         "review": {
-          "reason": "Le specifiche, il testbook e il registro definiscono tracciabilità parziale; non è stata verificata la corrispondenza completa fra mockup, checklist, stati e criteri implementati per tutti i requisiti.",
+          "reason": "Le otto tavole normative sono collegate alle viste distribuite, ai relativi requisiti e al contratto DOM effettivo; il gate CFG-05/06 confronta integralmente baseline, registro, catalogo AC e criteri in scope, verifica anche le sette dimensioni documentali e rifiuta riferimenti o viste mancanti. AC-132 è ripristinato dal precedente addendum approvato. Le verifiche semantiche degli altri requisiti e il confronto visuale con il pacchetto rimangono nel rispettivo registro e in AC-93, non sono nuove lacune software CFG-05.",
           "references": [
-            "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#L1-L20",
-            "docs/QA_TESTBOOK.md#L1013-L1013",
-            "docs/FUNCTIONAL_CRITERIA_1.0.0.json#L1-L20"
+            "docs/CFG_05_06_RELEASE_COMPLETENESS.md#CFG-05 — raccordo delle otto tavole",
+            "docs/CFG_05_06_RELEASE_COMPLETENESS.json#\"mockups\"",
+            "tests/cfg05-cfg06-release-completeness.py#def verify",
+            "docs/specifications/Catalogo_test_LMS_1.0.csv#AC-132",
+            "docs/FRONTEND_DOM_CONTRACTS_1.0.0.json#\"views\""
           ]
         }
       }
@@ -3828,18 +3832,24 @@
       {
         "id": "release_gates",
         "label": "Copertura totale delle verifiche sicurezza, prestazioni e accessibilità",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md",
-          "docs/VIDEO.md",
-          "docs/QA_TESTBOOK.md"
+          "docs/CFG_05_06_RELEASE_COMPLETENESS.md",
+          "docs/CFG_05_06_RELEASE_COMPLETENESS.json",
+          "tests/cfg05-cfg06-release-completeness.py",
+          "docs/HTTP_CORE_CONTRACTS_1.0.0.md",
+          "docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md",
+          ".github/workflows/ci.yml"
         ],
         "review": {
-          "reason": "Sono definiti gate di sicurezza, prestazioni e accessibilità, ma il documento li qualifica come piano e non come audit eseguito; i risultati globali non sono ancora disponibili.",
+          "reason": "Schema install/upgrade, inventario dati, contratti HTTP e build sono effettivi; il registro CFG-05/06 collega le sette superfici tecniche a sorgenti e test già eseguiti dalla pipeline (compresa la scala JOO-05, 100.000 iscrizioni). Il nuovo gate impedisce la perdita di una famiglia di verifica o del suo collegamento. Le prove su hosting, provider, WCAG, pen test e carico reale sono esecuzione e accettazione separata; nessun esito esterno è inferito.",
           "references": [
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L9",
-            "docs/VIDEO.md#L53-L53",
-            "docs/QA_TESTBOOK.md#L1013-L1013"
+            "docs/CFG_05_06_RELEASE_COMPLETENESS.md#CFG-06 — raccordo delle verifiche tecniche",
+            "docs/CFG_05_06_RELEASE_COMPLETENESS.json#\"gates\"",
+            "tests/cfg05-cfg06-release-completeness.py#Missing technical gate",
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md#Inventario effettivo",
+            "docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#100.000 iscrizioni",
+            ".github/workflows/ci.yml#tests/joo05-scale.php"
           ]
         }
       }

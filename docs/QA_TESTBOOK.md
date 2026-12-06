@@ -1,3 +1,7 @@
+## CFG-05/06 — completezza e gate (PR #1296)
+
+Stato: In attesa. AC-93: con il package candidato installato, confrontare otto tavole, guide IT/EN, ACL, stati, override e procedure con i flussi in scope; verificare con due ruoli accessi e URL diretti, incluso AC-132 dashboard/sidebar. Eseguire i gate distinti install/upgrade/restore, sicurezza/privacy, WCAG, quattro provider e prestazioni (300/500 utenti e soglie del profilo approvato), registrando build, ambiente, scenario ed esito. Vedere CFG_05_06_RELEASE_COMPLETENESS.md; il gate strutturale non attribuisce accettazione manuale.
+
 ## CFG-01–04 — lotto unico (PR #1295)
 
 Stato: In attesa. AC-61/80: con ACL distinte, variare globali e override email/attestati, soglia lezione/versione e menu; verificare valore ereditato, salvataggio, ripristino inherit, prerequisiti e proroga autorizzata. AC-48/71: pubblicare, assegnare iscritti, cambiare default e riesaminare impronta, pubblicare nuova versione e verificare storico, tentativi e attestati già emessi; provare migrazione esplicita e revoca accesso. AC-30/52/84: provocare validazione, contenuto assente/riservato, prerequisito, sessione/accesso negato, conflitto e guasto provider; verificare HTTP, messaggio, request_id e log redatto, nessuna divulgazione. AC-93: verificare capitoli offline IT/EN autore, discente, ACL, hosting/task, provider, override e recupero isolato. Seguire il contratto CFG_01_04_CONFIGURATION_CONTRACT.md; test automatici non equivalgono a collaudo manuale.
