@@ -19,7 +19,36 @@ Aggiornare questa guida a ogni introduzione/modifica di stili e layout. Non modi
 
 ## Stile essenziale e template indipendenti (JOO-02)
 
-Un template può personalizzare le variabili sulla radice della vista, per esempio `#jlms-courses { --jlms-color-text: #123456; --jlms-color-surface: #eaf1f8; --jlms-radius: 1rem; font-family: serif; }`. Per uno stile essenziale il layout override può disattivare il solo foglio grafico tramite `$this->getDocument()->getWebAssetManager()->disableStyle('com_jlms.site');` e fornire i propri stili, inclusi focus, ridisposizione e leggibilità. Non disattivare gli script funzionali né alterare le verifiche di accesso; mantenere gli ID e i dati documentati. Il test di integrazione `tests/joo02-template-http.py` verifica il catalogo con due template, override e opt-out WAM; Chromium verifica il catalogo in tre viewport. Le altre viste, interazioni e accessibilità complete restano nel collaudo FE-12.
+Un template può personalizzare le variabili sulla radice della vista, per esempio `#jlms-courses { --jlms-color-text: #123456; --jlms-color-surface: #eaf1f8; --jlms-radius: 1rem; font-family: serif; }`. Per uno stile essenziale il layout override può disattivare il solo foglio grafico tramite `$this->getDocument()->getWebAssetManager()->disableStyle('com_jlms.site');`. L'asset indipendente `com_jlms.essential` rimane attivo per focus visibile, media fluidi, attributo hidden e dimensione del player; il template è responsabile della propria tipografia, contrasto e disposizione. Non disattivare gli script funzionali né alterare le verifiche di accesso; mantenere gli ID e i dati documentati. Il test di integrazione `tests/joo02-template-http.py` verifica il catalogo con due template, override e opt-out WAM; Chromium verifica il catalogo in tre viewport. Le altre viste, interazioni e accessibilità complete restano nel collaudo FE-12.
+
+## UI-04 — cascata e stile essenziale
+
+Il CSS grafico `com_jlms.site` usa `:where(#jlms-...)` per confinare le regole e selettori attributo `[id="jlms-..."]` per bersagli specifici: gli ID pubblici conservano la compatibilità DOM, senza elevare la specificità del foglio base. Non sono introdotti framework globali né stili inline. L'unico `!important` nell'asset essenziale protegge il significato nativo di `hidden` (escluso `until-found`). Non è un controllo di accesso.
+
+Caricare il CSS di personalizzazione con WAM dopo gli asset base, ad esempio nel template Joomla:
+
+```php
+$wa = $this->getDocument()->getWebAssetManager();
+$wa->registerAndUseStyle(
+    'template.jlms-custom',
+    'media/templates/site/NOME/css/jlms.css',
+    [],
+    [],
+    ['com_jlms.site']
+);
+```
+
+Per opt-out del foglio grafico, disattivare solo `com_jlms.site` e dichiarare invece `com_jlms.essential` come dipendenza del proprio CSS, altrimenti WAM riattiverebbe il foglio grafico. Tutte le 17 viste attivano entrambi gli asset in modo indipendente. Non disattivare i moduli JS di aula, audio, video e quiz. Un template può personalizzare anche direttamente `#jlms-courses .jlms-course-card { padding: 7px; }` senza `!important`.
+
+## UI-05 — override e sottolayout condivisi
+
+I layout nativi restano sotto `templates/NOME/html/com_jlms/VISTA/default.php`. I quattro sottolayout dell'area personale si possono personalizzare indipendentemente in `templates/NOME/html/com_jlms/dashboard/_personal_navigation.php`, `_courses.php`, `_certificates.php` e `_preferences.php`. Il resolver `DashboardPartials::resolve` seleziona il sibling dell'override corrente, poi l'eventuale partial del template attivo o padre e infine il file distribuito, per un insieme chiuso di nomi. Un override del solo `default.php` non deve copiare tutti i sottolayout; conservare i dati e i controlli che la vista fornisce. Gli override sono codice PHP fidato del sito: non devono introdurre letture dirette non autorizzate, rimuovere token o sostituire i servizi di accesso.
+
+Il CSS della pagina controlla il contenitore, la dimensione e il posizionamento di iframe/video, non il documento interno di un player cross-origin. Per i controlli interni usare esclusivamente le opzioni consentite dal provider.
+
+## UI-06 — comportamento e responsabilità di accessibilità
+
+Il codice nativo usa `data-jlms-lesson-state="ID"` per lo stato della lezione e `data-jlms-quiz-clear` per la cancellazione delle risposte. È possibile cambiare le classi e la struttura grafica mantenendo i dati funzionali. I selettori legacy sono fallback per override storici; se si adottano i nuovi hook quiz, aggiungerli a tutti i pulsanti di cancellazione. Mantenere `data-question-id`, controlli di input, token, ID funzionali, label associate, aria-current/controls/expanded/live, ordine semantico, tabulazione e contrasto. Il CSS e gli stati DOM non determinano mai l'autorizzazione, che resta nei servizi server. Le prove automatiche verificano i contratti distribuiti e i template fixture; il collaudo di temi, provider, WCAG e override reali rimane distinto.
 
 ## Ingresso amministrativo
 
