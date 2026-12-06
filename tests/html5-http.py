@@ -78,6 +78,8 @@ try:
  expect(first['lesson']['duration_ms']==10000 and asset['mime_type']=='video/mp4','real ffprobe detected the duration and media type')
  expect(asset['status']=='ready' and json.loads(asset['scan_json'])['result']=='not_configured','scanner absence is explicit')
  expect(asset['sha256']==hashlib.sha256(source.read_bytes()).hexdigest(),'stored video hash verified')
+ initial_params=json.loads(first['lesson']['params_json'])
+ expect(initial_params['video_threshold_basis_points']==8500 and 'Initial transcript' in initial_params['video_transcript'],'initial upload preserves editorial threshold and transcript')
  command('edit');edited=state();expect(edited['lesson']['media_asset_id']==first['lesson']['media_asset_id']and edited['lesson']['duration_ms']==10000 and edited['lesson']['source_revision']==first['lesson']['source_revision'],'ordinary edits ignore forged asset/duration fields and preserve the server source')
  # LES-03/04: bad roots and over-limit replacements leave the existing source intact.
  for bad_root in ['',str(root/'images')]:
@@ -91,6 +93,9 @@ try:
  upload('lesson-v2.mp4',replacement.read_bytes());current=state();new_key=current['asset']['storage_key'];movie=replacement.read_bytes()
  expect(new_key!=old_key and (Path(fixture['video_root'])/old_key).read_bytes()==source.read_bytes(),'replacement retains the original immutable blob')
  expect(current['lesson']['source_revision']>first['lesson']['source_revision'],'replacement increments the source revision')
+ current_params=json.loads(current['lesson']['params_json'])
+ expect(current_params['video_threshold_basis_points']==9000 and 'Edited transcript' in current_params['video_transcript'],'replacement preserves edited threshold and transcript')
+ expect(current_params['local_video']['sha256']==current['asset']['sha256'],'replacement refreshes file-derived metadata')
  # Mandatory unavailable scanning must block publication; a later clean scan can promote the same immutable file.
  command('configure',json.dumps({'material_scan_required':1,'material_clamd_socket':str(root.parent/'missing-html5-clamd.sock')}))
  _,scan_page,_=admin_page();scan_form=next(f for f in Page(scan_page.decode()).forms if f['fields'].get('task')=='videofile.scan')
