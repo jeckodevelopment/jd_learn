@@ -38,10 +38,10 @@ I tre stati della revoca sono alternativi, non simultanei. L'anteprima non deve 
 | Modulo JS | Hook DOM / contratto | Layout | Conseguenza se rimosso |
 |---|---|---|---|
 | `classroom-outline.js` | `#jlms-classroom-outline-toggle`, `#jlms-classroom-outline`, `aria-expanded`, `data-show-label`, `data-hide-label` | `classroom` | Toggle non funzionante |
-| `lesson-progress.js` | `#jlms-lesson-progress-status`, `#jlms-classroom-lesson-{id} > span` | `classroom` | Stato aggiornato non visibile |
+| `lesson-progress.js` | `#jlms-lesson-progress-status`, `[data-jlms-lesson-state="{id}"]` (fallback legacy `#jlms-classroom-lesson-{id} > span`) | `classroom` | Stato aggiornato non visibile |
 | `audio-progress.js` | `#jlms-audio-player`, `#jlms-audio-progress-status` | `classroom` | Progressi audio/stato non funzionanti |
 | `video.js` | `#jlms-player`, `#jlms-player-status`, `#jlms-video-region`, `#jlms-video-speed[-control]`, `#jlms-video-language[-control]`, `#jlms-progress-meter` | `classroom` | Player/controlli/tracciamento compromessi |
-| `quiz.js` | `#jlms-quiz`, `#jlms-quiz-form`, `#jlms-quiz-status`, `#jlms-quiz-warning`, `#jlms-quiz-extension`, `#jlms-quiz-duration`, `#jlms-quiz-save`, `#jlms-quiz-start`, `#jlms-quiz-timer`, `.jlms-quiz-clear`, `[data-question-id]` | `quiz` | Risposte, timer, salvataggio e feedback compromessi |
+| `quiz.js` | `#jlms-quiz`, `#jlms-quiz-form`, `#jlms-quiz-status`, `#jlms-quiz-warning`, `#jlms-quiz-extension`, `#jlms-quiz-duration`, `#jlms-quiz-save`, `#jlms-quiz-start`, `#jlms-quiz-timer`, `[data-jlms-quiz-clear]` (fallback legacy `.jlms-quiz-clear`), `[data-question-id]` | `quiz` | Risposte, timer, salvataggio e feedback compromessi |
 
 Questa tabella è una **mappa delle dipendenze**, non autorizza a rinominare unilateralmente le stringhe. Attributi `data-` già esistenti come `data-enrollment-id`, `data-course-id`, `data-question-id` e `data-layout` restano contratti di compatibilità. La convenzione desiderata `data-jlms-*` è per **nuovi** hook; la migrazione dei legacy va fatta atomicamente insieme agli script e ai test.
 
