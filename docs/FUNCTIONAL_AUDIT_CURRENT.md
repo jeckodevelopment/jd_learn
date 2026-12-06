@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **214**. Criteri: **763**.
 
-- Implementati: **641**.
+- Implementati: **643**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **117**.
+- Esaminati con esito non verificabile: **115**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -121,12 +121,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PRI-03/no_external_telemetry` — Verifica globale dei tracciamenti esterni e poster remoti. La documentazione dei video applica consenso e caricamento differito degli SDK in contesti coperti, ma richiede ancora test reali su provider, CSP e consenso; una verifica globale di tutti i poster e tracciamenti esterni non è attestata.
   - [docs/VIDEO.md#L23-L23](../docs/VIDEO.md#L23-L23)
   - [docs/QA_TESTBOOK.md#L579-L579](../docs/QA_TESTBOOK.md#L579-L579)
-- `CORE-01/all_hierarchy` — Gerarchia, permessi, lingua e ordinamento in ogni contesto. Sono riscontrabili integrazione nativa delle categorie, gerarchia e un set di test dedicato; la matrice richiesta include però permessi, lingua e ordinamento in ogni contesto, non attestati da una verifica completa end-to-end.
-  - [docs/CATEGORIES.md#L3-L9](../docs/CATEGORIES.md#L3-L9)
-  - [tests/joomla-categories.php#L1-L30](../tests/joomla-categories.php#L1-L30)
-- `CORE-02/auth_variants` — MFA, recupero account e provider configurati in tutti i percorsi. I controlli applicativi ricontrollano l'identità e l'accesso Joomla in flussi selezionati. MFA, recupero account e provider d'identità sono configurazioni del sito e non è disponibile una prova di tutti i percorsi/supporti d'autenticazione del deployment.
-  - [tests/joomla-learning.php#L206-L207](../tests/joomla-learning.php#L206-L207)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
 - `CORE-05/layout_coverage` — Override verificati per tutte le viste e i moduli distribuiti. Il contratto CSS descrive override e hook per diverse viste e alcuni test automatici ne controllano parti; non risultano verificati tutti gli override delle viste e dei moduli distribuiti sui template/viewport supportati.
   - [docs/FRONTEND_CSS.md#L90-L93](../docs/FRONTEND_CSS.md#L90-L93)
   - [docs/FRONTEND_CSS.md#L113-L113](../docs/FRONTEND_CSS.md#L113-L113)
@@ -1002,6 +996,20 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#Inventario effettivo](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
   - [docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#100.000 iscrizioni](../docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md)
   - [.github/workflows/ci.yml#tests/joo05-scale.php](../.github/workflows/ci.yml)
+- `CORE-01/all_hierarchy` — Gerarchia, permessi, lingua e ordinamento in ogni contesto. Le categorie e gli asset nativi Joomla mantengono gerarchia, ordinamento, lingua e ACL dei contesti di classificazione pertinenti. Il catalogo controlla ogni antenato; le regressioni verificano riordino/spostamento e i filtri di ramo nei percorsi. La PR #1297 elimina la categoria docente da form e lista e ignora l'iniezione via POST, senza migrare i contenitori tecnici o alterare le ACL preesistenti. Collaudo reale e ricollocazioni su installazioni esistenti restano separati.
+  - [component/administrator/src/Application/CatalogService.php#public function categoryQuery](../component/administrator/src/Application/CatalogService.php)
+  - [tests/joomla-categories.php#CORE-01: full three-level native ancestor order and IDs preserved](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#CORE-01: moving native subtree back restores original ancestor ordering](../tests/joomla-categories.php)
+  - [tests/joomla-pathways.php#CORE-01: pathway parent includes descendant pathways](../tests/joomla-pathways.php)
+  - [component/administrator/src/Model/TeacherModel.php#The editor omits the technical category](../component/administrator/src/Model/TeacherModel.php)
+  - [component/administrator/src/Controller/TeacherController.php#Legacy technical categories are not editable through teacher forms](../component/administrator/src/Controller/TeacherController.php)
+  - [tests/http-smoke.py#Technical teacher category must not be exposed](../tests/http-smoke.py)
+  - [tests/joomla-teachers.php#CORE-01: stale category filter is ignored](../tests/joomla-teachers.php)
+- `CORE-02/auth_variants` — MFA, recupero account e provider configurati in tutti i percorsi. Il login di accesso al corso rimanda a com_users con ritorno alla risorsa; account, registrazione, attivazione, recupero credenziali, profilo, MFA e provider restano servizi Joomla nativi. LearningService ricarica identità e diritti e le regressioni HTTP usano il login core. Nessuna credenziale o provider parallelo JD Learn è richiesto. Le prove con MFA e IdP effettivamente configurati restano accettazione ambientale; non sono dichiarate eseguite.
+  - [component/site/tmpl/course/default.php#option=com_users&view=login&return=](../component/site/tmpl/course/default.php)
+  - [component/administrator/src/Application/LearningService.php#clearAccessRights](../component/administrator/src/Application/LearningService.php)
+  - [tests/learning-http.py#option=com_users&view=login](../tests/learning-http.py)
+  - [docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json#com_users gestisce identità, sessioni, MFA e recupero](../docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json)
 - `CORE-03/cross_context` — Coerenza senza livelli proprietari in tutte le viste e le iscrizioni. La verifica implementativa copre la revoca indipendente del viewing access level Joomla mantenendo il gruppo dell’utente: servizio (aula, completamento e replay iscrizione) e HTTP nella stessa sessione (storico, ripresa, classroom, scheda corso e catalogo), con ripristino immediato. Il perimetro tecnico dei contesti principali è implementato; ruoli ulteriori, SEF e accettazione sul sito restano collaudo manuale.
   - [component/administrator/src/Application/LearningService.php#getAuthorisedViewLevels](../component/administrator/src/Application/LearningService.php)
   - [tests/joomla-learning.php#fresh authorization denies classroom after viewing-level revocation](../tests/joomla-learning.php)
