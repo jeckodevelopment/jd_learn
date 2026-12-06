@@ -8,6 +8,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
 use Jlms\Component\Jlms\Administrator\Infrastructure\MailQueue;
 
 /**
@@ -18,6 +19,23 @@ final class CourseVersionChangeNotice
 {
     public function __construct(private readonly DatabaseInterface $db)
     {
+    }
+
+    // A published version pair is immutable; its negative significance decision
+    // can be shared by all migrations without retaining any learner data.
+    private const COMPARISON_CHANNEL = 'mail.course_update';
+    private const COMPARISON_PREFIX = 'course.version.comparison:v1:';
+
+    private function rememberNoChange(int $source, int $target): void
+    {
+        $key = hash('sha256', self::COMPARISON_PREFIX . $source . ':' . $target);
+        $channel = self::COMPARISON_CHANNEL;
+        $query = $this->db->createQuery()->setQuery(
+            "INSERT INTO #__jlms_delivery_receipts (event_key,channel,status,last_attempt_at) "
+            . "VALUES (:event_key,:channel,'suppressed',UTC_TIMESTAMP(6)) "
+            . "ON DUPLICATE KEY UPDATE event_key = event_key"
+        )->bind(':event_key', $key, ParameterType::STRING)->bind(':channel', $channel, ParameterType::STRING);
+        $this->db->setQuery($query)->execute();
     }
 
     /** @return array{queued:int,failed:int,processed:int} */
@@ -37,10 +55,20 @@ final class CourseVersionChangeNotice
             ->innerJoin(('#__jlms_enrollments AS target ON target.id = '
                 . 'm.target_enrollment_id AND target.course_id = source.course_id AND '
                 . 'target.user_id = source.user_id'))
+            ->innerJoin('#__jlms_course_versions AS sv ON sv.id = source.course_version_id'
+                . ' AND sv.course_id = source.course_id AND sv.status = ' . $this->db->quote('published'))
+            ->innerJoin('#__jlms_course_versions AS tv ON tv.id = target.course_version_id'
+                . ' AND tv.course_id = target.course_id AND tv.status = ' . $this->db->quote('published'))
             ->innerJoin('#__jlms_courses AS c ON c.id = target.course_id')
             ->innerJoin('#__users AS u ON u.id = target.user_id')
             ->leftJoin(("#__jlms_mail_queue AS notice ON notice.event_key = "
                 . "SHA2(CONCAT('course.version.changed:', m.id), 256)"))
+            ->leftJoin('#__jlms_delivery_receipts AS decision ON decision.event_key = SHA2(CONCAT('
+                . $this->db->quote(self::COMPARISON_PREFIX)
+                . ",source.course_version_id,':',target.course_version_id),256) AND decision.channel = "
+                . $this->db->quote(self::COMPARISON_CHANNEL) . " AND decision.status = 'suppressed'")
+            ->where('decision.event_key IS NULL')
+            ->where('source.course_version_id <> target.course_version_id')
             ->where('notice.id IS NULL')->where("source.status = 'migrated'")
             ->where("target.status = 'active'")->where('target.completed_at IS NULL')
             ->where('u.block = 0')->where('c.state = 1')->where('c.delivery_enabled = 1')
@@ -66,9 +94,12 @@ final class CourseVersionChangeNotice
                         (int) $row->target_version_id
                     );
                 }
+                if (!$cache[$pair]) {
+                    $this->rememberNoChange((int) $row->source_version_id, (int) $row->target_version_id);
+                    continue;
+                }
                 if (
-                    !$cache[$pair]
-                    || !MailPreferences::enabled('course_update', $global, (string) $row->course_params)
+                    !MailPreferences::enabled('course_update', $global, (string) $row->course_params)
                     || !filter_var((string) $row->learner_email, FILTER_VALIDATE_EMAIL)
                 ) {
                     continue;
