@@ -7,6 +7,24 @@
 
 Variabili: `--jlms-color-primary`, `--jlms-color-text`, `--jlms-color-surface`, `--jlms-space-unit`, `--jlms-radius`, `--jlms-content-width`. Si possono impostare nel CSS personalizzato del template.
 
+## Visual-01 — primitive grafiche condivise
+
+Le viste native usano un unico strato grafico `com_jlms.site`; `com_jlms.essential` resta indipendente. Il primario predefinito usa `--cassiopeia-color-primary` se disponibile, altrimenti blu neutro; testo e superficie adottano i token body Joomla/Bootstrap se disponibili e fallback autonomi. Le personalizzazioni `--jlms-*` già pubblicate conservano la precedenza. Le nuove regole sono circoscritte alle 16 radici DOM e non cambiano routing, template, hook o autorizzazioni.
+
+| Token opzionale | Fallback / funzione |
+| --- | --- |
+| `--jlms-color-on-primary` | bianco, testo su azione primaria; verificare contrasto con il primario personalizzato |
+| `--jlms-card-padding` | 2,5 unità di spaziatura |
+| `--jlms-card-title-size` | 1,25 em |
+| `--jlms-action-height` | 2,75 rem, dimensione minima delle azioni |
+| `--jlms-progress-height` | 0,5 rem, indicatore nativo progress |
+| `--jlms-avatar-size` | 2 rem; scheda corso 2,5 rem tramite contenitore identity |
+| `--jlms-color-success`, `--jlms-color-warning`, `--jlms-color-error` | verde, ambra, rosso scuri, personalizzabili |
+
+Hook grafici opt-in: `.jlms-button`, `.jlms-button--secondary`, `.jlms-button--text` (usare variante con classe base); `.jlms-teacher-avatar` e `.jlms-teacher-avatar--fallback` (renderizzare iniziali locali solo con nome pubblico autorizzato); `.jlms-state--success/error/warning/neutral` e `.jlms-notice` (sempre accompagnati da testo/semantica). Le classi legacy delle card, azioni catalogo e area personale, pulsanti Joomla, progress nativo e summary esistente ricevono gli stili condivisi. Non trasformare classi estetiche in hook funzionali. I nuovi componenti non inventano stati o dati: la composizione e i fallback dei singoli layout saranno adottati nei rispettivi lotti Visual-02–08. Non sono stati aggiunti campi, traduzioni o comportamenti al motore.
+
+Verifiche: `tests/frontend-css-contract.py` e probe browser di `tests/joo02-template-http.py` su Cassiopeia e template indipendente; accettazione visuale manuale in [FRONTEND_VISUAL_ACCEPTANCE.md](FRONTEND_VISUAL_ACCEPTANCE.md). Nessuna dichiarazione di conformità WCAG sulla sola base del gate.
+
 ### UI-03 — token grafici condivisi
 
 Tutte le 17 viste frontend dichiarate nella mappa DOM (16 radici distinte) accettano i token sulla radice della vista o su un antenato. I token opzionali `--jlms-font-family`, `--jlms-font-size` e `--jlms-line-height` ereditano dal template se omessi; `--jlms-content-max-width` ricade su `--jlms-content-width`, anche se quest'ultimo è impostato per singola vista. `--jlms-grid-gap` ricade sulla spaziatura preesistente del singolo layout. I bordi supportano `--jlms-border-width` e `--jlms-color-border`; omettendo il colore si mantiene il precedente fallback locale. `--jlms-shadow` (default `none`) si applica a schede, moduli, materiali e domande. `--jlms-font-size-small`, `--jlms-font-weight-strong`, `--jlms-color-cover`, `--jlms-color-cover-start`, `--jlms-color-cover-end` e `--jlms-color-player` personalizzano rispettivamente tipografia secondaria, enfasi, segnaposto e sfondo del player. Il raggio, le superfici, i colori e la scala di spaziatura originari rimangono supportati. Le regole radice usano `:where()` per non prevalere sui selettori del template.

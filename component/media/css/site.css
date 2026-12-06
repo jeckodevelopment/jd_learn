@@ -2,7 +2,7 @@
 /* Shared layout hook: opt-in across existing public cards; scoped via their view roots. */
 :where(#jlms-courses, #jlms-categories, #jlms-dashboard, #jlms-my-certificates-view, #jlms-pathways) .jlms-card { box-sizing: border-box; min-width: 0; }
 :where(#jlms-courses, #jlms-categories, #jlms-dashboard, #jlms-my-certificates-view, #jlms-pathways) .jlms-card :where(h2, h3, p) { overflow-wrap: anywhere; }
-:root{--jlms-color-primary:#23636c;--jlms-color-text:#22343c;--jlms-color-surface:#fff;--jlms-space-unit:.5rem;--jlms-radius:.5rem;--jlms-content-width:75rem;--jlms-border-width:1px;--jlms-shadow:none;--jlms-font-size-small:.875em;--jlms-font-weight-strong:600;--jlms-color-cover:#e7edf0;--jlms-color-cover-start:#e9eef0;--jlms-color-cover-end:#dce5e9;--jlms-color-player:#000}
+:root{--jlms-color-primary:var(--cassiopeia-color-primary,#315c96);--jlms-color-text:var(--body-color,var(--bs-body-color,#17263d));--jlms-color-surface:var(--body-bg,var(--bs-body-bg,#fff));--jlms-space-unit:.5rem;--jlms-radius:.5rem;--jlms-content-width:75rem;--jlms-border-width:1px;--jlms-shadow:none;--jlms-font-size-small:.875em;--jlms-font-weight-strong:600;--jlms-color-cover:#e7edf0;--jlms-color-cover-start:#e9eef0;--jlms-color-cover-end:#dce5e9;--jlms-color-player:#000}
 [id="jlms-courses"]{color:var(--jlms-color-text);max-width:var(--jlms-content-max-width,var(--jlms-content-width));margin-inline:auto}.jlms-course-grid{display:grid;gap:var(--jlms-grid-gap,calc(2 * var(--jlms-space-unit)));grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
 .jlms-course-grid--list{grid-template-columns:minmax(0,1fr)}.jlms-course-grid--list .jlms-course-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,2fr);align-items:start;column-gap:var(--jlms-grid-gap,calc(2 * var(--jlms-space-unit)))}.jlms-course-grid--list .jlms-course-card__title{margin-block:0}.jlms-course-grid--list .jlms-course-card__summary{grid-column:2;grid-row:1 / span 2;margin-block:0}@media(max-width:40rem){.jlms-course-grid--list .jlms-course-card{grid-template-columns:minmax(0,1fr)}.jlms-course-grid--list .jlms-course-card__summary{grid-column:1;grid-row:auto}}
 [id="jlms-catalog-filters"],[id="jlms-category-catalog-filters"]{display:flex;flex-wrap:wrap;align-items:end;gap:var(--jlms-space-unit);margin-block:calc(2 * var(--jlms-space-unit))}:where(#jlms-catalog-filters) label,:where(#jlms-category-catalog-filters) label{font-weight:var(--jlms-font-weight-strong)}[id="jlms-catalog-search"],[id="jlms-category-catalog-search"]{min-width:min(100%,16rem)}:where(#jlms-catalog-filters) button,:where(#jlms-category-catalog-filters) button,:where(#jlms-catalog-filters) select,:where(#jlms-category-catalog-filters) select,:where(#jlms-catalog-filters) input,:where(#jlms-category-catalog-filters) input{min-height:2.75rem;padding:.4rem .65rem}:where(#jlms-catalog-filters) :focus-visible,:where(#jlms-category-catalog-filters) :focus-visible{outline:3px solid var(--jlms-color-primary);outline-offset:2px}
@@ -268,9 +268,6 @@
 /* SCR-01: visible teacher references in catalogue cards. */
 :where(#jlms-courses) .jlms-course-card__teachers { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0; font-size:var(--jlms-font-size-small,.875rem); overflow-wrap: anywhere; }
 :where(#jlms-courses) .jlms-course-card__teacher { display: inline-flex; align-items: center; gap: .35rem; margin-inline-start: .15rem; }
-.jlms-teacher-avatar { width: 2rem; height: 2rem; flex: 0 0 2rem; border-radius: 50%; object-fit: cover; }
-.jlms-course-teacher__identity { display: inline-flex; align-items: center; gap: .55rem; }
-.jlms-course-teacher__identity .jlms-teacher-avatar { width: 2.5rem; height: 2.5rem; flex-basis: 2.5rem; }
 
 /* SCR-01 personalised catalogue indicator, no private data in public/guest cards. */
 :where(#jlms-courses) .jlms-course-card__learning-state { margin: 0; font-size:var(--jlms-font-size-small,.875rem); font-weight:var(--jlms-font-weight-strong); }
@@ -288,4 +285,144 @@
 }
 :where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :where(.jlms-card, .jlms-material, .jlms-module, .jlms-quiz-question, #jlms-course-access) {
   box-shadow: var(--jlms-shadow);
+}
+
+/* Visual-01: shared presentation primitives. Legacy hooks and essential mode stay intact. */
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) .jlms-card {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  border: var(--jlms-border-width) solid var(--jlms-color-border, currentColor);
+  border-color: var(--jlms-color-border, color-mix(in srgb, currentColor 20%, transparent));
+  border-radius: var(--jlms-radius);
+  background: var(--jlms-color-surface);
+  overflow-wrap: anywhere;
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-course-grid, .jlms-category-grid, .jlms-my-course-grid) {
+  gap: var(--jlms-grid-gap, calc(3 * var(--jlms-space-unit)));
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-course-card__content, .jlms-pathway-card__content, .jlms-teacher-card__content, .jlms-category-card, .jlms-my-course, .jlms-pathway-timeline__card) {
+  padding: var(--jlms-card-padding, calc(2.5 * var(--jlms-space-unit)));
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-course-card__title, .jlms-pathway-card__title, .jlms-category-card__title, .jlms-teacher-card__title, .jlms-my-course__title) {
+  font-size: var(--jlms-card-title-size, 1.25em);
+  font-weight: var(--jlms-font-weight-strong);
+  line-height: 1.35;
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-module, .jlms-material, .jlms-quiz-question) {
+  border-radius: var(--jlms-radius);
+  border-color: var(--jlms-color-border, color-mix(in srgb, currentColor 20%, transparent));
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-button, .btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary, .jlms-course-card__action, .jlms-my-course__action) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(.75 * var(--jlms-space-unit));
+  max-inline-size: 100%;
+  min-block-size: var(--jlms-action-height, 2.75rem);
+  padding: .5em 1em;
+  border: var(--jlms-border-width) solid var(--jlms-color-primary);
+  border-radius: var(--jlms-radius);
+  font: inherit;
+  font-weight: var(--jlms-font-weight-strong);
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+  color: var(--jlms-color-on-primary, #fff);
+  background-color: var(--jlms-color-primary);
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-button, .btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary, .jlms-course-card__action, .jlms-my-course__action):hover {
+  text-decoration: underline;
+  color: var(--jlms-color-on-primary, #fff);
+  background-color: var(--jlms-color-primary);
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-button--secondary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary) {
+  color: var(--jlms-color-primary);
+  background-color: var(--jlms-color-surface);
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-button--secondary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):hover {
+  color: var(--jlms-color-primary);
+  background-color: var(--jlms-color-surface);
+  text-decoration: underline;
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-button--text, .btn-link) {
+  color: var(--jlms-color-primary);
+  background-color: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-button--text, .btn-link):hover {
+  color: var(--jlms-color-primary);
+  background-color: transparent;
+  text-decoration: underline;
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(button, input, select, textarea):disabled {
+  cursor: not-allowed;
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-button, .btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary, .jlms-course-card__action, .jlms-my-course__action):disabled {
+  color: var(--jlms-color-text);
+  background-color: var(--jlms-color-surface);
+  border-color: currentColor;
+  opacity: .7;
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--jlms-color-primary);
+  outline-offset: 3px;
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) form :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"], select, textarea) {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: var(--jlms-action-height, 2.75rem);
+  border-radius: var(--jlms-radius);
+  font: inherit;
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) summary {
+  cursor: pointer;
+  min-block-size: var(--jlms-action-height, 2.75rem);
+  padding-block: .5em;
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) progress {
+  display: block;
+  max-inline-size: 100%;
+  block-size: var(--jlms-progress-height, .5rem);
+  accent-color: var(--jlms-color-primary);
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) .jlms-teacher-avatar {
+  inline-size: var(--jlms-avatar-size, 2rem);
+  block-size: var(--jlms-avatar-size, 2rem);
+  flex: 0 0 var(--jlms-avatar-size, 2rem);
+  border-radius: 50%;
+  object-fit: cover;
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) .jlms-course-teacher__identity {
+  --jlms-avatar-size: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) .jlms-teacher-avatar--fallback {
+  display: inline-grid;
+  place-items: center;
+  background: var(--jlms-color-cover);
+  color: var(--jlms-color-text);
+  font-weight: var(--jlms-font-weight-strong);
+  line-height: 1;
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-state--success, .jlms-state--error, .jlms-state--warning, .jlms-state--neutral, .jlms-notice) {
+  overflow-wrap: anywhere;
+  font-weight: var(--jlms-font-weight-strong);
+}
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) .jlms-state--success { color: var(--jlms-color-success, #237a43); }
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-state--error, [data-state="error"]) { color: var(--jlms-color-error, #a12626); }
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) .jlms-state--warning { color: var(--jlms-color-warning, #805600); }
+:where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) .jlms-state--neutral { color: inherit; }
+@media (forced-colors: active) {
+  :where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(.jlms-button, .btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary, .jlms-course-card__action, .jlms-my-course__action) {
+    border-color: ButtonText;
+  }
+  :where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) :is(a, button, input, select, textarea, summary):focus-visible {
+    outline-color: Highlight;
+  }
 }

@@ -89,9 +89,36 @@ window.addEventListener('load', () => {
     const style = getComputedStyle(view);
     const cardStyle = getComputedStyle(card);
     const gridStyle = getComputedStyle(view.querySelector('.jlms-course-grid'));
+    const action = card.querySelector('.jlms-course-card__action');
+    const sample = document.createElement('span');
+    sample.style.color = 'var(--jlms-color-on-primary, #fff)';
+    sample.style.backgroundColor = 'var(--jlms-color-primary)';
+    view.append(sample);
+    const expectedColor = getComputedStyle(sample).color;
+    const expectedBackground = getComputedStyle(sample).backgroundColor;
+    sample.remove();
+    const actionStyle = action && getComputedStyle(action);
+    const primitiveOk = !!actionStyle
+        && actionStyle.color === expectedColor
+        && actionStyle.backgroundColor === expectedBackground
+        && parseFloat(actionStyle.minBlockSize) >= 40;
+    const fallback = document.createElement('span');
+    fallback.className = 'jlms-teacher-avatar jlms-teacher-avatar--fallback';
+    fallback.textContent = 'AB';
+    view.append(fallback);
+    const avatarStyle = getComputedStyle(fallback);
+    const avatarOk = avatarStyle.borderRadius === '50%'
+        && avatarStyle.width === avatarStyle.height
+        && avatarStyle.display === 'inline-grid';
+    fallback.remove();
+    const hostControl = document.createElement('button');
+    hostControl.className = 'jlms-button';
+    document.body.append(hostControl);
+    const hostOk = getComputedStyle(hostControl).backgroundColor !== expectedBackground;
+    hostControl.remove();
     const host = document.getElementById('joo02-sidebar');
     const alternate = !!document.getElementById('joo02-template');
-    const ok = view.scrollWidth <= view.clientWidth + 2
+    const ok = primitiveOk && avatarOk && hostOk && view.scrollWidth <= view.clientWidth + 2
         && card.getBoundingClientRect().width <= view.clientWidth + 2
         && (!alternate || (style.color === 'rgb(18, 52, 86)'
             && cardStyle.backgroundColor === 'rgb(234, 241, 248)'

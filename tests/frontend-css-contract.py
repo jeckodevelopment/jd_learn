@@ -66,3 +66,20 @@ for prelude in re.findall(r"([^{}]+)\{", re.sub(r"/\*.*?\*/", "", css, flags=re.
     if prelude.strip().startswith("@"):
         continue
     assert not re.search(r"#jlms-[\w-]+", re.sub(r":where\([^()]*\)", "", prelude)), prelude
+
+# Visual-01: the new primitives are scoped to every registered root and keep
+# native semantics/essential opt-out; new hooks are presentational only.
+foundation = css.split("/* Visual-01:", 1)[1]
+for view in registry["views"].values():
+    assert "#" + view["root"] in foundation.split("{", 1)[0], view["root"]
+for token in ("color-on-primary", "card-padding", "card-title-size", "action-height",
+              "progress-height", "avatar-size", "color-success", "color-warning", "color-error"):
+    assert "var(--jlms-" + token in foundation, token
+for hook in (".jlms-card", ".jlms-button", ".jlms-button--secondary", ".jlms-button--text",
+             ".jlms-teacher-avatar", ".jlms-teacher-avatar--fallback", ".jlms-state--success",
+             ".jlms-state--error", ".jlms-course-card__action", ".jlms-my-course__action"):
+    assert hook in foundation, hook
+assert "--cassiopeia-color-primary" in css
+assert "forced-colors: active" in foundation
+assert "appearance: none" not in foundation and "!important" not in foundation
+print("Visual-01 shared design primitives and compatibility: OK")

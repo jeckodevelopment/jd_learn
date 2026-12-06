@@ -1,6 +1,8 @@
+**Visual-01 — candidata 0.73.9-dev:** strato grafico condiviso e token applicati ai componenti esistenti; primitive opt-in e regressione strutturale/browser. Nessuna modifica delle regole didattiche, contratti DOM o avanzamento dei criteri già implementati. Composizione dei singoli layout e collaudo visuale separati. Vedi FRONTEND_CSS e FRONTEND_REDESIGN_PR_PLAN.
+
 **0.73.8-dev — CORE-04/05/06 (PR #1306 candidata):** PATCH compatibile. Le 34 descrizioni dei segnaposto email sono chiavi native IT/EN personalizzabili con Language Overrides; cinque descrizioni menu aggiunte nei cataloghi amministrativi e gate XML esteso anche alle opzioni non quotate. Test nativo di risoluzione di tutti i 53 layout distribuiti e prove HTTP di scheda corso/aula e lingua; nessuna modifica a schema, modelli email salvati o ACL. CORE-04 riconciliato 3/3; CORE-05/06 restano in verifica. CI completa e collaudo manuale distinti.
 
-**Versione sorgente corrente:** `0.73.8-dev`. I correttivi amministrativi della PR #1308 non cambiano la copertura dei requisiti né lo stato del collaudo manuale.
+**Versione sorgente corrente:** `0.73.9-dev`. I correttivi amministrativi della PR #1308 non cambiano la copertura dei requisiti né lo stato del collaudo manuale.
 
 **0.73.5-dev — CORE-01/02/03 (PR #1297 candidata):** 6/6 criteri software nel perimetro 1.0.0. Rimossa la tassonomia docente dal form e dalla lista; categorie tecniche, ACL e storico preservati. Riuso nativo com_users e livelli Joomla riconciliato, senza duplicare account, MFA o gruppi. Sviluppo documentato candidato 83,10% (643 implementati, 5 mancanti, 115 non verificabili); collaudo manuale invariato 4,67%. CI del candidato da verificare; nessun cambio schema.
 
