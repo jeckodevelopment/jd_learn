@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const source = await readFile(new URL('../component/media/js/lesson-progress.js', import.meta.url), 'utf8');
 const flush = async () => { for (let i = 0; i < 5; i++) await new Promise(resolve => setImmediate(resolve)); };
 
-async function scenario(result, hasCompleteForm = false) {
+async function scenario(result, hasCompleteForm = false, legacy = false) {
   const status = {
     dataset: {}, attributes: {}, textContent: '',
     setAttribute(name, value) { this.attributes[name] = value; }
@@ -30,7 +30,7 @@ async function scenario(result, hasCompleteForm = false) {
   const context = {
     Joomla: { getOptions: () => config },
     document: { querySelector(selector) { return selector === '#jlms-lesson-progress-status' ? status :
-      selector === '[data-jlms-lesson-state="12"]' ? row :
+      selector === (legacy ? '#jlms-classroom-lesson-12 > span' : '[data-jlms-lesson-state="12"]') ? row :
       selector === '#jlms-complete-form' && hasCompleteForm ? completeForm : null; } },
     URLSearchParams,
     AbortController,
@@ -60,6 +60,9 @@ async function scenario(result, hasCompleteForm = false) {
 const success = await scenario('success');
 assert.equal(success.requestCount, 1);
 assert.equal(success.status.textContent, 'Started');
+assert.equal(success.row.textContent, 'In progress', 'explicit hook works without legacy layout');
+const legacy = await scenario('success', false, true);
+assert.equal(legacy.row.textContent, 'In progress', 'legacy override retains progress feedback');
 assert.equal(success.status.dataset.state, 'saved');
 assert.equal(success.status.attributes.role, 'status');
 const timer = [...success.delays.values()].find(t => t.delay === 5000);
