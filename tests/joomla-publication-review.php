@@ -375,8 +375,12 @@ $expect(
 );
 
 /* MAIL-03: significant course-version updates are queued only after a learner migration. */
+$noticeParams = json_decode((string) $db->setQuery(
+    'SELECT params_json FROM #__jlms_courses WHERE id = ' . (int) $course
+)->loadResult(), true, 32, JSON_THROW_ON_ERROR);
+$noticeParams['mail_preferences']['course_update'] = 'enabled';
 $db->setQuery('UPDATE #__jlms_courses SET params_json = ' . $db->quote(json_encode(
-    ['mail_preferences' => ['course_update' => 'enabled']],
+    $noticeParams,
     JSON_THROW_ON_ERROR
 )) . ', delivery_enabled = 1 WHERE id = ' . (int)$course)->execute();
 $noticeEventKey = static fn(int $migrationId): string => hash(
@@ -516,8 +520,9 @@ $migration = (object)[
 ];
 $db->insertObject('#__jlms_enrollment_migrations', $migration, 'id');
 $updateNotice = new \Jlms\Component\Jlms\Administrator\Application\CourseVersionChangeNotice($db);
-$setNoticePreference = static function (string $preference) use ($db, $course): void {
-    $params = json_encode(['mail_preferences' => ['course_update' => $preference]], JSON_THROW_ON_ERROR);
+$setNoticePreference = static function (string $preference) use ($db, $course, $noticeParams): void {
+    $noticeParams['mail_preferences']['course_update'] = $preference;
+    $params = json_encode($noticeParams, JSON_THROW_ON_ERROR);
     $db->setQuery('UPDATE #__jlms_courses SET params_json = ' . $db->quote($params)
         . ' WHERE id = ' . (int) $course)->execute();
 };
