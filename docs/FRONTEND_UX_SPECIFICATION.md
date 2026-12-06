@@ -2,6 +2,10 @@
 
 > **Decisioni concordate il 16 novembre 2026.** Documento normativo di progettazione, non prova di implementazione o accettazione. La matrice canonica è [REQUIREMENTS_STATUS.csv](REQUIREMENTS_STATUS.csv); lo stato runtime è in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md); il contratto CSS **attuale** è [FRONTEND_CSS.md](FRONTEND_CSS.md). Questa specifica descrive la **destinazione**, non afferma che classi, viste e opzioni nuove siano già presenti.
 
+## Addendum progettuale visuale — 6 dicembre 2026
+
+Le 17 viste distribuite e il layout alternativo dei corsi del docente sono stati approvati a livello di progettazione grafica. Il riferimento per l'implementazione visuale è [FRONTEND_DESIGN_SYSTEM.md](FRONTEND_DESIGN_SYSTEM.md), [FRONTEND_VIEW_DESIGN.md](FRONTEND_VIEW_DESIGN.md), [FRONTEND_VISUAL_ACCEPTANCE.md](FRONTEND_VISUAL_ACCEPTANCE.md) e [FRONTEND_REDESIGN_PR_PLAN.md](FRONTEND_REDESIGN_PR_PLAN.md). Questi documenti dettagliano la destinazione estetica su Cassiopeia, non modificano il perimetro funzionale canonico, non attestano implementazione o collaudo e non autorizzano regressioni sui contratti esistenti. Le funzionalità eventualmente nuove vanno riconciliate prima di ogni PR runtime.
+
 ## 1. Obiettivi e principi non negoziabili
 
 - JD Learn è un **componente Joomla**, non un'app/sito autonomo. Usare template, Web Asset Manager, router/SEF, voci menu, breadcrumb, ACL, lingue, layout e override nativi Joomla. Non sostituire header, menu o footer del template e non costruire una sidebar di navigazione globale concorrente.

@@ -345,6 +345,15 @@ try:
  for marker in ('jlms-admin-scheduler-health','jlms-admin-configuration-diagnostics','jlms-admin-safe-operations'):
   if marker not in diagnostic_html:
    raise RuntimeError('Standalone diagnostics missing '+marker)
+ scheduler_types=re.findall(r'<tr data-jlms-scheduler="([^"]+)">',diagnostic_html)
+ if set(scheduler_types)!={'jlms.quiz.expire','jlms.materials.cleanup','jlms.mail.dispatch','jlms.certificates.recovery'} or len(scheduler_types)!=4:
+  raise RuntimeError('Scheduler onboarding must cover every bundled task type exactly once')
+ for marker in ('id="jlms-admin-scheduler-setup"','First Scheduler configuration',
+                'only the email task is preconfigured','If using bulk recovery'):
+  if marker not in diagnostic_html:
+   raise RuntimeError('Scheduler onboarding is missing '+marker)
+ if 'COM_JLMS_SCHEDULER_SETUP_' in diagnostic_html:
+  raise RuntimeError('Scheduler onboarding must use localized labels')
  if 'quickicon-linkadd' not in html:
   raise RuntimeError('Native quick create links are missing')
  # A prior plugin-manager search/status must not hide providers on entry from JD Learn.

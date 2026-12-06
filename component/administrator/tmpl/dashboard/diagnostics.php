@@ -109,6 +109,15 @@ $certificateBulkStatusKeys = [
         <h2 class="card-header h5 mb-0"><?= $this->escape(Text::_('COM_JLMS_SCHEDULER_HEALTH_TITLE')) ?></h2>
         <div class="card-body">
         <p class="small"><?= $this->escape(Text::_('COM_JLMS_SCHEDULER_HEALTH_NOTE')) ?></p>
+        <h3 id="jlms-admin-scheduler-setup" class="h6">
+            <?= $this->escape(Text::_('COM_JLMS_SCHEDULER_SETUP_TITLE')) ?>
+        </h3>
+        <ol aria-labelledby="jlms-admin-scheduler-setup">
+            <li><?= $this->escape(Text::_('COM_JLMS_SCHEDULER_SETUP_PLUGIN')) ?></li>
+            <li><?= $this->escape(Text::_('COM_JLMS_SCHEDULER_SETUP_INSTANCES')) ?></li>
+            <li><?= $this->escape(Text::_('COM_JLMS_SCHEDULER_SETUP_VERIFY')) ?></li>
+        </ol>
+        <p class="small"><?= $this->escape(Text::_('COM_JLMS_SCHEDULER_SETUP_SUGGESTIONS')) ?></p>
         <div class="table-responsive">
             <table class="table table-striped">
                 <thead><tr><th scope="col"><?= Text::_('COM_JLMS_SCHEDULER_HEALTH_TASK') ?></th>
@@ -117,7 +126,14 @@ $certificateBulkStatusKeys = [
                     <th scope="col"><?= Text::_('COM_JLMS_SCHEDULER_HEALTH_NEXT') ?></th>
                     <th scope="col"><?= Text::_('COM_JLMS_SCHEDULER_HEALTH_GUIDANCE') ?></th></tr></thead>
                 <tbody>
-                <?php foreach ($this->schedulerHealth as $task) :
+                <?php
+                $recommendationKeys = [
+                    'jlms.quiz.expire' => 'COM_JLMS_SCHEDULER_SETUP_QUIZ',
+                    'jlms.materials.cleanup' => 'COM_JLMS_SCHEDULER_SETUP_MATERIALS',
+                    'jlms.mail.dispatch' => 'COM_JLMS_SCHEDULER_SETUP_MAIL',
+                    'jlms.certificates.recovery' => 'COM_JLMS_SCHEDULER_SETUP_CERTIFICATES',
+                ];
+                foreach ($this->schedulerHealth as $task) :
                     $taskHealthLabel = $this->escape(
                         Text::_($schedulerHealthKeys[$task['state']] ?? 'COM_JLMS_SCHEDULER_HEALTH_UNKNOWN')
                     );
@@ -126,7 +142,15 @@ $certificateBulkStatusKeys = [
                     ));
                     ?>
                     <tr data-jlms-scheduler="<?= $this->escape($task['type']) ?>">
-                        <th scope="row"><?= $this->escape(Text::_($task['label'])) ?></th>
+                        <th scope="row">
+                            <?= $this->escape(Text::_($task['label'])) ?>
+                            <div class="small fw-normal">
+                                <code><?= $this->escape($task['type']) ?></code>
+                                <?php if (isset($recommendationKeys[$task['type']])) : ?>
+                                    <div><?= $this->escape(Text::_($recommendationKeys[$task['type']])) ?></div>
+                                <?php endif; ?>
+                            </div>
+                        </th>
                         <td><?= $taskHealthLabel ?><?php if ($task['duplicates'] && $task['state'] !== 'duplicates') :
                             ?> · <?= $this->escape(Text::_('COM_JLMS_SCHEDULER_HEALTH_DUPLICATES')) ?><?php
                             endif; ?></td>
