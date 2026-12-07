@@ -37,7 +37,7 @@ model = (root / "component/site/src/Model/CoursesModel.php").read_text()
 # Compare executed constant-string values even when PHP wraps them with concatenation.
 model = re.sub(r"""(['"])\s*\.\s*\1""", "", model)
 view = (root / "component/site/src/View/Courses/HtmlView.php").read_text()
-template = (catalog / "default.php").read_text()
+template = (catalog / "default.php").read_text() + (catalog / "_catalog_card.php").read_text()
 css = (root / "component/media/css/site.css").read_text()
 assert "ComponentHelper::getParams('com_jlms')" in helper
 assert "getMenu()->getActive()" in helper

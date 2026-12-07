@@ -42,3 +42,14 @@ for lang in ("it-IT","en-GB"):
                 "COM_JLMS_CATEGORY_SHOW_COURSES_DESC"):
         assert ini.count(key+"=")==1, (lang,key)
 print("FE-08 independent category sections and ACL projection: OK")
+
+# Visual-06: catalogue and category use the same override-capable course card.
+assert 'require CatalogCard::resolve(__DIR__)' in layout
+assert 'require CatalogCard::resolve(__DIR__)' in read("component/site/tmpl/courses/default.php")
+card=read("component/site/tmpl/courses/_catalog_card.php")
+assert "CoursePresentation::fromSnapshot" in card and "cardEnrollmentStates" in card
+assert "$cardHeading = 'h3'" in layout
+assert "getCardTeachers($this->items)" in view and "getCardEnrollmentStates($this->items)" in view
+assert "CategoryArtwork::fromParams" in layout
+assert "CourseArtwork::validateLocal" in read("component/administrator/src/Application/CategoryArtwork.php")
+assert "container: jlms-taxonomy / inline-size" in read("component/media/css/site.css")

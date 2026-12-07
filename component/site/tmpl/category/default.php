@@ -7,6 +7,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\CategoryArtwork;
+use Jlms\Component\Jlms\Site\Helper\CatalogCard;
 $artwork = CategoryArtwork::fromParams((string) ($this->category->params ?? ''));
 $gridListClass = $this->layout === 'list' ? ' jlms-course-grid--list' : '';
 $anyTeacherLabel = Text::_('COM_JLMS_CATALOG_ANY_TEACHER');
@@ -150,11 +151,10 @@ value="<?= (int) $this->category->id ?>">
    <article id="jlms-course-card-<?=
        (int) $item->id ?>" class="jlms-card jlms-course-card" data-course-id="<?=
        (int) $item->id ?>">
-    <h3 class="jlms-course-card__title"><a href="<?=
-        Route::_('index.php?option=com_jlms&view=course&id=' . (int) $item->id) ?>"><?=
-        $this->escape($item->title) ?></a></h3>
-    <p class="jlms-course-card__summary"><?=
-        $this->escape(\Joomla\String\StringHelper::substr((string) $item->summary, 0, 300)) ?></p>
+    <?php
+        $cardHeading = 'h3';
+        require CatalogCard::resolve(__DIR__); // courses/_catalog_card.php
+        ?>
    </article>
                 <?php endforeach; ?></div>
         <?php if (!$this->items) :
