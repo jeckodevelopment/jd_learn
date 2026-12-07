@@ -23,3 +23,8 @@ La vista pubblica mostra solo i campi e i corsi accessibili al visitatore. Il do
 
 
 Il router distingue i due layout nativi del docente anche quando il profilo selezionato ha lo stesso ID. Il cambio lingua conserva il layout corsi o pagina completa, non l'Itemid sorgente. Verificare entrambi i menu in IT/EN con SEF attivo/disattivo, accesso ospite e accessi diretti; la vista corsi non mostra presentazione/campi.
+
+
+## Elenco, profilo e modifica frontend
+
+Il menu Elenco docenti consente foto, sintesi, conteggi e ricerca configurabili. I conteggi derivano dalla proiezione autorizzata del catalogo, l'ordinamento è alfabetico e la ricerca del nome è letterale. Il profilo completo e il layout Corsi per docente mostrano le card comuni senza ripetere il docente corrente, con eventuali co-docenti pubblicabili. Le opzioni menu controllano foto, conteggio, ricerca, cover e sintesi dei corsi. Per la modifica frontend il form Joomla include nome pubblico, biografia, immagine/alt, sito e campi nativi autorizzati: i dati di account, alias, stato, lingua, livello di accesso e tag si gestiscono solo in amministrazione. La foto è selezionata tramite il campo media nativo e convalidata dal server; l'anteprima mostra il ritratto corrente. Salvataggio e annullamento usano POST con CSRF. La biografia mantiene il campo nativo e il filtro server; nessun esito di collaudo AC-149–151 è anticipato.
