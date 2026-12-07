@@ -280,6 +280,7 @@
         "jlms-learner-overview",
         "jlms-my-course",
         "jlms-my-course-grid",
+        "jlms-my-course__action",
         "jlms-summary-stats"
       ]
     },
@@ -566,7 +567,8 @@
         "jlms-card",
         "jlms-my-course",
         "jlms-my-course-grid",
-        "jlms-my-course__action"
+        "jlms-my-course__action",
+        "jlms-state-icon"
       ]
     },
     "_preferences": {
@@ -580,7 +582,8 @@
         "jlms-mail-consent-state"
       ],
       "static_classes": [
-        "jlms-dashboard-group"
+        "jlms-dashboard-group",
+        "jlms-state-icon"
       ]
     }
   }

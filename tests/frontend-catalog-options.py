@@ -134,7 +134,9 @@ dash = (root / "component/administrator/src/Application/DashboardService.php").r
 assert "public function catalogStates(User $identity" in dash
 assert "->whereIn('e.course_id', $courseIds)" in dash
 assert "->getAuthorisedViewLevels()" in dash
-assert "$this->cards($identity, $uiLanguage, $rows ?: [])" in dash
+assert "$this->cards($identity, $uiLanguage, $rows ?: [], false)" in dash
+# Visual-04: catalogue state projection skips learner-only presentation work.
+assert "if ($includePresentation && $reason === 'available')" in dash
 assert "SELECT MAX(latest.id) FROM #__jlms_enrollments AS latest" in dash
 assert "if (!isset($states[$id]))" in dash
 

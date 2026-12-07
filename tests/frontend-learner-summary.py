@@ -43,3 +43,11 @@ for lang in ("it-IT", "en-GB"):
         assert ini.count(key + "=") == 1, (lang, key)
     assert sys.count("COM_JLMS_MENU_DASHBOARD_TITLE=") == 1
 print("FE-05 private learner overview, summary and dedicated views: OK")
+
+# Visual-04: compact, bounded owner projections and real menu heading.
+assert "upcomingRows" in service and "0, 3" in service
+assert "->resumeTarget($identity, $uiLanguage, $card['id'], true)" in service
+assert "lesson_title" in page and "recentCertificates" in view
+assert "array_slice(" in view and "page_heading" in view
+assert "data-jlms-resume-card" in page and "data-jlms-summary-count" in page
+assert "data-jlms-upcoming" in page and "data-jlms-recent-certificates" in page

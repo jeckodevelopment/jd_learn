@@ -1,4 +1,4 @@
-**Visual-03 — UI-11/UI-12, candidata #1316:** verificare la CI integrale del candidato con otto criteri riconciliati. Dopo merge, procedere a Visual-04 (UI-13–16). I collaudi AC-136–139 restano separati.
+**Visual-04 — UI-13–16, candidata unica #1317:** verificare la CI integrale dei 13 criteri riconciliati. Dopo merge, procedere a Visual-05 (UI-17). Collaudi AC-140–143 separati, insieme ai precedenti AC-135–139.
 
 **CORE-04/05/06 — PR #1311 candidata:** 7/7 criteri implementativi riconciliati. Verificare CI integrale del candidato e mantenere il collaudo manuale AC-49/61/123, AC-21/34, AC-20/62 separato; nessun esito nuovo anticipato.
 

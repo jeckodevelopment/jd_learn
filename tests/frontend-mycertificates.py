@@ -34,3 +34,9 @@ for lang in ("en-GB", "it-IT"):
         assert key + "=" in ini and key + "=" in sysini
     assert "COM_JLMS_MY_CERTIFICATES_EMPTY=" in ini
 print("FE-05 private certificates frontend contract OK")
+
+# Visual-04: no public PDF preview, no privileged action, and explicit generation state.
+assert '<svg aria-hidden="true"' in partial
+assert "COM_JLMS_CERTIFICATE_STATE_READY" in partial and "COM_JLMS_CERTIFICATE_GENERATE" in partial
+assert "COM_JLMS_CERTIFICATE_STATE_UNAVAILABLE" in partial
+assert "page_heading" in view and "certificate.download" in partial

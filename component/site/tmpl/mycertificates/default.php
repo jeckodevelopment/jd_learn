@@ -11,7 +11,8 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
 <section id="jlms-my-certificates-view" class="jlms-dashboard jlms-my-certificates-view">
  <?php $currentView = 'mycertificates';
     require DashboardPartials::resolve('dashboard/_personal_navigation.php', __DIR__); ?>
- <header><h1><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></h1></header>
+ <header><h1><?= $this->escape($this->pageHeading) ?></h1>
+   <p><?= Text::sprintf('COM_JLMS_MY_CERTIFICATES_COUNT', count($this->items)) ?></p></header>
  <?php if ($this->items) : ?>
         <?php $certificates = $this->items;
         require DashboardPartials::resolve('dashboard/_certificates.php', __DIR__); ?>

@@ -96,3 +96,7 @@ Il markup nativo di catalogo, percorso, miei corsi, aula, quiz e revoca consenso
 Il catalogo aggiunge `.jlms-catalog-disclosure` con summary e form GET nativo; gli ID dei filtri, reset, paginazione e delle schede sono invariati. `.jlms-teacher-avatar--fallback` è uno span decorativo con iniziale del nome pubblico già proiettato. La scheda mantiene tutti gli ID, ma sposta il gruppo docente prima della cover e il completamento nel pannello accesso/fatti; la biografia è consultabile nel profilo pubblico collegato. Nessuna duplicazione del form o nuova autorizzazione. I layout override preesistenti restano caricabili.
 
 Visual-03 (UI-11/12): il toggle del programma opera anche su desktop e conserva tutti gli attributi esistenti. I materiali del corso mantengono il proprio ID, con disclosure nativo interno. Le lezioni bloccate non hanno link; l'anteprima conserva la radice e il contratto di sola lettura (testo/documento pubblicamente autorizzati).
+
+## Visual-04
+
+Area personale: radici e partial preesistenti preservati; aggiunti data-hook di riepilogo, ripresa, anteprime limitate, filtro, thumbnail e azioni corso e checkbox consenso come documentato in [FRONTEND_CSS.md](FRONTEND_CSS.md). Le azioni e gli stati provengono dalle proiezioni proprietarie; nessun nuovo endpoint. Inventario macchina in `docs/FRONTEND_DOM_CONTRACTS_1.0.0.json`.

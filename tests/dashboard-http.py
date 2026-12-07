@@ -353,6 +353,10 @@ try:
   _,summary_html,summary_headers=request(student,overview)
   summary_page=Page(summary_html)
   expect(verify_dom(summary_html, root='jlms-dashboard') > 0, 'UI-07: summary DOM does not duplicate component IDs')
+  expect('data-jlms-summary-count' in summary_html and 'data-jlms-upcoming' in summary_html,
+   'Visual-04: bounded summary previews and actual certificate count')
+  expect('data-jlms-progress-tabs' in html and 'data-jlms-course-actions' in html,
+   'Visual-04: course state navigation and adaptive action regions')
   expect('jlms-dashboard-summary' in summary_page.ids and 'jlms-dashboard-my-certificates-link' in summary_page.ids and 'jlms-dashboard-preferences-link' in summary_page.ids,'summary links to autonomous views')
   expect('jlms-my-courses' not in summary_page.ids and 'jlms-dashboard-filters' not in summary_page.ids and not enrollments(summary_html),'summary does not repeat full history')
   expect('no-store' in summary_headers.get('Cache-Control','') and 'noindex' in summary_headers.get('X-Robots-Tag',''),'summary is private and not indexed')

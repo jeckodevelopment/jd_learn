@@ -49,3 +49,7 @@ for lang in ("en-GB", "it-IT"):
         assert strings.count(key + "=") == 1 and system.count(key + "=") == 1
     assert strings.count("COM_JLMS_PREFERENCES=") == 1
 print("FE-05 preferences privacy, consent and menu contracts: OK")
+
+# Visual-04: native consent controls and status feedback, without a new consent operation.
+assert "page_heading" in view and "data-jlms-consent-checkbox" in shared
+assert 'role="status"' in shared and "enqueueMessage" in consent

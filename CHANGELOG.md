@@ -1,3 +1,5 @@
+**0.73.15-dev — Visual-04 (PR #1317 candidata):** PATCH compatibile. Dashboard con quattro contatori e ripresa contestuale, anteprime limitate; corsi con filtro e righe adattive, cover/docente autorizzati e attestati propri; attestati con illustrazione SVG locale e stati effettivi; preferenze native con feedback di consenso. Nessuna modifica schema o nuovo endpoint. Riconciliazione 13/13; CI e AC-140–143 separati.
+
 **0.73.14-dev — Visual-03 (candidato):** PATCH compatibile. Programma aula a destra, apertura e chiusura anche desktop; anteprima pubblica con corso e docenti autorizzati e tipografia leggibile. Nessuna modifica delle tipologie di anteprima autorizzate, tracciamento o ACL. Audit e collaudo distinti.
 
 **0.73.13-dev — Visual-02:** PATCH di presentazione compatibile. Catalogo con titolo menu, filtri nativi richiudibili, cover 16:9 e azioni allineate; scheda corso con docente in testata, cover integra e pannello accesso/fatti/completamento. Preservati routing, ACL, form, override e programma pubblico. Verifiche automatiche e collaudo AC-136/137 separati.
