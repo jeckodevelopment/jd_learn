@@ -647,7 +647,9 @@
       "remaining_verification": "SMTP reale, modelli personalizzati IT/EN, Scheduler e policy del sito restano accettazione manuale.",
       "implementation_evidence": [
         "component/administrator/src/Infrastructure/MailTemplateInstaller.php",
-        "component/administrator/src/Infrastructure/MailQueue.php"
+        "tests/joomla-smoke.php",
+        "component/administrator/src/Infrastructure/MailQueue.php",
+        "tests/joomla-roster.php"
       ],
       "automated_test_evidence": [
         "tests/joomla-smoke.php",
@@ -754,7 +756,10 @@
       "remaining_verification": "Proxy/CDN, reverse proxy e configurazione cache del provider restano accettazione manuale; cache metadata/invalidation multilivello non è un criterio CORE-21 approvato.",
       "implementation_evidence": [
         "component/media/joomla.asset.json",
-        "component/site/src/Controller/DisplayController.php"
+        "tests/dashboard-http.py",
+        "component/site/src/Controller/DisplayController.php",
+        "tests/secdev02-core21-private-dispatch.py",
+        "tests/secdev02-core21-task-matrix.py"
       ],
       "automated_test_evidence": [
         "tests/dashboard-http.py",
@@ -782,9 +787,11 @@
       "remaining_verification": "Updater Joomla, conservazione dati e backup/restore su hosting di destinazione restano accettazione manuale.",
       "implementation_evidence": [
         "component/script.php",
+        "tests/install-package.php",
         "packages/pkg_jlms.xml",
         "tools/build.py",
         "tools/release_feed.py",
+        "tests/release-workflow.py",
         "docs/RELEASE_PROCEDURE.md"
       ],
       "automated_test_evidence": [
