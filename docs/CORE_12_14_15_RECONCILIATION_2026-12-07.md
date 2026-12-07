@@ -1,6 +1,6 @@
 # Riconciliazione implementativa CORE-12, CORE-14 e CORE-15
 
-**Data:** 7 dicembre 2026 · **PR candidata:** #1325 · **Milestone:** 1.0.0  
+**Data:** 7 dicembre 2026 · **PR candidata:** #1325 · **Milestone:** 1.0.0
 **Perimetro:** chiusura del software verificabile; l’accettazione manuale Joomla e ambientale resta distinta.
 
 ## Esito
