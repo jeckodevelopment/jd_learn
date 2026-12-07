@@ -8,6 +8,8 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\DatabaseInterface;
 use Jlms\Component\Jlms\Administrator\Application\TeacherProfiles;
+use Jlms\Component\Jlms\Site\Helper\TeacherDisplay;
+use Jlms\Component\Jlms\Site\Helper\CatalogSearch;
 
 /** Public directory: never select linked Joomla account details. */
 final class TeachersModel extends ListModel
@@ -16,12 +18,15 @@ final class TeachersModel extends ListModel
     {
         parent::populateState($ordering, $direction);
         $this->setState('list.limit', max(1, min(50, (int) $this->state->get('list.limit', 20))));
+        $this->setState('list.start', max(0, Factory::getApplication()->getInput()->getInt('limitstart', 0)));
+        $this->setState('filter.search', TeacherDisplay::search());
     }
 
     protected function getStoreId($id = '')
     {
         $app = Factory::getApplication();
-        return parent::getStoreId($id . ':' . (int) $app->getIdentity()->id . ':' . $app->getLanguage()->getTag());
+        return parent::getStoreId($id . ':' . (int) $app->getIdentity()->id . ':' . $app->getLanguage()->getTag()
+            . ':' . (string) $this->getState('filter.search'));
     }
 
     protected function getListQuery()
@@ -39,6 +44,12 @@ final class TeachersModel extends ListModel
         if (!$allowed) {
             return $query->where('1=0');
         }
-        return $query->where('t.id IN (' . implode(',', array_map('intval', array_keys($allowed))) . ')');
+        $query->where('t.id IN (' . implode(',', array_map('intval', array_keys($allowed))) . ')');
+        $search = (string) $this->getState('filter.search');
+        if ($search !== '') {
+            $pattern = CatalogSearch::pattern($search);
+            $query->where("t.title LIKE :teacherSearch ESCAPE '!'")->bind(':teacherSearch', $pattern);
+        }
+        return $query;
     }
 }
