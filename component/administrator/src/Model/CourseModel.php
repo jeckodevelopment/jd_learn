@@ -462,7 +462,7 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
                     'language' => (string) ($data['language'] ?? $record->language ?? '*'),
                 ];
                 $data['com_fields'] =
-                    \\Jlms\\Component\\Jlms\\Administrator\\Application\\EditorialFieldValidation::submitted(
+                    \Jlms\Component\Jlms\Administrator\Application\EditorialFieldValidation::submitted(
                         $this->typeAlias,
                         $subject,
                         $user,
