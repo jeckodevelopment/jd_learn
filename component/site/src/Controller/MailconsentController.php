@@ -87,6 +87,7 @@ final class MailconsentController extends BaseController
             Text::_($ok ? 'COM_JLMS_MAIL_CONSENT_LINK_REVOKED' : 'COM_JLMS_MAIL_CONSENT_LINK_INVALID'),
             $ok ? 'message' : 'warning'
         );
+        $this->app->getSession()->set('com_jlms.mailconsent.revocation_completed', $ok);
         $this->setRedirect(Route::_('index.php?option=com_jlms&view=mailconsentrevoke' . ($ok ? '&done=1' : ''), false));
     }
 
