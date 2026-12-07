@@ -57,3 +57,5 @@ Nel backend **JD Learn → Coda email**, un operatore che possiede sia `core.man
 ## CORE-08 — storico operativo nel flusso Privacy
 
 L'esportazione Joomla comprende anche le note di iscrizione amministrativa, cambi stato, tempo aggiuntivo, proroghe e revisioni della valutazione riferite alle iscrizioni dell'interessato. Sono esclusi gli identificativi degli operatori, i token, gli hash e gli snapshot delle regole. La rimozione conserva i fatti operativi dissociati; il titolare deve valutare l'eventuale identificabilità residua delle motivazioni testuali e la base di conservazione. Il test preassignment verifica che la nuova identità esporti solo la propria nota e che dopo dissociazione non esporti lo storico precedente.
+
+La rimozione rilascia inoltre i checkout editoriali (corsi, versioni, lezioni, docenti, percorsi e domande) attribuiti all'account interessato, senza sbloccare record di altri operatori. Il test di preassegnazione controlla anche il timestamp di checkout.

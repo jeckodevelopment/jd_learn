@@ -678,7 +678,19 @@ $removal = new \Joomla\CMS\Event\Privacy\RemoveDataEvent(
     "onPrivacyRemoveData",
     ["subject" => $request, "user" => $replacement],
 );
+$previousCheckout = $db->setQuery(
+    "SELECT checked_out,checked_out_time FROM #__jlms_courses WHERE id=" . $course,
+)->loadAssoc();
+$update("jlms_courses", $course, ["checked_out" => $replacementId, "checked_out_time" => "2026-01-01 00:00:00"]);
 $privacy->onPrivacyRemoveData($removal);
+$releasedCheckout = $db->setQuery(
+    "SELECT checked_out,checked_out_time FROM #__jlms_courses WHERE id=" . $course,
+)->loadAssoc();
+preExpect(
+    $releasedCheckout["checked_out"] === null && $releasedCheckout["checked_out_time"] === null,
+    "CORE-08: removal releases the erased user's checkout",
+);
+$update("jlms_courses", $course, $previousCheckout);
 preExpect($historyCount() === 0, 'CORE-08: detached history is no longer exported under the Joomla account');
 $detached = $db->setQuery(
     "SELECT user_id,subject_key,completed_total FROM #__jlms_enrollments WHERE id=" . $newEnrollment,
