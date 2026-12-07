@@ -2,10 +2,10 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **679**.
+- Implementati: **683**.
 - Mancanti con lacuna accertata: **5**.
 - Esaminati con esito non verificabile: **113**.
-- Da esaminare: **35**.
+- Da esaminare: **31**.
 
 Percentuale funzionale globale: **non determinabile**.
 Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti dall’esecuzione dei test e dall’accettazione manuale Joomla.
@@ -2712,3 +2712,28 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/site/tmpl/dashboard/_preferences.php#role="status"](../component/site/tmpl/dashboard/_preferences.php)
   - [component/site/src/Controller/MailconsentController.php#enqueueMessage](../component/site/src/Controller/MailconsentController.php)
   - [tests/frontend-preferences.py#enqueueMessage](../tests/frontend-preferences.py)
+- `UI-17/visual_01` — Presentazione di condizioni reali e avvio/ripresa consentiti. La vista mostra condizioni, tipo, soglia e tentativi reali; avvio e ripresa dipendono esclusivamente dalle proiezioni autorizzate del motore.
+  - [component/site/tmpl/quiz/default.php#$assessmentLabel](../component/site/tmpl/quiz/default.php)
+  - [component/site/tmpl/quiz/default.php#$i['can_start']](../component/site/tmpl/quiz/default.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#'can_start' =>](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/quiz-attempts-http.py#UI-17: prestart conditions](../tests/quiz-attempts-http.py)
+- `UI-17/visual_02` — Risposte leggibili e selezionabili, navigazione secondo motore esistente, timer server. Navigazione per ancore e focus, risposte native radio/checkbox con label e stato risposta aggiornato; timer basato esclusivamente sulla scadenza server.
+  - [component/site/tmpl/quiz/default.php#data-jlms-quiz-jump](../component/site/tmpl/quiz/default.php)
+  - [component/media/js/quiz.js#refreshSummary](../component/media/js/quiz.js)
+  - [component/media/js/quiz.js#question.scrollIntoView](../component/media/js/quiz.js)
+  - [component/media/js/quiz.js#attempt.deadline - clockNow()](../component/media/js/quiz.js)
+  - [tests/quiz-attempts-http.py#UI-17: active navigation](../tests/quiz-attempts-http.py)
+  - [tests/quiz-player.mjs#1 of 1 answered](../tests/quiz-player.mjs)
+- `UI-17/visual_03` — Consegna esplicita, feedback di salvataggio ed errori; preservare scadenze. Riepilogo risposte/non risposte, conferma esplicita, stato dirty/saving/saved/error e retry serializzato invariato; la consegna resta al server.
+  - [component/site/tmpl/quiz/default.php#jlms-quiz-summary](../component/site/tmpl/quiz/default.php)
+  - [component/media/js/quiz.js#globalThis.confirm(summary](../component/media/js/quiz.js)
+  - [component/media/js/quiz.js#message(!submit && labels.dirty](../component/media/js/quiz.js)
+  - [component/media/js/quiz.js#pending = {operation: submit](../component/media/js/quiz.js)
+  - [tests/quiz-player.mjs#assert.match(confirmation](../tests/quiz-player.mjs)
+- `UI-17/visual_04` — Esito reale, revisione autorizzata con colore/testo/icona, storico se supportato; nessun nuovo tipo o grading. Esito, punteggi e storico effettivi; marcature per opzione e punti esclusivamente dopo feedback autorizzato, mai su tentativi aperti o invalidati.
+  - [component/site/tmpl/quiz/default.php#$feedback = !$open](../component/site/tmpl/quiz/default.php)
+  - [component/site/tmpl/quiz/default.php#COM_JLMS_QUIZ_OPTION_INCORRECT](../component/site/tmpl/quiz/default.php)
+  - [component/site/tmpl/quiz/default.php#$entryStatusKey](../component/site/tmpl/quiz/default.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#if ($feedback)](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/quiz-attempts-http.py#UI-17: authorised closed review](../tests/quiz-attempts-http.py)
+  - [tests/quiz-review-http.py#UI-17: invalidated attempt](../tests/quiz-review-http.py)

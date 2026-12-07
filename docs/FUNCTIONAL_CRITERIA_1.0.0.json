@@ -13273,26 +13273,85 @@
       {
         "id": "visual_01",
         "label": "Presentazione di condizioni reali e avvio/ripresa consentiti",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/tmpl/quiz/default.php",
+          "component/administrator/src/Application/QuizAttemptService.php",
+          "tests/quiz-attempts-http.py"
+        ],
+        "review": {
+          "reason": "La vista mostra condizioni, tipo, soglia e tentativi reali; avvio e ripresa dipendono esclusivamente dalle proiezioni autorizzate del motore.",
+          "references": [
+            "component/site/tmpl/quiz/default.php#$assessmentLabel",
+            "component/site/tmpl/quiz/default.php#$i['can_start']",
+            "component/administrator/src/Application/QuizAttemptService.php#'can_start' =>",
+            "tests/quiz-attempts-http.py#UI-17: prestart conditions"
+          ]
+        }
       },
       {
         "id": "visual_02",
         "label": "Risposte leggibili e selezionabili, navigazione secondo motore esistente, timer server",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/tmpl/quiz/default.php",
+          "component/media/js/quiz.js",
+          "tests/quiz-attempts-http.py",
+          "tests/quiz-player.mjs"
+        ],
+        "review": {
+          "reason": "Navigazione per ancore e focus, risposte native radio/checkbox con label e stato risposta aggiornato; timer basato esclusivamente sulla scadenza server.",
+          "references": [
+            "component/site/tmpl/quiz/default.php#data-jlms-quiz-jump",
+            "component/media/js/quiz.js#refreshSummary",
+            "component/media/js/quiz.js#question.scrollIntoView",
+            "component/media/js/quiz.js#attempt.deadline - clockNow()",
+            "tests/quiz-attempts-http.py#UI-17: active navigation",
+            "tests/quiz-player.mjs#1 of 1 answered"
+          ]
+        }
       },
       {
         "id": "visual_03",
         "label": "Consegna esplicita, feedback di salvataggio ed errori; preservare scadenze",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/tmpl/quiz/default.php",
+          "component/media/js/quiz.js",
+          "tests/quiz-player.mjs"
+        ],
+        "review": {
+          "reason": "Riepilogo risposte/non risposte, conferma esplicita, stato dirty/saving/saved/error e retry serializzato invariato; la consegna resta al server.",
+          "references": [
+            "component/site/tmpl/quiz/default.php#jlms-quiz-summary",
+            "component/media/js/quiz.js#globalThis.confirm(summary",
+            "component/media/js/quiz.js#message(!submit && labels.dirty",
+            "component/media/js/quiz.js#pending = {operation: submit",
+            "tests/quiz-player.mjs#assert.match(confirmation"
+          ]
+        }
       },
       {
         "id": "visual_04",
         "label": "Esito reale, revisione autorizzata con colore/testo/icona, storico se supportato; nessun nuovo tipo o grading",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/tmpl/quiz/default.php",
+          "component/administrator/src/Application/QuizAttemptService.php",
+          "tests/quiz-attempts-http.py",
+          "tests/quiz-review-http.py"
+        ],
+        "review": {
+          "reason": "Esito, punteggi e storico effettivi; marcature per opzione e punti esclusivamente dopo feedback autorizzato, mai su tentativi aperti o invalidati.",
+          "references": [
+            "component/site/tmpl/quiz/default.php#$feedback = !$open",
+            "component/site/tmpl/quiz/default.php#COM_JLMS_QUIZ_OPTION_INCORRECT",
+            "component/site/tmpl/quiz/default.php#$entryStatusKey",
+            "component/administrator/src/Application/QuizAttemptService.php#if ($feedback)",
+            "tests/quiz-attempts-http.py#UI-17: authorised closed review",
+            "tests/quiz-review-http.py#UI-17: invalidated attempt"
+          ]
+        }
       }
     ],
     "UI-18": [

@@ -24,8 +24,8 @@
     }
   },
   "implementation_progress": {
-    "percent": 80.27,
-    "development_evidence_floor_percent": 80.27,
+    "percent": 80.7,
+    "development_evidence_floor_percent": 80.7,
     "manual_acceptance_coverage_percent": 4.27,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -42,12 +42,12 @@
         "label": "Catalogo, frontend e navigazione",
         "requirements": 43,
         "weight_percent": 18.38,
-        "development_evidence_floor_percent": 74.42,
+        "development_evidence_floor_percent": 76.74,
         "manual_acceptance_coverage_percent": 6.98,
         "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
-        "unassessed_criteria": 35
+        "unassessed_criteria": 31
       },
       {
         "id": "authoring",
@@ -151,7 +151,7 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 80.27
+        "percent": 80.7
       },
       {
         "id": "manual_acceptance",
