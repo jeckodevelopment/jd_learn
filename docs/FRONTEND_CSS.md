@@ -409,3 +409,7 @@ Le griglie di `#jlms-pathways`, `#jlms-categories` e `#jlms-category` usano il c
 ## Visual-08 — Revoca consenso e coerenza trasversale
 
 La vista `#jlms-mail-consent-revoke` conserva gli hook e usa `.jlms-card` e `.jlms-mail-consent-revoke__panel` (35 rem), azioni condivise e stati testuali con icona decorativa. Gli esiti sono alternativi: il successo richiede un POST confermato dal servizio e dalla sessione, senza token nella destinazione; il link non valido offre preferenze e catalogo senza dati personali. Il ritmo dei titoli e degli header è condiviso dalle 17 viste e dal layout alternativo docente, con token ereditabili e scope sulle radici esistenti. Nessuna risorsa decorativa remota o nuova dipendenza. Gli override legacy mantengono gli ID e possono usare lo stile essenziale; AC-152/153 restano collaudi manuali distinti.
+
+## Visual-09 — Reflow e regressioni
+
+L'asset `essential.css` protegge anche gli override e il modo senza CSS grafico: dimensioni inline limitate, spezzatura di contenuti lunghi, `pre` a capo e controlli nativi ridimensionabili. Il gate `tests/frontend-visual-browser.mjs`, eseguito dal job Chromium, esercita fixture controllate delle 17 viste e layout alternativo docente a tre viewport e tre modalità di stile; controlla reflow, focus, contrasto campionato e stati testuali. Le suite HTTP verificano anche Joomla e template installati. Il gate non certifica WCAG o accettazione delle pagine reali; AC-154 resta separato.

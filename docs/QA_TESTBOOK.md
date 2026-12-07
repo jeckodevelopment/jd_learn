@@ -3712,3 +3712,7 @@ Stato: In attesa. AC-149: elenco docenti, titolo da menu, griglia 3/2/1, foto va
 ## Visual-08 — UI-25/26 (AC-152/153)
 
 Stato: In attesa. Come guest verificare GET non mutante, POST con CSRF, link valido/scaduto/usato/malformato, falso `done=1`, esito positivo e negativo, ritorno ai corsi e preferenze. Nessun dato personale o token nella destinazione; nessuna modifica alle iscrizioni. Su Cassiopeia e template alternativo verificare tutte le 17 viste e `teacher/courses` a 360/768/1280 px e con contenitore stretto: titoli, card, azioni, stati, spazi, override e stile essenziale, focus e ACL. Registrare esiti manuali separatamente.
+
+## Visual-09 — UI-27 (AC-154)
+
+Stato: In attesa. Su Joomla disposable e poi ambiente di collaudo, provare tutte le viste e `teacher/courses`, Cassiopeia e template indipendente, override e stile essenziale. Verificare contenitori stretti, viewport 320/768/1280, zoom 200%, IT/EN, titoli lunghi, stati vuoti/completi, focus, tastiera, contrasto, screen reader, ruolo e ACL. La fixture Chromium controllata e le suite HTTP non sostituiscono il collaudo manuale. Registrare risultati osservati separatamente.

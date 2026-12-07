@@ -1,3 +1,5 @@
+**0.73.20-dev — Visual-09 (PR #1322 candidata):** PATCH compatibile. Protezioni di reflow per contenuti lunghi e controlli nativi anche senza CSS grafico; gate Chromium con fixture delle 17 viste e layout alternativo docente, viewport stretti e token indipendenti, focus da tastiera, contrasto campionato e stati testuali. Riconciliazione UI-27 4/4; CI e AC-154 separati.
+
 **0.73.19-dev — Visual-08 (PR #1321 candidata):** PATCH compatibile. Revoca email con pannello compatto, esiti distinti e conferma POST associata alla sessione, localizzazioni e alternative senza token; gerarchia dei titoli e ritmo condivisi nelle viste native e layout alternativo. Riconciliazione UI-25/26 6/6; CI integrale e AC-152/153 separati.
 
 **0.73.18-dev — Visual-07 (PR #1320 candidata):** PATCH compatibile. Elenco docenti con avatar locale o iniziali, ricerca, conteggi autorizzati e opzioni menu. Profilo e layout corsi con card comuni, esclusione del docente corrente e metadati pubblici. Form frontend con foto corrente, validazione, annullamento e whitelist server; gestione amministrativa invariata. Riconciliazione UI-22–24 9/9; CI integrale e AC-149–151 separati.
