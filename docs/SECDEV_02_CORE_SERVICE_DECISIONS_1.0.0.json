@@ -451,7 +451,7 @@
           "tests/run.php",
           "tests/video-http.py"
         ],
-        "acceptance_mode": "code_complete_site_pending",
+        "acceptance_mode": "site_and_external",
         "assessment": "code_criteria_implemented",
         "limitation": "Accettazione manuale AC-02/67 con provider configurati, account reali, hosting/proxy e assenza di fuga risorse resta distinta dai contratti software."
       }
