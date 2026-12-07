@@ -260,6 +260,27 @@ $check($pathwayHistoryFieldModel->save([
     'params' => [], 'fieldparams' => ['filter' => 'string'],
 ]), 'CORE-16: native pathway custom-field fixture is created');
 $pathwayHistoryFieldId = (int) $pathwayHistoryFieldModel->getState('field.id');
+$pathwayRepeatableFieldModel = $app->bootComponent('com_fields')->getMVCFactory()
+    ->createModel('Field', 'Administrator', ['ignore_request' => true]);
+$pathwayRepeatableFieldName = 'pathway-history-options';
+$check($pathwayRepeatableFieldModel->save([
+    'id' => 0, 'context' => 'com_jlms.pathway', 'title' => 'Pathway history options',
+    'name' => $pathwayRepeatableFieldName, 'type' => 'list', 'state' => 1, 'access' => 1,
+    'language' => '*', 'group_id' => 0, 'required' => 0, 'default_value' => '',
+    'description' => '', 'note' => '', 'ordering' => 0, 'params' => [],
+    'fieldparams' => [
+        'multiple' => '1',
+        'options' => [
+            ['name' => 'First option', 'value' => 'PATHWAY_OPTION_A'],
+            ['name' => 'Second option', 'value' => 'PATHWAY_OPTION_B'],
+            ['name' => 'Changed option', 'value' => 'PATHWAY_OPTION_CHANGED'],
+        ],
+    ],
+]), 'CORE-10: Joomla creates a repeatable field in the pathway context');
+$pathwayRepeatableFieldId = (int) $pathwayRepeatableFieldModel->getState('field.id');
+$readPathwayRepeatableValues = static fn (): array => $db->setQuery($db->createQuery()->select('value')
+    ->from('#__fields_values')->where('field_id = ' . $pathwayRepeatableFieldId)
+    ->where('item_id = ' . $db->quote((string) $pathwayId))->order('value'))->loadColumn();
 $readPathwayHistoryField = static fn(): string => (string) $db->setQuery(
     'SELECT value FROM #__fields_values WHERE field_id=' . $pathwayHistoryFieldId
         . ' AND item_id=' . $db->quote((string) $pathwayId)
@@ -270,6 +291,7 @@ $pathwayRevision = (int) $db->setQuery(
 $check((bool) $pathModel->save([
     'id' => $pathwayId, 'revision' => $pathwayRevision, 'com_fields' => [
         $pathwayHistoryFieldName => 'PATHWAY_FIELD_ORIGINAL',
+        $pathwayRepeatableFieldName => ['PATHWAY_OPTION_A', 'PATHWAY_OPTION_B'],
     ],
 ]), 'CORE-16: pathway custom-field value is saved into the editorial history');
 $historyId = (int) $db->setQuery(
@@ -293,6 +315,11 @@ $check(
     'CORE-16: native history snapshot includes ordered relations and tags'
 );
 $check(
+    ($historyData['com_fields'][$pathwayRepeatableFieldName] ?? null)
+        === ['PATHWAY_OPTION_A', 'PATHWAY_OPTION_B'],
+    'CORE-10: pathway Content History preserves all values of a repeatable field'
+);
+$check(
     (bool) $pathModel->save([
         'id' => $pathwayId,
         'revision' => (int) $db->setQuery('SELECT revision FROM #__jlms_pathways WHERE id=' . $pathwayId)->loadResult(),
@@ -304,7 +331,10 @@ $check(
         'state' => 1,
         'courses' => [],
         'tags' => [],
-        'com_fields' => ['pathway-history-reference' => 'PATHWAY_FIELD_CHANGED'],
+        'com_fields' => [
+            'pathway-history-reference' => 'PATHWAY_FIELD_CHANGED',
+            $pathwayRepeatableFieldName => ['PATHWAY_OPTION_CHANGED'],
+        ],
     ]),
     'CORE-16: pathway edit creates a later history revision'
 );
@@ -346,6 +376,10 @@ $restoredTags = $db->setQuery(
 $check(
     $readPathwayHistoryField() === 'PATHWAY_FIELD_ORIGINAL',
     'CORE-16: restore reinstates pathway custom-field values'
+);
+$check(
+    $readPathwayRepeatableValues() === ['PATHWAY_OPTION_A', 'PATHWAY_OPTION_B'],
+    'CORE-10: pathway Content History restores the complete repeatable field value set'
 );
 $check(
     in_array((string) $pathTagId, $restoredTags, true)

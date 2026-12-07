@@ -450,6 +450,38 @@ $fieldModel = $app->bootComponent('com_fields')->getMVCFactory()->createModel(
     'Administrator',
     ['ignore_request' => true]
 );
+$teacherRepeatableFieldModel = $app->bootComponent('com_fields')->getMVCFactory()->createModel(
+    'Field',
+    'Administrator',
+    ['ignore_request' => true]
+);
+$teacherRepeatableFieldName = 'repeatable-teacher-contact';
+editorialExpect($teacherRepeatableFieldModel->save([
+    'id' => 0,
+    'context' => 'com_jlms.teacher',
+    'title' => 'Repeatable teacher contact',
+    'name' => $teacherRepeatableFieldName,
+    'type' => 'list',
+    'state' => 1,
+    'access' => 1,
+    'language' => '*',
+    'group_id' => 0,
+    'required' => 0,
+    'default_value' => '',
+    'description' => '',
+    'note' => '',
+    'ordering' => 0,
+    'params' => [],
+    'fieldparams' => [
+        'multiple' => '1',
+        'options' => [
+            ['name' => 'First contact', 'value' => 'TEACHER_CONTACT_A'],
+            ['name' => 'Second contact', 'value' => 'TEACHER_CONTACT_B'],
+            ['name' => 'Changed contact', 'value' => 'TEACHER_CONTACT_CHANGED'],
+        ],
+    ],
+]), 'CORE-10: Joomla creates a repeatable field in the teacher context');
+$teacherRepeatableFieldId = (int) $teacherRepeatableFieldModel->getState('field.id');
 $field = ['id' => 0,'context' => 'com_jlms.teacher','title' => 'Public teaching contact','name' =>
      'teaching-contact','type' => 'text',
     'state' => 1,'access' => 1,'language' => '*','group_id' => 0,'required' => 0,'default_value' => ''
@@ -460,10 +492,28 @@ $fieldId = (int)$fieldModel->getState('field.id');
 $teacher = $factory->createModel('Teacher', 'Administrator', ['ignore_request' => true]);
 $data = ['id' => 0,'revision' => 1,'title' => 'Editorial teacher profile','alias' => 'editorial-teacher-profile'
     ,'state' => 1,'access' => 1,'language' => '*',
-    'bio' => 'Teacher presentation','image' => '','user_id' => '','com_fields' => ['teaching-contact' =>
-         'contact@example.invalid']];
+    'bio' => 'Teacher presentation','image' => '','user_id' => '','com_fields' => [
+        'teaching-contact' => 'contact@example.invalid',
+        $teacherRepeatableFieldName => ['TEACHER_CONTACT_A', 'TEACHER_CONTACT_B'],
+    ]];
 editorialExpect($teacher->save($data), 'Teacher creation still defaults to native category when omitted');
 $teacherId = (int)$teacher->getState('teacher.id');
+$setTeacherRepeatableValues = static function (array $values) use ($db, $teacherRepeatableFieldId, $teacherId): void {
+    $db->setQuery($db->createQuery()->delete('#__fields_values')
+        ->where('field_id = ' . $teacherRepeatableFieldId)
+        ->where('item_id = ' . $db->quote((string) $teacherId)))->execute();
+    foreach ($values as $value) {
+        $row = (object) [
+            'field_id' => $teacherRepeatableFieldId,
+            'item_id' => (string) $teacherId,
+            'value' => $value,
+        ];
+        $db->insertObject('#__fields_values', $row);
+    }
+};
+$readTeacherRepeatableValues = static fn (): array => $db->setQuery($db->createQuery()->select('value')
+    ->from('#__fields_values')->where('field_id = ' . $teacherRepeatableFieldId)
+    ->where('item_id = ' . $db->quote((string) $teacherId))->order('value'))->loadColumn();
 $teacherForm = $teacher->getForm([], false);
 editorialExpect(
     $teacherForm->getField('catid') === false && $teacherForm->getField('tags') !== false,
@@ -499,13 +549,25 @@ editorialExpect(
     $teacherHistory !== null,
     'Native teacher history captures the profile custom field value'
 );
+$teacherHistoryData = $teacherHistory
+    ? json_decode($teacherHistory->version_data, true, 64, JSON_THROW_ON_ERROR)
+    : [];
+editorialExpect(
+    ($teacherHistoryData['com_fields'][$teacherRepeatableFieldName] ?? null)
+        === ['TEACHER_CONTACT_A', 'TEACHER_CONTACT_B'],
+    'CORE-10: teacher Content History preserves all values of a repeatable field'
+);
+$setTeacherRepeatableValues(['TEACHER_CONTACT_CHANGED']);
 $item = $teacher->getItem($teacherId);
 editorialExpect(
     $teacher->save([
         'id' => $teacherId,
         'revision' => (int)$item->revision,
         'bio' => 'Changed editorial teacher presentation',
-        'com_fields' => ['teaching-contact' => 'contact-before-restore@example.invalid']
+        'com_fields' => [
+            'teaching-contact' => 'contact-before-restore@example.invalid',
+            $teacherRepeatableFieldName => ['TEACHER_CONTACT_CHANGED'],
+        ]
     ]),
     'Teacher field value changes before Content History restoration'
 );
@@ -516,6 +578,10 @@ editorialExpect(
 editorialExpect(
     (string)$db->setQuery($q)->loadResult() === 'contact@example.invalid',
     'Content History restores the teacher custom field value'
+);
+editorialExpect(
+    $readTeacherRepeatableValues() === ['TEACHER_CONTACT_A', 'TEACHER_CONTACT_B'],
+    'CORE-10: teacher Content History restores the complete repeatable field value set'
 );
 editorialExpect(
     $teacher->getItem($teacherId)->bio === 'Teacher presentation',

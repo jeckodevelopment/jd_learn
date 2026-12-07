@@ -20,15 +20,6 @@ ROOT = Path(__file__).resolve().parents[1]
 # reviewed against merged native Joomla / HTTP integration regressions.
 # format: source file, ((executable test, exact scenario marker), ...)
 CASES = {
-    "CORE-11/content_events": (
-        "component/site/src/Helper/PublicContentPreparation.php",
-        ("tests/joomla-course-fields.php", "CORE-11: pre-event input and post-event HTML enforce the public allowlist"),
-        ("tests/joomla-course-fields.php", "CORE-11: content plugin preparation rejects mismatched source identity"),
-        (
-            "tests/joomla-learning.php",
-            "CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist",
-        ),
-    ),
     "CORE-15/native_workflow": (
         "component/administrator/src/Model/PathwayModel.php",
         ("tests/joomla-pathways.php", "CORE-15: invalid transition rejected"),
@@ -52,6 +43,35 @@ COMPLETED_CASES = {
         ("tests/joomla-preassignment.php", "CORE-08: detached history is no longer exported under the Joomla account"),
         ("tests/joomla-preassignment.php", "CORE-08: removal releases the erased user's checkout"),
         ("tests/joomla-smoke.php", "CORE-08 guest identity must not produce JD Learn privacy domains."),
+    ),
+    "CORE-11/content_events": (
+        "component/site/src/Helper/PublicContentPreparation.php",
+        ("tests/joomla-course-fields.php", "CORE-11: pre-event input and post-event HTML enforce the public allowlist"),
+        ("tests/joomla-course-fields.php", "CORE-11: content plugin preparation rejects mismatched source identity"),
+        (
+            "tests/joomla-learning.php",
+            "CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist",
+        ),
+        (
+            "tests/joomla-pathways.php",
+            "CORE-11: public pathway descriptions pass through Joomla content plugins and HTML filtering",
+        ),
+        (
+            "tests/joomla-publication.php",
+            "CORE-11 public course view dispatches content plugins and reapplies the HTML allowlist",
+        ),
+        (
+            "tests/joomla-teachers.php",
+            "CORE-11 public teacher view dispatches content plugins and reapplies the HTML allowlist",
+        ),
+        (
+            "tests/joomla-categories.php",
+            "CORE-11: visible category descriptions dispatch Joomla content plugins and reapply the HTML allowlist",
+        ),
+        (
+            "tests/joomla-publication.php",
+            "CORE-11 public lesson preview dispatches content plugins and reapplies the HTML allowlist",
+        ),
     ),
     "CORE-05/layout_coverage": (
         "component/media/css/site.css",
@@ -112,8 +132,8 @@ def inspect(root: Path, cases: dict = CASES,
         errors.append("Historical residual ledger differs from the canonical CORE inventory")
     if set(cases) & set(external) or set(cases) | set(external) != set(expected):
         errors.append("Every pending CORE criterion must be assigned to development or site exactly once")
-    if len(cases) != 3 or len(external) != 3:
-        errors.append("Technical/site separation must be reviewed: expected 3/3")
+    if len(cases) != 2 or len(external) != 3:
+        errors.append("Technical/site separation must be reviewed: expected 2/3")
     if {x["id"] for x in criteria["requirements"]["SECDEV-02"]} != EXPECTED_SECDEV:
         errors.append("SECDEV-02 general criteria inventory drifted")
     if any(x["status"] != "unverifiable" for x in criteria["requirements"]["SECDEV-02"][:3]):
@@ -179,13 +199,15 @@ def inspect(root: Path, cases: dict = CASES,
 def self_test() -> None:
     failures, _ = inspect(ROOT)
     assert not failures, failures
-    evidence = deepcopy(CASES)
-    evidence["CORE-11/content_events"] = (
-        evidence["CORE-11/content_events"][0],
-        ("tests/joomla-course-fields.php", "NONEXISTENT_CORE_ASSERTION"),
-        evidence["CORE-11/content_events"][2],
-    )
-    assert any("scenario missing" in x for x in inspect(ROOT, evidence)[0])
+    criteria_path = ROOT / "docs/FUNCTIONAL_CRITERIA_1.0.0.json"
+    criteria = json.loads(criteria_path.read_text(encoding="utf-8"))
+    for unit in criteria["requirements"]["CORE-11"]:
+        if unit["id"] == "content_events":
+            unit["status"] = "unverifiable"
+    failures, _ = inspect(ROOT, override={
+        "docs/FUNCTIONAL_CRITERIA_1.0.0.json": json.dumps(criteria),
+    })
+    assert any("reconciled software criterion not implemented" in x for x in failures)
     evidence = deepcopy(CASES)
     evidence["CORE-09/tags_context"] = (
         "component/administrator/src/Table/TeacherTable.php",

@@ -1,25 +1,11 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-11-28",
+  "reviewed_on": "2026-12-07",
   "source_of_truth": "docs/FUNCTIONAL_CRITERIA_1.0.0.json",
-  "note": "La classificazione non modifica gli status canonici. Mancanza di prova automatica non significa requisito non implementato; test su hosting, SMTP e provider terzi non sono sviluppo codice. Il criterio CORE-21/private_cache è stato promosso a implemented nella riconciliazione PR #1078 sulla base della matrice HTTP completa e CI; resta il collaudo hosting proxy/CDN. La PR candidata #1095 promuove CORE-04/record_acl nel registro canonico; il criterio non è più classificato come residuo di sviluppo/CI, mentre l’accettazione manuale resta pendente. CORE-03/cross_context è implementato nel perimetro CI dei principali contesti dopo test indipendenti di revoca del viewing access level; restano collaudi manuali su ruoli ulteriori, SEF e installazione di destinazione. CORE-14/index_acl è implementato nel perimetro del Finder Joomla dopo regressioni che attraversano gli eventi nativi e verificano i link indicizzati persistiti; resta l’accettazione Smart Search sul sito reale. La PR candidata #1101 completa la prova CORE-04/teacher_edit in CI standard; il criterio non è più un residuo tecnico, resta il collaudo manuale sul sito. CORE-10/teacher_scoping passa a implemented dopo la CI 4/4 della PR #1111; restano accettazione Joomla e Content History. CORE-16/all_entities is implemented and removed from the pending residual inventory by PR #1162; manual Joomla acceptance remains pending. CORE-23/event_contracts è riconciliato sul perimetro AC-77 dopo la PR #1243 e CI 4/4; collaudo di plugin terzi reali separato. CORE-19/idempotent_tasks riconciliato dopo CI 4/4 delle PR #1246 e #1249; cron e SMTP reali e accettazione manuale separati. CORE-13/all_routes riconciliato dopo le CI 4/4 delle PR #1251, #1252 e #1253; collaudo AC-68/124 sul sito reale separato. CORE-01/all_hierarchy e CORE-02/auth_variants riconciliati nella PR #1297 sul perimetro software nativo; gerarchia/ACL sul sito e MFA/provider reali restano accettazione separata.",
+  "note": "La classificazione non modifica gli status canonici. Mancanza di prova automatica non significa requisito non implementato; test su hosting, SMTP e provider terzi non sono sviluppo codice. Il criterio CORE-21/private_cache è stato promosso a implemented nella riconciliazione PR #1078 sulla base della matrice HTTP completa e CI; resta il collaudo hosting proxy/CDN. La PR candidata #1095 promuove CORE-04/record_acl nel registro canonico; il criterio non è più classificato come residuo di sviluppo/CI, mentre l’accettazione manuale resta pendente. CORE-03/cross_context è implementato nel perimetro CI dei principali contesti dopo test indipendenti di revoca del viewing access level; restano collaudi manuali su ruoli ulteriori, SEF e installazione di destinazione. CORE-14/index_acl è implementato nel perimetro del Finder Joomla dopo regressioni che attraversano gli eventi nativi e verificano i link indicizzati persistiti; resta l’accettazione Smart Search sul sito reale. La PR candidata #1101 completa la prova CORE-04/teacher_edit in CI standard; il criterio non è più un residuo tecnico, resta il collaudo manuale sul sito. CORE-10/teacher_scoping passa a implemented dopo la CI 4/4 della PR #1111; restano accettazione Joomla e Content History. CORE-16/all_entities is implemented and removed from the pending residual inventory by PR #1162; manual Joomla acceptance remains pending. CORE-23/event_contracts è riconciliato sul perimetro AC-77 dopo la PR #1243 e CI 4/4; collaudo di plugin terzi reali separato. CORE-19/idempotent_tasks riconciliato dopo CI 4/4 delle PR #1246 e #1249; cron e SMTP reali e accettazione manuale separati. CORE-13/all_routes riconciliato dopo le CI 4/4 delle PR #1251, #1252 e #1253; collaudo AC-68/124 sul sito reale separato. CORE-01/all_hierarchy e CORE-02/auth_variants riconciliati nella PR #1297 sul perimetro software nativo; gerarchia/ACL sul sito e MFA/provider reali restano accettazione separata. CORE-11/content_events viene riconciliato come implemented nella PR #1324 dopo verifica di tutti i contesti documentati e delle regressioni per superficie; resta solo accettazione manuale AC-66 con plugin reali.",
   "services_reviewed": 23,
-  "pending_criteria_reviewed": 6,
+  "pending_criteria_reviewed": 5,
   "criteria": [
-    {
-      "service": "CORE-11",
-      "criterion": "content_events",
-      "label": "Eventi content plugin e filtri in tutti i contesti authoring",
-      "canonical_status": "unverifiable",
-      "acceptance_class": "developer_work_pending",
-      "implementation_finding": "no_additional_defect_confirmed",
-      "development_action": "Il dispatch raggiunge ora anche il corpo delle lezioni non bloccate nell'aula autorizzata, con sanitizzazione pre/post evento; restano gli altri contesti authoring di corso, lezione e docente da inventariare e coprire.",
-      "manual_action": "Provare plugin content installati, editor nativo e filtri nei contesti previsti.",
-      "automated_evidence": [
-        "tests/joomla-curriculum.php",
-        "tests/joomla-learning.php"
-      ]
-    },
     {
       "service": "CORE-12",
       "criterion": "media_providers",

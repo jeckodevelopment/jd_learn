@@ -118,7 +118,7 @@
 
 **CORE-13 — contesto menu nelle viste personali (PR #1182):** test HTTP estesi a I miei corsi, Attestati e Preferenze, verificando `itemid-N` nel template, con menu dashboard e catalogo soltanto, in SEF e non-SEF. CI standard [#46867721970](https://github.com/jeckodevelopment/jd_learn/actions/runs/46867721970) 4/4 superata. L’issue #1174 non è riprodotta nel fixture sul codice corrente; resta aperta per confrontare versione installata, URL sorgente/destinazione e configurazione del menu/template del sito. Nessuna modifica runtime né aumento di percentuale; registrare AC-68/124 sul sito Joomla.
 
-**CORE-10 — Content History per campi multipli con un solo valore (PR #1180 integrata):** mantenuta la forma array anche con una sola riga e ripristino tramite save autorizzato. CI standard [#46861173713](https://github.com/jeckodevelopment/jd_learn/actions/runs/46861173713) 4/4 e gate requisiti [#46860779223](https://github.com/jeckodevelopment/jd_learn/actions/runs/46860779223) superati; pacchetto [0.64.29-dev](https://github.com/jeckodevelopment/jd_learn/actions/runs/46861173713/artifacts/15593797527). CORE-10 resta Parziale; restano altri tipi/contesti, gruppi, lingue, ACL e collaudo Joomla AC-19/65/122/123/129.
+**CORE-10 — chiusura software candidata:** test di Content History estesi ai valori ripetibili nei contesti docente e percorso; i test precedenti coprono corso, valori multipli singoli, lingua/accesso in corso/lezione/docente e snapshot didattico. Accettazione AC-19/65/122/123/129 resta nel testbook. Riconciliazione: `docs/CORE_10_11_RECONCILIATION_2026-12-07.md`.
 
 **CORE-13 — menu keyed e ID risorsa (PR #1177):** l’Itemid di una vista diretta viene mantenuto solo quando l’ID della voce menu corrisponde al target. Regressioni su corso, profilo docente, modifica docente, aula e quiz. CI 4/4 [#46849334604](https://github.com/jeckodevelopment/jd_learn/actions/runs/46849334604) e gate requisiti [#46849334538](https://github.com/jeckodevelopment/jd_learn/actions/runs/46849334538) superati; pacchetto [0.64.28-dev](https://github.com/jeckodevelopment/jd_learn/actions/runs/46849334604/artifacts/15588132842). Collaudo manuale e combinazioni residue ancora aperti; il requisito resta Parziale.
 
@@ -126,9 +126,9 @@
 
 **DOC-09 — prossimo passo:** eseguire sul sito Joomla candidato i quattro scenari registrati in `docs/QA_TESTBOOK.md` (SMTP, video/provider, storage/ACL e CI/installazione), annotare ambiente e risultati osservati e aggiornare lo stato dei criteri solo dopo la revisione delle evidenze. Guide IT/EN, FAQ e mappatura sono integrate con PR #1147; i collaudi reali restano distinti.
 
-**CORE-11/content_events — tranche preview lezione (PR #1148):** aggiunto un test Joomla disposable per il dispatch in LessonpreviewModel, il filtraggio post-plugin, la riduzione dei metadati passati e il rifiuto prima del dispatch di una lezione non previewabile. Il criterio rimane unverifiable: restano gli altri contesti authoring e il collaudo manuale.
+**CORE-11/content_events — chiusura software candidata:** matrice completa delle descrizioni/campi Editor pubblici, categoria, percorso, preview lezione e aula (corpo, trascrizioni e campi Editor); test Joomla per superficie e gate sull’ordine autorizzazione → dispatch. Accettazione manuale AC-66 con plugin installati ancora in attesa; nessun esito manuale anticipato.
 
-**CORE-11/content_events — viste pubbliche corso e docente (PR #1150):** aggiunge test Joomla disposable attraverso Course/Teacher HtmlView. Le prove verificano dispatch, trasformazione editoriale e rimozione di script/iframe aggiunti dal plugin. Solo test; nessuna modifica runtime né promozione del criterio, che resta `unverifiable` in attesa degli altri contesti e del collaudo manuale.
+**CORE-10/11 — riconciliazione candidata:** i riferimenti precedenti sono consolidati nella matrice completa del report `docs/CORE_10_11_RECONCILIATION_2026-12-07.md`; CI completa e accettazione manuale restano assi separati.
 
 **SCR-06/criterion_04 implementato:** test Joomla aggiunto per video obbligatorio con regola manuale esplicita; la regola predefinita continua a richiedere la soglia server e non accetta completamento manuale. Stato implementativo 66,75% (522 implementati, 6 mancanti, 229 non verificabili). Resta il collaudo manuale AC-43/44/89 e provider/CMP reali.
 
@@ -144,7 +144,7 @@
 
 # Prossimi passi verso JD Learn 1.0.0
 
-**Main aggiornato al 2/12/2026:** il registro contiene 214 requisiti e 757 criteri; sviluppo documentato minimo 66,68% (521 implementati, 6 lacune accertate, 230 non verificabili); accettazione manuale Joomla 4,67%, distinta. DOC-03/criterion_03 è stato riconciliato con le illustrazioni integrate (#1130); SCR-06/criterion_01 e SCR-08/criterion_05 risultano implementati sulla base del codice e dei controlli CI (#1132 e questa riconciliazione). CORE-11/content_events resta non verificabile nonostante le tranche #1118, #1127, #1128 e #1131: la copertura complessiva e il collaudo Joomla restano aperti.
+**Main aggiornato al 7/12/2026:** 234 requisiti in perimetro e 832 criteri; sviluppo documentato minimo 85,61% (717 implementati, 5 lacune accertate, 110 non verificabili). Accettazione manuale Joomla: 4,27% avviata (10/234), 0% integralmente accettata. CORE-07/08 è integrato con PR #1323 e CI #47876753076; CORE-10/11 è in riconciliazione candidata nella PR #1324. Collaudi manuali e criteri non verificabili restano separati.
 
 **ISC-04 — anteprima Documento (PR #1171):** aggiunto supporto per lezioni Documento e allegati pubblici selezionati; CI superata su PHP 8.3/MySQL 8.4, PHP 8.4/MariaDB 10.6 e Chromium. Audio/Video non sono anteprime pubbliche supportate; ISC-04 è completo a livello software. Eseguire i collaudi Joomla separati.
 
