@@ -20,6 +20,9 @@ $base = 'index.php?option=com_jlms&view=lessonpreview&course_id=' . (int) $cours
    <?= $this->escape($course->title) ?></a></p>
   <p><?= Text::_('COM_JLMS_PUBLIC_PREVIEW_NOTICE') ?></p>
   <h1><?= $this->escape($lesson->title) ?></h1>
+  <?php if ((int) ($lesson->duration_ms ?? 0) > 0) : ?>
+  <p><?= Text::sprintf('COM_JLMS_COURSE_CARD_DURATION_MINUTES', (int) ceil($lesson->duration_ms / 60000)) ?></p>
+  <?php endif; ?>
   <?php if (!empty($this->item['teachers'])) : ?>
   <p><?= Text::_('COM_JLMS_TEACHERS') ?>:
         <?php foreach ($this->item['teachers'] as $index => $teacher) : ?>

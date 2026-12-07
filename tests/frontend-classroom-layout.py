@@ -60,3 +60,13 @@ assert "$course->title" in preview and "COM_JLMS_BACK_TO_COURSE" in preview
 assert "attachment.publiclessonpreview" in preview
 for private_hook in ("lesson.complete", "video.playback", "enrollment_id", 'id="jlms-player"'):
     assert private_hook not in preview, private_hook
+
+# Visual-03: locked entries never become links; status and requirement are separate.
+assert "$entry->schedule_state === 'available' && empty($entry->prerequisite_blocked)" in view
+assert "COM_JLMS_LESSON_NOT_STARTED" in view
+assert "<summary><?= Text::_('COM_JLMS_COURSE_MATERIALS') ?>" in view
+assert "$lesson->duration_ms" in preview
+assert "l.duration_ms" in (ROOT / "component/administrator/src/Application/CatalogService.php").read_text()
+assert ":where(.jlms-lesson__body, #jlms-lesson-body)" in css
+for language in ("it-IT", "en-GB"):
+    assert (ROOT / f"component/site/language/{language}/com_jlms.ini").read_text().count("COM_JLMS_LESSON_NOT_STARTED=") == 1
