@@ -13,8 +13,13 @@ use Joomla\Registry\Registry;
 /** Reuse native Joomla field rules for explicit model/service writes. */
 final class EditorialFieldValidation
 {
-    public static function submitted(string $context, object $subject, User $actor, mixed $values): array
-    {
+    public static function submitted(
+        string $context,
+        object $subject,
+        User $actor,
+        mixed $values,
+        bool $strict = false
+    ): array {
         if (!is_array($values)) {
             throw new \DomainException('COM_JLMS_INVALID_INPUT');
         }
@@ -42,11 +47,17 @@ final class EditorialFieldValidation
             if (!$definition || !in_array((int) $definition->access, $levels, true)
                 || !$actor->authorise('core.edit.value', 'com_jlms.field.' . (int) $definition->id)
             ) {
+                if ($strict) {
+                    throw new \DomainException('JERROR_ALERTNOAUTHOR');
+                }
                 continue;
             }
 
             $field = $form->getField($name, 'com_fields');
             if (!$field || in_array((string) $field->getAttribute('disabled'), ['true', 'disabled'], true)) {
+                if ($strict) {
+                    throw new \DomainException('COM_JLMS_INVALID_INPUT');
+                }
                 continue;
             }
 
