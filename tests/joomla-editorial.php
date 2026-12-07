@@ -205,7 +205,8 @@ $historyFieldModel = $app->bootComponent('com_fields')->getMVCFactory()->createM
 if (
     !$historyFieldModel->save(['id' => 0,'context' => 'com_jlms.course','title' => 'History reference',
         'name' => 'history-reference','type' => 'text',
-    'state' => 1,'access' => 1,'language' => '*','group_id' => 0,'required' => 1,'default_value' => '','description' => ''
+    'state' => 1,'access' => 1,'language' => '*','group_id' => 0,
+        'required' => 1,'default_value' => '','description' => ''
         ,'params' => [],'fieldparams' => ['filter' => 'string']])
 ) {
     throw new RuntimeException('Native course history field fixture failed: ' . $historyFieldModel->getError());
