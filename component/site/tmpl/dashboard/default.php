@@ -20,7 +20,8 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
    <h2 id="jlms-summary-courses-title"><?= Text::_('COM_JLMS_MY_COURSES') ?></h2>
    <dl class="jlms-summary-stats">
         <?php foreach (['in_progress', 'not_started', 'completed'] as $state) : ?>
-    <div><dt><a href="<?= Route::_('index.php?option=com_jlms&view=mycourses&filter[progress]=' . $state . '&limitstart=0') ?>"><?=
+    <div><dt><a href="<?= Route::_('index.php?option=com_jlms&view=mycourses&filter[progress]='
+        . $state . '&limitstart=0') ?>"><?=
         Text::_(implode('_', ['COM', 'JLMS', 'DASHBOARD', strtoupper($state)])) ?></a></dt>
         <dd><?= (int) $this->summary[$state] ?></dd></div>
         <?php endforeach; ?>
@@ -42,7 +43,8 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
    <h2 id="jlms-dashboard-latest-title"><?= Text::_('COM_JLMS_MY_TRAINING_CONTINUE') ?></h2>
    <div class="jlms-card jlms-my-course" data-jlms-resume-card>
         <?php if (!empty($recent['cover'])) : ?>
-    <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $recent['cover'])))) ?>"
+    <img src="<?= $this->escape(Uri::root()
+        . implode('/', array_map('rawurlencode', explode('/', $recent['cover'])))) ?>"
       alt="<?= $this->escape($recent['cover_alt']) ?>" loading="lazy" decoding="async">
         <?php else : ?>
     <span data-jlms-cover-placeholder aria-hidden="true"></span>
@@ -53,7 +55,7 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
         <?php if (!empty($recent['teachers'])) : ?>
    <p><?= Text::_('COM_JLMS_TEACHERS') ?>:
             <?php foreach ($recent['teachers'] as $index => $teacher) : ?>
-        <?= $index ? ', ' : '' ?><a href="<?= Route::_('index.php?option=com_jlms&view=teacher&id='
+                <?= $index ? ', ' : '' ?><a href="<?= Route::_('index.php?option=com_jlms&view=teacher&id='
             . (int) $teacher['id']) ?>"><?= $this->escape($teacher['title']) ?></a>
             <?php endforeach; ?>
    </p>
@@ -64,7 +66,8 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
         <?php if ($recent['percent'] !== null) : ?>
     <p><?= Text::_('COM_JLMS_LEARNING_PROGRESS') ?>: <?= (int) $recent['percent'] ?>%</p>
     <progress max="100" value="<?= (int) $recent['percent'] ?>"
-      aria-label="<?= $this->escape(Text::_('COM_JLMS_LEARNING_PROGRESS')) ?>"><?= (int) $recent['percent'] ?>%</progress>
+      aria-label="<?= $this->escape(Text::_('COM_JLMS_LEARNING_PROGRESS')) ?>">
+        <?= (int) $recent['percent'] ?>%</progress>
         <?php endif; ?>
    </div>
    <a id="jlms-dashboard-resume" class="jlms-my-course__action" href="<?=
@@ -102,7 +105,8 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
     </li>
         <?php endforeach; ?>
    </ul>
-   <a href="<?= Route::_('index.php?option=com_jlms&view=mycertificates') ?>"><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></a>
+   <a href="<?= Route::_('index.php?option=com_jlms&view=mycertificates') ?>">
+        <?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></a>
   </section>
  <?php endif; ?>
  <?php if (

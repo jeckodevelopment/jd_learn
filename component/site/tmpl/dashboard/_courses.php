@@ -40,7 +40,7 @@ use Joomla\CMS\Uri\Uri;
         <?php if (!empty($item['teachers'])) : ?>
      <p><?= Text::_('COM_JLMS_TEACHERS') ?>:
             <?php foreach ($item['teachers'] as $index => $teacher) : ?>
-        <?= $index ? ', ' : '' ?><a href="<?= Route::_('index.php?option=com_jlms&view=teacher&id='
+                <?= $index ? ', ' : '' ?><a href="<?= Route::_('index.php?option=com_jlms&view=teacher&id='
             . (int) $teacher['id']) ?>"><?= $this->escape($teacher['title']) ?></a>
             <?php endforeach; ?>
      </p>
@@ -80,7 +80,8 @@ use Joomla\CMS\Uri\Uri;
                    ? 'COM_JLMS_DASHBOARD_START' : 'COM_JLMS_DASHBOARD_RESUME')) ?></a><?php
         endif; ?>
         <?php if (!empty($this->readyCertificates[$item['id']])) : ?>
-      <a class="btn btn-secondary" href="<?= Route::_('index.php?option=com_jlms&task=certificate.download&enrollment_id='
+      <a class="btn btn-secondary" href="<?=
+        Route::_('index.php?option=com_jlms&task=certificate.download&enrollment_id='
           . (int) $item['id']) ?>"><?= Text::_('COM_JLMS_CERTIFICATE_DOWNLOAD') ?></a>
         <?php endif; ?>
      </div>
