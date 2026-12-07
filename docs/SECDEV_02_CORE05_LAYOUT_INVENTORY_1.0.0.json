@@ -6,6 +6,7 @@
     "category/default.php",
     "classroom/default.php",
     "course/default.php",
+    "courses/_catalog_card.php",
     "courses/default.php",
     "dashboard/_certificates.php",
     "dashboard/_courses.php",
