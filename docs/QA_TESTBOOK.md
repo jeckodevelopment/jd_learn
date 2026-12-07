@@ -3694,3 +3694,7 @@ Stato manuale: **Non eseguita**. Fixture disposable: `tests/joomla-smoke.php` e 
 - AC-143: verificare titolo menu, form e tastiera, adesione esplicita, conferma pendente, conferma effettiva, revoca e feedback Joomla; comunicazioni operative invariate.
 
 Registrare esiti manuali nella matrice solo dopo verifica effettiva. Le verifiche automatiche non costituiscono accettazione Joomla.
+
+## Visual-05 — UI-17 (AC-144)
+
+Stato: In attesa. Su Cassiopeia e template alternativo, desktop e 360 px: aprire come studente autorizzato quiz a risposta singola/multipla, a tempo e senza limite; verificare condizioni, avvio esplicito, ripresa dello stesso tentativo, navigazione e focus fra domande, conteggi e cancellazione. Interrompere rete durante il salvataggio, ripristinarla e verificare riscontro reale; annullare la conferma consegna, poi confermare con domande senza risposta. Provare proroga, scadenza con risposte non salvate, revoca ACL e due schede. Verificare risultato, storico e revisione corretta/errata con testo, colore e icone solo quando la policy lo consente; tentativo invalidato senza soluzioni. Nessun nuovo tipo o criterio di valutazione. Registrare esiti separatamente.
