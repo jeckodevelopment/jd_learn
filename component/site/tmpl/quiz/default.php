@@ -5,6 +5,7 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Uri\Uri;
 $i = $this->item;
 $attempt = $i['attempt'];
 $open = $attempt && $attempt['state'] === 'open';
@@ -16,6 +17,7 @@ foreach ($i['questions'] as $question) {
     }
 }
 $questionTotal = count($i['questions']);
+$quizPage = Uri::getInstance()->toString(['path', 'query']);
 $answerSummary = Text::sprintf('COM_JLMS_QUIZ_ANSWER_SUMMARY', $answered, $questionTotal);
 $unansweredSummary = Text::sprintf('COM_JLMS_QUIZ_UNANSWERED_SUMMARY', $questionTotal - $answered);
 $assessmentLabel = Text::_($i['assessment'] === 'practice' ? 'COM_JLMS_QUIZ_PRACTICE' : 'COM_JLMS_QUIZ_GRADED');
@@ -117,10 +119,15 @@ $bestScoreSummary = $i['best']
     aria-label="<?= $this->escape(Text::_('COM_JLMS_QUIZ_NAVIGATION')) ?>">
   <p id="jlms-quiz-answered" role="status" aria-live="polite"><?= $this->escape($answerSummary) ?></p>
   <ol>
-        <?php foreach ($i['questions'] as $index => $question) : ?>
-    <li><a href="#jlms-quiz-question-<?= (int) $question['id'] ?>"
+        <?php foreach ($i['questions'] as $index => $question) :
+            $jumpUrl = $quizPage . '#jlms-quiz-question-' . (int) $question['id'];
+            $hasAnswer = $question['selected'] !== [];
+            $answerKey = $hasAnswer ? 'COM_JLMS_QUIZ_HAS_ANSWER' : 'COM_JLMS_QUIZ_NO_ANSWER';
+            ?>
+    <li><a href="<?= $this->escape($jumpUrl) ?>"
       data-jlms-quiz-jump="<?= (int) $question['id'] ?>">
-      <?= Text::_('COM_JLMS_QUIZ_QUESTION') ?> <?= (int) ($index + 1) ?></a></li>
+      <?= Text::_('COM_JLMS_QUIZ_QUESTION') ?> <?= (int) ($index + 1) ?>
+      <span data-jlms-quiz-jump-state><?= Text::_($answerKey) ?></span></a></li>
         <?php endforeach; ?>
   </ol>
  </nav>
@@ -129,7 +136,7 @@ $bestScoreSummary = $i['best']
  <?php foreach ($i['questions'] as $index => $q) : ?>
  <fieldset id="jlms-quiz-question-<?= (int)$q['id'] ?>"
     class="jlms-quiz-question"
-    data-question-id="<?= (int)$q['id'] ?>"<?= $open ? '' : ' disabled' ?>>
+    data-question-id="<?= (int)$q['id'] ?>" tabindex="-1"<?= $open ? '' : ' disabled' ?>>
   <legend><?= Text::_('COM_JLMS_QUIZ_QUESTION') ?> <?= (int)($index + 1) ?> (<?= (int)$q['max_points'] ?>)</legend>
   <div class="jlms-quiz-question__prompt"><?= $q['prompt'] /* Sanitised core HTML at attempt creation. */ ?></div>
         <?php foreach ($q['options'] as $o) :

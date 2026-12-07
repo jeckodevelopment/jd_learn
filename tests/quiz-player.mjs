@@ -56,11 +56,11 @@ try {
  const clearButton={addEventListener:(event,callback)=>events.set('clear',callback),closest:selector=>{assert.equal(selector,'[data-question-id]');return field;}};
  let nativeClear=true;
  const form={querySelectorAll:selector=>selector==='[data-question-id]'?[field]:selector==='[data-jlms-quiz-clear]'&&nativeClear?[clearButton]:selector==='.jlms-quiz-clear'&&!nativeClear?[clearButton]:[],addEventListener:(event,callback)=>events.set(event,callback)};
- const status={textContent:''};
- const elements={'jlms-quiz':{},'jlms-quiz-form':form,'jlms-quiz-status':status,'jlms-quiz-timer':{},'jlms-quiz-save':{addEventListener:(event,callback)=>events.set('save',callback)}};
+ const status={textContent:''}, answerSummary={textContent:''}, unansweredSummary={textContent:''};
+ const elements={'jlms-quiz':{},'jlms-quiz-form':form,'jlms-quiz-status':status,'jlms-quiz-answered':answerSummary,'jlms-quiz-unanswered':unansweredSummary,'jlms-quiz-timer':{},'jlms-quiz-save':{addEventListener:(event,callback)=>events.set('save',callback)}};
  const document={getElementById:id=>elements[id]??null};
  const moves=[];const location={href:'https://example.invalid/index.php?option=com_jlms&view=quiz&id=2&lesson_id=3&attempt_id=1',assign:url=>moves.push(url)};
- const options={urls:{save:'/save',submit:'/submit',state:'/state'},enrollment:2,lesson:3,token:'csrf',server_now:1000,attempt:{id:1,revision:1,state:'open',deadline:null},labels:{saved:'Saved',saving:'Saving',error:'Error',conflict:'Conflict',access:'Access unavailable',window:'Window closed',delivery_suspended:'Delivery suspended',confirm:'Submit?'}};
+ const options={urls:{save:'/save',submit:'/submit',state:'/state'},enrollment:2,lesson:3,token:'csrf',server_now:1000,attempt:{id:1,revision:1,state:'open',deadline:null},labels:{saved:'Saved',saving:'Saving',error:'Error',conflict:'Conflict',access:'Access unavailable',window:'Window closed',delivery_suspended:'Delivery suspended',confirm:'Submit?',answer_summary:'%1$d of %2$d answered',unanswered_summary:'Unanswered: %1$d',dirty:'Unsaved'}};
  let conflictMode=false, holdSave=false, releaseSave, denyRead=false, denialCode=null, serverRevision=1, reads=0;
  globalThis.fetch=async(url,request)=>{
   if(request.method!=='POST'){
@@ -75,14 +75,22 @@ try {
   return {status:200,ok:true,json:async()=>({data:{server_now:1010,attempt:{id:1,revision,state:'open',deadline:null}}})};
  };
  initialiseQuiz(options,document,location);
- input.checked=true;events.get('clear')();assert.equal(input.checked,false,'native data hook clears choices without a class or fieldset');
+ assert.equal(answerSummary.textContent,'0 of 1 answered');
+ input.checked=true;events.get('change')();
+ assert.equal(answerSummary.textContent,'1 of 1 answered');
+ assert.equal(unansweredSummary.textContent,'Unanswered: 0');
+ assert.equal(status.textContent,'Unsaved');
+ events.get('clear')();assert.equal(input.checked,false,'native data hook clears choices without a class or fieldset');
+ assert.equal(answerSummary.textContent,'0 of 1 answered');
  const autosave=intervals.find(x=>x.ms===20000).callback;
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
  autosave();await flush();assert.equal(saved.length,0);assert.equal(reads,1); // Untimed quiz still checks authorization without a write.
  input.checked=true;autosave();await flush();
  assert.equal(saved.length,1);assert.equal(saved[0].body.get('revision'),'1');assert.equal(saved[0].body.get('answers_json'),'{"10":["first"]}');
  input.checked=false;holdSave=true;autosave();await flush();assert.equal(saved.length,2);
- let submitPrevented=false;events.get('submit')({preventDefault(){submitPrevented=true;}});assert.equal(submitPrevented,true);assert.equal(saved.length,2);assert.equal(status.textContent,'Saving');
+ let confirmation='';
+ globalThis.confirm=value=>{confirmation=value;return true;};
+ let submitPrevented=false;events.get('submit')({preventDefault(){submitPrevented=true;}});assert.equal(submitPrevented,true);assert.match(confirmation,/0 of 1 answered/);assert.equal(saved.length,2);assert.equal(status.textContent,'Saving');
  holdSave=false;releaseSave({status:200,ok:true,json:async()=>({data:{server_now:1020,attempt:{id:1,revision:3,state:'open',deadline:null}}})});
  await flush();await flush();assert.equal(saved.length,3);assert.equal(saved[2].url,'/submit');assert.equal(moves.length,1);
  const confirmed=status.textContent;autosave();await flush();assert.equal(status.textContent,confirmed); // No false newer save timestamp.

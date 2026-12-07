@@ -68,7 +68,14 @@ export function initialiseQuiz(options, document = globalThis.document, location
     baseline = read();
     const formatCount = (label, first, second) => label?.replace('%1$d', String(first)).replace('%2$d', String(second));
     const refreshSummary = () => {
-        const values = Object.values(JSON.parse(read()));
+        const answers = JSON.parse(read());
+        const values = Object.values(answers);
+        for (const jump of form.querySelectorAll('[data-jlms-quiz-jump]')) {
+            const answered = (answers[jump.dataset.jlmsQuizJump] ?? []).length > 0;
+            const state = jump.querySelector('[data-jlms-quiz-jump-state]');
+            if (state) state.textContent = answered ? labels.has_answer : labels.no_answer;
+            jump.setAttribute('data-jlms-answered', answered ? '1' : '0');
+        }
         const total = values.length, answered = values.filter(value => value.length > 0).length;
         const summary = document.getElementById('jlms-quiz-answered');
         const unanswered = document.getElementById('jlms-quiz-unanswered');
@@ -85,6 +92,15 @@ export function initialiseQuiz(options, document = globalThis.document, location
         if (!halted && labels.dirty && read() !== baseline && !busy) message('dirty');
     };
     form.addEventListener('change', changed);
+    for (const jump of form.querySelectorAll('[data-jlms-quiz-jump]')) {
+        jump.addEventListener('click', event => {
+            const question = document.getElementById('jlms-quiz-question-' + jump.dataset.jlmsQuizJump);
+            if (!question) return;
+            event.preventDefault();
+            question.focus();
+            question.scrollIntoView({block: 'start'});
+        });
+    }
     refreshSummary();
     const fail = error => {
         // An uncertain mutation stays immutable until retried; a confirmed rejection stops this tab.

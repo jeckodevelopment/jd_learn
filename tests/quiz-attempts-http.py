@@ -149,6 +149,8 @@ try:
  check_quiz_routes(student)
  _,html=request(student,path)
  expect('id="jlms-quiz"' in html and 'PRIVATE_QUIZ_PROMPT_V1' not in html,'Prestart view has no questions or grading')
+ expect('id="jlms-quiz-start"' in html and 'id="jlms-quiz-navigation"' not in html,
+        'UI-17: prestart conditions and authorised action, no question navigation')
  config=None
  for script in re.findall(r'<script[^>]*>(.*?)</script>',html,re.S):
   try:
@@ -165,6 +167,11 @@ try:
  expect(len(data['questions'])==2 and 'correct' not in data['questions'][0] and 'PRIVATE_CORRECT_EXPLANATION' not in body,'Start returns public snapshots only')
  _,replay=request(student,endpoint('start'),start);expect(json.loads(replay)['data']['attempt']['id']==attempt['id'],'Native HTTP start replay')
  _,html=request(student,path);expect('id="jlms-quiz-questions"' in html and 'id="jlms-quiz-submit"' in html and 'PRIVATE_CORRECT_EXPLANATION' not in html,'Native MVC active view and CSS hooks')
+ expect('id="jlms-quiz-answered"' in html and 'id="jlms-quiz-unanswered"' in html
+        and len(re.findall(r'data-jlms-quiz-jump="\d+"', html)) == 2,
+        'UI-17: active navigation and answer summary reflect the public question snapshot')
+ expect('class="jlms-quiz-option-review"' not in html,
+        'UI-17: open attempt never exposes review markings')
  if attempt['deadline'] is not None:
   from datetime import datetime, timezone
   expected_deadline=datetime.fromtimestamp(attempt['deadline'], timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
@@ -178,6 +185,9 @@ try:
  _,html=request(student,path);expect('id="jlms-quiz-result"' in html and 'PRIVATE_CORRECT_EXPLANATION' in html,'Closed result releases permitted feedback')
  expect('data-jlms-state-display="success"' in html and 'class="jlms-state-icon" aria-hidden="true"' in html,
         'UI-08: passed result retains text with decorative state indicator')
+ expect('class="jlms-quiz-option-review" data-jlms-state-display="success"' in html
+        and 'id="jlms-quiz-unanswered"' not in html and 'id="jlms-quiz-submit"' not in html,
+        'UI-17: authorised closed review uses explicit answer state, not active controls')
  check_quiz_routes(student,attempt['id'])
  historical=path+'&attempt_id='+str(attempt['id'])
  _,historical_html=request(student,historical,private=True)
