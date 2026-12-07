@@ -653,6 +653,22 @@ $privacy = new \Jlms\Plugin\Privacy\Jdlearn\Extension\Jdlearn(
 $privacy->setApplication($app);
 $privacy->setDatabase($db);
 $request = new \Joomla\Component\Privacy\Administrator\Table\RequestTable($db);
+$historyCount = static function () use ($privacy, $request, $replacement): int {
+    $event = new \Joomla\CMS\Event\Privacy\ExportRequestEvent(
+        'onPrivacyExportRequest',
+        ['subject' => $request, 'user' => $replacement],
+    );
+    $privacy->onPrivacyExportRequest($event);
+    foreach ($event->getArgument('result', []) as $contribution) {
+        foreach ((array) $contribution as $domain) {
+            if ($domain->name === 'jdlearn_learning_history') {
+                return count($domain->getItems());
+            }
+        }
+    }
+    throw new \RuntimeException('CORE-08: missing learning history domain');
+};
+preExpect($historyCount() === 1, 'CORE-08: export includes only the new account manual enrolment note');
 $check = new \Joomla\CMS\Event\Privacy\CanRemoveDataEvent(
     "onPrivacyCanRemoveData",
     ["subject" => $request, "user" => $replacement],
@@ -663,6 +679,7 @@ $removal = new \Joomla\CMS\Event\Privacy\RemoveDataEvent(
     ["subject" => $request, "user" => $replacement],
 );
 $privacy->onPrivacyRemoveData($removal);
+preExpect($historyCount() === 0, 'CORE-08: detached history is no longer exported under the Joomla account');
 $detached = $db->setQuery(
     "SELECT user_id,subject_key,completed_total FROM #__jlms_enrollments WHERE id=" . $newEnrollment,
 )->loadAssoc();

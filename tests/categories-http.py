@@ -144,6 +144,19 @@ try:
    expect(any(link.get('rel')=='alternate' and link.get('hreflang')=='it-IT' and link.get('href')==translated_page.meta['og:url'] for link in translated_page.head_links), 'CAT-04 translated Joomla alternate must identify the Open Graph URL')
   expect(translated_page.meta.get('og:title') and translated_page.meta.get('twitter:title'), 'CAT-04 translated category social titles absent')
   if sef:expect('taxonomy-menu-category-it' in italian,'native target-language category menu selected')
+  # CORE-07: explicit category-list menus and reverse category translation.
+  for lang, title, foreign in [('en','Taxonomy English','Tassonomia italiana'),
+                               ('it','Tassonomia italiana','Taxonomy English')]:
+   menu=f['menus']['taxonomy-menu-categories-'+lang]
+   _,index=get('/index.php?option=com_jlms&view=categories&lang='+lang+'&Itemid='+str(menu))
+   expect('id="jlms-categories"' in index and title in index and foreign not in index
+          and 'itemid-'+str(menu) in index,'CORE-07: category index honours native language menu')
+  _,reverse_page=get('/index.php?option=com_jlms&view=category&id='+str(f['it'])+'&lang=it'
+                     +'&Itemid='+str(f['menus']['taxonomy-menu-category-it']))
+  reverse=next(a['href'] for a in Page(reverse_page).links if a['text'].strip().startswith('English'))
+  _,back=get(reverse)
+  expect('id="jlms-category"' in back and 'Taxonomy English' in back
+         and 'itemid-'+str(en_menu) in back,'CORE-07: reverse switch uses English category menu')
   fixture('hide_target')
   _,hidden=get('/index.php?option=com_jlms&view=category&id='+str(f['en'])+'&lang=en')
   fallback=next(a['href']for a in Page(hidden).links if a['text'].strip().startswith('Italiano'))

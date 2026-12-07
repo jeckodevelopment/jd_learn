@@ -58,4 +58,4 @@ I 17 modelli predefiniti registrano chiavi `COM_JLMS_MAIL_DEFAULT_*` per oggetto
 
 ## CORE-07 — verifica delle voci menu corso dedicate
 
-La suite HTTP associa due schede corso pubblicate a voci menu native dedicate, una per lingua. In entrambe le modalità SEF verifica il cambio di lingua in entrambe le direzioni, l'ID del corso e la voce menu di destinazione, senza esporre il corpo della lezione protetta. Gli esiti devono essere acquisiti dalla CI della candidata. Il criterio menu_matrix non viene promosso finché non è completata anche la matrice delle categorie e dei filtri.
+La suite HTTP associa due schede corso pubblicate a voci menu native dedicate, una per lingua. In entrambe le modalità SEF verifica il cambio di lingua in entrambe le direzioni, l'ID del corso e la voce menu di destinazione, senza esporre il corpo della lezione protetta. Gli esiti devono essere acquisiti dalla CI della candidata. La suite categorie verifica anche le voci menu elenco IT/EN, i filtri di catalogo e la traduzione inversa della categoria. Restano da verificare gli esiti automatici sulla candidata e il collaudo dei menu effettivi del sito.

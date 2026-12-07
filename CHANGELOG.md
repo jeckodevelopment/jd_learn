@@ -1,3 +1,5 @@
+**0.73.21-dev — CORE-07/08 (PR #1323 in lavorazione):** PATCH compatibile. Verifiche delle voci menu corso/categorie IT/EN e cambio lingua bidirezionale; esportazione Privacy limitata a identità persistite e storico operativo del solo interessato, senza token o identificativi degli operatori. Nessun cambio schema; CI e riconciliazione in preparazione.
+
 **0.73.20-dev — Visual-09 (PR #1322 candidata):** PATCH compatibile. Protezioni di reflow per contenuti lunghi e controlli nativi anche senza CSS grafico; gate Chromium con fixture delle 17 viste e layout alternativo docente, viewport stretti e token indipendenti, focus da tastiera, contrasto campionato e stati testuali. Riconciliazione UI-27 4/4; CI e AC-154 separati.
 
 **0.73.19-dev — Visual-08 (PR #1321 candidata):** PATCH compatibile. Revoca email con pannello compatto, esiti distinti e conferma POST associata alla sessione, localizzazioni e alternative senza token; gerarchia dei titoli e ritmo condivisi nelle viste native e layout alternativo. Riconciliazione UI-25/26 6/6; CI integrale e AC-152/153 separati.
