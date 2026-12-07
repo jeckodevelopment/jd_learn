@@ -4,7 +4,7 @@
 
 **0.73.10-dev — CORE-04/05/06 (PR #1311 candidata):** PATCH compatibile. Riconciliazione software 7/7: CI #1306 verde in quattro combinazioni, 53 layout nativi, regressione persistenza override dopo upgrade, localizzazione dei 17 modelli email predefiniti (51 chiavi IT/EN per lingua) e delle etichette PDF con snapshot immutabile. I modelli email personalizzati restano invariati; solo i campi default identici al precedente testo italiano vengono convertiti in chiavi. Sviluppo documentato candidato 83,57% (645 implementati, 5 lacune, 113 non verificabili); collaudo manuale invariato 4,67%. CI del nuovo candidato richiesta prima del merge.
 
-**Versione sorgente corrente:** `0.73.13-dev` (candidata #1315). UI-08: 5/5 criteri implementativi integrati con CI completa; AC-135 in attesa. Visual-02 UI-09/UI-10: candidata con layout nativi aggiornati; riconciliazione e CI da concludere, AC-136/137 separati.
+**Versione sorgente corrente:** `0.73.14-dev` (candidata #1316). UI-08–10 integrati con CI completa; AC-135–137 in attesa. Visual-03 in preparazione; riconciliazione e CI da concludere, AC-138/139 separati.
 
 **0.73.8-dev — CORE-04/05/06 (PR #1306 candidata):** PATCH compatibile. Le 34 descrizioni dei segnaposto email sono chiavi native IT/EN personalizzabili con Language Overrides; cinque descrizioni menu aggiunte nei cataloghi amministrativi e gate XML esteso anche alle opzioni non quotate. Test nativo di risoluzione di tutti i 53 layout distribuiti e prove HTTP di scheda corso/aula e lingua; nessuna modifica a schema, modelli email salvati o ACL. CORE-04 riconciliato 3/3; CORE-05/06 restano in verifica. CI completa e collaudo manuale distinti.
 
