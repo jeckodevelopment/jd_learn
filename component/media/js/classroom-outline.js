@@ -8,22 +8,22 @@ export function initClassroomOutline({ documentRef = globalThis.document,
 
   const mobile = matchMedia?.('(max-width: 48rem)');
   const threshold = 768;
-  let compact = false;
+  let compact = null;
   const setExpanded = expanded => {
     toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     toggle.textContent = toggle.dataset[expanded ? 'hideLabel' : 'showLabel'];
     outline.hidden = !expanded;
   };
   const syncCompact = narrow => {
-    if (compact === narrow && !toggle.hidden) return;
+    if (compact === narrow) return;
     compact = narrow;
-    toggle.hidden = !compact;
-    // With a wide container the syllabus remains visible. On narrow layouts
-    // it starts collapsed; never use a storage-backed preference.
+    toggle.hidden = false;
+    // Desktop starts open; compact containers start closed. Preserve a manual
+    // choice until crossing the layout breakpoint, without persistent storage.
     setExpanded(!compact);
   };
   toggle.addEventListener('click', () => {
-    if (compact) setExpanded(toggle.getAttribute('aria-expanded') !== 'true');
+    setExpanded(toggle.getAttribute('aria-expanded') !== 'true');
   });
 
   if (typeof ResizeObserverClass === 'function') {
@@ -39,6 +39,8 @@ export function initClassroomOutline({ documentRef = globalThis.document,
     syncViewport();
     if (typeof mobile.addEventListener === 'function') mobile.addEventListener('change', syncViewport);
     else mobile.addListener?.(syncViewport);
+  } else {
+    syncCompact(classroom.getBoundingClientRect?.().width <= threshold);
   }
 }
 

@@ -1,3 +1,5 @@
+**0.73.14-dev — Visual-03 (candidato):** PATCH compatibile. Programma aula a destra, apertura e chiusura anche desktop; anteprima pubblica con corso e docenti autorizzati e tipografia leggibile. Nessuna modifica delle tipologie di anteprima autorizzate, tracciamento o ACL. Audit e collaudo distinti.
+
 **0.73.13-dev — Visual-02:** PATCH di presentazione compatibile. Catalogo con titolo menu, filtri nativi richiudibili, cover 16:9 e azioni allineate; scheda corso con docente in testata, cover integra e pannello accesso/fatti/completamento. Preservati routing, ACL, form, override e programma pubblico. Verifiche automatiche e collaudo AC-136/137 separati.
 
 **0.73.12-dev — UI-08 (PR #1314 candidata):** PATCH compatibile. Indicatori decorativi di stato con etichette tradotte nelle viste native; sincronizzazione dopo riscontro del server in aula, fallback override e contratti preservati. Test DOM, CSS, JS e HTTP aggiornati; CI completa e collaudo Joomla distinti.

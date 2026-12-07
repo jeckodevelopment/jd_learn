@@ -2,10 +2,10 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **658**.
+- Implementati: **666**.
 - Mancanti con lacuna accertata: **5**.
 - Esaminati con esito non verificabile: **113**.
-- Da esaminare: **56**.
+- Da esaminare: **48**.
 
 Percentuale funzionale globale: **non determinabile**.
 Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti dall’esecuzione dei test e dall’accettazione manuale Joomla.
@@ -2585,3 +2585,57 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/CatalogService.php#public function outline(](../component/administrator/src/Application/CatalogService.php)
   - [tests/frontend-course-details.py#Public server projection](../tests/frontend-course-details.py)
   - [tests/http-smoke.py#First published course is public with no lesson body leak](../tests/http-smoke.py)
+- `UI-11/visual_01` — Intestazione compatta e progresso didattico distinto dal playback. Intestazione con corso e docenti pubblicabili, link all'area didattica e barra di avanzamento del corso distinta dal player; presentazione compatta e dati del server.
+  - [component/site/tmpl/classroom/default.php#jlms-classroom-header](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#jlms-classroom-teachers](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#jlms-learning-progress](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#jlms-progress-meter](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#jlms-player](../component/site/tmpl/classroom/default.php)
+  - [component/media/css/site.css#[id="jlms-learning-progress"] { max-width: 24rem; }](../component/media/css/site.css)
+  - [tests/frontend-classroom-layout.py#jlms-progress-meter](../tests/frontend-classroom-layout.py)
+- `UI-11/visual_02` — Contenuto sinistro e programma destro sticky richiudibile, mobile inizialmente chiuso. Programma a destra e sticky nei contenitori ampi, pulsante desktop/mobile con aria-expanded, chiusura che amplia il contenuto e fallback senza JS. Prova browser desktop/mobile e colonna stretta.
+  - [component/media/css/site.css#grid-template-columns: minmax(0, 7fr) minmax(0, 3fr)](../component/media/css/site.css)
+  - [component/media/css/site.css#[id="jlms-classroom-outline"][hidden] + [id="jlms-lesson-content"]](../component/media/css/site.css)
+  - [component/media/js/classroom-outline.js#toggle.hidden = false](../component/media/js/classroom-outline.js)
+  - [component/media/js/classroom-outline.js#outline.hidden = !expanded](../component/media/js/classroom-outline.js)
+  - [tests/curriculum-browser.mjs#assert.ok((await outline.boundingBox()).x > expanded.x)](../tests/curriculum-browser.mjs)
+  - [tests/classroom-outline.mjs#assert.equal(f.outline.hidden, true)](../tests/classroom-outline.mjs)
+- `UI-11/visual_03` — Modulo corrente aperto, stati e navigazione manuale autorizzata. Modulo corrente aperto, lezione corrente evidenziata, stato didattico distinto dall'obbligatorietà; voci bloccate visibili senza link e navigazione precedente/successiva autorizzata, senza azioni mutative.
+  - [component/site/tmpl/classroom/default.php#$selectedModule === $currentModule](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#aria-current="page"](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#COM_JLMS_LESSON_NOT_STARTED](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#$entry->schedule_state === 'available' && empty($entry->prerequisite_blocked)](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#jlms-lesson-navigation](../component/site/tmpl/classroom/default.php)
+  - [tests/frontend-classroom-layout.py#locked entries never become links](../tests/frontend-classroom-layout.py)
+  - [tests/frontend-lesson-navigation.py#Navigation must be read-only](../tests/frontend-lesson-navigation.py)
+- `UI-11/visual_04` — Contenuto multimediale/testuale/quiz e materiali con accessi esistenti. Render nativo di contenuti testo, audio/video, quiz e materiali; disclosure dei materiali del corso, paginazione e hook di accesso privato invariati. Nessun cambiamento alle regole server.
+  - [component/site/tmpl/classroom/default.php#jlms-lesson-body](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#jlms-audio-player](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#jlms-video-region](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#jlms-lesson-quiz](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#attachment.download](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#<summary><?= Text::_('COM_JLMS_COURSE_MATERIALS') ?>](../component/site/tmpl/classroom/default.php)
+  - [tests/frontend-classroom-layout.py#COM_JLMS_COURSE_MATERIALS](../tests/frontend-classroom-layout.py)
+- `UI-11/visual_05` — Feedback salvataggio reale, errori persistenti e hook preservati. Feedback di salvataggio subordinato alle risposte server; errori persistenti, stati aria-live e hook DOM esistenti preservati. Le prove JS e strutturali verificano i contratti.
+  - [component/media/js/lesson-progress.js#Failure is never dismissed automatically](../component/media/js/lesson-progress.js)
+  - [component/media/js/lesson-progress.js#result.success !== true](../component/media/js/lesson-progress.js)
+  - [tests/frontend-progress-feedback.py#progress-feedback source](../tests/frontend-progress-feedback.py)
+  - [tests/frontend-contract-hooks.py#Native behaviour hooks must remain present](../tests/frontend-contract-hooks.py)
+- `UI-12/visual_01` — Intestazione contestuale, docente, durata e label neutra. Anteprima con ritorno al corso, titolo, avviso localizzato di sola consultazione, docenti filtrati dal servizio condiviso e durata solo se realmente presente.
+  - [component/site/tmpl/lessonpreview/default.php#$course->title](../component/site/tmpl/lessonpreview/default.php)
+  - [component/site/tmpl/lessonpreview/default.php#COM_JLMS_PUBLIC_PREVIEW_NOTICE](../component/site/tmpl/lessonpreview/default.php)
+  - [component/site/tmpl/lessonpreview/default.php#$lesson->duration_ms](../component/site/tmpl/lessonpreview/default.php)
+  - [component/site/src/Model/LessonpreviewModel.php#TeacherProfiles::current](../component/site/src/Model/LessonpreviewModel.php)
+  - [component/administrator/src/Application/CatalogService.php#l.duration_ms](../component/administrator/src/Application/CatalogService.php)
+  - [tests/frontend-classroom-layout.py#TeacherProfiles::current](../tests/frontend-classroom-layout.py)
+- `UI-12/visual_02` — Riuso delle primitive aula per contenuti autorizzati e consenso provider. Tipografia e regole responsive condivise con il corpo della lezione. La policy pubblica preesistente ammette esclusivamente testo/documento: nessun provider o player è caricato né si aggira il consenso; audio/video pubblici non sono introdotti.
+  - [component/media/css/site.css#:where(.jlms-lesson__body, #jlms-lesson-body)](../component/media/css/site.css)
+  - [component/administrator/src/Application/CatalogService.php#l.kind IN ('text', 'document')](../component/administrator/src/Application/CatalogService.php)
+  - [tests/cat02-public-preview-contract.py#Server must enforce the same text/document preview policy](../tests/cat02-public-preview-contract.py)
+  - [tests/frontend-classroom-layout.py#public preview separation](../tests/frontend-classroom-layout.py)
+- `UI-12/visual_03` — Nessun tracciamento, completamento o materiale riservato; CTA alla scheda. Anteprima read-only con materiali esplicitamente autorizzati, CTA alla scheda, nessun form di completamento, player privato o sessione di progresso. Prova HTTP e contratto CAT-02 conservati.
+  - [component/site/tmpl/lessonpreview/default.php#attachment.publiclessonpreview](../component/site/tmpl/lessonpreview/default.php)
+  - [component/site/tmpl/lessonpreview/default.php#COM_JLMS_BACK_TO_COURSE](../component/site/tmpl/lessonpreview/default.php)
+  - [tests/frontend-classroom-layout.py#for private_hook in](../tests/frontend-classroom-layout.py)
+  - [tests/dashboard-http.py#Public preview must not render learning actions or a private player](../tests/dashboard-http.py)
+  - [component/administrator/src/Application/CatalogService.php#l.preview = 1](../component/administrator/src/Application/CatalogService.php)

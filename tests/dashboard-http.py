@@ -259,6 +259,8 @@ try:
       and params.get('course_id')==[str(f['course'])],'Preview inherits native menu non-SEF: '+target)
     _,rendered,_=request(student,target)
     expect('jlms-public-lesson-preview' in Page(rendered).ids,'Preview renders the authorized lesson')
+    expect('jlms-complete-form' not in Page(rendered).ids and 'jlms-player' not in Page(rendered).ids,
+     'Public preview must not render learning actions or a private player')
   finally:
    fixture('preview_off')
   # Classroom links inherit either the catalog or a dedicated single-course menu.

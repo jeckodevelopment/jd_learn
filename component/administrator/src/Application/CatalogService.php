@@ -402,7 +402,7 @@ final class CatalogService
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
         }
         $query = $this->db->createQuery()
-            ->select('l.id, l.title, l.body, l.publish_up, l.publish_down, l.release_after_days')
+            ->select('l.id, l.title, l.body, l.duration_ms, l.publish_up, l.publish_down, l.release_after_days')
             ->from('#__jlms_lessons AS l')->innerJoin(('#__jlms_modules AS m ON m.id = l.module_id AND '
                 . 'm.course_version_id = l.course_version_id'))
             ->where('l.id = :previewLesson')->where('l.course_version_id = :previewVersion')

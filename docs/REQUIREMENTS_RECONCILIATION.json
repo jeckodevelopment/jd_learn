@@ -5,9 +5,9 @@
   "ci_run": 46169236261,
   "counts": {
     "Stato implementazione": {
-      "Completata": 159,
+      "Completata": 161,
       "Parziale": 69,
-      "Non iniziata": 41
+      "Non iniziata": 39
     },
     "Perimetro 1.0.0": {
       "1.0.0": 194,
@@ -24,8 +24,8 @@
     }
   },
   "implementation_progress": {
-    "percent": 77.71,
-    "development_evidence_floor_percent": 77.71,
+    "percent": 78.56,
+    "development_evidence_floor_percent": 78.56,
     "manual_acceptance_coverage_percent": 4.27,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -42,12 +42,12 @@
         "label": "Catalogo, frontend e navigazione",
         "requirements": 43,
         "weight_percent": 18.38,
-        "development_evidence_floor_percent": 60.47,
+        "development_evidence_floor_percent": 65.12,
         "manual_acceptance_coverage_percent": 6.98,
         "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
-        "unassessed_criteria": 56
+        "unassessed_criteria": 48
       },
       {
         "id": "authoring",
@@ -151,7 +151,7 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 77.71
+        "percent": 78.56
       },
       {
         "id": "manual_acceptance",

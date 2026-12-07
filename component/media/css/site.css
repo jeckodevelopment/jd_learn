@@ -522,3 +522,39 @@
 @media (max-height: 50rem) {
   :where(#jlms-course-sidebar) .jlms-course-sidebar__inner { position: static; }
 }
+
+/* Visual-03: a collapsible right-hand syllabus, independent of player progress. */
+[id="jlms-classroom-header"] { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 1rem; }
+[id="jlms-classroom-header"] h1 { margin-block: 0 .4rem; }
+[id="jlms-classroom-header"] p { margin-block: 0; }
+[id="jlms-learning-progress"] { max-width: 24rem; }
+[id="jlms-classroom-layout"] { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
+[id="jlms-classroom-outline-toggle"] { grid-column: 1 / -1; }
+[id="jlms-classroom-outline-toggle"]:not([hidden]) { display: inline-flex; align-items: center; }
+[id="jlms-classroom-outline"][hidden] { display: none; }
+[id="jlms-classroom-outline"] { grid-column: 2; grid-row: 2; padding: 1rem; border: var(--jlms-border-width) solid var(--jlms-color-border); border-radius: var(--jlms-radius); }
+[id="jlms-lesson-content"] { grid-column: 1; grid-row: 2; }
+[id="jlms-classroom-outline"][hidden] + [id="jlms-lesson-content"] { grid-column: 1 / -1; }
+:where(#jlms-classroom) .jlms-classroom-lesson:has([aria-current="page"]) { background: var(--jlms-color-surface); border-inline-start: .2rem solid var(--jlms-color-primary); padding-inline: .5rem; }
+:where(#jlms-classroom) :is(audio, video) { max-width: 100%; }
+:where(#jlms-public-lesson-preview, #jlms-classroom) :where(.jlms-lesson__body, #jlms-lesson-body) { line-height: 1.65; overflow-wrap: anywhere; }
+:where(#jlms-public-lesson-preview, #jlms-classroom) :where(.jlms-lesson__body, #jlms-lesson-body) :is(p, ul, ol, blockquote) { max-width: 75ch; }
+:where(#jlms-public-lesson-preview, #jlms-classroom) :where(.jlms-lesson__body, #jlms-lesson-body) :is(img, iframe, video, table) { max-width: 100%; }
+:where(#jlms-public-lesson-preview, #jlms-classroom) :where(.jlms-lesson__body, #jlms-lesson-body) table { display: block; overflow-x: auto; }
+:where(#jlms-classroom) .jlms-classroom-lesson > small { display: block; font-size: var(--jlms-font-size-small); }
+:where(#jlms-classroom) .jlms-classroom-lesson > [data-jlms-state-display] { display: block; }
+:where(#jlms-classroom) .jlms-material-list > details > summary { cursor: pointer; font-weight: var(--jlms-font-weight-strong); }
+:where(#jlms-public-lesson-preview) header { margin-block-end: 1.5rem; }
+:where(#jlms-public-lesson-preview) footer { margin-block-start: 2rem; }
+@container jlms-classroom (max-width: 48rem) {
+  [id="jlms-classroom-layout"] { grid-template-columns: minmax(0, 1fr); }
+  [id="jlms-classroom-outline"], [id="jlms-lesson-content"] { grid-column: 1; grid-row: auto; }
+  [id="jlms-classroom-outline"] { position: static; }
+}
+@supports not (container-type: inline-size) {
+  @media (max-width: 48rem) {
+    [id="jlms-classroom-layout"] { grid-template-columns: minmax(0, 1fr); }
+    [id="jlms-classroom-outline"], [id="jlms-lesson-content"] { grid-column: 1; grid-row: auto; }
+    [id="jlms-classroom-outline"] { position: static; }
+  }
+}

@@ -80,7 +80,7 @@ foreach ($item['outline'] as $entry) {
         ? 'COM_JLMS_LESSON_COMPLETED'
         : ($entry->state === 'started'
             ? 'COM_JLMS_LESSON_IN_PROGRESS'
-            : ($entry->required ? 'COM_JLMS_REQUIRED' : 'COM_JLMS_OPTIONAL'));
+            : 'COM_JLMS_LESSON_NOT_STARTED');
         $entryDisplayState = match (true) {
             $entry->schedule_state === 'upcoming',
             $entry->schedule_state === 'awaiting_start',
@@ -103,10 +103,15 @@ foreach ($item['outline'] as $entry) {
        </summary><ol>
         <?php endif; ?>
   <li id="jlms-classroom-lesson-<?= (int) $entry->id ?>" class="jlms-classroom-lesson">
+        <?php if ($entry->schedule_state === 'available' && empty($entry->prerequisite_blocked)) : ?>
    <a href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id'] .
     '&lesson_id=' . (int) $entry->id) ?>"<?=
         (int) $selected->id === (int) $entry->id ? ' aria-current="page"' : '' ?>><?=
         $this->escape($entry->title) ?></a>
+        <?php else : ?>
+   <span<?= (int) $selected->id === (int) $entry->id ? ' aria-current="page"' : '' ?>><?=
+        $this->escape($entry->title) ?></span>
+        <?php endif; ?>
    <span data-jlms-state-display="<?= $entryDisplayState ?>">
        <span class="jlms-state-icon" aria-hidden="true"></span>
        <span data-jlms-lesson-state="<?= (int) $entry->id ?>">
@@ -122,6 +127,7 @@ foreach ($item['outline'] as $entry) {
             <?= Text::_($entryProgressKey) ?>
         <?php endif; ?>
    </span></span>
+   <small><?= Text::_($entry->required ? 'COM_JLMS_REQUIRED' : 'COM_JLMS_OPTIONAL') ?></small>
   </li>
  <?php endforeach; ?>
  <?php if ($currentModule) :
@@ -277,7 +283,12 @@ foreach ($item['outline'] as $entry) {
             $files = $this->materials[$scope]; ?>
  <section id="<?= $region ?>"
    class="jlms-material-list">
-     <h3><?= Text::_($scope === 'course' ? 'COM_JLMS_COURSE_MATERIALS' : 'COM_JLMS_LESSON_MATERIALS') ?></h3>
+            <?php if ($scope === 'course') : ?>
+   <details<?= $files['page'] > 0 ? ' open' : '' ?>>
+     <summary><?= Text::_('COM_JLMS_COURSE_MATERIALS') ?></summary>
+            <?php else : ?>
+     <h3><?= Text::_('COM_JLMS_LESSON_MATERIALS') ?></h3>
+            <?php endif; ?>
             <?php foreach ($files['items'] as $file) : ?>
   <article id="jlms-material-<?= (int) $file->id ?>" class="jlms-material">
    <h4 class="jlms-material__title"><?= $this->escape($file->title) ?></h4>
@@ -310,7 +321,11 @@ foreach ($item['outline'] as $entry) {
             <?php if (($files['page'] + 1) * 20 < $files['total']) :
                 ?><a href="<?= Route::_($materialsBase . ($files['page'] + 1)) ?>"><?= Text::_('JNEXT') ?></a><?php
             endif; ?>
- </nav></section>
+ </nav>
+            <?php if ($scope === 'course') : ?>
+   </details>
+            <?php endif; ?>
+ </section>
       <?php endforeach; ?></div>
   <?php endif; ?>
   <nav id="jlms-lesson-navigation"

@@ -28,7 +28,13 @@ class Observer {
   observe(node) { assert.equal(node, f.classroom); }
 }
 initClassroomOutline({ documentRef: f.documentRef, ResizeObserverClass: Observer });
-assert.equal(f.toggle.hidden, true);
+assert.equal(f.toggle.hidden, false);
+assert.equal(f.outline.hidden, false);
+f.handlers.click();
+assert.equal(f.outline.hidden, true);
+onResize([{ contentRect: { width: 950 } }]);
+assert.equal(f.outline.hidden, true);
+f.handlers.click();
 assert.equal(f.outline.hidden, false);
 f.setWidth(640);
 onResize([{ contentRect: { width: 640 } }]);
@@ -41,7 +47,7 @@ assert.equal(f.toggle.getAttribute('aria-expanded'), 'true');
 assert.equal(f.toggle.textContent, 'Hide curriculum');
 f.setWidth(960);
 onResize([{ contentRect: { width: 960 } }]);
-assert.equal(f.toggle.hidden, true);
+assert.equal(f.toggle.hidden, false);
 assert.equal(f.outline.hidden, false);
 
 const fallback = makeFixture();
@@ -53,7 +59,7 @@ assert.equal(fallback.outline.hidden, true);
 fallback.handlers.click();
 assert.equal(fallback.outline.hidden, false);
 media.matches = false; onMedia();
-assert.equal(fallback.toggle.hidden, true);
+assert.equal(fallback.toggle.hidden, false);
 assert.equal(fallback.outline.hidden, false);
 
 let queries = 0;
