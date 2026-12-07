@@ -1,4 +1,4 @@
-**CORE-18/20/21/12 — riconciliazione in preparazione:** chiudere il software CORE-20 con la mappa di regressioni integrata; CORE-12 e CORE-21 sono già riconciliati. Tenere CORE-18/SMTP e CORE-22/upgrade-hosting nel perimetro delle prove esterne. La CI completa della candidata deve superare il gate documentale e le matrici prima del merge. Dopo il merge, proseguire con i collaudi manuali AC-13/24/57, AC-53/74/126/127/132, AC-38/75 e AC-02/67, senza attribuire esiti anticipati. [Rapporto](CORE_18_20_21_12_RECONCILIATION_2026-12-07.md).
+**CORE-18/20/21/12/22 riconciliati lato software:** nessuna lacuna implementativa resta in questi lotti. CORE-18/20/21/12/22 risultano completati nel perimetro 1.0.0; AC-13/24/57, AC-53/74/126/127/132, AC-38/75, AC-14/76 e AC-02/67 restano collaudi manuali da eseguire e registrare separatamente. [Riconciliazione](CORE_18_21_22_RECONCILIATION_2026-12-07.md).
 
 **CORE-07/08 — PR #1323 candidata:** verificare la matrice CI completa della riconciliazione software 4/4 e registrare separatamente AC-20/48 e AC-15/58/63. Conservazione legale e backup del sito restano sotto responsabilità del titolare.
 

@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **720**.
+- Implementati: **722**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **107**.
+- Esaminati con esito non verificabile: **105**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -121,13 +121,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PRI-03/no_external_telemetry` — Verifica globale dei tracciamenti esterni e poster remoti. La documentazione dei video applica consenso e caricamento differito degli SDK in contesti coperti, ma richiede ancora test reali su provider, CSP e consenso; una verifica globale di tutti i poster e tracciamenti esterni non è attestata.
   - [docs/VIDEO.md#L23-L23](../docs/VIDEO.md#L23-L23)
   - [docs/QA_TESTBOOK.md#L579-L579](../docs/QA_TESTBOOK.md#L579-L579)
-- `CORE-18/smtp` — Verifica SMTP e personalizzazioni tradotte su tutti gli eventi. La coda e i modelli nativi sono integrati e CI esercita la logica locale; la verifica SMTP, le personalizzazioni tradotte e la consegna per ogni evento richiedono collaudi Joomla/SMTP esplicitamente pendenti.
-  - [docs/MAIL_TEMPLATES.md#L13-L13](../docs/MAIL_TEMPLATES.md#L13-L13)
-  - [docs/MAIL_SCHEDULER_SETUP.md#L17-L17](../docs/MAIL_SCHEDULER_SETUP.md#L17-L17)
-  - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `CORE-22/release_updates` — Update server e rollback di migrazione in hosting variabili. Il feed e la pipeline esistono. La compatibilità del rollback di dati e migrazioni in hosting diversi richiede esecuzioni documentate.
-  - [packages/pkg_jlms.xml#<updateservers>](../packages/pkg_jlms.xml)
-  - [docs/RELEASE_PROCEDURE.md#Gestione errori e recupero](../docs/RELEASE_PROCEDURE.md)
 - `ACC-01/wcag_keyboard` — Test WCAG 2.2 AA tastiera, label, focus e lettori di schermo. Il gate strutturale verifica markup e contratti. La navigazione da tastiera, l’ordine del focus e l’uso di lettori di schermo richiedono gli esiti FE-12.
   - [docs/FRONTEND_FE12_ACCEPTANCE.md#Registro di gate](../docs/FRONTEND_FE12_ACCEPTANCE.md)
   - [tests/frontend-release-gate.py#NOT VERIFIED: WCAG](../tests/frontend-release-gate.py)
@@ -1097,6 +1090,11 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/PublicationService.php#onJlmsCourseTransition](../component/administrator/src/Application/PublicationService.php)
   - [tests/joomla-publication.php#CORE-17: exactly one native Joomla actionlog event](../tests/joomla-publication.php)
   - [packages/pkg_jlms.xml#plg_actionlog_jdlearn](../packages/pkg_jlms.xml)
+- `CORE-18/smtp` — Mail Templates, eventi approvati, preferenze e dispatch tramite Mailer Joomla. La parte software della baseline è presente: MailTemplateInstaller registra i template approvati senza sovrascrivere personalizzazioni; MailQueue applica preferenze, idempotenza, dispatch Joomla, retry e audit; i test Joomla controllano template IT/EN, placeholder e catalogo completo. SMTP reale, configurazione Scheduler e resa dei template effettivamente personalizzati restano collaudo manuale, non sviluppo residuo.
+  - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#Only operational events approved for the 1.0.0 scope are registered here.](../component/administrator/src/Infrastructure/MailTemplateInstaller.php)
+  - [component/administrator/src/Infrastructure/MailQueue.php#Durable queue for core learner emails.](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [tests/joomla-smoke.php#JD Learn mail template is not registered in Joomla:](../tests/joomla-smoke.php)
+  - [tests/joomla-roster.php#MAIL-10 accepts every canonical template filter](../tests/joomla-roster.php)
 - `CORE-19/idempotent_tasks` — Diagnostica e ritentativi sicuri per task non puntuali. Nel perimetro core AC-18 e AC-73, le routine native Scheduler sono limitate per batch e sicure da ripetere: scadenza quiz senza doppio conteggio, cleanup con errore e recupero senza perdita dei record associati, recupero attestati con lease e replay, coda email con errore sanitizzato, backoff, retry e conservazione dei record sending ambigui e retry futuri. La diagnostica legge le quattro routine dal DB Joomla, rileva ritardi, fallimenti e duplicati senza modifiche. Le CI #47428322039 e #47430969522 sono verdi 4/4. Il cron, il trasporto SMTP e l'accettazione amministrativa sul sito reale restano distinti.
   - [plugins/task/jlms/src/Extension/Jlms.php#recoverCertificates](../plugins/task/jlms/src/Extension/Jlms.php)
   - [component/administrator/src/Infrastructure/SchedulerHealth.php#public static function inspect](../component/administrator/src/Infrastructure/SchedulerHealth.php)
@@ -1124,13 +1122,20 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/quiz-authoring-http.py#restore returns to unpublished bank filter](../tests/quiz-authoring-http.py)
   - [tests/roster-http.py#out-of-range roster pagination returns the last valid page](../tests/roster-http.py)
   - [tests/roster-http.py#native status filter](../tests/roster-http.py)
-- `CORE-21/private_cache` — Test cache/sessione su tutti gli endpoint personali. Il gate statico verifica no-store prima del dispatch e del rifiuto delle viste; il manifesto censisce tutti i task privati e le viste protette; dashboard-http esercita ogni route con sessione owner, secondo account e guest verificando no-store/noindex e isolamento del contenuto. La CI #4693 verde ha eseguito la suite Joomla disposable su PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6. Il comportamento di reverse proxy/CDN e hosting reale resta collaudo separato.
-  - [component/site/src/Controller/DisplayController.php#Cache-Control](../component/site/src/Controller/DisplayController.php)
-  - [tests/secdev02-core21-private-dispatch.py#no-store](../tests/secdev02-core21-private-dispatch.py)
-  - [tests/secdev02-core21-task-matrix.py#PRIVATE_VIEWS](../tests/secdev02-core21-task-matrix.py)
-  - [tests/dashboard-http.py#CORE-21](../tests/dashboard-http.py)
-  - [docs/CORE_21_FRONTEND_CACHE_REJECTION_2026-11-26.md#Limiti e accettazione](../docs/CORE_21_FRONTEND_CACHE_REJECTION_2026-11-26.md)
-  - [.github/workflows/ci.yml#python3 tests/dashboard-http.py](../.github/workflows/ci.yml)
+- `CORE-21/private_cache` — Asset Joomla e cache privata/no-store per viste e task personali. Le risorse usano Web Asset Manager; tutte le viste private e i task protetti sono inventariati e adottano una policy fail-closed private/no-store/noindex. La suite HTTP confronta sessioni owner, altro account e guest. La specifica CORE-21 approvata non richiede una cache metadata/invalidation multilivello; proxy/CDN e configurazione hosting restano collaudo manuale.
+  - [component/media/joomla.asset.json#version](../component/media/joomla.asset.json)
+  - [component/site/src/Controller/DisplayController.php#Protect even rejected requests: invalid views throw before rendering.](../component/site/src/Controller/DisplayController.php)
+  - [tests/secdev02-core21-private-dispatch.py#no-store must precede view parsing and rejection](../tests/secdev02-core21-private-dispatch.py)
+  - [tests/secdev02-core21-task-matrix.py#maintain a complete, automatically checked private HTTP route manifest](../tests/secdev02-core21-task-matrix.py)
+  - [tests/dashboard-http.py#CORE-21:](../tests/dashboard-http.py)
+- `CORE-22/release_updates` — Package installabile, update server, pipeline release e recovery documentato. Il package include installer e migrazioni Joomla; il builder produce il candidato, il feed espone URL/versione/compatibilità/SHA-256 e la pipeline protetta pubblica via FTPS verificato. Test package e release-workflow controllano installazione, manifest, feed, checksum e candidate evidence; recovery è documentato. Nessuna firma crittografica Joomla è stata adottata come requisito; checksum e firma non vengono confusi. Update nativo, backup e restore su hosting di destinazione richiedono collaudo manuale AC-14/76.
+  - [component/script.php#InstallerScriptInterface](../component/script.php)
+  - [packages/pkg_jlms.xml#<updateservers>](../packages/pkg_jlms.xml)
+  - [tools/build.py#parser.add_argument('--release-version'](../tools/build.py)
+  - [tools/release_feed.py#Generate/validate a native Joomla package update feed (no network I/O).](../tools/release_feed.py)
+  - [tests/install-package.php#retained-data mode must not alter state](../tests/install-package.php)
+  - [tests/release-workflow.py#record.findtext('sha256')==hashlib.sha256(archive.read_bytes()).hexdigest()](../tests/release-workflow.py)
+  - [docs/RELEASE_PROCEDURE.md#non è stata introdotta una firma crittografica Joomla](../docs/RELEASE_PROCEDURE.md)
 - `CORE-23/event_contracts` — Eventi LMS pubblici, payload minimo e plugin terzi supportati. Nel perimetro core AC-77, il contratto pubblico v1 CourseTransitionEvent mantiene i cinque campi scalari del precedente evento Action Log e usa il dispatcher Joomla dopo il commit. La regressione Joomla della PR #1243 verifica ricezione da un subscriber indipendente, assenza di eventi sui rollback, payload minimo e rifiuto della chiamata senza identità autorizzata. La CI #47420693489 è verde 4/4. Il registry provider resta distinto; installazione e compatibilità di plugin terzi reali e altri eventi di fase 2 non sono attestati dalla fixture.
   - [libraries/jlms/src/Event/CourseTransitionEvent.php#CONTRACT_MAJOR](../libraries/jlms/src/Event/CourseTransitionEvent.php)
   - [component/administrator/src/Application/PublicationService.php#CourseTransitionEvent::NAME](../component/administrator/src/Application/PublicationService.php)

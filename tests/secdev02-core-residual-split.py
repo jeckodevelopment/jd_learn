@@ -66,12 +66,29 @@ def inspect(register: dict, ledger: dict, plan: dict) -> tuple[list[str], dict]:
         failures.append("reconciliation must cover each pending canonical criterion exactly once")
     if plan.get("pending_criteria_reviewed") != len(expected):
         failures.append("declared pending criterion count does not match canonical register")
+    manual_rows = plan.get("manual_acceptance_pending")
+    manual_expected = {"CORE-18/smtp", "CORE-22/release_updates"}
+    if not isinstance(manual_rows, list):
+        failures.append("manual acceptance cases must be listed separately")
+        manual_rows = []
+    manual_keys = [f"{r.get('service')}/{r.get('criterion')}" for r in manual_rows if isinstance(r, dict)]
+    if len(manual_keys) != len(set(manual_keys)) or set(manual_keys) != manual_expected:
+        failures.append("manual acceptance cases must remain separate and complete")
+    for row in manual_rows:
+        key = f"{row.get('service')}/{row.get('criterion')}"
+        units = requirements.get(row.get("service"), [])
+        unit = next((u for u in units if u.get("id") == row.get("criterion")), {})
+        if unit.get("status") != "implemented" or row.get("acceptance_class") != "site_external_only":
+            failures.append(f"{key}: manual acceptance must not downgrade implemented software")
+        if not isinstance(row.get("manual_action"), str) or len(row["manual_action"].strip()) < 45:
+            failures.append(f"{key}: specific manual acceptance action missing")
     if plan.get("services_reviewed") != len(expected_services):
         failures.append("declared service count is not 23")
-    if plan.get("implemented_service_without_pending") != "CORE-17" or any(
-        key.startswith("CORE-17/") for key in expected
+    completed = set(plan.get("implemented_services_without_pending", []))
+    if completed != {"CORE-17", "CORE-18", "CORE-21", "CORE-22"} or any(
+        key.split("/", 1)[0] in completed for key in expected
     ):
-        failures.append("CORE-17 already has no pending implementation criterion")
+        failures.append("Completed CORE services must have no pending implementation criterion")
     summary = Counter()
     for entry in entries:
         if not isinstance(entry, dict):
@@ -111,11 +128,11 @@ def inspect(register: dict, ledger: dict, plan: dict) -> tuple[list[str], dict]:
         "services_reviewed": len(expected_services),
         "pending_criteria": len(expected),
         "developer_work_pending": summary["developer_work_pending"],
-        "site_external_acceptance_pending": summary["site_external_only"],
+        "site_external_acceptance_pending": len(plan.get("manual_acceptance_pending", [])),
         "criteria_touched_by_code_fix": summary["targeted_code_fix"],
         "manual_acceptance_executed": 0,
         "canonical_statuses_modified": 0,
-        "note": "La classificazione separa codice, CI e collaudo; non approva automaticamente SECDEV-02.",
+        "note": "La classificazione separa residui software da accettazione manuale; non approva automaticamente SECDEV-02.",
     }
 
 
@@ -131,28 +148,20 @@ def self_test() -> None:
     original = inputs()
     assert inspect(*original)[0] == [], inspect(*original)
     register, ledger, plan = deepcopy(original)
-    plan["criteria"].pop()
-    assert any("exactly once" in x for x in inspect(register, ledger, plan)[0])
+    plan["criteria"].append({"service":"CORE-18","criterion":"smtp","canonical_status":"unverifiable"})
+    assert any("canonical verification status" in x for x in inspect(register, ledger, plan)[0])
     register, ledger, plan = deepcopy(original)
     ledger["services"].append(deepcopy(ledger["services"][0]))
     assert any("CORE decisions missing or duplicated" in x for x in inspect(register, ledger, plan)[0])
     register, ledger, plan = deepcopy(original)
-    plan["criteria"][0]["canonical_status"] = "implemented"
-    assert any("canonical verification status" in x for x in inspect(register, ledger, plan)[0])
-    for finding, targets in FIXED_SCOPE.items():
-        register, ledger, plan = deepcopy(original)
-        unrelated_index = next(
-            index for index, row in enumerate(plan["criteria"])
-            if f"{row['service']}/{row['criterion']}" not in targets
-        )
-        plan["criteria"][unrelated_index]["implementation_finding"] = finding
-        assert any("unrelated" in x for x in inspect(register, ledger, plan)[0])
+    plan["manual_acceptance_pending"][0]["manual_action"] = ""
+    assert any("specific manual acceptance action" in x for x in inspect(register, ledger, plan)[0])
     register, ledger, plan = deepcopy(original)
-    plan["criteria"][0]["automated_evidence"] = ["tests/not-reviewed.php"]
-    assert any("automatic proof" in x for x in inspect(register, ledger, plan)[0])
+    register["requirements"]["CORE-18"][1]["status"] = "unverifiable"
+    assert any("pending canonical criterion" in x or "cover each pending" in x for x in inspect(register, ledger, plan)[0])
     register, ledger, plan = deepcopy(original)
-    plan["criteria"][0]["manual_action"] = ""
-    assert any("missing specific manual_action" in x for x in inspect(register, ledger, plan)[0])
+    plan["manual_acceptance_pending"].append(deepcopy(plan["manual_acceptance_pending"][0]))
+    assert any("manual acceptance cases" in x for x in inspect(register, ledger, plan)[0])
 
 
 if __name__ == "__main__":

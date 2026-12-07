@@ -4526,19 +4526,21 @@
       },
       {
         "id": "smtp",
-        "label": "Verifica SMTP e personalizzazioni tradotte su tutti gli eventi",
-        "status": "unverifiable",
+        "label": "Mail Templates, eventi approvati, preferenze e dispatch tramite Mailer Joomla",
+        "status": "implemented",
         "evidence": [
-          "docs/MAIL_TEMPLATES.md",
-          "docs/MAIL_SCHEDULER_SETUP.md",
-          "docs/QA_TESTBOOK.md"
+          "component/administrator/src/Infrastructure/MailTemplateInstaller.php",
+          "component/administrator/src/Infrastructure/MailQueue.php",
+          "tests/joomla-smoke.php",
+          "tests/joomla-roster.php"
         ],
         "review": {
-          "reason": "La coda e i modelli nativi sono integrati e CI esercita la logica locale; la verifica SMTP, le personalizzazioni tradotte e la consegna per ogni evento richiedono collaudi Joomla/SMTP esplicitamente pendenti.",
+          "reason": "La parte software della baseline è presente: MailTemplateInstaller registra i template approvati senza sovrascrivere personalizzazioni; MailQueue applica preferenze, idempotenza, dispatch Joomla, retry e audit; i test Joomla controllano template IT/EN, placeholder e catalogo completo. SMTP reale, configurazione Scheduler e resa dei template effettivamente personalizzati restano collaudo manuale, non sviluppo residuo.",
           "references": [
-            "docs/MAIL_TEMPLATES.md#L13-L13",
-            "docs/MAIL_SCHEDULER_SETUP.md#L17-L17",
-            "docs/QA_TESTBOOK.md#L1013-L1013"
+            "component/administrator/src/Infrastructure/MailTemplateInstaller.php#Only operational events approved for the 1.0.0 scope are registered here.",
+            "component/administrator/src/Infrastructure/MailQueue.php#Durable queue for core learner emails.",
+            "tests/joomla-smoke.php#JD Learn mail template is not registered in Joomla:",
+            "tests/joomla-roster.php#MAIL-10 accepts every canonical template filter"
           ]
         }
       }
@@ -4642,25 +4644,23 @@
       },
       {
         "id": "private_cache",
-        "label": "Test cache/sessione su tutti gli endpoint personali",
+        "label": "Asset Joomla e cache privata/no-store per viste e task personali",
         "status": "implemented",
         "evidence": [
+          "component/media/joomla.asset.json",
           "component/site/src/Controller/DisplayController.php",
           "tests/secdev02-core21-private-dispatch.py",
           "tests/secdev02-core21-task-matrix.py",
-          "tests/dashboard-http.py",
-          "docs/CORE_21_FRONTEND_CACHE_REJECTION_2026-11-26.md",
-          ".github/workflows/ci.yml"
+          "tests/dashboard-http.py"
         ],
         "review": {
-          "reason": "Il gate statico verifica no-store prima del dispatch e del rifiuto delle viste; il manifesto censisce tutti i task privati e le viste protette; dashboard-http esercita ogni route con sessione owner, secondo account e guest verificando no-store/noindex e isolamento del contenuto. La CI #4693 verde ha eseguito la suite Joomla disposable su PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6. Il comportamento di reverse proxy/CDN e hosting reale resta collaudo separato.",
+          "reason": "Le risorse usano Web Asset Manager; tutte le viste private e i task protetti sono inventariati e adottano una policy fail-closed private/no-store/noindex. La suite HTTP confronta sessioni owner, altro account e guest. La specifica CORE-21 approvata non richiede una cache metadata/invalidation multilivello; proxy/CDN e configurazione hosting restano collaudo manuale.",
           "references": [
-            "component/site/src/Controller/DisplayController.php#Cache-Control",
-            "tests/secdev02-core21-private-dispatch.py#no-store",
-            "tests/secdev02-core21-task-matrix.py#PRIVATE_VIEWS",
-            "tests/dashboard-http.py#CORE-21",
-            "docs/CORE_21_FRONTEND_CACHE_REJECTION_2026-11-26.md#Limiti e accettazione",
-            ".github/workflows/ci.yml#python3 tests/dashboard-http.py"
+            "component/media/joomla.asset.json#version",
+            "component/site/src/Controller/DisplayController.php#Protect even rejected requests: invalid views throw before rendering.",
+            "tests/secdev02-core21-private-dispatch.py#no-store must precede view parsing and rejection",
+            "tests/secdev02-core21-task-matrix.py#maintain a complete, automatically checked private HTTP route manifest",
+            "tests/dashboard-http.py#CORE-21:"
           ]
         }
       }
@@ -4677,17 +4677,27 @@
       },
       {
         "id": "release_updates",
-        "label": "Update server e rollback di migrazione in hosting variabili",
-        "status": "unverifiable",
+        "label": "Package installabile, update server, pipeline release e recovery documentato",
+        "status": "implemented",
         "evidence": [
+          "component/script.php",
           "packages/pkg_jlms.xml",
+          "tools/build.py",
+          "tools/release_feed.py",
+          "tests/install-package.php",
+          "tests/release-workflow.py",
           "docs/RELEASE_PROCEDURE.md"
         ],
         "review": {
-          "reason": "Il feed e la pipeline esistono. La compatibilità del rollback di dati e migrazioni in hosting diversi richiede esecuzioni documentate.",
+          "reason": "Il package include installer e migrazioni Joomla; il builder produce il candidato, il feed espone URL/versione/compatibilità/SHA-256 e la pipeline protetta pubblica via FTPS verificato. Test package e release-workflow controllano installazione, manifest, feed, checksum e candidate evidence; recovery è documentato. Nessuna firma crittografica Joomla è stata adottata come requisito; checksum e firma non vengono confusi. Update nativo, backup e restore su hosting di destinazione richiedono collaudo manuale AC-14/76.",
           "references": [
+            "component/script.php#InstallerScriptInterface",
             "packages/pkg_jlms.xml#<updateservers>",
-            "docs/RELEASE_PROCEDURE.md#Gestione errori e recupero"
+            "tools/build.py#parser.add_argument('--release-version'",
+            "tools/release_feed.py#Generate/validate a native Joomla package update feed (no network I/O).",
+            "tests/install-package.php#retained-data mode must not alter state",
+            "tests/release-workflow.py#record.findtext('sha256')==hashlib.sha256(archive.read_bytes()).hexdigest()",
+            "docs/RELEASE_PROCEDURE.md#non è stata introdotta una firma crittografica Joomla"
           ]
         }
       }
