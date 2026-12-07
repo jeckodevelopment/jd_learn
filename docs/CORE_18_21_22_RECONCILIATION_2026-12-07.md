@@ -1,6 +1,6 @@
 # CORE-18/21/22 — riconciliazione implementativa
 
-**Data:** 7 dicembre 2026 · **Baseline:** JD Learn 1.0.0  
+**Data:** 7 dicembre 2026 · **Baseline:** JD Learn 1.0.0
 **Esito:** nessuna lacuna software residua nei tre requisiti. I test manuali restano in attesa e nella percentuale di collaudo separata.
 
 | Requisito | Esito implementativo | Evidenza principale | Accettazione ancora da eseguire |
