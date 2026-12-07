@@ -28,8 +28,11 @@ final class EditorialFieldValidation
             return [];
         }
 
+        // Field rules and visibility can change within a request (including CLI batches).
+        FieldsHelper::clearFieldsCache();
         $form = Factory::getContainer()->get(FormFactoryInterface::class)
             ->createForm($context . '.native_validation', ['control' => 'jform']);
+        $form->setCurrentUser($actor);
         $form->load('<form />');
         FieldsHelper::prepareForm($context, $form, $subject);
         $definitions = [];
