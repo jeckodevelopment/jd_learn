@@ -2,38 +2,28 @@
   "schema_version": 1,
   "reviewed_on": "2026-12-07",
   "source_of_truth": "docs/FUNCTIONAL_CRITERIA_1.0.0.json",
-  "note": "La classificazione non modifica gli status canonici. Mancanza di prova automatica non significa requisito non implementato; test su hosting, SMTP e provider terzi non sono sviluppo codice. Il criterio CORE-21/private_cache è stato promosso a implemented nella riconciliazione PR #1078 sulla base della matrice HTTP completa e CI; resta il collaudo hosting proxy/CDN. La PR candidata #1095 promuove CORE-04/record_acl nel registro canonico; il criterio non è più classificato come residuo di sviluppo/CI, mentre l’accettazione manuale resta pendente. CORE-03/cross_context è implementato nel perimetro CI dei principali contesti dopo test indipendenti di revoca del viewing access level; restano collaudi manuali su ruoli ulteriori, SEF e installazione di destinazione. CORE-14/index_acl è implementato nel perimetro del Finder Joomla dopo regressioni che attraversano gli eventi nativi e verificano i link indicizzati persistiti; resta l’accettazione Smart Search sul sito reale. La PR candidata #1101 completa la prova CORE-04/teacher_edit in CI standard; il criterio non è più un residuo tecnico, resta il collaudo manuale sul sito. CORE-10/teacher_scoping passa a implemented dopo la CI 4/4 della PR #1111; restano accettazione Joomla e Content History. CORE-16/all_entities is implemented and removed from the pending residual inventory by PR #1162; manual Joomla acceptance remains pending. CORE-23/event_contracts è riconciliato sul perimetro AC-77 dopo la PR #1243 e CI 4/4; collaudo di plugin terzi reali separato. CORE-19/idempotent_tasks riconciliato dopo CI 4/4 delle PR #1246 e #1249; cron e SMTP reali e accettazione manuale separati. CORE-13/all_routes riconciliato dopo le CI 4/4 delle PR #1251, #1252 e #1253; collaudo AC-68/124 sul sito reale separato. CORE-01/all_hierarchy e CORE-02/auth_variants riconciliati nella PR #1297 sul perimetro software nativo; gerarchia/ACL sul sito e MFA/provider reali restano accettazione separata. CORE-11/content_events viene riconciliato come implemented nella PR #1324 dopo verifica di tutti i contesti documentati e delle regressioni per superficie; resta solo accettazione manuale AC-66 con plugin reali. PR #1325 riconcilia CORE-12/media_providers e CORE-15/native_workflow come implementati nel perimetro software dopo revisione dei provider/protezione media e delle transizioni/stati con ACL; restano AC-02/67 e AC-23/70 manuali. CORE-14/index_acl, già implemented nel registro canonico, è riallineato a Completata; AC-41/69 resta accettazione manuale. La riconciliazione del 7 dicembre 2026 completa CORE-20/native_completeness nel perimetro software della baseline; il residuo tecnico scende a zero e restano CORE-18/smtp e CORE-22/release_updates come prove ambientali/esterne.",
+  "note": "La classificazione distingue residui di sviluppo dalla verifica manuale ambientale. Nessuna lacuna CORE software resta nel ledger SECDEV-02. CORE-18 e CORE-22 sono implementati e i loro criteri canonici sono implemented; SMTP, template effettivi, updater Joomla e recovery su hosting restano nella lista di accettazione manuale, senza abbassare lo stato implementativo. CORE-21 è completo nel perimetro approvato; proxy/CDN e hosting restano collaudo manuale.",
   "services_reviewed": 23,
-  "pending_criteria_reviewed": 2,
-  "criteria": [
+  "pending_criteria_reviewed": 0,
+  "criteria": [],
+  "manual_acceptance_pending": [
     {
       "service": "CORE-18",
       "criterion": "smtp",
-      "label": "Verifica SMTP e personalizzazioni tradotte su tutti gli eventi",
-      "canonical_status": "unverifiable",
       "acceptance_class": "site_external_only",
-      "implementation_finding": "no_additional_defect_confirmed",
-      "development_action": "I template, gli eventi inclusi, le preferenze, il dispatch, i retry e l’audit software sono implementati; nessun difetto software ulteriore è confermato. La consegna SMTP e i modelli personalizzati si verificano sul sito reale.",
-      "manual_action": "Provare su Joomla SMTP configurato e modelli IT/EN personalizzati per gli eventi inclusi, errori di trasporto, retry, preferenze e audit.",
-      "automated_evidence": [
-        "tests/joomla-roster.php",
-        "tests/joomla-smoke.php",
-        "tests/secdev02-core19-expiry-reminders.py"
-      ]
+      "manual_action": "Su Joomla/SMTP configurato, provare gli eventi approvati con template IT/EN personalizzati, preferenze, errori di trasporto, retry, audit e Scheduler; registrare gli esiti AC-13/24/57."
     },
     {
       "service": "CORE-22",
       "criterion": "release_updates",
-      "label": "Update server e rollback di migrazione in hosting variabili",
-      "canonical_status": "unverifiable",
       "acceptance_class": "site_external_only",
-      "implementation_finding": "no_additional_defect_confirmed",
-      "development_action": "I workflow di rilascio/upgrade sono già implementati; rollback e migrazioni cross-hosting richiedono prove ambientali.",
-      "manual_action": "Provare update server e ripristino backup/migrazione su hosting di destinazione.",
-      "automated_evidence": [
-        "tests/install-package.php"
-      ]
+      "manual_action": "Su Joomla e hosting di prova, verificare rilevamento/update del package, conservazione dati, feed/ZIP non disponibile o incompatibile e ripristino backup in ambiente isolato; registrare AC-14/76."
     }
   ],
-  "implemented_service_without_pending": "CORE-17"
+  "implemented_services_without_pending": [
+    "CORE-17",
+    "CORE-18",
+    "CORE-21",
+    "CORE-22"
+  ]
 }

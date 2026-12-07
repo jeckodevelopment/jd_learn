@@ -98,6 +98,16 @@ COMPLETED_CASES = {
         ("tests/roster-http.py", "out-of-range roster pagination returns the last valid page"),
         ("tests/roster-http.py", "native status filter"),
     ),
+    "CORE-18/smtp": (
+        "component/administrator/src/Infrastructure/MailQueue.php",
+        ("tests/joomla-smoke.php", "JD Learn mail template is not registered in Joomla:"),
+        ("tests/joomla-roster.php", "MAIL-10 accepts every canonical template filter"),
+    ),
+    "CORE-22/release_updates": (
+        "tools/release_feed.py",
+        ("tests/install-package.php", "retained-data mode must not alter state"),
+        ("tests/release-workflow.py", "record.findtext('sha256')==hashlib.sha256(archive.read_bytes()).hexdigest()"),
+    ),
     "CORE-05/layout_coverage": (
         "component/media/css/site.css",
         ("tests/core05-native-override-loader.php", "CORE-05 native Joomla layout override verified"),
@@ -110,9 +120,9 @@ COMPLETED_CASES = {
         ("tests/certificate-pdf.php", "CORE-06 frozen heading"),
     ),
 }
-# CORE-23 software evidence is reconciled by PR #1244. Its real-plugin
-# acceptance remains site_and_external in the CORE service decisions ledger.
-SITE_EXTERNAL = {
+# Real SMTP/update-site verification is manual acceptance, independent from
+# the implementation criteria and their evidence.
+MANUAL_ACCEPTANCE_PENDING = {
     "CORE-18/smtp",
     "CORE-22/release_updates",
 }
@@ -128,7 +138,7 @@ EXPECTED_SECDEV = {"criterion_01", "criterion_02", "criterion_03", "criterion_04
 
 
 def inspect(root: Path, cases: dict = CASES,
-            external: set = SITE_EXTERNAL, override: dict | None = None
+            manual_pending: set = MANUAL_ACCEPTANCE_PENDING, override: dict | None = None
             ) -> tuple[list[str], dict]:
     errors = []
     replacements = override or {}
@@ -154,10 +164,23 @@ def inspect(root: Path, cases: dict = CASES,
     }
     if set(actual) != set(expected) or len(plan["criteria"]) != len(expected):
         errors.append("Historical residual ledger differs from the canonical CORE inventory")
-    if set(cases) & set(external) or set(cases) | set(external) != set(expected):
-        errors.append("Every pending CORE criterion must be assigned to development or site exactly once")
-    if len(cases) != 0 or len(external) != 2:
-        errors.append("Technical/site separation must be reviewed: expected 0/2")
+    manual_rows = plan.get("manual_acceptance_pending", [])
+    planned_manual = {
+        f"{row.get('service')}/{row.get('criterion')}" for row in manual_rows if isinstance(row, dict)
+    }
+    if planned_manual != manual_pending or len(planned_manual) != len(manual_rows):
+        errors.append("Manual acceptance plan differs from the reviewed external CORE cases")
+    if set(cases) != {key for key, row in expected.items() if row.get("acceptance_class") == "developer_work_pending"}:
+        errors.append("Every developer-side CORE residual needs an executable evidence case")
+    if set(cases) & manual_pending or set(actual) != set(expected):
+        errors.append("Implementation criteria and manual acceptance scope are conflated")
+    if len(cases) != 0 or len(manual_pending) != 2:
+        errors.append("Technical/manual separation must be reviewed: expected 0/2")
+    for key in manual_pending:
+        service, criterion = key.split("/", 1)
+        unit = next((x for x in criteria["requirements"].get(service, []) if x["id"] == criterion), {})
+        if unit.get("status") != "implemented":
+            errors.append(f"{key}: manual acceptance must not downgrade implemented software")
     if {x["id"] for x in criteria["requirements"]["SECDEV-02"]} != EXPECTED_SECDEV:
         errors.append("SECDEV-02 general criteria inventory drifted")
     if any(x["status"] != "unverifiable" for x in criteria["requirements"]["SECDEV-02"][:3]):
@@ -185,7 +208,7 @@ def inspect(root: Path, cases: dict = CASES,
         source, *tests = evidence
         if len(tests) < 2 or len(set(tests)) != len(tests):
             errors.append(f"{key}: at least two distinct technical scenarios are required")
-        if not source.startswith(("component/", "libraries/", "plugins/")) or not (root / source).is_file():
+        if not source.startswith(("component/", "libraries/", "plugins/", "tools/", "packages/")) or not (root / source).is_file():
             errors.append(f"{key}: implementation source missing: {source}")
         for path, marker in tests:
             if not path.startswith("tests/") or len(marker) < 18:
@@ -206,7 +229,7 @@ def inspect(root: Path, cases: dict = CASES,
         "technical_criteria_reviewed": len(cases),
         "technical_evidence_scenarios": sum(len(v) - 1 for v in cases.values()),
         "technical_scope_ready_for_manual_qa": len(cases) if not errors else 0,
-        "environmental_criteria_pending_manual_acceptance": len(external),
+        "environmental_criteria_pending_manual_acceptance": len(manual_pending),
         "canonical_core_criteria_pending": len(actual),
         "canonical_secdev_criteria_pending": sum(
             item["status"] != "implemented"
@@ -238,7 +261,7 @@ def self_test() -> None:
         ("tests/joomla-teachers.php", "CORE-09: Joomla persists tag association by teacher item ID"),
         ("tests/joomla-teachers.php", "CORE-09: native teacher tag can be removed"),
     )
-    assert any("exactly once" in x for x in inspect(ROOT, evidence)[0])
+    assert any("Every developer-side CORE residual needs an executable evidence case" in x for x in inspect(ROOT, evidence)[0])
     workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     assert any("Mandatory" in x for x in inspect(
         ROOT, override={".github/workflows/ci.yml": workflow.replace(MANDATORY_CI[0], "")}

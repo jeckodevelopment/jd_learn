@@ -644,27 +644,30 @@
       "service": "Mail Templates",
       "decision": "native_plus_domain",
       "rationale": "Mailer e Mail Templates Joomla gestiscono invii e testi; la coda didattica mantiene retry/idempotenza",
-      "remaining_verification": "SMTP e template multilingua in ambiente",
+      "remaining_verification": "SMTP reale, modelli personalizzati IT/EN, Scheduler e policy del sito restano accettazione manuale.",
       "implementation_evidence": [
         "component/administrator/src/Infrastructure/MailTemplateInstaller.php",
-        "tests/joomla-smoke.php"
+        "tests/joomla-smoke.php",
+        "component/administrator/src/Infrastructure/MailQueue.php",
+        "tests/joomla-roster.php"
       ],
       "automated_test_evidence": [
-        "tests/joomla-smoke.php"
+        "tests/joomla-smoke.php",
+        "tests/joomla-roster.php"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "smtp"
-        ],
+        "reviewed_on": "2026-12-07",
+        "pending_criteria": [],
         "existing_automated_evidence": [
-          "tests/joomla-roster.php",
           "tests/joomla-smoke.php",
-          "tests/secdev02-core19-expiry-reminders.py"
+          "tests/joomla-roster.php"
         ],
         "acceptance_mode": "site_and_external",
-        "assessment": "partial_test_coverage",
-        "limitation": "SMTP e template multilingua in ambiente"
+        "assessment": "code_criteria_implemented",
+        "limitation": "SMTP reale, modelli personalizzati IT/EN, Scheduler e policy del sito restano accettazione manuale.",
+        "manual_acceptance_pending": [
+          "smtp"
+        ]
       }
     },
     {
@@ -750,13 +753,11 @@
       "service": "Asset e cache",
       "decision": "native_plus_domain",
       "rationale": "WAM e sessione Joomla; le cache personali devono essere private/no-store",
-      "remaining_verification": "Collaudo su hosting reale, reverse proxy/CDN e configurazione cache del provider",
+      "remaining_verification": "Proxy/CDN, reverse proxy e configurazione cache del provider restano accettazione manuale; cache metadata/invalidation multilivello non è un criterio CORE-21 approvato.",
       "implementation_evidence": [
-        ".github/workflows/ci.yml",
         "component/media/joomla.asset.json",
-        "component/site/src/Controller/DisplayController.php",
-        "docs/CORE_21_FRONTEND_CACHE_REJECTION_2026-11-26.md",
         "tests/dashboard-http.py",
+        "component/site/src/Controller/DisplayController.php",
         "tests/secdev02-core21-private-dispatch.py",
         "tests/secdev02-core21-task-matrix.py"
       ],
@@ -766,16 +767,16 @@
         "tests/secdev02-core21-task-matrix.py"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-26",
+        "reviewed_on": "2026-12-07",
         "pending_criteria": [],
         "existing_automated_evidence": [
-          "tests/secdev02-core21-private-dispatch.py",
           "tests/dashboard-http.py",
+          "tests/secdev02-core21-private-dispatch.py",
           "tests/secdev02-core21-task-matrix.py"
         ],
         "acceptance_mode": "code_complete_site_pending",
         "assessment": "code_criteria_implemented",
-        "limitation": "Collaudo su hosting reale, reverse proxy/CDN e configurazione cache del provider"
+        "limitation": "Proxy/CDN, reverse proxy e configurazione cache del provider restano accettazione manuale; cache metadata/invalidation multilivello non è un criterio CORE-21 approvato."
       }
     },
     {
@@ -783,25 +784,33 @@
       "service": "Installazione e update",
       "decision": "native",
       "rationale": "Installer, manifest e update server Joomla; migrazioni versionate JD Learn",
-      "remaining_verification": "Aggiornamenti e rollback su ambienti target",
+      "remaining_verification": "Updater Joomla, conservazione dati e backup/restore su hosting di destinazione restano accettazione manuale.",
       "implementation_evidence": [
         "component/script.php",
-        "tests/install-package.php"
+        "tests/install-package.php",
+        "packages/pkg_jlms.xml",
+        "tools/build.py",
+        "tools/release_feed.py",
+        "tests/release-workflow.py",
+        "docs/RELEASE_PROCEDURE.md"
       ],
       "automated_test_evidence": [
-        "tests/install-package.php"
+        "tests/install-package.php",
+        "tests/release-workflow.py"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "release_updates"
-        ],
+        "reviewed_on": "2026-12-07",
+        "pending_criteria": [],
         "existing_automated_evidence": [
-          "tests/install-package.php"
+          "tests/install-package.php",
+          "tests/release-workflow.py"
         ],
         "acceptance_mode": "site_and_external",
-        "assessment": "partial_test_coverage",
-        "limitation": "Aggiornamenti e rollback su ambienti target"
+        "assessment": "code_criteria_implemented",
+        "limitation": "Updater Joomla, conservazione dati e backup/restore su hosting di destinazione restano accettazione manuale.",
+        "manual_acceptance_pending": [
+          "release_updates"
+        ]
       }
     },
     {
