@@ -822,28 +822,28 @@
 }
 
 /* Visual-08: compact, template-inheriting consent confirmation panel. */
-#jlms-mail-consent-revoke .jlms-mail-consent-revoke__panel {
+:where(#jlms-mail-consent-revoke) .jlms-mail-consent-revoke__panel {
   max-inline-size: 35rem;
   margin-inline: auto;
   padding: var(--jlms-card-padding, calc(3 * var(--jlms-space-unit)));
 }
-#jlms-mail-consent-revoke .jlms-mail-consent-revoke__panel h1 {
+:where(#jlms-mail-consent-revoke) .jlms-mail-consent-revoke__panel h1 {
   margin-block-start: 0;
   overflow-wrap: anywhere;
 }
-#jlms-mail-consent-revoke .jlms-mail-consent-revoke__navigation {
+:where(#jlms-mail-consent-revoke) .jlms-mail-consent-revoke__navigation {
   margin-block-start: calc(2 * var(--jlms-space-unit));
 }
 
 /* Visual-08: common page-heading and action rhythm across native views. */
 :where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) > h1,
 :where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) > header h1,
-#jlms-mail-consent-revoke .jlms-mail-consent-revoke__panel > h1 {
+:where(#jlms-mail-consent-revoke) .jlms-mail-consent-revoke__panel > h1 {
   overflow-wrap: anywhere;
 }
 :where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) > h1,
 :where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) > header h1,
-#jlms-mail-consent-revoke .jlms-mail-consent-revoke__panel > h1 {
+:where(#jlms-mail-consent-revoke) .jlms-mail-consent-revoke__panel > h1 {
   font-weight: var(--jlms-font-weight-strong);
   line-height: 1.25;
   margin-block-end: calc(2 * var(--jlms-space-unit));
