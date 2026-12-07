@@ -643,3 +643,22 @@
 }
 
 :where(#jlms-dashboard) [data-jlms-cover-placeholder] { background: var(--jlms-color-cover, #e7edf0); }
+
+/* Visual-05: presentation only; keep native quiz controls and server timing. */
+:where(#jlms-quiz) .jlms-quiz-rules { display: grid; gap: .5rem; }
+:where(#jlms-quiz) .jlms-quiz-rules p { margin: 0; }
+:where(#jlms-quiz) .jlms-quiz-navigation ol { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+:where(#jlms-quiz) .jlms-quiz-navigation a { display: inline-flex; padding: .5rem .75rem; border: 1px solid var(--jlms-color-border,currentColor); border-radius: var(--jlms-radius, .5rem); }
+:where(#jlms-quiz) .jlms-quiz-question { min-inline-size: 0; scroll-margin-block-start: 1rem; }
+:where(#jlms-quiz) .jlms-quiz-question legend { font-weight: 600; float: none; width: auto; }
+:where(#jlms-quiz) .jlms-quiz-question__option { align-items: flex-start; margin-block: .5rem; padding: .75rem; border: 1px solid var(--jlms-color-border,currentColor); border-radius: var(--jlms-radius, .5rem); }
+:where(#jlms-quiz) .jlms-quiz-question__option input { flex: 0 0 auto; margin-block-start: .25em; }
+:where(#jlms-quiz) .jlms-quiz-question__option label { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; cursor: pointer; }
+:where(#jlms-quiz) .jlms-quiz-question__option:has(input:checked) { border-color: var(--jlms-color-accent, currentColor); }
+:where(#jlms-quiz) .jlms-quiz-option-review { display: block; font-weight: 600; margin-block-start: .25rem; }
+:where(#jlms-quiz) [data-jlms-state-display="success"] { color: var(--jlms-color-success, #237a43); }
+:where(#jlms-quiz) [data-jlms-state-display="error"] { color: var(--jlms-color-error, #a12626); }
+:where(#jlms-quiz) [data-jlms-state-display="warning"] { color: var(--jlms-color-warning, #805600); }
+:where(#jlms-quiz) .jlms-quiz-result, :where(#jlms-quiz) .jlms-quiz-history, #jlms-quiz-summary { margin-block: 1rem; }
+:where(#jlms-quiz) #jlms-quiz-timer { font-weight: 600; }
+:where(#jlms-quiz) #jlms-quiz-warning:not(:empty) { color: var(--jlms-color-warning, #805600); font-weight: 600; }

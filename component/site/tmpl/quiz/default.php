@@ -8,6 +8,17 @@ use Joomla\CMS\Router\Route;
 $i = $this->item;
 $attempt = $i['attempt'];
 $open = $attempt && $attempt['state'] === 'open';
+$feedback = !$open && $i['feedback_available'];
+$answered = 0;
+foreach ($i['questions'] as $question) {
+    if ($question['selected'] !== []) {
+        $answered++;
+    }
+}
+$questionTotal = count($i['questions']);
+$answerSummary = Text::sprintf('COM_JLMS_QUIZ_ANSWER_SUMMARY', $answered, $questionTotal);
+$unansweredSummary = Text::sprintf('COM_JLMS_QUIZ_UNANSWERED_SUMMARY', $questionTotal - $answered);
+$assessmentLabel = Text::_($i['assessment'] === 'practice' ? 'COM_JLMS_QUIZ_PRACTICE' : 'COM_JLMS_QUIZ_GRADED');
 $rulesLabel = Text::_('COM_JLMS_QUIZ_RULES') . ': ' . (int) $i['question_count']
     . ' · ' . Text::_('COM_JLMS_QUIZ_THRESHOLD') . ' '
     . $this->escape((string) ($i['threshold'] / 100)) . '% · '
@@ -60,8 +71,14 @@ $bestScoreSummary = $i['best']
     : '';
 ?>
 <section id="jlms-quiz" class="jlms-quiz" data-enrollment-id="<?= (int)$i['enrollment_id'] ?>">
- <header id="jlms-quiz-header"><h1><?= $this->escape($i['title']) ?></h1></header>
- <section id="jlms-quiz-rules">
+ <header id="jlms-quiz-header">
+  <h1><?= $this->escape($i['title']) ?></h1>
+  <p><?= $this->escape($assessmentLabel) ?><?php if ($attempt) : ?>
+   · <?= Text::_('COM_JLMS_QUIZ_ATTEMPT') ?> <?= (int) $attempt['number'] ?>
+        <?php endif; ?></p>
+ </header>
+ <section id="jlms-quiz-rules" class="jlms-card jlms-quiz-rules">
+  <h2><?= Text::_('COM_JLMS_QUIZ_CONDITIONS') ?></h2>
   <p><?= $rulesLabel ?> <span id="jlms-quiz-duration"><?= (int)$i['time_seconds'] ?></span> s</p>
   <p><?= $attemptSummary ?></p>
   <p><?= Text::_('COM_JLMS_QUIZ_SAVE_NOTICE') ?></p>
@@ -79,7 +96,7 @@ $bestScoreSummary = $i['best']
  <p id="jlms-quiz-timer" role="timer" aria-live="off"><?= $deadlineSummary ?></p>
  <noscript><p><?= Text::_('COM_JLMS_QUIZ_JS_REQUIRED') ?></p></noscript>
  <?php if ($attempt && !$open) : ?>
- <section id="jlms-quiz-result"><h2><?= Text::_('COM_JLMS_QUIZ_RESULT') ?></h2>
+ <section id="jlms-quiz-result" class="jlms-card jlms-quiz-result"><h2><?= Text::_('COM_JLMS_QUIZ_RESULT') ?></h2>
 <p data-jlms-state-display="<?= $attempt['state'] === 'invalidated'
     ? 'warning' : ($attempt['passed'] ? 'success' : 'error') ?>">
        <span class="jlms-state-icon" aria-hidden="true"></span>
@@ -95,6 +112,19 @@ $bestScoreSummary = $i['best']
         endif; ?></section>
  <?php endif; ?>
  <form id="jlms-quiz-form">
+ <?php if ($open && $questionTotal > 0) : ?>
+ <nav id="jlms-quiz-navigation" class="jlms-quiz-navigation"
+    aria-label="<?= $this->escape(Text::_('COM_JLMS_QUIZ_NAVIGATION')) ?>">
+  <p id="jlms-quiz-answered" role="status" aria-live="polite"><?= $this->escape($answerSummary) ?></p>
+  <ol>
+        <?php foreach ($i['questions'] as $index => $question) : ?>
+    <li><a href="#jlms-quiz-question-<?= (int) $question['id'] ?>"
+      data-jlms-quiz-jump="<?= (int) $question['id'] ?>">
+      <?= Text::_('COM_JLMS_QUIZ_QUESTION') ?> <?= (int) ($index + 1) ?></a></li>
+        <?php endforeach; ?>
+  </ol>
+ </nav>
+ <?php endif; ?>
  <div id="jlms-quiz-questions">
  <?php foreach ($i['questions'] as $index => $q) : ?>
  <fieldset id="jlms-quiz-question-<?= (int)$q['id'] ?>"
@@ -103,18 +133,43 @@ $bestScoreSummary = $i['best']
   <legend><?= Text::_('COM_JLMS_QUIZ_QUESTION') ?> <?= (int)($index + 1) ?> (<?= (int)$q['max_points'] ?>)</legend>
   <div class="jlms-quiz-question__prompt"><?= $q['prompt'] /* Sanitised core HTML at attempt creation. */ ?></div>
         <?php foreach ($q['options'] as $o) :
-            $control = 'jlms-quiz-option-' . (int)$q['id'] . '-' . $o['id']; ?>
+            $control = 'jlms-quiz-option-' . (int)$q['id'] . '-' . $o['id'];
+            $selected = in_array($o['id'], $q['selected'], true);
+            $reviewState = '';
+            $reviewKey = '';
+            if ($feedback) {
+                $correct = in_array($o['id'], $q['correct'], true);
+                if ($correct && $selected) {
+                    $reviewState = 'success';
+                    $reviewKey = 'COM_JLMS_QUIZ_OPTION_CORRECT';
+                } elseif ($selected) {
+                    $reviewState = 'error';
+                    $reviewKey = 'COM_JLMS_QUIZ_OPTION_INCORRECT';
+                } elseif ($correct) {
+                    $reviewState = 'warning';
+                    $reviewKey = 'COM_JLMS_QUIZ_OPTION_MISSED';
+                }
+            }
+            ?>
   <div class="jlms-quiz-question__option"><input id="<?= $this->escape($control) ?>"
   type="<?= $q['kind'] === 'multiple' ? 'checkbox' : 'radio' ?>" name="answer_<?= (int)$q['id'] ?>[]"
-  value="<?= $this->escape($o['id']) ?>"<?= in_array($o['id'], $q['selected'], true) ? ' checked' : '' ?>><label
-  for="<?= $this->escape($control) ?>"><?= $this->escape($o['label']) ?></label></div>
+  value="<?= $this->escape($o['id']) ?>"<?= $selected ? ' checked' : '' ?>><label
+  for="<?= $this->escape($control) ?>"><?= $this->escape($o['label']) ?>
+            <?php if ($reviewKey !== '') : ?>
+    <span class="jlms-quiz-option-review" data-jlms-state-display="<?= $reviewState ?>">
+     <span class="jlms-state-icon" aria-hidden="true"></span>
+                <?= Text::_($reviewKey) ?>
+    </span>
+            <?php endif; ?>
+  </label></div>
         <?php endforeach; ?>
         <?php if ($open) :
             ?><button type="button"
     class="btn btn-link jlms-quiz-clear" data-jlms-quiz-clear><?= Text::_('COM_JLMS_QUIZ_CLEAR') ?></button><?php
         endif; ?>
-        <?php if ($i['feedback_available']) :
+        <?php if ($feedback) :
             ?><div class="jlms-quiz-question__feedback">
+<p><?= Text::_('COM_JLMS_QUIZ_POINTS_AWARDED') ?>: <?= (int) $q['awarded_points'] ?>/<?= (int) $q['max_points'] ?></p>
 <p><?= Text::_('COM_JLMS_QUIZ_CORRECT') ?>: <?php $correctLabels = [];
 foreach ($q['options'] as $o) {
     if (in_array($o['id'], $q['correct'], true)) {
@@ -126,6 +181,12 @@ echo $this->escape(implode(', ', $correctLabels)); ?></p><?= $q['explanation'] /
  </fieldset>
  <?php endforeach; ?>
  </div>
+ <?php if ($open) : ?>
+ <section id="jlms-quiz-summary" class="jlms-card">
+  <h2><?= Text::_('COM_JLMS_QUIZ_SUBMISSION_SUMMARY') ?></h2>
+  <p id="jlms-quiz-unanswered"><?= $this->escape($unansweredSummary) ?></p>
+ </section>
+ <?php endif; ?>
  <div id="jlms-quiz-actions">
  <?php if ($open) :
         ?><button id="jlms-quiz-save"
@@ -151,23 +212,31 @@ echo $this->escape(implode(', ', $correctLabels)); ?></p><?= $q['explanation'] /
     (int)$i['active_attempt_id']) ?>"><?= Text::_('COM_JLMS_QUIZ_RESUME') ?></a><?php
  endif; ?>
  </div></form>
- <section id="jlms-quiz-history"><h2><?= Text::_('COM_JLMS_QUIZ_HISTORY') ?></h2>
+ <section id="jlms-quiz-history" class="jlms-card jlms-quiz-history"><h2><?= Text::_('COM_JLMS_QUIZ_HISTORY') ?></h2>
  <?php if ($i['best']) :
         ?><p><?= $bestScoreSummary ?></p><?php
  endif; ?>
  <ol><?php foreach ($i['history'] as $entry) :
         $historyAttemptLabel = Text::_('COM_JLMS_QUIZ_ATTEMPT');
         $entryIsInvalidated = $entry['status'] === 'invalidated';
+        $entryStatusKey = match ($entry['status']) {
+            'open' => 'COM_JLMS_QUIZ_STATUS_OPEN',
+            'expired' => 'COM_JLMS_QUIZ_STATUS_EXPIRED',
+            'invalidated' => 'COM_JLMS_QUIZ_CANCELLED',
+            default => 'COM_JLMS_QUIZ_STATUS_SUBMITTED',
+        };
         $historyEntryLabel = $historyAttemptLabel . ' ' . (int) $entry['attempt_no'];
         $historyEntryUrl = Route::_(
             'index.php?option=com_jlms&view=quiz&id=' . (int)$i['enrollment_id']
                 . '&lesson_id=' . (int)$i['lesson_id'] . '&attempt_id=' . (int)$entry['id']
         );
-        ?><li><a href="<?= $historyEntryUrl ?>"><?= $historyEntryLabel ?></a><?php if ($entryIsInvalidated) :
-    ?> · <?= Text::_('COM_JLMS_QUIZ_CANCELLED') ?><?php
-        endif; ?></li><?php
+        ?><li><a href="<?= $historyEntryUrl ?>"><?= $historyEntryLabel ?></a>
+    · <?= Text::_($entryStatusKey) ?>
+        <?php if (!$entryIsInvalidated && $entry['score_points'] !== null) : ?>
+    · <?= (int) $entry['score_points'] ?>/<?= (int) $entry['max_points'] ?>
+        <?php endif; ?></li><?php
      endforeach; ?></ol></section>
- <a id="jlms-quiz-back"
+ <a id="jlms-quiz-back" class="jlms-button jlms-button--secondary"
  href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' . (int)$i['enrollment_id'] .
     '&lesson_id=' . (int)$i['lesson_id']) ?>"><?= Text::_('COM_JLMS_QUIZ_CLASSROOM') ?></a>
 </section>
