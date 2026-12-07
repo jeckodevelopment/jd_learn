@@ -14,6 +14,12 @@
    </field>
   </fieldset>
   <fieldset name="catalog" label="COM_JLMS_CATALOG_MENU_SETTINGS">
+   <field name="catalog_show_cover" type="list" useglobal="com_jlms" label="COM_JLMS_CATALOG_SHOW_COVER" default="" filter="cmd">
+    <option value="1">JYES</option><option value="0">JNO</option>
+   </field>
+   <field name="catalog_show_summary" type="list" useglobal="com_jlms" label="COM_JLMS_CATALOG_SHOW_SUMMARY" default="" filter="cmd">
+    <option value="1">JYES</option><option value="0">JNO</option>
+   </field>
    <field name="catalog_show_filters" type="list" useglobal="com_jlms" label="COM_JLMS_CATALOG_SHOW_FILTERS" default="" filter="cmd">
     <option value="1">JYES</option><option value="0">JNO</option>
    </field>

@@ -61,3 +61,14 @@ print('FE-07 pathway covers, ACL, timeline, progress, i18n and menu: OK')
 assert "PathwayProgress::hasCompleteBasis($courses)" in service
 assert "'progress_basis' => false" in service
 assert "'progress_basis' => $enrollment !== null && $rules !== null" in service
+
+# Visual-06: visible counts and safe published presentation.
+assert "visibleCourseCounts(" in service
+assert "COUNT(DISTINCT c.id)" in service and "$this->catalog->query($actor, $language)" in service
+assert "jlms-course-card__cover-placeholder" in catalog and "COM_JLMS_CATALOG_VIEW_PATHWAY" in catalog
+assert "TeacherProfiles::visible" in service and "CoursePresentation::fromSnapshot" in service
+assert "jlms-pathway-timeline__action" in detail
+assert "aspect-ratio: auto" in css
+
+assert "task=enrollment.resume&id=" in detail and "enrollment_id" in detail
+assert "'enrollment_id' => $access === 'available'" in service

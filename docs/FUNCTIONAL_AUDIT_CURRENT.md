@@ -2,10 +2,10 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **683**.
+- Implementati: **695**.
 - Mancanti con lacuna accertata: **5**.
 - Esaminati con esito non verificabile: **113**.
-- Da esaminare: **31**.
+- Da esaminare: **19**.
 
 Percentuale funzionale globale: **non determinabile**.
 Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti dall’esecuzione dei test e dall’accettazione manuale Joomla.
@@ -1320,7 +1320,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `SCR-01/card` — Scheda include metadati principali e azione disponibile. Le card catalogo espongono metadati pubblici, docenti autorizzati e stato iscrizioni personali già attive. È ora implementata anche la segnalazione di richiesta pendente: query unica limitata ai corsi della pagina, proprietario autenticato e versione corrente, senza riproporre l'invito di ammissione, con test strutturali. L'accettazione manuale Joomla delle varianti resta pendente.
   - [component/site/src/Model/CoursesModel.php#public function getCardPendingApprovals](../component/site/src/Model/CoursesModel.php)
   - [component/site/src/View/Courses/HtmlView.php#$this->cardPendingApprovals](../component/site/src/View/Courses/HtmlView.php)
-  - [component/site/tmpl/courses/default.php#jlms-course-card__pending](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/_catalog_card.php#jlms-course-card__pending](../component/site/tmpl/courses/_catalog_card.php)
   - [tests/frontend-catalog-options.py#SCR-01/card](../tests/frontend-catalog-options.py)
 - `SCR-01/empty_error` — Stati senza risultati, azzera filtri ed errore recuperabile. La vista del catalogo distingue la failure dal risultato vuoto, scarta card e proiezioni personali parziali e mantiene 401/403/404 come errori di accesso. Il template mostra un messaggio localizzato con Riprova sul path e sulla query correnti (filtri, categoria, ordinamento e pagina); in assenza di risultati offre Azzera filtri con categoria scoped. Test strutturali IT/EN presenti; il collaudo Joomla reale rimane pendente.
   - [component/site/src/View/Courses/HtmlView.php#catch (\Throwable $error)](../component/site/src/View/Courses/HtmlView.php)
@@ -2512,7 +2512,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Model/CourseModel.php#public function purgeEmpty](../component/administrator/src/Model/CourseModel.php)
 - `UI-08/visual_03` — Stati testuali e iconografici, progress nativo, form e accordion accessibili. Adozione nelle viste native di catalogo, percorso, area personale, aula, quiz e revoca: icone decorative con aria-hidden e testo tradotto, stato aula sincronizzato dopo risposta positiva; regressioni strutturali, JS e HTTP dei markup reali. Focus, progress nativo, form e disclosure già verificati dal probe Visual-01. Accettazione visuale AC-135 separata.
   - [component/media/css/site.css#UI-08: explicit decorative state icons](../component/media/css/site.css)
-  - [component/site/tmpl/courses/default.php#data-jlms-state-display](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/_catalog_card.php#data-jlms-state-display](../component/site/tmpl/courses/_catalog_card.php)
   - [component/site/tmpl/pathway/default.php#data-jlms-state-display](../component/site/tmpl/pathway/default.php)
   - [component/site/tmpl/dashboard/_courses.php#data-jlms-state-display](../component/site/tmpl/dashboard/_courses.php)
   - [component/site/tmpl/classroom/default.php#data-jlms-lesson-state](../component/site/tmpl/classroom/default.php)
@@ -2542,18 +2542,18 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/frontend-catalog-options.py#container-name: jlms-catalog](../tests/frontend-catalog-options.py)
 - `UI-09/visual_03` — Schede con cover 16:9 o fallback, categoria, titolo, sintesi, docente e metadati disponibili. Copertina 16:9 o placeholder, categoria, titolo, sintesi configurabile, docente pubblico con foto o iniziale locale e durata/livello se disponibili. Nessun conteggio di lezioni inventato.
   - [component/media/css/site.css#aspect-ratio: 16 / 9](../component/media/css/site.css)
-  - [component/site/tmpl/courses/default.php#jlms-course-card__cover-placeholder](../component/site/tmpl/courses/default.php)
-  - [component/site/tmpl/courses/default.php#jlms-course-card__category](../component/site/tmpl/courses/default.php)
-  - [component/site/tmpl/courses/default.php#jlms-course-card__summary](../component/site/tmpl/courses/default.php)
-  - [component/site/tmpl/courses/default.php#jlms-teacher-avatar--fallback](../component/site/tmpl/courses/default.php)
-  - [component/site/tmpl/courses/default.php#jlms-course-card__meta](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/_catalog_card.php#jlms-course-card__cover-placeholder](../component/site/tmpl/courses/_catalog_card.php)
+  - [component/site/tmpl/courses/_catalog_card.php#jlms-course-card__category](../component/site/tmpl/courses/_catalog_card.php)
+  - [component/site/tmpl/courses/_catalog_card.php#jlms-course-card__summary](../component/site/tmpl/courses/_catalog_card.php)
+  - [component/site/tmpl/courses/_catalog_card.php#jlms-teacher-avatar--fallback](../component/site/tmpl/courses/_catalog_card.php)
+  - [component/site/tmpl/courses/_catalog_card.php#jlms-course-card__meta](../component/site/tmpl/courses/_catalog_card.php)
   - [tests/joo02-template-http.py#const coverOk](../tests/joo02-template-http.py)
 - `UI-09/visual_04` — CTA allineate e stati vuoti/filtri attivi; routing e ACL preservati. Azioni allineate tramite flex e margine automatico; reset presente per filtri attivi anche con risultati, gestione vuoto/errore e azioni autorizzate conservate.
   - [component/media/css/site.css#margin-block-start: auto](../component/media/css/site.css)
   - [component/site/tmpl/courses/default.php#jlms-catalog-clear-filters](../component/site/tmpl/courses/default.php)
   - [component/site/tmpl/courses/default.php#jlms-catalog-empty](../component/site/tmpl/courses/default.php)
   - [component/site/tmpl/courses/default.php#jlms-catalog-load-error](../component/site/tmpl/courses/default.php)
-  - [component/site/tmpl/courses/default.php#jlms-course-card__resume](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/_catalog_card.php#jlms-course-card__resume](../component/site/tmpl/courses/_catalog_card.php)
   - [tests/frontend-catalog-options.py#getCardEnrollmentStates($this->items)](../tests/frontend-catalog-options.py)
   - [tests/joo02-template-http.py#Override changed protected search semantics](../tests/joo02-template-http.py)
 - `UI-10/visual_01` — Intestazione unica, docente e copertina intera, descrizione e metadati disponibili. Titolo corso unico, docenti pubblici collegati con avatar/fallback prima della cover, copertina intera nella colonna principale, descrizione e campi nativi. Biografia nel profilo collegato. Metadati e conteggi derivano dalla proiezione pubblica.
@@ -2737,3 +2737,72 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/QuizAttemptService.php#if ($feedback)](../component/administrator/src/Application/QuizAttemptService.php)
   - [tests/quiz-attempts-http.py#UI-17: authorised closed review](../tests/quiz-attempts-http.py)
   - [tests/quiz-review-http.py#UI-17: invalidated attempt](../tests/quiz-review-http.py)
+- `UI-18/visual_01` — Titolo, filtri configurabili ove supportati e griglia 3/2/1. Titolo derivato dal menu Joomla corrispondente; ordinamento e paginazione del catalogo esistente conservati. La griglia usa tre, due o una colonna secondo la larghezza del contenitore. Il modello non offre filtri di ricerca configurabili, quindi non vengono inventati filtri o parametri nuovi.
+  - [component/site/src/View/Pathways/HtmlView.php#pageHeading](../component/site/src/View/Pathways/HtmlView.php)
+  - [component/site/src/Model/PathwaysModel.php#function populateState](../component/site/src/Model/PathwaysModel.php)
+  - [component/media/css/site.css#container: jlms-taxonomy / inline-size](../component/media/css/site.css)
+  - [tests/frontend-pathway-layout.py#Visual-06: visible counts](../tests/frontend-pathway-layout.py)
+- `UI-18/visual_02` — Cover dedicata o fallback, categoria, sintesi e metadati affidabili. Copertina pubblica dedicata o fallback locale; categoria e sintesi con escaping, conteggi dei corsi visibili derivati dalla query ACL del catalogo, nessuna durata aggregata inventata.
+  - [component/site/tmpl/pathways/default.php#PathwayArtwork::fromParams](../component/site/tmpl/pathways/default.php)
+  - [component/site/tmpl/pathways/default.php#jlms-course-card__cover-placeholder](../component/site/tmpl/pathways/default.php)
+  - [component/site/tmpl/pathways/default.php#jlms-pathway-card__summary](../component/site/tmpl/pathways/default.php)
+  - [component/administrator/src/Application/PathwayService.php#COUNT(DISTINCT c.id)](../component/administrator/src/Application/PathwayService.php)
+  - [tests/frontend-pathway-layout.py#COUNT(DISTINCT c.id)](../tests/frontend-pathway-layout.py)
+- `UI-18/visual_03` — CTA contestuale, stati vuoti e nessuna iscrizione cumulativa nuova. CTA di dettaglio localizzata e stato vuoto nativo; il percorso non crea iscrizioni o prerequisiti aggregati.
+  - [component/site/tmpl/pathways/default.php#COM_JLMS_CATALOG_VIEW_PATHWAY](../component/site/tmpl/pathways/default.php)
+  - [component/site/tmpl/pathways/default.php#jlms-pathways-empty](../component/site/tmpl/pathways/default.php)
+  - [component/administrator/src/Application/PathwayService.php#never create enrollments](../component/administrator/src/Application/PathwayService.php)
+  - [tests/frontend-pathway-layout.py#COM_JLMS_CATALOG_VIEW_PATHWAY](../tests/frontend-pathway-layout.py)
+- `UI-19/visual_01` — Intestazione, cover integra e descrizione. Intestazione con titolo, categoria e ritorno al catalogo, descrizione condizionale e copertina intera senza ritaglio.
+  - [component/site/tmpl/pathway/default.php#jlms-pathway-header](../component/site/tmpl/pathway/default.php)
+  - [component/site/tmpl/pathway/default.php#jlms-pathway-cover](../component/site/tmpl/pathway/default.php)
+  - [component/site/tmpl/pathway/default.php#jlms-pathway-description](../component/site/tmpl/pathway/default.php)
+  - [component/media/css/site.css#aspect-ratio: auto](../component/media/css/site.css)
+- `UI-19/visual_02` — Timeline verticale ordinata con schede e azioni autorizzate. Sequenza editoriale ordinata, schede dei corsi visibili con metadati pubblici del catalogo; azione di ripresa soltanto quando il server proietta un'iscrizione disponibile, altrimenti dettaglio pubblico; nessun link verso corsi invisibili.
+  - [component/administrator/src/Application/PathwayService.php#pc.ordering, pc.course_id](../component/administrator/src/Application/PathwayService.php)
+  - [component/administrator/src/Application/PathwayService.php#'enrollment_id' => $access === 'available'](../component/administrator/src/Application/PathwayService.php)
+  - [component/site/tmpl/pathway/default.php#jlms-pathway-timeline__action](../component/site/tmpl/pathway/default.php)
+  - [component/site/tmpl/pathway/default.php#jlms-pathway-timeline__teachers](../component/site/tmpl/pathway/default.php)
+  - [tests/frontend-pathway-layout.py#task=enrollment.resume&id=](../tests/frontend-pathway-layout.py)
+- `UI-19/visual_03` — Progresso personale server solo autenticato, nessuna inferenza o prerequisito artificiale. Il progresso personale resta calcolato dal servizio e condizionato all'identità e alla base completa; il testo chiarisce che l'ordine editoriale non è un prerequisito.
+  - [component/administrator/src/Application/PathwayService.php#PathwayProgress::hasCompleteBasis($courses)](../component/administrator/src/Application/PathwayService.php)
+  - [component/administrator/src/Application/PathwayService.php#hasPersonalProgress ? $aggregate['percent'] : null](../component/administrator/src/Application/PathwayService.php)
+  - [component/site/tmpl/pathway/default.php#COM_JLMS_PATHWAY_SEQUENCE_INFO](../component/site/tmpl/pathway/default.php)
+  - [component/site/tmpl/pathway/default.php#!$this->isGuest && $this->item['progress'] !== null](../component/site/tmpl/pathway/default.php)
+- `UI-20/visual_01` — Griglia adattiva, titoli e sintesi con immagini facoltative. Griglia adattiva a tre, due o una colonna con titoli e sintesi; immagine nativa facoltativa con validazione del media locale e fallback.
+  - [component/site/tmpl/categories/default.php#CategoryArtwork::fromParams](../component/site/tmpl/categories/default.php)
+  - [component/site/tmpl/categories/default.php#jlms-category-card__description](../component/site/tmpl/categories/default.php)
+  - [component/administrator/src/Application/CategoryArtwork.php#CourseArtwork::validateLocal](../component/administrator/src/Application/CategoryArtwork.php)
+  - [component/media/css/site.css#container: jlms-taxonomy / inline-size](../component/media/css/site.css)
+- `UI-20/visual_02` — Variante compatta senza immagine, allineamento delle schede miste. Variante senza grande placeholder: icona cartella decorativa; copertine 16:9 solo se presenti, schede allineate tramite la griglia, con metadati ancorati al fondo.
+  - [component/site/tmpl/categories/default.php#jlms-category-card__icon](../component/site/tmpl/categories/default.php)
+  - [component/site/tmpl/categories/default.php#jlms-category-card__cover](../component/site/tmpl/categories/default.php)
+  - [component/media/css/site.css#align-items: stretch](../component/media/css/site.css)
+  - [component/media/css/site.css#jlms-category-card__meta](../component/media/css/site.css)
+- `UI-20/visual_03` — Navigazione gerarchica e conteggi esclusivamente autorizzati. Navigazione per genitore e categoria nativa; i conteggi sono aggregati solo sulla proiezione dei corsi pubblicati e visibili per identità e lingua, senza dedurre contenuti riservati.
+  - [component/site/src/Model/CategoriesModel.php#categoryQuery(](../component/site/src/Model/CategoriesModel.php)
+  - [component/administrator/src/Application/CatalogService.php#visibleCategoryCourseCounts](../component/administrator/src/Application/CatalogService.php)
+  - [component/site/src/View/Categories/HtmlView.php#visibleCategoryCourseCounts](../component/site/src/View/Categories/HtmlView.php)
+  - [component/site/tmpl/categories/default.php#COM_JLMS_CATEGORY_VISIBLE_COURSE_COUNT](../component/site/tmpl/categories/default.php)
+  - [component/site/tmpl/categories/default.php#jlms-categories-parent](../component/site/tmpl/categories/default.php)
+  - [tests/frontend-category-sections.py#visibleCategoryCourseCounts](../tests/frontend-category-sections.py)
+- `UI-21/visual_01` — Intestazione, cover integra e descrizione condizionale. Titolo della categoria, navigazione gerarchica, immagine nativa opzionale valida e copertina integra, descrizione condizionale con hook legacy conservato.
+  - [component/site/tmpl/category/default.php#jlms-category-title](../component/site/tmpl/category/default.php)
+  - [component/site/tmpl/category/default.php#CategoryArtwork::fromParams](../component/site/tmpl/category/default.php)
+  - [component/site/tmpl/category/default.php#jlms-category-description](../component/site/tmpl/category/default.php)
+  - [component/media/css/site.css#object-fit: contain](../component/media/css/site.css)
+- `UI-21/visual_02` — Sottocategorie compatte e catalogo con card condivise. Sottocategorie compatte con icona locale; il catalogo usa lo stesso partial della vista courses, con proiezione docenti/stati/azioni e override indipendente.
+  - [component/site/tmpl/category/default.php#jlms-subcategory](../component/site/tmpl/category/default.php)
+  - [component/site/tmpl/category/default.php#require CatalogCard::resolve(__DIR__)](../component/site/tmpl/category/default.php)
+  - [component/site/tmpl/courses/_catalog_card.php#CoursePresentation::fromSnapshot](../component/site/tmpl/courses/_catalog_card.php)
+  - [component/site/src/View/Category/HtmlView.php#getCardTeachers($this->items)](../component/site/src/View/Category/HtmlView.php)
+  - [component/site/src/Helper/CatalogCard.php#courses/_catalog_card.php](../component/site/src/Helper/CatalogCard.php)
+  - [tests/frontend-category-sections.py#catalogue and category use the same override-capable course card](../tests/frontend-category-sections.py)
+- `UI-21/visual_03` — Parametri e paginazioni supportati, sezioni indipendenti e stati vuoti; ACL preservate. Opzioni menu delle sezioni e delle card, filtri GET e paginazioni indipendenti mantenuti; sezioni mancanti nascoste, stato vuoto complessivo e reset per filtri attivi; proiezioni ACL native invariate.
+  - [component/site/src/View/Category/HtmlView.php#CategoryOptions::sections](../component/site/src/View/Category/HtmlView.php)
+  - [component/site/tmpl/category/default.php#$hasChildren](../component/site/tmpl/category/default.php)
+  - [component/site/tmpl/category/default.php#jlms-category-empty](../component/site/tmpl/category/default.php)
+  - [component/site/tmpl/category/default.php#jlms-category-courses-pagination](../component/site/tmpl/category/default.php)
+  - [component/site/tmpl/category/default.php#jlms-subcategories-pagination](../component/site/tmpl/category/default.php)
+  - [component/administrator/src/Application/CatalogService.php#public function categoryQuery](../component/administrator/src/Application/CatalogService.php)
+  - [tests/frontend-category-sections.py#pagination->total](../tests/frontend-category-sections.py)

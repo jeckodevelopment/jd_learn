@@ -18,6 +18,11 @@ final class HtmlView extends BaseHtmlView
 {
     public object $category;
     public array $items = [];
+    public array $cardTeachers = [];
+    public array $cardEnrollmentStates = [];
+    public array $cardPendingApprovals = [];
+    public bool $showCover = true;
+    public bool $showSummary = true;
     public array $children = [];
     public bool $showSubcategories = true;
     public bool $showCourses = true;
@@ -47,6 +52,16 @@ final class HtmlView extends BaseHtmlView
         $this->showFilters = $this->showCourses && CatalogOptions::enabled('catalog_show_filters');
         $this->showOrder = $this->showFilters && CatalogOptions::enabled('catalog_show_order');
         $this->items = $this->showCourses ? $this->get('Items') : [];
+        $this->showCover = CatalogOptions::enabled('catalog_show_cover');
+        $this->showSummary = CatalogOptions::enabled('catalog_show_summary');
+        if ($this->showCourses) {
+            $this->cardTeachers = $this->getModel()->getCardTeachers($this->items);
+            $this->cardEnrollmentStates = $this->getModel()->getCardEnrollmentStates($this->items);
+            $this->cardPendingApprovals = $this->getModel()->getCardPendingApprovals(
+                $this->items,
+                $this->cardEnrollmentStates
+            );
+        }
         $this->pagination = $this->showCourses ? $this->get('Pagination') : null;
         $this->search = $this->getModel()->getSearch();
         $this->order = $this->getModel()->getOrder();
@@ -101,6 +116,9 @@ final class HtmlView extends BaseHtmlView
             );
         } catch (\RuntimeException $error) {
             $guestCategory = null;
+        }
+        if ((int) $app->getIdentity()->id > 0) {
+            $app->setHeader('Cache-Control', 'private, no-store', true);
         }
         if ($guestCategory) {
             $this->category->description = PublicContentPreparation::html(

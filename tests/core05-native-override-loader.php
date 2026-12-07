@@ -96,12 +96,24 @@ try {
             throw new \RuntimeException('Native Joomla layout override not selected: ' . $relative);
         }
         if ($client === 'site' && str_starts_with($filename, '_')) {
-            $partial = \Jlms\Component\Jlms\Site\Helper\DashboardPartials::resolve(
-                $relative,
-                dirname($distributed)
-            );
-            if ($partial !== $override) {
-                throw new \RuntimeException('Shared dashboard partial bypassed override: ' . $relative);
+            if ($relative === 'courses/_catalog_card.php') {
+                // Both native consumers must select the same independent override.
+                foreach (['courses', 'category'] as $consumer) {
+                    $partial = \Jlms\Component\Jlms\Site\Helper\CatalogCard::resolve(
+                        JPATH_COMPONENT . '/tmpl/' . $consumer
+                    );
+                    if ($partial !== $override) {
+                        throw new \RuntimeException('Shared catalog card bypassed override: ' . $consumer);
+                    }
+                }
+            } else {
+                $partial = \Jlms\Component\Jlms\Site\Helper\DashboardPartials::resolve(
+                    $relative,
+                    dirname($distributed)
+                );
+                if ($partial !== $override) {
+                    throw new \RuntimeException('Shared dashboard partial bypassed override: ' . $relative);
+                }
             }
         }
         ++$verified;

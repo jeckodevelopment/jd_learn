@@ -88,6 +88,8 @@ print("Visual-01 shared design primitives and compatibility: OK")
 for path in ("courses/default.php", "pathway/default.php", "dashboard/_courses.php",
              "classroom/default.php", "quiz/default.php", "mailconsentrevoke/default.php"):
     source = (ROOT / "component/site/tmpl" / path).read_text()
+    if path == "courses/default.php":
+        source += (ROOT / "component/site/tmpl/courses/_catalog_card.php").read_text()
     assert 'data-jlms-state-display=' in source, path
     assert 'class="jlms-state-icon" aria-hidden="true"' in source, path
 for state in ("success", "active", "warning", "error"):

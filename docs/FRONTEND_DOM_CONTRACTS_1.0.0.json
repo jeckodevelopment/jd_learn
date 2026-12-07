@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "contract_version": "1.0.0",
-  "description": "Contratti DOM versionati di tutte le 17 viste frontend e dei quattro partial PHP distribuiti, con override, hook e dipendenze; nessuna attestazione di accettazione su template Joomla esterni.",
+  "description": "Contratti DOM versionati di tutte le 17 viste frontend e dei cinque partial PHP distribuiti, con override, hook e dipendenze; nessuna attestazione di accettazione su template Joomla esterni.",
   "views": {
     "courses": {
       "layout": "component/site/tmpl/courses/default.php",
@@ -35,24 +35,7 @@
         "jlms-card",
         "jlms-catalog",
         "jlms-catalog-disclosure",
-        "jlms-course-card",
-        "jlms-course-card__action",
-        "jlms-course-card__admission",
-        "jlms-course-card__category",
-        "jlms-course-card__content",
-        "jlms-course-card__cover",
-        "jlms-course-card__cover-placeholder",
-        "jlms-course-card__learning-state",
-        "jlms-course-card__meta",
-        "jlms-course-card__pending",
-        "jlms-course-card__resume",
-        "jlms-course-card__summary",
-        "jlms-course-card__teacher",
-        "jlms-course-card__teachers",
-        "jlms-course-card__title",
-        "jlms-state-icon",
-        "jlms-teacher-avatar",
-        "jlms-teacher-avatar--fallback"
+        "jlms-course-card"
       ]
     },
     "course": {
@@ -145,11 +128,14 @@
         "jlms-card",
         "jlms-catalog",
         "jlms-course-card",
+        "jlms-course-card__cover-placeholder",
         "jlms-course-grid",
         "jlms-pathway-card",
+        "jlms-pathway-card__action",
         "jlms-pathway-card__category",
         "jlms-pathway-card__content",
         "jlms-pathway-card__cover",
+        "jlms-pathway-card__meta",
         "jlms-pathway-card__summary",
         "jlms-pathway-card__title",
         "jlms-pathways-catalog"
@@ -180,11 +166,14 @@
         "jlms-pathway-page",
         "jlms-pathway-sequence__intro",
         "jlms-pathway-timeline",
+        "jlms-pathway-timeline__action",
         "jlms-pathway-timeline__card",
+        "jlms-pathway-timeline__image",
         "jlms-pathway-timeline__item",
         "jlms-pathway-timeline__state",
         "jlms-pathway-timeline__step",
         "jlms-pathway-timeline__summary",
+        "jlms-pathway-timeline__teachers",
         "jlms-pathway-timeline__title",
         "jlms-state-icon"
       ]
@@ -207,7 +196,10 @@
         "jlms-card",
         "jlms-categories",
         "jlms-category-card",
+        "jlms-category-card__cover",
         "jlms-category-card__description",
+        "jlms-category-card__icon",
+        "jlms-category-card__meta",
         "jlms-category-card__title",
         "jlms-category-grid"
       ]
@@ -235,6 +227,7 @@
         "jlms-category-courses-empty",
         "jlms-category-courses-pagination",
         "jlms-category-description",
+        "jlms-category-empty",
         "jlms-category-header",
         "jlms-category-title",
         "jlms-subcategories",
@@ -244,12 +237,13 @@
       ],
       "static_classes": [
         "jlms-card",
+        "jlms-catalog-disclosure",
         "jlms-category",
         "jlms-category-card",
+        "jlms-category-card__icon",
+        "jlms-category-cover",
         "jlms-category-grid",
         "jlms-course-card",
-        "jlms-course-card__summary",
-        "jlms-course-card__title",
         "jlms-subcategory"
       ]
     },
@@ -596,6 +590,33 @@
       "static_classes": [
         "jlms-dashboard-group",
         "jlms-state-icon"
+      ]
+    },
+    "_catalog_card": {
+      "layout": "component/site/tmpl/courses/_catalog_card.php",
+      "included_by": [
+        "category",
+        "courses"
+      ],
+      "static_ids": [],
+      "static_classes": [
+        "jlms-course-card__action",
+        "jlms-course-card__admission",
+        "jlms-course-card__category",
+        "jlms-course-card__content",
+        "jlms-course-card__cover",
+        "jlms-course-card__cover-placeholder",
+        "jlms-course-card__learning-state",
+        "jlms-course-card__meta",
+        "jlms-course-card__pending",
+        "jlms-course-card__resume",
+        "jlms-course-card__summary",
+        "jlms-course-card__teacher",
+        "jlms-course-card__teachers",
+        "jlms-course-card__title",
+        "jlms-state-icon",
+        "jlms-teacher-avatar",
+        "jlms-teacher-avatar--fallback"
       ]
     }
   }
