@@ -261,7 +261,7 @@ def self_test() -> None:
         ("tests/joomla-teachers.php", "CORE-09: Joomla persists tag association by teacher item ID"),
         ("tests/joomla-teachers.php", "CORE-09: native teacher tag can be removed"),
     )
-    assert any("exactly once" in x for x in inspect(ROOT, evidence)[0])
+    assert any("Every developer-side CORE residual needs an executable evidence case" in x for x in inspect(ROOT, evidence)[0])
     workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     assert any("Mandatory" in x for x in inspect(
         ROOT, override={".github/workflows/ci.yml": workflow.replace(MANDATORY_CI[0], "")}
