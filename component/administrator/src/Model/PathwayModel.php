@@ -348,6 +348,21 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
             if ($record && $categoryId !== (int) $record->catid) {
                 $table->moveCategoryAsset((int) $category->asset_id);
             }
+            if ($customFieldsProvided) {
+                $subject = (object) [
+                    'id' => $id,
+                    'catid' => $categoryId,
+                    'language' => (string) ($data['language'] ?? $record->language ?? '*'),
+                ];
+                $customFields =
+                    \Jlms\Component\Jlms\Administrator\Application\EditorialFieldValidation::submitted(
+                        $this->typeAlias,
+                        $subject,
+                        $actor,
+                        $customFields,
+                        true
+                    );
+            }
             if (!$table->store()) {
                 throw new \RuntimeException('pathway table store: ' . $table->getError());
             }
@@ -436,7 +451,8 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
                 'JERROR_ALERTNOAUTHOR',
                 'JERROR_LAYOUT_PAGE_NOT_FOUND',
                 'COM_JLMS_REVISION_CONFLICT',
-                'COM_JLMS_PATHWAY_INVALID'
+                'COM_JLMS_PATHWAY_INVALID',
+                'COM_JLMS_INVALID_INPUT'
             ];
             $this->setError(Text::_(in_array(
                 $error->getMessage(),
