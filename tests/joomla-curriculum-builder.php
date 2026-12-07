@@ -135,7 +135,7 @@ $fieldModel = $app->bootComponent('com_fields')->getMVCFactory()
 if (
     !$fieldModel->save(['id' => 0,'context' => 'com_jlms.lesson','title' => 'Lesson editorial fixture',
     'label' => 'Lesson editorial fixture','name' => 'lesson-editorial-fixture','type' => 'text',
-    'state' => 1,'access' => 1,'language' => '*','group_id' => 0,'default_value' => '',
+    'state' => 1,'access' => 1,'language' => '*','group_id' => 0,'required' => 1,'default_value' => '',
     'description' => '','params' => [],'fieldparams' => ['filter' => 'string']])
 ) {
     throw new \RuntimeException('Native lesson field fixture failed: ' . $fieldModel->getError());
@@ -144,6 +144,25 @@ $lessonField = (int)$fieldModel->getState('field.id');
 if (!$fieldModel->setFieldValue($lessonField, $l1, 'Persisted lesson custom value')) {
     throw new \RuntimeException('Native lesson field fixture value failed.');
 }
+
+$beforeInvalidNativeField = builderSnapshot($course, $version);
+builderDenied(
+    fn() => $service->saveLesson($actor, $scope() + [
+        'id' => $l1, 'revision' => builderRow('lessons', $l1)->revision,
+        'module_id' => $m1, 'title' => 'Uncommitted required field edit',
+        'kind' => 'text', 'body' => '<p>Preserve this body</p>', 'required' => '1',
+        'com_fields' => ['lesson-editorial-fixture' => ''],
+    ]),
+    'COM_JLMS_INVALID_INPUT'
+);
+builderExpect(
+    builderSnapshot($course, $version) === $beforeInvalidNativeField
+    && $db->setQuery('SELECT value FROM #__fields_values WHERE field_id=' . $lessonField
+        . ' AND item_id=' . $db->quote((string) $l1))->loadResult() === 'Persisted lesson custom value',
+    'DAT-01: invalid required lesson field does not modify the native value or draft'
+);
+$optionalLessonField = (object) ['id' => $lessonField, 'required' => 0];
+$db->updateObject('#__fields', $optionalLessonField, 'id');
 
 $outline = $service->outline($actor, $course, $version);
 $ids = array_map(static fn($m): int => (int)$m->id, $outline['modules']);
