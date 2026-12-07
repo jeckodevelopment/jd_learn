@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Site\View\Teacher;
 
 use Jlms\Component\Jlms\Site\Helper\PublicBreadcrumbHelper;
+use Jlms\Component\Jlms\Site\Helper\TeacherDisplay;
+use Jlms\Component\Jlms\Site\Helper\CatalogPagination;
 
 final class HtmlView extends \Joomla\CMS\MVC\View\HtmlView
 {
@@ -12,6 +14,16 @@ final class HtmlView extends \Joomla\CMS\MVC\View\HtmlView
     public array $items;
     public $pagination;
     public bool $canEditProfile = false;
+    public bool $showPhoto = true;
+    public bool $showCounts = true;
+    public bool $showSearch = true;
+    public bool $showCover = true;
+    public bool $showSummary = true;
+    public string $search = '';
+    public int $courseCount = 0;
+    public array $cardTeachers = [];
+    public array $cardEnrollmentStates = [];
+    public array $cardPendingApprovals = [];
     public function display($tpl = null)
     {
         $this->profile = $this->get('Profile');
@@ -44,6 +56,38 @@ final class HtmlView extends \Joomla\CMS\MVC\View\HtmlView
         }
         $this->items = $this->get('Items');
         $this->pagination = $this->get('Pagination');
+        $this->showPhoto = TeacherDisplay::enabled('teacher_show_photo');
+        $this->showCounts = TeacherDisplay::enabled('teacher_show_counts');
+        $this->showSearch = TeacherDisplay::enabled('teacher_show_search');
+        $this->showCover = TeacherDisplay::enabled('teacher_show_cover');
+        $this->showSummary = TeacherDisplay::enabled('teacher_show_course_summary');
+        $this->search = TeacherDisplay::search();
+        CatalogPagination::apply($this->pagination, ['search' => $this->search], $this->showSearch);
+        $this->pagination->setAdditionalUrlParam('id', (int) $this->profile->id);
+        if ($this->getLayout() === 'courses') {
+            $this->pagination->setAdditionalUrlParam('layout', 'courses');
+        }
+        $component = $app->bootComponent('com_jlms');
+        if ($this->showCounts) {
+            $counts = $component->getCatalogService()->visibleTeacherCourseCounts(
+                $app->getIdentity(),
+                $app->getLanguage()->getTag(),
+                [$this->profile]
+            );
+            $this->courseCount = $counts[(int) $this->profile->id] ?? 0;
+        }
+        $catalog = $component->getMVCFactory()->createModel('Courses', 'Site', ['ignore_request' => true]);
+        $this->cardTeachers = $catalog->getCardTeachers($this->items);
+        foreach ($this->cardTeachers as &$teachers) {
+            $teachers = array_values(array_filter(
+                $teachers,
+                fn (array $teacher): bool => (int) $teacher['id'] !== (int) $this->profile->id
+            ));
+        }
+        unset($teachers);
+        $this->cardEnrollmentStates = $catalog->getCardEnrollmentStates($this->items);
+        $this->cardPendingApprovals = $catalog->getCardPendingApprovals($this->items, $this->cardEnrollmentStates);
+        $app->setHeader('Cache-Control', 'private, no-store', true);
         $this->getDocument()->setTitle($this->profile->title);
         PublicBreadcrumbHelper::addDetail('teacher', (int) $this->profile->id, (string) $this->profile->title);
         $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');

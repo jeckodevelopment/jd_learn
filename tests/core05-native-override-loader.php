@@ -98,7 +98,7 @@ try {
         if ($client === 'site' && str_starts_with($filename, '_')) {
             if ($relative === 'courses/_catalog_card.php') {
                 // Both native consumers must select the same independent override.
-                foreach (['courses', 'category'] as $consumer) {
+                foreach (['courses', 'category', 'teacher'] as $consumer) {
                     $partial = \Jlms\Component\Jlms\Site\Helper\CatalogCard::resolve(
                         JPATH_COMPONENT . '/tmpl/' . $consumer
                     );

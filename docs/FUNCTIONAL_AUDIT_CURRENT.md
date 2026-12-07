@@ -2,10 +2,10 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **695**.
+- Implementati: **704**.
 - Mancanti con lacuna accertata: **5**.
 - Esaminati con esito non verificabile: **113**.
-- Da esaminare: **19**.
+- Da esaminare: **10**.
 
 Percentuale funzionale globale: **non determinabile**.
 Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti dall’esecuzione dei test e dall’accettazione manuale Joomla.
@@ -2806,3 +2806,57 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/site/tmpl/category/default.php#jlms-subcategories-pagination](../component/site/tmpl/category/default.php)
   - [component/administrator/src/Application/CatalogService.php#public function categoryQuery](../component/administrator/src/Application/CatalogService.php)
   - [tests/frontend-category-sections.py#pagination->total](../tests/frontend-category-sections.py)
+- `UI-22/visual_01` — Griglia adattiva con avatar circolare o iniziali locali e nome pubblico. Griglia 3/2/1 a contenitore e fallback viewport, avatar circolare da media locale validato o iniziali Unicode e nome pubblico.
+  - [component/site/tmpl/teachers/default.php#TeacherDisplay::portrait](../component/site/tmpl/teachers/default.php)
+  - [component/site/tmpl/teachers/default.php#jlms-teacher-avatar--fallback](../component/site/tmpl/teachers/default.php)
+  - [component/site/src/Helper/TeacherDisplay.php#CourseArtwork::validateLocal](../component/site/src/Helper/TeacherDisplay.php)
+  - [component/media/css/site.css#container: jlms-teachers / inline-size](../component/media/css/site.css)
+- `UI-22/visual_02` — Sintesi e conteggi autorizzati, ordinamento/ricerca/paginazione supportati. Sintesi con escaping, conteggi della proiezione ACL del catalogo per soli docenti visibili, ordinamento alfabetico stabile, ricerca letterale vincolata al nome pubblico, paginazione nativa con filtri normalizzati.
+  - [component/site/tmpl/teachers/default.php#jlms-teacher-card__summary](../component/site/tmpl/teachers/default.php)
+  - [component/administrator/src/Application/CatalogService.php#visibleTeacherCourseCounts](../component/administrator/src/Application/CatalogService.php)
+  - [component/site/src/Model/TeachersModel.php#t.title ASC,t.id ASC](../component/site/src/Model/TeachersModel.php)
+  - [component/site/src/Model/TeachersModel.php#CatalogSearch::pattern](../component/site/src/Model/TeachersModel.php)
+  - [component/site/src/View/Teachers/HtmlView.php#CatalogPagination::apply](../component/site/src/View/Teachers/HtmlView.php)
+  - [tests/frontend-teachers-directory.py#Visual-07: shared catalogue card](../tests/frontend-teachers-directory.py)
+- `UI-22/visual_03` — CTA profilo e opzioni menu disponibili; nessuna esposizione di account. CTA profilo e parametri menu per foto, sintesi, ricerca e conteggi; il modello usa solo le colonne pubbliche dopo la proiezione TeacherProfiles.
+  - [component/site/tmpl/teachers/default.php#COM_JLMS_TEACHER_PROFILE_ACTION](../component/site/tmpl/teachers/default.php)
+  - [component/site/src/View/Teachers/HtmlView.php#pageHeading](../component/site/src/View/Teachers/HtmlView.php)
+  - [component/site/tmpl/teachers/default.xml#teacher_show_photo](../component/site/tmpl/teachers/default.xml)
+  - [component/site/src/Model/TeachersModel.php#t.id,t.title,t.bio,t.image,t.params_json](../component/site/src/Model/TeachersModel.php)
+  - [component/site/src/Model/TeachersModel.php#TeacherProfiles::available](../component/site/src/Model/TeachersModel.php)
+- `UI-23/visual_01` — Profilo con avatar, nome, biografia e metadati autorizzati, mobile verticale. Intestazione con nome e ritratto o iniziali locali, biografia preparata e filtrata dal servizio nativo, campi pubblici sottoposti a ACL/lingua e header verticale su mobile.
+  - [component/site/tmpl/teacher/default.php#jlms-teacher-profile__portrait](../component/site/tmpl/teacher/default.php)
+  - [component/site/tmpl/teacher/default.php#jlms-teacher-presentation](../component/site/tmpl/teacher/default.php)
+  - [component/site/src/View/Teacher/HtmlView.php#PublicContentPreparation::html](../component/site/src/View/Teacher/HtmlView.php)
+  - [component/site/src/Model/TeacherModel.php#filterPublicFields](../component/site/src/Model/TeacherModel.php)
+  - [component/media/css/site.css#flex-direction: column; text-align: center;](../component/media/css/site.css)
+- `UI-23/visual_02` — Card corsi condivise senza ripetere docente corrente; co-docenti pubblicabili. Stessa card dei cataloghi, snapshot pubblicato e proiezioni di stato del proprietario, co-docenti visibili escludendo il profilo corrente.
+  - [component/site/tmpl/teacher/default.php#CatalogCard::resolve(__DIR__)](../component/site/tmpl/teacher/default.php)
+  - [component/site/tmpl/courses/_catalog_card.php#CoursePresentation::fromSnapshot](../component/site/tmpl/courses/_catalog_card.php)
+  - [component/site/src/View/Teacher/HtmlView.php#getCardTeachers($this->items)](../component/site/src/View/Teacher/HtmlView.php)
+  - [component/site/src/View/Teacher/HtmlView.php#!== (int) $this->profile->id](../component/site/src/View/Teacher/HtmlView.php)
+  - [component/site/src/View/Teacher/HtmlView.php#getCardEnrollmentStates](../component/site/src/View/Teacher/HtmlView.php)
+- `UI-23/visual_03` — Layout alternativo teacher/courses con intestazione compatta, ricerca e paginazione supportate. Il layout alternativo riusa il profilo senza biografia e con ritratto compatto, ricerca su titoli/sintesi e paginazione mantenendo il docente e layout selezionati.
+  - [component/site/tmpl/teacher/courses.php#require __DIR__](../component/site/tmpl/teacher/courses.php)
+  - [component/site/tmpl/teacher/default.php#jlms-teacher-profile--compact](../component/site/tmpl/teacher/default.php)
+  - [component/site/src/Model/TeacherModel.php#teacherCourseTitle](../component/site/src/Model/TeacherModel.php)
+  - [component/site/src/View/Teacher/HtmlView.php#setAdditionalUrlParam('layout', 'courses')](../component/site/src/View/Teacher/HtmlView.php)
+  - [tests/editorial-http.py#Visual-07 search retains teacher scope](../tests/editorial-http.py)
+- `UI-24/visual_01` — Form Joomla per nome pubblico/biografia e foto se autorizzata. Form Joomla nativo limitato ai dati pubblici, inclusi nome, biografia, immagine locale e metadati con i vincoli nativi del modello; campi amministrativi rimossi dal form e dalla whitelist server.
+  - [component/site/src/Model/TeachereditModel.php#PUBLIC_FIELDS](../component/site/src/Model/TeachereditModel.php)
+  - [component/site/src/Model/TeachereditModel.php#removeField](../component/site/src/Model/TeachereditModel.php)
+  - [component/site/tmpl/teacheredit/default.php#renderFieldset('details')](../component/site/tmpl/teacheredit/default.php)
+  - [component/administrator/src/Model/TeacherModel.php#CourseArtwork::validateLocal](../component/administrator/src/Model/TeacherModel.php)
+- `UI-24/visual_02` — Anteprima, valida/salva/annulla e feedback contestuali. Anteprima foto corrente, validazione nativa e azioni Salva/Annulla POST; gestione degli errori e conservazione input sul flusso FormController esistente.
+  - [component/site/tmpl/teacheredit/default.php#jlms-teacher-edit__preview](../component/site/tmpl/teacheredit/default.php)
+  - [component/site/tmpl/teacheredit/default.php#behavior.formvalidator](../component/site/tmpl/teacheredit/default.php)
+  - [component/site/tmpl/teacheredit/default.php#teacher.cancel](../component/site/tmpl/teacheredit/default.php)
+  - [component/site/src/Controller/TeacherController.php#requireFormPost](../component/site/src/Controller/TeacherController.php)
+  - [tests/editorial-http.py#Rejected profile changes preserve the input for correction](../tests/editorial-http.py)
+- `UI-24/visual_03` — Accesso limitato al profilo autorizzato; sanitizzazione e nessuna gestione account/corsi. Controllo autorizzazione del profilo sul frontend e nel salvataggio, protezione CSRF, sanitizzazione server, whitelist che non comprende account, permessi, stato, categorie o corsi.
+  - [component/site/src/View/Teacheredit/HtmlView.php#TeacherProfiles::canEdit](../component/site/src/View/Teacheredit/HtmlView.php)
+  - [component/site/src/Controller/TeacherController.php#allowEdit](../component/site/src/Controller/TeacherController.php)
+  - [component/administrator/src/Application/TeacherProfiles.php#core.edit.own](../component/administrator/src/Application/TeacherProfiles.php)
+  - [component/administrator/src/Model/TeacherModel.php#ComponentHelper::filterText](../component/administrator/src/Model/TeacherModel.php)
+  - [component/site/src/Model/TeachereditModel.php#array_intersect_key](../component/site/src/Model/TeachereditModel.php)
+  - [tests/editorial-http.py#Own profile editor hides category and protected account binding](../tests/editorial-http.py)

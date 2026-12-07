@@ -326,6 +326,26 @@ final class CatalogService
         return $counts;
     }
 
+    /** Count only catalogue-visible courses associated with already visible teacher profiles. */
+    public function visibleTeacherCourseCounts(User $actor, string $language, array $teachers): array
+    {
+        if (!$teachers) {
+            return [];
+        }
+        $ids = array_map(static fn (object $teacher): int => (int) $teacher->id, $teachers);
+        $query = $this->query($actor, $language)
+            ->clear('select')
+            ->select('teaching.teacher_id, COUNT(DISTINCT c.id) AS visible_count')
+            ->innerJoin('#__jlms_course_teachers AS teaching ON teaching.course_id = c.id')
+            ->whereIn('teaching.teacher_id', $ids)
+            ->group('teaching.teacher_id');
+        $counts = [];
+        foreach ($this->db->setQuery($query)->loadObjectList() as $row) {
+            $counts[(int) $row->teacher_id] = (int) $row->visible_count;
+        }
+        return $counts;
+    }
+
     public function category(User $actor, string $language, int $id): object
     {
         $q = $this->categoryQuery($actor, $language)->where('cat.id = :categoryId')

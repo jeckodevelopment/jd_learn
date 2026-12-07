@@ -9,7 +9,7 @@
 | Catalogo corsi | `courses/default.php` | `#jlms-courses` / `.jlms-catalog` | `.jlms-course-grid`, `.jlms-card.jlms-course-card` | Implementato |
 | Scheda corso | `course/default.php` | `#jlms-course` | `.jlms-module`, `.jlms-lesson`, `.jlms-material` | Implementato |
 | Catalogo percorsi | `pathways/default.php` | `#jlms-pathways` | `.jlms-course-grid`, `.jlms-card.jlms-course-card` | Implementato, stile percorso dedicato in FE-07 |
-| Dettaglio percorso | `pathway/default.php` | `#jlms-pathway` | `.jlms-pathway-timeline__item`, `.jlms-pathway-timeline__action` | Visual-06 candidata; collaudo Joomla pendente |
+| Dettaglio percorso | `pathway/default.php` | `#jlms-pathway` | `.jlms-pathway-timeline__item`, `.jlms-pathway-timeline__action` | Visual-06 integrata; collaudo Joomla pendente |
 | Categorie | `categories/default.php` | `#jlms-categories` | `.jlms-category-grid`, `.jlms-card.jlms-category-card` | Implementato |
 | Dettaglio categoria | `category/default.php` | `#jlms-category` | `.jlms-course-grid`, `.jlms-course-card`, `courses/_catalog_card.php` | Visual-06 candidata |
 | La mia formazione | `dashboard/default.php` | `#jlms-dashboard`, `#jlms-dashboard-summary` | `.jlms-summary-stats`, `.jlms-card.jlms-my-course` | Quarta tranche FE-05 candidata: sola sintesi, collaudo pendente |
@@ -20,7 +20,7 @@
 | Quiz | `quiz/default.php` | `#jlms-quiz` | `.jlms-quiz-question`, `.jlms-quiz-clear`, `.jlms-quiz-navigation`, `.jlms-quiz-option-review` | Visual-05: navigazione, riepilogo, stati e revisione autorizzata |
 | Docente | `teacher/default.php` | `#jlms-teacher-profile` | `#jlms-teacher-presentation`, `#jlms-teacher-courses` | Implementato |
 | Modifica docente | `teacheredit/default.php` | `#jlms-teacher-profile-form` | Campi Joomla native | Implementato |
-| Elenco docenti | `teachers/default.php` | `#jlms-teachers` | `.jlms-course-grid`, `.jlms-teacher-card` | Implementato FE-09; collaudo Joomla pendente |
+| Elenco docenti | `teachers/default.php` | `#jlms-teachers` | `.jlms-course-grid`, `.jlms-teacher-card`, `.jlms-teacher-avatar` | Visual-07 candidata; collaudo Joomla pendente |
 
 I template nativi sono sotto `component/site/tmpl/`; gli override si trovano in `templates/NOME/html/com_jlms/VISTA/default.php`. I CSS vengono distribuiti via Web Asset Manager (`component/media/joomla.asset.json`): `com_jlms.site` punta a `component/media/css/site.css`. Non richiedere modifiche ai file del core Joomla.
 
@@ -100,3 +100,5 @@ Visual-03 (UI-11/12): il toggle del programma opera anche su desktop e conserva 
 ## Visual-04
 
 Area personale: radici e partial preesistenti preservati; aggiunti data-hook di riepilogo, ripresa, anteprime limitate, filtro, thumbnail e azioni corso e checkbox consenso come documentato in [FRONTEND_CSS.md](FRONTEND_CSS.md). Le azioni e gli stati provengono dalle proiezioni proprietarie; nessun nuovo endpoint. Inventario macchina in `docs/FRONTEND_DOM_CONTRACTS_1.0.0.json`.
+
+Il partial `courses/_catalog_card.php` è condiviso da `courses`, `category` e `teacher` (incluso layout alternativo `teacher/courses`). La prova nativa CORE-05 verifica la selezione dell'override per tutti e tre i consumatori.

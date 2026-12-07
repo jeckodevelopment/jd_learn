@@ -10,13 +10,17 @@ use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Jlms\Component\Jlms\Administrator\Application\TeacherProfiles;
+use Jlms\Component\Jlms\Site\Helper\TeacherDisplay;
+use Jlms\Component\Jlms\Site\Helper\CatalogSearch;
 
 final class TeacherModel extends ListModel
 {
     protected function populateState($ordering = 'c.title', $direction = 'ASC')
     {
         parent::populateState($ordering, $direction);
-        $this->setState('list.limit', max(1, min(100, (int) $this->state->get('list.limit', 20))));
+        $this->setState('list.limit', max(1, min(50, (int) $this->state->get('list.limit', 20))));
+        $this->setState('list.start', max(0, Factory::getApplication()->getInput()->getInt('limitstart', 0)));
+        $this->setState('filter.search', TeacherDisplay::search());
     }
 
     /** Keep course-list caches separate for each teacher, identity and language. */
@@ -26,7 +30,8 @@ final class TeacherModel extends ListModel
         $teacherId = $app->getInput()->getInt('id', 0);
         return parent::getStoreId($id . ':teacher:' . $teacherId
             . ':actor:' . (int) $app->getIdentity()->id
-            . ':locale:' . $app->getLanguage()->getTag());
+            . ':locale:' . $app->getLanguage()->getTag()
+            . ':' . (string) $this->getState('filter.search'));
     }
 
     public function getProfile(): object
@@ -79,8 +84,18 @@ final class TeacherModel extends ListModel
         $query = $app->bootComponent('com_jlms')->getCatalogService()->query($app->getIdentity(), $app
             ->getLanguage()->getTag());
         $id = (int) $profile->id;
-        return $query->innerJoin('#__jlms_course_teachers AS teaching ON teaching.course_id=c.id')
+        $query->select('v.presentation_json AS catalog_presentation_json')
+            ->innerJoin('#__jlms_course_teachers AS teaching ON teaching.course_id=c.id')
             ->where('teaching.teacher_id=:teacher')->bind(':teacher', $id, ParameterType::INTEGER)
-                ->order('c.title,c.id');
+            ->order('c.title,c.id');
+        $search = (string) $this->getState('filter.search');
+        if ($search !== '') {
+            $title = CatalogSearch::pattern($search);
+            $summary = $title;
+            $query->where("(c.title LIKE :teacherCourseTitle ESCAPE '!' OR "
+                . "c.summary LIKE :teacherCourseSummary ESCAPE '!')")
+                ->bind(':teacherCourseTitle', $title)->bind(':teacherCourseSummary', $summary);
+        }
+        return $query;
     }
 }

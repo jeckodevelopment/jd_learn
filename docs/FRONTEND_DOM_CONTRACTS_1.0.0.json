@@ -452,11 +452,28 @@
       "root": "jlms-teacher-profile",
       "static_ids": [
         "jlms-teacher-courses",
+        "jlms-teacher-courses-empty",
+        "jlms-teacher-courses-filters",
+        "jlms-teacher-courses-pagination",
+        "jlms-teacher-courses-search",
         "jlms-teacher-fields",
         "jlms-teacher-presentation",
         "jlms-teacher-profile"
       ],
-      "static_classes": []
+      "static_classes": [
+        "jlms-button",
+        "jlms-button--secondary",
+        "jlms-button--text",
+        "jlms-card",
+        "jlms-course-card",
+        "jlms-course-grid",
+        "jlms-teacher-avatar",
+        "jlms-teacher-avatar--fallback",
+        "jlms-teacher-profile__header",
+        "jlms-teacher-profile__heading",
+        "jlms-teacher-profile__portrait",
+        "jlms-teacher-search"
+      ]
     },
     "teacheredit": {
       "layout": "component/site/tmpl/teacheredit/default.php",
@@ -465,7 +482,14 @@
       "static_ids": [
         "jlms-teacher-profile-form"
       ],
-      "static_classes": []
+      "static_classes": [
+        "jlms-button",
+        "jlms-button--text",
+        "jlms-teacher-avatar",
+        "jlms-teacher-avatar--fallback",
+        "jlms-teacher-edit__actions",
+        "jlms-teacher-edit__preview"
+      ]
     },
     "teachers": {
       "layout": "component/site/tmpl/teachers/default.php",
@@ -475,19 +499,27 @@
         "jlms-teacher-grid",
         "jlms-teachers",
         "jlms-teachers-empty",
+        "jlms-teachers-filters",
         "jlms-teachers-header",
-        "jlms-teachers-pagination"
+        "jlms-teachers-pagination",
+        "jlms-teachers-search"
       ],
       "static_classes": [
+        "jlms-button",
+        "jlms-button--secondary",
         "jlms-card",
         "jlms-catalog",
         "jlms-course-card",
         "jlms-course-grid",
+        "jlms-teacher-avatar",
+        "jlms-teacher-avatar--fallback",
         "jlms-teacher-card",
         "jlms-teacher-card__content",
         "jlms-teacher-card__cover",
+        "jlms-teacher-card__meta",
         "jlms-teacher-card__summary",
         "jlms-teacher-card__title",
+        "jlms-teacher-search",
         "jlms-teachers-catalog"
       ]
     },
@@ -596,7 +628,8 @@
       "layout": "component/site/tmpl/courses/_catalog_card.php",
       "included_by": [
         "category",
-        "courses"
+        "courses",
+        "teacher"
       ],
       "static_ids": [],
       "static_classes": [
