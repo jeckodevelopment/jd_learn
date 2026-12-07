@@ -41,7 +41,7 @@ use Joomla\CMS\Uri\Uri;
      <p><?= Text::_('COM_JLMS_TEACHERS') ?>:
             <?php foreach ($item['teachers'] as $index => $teacher) : ?>
                 <?= $index ? ', ' : '' ?><a href="<?= Route::_('index.php?option=com_jlms&view=teacher&id='
-            . (int) $teacher['id']) ?>"><?= $this->escape($teacher['title']) ?></a>
+                . (int) $teacher['id']) ?>"><?= $this->escape($teacher['title']) ?></a>
             <?php endforeach; ?>
      </p>
         <?php endif; ?>

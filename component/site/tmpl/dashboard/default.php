@@ -56,7 +56,7 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
    <p><?= Text::_('COM_JLMS_TEACHERS') ?>:
             <?php foreach ($recent['teachers'] as $index => $teacher) : ?>
                 <?= $index ? ', ' : '' ?><a href="<?= Route::_('index.php?option=com_jlms&view=teacher&id='
-            . (int) $teacher['id']) ?>"><?= $this->escape($teacher['title']) ?></a>
+                . (int) $teacher['id']) ?>"><?= $this->escape($teacher['title']) ?></a>
             <?php endforeach; ?>
    </p>
         <?php endif; ?>
@@ -67,7 +67,7 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
     <p><?= Text::_('COM_JLMS_LEARNING_PROGRESS') ?>: <?= (int) $recent['percent'] ?>%</p>
     <progress max="100" value="<?= (int) $recent['percent'] ?>"
       aria-label="<?= $this->escape(Text::_('COM_JLMS_LEARNING_PROGRESS')) ?>">
-        <?= (int) $recent['percent'] ?>%</progress>
+            <?= (int) $recent['percent'] ?>%</progress>
         <?php endif; ?>
    </div>
    <a id="jlms-dashboard-resume" class="jlms-my-course__action" href="<?=
