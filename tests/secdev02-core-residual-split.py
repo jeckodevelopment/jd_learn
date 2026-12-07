@@ -149,7 +149,7 @@ def self_test() -> None:
     assert inspect(*original)[0] == [], inspect(*original)
     register, ledger, plan = deepcopy(original)
     plan["criteria"].append({"service":"CORE-18","criterion":"smtp","canonical_status":"unverifiable"})
-    assert any("canonical verification status" in x for x in inspect(register, ledger, plan)[0])
+    assert any("canonical verification status changed or misrepresented" in x for x in inspect(register, ledger, plan)[0])
     register, ledger, plan = deepcopy(original)
     ledger["services"].append(deepcopy(ledger["services"][0]))
     assert any("CORE decisions missing or duplicated" in x for x in inspect(register, ledger, plan)[0])
