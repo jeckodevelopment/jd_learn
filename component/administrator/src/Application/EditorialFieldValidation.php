@@ -1,0 +1,66 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Jlms\Component\Jlms\Administrator\Application;
+
+use Joomla\CMS\Factory;
+use Joomla\CMS\Form\FormFactoryInterface;
+use Joomla\CMS\User\User;
+use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
+use Joomla\Registry\Registry;
+
+/** Reuse native Joomla field rules for explicit model/service writes. */
+final class EditorialFieldValidation
+{
+    public static function submitted(string $context, object $subject, User $actor, mixed $values): array
+    {
+        if (!is_array($values)) {
+            throw new \DomainException('COM_JLMS_INVALID_INPUT');
+        }
+
+        if ($values === []) {
+            return [];
+        }
+
+        $form = Factory::getContainer()->get(FormFactoryInterface::class)
+            ->createForm($context . '.native_validation', ['control' => 'jform']);
+        $form->load('<form />');
+        FieldsHelper::prepareForm($context, $form, $subject);
+        $definitions = [];
+        foreach (FieldsHelper::getFields($context, $subject) as $definition) {
+            $definitions[(string) $definition->name] = $definition;
+        }
+
+        $result = [];
+        $levels = array_map('intval', $actor->getAuthorisedViewLevels());
+        $input = new Registry(array_replace((array) $subject, ['com_fields' => $values]));
+        foreach ($values as $name => $value) {
+            $definition = is_string($name) ? ($definitions[$name] ?? null) : null;
+            // A historical revision may contain a field that is no longer
+            // available. Do not write its old value into the current item.
+            if (!$definition || !in_array((int) $definition->access, $levels, true)
+                || !$actor->authorise('core.edit.value', 'com_jlms.field.' . (int) $definition->id)
+            ) {
+                continue;
+            }
+
+            $field = $form->getField($name, 'com_fields');
+            if (!$field || in_array((string) $field->getAttribute('disabled'), ['true', 'disabled'], true)) {
+                continue;
+            }
+
+            // Joomla's Fields plugin uses false as an explicit clear sentinel.
+            // Treat an empty multiple-value submission as empty for required fields.
+            $candidate = $value === false || $value === [] ? null : $value;
+            $filtered = $field->filter($candidate, 'com_fields', $input);
+            $input->set('com_fields.' . $name, $filtered);
+            if ($field->validate($filtered === [] ? null : $filtered, 'com_fields', $input) !== true) {
+                throw new \DomainException('COM_JLMS_INVALID_INPUT');
+            }
+            $result[$name] = $filtered === null ? '' : $filtered;
+        }
+
+        return $result;
+    }
+}
