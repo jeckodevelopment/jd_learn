@@ -2,6 +2,7 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {verifyFrontendVisual} from './frontend-visual-browser.mjs';
 const {chromium} = await import(process.env.JLMS_PLAYWRIGHT_MODULE || 'playwright');
 const script = await readFile(new URL('../component/media/js/curriculum.js', import.meta.url), 'utf8');
 const outlineScript = await readFile(new URL('../component/media/js/classroom-outline.js', import.meta.url), 'utf8');
@@ -127,5 +128,6 @@ try {
  assert.equal(await noJs.locator('#jlms-classroom-outline').isVisible(),true);checks++;
  assert.equal(await noJs.locator('#jlms-classroom-outline-toggle').isVisible(),false);checks++;
  await noJs.close();
+ await verifyFrontendVisual(browser);
  console.log(JSON.stringify({curriculum_browser_checks:checks,status:'passed',scope:'controlled desktop/mobile viewport fixture; not Joomla visual acceptance'}));
 } finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}

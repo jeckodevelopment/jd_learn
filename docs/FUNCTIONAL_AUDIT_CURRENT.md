@@ -2,10 +2,10 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **710**.
+- Implementati: **714**.
 - Mancanti con lacuna accertata: **5**.
 - Esaminati con esito non verificabile: **113**.
-- Da esaminare: **4**.
+- Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
 Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti dall’esecuzione dei test e dall’accettazione manuale Joomla.
@@ -2901,3 +2901,30 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/FRONTEND_DOM_CONTRACTS_1.0.0.json#jlms-mail-consent-revoke-form](../docs/FRONTEND_DOM_CONTRACTS_1.0.0.json)
   - [component/site/src/Controller/MailconsentController.php#checkToken('post', false)](../component/site/src/Controller/MailconsentController.php)
   - [component/site/tmpl/teacher/courses.php#require __DIR__ . '/default.php'](../component/site/tmpl/teacher/courses.php)
+- `UI-27/visual_01` — Layout adattivi al contenitore e viewport stretti senza overflow; contenuti lunghi e stati minimi. Le viste native dispongono di layout adattivi e di protezione essenziale del reflow anche senza asset grafico; la fixture browser controllata esercita contenuti non spezzabili, media, form e tre viewport, incluso un contenitore indipendente stretto. Accettazione delle pagine reali separata.
+  - [component/media/css/essential.css#Visual-09: reflow safety](../component/media/css/essential.css)
+  - [component/media/css/essential.css#white-space: pre-wrap](../component/media/css/essential.css)
+  - [component/media/css/site.css#@container](../component/media/css/site.css)
+  - [tests/frontend-visual-browser.mjs#geometry.scroll <= geometry.client + 2](../tests/frontend-visual-browser.mjs)
+  - [tests/frontend-visual-browser.mjs#LongUnbrokenContent](../tests/frontend-visual-browser.mjs)
+- `UI-27/visual_02` — Focus, tastiera, semantica, contrasto e stati non affidati al solo colore. I controlli e gli stati conservano semantica nativa, focus esplicito, testo e icone decorative; il browser controlla focus da tastiera, contrasto delle azioni primarie campionate e testo dello stato. Verifiche WCAG e screen reader non sono dichiarate superate.
+  - [component/media/css/essential.css#:focus-visible](../component/media/css/essential.css)
+  - [component/media/css/site.css#forced-colors: active](../component/media/css/site.css)
+  - [tests/frontend-visual-browser.mjs#keyboard focus](../tests/frontend-visual-browser.mjs)
+  - [tests/frontend-visual-browser.mjs#primary action contrast](../tests/frontend-visual-browser.mjs)
+  - [tests/frontend-visual-browser.mjs#text state](../tests/frontend-visual-browser.mjs)
+  - [tests/frontend-dom-runtime.py#Unresolved JD Learn ID reference](../tests/frontend-dom-runtime.py)
+- `UI-27/visual_03` — Compatibilità Cassiopeia, template indipendente, override e stile essenziale. CSS essenziale autonomo e scope limitato alle radici, token e override mantenuti; suite Joomla disposable installa un template indipendente, verifica Cassiopeia, override e opt-out WAM, mentre le fixture browser esercitano i tre modi. Accettazione dei template di produzione distinta.
+  - [component/media/css/essential.css#UI-04: functional safety layer](../component/media/css/essential.css)
+  - [tests/frontend-css-contract.py#UI-04: all installed views load the independent safety asset](../tests/frontend-css-contract.py)
+  - [tests/joo02-template-http.py#def install_template](../tests/joo02-template-http.py)
+  - [tests/joo02-template-http.py#essential_retained](../tests/joo02-template-http.py)
+  - [tests/frontend-visual-browser.mjs#['default', 'independent', 'essential']](../tests/frontend-visual-browser.mjs)
+  - [tests/frontend-visual-browser.mjs#host control isolation](../tests/frontend-visual-browser.mjs)
+- `UI-27/visual_04` — Gate automatici di regressione UI e fixture per 17 viste e layout alternativo; manuale distinto. Gate Chromium integra la matrice di fixture controllate con tutte le 17 radici registrate e il layout alternativo docente, più i contratti DOM/CSS e le regressioni HTTP Joomla esistenti. Il collaudo AC-154 resta da eseguire.
+  - [tests/frontend-visual-browser.mjs#Object.keys(fixtures).sort()](../tests/frontend-visual-browser.mjs)
+  - [tests/frontend-visual-browser.mjs#teacher/courses](../tests/frontend-visual-browser.mjs)
+  - [tests/curriculum-browser.mjs#await verifyFrontendVisual(browser)](../tests/curriculum-browser.mjs)
+  - [docs/FRONTEND_DOM_CONTRACTS_1.0.0.json#mailconsentrevoke](../docs/FRONTEND_DOM_CONTRACTS_1.0.0.json)
+  - [tests/frontend-css-contract.py#Visual-08 UI-26 native heading and token coverage](../tests/frontend-css-contract.py)
+  - [tests/joo02-template-http.py#def run(root, get, course_url)](../tests/joo02-template-http.py)

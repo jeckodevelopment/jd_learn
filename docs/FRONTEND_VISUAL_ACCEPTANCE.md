@@ -28,3 +28,6 @@ Per ciascuna vista: Cassiopeia nativo senza override, contenitore largo/medio/st
 
 ## Gate
 Ogni PR runtime: test contratti CSS/DOM/JS, build/check, CI standard PHP/MySQL e PHP/MariaDB e Chromium realmente eseguiti secondo CI_POLICY; full matrix quando richiesta. Non chiamare skipped un successo. Accettazione browser reale e manuale separata dallo stato implementativo. Registrare regressioni e correggerle prima dell'accettazione visiva; non trasformare funzionalità mancanti in test manuali. Prima del rilascio, riesaminare tutte le viste sul candidato effettivo.
+
+## Gate automatico Visual-09
+Le fixture controllate in `tests/frontend-visual-browser.mjs` coprono le 17 viste e `teacher/courses`, tre viewport e tre modalità (default, token indipendenti e solo essenziale). Il job Chromium è obbligatorio per i candidati runtime. Le regressioni Joomla HTTP esercitano template installati, override e contratti DOM; non si attribuisce alle fixture una conformità WCAG o un esito manuale. AC-154 resta in attesa.

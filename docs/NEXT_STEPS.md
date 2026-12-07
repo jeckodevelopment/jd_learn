@@ -1,4 +1,4 @@
-**Visual-08 — UI-25/26, candidata unica #1321:** verificare CI integrale dei sei criteri riconciliati. Dopo merge, procedere a Visual-09 (UI-27). Collaudo AC-152/153 separato insieme ai precedenti AC-135–151; Visual-07 integrata.
+**Visual-09 — UI-27, candidata unica #1322:** verificare CI integrale dei quattro criteri riconciliati e, dopo merge, passare al collaudo manuale AC-135–154 e agli altri residui della baseline. Visual-01–08 integrate; nessun esito manuale anticipato.
 
 **CORE-04/05/06 — PR #1311 candidata:** 7/7 criteri implementativi riconciliati. Verificare CI integrale del candidato e mantenere il collaudo manuale AC-49/61/123, AC-21/34, AC-20/62 separato; nessun esito nuovo anticipato.
 
