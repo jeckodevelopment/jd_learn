@@ -35,7 +35,7 @@ use Jlms\Component\Jlms\Administrator\Application\PathwayArtwork;
         <?php endif; ?>
     <p class="jlms-pathway-card__meta"><?=
         Text::sprintf('COM_JLMS_PATHWAY_VISIBLE_COURSE_COUNT', $this->courseCounts[(int) $item->id] ?? 0)
-        ?></p>
+    ?></p>
     <a class="jlms-pathway-card__action" href="<?= Route::_('index.php?option=com_jlms&view=pathway&id='
         . (int) $item->id) ?>"><?= Text::_('COM_JLMS_CATALOG_VIEW_PATHWAY') ?></a>
    </div>

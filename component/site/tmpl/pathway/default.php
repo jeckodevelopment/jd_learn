@@ -57,7 +57,7 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
        <img class="jlms-pathway-timeline__image" src="<?=
            $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $course['image'])))) ?>"
            alt="<?= $this->escape($course['image_alt']) ?>" loading="lazy" decoding="async">
-      <?php endif; ?>
+            <?php endif; ?>
       <h3 class="jlms-pathway-timeline__title"><a href="<?=
            Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course['id']) ?>"><?=
            $this->escape($course['title']) ?></a></h3>
