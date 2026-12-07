@@ -58,7 +58,8 @@ $profileUrl = Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $thi
  <?php endif; ?>
  <h2><?= Text::_('COM_JLMS_TEACHER_COURSES') ?></h2>
  <?php if ($this->showSearch) :
-        $filterAction = Route::_('index.php?option=com_jlms&view=teacher' . '&id=' . (int) $this->profile->id . ($compact ? '&layout=courses' : ''));
+        $filterAction = Route::_('index.php?option=com_jlms&view=teacher&id='
+            . (int) $this->profile->id . ($compact ? '&layout=courses' : ''));
         parse_str((string) parse_url(html_entity_decode($filterAction, ENT_QUOTES, 'UTF-8'), PHP_URL_QUERY), $route);
         ?>
   <form id="jlms-teacher-courses-filters" class="jlms-teacher-search" action="<?= $filterAction ?>" method="get">
@@ -75,7 +76,8 @@ $profileUrl = Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $thi
    <input type="hidden" name="lang" value="<?= $this->escape($route['lang']) ?>">
         <?php endif; ?>
    <label for="jlms-teacher-courses-search"><?= Text::_('COM_JLMS_CATALOG_SEARCH') ?></label>
-   <input id="jlms-teacher-courses-search" type="search" name="filter[search]" value="<?= $this->escape($this->search) ?>">
+   <input id="jlms-teacher-courses-search" type="search" name="filter[search]"
+       value="<?= $this->escape($this->search) ?>">
    <button class="jlms-button jlms-button--secondary" type="submit"><?= Text::_('JSEARCH_FILTER_SUBMIT') ?></button>
    <a href="<?= $filterAction ?>"><?= Text::_('JSEARCH_FILTER_CLEAR') ?></a>
   </form>
