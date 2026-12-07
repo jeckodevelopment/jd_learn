@@ -44,7 +44,8 @@ final class EditorialFieldValidation
             $definition = is_string($name) ? ($definitions[$name] ?? null) : null;
             // A historical revision may contain a field that is no longer
             // available. Do not write its old value into the current item.
-            if (!$definition || !in_array((int) $definition->access, $levels, true)
+            if (
+                !$definition || !in_array((int) $definition->access, $levels, true)
                 || !$actor->authorise('core.edit.value', 'com_jlms.field.' . (int) $definition->id)
             ) {
                 if ($strict) {
