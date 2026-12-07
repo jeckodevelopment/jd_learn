@@ -15,8 +15,20 @@ $base = 'index.php?option=com_jlms&view=lessonpreview&course_id=' . (int) $cours
     . '&lesson_id=' . (int) $lesson->id;
 ?>
 <article id="jlms-public-lesson-preview" class="jlms-course" data-course-id="<?= (int) $course->id ?>">
- <p class="alert alert-info"><?= Text::_('COM_JLMS_PUBLIC_PREVIEW_NOTICE') ?></p>
- <h1><?= $this->escape($lesson->title) ?></h1>
+ <header>
+  <p><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course->id) ?>">
+   <?= $this->escape($course->title) ?></a></p>
+  <p><?= Text::_('COM_JLMS_PUBLIC_PREVIEW_NOTICE') ?></p>
+  <h1><?= $this->escape($lesson->title) ?></h1>
+  <?php if (!empty($this->item['teachers'])) : ?>
+  <p><?= Text::_('COM_JLMS_TEACHERS') ?>:
+        <?php foreach ($this->item['teachers'] as $index => $teacher) : ?>
+            <?= $index ? ', ' : '' ?><a href="<?= Route::_('index.php?option=com_jlms&view=teacher&id='
+                . (int) $teacher['id']) ?>"><?= $this->escape($teacher['title']) ?></a>
+        <?php endforeach; ?>
+  </p>
+  <?php endif; ?>
+ </header>
  <div class="jlms-lesson__body"><?= $lesson->body /* Filtered when saved by the authoring service. */ ?></div>
  <?php if ($materials !== []) : ?>
  <section class="jlms-public-preview-materials"><h2><?= Text::_('COM_JLMS_PUBLIC_PREVIEW_MATERIALS') ?></h2>
@@ -40,6 +52,6 @@ $base = 'index.php?option=com_jlms&view=lessonpreview&course_id=' . (int) $cours
         <?php endif; ?>
  </section>
  <?php endif; ?>
- <p><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course
-     ->id) ?>"><?= Text::_('COM_JLMS_BACK_TO_COURSE') ?></a></p>
+ <footer><a class="btn btn-primary" href="<?= Route::_('index.php?option=com_jlms&view=course&id='
+     . (int) $course->id) ?>"><?= Text::_('COM_JLMS_BACK_TO_COURSE') ?></a></footer>
 </article>

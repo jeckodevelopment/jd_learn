@@ -22,7 +22,7 @@ assert "TeacherProfiles::current($this->db, $actor, $language, (int) $course->id
 assert "'teachers' => $publicTeachers" in service
 assert 'ResizeObserverClass' in js and 'observer.observe(classroom)' in js
 assert "matchMedia?.('(max-width: 48rem)')" in js
-assert "outline.hidden = !expanded" in js and "toggle.hidden = !compact" in js
+assert "outline.hidden = !expanded" in js and "toggle.hidden = false" in js
 assert 'aria-expanded' in js
 assert 'container: jlms-classroom / inline-size' in css
 assert '@container jlms-classroom (max-width: 48rem)' in css
@@ -49,3 +49,14 @@ assert 'task=video.playback' not in alt_section
 assert 'video_alternative' in service
 assert "in_array($entry->kind, ['text', 'document', 'audio'], true)" in service
 print('FE-03 classroom responsive outline and compatibility: OK')
+
+# Visual-03: both layouts preserve explicit collapse and public preview separation.
+assert 'grid-template-columns: minmax(0, 7fr) minmax(0, 3fr)' in css
+assert '[id="jlms-classroom-outline"][hidden] + [id="jlms-lesson-content"]' in css
+preview = (ROOT / "component/site/tmpl/lessonpreview/default.php").read_text()
+preview_model = (ROOT / "component/site/src/Model/LessonpreviewModel.php").read_text()
+assert "TeacherProfiles::current" in preview_model
+assert "$course->title" in preview and "COM_JLMS_BACK_TO_COURSE" in preview
+assert "attachment.publiclessonpreview" in preview
+for private_hook in ("lesson.complete", "video.playback", "enrollment_id", 'id="jlms-player"'):
+    assert private_hook not in preview, private_hook

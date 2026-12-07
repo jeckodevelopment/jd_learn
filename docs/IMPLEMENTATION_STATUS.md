@@ -1,4 +1,6 @@
-**Visual-02 — UI-09/UI-10, candidata #1315, 0.73.13-dev:** catalogo e scheda corso aggiornati secondo le specifiche approvate; 8/8 criteri software documentati nel candidato, CI completa e AC-136/137 ancora da verificare. UI-08 integrato (5/5); AC-135 separato.
+**Visual-03 — UI-11/UI-12, candidato in preparazione 0.73.14-dev:** programma aula a destra e richiudibile anche su desktop, anteprima con contesto corso/docenti pubblicabili e tipografia condivisa. Riconciliazione criteri, audit e CI completa ancora da concludere; AC-138/139 separati.
+
+**Visual-02 — UI-09/UI-10, integrata #1315, 0.73.13-dev:** catalogo e scheda corso aggiornati secondo le specifiche approvate; 8/8 criteri software documentati nel candidato, CI completa e AC-136/137 ancora da verificare. UI-08 integrato (5/5); AC-135 separato.
 
 **0.73.10-dev — CORE-04/05/06 (PR #1311 candidata):** PATCH compatibile. Riconciliazione software 7/7: CI #1306 verde in quattro combinazioni, 53 layout nativi, regressione persistenza override dopo upgrade, localizzazione dei 17 modelli email predefiniti (51 chiavi IT/EN per lingua) e delle etichette PDF con snapshot immutabile. I modelli email personalizzati restano invariati; solo i campi default identici al precedente testo italiano vengono convertiti in chiavi. Sviluppo documentato candidato 83,57% (645 implementati, 5 lacune, 113 non verificabili); collaudo manuale invariato 4,67%. CI del nuovo candidato richiesta prima del merge.
 

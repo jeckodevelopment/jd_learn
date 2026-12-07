@@ -100,9 +100,9 @@ try {
   const page=await browser.newPage({viewport:{width,height}});
   await page.goto(base+(narrow?'/classroom-narrow':'/classroom'));
   const toggle=page.locator('#jlms-classroom-outline-toggle'), outline=page.locator('#jlms-classroom-outline');
-  await page.waitForFunction(expected=>document.querySelector('#jlms-classroom-outline-toggle').hidden===!expected,compact);
+  await page.waitForFunction(expected=>document.querySelector('#jlms-classroom-outline-toggle').hidden===false && document.querySelector('#jlms-classroom-outline').hidden===expected,compact);
   assert.equal(await outline.isVisible(),!compact);checks++;
-  assert.equal(await toggle.isVisible(),compact);checks++;
+  assert.equal(await toggle.isVisible(),true);checks++;
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);checks++;
   if(compact){
    await toggle.focus();await toggle.press('Enter');assert.equal(await outline.isVisible(),true);checks++;
@@ -110,6 +110,12 @@ try {
    await toggle.press('Enter');assert.equal(await outline.isVisible(),false);checks++;
   }else{
    assert.equal(await outline.evaluate(node=>getComputedStyle(node).position),'sticky');checks++;
+   const content=page.locator('#jlms-lesson-content');
+   const expanded=await content.boundingBox();
+   assert.ok((await outline.boundingBox()).x > expanded.x);checks++;
+   await toggle.click();assert.equal(await outline.isVisible(),false);checks++;
+   assert.ok((await content.boundingBox()).width > expanded.width);checks++;
+   await toggle.click();assert.equal(await outline.isVisible(),true);checks++;
    await page.evaluate(()=>scrollTo(0,500));
    const rect=await outline.boundingBox();assert.ok(rect.y>=0&&rect.y<height);checks++;
    assert.equal(await outline.locator('a').last().isVisible(),true);checks++;

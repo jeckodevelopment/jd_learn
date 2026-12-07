@@ -8,6 +8,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\ItemModel;
 use Joomla\CMS\User\User;
 use Jlms\Component\Jlms\Administrator\Application\CurriculumService;
+use Jlms\Component\Jlms\Administrator\Application\TeacherProfiles;
 use Jlms\Component\Jlms\Site\Helper\PublicContentPreparation;
 
 final class LessonpreviewModel extends ItemModel
@@ -40,6 +41,7 @@ final class LessonpreviewModel extends ItemModel
                 $lessonId,
                 $app->getInput()->getInt('lesson_material_page', 0)
             );
-        return ['course' => $course, 'lesson' => $lesson, 'materials' => $materials];
+        $teachers = TeacherProfiles::current($this->getDatabase(), $actor, $app->getLanguage()->getTag(), $courseId);
+        return ['course' => $course, 'lesson' => $lesson, 'materials' => $materials, 'teachers' => $teachers];
     }
 }
