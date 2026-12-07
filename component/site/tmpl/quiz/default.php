@@ -77,7 +77,7 @@ $bestScoreSummary = $i['best']
   <h1><?= $this->escape($i['title']) ?></h1>
   <p><?= $this->escape($assessmentLabel) ?><?php if ($attempt) : ?>
    · <?= Text::_('COM_JLMS_QUIZ_ATTEMPT') ?> <?= (int) $attempt['number'] ?>
-        <?php endif; ?></p>
+     <?php endif; ?></p>
  </header>
  <section id="jlms-quiz-rules" class="jlms-card jlms-quiz-rules">
   <h2><?= Text::_('COM_JLMS_QUIZ_CONDITIONS') ?></h2>
@@ -126,7 +126,7 @@ $bestScoreSummary = $i['best']
             ?>
     <li><a href="<?= $this->escape($jumpUrl) ?>"
       data-jlms-quiz-jump="<?= (int) $question['id'] ?>">
-      <?= Text::_('COM_JLMS_QUIZ_QUESTION') ?> <?= (int) ($index + 1) ?>
+            <?= Text::_('COM_JLMS_QUIZ_QUESTION') ?> <?= (int) ($index + 1) ?>
       <span data-jlms-quiz-jump-state><?= Text::_($answerKey) ?></span></a></li>
         <?php endforeach; ?>
   </ol>
