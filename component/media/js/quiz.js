@@ -66,7 +66,42 @@ export function initialiseQuiz(options, document = globalThis.document, location
         return JSON.stringify(answers);
     };
     baseline = read();
-    const message = key => { status.textContent = labels[key] + (key === 'saved' ? ' ' + savedAt.toLocaleTimeString() : ''); };
+    const formatCount = (label, first, second) => label?.replace('%1$d', String(first)).replace('%2$d', String(second));
+    const refreshSummary = () => {
+        const answers = JSON.parse(read());
+        const values = Object.values(answers);
+        for (const jump of form.querySelectorAll('[data-jlms-quiz-jump]')) {
+            const answered = (answers[jump.dataset.jlmsQuizJump] ?? []).length > 0;
+            const state = jump.querySelector('[data-jlms-quiz-jump-state]');
+            if (state) state.textContent = answered ? labels.has_answer : labels.no_answer;
+            jump.setAttribute('data-jlms-answered', answered ? '1' : '0');
+        }
+        const total = values.length, answered = values.filter(value => value.length > 0).length;
+        const summary = document.getElementById('jlms-quiz-answered');
+        const unanswered = document.getElementById('jlms-quiz-unanswered');
+        if (summary) summary.textContent = formatCount(labels.answer_summary, answered, total);
+        if (unanswered) unanswered.textContent = formatCount(labels.unanswered_summary, total - answered, total);
+        return formatCount(labels.answer_summary, answered, total);
+    };
+    const message = key => {
+        status.textContent = labels[key] + (key === 'saved' ? ' ' + savedAt.toLocaleTimeString() : '');
+        status.setAttribute?.('data-jlms-state-display', key === 'saved' ? 'success' : key === 'saving' || key === 'dirty' ? 'warning' : 'error');
+    };
+    const changed = () => {
+        refreshSummary();
+        if (!halted && labels.dirty && read() !== baseline && !busy) message('dirty');
+    };
+    form.addEventListener('change', changed);
+    for (const jump of form.querySelectorAll('[data-jlms-quiz-jump]')) {
+        jump.addEventListener('click', event => {
+            const question = document.getElementById('jlms-quiz-question-' + jump.dataset.jlmsQuizJump);
+            if (!question) return;
+            event.preventDefault();
+            question.focus();
+            question.scrollIntoView({block: 'start'});
+        });
+    }
+    refreshSummary();
     const fail = error => {
         // An uncertain mutation stays immutable until retried; a confirmed rejection stops this tab.
         if ([400,401,403,404,409,413,422,429].includes(error.status)) {
@@ -135,7 +170,7 @@ export function initialiseQuiz(options, document = globalThis.document, location
             const payload = {attempt_id: attempt.id, revision: attempt.revision, mutation_id: uuid(), answers_json: answers};
             pending = {operation: submit ? 'submit' : 'save', payload};
             const data = await transport.send(pending.operation, pending.payload); pending = null; baseline = answers; applyTiming(data); savedAt = new Date(data.server_now * 1000);
-            message('saved');
+            message(!submit && labels.dirty && read() !== baseline ? 'dirty' : 'saved');
             if (submit || attempt.state !== 'open') reload();
             return true;
         } catch (error) { fail(error); return false; }
@@ -149,7 +184,8 @@ export function initialiseQuiz(options, document = globalThis.document, location
     };
     form.addEventListener('submit', async event => {
         event.preventDefault(); if (halted || submitted) return;
-        if (!globalThis.confirm(labels.confirm)) return;
+        const summary = refreshSummary();
+        if (!globalThis.confirm(summary ? summary + '\n\n' + labels.confirm : labels.confirm)) return;
         submitted = true;
         if (busy || pollBusy) { submitQueued = true; message('saving'); return; }
         if (!await save(true)) submitted = false;
@@ -162,13 +198,16 @@ export function initialiseQuiz(options, document = globalThis.document, location
         const question = button.closest('[data-question-id]');
         if (!question) return;
         for (const input of question.querySelectorAll('input[type="radio"], input[type="checkbox"]')) input.checked = false;
+        changed();
     });
     document.getElementById('jlms-quiz-start')?.addEventListener('click', async event => {
-        if (busy || halted) return; busy = true; event.currentTarget.disabled = true;
+        if (busy || halted) return;
+        const button = event.currentTarget;
+        busy = true; button.disabled = true; message('saving');
         try {
             pending ??= {operation: 'start', payload: {mutation_id: uuid()}};
             await transport.send(pending.operation, pending.payload); pending = null; reload();
-        } catch (error) { fail(error); event.currentTarget.disabled = halted; }
+        } catch (error) { fail(error); button.disabled = halted; }
         finally { busy = false; }
     });
     if (attempt?.state === 'open') message('saved');

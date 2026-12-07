@@ -1,3 +1,5 @@
+**0.73.16-dev — Visual-05 (PR #1318 candidata):** PATCH compatibile. Quiz con condizioni, navigazione per domanda, conteggio risposte e conferma esplicita, feedback di salvataggio, revisione autorizzata con marcature per opzione e storico. Nessuna modifica al motore, schema, ACL o regole di valutazione. Riconciliazione UI-17 4/4; CI e AC-144 distinti.
+
 **0.73.15-dev — Visual-04 (PR #1317 candidata):** PATCH compatibile. Dashboard con quattro contatori e ripresa contestuale, anteprime limitate; corsi con filtro e righe adattive, cover/docente autorizzati e attestati propri; attestati con illustrazione SVG locale e stati effettivi; preferenze native con feedback di consenso. Nessuna modifica schema o nuovo endpoint. Riconciliazione 13/13; CI e AC-140–143 separati.
 
 **0.73.14-dev — Visual-03 (candidato):** PATCH compatibile. Programma aula a destra, apertura e chiusura anche desktop; anteprima pubblica con corso e docenti autorizzati e tipografia leggibile. Nessuna modifica delle tipologie di anteprima autorizzate, tracciamento o ACL. Audit e collaudo distinti.

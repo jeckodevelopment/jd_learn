@@ -28,6 +28,11 @@ final class HtmlView extends BaseHtmlView
         foreach (['five_minutes','one_minute'] as $key) {
             $labels[$key] = Text::_(implode('_', ['COM','JLMS','QUIZ','WARNING',strtoupper($key)]));
         }
+        $labels['answer_summary'] = Text::_('COM_JLMS_QUIZ_ANSWER_SUMMARY');
+        $labels['unanswered_summary'] = Text::_('COM_JLMS_QUIZ_UNANSWERED_SUMMARY');
+        $labels['dirty'] = Text::_('COM_JLMS_QUIZ_DIRTY');
+        $labels['has_answer'] = Text::_('COM_JLMS_QUIZ_HAS_ANSWER');
+        $labels['no_answer'] = Text::_('COM_JLMS_QUIZ_NO_ANSWER');
         $labels['extended'] = Text::_('COM_JLMS_QUIZ_EXTEND_UPDATED');
         $labels['deadline'] = Text::_('COM_JLMS_QUIZ_EXTEND_DEADLINE');
         $labels['window'] = Text::_('COM_JLMS_LEARNING_WINDOW');

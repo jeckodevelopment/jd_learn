@@ -391,3 +391,7 @@ Il titolo della lezione bloccata resta visibile ma non è un link; lo stato dida
 ## Visual-04 — area personale
 
 Le radici `.jlms-learner-overview`, `.jlms-my-courses-view`, `.jlms-my-certificates-view` e `.jlms-preferences-view` usano il contenitore `jlms-learner` e i token condivisi. Il riepilogo usa `data-jlms-summary-count`, `data-jlms-resume-card`, `data-jlms-upcoming` e `data-jlms-recent-certificates`; le righe corso usano `data-jlms-progress-tabs`, `data-jlms-course-thumbnail`, `data-jlms-cover-placeholder`, `data-jlms-course-details` e `data-jlms-course-actions`. Restano disponibili ID, partial e override preesistenti. Attestati: illustrazione SVG neutra, griglia adattiva e azioni dal servizio proprietario. Preferenze: `data-jlms-consent-checkbox`, form e stato semantico; nessuna nuova operazione. CSS opzionale, markup e controlli nativi utilizzabili senza asset decorativi.
+
+## Quiz — navigazione e revisione
+
+Visual-05 mantiene i precedenti hook `#jlms-quiz-*`, `[data-question-id]` e `[data-jlms-quiz-clear]`. I nuovi `#jlms-quiz-navigation`, `#jlms-quiz-answered`, `#jlms-quiz-summary`, `#jlms-quiz-unanswered` e `[data-jlms-quiz-jump]` sono opzionali negli override legacy. Le ancore con focus sul fieldset non cambiano l'ordine del tentativo; lo stato locale delle risposte non è una conferma di salvataggio. `.jlms-quiz-option-review` con `data-jlms-state-display` e icona decorativa appare solo nel feedback consentito. Il timer e la valutazione restano server. CSS circoscritto alla vista; controlli nativi anche senza CSS grafico.

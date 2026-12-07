@@ -67,6 +67,7 @@ try:
  public='/index.php?option=com_jlms&view=quiz&id='+str(f['http_enrollment'])+'&lesson_id='+str(f['http_lesson'])+'&attempt_id='+str(f['http_attempt'])
  _,b,_=request(student,public);html=b.decode()
  expect('id="jlms-quiz-invalidated"'in html and 'id="jlms-quiz-submit"'not in html,'Learner view clearly distinguishes an invalidated attempt')
+ expect('class="jlms-quiz-option-review"' not in html,'UI-17: invalidated attempt exposes no grading markings')
  expect('HTTP_PRIVATE_CANCELLATION_REASON'not in html and 'PRIVATE_CORRECT_EXPLANATION'not in html,'Learner receives neither internal reasons nor invalidated grading feedback')
  config=None
  for script in re.findall(r'<script[^>]*>(.*?)</script>',html,re.S):

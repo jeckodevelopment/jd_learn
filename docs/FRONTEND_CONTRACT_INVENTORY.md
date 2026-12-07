@@ -17,7 +17,7 @@
 | I miei attestati | `mycertificates/default.php` | `#jlms-my-certificates-view` / `.jlms-my-certificates-view` | `dashboard/_certificates.php` | PR #510; collaudo Joomla pendente |
 | Preferenze personali | `preferences/default.php` | `#jlms-preferences-view` | `dashboard/_preferences.php` e servizio consenso esistente | Candidata FE-05; collaudo pendente |
 | Aula | `classroom/default.php` | `#jlms-classroom` | `.jlms-classroom-layout`, `.jlms-classroom-lesson`, `.jlms-material` | Implementato, redesign FE-03/04 |
-| Quiz | `quiz/default.php` | `#jlms-quiz` | `.jlms-quiz-question`, `.jlms-quiz-clear` | Implementato, flusso stabilizzato senza estensioni quiz |
+| Quiz | `quiz/default.php` | `#jlms-quiz` | `.jlms-quiz-question`, `.jlms-quiz-clear`, `.jlms-quiz-navigation`, `.jlms-quiz-option-review` | Visual-05: navigazione, riepilogo, stati e revisione autorizzata |
 | Docente | `teacher/default.php` | `#jlms-teacher-profile` | `#jlms-teacher-presentation`, `#jlms-teacher-courses` | Implementato |
 | Modifica docente | `teacheredit/default.php` | `#jlms-teacher-profile-form` | Campi Joomla native | Implementato |
 | Elenco docenti | `teachers/default.php` | `#jlms-teachers` | `.jlms-course-grid`, `.jlms-teacher-card` | Implementato FE-09; collaudo Joomla pendente |
@@ -41,7 +41,7 @@ I tre stati della revoca sono alternativi, non simultanei. L'anteprima non deve 
 | `lesson-progress.js` | `#jlms-lesson-progress-status`, `[data-jlms-lesson-state="{id}"]` (fallback legacy `#jlms-classroom-lesson-{id} > span`) | `classroom` | Stato aggiornato non visibile |
 | `audio-progress.js` | `#jlms-audio-player`, `#jlms-audio-progress-status` | `classroom` | Progressi audio/stato non funzionanti |
 | `video.js` | `#jlms-player`, `#jlms-player-status`, `#jlms-video-region`, `#jlms-video-speed[-control]`, `#jlms-video-language[-control]`, `#jlms-progress-meter` | `classroom` | Player/controlli/tracciamento compromessi |
-| `quiz.js` | `#jlms-quiz`, `#jlms-quiz-form`, `#jlms-quiz-status`, `#jlms-quiz-warning`, `#jlms-quiz-extension`, `#jlms-quiz-duration`, `#jlms-quiz-save`, `#jlms-quiz-start`, `#jlms-quiz-timer`, `[data-jlms-quiz-clear]` (fallback legacy `.jlms-quiz-clear`), `[data-question-id]` | `quiz` | Risposte, timer, salvataggio e feedback compromessi |
+| `quiz.js` | `#jlms-quiz`, `#jlms-quiz-form`, `#jlms-quiz-status`, `#jlms-quiz-warning`, `#jlms-quiz-extension`, `#jlms-quiz-duration`, `#jlms-quiz-save`, `#jlms-quiz-start`, `#jlms-quiz-timer`, `[data-jlms-quiz-clear]` (fallback legacy `.jlms-quiz-clear`), `[data-question-id]`, opzionali `[data-jlms-quiz-jump]`, `#jlms-quiz-answered`, `#jlms-quiz-unanswered` | `quiz` | Risposte, navigazione, timer, salvataggio e feedback autorizzato |
 
 Questa tabella è una **mappa delle dipendenze**, non autorizza a rinominare unilateralmente le stringhe. Attributi `data-` già esistenti come `data-enrollment-id`, `data-course-id`, `data-question-id` e `data-layout` restano contratti di compatibilità. La convenzione desiderata `data-jlms-*` è per **nuovi** hook; la migrazione dei legacy va fatta atomicamente insieme agli script e ai test.
 
