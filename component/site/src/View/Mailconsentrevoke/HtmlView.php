@@ -22,7 +22,12 @@ final class HtmlView extends BaseHtmlView
         $app->setHeader('Referrer-Policy', 'no-referrer', true);
         $app->setHeader('X-Robots-Tag', 'noindex, nofollow', true);
 
-        $this->completed = $app->input->getBool('done', false);
+        $session = $app->getSession();
+        $this->completed = $app->input->getBool('done', false)
+            && $session->get('com_jlms.mailconsent.revocation_completed', false) === true;
+        if ($app->input->getBool('done', false)) {
+            $session->remove('com_jlms.mailconsent.revocation_completed');
+        }
         $this->token = $this->completed ? '' : $app->input->get->getString('token', '');
         $this->canSubmit = !$this->completed && preg_match('/^[A-Za-z0-9_-]{40,50}$/', $this->token) === 1;
         $this->getDocument()->setTitle(Text::_('COM_JLMS_MAIL_CONSENT_LINK_TITLE'));

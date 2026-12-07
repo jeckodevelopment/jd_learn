@@ -10,8 +10,8 @@ Approvazione progettuale 6 dicembre 2026. Perimetro: 17 viste e layout alternati
 | Visual-04 (UI-13–16) | Dashboard, miei corsi, attestati, preferenze | Visual-01 (UI-08); [#1317](https://github.com/jeckodevelopment/jd_learn/pull/1317) integrata, 13 criteri software riconciliati |
 | Visual-05 (UI-17) | Quiz e stati del tentativo | Visual-03, contratti motore; [#1318](https://github.com/jeckodevelopment/jd_learn/pull/1318) integrata, 4 criteri software riconciliati |
 | Visual-06 (UI-18–21) | Percorsi e categorie | Visual-01/02; [#1319](https://github.com/jeckodevelopment/jd_learn/pull/1319) integrata, 12 criteri software riconciliati |
-| Visual-07 (UI-22–24) | Docenti, profilo, layout corsi, modifica docente | Visual-01/02; [#1320](https://github.com/jeckodevelopment/jd_learn/pull/1320) candidata unica, 9 criteri software riconciliati |
-| Visual-08 (UI-25/26) | Revoca consenso e consolidamento trasversale | Visual-01/04 |
+| Visual-07 (UI-22–24) | Docenti, profilo, layout corsi, modifica docente | Visual-01/02; [#1320](https://github.com/jeckodevelopment/jd_learn/pull/1320) integrata, 9 criteri software riconciliati |
+| Visual-08 (UI-25/26) | Revoca consenso e consolidamento trasversale | Visual-01/04; [#1321](https://github.com/jeckodevelopment/jd_learn/pull/1321) candidata unica, 6 criteri software riconciliati |
 | Visual-09 (UI-27) | Audit visuale e compatibilità, correzioni, accettazione finale | Lotti precedenti |
 
 Una PR coerente e revisionabile per lotto, eventuali suddivisioni motivate; priorità e mapping canonico da stabilire prima dei runtime. FE-01–FE-12 restano work item UX esistenti. Non introdurre funzionalità non approvate o rivendicare la chiusura di requisiti dalla sola documentazione.

@@ -111,3 +111,23 @@ print(f"FE-10 frontend inventory contracts: {len(roots)} views, {len(PAIRS)} JS 
 # Native behaviour hooks must remain present independently of legacy CSS/DOM fallbacks.
 for script, attr in [('lesson-progress.js', 'data-jlms-lesson-state'), ('quiz.js', 'data-jlms-quiz-clear')]:
     assert '[' + attr in (JS / script).read_text(encoding='utf-8'), (script, attr)
+
+# UI-25: distinguish successful POST from expired/used/malformed links.
+controller = (ROOT / "component/site/src/Controller/MailconsentController.php").read_text()
+view = (ROOT / "component/site/src/View/Mailconsentrevoke/HtmlView.php").read_text()
+revoke_link = controller.split("public function revokeLink()", 1)[1].split("public function revoke()", 1)[0]
+assert "!== 'POST'" in revoke_link and "checkToken('post', false)" in revoke_link
+assert "revokeByToken($token)" in revoke_link
+assert "($ok ? '&done=1' : '')" in revoke_link
+assert "set('com_jlms.mailconsent.revocation_completed', $ok)" in revoke_link
+assert "get('com_jlms.mailconsent.revocation_completed', false) === true" in view
+assert "remove('com_jlms.mailconsent.revocation_completed')" in view
+assert 'jlms-card jlms-mail-consent-revoke__panel' in revoke
+assert 'COM_JLMS_MAIL_CONSENT_LINK_SCOPE' in revoke
+assert 'COM_JLMS_MAIL_CONSENT_LINK_ALTERNATIVE' in revoke
+assert 'view=preferences' in revoke
+for locale in ('it-IT', 'en-GB'):
+    language = (ROOT / 'component/site/language' / locale / 'com_jlms.ini').read_text()
+    for key in ('COM_JLMS_MAIL_CONSENT_LINK_SCOPE', 'COM_JLMS_MAIL_CONSENT_LINK_ALTERNATIVE'):
+        assert key + '=' in language, (locale, key)
+print("Visual-08 UI-25 consent view source contracts: OK")

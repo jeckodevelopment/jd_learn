@@ -1,4 +1,6 @@
-**Visual-07 — UI-22–24, candidata #1320, 0.73.18-dev:** 9/9 criteri software documentati; docenti, profilo e layout corsi con card comuni, modifica frontend protetta. Minimo documentato candidato 83,69%; CI integrale e AC-149–151 separati.
+**Visual-08 — UI-25/26, candidata #1321, 0.73.19-dev:** 6/6 criteri software documentati; revoca sicura con pannello compatto, esiti distinti, alternative e coerenza trasversale. Minimo documentato candidato 84,55%; CI integrale e AC-152/153 separati.
+
+**Visual-07 — UI-22–24, integrata #1320, 0.73.18-dev:** 9/9 criteri software documentati; docenti, profilo e layout corsi con card comuni, modifica frontend protetta. Minimo documentato candidato 83,69%; CI integrale e AC-149–151 separati.
 
 **Visual-06 — UI-18–21, integrata #1319, 0.73.17-dev:** 12/12 criteri software documentati; percorsi e categorie, copertine, timeline, card condivise e conteggi autorizzati. Minimo documentato candidato 82,41%; CI integrale e AC-145–148 separati.
 
@@ -12,7 +14,7 @@
 
 **0.73.10-dev — CORE-04/05/06 (PR #1311 candidata):** PATCH compatibile. Riconciliazione software 7/7: CI #1306 verde in quattro combinazioni, 53 layout nativi, regressione persistenza override dopo upgrade, localizzazione dei 17 modelli email predefiniti (51 chiavi IT/EN per lingua) e delle etichette PDF con snapshot immutabile. I modelli email personalizzati restano invariati; solo i campi default identici al precedente testo italiano vengono convertiti in chiavi. Sviluppo documentato candidato 83,57% (645 implementati, 5 lacune, 113 non verificabili); collaudo manuale invariato 4,67%. CI del nuovo candidato richiesta prima del merge.
 
-**Versione sorgente corrente:** `0.73.18-dev` (candidata #1320). Visual-01–06 integrati; Visual-07 riconciliata, CI da concludere. AC-135–151 in attesa.
+**Versione sorgente corrente:** `0.73.19-dev` (candidata #1321). Visual-01–07 integrati; Visual-08 riconciliata, CI da concludere. AC-135–153 in attesa.
 
 **0.73.8-dev — CORE-04/05/06 (PR #1306 candidata):** PATCH compatibile. Le 34 descrizioni dei segnaposto email sono chiavi native IT/EN personalizzabili con Language Overrides; cinque descrizioni menu aggiunte nei cataloghi amministrativi e gate XML esteso anche alle opzioni non quotate. Test nativo di risoluzione di tutti i 53 layout distribuiti e prove HTTP di scheda corso/aula e lingua; nessuna modifica a schema, modelli email salvati o ACL. CORE-04 riconciliato 3/3; CORE-05/06 restano in verifica. CI completa e collaudo manuale distinti.
 

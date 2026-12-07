@@ -3708,3 +3708,7 @@ Stato: In attesa. Installare il pacchetto candidato su Joomla con Cassiopeia e u
 ## Visual-07 — UI-22–24 (AC-149–151)
 
 Stato: In attesa. AC-149: elenco docenti, titolo da menu, griglia 3/2/1, foto valida/mancante, iniziali, ricerca letterale, conteggi per ACL/lingua, paginazione e opzioni menu disabilitate. AC-150: profilo completo e layout corsi con avatar compatto, campi nativi autorizzati, nessuna duplicazione docente corrente, co-docenti pubblici, card condivisa e override, ricerca e paginazione, docente senza corsi. AC-151: account autorizzato e non autorizzato, foto corrente e campo media, alt, salvataggio, validazione, input conservato, annullamento e token CSRF; i campi amministrativi non sono modificabili da questo form. Cassiopeia e template alternativo, desktop/tablet/mobile, focus tastiera e zoom 200%. Registrare esiti e screenshot separati dalla CI.
+
+## Visual-08 — UI-25/26 (AC-152/153)
+
+Stato: In attesa. Come guest verificare GET non mutante, POST con CSRF, link valido/scaduto/usato/malformato, falso `done=1`, esito positivo e negativo, ritorno ai corsi e preferenze. Nessun dato personale o token nella destinazione; nessuna modifica alle iscrizioni. Su Cassiopeia e template alternativo verificare tutte le 17 viste e `teacher/courses` a 360/768/1280 px e con contenitore stretto: titoli, card, azioni, stati, spazi, override e stile essenziale, focus e ACL. Registrare esiti manuali separatamente.

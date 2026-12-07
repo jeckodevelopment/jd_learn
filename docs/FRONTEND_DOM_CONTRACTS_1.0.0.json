@@ -544,10 +544,17 @@
         "jlms-mail-consent-link-completed",
         "jlms-mail-consent-link-invalid",
         "jlms-mail-consent-revoke",
-        "jlms-mail-consent-revoke-form"
+        "jlms-mail-consent-revoke-form",
+        "jlms-mail-consent-revoke-title"
       ],
       "static_classes": [
+        "jlms-button",
+        "jlms-button--secondary",
+        "jlms-button--text",
+        "jlms-card",
         "jlms-mail-consent-revoke",
+        "jlms-mail-consent-revoke__navigation",
+        "jlms-mail-consent-revoke__panel",
         "jlms-state-icon"
       ]
     }
