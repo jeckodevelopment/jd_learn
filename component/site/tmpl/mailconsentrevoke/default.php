@@ -14,7 +14,7 @@ use Joomla\CMS\Router\Route;
   <?php if ($this->completed) : ?>
    <p id="jlms-mail-consent-link-completed" data-jlms-state-display="success">
     <span class="jlms-state-icon" aria-hidden="true"></span>
-    <?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_REVOKED') ?>
+        <?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_REVOKED') ?>
    </p>
   <?php elseif ($this->canSubmit) : ?>
    <p><?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_EXPLANATION') ?></p>
@@ -23,17 +23,17 @@ use Joomla\CMS\Router\Route;
      method="post"
      action="<?= Route::_('index.php?option=com_jlms&task=mailconsent.revokeLink', false) ?>">
     <input type="hidden" name="token" value="<?= $this->escape($this->token) ?>">
-    <?= HTMLHelper::_('form.token') ?>
+      <?= HTMLHelper::_('form.token') ?>
     <button type="submit" class="btn btn-primary"><?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_CONFIRM') ?></button>
    </form>
   <?php else : ?>
    <p id="jlms-mail-consent-link-invalid" data-jlms-state-display="warning">
     <span class="jlms-state-icon" aria-hidden="true"></span>
-    <?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_INVALID') ?>
+      <?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_INVALID') ?>
    </p>
    <p><?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_ALTERNATIVE') ?></p>
    <a class="jlms-button jlms-button--secondary" href="<?= Route::_('index.php?option=com_jlms&view=preferences') ?>">
-    <?= Text::_('COM_JLMS_MENU_PREFERENCES_TITLE') ?>
+      <?= Text::_('COM_JLMS_MENU_PREFERENCES_TITLE') ?>
    </a>
   <?php endif; ?>
   <div class="jlms-mail-consent-revoke__navigation">
