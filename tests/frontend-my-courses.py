@@ -45,3 +45,9 @@ for lang in ("it-IT", "en-GB"):
     assert ini.count("COM_JLMS_MENU_MYCOURSES_TITLE=") == 1
     assert ini.count("COM_JLMS_MENU_MYCOURSES_DESC=") == 1
 print("FE-05 standalone My Courses, shared cards, ACL, routing, menu and i18n: OK")
+
+# Visual-04: the filter resets paging, while pagination retains its validated state.
+assert "data-jlms-progress-tabs" in LAYOUT and 'aria-current="page"' in LAYOUT
+assert "setAdditionalUrlParam('filter', ['progress' => $this->progressFilter])" in VIEW
+assert "data-jlms-course-thumbnail" in SHARED and "data-jlms-cover-placeholder" in SHARED
+assert "readyCertificates" in VIEW and "certificate.download" in SHARED

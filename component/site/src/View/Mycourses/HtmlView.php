@@ -24,7 +24,7 @@ final class HtmlView extends BaseHtmlView
         $this->pagination = $this->get('Pagination');
         $this->progressForm = $this->getModel()->getProgressForm();
         $this->progressFilter = (string) $this->getModel()->getState('filter.progress', 'all');
-        $this->pagination->setAdditionalUrlParam('filter[progress]', $this->progressFilter);
+        $this->pagination->setAdditionalUrlParam('filter', ['progress' => $this->progressFilter]);
         $app = Factory::getApplication();
         $ids = array_column($this->items, 'id');
         $certificates = $app->bootComponent('com_jlms')->getCertificateService()

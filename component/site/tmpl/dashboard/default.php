@@ -20,13 +20,11 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
    <h2 id="jlms-summary-courses-title"><?= Text::_('COM_JLMS_MY_COURSES') ?></h2>
    <dl class="jlms-summary-stats">
         <?php foreach (['in_progress', 'not_started', 'completed'] as $state) : ?>
-    <div><dt><a href="<?= Route::_('index.php?option=com_jlms&view=mycourses&filter[progress]=' . $state) ?>"><?=
+    <div><dt><a href="<?= Route::_('index.php?option=com_jlms&view=mycourses&filter[progress]=' . $state . '&limitstart=0') ?>"><?=
         Text::_(implode('_', ['COM', 'JLMS', 'DASHBOARD', strtoupper($state)])) ?></a></dt>
         <dd><?= (int) $this->summary[$state] ?></dd></div>
         <?php endforeach; ?>
    </dl>
-   <a id="jlms-dashboard-my-courses-link"
-    href="<?= Route::_('index.php?option=com_jlms&view=mycourses') ?>"><?= Text::_('COM_JLMS_MY_COURSES') ?></a>
   </section>
   <section class="jlms-card jlms-my-course" aria-labelledby="jlms-summary-certificates-title">
    <h2 id="jlms-summary-certificates-title"><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></h2>
@@ -36,11 +34,8 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
         Text::_('COM_JLMS_MY_CERTIFICATES') ?></a>
   </section>
  </div>
-  <section class="jlms-dashboard-group" aria-labelledby="jlms-summary-preferences-title">
-   <h2 id="jlms-summary-preferences-title"><?= Text::_('COM_JLMS_PREFERENCES') ?></h2>
-   <a id="jlms-dashboard-preferences-link"
-    href="<?= Route::_('index.php?option=com_jlms&view=preferences') ?>"><?= Text::_('COM_JLMS_PREFERENCES') ?></a>
-  </section>
+   <a id="jlms-dashboard-my-courses-link"
+    href="<?= Route::_('index.php?option=com_jlms&view=mycourses') ?>"><?= Text::_('COM_JLMS_MY_COURSES') ?></a>
  <?php if ($this->summary['latest'] !== null) : ?>
         <?php $recent = $this->summary['latest']; ?>
   <section id="jlms-dashboard-latest" class="jlms-dashboard-group" aria-labelledby="jlms-dashboard-latest-title">
@@ -92,7 +87,7 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
     </li>
         <?php endforeach; ?>
    </ul>
-   <a href="<?= Route::_('index.php?option=com_jlms&view=mycourses&filter[progress]=not_started') ?>"><?=
+   <a href="<?= Route::_('index.php?option=com_jlms&view=mycourses&filter[progress]=not_started&limitstart=0') ?>"><?=
         Text::_('COM_JLMS_MY_COURSES') ?></a>
   </section>
  <?php endif; ?>
@@ -116,6 +111,11 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
 ) : ?>
   <p id="jlms-dashboard-empty"><?= Text::_('COM_JLMS_MY_TRAINING_EMPTY') ?></p>
  <?php endif; ?>
+  <section class="jlms-dashboard-group" aria-labelledby="jlms-summary-preferences-title">
+   <h2 id="jlms-summary-preferences-title"><?= Text::_('COM_JLMS_PREFERENCES') ?></h2>
+   <a id="jlms-dashboard-preferences-link"
+    href="<?= Route::_('index.php?option=com_jlms&view=preferences') ?>"><?= Text::_('COM_JLMS_PREFERENCES') ?></a>
+  </section>
  <a id="jlms-dashboard-catalog"
     href="<?= Route::_('index.php?option=com_jlms&view=courses') ?>"><?= Text::_('COM_JLMS_ALL_COURSES') ?></a>
 </section>

@@ -569,8 +569,7 @@
 :where(.jlms-learner-overview) [id="jlms-dashboard-summary"] > section:first-child {
   display: contents;
 }
-:where(.jlms-learner-overview) [id="jlms-summary-courses-title"],
-:where(.jlms-learner-overview) [id="jlms-dashboard-my-courses-link"] {
+:where(.jlms-learner-overview) [id="jlms-summary-courses-title"] {
   grid-column: 1 / -1;
 }
 :where(#jlms-dashboard) .jlms-summary-stats { display: contents; }
@@ -642,3 +641,5 @@
     :where(.jlms-my-certificates-view) .jlms-my-course-grid { grid-template-columns: minmax(0, 1fr); }
   }
 }
+
+:where(#jlms-dashboard) [data-jlms-cover-placeholder] { background: var(--jlms-color-cover, #e7edf0); }

@@ -244,10 +244,15 @@ final class DashboardService
                 if (!isset($presentations[$version])) {
                     $presentations[$version] = $presentation;
                     try {
-                        $details = CoursePresentation::fromSnapshot((string) $row->presentation_json);
+                        $details = CoursePresentation::fromSnapshot((string) ($row->presentation_json ?? ''));
                         $presentations[$version]['cover'] = (string) ($details['image'] ?? '');
                         $presentations[$version]['cover_alt'] = (string) ($details['image_alt'] ?? '');
-                        $teachers = TeacherProfiles::visible($this->db, $actor, $tag, (string) $row->presentation_json);
+                        $teachers = TeacherProfiles::visible(
+                            $this->db,
+                            $actor,
+                            $tag,
+                            (string) ($row->presentation_json ?? '')
+                        );
                         $presentations[$version]['teachers'] = array_map(static fn (array $teacher): array => [
                             'id' => (int) $teacher['id'], 'title' => (string) $teacher['title'],
                         ], $teachers);

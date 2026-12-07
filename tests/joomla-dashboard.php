@@ -176,6 +176,8 @@ dashExpect(count($rows) === 26, 'query selects only owner history');
 dashDenied(fn()=>$service->cards($other, 'en-GB', $rows), 404, 'projection rejects another owner rows');
 $cards = $read($owner);
 $byId = array_column($cards, null, 'id');
+dashExpect($byId[$completed]['cover'] === '' && $byId[$completed]['teachers'] === [],
+    'Visual-04: unavailable history does not expose presentation details');
 dashExpect($byId[$active]['learning_state'] === 'not_started' && $byId[$active]['access'] === 'available'
     && $byId[$active]['percent'] === 0, 'new enrollment status independent from access');
 dashExpect($byId[$completed]['learning_state'] === 'completed' && $byId[$completed]['access'] === 'expired'
@@ -381,6 +383,8 @@ dashExpect(
     'EDGE-14: denied template deletion preserves issued template snapshot'
 );
 dashExpect($certificates->listForStudent($other) === [], 'foreign learner has no access to another issued certificate');
+dashExpect($certificates->listForStudent($other, [$completed]) === [],
+    'Visual-04: explicitly selected enrollment still requires certificate ownership');
 dashDenied(fn()=>$certificates->download($other, $completed), 404, 'foreign certificate download denied');
 dashDenied(
     fn()=>$certificates->download(new \Joomla\CMS\User\User(), $completed),

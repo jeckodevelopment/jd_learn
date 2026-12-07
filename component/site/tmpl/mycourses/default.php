@@ -20,13 +20,14 @@ parse_str((string) parse_url(html_entity_decode($filterAction, ENT_QUOTES, 'UTF-
  </header>
  <nav data-jlms-progress-tabs aria-label="<?= $this->escape(Text::_('COM_JLMS_DASHBOARD_PROGRESS_FILTER')) ?>">
   <?php foreach (['all', 'not_started', 'in_progress', 'completed'] as $state) : ?>
-   <a href="<?= Route::_('index.php?option=com_jlms&view=mycourses&filter[progress]=' . $state) ?>"<?=
+   <a href="<?= Route::_('index.php?option=com_jlms&view=mycourses&filter[progress]=' . $state . '&limitstart=0') ?>"<?=
         $this->progressFilter === $state ? ' aria-current="page"' : '' ?>><?=
         Text::_(implode('_', ['COM', 'JLMS', 'DASHBOARD', strtoupper($state)])) ?></a>
   <?php endforeach; ?>
  </nav>
  <form id="jlms-dashboard-filters" method="get" action="<?= $filterAction ?>">
   <?= $this->progressForm->renderField('progress') ?>
+  <input type="hidden" name="limitstart" value="0">
   <input type="hidden" name="option" value="com_jlms"><input type="hidden" name="view" value="mycourses">
   <?php if (!empty($filterRoute['Itemid'])) : ?>
    <input type="hidden" name="Itemid" value="<?= (int) $filterRoute['Itemid'] ?>">
