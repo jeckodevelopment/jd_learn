@@ -535,6 +535,7 @@ $privacyDescriptionKeys = [
     'PLG_PRIVACY_JDLEARN_CAPABILITY_PROGRESS',
     'PLG_PRIVACY_JDLEARN_CAPABILITY_ATTEMPTS',
     'PLG_PRIVACY_JDLEARN_CAPABILITY_CERTIFICATES',
+    'PLG_PRIVACY_JDLEARN_CAPABILITY_LEARNING_HISTORY',
 ];
 $privacyDescriptions = array_map(static fn(string $key): string => Text::_($key), $privacyDescriptionKeys);
 $privacyLanguageFailure = static function () use ($app, $privacyTitle): string {
@@ -593,7 +594,7 @@ foreach ($privacyExportData as $contribution) {
 sort($privacyDomainNames);
 $expectedPrivacyDomainNames = ['jdlearn_answers', 'jdlearn_attempts', 'jdlearn_certificates'
     , 'jdlearn_course_announcement_consent', 'jdlearn_enrollments', 'jdlearn_enrollment_requests'
-    , 'jdlearn_mail_deliveries', 'jdlearn_progress'];
+    , 'jdlearn_mail_deliveries', 'jdlearn_progress', 'jdlearn_learning_history'];
 sort($expectedPrivacyDomainNames);
 if ($privacyDomainNames !== $expectedPrivacyDomainNames) {
     throw new \RuntimeException('JD Learn privacy export domains missing: ' . implode(', ', $privacyDomainNames));
@@ -601,6 +602,13 @@ if ($privacyDomainNames !== $expectedPrivacyDomainNames) {
 $privacyPlugin = new JdJdlearn((array) PluginHelper::getPlugin('privacy', 'jdlearn'));
 $privacyPlugin->setApplication($app);
 $privacyPlugin->setDatabase($db);
+$guestPrivacyExport = new ExportRequestEvent('onPrivacyExportRequest', [
+    'subject' => $privacyRequest, 'user' => new \Joomla\CMS\User\User(),
+]);
+$privacyPlugin->onPrivacyExportRequest($guestPrivacyExport);
+if ($guestPrivacyExport->getArgument('result', []) !== []) {
+    throw new \RuntimeException('CORE-08 guest identity must not produce JD Learn privacy domains.');
+}
 $privacyUserId = (int) $db->setQuery("SELECT id FROM #__users WHERE username='ciprivacyclean'")->loadResult();
 if (!$privacyUserId) {
     $privacyUser = new \Joomla\CMS\User\User();

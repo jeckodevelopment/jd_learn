@@ -20,11 +20,6 @@ ROOT = Path(__file__).resolve().parents[1]
 # reviewed against merged native Joomla / HTTP integration regressions.
 # format: source file, ((executable test, exact scenario marker), ...)
 CASES = {
-    "CORE-07/menu_matrix": (
-        "component/site/src/Controller/DisplayController.php",
-        ("tests/categories-http.py", "CORE-07: explicit menu Itemid selects the authorised English category"),
-        ("tests/joomla-categories.php", "native category and category-index menus in both languages"),
-    ),
     "CORE-11/content_events": (
         "component/site/src/Helper/PublicContentPreparation.php",
         ("tests/joomla-course-fields.php", "CORE-11: pre-event input and post-event HTML enforce the public allowlist"),
@@ -47,6 +42,17 @@ CASES = {
 }
 # Reconciled software criteria retain executable evidence; site QA remains separate.
 COMPLETED_CASES = {
+    "CORE-07/menu_matrix": (
+        "component/site/src/Controller/DisplayController.php",
+        ("tests/categories-http.py", "CORE-07: explicit menu Itemid selects the authorised English category"),
+        ("tests/joomla-categories.php", "native category and category-index menus in both languages"),
+    ),
+    "CORE-08/scope": (
+        "plugins/privacy/jdlearn/src/Extension/Jdlearn.php",
+        ("tests/joomla-preassignment.php", "CORE-08: detached history is no longer exported under the Joomla account"),
+        ("tests/joomla-preassignment.php", "CORE-08: removal releases the erased user's checkout"),
+        ("tests/joomla-smoke.php", "CORE-08 guest identity must not produce JD Learn privacy domains."),
+    ),
     "CORE-05/layout_coverage": (
         "component/media/css/site.css",
         ("tests/core05-native-override-loader.php", "CORE-05 native Joomla layout override verified"),
@@ -62,7 +68,6 @@ COMPLETED_CASES = {
 # CORE-23 software evidence is reconciled by PR #1244. Its real-plugin
 # acceptance remains site_and_external in the CORE service decisions ledger.
 SITE_EXTERNAL = {
-    "CORE-08/scope",
     "CORE-12/media_providers",
     "CORE-18/smtp",
     "CORE-22/release_updates",
@@ -107,8 +112,8 @@ def inspect(root: Path, cases: dict = CASES,
         errors.append("Historical residual ledger differs from the canonical CORE inventory")
     if set(cases) & set(external) or set(cases) | set(external) != set(expected):
         errors.append("Every pending CORE criterion must be assigned to development or site exactly once")
-    if len(cases) != 4 or len(external) != 4:
-        errors.append("Technical/site separation must be reviewed: expected 4/4")
+    if len(cases) != 3 or len(external) != 3:
+        errors.append("Technical/site separation must be reviewed: expected 3/3")
     if {x["id"] for x in criteria["requirements"]["SECDEV-02"]} != EXPECTED_SECDEV:
         errors.append("SECDEV-02 general criteria inventory drifted")
     if any(x["status"] != "unverifiable" for x in criteria["requirements"]["SECDEV-02"][:3]):
@@ -175,10 +180,10 @@ def self_test() -> None:
     failures, _ = inspect(ROOT)
     assert not failures, failures
     evidence = deepcopy(CASES)
-    evidence["CORE-07/menu_matrix"] = (
-        evidence["CORE-07/menu_matrix"][0],
-        ("tests/categories-http.py", "NONEXISTENT_CORE_ASSERTION"),
-        evidence["CORE-07/menu_matrix"][2],
+    evidence["CORE-11/content_events"] = (
+        evidence["CORE-11/content_events"][0],
+        ("tests/joomla-course-fields.php", "NONEXISTENT_CORE_ASSERTION"),
+        evidence["CORE-11/content_events"][2],
     )
     assert any("scenario missing" in x for x in inspect(ROOT, evidence)[0])
     evidence = deepcopy(CASES)

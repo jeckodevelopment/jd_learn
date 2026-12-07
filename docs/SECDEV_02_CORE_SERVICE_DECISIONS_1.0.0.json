@@ -214,27 +214,31 @@
       "service": "Associazioni multilingua",
       "decision": "native",
       "rationale": "Joomla mantiene lingua e associazioni editoriali; i progressi individuali restano distinti",
-      "remaining_verification": "Combinazioni menu, filtri e fallback",
+      "remaining_verification": "Collaudo manuale AC-20/48 di menu, filtri, associazioni e fallback nelle configurazioni effettive del sito.",
       "implementation_evidence": [
         "component/administrator/src/Model/CourseModel.php",
-        "tests/joomla-associations.php"
+        "tests/joomla-associations.php",
+        "tests/associations-http.py",
+        "tests/categories-http.py",
+        "docs/MULTILINGUAL.md"
       ],
       "automated_test_evidence": [
-        "tests/joomla-associations.php"
+        "tests/joomla-associations.php",
+        "tests/associations-http.py",
+        "tests/categories-http.py"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "menu_matrix"
-        ],
+        "reviewed_on": "2026-12-07",
+        "pending_criteria": [],
         "existing_automated_evidence": [
           "tests/joomla-associations.php",
           "tests/associations-http.py",
-          "tests/joomla-categories.php"
+          "tests/joomla-categories.php",
+          "tests/categories-http.py"
         ],
-        "acceptance_mode": "ci_plus_site",
-        "assessment": "partial_test_coverage",
-        "limitation": "Combinazioni menu, filtri e fallback"
+        "acceptance_mode": "code_complete_site_pending",
+        "assessment": "code_criteria_implemented",
+        "limitation": "Collaudo manuale AC-20/48 di menu, filtri, associazioni e fallback nelle configurazioni effettive del sito."
       }
     },
     {
@@ -242,26 +246,30 @@
       "service": "Privacy",
       "decision": "native_plus_domain",
       "rationale": "com_privacy orchestra richieste; il plugin JD Learn fornisce i dati del dominio didattico",
-      "remaining_verification": "Classi dati, export, cancellazione e conservazione su hosting",
+      "remaining_verification": "Collaudo AC-15/58/63, retention legale, backup e hosting reale sotto responsabilità del titolare.",
       "implementation_evidence": [
         "plugins/privacy/jdlearn/src/Extension/Jdlearn.php",
-        "tests/install-package.php"
+        "tests/install-package.php",
+        "tests/joomla-preassignment.php",
+        "docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md",
+        "docs/SEC_P3_DATA_INVENTORY_1.0.0.json"
       ],
       "automated_test_evidence": [
-        "tests/install-package.php"
+        "tests/install-package.php",
+        "tests/joomla-preassignment.php"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "scope"
-        ],
+        "reviewed_on": "2026-12-07",
+        "pending_criteria": [],
         "existing_automated_evidence": [
           "tests/joomla-smoke.php",
-          "tests/sec-p3-data-inventory.py"
+          "tests/sec-p3-data-inventory.py",
+          "tests/install-package.php",
+          "tests/joomla-preassignment.php"
         ],
         "acceptance_mode": "site_and_external",
-        "assessment": "partial_test_coverage",
-        "limitation": "Classi dati, export, cancellazione e conservazione su hosting"
+        "assessment": "code_criteria_implemented",
+        "limitation": "Collaudo AC-15/58/63, retention legale, backup e hosting reale sotto responsabilità del titolare."
       }
     },
     {

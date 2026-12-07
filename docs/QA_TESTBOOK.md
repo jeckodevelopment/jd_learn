@@ -1,3 +1,7 @@
+## CORE-07/08 — candidata #1323
+
+Stato: In attesa. AC-20/48: configurare menu corso e categorie IT/EN con Language Filter, verificare filtri, associazioni e ritorno in entrambe le direzioni con SEF attivo/disattivo, ruoli e livelli di accesso differenti. AC-15/58/63: con due iscritti esportare i rispettivi dati e note operative, verificare isolamento, rimozione/dissociazione e nuova esportazione, conservazione dello storico e blocchi di rimozione; documentare la policy di retention e backup del sito. Nessun esito manuale anticipato.
+
 ## Visual-02 — UI-09/UI-10 (AC-136/137)
 
 Stato: In attesa. Su Cassiopeia e template alternativo verificare menu con titolo personalizzato, ricerca vuota e attiva, filtri disattivati, paginazione e layout elenco/griglia, cover e avatar assenti, titoli lunghi, 360/768/1280 px e contenitori stretti. Nella scheda verificare docente collegato, cover senza ritaglio, campi nativi, pannello sticky e ordine mobile; ospite, accesso negato, iscrizione automatica/approvazione, inizio/ripresa/completato, anteprime autorizzate e assenza di contenuti privati. Registrare esiti e screenshot separatamente.

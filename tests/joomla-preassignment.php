@@ -653,6 +653,22 @@ $privacy = new \Jlms\Plugin\Privacy\Jdlearn\Extension\Jdlearn(
 $privacy->setApplication($app);
 $privacy->setDatabase($db);
 $request = new \Joomla\Component\Privacy\Administrator\Table\RequestTable($db);
+$historyCount = static function () use ($privacy, $request, $replacement): int {
+    $event = new \Joomla\CMS\Event\Privacy\ExportRequestEvent(
+        'onPrivacyExportRequest',
+        ['subject' => $request, 'user' => $replacement],
+    );
+    $privacy->onPrivacyExportRequest($event);
+    foreach ($event->getArgument('result', []) as $contribution) {
+        foreach ((array) $contribution as $domain) {
+            if ($domain->name === 'jdlearn_learning_history') {
+                return count($domain->getItems());
+            }
+        }
+    }
+    throw new \RuntimeException('CORE-08: missing learning history domain');
+};
+preExpect($historyCount() === 1, 'CORE-08: export includes only the new account manual enrolment note');
 $check = new \Joomla\CMS\Event\Privacy\CanRemoveDataEvent(
     "onPrivacyCanRemoveData",
     ["subject" => $request, "user" => $replacement],
@@ -662,7 +678,20 @@ $removal = new \Joomla\CMS\Event\Privacy\RemoveDataEvent(
     "onPrivacyRemoveData",
     ["subject" => $request, "user" => $replacement],
 );
+$previousCheckout = $db->setQuery(
+    "SELECT checked_out,checked_out_time FROM #__jlms_courses WHERE id=" . $course,
+)->loadAssoc();
+$update("jlms_courses", $course, ["checked_out" => $replacementId, "checked_out_time" => "2026-01-01 00:00:00"]);
 $privacy->onPrivacyRemoveData($removal);
+$releasedCheckout = $db->setQuery(
+    "SELECT checked_out,checked_out_time FROM #__jlms_courses WHERE id=" . $course,
+)->loadAssoc();
+preExpect(
+    $releasedCheckout["checked_out"] === null && $releasedCheckout["checked_out_time"] === null,
+    "CORE-08: removal releases the erased user's checkout",
+);
+$update("jlms_courses", $course, $previousCheckout);
+preExpect($historyCount() === 0, 'CORE-08: detached history is no longer exported under the Joomla account');
 $detached = $db->setQuery(
     "SELECT user_id,subject_key,completed_total FROM #__jlms_enrollments WHERE id=" . $newEnrollment,
 )->loadAssoc();

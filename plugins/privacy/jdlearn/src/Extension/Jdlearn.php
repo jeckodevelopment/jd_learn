@@ -36,6 +36,7 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
                 Text::_('PLG_PRIVACY_JDLEARN_CAPABILITY_PROGRESS'),
                 Text::_('PLG_PRIVACY_JDLEARN_CAPABILITY_ATTEMPTS'),
                 Text::_('PLG_PRIVACY_JDLEARN_CAPABILITY_CERTIFICATES'),
+                Text::_('PLG_PRIVACY_JDLEARN_CAPABILITY_LEARNING_HISTORY'),
                 Text::_('PLG_PRIVACY_JDLEARN_CAPABILITY_MAIL_CONSENT'),
             ],
         ]);
@@ -47,7 +48,8 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
 
         $user = $event->getUser();
 
-        if (!$user) {
+        // A guest or unresolved account is not a valid data subject.
+        if (!$user || (int) $user->id <= 0) {
             return;
         }
 
@@ -190,6 +192,42 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
             $mailDomain->addItem($this->createItemFromArray((array) $delivery));
         }
 
+        $historyDomain = $this->createDomain(
+            'jdlearn_learning_history',
+            'plg_privacy_jdlearn_domain_learning_history'
+        );
+        // Explicit allowlists: include the learner's operational notes and facts,
+        // not operator account IDs, claim tokens, mutation hashes or grading rules.
+        $historySources = [
+            ['manual_enrollments', 'enrollment_id', ['reason']],
+            ['enrollment_state_changes', 'enrollment_id', ['previous_status', 'target_status', 'reason']],
+            ['quiz_time_adjustments', 'enrollment_id', ['quiz_id', 'extra_seconds', 'reason']],
+            ['quiz_deadline_extensions', 'attempt_id', ['previous_deadline', 'new_deadline', 'reason']],
+            ['assessment_revisions', 'attempt_id', ['previous_score_points', 'result_score_points', 'reason']],
+        ];
+        foreach ($historySources as [$table, $relation, $fields]) {
+            $historyQuery = $db->createQuery()
+                ->select([
+                    $db->quoteName('h.id', 'record_id'), $db->quoteName('e.id', 'enrollment_id'),
+                    $db->quoteName('e.course_id'), $db->quoteName('e.course_version_id'),
+                    $db->quoteName('h.created_at'),
+                ])
+                ->from($db->quoteName('#__jlms_' . $table, 'h'));
+            foreach ($fields as $field) {
+                $historyQuery->select($db->quoteName('h.' . $field));
+            }
+            if ($relation === 'attempt_id') {
+                $historyQuery->innerJoin($db->quoteName('#__jlms_attempts', 'a') . ' ON a.id = h.attempt_id')
+                    ->innerJoin($db->quoteName('#__jlms_enrollments', 'e') . ' ON e.id = a.enrollment_id');
+            } else {
+                $historyQuery->innerJoin($db->quoteName('#__jlms_enrollments', 'e') . ' ON e.id = h.enrollment_id');
+            }
+            $historyQuery->where($db->quoteName('e.user_id') . ' = :userId')->bind(':userId', $user->id);
+            foreach ($db->setQuery($historyQuery)->loadObjectList() as $history) {
+                $historyDomain->addItem($this->createItemFromArray(['type' => $table] + (array) $history));
+            }
+        }
+
         $event->addResult([
             $enrollmentDomain,
             $requestDomain,
@@ -198,7 +236,8 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
             $answerDomain,
             $certificateDomain,
             $consentDomain,
-            $mailDomain
+            $mailDomain,
+            $historyDomain
         ]);
     }
 
@@ -355,6 +394,18 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
                         ->set($db->quoteName($actorColumn) . ' = NULL')
                         ->where($db->quoteName($actorColumn) . ' = ' . $userId))->execute();
                 }
+            }
+
+            // Release only checkouts held by the erased identity, not other editors.
+            $checkoutTables = [
+                '#__jlms_courses', '#__jlms_course_versions', '#__jlms_lessons',
+                '#__jlms_teachers', '#__jlms_pathways', '#__jlms_questions',
+            ];
+            foreach ($checkoutTables as $table) {
+                $db->setQuery($db->createQuery()->update($db->quoteName($table))
+                    ->set($db->quoteName('checked_out') . ' = NULL')
+                    ->set($db->quoteName('checked_out_time') . ' = NULL')
+                    ->where($db->quoteName('checked_out') . ' = ' . $userId))->execute();
             }
 
             $db->setQuery($db->createQuery()

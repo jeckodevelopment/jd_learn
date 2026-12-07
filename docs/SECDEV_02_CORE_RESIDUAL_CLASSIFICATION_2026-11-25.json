@@ -4,37 +4,8 @@
   "source_of_truth": "docs/FUNCTIONAL_CRITERIA_1.0.0.json",
   "note": "La classificazione non modifica gli status canonici. Mancanza di prova automatica non significa requisito non implementato; test su hosting, SMTP e provider terzi non sono sviluppo codice. Il criterio CORE-21/private_cache è stato promosso a implemented nella riconciliazione PR #1078 sulla base della matrice HTTP completa e CI; resta il collaudo hosting proxy/CDN. La PR candidata #1095 promuove CORE-04/record_acl nel registro canonico; il criterio non è più classificato come residuo di sviluppo/CI, mentre l’accettazione manuale resta pendente. CORE-03/cross_context è implementato nel perimetro CI dei principali contesti dopo test indipendenti di revoca del viewing access level; restano collaudi manuali su ruoli ulteriori, SEF e installazione di destinazione. CORE-14/index_acl è implementato nel perimetro del Finder Joomla dopo regressioni che attraversano gli eventi nativi e verificano i link indicizzati persistiti; resta l’accettazione Smart Search sul sito reale. La PR candidata #1101 completa la prova CORE-04/teacher_edit in CI standard; il criterio non è più un residuo tecnico, resta il collaudo manuale sul sito. CORE-10/teacher_scoping passa a implemented dopo la CI 4/4 della PR #1111; restano accettazione Joomla e Content History. CORE-16/all_entities is implemented and removed from the pending residual inventory by PR #1162; manual Joomla acceptance remains pending. CORE-23/event_contracts è riconciliato sul perimetro AC-77 dopo la PR #1243 e CI 4/4; collaudo di plugin terzi reali separato. CORE-19/idempotent_tasks riconciliato dopo CI 4/4 delle PR #1246 e #1249; cron e SMTP reali e accettazione manuale separati. CORE-13/all_routes riconciliato dopo le CI 4/4 delle PR #1251, #1252 e #1253; collaudo AC-68/124 sul sito reale separato. CORE-01/all_hierarchy e CORE-02/auth_variants riconciliati nella PR #1297 sul perimetro software nativo; gerarchia/ACL sul sito e MFA/provider reali restano accettazione separata.",
   "services_reviewed": 23,
-  "pending_criteria_reviewed": 8,
+  "pending_criteria_reviewed": 6,
   "criteria": [
-    {
-      "service": "CORE-07",
-      "criterion": "menu_matrix",
-      "label": "Tutti i filtri lingua e menu multilingua autorizzati",
-      "canonical_status": "unverifiable",
-      "acceptance_class": "developer_work_pending",
-      "implementation_finding": "no_additional_defect_confirmed",
-      "development_action": "Parametrizzare menu e associazioni per lingua, accesso, SEF e contesti didattici.",
-      "manual_action": "Collaudare menu IT/EN, URL diretti e fallback multilingua.",
-      "automated_evidence": [
-        "tests/joomla-associations.php",
-        "tests/associations-http.py",
-        "tests/joomla-categories.php"
-      ]
-    },
-    {
-      "service": "CORE-08",
-      "criterion": "scope",
-      "label": "Tutte le classi personali e tempi di conservazione",
-      "canonical_status": "unverifiable",
-      "acceptance_class": "site_external_only",
-      "implementation_finding": "no_additional_defect_confirmed",
-      "development_action": "Attendere policy di conservazione per classe dati; verificare export/rimozione solo dopo perimetro approvato.",
-      "manual_action": "Validare la policy del titolare, scadenze, download/rimozione su hosting reale.",
-      "automated_evidence": [
-        "tests/joomla-smoke.php",
-        "tests/sec-p3-data-inventory.py"
-      ]
-    },
     {
       "service": "CORE-11",
       "criterion": "content_events",

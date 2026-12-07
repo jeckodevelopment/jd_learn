@@ -119,6 +119,25 @@ try:
         target = next(a['href'] for a in Page(untranslated).links if a.get('_text', '').strip().startswith('Italiano'))
         _, fallback = get(target)
         expect('id="jlms-courses"' in fallback and 'id="jlms-course"' not in fallback, 'Missing translation uses native language home fallback')
+        # CORE-07: dedicated native course menus, in both switch directions.
+        for source_lang, target_lang, target_label in (('en', 'it', 'Italiano'), ('it', 'en', 'English')):
+            source_id = fixture[source_lang]
+            source_menu = fixture['course_menus'][source_lang]
+            target_menu = fixture['course_menus'][target_lang]
+            _, source_page = get('/index.php?option=com_jlms&view=course&id=' + str(source_id)
+                                 + '&lang=' + source_lang + '&Itemid=' + str(source_menu))
+            expect('id="jlms-course"' in source_page and 'itemid-' + str(source_menu) in source_page,
+                   'CORE-07 direct course menu preserves its native context')
+            switch = next((a['href'] for a in Page(source_page).links
+                           if a.get('_text', '').strip().startswith(target_label)), None)
+            expect(switch is not None, 'CORE-07 native reverse/forward switch exists')
+            _, destination = get(switch)
+            expect('id="jlms-course"' in destination
+                   and 'data-course-id="' + str(fixture[target_lang]) + '"' in destination
+                   and 'itemid-' + str(target_menu) in destination,
+                   'CORE-07 translated course uses the destination menu and resource')
+            expect('PRIVATE_TRANSLATION_BODY' not in destination,
+                   'CORE-07 translated menu does not disclose protected lesson content')
         teacher_url = ('/index.php?option=com_jlms&view=teacher&id='
             + str(fixture['teacher_en']) + '&lang=en')
         _, teacher_english = get(teacher_url)
