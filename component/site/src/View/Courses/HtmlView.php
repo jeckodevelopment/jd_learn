@@ -6,6 +6,7 @@ namespace Jlms\Component\Jlms\Site\View\Courses;
 
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Factory;
 use Jlms\Component\Jlms\Site\Helper\CatalogOptions;
 use Jlms\Component\Jlms\Site\Helper\CatalogPagination;
 
@@ -37,6 +38,8 @@ final class HtmlView extends BaseHtmlView
     public array $categories = [];
     public bool $showCover = true;
     public bool $showSummary = true;
+    public string $pageHeading = '';
+    public bool $filtersActive = false;
 
     public function display($tpl = null)
     {
@@ -98,7 +101,22 @@ final class HtmlView extends BaseHtmlView
             $this->cardPendingApprovals = [];
             $this->pagination = null;
         }
-        $this->getDocument()->setTitle(Text::_('COM_JLMS_COURSES'));
+        $menu = Factory::getApplication()->getMenu()->getActive();
+        $this->pageHeading = Text::_('COM_JLMS_COURSES');
+        if (
+            $menu && ($menu->query['option'] ?? '') === 'com_jlms'
+            && ($menu->query['view'] ?? '') === 'courses'
+        ) {
+            $heading = trim((string) $menu->getParams()->get('page_heading', ''));
+            $this->pageHeading = $heading !== '' ? $heading : (string) $menu->title;
+        }
+        $this->filtersActive = $this->showFilters && (
+            $this->search !== '' || $this->categoryChoice > 0 || $this->tagId > 0
+            || $this->difficulty !== '' || $this->duration !== '' || $this->available === '1'
+            || $this->teacherId > 0 || $this->pathwayId > 0 || $this->layout !== 'grid'
+            || ($this->showOrder && $this->order !== CatalogOptions::get('catalog_default_order'))
+        );
+        $this->getDocument()->setTitle($this->pageHeading);
         $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         parent::display($tpl);
     }

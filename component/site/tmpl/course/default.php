@@ -70,6 +70,7 @@ if ($canResume) {
             ? 'COM_JLMS_COURSE_BEGIN'
             : 'COM_JLMS_DASHBOARD_RESUME');
 }
+$publicLessonCount = array_sum(array_map('count', $this->item['lessons']));
 $completionDetails = $this->item['completion'] ?? null;
 $sequenceLabel = !empty($completionDetails) && $completionDetails['sequence_mode'] === 'sequential'
     ? 'COM_JLMS_COURSE_COMPLETION_SEQUENTIAL'
@@ -94,10 +95,39 @@ foreach ([1, 2, 3] as $position) {
       Route::_('index.php?option=com_jlms&view=category&id=' . (int) $course->catid) ?>"><?=
       $this->escape($course->category_title) ?></a>
  </header>
+ <?php if (!empty($this->item['teachers'])) :
+        ?><section id="jlms-course-teachers"><h2><?= Text::_('COM_JLMS_TEACHERS') ?></h2>
+        <?php foreach ($this->item['teachers'] as $teacher) :
+            ?><article id="jlms-course-teacher-<?=
+                (int) $teacher['id'] ?>" class="jlms-course-teacher">
+            <h3><a class="jlms-course-teacher__identity" href="<?=
+                Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?php
+            $teacherImage = (string) ($teacher['contact_image'] ?? '');
+if ($teacherImage === '' && (string) ($teacher['image'] ?? '') !== '') {
+    try {
+        $teacherImage = CourseArtwork::path((string) $teacher['image']);
+    } catch (\InvalidArgumentException $error) {
+        $teacherImage = '';
+    }
+}
+if ($teacherImage !== '') : ?>
+                <img class="jlms-teacher-avatar" src="<?= $this->escape(Uri::root() .
+                    implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
+    alt="" loading="lazy" decoding="async">
+<?php else : ?>
+                <span class="jlms-teacher-avatar jlms-teacher-avatar--fallback" aria-hidden="true"><?=
+                $this->escape(\Joomla\String\StringHelper::substr((string) $teacher['title'], 0, 1)) ?></span>
+<?php endif; ?>
+                <span><?= $this->escape($teacher['title']) ?></span></a></h3></article><?php
+        endforeach; ?></section><?php
+ endif; ?>
  <?php if (trim($fieldOutput[1]) !== '') :
         ?><div id="jlms-course-fields-after-title" class="jlms-course-fields"><?=
             $fieldOutput[1] /* Prepared and rendered by native com_fields layouts. */ ?></div><?php
  endif; ?>
+ <div id="jlms-course-layout" class="jlms-course-layout">
+
+ <div id="jlms-course-main" class="jlms-course-main">
  <?php if (!empty($presentation['image'])) : ?>
  <div id="jlms-course-cover" class="jlms-course-cover"><img src="<?= $coverImageSrc ?>"
     alt="<?= $this->escape($presentation['image_alt']) ?>" loading="lazy" decoding="async"></div>
@@ -110,9 +140,6 @@ foreach ([1, 2, 3] as $position) {
      Text::_('COM_JLMS_COURSE_PRESENTATION') ?></h2><p><?=
      nl2br($this->escape((string) $course->summary)) ?></p></section>
  <?php endif; ?>
- <div id="jlms-course-layout" class="jlms-course-layout">
-
- <div id="jlms-course-main" class="jlms-course-main">
  <?php if (!empty($presentation['description'])) : ?>
  <section id="jlms-course-description" class="jlms-course-description"><h2><?=
      Text::_('COM_JLMS_COURSE_DESCRIPTION') ?></h2><div><?=
@@ -131,22 +158,8 @@ foreach ([1, 2, 3] as $position) {
  endif; ?>
  </div>
  <div id="jlms-course-sidebar" class="jlms-course-sidebar"><div class="jlms-course-sidebar__inner">
- <?php if (!empty($presentation['difficulty']) || !empty($presentation['estimated_minutes'])) : ?>
- <section id="jlms-course-facts"><h2><?= Text::_('COM_JLMS_COURSE_FACTS') ?></h2><dl>
-        <?php if (!empty($presentation['difficulty'])) :
-            ?><dt><?= Text::_('COM_JLMS_COURSE_DIFFICULTY') ?></dt>
-            <dd id="jlms-course-difficulty"><?= Text::_($difficultyLabels[$presentation['difficulty']]) ?></dd><?php
-        endif; ?>
-        <?php if (!empty($presentation['estimated_minutes'])) :
-            ?><dt><?=
-                Text::_('COM_JLMS_COURSE_ESTIMATED_MINUTES') ?></dt><dd id="jlms-course-estimated-duration"><?=
-                Text::sprintf('COM_JLMS_COURSE_DURATION_VALUE', (int) $presentation['estimated_minutes']) ?></dd><?php
-        endif; ?>
- </dl></section>
- <?php endif; ?>
-
  <aside id="jlms-course-access" class="jlms-course-access"><p><?= $accessText ?></p><?php if ($this->isGuest) : ?>
-  <a id="jlms-course-login" href="<?= Route::_('index.php?option=com_users&view=login&return=' .
+  <a id="jlms-course-login" class="btn btn-primary" href="<?= Route::_('index.php?option=com_users&view=login&return=' .
     base64_encode('index.php?option=com_jlms&view=course&id=' .
     (int) $course->id)) ?>"><?= Text::_('COM_JLMS_LOGIN_TO_LEARN') ?></a>
                                                               <?php elseif ($this->enrollmentState !== null) : ?>
@@ -185,35 +198,42 @@ foreach ([1, 2, 3] as $position) {
                                                               <?php elseif ($this->hasContentAccess) :
                                                                     ?><p><?= $pendingLabel ?></p><?php
                                                               endif; ?></aside>
+ <section id="jlms-course-facts"><h2><?= Text::_('COM_JLMS_COURSE_FACTS') ?></h2><dl>
+        <?php if (!empty($presentation['difficulty'])) :
+            ?><dt><?= Text::_('COM_JLMS_COURSE_DIFFICULTY') ?></dt>
+            <dd id="jlms-course-difficulty"><?= Text::_($difficultyLabels[$presentation['difficulty']]) ?></dd><?php
+        endif; ?>
+        <?php if (!empty($presentation['estimated_minutes'])) :
+            ?><dt><?=
+                Text::_('COM_JLMS_COURSE_ESTIMATED_MINUTES') ?></dt><dd id="jlms-course-estimated-duration"><?=
+                Text::sprintf('COM_JLMS_COURSE_DURATION_VALUE', (int) $presentation['estimated_minutes']) ?></dd><?php
+        endif; ?>
+  <dt><?= Text::_('COM_JLMS_CURRICULUM') ?></dt>
+  <dd><?= Text::sprintf('COM_JLMS_COURSE_MODULE_COUNT', count($this->item['modules'])) ?>
+    · <?= Text::sprintf($publicLessonCount === 1 ? 'COM_JLMS_COURSE_LESSONS_1'
+        : 'COM_JLMS_COURSE_LESSONS_MORE', $publicLessonCount) ?></dd>
+ </dl></section>
+
+ <?php if (!empty($this->item['completion'])) :
+        $completion = $this->item['completion']; ?>
+ <section id="jlms-course-completion" aria-labelledby="jlms-course-completion-title">
+  <h2 id="jlms-course-completion-title"><?= Text::_('COM_JLMS_COURSE_COMPLETION_TITLE') ?></h2>
+        <?php if ($completion['mode'] === 'consultation') : ?>
+   <p id="jlms-course-completion-policy"><?= Text::_('COM_JLMS_CONSULTATION_COMPLETION_UNAVAILABLE') ?></p>
+        <?php else : ?>
+   <p id="jlms-course-completion-policy"><?= Text::_('COM_JLMS_COURSE_COMPLETION_ALL_REQUIRED') ?></p>
+   <p id="jlms-course-completion-sequence"><?= Text::_($sequenceLabel) ?></p>
+   <p id="jlms-course-completion-video"><?= $completionVideoLabel ?></p>
+   <p id="jlms-course-completion-certificate"><?= Text::_($certificateLabel) ?></p>
+            <?php if ($completion['certificate_planned']) :
+                ?>
+<p class="small" id="jlms-course-certificate-caveat"><?= Text::_('COM_JLMS_COURSE_CERTIFICATE_CONDITIONAL') ?></p><?php
+            endif; ?>
+        <?php endif; ?>
+ </section>
+ <?php endif; ?>
  </div></div>
  <div id="jlms-course-supplemental" class="jlms-course-supplemental">
- <?php if (!empty($this->item['teachers'])) :
-        ?><section id="jlms-course-teachers"><h2><?= Text::_('COM_JLMS_TEACHERS') ?></h2>
-        <?php foreach ($this->item['teachers'] as $teacher) :
-            ?><article id="jlms-course-teacher-<?=
-                (int) $teacher['id'] ?>" class="jlms-course-teacher">
-            <h3><a class="jlms-course-teacher__identity" href="<?=
-                Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?php
-            $teacherImage = (string) ($teacher['contact_image'] ?? '');
-if ($teacherImage === '' && (string) ($teacher['image'] ?? '') !== '') {
-    try {
-        $teacherImage = CourseArtwork::path((string) $teacher['image']);
-    } catch (\InvalidArgumentException $error) {
-        $teacherImage = '';
-    }
-}
-if ($teacherImage !== '') : ?>
-                <img class="jlms-teacher-avatar" src="<?= $this->escape(Uri::root() .
-                    implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
-    alt="" loading="lazy" decoding="async">
-<?php endif; ?>
-                <span><?= $this->escape($teacher['title']) ?></span></a></h3>
- <p><?= nl2br($this->escape($teacher['bio'])) ?></p><?php if ($teacher['website'] !== '') :
-        ?><a href="<?= $this->escape($teacher['website']) ?>"
-    rel="noopener noreferrer"><?= Text::_('COM_JLMS_TEACHER_WEBSITE') ?></a><?php
-    endif; ?></article><?php
-        endforeach; ?></section><?php
- endif; ?>
  <?php if (!empty($this->item['calendar'])) :
         $calendar = $this->item['calendar']; ?>
  <section id="jlms-course-calendar"><h2><?=
@@ -233,24 +253,6 @@ if ($teacherImage !== '') : ?>
         endforeach; ?></dl>
  <p><?= Text::_('COM_JLMS_CALENDAR_POLICY') ?></p></section><?php
  endif; ?>
- <?php if (!empty($this->item['completion'])) :
-        $completion = $this->item['completion']; ?>
- <section id="jlms-course-completion" aria-labelledby="jlms-course-completion-title">
-  <h2 id="jlms-course-completion-title"><?= Text::_('COM_JLMS_COURSE_COMPLETION_TITLE') ?></h2>
-        <?php if ($completion['mode'] === 'consultation') : ?>
-   <p id="jlms-course-completion-policy"><?= Text::_('COM_JLMS_CONSULTATION_COMPLETION_UNAVAILABLE') ?></p>
-        <?php else : ?>
-   <p id="jlms-course-completion-policy"><?= Text::_('COM_JLMS_COURSE_COMPLETION_ALL_REQUIRED') ?></p>
-   <p id="jlms-course-completion-sequence"><?= Text::_($sequenceLabel) ?></p>
-   <p id="jlms-course-completion-video"><?= $completionVideoLabel ?></p>
-   <p id="jlms-course-completion-certificate"><?= Text::_($certificateLabel) ?></p>
-            <?php if ($completion['certificate_planned']) :
-                ?>
-<p class="small" id="jlms-course-certificate-caveat"><?= Text::_('COM_JLMS_COURSE_CERTIFICATE_CONDITIONAL') ?></p><?php
-            endif; ?>
-        <?php endif; ?>
- </section>
- <?php endif; ?>
  <section id="jlms-course-outline"><h2><?= Text::_('COM_JLMS_CURRICULUM') ?></h2>
  <?php $moduleIndex = 0; foreach ($this->item['modules'] as $module) : ?>
   <details id="jlms-module-<?=

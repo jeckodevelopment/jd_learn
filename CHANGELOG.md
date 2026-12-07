@@ -1,3 +1,5 @@
+**0.73.13-dev — Visual-02:** PATCH di presentazione compatibile. Catalogo con titolo menu, filtri nativi richiudibili, cover 16:9 e azioni allineate; scheda corso con docente in testata, cover integra e pannello accesso/fatti/completamento. Preservati routing, ACL, form, override e programma pubblico. Verifiche automatiche e collaudo AC-136/137 separati.
+
 **0.73.12-dev — UI-08 (PR #1314 candidata):** PATCH compatibile. Indicatori decorativi di stato con etichette tradotte nelle viste native; sincronizzazione dopo riscontro del server in aula, fallback override e contratti preservati. Test DOM, CSS, JS e HTTP aggiornati; CI completa e collaudo Joomla distinti.
 
 **0.73.11-dev — Visual-01 / UI-08 (PR #1312 candidata):** PATCH compatibile. Base grafica condivisa delle viste native: token Joomla con fallback, schede, azioni, tipografia, form, avatar, progress e focus circoscritti al componente; preservati override, asset essenziale, DOM e JS. Nessun cambio schema o motore. Specifiche visuali delle singole viste restano lotti successivi; CI e collaudo manuale distinti.

@@ -121,6 +121,11 @@ window.addEventListener('load', () => {
         && avatarStyle.width === avatarStyle.height
         && avatarStyle.display === 'inline-grid';
     fallback.remove();
+    const disclosure = view.querySelector('.jlms-catalog-disclosure');
+    const activeDisclosure = disclosure && disclosure.open;
+    const cover = card.querySelector('.jlms-course-card__cover');
+    const coverRect = cover && cover.getBoundingClientRect();
+    const coverOk = !!coverRect && Math.abs(coverRect.width / coverRect.height - 16 / 9) < 0.03;
     const filter = view.querySelector('#jlms-catalog-search');
     filter.focus({preventScroll: true});
     const query = new URLSearchParams(location.search).get('filter[search]');
@@ -151,7 +156,7 @@ window.addEventListener('load', () => {
     hostControl.remove();
     const host = document.getElementById('joo02-sidebar');
     const alternate = !!document.getElementById('joo02-template');
-    const ok = primitiveOk && avatarOk && formOk && nativeOk && hostOk && view.scrollWidth <= view.clientWidth + 2
+    const ok = activeDisclosure && coverOk && primitiveOk && avatarOk && formOk && nativeOk && hostOk && view.scrollWidth <= view.clientWidth + 2
         && card.getBoundingClientRect().width <= view.clientWidth + 2
         && (!alternate || (style.color === 'rgb(18, 52, 86)'
             && cardStyle.backgroundColor === 'rgb(234, 241, 248)'
@@ -166,6 +171,36 @@ window.addEventListener('load', () => {
             && host && getComputedStyle(host).fontSize === '16px'));
     document.documentElement.setAttribute('data-joo02-browser', ok ? 'pass' : 'fail');
     document.documentElement.setAttribute('data-joo02-width', String(window.innerWidth));
+});
+</script>
+"""
+
+
+COURSE_BROWSER_PROBE = r"""
+<script>
+window.addEventListener('load', () => {
+    const view = document.getElementById('jlms-course');
+    const main = document.getElementById('jlms-course-main');
+    const sidebar = document.getElementById('jlms-course-sidebar');
+    const supplement = document.getElementById('jlms-course-supplemental');
+    const inner = sidebar.querySelector('.jlms-course-sidebar__inner');
+    const m = main.getBoundingClientRect();
+    const s = sidebar.getBoundingClientRect();
+    const o = supplement.getBoundingClientRect();
+    const wide = view.clientWidth > 55 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const layoutOk = wide
+        ? s.left >= m.right - 2 && m.width / (m.width + s.width) > 0.6
+            && getComputedStyle(inner).position === 'sticky'
+        : s.top >= m.bottom - 2 && o.top >= s.bottom - 2
+            && getComputedStyle(inner).position === 'static';
+    const cover = main.querySelector('#jlms-course-cover img');
+    const coverOk = !cover || getComputedStyle(cover).objectFit === 'contain';
+    const order = document.getElementById('jlms-course-access').compareDocumentPosition(
+        document.getElementById('jlms-course-outline')
+    ) & Node.DOCUMENT_POSITION_FOLLOWING;
+    const ok = layoutOk && coverOk && order && view.scrollWidth <= view.clientWidth + 2;
+    document.documentElement.dataset.joo02Browser = ok ? 'pass' : 'fail';
+    document.documentElement.dataset.joo02Width = String(window.innerWidth);
 });
 </script>
 """
@@ -226,6 +261,19 @@ def run(root, get, course_url):
                     verify(html, root_id, alternate)
                     checks += 1
                 template = TEMPLATE if alternate else "cassiopeia"
+                if os.environ.get("JLMS_JOO02_BROWSER") == "1":
+                    course_override = root / "templates" / template / "html/com_jlms/course/default.php"
+                    if course_override.exists():
+                        raise RuntimeError("Refusing to overwrite an existing course layout override")
+                    course_override.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(root / "components/com_jlms/tmpl/course/default.php", course_override)
+                    try:
+                        with course_override.open("a", encoding="utf-8") as stream:
+                            stream.write(COURSE_BROWSER_PROBE)
+                        course_page, _ = get(course_url)
+                        browser_probe(root, course_page)
+                    finally:
+                        course_override.unlink()
                 override = root / "templates" / template / "html/com_jlms/courses/default.php"
                 if override.exists():
                     raise RuntimeError("Refusing to overwrite an existing layout override")
@@ -245,10 +293,17 @@ def run(root, get, course_url):
                             "echo '<span id=\"joo02-essential-proof\" hidden></span>'; } ?>\n"
                             + BROWSER_PROBE
                         )
+                    _, initial = get(routes[0][0])
+                    if not re.search(r'<details class="jlms-catalog-disclosure">', initial):
+                        raise RuntimeError("Visual-02: default catalogue filters must be collapsed")
                     query = urlencode({"filter[search]": "Publication fixture"})
                     path = routes[0][0] + "&" + query
                     page_url, html = get(path)
                     verify(html, "jlms-courses", alternate)
+                    if not re.search(r'<details class="jlms-catalog-disclosure" open>', html):
+                        raise RuntimeError("Visual-02: active search must open catalogue filters")
+                    if 'id="jlms-catalog-clear-filters"' not in html:
+                        raise RuntimeError("Visual-02: active catalogue filters must be resettable")
                     if 'id="joo02-layout-proof"' not in html or "Publication fixture" not in html:
                         raise RuntimeError("Native override or catalog filter failed")
                     _, html = get(routes[0][0] + "&" + urlencode({"filter[search]": "SECRET_LESSON_BODY"}))

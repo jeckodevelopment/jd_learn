@@ -51,3 +51,13 @@ for css in ('[id="jlms-course-layout"]', "grid-template-areas: \"main sidebar\" 
             ":where(#jlms-course-outline) .jlms-module__summary:focus-visible"):
     assert css in STYLE, css
 print("FE-02 public course detail layout and protection contracts: OK")
+
+# Visual-02: native identity and cover precede the sidebar; the access form
+# appears once and comes before the public outline in reading order.
+assert VIEW.index('id="jlms-course-teachers"') < VIEW.index('id="jlms-course-layout"')
+assert VIEW.index('id="jlms-course-main"') < VIEW.index('id="jlms-course-cover"')
+assert VIEW.index('id="jlms-course-access"') < VIEW.index('id="jlms-course-facts"')
+assert VIEW.index('id="jlms-course-completion"') < VIEW.index('id="jlms-course-supplemental"')
+assert 'jlms-teacher-avatar--fallback' in VIEW
+assert 'COM_JLMS_COURSE_MODULE_COUNT' in VIEW
+assert 'object-fit: contain' in STYLE

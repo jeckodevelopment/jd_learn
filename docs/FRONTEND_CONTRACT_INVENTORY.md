@@ -90,3 +90,7 @@ La risoluzione dei quattro partial condivisi usa DashboardPartials::resolve; un 
 ## UI-08 — indicatori di stato condivisi
 
 Il markup nativo di catalogo, percorso, miei corsi, aula, quiz e revoca consenso usa `.jlms-state-icon` con `aria-hidden="true"` e `data-jlms-state-display` sul contenitore. Il testo tradotto rimane presente; `data-jlms-lesson-state` conserva la funzione originaria. Il contenitore grafico è opzionale negli override precedenti, e nessun nuovo ID è introdotto.
+
+## Visual-02 — catalogo e corso
+
+Il catalogo aggiunge `.jlms-catalog-disclosure` con summary e form GET nativo; gli ID dei filtri, reset, paginazione e delle schede sono invariati. `.jlms-teacher-avatar--fallback` è uno span decorativo con iniziale del nome pubblico già proiettato. La scheda mantiene tutti gli ID, ma sposta il gruppo docente prima della cover e il completamento nel pannello accesso/fatti; la biografia è consultabile nel profilo pubblico collegato. Nessuna duplicazione del form o nuova autorizzazione. I layout override preesistenti restano caricabili.

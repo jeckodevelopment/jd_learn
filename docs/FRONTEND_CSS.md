@@ -378,3 +378,7 @@ La mappa verificabile delle 17 viste pubbliche, dei relativi ID/classi statici e
 Il modulo GET del catalogo e quello della categoria preservano Itemid e lingua presenti nella rotta generata da Joomla, oltre al perimetro categoria già previsto. L'invio del filtro non deve cambiare il menu attivo o ampliare il perimetro ACL.
 
 La locandina facoltativa `#jlms-video-poster` usa un'immagine privata della lezione; il player la nasconde quando pronto senza coprire i controlli del provider.
+
+## Visual-02 — catalogo e scheda corso
+
+Il catalogo usa `.jlms-catalog-disclosure` con details/summary nativi, aperti in presenza di filtri attivi; menu, GET, paginazione e vista elenco sono conservati. La griglia resta adattiva 3/2/1; cover 16:9, avatar locali, azioni allineate. La scheda mantiene ID pubblici, titolo unico, docenti collegati, cover integra nella colonna principale e pannello laterale con accesso, fatti e completamento; su mobile l'ordine è introduzione, pannello, programma. Il ripristino filtri è disponibile ogni volta che una selezione non predefinita è attiva. Le iniziali sono decorative e la biografia è consultabile nel profilo docente collegato, senza duplicazione nella scheda. I conteggi della scheda sono limitati ai moduli e alle lezioni già proiettati dal programma pubblico; nel catalogo non si inventano conteggi non disponibili. I dati dei docenti provengono dalle proiezioni autorizzate. Nessun dato di lezione riservato è aggiunto.

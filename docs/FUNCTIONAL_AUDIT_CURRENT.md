@@ -2,10 +2,10 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **650**.
+- Implementati: **658**.
 - Mancanti con lacuna accertata: **5**.
 - Esaminati con esito non verificabile: **113**.
-- Da esaminare: **64**.
+- Da esaminare: **56**.
 
 Percentuale funzionale globale: **non determinabile**.
 Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti dall’esecuzione dei test e dall’accettazione manuale Joomla.
@@ -2526,3 +2526,62 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/quiz-attempts-http.py#UI-08: passed result](../tests/quiz-attempts-http.py)
   - [tests/joo02-template-http.py#const nativeOk](../tests/joo02-template-http.py)
   - [docs/FRONTEND_CSS.md#Indicatori di stato nativi](../docs/FRONTEND_CSS.md)
+- `UI-09/visual_01` — Titolo da menu, ricerca e filtri in accordion con parametri e paginazione Joomla. Il titolo visibile deriva dal menu courses attivo (page_heading o titolo), con fallback localizzato; disclosure nativa aperta per filtri effettivi. Form GET, parametri e paginazione preservati.
+  - [component/site/src/View/Courses/HtmlView.php#get('page_heading', '')](../component/site/src/View/Courses/HtmlView.php)
+  - [component/site/src/View/Courses/HtmlView.php#$this->filtersActive = $this->showFilters](../component/site/src/View/Courses/HtmlView.php)
+  - [component/site/tmpl/courses/default.php#jlms-catalog-disclosure](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/default.php#jlms-catalog-pagination](../component/site/tmpl/courses/default.php)
+  - [tests/frontend-catalog-options.py#Visual-02: native filter disclosure](../tests/frontend-catalog-options.py)
+  - [tests/joo02-template-http.py#active catalogue filters must be resettable](../tests/joo02-template-http.py)
+- `UI-09/visual_02` — Griglia 3/2/1 in funzione del contenitore e variante elenco preservata. La griglia esistente usa tre, due o una colonna secondo il contenitore, con fallback media query; modalità elenco preservata anche con cover disabilitata.
+  - [component/media/css/site.css#grid-template-columns: repeat(3, minmax(0, 1fr));](../component/media/css/site.css)
+  - [component/media/css/site.css#@container jlms-catalog (max-width: 63rem)](../component/media/css/site.css)
+  - [component/media/css/site.css#@container jlms-catalog (max-width: 37rem)](../component/media/css/site.css)
+  - [component/media/css/site.css#.jlms-course-card__content:only-child](../component/media/css/site.css)
+  - [component/site/tmpl/courses/default.php#jlms-course-grid--list](../component/site/tmpl/courses/default.php)
+  - [tests/frontend-catalog-options.py#container-name: jlms-catalog](../tests/frontend-catalog-options.py)
+- `UI-09/visual_03` — Schede con cover 16:9 o fallback, categoria, titolo, sintesi, docente e metadati disponibili. Copertina 16:9 o placeholder, categoria, titolo, sintesi configurabile, docente pubblico con foto o iniziale locale e durata/livello se disponibili. Nessun conteggio di lezioni inventato.
+  - [component/media/css/site.css#aspect-ratio: 16 / 9](../component/media/css/site.css)
+  - [component/site/tmpl/courses/default.php#jlms-course-card__cover-placeholder](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/default.php#jlms-course-card__category](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/default.php#jlms-course-card__summary](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/default.php#jlms-teacher-avatar--fallback](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/default.php#jlms-course-card__meta](../component/site/tmpl/courses/default.php)
+  - [tests/joo02-template-http.py#const coverOk](../tests/joo02-template-http.py)
+- `UI-09/visual_04` — CTA allineate e stati vuoti/filtri attivi; routing e ACL preservati. Azioni allineate tramite flex e margine automatico; reset presente per filtri attivi anche con risultati, gestione vuoto/errore e azioni autorizzate conservate.
+  - [component/media/css/site.css#margin-block-start: auto](../component/media/css/site.css)
+  - [component/site/tmpl/courses/default.php#jlms-catalog-clear-filters](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/default.php#jlms-catalog-empty](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/default.php#jlms-catalog-load-error](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/default.php#jlms-course-card__resume](../component/site/tmpl/courses/default.php)
+  - [tests/frontend-catalog-options.py#getCardEnrollmentStates($this->items)](../tests/frontend-catalog-options.py)
+  - [tests/joo02-template-http.py#Override changed protected search semantics](../tests/joo02-template-http.py)
+- `UI-10/visual_01` — Intestazione unica, docente e copertina intera, descrizione e metadati disponibili. Titolo corso unico, docenti pubblici collegati con avatar/fallback prima della cover, copertina intera nella colonna principale, descrizione e campi nativi. Biografia nel profilo collegato. Metadati e conteggi derivano dalla proiezione pubblica.
+  - [component/site/tmpl/course/default.php#jlms-course-title](../component/site/tmpl/course/default.php)
+  - [component/site/tmpl/course/default.php#jlms-course-teacher__identity](../component/site/tmpl/course/default.php)
+  - [component/site/tmpl/course/default.php#jlms-course-cover](../component/site/tmpl/course/default.php)
+  - [component/site/tmpl/course/default.php#jlms-course-description](../component/site/tmpl/course/default.php)
+  - [component/site/tmpl/course/default.php#$publicLessonCount = array_sum](../component/site/tmpl/course/default.php)
+  - [component/media/css/site.css#object-fit: contain](../component/media/css/site.css)
+  - [tests/http-smoke.py#Visual-02: assigned teacher identity](../tests/http-smoke.py)
+- `UI-10/visual_02` — Layout circa 70/30 con pannello sticky ove possibile e riordino mobile. Layout esistente circa 70/30 con pannello sticky, accesso e fatti/completamento laterali. Ordine DOM principale, sidebar e programma; media/container query per layout a colonna e viewport bassi.
+  - [component/media/css/site.css#grid-template-columns: minmax(0, 2.2fr) minmax(15rem, 1fr)](../component/media/css/site.css)
+  - [component/media/css/site.css#grid-template-areas: "main" "sidebar" "supplement"](../component/media/css/site.css)
+  - [component/site/tmpl/course/default.php#jlms-course-sidebar__inner](../component/site/tmpl/course/default.php)
+  - [tests/frontend-course-details.py#Visual-02: native identity](../tests/frontend-course-details.py)
+  - [tests/joo02-template-http.py#COURSE_BROWSER_PROBE](../tests/joo02-template-http.py)
+- `UI-10/visual_03` — CTA coerenti con accesso/iscrizione/progresso effettivi. Stati e azioni server già implementati: login, avvio/approvazione, inizio/ripresa/revisione, indisponibilità e finestra chiusa. Nessun cambiamento a CSRF, routing o ACL; CTA primaria anche per login.
+  - [component/site/tmpl/course/default.php#$canResume =](../component/site/tmpl/course/default.php)
+  - [component/site/tmpl/course/default.php#$resumeLabel =](../component/site/tmpl/course/default.php)
+  - [component/site/tmpl/course/default.php#jlms-course-login](../component/site/tmpl/course/default.php)
+  - [component/site/tmpl/course/default.php#jlms-start-form](../component/site/tmpl/course/default.php)
+  - [component/site/tmpl/course/default.php#jlms-enrollment-request-form](../component/site/tmpl/course/default.php)
+  - [component/site/tmpl/course/default.php#jlms-course-existing-unavailable](../component/site/tmpl/course/default.php)
+  - [tests/frontend-course-details.py#Existing enrollment flows](../tests/frontend-course-details.py)
+- `UI-10/visual_04` — Programma accordion e anteprime autorizzate senza fuga di contenuti. Programma pubblico con details/summary nativi, moduli e lezioni proiettati dal servizio, anteprime autorizzate e materiali pubblici. Nessun accesso aggiuntivo; test di proiezione senza contenuti privati conservati.
+  - [component/site/tmpl/course/default.php#jlms-course-outline](../component/site/tmpl/course/default.php)
+  - [component/site/tmpl/course/default.php#jlms-module__summary](../component/site/tmpl/course/default.php)
+  - [component/site/tmpl/course/default.php#$canPreviewLesson =](../component/site/tmpl/course/default.php)
+  - [component/administrator/src/Application/CatalogService.php#public function outline(](../component/administrator/src/Application/CatalogService.php)
+  - [tests/frontend-course-details.py#Public server projection](../tests/frontend-course-details.py)
+  - [tests/http-smoke.py#First published course is public with no lesson body leak](../tests/http-smoke.py)

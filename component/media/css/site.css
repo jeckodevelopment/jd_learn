@@ -46,7 +46,7 @@
   display: flex; flex-direction: column; min-width: 0; overflow: hidden;
   padding: 0; border-color: var(--jlms-color-border, color-mix(in srgb, currentColor 16%, transparent));
 }
-:where(#jlms-courses) .jlms-course-card__cover { width: 100%; aspect-ratio: 5 / 3; overflow: hidden; background:var(--jlms-color-cover); }
+:where(#jlms-courses) .jlms-course-card__cover { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background:var(--jlms-color-cover); }
 :where(#jlms-courses) .jlms-course-card__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 :where(#jlms-courses) .jlms-course-card__cover-placeholder {
   display: block; width: 100%; height: 100%;
@@ -122,7 +122,7 @@
 }
 @supports not (container-type: inline-size) {
   @media (max-width: 65rem) {
-    [id="jlms-course-layout"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "sidebar" "main"; }
+    [id="jlms-course-layout"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "sidebar" "supplement"; }
     :where(#jlms-course-sidebar) .jlms-course-sidebar__inner { position: static; }
   }
 }
@@ -440,3 +440,85 @@
 :where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) [data-jlms-state-display="active"] > .jlms-state-icon::before { content: "▶"; }
 :where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) [data-jlms-state-display="warning"] > .jlms-state-icon::before { content: "!"; }
 :where(#jlms-courses, #jlms-course, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category, #jlms-dashboard, #jlms-my-certificates-view, #jlms-preferences-view, #jlms-classroom, #jlms-quiz, #jlms-teacher-profile, #jlms-teacher-profile-form, #jlms-teachers, #jlms-public-lesson-preview, #jlms-mail-consent-revoke) [data-jlms-state-display="error"] > .jlms-state-icon::before { content: "×"; }
+
+/* Visual-02: course catalogue and detail, using the existing template tokens. */
+:where(#jlms-courses) .jlms-catalog-disclosure {
+  border: var(--jlms-border-width) solid var(--jlms-color-border, currentColor);
+  border-radius: var(--jlms-radius);
+  padding: .5rem 1rem;
+  margin-block: 1.25rem;
+}
+:where(#jlms-courses) .jlms-catalog-disclosure summary {
+  font-weight: var(--jlms-font-weight-strong);
+}
+:where(#jlms-courses) .jlms-catalog-disclosure form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: center;
+}
+:where(#jlms-courses) .jlms-catalog-disclosure form :is(select, input[type="search"]) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+:where(#jlms-courses) .jlms-catalog-disclosure button {
+  grid-column: 2;
+  justify-self: start;
+}
+@container jlms-catalog (max-width: 37rem) {
+  :where(#jlms-courses) .jlms-catalog-disclosure form { grid-template-columns: minmax(0, 1fr); }
+  :where(#jlms-courses) .jlms-catalog-disclosure button { grid-column: 1; }
+}
+:where(#jlms-courses) .jlms-course-card__action {
+  margin-block-start: auto;
+  align-self: stretch;
+}
+:where(#jlms-courses) .jlms-course-card__meta { margin-block-start: 0; }
+:where(#jlms-courses) .jlms-course-grid--list .jlms-course-card__summary {
+  grid-column: auto;
+  grid-row: auto;
+}
+:where(#jlms-courses) .jlms-course-grid--list .jlms-course-card {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+:where(#jlms-courses) .jlms-course-grid--list .jlms-course-card__content:only-child {
+  grid-column: 1 / -1;
+}
+@container jlms-catalog (max-width: 37rem) {
+  :where(#jlms-courses) .jlms-course-grid--list .jlms-course-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+:where(#jlms-course) [id="jlms-course-teachers"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-block: 1rem;
+}
+:where(#jlms-course) [id="jlms-course-teachers"] :is(h2, h3) {
+  margin: 0;
+  font-size: 1em;
+}
+:where(#jlms-course) [id="jlms-course-facts"],
+:where(#jlms-course) [id="jlms-course-completion"] {
+  padding: var(--jlms-card-padding, 1.25rem);
+  border: var(--jlms-border-width) solid var(--jlms-color-border, currentColor);
+  border-radius: var(--jlms-radius);
+}
+:where(#jlms-course) [id="jlms-course-access"] :is(.btn, button) {
+  display: flex;
+  width: 100%;
+}
+:where(#jlms-course) [id="jlms-course-cover"] img { object-fit: contain; }
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 41rem) {
+    :where(#jlms-courses) .jlms-course-grid--list .jlms-course-card,
+    :where(#jlms-courses) .jlms-catalog-disclosure form { grid-template-columns: minmax(0, 1fr); }
+    :where(#jlms-courses) .jlms-catalog-disclosure button { grid-column: 1; }
+  }
+}
+@media (max-height: 50rem) {
+  :where(#jlms-course-sidebar) .jlms-course-sidebar__inner { position: static; }
+}

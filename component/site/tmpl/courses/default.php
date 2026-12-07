@@ -11,7 +11,7 @@ use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
 ?>
 <section id="jlms-courses" class="jlms-catalog">
  <header id="jlms-catalog-header"><h1><?=
-     Text::_('COM_JLMS_COURSES') ?></h1><a id="jlms-catalog-categories" href="<?=
+     $this->escape($this->pageHeading) ?></h1><a id="jlms-catalog-categories" href="<?=
      Route::_('index.php?option=com_jlms&view=categories') ?>"><?=
      Text::_('COM_JLMS_CATEGORIES') ?></a> <a id="jlms-catalog-pathways" href="<?=
      Route::_('index.php?option=com_jlms&view=pathways') ?>"><?=
@@ -36,6 +36,8 @@ use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
                 $filterRoute
             );
             ?>
+ <details class="jlms-catalog-disclosure"<?= $this->filtersActive ? ' open' : '' ?>>
+  <summary><?= Text::_('COM_JLMS_CATALOG_FILTERS_HEADING') ?></summary>
  <form id="jlms-catalog-filters" method="get" action="<?= $filterAction ?>">
   <input type="hidden" name="option" value="com_jlms"><input type="hidden" name="view" value="courses">
             <?php if (!empty($filterRoute['Itemid'])) : ?>
@@ -128,8 +130,14 @@ use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
     ?><option value="<?= (int) $pathway->id ?>"<?= $this->pathwayId === (int) $pathway->id ? ' selected'
             : '' ?>><?= $this->escape($pathway->title) ?></option><?php
        endforeach; ?></select>
-  <button type="submit"><?= Text::_('COM_JLMS_CATALOG_APPLY') ?></button>
+  <button type="submit" class="btn btn-primary"><?= Text::_('COM_JLMS_CATALOG_APPLY') ?></button>
  </form>
+            <?php if ($this->filtersActive) : ?>
+  <p id="jlms-catalog-clear-filters"><a
+    href="<?= Route::_('index.php?option=com_jlms&view=courses' . ($this->categoryId ? '&catid=' .
+        (int) $this->categoryId : '')) ?>"><?= Text::_('COM_JLMS_CATALOG_CLEAR_FILTERS') ?></a></p>
+            <?php endif; ?>
+ </details>
      <?php endif; ?>
      <?php if ($this->categoryId) :
             ?><p id="jlms-category-filter"><?= Text::_('COM_JLMS_CATEGORY_FILTER_ACTIVE') ?> <a href="<?=
@@ -198,6 +206,9 @@ if ($teacherImage !== '') : ?>
         <img class="jlms-teacher-avatar" src="<?= $this->escape(Uri::root()
             . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
             alt="" loading="lazy" decoding="async">
+<?php else : ?>
+        <span class="jlms-teacher-avatar jlms-teacher-avatar--fallback" aria-hidden="true"><?=
+        $this->escape(\Joomla\String\StringHelper::substr((string) $teacher['title'], 0, 1)) ?></span>
 <?php endif; ?>
         <span><?= $this->escape((string) $teacher['title']) ?></span></a>
                 <?php endforeach; ?>
@@ -279,15 +290,6 @@ if ($teacherImage !== '') : ?>
      <?php endforeach; ?>
      <?php if (!$this->items) : ?>
   <p id="jlms-catalog-empty"><?= Text::_('COM_JLMS_NO_PUBLISHED_COURSES') ?></p>
-            <?php if (
-            $this->showFilters && ($this->search !== '' || $this->categoryChoice > 0 || $this
-                ->tagId > 0 || $this->difficulty !== '' || $this->duration !== '' || $this->available === '1'
-                || $this->teacherId > 0 || $this->pathwayId > 0)
-) : ?>
-   <p id="jlms-catalog-clear-filters"><a
- href="<?= Route::_('index.php?option=com_jlms&view=courses' . ($this->categoryId ? '&catid=' .
-    (int) $this->categoryId : '')) ?>"><?= Text::_('COM_JLMS_CATALOG_CLEAR_FILTERS') ?></a></p>
-            <?php endif; ?>
      <?php endif; ?>
  </div>
  <nav id="jlms-catalog-pagination"
