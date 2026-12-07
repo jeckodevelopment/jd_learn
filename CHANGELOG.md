@@ -1,4 +1,10 @@
-## 0.73.21-dev — CORE-12/14/15
+## 0.73.21-dev — CORE-18/20/21/12
+
+- Riconciliato CORE-20/native_completeness come implementato nel perimetro software 1.0.0; il gate collega prove Joomla/HTTP per toolbar, filtri, ordinamento, paginazione, programma e recupero dell’input.
+- CORE-12 è già riconciliato dalla PR #1325 e CORE-21 dal lavoro integrato #1078. CORE-18 mantiene l’accettazione SMTP reale in attesa; il ledger SECDEV-02 resta con due verifiche esterne, CORE-18/smtp e CORE-22/release_updates.
+- Nessuna modifica runtime/schema/versione. Collaudi Joomla e ambientali separati; dettagli in `docs/CORE_18_20_21_12_RECONCILIATION_2026-12-07.md`.
+
+**CORE-12/14/15 (PR #1325):**
 
 - Riconciliati i criteri software CORE-12/media_providers e CORE-15/native_workflow come implementati, sulla base di contratti provider, consegna protetta, transizioni native e regressioni Joomla. CORE-14/index_acl riallineato come completato nel perimetro software dopo i test sugli eventi Finder e sui link persistiti.
 - Aggiornati registro funzionale, CSV, dashboard, ledger SECDEV-02 e testbook; restano in attesa i collaudi manuali AC-02/67, AC-41/69 e AC-23/70 su Joomla/provider/hosting effettivi.

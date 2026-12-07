@@ -713,27 +713,36 @@
       "service": "Interfaccia admin",
       "decision": "native",
       "rationale": "Form, toolbar, lista, filtri e autorizzazioni Joomla; solo servizi di dominio aggiunti",
-      "remaining_verification": "Batch, errori e recupero input nei percorsi residui",
+      "remaining_verification": "Collaudo visuale, tastiera e ruoli sul template Joomla effettivo; le funzioni software nel perimetro AC sono coperte da regressioni CI.",
       "implementation_evidence": [
+        "component/administrator/src/Model/CoursesModel.php",
         "component/administrator/tmpl/course/edit.php",
-        "tests/joomla-courses-ui.php"
+        "tests/joomla-courses-ui.php",
+        "tests/courses-ui-http.py",
+        "tests/curriculum-builder-http.py",
+        "tests/quiz-authoring-http.py",
+        "tests/roster-http.py"
       ],
       "automated_test_evidence": [
-        "tests/joomla-courses-ui.php"
+        "tests/courses-ui-http.py",
+        "tests/curriculum-builder-http.py",
+        "tests/joomla-courses-ui.php",
+        "tests/quiz-authoring-http.py",
+        "tests/roster-http.py"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "native_completeness"
-        ],
+        "reviewed_on": "2026-12-07",
+        "pending_criteria": [],
         "existing_automated_evidence": [
+          "tests/courses-ui-http.py",
+          "tests/curriculum-builder-http.py",
           "tests/joomla-courses-ui.php",
-          "tests/joomla-teachers.php",
-          "tests/secdev02-core05-layout-inventory.py"
+          "tests/quiz-authoring-http.py",
+          "tests/roster-http.py"
         ],
-        "acceptance_mode": "ci_plus_site",
-        "assessment": "partial_test_coverage",
-        "limitation": "Batch, errori e recupero input nei percorsi residui"
+        "acceptance_mode": "code_complete_site_pending",
+        "assessment": "code_criteria_implemented",
+        "limitation": "Collaudo visuale, tastiera e ruoli sul template Joomla effettivo; le funzioni software nel perimetro AC sono coperte da regressioni CI."
       }
     },
     {

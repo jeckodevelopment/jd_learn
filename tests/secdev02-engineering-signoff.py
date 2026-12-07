@@ -16,16 +16,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Two independent checked scenarios for each remaining technical residual,
-# reviewed against merged native Joomla / HTTP integration regressions.
+# Checked scenarios for each remaining technical residual, reviewed against
+# merged native Joomla / HTTP integration regressions.
 # format: source file, ((executable test, exact scenario marker), ...)
-CASES = {
-    "CORE-20/native_completeness": (
-        "component/administrator/src/Model/CourseModel.php",
-        ("tests/joomla-courses-ui.php", "CORE-20: malformed admin filter and total fail closed: "),
-        ("tests/joomla-courses-ui.php", "CORE-20: clearing malformed filter restores valid list and total: "),
-    ),
-}
+CASES = {}
 # Reconciled software criteria retain executable evidence; site QA remains separate.
 COMPLETED_CASES = {
     "CORE-12/media_providers": (
@@ -90,6 +84,20 @@ COMPLETED_CASES = {
         ("tests/joomla-pathways.php", "CORE-15: rejected transition preserves states, revisions and course links"),
         ("tests/joomla-teachers.php", "CORE-03/04: unauthorised logged-in viewer cannot bulk restore teacher profiles"),
     ),
+    "CORE-20/native_completeness": (
+        "component/administrator/src/Model/CoursesModel.php",
+        ("tests/joomla-courses-ui.php", "CORE-20: malformed admin filter and total fail closed: "),
+        ("tests/joomla-courses-ui.php", "CORE-20: clearing malformed filter restores valid list and total: "),
+        ("tests/courses-ui-http.py", "Native selection toolbar exposes edit and programme"),
+        ("tests/courses-ui-http.py", "Native search, filters, sort and limit fields are present"),
+        ("tests/courses-ui-http.py", "Out-of-range pagination returns the last valid course page"),
+        ("tests/curriculum-builder-http.py", "Editable curriculum exposes a course-scoped add-module action in the Joomla toolbar"),
+        ("tests/curriculum-builder-http.py", "Validation failure preserves editor input"),
+        ("tests/quiz-authoring-http.py", "question bank applies combined search, state, category and language filters"),
+        ("tests/quiz-authoring-http.py", "restore returns to unpublished bank filter"),
+        ("tests/roster-http.py", "out-of-range roster pagination returns the last valid page"),
+        ("tests/roster-http.py", "native status filter"),
+    ),
     "CORE-05/layout_coverage": (
         "component/media/css/site.css",
         ("tests/core05-native-override-loader.php", "CORE-05 native Joomla layout override verified"),
@@ -148,8 +156,8 @@ def inspect(root: Path, cases: dict = CASES,
         errors.append("Historical residual ledger differs from the canonical CORE inventory")
     if set(cases) & set(external) or set(cases) | set(external) != set(expected):
         errors.append("Every pending CORE criterion must be assigned to development or site exactly once")
-    if len(cases) != 1 or len(external) != 2:
-        errors.append("Technical/site separation must be reviewed: expected 1/2")
+    if len(cases) != 0 or len(external) != 2:
+        errors.append("Technical/site separation must be reviewed: expected 0/2")
     if {x["id"] for x in criteria["requirements"]["SECDEV-02"]} != EXPECTED_SECDEV:
         errors.append("SECDEV-02 general criteria inventory drifted")
     if any(x["status"] != "unverifiable" for x in criteria["requirements"]["SECDEV-02"][:3]):
