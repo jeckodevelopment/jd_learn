@@ -4276,18 +4276,46 @@
       {
         "id": "media_providers",
         "label": "Provider media e separazione risorse protette in tutti i contesti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/COURSE_EDITOR.md",
-          "docs/VIDEO.md",
-          "component/administrator/src/Application/CoursePresentation.php"
+          "component/administrator/src/Application/CourseArtwork.php",
+          "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
+          "component/administrator/src/Infrastructure/ProtectedVideoStorage.php",
+          "component/site/src/Controller/MediaController.php",
+          "component/site/src/Controller/VideoController.php",
+          "libraries/jlms/src/Video/VideoProviderRegistry.php",
+          "libraries/jlms/src/Video/SourceNormalizer.php",
+          "plugins/jlmsvideo/youtube/src/Provider/Provider.php",
+          "plugins/jlmsvideo/vimeo/src/Provider/Provider.php",
+          "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php",
+          "plugins/jlmsvideo/html5/src/Provider/Provider.php",
+          "tests/run.php",
+          "tests/joomla-provider-lifecycle.php",
+          "tests/joomla-video.php",
+          "tests/materials-http.py",
+          "tests/html5-http.py",
+          "tests/video-http.py"
         ],
         "review": {
-          "reason": "Sono implementati provider media e presentazione protetta in alcuni flussi; le guide documentano ancora prerequisiti e prove reali dei provider, quindi non è dimostrata la separazione delle risorse protette in tutti i contesti.",
+          "reason": "Nel perimetro software 1.0.0, i quattro provider distribuiti hanno adapter distinti con normalizzazione e capability coerenti; Media Manager ammette immagini promozionali locali controllate; materiali e MP4 restano nella consegna protetta, senza URL diretti o riferimenti sensibili nell'aula. Regressioni su capability, installazione dei quattro provider, isolamento dei materiali riservati, controller video e reference non esposto in aula coprono il contratto. Provider cloud effettivamente configurati, account reali, hosting/proxy e configurazioni operative restano collaudo AC-02/67 e non codice mancante.",
           "references": [
-            "docs/COURSE_EDITOR.md#L1-L30",
-            "docs/VIDEO.md#L1-L23",
-            "component/administrator/src/Application/CoursePresentation.php#L1-L40"
+            "component/administrator/src/Application/CourseArtwork.php#L1",
+            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#L1",
+            "component/administrator/src/Infrastructure/ProtectedVideoStorage.php#L1",
+            "component/site/src/Controller/MediaController.php#L1",
+            "component/site/src/Controller/VideoController.php#L1",
+            "libraries/jlms/src/Video/VideoProviderRegistry.php#L1",
+            "libraries/jlms/src/Video/SourceNormalizer.php#L1",
+            "plugins/jlmsvideo/youtube/src/Provider/Provider.php#L1",
+            "plugins/jlmsvideo/vimeo/src/Provider/Provider.php#L1",
+            "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#L1",
+            "plugins/jlmsvideo/html5/src/Provider/Provider.php#L1",
+            "tests/run.php#provider does not claim capabilities for another provider source",
+            "tests/joomla-provider-lifecycle.php#all four extensions installed",
+            "tests/joomla-video.php#classroom never exposes reference",
+            "tests/materials-http.py#Promotional sheet exposes no protected file content or titles",
+            "tests/html5-http.py#descriptor uses a protected controller rather than a storage URL",
+            "tests/video-http.py#Authorised consent POST returns safe playback descriptor"
           ]
         }
       }
@@ -4379,18 +4407,35 @@
       {
         "id": "native_workflow",
         "label": "Transizioni e permessi per lezioni e tutte le entità editoriali",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/PUBLICATION.md",
           "component/administrator/src/Application/PublicationService.php",
-          "tests/joomla-publication.php"
+          "component/administrator/src/Infrastructure/WorkflowInstaller.php",
+          "component/administrator/src/Application/CurriculumService.php",
+          "component/administrator/src/Model/CourseModel.php",
+          "component/administrator/src/Model/TeacherModel.php",
+          "component/administrator/src/Model/PathwayModel.php",
+          "tests/joomla-publication.php",
+          "tests/joomla-pathways.php",
+          "tests/joomla-teachers.php",
+          "tests/joomla-categories.php"
         ],
         "review": {
-          "reason": "Il workflow nativo del corso applica transizioni con test Joomla; la richiesta copre anche lezioni e tutte le entità editoriali e relative autorizzazioni, una matrice più ampia non provata integralmente.",
+          "reason": "Il corso usa associazioni, transizioni e callback del Workflow Joomla; i moduli e le lezioni non hanno uno stato editoriale indipendente e seguono la versione del corso, con scritture bloccate durante la revisione. Docenti e percorsi hanno transizioni di stato native con core.edit.state, ACL per record, checkout e selezioni atomiche; le categorie mantengono gli stati e i permessi nativi Joomla. Le regressioni coprono transizione/revisione, mutazioni negate senza effetti, ACL selettiva e batch non validi. L'accettazione delle toolbar e delle configurazioni Workflow del sito reale resta AC-23/70.",
           "references": [
-            "docs/PUBLICATION.md#L27-L27",
-            "component/administrator/src/Application/PublicationService.php#L1-L40",
-            "tests/joomla-publication.php#L1-L30"
+            "component/administrator/src/Application/PublicationService.php#L1",
+            "component/administrator/src/Infrastructure/WorkflowInstaller.php#L1",
+            "component/administrator/src/Application/CurriculumService.php#L1",
+            "component/administrator/src/Model/CourseModel.php#L1",
+            "component/administrator/src/Model/TeacherModel.php#L1",
+            "component/administrator/src/Model/PathwayModel.php#L1",
+            "tests/joomla-publication.php#native workflow exposes a review transition for the course version",
+            "tests/joomla-publication.php#CORE-15: lesson writes are rejected without mutation while its course version is in review",
+            "tests/joomla-publication.php#CORE-15: programme writes are rejected without mutation while its course version is in review",
+            "tests/joomla-pathways.php#CORE-15: invalid transition rejected",
+            "tests/joomla-pathways.php#CORE-15: rejected transition preserves states, revisions and course links",
+            "tests/joomla-teachers.php#CORE-03/04: unauthorised logged-in viewer cannot bulk restore teacher profiles",
+            "tests/joomla-categories.php#L1"
           ]
         }
       }

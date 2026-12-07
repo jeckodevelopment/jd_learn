@@ -1,3 +1,5 @@
+> **Aggiornamento 7 dicembre 2026:** il riepilogo storico sottostante fotografa la revisione iniziale del 25 novembre. Per lo stato corrente dei lotti CORE-12, CORE-14 e CORE-15 fare riferimento alla [riconciliazione implementativa candidata #1325](CORE_12_14_15_RECONCILIATION_2026-12-07.md) e al registro SECDEV-02 aggiornato; i collaudi manuali/ambientali indicati restano pendenti.
+
 # SECDEV-02 — Audit di chiusura (25 novembre 2026)
 
 ## Decisione di accettazione

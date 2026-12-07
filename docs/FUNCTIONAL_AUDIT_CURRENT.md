@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **717**.
+- Implementati: **719**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **110**.
+- Esaminati con esito non verificabile: **108**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -121,14 +121,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PRI-03/no_external_telemetry` — Verifica globale dei tracciamenti esterni e poster remoti. La documentazione dei video applica consenso e caricamento differito degli SDK in contesti coperti, ma richiede ancora test reali su provider, CSP e consenso; una verifica globale di tutti i poster e tracciamenti esterni non è attestata.
   - [docs/VIDEO.md#L23-L23](../docs/VIDEO.md#L23-L23)
   - [docs/QA_TESTBOOK.md#L579-L579](../docs/QA_TESTBOOK.md#L579-L579)
-- `CORE-12/media_providers` — Provider media e separazione risorse protette in tutti i contesti. Sono implementati provider media e presentazione protetta in alcuni flussi; le guide documentano ancora prerequisiti e prove reali dei provider, quindi non è dimostrata la separazione delle risorse protette in tutti i contesti.
-  - [docs/COURSE_EDITOR.md#L1-L30](../docs/COURSE_EDITOR.md#L1-L30)
-  - [docs/VIDEO.md#L1-L23](../docs/VIDEO.md#L1-L23)
-  - [component/administrator/src/Application/CoursePresentation.php#L1-L40](../component/administrator/src/Application/CoursePresentation.php#L1-L40)
-- `CORE-15/native_workflow` — Transizioni e permessi per lezioni e tutte le entità editoriali. Il workflow nativo del corso applica transizioni con test Joomla; la richiesta copre anche lezioni e tutte le entità editoriali e relative autorizzazioni, una matrice più ampia non provata integralmente.
-  - [docs/PUBLICATION.md#L27-L27](../docs/PUBLICATION.md#L27-L27)
-  - [component/administrator/src/Application/PublicationService.php#L1-L40](../component/administrator/src/Application/PublicationService.php#L1-L40)
-  - [tests/joomla-publication.php#L1-L30](../tests/joomla-publication.php#L1-L30)
 - `CORE-18/smtp` — Verifica SMTP e personalizzazioni tradotte su tutti gli eventi. La coda e i modelli nativi sono integrati e CI esercita la logica locale; la verifica SMTP, le personalizzazioni tradotte e la consegna per ogni evento richiedono collaudi Joomla/SMTP esplicitamente pendenti.
   - [docs/MAIL_TEMPLATES.md#L13-L13](../docs/MAIL_TEMPLATES.md#L13-L13)
   - [docs/MAIL_SCHEDULER_SETUP.md#L17-L17](../docs/MAIL_SCHEDULER_SETUP.md#L17-L17)
@@ -1052,6 +1044,24 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-teachers.php#L1](../tests/joomla-teachers.php#L1)
   - [tests/joomla-categories.php#L1](../tests/joomla-categories.php#L1)
   - [tests/joomla-pathways.php#L1](../tests/joomla-pathways.php#L1)
+- `CORE-12/media_providers` — Provider media e separazione risorse protette in tutti i contesti. Nel perimetro software 1.0.0, i quattro provider distribuiti hanno adapter distinti con normalizzazione e capability coerenti; Media Manager ammette immagini promozionali locali controllate; materiali e MP4 restano nella consegna protetta, senza URL diretti o riferimenti sensibili nell'aula. Regressioni su capability, installazione dei quattro provider, isolamento dei materiali riservati, controller video e reference non esposto in aula coprono il contratto. Provider cloud effettivamente configurati, account reali, hosting/proxy e configurazioni operative restano collaudo AC-02/67 e non codice mancante.
+  - [component/administrator/src/Application/CourseArtwork.php#L1](../component/administrator/src/Application/CourseArtwork.php#L1)
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#L1](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#L1)
+  - [component/administrator/src/Infrastructure/ProtectedVideoStorage.php#L1](../component/administrator/src/Infrastructure/ProtectedVideoStorage.php#L1)
+  - [component/site/src/Controller/MediaController.php#L1](../component/site/src/Controller/MediaController.php#L1)
+  - [component/site/src/Controller/VideoController.php#L1](../component/site/src/Controller/VideoController.php#L1)
+  - [libraries/jlms/src/Video/VideoProviderRegistry.php#L1](../libraries/jlms/src/Video/VideoProviderRegistry.php#L1)
+  - [libraries/jlms/src/Video/SourceNormalizer.php#L1](../libraries/jlms/src/Video/SourceNormalizer.php#L1)
+  - [plugins/jlmsvideo/youtube/src/Provider/Provider.php#L1](../plugins/jlmsvideo/youtube/src/Provider/Provider.php#L1)
+  - [plugins/jlmsvideo/vimeo/src/Provider/Provider.php#L1](../plugins/jlmsvideo/vimeo/src/Provider/Provider.php#L1)
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#L1](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#L1)
+  - [plugins/jlmsvideo/html5/src/Provider/Provider.php#L1](../plugins/jlmsvideo/html5/src/Provider/Provider.php#L1)
+  - [tests/run.php#provider does not claim capabilities for another provider source](../tests/run.php)
+  - [tests/joomla-provider-lifecycle.php#all four extensions installed](../tests/joomla-provider-lifecycle.php)
+  - [tests/joomla-video.php#classroom never exposes reference](../tests/joomla-video.php)
+  - [tests/materials-http.py#Promotional sheet exposes no protected file content or titles](../tests/materials-http.py)
+  - [tests/html5-http.py#descriptor uses a protected controller rather than a storage URL](../tests/html5-http.py)
+  - [tests/video-http.py#Authorised consent POST returns safe playback descriptor](../tests/video-http.py)
 - `CORE-13/all_routes` — Route docenti, breadcrumb e accessi diretti con associazioni lingua. Nel perimetro software AC-68 e AC-124, le voci menu native, il router e il contesto delle viste secondarie sono coperti dalle regressioni SEF/non-SEF; i filtri GET conservano Itemid e lingua. I due layout docente sono distinti per ID e layout, il selettore lingua conserva il layout e verifica la visibilità delle traduzioni; i test controllano menu diretti, accessi in lingua errata, corsi pubblicati e breadcrumb senza duplicati. CI standard 4/4 nelle PR #1251, #1252 e #1253 (run 47436623253, 47442198938 e 47445918785). Il collaudo AC-68/124 sul sito reale, con template, moduli, override e configurazioni aggiuntive, resta separato; nessuna accettazione manuale attribuita.
   - [component/site/src/Service/Router.php#Teacher profiles have two native menu layouts with the same resource ID.](../component/site/src/Service/Router.php)
   - [component/site/src/Helper/AssociationHelper.php#Preserve only the supported courses-only teacher layout across languages.](../component/site/src/Helper/AssociationHelper.php)
@@ -1068,6 +1078,20 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [plugins/finder/jlms/src/Extension/Jlms.php#onFinderAfterSave](../plugins/finder/jlms/src/Extension/Jlms.php)
   - [tests/joomla-categories.php#CORE-14: course save event removes an index link after access is restricted](../tests/joomla-categories.php)
   - [tests/joomla-courses-ui.php#Finder refresh after restore observes committed unpublished and gated](../tests/joomla-courses-ui.php)
+- `CORE-15/native_workflow` — Transizioni e permessi per lezioni e tutte le entità editoriali. Il corso usa associazioni, transizioni e callback del Workflow Joomla; i moduli e le lezioni non hanno uno stato editoriale indipendente e seguono la versione del corso, con scritture bloccate durante la revisione. Docenti e percorsi hanno transizioni di stato native con core.edit.state, ACL per record, checkout e selezioni atomiche; le categorie mantengono gli stati e i permessi nativi Joomla. Le regressioni coprono transizione/revisione, mutazioni negate senza effetti, ACL selettiva e batch non validi. L'accettazione delle toolbar e delle configurazioni Workflow del sito reale resta AC-23/70.
+  - [component/administrator/src/Application/PublicationService.php#L1](../component/administrator/src/Application/PublicationService.php#L1)
+  - [component/administrator/src/Infrastructure/WorkflowInstaller.php#L1](../component/administrator/src/Infrastructure/WorkflowInstaller.php#L1)
+  - [component/administrator/src/Application/CurriculumService.php#L1](../component/administrator/src/Application/CurriculumService.php#L1)
+  - [component/administrator/src/Model/CourseModel.php#L1](../component/administrator/src/Model/CourseModel.php#L1)
+  - [component/administrator/src/Model/TeacherModel.php#L1](../component/administrator/src/Model/TeacherModel.php#L1)
+  - [component/administrator/src/Model/PathwayModel.php#L1](../component/administrator/src/Model/PathwayModel.php#L1)
+  - [tests/joomla-publication.php#native workflow exposes a review transition for the course version](../tests/joomla-publication.php)
+  - [tests/joomla-publication.php#CORE-15: lesson writes are rejected without mutation while its course version is in review](../tests/joomla-publication.php)
+  - [tests/joomla-publication.php#CORE-15: programme writes are rejected without mutation while its course version is in review](../tests/joomla-publication.php)
+  - [tests/joomla-pathways.php#CORE-15: invalid transition rejected](../tests/joomla-pathways.php)
+  - [tests/joomla-pathways.php#CORE-15: rejected transition preserves states, revisions and course links](../tests/joomla-pathways.php)
+  - [tests/joomla-teachers.php#CORE-03/04: unauthorised logged-in viewer cannot bulk restore teacher profiles](../tests/joomla-teachers.php)
+  - [tests/joomla-categories.php#L1](../tests/joomla-categories.php#L1)
 - `CORE-16/all_entities` — Ristabilimento dello storico, check-in/out e versioni assegnate in ogni scenario. Le revisioni Content History sono ora verificate per tutte le entità editoriali core considerate: corsi, docenti e percorsi. I test provano snapshot e restore dei campi personalizzati, tag nativi e relazioni ordinate; il restore è negato durante il checkout di un altro editor senza modificare i dati. Le prove su corsi e docenti preservano versione didattica assegnata, iscrizioni e risultati; il recupero del programma didattico crea una nuova bozza indipendente. La persistenza com_fields dei percorsi è presente nel modello; la regressione di PR #1162 verifica il round-trip del valore, le relazioni e l'immutabilità della versione/state del corso associato. L'accettazione tramite UI e i casi AC-23/71/119/125 restano distinti e non eseguiti.
   - [component/administrator/src/Application/EditorialFieldHistory.php#public static function snapshot](../component/administrator/src/Application/EditorialFieldHistory.php)
   - [component/administrator/src/Model/CourseModel.php#public function loadHistory](../component/administrator/src/Model/CourseModel.php)

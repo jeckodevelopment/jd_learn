@@ -20,11 +20,6 @@ ROOT = Path(__file__).resolve().parents[1]
 # reviewed against merged native Joomla / HTTP integration regressions.
 # format: source file, ((executable test, exact scenario marker), ...)
 CASES = {
-    "CORE-15/native_workflow": (
-        "component/administrator/src/Model/PathwayModel.php",
-        ("tests/joomla-pathways.php", "CORE-15: invalid transition rejected"),
-        ("tests/joomla-pathways.php", "CORE-15: rejected transition preserves states, revisions and course links"),
-    ),
     "CORE-20/native_completeness": (
         "component/administrator/src/Model/CourseModel.php",
         ("tests/joomla-courses-ui.php", "CORE-20: malformed admin filter and total fail closed: "),
@@ -33,6 +28,14 @@ CASES = {
 }
 # Reconciled software criteria retain executable evidence; site QA remains separate.
 COMPLETED_CASES = {
+    "CORE-12/media_providers": (
+        "libraries/jlms/src/Video/VideoProviderRegistry.php",
+        ("tests/run.php", "provider does not claim capabilities for another provider source"),
+        ("tests/joomla-provider-lifecycle.php", "all four extensions installed"),
+        ("tests/materials-http.py", "Promotional sheet exposes no protected file content or titles"),
+        ("tests/html5-http.py", "descriptor uses a protected controller rather than a storage URL"),
+        ("tests/joomla-video.php", "classroom never exposes reference"),
+    ),
     "CORE-07/menu_matrix": (
         "component/site/src/Controller/DisplayController.php",
         ("tests/categories-http.py", "CORE-07: explicit menu Itemid selects the authorised English category"),
@@ -73,6 +76,20 @@ COMPLETED_CASES = {
             "CORE-11 public lesson preview dispatches content plugins and reapplies the HTML allowlist",
         ),
     ),
+    "CORE-14/index_acl": (
+        "plugins/finder/jlms/src/Extension/Jlms.php",
+        ("tests/joomla-categories.php", "CORE-14: course save event removes an index link after access is restricted"),
+        ("tests/joomla-categories.php", "CORE-14: native category save event removes a descendant index link"),
+    ),
+    "CORE-15/native_workflow": (
+        "component/administrator/src/Application/PublicationService.php",
+        ("tests/joomla-publication.php", "native workflow exposes a review transition for the course version"),
+        ("tests/joomla-publication.php", "CORE-15: lesson writes are rejected without mutation while its course version is in review"),
+        ("tests/joomla-publication.php", "CORE-15: programme writes are rejected without mutation while its course version is in review"),
+        ("tests/joomla-pathways.php", "CORE-15: invalid transition rejected"),
+        ("tests/joomla-pathways.php", "CORE-15: rejected transition preserves states, revisions and course links"),
+        ("tests/joomla-teachers.php", "CORE-03/04: unauthorised logged-in viewer cannot bulk restore teacher profiles"),
+    ),
     "CORE-05/layout_coverage": (
         "component/media/css/site.css",
         ("tests/core05-native-override-loader.php", "CORE-05 native Joomla layout override verified"),
@@ -88,7 +105,6 @@ COMPLETED_CASES = {
 # CORE-23 software evidence is reconciled by PR #1244. Its real-plugin
 # acceptance remains site_and_external in the CORE service decisions ledger.
 SITE_EXTERNAL = {
-    "CORE-12/media_providers",
     "CORE-18/smtp",
     "CORE-22/release_updates",
 }
@@ -132,8 +148,8 @@ def inspect(root: Path, cases: dict = CASES,
         errors.append("Historical residual ledger differs from the canonical CORE inventory")
     if set(cases) & set(external) or set(cases) | set(external) != set(expected):
         errors.append("Every pending CORE criterion must be assigned to development or site exactly once")
-    if len(cases) != 2 or len(external) != 3:
-        errors.append("Technical/site separation must be reviewed: expected 2/3")
+    if len(cases) != 1 or len(external) != 2:
+        errors.append("Technical/site separation must be reviewed: expected 1/2")
     if {x["id"] for x in criteria["requirements"]["SECDEV-02"]} != EXPECTED_SECDEV:
         errors.append("SECDEV-02 general criteria inventory drifted")
     if any(x["status"] != "unverifiable" for x in criteria["requirements"]["SECDEV-02"][:3]):

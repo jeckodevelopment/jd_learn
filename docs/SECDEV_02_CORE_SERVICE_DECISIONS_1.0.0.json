@@ -409,26 +409,51 @@
       "service": "Media Manager",
       "decision": "native_plus_domain",
       "rationale": "Media Manager seleziona asset pubblici; storage protetto JD Learn gestisce contenuti riservati",
-      "remaining_verification": "Provider media e assenza di fuga allegati",
+      "remaining_verification": "Accettazione manuale AC-02/67 con provider configurati, account reali, hosting/proxy e assenza di fuga risorse resta distinta dai contratti software.",
       "implementation_evidence": [
         "component/administrator/src/Application/CourseArtwork.php",
-        "tests/joomla-course-presentation.php"
+        "tests/joomla-course-presentation.php",
+        "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
+        "component/administrator/src/Infrastructure/ProtectedVideoStorage.php",
+        "component/site/src/Controller/MediaController.php",
+        "component/site/src/Controller/VideoController.php",
+        "libraries/jlms/src/Video/VideoProviderRegistry.php",
+        "libraries/jlms/src/Video/SourceNormalizer.php",
+        "plugins/jlmsvideo/youtube/src/Provider/Provider.php",
+        "plugins/jlmsvideo/vimeo/src/Provider/Provider.php",
+        "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php",
+        "plugins/jlmsvideo/html5/src/Provider/Provider.php",
+        "tests/run.php",
+        "tests/joomla-provider-lifecycle.php",
+        "tests/joomla-video.php",
+        "tests/materials-http.py",
+        "tests/html5-http.py",
+        "tests/video-http.py"
       ],
       "automated_test_evidence": [
-        "tests/joomla-course-presentation.php"
+        "tests/html5-http.py",
+        "tests/joomla-course-presentation.php",
+        "tests/joomla-provider-lifecycle.php",
+        "tests/joomla-video.php",
+        "tests/materials-http.py",
+        "tests/run.php",
+        "tests/video-http.py"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "media_providers"
-        ],
+        "reviewed_on": "2026-12-07",
+        "pending_criteria": [],
         "existing_automated_evidence": [
+          "tests/html5-http.py",
+          "tests/joomla-course-presentation.php",
+          "tests/joomla-provider-lifecycle.php",
+          "tests/joomla-video.php",
           "tests/materials-http.py",
-          "tests/html5-http.py"
+          "tests/run.php",
+          "tests/video-http.py"
         ],
-        "acceptance_mode": "site_and_external",
-        "assessment": "partial_test_coverage",
-        "limitation": "Provider media e assenza di fuga allegati"
+        "acceptance_mode": "code_complete_site_pending",
+        "assessment": "code_criteria_implemented",
+        "limitation": "Accettazione manuale AC-02/67 con provider configurati, account reali, hosting/proxy e assenza di fuga risorse resta distinta dai contratti software."
       }
     },
     {
@@ -514,26 +539,37 @@
       "service": "Workflow",
       "decision": "native_plus_domain",
       "rationale": "Workflow Joomla gestisce transizioni editoriali dove previste; la pubblicazione didattica resta separata",
-      "remaining_verification": "Transizioni e autorizzazioni per tutte le entità",
+      "remaining_verification": "Accettazione manuale AC-23/70 di toolbar, ruoli e configurazioni Workflow sul sito Joomla reale resta separata dai contratti software.",
       "implementation_evidence": [
         "component/administrator/src/Application/PublicationService.php",
-        "tests/joomla-publication.php"
+        "tests/joomla-publication.php",
+        "component/administrator/src/Infrastructure/WorkflowInstaller.php",
+        "component/administrator/src/Application/CurriculumService.php",
+        "component/administrator/src/Model/CourseModel.php",
+        "component/administrator/src/Model/TeacherModel.php",
+        "component/administrator/src/Model/PathwayModel.php",
+        "tests/joomla-pathways.php",
+        "tests/joomla-teachers.php",
+        "tests/joomla-categories.php"
       ],
       "automated_test_evidence": [
-        "tests/joomla-publication.php"
+        "tests/joomla-categories.php",
+        "tests/joomla-pathways.php",
+        "tests/joomla-publication.php",
+        "tests/joomla-teachers.php"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-25",
-        "pending_criteria": [
-          "native_workflow"
-        ],
+        "reviewed_on": "2026-12-07",
+        "pending_criteria": [],
         "existing_automated_evidence": [
+          "tests/joomla-categories.php",
+          "tests/joomla-pathways.php",
           "tests/joomla-publication.php",
-          "tests/joomla-pathways.php"
+          "tests/joomla-teachers.php"
         ],
-        "acceptance_mode": "ci_plus_site",
-        "assessment": "partial_test_coverage",
-        "limitation": "Transizioni e autorizzazioni per tutte le entità"
+        "acceptance_mode": "code_complete_site_pending",
+        "assessment": "code_criteria_implemented",
+        "limitation": "Accettazione manuale AC-23/70 di toolbar, ruoli e configurazioni Workflow sul sito Joomla reale resta separata dai contratti software."
       }
     },
     {

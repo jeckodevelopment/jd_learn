@@ -3528,7 +3528,19 @@ Annotare versione Joomla, PHP, database, lingua, ruolo, template, consenso, data
 Le combinazioni di ruoli ulteriori, URL SEF e installazione Joomla di destinazione restano da provare manualmente. Registrare versione Joomla/PHP/database, ruolo, lingua, SEF, schermate e risultato osservato; la prova CI non equivale ad accettazione manuale.
 
 
-## CORE-14 — aggiornamento dell’indice Finder (PR candidata)
+## CORE-12 — provider media e consegna protetta (PR #1325 candidata)
+
+**Automatico:** `tests/run.php` verifica che ciascun provider dichiari solo le proprie capacità; `tests/joomla-provider-lifecycle.php` installa i quattro adapter; i test HTTP coprono consegna privata e controller protetti, mentre `tests/joomla-video.php` controlla che l’aula non esponga il riferimento provider. L’accettazione dei provider/account e dell’hosting reale resta separata.
+
+**Collaudo manuale Joomla: In attesa (AC-02/67).** Configurare i provider con account di test, selezionare una copertina pubblica tramite Media Manager e verificare materiali privati con account autorizzato e non autorizzato. Provare accesso diretto anonimo GET/HEAD/Range, revoca e ripristino, proxy/hosting e assenza di fuga di file o metadati.
+
+## CORE-15 — workflow nativo, stati e autorizzazioni (PR #1325 candidata)
+
+**Automatico:** `tests/joomla-publication.php` verifica il workflow nativo del corso e il rifiuto senza mutazioni delle modifiche a lezioni e programma durante la revisione; `tests/joomla-pathways.php` copre transizioni non valide e conservazione di stati/relazioni; test docenti e categorie coprono permessi e stati nativi.
+
+**Collaudo manuale Joomla: In attesa (AC-23/70).** Con ruoli distinti verificare toolbar e transizioni del corso fra Bozza, In revisione e Pubblicato. Durante la revisione tentare il salvataggio di lezione e modulo e confermare il rifiuto senza modifiche. Provare le transizioni di percorsi/docenti e le configurazioni Workflow effettivamente installate.
+
+## CORE-14 — aggiornamento dell’indice Finder (PR #1325 candidata)
 
 **Implementazione:** la matrice automatica verifica i link reali in `#__finder_links` dopo eventi Joomla di salvataggio, cambio stato e rimozione per i corsi e dopo salvataggio ACL/lingua e cambio stato delle categorie native. La revoca rimuove i link, il ripristino li ricrea; le prove includono filtro su antenati e lingua effettiva.
 
