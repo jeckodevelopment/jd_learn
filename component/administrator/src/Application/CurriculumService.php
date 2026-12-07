@@ -986,6 +986,15 @@ final class CurriculumService
                 throw new \InvalidArgumentException('COM_JLMS_INVALID_INPUT');
             }
         }
+        // Apply the same native field rules even when the curriculum service
+        // is called directly instead of through the administrative form.
+        $values = EditorialFieldValidation::submitted(
+            $context,
+            (object) ['id' => $lessonId, 'language' => $language],
+            $actor,
+            $values,
+            true
+        );
         $fieldModel = \Joomla\CMS\Factory::getApplication()->bootComponent('com_fields')->getMVCFactory()
             ->createModel('Field', 'Administrator', ['ignore_request' => true]);
         foreach ($definitions as $field) {
