@@ -13938,26 +13938,89 @@
       {
         "id": "visual_01",
         "label": "Layout adattivi al contenitore e viewport stretti senza overflow; contenuti lunghi e stati minimi",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/media/css/essential.css",
+          "component/media/css/site.css",
+          "tests/frontend-visual-browser.mjs"
+        ],
+        "review": {
+          "reason": "Le viste native dispongono di layout adattivi e di protezione essenziale del reflow anche senza asset grafico; la fixture browser controllata esercita contenuti non spezzabili, media, form e tre viewport, incluso un contenitore indipendente stretto. Accettazione delle pagine reali separata.",
+          "references": [
+            "component/media/css/essential.css#Visual-09: reflow safety",
+            "component/media/css/essential.css#white-space: pre-wrap",
+            "component/media/css/site.css#@container",
+            "tests/frontend-visual-browser.mjs#geometry.scroll <= geometry.client + 2",
+            "tests/frontend-visual-browser.mjs#LongUnbrokenContent"
+          ]
+        }
       },
       {
         "id": "visual_02",
         "label": "Focus, tastiera, semantica, contrasto e stati non affidati al solo colore",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/media/css/essential.css",
+          "component/media/css/site.css",
+          "tests/frontend-visual-browser.mjs",
+          "tests/frontend-dom-runtime.py"
+        ],
+        "review": {
+          "reason": "I controlli e gli stati conservano semantica nativa, focus esplicito, testo e icone decorative; il browser controlla focus da tastiera, contrasto delle azioni primarie campionate e testo dello stato. Verifiche WCAG e screen reader non sono dichiarate superate.",
+          "references": [
+            "component/media/css/essential.css#:focus-visible",
+            "component/media/css/site.css#forced-colors: active",
+            "tests/frontend-visual-browser.mjs#keyboard focus",
+            "tests/frontend-visual-browser.mjs#primary action contrast",
+            "tests/frontend-visual-browser.mjs#text state",
+            "tests/frontend-dom-runtime.py#Unresolved JD Learn ID reference"
+          ]
+        }
       },
       {
         "id": "visual_03",
         "label": "Compatibilità Cassiopeia, template indipendente, override e stile essenziale",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/media/css/essential.css",
+          "tests/frontend-css-contract.py",
+          "tests/joo02-template-http.py",
+          "tests/frontend-visual-browser.mjs"
+        ],
+        "review": {
+          "reason": "CSS essenziale autonomo e scope limitato alle radici, token e override mantenuti; suite Joomla disposable installa un template indipendente, verifica Cassiopeia, override e opt-out WAM, mentre le fixture browser esercitano i tre modi. Accettazione dei template di produzione distinta.",
+          "references": [
+            "component/media/css/essential.css#UI-04: functional safety layer",
+            "tests/frontend-css-contract.py#UI-04: all installed views load the independent safety asset",
+            "tests/joo02-template-http.py#def install_template",
+            "tests/joo02-template-http.py#essential_retained",
+            "tests/frontend-visual-browser.mjs#['default', 'independent', 'essential']",
+            "tests/frontend-visual-browser.mjs#host control isolation"
+          ]
+        }
       },
       {
         "id": "visual_04",
         "label": "Gate automatici di regressione UI e fixture per 17 viste e layout alternativo; manuale distinto",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "tests/frontend-visual-browser.mjs",
+          "tests/curriculum-browser.mjs",
+          "docs/FRONTEND_DOM_CONTRACTS_1.0.0.json",
+          "tests/frontend-css-contract.py",
+          "tests/joo02-template-http.py"
+        ],
+        "review": {
+          "reason": "Gate Chromium integra la matrice di fixture controllate con tutte le 17 radici registrate e il layout alternativo docente, più i contratti DOM/CSS e le regressioni HTTP Joomla esistenti. Il collaudo AC-154 resta da eseguire.",
+          "references": [
+            "tests/frontend-visual-browser.mjs#Object.keys(fixtures).sort()",
+            "tests/frontend-visual-browser.mjs#teacher/courses",
+            "tests/curriculum-browser.mjs#await verifyFrontendVisual(browser)",
+            "docs/FRONTEND_DOM_CONTRACTS_1.0.0.json#mailconsentrevoke",
+            "tests/frontend-css-contract.py#Visual-08 UI-26 native heading and token coverage",
+            "tests/joo02-template-http.py#def run(root, get, course_url)"
+          ]
+        }
       }
     ]
   }
