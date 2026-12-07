@@ -1,4 +1,4 @@
-**CORE-07/08 — PR #1323 candidata:** completare matrice CI, riconciliare i criteri residui e registrare separatamente AC-20/48 e AC-15/58/63. Conservazione legale e backup del sito restano sotto responsabilità del titolare.
+**CORE-07/08 — PR #1323 candidata:** verificare la matrice CI completa della riconciliazione software 4/4 e registrare separatamente AC-20/48 e AC-15/58/63. Conservazione legale e backup del sito restano sotto responsabilità del titolare.
 
 **Visual-09 — UI-27, candidata unica #1322:** verificare CI integrale dei quattro criteri riconciliati e, dopo merge, passare al collaudo manuale AC-135–154 e agli altri residui della baseline. Visual-01–08 integrate; nessun esito manuale anticipato.
 

@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **714**.
+- Implementati: **716**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **113**.
+- Esaminati con esito non verificabile: **111**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -121,13 +121,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PRI-03/no_external_telemetry` — Verifica globale dei tracciamenti esterni e poster remoti. La documentazione dei video applica consenso e caricamento differito degli SDK in contesti coperti, ma richiede ancora test reali su provider, CSP e consenso; una verifica globale di tutti i poster e tracciamenti esterni non è attestata.
   - [docs/VIDEO.md#L23-L23](../docs/VIDEO.md#L23-L23)
   - [docs/QA_TESTBOOK.md#L579-L579](../docs/QA_TESTBOOK.md#L579-L579)
-- `CORE-07/menu_matrix` — Tutti i filtri lingua e menu multilingua autorizzati. Associazioni native e filtri lingua sono implementati e i test verificano scenari concreti di lingua, ACL e navigazione SEF; non attestano l'intera matrice di tutte le voci menu autorizzate e configurazioni Joomla.
-  - [tests/joomla-associations.php#L132-L176](../tests/joomla-associations.php#L132-L176)
-  - [docs/MULTILINGUAL.md#L24-L32](../docs/MULTILINGUAL.md#L24-L32)
-- `CORE-08/scope` — Tutte le classi personali e tempi di conservazione. Il plugin Privacy integra dati applicativi selezionati, ma la retention per ogni classe personale e il relativo perimetro di rimozione restano da definire e verificare con la policy del titolare.
-  - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#L1-L30](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php#L1-L30)
-  - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L14-L15](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L14-L15)
-  - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L32-L32](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L32-L32)
 - `CORE-11/content_events` — Eventi content plugin e filtri in tutti i contesti authoring. Le descrizioni pubbliche di corso, docente, categoria e percorso e i corpi/transcript delle lezioni usano onContentPrepare dopo i controlli di visibilità e accesso, con allowlist prima e dopo. Le PR #1127 e #1128 hanno aggiunto trascrizioni audio/video in aula e campi Editor pubblici per corsi e docenti. Questa tranche estende la copertura ai campi Editor delle lezioni: il servizio aula conserva tipo, accesso e lingua nello snapshot; la vista invoca il plugin solo per lezioni autorizzate e disponibili, poi renderizza HTML filtrato. Il test Joomla controlla trasformazione e rimozione di script; il gate statico verifica il dispatch dietro i controlli di sblocco. Gli altri flussi authoring restano non coperti; il criterio CORE-11 resta non verificabile e il collaudo Joomla manuale non è attribuito.
   - [component/administrator/src/Application/LearningService.php#'type' => (string) ($field['type'] ?? 'text')](../component/administrator/src/Application/LearningService.php)
   - [component/site/src/Helper/PublicContentPreparation.php#classroomLessonField](../component/site/src/Helper/PublicContentPreparation.php)
@@ -1029,6 +1022,16 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Infrastructure/CertificatePdf.php#snapshotLabels](../component/administrator/src/Infrastructure/CertificatePdf.php)
   - [tests/certificate-pdf.php#CORE-06 frozen heading](../tests/certificate-pdf.php)
   - [tests/secdev02-core06-runtime-keys.py#extract_xml_keys](../tests/secdev02-core06-runtime-keys.py)
+- `CORE-07/menu_matrix` — Tutti i filtri lingua e menu multilingua autorizzati. I menu nativi dedicati a scheda e catalogo categorie, la selezione della lingua di destinazione e i filtri ACL sono coperti dalle regressioni HTTP IT/EN con SEF attivo e disattivo, cambio bidirezionale e fallback Joomla. Il collaudo delle configurazioni e dei menu reali resta separato.
+  - [tests/associations-http.py#CORE-07: dedicated native course menus](../tests/associations-http.py)
+  - [tests/categories-http.py#CORE-07: explicit menu Itemid](../tests/categories-http.py)
+  - [docs/MULTILINGUAL.md#CORE-07 — verifica delle voci menu corso dedicate](../docs/MULTILINGUAL.md)
+- `CORE-08/scope` — Tutte le classi personali e tempi di conservazione. Il perimetro software Privacy include esportazione dei domini didattici e storico operativo per interessato, rimozione selettiva e rilascio checkout, con inventario completo delle tabelle e blocchi per documenti, job, code e audit non dissociabili. Le durate legali e la gestione delle copie reali dipendono dalla policy del titolare e rimangono gate di accettazione, non scadenze arbitrarie imposte dal software.
+  - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#jdlearn_learning_history](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php)
+  - [tests/joomla-preassignment.php#CORE-08: detached history is no longer exported under the Joomla account](../tests/joomla-preassignment.php)
+  - [tests/joomla-preassignment.php#CORE-08: removal releases the erased user's checkout](../tests/joomla-preassignment.php)
+  - [docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md#La versione 1.0.0 **non deve fissare arbitrariamente** scadenze](../docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md)
+  - [docs/SEC_P3_DATA_INVENTORY_1.0.0.json#Senza policy di retention approvata e verifica su sito](../docs/SEC_P3_DATA_INVENTORY_1.0.0.json)
 - `CORE-10/teacher_scoping` — Campi docente e lezione con ACL e lingua in tutti gli scenari. I tre contesti di presentazione dei campi sono coperti nel perimetro software 1.0.0: i campi corso usano i filtri nativi Joomla per accesso e lingua; i campi lezione congelati applicano viewing level e lingua effettiva; i profili docente filtrano esplicitamente entrambi. Le fixture verificano accesso Public/Registered e contenuti IT/EN. CI #46169236261 verde 4/4. Il collaudo Joomla sul sito e il ripristino Content History restano separati.
   - [component/site/src/Helper/CourseFields.php#native helper applies publication](../component/site/src/Helper/CourseFields.php)
   - [tests/course-fields-public-http.py#FIELDS_PRIVATE_VALUE](../tests/course-fields-public-http.py)
