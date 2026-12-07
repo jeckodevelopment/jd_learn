@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 125902)
-Total output lines: 2938
-
 # Audit funzionale JD Learn 1.0.0
 
 Requisiti in perimetro: **234**. Criteri: **832**.
@@ -381,7 +378,2141 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `SECDEV-08/criterion_03` — Collaudare installazione, aggiornamenti con dati/configurazioni esistenti e recupero. Il repository contiene riferimenti pertinenti al criterio «Collaudare installazione, aggiornamenti con dati/configurazioni esistenti e recupero», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [README.md#L1-L25](../README.md#L1-L25)
   - [component/script.php#L1-L25](../component/script.php#L1-L25)
-- `SECDEV-08/criterion_04` — ripetere le verifiche pertinenti per modifiche sensibili. Il repository contiene riferimenti pertinenti al criterio «ripetere le verifiche pertine…95902 tokens truncated…c/Application/PublicationService.php)
+- `SECDEV-08/criterion_04` — ripetere le verifiche pertinenti per modifiche sensibili. Il repository contiene riferimenti pertinenti al criterio «ripetere le verifiche pertinenti per modifiche sensibili», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
+  - [README.md#L1-L25](../README.md#L1-L25)
+  - [component/script.php#L1-L25](../component/script.php#L1-L25)
+- `SECDEV-08/criterion_05` — Nessuna checklist viene dichiarata superata prima dell'esecuzione. Il repository contiene riferimenti pertinenti al criterio «Nessuna checklist viene dichiarata superata prima dell'esecuzione», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
+  - [README.md#L1-L25](../README.md#L1-L25)
+  - [component/script.php#L1-L25](../component/script.php#L1-L25)
+- `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
+  - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
+  - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
+- `DOC-01/criterion_02` — Primo avvio, configurazione iniziale e dipendenze documentati. Il repository contiene riferimenti pertinenti al criterio «Primo avvio, configurazione iniziale e dipendenze documentati», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
+  - [docs/VERSIONING.md#L1-L25](../docs/VERSIONING.md#L1-L25)
+  - [docs/QA_TESTBOOK.md#L1-L25](../docs/QA_TESTBOOK.md#L1-L25)
+- `DOC-02/criterion_04` — Istruzioni confrontate con tutte le schermate amministrative core. Il piano prevede il confronto con ogni schermata e registra solo un primo censimento limitato ai form iniziali. La verifica schermata per schermata resta aperta.
+  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#Ricognizione iniziale](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
+  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
+- `DOC-03/criterion_01` — Manuale docente spiega flussi core effettivamente disponibili. Il repository contiene riferimenti pertinenti al criterio «Manuale docente spiega flussi core effettivamente disponibili», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
+  - [docs/LEARNING.md#L1-L25](../docs/LEARNING.md#L1-L25)
+  - [docs/TEACHERS.md#L1-L14](../docs/TEACHERS.md#L1-L14)
+- `DOC-03/criterion_02` — Manuale studente spiega catalogo, iscrizione, aula e completamento. Il repository contiene riferimenti pertinenti al criterio «Manuale studente spiega catalogo, iscrizione, aula e completamento», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
+  - [docs/LEARNING.md#L1-L25](../docs/LEARNING.md#L1-L25)
+  - [docs/TEACHERS.md#L1-L14](../docs/TEACHERS.md#L1-L14)
+- `DOC-03/criterion_04` — Procedure verificabili da persone non sviluppatrici. Il piano richiede procedure eseguibili da utenti non sviluppatori e walkthrough con i diversi ruoli. L’evidenza di quelle prove deve ancora essere registrata.
+  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
+  - [docs/LEARNER_DASHBOARD.md#Collaudo e perimetro residuo](../docs/LEARNER_DASHBOARD.md)
+- `DOC-04/criterion_01` — Struttura del pacchetto e servizi core descritti. Il repository contiene riferimenti pertinenti al criterio «Struttura del pacchetto e servizi core descritti», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
+  - [docs/VERSIONING.md#L1-L25](../docs/VERSIONING.md#L1-L25)
+  - [docs/CI_POLICY.md#L1-L25](../docs/CI_POLICY.md#L1-L25)
+- `DOC-06/criterion_01` — Campi non ovvi dispongono di descrizioni localizzate. Il repository contiene riferimenti pertinenti al criterio «Campi non ovvi dispongono di descrizioni localizzate», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
+  - [component/administrator/forms/course.xml#L1-L25](../component/administrator/forms/course.xml#L1-L25)
+  - [component/administrator/config.xml#L1-L25](../component/administrator/config.xml#L1-L25)
+- `DOC-06/criterion_02` — Tooltip indicano scopo e formato dei valori. Il repository contiene riferimenti pertinenti al criterio «Tooltip indicano scopo e formato dei valori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
+  - [component/administrator/forms/course.xml#L1-L25](../component/administrator/forms/course.xml#L1-L25)
+  - [component/administrator/config.xml#L1-L25](../component/administrator/config.xml#L1-L25)
+- `DOC-06/criterion_03` — Tooltip indicano limiti, effetti ed eventuali avvertenze. Il repository contiene riferimenti pertinenti al criterio «Tooltip indicano limiti, effetti ed eventuali avvertenze», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
+  - [component/administrator/forms/course.xml#L1-L25](../component/administrator/forms/course.xml#L1-L25)
+  - [component/administrator/config.xml#L1-L25](../component/administrator/config.xml#L1-L25)
+- `DOC-08/criterion_03` — Gate documentale e accettazione registrata prima della release. Il gate documentale è specificato. Il progetto deve registrare l’esito della revisione della candidata prima di poterlo accettare.
+  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
+  - [docs/RELEASE_PROCEDURE.md#Stato: **workflow predisposto](../docs/RELEASE_PROCEDURE.md)
+- `DOC-09/criterion_01` — Troubleshooting SMTP con diagnosi e rimedi verificati. Le guide IT/EN e le FAQ descrivono diagnosi template/trasporto e riconciliazione sicura. Non è registrata una prova di consegna e recupero SMTP sulla candidata; l'esito del runbook resta da verificare.
+  - [docs/TROUBLESHOOTING.md#Email, SMTP e Scheduler](../docs/TROUBLESHOOTING.md)
+  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
+- `DOC-09/criterion_02` — Troubleshooting video e provider con esiti riproducibili. Le guide IT/EN mappano diagnostica, consenso, completamento e durata ai provider, ma non dimostrano gli esiti del player reale né il comportamento di tutti i provider sulla candidata Joomla.
+  - [docs/TROUBLESHOOTING.md#Video e provider](../docs/TROUBLESHOOTING.md)
+  - [docs/TROUBLESHOOTING.en.md#Video and providers](../docs/TROUBLESHOOTING.en.md)
+  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
+- `DOC-09/criterion_03` — Troubleshooting storage e ACL con controlli sicuri. Le guide IT/EN documentano controlli non distruttivi di storage, scansione, materiali e accesso; non risultano eseguite le prove sullo storage/scanner e sulla matrice ACL dell'installazione candidata.
+  - [docs/TROUBLESHOOTING.md#File, storage e materiali](../docs/TROUBLESHOOTING.md)
+  - [docs/TROUBLESHOOTING.md#ACL, iscrizioni e visibilità](../docs/TROUBLESHOOTING.md)
+  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
+- `DOC-09/criterion_04` — FAQ e CI documentate con procedure collaudate. FAQ e guide CI IT/EN distinguono errori, cancellazioni e job saltati e richiamano una procedura di raccolta evidenze. Il runbook non è stato eseguito sulla candidata e la sola presenza della guida/test non prova l'esito operativo.
+  - [docs/TROUBLESHOOTING.md#FAQ](../docs/TROUBLESHOOTING.md)
+  - [docs/TROUBLESHOOTING.md#CI, installazione e aggiornamento](../docs/TROUBLESHOOTING.md)
+  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
+- `SEC-P4/criterion_02` — Integrazione CMP/consenso dei provider video verificata. Il codice ha un bridge e la guida spiega il collegamento. Il gate richiede un esito con CMP effettiva e provider reali.
+  - [docs/PRIVACY_COOKIES.md#Configurazione del consenso video](../docs/PRIVACY_COOKIES.md)
+  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#SEC-P4](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md)
+- `SEC-P4/criterion_03` — Scansioni browser per richieste e storage pre-consenso. Il piano elenca le misure pre/post consenso e dopo revoca. Gli esiti delle scansioni browser reali non sono documentati nell’inventario preliminare.
+  - [docs/PRIVACY_COOKIES.md#Piano di verifica obbligatorio](../docs/PRIVACY_COOKIES.md)
+- `SEC-P5/criterion_04` — Decisione go/no-go motivata e registrata. Il gate finale prevede una decisione motivata legata alla build e ai risultati. La procedura di release è predisposta e la separata decisione go/no-go resta da registrare.
+  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#go/no-go](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md)
+  - [docs/RELEASE_PROCEDURE.md#gate IMP-10](../docs/RELEASE_PROCEDURE.md)
+
+## Implementazione riscontrata
+
+- `LCM-03/external_references` — Audit dipendenze storiche esterne non coperte dai vincoli interni. Il contratto 1.0.0 supporta riferimenti esterni che dichiarano FK SQL verso l'ID del percorso: una ricognizione transazionale dei metadati individua righe dipendenti, incluse FK ON DELETE CASCADE, e blocca la purga conservando lo storico. Test Joomla MySQL/MariaDB e regressioni ACL/conservazione verificati in CI #45065520029. Riferimenti opachi di estensioni senza FK o non dichiarati sono esplicitamente fuori dal perimetro tecnico e devono essere collaudati nell'installazione reale.
+  - [component/administrator/src/Model/PathwayModel.php#Discover database-enforced references](../component/administrator/src/Model/PathwayModel.php)
+  - [tests/joomla-pathways.php#FK-backed external historical reference blocks purge](../tests/joomla-pathways.php)
+  - [docs/LCM03_EXTERNAL_REFERENCE_CONTRACT.md#Integrazioni supportate dalla protezione automatica](../docs/LCM03_EXTERNAL_REFERENCE_CONTRACT.md)
+- `LCM-04/external_references` — Audit riferimenti di estensioni esterne. Audit del contratto supportato: le dipendenze esterne dichiarate tramite FK SQL su #__jlms_teachers.id impediscono la purga anche con ON DELETE CASCADE; fixture Joomla verificata. Riferimenti opachi senza FK e integrazioni installate restano fuori dal perimetro automatico e richiedono verifica dedicata.
+  - [component/administrator/src/Model/TeacherModel.php#information_schema.KEY_COLUMN_USAGE](../component/administrator/src/Model/TeacherModel.php)
+  - [tests/joomla-teachers.php#ON DELETE CASCADE](../tests/joomla-teachers.php)
+  - [docs/LCM04_EXTERNAL_REFERENCE_CONTRACT.md#Limite del contratto](../docs/LCM04_EXTERNAL_REFERENCE_CONTRACT.md)
+- `LCM-05/granular_acl` — ACL granulari e selezioni miste HTTP. Utente Joomla delegato con permessi ereditati dalla categoria e diniego esplicito per singolo percorso: il modello e le richieste POST autenticate con token CSRF reale negano interamente la selezione mista, consentendo archive/restore/publish del solo record autorizzato. Verifiche Joomla PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6 in CI #45073750176, senza anticipare collaudo manuale.
+  - [component/administrator/src/Model/PathwayModel.php#public function changeStates](../component/administrator/src/Model/PathwayModel.php)
+  - [tests/joomla-pathways.php#LCM-05: granular native ACL](../tests/joomla-pathways.php)
+  - [tests/http-smoke.py#LCM-05: delegated operator](../tests/http-smoke.py)
+- `LCM-05/finder_seo` — Finder e SEO lifecycle. Il software esclude dalla selezione SQL dell'adapter Finder i corsi archiviati, cestinati, non pubblicati, riservati, calendarizzati o con lingua non coerente, riammessi con pubblicazione esplicita e gate pubblici. Gli eventi dopo commit sono verificati; i metadati SEO nella pagina HTTP pubblica sono coperti. CI Joomla MySQL/MariaDB 4/4 #45076048707. La materializzazione effettiva dell'indice Smart Search e il collaudo SEO sul sito ospitato restano prove manuali distinte.
+  - [plugins/finder/jlms/src/Extension/Jlms.php#getListQuery](../plugins/finder/jlms/src/Extension/Jlms.php)
+  - [tests/joomla-courses-ui.php#LCM-05: the installed Finder adapter](../tests/joomla-courses-ui.php)
+  - [tests/joomla-publication-review.php#finderLifecycleWitness](../tests/joomla-publication-review.php)
+  - [tests/http-smoke.py#Native document head uses](../tests/http-smoke.py)
+- `LCM-05/history_upgrade` — Copertura trasversale storico, attestati e upgrade. La CI installa e aggiorna il pacchetto Joomla preservando dati: snapshot dei percorsi e associazioni, progressi ed iscrizioni, attestati emessi e PDF scaricabili, permessi ACL e checkout. La stessa matrice include il backup/ripristino effettivo del database e del documento PDF in una fixture disposable AUT-04. Verificato su MySQL 8.4 e MariaDB 10.6 in CI #45076048707; collaudo e procedura backup del sito reale separati.
+  - [tests/joomla-pathways.php#readLifecycleSnapshot](../tests/joomla-pathways.php)
+  - [tests/joomla-dashboard.php#issued certificate identity and ownership survive package upgrade](../tests/joomla-dashboard.php)
+  - [tests/joomla-editor-access.php#Category grants and record denies survive reinstall](../tests/joomla-editor-access.php)
+  - [.github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence](../.github/workflows/ci.yml)
+- `CAT-01/language_available` — Combinazioni lingua e soli corsi disponibili. Il catalogo espone un filtro opt-in sui soli corsi con ammissioni aperte ed erogazione attiva, mantenendo lingua, pubblicazione e vincoli ACL. La PR #684 ha superato la CI e introdotto test strutturali; la verifica manuale Joomla resta pendente.
+  - [component/site/src/Model/CoursesModel.php#filter.available](../component/site/src/Model/CoursesModel.php)
+  - [component/site/src/Model/CoursesModel.php#c.admissions_open = 1](../component/site/src/Model/CoursesModel.php)
+  - [tests/frontend-catalog-options.py#available](../tests/frontend-catalog-options.py)
+- `CAT-01/protected_metadata` — Assenza informazioni riservate nelle combinazioni complete dei filtri. La query pubblica del catalogo seleziona soltanto i campi di presentazione pubblica della versione pubblicata; il modello mantiene filtri e risultati nel servizio catalogo autorizzato. I test HTTP esercitano il catalogo e i suoi filtri.
+  - [component/site/src/Model/CoursesModel.php#Only public presentation fields from the published course version.](../component/site/src/Model/CoursesModel.php)
+  - [component/administrator/src/Application/CatalogService.php#private function courseQuery](../component/administrator/src/Application/CatalogService.php)
+  - [tests/http-smoke.py#Public catalog title/summary search and title ordering did not apply](../tests/http-smoke.py)
+- `CAT-02/actions` — Tutte le varianti di pulsanti secondo accesso e stato. La PR #686 distingue login, nuova iscrizione, richiesta di approvazione pendente, Inizia/Riprendi/Rivedi e indisponibilità, con proiezione proprietario e guardie correnti. CI 4/4 verde; collaudo Joomla da eseguire.
+  - [component/site/src/View/Course/HtmlView.php#$this->enrollmentState](../component/site/src/View/Course/HtmlView.php)
+  - [component/site/tmpl/course/default.php#jlms-course-resume](../component/site/tmpl/course/default.php)
+  - [tests/course-context-actions.py#Course contextual action contracts OK](../tests/course-context-actions.py)
+- `CAT-02/completion_criteria` — Visualizzazione completa regole di completamento e attestati disponibili. Il riepilogo della scheda corso mostra la politica di completamento, sequenza, soglia video e disponibilità condizionata degli attestati, ottenuti dalle regole della versione pubblicata. La verifica manuale Joomla rimane pendente.
+  - [component/administrator/src/Application/CatalogService.php#'certificate_planned'](../component/administrator/src/Application/CatalogService.php)
+  - [component/site/tmpl/course/default.php#jlms-course-completion](../component/site/tmpl/course/default.php)
+  - [component/site/tmpl/course/default.php#COM_JLMS_COURSE_CERTIFICATE_PLANNED](../component/site/tmpl/course/default.php)
+- `CAT-04/robots_security` — Esclusione sistematica di contenuti personali/protetti dall'indicizzazione. Le rotte didattiche e personali di JD Learn inviano X-Robots-Tag noindex/nofollow e cache privata; corso, categoria e percorso non indicizzabili allineano anche il meta robots, mentre Finder ammette nell'indice soltanto corsi pubblici secondo ACL, stato e calendario. Inventario statico di tutte le viste con regressione fail-closed. I motori esterni e l'accettazione Joomla restano un asse separato.
+  - [component/site/src/Controller/DisplayController.php#Private teaching and editing routes](../component/site/src/Controller/DisplayController.php)
+  - [component/site/src/View/Course/HtmlView.php#X-Robots-Tag](../component/site/src/View/Course/HtmlView.php)
+  - [component/site/src/View/Category/HtmlView.php#X-Robots-Tag](../component/site/src/View/Category/HtmlView.php)
+  - [component/site/src/View/Pathway/HtmlView.php#X-Robots-Tag](../component/site/src/View/Pathway/HtmlView.php)
+  - [plugins/finder/jlms/src/Extension/Jlms.php#onFinderChangeState](../plugins/finder/jlms/src/Extension/Jlms.php)
+  - [tests/cat04-index-policy.py#CAT-04 private indexing and public SEO source contract](../tests/cat04-index-policy.py)
+  - [tests/associations-http.py#Protected translated course must remain non-indexable](../tests/associations-http.py)
+- `CAT-04/seo_combinations` — Combinazioni menu, lingue, breadcrumb e immagini social. Le rotte RouterView di corsi/categorie/percorsi usano gli alias SEF nativi; PublicMetadataHelper genera canonical, Open Graph, Twitter e immagini social locali sicure; i breadcrumb dettagli corso e percorso evitano duplicati con voci menu dirette. Test HTTP su Joomla disposable controllano og:url, canonical dove presente e hreflang alternates del filtro lingua Joomla per categorie pubbliche IT/EN con SEF on/off, distinguendo il noindex dei corsi tradotti riservati; test PHP verificano immagini e breadcrumb. Collaudo manuale di menu e template reali separato.
+  - [component/site/src/Service/Router.php#getCourseSegment](../component/site/src/Service/Router.php)
+  - [component/site/src/Helper/PublicMetadataHelper.php#addHeadLink](../component/site/src/Helper/PublicMetadataHelper.php)
+  - [component/site/src/Helper/PublicBreadcrumbHelper.php#addDetail](../component/site/src/Helper/PublicBreadcrumbHelper.php)
+  - [tests/categories-http.py#parsed.meta.get('og:url')==canonical_links[0]](../tests/categories-http.py)
+  - [tests/cat04-public-metadata.php#CAT-04 SEO canonical](../tests/cat04-public-metadata.php)
+  - [tests/cat04-breadcrumb.php#CAT-04 native breadcrumb](../tests/cat04-breadcrumb.php)
+- `AUT-01/corner_cases` — Recupero completo degli input e regole avanzate su ogni errore editoriale. I flussi core dell’editor corso e del programma ripresentano gli input respinti senza applicare scritture parziali: errori su campi obbligatori/descrizione, revisioni obsolete, form contestuali modulo/lezione e campi nativi Joomla delle lezioni nuove o esistenti. Il recupero dalla sessione è limitato ai campi disponibili e a cardinalità/dimensioni controllate, con validazione e ACL conservati. Le fixture HTTP in Joomla disposable verificano salvataggi respinti, persistenza invariata e successiva correzione, oltre alle guardie già esistenti. È completata l’implementazione software 1.0.0 dei form core; accettazione su hosting reale, combinazioni di ruoli/browser e campi di plugin terzi rimangono verifiche manuali distinte.
+  - [component/administrator/src/Controller/CurriculumController.php#com_jlms.curriculum.](../component/administrator/src/Controller/CurriculumController.php)
+  - [component/administrator/src/View/Curriculum/HtmlView.php#Preserve native Joomla field edits](../component/administrator/src/View/Curriculum/HtmlView.php)
+  - [tests/course-fields-http.py#Stale revision error preserves submitted summary](../tests/course-fields-http.py)
+  - [tests/curriculum-builder-http.py#Rejected first lesson save retains its native custom field](../tests/curriculum-builder-http.py)
+- `AUT-03/subtitle_provider` — Avvisi completi per sottotitoli e provider senza tracciamento. La checklist editoriale implementa avvisi indipendenti per trascrizione locale e disponibilità non verificabile delle caption sui tre provider remoti; l’MP4 locale non eredita l’avviso remoto. La verifica locale delle capability blocca i provider non tracciabili soltanto in modalità Apprendimento e non in Consultazione. Le prove automatiche coprono tutte le otto combinazioni provider/modalità e il carattere non bloccante dell’avviso caption. Non si dichiara verificata la disponibilità reale di tracce e lingue presso un provider: resta prova manuale nel player, distinta dall’implementazione della diagnostica.
+  - [component/administrator/src/Domain/PublicationReadiness.php#A locally authored transcript is not evidence](../component/administrator/src/Domain/PublicationReadiness.php)
+  - [tests/run.php#caption availability warning applies only to remote provider](../tests/run.php)
+  - [tests/run.php#nontrackable provider blocks learning but not consultation](../tests/run.php)
+  - [docs/VIDEO.md#La trascrizione della lezione video](../docs/VIDEO.md)
+- `AUT-04/enrollment_mapping` — Migrazione iscritti solo esplicita con equivalenze. La migrazione è soltanto esplicita e singola, richiede autorizzazione, anteprima e hash di conferma, equivalenze validate tra lezioni delle versioni di origine e destinazione, trasferimento dei soli completamenti non quiz, storicizzazione invariata e idempotenza. Le prove CI della PR #863 (merge da73279d0b28d8d05109bc08d1814623af13c102, run 44914115463, 4/4 success) verificano inoltre blocco su quiz aperti, target pieno, mappature salvate solo se richieste, rollback dell'iscrizione sorgente e rifiuto senza troncamento oltre 1000 equivalenze. Il criterio software di migrazione esplicita è dunque implementato; backup, attestati e ogni variante di ripristino rimangono separati in historical_integrity e nell'accettazione Joomla.
+  - [component/administrator/src/Application/EnrollmentMigrationService.php#public function preview](../component/administrator/src/Application/EnrollmentMigrationService.php)
+  - [component/administrator/src/Application/EnrollmentMigrationService.php#public function apply](../component/administrator/src/Application/EnrollmentMigrationService.php)
+  - [tests/joomla-enrollment-migration.php#open quiz attempt blocks version migration](../tests/joomla-enrollment-migration.php)
+  - [tests/joomla-enrollment-migration.php#saved equivalences are never applied implicitly](../tests/joomla-enrollment-migration.php)
+  - [tests/aut04-migration-boundary.php#Saved mapping overflow was accepted](../tests/aut04-migration-boundary.php)
+- `AUT-04/historical_integrity` — Tutela risultati e attestati in ogni variante di ripristino. Implementazione 1.0.0 verificata sul ripristino autorizzato di versioni storiche in bozze indipendenti, sul mantenimento immutato di iscrizioni, progressi e attestati dopo migrazione esplicita e aggiornamento del pacchetto e su un ripristino integrato reale del database Joomla disposable e del PDF cifrato: il test altera un documento, importa il dump SQL, ripristina il file protetto, controlla digest e decifratura e scarica l'attestato originale. I percorsi software supportati sono coperti; non si inferiscono prove su ogni infrastruttura di hosting, backup esterno o collaudo Joomla manuale, che resta separato.
+  - [tests/joomla-programme-restore.php#Restore does not alter original certificate, serial or document snapshots](../tests/joomla-programme-restore.php)
+  - [tests/joomla-enrollment-migration.php#explicit migration does not reassign or rewrite historical certificate ownership](../tests/joomla-enrollment-migration.php)
+  - [.github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence](../.github/workflows/ci.yml)
+  - [tests/joomla-teaching-rules.php#Restored encrypted PDF decrypts to the original certificate](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-teaching-rules.php#Historical certificate remains downloadable after SQL and file recovery](../tests/joomla-teaching-rules.php)
+- `ISC-01/joomla_level` — Livello di accesso corso basato su viewing access levels Joomla. L'ammissione automatica e manuale standard verificano il livello contenuto Joomla, catalogo/categoria, account e lingua. La preassegnazione amministrativa esplicita non modifica gruppi o diritto di fruizione; le operazioni protette rivalidano i livelli correnti. Il collaudo manuale resta separato.
+  - [component/administrator/src/Application/LearningService.php#private function course](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#private function enrolledCourse](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/ManualEnrollmentService.php#Administrative assignment does not grant viewing rights](../component/administrator/src/Application/ManualEnrollmentService.php)
+  - [tests/joomla-learning.php#viewing-level revocation blocks enrollment replay without restoring access](../tests/joomla-learning.php)
+  - [tests/joomla-preassignment.php#preassigned learner cannot resume without level](../tests/joomla-preassignment.php)
+- `ISC-01/auto_enrollment` — Iscrizione didattica automatica all'avvio autorizzato. Il servizio crea o ritrova una sola iscrizione dell'edizione predefinita con lock, controllo ammissioni, capienza, disponibilità e idempotenza. Un replay non ripristina diritti revocati; una richiesta pendente della stessa edizione non diventa un'iscrizione per cambio modalità. Collaudo manuale distinto.
+  - [component/administrator/src/Application/LearningService.php#public function start](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#public function hasPendingAdmission](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-learning.php#edition capacity excludes additional enrollment](../tests/joomla-learning.php)
+  - [tests/joomla-manual-enrollment.php#automatic start racing manual admission yields one enrollment](../tests/joomla-manual-enrollment.php)
+  - [tests/joomla-enrollment-state.php#ISC-01 pending request cannot bypass automatic admission after mode change](../tests/joomla-enrollment-state.php)
+- `ISC-01/manual_enrollment` — Iscrizione amministrativa esplicita con controlli. La singola ammissione amministrativa richiede scope corso, account attivi, anteprima, conferma, motivo, hash e lock dell'edizione, senza assegnazione gruppi. Le regressioni verificano duplicati, revoca operatore, destinatario, concorrenza, capienza e preassegnazione esplicita. Import CSV e flussi articolati restano nella fase differita.
+  - [component/administrator/src/Application/ManualEnrollmentService.php#public function apply](../component/administrator/src/Application/ManualEnrollmentService.php)
+  - [tests/joomla-manual-enrollment.php#management is course scoped](../tests/joomla-manual-enrollment.php)
+  - [tests/joomla-manual-enrollment.php#simultaneous capacity boundary cannot overbook](../tests/joomla-manual-enrollment.php)
+  - [tests/joomla-manual-enrollment.php#identical retry returns one enrollment and receipt](../tests/joomla-manual-enrollment.php)
+  - [tests/joomla-preassignment.php#explicit retry yields one assignment and receipt](../tests/joomla-preassignment.php)
+- `ISC-01/edge_authorization` — Combinazioni complete di vincoli, ruolo e iscrizioni in sospeso. L'operatore e il destinatario sono rivalidati anche dopo il lock; la capienza e l'unicità sono condivise tra ammissioni. La richiesta pendente della stessa edizione blocca automatico, manuale e preassegnazione anche dopo cambio modalità o conferma obsoleta; il catalogo e la scheda mostrano lo stato soltanto al proprietario. La decisione di approvazione ricontrolla diritto Joomla e lingua del destinatario. Le regressioni verificano assenza di iscrizioni, ricevute e notifiche spurie. Il sottoinsieme core è completo; CSV e approvazioni articolate restano fuori perimetro e il collaudo manuale distinto.
+  - [component/administrator/src/Application/LearningService.php#public function hasPendingAdmission](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/ManualEnrollmentService.php#COM_JLMS_MANUAL_REQUEST_PENDING](../component/administrator/src/Application/ManualEnrollmentService.php)
+  - [component/administrator/src/Application/EnrollmentApprovalService.php#The manager's UI language is not a grant for the learner](../component/administrator/src/Application/EnrollmentApprovalService.php)
+  - [tests/joomla-enrollment-state.php#ISC-01 pending request cannot bypass manual admission after mode change](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#ISC-01 stale manual confirmation cannot bypass pending request](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#ISC-01 failed bypass creates no notification or receipt](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#ISC-01 pending request state is not exposed to another account](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-manual-enrollment.php#stale blocked manager cannot create manual admission](../tests/joomla-manual-enrollment.php)
+  - [docs/MANUAL_ENROLLMENT.md#Una richiesta pending della stessa edizione](../docs/MANUAL_ENROLLMENT.md)
+  - [tests/joomla-preassignment.php#ISC-01 approval rechecks learner language after request](../tests/joomla-preassignment.php)
+- `ISC-02/states` — Transizioni principali di stato delle iscrizioni. Il servizio applica le transizioni attiva/sospesa e riattivazione con ACL, preview, revisione, conferma, lock e audit; cancellazione non riapre frequenza e richiesta/rifiuto sono eventi distinti. I test HTTP verificano la sospensione, la riattivazione e il replay senza doppia modifica.
+  - [component/administrator/src/Application/EnrollmentStateService.php#public function apply](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [tests/joomla-enrollment-state.php#reactivation resumes same learning history](../tests/joomla-enrollment-state.php)
+  - [tests/enrollment-state-http.py#late retry leaves current state and audit intact](../tests/enrollment-state-http.py)
+- `ISC-02/completion_separate` — Conclusione didattica distinta dallo stato di accesso. La conclusione resta in completed_at indipendente dall'accesso effettivo. Una riattivazione non estende le finestre, non azzera lo storico e non attribuisce livello Joomla; il dashboard mantiene il completamento anche dopo scadenza. Collaudo manuale separato.
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-enrollment-state.php#completed history and expired window preserved](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#reactivation does not extend expired window](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-dashboard.php#completion and expired access retained independently](../tests/joomla-dashboard.php)
+- `ISC-02/state_combinations` — Tutte le transizioni e gli stati con scadenza e annullamento. Il servizio limita le transizioni a active/suspended/cancelled con preview, conferma, revisione e audit. Le fixture verificano cancellazione idempotente, divieto di riattivare cancellati, blocco sui completati/quiz aperti e conservazione dello storico. Le scadenze di accesso sono distinte dallo stato e testate separatamente.
+  - [component/administrator/src/Application/EnrollmentStateService.php#public function apply](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [tests/joomla-enrollment-state.php#valid cancellation preview](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#completed enrollment cannot be cancelled](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-dashboard.php#completed history remains visible after window expiry](../tests/joomla-dashboard.php)
+- `ISC-04/identity_access` — Identità, livello Joomla e accesso al corso controllati in fruizione. Ogni accesso protetto ricarica identità e diritti, stato corso e categorie e verifica il livello contenuto. Con filtro lingua attivo anche l'accesso diretto e le mutazioni richiedono la lingua di contenuto autorizzata; la preassegnazione non apre l'aula. Le regressioni verificano revoche senza mutare progressi.
+  - [component/administrator/src/Application/LearningService.php#public function freshActor](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#private function enrolledCourse](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-learning.php#fresh authorization denies classroom after viewing-level revocation](../tests/joomla-learning.php)
+  - [tests/joomla-preassignment.php#ISC-04 direct classroom respects current content language entitlement](../tests/joomla-preassignment.php)
+  - [tests/joomla-preassignment.php#ISC-04 denied language mutation preserves progress](../tests/joomla-preassignment.php)
+- `ISC-04/version_enrollment` — Versione e iscrizione validate prima della fruizione. Il contesto autorizzato controlla proprietario, versione pubblicata e parent corso/edizione, stato e finestra; i riferimenti di lezione estranei sono negati. I test verificano ownership, versioni, ritiro del corso e invarianza dei progressi. Collaudo manuale distinto.
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-learning.php#foreign enrollment hidden](../tests/joomla-learning.php)
+  - [tests/joomla-learning.php#foreign lesson completion rejected](../tests/joomla-learning.php)
+  - [tests/joomla-learning.php#nonpublished lifecycle retains progress](../tests/joomla-learning.php)
+- `ISC-04/prerequisites` — Prerequisiti e disponibilità lezione in tutte le combinazioni. Ogni route protetta usa il controllo server-side dei prerequisiti e della modalità sequenziale nella versione assegnata; il blocco precede la restituzione del contenuto. La specifica corrente documenta inoltre le finestre assolute e relative e il rifiuto dell’ammissione quando una lezione obbligatoria non è raggiungibile.
+  - [component/administrator/src/Application/LearningService.php#private function prerequisiteBlocker](../component/administrator/src/Application/LearningService.php)
+  - [docs/LEARNING.md#Dalla 0.41.35-dev i prerequisiti espliciti](../docs/LEARNING.md)
+  - [component/administrator/src/Application/LearningService.php#schedule_blocked](../component/administrator/src/Application/LearningService.php)
+- `ISC-04/public_preview` — Anteprima pubblica priva di effetti su completamenti/attestati. L’anteprima pubblica legge soltanto lezioni Testo o Documento correnti, esplicitamente selezionate e disponibili; per Documento consegna solo allegati pronti e marcati come anteprima. Le regressioni confrontano prima/dopo le righe didattiche e attestati e verificano l'assenza di effetti anche in richieste respinte. Audio/Video non sono anteprime pubbliche supportate; collaudo manuale separato.
+  - [component/site/src/Model/LessonpreviewModel.php#public function getItem](../component/site/src/Model/LessonpreviewModel.php)
+  - [component/administrator/src/Application/CatalogService.php#public function publicLessonPreview](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList](../component/administrator/src/Application/MaterialService.php)
+  - [tests/joomla-publication.php#EDGE-02 public preview reads and rejected requests leave learning and certificate rows unchanged](../tests/joomla-publication.php)
+  - [tests/materials-http.py#Anonymous document lesson preview lists only its explicitly public attachment](../tests/materials-http.py)
+- `ISC-05/new_edition` — Nuova edizione distinta dalla riattivazione in tutti i flussi. Nel perimetro 1.0.0 la pubblicazione esplicita di una nuova versione crea una distinta edizione default; ripubblicare la stessa versione non la duplica. Il ripristino del livello Joomla e la riattivazione individuale mantengono iscrizione, edizione e progressi; il servizio di stato non estende le finestre. L'avvio e il replay nella stessa edizione ritrovano l'iscrizione originale. Coorti, rinnovi formativi avanzati e nuove edizioni indipendenti dalla pubblicazione restano fase 2 secondo il perimetro approvato.
+  - [component/administrator/src/Application/PublicationService.php#'default-v' . (int) $version->version_no](../component/administrator/src/Application/PublicationService.php)
+  - [component/administrator/src/Application/LearningService.php#public function start](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/EnrollmentStateService.php#public function apply](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [tests/joomla-publication.php#ISC-05 new publication creates a separate default edition without resetting existing enrollments](../tests/joomla-publication.php)
+  - [tests/joomla-learning.php#ISC-05: restored access does not create an edition or reset the persisted learning history](../tests/joomla-learning.php)
+  - [tests/joomla-enrollment-state.php#reactivation does not extend expired window](../tests/joomla-enrollment-state.php)
+- `ISC-07/revocation` — Revoca in corso di sessione su token video/download/quiz. Completati e verificati i controlli di autorizzazione correnti su token/telemetria video (incluso replay scaduto), rinnovo Cloudflare, quiz aperti e relativi replay/consegne, download protetti GET/HEAD/Range/PDF nella stessa sessione. L'invalidazione delle sessioni player e' transazionale; CI #45021815907 verde su entrambe le matrici Joomla. Token provider esterni gia rilasciati restano soggetti al proprio TTL, senza nuova autorizzazione LMS dopo revoca.
+  - [component/administrator/src/Application/VideoProgressService.php#Even a byte-identical replay](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/EnrollmentStateService.php#Revoking an enrollment also invalidates already-issued server player](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [tests/joomla-cloudflare.php#expired playback replay cannot mutate prior progress](../tests/joomla-cloudflare.php)
+  - [tests/joomla-quiz-attempts.php#revoked user cannot submit open quiz](../tests/joomla-quiz-attempts.php)
+  - [tests/materials-http.py#Restored entitlement recovers protected download without data loss](../tests/materials-http.py)
+- `ISC-07/preserve_history` — Storico e progressi conservati dopo revoca nelle casistiche previste. La revoca sospende le nuove operazioni senza cancellare i progressi, i punteggi e le risposte quiz gia salvate o gli allegati; le fixture Joomla e HTTP verificano che le richieste negate non modifichino lo storico e che il ripristino dei diritti recuperi dati e accesso. Copertura CI #45021815907, accettazione manuale Joomla distinta.
+  - [tests/joomla-enrollment-state.php#cancellation preserves prior learning and assignment data](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-quiz-attempts.php#previously saved answers survive access revocation](../tests/joomla-quiz-attempts.php)
+  - [tests/materials-http.py#Restored entitlement recovers protected download without data loss](../tests/materials-http.py)
+  - [tests/joomla-video.php#revoked access even on replay](../tests/joomla-video.php)
+- `ISC-08/lesson_scope` — Restrizioni di lezione non possono ampliare l'accesso al corso. I contesti per quiz, video, audio e materiali protetti risolvono un’iscrizione autorizzata prima di risolvere una lezione, vincolata alla versione assegnata. Disponibilità e prerequisiti possono restringere ulteriormente quel contesto. Le anteprime esplicite Testo/Documento sono un'eccezione di sola lettura separata: la fixture confronta integralmente le righe didattiche e gli attestati prima/dopo. Le richieste protette continuano a verificare il livello corrente e il parent.
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#public function quizContext](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#public function videoContext](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#public function audioLessonContext](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#public function resourceContext](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/CatalogService.php#public function publicLessonPreview](../component/administrator/src/Application/CatalogService.php)
+  - [tests/joomla-publication.php#EDGE-02 public preview reads and rejected requests leave learning and certificate rows unchanged](../tests/joomla-publication.php)
+  - [tests/joomla-learning.php#foreign lesson hidden](../tests/joomla-learning.php)
+  - [tests/materials-http.py#Restored entitlement recovers protected download without data loss](../tests/materials-http.py)
+- `ISC-08/mixed_pathways` — Percorsi multi-accesso non estendono i permessi sui corsi. Il servizio percorso proietta l'accesso di ogni corso separatamente; un corso riservato resta restricted e uno non visibile non espone titolo o ID. La lettura del percorso e il tentativo diretto dell'ospite non creano iscrizioni né concedono accesso protetto.
+  - [component/administrator/src/Application/PathwayService.php#never create enrollments, change view levels, or unlock course content.](../component/administrator/src/Application/PathwayService.php)
+  - [tests/joomla-pathways.php#ISC-08 public pathway never grants enrollment or protected course access](../tests/joomla-pathways.php)
+- `STU-02/mobile` — Indice mobile e adattamento senza scroll eccessivo in tutte le risoluzioni. Indice responsive sul contenitore, pulsante con stato ARIA, fallback senza JavaScript, moduli espandibili e sticky desktop sono implementati. La regressione Chromium esercita CSS e JS distribuiti a larghezze mobile, desktop e contenitore ristretto, navigazione da tastiera e fallback senza script. Il collaudo visuale nel template Joomla e su dispositivi reali resta separato.
+  - [component/media/js/classroom-outline.js#const threshold = 768](../component/media/js/classroom-outline.js)
+  - [component/media/css/site.css#@container jlms-classroom (max-width: 48rem)](../component/media/css/site.css)
+  - [component/site/tmpl/classroom/default.php#aria-controls="jlms-classroom-outline"](../component/site/tmpl/classroom/default.php)
+  - [tests/classroom-outline.mjs#FE-03 classroom outline ResizeObserver and media fallback](../tests/classroom-outline.mjs)
+  - [tests/curriculum-browser.mjs#STU-02: actual distributed CSS and JS](../tests/curriculum-browser.mjs)
+- `STU-03/cross_device` — Coerenza su dispositivo diverso e stati di errore salvataggio. Progressi associati all'iscrizione dell'account e ripristinati dal server anche in una nuova sessione indipendente; le regressioni HTTP verificano progresso e completamento condivisi, rifiuto di un salvataggio senza token e invarianza della conferma. La telemetria video conserva il resume più recente e il client distingue salvataggio, errore e conferma con retry idempotente. Il collaudo multi-dispositivo Joomla resta distinto; nessuna modalità offline.
+  - [tests/learning-http.py#STU-03 independent session reads confirmed account progress](../tests/learning-http.py)
+  - [tests/learning-http.py#STU-03 rejected save preserves confirmed progress in first session](../tests/learning-http.py)
+  - [tests/learning-http.py#STU-03 second session observes completion without local state](../tests/learning-http.py)
+  - [tests/joomla-video.php#stale tab cannot overwrite resume](../tests/joomla-video.php)
+  - [tests/video-player.mjs#assert.equal(bodies[0],bodies[1])](../tests/video-player.mjs)
+  - [tests/quiz-player.mjs#L1-L5](../tests/quiz-player.mjs#L1-L5)
+- `STU-04/optional` — Lezioni opzionali escluse dal blocco salvo prerequisiti espliciti. Le lezioni opzionali non entrano nel conteggio del completamento richiesto; i prerequisiti espliciti restano una regola separata. La fixture Joomla verifica che un’attività opzionale non attribuisca credito richiesto.
+  - [tests/joomla-learning.php#optional lesson gives no required credit](../tests/joomla-learning.php)
+  - [component/administrator/src/Application/LearningService.php#private function prerequisiteBlocker](../component/administrator/src/Application/LearningService.php)
+  - [docs/LEARNING.md#Percentuale = completate obbligatorie](../docs/LEARNING.md)
+- `STU-04/availability_dates` — Date di disponibilità e lezioni irraggiungibili. Le finestre assolute e il drip relativo sono valutati nel servizio didattico; la lezione non disponibile resta bloccata e il contenuto è omesso. La fixture verifica data futura, messaggio della data di rilascio e assenza del corpo.
+  - [tests/joomla-learning.php#future required lesson displays its release time without exposing content](../tests/joomla-learning.php)
+  - [component/administrator/src/Application/LearningService.php#schedule_blocked](../component/administrator/src/Application/LearningService.php)
+  - [docs/LEARNING.md#Apertura assoluta e relativa si intersecano](../docs/LEARNING.md)
+- `PRO-06/cert_no_duplicates` — Unicità attestati e completamenti fra endpoint concorrenti. I produttori condividono la serializzazione per iscrizione, la chiave course.completed e l'emittente unico. La regressione candidata fa concorrere conferma manuale e copertura video su due processi Joomla e controlla documento, contatore, data e outbox invariati anche al replay; i fixture testo e quiz verificano le rispettive emissioni. Import/job e attestazioni avanzate restano fuori perimetro.
+  - [component/administrator/src/Application/LearningService.php#course.completed:](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#course.completed:](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#course.completed:](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/QuizReviewService.php#issueForCompletedEnrollment](../component/administrator/src/Application/QuizReviewService.php)
+  - [component/administrator/src/Application/CertificateIssuer.php#Called within the producer's transaction.](../component/administrator/src/Application/CertificateIssuer.php)
+  - [tests/joomla-video.php#PRO-06 concurrent manual and video endpoints issue exactly one certificate document](../tests/joomla-video.php)
+  - [tests/joomla-video.php#PRO-06 cross-endpoint replays preserve completion and certificate identity](../tests/joomla-video.php)
+  - [tests/joomla-learning.php#CERT-04: concurrent required text completions issue exactly one document](../tests/joomla-learning.php)
+  - [tests/joomla-quiz-attempts.php#CERT-02: first passing quiz issues exactly one certificate document](../tests/joomla-quiz-attempts.php)
+- `PRO-06/multi_device` — Concorrenza reale di dispositivi diversi. Le richieste di sessioni e processi indipendenti sono serializzate dal server, con replay idempotenti, contatori unici e conflitti di ripresa conservati; il client ritenta lo stesso batch senza duplicazione. Dispositivi, browser, rete e SDK reali restano collaudi manuali separati.
+  - [tests/joomla-video.php#repeated stale writes cannot replace the newer resume](../tests/joomla-video.php)
+  - [tests/joomla-video.php#PRO-06 cross-endpoint replays preserve completion and certificate identity](../tests/joomla-video.php)
+  - [tests/joomla-learning.php#concurrent distinct requirements complete course once](../tests/joomla-learning.php)
+  - [tests/video-player.mjs#assert.equal(bodies[0],bodies[1]);](../tests/video-player.mjs)
+  - [docs/VIDEO.md#Schede concorrenti uniscono la copertura](../docs/VIDEO.md)
+- `LES-01/versioned_full_scope` — Combinazioni complete con allegati e versioni assegnate. La copia di una versione associa gli allegati al nuovo identificativo di versione e rimappa quelli collegati alle lezioni copiate; i test di duplicazione verificano la parità degli allegati e il mancato trasferimento dei dati di apprendimento.
+  - [component/administrator/src/Application/CourseVersionCopy.php#$attachments = array_filter($this->rows](../component/administrator/src/Application/CourseVersionCopy.php)
+  - [tests/joomla-duplication.php#Copied attachments reuse immutable assets with new links](../tests/joomla-duplication.php)
+  - [tests/joomla-duplication.php#Course duplication never copies or modifies learning data](../tests/joomla-duplication.php)
+- `VID-08/equivalence` — Tutte le equivalenze di risorsa impediscono il riuso improprio dei progressi. La matrice completa è ora documentata e accompagnata da regressioni: la continuità vale solo per la stessa lezione/versione e revisione; sostituzione remota e MP4 invalida i grant precedenti; nuove identità/versioni non ereditano automaticamente progresso; AUT-04 trasferisce solo equivalenze esplicite dopo anteprima e conferma. La prova muta l'ID remoto mentre esiste una sessione e verifica diniego 409 senza alterare la riga di progresso. Il solo collaudo con provider/hosting reali resta separato.
+  - [docs/VIDEO.md#VID-08 — identità, sostituzione ed equivalenza delle risorse](../docs/VIDEO.md)
+  - [component/administrator/src/Application/VideoProgressService.php#private static function fingerprint](../component/administrator/src/Application/VideoProgressService.php)
+  - [tests/joomla-video.php#VID-08 replaced provider source rejects an old playback grant](../tests/joomla-video.php)
+  - [tests/html5-http.py#replacement increments the source revision](../tests/html5-http.py)
+  - [tests/joomla-enrollment-migration.php#saved equivalences are never applied implicitly](../tests/joomla-enrollment-migration.php)
+- `MAT-01/pagination_limits` — Paginazione e limiti reali upload in entrambi gli ambiti. PR #1271 integrata: paginazione effettiva e indipendente nei due ambiti, soglie applicative e PHP con rifiuto senza mutazioni. Le misure di proxy/hosting e l'accettazione Joomla appartengono al collaudo, non allo sviluppo.
+  - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList](../component/administrator/src/Application/MaterialService.php)
+  - [tests/materials-http.py#Editorial preview clamps each out-of-range page to its own last page](../tests/materials-http.py)
+  - [docs/MATERIALS.md#Limiti upload](../docs/MATERIALS.md)
+  - [tests/materials-http.py#Oversized upload changes neither attachments nor private storage](../tests/materials-http.py)
+- `MAT-02/public_preview_flags` — Pubblicabilità esplicita coerente con tutte le versioni. Il candidato #1271 copre flag espliciti e proprietà per versione: copia della bozza, mancata esposizione prima della pubblicazione, cambio della versione corrente, revoca dei campioni e conservazione dell’accesso degli iscritti alla versione assegnata. Verifica CI e collaudo Joomla separati.
+  - [component/administrator/src/Application/MaterialService.php#public function publicPreviewDownload](../component/administrator/src/Application/MaterialService.php)
+  - [component/administrator/src/Application/CourseVersionCopy.php#foreach ($attachments as $attachment)](../component/administrator/src/Application/CourseVersionCopy.php)
+  - [tests/materials-fixture.php#Draft copy must preserve independent preview flags](../tests/materials-fixture.php)
+  - [tests/materials-http.py#Draft preview changes leave live version unchanged](../tests/materials-http.py)
+- `MAT-03/hosting_limits` — Limiti effettivi su hosting differenti. PR #1271 integrata: il limite effettivo del software usa massimo 20 MiB, opzione componente, upload_max_filesize e post_max_size; regressioni di confine e rifiuto senza mutazioni. La misurazione di configurazioni PHP/proxy reali rimane collaudo ambientale.
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function limit](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [component/administrator/src/Controller/MaterialController.php#CONTENT_LENGTH](../component/administrator/src/Controller/MaterialController.php)
+  - [tests/materials-http.py#PHP upload/post limit rejection has no attachment or blob side effects](../tests/materials-http.py)
+  - [docs/MATERIALS.md#Limiti upload](../docs/MATERIALS.md)
+- `MAT-04/lesson_preconditions` — Vincoli di lezione e prerequisiti in ogni percorso diretto. Il percorso diretto legge l’allegato e verifica la lezione proprietaria nel contesto dell’iscrizione. Il servizio didattico verifica disponibilità e prerequisiti prima di consegnare il contesto; la preview pubblica ha un percorso distinto.
+  - [component/administrator/src/Application/MaterialService.php#public function download](../component/administrator/src/Application/MaterialService.php)
+  - [component/administrator/src/Application/LearningService.php#public function resourceContext](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewDownload](../component/administrator/src/Application/MaterialService.php)
+- `MAT-05/large_file` — Consegna autorizzata di file grandi mediante streaming PHP a blocchi e Range. PR #1272 e #1273 integrate, CI 6/6 verde: trasferimento multiblocco, Range/If-Range e HEAD con autorizzazione e integrità. Decisione esplicita del maintainer del 5 dicembre 2026 (PR #1274) conferma #221: lo streaming PHP sostituisce la delega web server/storage nel perimetro 1.0.0. Le prestazioni effettive e le configurazioni dell’hosting restano collaudi AC-101, non residui software.
+  - [component/administrator/src/Infrastructure/MaterialDownload.php#public static function send](../component/administrator/src/Infrastructure/MaterialDownload.php)
+  - [docs/MATERIALS.md#La decisione tecnica #221, confermata dal maintainer il 5 dicembre 2026](../docs/MATERIALS.md)
+  - [tests/materials-http.py#Multi-chunk protected delivery returns the complete original bytes](../tests/materials-http.py)
+- `MAT-06/protected_deletion` — Cancellazione definitiva condizionata dai riferimenti storici. La pulizia è limitata a file orfani non referenziati e controlla le relazioni storiche prima di eliminare record/blob; il testbook verifica anche che materiali ancora collegati restino disponibili.
+  - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
+  - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
+  - [tests/material-policy.php#L1-L25](../tests/material-policy.php#L1-L25)
+- `MAT-06/full_lifecycle` — Ripristino/upgrade/cleanup in tutte le combinazioni. Il ciclo software conserva gli asset e la versione assegnata; il riuso e la sostituzione sono versionati, l'upgrade verifica materiali trattenuti e lo Scheduler esclude riferimenti. La PR #1273 candidata aggiunge cleanup di asset storici invecchiati anche dopo nuova pubblicazione. Le combinazioni reali di hosting, backup e ripristino restano collaudi, non residui software.
+  - [component/administrator/src/Application/MaterialService.php#public function purgeOrphaned](../component/administrator/src/Application/MaterialService.php)
+  - [component/administrator/src/Application/EnrollmentStateService.php#Never grants Joomla groups or resets learning history](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [tests/materials-fixture.php#Package update lost materials](../tests/materials-fixture.php)
+  - [tests/materials-fixture.php#MAT-06: aged referenced assets must survive scheduled cleanup and replay](../tests/materials-fixture.php)
+  - [tests/materials-http.py#MAT-06: historical enrollment keeps the original bytes after cleanup](../tests/materials-http.py)
+- `MAT-07/retention` — Limiti di conservazione log e controlli privacy operativi. La consegna legge il contesto autorizzato senza scrivere un registro applicativo dei singoli download; i log d'errore del controller hanno solo correlazione, non un tracking indefinito. Il candidato #1273 confronta righe iscrizione, progressi e sessioni prima/dopo le letture. Log del web server e politica di conservazione del titolare rimangono verifiche operative.
+  - [component/administrator/src/Application/MaterialService.php#public function download](../component/administrator/src/Application/MaterialService.php)
+  - [component/administrator/src/Application/LearningService.php#Reused by attachment policy: no lesson body, progress read or credit is produced.](../component/administrator/src/Application/LearningService.php)
+  - [component/site/src/Controller/AttachmentController.php#'Material download failed'](../component/site/src/Controller/AttachmentController.php)
+  - [tests/materials-http.py#MAT-07: authorized downloads, inline previews, HEAD and Range leave learning records unchanged](../tests/materials-http.py)
+  - [docs/MATERIALS.md#JD Learn non crea un registro applicativo dei singoli download](../docs/MATERIALS.md)
+  - [component/administrator/src/Application/PublicLearningError.php#public static function logFailure](../component/administrator/src/Application/PublicLearningError.php)
+- `MAT-08/lifecycle_hosting` — Esercizio end-to-end su installazioni Joomla e storage reali. Editor e override nativi già distribuiti; #1273 corregge la persistenza delle date vuote e la conversione di estremi omessi, prova metadati, stato, ordine e sostituzione senza perdere l'asset storico. Lo storage non usa directory pubbliche in chiaro; le configurazioni e gli override di hosting effettivi restano collaudo, non residui implementativi.
+  - [component/administrator/src/Application/MaterialService.php#MaterialAvailability::merge](../component/administrator/src/Application/MaterialService.php)
+  - [component/administrator/src/Domain/MaterialAvailability.php#public static function merge](../component/administrator/src/Domain/MaterialAvailability.php)
+  - [tests/materials-http.py#MAT-08: native editor persists metadata and state without replacing asset](../tests/materials-http.py)
+  - [tests/materials-http.py#MAT-08: clearing both availability dates persists SQL NULL](../tests/materials-http.py)
+  - [tests/materials-http.py#MAT-08: replacing the file can clear the previous availability window](../tests/materials-http.py)
+  - [docs/FRONTEND_CSS.md#jlms-material__action](../docs/FRONTEND_CSS.md)
+- `NOT-01/coverage` — Copertura completa dei tipi evento, preferenze e localizzazioni. PR #643 aggiunge l’accodamento di com_jlms.course.completed alla prima transizione di completamento quiz con la chiave enrollment-scoped condivisa con lezione/video. La fixture Joomla verifica che venga accodato un solo messaggio. SMTP reale e accettazione manuale restano fuori da questa classificazione implementativa.
+  - [component/administrator/src/Application/QuizAttemptService.php#'course.completed:'](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#quiz completion enqueues exactly one course.completed message](../tests/joomla-quiz-attempts.php)
+- `NOT-01/delivery` — Invio tramite trasporto Joomla e notifiche operative (software). Il dispatcher nativo usa Joomla MailTemplate e il mailer configurato; la fixture Scheduler controllata esercita fallimento, backoff, ripristino e consegna senza replay. La consegna a caselle reali, configurazione SMTP e cron del sito restano accettazione manuale, non sviluppo residuo.
+  - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [tests/joomla-smoke.php#due retry must use the restored transport exactly once](../tests/joomla-smoke.php)
+  - [docs/MAIL_SCHEDULER_SETUP.md#nessuna connessione SMTP](../docs/MAIL_SCHEDULER_SETUP.md)
+- `NOT-02/stale_delivery` — Riconciliazione software dei messaggi in invio incerto. Il servizio richiede ACL, conferma e motivazione, applica una transizione condizionata e non ripete automaticamente i record sending. La fixture usa due connessioni indipendenti e verifica un solo vincitore e un conflitto 409; il trasporto controllato conserva i record ambigui. Il riscontro dell’effettiva accettazione SMTP rimane una verifica operativa, non una garanzia exactly-once.
+  - [component/administrator/src/Application/MailQueueAuditService.php#public function reconcile](../component/administrator/src/Application/MailQueueAuditService.php)
+  - [tests/joomla-roster.php#two independent mail reconcilers yield one winner and one 409 conflict](../tests/joomla-roster.php)
+  - [tests/joomla-smoke.php#replay must preserve sent, ambiguous and future records](../tests/joomla-smoke.php)
+- `NOT-02/privacy_retention` — Minimizzazione, accesso ai log e procedure di retention (software). ACL globale fresca, proiezione mascherata, diagnostici generici e rimozione privacy con blocco delle code attive e anonimizzazione terminale sono implementati; la candidata #1262 elimina inoltre recapito, nome e payload dopo il quinto errore di trasporto, mantenendo la chiave anti-duplicato. I test coprono identità indipendenti, ACL e stati terminali. Periodi di retention, log SMTP esterni e backup dipendono dalla policy del titolare e restano accettazione operativa; nessuna scadenza universale o cancellazione delle chiavi è introdotta.
+  - [component/administrator/src/Application/MailQueueAuditService.php#public function page](../component/administrator/src/Application/MailQueueAuditService.php)
+  - [component/administrator/src/Infrastructure/MailQueue.php#Exhausted transport failures cannot be manually retried](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [tests/joomla-smoke.php#exhausted delivery must redact data and never replay](../tests/joomla-smoke.php)
+  - [docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md#La versione 1.0.0 **non deve fissare arbitrariamente**](../docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md)
+- `CERT-01/negative` — Nessuna emissione nei percorsi disabilitati con tutte le modalità. L’emissione automatica condivide il controllo di modalità learning, abilitazione nello snapshot, preferenze correnti e modello attivo. Il recupero esplicito con motivazione è un ingresso amministrativo distinto.
+  - [component/administrator/src/Application/CertificateIssuer.php#public function issueForCompletedEnrollment](../component/administrator/src/Application/CertificateIssuer.php)
+  - [component/administrator/src/Application/CertificateIssuer.php#explicitAdminRecovery](../component/administrator/src/Application/CertificateIssuer.php)
+  - [component/administrator/src/Application/CertificateService.php#public function adminRecoverHistorical](../component/administrator/src/Application/CertificateService.php)
+- `CERT-02/all_events` — Idempotenza di tutti i produttori e recupero degli aventi diritto senza PDF. I produttori server di completamento manuale, video, quiz (consegna e scadenza), revisione quiz e migrazione esplicita invocano l'emittente condiviso nella transazione di completamento. Il gate richiede progresso obbligatorio raggiunto, timestamp persistito, versione pubblicata e modalità apprendimento; pubblicazione, iscrizione, anteprima e progresso parziale non emettono. Il recupero amministrativo distingue emissione assente da PDF pending_render e conserva l'audit. Regressioni Joomla integrate nelle PR #1207–#1213 con CI standard 4/4; collaudo manuale separato.
+  - [component/administrator/src/Application/CertificateIssuer.php#public function issueForCompletedEnrollment](../component/administrator/src/Application/CertificateIssuer.php)
+  - [component/administrator/src/Application/LearningService.php#issueForCompletedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#issueForCompletedEnrollment](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#issueForCompletedEnrollment](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/QuizReviewService.php#issueForCompletedEnrollment](../component/administrator/src/Application/QuizReviewService.php)
+  - [component/administrator/src/Application/EnrollmentMigrationService.php#issueForCompletedEnrollment](../component/administrator/src/Application/EnrollmentMigrationService.php)
+  - [component/administrator/src/Application/CertificateService.php#public function adminRecoverMissing](../component/administrator/src/Application/CertificateService.php)
+  - [tests/joomla-teaching-rules.php#L558-L695](../tests/joomla-teaching-rules.php#L558-L695)
+  - [tests/joomla-teaching-rules.php#L721-L816](../tests/joomla-teaching-rules.php#L721-L816)
+  - [tests/joomla-learning.php#L769-L802](../tests/joomla-learning.php#L769-L802)
+  - [tests/joomla-quiz-attempts.php#L472-L544](../tests/joomla-quiz-attempts.php#L472-L544)
+  - [tests/joomla-quiz-review.php#L572-L624](../tests/joomla-quiz-review.php#L572-L624)
+  - [tests/joomla-enrollment-migration.php#L544-L606](../tests/joomla-enrollment-migration.php#L544-L606)
+- `CERT-03/visual_locales` — Impaginazione IT/EN e loghi vari su tutti gli ambienti. Le fixture PDF verifica geometria A4 landscape, fallback intestazioni IT/EN e date localizzate; i test raster coprono i formati supportati. CI standard #47192725357 4/4 e gate CSV #47192725402 superati. L'accettazione visuale sul sito Joomla resta separata.
+  - [tests/certificate-pdf.php#Landscape A4 page geometry missing](../tests/certificate-pdf.php)
+  - [tests/certificate-pdf.php#Italian heading fallback missing](../tests/certificate-pdf.php)
+  - [tests/certificate-pdf.php#English date missing](../tests/certificate-pdf.php)
+  - [tests/certificate-raster-logos.php#Testing raster logo](../tests/certificate-raster-logos.php)
+- `CERT-03/error_headers` — Stato file, errori download e header HTTP negativi. La risposta del download amministrativo dichiara Allow GET/HEAD, invia errori testuali con cache privata e gestisce Content-Range per 416. Le regressioni HTTP su GET, HEAD, Range/If-Range, ID e metodi sono incluse in CI #47192725357 4/4; gate CSV #47192725402 superato. Accettazione manuale Joomla resta distinta.
+  - [component/administrator/src/Controller/CertificateController.php#private function sendDownloadError](../component/administrator/src/Controller/CertificateController.php)
+  - [tests/teaching-rules-http.py#Unsatisfied range reports the current representation length](../tests/teaching-rules-http.py)
+  - [tests/teaching-rules-http.py#Method error advertises the accepted download methods](../tests/teaching-rules-http.py)
+- `CERT-03/historical_logo` — Logo storico immutabile in chiaro e deduplicato. Il logo raster viene copiato in chiaro e deduplicato per SHA-256 all'emissione; il percorso e il checksum sono congelati nello snapshot. Rendering differito e rigenerazione verificano risorsa, formato e checksum e rifiutano riferimenti legacy non verificabili. Test Joomla coprono sostituzione/rimozione del sorgente, deduplicazione, manomissione e assenza. CI standard #47207037875 4/4 e gate requisiti #47207037928 superati. Collaudo manuale Joomla separato.
+  - [component/administrator/src/Application/CertificateLogoSnapshot.php#public static function capture](../component/administrator/src/Application/CertificateLogoSnapshot.php)
+  - [component/administrator/src/Application/CertificateIssuer.php#CertificateLogoSnapshot::capture](../component/administrator/src/Application/CertificateIssuer.php)
+  - [component/administrator/src/Application/CertificateService.php#CertificateLogoSnapshot::resolve](../component/administrator/src/Application/CertificateService.php)
+  - [tests/joomla-teaching-rules.php#CERT-F: historical logo survives replacement and removal of configured source](../tests/joomla-teaching-rules.php)
+- `CERT-04/race` — Emissione concorrente, retry e immutabilità delle versioni in tutti gli scenari. La chiave univoca iscrizione/versione e il seriale univoco sono protetti dal database; l'emittente serializza sul lock iscrizione e legge la chiave corrente prima delle configurazioni mutabili. Le regressioni Joomla coprono emissione concorrente da processi distinti, recupero concorrente con snapshot obsoleto, replay manuale/video/quiz/revisione, rollback audit e migrazione con documento sorgente immutato e destinazione distinta. Le prove sono integrate nelle PR #1207–#1213, CI standard 4/4; nessuna accettazione manuale attribuita.
+  - [component/administrator/src/Application/CertificateIssuer.php#public function issueForCompletedEnrollment](../component/administrator/src/Application/CertificateIssuer.php)
+  - [component/administrator/sql/install.mysql.utf8mb4.sql#L464-L486](../component/administrator/sql/install.mysql.utf8mb4.sql#L464-L486)
+  - [tests/joomla-teaching-rules.php#L608-L695](../tests/joomla-teaching-rules.php#L608-L695)
+  - [tests/joomla-teaching-rules.php#L781-L816](../tests/joomla-teaching-rules.php#L781-L816)
+  - [tests/joomla-learning.php#L773-L802](../tests/joomla-learning.php#L773-L802)
+  - [tests/joomla-quiz-attempts.php#L488-L544](../tests/joomla-quiz-attempts.php#L488-L544)
+  - [tests/joomla-quiz-review.php#L594-L624](../tests/joomla-quiz-review.php#L594-L624)
+  - [tests/joomla-enrollment-migration.php#L544-L606](../tests/joomla-enrollment-migration.php#L544-L606)
+  - [tests/joomla-enrollment-migration.php#L83-L95](../tests/joomla-enrollment-migration.php#L83-L95)
+- `CERT-05/acl_http` — Accesso anonimo e di utenti estranei; HEAD, cache e file asset. Il download ammette GET e HEAD, imposta no-store e passa dal servizio anche per HEAD. Il servizio vincola proprietario, stato e asset PDF. Le fixture verificano rifiuto per utente estraneo e ospite.
+  - [component/site/src/Controller/CertificateController.php#public function download](../component/site/src/Controller/CertificateController.php)
+  - [component/administrator/src/Application/CertificateService.php#private function document](../component/administrator/src/Application/CertificateService.php)
+  - [tests/joomla-dashboard.php#anonymous certificate download denied](../tests/joomla-dashboard.php)
+- `CERT-05/repeat` — Ripetibilità del documento senza rigenerazioni spurie. Il download rende solo i record pending_render. Un record pronto apre l’asset con MIME e stato controllati e riusa seriale e hash, senza generare il PDF a ogni richiesta.
+  - [component/administrator/src/Application/CertificateService.php#public function download](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/src/Application/CertificateService.php#public function adminRegenerate](../component/administrator/src/Application/CertificateService.php)
+- `CERT-06/scoped_acl` — ACL, visibilità per ruolo e casi limite su installazione reale. La verifica software è completa sul perimetro ACL del componente: Joomla installato in CI verifica permessi indipendenti core.manage e jlms.certificates.manage, accesso delegato con entrambi, diniego con uno solo e revoca sulla stessa identità. Le PR #1238 e #1240 coprono anche guest, account bloccati, elenco, dettaglio, download, diagnostica e storico job; CI #47396540903 e #47413655181 entrambe verdi. Le regressioni HTTP della #1237 coprono la diagnostica e lo storico. Il collaudo dei ruoli configurati e dei casi limite sul sito Joomla di destinazione resta separato e non eseguito.
+  - [component/administrator/src/Application/CertificateService.php#private function assertCertificateAdministrator](../component/administrator/src/Application/CertificateService.php)
+  - [tests/joomla-dashboard.php#CERT-06: Joomla resolves each independently configured permission](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#CERT-06: delegated manager can download](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#CERT-06: missing either permission denies download with the same identity](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#CERT-06: missing either permission denies detail](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#CERT-06: list denied](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#CERT-06: diagnostics denied](../tests/joomla-dashboard.php)
+  - [tests/joomla-smoke.php#Guest reached certificate administration.](../tests/joomla-smoke.php)
+  - [tests/teaching-rules-http.py#Historical recovery job detail renders](../tests/teaching-rules-http.py)
+- `CERT-06/integrity_diagnostics` — Diagnostica non mutativa dell'integrità dei PDF. La diagnostica CERT-G esamina al massimo dieci attestati per pagina senza scrivere asset o rigenerare documenti; distingue PDF integro, file mancante, checksum errato, autenticazione fallita, storage non disponibile e metadati invalidi, con validità dello snapshot separata. La rigenerazione è un’azione amministrativa esplicita che riusa il recupero puntuale esistente e non riemette il certificato. Le regressioni Joomla verificano i casi distinti, il limite di pagina, ACL fresca e recupero esplicito; CI della PR #1228 verde (run #47212922619; gate matrice #47212922373). La prova ACL completa su installazione reale, backup/restore e collaudo manuale restano separati; CERT-08 recupero massivo è ancora aperto.
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function inspectPdf](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [component/administrator/src/Application/CertificateService.php#public function adminIntegrity](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-certificate-integrity](../component/administrator/tmpl/dashboard/diagnostics.php)
+  - [tests/joomla-teaching-rules.php#CERT-G: intact PDF is recognized without changing storage](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-smoke.php#adminIntegrity](../tests/joomla-smoke.php)
+- `CERT-08/immutability` — Codice e dati certificati immutati con rigenerazione. La rigenerazione acquisisce gli snapshot congelati e confronta dati certificati e seriale dopo il lock. Aggiorna solo asset e revisione del documento, con audit nella stessa transazione.
+  - [component/administrator/src/Application/CertificateService.php#public function adminRegenerate](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/src/Application/CertificateService.php#A concurrent edit/revocation](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/src/Application/CertificateService.php#admin_regenerate](../component/administrator/src/Application/CertificateService.php)
+- `CERT-08/upgrade_backup` — Backup e ripristino con attestati e log preservati. La fixture AUT-04 esporta e ripristina lo schema Joomla disposable e il blob PDF cifrato. Confronta dopo il restore identità dell’attestato, enrollment/versione, seriale, date, snapshot immutabili, puntatore all’asset e righe complete di audit; verifica inoltre hash del file cifrato, hash PDF e download decifrato. L’accettazione manuale su backup del sito reale resta separata.
+  - [tests/joomla-teaching-rules.php#asset-checkpoint](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-teaching-rules.php#asset-retained](../tests/joomla-teaching-rules.php)
+  - [.github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence](../.github/workflows/ci.yml)
+- `CERT-08/dedicated_storage` — Sottocartella dedicata ai PDF e isolamento dei materiali. PR #1221 integrata in 7a2b31c36f3e4690119d349e026fdb76cb774e2c. CI #47198324529 4/4 e gate CSV superati: PDF in certificates/ nelle due modalità, chiavi validate, materiale ordinario invariato, backup/ripristino aggiornato. Collaudo Joomla separato e pendente.
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#private function certificateRoot](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [tests/joomla-teaching-rules.php#CERT-E: external certificate uses dedicated subdirectory](../tests/joomla-teaching-rules.php)
+  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#CERT-E](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
+- `CERT-08/selective_bulk_recovery` — Recupero selettivo dei PDF anomali con Scheduler. PR #1232 e PR #1233 integrate il recupero selettivo come job persistito, con anteprima esatta, conferma POST/CSRF, ACL ricalcolata, checkpoint, retry e Scheduler. I test nativi coprono PDF anomali, salti dei PDF integri, revoca/revisione e replay idempotente. CI completa verde sulla testa post-merge: run #47230042004 e gate CSV #47228909053. Il collaudo sul sito Joomla reale resta distinto e pendente.
+  - [component/administrator/src/Application/CertificateService.php#adminBulkPreview](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/src/Application/CertificateService.php#processCertificateJobs](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/src/Controller/CertificateController.php#previewBulk](../component/administrator/src/Controller/CertificateController.php)
+  - [component/administrator/src/Controller/CertificateController.php#queueBulk](../component/administrator/src/Controller/CertificateController.php)
+  - [plugins/task/jlms/src/Extension/Jlms.php#recoverCertificates](../plugins/task/jlms/src/Extension/Jlms.php)
+  - [tests/joomla-teaching-rules.php#CERT-H: selective job recovers a missing PDF](../tests/joomla-teaching-rules.php)
+  - [tests/dashboard-http.py#certificate recovery controls are available to a certificate administrator](../tests/dashboard-http.py)
+  - [.github/workflows/ci.yml#php tests/joomla-teaching-rules.php .runtime/joomla](../.github/workflows/ci.yml)
+- `CERT-08/full_bulk_regeneration` — Rigenerazione massiva esplicita con audit e revisione. PR #1232 e PR #1233 implementano la modalità full esplicita, con scope/revisione confermati, job riprendibile e audit per documento; la modalità rigenera anche i PDF integri e mantiene invarianti di seriale e snapshot. Test nativo e CI completa verde sulla testa post-merge (#47230042004). Il collaudo sul sito Joomla reale resta distinto e pendente.
+  - [component/administrator/src/Application/CertificateService.php#adminBulkQueue](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/src/Application/CertificateService.php#processCertificateJobs](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-certificate-bulk-recovery](../component/administrator/tmpl/dashboard/diagnostics.php)
+  - [tests/joomla-teaching-rules.php#CERT-H: explicitly selected full mode regenerates an intact ready document](../tests/joomla-teaching-rules.php)
+  - [.github/workflows/ci.yml#php tests/joomla-teaching-rules.php .runtime/joomla](../.github/workflows/ci.yml)
+- `CERT-08/key_change_recovery` — Recuperabilità dopo cambio del secret con risorse storiche. PR #1235, #1236 e #1237 integrate: la fixture Joomla disposable cambia il secret in memoria, rifiuta il vecchio ciphertext e verifica il recupero selettivo con la chiave corrente, seriale e snapshot immutati, logo storico e download autorizzato. La perdita del logo impedisce la rigenerazione; il backup coordinato ripristina DB, PDF e PNG. CI #47346055266, #47355703741 e #47367408587 verdi; gate CSV #47367408591 verde. Collaudo Joomla reale separato.
+  - [tests/joomla-teaching-rules.php#CERT-I: changed secret makes old ciphertext unreadable but snapshot recoverable](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-teaching-rules.php#CERT-I: recovery preserves issuance, snapshots and previous ciphertext](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-teaching-rules.php#CERT-I: recovered PDF downloads with verified historical logo](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-teaching-rules.php#CERT-I: missing historical resource prevents reconstruction](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-teaching-rules.php#CERT-I: restored historical logo matches the backed-up resource](../tests/joomla-teaching-rules.php)
+  - [docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md#CERT-I — seconda tranche candidata](../docs/CERTIFICATE_RECOVERY_ARCHITECTURE_1.0.0.md)
+  - [.github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence](../.github/workflows/ci.yml)
+  - [tests/teaching-rules-http.py#Historical recovery job detail renders](../tests/teaching-rules-http.py)
+- `MAIL-01/custom_upgrade` — Conservazione personalizzazioni IT/EN su tutti gli upgrade. La registrazione nativa preserva righe preesistenti; l'aggiornamento normalizza soltanto i placeholder legacy e conserva oggetto, testo, HTML e opzioni. Fixture DB su ogni modello e traduzioni IT/EN con ripetizione idempotente; collaudo su installazione reale separato.
+  - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#public static function ensureRegistered](../component/administrator/src/Infrastructure/MailTemplateInstaller.php)
+  - [component/administrator/src/Infrastructure/MailTemplateTagUpdater.php#public static function synchronize](../component/administrator/src/Infrastructure/MailTemplateTagUpdater.php)
+  - [tests/joomla-smoke.php#MAIL-01 localized upgrade lost editor content](../tests/joomla-smoke.php)
+- `MAIL-02/event_matrix` — Copertura di tutte le transizioni e deduplicazione. Il ramo quiz ora produce l’evento di completamento corso in modo idempotente nella stessa transazione del progresso; il test Joomla controlla un solo evento dopo il quiz conclusivo. L’invio SMTP effettivo resta da accettare separatamente.
+  - [component/administrator/src/Application/QuizAttemptService.php#course.completed:](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#quiz completion enqueues exactly one course.completed message](../tests/joomla-quiz-attempts.php)
+  - [component/administrator/src/Application/LearningService.php#course.completed:](../component/administrator/src/Application/LearningService.php)
+- `MAIL-03/no_editorial_noise` — Nessuna notifica per salvataggi ordinari in ogni variante. Una pubblicazione o modifica editoriale senza migrazione non crea notifiche; anche la migrazione tra versioni didatticamente identiche viene soppressa. La fixture nativa verifica entrambi i casi e la decisione negativa non contiene dati di destinatario.
+  - [component/administrator/src/Application/PublicationImpact.php#public function significantVersionChange](../component/administrator/src/Application/PublicationImpact.php)
+  - [component/administrator/src/Application/CourseVersionChangeNotice.php#private function rememberNoChange](../component/administrator/src/Application/CourseVersionChangeNotice.php)
+  - [tests/joomla-publication-review.php#ordinary publication edits without a learner migration do not queue course-update notices](../tests/joomla-publication-review.php)
+  - [tests/joomla-publication-review.php#cosmetic learner migration is evaluated without an email](../tests/joomla-publication-review.php)
+- `MAIL-03/bulk_performance` — Validazione carichi e preferenze di notifica. Le discovery di lezioni e aggiornamenti applicano preferenze validate prima del limite e mantengono il limite Scheduler; la decisione negativa su versioni immutabili evita di bloccare i batch successivi. La fixture DB verifica parità PHP/SQL, batch unitario e idempotenza; carico del sito e SMTP reali restano accettazione ambientale.
+  - [component/administrator/src/Application/MailPreferences.php#public static function noticePreferenceSql](../component/administrator/src/Application/MailPreferences.php)
+  - [component/administrator/src/Application/LessonReleaseNotice.php#MailPreferences::noticePreferenceSql](../component/administrator/src/Application/LessonReleaseNotice.php)
+  - [component/administrator/src/Application/CourseVersionChangeNotice.php#private function rememberNoChange](../component/administrator/src/Application/CourseVersionChangeNotice.php)
+  - [tests/joomla-smoke.php#MAIL-03 SQL/PHP preference mismatch](../tests/joomla-smoke.php)
+  - [tests/joomla-publication-review.php#the next bounded run advances past a suppressed migration](../tests/joomla-publication-review.php)
+  - [tests/secdev02-core19-mail-batch-bound.py#CourseVersionChangeNotice](../tests/secdev02-core19-mail-batch-bound.py)
+- `MAIL-04/threshold` — Scheduler e soglie su tutti i casi temporali. La discovery applica una finestra UTC strettamente futura e inclusiva alla soglia normalizzata 1–30 giorni, con scadenza individuale prioritaria e fallback edizione. Il filtro preferenze è coerente con PHP prima del limite e la chiave idempotente esclude gli avvisi già accodati. Le fixture Joomla esercitano confini al microsecondo, batch unitario e guardia pre-SMTP per scadenze modificate e completamento. Collaudo SMTP e Scheduler reale separati.
+  - [component/administrator/src/Application/CourseExpiryReminderService.php#private static function deadlineWindowSql](../component/administrator/src/Application/CourseExpiryReminderService.php)
+  - [component/administrator/src/Application/MailPreferences.php#public static function noticePreferenceSql](../component/administrator/src/Application/MailPreferences.php)
+  - [component/administrator/src/Infrastructure/MailQueue.php#private function expiryEligible](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [plugins/task/jlms/src/Extension/Jlms.php#protected function dispatchMail](../plugins/task/jlms/src/Extension/Jlms.php)
+  - [tests/joomla-smoke.php#MAIL-04 expiry window boundary mismatch](../tests/joomla-smoke.php)
+  - [tests/joomla-publication-review.php#MAIL-04 changed deadline invalidates the queued reminder](../tests/joomla-publication-review.php)
+  - [tests/secdev02-core19-expiry-reminders.py#def inspect(](../tests/secdev02-core19-expiry-reminders.py)
+- `MAIL-05/inheritance` — Ereditarietà delle preferenze per tutti gli eventi. Tutti i 16 eventi del catalogo sono verificati nella fixture Joomla con valore globale ON/OFF, override inherit/enabled/disabled, merge conservativo e rimozione override. Il gate di preflight confronta la lista eventi con i 15 campi globali e per corso, riservando l'annuncio al flusso separato con doppio opt-in; la mappa corrotta fallisce in modo sicuro. Questa è prova implementativa della precedenza, non collaudo SMTP o accettazione Joomla manuale.
+  - [component/administrator/src/Application/MailPreferences.php#public static function enabled(](../component/administrator/src/Application/MailPreferences.php)
+  - [component/administrator/forms/course.xml#name="mail_manager_request"](../component/administrator/forms/course.xml)
+  - [component/administrator/config.xml#name="mail_manager_request_enabled"](../component/administrator/config.xml)
+  - [tests/joomla-smoke.php#// MAIL-05: complete global/course precedence](../tests/joomla-smoke.php)
+  - [tests/mail05-event-contract.py#def inspect(](../tests/mail05-event-contract.py)
+  - [tools/check.py#tests/mail05-event-contract.py](../tools/check.py)
+- `MAIL-06/selection` — Selezione destinatari attivi e sottoinsiemi autorizzati. La composizione valida ID univoci e restringe l’insieme alle iscrizioni attive sul corso, account sbloccati e indirizzi validi. Il worker rivalida ogni destinatario.
+  - [component/administrator/src/Application/CourseCommunicationService.php#public function preview](../component/administrator/src/Application/CourseCommunicationService.php)
+  - [component/administrator/src/Application/CourseCommunicationService.php#private function activeIds](../component/administrator/src/Application/CourseCommunicationService.php)
+  - [component/administrator/src/Application/CourseCommunicationService.php#private function recipient](../component/administrator/src/Application/CourseCommunicationService.php)
+- `MAIL-07/teacher_acl` — Docente limitato al proprio corso e protezione indirizzi. L'ACL di corso è verificata con identità fresca: il docente senza core.manage deve essere assegnato al corso con profilo pubblicato. Il binding usa una variabile stabile e la fixture nativa verifica docente non assegnato, assegnato, corso estraneo e profilo non pubblicato. Il layout di composizione non riceve indirizzi; il worker riapplica l'autorizzazione e filtra i destinatari.
+  - [component/administrator/src/Application/EnrollmentRosterService.php#public function course](../component/administrator/src/Application/EnrollmentRosterService.php)
+  - [component/administrator/src/Application/CourseCommunicationService.php#unset($row->email)](../component/administrator/src/Application/CourseCommunicationService.php)
+  - [component/administrator/src/Application/CourseCommunicationService.php#public function process](../component/administrator/src/Application/CourseCommunicationService.php)
+  - [tests/joomla-roster.php#MAIL-07 assigned teacher sees only the authorized course recipients](../tests/joomla-roster.php)
+- `MAIL-08/double_submit` — Controlli su doppio invio, test destinatario e conteggi corretti. Nuova anteprima crea un UUID v4 e lo conserva in sessione per attore/corso; refresh e POST ripetuti riusano la stessa chiave di invio di prova, deduplicata dall'indice univoco dell'outbox. Una nuova anteprima esplicita genera una nuova operazione; destinatario test ristretto all'attore, conteggio e conferma finale indipendenti. CI 0.60.9-dev verde, collaudo Joomla/SMTP ancora da eseguire.
+  - [component/administrator/src/Application/CourseMessageMutation.php#public static function create](../component/administrator/src/Application/CourseMessageMutation.php)
+  - [component/administrator/src/Controller/CoursemessageController.php#CourseMessageMutation::create()](../component/administrator/src/Controller/CoursemessageController.php)
+  - [component/administrator/src/Model/CoursemessageModel.php#CourseMessageMutation::valid(](../component/administrator/src/Model/CoursemessageModel.php)
+  - [component/administrator/tmpl/coursemessage/default.php#$mutation=$preview](../component/administrator/tmpl/coursemessage/default.php)
+  - [component/administrator/src/Application/CourseCommunicationService.php#CourseMessageMutation::testEventKey](../component/administrator/src/Application/CourseCommunicationService.php)
+  - [tests/course-message-idempotency.php#MAIL-08:](../tests/course-message-idempotency.php)
+- `MAIL-09/delivery_conflict` — Idempotenza completa e backoff su errori SMTP reali. Outbox con chiave univoca per evento, presa in carico condizionale su stato, disponibilità e massimo cinque tentativi; retry con backoff e diagnostica minimizzata. Le fixture native verificano il task Joomla con trasporto controllato, retry futuro, replay, tentativo esaurito, redazione terminale e riconciliazione concorrente del claim. Il codice non ritenta automaticamente una riga sending dopo crash. Non esiste garanzia exactly-once sul server SMTP remoto in presenza di esito di trasporto ambiguo; consegna e cron reali sono collaudo operativo.
+  - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [component/administrator/src/Infrastructure/MailQueue.php#where('attempts < 5')](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [component/administrator/src/Application/MailQueueAuditService.php#public function reconcile](../component/administrator/src/Application/MailQueueAuditService.php)
+  - [tests/joomla-smoke.php#MAIL-09 exhausted retry cannot be claimed](../tests/joomla-smoke.php)
+  - [tests/joomla-smoke.php#CORE-19: due retry must use the restored transport exactly once.](../tests/joomla-smoke.php)
+  - [tests/joomla-roster.php#CI parallel SMTP claim](../tests/joomla-roster.php)
+  - [docs/MAIL_SCHEDULER_SETUP.md#potrebbe essere avvenuta prima del crash](../docs/MAIL_SCHEDULER_SETUP.md)
+- `MAIL-10/retention` — Retention e minimizzazione PII in ogni contesto. Conservazione configurabile 1–365 giorni per i dati personali dei record terminali, default tecnico 30 da adeguare alla policy del titolare. Pulizia limitata allo stesso budget Scheduler con condizione atomica di stato/scadenza, preserva chiave evento, esiti e tentativi; esclude pending/retry/sending, redige dati destinatario, note e autore di riconciliazione e dettagli diagnostici non canonici. La UI non offre il recupero del template con recapito redatto e l'UPDATE condizionale impedisce il race. Fixture DB su batch, replay e dati attivi/recenti; privacy Joomla mantiene i suoi controlli. Policy del sito, backup e SMTP non accettati.
+  - [component/administrator/src/Infrastructure/MailQueue.php#public function redactExpiredAudit](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [component/administrator/config.xml#name="mail_audit_retention_days"](../component/administrator/config.xml)
+  - [component/administrator/src/Application/MailQueueAuditService.php#where('recipient_email = :recipient')](../component/administrator/src/Application/MailQueueAuditService.php)
+  - [component/administrator/tmpl/mailqueue/default.php#recipient_masked !== ''](../component/administrator/tmpl/mailqueue/default.php)
+  - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#Preserve non-personal delivery state](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php)
+  - [tests/joomla-smoke.php#MAIL-10 retention must be idempotent](../tests/joomla-smoke.php)
+- `JOO-01/update_server` — Update server e governance di distribuzione release. Il package espone il feed HTTPS. Il workflow separa preparazione, pubblicazione controllata e verifica dell’asset con checksum. Il collaudo dell’aggiornamento reale resta un gate.
+  - [packages/pkg_jlms.xml#<updateservers>](../packages/pkg_jlms.xml)
+  - [.github/workflows/release.yml#inputs.publish == true](../.github/workflows/release.yml)
+  - [docs/RELEASE_PROCEDURE.md#Avvio del workflow](../docs/RELEASE_PROCEDURE.md)
+- `JOO-02/theme_matrix` — Compatibilità completa con template alternativi e tutte le risoluzioni. La PR #1258 integrata (merge 13ca8d5) ha verificato su Joomla installato Cassiopeia e un template indipendente con sidebar, override nativo del catalogo, opt-out WAM senza alterare filtri e contenuti protetti: 18 prove HTTP per ciascuna delle quattro coppie PHP/database (72/72) e sei prove Chromium sul catalogo a 360, 768 e 1280 CSS pixel, CI #47464814369 6/6. È riscontrata l'implementazione della compatibilità e del contratto di personalizzazione; l'accettazione di tutte le viste, risoluzioni, personalizzazioni reali, zoom e accessibilità resta manuale e non attestata.
+  - [docs/FRONTEND_FE12_ACCEPTANCE.md#JOO-02](../docs/FRONTEND_FE12_ACCEPTANCE.md)
+  - [docs/FRONTEND_CSS.md#Stile essenziale e template indipendenti](../docs/FRONTEND_CSS.md)
+  - [tests/joo02-template-http.py#def browser_probe](../tests/joo02-template-http.py)
+  - [tests/joo02-template-http.py#def run(](../tests/joo02-template-http.py)
+  - [tests/http-smoke.py#joo02-template-http.py](../tests/http-smoke.py)
+  - [.github/workflows/ci.yml#Install Chromium for installed-template rendering checks](../.github/workflows/ci.yml)
+- `JOO-03/backup_restore` — Backup/rollback e disinstallazione con preservazione dati verificati. La procedura documentata distingue la disinstallazione conservativa dei dati didattici dal backup coerente; la CI esegue dump, perdita controllata e ripristino di database, PDF cifrato e logo storico, oltre alla rimozione nativa del package con verifica di iscrizioni, progressi, quiz e attestati. Il ripristino del sito reale resta accettazione separata.
+  - [docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#Disinstallazione e recupero](../docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md)
+  - [component/script.php#No destructive uninstall SQL](../component/script.php)
+  - [.github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence](../.github/workflows/ci.yml)
+  - [tests/joomla-provider-lifecycle.php#JOO-03: uninstall retains educational records](../tests/joomla-provider-lifecycle.php)
+- `JOO-04/health` — Monitoraggio ultima esecuzione e task in ritardo in tutti gli scenari. La dashboard amministrativa diagnostica tutte e tre le routine del plugin JD Learn (quiz, pulizia materiali ed email), mostrando ultima/prossima esecuzione, mancanti, disabilitati, duplicati, ritardi superiori a dieci minuti dal next_execution Joomla ed esiti falliti. La classificazione pura e la suite PHP 8.3/8.4 sono verdi; resta distinta l'accettazione manuale del comportamento su Joomla reale.
+  - [component/administrator/src/Infrastructure/SchedulerHealth.php#public const TYPES](../component/administrator/src/Infrastructure/SchedulerHealth.php)
+  - [component/administrator/src/Infrastructure/SchedulerHealth.php#public static function assess](../component/administrator/src/Infrastructure/SchedulerHealth.php)
+  - [component/administrator/src/View/Dashboard/HtmlView.php#schedulerHealth](../component/administrator/src/View/Dashboard/HtmlView.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-scheduler-health](../component/administrator/tmpl/dashboard/diagnostics.php)
+  - [tests/scheduler-health-joo04.php#checkState](../tests/scheduler-health-joo04.php)
+- `JOO-05/load` — Benchmark centinaia di studenti simultanei, sicurezza cache e query. Il perimetro software impiega paginazione, letture owner-scoped e indici per dashboard/report, code indicizzate e video remoto separato. La prova SQL a 10.000 soggetti, 500 corsi e 100.000 iscrizioni verifica piani indicizzati, pagine disgiunte e isolamento; i test HTTP verificano no-store. Il carico concorrente 300/500 e le soglie temporali restano collaudo sull'hosting, non una capacità attestata.
+  - [docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#Prestazioni e collaudo](../docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md)
+  - [tests/joo05-scale.php#JOO-05 indexed query plans](../tests/joo05-scale.php)
+  - [component/administrator/src/Application/DashboardService.php#One bounded lookup per language](../component/administrator/src/Application/DashboardService.php)
+  - [component/administrator/sql/install.mysql.utf8mb4.sql#KEY `ix_job_claim`](../component/administrator/sql/install.mysql.utf8mb4.sql)
+  - [tests/dashboard-http.py#CORE-21 no-store missing](../tests/dashboard-http.py)
+  - [.github/workflows/ci.yml#JOO-05 indexed queries on a representative dataset](../.github/workflows/ci.yml)
+- `SIC-01/object_acl` — Controlli software di accesso per oggetto e task. SEC-P1 censisce controller e trust boundary, HTTP core copre 120 task con 242 probe negativi senza mutazioni e SEC-P5 mantiene le suite di proprietà/revoca/ruoli; la candidata estende il diniego a GET/HEAD/Range del materiale di un altro iscritto. Matrice esaustiva ruoli personalizzati, verifica indipendente e pen test restano accettazione separata.
+  - [docs/SEC_P1_THREAT_MODEL_1.0.0.md#Matrice per macro-superficie](../docs/SEC_P1_THREAT_MODEL_1.0.0.md)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#242 probe negativi](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+  - [tests/materials-http.py#Foreign enrollment is denied for every read variant](../tests/materials-http.py)
+  - [docs/SIC01_SIC02_SOFTWARE_CLOSEOUT.md#SIC-01 oggetto e input](../docs/SIC01_SIC02_SOFTWARE_CLOSEOUT.md)
+- `SIC-01/all_input_paths` — Validazione software di contenuti, query e token nelle superfici distribuite. Review SEC-P1 e gate statico su tutto il runtime distribuito, inventario task e prove negative HTTP; la candidata elimina la coercizione numerica sui download protetti e aggiunge test di rifiuto senza disclosure. Audit dinamico indipendente e combinazioni di input/ruoli reali restano gate di accettazione.
+  - [docs/SEC_P1_THREAT_MODEL_1.0.0.md#Copertura meccanica di tutto il runtime PHP distribuito](../docs/SEC_P1_THREAT_MODEL_1.0.0.md)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#242 probe negativi](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+  - [component/site/src/Controller/AttachmentController.php#private function strictId](../component/site/src/Controller/AttachmentController.php)
+  - [component/administrator/src/Controller/MaterialController.php#private function strictId](../component/administrator/src/Controller/MaterialController.php)
+  - [tests/materials-http.py#Malformed material ID fails closed](../tests/materials-http.py)
+- `SIC-02/isolation` — Isolamento software dello storage e scanner configurabile fail-closed. Root managed cifrata e guardata, root esterna non pubblica, video privato, scanner obbligatorio con quarantena su indisponibilità e prove HTTP/ClamAV. La candidata rifiuta link e file speciali ZIP e verifica l’impronta della copia managed prima della cifratura. Configurazioni webserver, legacy, scanner reale, patch e verifica indipendente restano accettazione dell’hosting.
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#private function managedRoot](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [component/administrator/src/Infrastructure/MaterialFilePolicy.php#Reject Unix links and special files](../component/administrator/src/Infrastructure/MaterialFilePolicy.php)
+  - [tests/material-policy.php#Special ZIP entry rejected](../tests/material-policy.php)
+  - [tests/materials-http.py#Mandatory unavailable scanner keeps quarantine](../tests/materials-http.py)
+  - [docs/MATERIALS.md#Scansione antivirus ClamAV](../docs/MATERIALS.md)
+- `CFG-01/precedence_matrix` — Ordine di precedenza per tutte le configurazioni e opzioni menu. Precedenze core riconciliate: override quiz, soglia lezione/versione, fuso, notifiche e certificati; tutti gli override corso sono salvati e il menu Joomla espone l'ereditarietà senza alterare ACL o regole didattiche.
+  - [docs/CFG_01_04_CONFIGURATION_CONTRACT.md#CFG-01 — Precedenze](../docs/CFG_01_04_CONFIGURATION_CONTRACT.md)
+  - [component/administrator/src/Model/CourseModel.php#COM_JLMS_CFG_MAIL_INHERIT_EFFECTIVE](../component/administrator/src/Model/CourseModel.php)
+  - [component/site/tmpl/courses/default.xml#useglobal="com_jlms"](../component/site/tmpl/courses/default.xml)
+  - [component/site/tmpl/category/default.xml#useglobal="com_jlms"](../component/site/tmpl/category/default.xml)
+  - [tests/joomla-publication.php#CFG-01: course override survives reload](../tests/joomla-publication.php)
+  - [tests/frontend-menu-inheritance.py#useglobal](../tests/frontend-menu-inheritance.py)
+- `CFG-02/snapshot_all` — Snapshot di tentativi/attestati su upgrade e modifiche globali. Policy effettiva di attestazione inclusa nella revisione e nel congelamento; prove native su default globale, versione assegnata, tentativi e attestati storici. Accessi e permessi rimangono correnti; migrazione esplicita.
+  - [docs/CFG_01_04_CONFIGURATION_CONTRACT.md#CFG-02 — Congelamento](../docs/CFG_01_04_CONFIGURATION_CONTRACT.md)
+  - [component/administrator/src/Application/PublicationImpact.php#Review the same effective policy](../component/administrator/src/Application/PublicationImpact.php)
+  - [tests/joomla-publication.php#CFG-02: global default affects new publication](../tests/joomla-publication.php)
+  - [tests/joomla-quiz-attempts.php#L1-L30](../tests/joomla-quiz-attempts.php#L1-L30)
+  - [tests/joomla-learning.php#CFG-02](../tests/joomla-learning.php)
+- `CFG-03/error_taxonomy` — Tassonomia errori completa, log di correlazione e non divulgazione. Confini learner HTML, JSON e download condividono una allowlist di chiavi/status e correlazione tecnica senza payload; 404 neutro, provider e conflitti distinti; rifiuti amministrativi specifici conservati.
+  - [docs/CFG_01_04_CONFIGURATION_CONTRACT.md#CFG-03 — Tassonomia](../docs/CFG_01_04_CONFIGURATION_CONTRACT.md)
+  - [component/administrator/src/Application/PublicLearningError.php#public static function classify](../component/administrator/src/Application/PublicLearningError.php)
+  - [component/administrator/src/Application/PublicLearningError.php#public static function logFailure](../component/administrator/src/Application/PublicLearningError.php)
+  - [tests/run.php#PublicLearningError](../tests/run.php)
+  - [component/administrator/src/Controller/ManualenrollmentController.php#L1-L20](../component/administrator/src/Controller/ManualenrollmentController.php#L1-L20)
+- `CFG-04/full_manual` — Completezza manuali autore, studente, ACL, backup e recovery. Manuali offline IT/EN distribuiti con capitoli autore, studente, ACL, hosting/task, provider, override, sicurezza, backup e ripristino; verifica automatica ancore e contenuti. Collaudi con siti/provider reali distinti.
+  - [docs/CFG_01_04_CONFIGURATION_CONTRACT.md#CFG-04 — Distribuzione](../docs/CFG_01_04_CONFIGURATION_CONTRACT.md)
+  - [component/administrator/help/it-IT/manual.html#operations-learner](../component/administrator/help/it-IT/manual.html)
+  - [component/administrator/help/en-GB/manual.html#operations-learner](../component/administrator/help/en-GB/manual.html)
+  - [tests/doc02-admin-manual.py#ten matching offline](../tests/doc02-admin-manual.py)
+- `CFG-05/complete_trace` — Corrispondenza completa mockup, checklist, stati e criteri implementati. Le otto tavole normative sono collegate alle viste distribuite, ai relativi requisiti e al contratto DOM effettivo; il gate CFG-05/06 confronta integralmente baseline, registro, catalogo AC e criteri in scope, verifica anche le sette dimensioni documentali e rifiuta riferimenti o viste mancanti. AC-132 è ripristinato dal precedente addendum approvato. Le verifiche semantiche degli altri requisiti e il confronto visuale con il pacchetto rimangono nel rispettivo registro e in AC-93, non sono nuove lacune software CFG-05.
+  - [docs/CFG_05_06_RELEASE_COMPLETENESS.md#CFG-05 — raccordo delle otto tavole](../docs/CFG_05_06_RELEASE_COMPLETENESS.md)
+  - [docs/CFG_05_06_RELEASE_COMPLETENESS.json#"mockups"](../docs/CFG_05_06_RELEASE_COMPLETENESS.json)
+  - [tests/cfg05-cfg06-release-completeness.py#def verify](../tests/cfg05-cfg06-release-completeness.py)
+  - [docs/specifications/Catalogo_test_LMS_1.0.csv#AC-132](../docs/specifications/Catalogo_test_LMS_1.0.csv)
+  - [docs/FRONTEND_DOM_CONTRACTS_1.0.0.json#"views"](../docs/FRONTEND_DOM_CONTRACTS_1.0.0.json)
+- `CFG-06/release_gates` — Copertura totale delle verifiche sicurezza, prestazioni e accessibilità. Schema install/upgrade, inventario dati, contratti HTTP e build sono effettivi; il registro CFG-05/06 collega le sette superfici tecniche a sorgenti e test già eseguiti dalla pipeline (compresa la scala JOO-05, 100.000 iscrizioni). Il nuovo gate impedisce la perdita di una famiglia di verifica o del suo collegamento. Le prove su hosting, provider, WCAG, pen test e carico reale sono esecuzione e accettazione separata; nessun esito esterno è inferito.
+  - [docs/CFG_05_06_RELEASE_COMPLETENESS.md#CFG-06 — raccordo delle verifiche tecniche](../docs/CFG_05_06_RELEASE_COMPLETENESS.md)
+  - [docs/CFG_05_06_RELEASE_COMPLETENESS.json#"gates"](../docs/CFG_05_06_RELEASE_COMPLETENESS.json)
+  - [tests/cfg05-cfg06-release-completeness.py#Missing technical gate](../tests/cfg05-cfg06-release-completeness.py)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#Inventario effettivo](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+  - [docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#100.000 iscrizioni](../docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md)
+  - [.github/workflows/ci.yml#tests/joo05-scale.php](../.github/workflows/ci.yml)
+- `CORE-01/all_hierarchy` — Gerarchia, permessi, lingua e ordinamento in ogni contesto. Le categorie e gli asset nativi Joomla mantengono gerarchia, ordinamento, lingua e ACL dei contesti di classificazione pertinenti. Il catalogo controlla ogni antenato; le regressioni verificano riordino/spostamento e i filtri di ramo nei percorsi. La PR #1297 elimina la categoria docente da form e lista e ignora l'iniezione via POST, senza migrare i contenitori tecnici o alterare le ACL preesistenti. Collaudo reale e ricollocazioni su installazioni esistenti restano separati.
+  - [component/administrator/src/Application/CatalogService.php#public function categoryQuery](../component/administrator/src/Application/CatalogService.php)
+  - [tests/joomla-categories.php#CORE-01: full three-level native ancestor order and IDs preserved](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#CORE-01: moving native subtree back restores original ancestor ordering](../tests/joomla-categories.php)
+  - [tests/joomla-pathways.php#CORE-01: pathway parent includes descendant pathways](../tests/joomla-pathways.php)
+  - [component/administrator/src/Model/TeacherModel.php#The editor omits the technical category](../component/administrator/src/Model/TeacherModel.php)
+  - [component/administrator/src/Controller/TeacherController.php#Legacy technical categories are not editable through teacher forms](../component/administrator/src/Controller/TeacherController.php)
+  - [tests/http-smoke.py#Technical teacher category must not be exposed](../tests/http-smoke.py)
+  - [tests/joomla-teachers.php#CORE-01: stale category filter is ignored](../tests/joomla-teachers.php)
+- `CORE-02/auth_variants` — MFA, recupero account e provider configurati in tutti i percorsi. Il login di accesso al corso rimanda a com_users con ritorno alla risorsa; account, registrazione, attivazione, recupero credenziali, profilo, MFA e provider restano servizi Joomla nativi. LearningService ricarica identità e diritti e le regressioni HTTP usano il login core. Nessuna credenziale o provider parallelo JD Learn è richiesto. Le prove con MFA e IdP effettivamente configurati restano accettazione ambientale; non sono dichiarate eseguite.
+  - [component/site/tmpl/course/default.php#option=com_users&view=login&return=](../component/site/tmpl/course/default.php)
+  - [component/administrator/src/Application/LearningService.php#clearAccessRights](../component/administrator/src/Application/LearningService.php)
+  - [tests/learning-http.py#option=com_users&view=login](../tests/learning-http.py)
+  - [docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json#com_users gestisce identità, sessioni, MFA e recupero](../docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json)
+- `CORE-03/cross_context` — Coerenza senza livelli proprietari in tutte le viste e le iscrizioni. La verifica implementativa copre la revoca indipendente del viewing access level Joomla mantenendo il gruppo dell’utente: servizio (aula, completamento e replay iscrizione) e HTTP nella stessa sessione (storico, ripresa, classroom, scheda corso e catalogo), con ripristino immediato. Il perimetro tecnico dei contesti principali è implementato; ruoli ulteriori, SEF e accettazione sul sito restano collaudo manuale.
+  - [component/administrator/src/Application/LearningService.php#getAuthorisedViewLevels](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-learning.php#fresh authorization denies classroom after viewing-level revocation](../tests/joomla-learning.php)
+  - [tests/dashboard-http.py#viewing-level revocation blocks private lesson bodies in the public catalog](../tests/dashboard-http.py)
+- `CORE-04/record_acl` — ACL su singolo record/docente e selezioni multiple in tutti i contesti. La matrice automatica ora attraversa i tre contesti editoriali core: i corsi verificano grant, deny record-level e revoca con rollback atomico; i percorsi verificano selezioni miste con deny e rollback; i docenti provano esplicitamente core.edit.own senza core.edit, la transizione singola autorizzata e la selezione multipla con un profilo negato, preservando stato e revisione. Il controllo di checkout docente e i test Joomla esistenti restano nel perimetro. Questo chiude il criterio implementativo software; non attribuisce accettazione manuale Joomla.
+  - [component/administrator/src/Model/TeacherModel.php#TeacherProfiles::canEdit($actor, $record)](../component/administrator/src/Model/TeacherModel.php)
+  - [tests/joomla-editor-access.php#CORE-04: delegated teacher has edit-own but not general record edit](../tests/joomla-editor-access.php)
+  - [tests/joomla-editor-access.php#CORE-04: mixed record-level allow and explicit deny rejects whole course lifecycle batch](../tests/joomla-editor-access.php)
+  - [tests/joomla-pathways.php#delegated mixed selection is rejected atomically on record-level ACL deny](../tests/joomla-pathways.php)
+- `CORE-04/teacher_edit` — Modifiche di profilo docente e limitazioni campi/pubblicazione. La prova Joomla disposable su PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6 verifica il salvataggio editoriale di un docente delegato con core.edit.own senza core.edit, respinge il payload forgiato sui campi amministrativi e nega la modifica del profilo altrui preservando i dati. Entrambi gli ambienti CI standard superano (run #46078241684). Il criterio è implementato per la superficie verificata; l’accettazione manuale Joomla e gli altri ruoli restano separati.
+  - [component/administrator/src/Model/TeacherModel.php#TeacherProfiles::canEdit($actor, $record)](../component/administrator/src/Model/TeacherModel.php)
+  - [tests/joomla-editor-access.php#CORE-04: edit-own authorizes editing the delegated editor’s own teacher profile](../tests/joomla-editor-access.php)
+  - [tests/joomla-editor-access.php#CORE-04: edit-own cannot modify another owner’s teacher profile](../tests/joomla-editor-access.php)
+- `CORE-05/layout_coverage` — Override verificati per tutte le viste e i moduli distribuiti. PR #1306: il loader nativo Joomla ha risolto tutti i 53 layout distribuiti (22 site, 31 administrator, inclusi quattro partial condivisi) in tutte le quattro configurazioni PHP/database, run #47693296270. Le prove HTTP di scheda e aula preservano il confine ACL e il fallback. PR #1311 aggiunge la regressione di persistenza di due template override e quattro Language Overrides dopo l'upgrade reale del package; prova candidata richiesta prima del merge. Nessun modulo autonomo distribuito. Le personalizzazioni del template effettivo e il collaudo visivo manuale AC-21/34 rimangono separati.
+  - [tests/core05-native-override-loader.php#CORE-05 native Joomla layout override verified](../tests/core05-native-override-loader.php)
+  - [tests/associations-http.py#CORE-05 native course override](../tests/associations-http.py)
+  - [tests/learning-http.py#CORE-05 native classroom override retains owner content](../tests/learning-http.py)
+  - [tests/core05-06-upgrade-overrides.py#all six native overrides survived the actual package update](../tests/core05-06-upgrade-overrides.py)
+  - [docs/SECDEV_02_CORE05_LAYOUT_INVENTORY_1.0.0.json#joomla_override_contract](../docs/SECDEV_02_CORE05_LAYOUT_INVENTORY_1.0.0.json)
+- `CORE-06/strings` — Copertura di tutte le stringhe, errori, email, contenuti e schermate. PR #1306, CI completa #47693296270: cataloghi IT/EN, cinque descrizioni menu ripristinate, 34 descrizioni delle variabili email native, gate di chiavi PHP/XML e override lingua HTTP. PR #1311 sposta anche oggetto/testo/HTML dei 17 modelli predefiniti nei cataloghi Joomla (51 chiavi per lingua), applica la risoluzione per lingua a preview, controllo token e invio, converte soltanto i default invariati, preserva i testi personalizzati; localizza le etichette PDF con snapshot immutabile e rimuove il fallback inglese hardcoded del player. Test candidato dei cataloghi e delle due lingue alternate, persistenza override e snapshot PDF richiesti in CI. Revisione delle 53 viste PHP e nove script UI effettuata sui testi letterali; collaudo manuale AC-20/62 e SMTP reale distinto. Nessun esito nuovo attribuito prima del run.
+  - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#localizeUntouchedDefaults](../component/administrator/src/Infrastructure/MailTemplateInstaller.php)
+  - [component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php#function parts](../component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php)
+  - [tests/mail-template-variables.php#CORE-06 missing native localized mail default](../tests/mail-template-variables.php)
+  - [tests/joomla-associations.php#CORE-06 native default mail language resolution verified in IT/EN](../tests/joomla-associations.php)
+  - [component/administrator/src/Infrastructure/CertificatePdf.php#snapshotLabels](../component/administrator/src/Infrastructure/CertificatePdf.php)
+  - [tests/certificate-pdf.php#CORE-06 frozen heading](../tests/certificate-pdf.php)
+  - [tests/secdev02-core06-runtime-keys.py#extract_xml_keys](../tests/secdev02-core06-runtime-keys.py)
+- `CORE-07/menu_matrix` — Tutti i filtri lingua e menu multilingua autorizzati. I menu nativi dedicati a scheda e catalogo categorie, la selezione della lingua di destinazione e i filtri ACL sono coperti dalle regressioni HTTP IT/EN con SEF attivo e disattivo, cambio bidirezionale e fallback Joomla. Il collaudo delle configurazioni e dei menu reali resta separato.
+  - [tests/associations-http.py#CORE-07: dedicated native course menus](../tests/associations-http.py)
+  - [tests/categories-http.py#CORE-07: explicit menu Itemid](../tests/categories-http.py)
+  - [docs/MULTILINGUAL.md#CORE-07 — verifica delle voci menu corso dedicate](../docs/MULTILINGUAL.md)
+- `CORE-08/scope` — Tutte le classi personali e tempi di conservazione. Il perimetro software Privacy include esportazione dei domini didattici e storico operativo per interessato, rimozione selettiva e rilascio checkout, con inventario completo delle tabelle e blocchi per documenti, job, code e audit non dissociabili. Le durate legali e la gestione delle copie reali dipendono dalla policy del titolare e rimangono gate di accettazione, non scadenze arbitrarie imposte dal software.
+  - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#jdlearn_learning_history](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php)
+  - [tests/joomla-preassignment.php#CORE-08: detached history is no longer exported under the Joomla account](../tests/joomla-preassignment.php)
+  - [tests/joomla-preassignment.php#CORE-08: removal releases the erased user's checkout](../tests/joomla-preassignment.php)
+  - [docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md#La versione 1.0.0 **non deve fissare arbitrariamente** scadenze](../docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md)
+  - [docs/SEC_P3_DATA_INVENTORY_1.0.0.json#Senza policy di retention approvata e verifica su sito](../docs/SEC_P3_DATA_INVENTORY_1.0.0.json)
+- `CORE-10/fields` — Campi custom Joomla integrati nei form. La revisione copre i tre contesti previsti dei campi nativi (corso, lezione, docente), le form Joomla, i filtri di lingua/accesso, i valori congelati nelle versioni didattiche e il ripristino Content History autorizzato. La fixture di Content History estende ora i valori ripetibili dal corso anche a docente e percorso; i gruppi, le combinazioni complete di ruoli, tipi di campo e plugin restano casi di accettazione Joomla, non funzioni dichiarate mancanti nel componente.
+  - [component/administrator/src/Application/EditorialFieldHistory.php#snapshot(](../component/administrator/src/Application/EditorialFieldHistory.php)
+  - [tests/joomla-editorial.php#CORE-10: teacher Content History preserves all values of a repeatable field](../tests/joomla-editorial.php)
+  - [tests/joomla-pathways.php#CORE-10: pathway Content History preserves all values of a repeatable field](../tests/joomla-pathways.php)
+  - [tests/joomla-editorial.php#Content History restores the complete repeatable field value set](../tests/joomla-editorial.php)
+- `CORE-10/teacher_scoping` — Campi docente e lezione con ACL e lingua in tutti gli scenari. Il perimetro software per corsi, lezioni e docenti è già coperto da test Joomla su lingua effettiva e viewing access level; la nuova regressione verifica inoltre snapshot e ripristino dei campi ripetibili per docente e percorso, senza cambiare lo snapshot didattico assegnato.
+  - [component/site/src/Model/TeacherModel.php#filterPublicFields(](../component/site/src/Model/TeacherModel.php)
+  - [component/administrator/src/Application/LearningService.php#custom_fields](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-editorial.php#CORE-10: teacher Content History restores the complete repeatable field value set](../tests/joomla-editorial.php)
+  - [tests/joomla-pathways.php#CORE-10: pathway Content History restores the complete repeatable field value set](../tests/joomla-pathways.php)
+- `CORE-11/content_events` — Eventi content plugin e filtri in tutti i contesti authoring. La mappa dei contesti documentati in AUTHORING.md e PUBLICATION.md è stata verificata contro i call site: descrizioni e campi Editor pubblici di corsi/docenti, descrizioni di categorie/percorsi, anteprima pubblica lezione e corpo/trascrizioni/campi Editor della lezione in aula. Test Joomla integrativi coprono ciascuna superficie e la CI esegue il gate che controlla allowlist, ordine rispetto ai controlli di accesso e dispatch solo per lezione sbloccata. L’accettazione manuale su plugin e installazioni reali resta separata.
+  - [component/site/src/Helper/PublicContentPreparation.php#PREPARABLE_CONTEXTS](../component/site/src/Helper/PublicContentPreparation.php)
+  - [tests/joomla-course-fields.php#CORE-11: public rich editor field content uses the guarded plugin pipeline](../tests/joomla-course-fields.php)
+  - [tests/joomla-publication.php#CORE-11 public course view dispatches content plugins and reapplies the HTML allowlist](../tests/joomla-publication.php)
+  - [tests/joomla-teachers.php#CORE-11 public teacher view dispatches content plugins and reapplies the HTML allowlist](../tests/joomla-teachers.php)
+  - [tests/joomla-categories.php#CORE-11: visible category descriptions dispatch Joomla content plugins and reapply the HTML allowlist](../tests/joomla-categories.php)
+  - [tests/joomla-pathways.php#CORE-11: public pathway descriptions pass through Joomla content plugins and HTML filtering](../tests/joomla-pathways.php)
+  - [tests/joomla-publication.php#CORE-11 public lesson preview dispatches content plugins and reapplies the HTML allowlist](../tests/joomla-publication.php)
+  - [tests/joomla-learning.php#CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist](../tests/joomla-learning.php)
+  - [tests/secdev02-core-native-contracts.py#CORE-11: classroom body/transcript/Editor plugins must run after access resolution and only for unlocked lessons](../tests/secdev02-core-native-contracts.py)
+- `CORE-13/all_routes` — Route docenti, breadcrumb e accessi diretti con associazioni lingua. Nel perimetro software AC-68 e AC-124, le voci menu native, il router e il contesto delle viste secondarie sono coperti dalle regressioni SEF/non-SEF; i filtri GET conservano Itemid e lingua. I due layout docente sono distinti per ID e layout, il selettore lingua conserva il layout e verifica la visibilità delle traduzioni; i test controllano menu diretti, accessi in lingua errata, corsi pubblicati e breadcrumb senza duplicati. CI standard 4/4 nelle PR #1251, #1252 e #1253 (run 47436623253, 47442198938 e 47445918785). Il collaudo AC-68/124 sul sito reale, con template, moduli, override e configurazioni aggiuntive, resta separato; nessuna accettazione manuale attribuita.
+  - [component/site/src/Service/Router.php#Teacher profiles have two native menu layouts with the same resource ID.](../component/site/src/Service/Router.php)
+  - [component/site/src/Helper/AssociationHelper.php#Preserve only the supported courses-only teacher layout across languages.](../component/site/src/Helper/AssociationHelper.php)
+  - [component/site/src/Helper/PublicBreadcrumbHelper.php#public static function addDetail](../component/site/src/Helper/PublicBreadcrumbHelper.php)
+  - [tests/secdev02-core13-router-segments.php#Same teacher ID, distinct native menu layouts.](../tests/secdev02-core13-router-segments.php)
+  - [tests/cat04-breadcrumb.php#Direct teacher menu duplicated breadcrumb](../tests/cat04-breadcrumb.php)
+  - [tests/joomla-associations.php#CORE-13: teacher association preserves courses-only layout](../tests/joomla-associations.php)
+  - [tests/associations-http.py#Teacher language switch preserves the selected layout](../tests/associations-http.py)
+  - [tests/categories-http.py#Category GET filter preserves content and actual Joomla menu](../tests/categories-http.py)
+  - [tests/dashboard-http.py#personal subview activates the originating dashboard menu in the Joomla template:](../tests/dashboard-http.py)
+  - [tests/quiz-attempts-http.py#Joomla template uses originating menu for attempt history:](../tests/quiz-attempts-http.py)
+  - [tests/joomla-teachers.php#CORE-13: direct teacher profile adds one breadcrumb and repeated rendering does not duplicate it](../tests/joomla-teachers.php)
+- `CORE-14/index_acl` — Aggiornamento indici e visibilità su ogni cambio ACL, stato e lingua. La matrice Joomla disposable verifica i link Finder realmente persistiti dopo gli eventi nativi del corso (salvataggio, cambio stato e rimozione) e della categoria (salvataggio ACL/lingua e cambio stato). Ogni revoca rimuove il link e il ripristino lo ricrea; le query applicano anche stato, ACL, lingua effettiva e pubblicazione. Il perimetro tecnico del plugin Finder core è implementato; la ricerca Smart Search sul sito/template effettivi resta accettazione manuale.
+  - [plugins/finder/jlms/src/Extension/Jlms.php#onFinderAfterSave](../plugins/finder/jlms/src/Extension/Jlms.php)
+  - [tests/joomla-categories.php#CORE-14: course save event removes an index link after access is restricted](../tests/joomla-categories.php)
+  - [tests/joomla-courses-ui.php#Finder refresh after restore observes committed unpublished and gated](../tests/joomla-courses-ui.php)
+- `CORE-16/all_entities` — Ristabilimento dello storico, check-in/out e versioni assegnate in ogni scenario. Le revisioni Content History sono ora verificate per tutte le entità editoriali core considerate: corsi, docenti e percorsi. I test provano snapshot e restore dei campi personalizzati, tag nativi e relazioni ordinate; il restore è negato durante il checkout di un altro editor senza modificare i dati. Le prove su corsi e docenti preservano versione didattica assegnata, iscrizioni e risultati; il recupero del programma didattico crea una nuova bozza indipendente. La persistenza com_fields dei percorsi è presente nel modello; la regressione di PR #1162 verifica il round-trip del valore, le relazioni e l'immutabilità della versione/state del corso associato. L'accettazione tramite UI e i casi AC-23/71/119/125 restano distinti e non eseguiti.
+  - [component/administrator/src/Application/EditorialFieldHistory.php#public static function snapshot](../component/administrator/src/Application/EditorialFieldHistory.php)
+  - [component/administrator/src/Model/CourseModel.php#public function loadHistory](../component/administrator/src/Model/CourseModel.php)
+  - [component/administrator/src/Model/TeacherModel.php#public function loadHistory](../component/administrator/src/Model/TeacherModel.php)
+  - [component/administrator/src/Model/PathwayModel.php#public function loadHistory](../component/administrator/src/Model/PathwayModel.php)
+  - [tests/joomla-editorial.php#Content History restores the custom field value](../tests/joomla-editorial.php)
+  - [tests/joomla-teachers.php#CORE-16: restore reinstates teacher fields and native Joomla tags](../tests/joomla-teachers.php)
+  - [tests/joomla-pathways.php#CORE-16: restore reinstates pathway custom-field values](../tests/joomla-pathways.php)
+  - [tests/joomla-pathways.php#CORE-16: pathway restore leaves the linked course state and assigned version unchanged](../tests/joomla-pathways.php)
+  - [tests/joomla-pathways.php#CORE-16: pathway history restore is denied during another editor checkout without changing snapshot data](../tests/joomla-pathways.php)
+  - [tests/joomla-programme-restore.php#Recovery creates the next independent unfrozen draft](../tests/joomla-programme-restore.php)
+- `CORE-17/joomla_actions` — Plugin User Actions Log nativo per operazioni previste. Il plugin Joomla Action Log è presente nel pacchetto ed è abilitato al primo impianto, conservando la disabilitazione amministrativa agli upgrade. Il servizio di pubblicazione emette l'evento solo dopo il commit; il subscriber registra i dati tecnici in User Actions Log senza duplicare i log transazionali già scritti da AssessmentAudit. La CI 4/4 verifica installazione/upgrade e la singola voce per pubblicazione committata; collaudo Joomla manuale ancora pendente.
+  - [plugins/actionlog/jdlearn/src/Extension/Jdlearn.php#public function onJlmsCourseTransition](../plugins/actionlog/jdlearn/src/Extension/Jdlearn.php)
+  - [plugins/actionlog/jdlearn/installer.php#postflight](../plugins/actionlog/jdlearn/installer.php)
+  - [component/administrator/src/Application/PublicationService.php#onJlmsCourseTransition](../component/administrator/src/Application/PublicationService.php)
+  - [tests/joomla-publication.php#CORE-17: exactly one native Joomla actionlog event](../tests/joomla-publication.php)
+  - [packages/pkg_jlms.xml#plg_actionlog_jdlearn](../packages/pkg_jlms.xml)
+- `CORE-19/idempotent_tasks` — Diagnostica e ritentativi sicuri per task non puntuali. Nel perimetro core AC-18 e AC-73, le routine native Scheduler sono limitate per batch e sicure da ripetere: scadenza quiz senza doppio conteggio, cleanup con errore e recupero senza perdita dei record associati, recupero attestati con lease e replay, coda email con errore sanitizzato, backoff, retry e conservazione dei record sending ambigui e retry futuri. La diagnostica legge le quattro routine dal DB Joomla, rileva ritardi, fallimenti e duplicati senza modifiche. Le CI #47428322039 e #47430969522 sono verdi 4/4. Il cron, il trasporto SMTP e l'accettazione amministrativa sul sito reale restano distinti.
+  - [plugins/task/jlms/src/Extension/Jlms.php#recoverCertificates](../plugins/task/jlms/src/Extension/Jlms.php)
+  - [component/administrator/src/Infrastructure/SchedulerHealth.php#public static function inspect](../component/administrator/src/Infrastructure/SchedulerHealth.php)
+  - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [tests/joomla-quiz-attempts.php#duplicate expiry worker does not count twice](../tests/joomla-quiz-attempts.php)
+  - [tests/materials-fixture.php#CORE-19: cleanup retry and replay must preserve retained and attached assets.](../tests/materials-fixture.php)
+  - [tests/joomla-teaching-rules.php#CORE-19: repeated native recovery does not alter a finished job or document](../tests/joomla-teaching-rules.php)
+  - [tests/joomla-smoke.php#CORE-19: controlled transport failure must persist a sanitized backoff.](../tests/joomla-smoke.php)
+  - [tests/joomla-smoke.php#CORE-19: replay must preserve sent, ambiguous and future records.](../tests/joomla-smoke.php)
+  - [tests/joomla-smoke.php#CORE-19: native four-routine diagnostic states must be read-only.](../tests/joomla-smoke.php)
+  - [tests/joomla-smoke.php#CORE-19: duplicate mail task must be visible to diagnostics.](../tests/joomla-smoke.php)
+  - [tests/secdev02-core19-mail-batch-bound.py#CORE-19: 4 enqueue services](../tests/secdev02-core19-mail-batch-bound.py)
+  - [docs/MAIL_SCHEDULER_SETUP.md#CORE-19 — Ritentativi delle attività pianificate](../docs/MAIL_SCHEDULER_SETUP.md)
+- `CORE-21/private_cache` — Test cache/sessione su tutti gli endpoint personali. Il gate statico verifica no-store prima del dispatch e del rifiuto delle viste; il manifesto censisce tutti i task privati e le viste protette; dashboard-http esercita ogni route con sessione owner, secondo account e guest verificando no-store/noindex e isolamento del contenuto. La CI #4693 verde ha eseguito la suite Joomla disposable su PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6. Il comportamento di reverse proxy/CDN e hosting reale resta collaudo separato.
+  - [component/site/src/Controller/DisplayController.php#Cache-Control](../component/site/src/Controller/DisplayController.php)
+  - [tests/secdev02-core21-private-dispatch.py#no-store](../tests/secdev02-core21-private-dispatch.py)
+  - [tests/secdev02-core21-task-matrix.py#PRIVATE_VIEWS](../tests/secdev02-core21-task-matrix.py)
+  - [tests/dashboard-http.py#CORE-21](../tests/dashboard-http.py)
+  - [docs/CORE_21_FRONTEND_CACHE_REJECTION_2026-11-26.md#Limiti e accettazione](../docs/CORE_21_FRONTEND_CACHE_REJECTION_2026-11-26.md)
+  - [.github/workflows/ci.yml#python3 tests/dashboard-http.py](../.github/workflows/ci.yml)
+- `CORE-23/event_contracts` — Eventi LMS pubblici, payload minimo e plugin terzi supportati. Nel perimetro core AC-77, il contratto pubblico v1 CourseTransitionEvent mantiene i cinque campi scalari del precedente evento Action Log e usa il dispatcher Joomla dopo il commit. La regressione Joomla della PR #1243 verifica ricezione da un subscriber indipendente, assenza di eventi sui rollback, payload minimo e rifiuto della chiamata senza identità autorizzata. La CI #47420693489 è verde 4/4. Il registry provider resta distinto; installazione e compatibilità di plugin terzi reali e altri eventi di fase 2 non sono attestati dalla fixture.
+  - [libraries/jlms/src/Event/CourseTransitionEvent.php#CONTRACT_MAJOR](../libraries/jlms/src/Event/CourseTransitionEvent.php)
+  - [component/administrator/src/Application/PublicationService.php#CourseTransitionEvent::NAME](../component/administrator/src/Application/PublicationService.php)
+  - [tests/joomla-publication.php#CORE-23: no public notification for rolled-back transitions](../tests/joomla-publication.php)
+  - [tests/joomla-publication.php#CORE-23: independent subscriber receives exactly one committed event](../tests/joomla-publication.php)
+  - [tests/joomla-publication.php#CORE-23: minimal committed payload and subscriber cannot bypass publication authorization](../tests/joomla-publication.php)
+  - [docs/TECHNICAL_REFERENCE_1.0.0.md#Evento pubblico del workflow corso (CORE-23)](../docs/TECHNICAL_REFERENCE_1.0.0.md)
+- `STU-05/provider_parity` — Persistenza e comportamento opzioni su ogni provider e dispositivo. Velocità e lingua opzionali seguono le capacità esposte dagli adapter; preferenze locali al browser, ripristino su nuova istanza, fallback se non supportate o storage negato, parametri iniziali YouTube e Cloudflare Stream, tracce Vimeo/HTML5. Le prove con adapter/SDK controllati verificano il contratto software; dispositivi e account provider reali restano collaudo manuale, non è prevista sincronizzazione delle preferenze tra browser.
+  - [component/media/js/video.js#jdlearn.video.speed.v1](../component/media/js/video.js)
+  - [component/media/js/video.js#jdlearn.video.language.v1](../component/media/js/video.js)
+  - [tests/video-player.mjs#STU-05: restore the browser preference](../tests/video-player.mjs)
+  - [tests/video-player.mjs#A separate browser or blocked storage defaults safely](../tests/video-player.mjs)
+  - [tests/video-player.mjs#ytWithoutPreference](../tests/video-player.mjs)
+  - [tests/video-player.mjs#cfWithoutPreference](../tests/video-player.mjs)
+- `PRO-04/overlap_devices` — Riprese sovrapposte, velocità e concorrenza su browser/provider reali. La telemetria valida tempo e velocità effettiva, unisce gli intervalli e conserva la ripresa confermata. La regressione Joomla candidata copre due sessioni, intervalli sovrapposti, velocità 1,5x/1x/2x e pausa. Dispositivi, SDK e account reali restano collaudo manuale.
+  - [component/administrator/src/Domain/VideoTelemetry.php#$expected = $elapsed * $state['rate_milli'] / 1000;](../component/administrator/src/Domain/VideoTelemetry.php)
+  - [component/administrator/src/Application/VideoProgressService.php#Coverage::merge(](../component/administrator/src/Application/VideoProgressService.php)
+  - [tests/joomla-video.php#cross-tab interval union completes exactly with overlap and playback-rate changes](../tests/joomla-video.php)
+  - [tests/video-player.mjs#player_preference_checks](../tests/video-player.mjs)
+- `PRO-05/provider_fallbacks` — Ogni provider non tracciabile e fallback senza completamento spurio. Pubblicazione e grant controllano le capacità dichiarate ed effettive; il player comune arresta il tracciamento per errori senza convertire la regola editoriale in manuale. Test unitari sui quattro provider e regressioni candidate su rifiuto grant, errore adapter/runtime ed ended tardivo. Collaudo reale in attesa.
+  - [component/administrator/src/Application/PublicationService.php#&& !(($capabilities = $provider->getCapabilities($normal))->position](../component/administrator/src/Application/PublicationService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#if ($trackingRequired && !($actual->position && $actual->duration && $actual->seek))](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/media/js/video.js#handleAdapterEvent(event, reason)](../component/media/js/video.js)
+  - [tests/run.php#nontrackable provider blocks learning but not consultation:](../tests/run.php)
+  - [tests/video-player.mjs#provider_failure_checks](../tests/video-player.mjs)
+- `UI-01/all_views` — Inventario completo di ID/classi su tutte le viste della 1.0.0. L'inventario contratti frontend comprende già la sezione Viste aggiuntive distribuite, con lessonpreview e mailconsentrevoke, radici DOM e hook da preservare. La segnalazione di omissione era obsoleta. Non si considera eseguita l'accettazione manuale degli override.
+  - [docs/FRONTEND_CONTRACT_INVENTORY.md#Viste aggiuntive distribuite](../docs/FRONTEND_CONTRACT_INVENTORY.md)
+  - [component/site/tmpl/lessonpreview/default.php#jlms](../component/site/tmpl/lessonpreview/default.php)
+  - [component/site/tmpl/mailconsentrevoke/default.php#jlms](../component/site/tmpl/mailconsentrevoke/default.php)
+- `UI-02/uniqueness` — Audit completo assenza di ID duplicati e navigazione etichette. Audit delle 17 viste e quattro partial distribuiti: ID dinamici basati sulle chiavi dei record o su stati semantici, non sulla posizione; i corsi riservati nel percorso non espongono ID. Il controllo riutilizzato nelle suite Joomla frontend verifica collisioni sull'intero documento e riferimenti label/ARIA dei controlli JD Learn. Il package non distribuisce moduli; moduli e override di terze parti e difetti del markup Joomla nativo (guidetour Atum) restano collaudo ambientale, non responsabilità del codice JD Learn. CI candidata e accettazione manuale distinte.
+  - [component/site/tmpl/pathway/default.php#jlms-pathway-course-<?= (int) $course['id'] ?>](../component/site/tmpl/pathway/default.php)
+  - [tests/frontend-dom-runtime.py#def verify_rendered](../tests/frontend-dom-runtime.py)
+  - [tests/frontend-dom-contracts.py#actual_partials](../tests/frontend-dom-contracts.py)
+  - [tests/dashboard-http.py#verify_rendered_dom](../tests/dashboard-http.py)
+  - [tests/learning-http.py#verify_rendered_dom](../tests/learning-http.py)
+  - [tests/quiz-attempts-http.py#verify_rendered_dom](../tests/quiz-attempts-http.py)
+  - [tests/joo02-template-http.py#strict_document=True](../tests/joo02-template-http.py)
+- `UI-03/all_tokens` — Copertura tipografia, griglie, superfici, colori e overrides per tutte le schermate. Le 17 viste distribuite condividono token CSS per tipografia, colori/superfici, raggio, bordi, ombre, larghezza e spaziatura delle griglie, con fallback locali compatibili e selettori radice a bassa specificità. Il gate strutturale copre tutte le radici registrate; la prova Chromium su template Joomla alternativo verifica i valori calcolati e l'isolamento dal template ospitante. Override e resa visiva su installazioni reali restano accettazione separata; CI candidata non ancora attestata.
+  - [component/media/css/site.css#UI-03: shared theme controls](../component/media/css/site.css)
+  - [tests/frontend-css-contract.py#shared_scope](../tests/frontend-css-contract.py)
+  - [tests/joo02-template-http.py#gridStyle.rowGap](../tests/joo02-template-http.py)
+  - [docs/FRONTEND_CSS.md#UI-03 — token grafici condivisi](../docs/FRONTEND_CSS.md)
+- `UI-04/cascade_overrides` — Verifica specificità e override con temi Joomla alternativi. CSS grafico con scope :where e bersagli a specificità di classe; asset WAM essenziale indipendente per tutte le 17 viste, regressione Joomla/Chromium su cascata e opt-out. Il collaudo di temi reali resta separato.
+  - [component/media/css/site.css#UI-04: view scopes use :where()](../component/media/css/site.css)
+  - [component/media/css/essential.css#functional safety layer](../component/media/css/essential.css)
+  - [tests/frontend-css-contract.py#UI-04: all installed views load the independent safety asset](../tests/frontend-css-contract.py)
+  - [tests/joo02-template-http.py#cardStyle.paddingTop === '7px'](../tests/joo02-template-http.py)
+  - [tests/joo02-template-http.py#essential_retained](../tests/joo02-template-http.py)
+  - [docs/FRONTEND_CSS.md#UI-04 — cascata e stile essenziale](../docs/FRONTEND_CSS.md)
+- `UI-05/override_matrix` — Personalizzazione completa senza modifica alle autorizzazioni su tutti i template. Le 17 viste hanno percorsi di override nativi; i quattro partial personali sono risolti indipendentemente con fallback al file distribuito, senza cambiare servizi ACL. Regressioni su template indipendenti, override isolati e due account; verifica ambientale separata.
+  - [component/site/src/Helper/DashboardPartials.php#public static function resolve](../component/site/src/Helper/DashboardPartials.php)
+  - [tests/dashboard-http.py#UI-05: each personal view supports an independent native override](../tests/dashboard-http.py)
+  - [tests/dashboard-http.py#UI-05: independent user cannot obtain owner history](../tests/dashboard-http.py)
+  - [tests/joo02-template-http.py#Native override or catalog filter failed](../tests/joo02-template-http.py)
+  - [docs/FRONTEND_CSS.md#UI-05 — override e sottolayout condivisi](../docs/FRONTEND_CSS.md)
+- `UI-06/semantic_hooks` — Assenza di dipendenze di classi decorative e tenuta ARIA dopo override. Hook data-jlms dedicati per stato lezione e cancellazione risposte, indipendenti da classe e posizione nel layout nativo; fallback legacy e regressioni JS di entrambi i percorsi. ID funzionali, label/ARIA e autorizzazioni server preservati; verifica WCAG e override esterni separata.
+  - [component/media/js/lesson-progress.js#Prefer the explicit behaviour hook](../component/media/js/lesson-progress.js)
+  - [component/media/js/quiz.js#const clearButtons](../component/media/js/quiz.js)
+  - [tests/frontend-progress-feedback.mjs#explicit hook works without legacy layout](../tests/frontend-progress-feedback.mjs)
+  - [tests/quiz-player.mjs#native data hook clears choices without a class or fieldset](../tests/quiz-player.mjs)
+  - [tests/frontend-contract-hooks.py#Native behaviour hooks must remain present independently of legacy CSS/DOM fallbacks](../tests/frontend-contract-hooks.py)
+  - [docs/FRONTEND_CSS.md#UI-06 — comportamento e responsabilità di accessibilità](../docs/FRONTEND_CSS.md)
+- `UI-07/versioned_maps` — Mappe DOM per ogni vista e compatibilità dei contratti pubblici. Tutte le 17 viste e i quattro partial distribuiti hanno mappe DOM versionate con percorsi di override, ID/classi letterali e relazioni di inclusione verificate dal gate CI. Sono coperti i due selettori CSS autonomi, la presenza di partial non registrati, la collisione di ID fra vista/partial e i casi negativi di collisione con moduli Joomla nel parser HTML. Il package non distribuisce moduli propri. Compatibilità visuale con override/template/moduli esterni e varianti condizionali non osservate resta da collaudare manualmente e non è dichiarata superata.
+  - [docs/FRONTEND_DOM_CONTRACTS_1.0.0.json#"partials"](../docs/FRONTEND_DOM_CONTRACTS_1.0.0.json)
+  - [docs/UI_07_DOM_CONTRACT_1.0.0.md#Inventario completo dei partial](../docs/UI_07_DOM_CONTRACT_1.0.0.md)
+  - [tests/frontend-dom-contracts.py#Partial templates are distributed](../tests/frontend-dom-contracts.py)
+  - [tests/frontend-dom-runtime.py#Simulate an independently installed Joomla module](../tests/frontend-dom-runtime.py)
+  - [component/site/tmpl/dashboard/_personal_navigation.php#jlms-personal-navigation](../component/site/tmpl/dashboard/_personal_navigation.php)
+  - [packages/pkg_jlms.xml#<files folder=](../packages/pkg_jlms.xml)
+- `PERF-02/workload_distribution` — Scenario misto 60% video / 20% quiz / 15% navigazione / 5% avanzamento. Il profilo di riferimento è definito con le quattro quote richieste e coincide con la progettazione tecnica. La sua esecuzione va provata separatamente.
+  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#Distribuzione di riferimento: 60% video](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
+  - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#mix60%video](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
+- `QUI-02/admin_list` — Lista banca domande distinta dal form, coerente con pattern articoli Joomla. Il backend dispone di una vista Questionbank con lista paginata e di un form Question separato. L’elenco autorizza le righe e determina le azioni consentite.
+  - [component/administrator/src/Model/QuestionbankModel.php#function](../component/administrator/src/Model/QuestionbankModel.php)
+  - [component/administrator/src/Model/QuestionModel.php#function](../component/administrator/src/Model/QuestionModel.php)
+  - [component/administrator/src/Application/QuestionBankService.php#public function adminListing](../component/administrator/src/Application/QuestionBankService.php)
+- `QUI-02/create_edit` — Creazione e modifica con validazione risposte, punti e spiegazione. Il salvataggio normalizza la definizione e usa revisione attesa e permessi. Le risposte e spiegazioni sono conservate nei campi separati della revisione della domanda.
+  - [component/administrator/src/Application/QuestionBankService.php#public function save](../component/administrator/src/Application/QuestionBankService.php)
+  - [component/administrator/src/Application/QuestionBankService.php#QuestionDefinition::normalise](../component/administrator/src/Application/QuestionBankService.php)
+  - [tests/joomla-quiz-authoring.php#real question saved](../tests/joomla-quiz-authoring.php)
+- `QUI-02/duplicate` — Duplicazione autonoma della domanda senza alterare l'originale. La duplicazione riparte con ID zero, stato bozza e nuove chiavi opzione. La fixture controlla che la definizione copiata resti separata dall’originale.
+  - [component/administrator/src/Application/QuestionBankService.php#public function duplicate](../component/administrator/src/Application/QuestionBankService.php)
+  - [tests/joomla-quiz-authoring.php#question duplication creates a separate unpublished draft](../tests/joomla-quiz-authoring.php)
+- `QUI-02/delete_acl` — Cestinazione/eliminazione protetta da ACL e dipendenze su tentativi. La lacuna descritta nell'audit è stata risolta dal codice già presente in main: QuestionBankService::trash applica la transizione atomica 0/1 → -2 e il ripristino -2 → 0 sotto lock, con ACL core.edit.state e checkout; il controller espone task POST CSRF trash/restore; la vista offre le azioni e il filtro Cestinati. La purga è ammessa soltanto da -2, con core.delete e blocco delle revisioni riferite a quiz/tentativi. La fixture Joomla prova le transizioni, la preservazione delle revisioni e la protezione dalle dipendenze. Nessuna accettazione manuale implicita.
+  - [component/administrator/src/Application/QuestionBankService.php#public function trash](../component/administrator/src/Application/QuestionBankService.php)
+  - [component/administrator/src/Application/QuestionBankService.php#public function delete](../component/administrator/src/Application/QuestionBankService.php)
+  - [component/administrator/src/Controller/QuestionbankController.php#public function trash](../component/administrator/src/Controller/QuestionbankController.php)
+  - [component/administrator/tmpl/questionbank/default.php#questionbank.restore](../component/administrator/tmpl/questionbank/default.php)
+  - [tests/joomla-quiz-authoring.php#question trash retains revisions and asset without hard delete](../tests/joomla-quiz-authoring.php)
+  - [tests/joomla-quiz-authoring.php#hard delete still blocked while referenced](../tests/joomla-quiz-authoring.php)
+- `QUI-02/versioning` — Versionamento delle domande e preservazione riferimenti ai tentativi precedenti. Ogni modifica scrive una nuova revisione. Il quiz può conservare una revisione esplicita e il runtime congela i riferimenti dei tentativi. La fixture confronta la vecchia revisione prima e dopo la modifica.
+  - [component/administrator/src/Application/QuestionBankService.php#current_revision_id](../component/administrator/src/Application/QuestionBankService.php)
+  - [tests/joomla-quiz-authoring.php#entire old revision remains byte-for-byte unchanged](../tests/joomla-quiz-authoring.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#public_snapshot_json](../component/administrator/src/Application/QuizAttemptService.php)
+- `REP-02/roster` — Elenco iscritti per corso con stato accesso e avanzamento. La query è limitata al corso scelto. Il layout mostra separatamente stato dell’iscrizione, stato didattico e percentuale quando definita. La fixture verifica righe di più iscritti ed esclusione di un altro corso.
+  - [component/administrator/src/Application/EnrollmentRosterService.php#public function query](../component/administrator/src/Application/EnrollmentRosterService.php)
+  - [component/administrator/tmpl/enrollments/default.php#COM_JLMS_ROSTER_PROGRESS](../component/administrator/tmpl/enrollments/default.php)
+  - [tests/joomla-roster.php#another course is excluded](../tests/joomla-roster.php)
+- `REP-02/dates` — Primo e ultimo evento registrati e mostrati correttamente. I flussi di lezione conservano il primo avvio e aggiornano l’ultima attività. La query del roster proietta entrambi e il layout distingue primo e ultimo evento, indicando UTC.
+  - [component/administrator/src/Application/LearningService.php#started_at' => $enrollment->started_at ?: $now](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#started_at' => $enrollment->started_at ?: $date](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/EnrollmentRosterService.php#e.last_activity_at](../component/administrator/src/Application/EnrollmentRosterService.php)
+  - [component/administrator/tmpl/enrollments/default.php#COM_JLMS_ROSTER_FIRST](../component/administrator/tmpl/enrollments/default.php)
+- `REP-02/results` — Risultati e attestati visibili solo nel perimetro 1.0.0. Il roster espone i soli contatori, stati e date del perimetro core. Gli esiti di quiz, l’export e gli attestati sono esclusi da AC-128. Le viste degli attestati sono distinte e protette.
+  - [docs/RELEASE_SCOPE_MATRIX.md#Scenario specifico del roster core](../docs/RELEASE_SCOPE_MATRIX.md)
+  - [component/administrator/src/Application/EnrollmentRosterService.php#public function query](../component/administrator/src/Application/EnrollmentRosterService.php)
+  - [component/administrator/src/Application/CertificateService.php#public function listForStudent](../component/administrator/src/Application/CertificateService.php)
+- `REP-02/acl_scope` — Accesso limitato ai corsi assegnati e ruoli autorizzati. Il servizio richiede la capacità di gestione sull’asset del corso e, per chi non ha gestione amministrativa del componente, un profilo docente attivo assegnato al corso. La fixture controlla diniego su altro corso e revoca di permesso.
+  - [component/administrator/src/Application/EnrollmentRosterService.php#public function course](../component/administrator/src/Application/EnrollmentRosterService.php)
+  - [tests/joomla-roster.php#direct course ID cannot bypass scope](../tests/joomla-roster.php)
+  - [tests/joomla-roster.php#explicit course deny refreshes stale identity](../tests/joomla-roster.php)
+- `ACL-DET-01/distinct_permissions` — Pubblicazione, lettura risultati e cancellazione usano capacità distinte. La cancellazione della domanda usa core.delete. La gestione di valutazione usa capacità esplicite per corso. La pubblicazione valida l’operazione del workflow, con permessi distinti da lettura e cancellazione.
+  - [component/administrator/src/Application/QuestionBankService.php#public function delete](../component/administrator/src/Application/QuestionBankService.php)
+  - [component/administrator/src/Application/QuizTimeService.php#jlms.assessment.correct](../component/administrator/src/Application/QuizTimeService.php)
+  - [component/administrator/src/Application/PublicationService.php#permitsStateChange](../component/administrator/src/Application/PublicationService.php)
+  - [docs/EDITOR_PERMISSIONS.md#Il cambio stato richiede](../docs/EDITOR_PERMISSIONS.md)
+- `ACL-DET-01/teacher_is_not_admin` — Il docente presente nella scheda pubblica non riceve privilegi amministrativi. L’associazione al profilo abilita la presentazione del docente. Il controllo di accesso amministrativo richiede capacità Joomla esplicite e il roster controlla l’asset anche per un docente assegnato.
+  - [component/administrator/src/Application/TeacherProfiles.php#public static function current](../component/administrator/src/Application/TeacherProfiles.php)
+  - [component/administrator/src/Application/CourseEditorAccess.php#public static function fresh](../component/administrator/src/Application/CourseEditorAccess.php)
+  - [component/administrator/src/Application/EnrollmentRosterService.php#public function course](../component/administrator/src/Application/EnrollmentRosterService.php)
+- `ACL-DET-01/advanced_deferred` — Export, rettifiche e report avanzati distinti dal core 1.0.0. La matrice separa il roster operativo dai report su coorte, KPI, export e rettifiche amministrative avanzate.
+  - [docs/RELEASE_SCOPE_MATRIX.md#KPI e report avanzati](../docs/RELEASE_SCOPE_MATRIX.md)
+  - [docs/RELEASE_SCOPE_MATRIX.md#Rettifiche/reset amministrativi](../docs/RELEASE_SCOPE_MATRIX.md)
+- `ACL-DET-02/provider_credentials` — Autore senza necessità di leggere credenziali del provider. Il form editoriale gestisce riferimenti alla sorgente. Il provider Stream risolve la credenziale per riferimento sul server, mentre l’anteprima riceve solo opzioni riproduzione.
+  - [component/administrator/src/Model/CoursepreviewModel.php#createPlaybackDescriptor](../component/administrator/src/Model/CoursepreviewModel.php)
+  - [plugins/jlmsvideo/cloudflarestream/cloudflarestream.xml#api_token_ref](../plugins/jlmsvideo/cloudflarestream/cloudflarestream.xml)
+  - [plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php#EnvironmentSecretProvider](../plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php)
+- `ACL-DET-03/preview_marked` — Anteprima amministrativa visibilmente distinta dalla frequenza reale. La vista dedicata mostra un avviso di anteprima e distingue la simulazione dei livelli dal normale percorso discente.
+  - [component/administrator/tmpl/coursepreview/default.php#COM_JLMS_COURSE_PREVIEW_NOTICE](../component/administrator/tmpl/coursepreview/default.php)
+  - [component/administrator/tmpl/coursepreview/default.php#COM_JLMS_ACCESS_PREVIEW_NOTICE](../component/administrator/tmpl/coursepreview/default.php)
+- `ACL-DET-03/preview_no_progress` — Anteprima non crea progressi, tentativi, attestati o statistiche studente. Il modello legge outline e lezione autorizzata. Per il player crea un contesto anteprima con iscrizione zero e non invoca il servizio di progressi.
+  - [component/administrator/src/Model/CoursepreviewModel.php#public function getPreview](../component/administrator/src/Model/CoursepreviewModel.php)
+  - [component/administrator/src/Model/CoursepreviewModel.php#new \Jlms\Contracts\Video\PlaybackContext](../component/administrator/src/Model/CoursepreviewModel.php)
+  - [component/administrator/src/Model/CoursepreviewModel.php#null, true, $courseId, $versionId](../component/administrator/src/Model/CoursepreviewModel.php)
+- `ACL-DET-03/real_enrollment` — Amministratore studente usa il normale percorso di iscrizione e autorizzazione. Il controller pubblico passa l’identità al servizio didattico. Il servizio usa livello corrente, modalità, finestra e iscrizione senza un ingresso speciale per amministratori.
+  - [component/site/src/Controller/EnrollmentController.php#public function start](../component/site/src/Controller/EnrollmentController.php)
+  - [component/administrator/src/Application/LearningService.php#public function start](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#private function course](../component/administrator/src/Application/LearningService.php)
+- `STA-01/uniform_time` — Istanti memorizzati in formato temporale uniforme. Le finestre core sono convertite in UTC tramite CourseSchedule e LessonAvailability; i tentativi e le proroghe persistono istanti UTC. La regressione legge direttamente gli istanti SQL del tentativo e verifica che il fuso host non li reinterpreti. Collaudo manuale separato.
+  - [component/administrator/src/Application/CourseSchedule.php#public static function toUtc](../component/administrator/src/Application/CourseSchedule.php)
+  - [component/administrator/src/Domain/LessonAvailability.php#public static function normalize](../component/administrator/src/Domain/LessonAvailability.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#private static function date](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#STA-01 persisted start and deadline use UTC SQL instants](../tests/joomla-quiz-attempts.php)
+  - [tests/calendar.php#Host timezone does not affect conversion](../tests/calendar.php)
+  - [tests/joomla-quiz-deadline.php#append-only deadline history survives upgrade](../tests/joomla-quiz-deadline.php)
+- `STA-01/server_clock` — Scadenze determinate dall'orologio server e non dal browser. Il servizio assegna e valuta il timer con l’orologio iniettato lato server. Il worker chiude un tentativo scaduto anche senza browser.
+  - [component/administrator/src/Application/QuizAttemptService.php#private function expireIfDue](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#public function expireDue](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#scheduled routine closes due attempt without browser](../tests/joomla-quiz-attempts.php)
+- `STA-01/timezone_display` — Fuso orario esplicitato in messaggi e scadenze. Le scadenze calendario e di rilascio usano il fuso esplicito del corso; la scadenza del tentativo, il prossimo avvio e la chiusura didattica sono mostrati in UTC. Il client aggiorna la scadenza dopo una proroga e il rendering HTTP espone lo stesso istante. Collaudo Joomla IT/EN separato.
+  - [docs/CALENDAR.md#la scheda mostra sempre fuso e offset](../docs/CALENDAR.md)
+  - [component/site/tmpl/quiz/default.php#$deadlineSummary](../component/site/tmpl/quiz/default.php)
+  - [component/media/js/quiz.js#toISOString()](../component/media/js/quiz.js)
+  - [tests/quiz-deadline-player.mjs#1970-01-01 00:19:40 UTC](../tests/quiz-deadline-player.mjs)
+  - [tests/quiz-attempts-http.py#STA-01 server-rendered deadline has explicit UTC timezone](../tests/quiz-attempts-http.py)
+  - [component/administrator/src/Domain/LessonAvailability.php#public static function displayEffectiveStart](../component/administrator/src/Domain/LessonAvailability.php)
+- `STA-01/dst` — Cambio fuso o ora legale non riapre attività scadute nel perimetro core. Il dominio confronta istanti UTC con fine esclusiva, rifiuta input locali ambigui e verifica il cambio d'ora legale. Il quiz chiuso resta scaduto dopo il cambio del fuso PHP; il timer usa il clock server e le risposte tardive non cambiano l'esito. Collaudo manuale separato.
+  - [tests/calendar.php#STA-01 DST fallback cannot reopen a closed UTC window](../tests/calendar.php)
+  - [tests/calendar.php#DST ambiguous local time rejected](../tests/calendar.php)
+  - [tests/joomla-quiz-attempts.php#STA-01 timezone changes cannot reopen expired quizzes](../tests/joomla-quiz-attempts.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#private function expireIfDue](../component/administrator/src/Application/QuizAttemptService.php)
+- `STA-02/immutable_window` — Finestre di disponibilità applicate al tentativo conservate. All'avvio si conserva la chiusura UTC applicata nello snapshot delle regole. Il timer assegnato non viene ricalcolato quando cambiano finestre di iscrizione, edizione, lezione, pubblicazione o calendario; solo la proroga autorizzata modifica la deadline. Senza timer restano vincolanti la finestra corrente e quella originaria, con fallback alla corrente per snapshot preesistenti. Regressioni su immutabilità e confini; collaudo manuale separato.
+  - [component/administrator/src/Application/QuizAttemptService.php#window_close_at](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#private function assertOpenAttemptWindow](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#STA-02 immutable open timer after changing](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-quiz-attempts.php#STA-02 persisted timing and rules remain byte-identical](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-quiz-attempts.php#STA-02 the original untimed boundary is not extended](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-quiz-deadline.php#append-only deadline history survives upgrade](../tests/joomla-quiz-deadline.php)
+- `STA-02/deadline_start` — Non consentire un tentativo quando il tempo residuo viola il limite dichiarato. Il controllo di durata era già presente nel servizio e ora è accompagnato da un'anteprima funzionale: il DTO espone la chiusura e il tempo residuo; il test Joomla prova iscrizione, edizione, lezione, corso, calendario e durata individualizzata. Il POST rifiuta il tempo insufficiente sotto lock senza consumare un tentativo; collaudo manuale ancora da eseguire.
+  - [component/administrator/src/Application/QuizAttemptService.php#assertQuizStartWindow](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/LearningService.php#quizContext](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-quiz-attempts.php#STA-02: every learning closing boundary](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-quiz-time.php#STA-02: the personalized extra time](../tests/joomla-quiz-time.php)
+- `STA-02/truncate_explicit` — Troncamento eventuale esplicito e mostrato prima dell'avvio. La policy selezionata per 1.0.0 è conservativa: non esiste alcun troncamento alternativo. La vista informa esplicitamente prima dell'avvio che il tempo previsto è maggiore del residuo, presenta entrambe le durate e disabilita Avvia; il server rifiuta la mutation. Il troncamento opzionale non viene introdotto e non è considerato implementato come funzionalità separata.
+  - [component/administrator/src/Application/QuizAttemptService.php#assertQuizStartWindow](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/site/tmpl/quiz/default.php#jlms-quiz-window-insufficient](../component/site/tmpl/quiz/default.php)
+  - [component/site/language/it-IT/com_jlms.ini#COM_JLMS_QUIZ_WINDOW_INSUFFICIENT](../component/site/language/it-IT/com_jlms.ini)
+  - [tests/joomla-quiz-attempts.php#STA-02: every learning closing boundary](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-quiz-time.php#STA-02: the personalized extra time](../tests/joomla-quiz-time.php)
+- `STA-02/extensions_audit` — Proroghe individuali autorizzate e tracciate, se nel perimetro del rilascio. L’estensione controlla l’ambito della valutazione e registra scadenza precedente e nuova, motivazione, operatore e riferimento di audit. Lo snapshot delle risposte resta distinto.
+  - [component/administrator/src/Application/QuizDeadlineService.php#previous_deadline](../component/administrator/src/Application/QuizDeadlineService.php)
+  - [component/administrator/src/Application/QuizDeadlineService.php#quiz_deadline_extended](../component/administrator/src/Application/QuizDeadlineService.php)
+  - [tests/joomla-quiz-deadline.php#concurrent answer save invalidates](../tests/joomla-quiz-deadline.php)
+- `STA-03/distinct_reasons` — Messaggi distinti per revoca, indisponibilità corso, scadenza e timer. I dinieghi di autorizzazione, sospensione erogazione, finestra didattica e lezione chiusa preservano il codice controllato nelle viste e nel JSON. Il client mappa i motivi noti a messaggi localizzati e interrompe nuove mutazioni; il 404 resta generico per non esporre risorse nascoste. Il risultato del quiz scaduto espone il motivo timer. Collaudo manuale separato.
+  - [component/site/src/Model/QuizModel.php#PublicLearningError::asException](../component/site/src/Model/QuizModel.php)
+  - [component/site/src/Model/ClassroomModel.php#PublicLearningError::asException](../component/site/src/Model/ClassroomModel.php)
+  - [component/site/src/Controller/QuizController.php#JERROR_LAYOUT_PAGE_NOT_FOUND](../component/site/src/Controller/QuizController.php)
+  - [component/media/js/quiz.js#COM_JLMS_COURSE_DELIVERY_SUSPENDED](../component/media/js/quiz.js)
+  - [component/site/tmpl/quiz/default.php#COM_JLMS_QUIZ_EXPIRED](../component/site/tmpl/quiz/default.php)
+  - [tests/quiz-player.mjs#STA-03 known educational and delivery denials](../tests/quiz-player.mjs)
+  - [tests/quiz-attempts-http.py#STA-03 JSON revocation reason](../tests/quiz-attempts-http.py)
+  - [component/administrator/src/Application/PublicLearningError.php#'COM_JLMS_COURSE_DELIVERY_SUSPENDED'](../component/administrator/src/Application/PublicLearningError.php)
+- `STA-03/revocation_priority` — Revoca prevale sulle nuove risposte e mutazioni. La mutazione verifica il contesto e i livelli correnti prima del replay, della lettura del tentativo e delle scritture. La stessa eccezione di finestra per un quiz già avviato non disattiva il controllo del livello.
+  - [component/administrator/src/Application/QuizAttemptService.php#public function mutate](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#private function context](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+- `STA-03/authorized_autoclose` — Chiusura automatica gestisce solo risposte già autorizzate. Il job acquisisce i record scaduti e valuta solo gli snapshot e le risposte già persistite. La fixture copre account bloccato e ripetizione del job senza doppio conteggio.
+  - [component/administrator/src/Application/QuizAttemptService.php#private function grade](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#bounded worker expires saved answers for blocked account](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-quiz-attempts.php#duplicate expiry worker does not count twice](../tests/joomla-quiz-attempts.php)
+- `STA-03/cross_context` — Verifica delle transizioni fra aula, quiz, iscrizione e accesso. La stessa autorizzazione corrente governa aula, stato quiz, salvataggio, consegna e replay. Le regressioni sul medesimo tentativo verificano sospensione erogazione, revoca livello, finestra scaduta senza timer e invarianza delle risposte; i test HTTP verificano aula, storico e replay dopo revoca. Il worker chiude solo risposte autorizzate già persistite. Collaudo Joomla e ambiente reale separati.
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#private function context](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#$assertCauseAcross](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-quiz-attempts.php#STA-02 denied untimed mutation preserves revision](../tests/joomla-quiz-attempts.php)
+  - [tests/quiz-attempts-http.py#STA-03 JSON revocation reason](../tests/quiz-attempts-http.py)
+  - [tests/joomla-enrollment-state.php#LCM-01 lifecycle denial](../tests/joomla-enrollment-state.php)
+- `SCR-01/url_filters` — Ricerca, filtri e ordinamento persistono in URL, anche back/forward. La ricerca e tutti i filtri supportati sono normalizzati lato server e inviati via form GET nelle viste catalogo e categoria; CatalogPagination registra esplicitamente le sole chiavi ammesse nell'URL dei link Joomla anche sulle pagine successive e nelle sottocategorie. Le URL restano navigabili con la cronologia del browser senza stato di sessione. La fixture PHP verifica la conservazione e l'esclusione dei parametri sconosciuti; l'accettazione manuale Joomla resta non eseguita.
+  - [component/site/src/Helper/CatalogPagination.php#setAdditionalUrlParam('filter', $safe)](../component/site/src/Helper/CatalogPagination.php)
+  - [component/site/src/View/Courses/HtmlView.php#CatalogPagination::apply(](../component/site/src/View/Courses/HtmlView.php)
+  - [component/site/src/View/Category/HtmlView.php#CatalogPagination::apply(](../component/site/src/View/Category/HtmlView.php)
+  - [tests/catalog-pagination.php#SCR-01 filters or catalogue scope lost](../tests/catalog-pagination.php)
+  - [tests/frontend-catalog-options.py#SCR-01: Joomla 5.1+ pagination](../tests/frontend-catalog-options.py)
+- `SCR-01/pagination` — Cambio filtro torna a pagina uno; default 12 e limiti server. Il modello CoursesModel applica il limite server configurato con default 12 ed esplicita list.start da limitstart GET con fallback 0. I form GET catalogo e categoria non inviano limitstart al cambio filtro e riavviano la ricerca dalla prima pagina. La paginazione dei corsi e quella delle sottocategorie restano separate e preservano soltanto filtri normalizzati; fixture PHP e gate strutturali verificano reset e vincoli. Collaudo Joomla separato.
+  - [component/site/src/Model/CoursesModel.php#getInt('limitstart', 0)](../component/site/src/Model/CoursesModel.php)
+  - [component/site/src/Model/CoursesModel.php#CatalogOptions::get('catalog_page_size')](../component/site/src/Model/CoursesModel.php)
+  - [component/site/src/Helper/CatalogOptions.php#'catalog_page_size' => '12'](../component/site/src/Helper/CatalogOptions.php)
+  - [component/site/src/View/Category/HtmlView.php#CatalogPagination::apply($this->childrenPagination](../component/site/src/View/Category/HtmlView.php)
+  - [tests/frontend-catalog-options.py#Changing filters must start at page one](../tests/frontend-catalog-options.py)
+  - [tests/catalog-pagination.php#Hidden filter options must not be persisted](../tests/catalog-pagination.php)
+- `SCR-01/sorts` — Ordinamenti editoriali, titolo, data e durata. Il backend consente di assegnare a ogni corso una posizione editoriale da 0 a 9999, validata dal server e persistita nei parametri editoriali. Il catalogo espone l'ordine editoriale come default configurabile globalmente e tramite menu, colloca le posizioni positive in ordine crescente, gli elementi senza posizione dopo e usa l'ID come tie-break di paginazione. Le alternative titolo, recente, data di pubblicazione e durata restano disponibili, su query con filtri di ACL e versione pubblicata. Test strutturali e CI d'integrazione passati; collaudo manuale Joomla delle combinazioni resta pendente.
+  - [component/administrator/src/Model/CourseModel.php#array_key_exists('catalog_position', $data)](../component/administrator/src/Model/CourseModel.php)
+  - [component/administrator/forms/course.xml#name="catalog_position"](../component/administrator/forms/course.xml)
+  - [component/site/src/Model/CoursesModel.php#if ($order === 'editorial')](../component/site/src/Model/CoursesModel.php)
+  - [component/site/src/Model/CoursesModel.php#($position = 0) ASC, $position ASC, c.id DESC](../component/site/src/Model/CoursesModel.php)
+  - [component/site/src/Helper/CatalogOptions.php#'catalog_default_order' => 'editorial'](../component/site/src/Helper/CatalogOptions.php)
+  - [component/site/tmpl/courses/default.php#value="editorial"](../component/site/tmpl/courses/default.php)
+  - [tests/frontend-catalog-options.py#SCR-01/sorts](../tests/frontend-catalog-options.py)
+- `SCR-01/card` — Scheda include metadati principali e azione disponibile. Le card catalogo espongono metadati pubblici, docenti autorizzati e stato iscrizioni personali già attive. È ora implementata anche la segnalazione di richiesta pendente: query unica limitata ai corsi della pagina, proprietario autenticato e versione corrente, senza riproporre l'invito di ammissione, con test strutturali. L'accettazione manuale Joomla delle varianti resta pendente.
+  - [component/site/src/Model/CoursesModel.php#public function getCardPendingApprovals](../component/site/src/Model/CoursesModel.php)
+  - [component/site/src/View/Courses/HtmlView.php#$this->cardPendingApprovals](../component/site/src/View/Courses/HtmlView.php)
+  - [component/site/tmpl/courses/_catalog_card.php#jlms-course-card__pending](../component/site/tmpl/courses/_catalog_card.php)
+  - [tests/frontend-catalog-options.py#SCR-01/card](../tests/frontend-catalog-options.py)
+- `SCR-01/empty_error` — Stati senza risultati, azzera filtri ed errore recuperabile. La vista del catalogo distingue la failure dal risultato vuoto, scarta card e proiezioni personali parziali e mantiene 401/403/404 come errori di accesso. Il template mostra un messaggio localizzato con Riprova sul path e sulla query correnti (filtri, categoria, ordinamento e pagina); in assenza di risultati offre Azzera filtri con categoria scoped. Test strutturali IT/EN presenti; il collaudo Joomla reale rimane pendente.
+  - [component/site/src/View/Courses/HtmlView.php#catch (\Throwable $error)](../component/site/src/View/Courses/HtmlView.php)
+  - [component/site/src/View/Courses/HtmlView.php#$this->cardEnrollmentStates = [];](../component/site/src/View/Courses/HtmlView.php)
+  - [component/site/tmpl/courses/default.php#jlms-catalog-empty](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/default.php#jlms-catalog-clear-filters](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/default.php#jlms-catalog-load-error](../component/site/tmpl/courses/default.php)
+  - [component/site/tmpl/courses/default.php#jlms-catalog-retry](../component/site/tmpl/courses/default.php)
+  - [tests/frontend-catalog-options.py#SCR-01/empty_error](../tests/frontend-catalog-options.py)
+- `SCR-01/acl_results` — Nessuna informazione promozionale riservata nei risultati. Il catalogo e la vista categoria condividono la query promozionale autorizzata per livello catalogo, stato/versione corrente, finestra, lingua e categoria/antenati; i filtri aggiungono soltanto condizioni restrittive e le scelte di tassonomia derivano dalla stessa proiezione. Le regressioni Joomla verificano la ricerca esplicita di titoli riservati e di altra lingua, la revoca del ramo e il rifiuto degli URL diretti. La scheda promozionale esplicitamente autorizzata non concede accesso ai contenuti. Collaudo manuale e override separati.
+  - [component/administrator/src/Application/CatalogService.php#private function courseQuery](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/CatalogService.php#->whereIn('c.catalog_access', $levels)](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/CatalogService.php#public function publicCourseCategories](../component/administrator/src/Application/CatalogService.php)
+  - [component/site/src/Model/CoursesModel.php#protected function getListQuery](../component/site/src/Model/CoursesModel.php)
+  - [component/site/src/Model/CategoryModel.php#return parent::getListQuery();](../component/site/src/Model/CategoryModel.php)
+  - [tests/joomla-categories.php#SCR-01: a forged search for a hidden course title does not expose its promotional record](../tests/joomla-categories.php)
+  - [tests/categories-http.py#SCR-01: private promotional search never exposes a course link](../tests/categories-http.py)
+  - [tests/categories-http.py#SCR-01: ancestor ACL revocation removes the previously visible course from catalogue results](../tests/categories-http.py)
+- `SCR-02/dependencies` — Eliminazione e spostamento con riepilogo dipendenze corsi. Il servizio amministrativo ispeziona riferimenti diretti e annidati con autorizzazione corrente, propone destinazioni ammissibili e vincola la ricollocazione esplicita al riepilogo confermato, verificando la membership dei record bloccati. Il trasferimento riguarda soltanto riferimenti diretti e conserva versioni e storico; la cancellazione nativa viene rifiutata prima delle mutazioni ACL in presenza di dipendenze dirette o annidate. Il test Joomla prova anche spostamento del ramo e visibilità ereditata, riepilogo obsoleto e cancellazione dopo ricollocazione. Collaudo amministrativo manuale separato.
+  - [component/administrator/src/Application/CategoryReassignmentService.php#public function blocksNativeDeletion](../component/administrator/src/Application/CategoryReassignmentService.php)
+  - [component/administrator/src/Application/CategoryReassignmentService.php#public function inspect](../component/administrator/src/Application/CategoryReassignmentService.php)
+  - [component/administrator/src/Application/CategoryReassignmentService.php#public function reassign](../component/administrator/src/Application/CategoryReassignmentService.php)
+  - [tests/joomla-categories.php#SCR-02: inspection separates directly movable courses from nested dependency counts](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#SCR-02: stale, missing and forged review tokens are rejected](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#SCR-02: direct reassignment never silently relocates courses from nested categories](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#LIFE-02: native deletion succeeds after explicit relocation](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#native category move changes current inherited visibility](../tests/joomla-categories.php)
+  - [docs/CATEGORIES.md#Riepilogo del ramo prima di spostare o eliminare](../docs/CATEGORIES.md)
+- `SCR-02/no_granted_access` — Elenco categoria non concede automaticamente accesso ai corsi. La categoria seleziona i corsi tramite la query di visibilità. L’accesso didattico richiede ancora il livello di contenuto e un’iscrizione autorizzata.
+  - [component/site/src/Model/CoursesModel.php#protected function getListQuery](../component/site/src/Model/CoursesModel.php)
+  - [component/administrator/src/Application/CatalogService.php#private function courseQuery](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+- `SCR-03/access_cta` — Azione primaria coerente con stato/iscrizione/permessi. La scheda usa stato dell'iscrizione proprio e accesso corrente, differenzia iscrizione automatica/richiesta di approvazione, stato pendente e accesso all'aula in Inizia/Riprendi/Rivedi. PR #686 CI verde; collaudo manuale pendente.
+  - [component/site/src/View/Course/HtmlView.php#catalogStates](../component/site/src/View/Course/HtmlView.php)
+  - [component/site/tmpl/course/default.php#jlms-course-resume](../component/site/tmpl/course/default.php)
+  - [tests/course-context-actions.py#Course contextual action contracts OK](../tests/course-context-actions.py)
+- `SCR-03/teacher_links` — Rimandi a docenti e contenuti pubblicamente accessibili. La scheda usa profili docenti proiettati dal servizio e rende il collegamento alla vista del docente. Il servizio filtra visibilità e lingua dei profili.
+  - [component/site/tmpl/course/default.php#jlms-course-teachers](../component/site/tmpl/course/default.php)
+  - [component/administrator/src/Application/TeacherProfiles.php#public static function current](../component/administrator/src/Application/TeacherProfiles.php)
+- `SCR-03/course_rules` — Regole di completamento e attestati disponibili presentate correttamente. La sezione regole del corso presenta requisiti obbligatori, sequenza, soglia video e informazione condizionata sull'attestato. Proiezione da versione pubblicata; collaudo Joomla pendente.
+  - [component/administrator/src/Application/CatalogService.php#'completion'=>$completion](../component/administrator/src/Application/CatalogService.php)
+  - [component/site/tmpl/course/default.php#jlms-course-completion-title](../component/site/tmpl/course/default.php)
+  - [component/site/tmpl/course/default.php#jlms-course-completion-video](../component/site/tmpl/course/default.php)
+- `SCR-04/criterion_03` — Percentuale aggregata solo se lo studente ha iscrizioni e requisiti definiti per i corsi necessari. La PR #688 applica PathwayProgress::hasCompleteBasis ai corsi necessari: senza iscrizione personale o regole storiche valide non espone un aggregato numerico; test PHP unitari e integrazione Joomla verdi, collaudo manuale pendente.
+  - [component/administrator/src/Application/PathwayService.php#PathwayProgress::hasCompleteBasis($courses)](../component/administrator/src/Application/PathwayService.php)
+  - [component/administrator/src/Application/PathwayProgress.php#public static function hasCompleteBasis](../component/administrator/src/Application/PathwayProgress.php)
+  - [tests/joomla-pathways.php#unavailable course without evidence suppresses ungrounded aggregate](../tests/joomla-pathways.php)
+- `SCR-04/criterion_05` — Nella prima release nessun rilascio di attestato di percorso né migrazione automatica fra percorsi. Il percorso aggrega le iscrizioni esistenti e il suo servizio di dettaglio legge senza creare migrazioni o attestati. Questi comportamenti non sono richiesti per il percorso core.
+  - [component/administrator/src/Application/PathwayService.php#PathwayProgress::summarize](../component/administrator/src/Application/PathwayService.php)
+  - [docs/RELEASE_SCOPE_MATRIX.md#Rinviati alla fase 2](../docs/RELEASE_SCOPE_MATRIX.md)
+- `SCR-05/criterion_03` — Azioni Riprendi, Rivedi e Attestato rispettano le autorizzazioni. La card offre Riprendi o Rivedi per il solo stato disponibile. Il server ricontrolla proprietà e accesso corrente all’iscrizione. Nell’area attestati la lista e il download sono vincolati al proprietario.
+  - [component/site/tmpl/dashboard/_courses.php#$item['access'] === 'available'](../component/site/tmpl/dashboard/_courses.php)
+  - [component/administrator/src/Application/LearningService.php#public function resumeTarget](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/CertificateService.php#public function listForStudent](../component/administrator/src/Application/CertificateService.php)
+  - [tests/joomla-dashboard.php#foreign certificate download denied](../tests/joomla-dashboard.php)
+- `SCR-05/criterion_04` — Lo storico mantiene il corso non più accessibile senza rivelare materiali protetti. La vista storica mostra titolo e contatori senza materiale protetto. La fixture copre corso inattivo, conservazione dello storico e rifiuto di accesso didattico diretto.
+  - [component/site/tmpl/dashboard/_courses.php#COM_JLMS_DASHBOARD_HISTORICAL_COURSE](../component/site/tmpl/dashboard/_courses.php)
+  - [tests/joomla-dashboard.php#inactive course keeps owner title](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#inactive course blocks direct resume](../tests/joomla-dashboard.php)
+- `SCR-05/criterion_05` — Stato vuoto con collegamento al catalogo autorizzato. La vista I miei corsi include già il collegamento localizzato al catalogo nello stato vuoto; il markup usa Route Joomla e il criterio era rimasto erroneamente missing dopo il fix. La verifica sul sito Joomla resta distinta dall'implementazione.
+  - [component/site/tmpl/dashboard/_courses.php#jlms-dashboard-empty-catalog](../component/site/tmpl/dashboard/_courses.php)
+  - [component/site/tmpl/mycourses/default.php#_courses.php](../component/site/tmpl/mycourses/default.php)
+- `SCR-06/criterion_01` — Indice moduli/lezioni, titolo, contenuto, materiali, avanzamento, precedente/successiva e indicatore salvataggio. Il template aula rende l’indice di moduli e lezioni, titolo/contenuto, progressi, materiali e navigazione precedente/successiva; lezioni non disponibili restano senza link. L’indice si adatta al contenitore e resta visibile senza JavaScript. Il modulo lesson-progress mostra gli stati in salvataggio, salvato ed errore con feedback accessibile; non dichiara il completamento manuale prima della risposta del server e impedisce il doppio invio. I controlli CI includono le verifiche di navigazione, feedback e accesso HTTP. L’accettazione manuale dell’esperienza Joomla resta separata.
+  - [component/site/tmpl/classroom/default.php#id="jlms-classroom-outline"](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#id="jlms-learning-progress"](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#id="jlms-lesson-body"](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#id="jlms-material-groups"](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#id="jlms-lesson-navigation"](../component/site/tmpl/classroom/default.php)
+  - [component/media/js/classroom-outline.js#syncCompact](../component/media/js/classroom-outline.js)
+  - [component/media/js/lesson-progress.js#const feedback](../component/media/js/lesson-progress.js)
+  - [component/media/css/site.css#jlms-lesson-navigation](../component/media/css/site.css)
+  - [tests/frontend-lesson-navigation.py#FE-04 manual adjacent navigation, ACL states and i18n: OK](../tests/frontend-lesson-navigation.py)
+  - [tests/frontend-progress-feedback.mjs#FE-04 lesson progress save feedback](../tests/frontend-progress-feedback.mjs)
+  - [tests/learning-http.py#lesson.begin](../tests/learning-http.py)
+- `SCR-06/criterion_03` — per testi/documenti/audio, pulsante Segna come completata. Per le lezioni per cui il progresso manuale è applicabile, il template aula rende il POST protetto di completamento e il servizio aggiorna la stessa riga di progresso; il contratto esclude accredito al semplice accesso.
+  - [component/site/tmpl/classroom/default.php#L110-L121](../component/site/tmpl/classroom/default.php#L110-L121)
+  - [docs/LEARNING.md#L35-L35](../docs/LEARNING.md#L35-L35)
+  - [tests/learning-http.py#L62-L74](../tests/learning-http.py#L62-L74)
+- `SCR-06/criterion_04` — Per video richiesti il pulsante non sostituisce la soglia, salvo scelta editoriale esplicita di regola manuale. La regola predefinita video_coverage resta vincolata alla soglia verificata dal server e rifiuta il completamento manuale. Solo la scelta esplicita dell’autore viene validata e congelata nella versione pubblicata; in questa modalità il player non crea una sessione di tracking e la conferma autenticata completa la lezione richiesta senza attribuire copertura video. La regressione Joomla verifica sia il blocco della regola predefinita sia il completamento di una lezione video obbligatoria configurata manualmente. L’accettazione con provider/CMP reali resta separata.
+  - [component/administrator/src/Application/CurriculumService.php#video_completion_rule](../component/administrator/src/Application/CurriculumService.php)
+  - [component/administrator/src/Application/LearningService.php#'video_coverage', 'manual'](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/PublicationService.php#'video_coverage', 'manual'](../component/administrator/src/Application/PublicationService.php)
+  - [component/site/tmpl/classroom/default.php#$item['progress_applicable'] && $selected->completion_rule === 'manual'](../component/site/tmpl/classroom/default.php)
+  - [tests/joomla-video.php#SCR-06: explicit manual video rule is persisted in the draft](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-06: unknown manual/video completion rule cannot be submitted](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-06: authorised classroom receives only the frozen editorial manual rule](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-06: explicit manual video never receives a coverage-tracking session](../tests/joomla-video.php)
+  - [tests/joomla-video.php#manual completion cannot bypass video](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-06: required manual video uses the explicitly selected rule](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-06: explicit manual rule contributes required completion without video threshold tracking](../tests/joomla-video.php)
+  - [docs/VIDEO.md#Con regola `manual`](../docs/VIDEO.md)
+- `SCR-06/criterion_05` — In sequenziale, clic su attività bloccata mostra prerequisito e link all'attività da completare. Una lezione bloccata per prerequisito mostra un avviso accessibile e collega direttamente l'attività richiesta; i test controllano il blocco prima di aprire o completare la lezione.
+  - [component/site/tmpl/classroom/default.php#L64-L67](../component/site/tmpl/classroom/default.php#L64-L67)
+  - [tests/joomla-learning.php#L154-L159](../tests/joomla-learning.php#L154-L159)
+- `SCR-06/criterion_06` — La ripresa preferisce l'ultima attività iniziata ancora disponibile, altrimenti la prima obbligatoria non completata. Il risolutore preferisce l’ultima lezione della versione assegnata quando disponibile e passa alla prima obbligatoria incompleta se la precedente non è valida. La fixture esercita entrambe le scelte e un puntatore a una versione diversa.
+  - [component/administrator/src/Application/LearningService.php#public function resumeTarget](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-dashboard.php#resume keeps last valid activity](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#cross-version last activity falls back](../tests/joomla-dashboard.php)
+- `SCR-06/criterion_07` — nessun reindirizzamento a contenuto revocato. La route di aula e le mutazioni ricontrollano l'accesso lato server; i test negano l'accesso diretto quando categoria, corso o iscrizione sono revocati e preservano il progresso.
+  - [tests/learning-http.py#L77-L87](../tests/learning-http.py#L77-L87)
+  - [tests/joomla-learning.php#L223-L234](../tests/joomla-learning.php#L223-L234)
+- `SCR-07/criterion_01` — Errori di salvataggio. Il quiz mostra errore o conflitto dopo un salvataggio non riuscito e ferma il tab nei rifiuti definitivi; i test verificano offline, replay e conflitto.
+  - [component/media/js/quiz.js#L43-L46](../component/media/js/quiz.js#L43-L46)
+  - [tests/quiz-player.mjs#L7-L11](../tests/quiz-player.mjs#L7-L11)
+  - [tests/quiz-player.mjs#L44-L50](../tests/quiz-player.mjs#L44-L50)
+- `SCR-07/criterion_02` — Mostrare Salvataggio…, Salvato alle…, Salvataggio non riuscito. Il client espone stati saving/saved/error e associa all'ultima conferma l'ora server localizzata; la suite JS controlla gli stati positivi e negativi.
+  - [component/media/js/quiz.js#L34-L43](../component/media/js/quiz.js#L34-L43)
+  - [component/media/js/quiz.js#L79-L91](../component/media/js/quiz.js#L79-L91)
+  - [tests/quiz-player.mjs#L34-L50](../tests/quiz-player.mjs#L34-L50)
+- `SCR-07/criterion_03` — Conservare temporaneamente in memoria le modifiche non confermate, riprovare con limiti e segnalare il rischio di perdita uscendo. Il client conserva le risposte nel form e usa retry limitati e idempotenti; la PR #691 aggiunge una guardia beforeunload soltanto per modifiche non confermate o mutazioni in corso/incerte. Il redirect interno dopo esito valido bypassa l'avviso. I test JS verificano stati pulito/sporco e conferma server; collaudo manuale Joomla/browser pendente.
+  - [component/media/js/quiz.js#export function quizExitRisk](../component/media/js/quiz.js)
+  - [component/media/js/quiz.js#globalThis.addEventListener('beforeunload'](../component/media/js/quiz.js)
+  - [tests/quiz-deadline-player.mjs#warning().prevented](../tests/quiz-deadline-player.mjs)
+  - [docs/QUIZ_RUNTIME.md#beforeunload](../docs/QUIZ_RUNTIME.md)
+- `SCR-07/criterion_04` — Non mostrare come persistenti dati che il server non ha accettato. Il client aggiorna il baseline solo dopo una risposta server riuscita e conserva il form dopo un fallimento o una risposta obsoleta; i test verificano retry identico e conflitto senza sovrascrittura.
+  - [component/media/js/quiz.js#L79-L91](../component/media/js/quiz.js#L79-L91)
+  - [tests/quiz-player.mjs#L44-L50](../tests/quiz-player.mjs#L44-L50)
+- `SCR-07/criterion_05` — non conservare risposte o credenziali in archivi pubblici del browser. Le risposte del quiz sono inviate al server e mantenute nel DOM/baseline in memoria; il runtime documenta esplicitamente che non vengono salvate in localStorage.
+  - [component/media/js/quiz.js#L33-L43](../component/media/js/quiz.js#L33-L43)
+  - [docs/QUIZ_RUNTIME.md#L17-L17](../docs/QUIZ_RUNTIME.md#L17-L17)
+  - [tests/quiz-player.mjs#L34-L50](../tests/quiz-player.mjs#L34-L50)
+- `SCR-07/criterion_06` — Gli intervalli di salvataggio sono quelli PERF-05: l'ultimo segmento non confermato può dover essere rivisto dopo un arresto improvviso. L'autosalvataggio del quiz opera ogni 20 secondi e la documentazione chiarisce che l'ultimo segmento non confermato può andare perso in caso di chiusura improvvisa.
+  - [component/media/js/quiz.js#L127-L127](../component/media/js/quiz.js#L127-L127)
+  - [docs/QUIZ_RUNTIME.md#L17-L17](../docs/QUIZ_RUNTIME.md#L17-L17)
+- `SCR-08/criterion_01` — Contenuto esterno bloccato. La policy bloccata mostra uno stato locale e impedisce l'avvio del player esterno prima della condizione configurata; l'accesso HTTP al playback richiede un consenso esplicito.
+  - [component/media/js/video.js#L18-L21](../component/media/js/video.js#L18-L21)
+  - [tests/video-player.mjs#L15-L18](../tests/video-player.mjs#L15-L18)
+  - [tests/joomla-video.php#L116-L133](../tests/joomla-video.php#L116-L133)
+- `SCR-08/criterion_02` — Placeholder locale con provider, motivo e azione disponibile (preferenze di consenso, riprova o assistenza). L'aula usa messaggi locali di consenso, offline ed errore per descrivere lo stato e l'azione necessaria; il test controlla la schermata di consenso senza chiamate remote.
+  - [component/media/js/video.js#L18-L21](../component/media/js/video.js#L18-L21)
+  - [tests/video-player.mjs#L15-L18](../tests/video-player.mjs#L15-L18)
+  - [docs/VIDEO.md#L11-L13](../docs/VIDEO.md#L11-L13)
+- `SCR-08/criterion_03` — Nessun poster/SDK remoto prima delle condizioni configurate. L'SDK/iframe viene creato solo dopo consenso e grant di playback dal server; i test simulano il blocco prima di qualsiasi richiesta e verificano la revoca.
+  - [component/media/js/video.js#L160-L176](../component/media/js/video.js#L160-L176)
+  - [tests/video-player.mjs#L15-L18](../tests/video-player.mjs#L15-L18)
+  - [tests/video-player.mjs#L218-L218](../tests/video-player.mjs#L218-L218)
+- `SCR-08/criterion_04` — Un link esterno alternativo non deve aggirare una scelta di consenso o un controllo di accesso. Non viene offerto un link esterno alternativo che aggiri il controllo; l'avvio del provider passa dal gate del consenso e dal grant server con autorizzazione corrente.
+  - [component/media/js/video.js#L49-L49](../component/media/js/video.js#L49-L49)
+  - [component/media/js/video.js#L160-L176](../component/media/js/video.js#L160-L176)
+  - [tests/joomla-video.php#L133-L169](../tests/joomla-video.php#L133-L169)
+- `SCR-08/criterion_05` — l'alternativa formativa va configurata esplicitamente. L’attività alternativa è facoltativa e selezionabile esplicitamente dall’autore tra lezioni interne di tipo testo, documento o audio. Il salvataggio e la pubblicazione controllano che il riferimento appartenga alla stessa versione e non punti al video o a sé stessa; la copia di moduli/versioni rimappa il riferimento. In aula il collegamento è mostrato solo a studenti autorizzati e soltanto se l’attività è disponibile e non bloccata da prerequisiti o calendario. I test Joomla coprono configurazione, mancata divulgazione della lezione programmata, comparsa all’avvio della disponibilità e rimappatura nella copia. Il collaudo manuale dei provider e della CMP resta separato.
+  - [component/administrator/src/View/Curriculum/HtmlView.php#video_alternative_lesson_id](../component/administrator/src/View/Curriculum/HtmlView.php)
+  - [component/administrator/src/Application/CurriculumService.php#video_alternative_lesson_id](../component/administrator/src/Application/CurriculumService.php)
+  - [component/administrator/src/Application/PublicationService.php#video_alternative_lesson_id](../component/administrator/src/Application/PublicationService.php)
+  - [component/administrator/src/Application/CourseVersionCopy.php#video_alternative_lesson_id](../component/administrator/src/Application/CourseVersionCopy.php)
+  - [component/administrator/src/Application/LearningService.php#videoAlternative](../component/administrator/src/Application/LearningService.php)
+  - [component/site/tmpl/classroom/default.php#jlms-video-alternative](../component/site/tmpl/classroom/default.php)
+  - [tests/joomla-video.php#SCR-08: explicit internal alternative is visible only in an authorised course classroom](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-08: scheduled alternative title and link are not disclosed before availability](../tests/joomla-video.php)
+  - [tests/joomla-video.php#SCR-08: a now-available alternative becomes visible without relaxing video policy](../tests/joomla-video.php)
+  - [tests/joomla-curriculum-builder.php#SCR-08: copying a module remaps the internal alternative to the duplicated lesson](../tests/joomla-curriculum-builder.php)
+  - [docs/VIDEO.md#SCR-08 — alternativa formativa interna e volontaria](../docs/VIDEO.md)
+- `SCR-13/criterion_01` — Editor corso e programma seguono i pattern Joomla previsti dagli scenari AC-129–AC-134. Gli scenari AC-129–AC-134 sono implementati: accessi nativi com_fields e campi corso/lezione, elenchi e form con Search Tools, toolbar e navigazione, salvataggio prima dell'apertura del programma, recupero input, banca domande con duplicazione e protezione delle revisioni in uso, dashboard/sidebar autorizzate, filtro e conteggio docenti e traduzioni Opzioni. Le prove HTTP e native esistenti verificano questi comportamenti; il collaudo su Atum, ruoli e viewport reali resta separato. Le decisioni successive approvate sulla navigazione e le categorie native restano invariate.
+  - [tests/courses-ui-http.py#Native selection toolbar exposes edit and programme](../tests/courses-ui-http.py)
+  - [tests/courses-ui-http.py#Save-and-open preserves submitted course content](../tests/courses-ui-http.py)
+  - [tests/courses-ui-http.py#Teacher course count links to the matching filtered course list](../tests/courses-ui-http.py)
+  - [tests/curriculum-builder-http.py#Native Joomla lesson field is loaded into the existing editor](../tests/curriculum-builder-http.py)
+  - [tests/curriculum-builder-http.py#Validation failure preserves editor input](../tests/curriculum-builder-http.py)
+  - [tests/http-smoke.py#Native custom fields sidebar link missing](../tests/http-smoke.py)
+  - [tests/http-smoke.py#Native JD Learn sidebar link missing](../tests/http-smoke.py)
+  - [tests/http-smoke.py#Component history tab and group must use the translated label](../tests/http-smoke.py)
+  - [tests/joomla-quiz-authoring.php#question used in quiz cannot be deleted](../tests/joomla-quiz-authoring.php)
+  - [tests/joomla-quiz-authoring.php#duplicated question receives fresh answer option identities](../tests/joomla-quiz-authoring.php)
+  - [component/administrator/tmpl/teachers/default.php#joomla.searchtools.default](../component/administrator/tmpl/teachers/default.php)
+  - [docs/ADMIN_UX_PLAN.md#AC-131 — elenco e form separati per la banca domande](../docs/ADMIN_UX_PLAN.md)
+- `SCR-13/criterion_02` — Salvataggio e navigazione nel programma non perdono dati non confermati. L’editor controlla lo stato modificato prima di uscire e chiede conferma al browser. Il riordino non viene eseguito su un form con input pendente.
+  - [component/media/js/curriculum.js#initUnsavedEditor](../component/media/js/curriculum.js)
+  - [component/media/js/curriculum.js#Reordering reloads record revisions](../component/media/js/curriculum.js)
+  - [tests/curriculum-browser.mjs#beforeunload](../tests/curriculum-browser.mjs)
+- `SCR-13/criterion_03` — Duplicazione e riordino conservano riferimenti e separazione degli oggetti. La copia rimappa moduli, lezioni e riferimenti degli allegati. Il riordino accetta soltanto gli ID attesi nella stessa bozza e aggiorna l’ordine nella stessa transazione.
+  - [component/administrator/src/Application/CourseVersionCopy.php#private function nodes](../component/administrator/src/Application/CourseVersionCopy.php)
+  - [component/administrator/src/Application/CurriculumService.php#public function saveOrder](../component/administrator/src/Application/CurriculumService.php)
+- `SCR-13/criterion_04` — Le operazioni amministrative sono protette da autorizzazione lato server. Il servizio autorizza l’asset del corso e valida la relazione corso/versione prima della scrittura. Il controller amministrativo verifica token e metodo.
+  - [component/administrator/src/Application/CurriculumService.php#private function draft](../component/administrator/src/Application/CurriculumService.php)
+  - [component/administrator/src/Controller/CoursesController.php#checkToken](../component/administrator/src/Controller/CoursesController.php)
+- `SCR-14/criterion_01` — Roster essenziale per corso mostra stato e avanzamento dell'iscritto. La tabella visualizza stato di accesso e stato di avanzamento come campi distinti, usando il corso autorizzato come ambito della query.
+  - [component/administrator/src/Application/EnrollmentRosterService.php#public function query](../component/administrator/src/Application/EnrollmentRosterService.php)
+  - [component/administrator/tmpl/enrollments/default.php#COM_JLMS_ROSTER_PROGRESS](../component/administrator/tmpl/enrollments/default.php)
+  - [tests/joomla-roster.php#course roster includes more than one student](../tests/joomla-roster.php)
+- `SCR-14/criterion_02` — Le azioni singole del roster richiedono permessi e ambito del corso. I servizi delle azioni singole verificano corso, asset e record. Le decisioni di ammissione, cambio stato e migrazione ricontrollano il contesto prima della mutazione.
+  - [component/administrator/src/Application/EnrollmentApprovalService.php#public function decide](../component/administrator/src/Application/EnrollmentApprovalService.php)
+  - [component/administrator/src/Application/EnrollmentStateService.php#private function scope](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [component/administrator/src/Application/EnrollmentMigrationService.php#public function apply](../component/administrator/src/Application/EnrollmentMigrationService.php)
+- `SCR-14/criterion_03` — Il roster soddisfa gli scenari core AC-128 con stati e filtri previsti. La query valida e applica filtri su stato, avanzamento, versione e partecipante. I test verificano ricerca, isolamento del corso, paginazione e distinzione tra sospensione e avanzamento.
+  - [component/administrator/src/Application/EnrollmentRosterService.php#public function filterOptions](../component/administrator/src/Application/EnrollmentRosterService.php)
+  - [tests/joomla-roster.php#completion filter independent of expiration](../tests/joomla-roster.php)
+  - [tests/joomla-roster.php#native list total and pagination](../tests/joomla-roster.php)
+- `SCR-15/criterion_01` — Ammissione singola con controllo stato e autorizzazione. La decisione di ammissione autorizza l’operatore nel corso, vincola la richiesta alla sua edizione e richiede stato pendente e revisione corrente. Per approvare ricontrolla pubblicazione, ammissioni, edizione e accesso del discente. Le regressioni native verificano autorizzazione, revisione obsoleta prima della decisione, ammissione singola e notifica non duplicata; l'ammissione manuale resta protetta da conferma e fingerprint.
+  - [component/administrator/src/Application/EnrollmentApprovalService.php#public function decide](../component/administrator/src/Application/EnrollmentApprovalService.php)
+  - [component/administrator/src/Application/EnrollmentApprovalService.php#Publication, category hierarchy](../component/administrator/src/Application/EnrollmentApprovalService.php)
+  - [tests/joomla-enrollment-state.php#approved admission active exactly once](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#repeat decision must conflict](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#SCR-15: stale approval revision leaves request and queue unchanged](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-manual-enrollment.php#invalid confirmations and stale preview have no writes](../tests/joomla-manual-enrollment.php)
+- `SCR-15/criterion_02` — Sospensione singola con conservazione dello storico. La mutazione individuale verifica l’ambito e registra un evento audit. Modifica lo stato e la revisione dell’iscrizione lasciando intatti i dati di completamento e attività. Le regressioni verificano invalidazione delle sessioni player, assenza di mutazioni dopo richieste rifiutate e replay senza duplicare eventi.
+  - [component/administrator/src/Application/EnrollmentStateService.php#private function scope](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [component/administrator/src/Application/EnrollmentStateService.php#previous_status](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [component/administrator/src/Application/EnrollmentStateService.php#updateObject](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [tests/joomla-enrollment-state.php#suspension invalidates persistent player session](../tests/joomla-enrollment-state.php)
+  - [tests/enrollment-state-http.py#SCR-15: rejected state commands preserve the entire snapshot](../tests/enrollment-state-http.py)
+  - [tests/enrollment-state-http.py#duplicate POST does not duplicate event revision or audit](../tests/enrollment-state-http.py)
+- `SCR-15/criterion_03` — Riattivazione singola senza riaprire accessi impropri. La riattivazione richiede iscrizione sospesa e corso pubblicato con erogazione attiva. L’applicazione ricontrolla il piano dopo i lock di corso e iscrizione, con il corso e l’iscrizione autorizzati. Le regressioni verificano il rifiuto in assenza di entitlement corrente, il recupero dello stesso storico e la sicurezza del replay tardivo.
+  - [component/administrator/src/Application/EnrollmentStateService.php#private function scope](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [component/administrator/src/Application/EnrollmentStateService.php#course_delivery_enabled === 1](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [component/administrator/src/Application/EnrollmentStateService.php#public function apply](../component/administrator/src/Application/EnrollmentStateService.php)
+  - [tests/joomla-enrollment-state.php#reactivation does not grant missing entitlement](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-enrollment-state.php#reactivation resumes same learning history](../tests/joomla-enrollment-state.php)
+  - [tests/enrollment-state-http.py#late retry leaves current state and audit intact](../tests/enrollment-state-http.py)
+- `SCR-15/criterion_04` — Migrazione didattica esplicita non quiz con consenso amministrativo e tracciabilità. La migrazione richiede conferma e fingerprint, filtra le lezioni quiz, conserva il record di origine, crea il nuovo riferimento e registra l’audit. Le regressioni verificano conferma e motivazione obbligatorie, invarianza della sorgente dopo rifiuto, conservazione del progresso e replay idempotente con job immutabile.
+  - [component/administrator/src/Controller/EnrollmentmigrationController.php#confirmation](../component/administrator/src/Controller/EnrollmentmigrationController.php)
+  - [component/administrator/src/Application/EnrollmentMigrationService.php#kind <> 'quiz'](../component/administrator/src/Application/EnrollmentMigrationService.php)
+  - [component/administrator/src/Application/EnrollmentMigrationService.php#course_version_enrollment_migrated](../component/administrator/src/Application/EnrollmentMigrationService.php)
+  - [tests/joomla-enrollment-migration.php#SCR-15: denied migration leaves source and migration records unchanged](../tests/joomla-enrollment-migration.php)
+  - [tests/joomla-enrollment-migration.php#original lesson progress remains byte-for-byte unchanged](../tests/joomla-enrollment-migration.php)
+  - [tests/joomla-enrollment-migration.php#identical retry returns the same target enrollment](../tests/joomla-enrollment-migration.php)
+  - [tests/joomla-enrollment-migration.php#single migration is recorded as a completed immutable job](../tests/joomla-enrollment-migration.php)
+- `SCR-16/criterion_01` — Configurazione/diagnostica. La dashboard amministrativa unifica i controlli read-only di configurazione e diagnostica su Scheduler, provider, storage, template email e opzioni operative; le fixture PHP e i gate strutturali verificano gli stati e le proiezioni prive di valori riservati. Gli override puntuali, l'hosting e le integrazioni esterne restano criteri separati.
+  - [component/administrator/src/View/Dashboard/HtmlView.php#L100-L155](../component/administrator/src/View/Dashboard/HtmlView.php#L100-L155)
+  - [component/administrator/src/Application/ConfigurationDiagnostics.php#L22-L230](../component/administrator/src/Application/ConfigurationDiagnostics.php#L22-L230)
+  - [tests/doc07-configuration-diagnostics.php#L100-L165](../tests/doc07-configuration-diagnostics.php#L100-L165)
+- `SCR-16/criterion_02` — Parametri globali, valori ereditati, provider, template email, task, storage e controlli iniziali. I parametri globali, gli override corsi/menu, gli stati provider, i modelli email, i task Scheduler, lo storage e i prerequisiti locali hanno diagnostiche core con gestione esplicita di valori invalidi e scansioni limitate segnalate come incomplete. Le integrazioni remote non vengono spacciate per verificate: i provider non verificabili localmente restituiscono UNVERIFIED. Test negativi e stati IT/EN inclusi. Il funzionamento dell'hosting rimane nel collaudo Joomla separato.
+  - [component/administrator/src/Application/ConfigurationDiagnostics.php#public static function inheritance(](../component/administrator/src/Application/ConfigurationDiagnostics.php)
+  - [component/administrator/src/View/Dashboard/HtmlView.php#ConfigurationDiagnostics::mailTemplates(](../component/administrator/src/View/Dashboard/HtmlView.php)
+  - [component/administrator/src/Application/DashboardProviderStatus.php#public static function inspectLocal(](../component/administrator/src/Application/DashboardProviderStatus.php)
+  - [tests/doc07-configuration-diagnostics.php#$inheritInvalidOverflow](../tests/doc07-configuration-diagnostics.php)
+  - [tests/run.php#$localStates['cloudflarestream']](../tests/run.php)
+- `SCR-16/criterion_03` — Mostrare funzionalità non configurate con ragione e istruzioni. Ogni condizione non configurata o non verificabile del perimetro diagnostico core presenta stato e istruzioni locali IT/EN. Le integrazioni di terzi sono distinte esplicitamente come non verificate, invece di eseguire codice arbitrario o promettere disponibilità. Il layout visualizza motivo e prossima azione. Le fixture verificano chiavi e casi negativi.
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-configuration-diagnostics](../component/administrator/tmpl/dashboard/diagnostics.php)
+  - [component/administrator/src/Application/DashboardProviderStatus.php#COM_JLMS_PROVIDER_GUIDANCE_UNVERIFIED](../component/administrator/src/Application/DashboardProviderStatus.php)
+  - [component/administrator/language/it-IT/com_jlms.ini#COM_JLMS_PROVIDER_GUIDANCE_UNVERIFIED](../component/administrator/language/it-IT/com_jlms.ini)
+  - [component/administrator/language/en-GB/com_jlms.ini#COM_JLMS_PROVIDER_GUIDANCE_UNVERIFIED](../component/administrator/language/en-GB/com_jlms.ini)
+  - [tests/doc07-safe-operations.py#COM_JLMS_PROVIDER_GUIDANCE_UNVERIFIED](../tests/doc07-safe-operations.py)
+- `SCR-16/criterion_04` — nessuna credenziale leggibile. Le superfici di diagnostica core e il riepilogo dei provider sono proiezioni di sole chiavi di traduzione e livelli, senza riportare parametri, percorsi, identificativi sensibili o contenuti delle code. La configurazione del provider remoto accetta soltanto riferimenti a segreti d'ambiente; test negativi con sentinelle rifiutano l'esposizione. Le estensioni di terze parti non controllate non vengono eseguite né è attestato il loro codice interno. Il collaudo hosting e il controllo dei suoi log restano indipendenti.
+  - [component/administrator/src/Application/ConfigurationDiagnostics.php#private static function safeLabel(](../component/administrator/src/Application/ConfigurationDiagnostics.php)
+  - [component/administrator/src/Application/DashboardProviderStatus.php#public static function inspectLocal(](../component/administrator/src/Application/DashboardProviderStatus.php)
+  - [libraries/jlms/src/Security/EnvironmentSecretProvider.php#env:(JLMS_SECRET_](../libraries/jlms/src/Security/EnvironmentSecretProvider.php)
+  - [tests/run.php#NO_LEAK_SENTINEL](../tests/run.php)
+  - [tests/doc07-safe-operations.py#Secret values are never stored](../tests/doc07-safe-operations.py)
+- `SCR-16/criterion_05` — Il controllo connessione non deve pubblicare video, alterare gruppi o inviare messaggi reali senza azione esplicita dell'operatore. La consultazione della dashboard non registra né esegue hook dei plugin esterni: gli stati derivano esclusivamente dai metadati Joomla locali e lo stato remoto è UNVERIFIED. Nessun pulsante di probe, richiesta HTTP, comando di pubblicazione, gestione gruppi o invio email è associato alla diagnostica; gate strutturali e prove PHP di configurazioni sospette lo impongono. Le operazioni reali sono accessibili soltanto nei flussi espliciti separati e il collaudo Joomla è un asse distinto.
+  - [component/administrator/src/View/Dashboard/HtmlView.php#Diagnostic reads local metadata only](../component/administrator/src/View/Dashboard/HtmlView.php)
+  - [component/administrator/src/Application/DashboardProviderStatus.php#public static function inspectLocal(](../component/administrator/src/Application/DashboardProviderStatus.php)
+  - [tests/doc07-safe-operations.py#No event dispatch of any third-party plugins](../tests/doc07-safe-operations.py)
+  - [tests/run.php#arbitrary external plugins are not executed](../tests/run.php)
+- `LIFE-01/criterion_03` — La purga è soggetta a permessi, politica di conservazione e riepilogo dell'impatto. Il corso cestinato espone un'anteprima autorizzata con conteggio delle dipendenze e revisioni editoriali; la conferma di eliminazione è separata, richiede CSRF e revisione invariata, e la purga ricontrolla i riferimenti in transazione. Test Joomla su corso vuoto, revisione obsoleta e conservazione delle dipendenze; accettazione manuale ancora pendente.
+  - [component/administrator/src/Model/CourseModel.php#public function purgeImpact](../component/administrator/src/Model/CourseModel.php)
+  - [component/administrator/src/View/Courses/HtmlView.php#purgepreview](../component/administrator/src/View/Courses/HtmlView.php)
+  - [component/administrator/tmpl/courses/purgepreview.php#COM_JLMS_PURGE_DEPENDENCIES](../component/administrator/tmpl/courses/purgepreview.php)
+  - [tests/joomla-courses-ui.php#Unused trashed course has an eligible impact preview](../tests/joomla-courses-ui.php)
+- `LIFE-01/criterion_04` — Nessuna eliminazione a cascata non dichiarata. La purga controlla prima le dipendenze didattiche e poi rimuove esplicitamente soltanto le revisioni editoriali del corso. La conferma IT/EN dichiara tale rimozione e il test verifica la cancellazione delle revisioni del corso selezionato.
+  - [component/administrator/src/Model/CourseModel.php#Remove only this item](../component/administrator/src/Model/CourseModel.php)
+  - [component/administrator/language/it-IT/com_jlms.ini#COM_JLMS_COURSE_PURGE_CONFIRM](../component/administrator/language/it-IT/com_jlms.ini)
+  - [tests/joomla-courses-ui.php#Confirmed purge removes only this course editorial revisions](../tests/joomla-courses-ui.php)
+- `LIFE-02/criterion_01` — Categoria e docenti. Il perimetro software distingue le categorie native dei corsi e le assegnazioni di profili docente senza tassonomia pubblica; i modelli, le proiezioni autorizzate e le regressioni coprono associazioni, accesso e visibilità. Collaudo dei ruoli configurati sul sito separato.
+  - [docs/TEACHERS.md#Le schede pubbliche mostrano il profilo corrente](../docs/TEACHERS.md)
+  - [tests/joomla-teachers.php#Guest only sees authorised public teacher](../tests/joomla-teachers.php)
+  - [tests/joomla-teachers.php#Native course list filters by assigned teacher](../tests/joomla-teachers.php)
+  - [tests/joomla-categories.php#category dependency review includes trashed sources](../tests/joomla-categories.php)
+- `LIFE-02/criterion_02` — Non consentire la cancellazione definitiva di una categoria con corsi senza scelta esplicita di ricollocazione, né lasciare riferimenti orfani. Il servizio richiede la ricollocazione esplicita, sposta record e asset ACL in transazione e aggiorna le revisioni. Il veto preventivo sul modello e sulla tabella Joomla blocca la cancellazione con riferimenti diretti o annidati prima delle mutazioni; le FK impediscono riferimenti orfani. Il plugin di sistema distribuito deve essere attivo.
+  - [component/administrator/src/Application/CategoryReassignmentService.php#public function blocksNativeDeletion](../component/administrator/src/Application/CategoryReassignmentService.php)
+  - [plugins/system/jlmsmenu/src/Extension/Jlmsmenu.php#public function guardCategoryModelDeletion](../plugins/system/jlmsmenu/src/Extension/Jlmsmenu.php)
+  - [plugins/system/jlmsmenu/src/Extension/Jlmsmenu.php#public function guardCategoryTableDeletion](../plugins/system/jlmsmenu/src/Extension/Jlmsmenu.php)
+  - [tests/joomla-categories.php#LIFE-02: native table guard refuses direct deletion before ACL writes](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#LIFE-02: native deletion succeeds after explicit relocation](../tests/joomla-categories.php)
+- `LIFE-02/criterion_03` — Il docente si gestisce tramite profilo e associazione ai corsi, senza tassonomia docente visibile. Il gestore usa profili Joomla specifici e associazioni al corso. La presentazione pubblica proietta i profili autorizzati senza usare un tag come identità del docente.
+  - [component/administrator/src/Application/TeacherProfiles.php#public static function assignment](../component/administrator/src/Application/TeacherProfiles.php)
+  - [component/administrator/src/Application/TeacherProfiles.php#public static function current](../component/administrator/src/Application/TeacherProfiles.php)
+  - [component/site/tmpl/course/default.php#jlms-course-teachers](../component/site/tmpl/course/default.php)
+- `LIFE-02/criterion_04` — Rimuoverlo dalla visualizzazione pubblica non cancella lezioni, risultati o storico. La disattivazione opera sul profilo. La fixture controlla che lo snapshot didattico e lo stato utente associato restino invariati.
+  - [component/administrator/src/Model/TeacherModel.php#public function changeStates](../component/administrator/src/Model/TeacherModel.php)
+  - [tests/joomla-teachers.php#teacher lifecycle never changes linked Joomla user status](../tests/joomla-teachers.php)
+  - [tests/joomla-teachers.php#teacher lifecycle preserves immutable course snapshot](../tests/joomla-teachers.php)
+- `LIFE-02/criterion_05` — le assegnazioni operative e il nome già presente in attestati storici sono gestiti separatamente. Le associazioni operative dei docenti non riscrivono le versioni pubblicate. I nomi già presenti nel documento emesso sono conservati negli snapshot immutabili: la regressione del renderer differito usa il nome docente nel footer congelato e non introduce un nuovo campo dinamico. La rigenerazione legge gli snapshot originali.
+  - [component/administrator/src/Application/TeacherProfiles.php#Live availability gates historical text](../component/administrator/src/Application/TeacherProfiles.php)
+  - [tests/joomla-teachers.php#teacher lifecycle preserves immutable course snapshot](../tests/joomla-teachers.php)
+  - [component/administrator/src/Application/CertificateService.php#Replace only the PDF binary from the original immutable issuance snapshots](../component/administrator/src/Application/CertificateService.php)
+  - [tests/joomla-dashboard.php#LIFE-02/03: historical PDF preserves issued learner name and frozen teacher footer](../tests/joomla-dashboard.php)
+- `LIFE-03/criterion_01` — Le transizioni del lifecycle core corrispondono alla matrice RELEASE_SCOPE_MATRIX.md. La matrice di release esplicita le transizioni incluse: categorie e docenti, pubblicazione/ritiro/archivio/ripristino/cestino, ammissione singola e sospensione/riattivazione, identità e rimozione privacy. Il software mantiene i confini di tali transizioni, senza anticipare operazioni avanzate rinviate; collaudo Joomla separato.
+  - [docs/RELEASE_SCOPE_MATRIX.md#Riconciliazione software LIFE-02/03/09 e LES-01–04](../docs/RELEASE_SCOPE_MATRIX.md)
+  - [tests/joomla-publication-review.php#archive closes both admissions and lesson delivery](../tests/joomla-publication-review.php)
+  - [tests/joomla-enrollment-state.php#individual reactivation gated by course state and delivery](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-preassignment.php#LIFE-03/09: removal detaches identity](../tests/joomla-preassignment.php)
+- `LIFE-03/criterion_02` — Le transizioni sono controllate lato server anche tramite richieste dirette. Le mutazioni core usano guardie lato server di identità, ACL, stato e revisione. Le prove dirette coprono richieste workflow negate o obsolete, ammissione e cambio stato, rimozione privacy e accesso a iscrizioni dissociate; il cambio di nome/email non trasferisce l'identità. Non è un'attestazione di ogni estensione esterna.
+  - [tests/joomla-publication-review.php#LIFE-03: direct transition rejected](../tests/joomla-publication-review.php)
+  - [tests/joomla-enrollment-state.php#direct reactivation rejected for inactive course](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-preassignment.php#EDGE-13: recreated identity cannot open old enrollment](../tests/joomla-preassignment.php)
+  - [tests/joomla-preassignment.php#LIFE-09: detached enrollment is no longer accessible](../tests/joomla-preassignment.php)
+  - [tests/joomla-dashboard.php#LIFE-03: changed account name and email retain ownership](../tests/joomla-dashboard.php)
+- `LIFE-03/criterion_03` — I riferimenti didattici e lo storico sopravvivono alle transizioni consentite. Il lifecycle aggiorna solo stato e gate, e i percorsi di ripristino preservano la versione didattica. La fixture conserva progressi e storico attestati per i corsi inattivi.
+  - [component/administrator/src/Model/CourseModel.php#Reversible, atomic bulk lifecycle transitions](../component/administrator/src/Model/CourseModel.php)
+  - [tests/joomla-dashboard.php#inactive course keeps owner title](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#archiving never changes certificate identity](../tests/joomla-dashboard.php)
+- `LIFE-09/criterion_01` — Le condizioni di accesso core restano coerenti durante le transizioni di lifecycle. Le transizioni del perimetro core ricalcolano accesso e disponibilità: categoria e docente non pubblicati, archivio e ripristino a gate chiusi, iscrizione sospesa e identità dissociata. Lo storico degli attestati resta separato dall'accesso alle lezioni. Le policy operative del titolare non sono incluse nel punteggio software.
+  - [docs/RELEASE_SCOPE_MATRIX.md#Riconciliazione software LIFE-02/03/09 e LES-01–04](../docs/RELEASE_SCOPE_MATRIX.md)
+  - [tests/joomla-categories.php#trashing a category hides its course](../tests/joomla-categories.php)
+  - [tests/joomla-publication-review.php#restore never automatically reopens admissions or delivery](../tests/joomla-publication-review.php)
+  - [tests/joomla-enrollment-state.php#suspension denies classroom resume](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-preassignment.php#LIFE-09: detached enrollment is no longer accessible](../tests/joomla-preassignment.php)
+  - [tests/joomla-dashboard.php#certificate availability does not re-enable lessons](../tests/joomla-dashboard.php)
+- `LIFE-09/criterion_02` — Le operazioni negate non modificano dati né autorizzazioni. Nel perimetro core le guardie negano le mutazioni prima della scrittura oppure eseguono rollback atomico; regressioni mirate confrontano record, revisioni, storico e asset ACL per cancellazioni categorie, transizioni, revoca permessi, iscrizioni e rimozione privacy bloccata. Non si presume una verifica esaustiva delle installazioni esterne.
+  - [tests/joomla-categories.php#LIFE-09: direct table denial leaves categories, ACL tree and course links intact](../tests/joomla-categories.php)
+  - [tests/joomla-categories.php#LIFE-09: failed category relocation rolls back](../tests/joomla-categories.php)
+  - [tests/joomla-publication-review.php#LIFE-09: denied transition preserves record, version and ACL](../tests/joomla-publication-review.php)
+  - [tests/joomla-enrollment-state.php#blocked state operations preserve history and enrollment](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-smoke.php#Direct privacy erasure ignored pending mail queue](../tests/joomla-smoke.php)
+- `LIFE-09/criterion_03` — Le eccezioni e i limiti core sono riconciliati con RELEASE_SCOPE_MATRIX.md. La matrice di release riconcilia esplicitamente le transizioni incluse, i limiti di conservazione, il veto per dipendenze documentali/job/outbox/mail e la distinzione tra accesso didattico e storico. Privacy, backup, export e retention reali rimangono responsabilità operativa documentata; nessun automatismo fuori perimetro.
+  - [docs/RELEASE_SCOPE_MATRIX.md#Riconciliazione software LIFE-02/03/09 e LES-01–04](../docs/RELEASE_SCOPE_MATRIX.md)
+  - [docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md#Il titolare deve approvare conservazione](../docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md)
+  - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#private function hasRemovalDependencies](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php)
+  - [tests/joomla-preassignment.php#LIFE-09: repeated removal retains original anonymisation date](../tests/joomla-preassignment.php)
+- `EDGE-01/criterion_01` — Catena di accesso. La catena di avvio e aula usa iscrizione Joomla, route protette e controllo server del servizio; il test HTTP apre l'aula autenticata e nega accesso non valido.
+  - [docs/LEARNING.md#L17-L23](../docs/LEARNING.md#L17-L23)
+  - [tests/learning-http.py#L62-L74](../tests/learning-http.py#L62-L74)
+  - [tests/joomla-learning.php#L174-L182](../tests/joomla-learning.php#L174-L182)
+- `EDGE-01/criterion_02` — Verificare disponibilità di corso/versione, stato e accesso delle categorie applicabili, account, livello del corso, iscrizione didattica e prerequisiti. La catena del contesto aula verifica proprietà, account, livello, corso, categorie, snapshot di versione ed edizione. Prima di restituire contenuti valuta disponibilità e prerequisiti della lezione.
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#public function classroom](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/CatalogService.php#private function courseQuery](../component/administrator/src/Application/CatalogService.php)
+- `EDGE-01/criterion_03` — Il livello della scheda riguarda soltanto la presentazione promozionale. Il livello catalogo filtra il percorso promozionale. Il percorso discente usa un ramo distinto, poi applica il livello didattico e l’iscrizione.
+  - [component/administrator/src/Application/CatalogService.php#private function courseQuery](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/CatalogService.php#if (!$forEnrolledLearner)](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/LearningService.php#private function enrolledCourse](../component/administrator/src/Application/LearningService.php)
+- `EDGE-01/criterion_04` — Le categorie limitano la visibilità secondo le proprie regole e non concedono mai accesso alle lezioni. Categoria e ascendenti restringono la query. Per i contenuti il contesto richiede separatamente livello didattico e proprietà dell’iscrizione.
+  - [component/administrator/src/Application/CatalogService.php#An unpublished/restricted ancestor](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+- `EDGE-01/criterion_05` — L'implementazione deve verificare esplicitamente le categorie ascendenti: il viewing access level non va confuso con l'ereditarietà dei permessi di modifica. La query delle categorie usa confini lft/rgt, stato, lingua e livelli autorizzati degli ascendenti. Il percorso editoriale usa capacità distinte sull’asset Joomla.
+  - [component/administrator/src/Application/CatalogService.php#An unpublished/restricted ancestor](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/CourseEditorAccess.php#function canEdit](../component/administrator/src/Application/CourseEditorAccess.php)
+- `EDGE-01/criterion_06` — Una voce di menu nascosta non protegge una risorsa. La route diretta dell'aula ricontrolla proprietario, permessi, stato e visibilità; i test negano accesso diretto dopo revoca, quindi la sola presenza o assenza di una voce menu non determina l'autorizzazione.
+  - [tests/learning-http.py#L66-L87](../tests/learning-http.py#L66-L87)
+  - [tests/joomla-learning.php#L223-L234](../tests/joomla-learning.php#L223-L234)
+  - [docs/LEARNING.md#L41-L41](../docs/LEARNING.md#L41-L41)
+- `EDGE-01/criterion_07` — un URL diretto applica gli stessi controlli del servizio. Le richieste dirette arrivano allo stesso servizio che rivalida account, iscrizione, corso e lezione, con test HTTP e service che negano route dopo revoca.
+  - [component/administrator/src/Application/LearningService.php#L120-L145](../component/administrator/src/Application/LearningService.php#L120-L145)
+  - [tests/learning-http.py#L77-L87](../tests/learning-http.py#L77-L87)
+  - [tests/joomla-learning.php#L223-L234](../tests/joomla-learning.php#L223-L234)
+- `EDGE-01/criterion_08` — Un account Joomla bloccato non scarica attestati tramite vecchi collegamenti. Il servizio attestati rilegge lo stato corrente di blocco dell'utente dalla tabella core Joomla prima di ogni elenco e download, senza fidarsi dell'oggetto di sessione potenzialmente obsoleto. Il controller localizza il diniego 403. Il test d'integrazione blocca l'utente dopo il login e verifica sia l'URL diretto sia la lista, più la riattivazione. Collaudo manuale Joomla pendente.
+  - [component/administrator/src/Application/CertificateService.php#private function assertCurrentStudent](../component/administrator/src/Application/CertificateService.php)
+  - [component/administrator/src/Application/CertificateService.php#$userId = $this->assertCurrentStudent($identity);](../component/administrator/src/Application/CertificateService.php)
+  - [component/site/src/Controller/CertificateController.php#PublicLearningError::asException](../component/site/src/Controller/CertificateController.php)
+  - [tests/joomla-dashboard.php#blocked Joomla account cannot use old direct certificate download URL](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#reactivated Joomla account can list the same immutable certificate](../tests/joomla-dashboard.php)
+  - [component/administrator/src/Application/PublicLearningError.php#'COM_JLMS_LEARNING_DENIED'](../component/administrator/src/Application/PublicLearningError.php)
+- `EDGE-02/criterion_01` — Anteprima e consultazione. Anteprima pubblica Testo/Documento con opt-in di corso e lezione, accesso editoriale e consultazione iscritta implementati. La candidata aggiunge controllo ID canonici e scope corso/versione corrente sui metadati allegati; confronto delle impronte delle righe didattiche e attestati prima/dopo anteprime e dinieghi. La consultazione non assegna credito o attestati e il video non apre sessioni di tracking. Collaudo manuale AC-78 separato.
+  - [component/site/src/Model/LessonpreviewModel.php#CurriculumService::id](../component/site/src/Model/LessonpreviewModel.php)
+  - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList](../component/administrator/src/Application/MaterialService.php)
+  - [tests/joomla-publication.php#EDGE-02 public preview reads and rejected requests leave learning and certificate rows unchanged](../tests/joomla-publication.php)
+  - [tests/materials-http.py#Public lesson attachment metadata rejects a foreign course scope](../tests/materials-http.py)
+  - [tests/joomla-teaching-rules.php#Consultation enrollment exposes no progress or course completion](../tests/joomla-teaching-rules.php)
+  - [docs/EDGE01_EDGE02_SOFTWARE_CLOSEOUT.md#EDGE-02](../docs/EDGE01_EDGE02_SOFTWARE_CLOSEOUT.md)
+- `EDGE-02/criterion_02` — Anteprime pubbliche solo per lezioni marcate e corso configurato. Il servizio richiede versione pubblica corrente, flag di corso, lezione testuale esplicitamente marcata e disponibilità valida.
+  - [component/administrator/src/Application/CatalogService.php#public function publicLessonPreview](../component/administrator/src/Application/CatalogService.php)
+  - [tests/joomla-publication.php#publicLessonPreview](../tests/joomla-publication.php)
+- `EDGE-02/criterion_03` — consentono la visualizzazione ma non iscrizioni anonime, tentativi valutativi o attestati. Il modello di anteprima legge solamente corso, lezione e allegati consentiti. L’apertura non chiama i servizi di iscrizione, tentativi o rilascio attestati.
+  - [component/site/src/Model/LessonpreviewModel.php#public function getItem](../component/site/src/Model/LessonpreviewModel.php)
+  - [component/administrator/src/Application/CatalogService.php#public function publicLessonPreview](../component/administrator/src/Application/CatalogService.php)
+- `EDGE-02/criterion_04` — I materiali hanno una scelta autonoma di pubblicabilità: non diventano pubblici per associazione alla lezione. Anche se la lezione è pubblicabile, list e download impongono a.preview = 1 sul singolo allegato e verificano versione e lezione proprietarie.
+  - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewList](../component/administrator/src/Application/MaterialService.php)
+  - [component/administrator/src/Application/MaterialService.php#public function publicLessonPreviewDownload](../component/administrator/src/Application/MaterialService.php)
+- `EDGE-02/criterion_05` — Guardare un'anteprima senza avviare il corso non riconosce automaticamente frequenza personale. L’anteprima carica dati attraverso query read-only di catalogo e materiali. Le mutazioni della frequenza sono in un servizio distinto, che richiede identità e iscrizione autorizzata.
+  - [component/site/src/Model/LessonpreviewModel.php#public function getItem](../component/site/src/Model/LessonpreviewModel.php)
+  - [component/administrator/src/Application/LearningService.php#public function complete](../component/administrator/src/Application/LearningService.php)
+- `EDGE-02/criterion_06` — Corso consultabile senza attività obbligatorie: progresso non applicabile e nessun attestato. La consultazione non accumula completamento automatico e l’emissione richiede learning. La copertura del dashboard verifica assenza di percentuale anche nello storico.
+  - [component/administrator/src/Application/VideoProgressService.php#!$consultation && Coverage::isComplete](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/CertificateIssuer.php#explicitAdminRecovery](../component/administrator/src/Application/CertificateIssuer.php)
+  - [tests/joomla-dashboard.php#inactive consultation retains no progress percentage](../tests/joomla-dashboard.php)
+- `EDGE-02/criterion_07` — la modalità va dichiarata, altrimenti la pubblicazione senza obblighi è rifiutata. La pubblicazione rifiuta un corso senza attività obbligatorie a meno che le regole dichiarino la modalità consultazione. Rifiuta anche obblighi in consultazione.
+  - [component/administrator/src/Application/PublicationService.php#(!$required && $rules['mode'] !== 'consultation')](../component/administrator/src/Application/PublicationService.php)
+  - [component/administrator/src/Application/PublicationService.php#$rules['mode'] === 'consultation' && $required > 0](../component/administrator/src/Application/PublicationService.php)
+- `EDGE-03/criterion_01` — Sequenza e rilascio delle lezioni. Le lezioni supportano modalità sequenziale e finestre assolute/relative; i servizi determinano l'accesso e i test negano il completamento prima dell'apertura.
+  - [docs/LEARNING.md#L23-L23](../docs/LEARNING.md#L23-L23)
+  - [tests/joomla-learning.php#L154-L168](../tests/joomla-learning.php#L154-L168)
+- `EDGE-03/criterion_02` — In modalità sequenziale usare dipendenze dichiarate. In modalità sequenziale la pubblicazione congela i prerequisiti dichiarati e aula e percorsi protetti li applicano prima di mostrare contenuti.
+  - [docs/LEARNING.md#L23-L23](../docs/LEARNING.md#L23-L23)
+  - [tests/joomla-learning.php#L154-L168](../tests/joomla-learning.php#L154-L168)
+  - [component/administrator/src/Application/CurriculumService.php#L1-L40](../component/administrator/src/Application/CurriculumService.php#L1-L40)
+- `EDGE-03/criterion_03` — alla creazione proporre la precedente attività obbligatoria come prerequisito. La PR #1138 è integrata (merge 4e539c3186001a6073e419bc4ebf95419ac95fac; CI standard 4/4 verde 46320138301, gate CSV 46320138337). TeachingRules propone l’ultima attività obbligatoria nell’ordine dei moduli, ignorando le facoltative e attraversando i moduli vuoti. Le viste native dei nuovi editor lezione e quiz preselezionano la proposta in modalità sequenziale; le regressioni Joomla/HTTP verificano entrambi gli editor, la modalità libera e la conservazione della scelta vuota dopo un errore. La PR #1201 irrobustisce il cambio modulo e aggiunge verifiche browser; i nuovi esiti CI sono pendenti. Collaudo manuale Joomla AC-43/AC-79 non eseguito.
+  - [component/administrator/src/Domain/TeachingRules.php#public static function prerequisiteProposals](../component/administrator/src/Domain/TeachingRules.php)
+  - [component/administrator/src/View/Curriculum/HtmlView.php#TeachingRules::prerequisiteProposals](../component/administrator/src/View/Curriculum/HtmlView.php)
+  - [component/administrator/src/View/Quiz/HtmlView.php#TeachingRules::prerequisiteProposals](../component/administrator/src/View/Quiz/HtmlView.php)
+  - [component/media/js/curriculum.js#export function initPrerequisiteProposal](../component/media/js/curriculum.js)
+  - [tests/joomla-curriculum-builder.php#EDGE-03: preceding required activity is proposed across module boundaries](../tests/joomla-curriculum-builder.php)
+  - [tests/curriculum-builder-http.py#EDGE-03: quiz creation proposes the same predecessor as ordinary lessons](../tests/curriculum-builder-http.py)
+  - [tests/curriculum-builder-http.py#EDGE-03: rejected first save preserves the explicitly empty selection](../tests/curriculum-builder-http.py)
+  - [tests/joomla-quiz-authoring.php#EDGE-03: explicit empty quiz selection clears persisted prerequisites](../tests/joomla-quiz-authoring.php)
+- `EDGE-03/criterion_04` — L'autore conferma la catena e il sistema impedisce cicli. Il servizio controlla tutti i nodi e rifiuta nuove dipendenze che creano cicli; pubblicazione e progressione ricontrollano le condizioni della catena.
+  - [component/administrator/src/Application/CurriculumService.php#private function savePrerequisites](../component/administrator/src/Application/CurriculumService.php)
+  - [component/administrator/src/Application/PublicationService.php#prerequisiteMap](../component/administrator/src/Application/PublicationService.php)
+- `EDGE-03/criterion_05` — In modalità libera sono comunque possibili prerequisiti espliciti, segnalati nella scheda. Le guide distinguono modalità libera e prerequisiti espliciti; la vista aula indica e collega l'attività che blocca l'apertura.
+  - [docs/LEARNING.md#L23-L23](../docs/LEARNING.md#L23-L23)
+  - [component/site/tmpl/classroom/default.php#L64-L67](../component/site/tmpl/classroom/default.php#L64-L67)
+- `EDGE-03/criterion_06` — Una lezione futura obbligatoria resta nel denominatore del progresso e non permette completamenti anticipati. Le lezioni future obbligatorie rimangono nella regola del progresso e il servizio nega il completamento anticipato; i test verificano entrambi gli invarianti.
+  - [docs/LEARNING.md#L35-L35](../docs/LEARNING.md#L35-L35)
+  - [tests/joomla-learning.php#L154-L168](../tests/joomla-learning.php#L154-L168)
+- `EDGE-03/criterion_07` — Scadenze di corso e lezioni non possono rendere irraggiungibile un requisito: validazione bloccante prima della pubblicazione. La pubblicazione verifica la raggiungibilità delle lezioni obbligatorie rispetto alla finestra di corso. Il servizio di iscrizione controlla inoltre la raggiungibilità nel contesto dell’edizione.
+  - [component/administrator/src/Application/PublicationService.php#LessonAvailability::reachable](../component/administrator/src/Application/PublicationService.php)
+  - [component/administrator/src/Application/LearningService.php#public function assertEnrollmentScheduleReachable](../component/administrator/src/Application/LearningService.php)
+- `EDGE-04/criterion_02` — Ogni corso necessario pesa allo stesso modo. Ogni corso per cui si applica il progresso incrementa di uno il denominatore. La somma non applica pesi per durata, attività o iscritti.
+  - [component/administrator/src/Application/PathwayProgress.php#public static function summarize](../component/administrator/src/Application/PathwayProgress.php)
+- `EDGE-04/criterion_03` — Percentuale = somma delle percentuali dei corsi richiesti / numero dei corsi richiesti. Il servizio aggrega la percentuale del singolo corso con media aritmetica intera dei corsi applicabili. I percorsi senza termini non producono una percentuale.
+  - [component/administrator/src/Application/PathwayService.php#PathwayProgress::summarize](../component/administrator/src/Application/PathwayService.php)
+  - [component/administrator/src/Application/PathwayProgress.php#floor($sum / $required)](../component/administrator/src/Application/PathwayProgress.php)
+- `EDGE-04/criterion_04` — corso non iniziato o senza iscrizione vale zero. Il valore iniziale è zero e la riga conserva lo stato not_enrolled se manca l’iscrizione. Questo criterio prescrive il conteggio a zero, mentre SCR-04/criterion_03 richiede un gate diverso: la baseline necessita chiarimento.
+  - [component/administrator/src/Application/PathwayService.php#$state = 'not_enrolled'](../component/administrator/src/Application/PathwayService.php)
+  - [component/administrator/src/Application/PathwayProgress.php#public static function summarize](../component/administrator/src/Application/PathwayProgress.php)
+- `EDGE-04/criterion_05` — Corsi non autorizzati contano zero senza rivelare contenuti non pubblicabili. Se il corso non è visibile la proiezione invia ID nullo, titolo vuoto e zero. La card usa un segnaposto senza collegamento al corso.
+  - [component/administrator/src/Application/PathwayService.php#if (!isset($visibleCourses[$courseId]))](../component/administrator/src/Application/PathwayService.php)
+  - [component/site/tmpl/pathway/default.php#COM_JLMS_PATHWAY_COURSE_UNAVAILABLE](../component/site/tmpl/pathway/default.php)
+- `EDGE-04/criterion_06` — etichetta “percorso con corsi non disponibili” dove consentita. Il layout mostra l’avviso di corsi indisponibili insieme all’aggregato personale quando il servizio segnala almeno un corso non disponibile.
+  - [component/site/tmpl/pathway/default.php#jlms-pathway-unavailable](../component/site/tmpl/pathway/default.php)
+  - [component/administrator/src/Application/PathwayProgress.php#public static function summarize](../component/administrator/src/Application/PathwayProgress.php)
+- `EDGE-04/criterion_07` — Un percorso senza corsi necessari non espone percentuale né completamento. Il riepilogo restituisce null con denominatore zero. Il layout nasconde la barra e mostra il messaggio per assenza di corsi applicabili.
+  - [component/administrator/src/Application/PathwayProgress.php#$required > 0](../component/administrator/src/Application/PathwayProgress.php)
+  - [component/site/tmpl/pathway/default.php#jlms-pathway-empty](../component/site/tmpl/pathway/default.php)
+- `EDGE-04/criterion_08` — Nessuna certificazione di percorso nel rilascio 1. Il perimetro della prima stabile esclude la certificazione di percorso; gli attestati inclusi sono di completamento per singolo corso e Credentials resta fase successiva.
+  - [docs/CERTIFICATES_1.0.0.md#L20-L22](../docs/CERTIFICATES_1.0.0.md#L20-L22)
+  - [docs/CREDENTIALS_IMPLEMENTATION_PLAN.md#L1-L10](../docs/CREDENTIALS_IMPLEMENTATION_PLAN.md#L1-L10)
+- `EDGE-04/criterion_09` — L'associazione non cambia gruppi, livelli o iscrizioni. Il collegamento a un percorso conserva identità e iscrizioni dei corsi; la specifica separa il percorso aggregato dai livelli e non assegna gruppi Joomla.
+  - [component/administrator/src/Application/PathwayService.php#L1-L40](../component/administrator/src/Application/PathwayService.php#L1-L40)
+  - [docs/CREDENTIALS_IMPLEMENTATION_PLAN.md#L1-L10](../docs/CREDENTIALS_IMPLEMENTATION_PLAN.md#L1-L10)
+  - [tests/joomla-smoke.php#L1-L30](../tests/joomla-smoke.php#L1-L30)
+- `EDGE-05/criterion_01` — Revoca durante quiz. Una revoca corrente blocca le nuove mutazioni del quiz senza ripristinare accesso dal replay; i test coprono richiesta HTTP e verifica del servizio.
+  - [docs/QUIZ_RUNTIME.md#L23-L23](../docs/QUIZ_RUNTIME.md#L23-L23)
+  - [tests/joomla-quiz-attempts.php#L150-L184](../tests/joomla-quiz-attempts.php#L150-L184)
+  - [tests/quiz-attempts-http.py#L1-L30](../tests/quiz-attempts-http.py#L1-L30)
+- `EDGE-05/criterion_02` — Alla perdita del livello o al blocco account, interrompere salvataggi/consegne e mostrare accesso non disponibile. Il server ricontrolla l’identità prima di modificare il tentativo. In caso di diniego il client blocca nuovi invii e svuota il payload pendente.
+  - [component/administrator/src/Application/QuizAttemptService.php#public function mutate](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [component/media/js/quiz.js#halted = true; pending = null](../component/media/js/quiz.js)
+- `EDGE-05/criterion_03` — Le risposte già confermate restano. Il diniego avviene prima delle scritture sulle risposte. La chiusura usa le risposte già persistite e non riceve risposte da una sessione revocata.
+  - [component/administrator/src/Application/QuizAttemptService.php#private function context](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#private function grade](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#bounded worker expires saved answers for blocked account](../tests/joomla-quiz-attempts.php)
+- `EDGE-05/criterion_04` — Se il tentativo ha timer, la scadenza originale chiude e valuta le risposte salvate. Il timer server scade al deadline persistito anche se l’account è bloccato, e il worker valuta le sole risposte salvate. La chiusura ripetuta non riconta il tentativo.
+  - [component/administrator/src/Application/QuizAttemptService.php#private function expireIfDue](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#bounded worker expires saved answers for blocked account](../tests/joomla-quiz-attempts.php)
+- `EDGE-05/criterion_05` — senza timer il tentativo rimane aperto ma non utilizzabile fino al ripristino dell'accesso o annullamento autorizzato. Il job seleziona solo tentativi con scadenza non nulla e raggiunta. Un tentativo senza timer resta aperto e ogni nuovo accesso continua a passare dal controllo corrente.
+  - [component/administrator/src/Application/QuizAttemptService.php#public function expireDue](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#private function context](../component/administrator/src/Application/QuizAttemptService.php)
+- `EDGE-05/criterion_06` — Il browser non accumula risposte da consegnare dopo la revoca. Il client azzera il payload pendente e mette in halt la sessione al diniego. Le chiamate di salvataggio successive non riprendono in quella sessione bloccata.
+  - [component/media/js/quiz.js#halted = true; pending = null](../component/media/js/quiz.js)
+  - [component/media/js/quiz.js#if (busy || halted)](../component/media/js/quiz.js)
+- `EDGE-05/criterion_07` — La sola scadenza didattica può consentire di concludere un tentativo già iniziato entro il limite originario, come annunciato prima dell'avvio. Il percorso di mutazione ammette un tentativo già aperto dopo la sola scadenza didattica. Il percorso per un tentativo nuovo richiede la finestra piena; il timer originario rimane controllato dal server.
+  - [component/administrator/src/Application/QuizAttemptService.php#private function context](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#public function start](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#existing attempt may finish after educational window ends](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-quiz-attempts.php#window grace does not allow new attempts](../tests/joomla-quiz-attempts.php)
+- `EDGE-05/criterion_08` — Si distinguono quindi scadenza didattica e perdita dell'autorizzazione Joomla. La scadenza della finestra didattica è gestita nello stesso contesto con una deroga circoscritta. L’identità, la proprietà, lo stato del corso e il livello Joomla vengono validati a prescindere dalla deroga.
+  - [component/administrator/src/Application/QuizAttemptService.php#private function context](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#private function enrolledCourse](../component/administrator/src/Application/LearningService.php)
+- `EDGE-08/criterion_01` — Concorrenza e disconnessione. Quiz con tentativo unico, CAS e replay concorrente; il client mantiene UUID e corpo immutabili dopo errore di rete o ACK positivo illeggibile, interrompe invii su diniego non JSON e verifica accesso anche a risposte immutate. Le suite video coprono replay/offline, unione intervalli e ultima posizione confermata; nessuna prova di presenza o garanzia di dati non confermati dopo crash. Collaudo reale multidispositivo/rete AC-81 separato.
+  - [component/media/js/quiz.js#async function quizResponse](../component/media/js/quiz.js)
+  - [tests/quiz-player.mjs#A committed mutation may lose its JSON acknowledgement](../tests/quiz-player.mjs)
+  - [tests/quiz-player.mjs#An idle untimed attempt must detect revocation](../tests/quiz-player.mjs)
+  - [tests/joomla-quiz-attempts.php#two independent database connections](../tests/joomla-quiz-attempts.php)
+  - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
+  - [tests/video-player.mjs#L24-L32](../tests/video-player.mjs#L24-L32)
+  - [docs/EDGE05_EDGE08_SOFTWARE_CLOSEOUT.md#EDGE-08](../docs/EDGE05_EDGE08_SOFTWARE_CLOSEOUT.md)
+- `EDGE-08/criterion_02` — Una sola attività di quiz attiva per la stessa iscrizione/quiz, anche da più dispositivi. Il lock per iscrizione serializza la creazione. La tabella dei tentativi attivi impone una sola riga per iscrizione e quiz. La fixture avvia due processi distinti sulla stessa iscrizione.
+  - [component/administrator/src/Application/QuizAttemptService.php#private function active](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/sql/install.mysql.utf8mb4.sql#PRIMARY KEY (`enrollment_id`,`quiz_id`)](../component/administrator/sql/install.mysql.utf8mb4.sql)
+  - [tests/joomla-quiz-attempts.php#two independent database connections](../tests/joomla-quiz-attempts.php)
+- `EDGE-08/criterion_03` — Aggiornamenti portano una revisione. Il server include la revisione nel tentativo, richiede il valore atteso al salvataggio, aggiorna la revisione e conserva il risultato dei replay.
+  - [component/administrator/src/Application/QuizAttemptService.php#public function mutate](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#result_revision](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#stale tab cannot overwrite answers](../tests/joomla-quiz-attempts.php)
+- `EDGE-08/criterion_04` — una revisione obsoleta riceve conflitto e non sovrascrive una risposta più recente. Una revisione superata viene respinta prima della scrittura delle risposte. La fixture verifica il rifiuto di una seconda scheda.
+  - [component/administrator/src/Application/QuizAttemptService.php#if((int)$a->revision!==$revision)](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/joomla-quiz-attempts.php#stale tab cannot overwrite answers](../tests/joomla-quiz-attempts.php)
+- `EDGE-08/criterion_05` — Per il progresso video unire gli intervalli già fruiti. Il salvataggio unisce gli intervalli nuovi a quelli persistiti. La fixture Joomla verifica il completamento tramite contributi parziali da due sessioni.
+  - [component/administrator/src/Application/VideoProgressService.php#Coverage::merge](../component/administrator/src/Application/VideoProgressService.php)
+  - [tests/joomla-video.php#cross-tab interval union completes exactly](../tests/joomla-video.php)
+- `EDGE-08/criterion_06` — la ripresa usa l'ultima posizione confermata della sessione valida, non il massimo tempo mai raggiunto, per permettere ripassi. Il server usa la posizione dell’ultimo evento accettato. Una sessione con revisione superata non può sostituire la posizione salvata da un’altra sessione.
+  - [component/administrator/src/Application/VideoProgressService.php#$progress->resume_ms = $telemetry](../component/administrator/src/Application/VideoProgressService.php)
+  - [tests/joomla-video.php#stale session keeps the newer resume](../tests/joomla-video.php)
+- `EDGE-08/criterion_07` — Identificativi di evento unici e validazione del tempo plausibile impediscono conteggi duplicati o salti attribuiti come visione. Gli ID devono crescere all’interno della sessione. I campioni fuori dal budget temporale, discontinui o incompatibili con la velocità non producono un intervallo. Il batch ripetuto con stesso hash viene riconosciuto senza doppio accredito.
+  - [component/administrator/src/Domain/VideoTelemetry.php#last_event_id](../component/administrator/src/Domain/VideoTelemetry.php)
+  - [component/administrator/src/Domain/VideoTelemetry.php#$spent + $cost](../component/administrator/src/Domain/VideoTelemetry.php)
+  - [component/administrator/src/Application/VideoProgressService.php#last_batch_hash](../component/administrator/src/Application/VideoProgressService.php)
+- `EDGE-08/criterion_08` — Gli eventi client restano una stima, non una prova di identità o presenza. Il runtime tratta gli eventi player come segnali client e applica controlli server di sessione/progresso; non li usa come prova autonoma d'identità o presenza.
+  - [docs/VIDEO.md#L43-L43](../docs/VIDEO.md#L43-L43)
+  - [component/administrator/src/Application/VideoProgressService.php#L1-L25](../component/administrator/src/Application/VideoProgressService.php#L1-L25)
+  - [tests/video-player.mjs#L1-L32](../tests/video-player.mjs#L1-L32)
+- `EDGE-09/criterion_01` — Corsi ritirati. Il lifecycle del corso ritirato blocca l'aula e le mutazioni agli iscritti esistenti, preservando lo storico; test Joomla verificano negazione e invarianza dei progressi.
+  - [docs/PUBLICATION.md#L27-L27](../docs/PUBLICATION.md#L27-L27)
+  - [tests/joomla-learning.php#L223-L234](../tests/joomla-learning.php#L223-L234)
+  - [tests/learning-http.py#L77-L87](../tests/learning-http.py#L77-L87)
+- `EDGE-09/criterion_02` — Due azioni distinte: Chiudi nuove iscrizioni mantiene l'aula agli iscritti aventi diritto. Il comando di ammissione modifica soltanto admissions_open. La fruizione già autorizzata controlla delivery_enabled separatamente.
+  - [component/administrator/src/Application/CourseOperationsService.php#admissions_open](../component/administrator/src/Application/CourseOperationsService.php)
+  - [component/administrator/src/Application/LearningService.php#private function enrolledCourse](../component/administrator/src/Application/LearningService.php)
+- `EDGE-09/criterion_03` — Sospendi erogazione blocca l'aula anche agli iscritti. Il comando di erogazione modifica delivery_enabled. Il contesto aula nega l’accesso all’iscritto quando il flag è chiuso.
+  - [component/administrator/src/Application/CourseOperationsService.php#delivery_enabled](../component/administrator/src/Application/CourseOperationsService.php)
+  - [component/administrator/src/Application/LearningService.php#COM_JLMS_COURSE_DELIVERY_SUSPENDED](../component/administrator/src/Application/LearningService.php)
+- `EDGE-09/criterion_04` — Entrambe richiedono motivo e riepilogo. La preview delle due leve produce un riepilogo con iscritti e tentativi. L’applicazione richiede motivazione, conferma e fingerprint della situazione letta.
+  - [component/administrator/src/Application/CourseOperationsService.php#open_attempts](../component/administrator/src/Application/CourseOperationsService.php)
+  - [docs/COURSE_OPERATIONS.md#Ogni comando GET](../docs/COURSE_OPERATIONS.md)
+- `EDGE-09/criterion_05` — Per una sospensione di erogazione il quiz segue EDGE-05 come blocco di fruizione. Il contesto quiz riusa il motore Learning e la sospensione blocca l’erogazione. La chiusura temporizzata resta affidata al job server.
+  - [component/administrator/src/Application/QuizAttemptService.php#private function context](../component/administrator/src/Application/QuizAttemptService.php)
+  - [component/administrator/src/Application/LearningService.php#COM_JLMS_COURSE_DELIVERY_SUSPENDED](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#public function expireDue](../component/administrator/src/Application/QuizAttemptService.php)
+- `EDGE-09/criterion_06` — uno già concluso resta storico. Le azioni operative aggiornano i flag del corso senza cambiare progressi o risultato dei tentativi. L’audit documenta l’impatto prima dell’azione.
+  - [component/administrator/src/Application/CourseOperationsService.php#open_attempts](../component/administrator/src/Application/CourseOperationsService.php)
+  - [docs/COURSE_OPERATIONS.md#Non vengono assegnati gruppi Joomla](../docs/COURSE_OPERATIONS.md)
+- `EDGE-09/criterion_07` — Il ritiro dal catalogo e il termine della pubblicazione della scheda non sostituiscono queste scelte. La query promozionale applica finestra di catalogo. La query per iscritti la tratta separatamente e verifica disponibilità didattica nel servizio.
+  - [component/administrator/src/Application/CatalogService.php#if (!$forEnrolledLearner)](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/LearningService.php#private function enrolledCourse](../component/administrator/src/Application/LearningService.php)
+  - [docs/COURSE_OPERATIONS.md#I quattro comandi sono indipendenti](../docs/COURSE_OPERATIONS.md)
+- `EDGE-09/criterion_08` — Ripristino dal cestino in bozza e controllo di tutte le dipendenze. Cestino e ripristino conservativo in bozza con leve chiuse, anche su righe pregresse; le dipendenze core note sono preservate e bloccano la purga, il ripristino non equivale a pubblicazione.
+  - [component/administrator/src/Model/CourseModel.php#public function changeStates](../component/administrator/src/Model/CourseModel.php)
+  - [component/administrator/src/Model/CourseModel.php#public function purgeEmpty](../component/administrator/src/Model/CourseModel.php)
+  - [tests/joomla-courses-ui.php#EDGE-09: trash, denied purge and restore preserve all known direct dependencies](../tests/joomla-courses-ui.php)
+  - [tests/joomla-courses-ui.php#EDGE-09: purge impact detects frozen teaching dependencies](../tests/joomla-courses-ui.php)
+- `EDGE-09/criterion_09` — Versioni storiche non vengono eliminate automaticamente quando si pubblica la successiva. La pubblicazione mantiene immutabile la versione già attiva. Il cambio di versione aggiorna il riferimento corrente senza purgare le versioni precedenti.
+  - [component/administrator/src/Application/PublicationService.php#current_version_id = $versionId](../component/administrator/src/Application/PublicationService.php)
+  - [component/administrator/src/Application/PublicationService.php#Republish the current immutable version](../component/administrator/src/Application/PublicationService.php)
+- `EDGE-11/criterion_01` — Versioni e revisioni native. Il perimetro editoriale nativo comprende corsi, docenti e percorsi con Content History; la versione didattica separata resta immutabile e il recupero del programma genera una nuova bozza indipendente.
+  - [tests/joomla-editorial.php#Native Joomla history stores course revisions](../tests/joomla-editorial.php)
+  - [tests/joomla-editorial.php#Native Content History restores teacher custom fields](../tests/joomla-editorial.php)
+  - [tests/joomla-pathways.php#CORE-16: pathway history can be restored](../tests/joomla-pathways.php)
+  - [tests/joomla-programme-restore.php#Recovery creates the next independent unfrozen draft](../tests/joomla-programme-restore.php)
+- `EDGE-11/criterion_02` — Ogni iscrizione conserva una versione didattica. La nuova iscrizione punta alla versione dell’edizione corrente. Le operazioni protette rileggono la versione assegnata all’iscrizione, distinta dalla versione corrente del catalogo.
+  - [component/administrator/src/Application/LearningService.php#public function start](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#row('course_versions', (int) $enrollment->course_version_id)](../component/administrator/src/Application/LearningService.php)
+- `EDGE-11/criterion_03` — le revisioni editoriali sono gestite da Joomla Content History. Il modello implementa il contratto versioning di Joomla e usa il salvataggio/ripristino Content History per i dati editoriali.
+  - [component/administrator/src/Model/CourseModel.php#function saveHistory](../component/administrator/src/Model/CourseModel.php)
+  - [component/administrator/src/Model/CourseModel.php#function loadHistory](../component/administrator/src/Model/CourseModel.php)
+- `EDGE-11/criterion_04` — Salvare o ripristinare titolo, presentazione e profilo docente aggiorna i dati correnti secondo ACL, senza cambiare la versione attiva o i risultati assegnati. Salvataggio e ripristino editoriali attraverso i modelli protetti da ACL e checkout; ripristinano titolo e presentazione del corso e profilo docente, lasciando tutte le versioni e le assegnazioni invariate.
+  - [tests/joomla-editorial.php#EDGE-11: native restore restores title and presentation while preserving publication](../tests/joomla-editorial.php)
+  - [tests/joomla-editorial.php#EDGE-11: native teacher history restores the editorial presentation](../tests/joomla-editorial.php)
+  - [tests/joomla-editorial.php#EDGE-11: editorial restoration leaves all teaching version rows unchanged](../tests/joomla-editorial.php)
+  - [tests/joomla-editorial.php#CORE-16: course restore is denied during another editor checkout](../tests/joomla-editorial.php)
+  - [tests/joomla-teachers.php#All profile changes preserve course snapshot hash and timestamp](../tests/joomla-teachers.php)
+- `EDGE-11/criterion_05` — Ripristinare una struttura con requisiti diversi prepara una nuova versione in bozza. Il ripristino del programma valida origine e permessi e copia la struttura in una nuova versione bozza con riferimenti rimappati.
+  - [component/administrator/src/Application/CurriculumService.php#public function restoreVersion](../component/administrator/src/Application/CurriculumService.php)
+  - [component/administrator/src/Application/CourseVersionCopy.php#public function copy](../component/administrator/src/Application/CourseVersionCopy.php)
+  - [docs/COURSE_EDITOR.md#Recuperare un programma storico](../docs/COURSE_EDITOR.md)
+- `EDGE-11/criterion_06` — I valori custom pertinenti alla fruizione sono acquisiti nello snapshot di pubblicazione. I campi custom pertinenti vengono acquisiti nello snapshot alla pubblicazione; i test verificano conservazione degli assegnamenti e dei valori correnti dopo upgrade.
+  - [tests/joomla-course-fields-public.php#L90-L100](../tests/joomla-course-fields-public.php#L90-L100)
+  - [tests/joomla-course-fields-public.php#L127-L140](../tests/joomla-course-fields-public.php#L127-L140)
+  - [docs/QA_TESTBOOK.md#L554-L567](../docs/QA_TESTBOOK.md#L554-L567)
+- `EDGE-11/criterion_07` — definizioni e campi decorativi correnti rimangono nel core. Le definizioni native dei campi restano nel core; il restore modifica i valori editoriali autorizzati senza ripristinare la definizione né le copie congelate delle versioni.
+  - [component/administrator/src/Application/EditorialFieldHistory.php#Captures native custom-field values](../component/administrator/src/Application/EditorialFieldHistory.php)
+  - [tests/joomla-editorial.php#EDGE-11: editorial restoration does not roll back native field definitions](../tests/joomla-editorial.php)
+  - [tests/joomla-publication.php#later editorial field changes do not rewrite the frozen course snapshot](../tests/joomla-publication.php)
+- `EDGE-11/criterion_08` — Categoria, livelli e disponibilità sono controllati correntemente, senza concedere diritti storici. Il contesto storico di fruizione continua a controllare livelli e categorie correnti. La fixture prova la revoca nella sessione e il diniego su stati inattivi.
+  - [component/administrator/src/Application/CatalogService.php#private function courseQuery](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-dashboard.php#old actor object cannot bypass current revocation](../tests/joomla-dashboard.php)
+- `EDGE-11/criterion_09` — Gli URL storici rimangono autorizzati e non indicizzabili autonomamente. I percorsi storici sono vincolati all'iscrizione e alla versione assegnata, con controllo corrente e no-store/noindex; le prove HTTP verificano la pagina risultato in SEF/non-SEF e il diniego a ospite e dopo revoca. Finder indicizza schede promozionali correnti.
+  - [component/site/src/Controller/DisplayController.php#Private teaching and editing routes must never enter public search indexes](../component/site/src/Controller/DisplayController.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#private function context](../component/administrator/src/Application/QuizAttemptService.php)
+  - [tests/quiz-attempts-http.py#EDGE-11: historical attempt response is private and not indexable](../tests/quiz-attempts-http.py)
+  - [tests/quiz-attempts-http.py#EDGE-11: revoked historical URL leaks no feedback](../tests/quiz-attempts-http.py)
+  - [tests/dashboard-http.py#CORE-21 private view](../tests/dashboard-http.py)
+  - [tests/joomla-courses-ui.php#Finder index query excludes a restored but unpublished course](../tests/joomla-courses-ui.php)
+- `EDGE-12/criterion_01` — Protezione provider. Il componente rivalida accesso, consenso, provider e sorgente su apertura, rinnovo e salvataggio; rifiuta descrittori di provider/sorgente diversi e grant Stream senza scadenza. Le prove controllate non certificano la disponibilità o la protezione degli account remoti reali.
+  - [component/administrator/src/Application/VideoProgressService.php#A provider cannot change the authorised source](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#public function renew](../component/administrator/src/Application/VideoProgressService.php)
+  - [tests/joomla-cloudflare.php#foreign enrollment makes no provider call](../tests/joomla-cloudflare.php)
+  - [tests/joomla-cloudflare.php#EDGE-14: disabled provider preserves lesson and progress without remote calls or implicit completion](../tests/joomla-cloudflare.php)
+  - [docs/VIDEO.md#Nessun riferimento video](../docs/VIDEO.md)
+- `EDGE-12/criterion_02` — Default Stream: token temporaneo 15 minuti, rinnovo anticipato con nuova verifica autorizzativa. Il provider usa 900 secondi per impostazione iniziale, calcola l’anticipo e il rinnovo torna attraverso il controllo corrente di accesso del componente.
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#token_ttl_seconds](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#renew_after_seconds](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [component/administrator/src/Application/VideoProgressService.php#public function renew](../component/administrator/src/Application/VideoProgressService.php)
+- `EDGE-12/criterion_03` — durata configurabile e dichiarata in diagnostica. La PR #1202 è integrata (merge abc832fae116da55a4a38b2084c9b295fc07db80; CI standard 4/4 verde 46975711971, gate CSV 46975712163). Il provider Stream accetta TTL configurabile da 60 a 3600 secondi e anticipo di rinnovo positivo inferiore al TTL; la diagnostica locale mostra entrambi i valori validati, con messaggi localizzati e senza credenziali o richieste remote. Test automatici coprono default, personalizzazioni, limiti, input non validi e rendering. Il criterio riguarda la durata configurabile del token Stream, non l'equivalenza con provider che non emettono token temporanei. Collaudo con account reale ancora da eseguire.
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#token_ttl_seconds](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [component/administrator/src/Application/ConfigurationDiagnostics.php#tokenLifetimeSeconds](../component/administrator/src/Application/ConfigurationDiagnostics.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#COM_JLMS_CF_LIFETIME_CONFIGURED](../component/administrator/tmpl/dashboard/diagnostics.php)
+  - [tests/doc07-configuration-diagnostics.php#tokenLifetimeSeconds](../tests/doc07-configuration-diagnostics.php)
+  - [tests/doc07-safe-operations.py#COM_JLMS_CF_LIFETIME_CONFIGURED](../tests/doc07-safe-operations.py)
+  - [docs/CLOUDFLARE_STREAM.md#token_ttl_seconds](../docs/CLOUDFLARE_STREAM.md)
+- `EDGE-12/criterion_04` — Non superare una scadenza didattica nota quando il modello di fruizione la rende vincolante. La scadenza nota più vicina tra lezione, edizione e iscrizione limita la richiesta Stream e il rinnovo; il componente respinge descrittori temporanei oltre il limite. I provider privi di grant temporaneo restano soggetti ai controlli didattici del componente.
+  - [component/administrator/src/Application/VideoProgressService.php#Signed Stream grants must have a finite lifetime](../component/administrator/src/Application/VideoProgressService.php)
+  - [tests/joomla-cloudflare.php#EDGE-12: earliest lesson, edition or enrollment deadline bounds provider request and grant](../tests/joomla-cloudflare.php)
+  - [tests/joomla-cloudflare.php#EDGE-12: renewal cannot extend beyond the lesson deadline](../tests/joomla-cloudflare.php)
+  - [docs/CLOUDFLARE_STREAM.md#TTL default15 minuti](../docs/CLOUDFLARE_STREAM.md)
+- `EDGE-12/criterion_05` — Token già emesso e buffer mantengono la validità residua. Il contratto non tenta revoca retroattiva del bearer token o buffer; il rinnovo rivalida accesso e protezioni, il server non attribuisce credito dopo scadenza. Durata residua e buffer effettivi sul provider reale restano collaudo AC-28/29.
+  - [docs/CLOUDFLARE_STREAM.md#validità residua](../docs/CLOUDFLARE_STREAM.md)
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#min($now + $c](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [tests/joomla-cloudflare.php#expired playback replay cannot mutate prior progress](../tests/joomla-cloudflare.php)
+  - [tests/joomla-cloudflare.php#EDGE-12: remote privacy change denies renewal without signing or fallback](../tests/joomla-cloudflare.php)
+- `EDGE-12/criterion_06` — non promettere invalidazione immediata. La guida dichiara esplicitamente la validità residua dopo revoca. Il percorso di rinnovo può negare nuove autorizzazioni e non promette di revocare lato provider il token già consegnato.
+  - [docs/CLOUDFLARE_STREAM.md#validità residua](../docs/CLOUDFLARE_STREAM.md)
+  - [component/administrator/src/Application/VideoProgressService.php#public function renew](../component/administrator/src/Application/VideoProgressService.php)
+- `EDGE-12/criterion_07` — Poster riservati non caricati da endpoint pubblici. I video HTML5 sono serviti da endpoint protetti con controllo di enrollment e storage privato; non sono esposti poster o file attraverso un URL pubblico dello storage.
+  - [docs/HTML5_VIDEO.md#L15-L31](../docs/HTML5_VIDEO.md#L15-L31)
+  - [tests/joomla-video.php#L141-L169](../tests/joomla-video.php#L141-L169)
+  - [tests/html5-http.py#L1-L30](../tests/html5-http.py#L1-L30)
+- `EDGE-12/criterion_08` — Download disabilitato per default. La firma richiede download disattivato; un claim presente diverso da false, anche null, viene rifiutato.
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#'downloadable' => false](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#array_key_exists('downloadable', $claims)](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [tests/cloudflare.php#null-download](../tests/cloudflare.php)
+- `EDGE-12/criterion_09` — Configurazione errata di dominio/privacy produce errore distinto, non ripiego a link pubblico o provider alternativo. Privacy, origini e dominio HLS sono validati prima della firma, con errori distinti e nessun ripiego; l'apertura/rinnovo su provider assente resta negata. Error mapping browser controllato, nessuna verifica live dichiarata.
+  - [tests/cloudflare.php#unsafe origins stop before signing](../tests/cloudflare.php)
+  - [tests/cloudflare.php#invalid playback domain or metadata stop before signing](../tests/cloudflare.php)
+  - [tests/joomla-cloudflare.php#EDGE-12: remote privacy change denies renewal without signing or fallback](../tests/joomla-cloudflare.php)
+  - [tests/joomla-cloudflare.php#EDGE-12: mismatched playback host blocks renewal before signing](../tests/joomla-cloudflare.php)
+  - [tests/video-provider-errors.mjs#PrivacyError](../tests/video-provider-errors.mjs)
+- `EDGE-13/criterion_01` — Iscrizione e identità. L'iscrizione è legata all'ID account Joomla e il servizio verifica identità e diritto corrente prima di ammettere o restituire i dati.
+  - [docs/PREASSIGNMENT.md#L1-L25](../docs/PREASSIGNMENT.md#L1-L25)
+  - [component/administrator/src/Application/ManualEnrollmentService.php#L1-L25](../component/administrator/src/Application/ManualEnrollmentService.php#L1-L25)
+  - [tests/joomla-preassignment.php#L1-L25](../tests/joomla-preassignment.php#L1-L25)
+- `EDGE-13/criterion_02` — Per il primo avvio selezionare la versione pubblicata corrente. L’avvio determina la versione da current_version_id e l’edizione della versione, poi ricontrolla ambito e stato nella transazione.
+  - [component/administrator/src/Application/LearningService.php#public function start](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#current_version_id](../component/administrator/src/Application/LearningService.php)
+- `EDGE-13/criterion_03` — Duplicazioni concorrenti restituiscono la stessa iscrizione. L'ammissione serializza i duplicati concorrenti sul lock dell'edizione e riusa la stessa iscrizione invece di crearne una seconda; il test usa due processi sincronizzati.
+  - [docs/PREASSIGNMENT.md#L1-L25](../docs/PREASSIGNMENT.md#L1-L25)
+  - [component/administrator/src/Application/ManualEnrollmentService.php#L1-L25](../component/administrator/src/Application/ManualEnrollmentService.php#L1-L25)
+  - [tests/joomla-preassignment.php#L1-L25](../tests/joomla-preassignment.php#L1-L25)
+- `EDGE-13/criterion_04` — Un'iscrizione manuale/import può preassegnare il corso a un utente senza livello, ma non abilitarlo alla fruizione: mostrare l'avviso. La preassegnazione è esplicita e può salvare un’iscrizione senza livello; il contesto dello studente applica ancora il livello. La procedura mostra l’avviso.
+  - [component/administrator/src/Application/ManualEnrollmentService.php#public function editor](../component/administrator/src/Application/ManualEnrollmentService.php)
+  - [component/administrator/src/Application/ManualEnrollmentService.php#lack of a viewing level](../component/administrator/src/Application/ManualEnrollmentService.php)
+  - [component/administrator/src/Application/LearningService.php#private function enrolledCourse](../component/administrator/src/Application/LearningService.php)
+- `EDGE-13/criterion_05` — Il LMS non aggiunge gruppi commerciali. I servizi di lifecycle operano sull'iscrizione e dichiarano di non assegnare gruppi Joomla; i test verificano lo stato del corso senza introdurre livelli commerciali.
+  - [component/administrator/src/Application/EnrollmentStateService.php#L1-L25](../component/administrator/src/Application/EnrollmentStateService.php#L1-L25)
+  - [docs/ENROLLMENT_ROSTER.md#L7-L9](../docs/ENROLLMENT_ROSTER.md#L7-L9)
+  - [docs/MANUAL_ENROLLMENT.md#L3-L15](../docs/MANUAL_ENROLLMENT.md#L3-L15)
+- `EDGE-13/criterion_06` — Account ricreato con stessa email non eredita lo storico. La fixture Joomla elimina e ricrea un account con la stessa email, verificando nuovo ID, assenza di subject/iscrizioni/storico/attestati, diniego dell'URL precedente e nuovo subject con zero progresso. Identità e accesso dipendono dall'ID, mai dall'email.
+  - [tests/joomla-preassignment.php#EDGE-13: same email creates a distinct Joomla identity](../tests/joomla-preassignment.php)
+  - [tests/joomla-preassignment.php#EDGE-13: recreated account inherits no subject, enrollment, dashboard history or certificates](../tests/joomla-preassignment.php)
+  - [tests/joomla-preassignment.php#EDGE-13: recreated identity cannot open old enrollment](../tests/joomla-preassignment.php)
+  - [tests/joomla-preassignment.php#EDGE-13: new admission uses a distinct subject and zero progress](../tests/joomla-preassignment.php)
+  - [component/administrator/src/Application/CertificateService.php#e.user_id = :user](../component/administrator/src/Application/CertificateService.php)
+- `EDGE-13/criterion_07` — trasferimenti fra identità sono fuori perimetro e non avvengono tramite import. Import massivo e trasferimenti tra identità non appartengono alla 1.0.0 approvata; il comando singolo lega l'hash all'ID Joomla e un replay cambiato viene negato. Non è introdotto alcun nuovo canale d'importazione.
+  - [docs/RELEASE_SCOPE.md#importazioni massive](../docs/RELEASE_SCOPE.md)
+  - [component/administrator/src/Application/ManualEnrollmentService.php#'user' => $user](../component/administrator/src/Application/ManualEnrollmentService.php)
+  - [tests/joomla-preassignment.php#EDGE-13: receipt cannot transfer identities](../tests/joomla-preassignment.php)
+  - [docs/PREASSIGNMENT.md#Account ricreato](../docs/PREASSIGNMENT.md)
+- `EDGE-14/criterion_01` — Rimozione delle configurazioni. La rimozione di riferimenti nativi e provider non trasforma l'accesso in Public, non elimina sorgenti o storia; l'upgrade e la rimozione del pacchetto in fixture preservano dati didattici e riferimenti video. Il perimetro non promette preservazione di estensioni terze.
+  - [component/administrator/src/Application/ConfigurationDiagnostics.php#public static function courseReferences](../component/administrator/src/Application/ConfigurationDiagnostics.php)
+  - [tests/joomla-learning.php#EDGE-14: deleted catalogue level blocks enrolled classroom without public fallback](../tests/joomla-learning.php)
+  - [tests/joomla-provider-lifecycle.php#uninstall retains video references and progress](../tests/joomla-provider-lifecycle.php)
+  - [component/script.php#Deliberately retain learning data and blobs](../component/script.php)
+- `EDGE-14/criterion_02` — Livello Joomla eliminato o categoria mancante: nessun fallback a Public. Le query richiedono categoria esistente e livello valido/autorizzato. Il percorso di assegnazione verifica esplicitamente i livelli Joomla e le categorie ascendenti.
+  - [component/administrator/src/Application/CatalogService.php#private function courseQuery](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/ManualEnrollmentService.php#private function assignmentCourse](../component/administrator/src/Application/ManualEnrollmentService.php)
+- `EDGE-14/criterion_03` — corso non fruibile con avviso amministrativo. Catalogo e aula richiedono riferimenti a livelli e categoria esistenti, anche per gli iscritti; diagnostica locale mostra avviso fisso senza identificativi o dati privati. Il ripristino esplicito conserva la storia.
+  - [component/administrator/src/Application/CatalogService.php#A deleted native level is invalid configuration](../component/administrator/src/Application/CatalogService.php)
+  - [component/administrator/src/Application/ConfigurationDiagnostics.php#public static function courseReferences](../component/administrator/src/Application/ConfigurationDiagnostics.php)
+  - [component/administrator/src/View/Dashboard/HtmlView.php#ConfigurationDiagnostics::courseReferences(](../component/administrator/src/View/Dashboard/HtmlView.php)
+  - [tests/joomla-learning.php#EDGE-14: removed viewing level produces administrative configuration warning](../tests/joomla-learning.php)
+  - [tests/joomla-learning.php#EDGE-14: wrong category reference produces administrative configuration warning](../tests/joomla-learning.php)
+- `EDGE-14/criterion_04` — Provider disabilitato non cancella i video né consente completamenti manuali impliciti. La fixture di registry senza provider nega playback, rinnovo e progressi; la lezione a copertura non può essere completata manualmente. L'upgrade/disinstallazione nativi non cancellano riferimenti e progressi; la regola manuale configurata esplicitamente resta distinta.
+  - [component/administrator/src/Application/VideoProgressService.php#private function context](../component/administrator/src/Application/VideoProgressService.php)
+  - [tests/joomla-cloudflare.php#EDGE-14: disabled provider preserves lesson and progress without remote calls or implicit completion](../tests/joomla-cloudflare.php)
+  - [tests/joomla-provider-lifecycle.php#installed but disabled](../tests/joomla-provider-lifecycle.php)
+  - [tests/joomla-provider-lifecycle.php#video source references and progress retained](../tests/joomla-provider-lifecycle.php)
+  - [docs/VIDEO.md#Con regola `manual`](../docs/VIDEO.md)
+- `EDGE-14/criterion_05` — Modello attestato usato non eliminabile senza conservare gli snapshot già emessi. Il modello usato è protetto dalla FK RESTRICT; la fixture di eliminazione negata verifica la conservazione dello snapshot del documento già emesso, e il rendering usa lo snapshot, non il modello corrente.
+  - [component/administrator/sql/install.mysql.utf8mb4.sql#FOREIGN KEY (`template_id`) REFERENCES `#__jlms_certificate_templates` (`id`) ON DELETE RESTRICT](../component/administrator/sql/install.mysql.utf8mb4.sql)
+  - [tests/joomla-dashboard.php#EDGE-14: referenced certificate template cannot be physically deleted](../tests/joomla-dashboard.php)
+  - [tests/joomla-dashboard.php#EDGE-14: denied template deletion preserves issued template snapshot](../tests/joomla-dashboard.php)
+  - [component/administrator/src/Application/CertificateService.php#template_snapshot_json](../component/administrator/src/Application/CertificateService.php)
+- `EDGE-14/criterion_06` — Un aggiornamento del pacchetto conserva template email personalizzati, permessi, file di override e identificatori dei documenti. Il test di upgrade nativo disposable confronta il modello email personalizzato, asset e regole ACL, record attestati/documenti e digest del file override. Rimangono da provare le personalizzazioni dell'installazione reale.
+  - [tests/joomla-provider-lifecycle.php#EDGE-14: upgrade retains custom mail content, ACL rules and issued document identifiers/snapshots](../tests/joomla-provider-lifecycle.php)
+  - [tests/joomla-provider-lifecycle.php#template override retained](../tests/joomla-provider-lifecycle.php)
+  - [tests/joomla-dashboard.php#issued certificate identity and ownership survive package upgrade](../tests/joomla-dashboard.php)
+  - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#ensureRegistered](../component/administrator/src/Infrastructure/MailTemplateInstaller.php)
+- `DAT-01/criterion_02` — Verificare titolo vuoto, spazi, limite 255. Il controllo server normalizza gli spazi esterni, rifiuta titoli vuoti e misura la lunghezza in caratteri prima della scrittura. Il form imposta lo stesso limite.
+  - [component/administrator/src/Table/CourseTable.php#$this->title = trim](../component/administrator/src/Table/CourseTable.php)
+  - [component/administrator/forms/course.xml#name="title"](../component/administrator/forms/course.xml)
+- `DAT-01/criterion_03` — descrizione breve 500. Il modello rifiuta un riepilogo nuovo o modificato oltre 500 caratteri. La fixture accetta 500 caratteri Unicode e rifiuta 501 senza incremento della revisione.
+  - [component/administrator/src/Model/CourseModel.php#::strlen($summary) > 500](../component/administrator/src/Model/CourseModel.php)
+  - [tests/joomla-editor-access.php#500 Unicode characters accepted](../tests/joomla-editor-access.php)
+  - [tests/joomla-editor-access.php#501 characters rejected](../tests/joomla-editor-access.php)
+- `DAT-01/criterion_04` — durate positive. Il metodo didattico consente valore assente dove previsto, ma rifiuta durata dichiarata al di sotto di un secondo o oltre otto ore. Il valore stimato della presentazione usa la validazione di intero positivo.
+  - [component/administrator/src/Application/CurriculumService.php#public static function duration](../component/administrator/src/Application/CurriculumService.php)
+  - [component/administrator/src/Application/CoursePresentation.php#DecimalId::parse](../component/administrator/src/Application/CoursePresentation.php)
+- `DAT-01/criterion_05` — alias duplicato. Il controllo normalizza l’alias e cerca un altro record con lo stesso valore nella medesima categoria e lingua. Il test verifica anche il riuso in altra categoria.
+  - [component/administrator/src/Table/CourseTable.php#alias = :alias](../component/administrator/src/Table/CourseTable.php)
+  - [tests/joomla-editor-access.php#Duplicate normalized alias rejected](../tests/joomla-editor-access.php)
+- `DAT-01/criterion_06` — lingua/categoria/accesso inesistenti. Il controllo della tabella valida la lingua rispetto a Joomla, la categoria rispetto all’estensione e entrambi i livelli di accesso rispetto ai livelli esistenti.
+  - [component/administrator/src/Table/CourseTable.php#lang_code](../component/administrator/src/Table/CourseTable.php)
+  - [component/administrator/src/Table/CourseTable.php#published<>-2](../component/administrator/src/Table/CourseTable.php)
+  - [component/administrator/src/Table/CourseTable.php#['catalog_access', 'content_access']](../component/administrator/src/Table/CourseTable.php)
+- `DAT-01/criterion_07` — date invertite. La fusione del calendario valida separatamente le finestre editoriale e didattica e rifiuta date finali precedenti o uguali all’inizio.
+  - [component/administrator/src/Application/CourseSchedule.php#private static function validate](../component/administrator/src/Application/CourseSchedule.php)
+  - [component/administrator/src/Application/CourseSchedule.php#public static function merge](../component/administrator/src/Application/CourseSchedule.php)
+- `DAT-01/criterion_08` — I limiti non troncano silenziosamente. I limiti dei campi e delle collezioni sono validati dal server; superamenti non sono troncati silenziosamente e vengono restituiti come errori controllati.
+  - [component/administrator/src/Application/CurriculumService.php#L1-L25](../component/administrator/src/Application/CurriculumService.php#L1-L25)
+  - [tests/run.php#L1-L25](../tests/run.php#L1-L25)
+  - [docs/AUTHORING.md#L1-L20](../docs/AUTHORING.md#L1-L20)
+- `DAT-01/criterion_09` — Le descrizioni sono sanificate secondo configurazione Joomla. Il modello passa le descrizioni al filtro Joomla, poi applica la politica HTML della presentazione prima di serializzare.
+  - [component/administrator/src/Model/CourseModel.php#ComponentHelper::filterText](../component/administrator/src/Model/CourseModel.php)
+  - [component/administrator/src/Application/CoursePresentation.php#public static function merge](../component/administrator/src/Application/CoursePresentation.php)
+- `DAT-02/criterion_01` — Validare appartenenza univoca modulo/versione e lezione/modulo, ordine senza perdita di elementi, dipendenze disponibili e assenza di cicli. Il servizio vincola modulo e lezione alla bozza, impone che il riordino contenga tutti e soli gli ID attuali e rifiuta dipendenze fuori versione e cicli. La fruizione verifica i prerequisiti e la raggiungibilità temporale.
+  - [component/administrator/src/Application/CurriculumService.php#public function saveLesson](../component/administrator/src/Application/CurriculumService.php)
+  - [component/administrator/src/Application/CurriculumService.php#private function savePrerequisites](../component/administrator/src/Application/CurriculumService.php)
+  - [component/administrator/src/Application/CurriculumService.php#public function saveOrder](../component/administrator/src/Application/CurriculumService.php)
+  - [component/administrator/src/Application/LearningService.php#public function assertEnrollmentScheduleReachable](../component/administrator/src/Application/LearningService.php)
+- `DAT-02/criterion_02` — La duplicazione crea contenuti in bozza e nuovi ID, non iscrizioni, tentativi, attestati o diritti. La duplicazione crea nuovi ID per corso, versione, moduli e lezioni. La versione copiata torna in bozza. Il servizio copia struttura, definizioni quiz e allegati autorizzati, senza copiare tentativi, iscrizioni, attestati o regole ACL dell’asset di origine.
+  - [component/administrator/src/Model/CourseModel.php#public function duplicate](../component/administrator/src/Model/CourseModel.php)
+  - [component/administrator/src/Application/CourseVersionCopy.php#public function copy](../component/administrator/src/Application/CourseVersionCopy.php)
+  - [component/administrator/src/Application/CourseVersionCopy.php#private function nodes](../component/administrator/src/Application/CourseVersionCopy.php)
+- `DAT-04/criterion_01` — Validare provider e formato della sorgente prima della pubblicazione. Prima della pubblicazione, il servizio valida provider, sorgente e formato; gli upload materiali validano MIME, limiti e stato di scansione.
+  - [docs/MATERIALS.md#L32-L36](../docs/MATERIALS.md#L32-L36)
+  - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
+  - [tests/material-policy.php#L1-L25](../tests/material-policy.php#L1-L25)
+- `DAT-04/criterion_02` — Validare percorsi, MIME e dimensioni upload dei materiali core. L’upload accetta soltanto file ricevuti da PHP. Lo storage verifica limite e tipo del file, rifiuta sorgenti non regolari o link e genera la chiave di storage indipendentemente dal nome in input.
+  - [component/administrator/src/Application/MaterialService.php#is_uploaded_file](../component/administrator/src/Application/MaterialService.php)
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#MaterialFilePolicy::inspect](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+- `DAT-04/criterion_03` — Gli errori di risorse/provider sono espliciti e non producono accesso pubblico accidentale. Gli errori di storage/provider sono espliciti e il flusso si chiude in modo sicuro senza rendere pubblici asset o link di ripiego.
+  - [docs/MATERIALS.md#L23-L29](../docs/MATERIALS.md#L23-L29)
+  - [component/administrator/src/Application/MaterialService.php#L389-L444](../component/administrator/src/Application/MaterialService.php#L389-L444)
+  - [tests/material-policy.php#L1-L25](../tests/material-policy.php#L1-L25)
+- `DAT-08/criterion_04` — i corsi senza test o attestato non richiedono parametri di funzioni disattivate. Corsi senza quiz o attestato non richiedono l'attivazione di quelle funzioni opzionali; i gate sono applicati alla pubblicazione soltanto quando la funzione è selezionata.
+  - [docs/QUIZ_RUNTIME.md#L3-L7](../docs/QUIZ_RUNTIME.md#L3-L7)
+  - [docs/CERTIFICATES_1.0.0.md#L20-L22](../docs/CERTIFICATES_1.0.0.md#L20-L22)
+  - [docs/PUBLICATION.md#L54-L54](../docs/PUBLICATION.md#L54-L54)
+- `REL-03/criterion_03` — La documentazione è parte della verifica, non un'attività facoltativa successiva. Il processo pre-release include un gate documentale con walkthrough, revisione tecnica, verifiche di accessibilità e copertura IT/EN.
+  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
+  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#Criteri di qualità verificabili](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
+- `REL-04/criterion_03` — Estensione abbonamenti: assegnazione/revoca gruppi e flussi commerciali. Le responsabilità di abbonamento e assegnazione dei gruppi sono esplicitamente attribuite all’estensione commerciale. Il scope esclude il commercio dal prodotto.
+  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#REL-04](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
+  - [docs/RELEASE_SCOPE.md#prima versione stabile](../docs/RELEASE_SCOPE.md)
+- `REL-04/criterion_04` — Gestore sito: configurazione ambientale, informative/consensi e conservazione. La guida operativa attribuisce configurazione dei provider, CMP e classificazione delle tecnologie al gestore. Il piano privacy assegna la policy al titolare del sito.
+  - [docs/PRIVACY_COOKIES.md#Configurazione del consenso video](../docs/PRIVACY_COOKIES.md)
+  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#titolare del sito](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md)
+- `REL-04/criterion_05` — Provider video: disponibilità e distribuzione secondo contratto. Il contratto distingue la distribuzione a carico del provider da policy, persistenza e completamento a carico del componente LMS.
+  - [docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md#1.3 Contratto del player](../docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md)
+  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#REL-04](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
+- `PVD-02/criterion_07` — Operazioni comuni: descrizione, capacita, normalizzazione/validazione sorgente, metadati, descrittore playback e asset frontend. L’interfaccia pubblica tipizzata dichiara tutte e sette le operazioni. La factory può restituire soltanto oggetti conformi con chiave e major coerenti.
+  - [libraries/jlms/src/Video/VideoProviderInterface.php#public function getDescriptor](../libraries/jlms/src/Video/VideoProviderInterface.php)
+  - [libraries/jlms/src/Video/VideoProviderInterface.php#public function getFrontendAdapterAsset](../libraries/jlms/src/Video/VideoProviderInterface.php)
+  - [libraries/jlms/src/Video/VideoProviderRegistry.php#instanceof VideoProviderInterface](../libraries/jlms/src/Video/VideoProviderRegistry.php)
+- `PVD-02/criterion_08` — Contratto dettagliato nell'allegato Servizi_endpoint_LMS_Joomla_1.0.md. L’allegato descrive registrazione, input, output e responsabilità delle sette operazioni, più il contratto browser e la distinzione fra token e segreti.
+  - [docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md#1.2 Registrazione e contratto PHP](../docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md)
+  - [docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md#1.3 Contratto del player nel browser](../docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md)
+- `PVD-03/criterion_01` — Player uniforme. Il player dell’aula riceve una sessione dal componente e carica l’adapter indicato. Il frontend gestisce montaggio e telemetria attraverso lo stesso ciclo di vita.
+  - [component/media/js/video.js#const grant = await this.request](../component/media/js/video.js)
+  - [component/media/js/video.js#const player = await adapter.create](../component/media/js/video.js)
+- `PVD-03/criterion_02` — Eventi player normalizzati e distruzione ordinata al cambio lezione/consenso. Il player inoltra gli eventi normalizzati all’unico gestore e distrugge le istanze in stop e durante i cambi di generazione. Consenso e uscita dalla pagina usano questo ciclo.
+  - [component/media/js/video.js#handleAdapterEvent](../component/media/js/video.js)
+  - [component/media/js/video.js#jlms:consent-changed](../component/media/js/video.js)
+  - [component/media/js/video.js#try { await player?.destroy()](../component/media/js/video.js)
+- `PVD-03/criterion_03` — Il nucleo mantiene le regole di copertura, salvataggio e completamento. Il servizio del componente aggrega gli intervalli, applica la soglia dello snapshot didattico e aggiorna lezioni e corso nella stessa transazione.
+  - [component/administrator/src/Application/VideoProgressService.php#VideoTelemetry::consume](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#Coverage::isComplete](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#newCourseCompletion](../component/administrator/src/Application/VideoProgressService.php)
+- `PVD-03/criterion_04` — L'adapter dichiara le capacita effettive della sorgente. L’interfaccia richiede capacità per sorgente. Il descrittore di riproduzione riporta quelle effettive e il servizio verifica entrambe le dichiarazioni per le lezioni tracciate.
+  - [libraries/jlms/src/Video/VideoProviderInterface.php#public function getCapabilities](../libraries/jlms/src/Video/VideoProviderInterface.php)
+  - [component/administrator/src/Application/VideoProgressService.php#$actual = $descriptor->capabilities](../component/administrator/src/Application/VideoProgressService.php)
+- `PVD-03/criterion_05` — una regola non supportata non puo essere pubblicata. La pubblicazione con tracciamento rifiuta provider non configurati o privi di posizione, durata o seek. La consultazione è trattata come modalità distinta.
+  - [component/administrator/src/Application/PublicationService.php#COM_JLMS_VIDEO_EDITOR_CONFIG_REQUIRED](../component/administrator/src/Application/PublicationService.php)
+  - [component/administrator/src/Application/PublicationService.php#$capabilities = $provider->getCapabilities](../component/administrator/src/Application/PublicationService.php)
+- `PVD-03/criterion_06` — Nessuna chiamata remota a ogni evento di progresso. Gli eventi vengono accodati nel browser e inviati in batch. Il salvataggio valida il contesto e aggiorna la copertura localmente. La creazione remota del descrittore appartiene a playback e rinnovo.
+  - [component/media/js/video.js#this.queue.push(event)](../component/media/js/video.js)
+  - [component/administrator/src/Application/VideoProgressService.php#public function save](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#public function renew](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#Remote work is always outside](../component/administrator/src/Application/VideoProgressService.php)
+- `PVD-04/criterion_02` — AccessPolicyService verifica l'accesso prima del plugin. Il controllo di proprietà dell’iscrizione, accesso corrente, versione, finestra e prerequisiti precede la selezione e l’invocazione del provider.
+  - [component/administrator/src/Application/VideoProgressService.php#private function context](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/LearningService.php#public function videoContext](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+- `PVD-04/criterion_03` — Il provider non assegna livelli, voti o attestati. Il contratto dei provider riguarda riproduzione e metadati; voti, livelli e attestati sono assegnati dai servizi core, non dall'adapter video.
+  - [docs/VIDEO.md#L43-L53](../docs/VIDEO.md#L43-L53)
+  - [libraries/jlms/src/Video/VideoProviderInterface.php#L1-L16](../libraries/jlms/src/Video/VideoProviderInterface.php#L1-L16)
+  - [component/administrator/src/Application/VideoProgressService.php#L1-L25](../component/administrator/src/Application/VideoProgressService.php#L1-L25)
+- `PVD-04/criterion_04` — Parametri API server separati dai token playback temporanei restituibili al browser. Il provider Stream risolve il riferimento al segreto sul server per l’header dell’API. Il descrittore browser contiene dominio, token temporaneo e opzioni player.
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#Bearer ](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#$options =](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php#EnvironmentSecretProvider](../plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php)
+- `PVD-05/criterion_01` — Provider disabilitato o non configurato produce errore controllato. Una chiave assente dal registro e un descrittore non configurato convergono entrambi in errore controllato di indisponibilità prima di creare la sessione.
+  - [libraries/jlms/src/Video/VideoProviderRegistry.php#PROVIDER_UNAVAILABLE](../libraries/jlms/src/Video/VideoProviderRegistry.php)
+  - [component/administrator/src/Application/VideoProgressService.php#private function context](../component/administrator/src/Application/VideoProgressService.php)
+- `PVD-06/criterion_02` — Progressi e completamento usano le interfacce comuni senza dipendenze dal provider. Il provider fornisce descrittore e capacità. Copertura, soglie ed esito di completamento usano telemetria e regole comuni nel servizio centrale.
+  - [libraries/jlms/src/Video/VideoProviderInterface.php#public function createPlaybackDescriptor](../libraries/jlms/src/Video/VideoProviderInterface.php)
+  - [component/administrator/src/Application/VideoProgressService.php#VideoTelemetry::consume](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#Coverage::isComplete](../component/administrator/src/Application/VideoProgressService.php)
+- `PVD-06/criterion_03` — Incompatibilità di versione o capacità vengono rifiutate in modo esplicito. Il registro rifiuta major incompatibili o factory incongrue. Il servizio rifiuta le capacità richieste mancanti sia prima sia dopo la creazione del descrittore.
+  - [libraries/jlms/src/Video/VideoProviderRegistry.php#PROVIDER_CONTRACT_MISMATCH](../libraries/jlms/src/Video/VideoProviderRegistry.php)
+  - [component/administrator/src/Application/VideoProgressService.php#$actual = $descriptor->capabilities](../component/administrator/src/Application/VideoProgressService.php)
+- `HTTP-01/criterion_01` — I task HTTP core della matrice RELEASE_SCOPE_MATRIX.md sono documentati e raggiungibili. Censimento eseguibile dei 120 task effettivi nei 37 controller, classificazione disgiunta e confronto esatto con allowlist SEC-P1; raggiungibilità del dispatch verificata con richieste reali e regressioni per famiglia. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/http-core-contracts.py#assert set.union(*groups) == actual](../tests/http-core-contracts.py)
+  - [tests/http-smoke.py#http_core_contract_probes](../tests/http-smoke.py)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md### Inventario effettivo e confine](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+- `HTTP-01/criterion_02` — Le richieste dirette rispettano autenticazione e autorizzazione per oggetto. Accesso corrente e controllo oggetto separati dal trasporto: regressioni di ownership e revoca in sessione, ACL per corso, rifiuto cross-course di materiali e replay amministrativo revocato. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/learning-http.py#group_revocation_same_session](../tests/learning-http.py)
+  - [tests/joomla-learning.php#current group revocation overrides cached identity](../tests/joomla-learning.php)
+  - [tests/joomla-manual-enrollment.php#revoked operator cannot replay](../tests/joomla-manual-enrollment.php)
+  - [tests/materials-http.py#download.rsplit('&id=',1)[0]+'&id='+str(foreign_id)](../tests/materials-http.py)
+  - [tests/http-smoke.py#Delegated restore and publish leave denied sibling intact](../tests/http-smoke.py)
+- `HTTP-01/criterion_03` — I metodi e codici di errore sono coerenti con il trasporto Joomla MVC. Matrice trasversale dei metodi e degli stati 403/404/405; errori JSON con codice controllato e correlazione, convenzioni native per HTML e file. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/http-core-contracts.py#assert status == expected](../tests/http-core-contracts.py)
+  - [tests/http-core-contracts.py#HTTP error correlation must be fresh](../tests/http-core-contracts.py)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md### Errori, cache e protezione](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+- `HTTP-02/criterion_01` — Trasporto Joomla. Trasporto MVC integrato con factory, dispatcher e sessione Joomla. Il gate censisce i task e verifica che le famiglie abbiano regressioni installate nella CI. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [component/administrator/services/provider.php#ComponentDispatcherFactory](../component/administrator/services/provider.php)
+  - [tests/http-core-contracts.py#Missing installed regression:](../tests/http-core-contracts.py)
+  - [tests/http-smoke.py#http_core_contract_probes](../tests/http-smoke.py)
+- `HTTP-02/criterion_02` — Nel rilascio 1 le azioni browser usano controller MVC site/backend del componente, con task dichiarati e formato JSON o raw. Le azioni browser passano dal dispatcher Joomla e dai controller site/backend. I task video mostrano risposta JSON, mentre l’endpoint PDF usa la consegna raw.
+  - [component/site/src/Controller/VideoController.php#public function execute](../component/site/src/Controller/VideoController.php)
+  - [component/site/src/Controller/CertificateController.php#MaterialDownload::send](../component/site/src/Controller/CertificateController.php)
+  - [component/administrator/services/provider.php#ComponentDispatcherFactory](../component/administrator/services/provider.php)
+- `HTTP-02/criterion_03` — API REST per applicazioni esterne restano differite e si integreranno nei Web Services core. La superficie Web Services esterna ha un piano separato. I flussi del rilascio usano gli entry point MVC del componente.
+  - [docs/HEADLESS_API_RELEASE3_ROADMAP.md#Suddivisione incrementale del rilascio 3](../docs/HEADLESS_API_RELEASE3_ROADMAP.md)
+  - [docs/LEARNING.md#Superficie MVC](../docs/LEARNING.md)
+- `HTTP-02/criterion_04` — Il catalogo delle azioni non introduce gateway pagamento, servizi account paralleli o un cron pubblico. Catalogo effettivo senza API esterna, account paralleli, pagamento o cron pubblico; plugin e task Scheduler censiti dal gate SEC-P1, perimetro Web Services differito. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#Non è introdotto alcun nuovo endpoint REST, account, gateway pagamento o cron pubblico.](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+  - [tests/http-core-contracts.py#assert set.union(*groups) == actual](../tests/http-core-contracts.py)
+  - [tests/sec-p1-cross-surface-gate.py#SEC-P1 plugin/task/media review gate](../tests/sec-p1-cross-surface-gate.py)
+- `HTTP-03/criterion_01` — Metodi e policy. Policy per task riconciliata con le allowlist; controllo di metodo, CSRF, dispatch, cache e stato persistito delle richieste negate. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/http-core-contracts.py#assert set.union(*groups) == actual](../tests/http-core-contracts.py)
+  - [tests/http-core-contracts.py#assert status == expected](../tests/http-core-contracts.py)
+  - [tests/http-core-contracts.py#HTTP rejected requests changed persisted JD Learn state](../tests/http-core-contracts.py)
+- `HTTP-03/criterion_02` — GET per letture, POST per azioni/mutazioni nel trasporto MVC, sessione Joomla, permessi backend e CSRF su POST. 96 azioni POST, 13 letture/link, un task a doppio metodo e 10 azioni native Joomla; rifiuti di metodo e CSRF verificati sul dispatch reale. Eccezioni editoriali e consenso monouso documentate; nessuna mutazione didattica GET. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#| 96 task di azione |](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+  - [tests/http-core-contracts.py#check_probe(client, task, "POST", 403)](../tests/http-core-contracts.py)
+  - [tests/http-core-contracts.py#check_probe(client, task, "GET", 405)](../tests/http-core-contracts.py)
+  - [tests/sec-p1-controller-gates.py#missing explicit CSRF guard](../tests/sec-p1-controller-gates.py)
+- `HTTP-03/criterion_03` — Tutti gli endpoint controllano oggetto e accesso correnti. Revisione del perimetro core con i gate di dispatch, servizi applicativi e regressioni di autorizzazione corrente, scoping per oggetto e revoca; il controllo negativo di trasporto non sostituisce le prove ACL specifiche. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/learning-http.py#group_revocation_same_session](../tests/learning-http.py)
+  - [tests/joomla-learning.php#viewing-level revocation blocks completion replay before any write](../tests/joomla-learning.php)
+  - [tests/http-smoke.py#Delegated restore and publish leave denied sibling intact](../tests/http-smoke.py)
+  - [tests/materials-http.py#download.rsplit('&id=',1)[0]+'&id='+str(foreign_id)](../tests/materials-http.py)
+  - [tests/joomla-manual-enrollment.php#revoked operator cannot replay](../tests/joomla-manual-enrollment.php)
+- `HTTP-03/criterion_04` — GET non modifica voti, iscrizioni o completamenti. GET quiz.state non materializza più la scadenza; confronto di tentativo e iscrizione prima/dopo la lettura, POST protetto e worker per la transizione; confronto delle impronte DB per richieste negate. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/joomla-quiz-deadline.php#HTTP-03 expired attempt GET state is read-only](../tests/joomla-quiz-deadline.php)
+  - [tests/http-core-contracts.py#HTTP rejected requests changed persisted JD Learn state](../tests/http-core-contracts.py)
+  - [docs/QUIZ_RUNTIME.md#GET è di sola lettura](../docs/QUIZ_RUNTIME.md)
+- `HTTP-03/criterion_05` — Errori con stato HTTP, codice applicativo e correlazione senza informazioni riservate. Errori dei sette handler JSON con schema ridotto code/request_id, identificativi freschi e status HTTP coerenti; risposte HTML/raw con convenzioni Joomla, redazione eccezioni. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/http-core-contracts.py#HTTP error correlation must be fresh](../tests/http-core-contracts.py)
+  - [tests/http-core-contracts.py#assert status == expected](../tests/http-core-contracts.py)
+  - [tests/learning-http.py#HTTP-03/05 JSON error exposes only code and opaque server correlation ID](../tests/learning-http.py)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md### Errori, cache e protezione](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+- `HTTP-03/criterion_06` — Dati personali e token non in cache condivisa. No-store verificato per le richieste della matrice, prima del dispatch amministrativo, e per i download protetti. Configurazioni di cache e reverse proxy effettivi restano collaudo. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/http-core-contracts.py#HTTP cache policy:](../tests/http-core-contracts.py)
+  - [tests/materials-http.py#Protected response headers applied](../tests/materials-http.py)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#Dispatch amministrativi e site impostano private, no-store](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+- `HTTP-04/criterion_01` — Le azioni HTTP core mantengono idempotenza dove richiesta. Replay idempotenti in quiz e video, ammissione ripetuta, settlement esplicito di scadenza idempotente e revoca che prevale sul replay. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/joomla-learning.php#HTTP-04 later admission reuses the concurrent result](../tests/joomla-learning.php)
+  - [tests/joomla-video.php#identical batch replay](../tests/joomla-video.php)
+  - [tests/quiz-attempts-http.py#HTTP submit replay idempotent](../tests/quiz-attempts-http.py)
+  - [tests/joomla-quiz-deadline.php#HTTP-04 explicit expiry settlement is idempotent](../tests/joomla-quiz-deadline.php)
+  - [tests/joomla-manual-enrollment.php#revoked operator cannot replay](../tests/joomla-manual-enrollment.php)
+  - [component/administrator/src/Application/LearningService.php#private function transaction](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#public function state(](../component/administrator/src/Application/QuizAttemptService.php)
+- `HTTP-04/criterion_02` — Scritture concorrenti non creano iscrizioni o progressi duplicati. Race della prima ammissione con chiavi indipendenti e completamenti concorrenti senza duplicazioni; capacità edizione verificata da due processi. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/joomla-learning.php#HTTP-04 concurrent admission returns one enrollment across independent keys](../tests/joomla-learning.php)
+  - [tests/joomla-learning.php#concurrent duplicate completion counts once and rounds down](../tests/joomla-learning.php)
+  - [tests/joomla-manual-enrollment.php#simultaneous capacity boundary cannot overbook](../tests/joomla-manual-enrollment.php)
+  - [component/administrator/src/Application/LearningService.php#First transactional read: same serialization point as manual admission.](../component/administrator/src/Application/LearningService.php)
+- `HTTP-04/criterion_03` — Errori e retry preservano lo stato consistente dell'oggetto. Rollback su chiave conflittuale e fallimento audit, consistenza delle mutazioni ritentate e assenza di variazioni persistite sulle richieste negate. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/joomla-learning.php#conflicting start rolls back new enrollment](../tests/joomla-learning.php)
+  - [tests/joomla-manual-enrollment.php#audit failure rolls back subject enrollment and receipt](../tests/joomla-manual-enrollment.php)
+  - [tests/http-core-contracts.py#HTTP rejected requests changed persisted JD Learn state](../tests/http-core-contracts.py)
+  - [tests/joomla-quiz-deadline.php#HTTP-04 explicit expiry settlement is idempotent](../tests/joomla-quiz-deadline.php)
+  - [component/administrator/src/Application/LearningService.php#private function transaction](../component/administrator/src/Application/LearningService.php)
+  - [component/administrator/src/Application/QuizAttemptService.php#public function state(](../component/administrator/src/Application/QuizAttemptService.php)
+- `HTTP-05/criterion_01` — Le risposte HTTP core non espongono segreti né risorse protette. Proiezioni JSON ridotte in errore, risorse protette non raggiungibili direttamente, isolamento tra proprietari, nessun accesso al file privato su URL diretto. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/learning-http.py#HTTP-03/05 JSON error exposes only code and opaque server correlation ID](../tests/learning-http.py)
+  - [tests/materials-http.py#request(guest,'/private-materials/'](../tests/materials-http.py)
+  - [tests/materials-http.py#Protected response headers applied](../tests/materials-http.py)
+  - [tests/quiz-attempts-http.py#Start returns public snapshots only](../tests/quiz-attempts-http.py)
+- `HTTP-05/criterion_02` — Token CSRF e permessi vengono verificati separatamente. Video e programma verificano il token prima di usare il servizio. L’autorizzazione all’oggetto avviene separatamente nel servizio e resta necessaria anche con token valido.
+  - [component/site/src/Controller/VideoController.php#checkToken](../component/site/src/Controller/VideoController.php)
+  - [component/administrator/src/Application/VideoProgressService.php#private function context](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Controller/CoursesController.php#checkToken](../component/administrator/src/Controller/CoursesController.php)
+  - [component/administrator/src/Application/CurriculumService.php#private function draft](../component/administrator/src/Application/CurriculumService.php)
+- `HTTP-05/criterion_03` — Errori applicativi espongono codici controllati, senza dettagli privati. Codici controllati e identificativi casuali distinti; correzione della gestione dei metodi/CSRF per comunicazioni corso senza esporre eccezioni raw. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/http-core-contracts.py#HTTP error correlation must be fresh](../tests/http-core-contracts.py)
+  - [tests/learning-http.py#HTTP-03/05 JSON error returns the controlled application code](../tests/learning-http.py)
+  - [component/administrator/src/Controller/CoursemessageController.php#JINVALID_TOKEN_NOTICE](../component/administrator/src/Controller/CoursemessageController.php)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md### Errori, cache e protezione](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+- `HTTP-06/criterion_01` — Contratti HTTP core verificati con test positivi e negativi. Matrice negativa completa per le classi di metodo e dispatch censite, collegata alle suite positive/negative dei flussi core; 29 casi limite tracciati, inclusa HTTP06-29. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
+  - [tests/http-core-contracts.py#assert set.union(*groups) == actual](../tests/http-core-contracts.py)
+  - [tests/http-smoke.py#http_core_contract_probes](../tests/http-smoke.py)
+  - [docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json#HTTP06-29](../docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md### Matrice automatica e invarianti](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+- `HTTP-06/criterion_02` — Il trasporto browser resta integrato nel ciclo vita Joomla. I test Joomla esercitano i task MVC su installazione effimera e il componente dichiara la propria factory/dispatcher Joomla. Le azioni usano sessione, form token o endpoint Joomla.
+  - [.github/workflows/ci.yml#Native video classroom, CSRF and progress endpoints over HTTP](../.github/workflows/ci.yml)
+  - [component/administrator/services/provider.php#ComponentDispatcherFactory](../component/administrator/services/provider.php)
+  - [component/site/src/Controller/VideoController.php#checkToken](../component/site/src/Controller/VideoController.php)
+- `HTTP-06/criterion_03` — Casi limite previsti in RELEASE_SCOPE_MATRIX.md tracciati come accettazione distinta. La PR #1245 (merge eb97e89766af0e318bc533389884bc4d5b2d91f9, CI #47424857586 4/4 verde) introduce il registro strutturato docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json con 28 casi limite core mappati a RELEASE_SCOPE_MATRIX.md e alle suite HTTP CI e 4 voci deferred_phase2 separate dal gate 1.0.0, oltre al gate fail-closed tests/http-06-edge-acceptance.py eseguito in tools/check.py. La tracciabilità distinta è implementata e verificata in CI; l'accettazione manuale Joomla (AC-104, AC-93) resta separata e in attesa.
+  - [docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json#core_cases](../docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json)
+  - [docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json#deferred_phase2](../docs/HTTP_06_EDGE_ACCEPTANCE_1.0.0.json)
+  - [docs/HTTP_06_CORE_EDGE_CONTRACTS_1.0.0.md#Casi limite su HTTP Joomla reale](../docs/HTTP_06_CORE_EDGE_CONTRACTS_1.0.0.md)
+  - [tests/http-06-edge-acceptance.py#def inspect(](../tests/http-06-edge-acceptance.py)
+  - [tools/check.py#tests/http-06-edge-acceptance.py](../tools/check.py)
+- `SECDEV-01/criterion_01` — Implementare controller, model, view e tmpl con le classi e convenzioni MVC Joomla. Il provider del componente registra le factory MVC, router e dispatcher di Joomla. Le viste pubbliche usano model/view/templating Joomla con layout nativi.
+  - [component/administrator/services/provider.php#new MVCFactory](../component/administrator/services/provider.php)
+  - [component/site/src/Model/CoursesModel.php#extends ListModel](../component/site/src/Model/CoursesModel.php)
+  - [component/site/src/View/Course/HtmlView.php#extends BaseHtmlView](../component/site/src/View/Course/HtmlView.php)
+- `SECDEV-01/criterion_02` — servizi applicativi condivisi tramite dependency injection. Il container registra servizi di pubblicazione, didattica, quiz e storage con dipendenze iniettate. Il componente espone le istanze condivise ai controller.
+  - [component/administrator/services/provider.php#QuestionBankService::class](../component/administrator/services/provider.php)
+  - [component/administrator/services/provider.php#PublicationService::class](../component/administrator/services/provider.php)
+- `SECDEV-01/criterion_03` — Controller sottili, modelli per dati/form e layout privi di query e logica autorizzativa/didattica. Nel package 1.0.0 le verifiche per record precedentemente eseguite in tre template sono state spostate alle HtmlView Joomla. I template distribuiti sono ora verificati dal gate SECDEV-01 per query, accessi al DB, permessi e mutazioni transazionali. L'inventario fail-closed dei controller/task del gate SEC-P1 limita le superfici di dispatch; le transizioni didattiche continuano a essere delegate a servizi applicativi. I collaudi ambientali degli override e della matrice ruoli restano un asse indipendente.
+  - [component/administrator/src/View/Courses/HtmlView.php#public array $courseActions](../component/administrator/src/View/Courses/HtmlView.php)
+  - [component/administrator/src/View/Curriculum/HtmlView.php#public bool $canUploadLocalVideo](../component/administrator/src/View/Curriculum/HtmlView.php)
+  - [component/administrator/src/View/Quiz/HtmlView.php#public bool $canManageQuizTime](../component/administrator/src/View/Quiz/HtmlView.php)
+  - [tests/secdev01-mvc-boundary.py#def check() -> tuple[int, int]:](../tests/secdev01-mvc-boundary.py)
+  - [tests/sec-p1-controller-gates.py#def check_dispatch_inventory(](../tests/sec-p1-controller-gates.py)
+  - [docs/SECDEV01_MVC_BOUNDARY_1.0.0.md#Evidenze software](../docs/SECDEV01_MVC_BOUNDARY_1.0.0.md)
+- `SECDEV-01/criterion_04` — Nessun motore MVC o bootstrap parallelo. I percorsi site e backend passano dal dispatcher Joomla e dalle relative factory, senza un bootstrap applicativo parallelo nel pacchetto.
+  - [component/administrator/services/provider.php#ComponentDispatcherFactory](../component/administrator/services/provider.php)
+  - [component/administrator/services/provider.php#setMVCFactory](../component/administrator/services/provider.php)
+  - [component/jlms.xml#<extension](../component/jlms.xml)
+- `SECDEV-02/criterion_04` — Motivare ogni servizio core non pertinente senza duplicarlo automaticamente. Verificati e motivati individualmente i riusi Joomla e i servizi di dominio per tutti i 23 servizi CORE-01–23. Il registro versionato descrive decisione, razionale, evidenza di codice, evidenza CI e limiti di collaudo per ciascun servizio; il gate dedicato verifica unicità, completezza e distinzione dei sei servizi con dipendenze ambientali. Questo criterio riguarda esclusivamente la decisione architetturale di riuso e non promuove gli altri tre criteri SECDEV-02 né i 23 criteri CORE non verificati.
+  - [docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json#L1-L20](../docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json#L1-L20)
+  - [tests/secdev02-core-ledger.py#L1-L20](../tests/secdev02-core-ledger.py#L1-L20)
+  - [tests/secdev02-core-decision-signoff.py#L1-L20](../tests/secdev02-core-decision-signoff.py#L1-L20)
+  - [tests/secdev02-core-ci-wiring.py#L1-L20](../tests/secdev02-core-ci-wiring.py#L1-L20)
+- `SECDEV-03/criterion_01` — Input, query e output. Implementazione 1.0.0 delimitata al package: inventario dei controller, plugin e template distribuiti con gate runtime e test HTTP/DB; il threat model SEC-P1 copre le superfici software. Prove manuali su hosting, ruoli reali e override di terzi restano nei gate separati.
+  - [tests/secdev03-implementation-coverage.py#L23-L23](../tests/secdev03-implementation-coverage.py#L23-L23)
+  - [tests/sec-p1-controller-gates.py#L62-L62](../tests/sec-p1-controller-gates.py#L62-L62)
+  - [tests/sec-p1-cross-surface-gate.py#L12-L12](../tests/sec-p1-cross-surface-gate.py#L12-L12)
+  - [docs/SEC_P1_THREAT_MODEL_1.0.0.md#L23-L23](../docs/SEC_P1_THREAT_MODEL_1.0.0.md#L23-L23)
+  - [docs/SECDEV03_INPUT_OUTPUT_EVIDENCE_1.0.0.md#L18-L18](../docs/SECDEV03_INPUT_OUTPUT_EVIDENCE_1.0.0.md#L18-L18)
+- `SECDEV-03/criterion_02` — Validazione server, campi allowlist, query con binding tramite servizi Joomla, output contestualmente codificato e HTML filtrato. Validazioni server-side, allowlist editor, parametri SQL tipizzati e filtro HTML dimostrati da modelli Joomla e test negativi database. Il gate software vincola l'inventario ed evita nuove superfici senza riesame; la verifica manuale della configurazione del sito non è richiesta per lo stato implemented.
+  - [component/administrator/src/Model/PathwayModel.php#L234-L234](../component/administrator/src/Model/PathwayModel.php#L234-L234)
+  - [component/administrator/src/Model/TeacherModel.php#L99-L99](../component/administrator/src/Model/TeacherModel.php#L99-L99)
+  - [component/administrator/src/Application/CoursePresentation.php#L15-L15](../component/administrator/src/Application/CoursePresentation.php#L15-L15)
+  - [tests/joomla-course-presentation.php#L114-L114](../tests/joomla-course-presentation.php#L114-L114)
+  - [tests/joomla-pathways.php#L106-L106](../tests/joomla-pathways.php#L106-L106)
+  - [tests/joomla-teachers.php#L113-L113](../tests/joomla-teachers.php#L113-L113)
+  - [tests/secdev03-implementation-coverage.py#L23-L23](../tests/secdev03-implementation-coverage.py#L23-L23)
+- `SECDEV-03/criterion_03` — Test contro SQL injection, XSS, mass assignment e formule CSV. Suite software CI collegata per SQL injection, XSS e mass assignment su vari modelli/controller; il package 1.0.0 non genera esportazioni tabellari CSV: il gate impedisce di introdurre un sink CSV senza mitigazioni e test. Questo chiude il requisito software nell'ambito previsto, non una prova E2E su hosting reale.
+  - [tests/catalog-literal-search.php#L18-L18](../tests/catalog-literal-search.php#L18-L18)
+  - [tests/joomla-publication.php#L309-L309](../tests/joomla-publication.php#L309-L309)
+  - [tests/joomla-pathways.php#L106-L106](../tests/joomla-pathways.php#L106-L106)
+  - [tests/joomla-course-presentation.php#L114-L114](../tests/joomla-course-presentation.php#L114-L114)
+  - [tests/joomla-teachers.php#L113-L113](../tests/joomla-teachers.php#L113-L113)
+  - [tests/secdev03-input-output-gate.py#L108-L108](../tests/secdev03-input-output-gate.py#L108-L108)
+  - [tests/secdev03-implementation-coverage.py#L23-L23](../tests/secdev03-implementation-coverage.py#L23-L23)
+- `SECDEV-03/criterion_04` — Nessuna concatenazione di input come query o esecuzione dinamica di codice non attendibile. Inventario e gate sulle classi PHP distribuite vietano execution/deserialisation sink non approvati e input diretto a query/HTML; Semgrep eseguito in CI. Query con identificativi numerici ed eccezioni auditate nel threat model SEC-P1; i test E2E ambientali restano separati.
+  - [tests/sec-p1-systematic-source-gate.py#L15-L15](../tests/sec-p1-systematic-source-gate.py#L15-L15)
+  - [security/secdev07-semgrep.yml#L2-L2](../security/secdev07-semgrep.yml#L2-L2)
+  - [tests/secdev07-sast.py#L57-L57](../tests/secdev07-sast.py#L57-L57)
+  - [component/administrator/src/Model/PathwayModel.php#L234-L234](../component/administrator/src/Model/PathwayModel.php#L234-L234)
+  - [tests/secdev03-implementation-coverage.py#L23-L23](../tests/secdev03-implementation-coverage.py#L23-L23)
+- `SECDEV-07/criterion_01` — Processo verificabile. Il processo di security assurance applicativa è ora verificabile: 10 controlli minaccia-sorgente-test-runner-limiti e 4 gap espliciti sono inventariati; il preflight CI ne controlla la completezza, la presenza dei test nei runner e il rifiuto di prove e rischi omessi tramite fixture negative. La PR #854 è stata integrata con CI 4/4 verde (run 44906074041) e gate CSV verde (run 44906074069). Sono distinti il criterio 02 (stile/SAST/SCA completi ancora mancanti), i criteri 04-05 non verificabili, l'accettazione manuale e i release blocker esterni.
+  - [docs/SECDEV_07_ASSURANCE_PROCESS_1.0.0.md#SECDEV-07](../docs/SECDEV_07_ASSURANCE_PROCESS_1.0.0.md)
+  - [docs/SECDEV_07_SECURITY_ASSURANCE_1.0.0.json#"controls"](../docs/SECDEV_07_SECURITY_ASSURANCE_1.0.0.json)
+  - [tests/secdev07-assurance-gate.py#def inspect](../tests/secdev07-assurance-gate.py)
+  - [tools/check.py#tests/secdev07-assurance-gate.py](../tools/check.py)
+- `SECDEV-07/criterion_02` — Modello delle minacce, revisione codice sensibile, lockfile/inventario dipendenze, lint/stile/analisi statica/scansione segreti e dipendenze, test positivi e negativi. La PR #858 (merge aafb718857b35ed27dfb5b0e6ed2d86845af6541) ha integrato nella CI 4/4 verde (run 44909562794) l'analisi statica Semgrep CE 1.186.0 con regole locali PHP/JavaScript/Python, fixture positive e negative (3+3), Ruff E4/E7/E9 su tutte le sorgenti Python con confronto bloccante rispetto al debito storico documentato, lint/sintassi PHP/JS/Python, scanner di segreti e storia Git, inventario first-party dei 12 ZIP senza dipendenze runtime non registrate, e modello minacce/revisione sorgenti SEC-P1. Il criterio si considera implementato come processo e gate sul software distribuito, NON come prova che tutte le vulnerabilità siano assenti. Il debito Ruff storico e gli advisory dell'ambiente Joomla/PHP/DB/provider restano esplicitamente aperti come qualità/release gate separati; 04/05 e accettazione manuale non sono promossi.
+  - [.github/workflows/ci.yml#SECDEV-07 free offline SAST](../.github/workflows/ci.yml)
+  - [security/secdev07-semgrep.yml#jdlearn.php.dynamic-evaluation](../security/secdev07-semgrep.yml)
+  - [tests/secdev07-sast.py#def fixture_test](../tests/secdev07-sast.py)
+  - [tests/secdev07-style-gate.py#def verify](../tests/secdev07-style-gate.py)
+  - [tools/sec_p2_dependency_gate.py#def inspect](../tools/sec_p2_dependency_gate.py)
+  - [docs/SECDEV_07_ASSURANCE_PROCESS_1.0.0.md#SECDEV-07/02](../docs/SECDEV_07_ASSURANCE_PROCESS_1.0.0.md)
+- `SECDEV-07/criterion_03` — OWASP ASVS come riferimento con versione fissata, senza certificazioni implicite. Il riferimento tecnico di verifica è ora fissato su OWASP ASVS v5.0.0 (stable), con link alla fonte ufficiale e formato degli ID versionati, distinzione tra riferimento e certificazione, e test CI che rileva omissioni/variazioni del pin. La disponibilità del riferimento non dimostra che controlli ASVS, threat model, code review o penetration test siano stati completati: SECDEV-07/criterion_01, /criterion_02 e /criterion_04–05 restano aperti secondo le proprie evidenze.
+  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#OWASP ASVS 5.0.0](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md)
+  - [tests/asvs-reference.py#PIN](../tests/asvs-reference.py)
+  - [tests/asvs-reference.py#CERTIFICATION](../tests/asvs-reference.py)
+  - [.github/workflows/ci.yml#python3 tests/asvs-reference.py](../.github/workflows/ci.yml)
+- `SECDEV-08/criterion_02` — Build riproducibile, pacchetto senza segreti/file dev, checksum, changelog e aggiornamenti Joomla su HTTPS. Il builder produce ZIP deterministico e checksum. Il workflow di rilascio verifica l’asset rispetto al candidato e il manifest dichiara il feed di aggiornamento su HTTPS.
+  - [tools/build.py#SHA256SUMS.txt](../tools/build.py)
+  - [.github/workflows/release.yml#public release asset checksum mismatch](../.github/workflows/release.yml)
+  - [packages/pkg_jlms.xml#<updateservers>](../packages/pkg_jlms.xml)
+- `PBASE-01/criterion_04` — Tutti installati. Il manifest installa il gruppo con YouTube, Vimeo, Cloudflare Stream e HTML5. Lo smoke Joomla verifica la registrazione dei quattro elementi dopo l’installazione del pacchetto.
+  - [packages/pkg_jlms.xml#plg_jlmsvideo_youtube.zip](../packages/pkg_jlms.xml)
+  - [packages/pkg_jlms.xml#plg_jlmsvideo_html5.zip](../packages/pkg_jlms.xml)
+  - [tests/joomla-smoke.php#Four video providers were not registered](../tests/joomla-smoke.php)
+- `PBASE-02/criterion_01` — Specifiche per singolo plugin. Quattro guide locali per plugin distribuito coprono identità, dipendenze, sorgente, campi del manifest con tipi/default/limiti, capacità, player, privacy, errori, prestazioni, disattivazione/rimozione e casi di collaudo. Il gate di packaging confronta i campi XML e tutte le sezioni richieste; una fixture negativa rifiuta la perdita di un capitolo. Implementazione documentale completata, accettazione browser/hosting reale distinta e pendente.
+  - [plugins/jlmsvideo/youtube/docs/README.md#plg_jlmsvideo_youtube](../plugins/jlmsvideo/youtube/docs/README.md)
+  - [plugins/jlmsvideo/vimeo/docs/README.md#plg_jlmsvideo_vimeo](../plugins/jlmsvideo/vimeo/docs/README.md)
+  - [plugins/jlmsvideo/cloudflarestream/docs/README.md#plg_jlmsvideo_cloudflarestream](../plugins/jlmsvideo/cloudflarestream/docs/README.md)
+  - [plugins/jlmsvideo/html5/docs/README.md#plg_jlmsvideo_html5](../plugins/jlmsvideo/html5/docs/README.md)
+  - [tools/provider_doc_gate.py#validate_provider_guides](../tools/provider_doc_gate.py)
+  - [tests/provider-doc-contract.py#PBASE-02](../tests/provider-doc-contract.py)
+- `PBASE-02/criterion_02` — Documentare per ciascuno identita/versione, prerequisiti, manifest/dipendenze, parametri con tipi/default/obblighi, formati sorgente, dati lezione, capacita, player/eventi, ripresa/completamento, privacy/consenso, errori, prestazioni, limitazioni, aggiornamento/disattivazione/rimozione e collaudi. Quattro guide locali per plugin distribuito coprono identità, dipendenze, sorgente, campi del manifest con tipi/default/limiti, capacità, player, privacy, errori, prestazioni, disattivazione/rimozione e casi di collaudo. Il gate di packaging confronta i campi XML e tutte le sezioni richieste; una fixture negativa rifiuta la perdita di un capitolo. Implementazione documentale completata, accettazione browser/hosting reale distinta e pendente.
+  - [plugins/jlmsvideo/youtube/docs/README.md#plg_jlmsvideo_youtube](../plugins/jlmsvideo/youtube/docs/README.md)
+  - [plugins/jlmsvideo/vimeo/docs/README.md#plg_jlmsvideo_vimeo](../plugins/jlmsvideo/vimeo/docs/README.md)
+  - [plugins/jlmsvideo/cloudflarestream/docs/README.md#plg_jlmsvideo_cloudflarestream](../plugins/jlmsvideo/cloudflarestream/docs/README.md)
+  - [plugins/jlmsvideo/html5/docs/README.md#plg_jlmsvideo_html5](../plugins/jlmsvideo/html5/docs/README.md)
+  - [tools/provider_doc_gate.py#validate_provider_guides](../tools/provider_doc_gate.py)
+  - [tests/provider-doc-contract.py#PBASE-02](../tests/provider-doc-contract.py)
+- `PBASE-02/criterion_03` — Il solo contratto astratto non e documentazione sufficiente dei quattro plugin. Quattro guide locali per plugin distribuito coprono identità, dipendenze, sorgente, campi del manifest con tipi/default/limiti, capacità, player, privacy, errori, prestazioni, disattivazione/rimozione e casi di collaudo. Il gate di packaging confronta i campi XML e tutte le sezioni richieste; una fixture negativa rifiuta la perdita di un capitolo. Implementazione documentale completata, accettazione browser/hosting reale distinta e pendente.
+  - [plugins/jlmsvideo/youtube/docs/README.md#plg_jlmsvideo_youtube](../plugins/jlmsvideo/youtube/docs/README.md)
+  - [plugins/jlmsvideo/vimeo/docs/README.md#plg_jlmsvideo_vimeo](../plugins/jlmsvideo/vimeo/docs/README.md)
+  - [plugins/jlmsvideo/cloudflarestream/docs/README.md#plg_jlmsvideo_cloudflarestream](../plugins/jlmsvideo/cloudflarestream/docs/README.md)
+  - [plugins/jlmsvideo/html5/docs/README.md#plg_jlmsvideo_html5](../plugins/jlmsvideo/html5/docs/README.md)
+  - [tools/provider_doc_gate.py#validate_provider_guides](../tools/provider_doc_gate.py)
+  - [tests/provider-doc-contract.py#PBASE-02](../tests/provider-doc-contract.py)
+- `PBASE-03/criterion_01` — Guide e contratti. Indice operativo unico per amministratore, autore e sviluppatore con le guide locali dei quattro plugin, specifiche, contratto PHP e browser, matrice di collaudo, esempio di estensione, manuali offline IT/EN e prove pertinenti. Il test di documentazione verifica riferimenti esistenti, capitoli e inclusione dei README nei manifest; il builder rifiuta guide mancanti o non allineate. Accettazione AC-118 distinta.
+  - [docs/VIDEO_PROVIDER_ROLES_1.0.0.md#Indice delle guide e dei contratti PBASE-03](../docs/VIDEO_PROVIDER_ROLES_1.0.0.md)
+  - [tests/provider-doc-contract.py#PBASE-03: role guides](../tests/provider-doc-contract.py)
+  - [tools/provider_doc_gate.py#validate_provider_guides](../tools/provider_doc_gate.py)
+  - [tests/provider-package-gate.py#PBASE-03: missing/stale plugin documentation](../tests/provider-package-gate.py)
+- `PBASE-03/criterion_02` — Il documento Sviluppo_sicuro_e_specifiche_plugin_video_1.0.md contiene le schede e i dizionari dei parametri. Il documento dedica una sezione a ciascun provider e un dizionario dei parametri comuni e specifici a tutti e quattro.
+  - [docs/specifications/Sviluppo_sicuro_e_specifiche_plugin_video_1.0.md#5. Plugin YouTube](../docs/specifications/Sviluppo_sicuro_e_specifiche_plugin_video_1.0.md)
+  - [docs/specifications/Sviluppo_sicuro_e_specifiche_plugin_video_1.0.md#8. Plugin HTML5](../docs/specifications/Sviluppo_sicuro_e_specifiche_plugin_video_1.0.md)
+  - [docs/specifications/Sviluppo_sicuro_e_specifiche_plugin_video_1.0.md#10. Dizionario dei parametri](../docs/specifications/Sviluppo_sicuro_e_specifiche_plugin_video_1.0.md)
+- `PBASE-03/criterion_03` — Servizi_endpoint_LMS_Joomla_1.0.md il contratto comune. L’allegato documenta il contratto comune, le responsabilità, le interfacce PHP e gli eventi del player.
+  - [docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md#1.2 Registrazione e contratto PHP](../docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md)
+  - [docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md#1.3 Contratto del player nel browser](../docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md)
+- `PBASE-03/criterion_04` — Consegnare guide amministratore/autore/sviluppatore ed esempio di estensione compatibile. Consegnate le procedure per amministratore, autore e sviluppatore e un esempio di estensione Joomla con manifest, service provider e subscriber aderenti al registro v1; una prova PHP verifica la registrazione compatibile e il rifiuto di duplicati/versioni errate. L'esempio è volutamente fail-closed, non un quinto player operativo: non vengono attribuiti playback o accettazione manuale.
+  - [docs/VIDEO_PROVIDER_ROLES_1.0.0.md### Amministratore](../docs/VIDEO_PROVIDER_ROLES_1.0.0.md)
+  - [docs/examples/video-provider-contract/plugin/src/Extension/Exampleprovider.php#final class Exampleprovider](../docs/examples/video-provider-contract/plugin/src/Extension/Exampleprovider.php)
+  - [tests/provider-contract-example.php#PBASE-03: registry and Joomla plugin skeleton contract OK](../tests/provider-contract-example.php)
+- `PBASE-03/criterion_05` — Contratto, manuali, changelog e test seguono ogni modifica. Gate CI PBASE-03 sul diff effettivo della PR: per modifiche ai plugin o al contratto comune esige aggiornamenti contestuali del contratto operativo, manuale, changelog, guide dei plugin interessati e test pertinenti; distingue modifiche XML solo versione/data, documentazione e codice estraneo. Fixture positive e negative per omissioni, più provider, cancellazioni, test irrilevanti e manifest. La verifica automatica dei file non sostituisce la review semantica né il collaudo Joomla.
+  - [tools/provider_change_gate.py#def maintenance_errors](../tools/provider_change_gate.py)
+  - [tests/provider-change-gate.py#class ProviderMaintenanceTest](../tests/provider-change-gate.py)
+  - [.github/workflows/ci.yml#PBASE-03 provider contract maintenance gate](../.github/workflows/ci.yml)
+  - [docs/VIDEO_PROVIDER_ROLES_1.0.0.md#Gate obbligatorio per le modifiche ai provider](../docs/VIDEO_PROVIDER_ROLES_1.0.0.md)
+- `PBASE-03/criterion_06` — assenza di documentazione di un plugin base blocca l'accettazione del pacchetto. Il builder standalone invoca il gate per tutti e quattro i plugin prima della produzione del pacchetto. Le prove negative simulano guida mancante, sezione obbligatoria assente e campo manifest non documentato e confermano che nessuno ZIP viene prodotto. L'accettazione manuale Joomla è distinta.
+  - [tools/build.py#validate_provider_guides(ROOT)](../tools/build.py)
+  - [tests/provider-package-gate.py#rejected("missing guide")](../tests/provider-package-gate.py)
+  - [tests/provider-package-gate.py#rejected("undocumented Joomla manifest field")](../tests/provider-package-gate.py)
+- `PBASE-04/criterion_01` — Collaudo completo. Mappa tracciabile dei 40 scenari approvati con prove automatiche esistenti o aggiunte e residui reali espliciti. Gate di copertura controlla corrispondenza uno-a-uno e riferimenti; suite PHP/HTTP/JS e ciclo di vita Joomla sono obbligatori in CI. Chiusura della predisposizione implementativa del collaudo, non esecuzione integrale dei 40 scenari in produzione; AC-109/117/118 restano manuali.
+  - [docs/PBASE04_COVERAGE.csv#PV-COMMON-01](../docs/PBASE04_COVERAGE.csv)
+  - [tests/provider-lifecycle-contract.py#40 scenario references](../tests/provider-lifecycle-contract.py)
+  - [docs/PBASE04_PROVIDER_LIFECYCLE.md#Accettazione manuale separata](../docs/PBASE04_PROVIDER_LIFECYCLE.md)
+  - [.github/workflows/ci.yml#PBASE-04 mixed provider lifecycle](../.github/workflows/ci.yml)
+- `PBASE-04/criterion_02` — La matrice dedicata Matrice_collaudo_plugin_video_1.0.csv copre contratto comune e quattro provider. La matrice contiene scenari comuni e gruppi separati per YouTube, Vimeo, Cloudflare Stream e HTML5. Le colonne di esito richiedono build ed evidenza.
+  - [docs/specifications/Matrice_collaudo_plugin_video_1.0.csv#PV-COMMON-01](../docs/specifications/Matrice_collaudo_plugin_video_1.0.csv)
+  - [docs/specifications/Matrice_collaudo_plugin_video_1.0.csv#Plugin/gruppo,Funzionalita](../docs/specifications/Matrice_collaudo_plugin_video_1.0.csv)
+- `PBASE-04/criterion_03` — Verificare incluso/attivo/configurato come stati diversi, dipendenze compatibili e update che preserva stato, segreti esterni, riferimenti, dati e override. Prova di installazione pulita del candidato con quattro plugin e libreria comune, default sicuri e nessuna lezione; upgrade nativo con stati misti, controllo distinti stati diagnostici, confronto configurazioni, riferimenti dei quattro provider, progressi, override e risoluzione di segreto esterno fittizio. La matrice completa PHP/database verifica le dipendenze; l'esito CI candidato è condizione del merge. Restano le configurazioni e gli account reali.
+  - [tests/pbase04-fresh.php#pbase04_clean_install](../tests/pbase04-fresh.php)
+  - [tests/joomla-provider-lifecycle.php#native mixed-state package upgrade](../tests/joomla-provider-lifecycle.php)
+  - [tests/joomla-provider-lifecycle.php#external secret retained](../tests/joomla-provider-lifecycle.php)
+  - [.github/workflows/ci.yml#PBASE-04 clean candidate install and safe defaults](../.github/workflows/ci.yml)
+  - [docs/PBASE04_PROVIDER_LIFECYCLE.md#Prove di installazione](../docs/PBASE04_PROVIDER_LIFECYCLE.md)
+- `PBASE-04/criterion_04` — Nessuna cancellazione remota di video all'installazione/disinstallazione. Il package e i quattro manifest dei provider non dichiarano callback o SQL di rimozione; il componente conserva esplicitamente dati e blob. Gate verifica il confine e prova nativa su Joomla disposable disinstalla il package, verifica rimozione dei provider e conserva riferimenti, progressi, override e segreto esterno fittizio. Nessun account remoto reale è usato; la verifica operativa dei video remoti resta manuale.
+  - [tests/provider-lifecycle-contract.py#No provider-specific install/uninstall script](../tests/provider-lifecycle-contract.py)
+  - [tests/joomla-provider-lifecycle.php#native package uninstall](../tests/joomla-provider-lifecycle.php)
+  - [component/script.php#Deliberately retain learning data and blobs.](../component/script.php)
+  - [docs/PBASE04_PROVIDER_LIFECYCLE.md#Il ciclo di vita Joomla](../docs/PBASE04_PROVIDER_LIFECYCLE.md)
+- `DOC-01/criterion_01` — Guida installazione descrive requisiti minimi Joomla, PHP e database. La sezione di installazione elenca Joomla, PHP, MySQL, MariaDB e motore/codifica richiesti.
+  - [README.md#Requisiti documentati](../README.md)
+- `DOC-01/criterion_03` — Procedure di upgrade, backup e rollback documentate. Il README rimanda all’upgrade e la procedura di rilascio distingue la verifica operativa dell’aggiornamento dal ripristino dei siti tramite backup.
+  - [README.md#Per dettagli su upgrade](../README.md)
+  - [docs/RELEASE_PROCEDURE.md#Gestione errori e recupero](../docs/RELEASE_PROCEDURE.md)
+  - [docs/RELEASE_PROCEDURE.md#backup/ripristino verificati](../docs/RELEASE_PROCEDURE.md)
+- `DOC-01/criterion_04` — Installazione pulita e aggiornamento con dati esistenti verificati con evidenze. Il workflow esegue installazione su fixture Joomla e upgrade del pacchetto con dati conservati. Le asserzioni retained rileggono dati e configurazioni dopo l’aggiornamento. L’esito qui riguarda la copertura automatica.
+  - [.github/workflows/ci.yml#Upgrade the full package with retained data and enabled providers](../.github/workflows/ci.yml)
+  - [tests/joomla-smoke.php#retained-data mode](../tests/joomla-smoke.php)
+  - [tests/install-package.php#preserve the registration consent plugin state](../tests/install-package.php)
+- `DOC-02/criterion_01` — Manuale amministratore copre corsi, versioni, programma e iscritti. Le guide distribuite coprono editor, programma e versione, e la guida roster descrive iscrizioni, permessi e filtri operativi.
+  - [component/administrator/docs/README.md#La versione attiva](../component/administrator/docs/README.md)
+  - [docs/COURSE_EDITOR.md#Recuperare un programma storico](../docs/COURSE_EDITOR.md)
+  - [docs/ENROLLMENT_ROSTER.md#Filtri e paginazione](../docs/ENROLLMENT_ROSTER.md)
+- `DOC-02/criterion_02` — Manuale copre provider video, email e attestati. I manuali amministrativi offline IT/EN ora contengono capitoli operativi sui quattro provider video, consenso, modelli email, coda e attestati PDF. Gate automatico verifica i capitoli e i link; la verifica con Joomla rimane separata.
+  - [component/administrator/help/it-IT/manual.html#operations-video](../component/administrator/help/it-IT/manual.html)
+  - [component/administrator/help/en-GB/manual.html#operations-certificates](../component/administrator/help/en-GB/manual.html)
+  - [tests/doc02-admin-manual.py#DOC-02](../tests/doc02-admin-manual.py)
+- `DOC-02/criterion_03` — Manuale copre ACL, privacy e manutenzione. Le guide installabili in entrambe le lingue contengono istruzioni su ACL, privacy, backup e manutenzione, con cautele per storage ed esportazione dati. Accettazione del comportamento runtime e confronto con tutte le viste rimangono aperti.
+  - [component/administrator/help/it-IT/manual.html#operations-security](../component/administrator/help/it-IT/manual.html)
+  - [component/administrator/help/en-GB/manual.html#operations-security](../component/administrator/help/en-GB/manual.html)
+  - [tests/doc02-admin-manual.py#DOC-02](../tests/doc02-admin-manual.py)
+- `DOC-03/criterion_03` — Schermate illustrative accessibili e coerenti con la UI. La PR #1082 è integrata (merge 65ddd01a60e97c4ff6ca47ecd7ce217b27399f4d) e aggiunge quattro illustrazioni SVG schematiche per catalogo, area studente, aula e profilo docente. Ogni illustrazione espone semantica immagine, titolo, descrizione e riferimenti ARIA; le guide includono alternative testuali descrittive. Il test tests/doc03-accessible-illustrations.py verifica SVG, accessibilità, assenza di script/risorse esterne e collegamento alle guide ed è incluso nel gate tools/check.py. Il deliverable illustrativo è implementato; il confronto con la UI del pacchetto Joomla installato e il walkthrough non sviluppatore restano accettazione manuale separata.
+  - [docs/LEARNING.md#L67-L79](../docs/LEARNING.md#L67-L79)
+  - [docs/TEACHERS.md#L20-L20](../docs/TEACHERS.md#L20-L20)
+  - [docs/assets/doc03/learner-catalog.svg#L1-L12](../docs/assets/doc03/learner-catalog.svg#L1-L12)
+  - [docs/assets/doc03/learner-dashboard.svg#L1-L14](../docs/assets/doc03/learner-dashboard.svg#L1-L14)
+  - [docs/assets/doc03/learner-classroom.svg#L1-L13](../docs/assets/doc03/learner-classroom.svg#L1-L13)
+  - [docs/assets/doc03/teacher-profile.svg#L1-L13](../docs/assets/doc03/teacher-profile.svg#L1-L13)
+  - [tests/doc03-accessible-illustrations.py#L21-L47](../tests/doc03-accessible-illustrations.py#L21-L47)
+  - [tools/check.py#L1221-L1222](../tools/check.py#L1221-L1222)
+- `DOC-04/criterion_02` — Contratti plugin e architettura database documentati. Il riferimento tecnico versionato mappa gli effettivi dodici archivi child del manifest, i contratti VideoProviderInterface/Registry e l'evento Joomla, e la struttura del DDL; un test di preflight verifica nomi, API, tabelle e link contro i sorgenti della stessa revisione.
+  - [docs/TECHNICAL_REFERENCE_1.0.0.md#VideoProviderRegistryInterface](../docs/TECHNICAL_REFERENCE_1.0.0.md)
+  - [docs/TECHNICAL_REFERENCE_1.0.0.md#3. Schema, installazione e integrità](../docs/TECHNICAL_REFERENCE_1.0.0.md)
+  - [tests/doc04-technical-reference.py#DOC-04: versioned source contracts](../tests/doc04-technical-reference.py)
+  - [libraries/jlms/src/Video/VideoProviderRegistryInterface.php#public function register](../libraries/jlms/src/Video/VideoProviderRegistryInterface.php)
+  - [component/administrator/sql/install.mysql.utf8mb4.sql#CREATE TABLE IF NOT EXISTS](../component/administrator/sql/install.mysql.utf8mb4.sql)
+- `DOC-04/criterion_03` — Upgrade, scheduler e troubleshooting documentati. La procedura spiega upgrade e recupero. La guida scheduler descrive task, configurazione, diagnosi e riconciliazione.
+  - [docs/RELEASE_PROCEDURE.md#Gestione errori e recupero](../docs/RELEASE_PROCEDURE.md)
+  - [docs/MAIL_SCHEDULER_SETUP.md#Diagnostica sicura](../docs/MAIL_SCHEDULER_SETUP.md)
+- `DOC-04/criterion_04` — Procedure tecniche riproducibili e versionate. La guida versionata contiene comandi riproducibili per build, test, audit e sincronizzazione, con verifica SHA/versione, upgrade e rollback con backup DB e file; il nuovo controllo DOC-04 è incluso nel preflight e la PR #901 ha CI completa 4/4 verde. Nessuna accettazione manuale Joomla è inferita.
+  - [docs/TECHNICAL_REFERENCE_1.0.0.md#Controllo sorgenti, package e regressioni prima di una PR](../docs/TECHNICAL_REFERENCE_1.0.0.md)
+  - [docs/TECHNICAL_REFERENCE_1.0.0.md#C. Backup, upgrade e rollback in ambiente di prova](../docs/TECHNICAL_REFERENCE_1.0.0.md)
+  - [tests/doc04-technical-reference.py#python3 tools/build.py](../tests/doc04-technical-reference.py)
+  - [tools/check.py#tests/doc04-technical-reference.py](../tools/check.py)
+- `DOC-05/criterion_01` — Guida contestuale presente nelle schermate amministrative core. Le 29 viste amministrative HtmlView censite distribuiscono il pulsante nativo Guida Joomla con risoluzione locale; il test dinamico verifica che nessuna vista sia scoperta. Copertura sorgente verificabile, distinta dall'accettazione manuale della UI Joomla.
+  - [docs/ADMIN_HELP_COVERAGE.md#29/29](../docs/ADMIN_HELP_COVERAGE.md)
+  - [tests/contextual-help-doc05.py#views = sorted](../tests/contextual-help-doc05.py)
+- `DOC-05/criterion_02` — Collegamenti ai capitoli pertinenti e non obsoleti. Ognuna delle 58 guide IT/EN collega con URL relativo il capitolo dedicato del manuale amministratore locale della stessa lingua; il gate verifica presenza e corrispondenza di tutte le ancore. Navigazione effettiva su Joomla e accessibilità da accettare manualmente.
+  - [tests/contextual-help-doc05.py#page.hrefs == [f"manual.html#{key}"]](../tests/contextual-help-doc05.py)
+  - [component/administrator/help/it-IT/manual.html#section id="dashboard"](../component/administrator/help/it-IT/manual.html)
+  - [component/administrator/help/en-GB/manual.html#section id="dashboard"](../component/administrator/help/en-GB/manual.html)
+- `DOC-05/criterion_03` — Contenuto disponibile in italiano e inglese. Entrambi i manuali offline sono distribuiti nelle directory Joomla it-IT e en-GB, con 29 capitoli in ciascuna lingua; le 58 guide localizzate sono verificate dal test e dal manifest. Rimane pendente il collaudo in sito di prova delle lingue effettive.
+  - [component/administrator/help/it-IT/manual.html#lang="it-IT"](../component/administrator/help/it-IT/manual.html)
+  - [component/administrator/help/en-GB/manual.html#lang="en-GB"](../component/administrator/help/en-GB/manual.html)
+  - [tests/contextual-help-doc05.py#for lang in ("it-IT", "en-GB")](../tests/contextual-help-doc05.py)
+- `DOC-07/criterion_01` — Operazioni ad alto rischio hanno procedure guidate. La dashboard ha già una checklist read-only delle operazioni critiche basata sulle ACL correnti, con guida IT/EN e gate strutturale integrato dalla PR #816. La prova manuale dei ruoli e delle azioni effettive resta pendente.
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-safe-operations](../component/administrator/tmpl/dashboard/diagnostics.php)
+  - [docs/DOC07_SAFE_OPERATIONS_1.0.0.md#Matrice procedure](../docs/DOC07_SAFE_OPERATIONS_1.0.0.md)
+  - [tests/doc07-safe-operations.py#DOC-07](../tests/doc07-safe-operations.py)
+- `DOC-07/criterion_02` — Test di configurazione espongono errori specifici e azionabili. La dashboard espone test locali e non mutativi della configurazione Joomla Scheduler e dei provider video, con severità, stato, spiegazione e rimedio distinto per guasti. La suite esercita stati nominali, degradati, duplicati, sconosciuti e i limiti di input; la CI verifica le chiavi IT/EN e l'assenza di side effect. Le prove remote/hosting restano accettazione separata.
+  - [component/administrator/src/Application/ConfigurationDiagnostics.php#public static function summarize](../component/administrator/src/Application/ConfigurationDiagnostics.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-configuration-diagnostics](../component/administrator/tmpl/dashboard/diagnostics.php)
+  - [tests/doc07-configuration-diagnostics.php#DOC-07](../tests/doc07-configuration-diagnostics.php)
+  - [component/administrator/src/Infrastructure/SchedulerHealth.php#public static function guidanceKey](../component/administrator/src/Infrastructure/SchedulerHealth.php)
+  - [component/administrator/src/Application/DashboardProviderStatus.php#public static function guidanceKey](../component/administrator/src/Application/DashboardProviderStatus.php)
+- `DOC-07/criterion_03` — Messaggi non invitano a operazioni insicure o prive di autorizzazione. I suggerimenti configurativi sono esposti solo a gestori autorizzati, sono localizzati e codificati in output, usano esclusivamente chiavi di traduzione riconosciute e vietano avvii di task, invii sostitutivi, bypass ACL/CSP/privacy o manipolazioni SQL. Test automatici con stati ignoti e guardie strutturali impediscono output di segreti e operazioni non autorizzate. Collaudo Joomla multi-ruolo ancora aperto.
+  - [component/administrator/src/View/Dashboard/HtmlView.php#public array $configurationDiagnostics](../component/administrator/src/View/Dashboard/HtmlView.php)
+  - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-configuration-diagnostics](../component/administrator/tmpl/dashboard/diagnostics.php)
+  - [tests/doc07-safe-operations.py#DOC-07](../tests/doc07-safe-operations.py)
+  - [docs/DOC07_SAFE_OPERATIONS_1.0.0.md#Verifiche effettive di configurazione](../docs/DOC07_SAFE_OPERATIONS_1.0.0.md)
+- `DOC-08/criterion_01` — Matrice collega ogni flusso core alla relativa documentazione. La PR #818 ha distribuito un inventario machine-readable di 21 flussi della baseline 1.0.0 collegati a guide esistenti con verifiche automatiche di completezza e riferimenti; walkthrough manuali separati.
+  - [docs/CORE_FLOW_DOCUMENTATION_1.0.0.json#installation_upgrade](../docs/CORE_FLOW_DOCUMENTATION_1.0.0.json)
+  - [tools/doc08_gate.py#REQUIRED](../tools/doc08_gate.py)
+  - [tests/doc08-gate.py#DOC-08](../tests/doc08-gate.py)
+- `DOC-08/criterion_02` — Nessun flusso core dichiarato completo senza guida. Il gate della PR #818 verifica in ogni preflight la presenza di guida per ciascun flusso del catalogo core definito e rifiuta elementi mancanti/duplicati o guide non valide. Il gate pre-release mantiene le accettazioni pending.
+  - [tools/doc08_gate.py#missing or empty operational guide](../tools/doc08_gate.py)
+  - [docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md#Controlli automatici](../docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md)
+  - [tests/doc08-gate.py#DOC-08](../tests/doc08-gate.py)
+- `DOC-10/criterion_01` — Note rilascio e changelog corrispondono alla candidata. La candidata 1.0.0 ha una sezione versionata nel changelog. Il validatore confronta il testo delle note del workflow con la sezione della stessa versione e include l'hash del changelog nel record candidato, verificato nuovamente prima della pubblicazione. L'evidenza resta candidate_not_approved e non dichiara accettazione manuale.
+  - [CHANGELOG.md### 1.0.0 — candidata non pubblicata](../CHANGELOG.md)
+  - [tools/release_candidate_evidence.py#release_notes_in_changelog](../tools/release_candidate_evidence.py)
+  - [tests/release-workflow.py#CHANGELOG-different.md](../tests/release-workflow.py)
+  - [.github/workflows/release.yml#--changelog CHANGELOG.md](../.github/workflows/release.yml)
+- `DOC-10/criterion_02` — Incompatibilità e limitazioni note esplicitate. La bozza candidata esplicita compatibilità ancora da convalidare, limiti dei canali di sviluppo, dipendenze da configurazione/provider e funzioni fuori perimetro; la suite DOC-10 verifica le sezioni e i limiti di scope documentati. La bozza non è pubblicazione né accettazione.
+  - [docs/RELEASE_NOTES_CANDIDATE_1.0.0.md### Incompatibilità e limitazioni note](../docs/RELEASE_NOTES_CANDIDATE_1.0.0.md)
+  - [tests/doc10-release-notes.py#Open Badges](../tests/doc10-release-notes.py)
+- `DOC-10/criterion_03` — Riferimenti al pacchetto installabile e versione coerenti. La build candidata verifica i manifest interni e l'uguaglianza versione package/componente; il record collega versione, nome ZIP, commit sorgente, feed e checksum dello ZIP Joomla interno. I test negativi respingono versioni/asset discordanti.
+  - [tests/doc10-release-notes.py#ET.parse(root / "component/jlms.xml")](../tests/doc10-release-notes.py)
+  - [tests/release-workflow.py#m.findtext('version')=='1.0.0'](../tests/release-workflow.py)
+  - [tools/release_candidate_evidence.py#package_filename](../tools/release_candidate_evidence.py)
+- `DOC-10/criterion_04` — Documentazione della release verificata rispetto agli artefatti. La validazione lega hash delle note, changelog, feed e ZIP; ricontrolla il record nel job di pubblicazione e interrompe in caso di differenza. La preparazione resta non pubblicante e il record non promuove l'accettazione manuale.
+  - [tools/release_candidate_evidence.py#draft_release_notes_sha256](../tools/release_candidate_evidence.py)
+  - [tools/release_candidate_evidence.py#changelog_sha256](../tools/release_candidate_evidence.py)
+  - [.github/workflows/release.yml#--output dist/RELEASE_CANDIDATE_EVIDENCE.json --verify](../.github/workflows/release.yml)
+  - [tests/release-workflow.py#record['changelog_sha256']](../tests/release-workflow.py)
+- `SEC-P1/criterion_01` — Audit sistematico di minacce/codice: ACL, IDOR, CSRF, XSS, SQLi, SSRF, upload, traversal, asset privati, token e code. SEC-P1: modello delle minacce e code review completati sui confini di trust di tutte le 14 macro-superfici; riesame strutturale dei 37 controller, 10 plugin, 3 task e scansione dei sorgenti PHP distribuiti. Verifiche Joomla di regressione e finding VIDEO-ROOT corretti; prove E2E/pentest e hardening deployment restano nei gate separati SEC-P5 e SEC-P2, non costituiscono criteri SEC-P1.
+  - [docs/SEC_P1_THREAT_MODEL_1.0.0.md#L1-L5](../docs/SEC_P1_THREAT_MODEL_1.0.0.md#L1-L5)
+  - [docs/SEC_P1_THREAT_CONTROL_EVIDENCE_1.0.0.csv#L1-L5](../docs/SEC_P1_THREAT_CONTROL_EVIDENCE_1.0.0.csv#L1-L5)
+  - [tests/sec-p1-systematic-source-gate.py#L1-L5](../tests/sec-p1-systematic-source-gate.py#L1-L5)
+  - [tests/sec-p1-controller-gates.py#L1-L5](../tests/sec-p1-controller-gates.py#L1-L5)
+  - [tests/sec-p1-cross-surface-gate.py#L1-L5](../tests/sec-p1-cross-surface-gate.py#L1-L5)
+  - [tests/joomla-video.php#L1-L5](../tests/joomla-video.php#L1-L5)
+- `SEC-P1/criterion_02` — findings tracciati. SEC-P1: finding censiti e classificati per severità, superficie, controllo, fix e controprova nel registro consolidato; rischi residui esplicitamente assegnati ai gate SEC-P2 e SEC-P5. Nessun collaudo manuale dichiarato eseguito.
+  - [docs/SEC_P1_THREAT_MODEL_1.0.0.md#L1-L5](../docs/SEC_P1_THREAT_MODEL_1.0.0.md#L1-L5)
+  - [docs/SEC_P1_THREAT_CONTROL_EVIDENCE_1.0.0.csv#L1-L5](../docs/SEC_P1_THREAT_CONTROL_EVIDENCE_1.0.0.csv#L1-L5)
+  - [docs/SEC_P1_ATTACK_SURFACE_1.0.0.md#L1-L5](../docs/SEC_P1_ATTACK_SURFACE_1.0.0.md#L1-L5)
+- `SEC-P2/criterion_01` — Hardening runtime/supply chain: dipendenze, segreti, logging, package, CSP e integrazioni provider. Implementato l'hardening software e della supply chain per la 1.0.0: build fail-closed e package dei 12 costituenti, controllo ricorsivo ZIP e dipendenze first-party, verifica sorgenti/action pinned, secret scan della storia Git inclusi file eliminati, patch floor PHP in CI, matrice threat model su logging/storage/provider/CSP e test negativi. Le prove su configurazione e componenti esterni dell'hosting restano nella separata accettazione Joomla; non attestano assenza di finding critici/alti, trattata da criterion_02.
+  - [docs/SEC_P2_RELEASE_HARDENING_1.0.0.md#Superfici ed evidenze disponibili](../docs/SEC_P2_RELEASE_HARDENING_1.0.0.md)
+  - [docs/SEC_P2_RELEASE_HARDENING_1.0.0.md#Inventario verificabile del package (21/11/2026)](../docs/SEC_P2_RELEASE_HARDENING_1.0.0.md)
+  - [docs/SEC_P2_RELEASE_HARDENING_1.0.0.md#Verifica automatizzata della storia Git (21/11/2026)](../docs/SEC_P2_RELEASE_HARDENING_1.0.0.md)
+  - [tools/sec_p2_dependency_gate.py#def inspect(package: bytes)](../tools/sec_p2_dependency_gate.py)
+  - [tools/sec_p2_package_scan.py#def scan(data: bytes](../tools/sec_p2_package_scan.py)
+  - [tools/sec_p2_history_scan.py#def scan(root: Path)](../tools/sec_p2_history_scan.py)
+  - [tools/sec_p2_source_gate.py#def inspect(root: Path)](../tools/sec_p2_source_gate.py)
+- `SEC-P2/criterion_02` — nessun finding critico/alto irrisolto. La review automatizzata e tracciata per la build JD Learn 0.64.18-dev dimostra che tutti i finding critici/alti confermati nel codice distribuito e censiti nel registro sono mitigati, con verifiche nel sorgente e fixture negative che fanno fallire il gate se compare un finding high/critical irrisolto. I rischi non ancora verificati della piattaforma Joomla e dei file legacy presenti su hosting restano esplicitamente bloccanti per il rilascio e vanno verificati nell'accettazione separata; non si certifica l'assenza universale di vulnerabilità.
+  - [docs/SEC_P2_FINDINGS_1.0.0.md#Fonti di evidenza](../docs/SEC_P2_FINDINGS_1.0.0.md)
+  - [docs/SEC_P2_FINDINGS_1.0.0.md#Decisione, confini e rilascio](../docs/SEC_P2_FINDINGS_1.0.0.md)
+  - [docs/SEC_P2_FINDINGS_1.0.0.json#"decision_policy"](../docs/SEC_P2_FINDINGS_1.0.0.json)
+  - [tests/sec-p2-findings-gate.py#def inspect(root: Path, ledger: dict)](../tests/sec-p2-findings-gate.py)
+- `SEC-P3/criterion_01` — Privacy by design: dati e trattamenti, export/cancellazione Joomla, retention email/progressi/attestati, backup e diritti. Il perimetro software della privacy by design è ora documentato e protetto: inventario delle 47 tabelle SQL e gate anti-deriva, eventi com_privacy di esportazione/cancellazione con blocco fail-closed delle dipendenze, anonimizzazione di riferimenti facoltativi e code, proiezione ACL del consenso MAIL-11, procedure bilingui di retention, log esterni, diritti e replay dopo restore. La valutazione legale e la policy di conservazione del sito, la bonifica di backup esterni e l'accettazione Joomla restano gate di rilascio separati, non risultati del software.
+  - [docs/SEC_P3_DATA_INVENTORY_1.0.0.json#"baseline"](../docs/SEC_P3_DATA_INVENTORY_1.0.0.json)
+  - [docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md#SEC-P3](../docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md)
+  - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#public function onPrivacyRemoveData](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php)
+  - [component/administrator/src/Application/ConsentAuditService.php#public function page](../component/administrator/src/Application/ConsentAuditService.php)
+  - [tests/sec-p3-data-inventory.py#def validate](../tests/sec-p3-data-inventory.py)
+- `SEC-P3/criterion_02` — verifiche con account di prova. La CI della PR #852 ha eseguito su Joomla disposable due account separati, export per identità e consensi pending/confirmed/revoked, revoca/token, blocchi della rimozione per code e audit immutabili, anonimizzazione e invarianza dei dati altrui; test statici e build su PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6, più browser, 4/4 superati (run 44904176809). I collaudi manuali sul sito di prova, inclusi backup/restore e permessi configurati dal titolare, restano non eseguiti e non sono accettazione.
+  - [tests/joomla-smoke.php#// Verify all MAIL-11 consent states](../tests/joomla-smoke.php)
+  - [tests/joomla-smoke.php#// Immutable audit attribution](../tests/joomla-smoke.php)
+  - [tests/sec-p2-p3-guard.py#dependency_guard =](../tests/sec-p2-p3-guard.py)
+  - [docs/QA_TESTBOOK.md#SEC-P3](../docs/QA_TESTBOOK.md)
+- `SEC-P4/criterion_01` — Inventario di cookie e storage locali del frontend e dei player. L'inventario statico bilingue ora include entrambe le chiavi first-party effettivamente usate dai player (velocità e lingua caption) con scopo, durata e valutazione consenso distinta. Il test automatico in CI blocca nuove chiamate dirette localStorage non inventariate. I cookie SDK e le scansioni in browser reale restano verifiche separate SEC-P4/criterion_02 e /criterion_03.
+  - [docs/PRIVACY_COOKIES.md#jdlearn.video.language.v1](../docs/PRIVACY_COOKIES.md)
+  - [docs/PRIVACY_COOKIES_EN.md#jdlearn.video.language.v1](../docs/PRIVACY_COOKIES_EN.md)
+  - [tests/privacy-storage-inventory.py#EXPECTED](../tests/privacy-storage-inventory.py)
+  - [component/media/js/video.js#jdlearn.video.language.v1](../component/media/js/video.js)
+- `SEC-P4/criterion_04` — Guida amministrativa privacy in IT/EN. È disponibile una guida amministrativa in inglese con inventario, procedura CMP, comportamento pre/post consenso, revoca, scansione e manutenzione, collegata alla guida italiana. La completezza editoriale IT/EN non certifica l'integrazione con una CMP né le verifiche live, mantenute come criteri non verificabili.
+  - [docs/PRIVACY_COOKIES.md#guida amministrativa inglese](../docs/PRIVACY_COOKIES.md)
+  - [docs/PRIVACY_COOKIES_EN.md#Configure the CMP bridge](../docs/PRIVACY_COOKIES_EN.md)
+  - [docs/PRIVACY_COOKIES_EN.md#Mandatory pre-release verification](../docs/PRIVACY_COOKIES_EN.md)
+- `SEC-P5/criterion_01` — Test negativi end-to-end pertinenti alla release candidate. Cinque aree E2E negative sono collegate alla matrice CI Joomla e protette da un gate fail-closed che controlla comandi e asserzioni. La CI #4693 sul commit candidato è verde per PHP 8.3/MySQL 8.4, PHP 8.4/MariaDB 10.6 e Chromium. Questo attesta solo le fixture controllate; non attesta penetration testing, hosting o accettazione manuale.
+  - [docs/SEC_P5_NEGATIVE_E2E_1.0.0.json#roster-authorization](../docs/SEC_P5_NEGATIVE_E2E_1.0.0.json)
+  - [tests/sec-p5-negative-e2e.py#inspect(manifest, workflow](../tests/sec-p5-negative-e2e.py)
+  - [.github/workflows/ci.yml#python3 tests/sec-p5-negative-e2e.py](../.github/workflows/ci.yml)
+- `SEC-P5/criterion_02` — Penetration/risk review con ambito e risultati tracciabili. Risk review interno del sorgente sullo snapshot main 79d42e57c4364481478974069a7df8ebc31e43a6: ambito, metodo, sette finding censiti, cinque suite negative, risultati e rischi esterni bloccanti sono tracciati e verificati con gate fail-closed. L'implementazione del deliverable di risk review non equivale al penetration test indipendente sulla candidata finale o all'accettazione dell'hosting.
+  - [docs/SEC_P5_RISK_REVIEW_1.0.0.md#Perimetro e metodo](../docs/SEC_P5_RISK_REVIEW_1.0.0.md)
+  - [docs/SEC_P5_RISK_REVIEW_1.0.0.json#reviewed_findings](../docs/SEC_P5_RISK_REVIEW_1.0.0.json)
+  - [tests/sec-p5-risk-review.py#def inspect(](../tests/sec-p5-risk-review.py)
+- `SEC-P5/criterion_03` — Vulnerabilità riesaminate e mitigazioni documentate. Riesaminati i sette finding del registro SEC-P2 e le relative mitigazioni su sorgenti, pacchetto e CI; il gate conferma marker e prove del codice, conserva due rischi esterni come release blocker e fallisce se un finding viene omesso o falsamente mitigato. La review riguarda lo snapshot di sviluppo; pen test e retest della futura candidata finale restano separati.
+  - [docs/SEC_P5_RISK_REVIEW_1.0.0.md#Finding riesaminati](../docs/SEC_P5_RISK_REVIEW_1.0.0.md)
+  - [docs/SEC_P2_FINDINGS_1.0.0.json#VIDEO-ROOT](../docs/SEC_P2_FINDINGS_1.0.0.json)
+  - [tests/sec-p5-risk-review.py#def inspect(](../tests/sec-p5-risk-review.py)
+- `LCM-01/criterion_01` — Archiviazione corsi: blocco nuove iscrizioni e fruizione anche da endpoint diretti. Chiusura dei gate core dimostrata da workflow Archive (ammissioni e delivery chiuse atomicamente) e da fixture Joomla: URL diretti aula, completamento, materiali, video e quiz respinti per stati 0, 2 e -2 anche con flag obsoleti; replay e nuova telemetria di sessioni video gia emesse, salvataggio e submit di quiz gia avviati, migrazione e riattivazione amministrativa respinti; dati storici invariati. Evidenza CI #45059160428 con quattro job verdi; accettazione manuale e integrazioni di terze parti restano distinte.
+  - [component/administrator/src/Application/PublicationService.php#Preserve student history](../component/administrator/src/Application/PublicationService.php)
+  - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-publication-review.php#archive](../tests/joomla-publication-review.php)
+  - [tests/joomla-learning.php#LCM-01](../tests/joomla-learning.php)
+  - [tests/joomla-video.php#LCM-01](../tests/joomla-video.php)
+  - [tests/joomla-enrollment-state.php#LCM-01](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-manual-enrollment.php#Archived courses](../tests/joomla-manual-enrollment.php)
+  - [tests/joomla-enrollment-migration.php#LCM-01](../tests/joomla-enrollment-migration.php)
+- `LCM-01/criterion_02` — preservare storico personale, frequenze, progressi e attestati. L’archiviazione cambia lo stato del corso attraverso il workflow e chiude le due abilitazioni sul corso conservando la versione pubblicata. La transazione non elimina iscrizioni, progressi o attestati.
+  - [component/administrator/src/Application/PublicationService.php#Preserve student history](../component/administrator/src/Application/PublicationService.php)
   - [tests/joomla-publication-review.php#archive](../tests/joomla-publication-review.php)
 - `LCM-02/criterion_06` — Controlli ACL sulle operazioni singole e massive. Le richieste singole e massive di cestinazione/ripristino passano dagli stessi controlli POST/CSRF e da core.edit e core.edit.state per ogni asset. Il rifiuto di una riga provoca il rollback. La purga singola richiede core.delete sul corso.
   - [component/administrator/src/Controller/CourseController.php#private function lifecycle](../component/administrator/src/Controller/CourseController.php)
