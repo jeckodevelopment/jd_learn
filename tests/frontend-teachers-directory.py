@@ -33,3 +33,16 @@ for lang in ("it-IT", "en-GB"):
                 "COM_JLMS_MENU_TEACHERS_TITLE", "COM_JLMS_MENU_TEACHERS_DESC"):
         assert key + "=" in catalog, (lang, key)
 print("FE-09 directory static contract OK")
+
+# Visual-07: shared catalogue card, authorised counts, local portraits and menu options.
+profile = (root / "component/site/tmpl/teacher/default.php").read_text()
+profile_view = (root / "component/site/src/View/Teacher/HtmlView.php").read_text()
+edit = (root / "component/site/tmpl/teacheredit/default.php").read_text()
+assert "TeacherDisplay::portrait" in layout and "jlms-teacher-avatar--fallback" in layout
+assert "visibleTeacherCourseCounts" in view and "visibleTeacherCourseCounts" in profile_view
+assert "CatalogSearch::pattern" in model
+assert "CatalogPagination::apply" in view and "CatalogPagination::apply" in profile_view
+assert "CatalogCard::resolve(__DIR__)" in profile and "!== (int) $this->profile->id" in profile_view
+assert "teacher_show_search" in metadata.read_text()
+assert "teacher.cancel" in edit and "formnovalidate" in edit and "form.token" in edit
+assert "PUBLIC_FIELDS" in (root / "component/site/src/Model/TeachereditModel.php").read_text()
