@@ -15,6 +15,7 @@ final class HtmlView extends BaseHtmlView
     public $pagination;
     public ?object $parent = null;
     public string $pageHeading = '';
+    public array $courseCounts = [];
 
     public function display($tpl = null)
     {
@@ -28,7 +29,13 @@ final class HtmlView extends BaseHtmlView
             CategoryNavigationHelper::addPath((int) $this->parent->id);
         }
         $this->pageHeading = Text::_('COM_JLMS_CATEGORIES');
-        $menu = Factory::getApplication()->getMenu()->getActive();
+        $app = Factory::getApplication();
+        $this->courseCounts = $app->bootComponent('com_jlms')->getCatalogService()->visibleCategoryCourseCounts(
+            $app->getIdentity(),
+            $app->getLanguage()->getTag(),
+            $this->items
+        );
+        $menu = $app->getMenu()->getActive();
         if (
             $menu && ($menu->query['option'] ?? '') === 'com_jlms'
             && ($menu->query['view'] ?? '') === 'categories'

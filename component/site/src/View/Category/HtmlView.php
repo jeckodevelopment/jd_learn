@@ -117,6 +117,9 @@ final class HtmlView extends BaseHtmlView
         } catch (\RuntimeException $error) {
             $guestCategory = null;
         }
+        if ((int) $app->getIdentity()->id > 0) {
+            $app->setHeader('Cache-Control', 'private, no-store', true);
+        }
         if ($guestCategory) {
             $this->category->description = PublicContentPreparation::html(
                 'com_jlms.category',

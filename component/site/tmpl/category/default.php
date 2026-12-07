@@ -19,6 +19,9 @@ $hasActiveCategoryFilters = $this->search !== ''
     || $this->available === '1'
     || $this->teacherId > 0
     || $this->pathwayId > 0;
+$hasChildren = $this->showSubcategories && (int) $this->childrenPagination->total > 0;
+$hasCourses = $this->showCourses && ((int) $this->pagination->total > 0
+    || ($this->showFilters && $hasActiveCategoryFilters));
 ?>
 <section id="jlms-category" class="jlms-category" data-category-id="<?= (int) $this->category->id ?>">
  <header id="jlms-category-header">
@@ -34,9 +37,11 @@ $hasActiveCategoryFilters = $this->search !== ''
  <?php endif; ?>
  <?php if (trim(strip_tags((string) ($this->category->description ?? ''))) !== '') : ?>
  <div id="jlms-category-description"><?= (string) ($this->category->description ?? '') ?></div>
+ <?php else : ?>
+ <div id="jlms-category-description" hidden></div>
  <?php endif; ?>
  <?php if ($this->showSubcategories) : ?>
- <section id="jlms-subcategories"><h2><?= Text::_('COM_JLMS_SUBCATEGORIES') ?></h2>
+ <section id="jlms-subcategories"<?= $hasChildren ? '' : ' hidden' ?>><h2><?= Text::_('COM_JLMS_SUBCATEGORIES') ?></h2>
   <ul id="jlms-subcategories-list" class="jlms-category-grid"><?php foreach ($this->children as $child) : ?>
    <li id="jlms-subcategory-<?=
        (int) $child->id ?>" class="jlms-card jlms-category-card jlms-subcategory"><span class="jlms-category-card__icon"
@@ -53,8 +58,9 @@ $hasActiveCategoryFilters = $this->search !== ''
  </section>
  <?php endif; ?>
  <?php if ($this->showCourses) : ?>
- <section id="jlms-category-courses"><h2><?= Text::_('COM_JLMS_COURSES') ?></h2>
+ <section id="jlms-category-courses"<?= $hasCourses ? '' : ' hidden' ?>><h2><?= Text::_('COM_JLMS_COURSES') ?></h2>
    <p><?= Text::_('COM_JLMS_CATEGORY_DESCENDANT_COURSES') ?></p>
+   <p><?= Text::sprintf('COM_JLMS_CATEGORY_VISIBLE_COURSE_COUNT', (int) $this->pagination->total) ?></p>
         <?php if ($this->showFilters) : ?>
             <?php
             $filterAction = Route::_('index.php?option=com_jlms&view=category&id=' . (int) $this->category->id);
@@ -64,6 +70,8 @@ $hasActiveCategoryFilters = $this->search !== ''
                 $filterRoute
             );
             ?>
+  <details class="jlms-catalog-disclosure"<?= $hasActiveCategoryFilters ? ' open' : '' ?>>
+   <summary><?= Text::_('COM_JLMS_CATALOG_FILTERS_HEADING') ?></summary>
   <form id="jlms-category-catalog-filters" method="get" action="<?= $filterAction ?>">
    <input type="hidden" name="option"
 value="com_jlms"><input type="hidden"
@@ -145,6 +153,7 @@ value="<?= (int) $this->category->id ?>">
                      endforeach; ?></select>
    <button type="submit"><?= Text::_('COM_JLMS_CATALOG_APPLY') ?></button>
   </form>
+  </details>
         <?php endif; ?>
   <div id="jlms-category-course-grid" class="jlms-course-grid<?= $gridListClass ?>"
    data-layout="<?= $this->escape($this->layout) ?>"><?php foreach ($this->items as $item) : ?>
@@ -169,6 +178,9 @@ value="<?= (int) $this->category->id ?>">
       Text::_('COM_JLMS_PAGINATION') ?>"><?=
       $this->pagination->getPagesLinks() ?></nav>
  </section>
+ <?php endif; ?>
+ <?php if (!$hasChildren && !$hasCourses) : ?>
+ <p id="jlms-category-empty"><?= Text::_('COM_JLMS_CATEGORY_EMPTY') ?></p>
  <?php endif; ?>
  <a id="jlms-category-back" href="<?=
      Route::_('index.php?option=com_jlms&view=categories') ?>"><?=

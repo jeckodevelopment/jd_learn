@@ -14,6 +14,8 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
 ?>
 <article id="jlms-pathway" class="jlms-course-page jlms-pathway-page">
  <header id="jlms-pathway-header">
+  <a id="jlms-pathway-catalog" href="<?= Route::_('index.php?option=com_jlms&view=pathways') ?>"><?=
+      Text::_('COM_JLMS_PATHWAYS') ?></a>
   <h1><?= $this->escape($pathway->title) ?></h1>
   <p><?= $this->escape($pathway->category_title) ?></p>
   <?php if ($cover['image'] !== '') : ?>
@@ -74,9 +76,19 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
             <?php if (!empty($course['estimated_minutes'])) : ?>
              <p><?= Text::sprintf('COM_JLMS_COURSE_DURATION_VALUE', (int) $course['estimated_minutes']) ?></p>
             <?php endif; ?>
-            <a class="jlms-pathway-timeline__action" href="<?=
-                Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course['id']) ?>"><?=
-                Text::_('COM_JLMS_CATALOG_VIEW_COURSE') ?></a>
+            <?php if (!empty($course['lesson_count'])) : ?>
+             <p><?= Text::sprintf('COM_JLMS_PATHWAY_LESSON_COUNT', (int) $course['lesson_count']) ?></p>
+            <?php endif; ?>
+            <?php if (!$this->isGuest && !empty($course['enrollment_id']) && $course['access'] === 'available') : ?>
+             <a class="jlms-pathway-timeline__action" href="<?=
+                 Route::_('index.php?option=com_jlms&task=enrollment.resume&id=' . (int) $course['enrollment_id']) ?>"><?=
+                 Text::_($course['learning_state'] === 'completed'
+                     ? 'COM_JLMS_DASHBOARD_REVIEW' : 'COM_JLMS_DASHBOARD_RESUME') ?></a>
+            <?php else : ?>
+             <a class="jlms-pathway-timeline__action" href="<?=
+                 Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course['id']) ?>"><?=
+                 Text::_('COM_JLMS_CATALOG_VIEW_COURSE') ?></a>
+            <?php endif; ?>
             <?php if (!$this->isGuest) :
                 $stateKey = match ($course['learning_state']) {
                     'completed' => 'COM_JLMS_PATHWAY_COURSE_STATE_COMPLETED',
@@ -126,6 +138,4 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
         ?><p id="jlms-pathway-empty"><?= Text::_('COM_JLMS_PATHWAY_NO_COURSES') ?></p><?php
   endif; ?>
  </section>
- <a id="jlms-pathway-catalog"
-    href="<?= Route::_('index.php?option=com_jlms&view=pathways') ?>"><?= Text::_('COM_JLMS_PATHWAYS') ?></a>
 </article>

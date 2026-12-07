@@ -767,3 +767,7 @@
   display: flex; flex-direction: column; min-width: 0; overflow: hidden;
   padding: 0; border-color: var(--jlms-color-border,color-mix(in srgb,currentColor 16%,transparent));
 }
+
+:where(#jlms-categories) .jlms-category-card__meta { margin-block: auto 0; font-size: var(--jlms-font-size-small); }
+:where(#jlms-category) .jlms-catalog-disclosure { margin-block: var(--jlms-space-unit); }
+:where(#jlms-category) .jlms-catalog-disclosure summary { cursor: pointer; font-weight: var(--jlms-font-weight-strong); }

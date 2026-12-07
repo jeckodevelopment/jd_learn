@@ -21,9 +21,9 @@ $cover = (string) ($presentation['image'] ?? '');
 $duration = (int) ($presentation['estimated_minutes'] ?? 0);
 $difficulty = (string) ($presentation['difficulty'] ?? '');
 $difficultyKey = [
-'beginner' => 'COM_JLMS_COURSE_BEGINNER',
-'intermediate' => 'COM_JLMS_COURSE_INTERMEDIATE',
-'advanced' => 'COM_JLMS_COURSE_ADVANCED',
+    'beginner' => 'COM_JLMS_COURSE_BEGINNER',
+    'intermediate' => 'COM_JLMS_COURSE_INTERMEDIATE',
+    'advanced' => 'COM_JLMS_COURSE_ADVANCED',
 ][$difficulty] ?? '';
 ?>
 

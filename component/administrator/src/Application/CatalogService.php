@@ -305,6 +305,27 @@ final class CatalogService
             ->bind(':categoryAncestorAll', $all)->bind(':categoryAncestorLanguage', $language);
     }
 
+    /** Count the public catalogue projection under the authorised page of native categories. */
+    public function visibleCategoryCourseCounts(User $actor, string $language, array $categories): array
+    {
+        if (!$categories) {
+            return [];
+        }
+        $ids = array_map(static fn (object $item): int => (int) $item->id, $categories);
+        $query = $this->query($actor, $language)
+            ->clear('select')
+            ->select('category_scope.id, COUNT(DISTINCT c.id) AS visible_count')
+            ->innerJoin('#__categories AS category_scope ON category_scope.lft <= cat.lft'
+                . ' AND category_scope.rgt >= cat.rgt')
+            ->whereIn('category_scope.id', $ids)
+            ->group('category_scope.id');
+        $counts = [];
+        foreach ($this->db->setQuery($query)->loadObjectList() as $row) {
+            $counts[(int) $row->id] = (int) $row->visible_count;
+        }
+        return $counts;
+    }
+
     public function category(User $actor, string $language, int $id): object
     {
         $q = $this->categoryQuery($actor, $language)->where('cat.id = :categoryId')

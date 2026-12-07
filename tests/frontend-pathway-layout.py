@@ -69,3 +69,6 @@ assert "jlms-course-card__cover-placeholder" in catalog and "COM_JLMS_CATALOG_VI
 assert "TeacherProfiles::visible" in service and "CoursePresentation::fromSnapshot" in service
 assert "jlms-pathway-timeline__action" in detail
 assert "aspect-ratio: auto" in css
+
+assert "task=enrollment.resume&id=" in detail and "enrollment_id" in detail
+assert "'enrollment_id' => $access === 'available'" in service

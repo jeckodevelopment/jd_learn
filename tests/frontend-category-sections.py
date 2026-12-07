@@ -53,3 +53,9 @@ assert "getCardTeachers($this->items)" in view and "getCardEnrollmentStates($thi
 assert "CategoryArtwork::fromParams" in layout
 assert "CourseArtwork::validateLocal" in read("component/administrator/src/Application/CategoryArtwork.php")
 assert "container: jlms-taxonomy / inline-size" in read("component/media/css/site.css")
+
+assert "visibleCategoryCourseCounts" in read("component/administrator/src/Application/CatalogService.php")
+assert "visibleCategoryCourseCounts" in read("component/site/src/View/Categories/HtmlView.php")
+assert "COM_JLMS_CATEGORY_VISIBLE_COURSE_COUNT" in read("component/site/tmpl/categories/default.php")
+assert 'id="jlms-category-empty"' in layout
+assert "pagination->total" in layout and "childrenPagination->total" in layout

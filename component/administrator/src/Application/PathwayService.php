@@ -227,6 +227,9 @@ final class PathwayService
                 'image' => (string) ($presentation['image'] ?? ''),
                 'image_alt' => (string) ($presentation['image_alt'] ?? ''),
                 'estimated_minutes' => (int) ($presentation['estimated_minutes'] ?? 0),
+                'lesson_count' => (int) ($course->lesson_count ?? 0),
+                'enrollment_id' => $access === 'available' && $enrollment !== null
+                    && (int) $actor->id > 0 ? (int) $enrollment->id : null,
                 'teachers' => $teachers,
                 'title' => (string) $course->title,
                 'summary' => (string) $course->summary,

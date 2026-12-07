@@ -199,6 +199,7 @@
         "jlms-category-card__cover",
         "jlms-category-card__description",
         "jlms-category-card__icon",
+        "jlms-category-card__meta",
         "jlms-category-card__title",
         "jlms-category-grid"
       ]
@@ -226,6 +227,7 @@
         "jlms-category-courses-empty",
         "jlms-category-courses-pagination",
         "jlms-category-description",
+        "jlms-category-empty",
         "jlms-category-header",
         "jlms-category-title",
         "jlms-subcategories",
@@ -235,6 +237,7 @@
       ],
       "static_classes": [
         "jlms-card",
+        "jlms-catalog-disclosure",
         "jlms-category",
         "jlms-category-card",
         "jlms-category-card__icon",
