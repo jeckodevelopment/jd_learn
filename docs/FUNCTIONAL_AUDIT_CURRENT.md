@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **716**.
+- Implementati: **717**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **111**.
+- Esaminati con esito non verificabile: **110**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -121,14 +121,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PRI-03/no_external_telemetry` — Verifica globale dei tracciamenti esterni e poster remoti. La documentazione dei video applica consenso e caricamento differito degli SDK in contesti coperti, ma richiede ancora test reali su provider, CSP e consenso; una verifica globale di tutti i poster e tracciamenti esterni non è attestata.
   - [docs/VIDEO.md#L23-L23](../docs/VIDEO.md#L23-L23)
   - [docs/QA_TESTBOOK.md#L579-L579](../docs/QA_TESTBOOK.md#L579-L579)
-- `CORE-11/content_events` — Eventi content plugin e filtri in tutti i contesti authoring. Le descrizioni pubbliche di corso, docente, categoria e percorso e i corpi/transcript delle lezioni usano onContentPrepare dopo i controlli di visibilità e accesso, con allowlist prima e dopo. Le PR #1127 e #1128 hanno aggiunto trascrizioni audio/video in aula e campi Editor pubblici per corsi e docenti. Questa tranche estende la copertura ai campi Editor delle lezioni: il servizio aula conserva tipo, accesso e lingua nello snapshot; la vista invoca il plugin solo per lezioni autorizzate e disponibili, poi renderizza HTML filtrato. Il test Joomla controlla trasformazione e rimozione di script; il gate statico verifica il dispatch dietro i controlli di sblocco. Gli altri flussi authoring restano non coperti; il criterio CORE-11 resta non verificabile e il collaudo Joomla manuale non è attribuito.
-  - [component/administrator/src/Application/LearningService.php#'type' => (string) ($field['type'] ?? 'text')](../component/administrator/src/Application/LearningService.php)
-  - [component/site/src/Helper/PublicContentPreparation.php#classroomLessonField](../component/site/src/Helper/PublicContentPreparation.php)
-  - [component/site/src/View/Classroom/HtmlView.php#PublicContentPreparation::classroomLessonField](../component/site/src/View/Classroom/HtmlView.php)
-  - [component/site/tmpl/classroom/default.php#($field['type'] ?? '') === 'editor'](../component/site/tmpl/classroom/default.php)
-  - [tests/joomla-learning.php#CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist](../tests/joomla-learning.php)
-  - [tests/secdev02-core-native-contracts.py#classroom_field_dispatch](../tests/secdev02-core-native-contracts.py)
-  - [docs/PUBLICATION.md#Plugin di contenuto nelle viste pubbliche](../docs/PUBLICATION.md)
 - `CORE-12/media_providers` — Provider media e separazione risorse protette in tutti i contesti. Sono implementati provider media e presentazione protetta in alcuni flussi; le guide documentano ancora prerequisiti e prove reali dei provider, quindi non è dimostrata la separazione delle risorse protette in tutti i contesti.
   - [docs/COURSE_EDITOR.md#L1-L30](../docs/COURSE_EDITOR.md#L1-L30)
   - [docs/VIDEO.md#L1-L23](../docs/VIDEO.md#L1-L23)
@@ -1032,13 +1024,34 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-preassignment.php#CORE-08: removal releases the erased user's checkout](../tests/joomla-preassignment.php)
   - [docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md#La versione 1.0.0 **non deve fissare arbitrariamente** scadenze](../docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md)
   - [docs/SEC_P3_DATA_INVENTORY_1.0.0.json#Senza policy di retention approvata e verifica su sito](../docs/SEC_P3_DATA_INVENTORY_1.0.0.json)
-- `CORE-10/teacher_scoping` — Campi docente e lezione con ACL e lingua in tutti gli scenari. I tre contesti di presentazione dei campi sono coperti nel perimetro software 1.0.0: i campi corso usano i filtri nativi Joomla per accesso e lingua; i campi lezione congelati applicano viewing level e lingua effettiva; i profili docente filtrano esplicitamente entrambi. Le fixture verificano accesso Public/Registered e contenuti IT/EN. CI #46169236261 verde 4/4. Il collaudo Joomla sul sito e il ripristino Content History restano separati.
-  - [component/site/src/Helper/CourseFields.php#native helper applies publication](../component/site/src/Helper/CourseFields.php)
-  - [tests/course-fields-public-http.py#FIELDS_PRIVATE_VALUE](../tests/course-fields-public-http.py)
-  - [component/administrator/src/Application/LearningService.php#custom_fields](../component/administrator/src/Application/LearningService.php)
-  - [tests/joomla-learning.php#CORE-10: classroom lesson fields follow effective course language and Joomla view-level access](../tests/joomla-learning.php)
-  - [component/site/src/Model/TeacherModel.php#filterPublicFields](../component/site/src/Model/TeacherModel.php)
-  - [tests/joomla-teachers.php#Guest teacher profile omits fields above its authorised viewing levels](../tests/joomla-teachers.php)
+- `CORE-10/fields` — Campi custom Joomla integrati nei form. La revisione copre i tre contesti previsti dei campi nativi (corso, lezione, docente), le form Joomla, i filtri di lingua/accesso, i valori congelati nelle versioni didattiche e il ripristino Content History autorizzato. La fixture di Content History estende ora i valori ripetibili dal corso anche a docente e percorso; i gruppi, le combinazioni complete di ruoli, tipi di campo e plugin restano casi di accettazione Joomla, non funzioni dichiarate mancanti nel componente.
+  - [component/administrator/src/Extension/JlmsComponent.php#L1](../component/administrator/src/Extension/JlmsComponent.php#L1)
+  - [tests/joomla-course-fields.php#L1](../tests/joomla-course-fields.php#L1)
+  - [component/administrator/src/Application/EditorialFieldHistory.php#L1](../component/administrator/src/Application/EditorialFieldHistory.php#L1)
+  - [tests/joomla-editorial.php#L1](../tests/joomla-editorial.php#L1)
+  - [tests/joomla-pathways.php#L1](../tests/joomla-pathways.php#L1)
+- `CORE-10/teacher_scoping` — Campi docente e lezione con ACL e lingua in tutti gli scenari. Il perimetro software per corsi, lezioni e docenti è già coperto da test Joomla su lingua effettiva e viewing access level; la nuova regressione verifica inoltre snapshot e ripristino dei campi ripetibili per docente e percorso, senza cambiare lo snapshot didattico assegnato.
+  - [component/site/src/Helper/CourseFields.php#L1](../component/site/src/Helper/CourseFields.php#L1)
+  - [tests/course-fields-public-http.py#L1](../tests/course-fields-public-http.py#L1)
+  - [component/administrator/src/Application/LearningService.php#L1](../component/administrator/src/Application/LearningService.php#L1)
+  - [tests/joomla-learning.php#L1](../tests/joomla-learning.php#L1)
+  - [component/site/src/Model/TeacherModel.php#L1](../component/site/src/Model/TeacherModel.php#L1)
+  - [tests/joomla-teachers.php#L1](../tests/joomla-teachers.php#L1)
+  - [tests/joomla-editorial.php#L1](../tests/joomla-editorial.php#L1)
+  - [tests/joomla-pathways.php#L1](../tests/joomla-pathways.php#L1)
+- `CORE-11/content_events` — Eventi content plugin e filtri in tutti i contesti authoring. La mappa dei contesti documentati in AUTHORING.md e PUBLICATION.md è stata verificata contro i call site: descrizioni e campi Editor pubblici di corsi/docenti, descrizioni di categorie/percorsi, anteprima pubblica lezione e corpo/trascrizioni/campi Editor della lezione in aula. Test Joomla integrativi coprono ciascuna superficie e la CI esegue il gate che controlla allowlist, ordine rispetto ai controlli di accesso e dispatch solo per lezione sbloccata. L’accettazione manuale su plugin e installazioni reali resta separata.
+  - [component/administrator/src/Application/LearningService.php#L1](../component/administrator/src/Application/LearningService.php#L1)
+  - [component/site/src/Helper/PublicContentPreparation.php#L1](../component/site/src/Helper/PublicContentPreparation.php#L1)
+  - [component/site/src/View/Classroom/HtmlView.php#L1](../component/site/src/View/Classroom/HtmlView.php#L1)
+  - [component/site/tmpl/classroom/default.php#L1](../component/site/tmpl/classroom/default.php#L1)
+  - [tests/joomla-learning.php#L1](../tests/joomla-learning.php#L1)
+  - [tests/secdev02-core-native-contracts.py#L1](../tests/secdev02-core-native-contracts.py#L1)
+  - [docs/PUBLICATION.md#L1](../docs/PUBLICATION.md#L1)
+  - [tests/joomla-course-fields.php#L1](../tests/joomla-course-fields.php#L1)
+  - [tests/joomla-publication.php#L1](../tests/joomla-publication.php#L1)
+  - [tests/joomla-teachers.php#L1](../tests/joomla-teachers.php#L1)
+  - [tests/joomla-categories.php#L1](../tests/joomla-categories.php#L1)
+  - [tests/joomla-pathways.php#L1](../tests/joomla-pathways.php#L1)
 - `CORE-13/all_routes` — Route docenti, breadcrumb e accessi diretti con associazioni lingua. Nel perimetro software AC-68 e AC-124, le voci menu native, il router e il contesto delle viste secondarie sono coperti dalle regressioni SEF/non-SEF; i filtri GET conservano Itemid e lingua. I due layout docente sono distinti per ID e layout, il selettore lingua conserva il layout e verifica la visibilità delle traduzioni; i test controllano menu diretti, accessi in lingua errata, corsi pubblicati e breadcrumb senza duplicati. CI standard 4/4 nelle PR #1251, #1252 e #1253 (run 47436623253, 47442198938 e 47445918785). Il collaudo AC-68/124 sul sito reale, con template, moduli, override e configurazioni aggiuntive, resta separato; nessuna accettazione manuale attribuita.
   - [component/site/src/Service/Router.php#Teacher profiles have two native menu layouts with the same resource ID.](../component/site/src/Service/Router.php)
   - [component/site/src/Helper/AssociationHelper.php#Preserve only the supported courses-only teacher layout across languages.](../component/site/src/Helper/AssociationHelper.php)

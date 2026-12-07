@@ -54,8 +54,17 @@ def validate(root: Path) -> list[str]:
                 if keys.get(key) != 1:
                     errors.append(f"CORE-06: missing or duplicate {key} in {language_file.relative_to(root)}")
     content_helper = (root / "component/site/src/Helper/PublicContentPreparation.php").read_text(encoding="utf-8")
+    public_content_contexts = (
+        "com_jlms.course", "com_jlms.teacher", "com_jlms.category", "com_jlms.pathway",
+    )
+    for context in public_content_contexts:
+        if f"'{context}'" not in content_helper:
+            errors.append(f"CORE-11: public content context is not allowlisted: {context}")
+    if "'com_jlms.lesson'" not in content_helper:
+        errors.append("CORE-11: lesson content context is not allowlisted for gated previews/classroom")
     course_view = (root / "component/site/src/View/Course/HtmlView.php").read_text(encoding="utf-8")
     teacher_view = (root / "component/site/src/View/Teacher/HtmlView.php").read_text(encoding="utf-8")
+    pathway_view = (root / "component/site/src/View/Pathway/HtmlView.php").read_text(encoding="utf-8")
     classroom_view = (root / "component/site/src/View/Classroom/HtmlView.php").read_text(encoding="utf-8")
     teacher_model = (root / "component/site/src/Model/TeacherModel.php").read_text(encoding="utf-8")
     finder = (root / "plugins/finder/jlms/src/Extension/Jlms.php").read_text(encoding="utf-8")
@@ -65,6 +74,17 @@ def validate(root: Path) -> list[str]:
             errors.append(f"CORE-11: missing guarded public content plugin contract {token}")
     if "PublicContentPreparation::html(" not in course_view or "PublicContentPreparation::html(" not in teacher_view:
         errors.append("CORE-11: public course/teacher views must prepare editorial content")
+    if "PublicContentPreparation::html(" not in pathway_view:
+        errors.append("CORE-11: public pathway view must prepare editorial content")
+    pathway_model = (root / "component/site/src/Model/PathwayModel.php").read_text(encoding="utf-8")
+    pathway_authorization = pathway_model.find("getPathwayService()")
+    pathway_detail = pathway_model.find("->detail(")
+    pathway_dispatch = pathway_view.find("PublicContentPreparation::html(")
+    if (
+        pathway_authorization < 0 or pathway_detail < pathway_authorization or pathway_dispatch < 0
+        or pathway_dispatch < pathway_view.find("$this->item = $this->get('Item')")
+    ):
+        errors.append("CORE-11: pathway dispatch must follow its service publication/ACL/language gate")
     if (
         "foreach ($this->item['fields'] as &$positionFields)" not in course_view
         or "($field->type ?? '') !== 'editor'" not in course_view
@@ -85,6 +105,10 @@ def validate(root: Path) -> list[str]:
         or "if ($guestCategory)" not in category_view
     ):
         errors.append("CORE-11: category content plugins must run only after public category authorization")
+    category_source = category_view.find("$this->category->description = PublicContentPreparation::html(")
+    category_view_load = category_view.find("$this->category = $this->getModel()->getCategory()")
+    if category_source < 0 or category_view_load < 0 or category_source < category_view_load:
+        errors.append("CORE-11: category description dispatch must follow the category model access check")
     preview_authorization = lesson_preview_model.find("$service->publicLessonPreview(")
     preview_dispatch = lesson_preview_model.find("PublicContentPreparation::publicLessonPreview(")
     if (

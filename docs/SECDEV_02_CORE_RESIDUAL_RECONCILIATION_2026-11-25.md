@@ -75,3 +75,8 @@ La PR #1111 è integrata (`446f54d8fd6692de2ab830fabb5b21e7fa52c1c2`). La CI sta
 ## Aggiornamento 28 novembre 2026 — restore Content History dei percorsi
 
 La PR #1113 aggiunge una regressione Joomla disposable sul ripristino storico di un percorso: dopo aver cambiato l’elenco ordinato dei corsi e rimosso i tag, `PathwayModel::loadHistory()` ristabilisce titolo, collegamenti e tag e lascia invariati gli stati dei corsi. Il criterio `CORE-16/all_entities` resta `unverifiable` per le combinazioni di checkout concorrente e restore cross-entity ancora non coperte; questa prova non equivale ad accettazione manuale.
+
+
+## Aggiornamento 7 dicembre 2026 — CORE-10/11
+
+La PR #1324 riconcilia CORE-10 come completato nel perimetro software nativo: il round-trip Content History dei valori ripetibili viene coperto anche in docente e percorso, oltre al corso; le verifiche di lingua/accesso e lo snapshot didattico già integrati restano separati. CORE-11/content_events è implementato in tutte le superfici documentate, con prove Joomla distinte per corso, docente, categoria, percorso, preview lezione e aula, aggregate dal gate tecnico. I residui di sviluppo/CI vengono rimossi dall’inventario canonico; gruppi, ruoli e plugin effettivi restano collaudo manuale, non accettazione anticipata.

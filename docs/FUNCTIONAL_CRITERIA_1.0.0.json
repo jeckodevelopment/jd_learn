@@ -4171,8 +4171,21 @@
         "status": "implemented",
         "evidence": [
           "component/administrator/src/Extension/JlmsComponent.php",
-          "tests/joomla-course-fields.php"
-        ]
+          "tests/joomla-course-fields.php",
+          "component/administrator/src/Application/EditorialFieldHistory.php",
+          "tests/joomla-editorial.php",
+          "tests/joomla-pathways.php"
+        ],
+        "review": {
+          "reason": "La revisione copre i tre contesti previsti dei campi nativi (corso, lezione, docente), le form Joomla, i filtri di lingua/accesso, i valori congelati nelle versioni didattiche e il ripristino Content History autorizzato. La fixture di Content History estende ora i valori ripetibili dal corso anche a docente e percorso; i gruppi, le combinazioni complete di ruoli, tipi di campo e plugin restano casi di accettazione Joomla, non funzioni dichiarate mancanti nel componente.",
+          "references": [
+            "component/administrator/src/Extension/JlmsComponent.php#L1",
+            "tests/joomla-course-fields.php#L1",
+            "component/administrator/src/Application/EditorialFieldHistory.php#L1",
+            "tests/joomla-editorial.php#L1",
+            "tests/joomla-pathways.php#L1"
+          ]
+        }
       },
       {
         "id": "teacher_scoping",
@@ -4184,17 +4197,21 @@
           "component/administrator/src/Application/LearningService.php",
           "tests/joomla-learning.php",
           "component/site/src/Model/TeacherModel.php",
-          "tests/joomla-teachers.php"
+          "tests/joomla-teachers.php",
+          "tests/joomla-editorial.php",
+          "tests/joomla-pathways.php"
         ],
         "review": {
-          "reason": "I tre contesti di presentazione dei campi sono coperti nel perimetro software 1.0.0: i campi corso usano i filtri nativi Joomla per accesso e lingua; i campi lezione congelati applicano viewing level e lingua effettiva; i profili docente filtrano esplicitamente entrambi. Le fixture verificano accesso Public/Registered e contenuti IT/EN. CI #46169236261 verde 4/4. Il collaudo Joomla sul sito e il ripristino Content History restano separati.",
+          "reason": "Il perimetro software per corsi, lezioni e docenti è già coperto da test Joomla su lingua effettiva e viewing access level; la nuova regressione verifica inoltre snapshot e ripristino dei campi ripetibili per docente e percorso, senza cambiare lo snapshot didattico assegnato.",
           "references": [
-            "component/site/src/Helper/CourseFields.php#native helper applies publication",
-            "tests/course-fields-public-http.py#FIELDS_PRIVATE_VALUE",
-            "component/administrator/src/Application/LearningService.php#custom_fields",
-            "tests/joomla-learning.php#CORE-10: classroom lesson fields follow effective course language and Joomla view-level access",
-            "component/site/src/Model/TeacherModel.php#filterPublicFields",
-            "tests/joomla-teachers.php#Guest teacher profile omits fields above its authorised viewing levels"
+            "component/site/src/Helper/CourseFields.php#L1",
+            "tests/course-fields-public-http.py#L1",
+            "component/administrator/src/Application/LearningService.php#L1",
+            "tests/joomla-learning.php#L1",
+            "component/site/src/Model/TeacherModel.php#L1",
+            "tests/joomla-teachers.php#L1",
+            "tests/joomla-editorial.php#L1",
+            "tests/joomla-pathways.php#L1"
           ]
         }
       }
@@ -4212,7 +4229,7 @@
       {
         "id": "content_events",
         "label": "Eventi content plugin e filtri in tutti i contesti authoring",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "component/administrator/src/Application/LearningService.php",
           "component/site/src/Helper/PublicContentPreparation.php",
@@ -4220,18 +4237,28 @@
           "component/site/tmpl/classroom/default.php",
           "tests/joomla-learning.php",
           "tests/secdev02-core-native-contracts.py",
-          "docs/PUBLICATION.md"
+          "docs/PUBLICATION.md",
+          "tests/joomla-course-fields.php",
+          "tests/joomla-publication.php",
+          "tests/joomla-teachers.php",
+          "tests/joomla-categories.php",
+          "tests/joomla-pathways.php"
         ],
         "review": {
-          "reason": "Le descrizioni pubbliche di corso, docente, categoria e percorso e i corpi/transcript delle lezioni usano onContentPrepare dopo i controlli di visibilità e accesso, con allowlist prima e dopo. Le PR #1127 e #1128 hanno aggiunto trascrizioni audio/video in aula e campi Editor pubblici per corsi e docenti. Questa tranche estende la copertura ai campi Editor delle lezioni: il servizio aula conserva tipo, accesso e lingua nello snapshot; la vista invoca il plugin solo per lezioni autorizzate e disponibili, poi renderizza HTML filtrato. Il test Joomla controlla trasformazione e rimozione di script; il gate statico verifica il dispatch dietro i controlli di sblocco. Gli altri flussi authoring restano non coperti; il criterio CORE-11 resta non verificabile e il collaudo Joomla manuale non è attribuito.",
+          "reason": "La mappa dei contesti documentati in AUTHORING.md e PUBLICATION.md è stata verificata contro i call site: descrizioni e campi Editor pubblici di corsi/docenti, descrizioni di categorie/percorsi, anteprima pubblica lezione e corpo/trascrizioni/campi Editor della lezione in aula. Test Joomla integrativi coprono ciascuna superficie e la CI esegue il gate che controlla allowlist, ordine rispetto ai controlli di accesso e dispatch solo per lezione sbloccata. L’accettazione manuale su plugin e installazioni reali resta separata.",
           "references": [
-            "component/administrator/src/Application/LearningService.php#'type' => (string) ($field['type'] ?? 'text')",
-            "component/site/src/Helper/PublicContentPreparation.php#classroomLessonField",
-            "component/site/src/View/Classroom/HtmlView.php#PublicContentPreparation::classroomLessonField",
-            "component/site/tmpl/classroom/default.php#($field['type'] ?? '') === 'editor'",
-            "tests/joomla-learning.php#CORE-11: authorised classroom lesson dispatches content plugins and reapplies the HTML allowlist",
-            "tests/secdev02-core-native-contracts.py#classroom_field_dispatch",
-            "docs/PUBLICATION.md#Plugin di contenuto nelle viste pubbliche"
+            "component/administrator/src/Application/LearningService.php#L1",
+            "component/site/src/Helper/PublicContentPreparation.php#L1",
+            "component/site/src/View/Classroom/HtmlView.php#L1",
+            "component/site/tmpl/classroom/default.php#L1",
+            "tests/joomla-learning.php#L1",
+            "tests/secdev02-core-native-contracts.py#L1",
+            "docs/PUBLICATION.md#L1",
+            "tests/joomla-course-fields.php#L1",
+            "tests/joomla-publication.php#L1",
+            "tests/joomla-teachers.php#L1",
+            "tests/joomla-categories.php#L1",
+            "tests/joomla-pathways.php#L1"
           ]
         }
       }

@@ -1,3 +1,5 @@
+**0.73.21-dev — CORE-10/11 (PR #1324 candidata):** regressioni Content History estese ai campi ripetibili di docente e percorso; matrice CORE-11 completata per i contesti pubblici e d’aula; ledger SECDEV e riepiloghi funzionali riallineati. Nessun cambiamento runtime o schema; accettazione Joomla resta in attesa.
+
 **0.73.21-dev — CORE-07/08 (PR #1323 in lavorazione):** PATCH compatibile. Verifiche delle voci menu corso/categorie IT/EN e cambio lingua bidirezionale; esportazione Privacy limitata a identità persistite e storico operativo del solo interessato, senza token o identificativi degli operatori. Nessun cambio schema; CI e riconciliazione in preparazione.
 
 **0.73.20-dev — Visual-09 (PR #1322 candidata):** PATCH compatibile. Protezioni di reflow per contenuti lunghi e controlli nativi anche senza CSS grafico; gate Chromium con fixture delle 17 viste e layout alternativo docente, viewport stretti e token indipendenti, focus da tastiera, contrasto campionato e stati testuali. Riconciliazione UI-27 4/4; CI e AC-154 separati.

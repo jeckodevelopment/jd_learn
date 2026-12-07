@@ -174,15 +174,17 @@ Collaudo manuale Joomla: In attesa. In Diagnostica, selezionare modalità e inte
 
 ## CORE-11 — preview pubblica delle lezioni e content plugin
 
+Verifica automatica conclusiva in PR CORE-10/11: la matrice copre corso, docente, categoria, percorso, preview pubblica, corpo/trascrizioni/campi Editor in aula. Test Joomla per le singole viste/modelli e gate statico sull’ordine autorizzazione → dispatch. Accettazione manuale ancora in attesa.
+
 Verifica automatica: tests/joomla-publication.php esegue il modello della preview su un corso pubblicato con lezione testuale esplicitamente selezionata. Il plugin di prova modifica il markup: il contenuto sicuro deve restare formattato e lo script deve essere rimosso. L’evento riceve solo id, text, catid, language e title; una lezione inesistente deve essere respinta prima del dispatch.
 
-Collaudo manuale Joomla: In attesa. Con un corso pubblicato che ammette la preview di una lezione testuale, aprire la preview da ospite e verificare il rendering dei plugin content attivi e la rimozione del markup non consentito. Ripetere con una lezione non selezionata o non disponibile: deve essere negata senza eseguire plugin content. L’accettazione manuale e gli altri contesti CORE-11 restano aperti.
+Collaudo manuale Joomla: In attesa. Con un corso pubblicato che ammette la preview di una lezione testuale, aprire la preview da ospite e verificare il rendering dei plugin content attivi e la rimozione del markup non consentito. Ripetere con una lezione non selezionata o non disponibile: deve essere negata senza eseguire plugin content. Il collaudo con plugin installati e ruoli reali resta aperto.
 
 ## CORE-11 — viste pubbliche corso e docente (PR #1150)
 
 **Verifica automatica:** `tests/joomla-publication.php` esegue la vista pubblica di un corso pubblicato con un plugin content di prova; `tests/joomla-teachers.php` esegue la vista profilo docente. Entrambe verificano trasformazione del testo sicuro e rimozione del markup script/iframe introdotto dal plugin.
 
-**Collaudo manuale Joomla: In attesa.** Aprire una scheda corso pubblica e un profilo docente con i plugin content effettivamente installati. Verificare che descrizione e biografia siano formattate una sola volta e che script, iframe, handler ed URL attivi non compaiano nella resa. Provare anche gli editor fields di corso/docente; gli altri contesti CORE-11 restano aperti.
+**Collaudo manuale Joomla: In attesa.** Aprire una scheda corso pubblica e un profilo docente con i plugin content effettivamente installati. Verificare che descrizione, biografia e campi Editor siano elaborati una sola volta e che script, iframe, handler ed URL attivi non compaiano nella resa.
 
 ---
 
@@ -248,7 +250,7 @@ Collaudo manuale Joomla: In attesa. Con un corso pubblicato che ammette la previ
 
 **Criterio tecnico con evidenza:** `SECDEV-02/criterion_04` è verificato dal registro delle 23 decisioni Joomla e dal nuovo gate `tests/secdev02-core-decision-signoff.py` con fixture negative. Non introduce nuove funzionalità nel componente e non sostituisce la revisione degli altri criteri.
 
-**Sviluppo/CI ancora da completare:** 15 criteri CORE (`CORE-01, CORE-04` × 2, `CORE-05, CORE-06, CORE-07, CORE-09, CORE-10, CORE-11, CORE-13, CORE-15, CORE-16, CORE-19, CORE-20, CORE-21`) richiedono la verifica completa delle combinazioni descritte nel verbale `docs/SECDEV_02_IMPLEMENTATION_CLOSEOUT_2026-11-26.md`. Le regressioni integrate costituiscono evidenze parziali, non accettazione del criterio.
+**Sviluppo/CI ancora da completare (snapshot precedente, 26/11/2026):** 15 criteri CORE richiedevano la verifica delle combinazioni descritte in `docs/SECDEV_02_IMPLEMENTATION_CLOSEOUT_2026-11-26.md`. La riconciliazione del 7/12 chiude il residuo software di CORE-10 e CORE-11; l’accettazione Joomla resta separata e pendente nei casi sopra.
 
 **Collaudo manuale Joomla: In attesa.** Per i 6 criteri esterni (`CORE-02, CORE-08, CORE-12, CORE-18, CORE-22, CORE-23`) eseguire test con MFA/IdP, policy di conservazione, provider media, SMTP, host updater/backup/restore e plugin consumer reali. Verificare inoltre sul sito ACL per-record, checkout concorrente, menu e lingua, Finder, tutte le viste private/sessioni/cache e User Actions Log. Registrare data, ambiente, versione Joomla, account/ruolo, precondizioni e risultato di ogni prova; non compilare "Eseguito" senza esito osservato.
 
@@ -1518,13 +1520,13 @@ Riferimenti: CORE-10, EDGE-11, AUT-04; criteri AC-48, AC-71, AC-119/120/125. Nel
 
 La CI automatizzata copre congelamento, hash e conservazione dei campi corso/lezione durante la pubblicazione. Registrare separatamente l’accettazione Joomla manuale.
 
-## IMP-01 — ripristino dei campi corso tramite Content History (CORE-10/CORE-16)
+## CORE-10 — ripristino dei campi `com_fields` tramite Content History
 
 Con un account che può modificare il corso, modificare i valori `com_fields` e usare Content History, salvare una revisione del corso con il campo impostato su “Valore A”, quindi salvare “Valore B”. Aprire **Versioni**, confrontare la revisione con “Valore A” e ripristinarla.
 
 Atteso: i dati editoriali e il campo tornano a “Valore A”; lo stato del corso, la versione didattica corrente, le versioni assegnate, le iscrizioni e i progressi restano invariati. Se il corso ha una bozza aperta, il ripristino aggiorna i dati editoriali del corso e non sovrascrive la struttura delle versioni. Verificare anche che un account privo di `core.edit.value` sul campo non possa alterarlo tramite il ripristino.
 
-La regressione automatica è integrata dalla PR [#268](https://github.com/jeckodevelopment/jd_learn/pull/268); CI standard 4/4 nel [run 43201132206](https://github.com/jeckodevelopment/jd_learn/actions/runs/43201132206). La prova Joomla della schermata Content History resta da eseguire.
+La regressione automatica verifica il percorso autorizzato del modello. La CI corrente deve includere le estensioni a corso, docente e percorso; la prova Joomla della schermata Content History resta da eseguire.
 
 ### Campo Joomla multiplo con un solo valore
 
@@ -1533,7 +1535,17 @@ La regressione automatica è integrata dalla PR [#268](https://github.com/jeckod
 3. Verifica che il solo valore originario sia ripristinato, che Joomla mantenga il campo nel formato multiplo e che il normale controllo ACL continui ad applicarsi.
 4. Verifica che lo stato del corso, la versione didattica attiva, le iscrizioni e i progressi restino invariati.
 
-La regressione automatica per il campo multiplo a valore singolo è nella CI associata alla candidata 0.64.29-dev; il collaudo sul sito Joomla resta da eseguire.
+Le regressioni automatiche verificano valori ripetibili e singoli in corso, docente e percorso. Il collaudo sul sito Joomla resta da eseguire.
+
+### Campi ripetibili in corso, docente e percorso
+
+1. In Joomla → Campi aggiuntivi, creare un campo lista multipla in ciascun contesto interessato e assegnare almeno due valori a un corso, un docente e un percorso.
+2. Salvare la revisione, cambiare i valori e ripristinare quella precedente da **Versioni**.
+3. Verificare che tutti i valori originari siano ripristinati e che il campo multiplo resti un array anche quando la revisione contiene un solo valore.
+4. Verificare che un attore senza `core.edit.value`, un campo fuori lingua o sopra il viewing access level non possa introdurre o ripristinare valori.
+5. Nel corso, controllare che versioni didattiche assegnate, iscrizioni e progressi restino invariati; docente/percorso non devono modificare il corso associato.
+
+Stato: In attesa. Registrare versione Joomla, ruolo, gruppo campo, lingua, livello di accesso e risultato osservato.
 
 ## IMP-02 — modalità corso di sola consultazione (AUT-03 / EDGE-02)
 
