@@ -318,28 +318,35 @@
       "rationale": "com_fields gestisce gruppi e ACL; JD Learn associa contesti e visualizzazione dei valori",
       "remaining_verification": "Ripristino dei campi tramite Content History e accettazione Joomla sul sito restano separati dal criterio software ACL/lingua, ora implementato.",
       "implementation_evidence": [
-        "component/administrator/src/Extension/JlmsComponent.php",
-        "tests/joomla-course-fields.php",
-        "component/site/src/Helper/CourseFields.php",
-        "tests/course-fields-public-http.py",
+        "component/administrator/src/Application/EditorialFieldHistory.php",
         "component/administrator/src/Application/LearningService.php",
-        "tests/joomla-learning.php",
+        "component/administrator/src/Extension/JlmsComponent.php",
+        "component/site/src/Helper/CourseFields.php",
         "component/site/src/Model/TeacherModel.php",
+        "tests/course-fields-public-http.py",
+        "tests/joomla-course-fields.php",
+        "tests/joomla-editorial.php",
+        "tests/joomla-learning.php",
+        "tests/joomla-pathways.php",
         "tests/joomla-teachers.php"
       ],
       "automated_test_evidence": [
-        "tests/joomla-course-fields.php",
         "tests/course-fields-public-http.py",
+        "tests/joomla-course-fields.php",
+        "tests/joomla-editorial.php",
         "tests/joomla-learning.php",
+        "tests/joomla-pathways.php",
         "tests/joomla-teachers.php"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-28",
+        "reviewed_on": "2026-12-07",
         "pending_criteria": [],
         "existing_automated_evidence": [
-          "tests/joomla-course-fields.php",
           "tests/course-fields-public-http.py",
+          "tests/joomla-course-fields.php",
+          "tests/joomla-editorial.php",
           "tests/joomla-learning.php",
+          "tests/joomla-pathways.php",
           "tests/joomla-teachers.php"
         ],
         "acceptance_mode": "code_complete_site_pending",
@@ -352,26 +359,49 @@
       "service": "Editor e content plugin",
       "decision": "native",
       "rationale": "Joomla configura editor e prepara content plugin; JD Learn valida contenuti didattici e permessi",
-      "remaining_verification": "Eventi plugin e filtro HTML per ogni campo",
+      "remaining_verification": "Accettazione manuale AC-66 con plugin content reali e ruoli/installazioni Joomla differenti resta distinta dalla copertura dei contesti software documentati.",
       "implementation_evidence": [
         "component/administrator/src/Application/CurriculumService.php",
-        "tests/joomla-curriculum.php"
+        "component/administrator/src/Application/LearningService.php",
+        "component/site/src/Helper/PublicContentPreparation.php",
+        "component/site/src/View/Classroom/HtmlView.php",
+        "component/site/tmpl/classroom/default.php",
+        "docs/PUBLICATION.md",
+        "tests/joomla-categories.php",
+        "tests/joomla-course-fields.php",
+        "tests/joomla-curriculum.php",
+        "tests/joomla-learning.php",
+        "tests/joomla-pathways.php",
+        "tests/joomla-publication.php",
+        "tests/joomla-teachers.php",
+        "tests/secdev02-core-native-contracts.py"
       ],
       "automated_test_evidence": [
-        "tests/joomla-curriculum.php"
+        "tests/joomla-categories.php",
+        "tests/joomla-course-fields.php",
+        "tests/joomla-curriculum.php",
+        "tests/joomla-learning.php",
+        "tests/joomla-pathways.php",
+        "tests/joomla-publication.php",
+        "tests/joomla-teachers.php",
+        "tests/secdev02-core-native-contracts.py"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-11-28",
-        "pending_criteria": [
-          "content_events"
-        ],
+        "reviewed_on": "2026-12-07",
+        "pending_criteria": [],
         "existing_automated_evidence": [
+          "tests/joomla-categories.php",
+          "tests/joomla-course-fields.php",
           "tests/joomla-curriculum.php",
-          "tests/joomla-learning.php"
+          "tests/joomla-learning.php",
+          "tests/joomla-pathways.php",
+          "tests/joomla-publication.php",
+          "tests/joomla-teachers.php",
+          "tests/secdev02-core-native-contracts.py"
         ],
-        "acceptance_mode": "ci_plus_site",
-        "assessment": "partial_test_coverage",
-        "limitation": "Eventi plugin e filtro HTML per ogni campo"
+        "acceptance_mode": "code_complete_site_pending",
+        "assessment": "code_criteria_implemented",
+        "limitation": "Accettazione manuale AC-66 con plugin content reali e ruoli/installazioni Joomla differenti resta distinta dalla copertura dei contesti software documentati."
       }
     },
     {
