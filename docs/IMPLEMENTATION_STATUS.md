@@ -1,3 +1,5 @@
+**0.73.21-dev — CORE-07/08, candidata #1323:** regressioni multilingua su voci menu e categorie e ampliamento export Privacy dello storico operativo. Riconciliazione e matrice CI da completare; collaudo manuale separato.
+
 **Visual-09 — UI-27, candidata #1322, 0.73.20-dev:** 4/4 criteri software documentati; reflow essenziale, matrice browser controllata e regressioni Joomla. Tutti i 27 requisiti UI risultano riconciliati nel candidato, minimo globale 84,97%. CI integrale e accettazione AC-154 separate.
 
 **Visual-08 — UI-25/26, integrata #1321, 0.73.19-dev:** 6/6 criteri software documentati; revoca sicura con pannello compatto, esiti distinti, alternative e coerenza trasversale. Minimo documentato candidato 84,55%; CI integrale e AC-152/153 separati.
