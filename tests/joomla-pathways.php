@@ -288,12 +288,31 @@ $readPathwayHistoryField = static fn(): string => (string) $db->setQuery(
 $pathwayRevision = (int) $db->setQuery(
     'SELECT revision FROM #__jlms_pathways WHERE id=' . $pathwayId
 )->loadResult();
-$check((bool) $pathModel->save([
+$validatedFields = \Jlms\Component\Jlms\Administrator\Application\EditorialFieldValidation::submitted(
+    'com_jlms.pathway',
+    (object) ['id' => $pathwayId, 'catid' => $categoryId, 'language' => '*'],
+    $app->getIdentity(),
+    [
+        $pathwayHistoryFieldName => 'PATHWAY_FIELD_ORIGINAL',
+        $pathwayRepeatableFieldName => ['PATHWAY_OPTION_A', 'PATHWAY_OPTION_B'],
+    ],
+    true
+);
+$check(
+    ($validatedFields[$pathwayHistoryFieldName] ?? null) === 'PATHWAY_FIELD_ORIGINAL'
+    && ($validatedFields[$pathwayRepeatableFieldName] ?? null) === ['PATHWAY_OPTION_A', 'PATHWAY_OPTION_B'],
+    'DAT-01: native validation preserves valid scalar and multiple pathway values'
+);
+$savedPathwayHistory = $pathModel->save([
     'id' => $pathwayId, 'revision' => $pathwayRevision, 'com_fields' => [
         $pathwayHistoryFieldName => 'PATHWAY_FIELD_ORIGINAL',
         $pathwayRepeatableFieldName => ['PATHWAY_OPTION_A', 'PATHWAY_OPTION_B'],
     ],
-]), 'CORE-16: pathway custom-field value is saved into the editorial history');
+]);
+$check(
+    (bool) $savedPathwayHistory,
+    'CORE-16: pathway custom-field value is saved into the editorial history: ' . $pathModel->getError()
+);
 $historyId = (int) $db->setQuery(
     $db->createQuery()->select('version_id')->from('#__history')
         ->where('item_id=' . $db->quote('com_jlms.pathway.' . $pathwayId))
