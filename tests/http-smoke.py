@@ -923,9 +923,9 @@ try:
  expect(bool(cover) and 'images/jlms-ci-cover.png' in cover.group(0) and 'alt="HTTP cover &quot;quoted&quot; &lt;plain text&gt;"' in cover.group(0),'Public cover uses safe URL and escaped alternative text')
  expect('<title>HTTP published SEO title</title>' in sheet and 'HTTP SEO description &amp; public sheet' in sheet,'Native document head uses the published SEO values')
  expect('#joomlaImage' not in cover.group(0),'Native adapter metadata not emitted in public image URL')
- expect('id="jlms-course-teachers"' in sheet and 'HTTP teacher biography' in sheet
-        and 'HTTP teacher biography &lt;script&gt;plain text&lt;/script&gt;' not in sheet,
-        'Assigned native teacher is visible after safe HTML filtering without retaining forbidden script tags')
+ expect('id="jlms-course-teachers"' in sheet and 'HTTP teacher' in sheet
+        and 'HTTP teacher biography' not in sheet and 'jlms-teacher-avatar--fallback' in sheet,
+        'Visual-02: assigned teacher identity is visible, biography is not duplicated on course sheet')
  # CORE-13 / AC-68, AC-124: direct public teacher profile navigation from a course.
  teacher_link=next((a['href'] for a in Page(sheet).anchors
                     if 'jlms-course-teacher__identity' in a.get('class','')),None)
@@ -933,8 +933,10 @@ try:
  with public_http.open(urljoin(base,teacher_link),timeout=15) as response:
   teacher_profile=response.read().decode('utf-8')
  expect('id="jlms-teacher-profile"' in teacher_profile and 'HTTP teacher</h1>' in teacher_profile
-        and 'id="jlms-teacher-presentation"' in teacher_profile and 'HTTP teacher biography' in teacher_profile,
-        'Guest can follow the course teacher link to the public teacher profile')
+        and 'id="jlms-teacher-presentation"' in teacher_profile and 'HTTP teacher biography' in teacher_profile
+        and '<script>plain text</script>' not in teacher_profile
+        and 'HTTP teacher biography &lt;script&gt;plain text&lt;/script&gt;' not in teacher_profile,
+        'Guest can follow the course teacher link to the safely filtered public biography')
  expect('id="jlms-course-calendar"' in sheet and 'Europe/Rome' in sheet and '2000-01-01 01:00:00 +01:00' in sheet,'Public frozen calendar shows its explicit zone and offset')
  expect(published['calendar_timezone']=='Europe/Rome' and published['calendar_start'].startswith('2000-01-01 00:00:00') and published['edition_end'].startswith('2098-01-01 00:00:00'),'Native calendar form persists UTC and initial edition dates')
  expect('id="jlms-publication-status"' in h,'Administrator sees course publication status')
