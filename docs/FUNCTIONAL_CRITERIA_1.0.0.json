@@ -13004,86 +13004,269 @@
       {
         "id": "visual_01",
         "label": "Titolo menu, quattro contatori e destinazioni autorizzate con dati reali",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/src/View/Dashboard/HtmlView.php",
+          "component/administrator/src/Application/DashboardService.php",
+          "component/site/tmpl/dashboard/default.php",
+          "tests/frontend-learner-summary.py"
+        ],
+        "review": {
+          "reason": "Titolo della voce menu pertinente, contatori interi da storico proprietario e attestati, link ai filtri reali.",
+          "references": [
+            "component/site/src/View/Dashboard/HtmlView.php#page_heading",
+            "component/administrator/src/Application/DashboardService.php#COUNT(*) AS history_total",
+            "component/site/tmpl/dashboard/default.php#data-jlms-summary-count",
+            "component/site/tmpl/dashboard/default.php#filter[progress]",
+            "tests/frontend-learner-summary.py#data-jlms-summary-count"
+          ]
+        }
       },
       {
         "id": "visual_02",
         "label": "Ripresa dell'ultimo corso accessibile con docente, lezione e progresso",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/administrator/src/Application/DashboardService.php",
+          "component/administrator/src/Application/LearningService.php",
+          "component/site/tmpl/dashboard/default.php",
+          "tests/frontend-learner-summary.py"
+        ],
+        "review": {
+          "reason": "Ripresa dell'ultima attività accessibile: cover e docenti proiettati, lezione autorizzata senza corpo, percentuale reale e destinazione nativa.",
+          "references": [
+            "component/administrator/src/Application/DashboardService.php#resumeTarget($identity, $uiLanguage, $card['id'], true)",
+            "component/administrator/src/Application/LearningService.php#includeTitle",
+            "component/site/tmpl/dashboard/default.php#data-jlms-resume-card",
+            "component/site/tmpl/dashboard/default.php#lesson_title",
+            "tests/frontend-learner-summary.py#lesson_title"
+          ]
+        }
       },
       {
         "id": "visual_03",
         "label": "Anteprima corsi da iniziare e ultimi attestati disponibili; percorsi se proiettati",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/administrator/src/Application/DashboardService.php",
+          "component/site/src/View/Dashboard/HtmlView.php",
+          "component/site/tmpl/dashboard/default.php",
+          "tests/dashboard-http.py"
+        ],
+        "review": {
+          "reason": "Anteprime limitate a tre iscrizioni non iniziate e due attestati pronti; nessun percorso personale simulato, in assenza della relativa proiezione.",
+          "references": [
+            "component/administrator/src/Application/DashboardService.php#upcomingRows",
+            "component/site/src/View/Dashboard/HtmlView.php#recentCertificates",
+            "component/site/tmpl/dashboard/default.php#data-jlms-upcoming",
+            "component/site/tmpl/dashboard/default.php#data-jlms-recent-certificates",
+            "tests/dashboard-http.py#Visual-04: bounded summary previews"
+          ]
+        }
       },
       {
         "id": "visual_04",
         "label": "Stati vuoti condizionali e layout adattivo senza statistiche inventate",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/tmpl/dashboard/default.php",
+          "component/media/css/site.css",
+          "tests/dashboard-http.py"
+        ],
+        "review": {
+          "reason": "Sezioni condizionali, assenza di dati fittizi, griglia a quattro o due colonne, stati vuoti e regressione DOM proprietario.",
+          "references": [
+            "component/site/tmpl/dashboard/default.php#COM_JLMS_MY_TRAINING_EMPTY",
+            "component/media/css/site.css#container: jlms-learner / inline-size",
+            "component/media/css/site.css#repeat(4, minmax(0, 1fr))",
+            "tests/dashboard-http.py#summary does not repeat full history"
+          ]
+        }
       }
     ],
     "UI-14": [
       {
         "id": "visual_01",
         "label": "Filtri per stato, ordinamento attività e paginazione secondo proiezioni",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/administrator/src/Application/DashboardService.php",
+          "component/site/tmpl/mycourses/default.php",
+          "component/site/src/View/Mycourses/HtmlView.php",
+          "tests/frontend-my-courses.py"
+        ],
+        "review": {
+          "reason": "Filtri di stato, ordinamento attività esistente e paginazione Joomla conservano il filtro validato; link resettano la pagina.",
+          "references": [
+            "component/administrator/src/Application/DashboardService.php#e.last_activity_at DESC, e.id DESC",
+            "component/site/tmpl/mycourses/default.php#data-jlms-progress-tabs",
+            "component/site/src/View/Mycourses/HtmlView.php#setAdditionalUrlParam('filter'",
+            "tests/frontend-my-courses.py#setAdditionalUrlParam"
+          ]
+        }
       },
       {
         "id": "visual_02",
         "label": "Righe adattive con cover, docente, stato e progresso",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/administrator/src/Application/DashboardService.php",
+          "component/site/tmpl/dashboard/_courses.php",
+          "component/media/css/site.css",
+          "tests/joomla-dashboard.php"
+        ],
+        "review": {
+          "reason": "Righe responsive con fallback locale, docente autorizzato, stato storico/accesso distinto e progresso server.",
+          "references": [
+            "component/administrator/src/Application/DashboardService.php#TeacherProfiles::visible",
+            "component/site/tmpl/dashboard/_courses.php#data-jlms-course-thumbnail",
+            "component/site/tmpl/dashboard/_courses.php#data-jlms-cover-placeholder",
+            "component/site/tmpl/dashboard/_courses.php#jlms-my-course-progress-",
+            "component/media/css/site.css#data-jlms-course-actions",
+            "tests/joomla-dashboard.php#Visual-04: unavailable history"
+          ]
+        }
       },
       {
         "id": "visual_03",
         "label": "Azioni autorizzate, storico anche senza accesso, attestati disponibili e stati vuoti",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/tmpl/dashboard/_courses.php",
+          "component/administrator/src/Application/CertificateService.php",
+          "tests/joomla-dashboard.php"
+        ],
+        "review": {
+          "reason": "Azioni di avvio/ripresa/revisione condizionate all'accesso, storico scaduto, PDF pronto proprietario e stato vuoto.",
+          "references": [
+            "component/site/tmpl/dashboard/_courses.php#COM_JLMS_DASHBOARD_START",
+            "component/site/tmpl/dashboard/_courses.php#readyCertificates",
+            "component/administrator/src/Application/CertificateService.php#listForStudent",
+            "component/site/tmpl/dashboard/_courses.php#jlms-dashboard-empty",
+            "tests/joomla-dashboard.php#Visual-04: explicitly selected enrollment"
+          ]
+        }
       }
     ],
     "UI-15": [
       {
         "id": "visual_01",
         "label": "Griglia adattiva con grafica vettoriale locale neutra, titolo, data e codice",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/tmpl/dashboard/_certificates.php",
+          "component/media/css/site.css",
+          "tests/frontend-mycertificates.py"
+        ],
+        "review": {
+          "reason": "Griglia responsive con illustrazione SVG neutra locale, titolo, data di emissione e codice effettivo.",
+          "references": [
+            "component/site/tmpl/dashboard/_certificates.php#<svg aria-hidden",
+            "component/site/tmpl/dashboard/_certificates.php#COM_JLMS_CERTIFICATE_ISSUED",
+            "component/site/tmpl/dashboard/_certificates.php#COM_JLMS_CERTIFICATE_CODE",
+            "component/media/css/site.css#.jlms-my-certificates-view",
+            "tests/frontend-mycertificates.py#<svg aria-hidden"
+          ]
+        }
       },
       {
         "id": "visual_02",
         "label": "Stati effettivi di emissione/disponibilità, ordinamento e paginazione supportati",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/tmpl/dashboard/_certificates.php",
+          "component/administrator/src/Application/CertificateService.php",
+          "tests/frontend-mycertificates.py"
+        ],
+        "review": {
+          "reason": "Stati effettivi pronto, generazione su richiesta e indisponibile; mantenuto ordinamento del servizio; nessuna paginazione inventata se non supportata.",
+          "references": [
+            "component/site/tmpl/dashboard/_certificates.php#COM_JLMS_CERTIFICATE_STATE_READY",
+            "component/site/tmpl/dashboard/_certificates.php#COM_JLMS_CERTIFICATE_STATE_PENDING",
+            "component/site/tmpl/dashboard/_certificates.php#COM_JLMS_CERTIFICATE_STATE_UNAVAILABLE",
+            "component/administrator/src/Application/CertificateService.php#listForStudent",
+            "tests/frontend-mycertificates.py#COM_JLMS_CERTIFICATE_GENERATE"
+          ]
+        }
       },
       {
         "id": "visual_03",
         "label": "Download proprio protetto, stato vuoto e assenza di azioni amministrative",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/tmpl/dashboard/_certificates.php",
+          "component/site/tmpl/mycertificates/default.php",
+          "component/administrator/src/Application/CertificateService.php",
+          "tests/joomla-dashboard.php"
+        ],
+        "review": {
+          "reason": "Download proprietario protetto, stato vuoto e nessuna azione amministrativa; test di accesso anche con ID richiesto esplicitamente.",
+          "references": [
+            "component/site/tmpl/dashboard/_certificates.php#certificate.download&enrollment_id=",
+            "component/site/tmpl/mycertificates/default.php#COM_JLMS_MY_CERTIFICATES_EMPTY",
+            "component/administrator/src/Application/CertificateService.php#listForStudent",
+            "tests/joomla-dashboard.php#Visual-04: explicitly selected enrollment"
+          ]
+        }
       }
     ],
     "UI-16": [
       {
         "id": "visual_01",
         "label": "Titolo menu e form a colonna singola con controlli accessibili",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/src/View/Preferences/HtmlView.php",
+          "component/site/tmpl/dashboard/_preferences.php",
+          "component/media/css/site.css",
+          "tests/frontend-preferences.py"
+        ],
+        "review": {
+          "reason": "Titolo menu, form nativi con checkbox e layout a colonna singola circoscritto alla vista.",
+          "references": [
+            "component/site/src/View/Preferences/HtmlView.php#page_heading",
+            "component/site/tmpl/dashboard/_preferences.php#data-jlms-consent-checkbox",
+            "component/media/css/site.css#.jlms-preferences-view",
+            "tests/frontend-preferences.py#page_heading"
+          ]
+        }
       },
       {
         "id": "visual_02",
         "label": "Consensi facoltativi distinti dai messaggi operativi; salvataggio esplicito",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/tmpl/dashboard/_preferences.php",
+          "tests/frontend-preferences.py"
+        ],
+        "review": {
+          "reason": "Distinzione delle comunicazioni facoltative nelle spiegazioni localizzate, adesione esplicita e revoca POST con token Joomla.",
+          "references": [
+            "component/site/tmpl/dashboard/_preferences.php#COM_JLMS_MAIL_CONSENT_EXPLANATION",
+            "component/site/tmpl/dashboard/_preferences.php#mailconsent.request",
+            "component/site/tmpl/dashboard/_preferences.php#mailconsent.revoke",
+            "component/site/tmpl/dashboard/_preferences.php#form.token",
+            "tests/frontend-preferences.py#checkToken('post', false)"
+          ]
+        }
       },
       {
         "id": "visual_03",
         "label": "Feedback ed errori contestuali senza duplicare account o introdurre preferenze",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/tmpl/dashboard/_preferences.php",
+          "component/site/src/Controller/MailconsentController.php",
+          "tests/frontend-preferences.py"
+        ],
+        "review": {
+          "reason": "Stati confermato e pendente leggibili, messaggi Joomla già gestiti dal controller; nessuna nuova preferenza o duplicazione account.",
+          "references": [
+            "component/site/tmpl/dashboard/_preferences.php#role=\"status\"",
+            "component/site/src/Controller/MailconsentController.php#enqueueMessage",
+            "tests/frontend-preferences.py#enqueueMessage"
+          ]
+        }
       }
     ],
     "UI-17": [

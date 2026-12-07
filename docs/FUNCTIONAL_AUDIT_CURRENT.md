@@ -2,10 +2,10 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **666**.
+- Implementati: **679**.
 - Mancanti con lacuna accertata: **5**.
 - Esaminati con esito non verificabile: **113**.
-- Da esaminare: **48**.
+- Da esaminare: **35**.
 
 Percentuale funzionale globale: **non determinabile**.
 Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti dall’esecuzione dei test e dall’accettazione manuale Joomla.
@@ -2639,3 +2639,76 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/frontend-classroom-layout.py#for private_hook in](../tests/frontend-classroom-layout.py)
   - [tests/dashboard-http.py#Public preview must not render learning actions or a private player](../tests/dashboard-http.py)
   - [component/administrator/src/Application/CatalogService.php#l.preview = 1](../component/administrator/src/Application/CatalogService.php)
+- `UI-13/visual_01` — Titolo menu, quattro contatori e destinazioni autorizzate con dati reali. Titolo della voce menu pertinente, contatori interi da storico proprietario e attestati, link ai filtri reali.
+  - [component/site/src/View/Dashboard/HtmlView.php#page_heading](../component/site/src/View/Dashboard/HtmlView.php)
+  - [component/administrator/src/Application/DashboardService.php#COUNT(*) AS history_total](../component/administrator/src/Application/DashboardService.php)
+  - [component/site/tmpl/dashboard/default.php#data-jlms-summary-count](../component/site/tmpl/dashboard/default.php)
+  - [component/site/tmpl/dashboard/default.php#filter[progress]](../component/site/tmpl/dashboard/default.php)
+  - [tests/frontend-learner-summary.py#data-jlms-summary-count](../tests/frontend-learner-summary.py)
+- `UI-13/visual_02` — Ripresa dell'ultimo corso accessibile con docente, lezione e progresso. Ripresa dell'ultima attività accessibile: cover e docenti proiettati, lezione autorizzata senza corpo, percentuale reale e destinazione nativa.
+  - [component/administrator/src/Application/DashboardService.php#resumeTarget($identity, $uiLanguage, $card['id'], true)](../component/administrator/src/Application/DashboardService.php)
+  - [component/administrator/src/Application/LearningService.php#includeTitle](../component/administrator/src/Application/LearningService.php)
+  - [component/site/tmpl/dashboard/default.php#data-jlms-resume-card](../component/site/tmpl/dashboard/default.php)
+  - [component/site/tmpl/dashboard/default.php#lesson_title](../component/site/tmpl/dashboard/default.php)
+  - [tests/frontend-learner-summary.py#lesson_title](../tests/frontend-learner-summary.py)
+- `UI-13/visual_03` — Anteprima corsi da iniziare e ultimi attestati disponibili; percorsi se proiettati. Anteprime limitate a tre iscrizioni non iniziate e due attestati pronti; nessun percorso personale simulato, in assenza della relativa proiezione.
+  - [component/administrator/src/Application/DashboardService.php#upcomingRows](../component/administrator/src/Application/DashboardService.php)
+  - [component/site/src/View/Dashboard/HtmlView.php#recentCertificates](../component/site/src/View/Dashboard/HtmlView.php)
+  - [component/site/tmpl/dashboard/default.php#data-jlms-upcoming](../component/site/tmpl/dashboard/default.php)
+  - [component/site/tmpl/dashboard/default.php#data-jlms-recent-certificates](../component/site/tmpl/dashboard/default.php)
+  - [tests/dashboard-http.py#Visual-04: bounded summary previews](../tests/dashboard-http.py)
+- `UI-13/visual_04` — Stati vuoti condizionali e layout adattivo senza statistiche inventate. Sezioni condizionali, assenza di dati fittizi, griglia a quattro o due colonne, stati vuoti e regressione DOM proprietario.
+  - [component/site/tmpl/dashboard/default.php#COM_JLMS_MY_TRAINING_EMPTY](../component/site/tmpl/dashboard/default.php)
+  - [component/media/css/site.css#container: jlms-learner / inline-size](../component/media/css/site.css)
+  - [component/media/css/site.css#repeat(4, minmax(0, 1fr))](../component/media/css/site.css)
+  - [tests/dashboard-http.py#summary does not repeat full history](../tests/dashboard-http.py)
+- `UI-14/visual_01` — Filtri per stato, ordinamento attività e paginazione secondo proiezioni. Filtri di stato, ordinamento attività esistente e paginazione Joomla conservano il filtro validato; link resettano la pagina.
+  - [component/administrator/src/Application/DashboardService.php#e.last_activity_at DESC, e.id DESC](../component/administrator/src/Application/DashboardService.php)
+  - [component/site/tmpl/mycourses/default.php#data-jlms-progress-tabs](../component/site/tmpl/mycourses/default.php)
+  - [component/site/src/View/Mycourses/HtmlView.php#setAdditionalUrlParam('filter'](../component/site/src/View/Mycourses/HtmlView.php)
+  - [tests/frontend-my-courses.py#setAdditionalUrlParam](../tests/frontend-my-courses.py)
+- `UI-14/visual_02` — Righe adattive con cover, docente, stato e progresso. Righe responsive con fallback locale, docente autorizzato, stato storico/accesso distinto e progresso server.
+  - [component/administrator/src/Application/DashboardService.php#TeacherProfiles::visible](../component/administrator/src/Application/DashboardService.php)
+  - [component/site/tmpl/dashboard/_courses.php#data-jlms-course-thumbnail](../component/site/tmpl/dashboard/_courses.php)
+  - [component/site/tmpl/dashboard/_courses.php#data-jlms-cover-placeholder](../component/site/tmpl/dashboard/_courses.php)
+  - [component/site/tmpl/dashboard/_courses.php#jlms-my-course-progress-](../component/site/tmpl/dashboard/_courses.php)
+  - [component/media/css/site.css#data-jlms-course-actions](../component/media/css/site.css)
+  - [tests/joomla-dashboard.php#Visual-04: unavailable history](../tests/joomla-dashboard.php)
+- `UI-14/visual_03` — Azioni autorizzate, storico anche senza accesso, attestati disponibili e stati vuoti. Azioni di avvio/ripresa/revisione condizionate all'accesso, storico scaduto, PDF pronto proprietario e stato vuoto.
+  - [component/site/tmpl/dashboard/_courses.php#COM_JLMS_DASHBOARD_START](../component/site/tmpl/dashboard/_courses.php)
+  - [component/site/tmpl/dashboard/_courses.php#readyCertificates](../component/site/tmpl/dashboard/_courses.php)
+  - [component/administrator/src/Application/CertificateService.php#listForStudent](../component/administrator/src/Application/CertificateService.php)
+  - [component/site/tmpl/dashboard/_courses.php#jlms-dashboard-empty](../component/site/tmpl/dashboard/_courses.php)
+  - [tests/joomla-dashboard.php#Visual-04: explicitly selected enrollment](../tests/joomla-dashboard.php)
+- `UI-15/visual_01` — Griglia adattiva con grafica vettoriale locale neutra, titolo, data e codice. Griglia responsive con illustrazione SVG neutra locale, titolo, data di emissione e codice effettivo.
+  - [component/site/tmpl/dashboard/_certificates.php#<svg aria-hidden](../component/site/tmpl/dashboard/_certificates.php)
+  - [component/site/tmpl/dashboard/_certificates.php#COM_JLMS_CERTIFICATE_ISSUED](../component/site/tmpl/dashboard/_certificates.php)
+  - [component/site/tmpl/dashboard/_certificates.php#COM_JLMS_CERTIFICATE_CODE](../component/site/tmpl/dashboard/_certificates.php)
+  - [component/media/css/site.css#.jlms-my-certificates-view](../component/media/css/site.css)
+  - [tests/frontend-mycertificates.py#<svg aria-hidden](../tests/frontend-mycertificates.py)
+- `UI-15/visual_02` — Stati effettivi di emissione/disponibilità, ordinamento e paginazione supportati. Stati effettivi pronto, generazione su richiesta e indisponibile; mantenuto ordinamento del servizio; nessuna paginazione inventata se non supportata.
+  - [component/site/tmpl/dashboard/_certificates.php#COM_JLMS_CERTIFICATE_STATE_READY](../component/site/tmpl/dashboard/_certificates.php)
+  - [component/site/tmpl/dashboard/_certificates.php#COM_JLMS_CERTIFICATE_STATE_PENDING](../component/site/tmpl/dashboard/_certificates.php)
+  - [component/site/tmpl/dashboard/_certificates.php#COM_JLMS_CERTIFICATE_STATE_UNAVAILABLE](../component/site/tmpl/dashboard/_certificates.php)
+  - [component/administrator/src/Application/CertificateService.php#listForStudent](../component/administrator/src/Application/CertificateService.php)
+  - [tests/frontend-mycertificates.py#COM_JLMS_CERTIFICATE_GENERATE](../tests/frontend-mycertificates.py)
+- `UI-15/visual_03` — Download proprio protetto, stato vuoto e assenza di azioni amministrative. Download proprietario protetto, stato vuoto e nessuna azione amministrativa; test di accesso anche con ID richiesto esplicitamente.
+  - [component/site/tmpl/dashboard/_certificates.php#certificate.download&enrollment_id=](../component/site/tmpl/dashboard/_certificates.php)
+  - [component/site/tmpl/mycertificates/default.php#COM_JLMS_MY_CERTIFICATES_EMPTY](../component/site/tmpl/mycertificates/default.php)
+  - [component/administrator/src/Application/CertificateService.php#listForStudent](../component/administrator/src/Application/CertificateService.php)
+  - [tests/joomla-dashboard.php#Visual-04: explicitly selected enrollment](../tests/joomla-dashboard.php)
+- `UI-16/visual_01` — Titolo menu e form a colonna singola con controlli accessibili. Titolo menu, form nativi con checkbox e layout a colonna singola circoscritto alla vista.
+  - [component/site/src/View/Preferences/HtmlView.php#page_heading](../component/site/src/View/Preferences/HtmlView.php)
+  - [component/site/tmpl/dashboard/_preferences.php#data-jlms-consent-checkbox](../component/site/tmpl/dashboard/_preferences.php)
+  - [component/media/css/site.css#.jlms-preferences-view](../component/media/css/site.css)
+  - [tests/frontend-preferences.py#page_heading](../tests/frontend-preferences.py)
+- `UI-16/visual_02` — Consensi facoltativi distinti dai messaggi operativi; salvataggio esplicito. Distinzione delle comunicazioni facoltative nelle spiegazioni localizzate, adesione esplicita e revoca POST con token Joomla.
+  - [component/site/tmpl/dashboard/_preferences.php#COM_JLMS_MAIL_CONSENT_EXPLANATION](../component/site/tmpl/dashboard/_preferences.php)
+  - [component/site/tmpl/dashboard/_preferences.php#mailconsent.request](../component/site/tmpl/dashboard/_preferences.php)
+  - [component/site/tmpl/dashboard/_preferences.php#mailconsent.revoke](../component/site/tmpl/dashboard/_preferences.php)
+  - [component/site/tmpl/dashboard/_preferences.php#form.token](../component/site/tmpl/dashboard/_preferences.php)
+  - [tests/frontend-preferences.py#checkToken('post', false)](../tests/frontend-preferences.py)
+- `UI-16/visual_03` — Feedback ed errori contestuali senza duplicare account o introdurre preferenze. Stati confermato e pendente leggibili, messaggi Joomla già gestiti dal controller; nessuna nuova preferenza o duplicazione account.
+  - [component/site/tmpl/dashboard/_preferences.php#role="status"](../component/site/tmpl/dashboard/_preferences.php)
+  - [component/site/src/Controller/MailconsentController.php#enqueueMessage](../component/site/src/Controller/MailconsentController.php)
+  - [tests/frontend-preferences.py#enqueueMessage](../tests/frontend-preferences.py)
