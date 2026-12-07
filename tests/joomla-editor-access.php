@@ -612,7 +612,7 @@ editorExpect($model->save($validation), 'DAT-01: title of 255 Unicode characters
 $stored = $model->getItem($validationId);
 editorExpect($stored->title === $validation['title'], 'DAT-01: maximum title stored without truncation');
 $validation['revision'] = (int) $stored->revision;
-foreach ([
+$invalidEditorialCases = [
     ['title' => ''],
     ['title' => '   '],
     ['title' => str_repeat('è', 256)],
@@ -620,7 +620,8 @@ foreach ([
     ['catalog_access' => 2147483647],
     ['content_access' => 2147483647],
     ['catid' => 2147483647],
-] as $invalidEditorial) {
+];
+foreach ($invalidEditorialCases as $invalidEditorial) {
     editorExpect(
         !$model->save(array_replace($validation, $invalidEditorial)),
         'DAT-01: invalid editorial value rejected: ' . array_key_first($invalidEditorial)
