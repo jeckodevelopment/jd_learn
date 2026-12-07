@@ -820,3 +820,17 @@
     :where(#jlms-teacher-profile) .jlms-teacher-profile__header { flex-direction: column; text-align: center; }
   }
 }
+
+/* Visual-08: compact, template-inheriting consent confirmation panel. */
+#jlms-mail-consent-revoke .jlms-mail-consent-revoke__panel {
+  max-inline-size: 35rem;
+  margin-inline: auto;
+  padding: var(--jlms-card-padding, calc(3 * var(--jlms-space-unit)));
+}
+#jlms-mail-consent-revoke .jlms-mail-consent-revoke__panel h1 {
+  margin-block-start: 0;
+  overflow-wrap: anywhere;
+}
+#jlms-mail-consent-revoke .jlms-mail-consent-revoke__navigation {
+  margin-block-start: calc(2 * var(--jlms-space-unit));
+}
