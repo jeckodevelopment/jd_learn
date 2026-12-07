@@ -857,8 +857,12 @@ final class LearningService
     }
 
     /** Read-only, freshly authorized resume target. Does not start an attempt or change progress. */
-    public function resumeTarget(User $identity, string $uiLanguage, int $enrollmentId): array
-    {
+    public function resumeTarget(
+        User $identity,
+        string $uiLanguage,
+        int $enrollmentId,
+        bool $includeTitle = false
+    ): array {
         $actor = $this->freshActor($identity);
         $owner = (int) $actor->id;
         $q = $this->db->createQuery()->select('c.language')->from('#__jlms_enrollments AS e')
@@ -914,7 +918,21 @@ final class LearningService
             }
             $this->lesson($versionId, $lessonId);
         }
-        return ['enrollment_id' => $enrollmentId, 'lesson_id' => $lessonId, 'language' => $language];
+        $target = ['enrollment_id' => $enrollmentId, 'lesson_id' => $lessonId, 'language' => $language];
+        if ($includeTitle) {
+            $target['lesson_title'] = null;
+            try {
+                $lesson = $this->lesson((int) $version->id, $lessonId);
+                $this->assertLessonAvailable($lesson, $enrollment);
+                $this->assertPrerequisitesComplete($enrollmentId, $lessonId, $version);
+                $target['lesson_title'] = (string) $lesson->title;
+            } catch (\RuntimeException $error) {
+                if (!in_array($error->getCode(), [403, 404, 409], true)) {
+                    throw $error;
+                }
+            }
+        }
+        return $target;
     }
 
     public function complete(User $identity, string $language, int $enrollmentId, int $lessonId, string $key): void

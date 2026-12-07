@@ -22,7 +22,7 @@ final class CertificateService
     }
 
     /** @return list<array{enrollment_id:int,title:string,serial:string,issued_at:string,status:string}> */
-    public function listForStudent(User $identity): array
+    public function listForStudent(User $identity, ?array $enrollmentIds = null): array
     {
         $userId = $this->assertCurrentStudent($identity);
         $query = $this->db->createQuery()->select(('e.id AS enrollment_id, d.serial, d.issued_at, d.status, '
@@ -32,6 +32,15 @@ final class CertificateService
                 . 'AND d.certificate_id = c.id'))
             ->where('e.user_id = :user')->where('e.completed_at IS NOT NULL')->where('d.revoked_at IS NULL')
             ->bind(':user', $userId, ParameterType::INTEGER)->order('d.issued_at DESC, d.id DESC');
+        if ($enrollmentIds !== null) {
+            if (!$enrollmentIds) {
+                return [];
+            }
+            if (count($enrollmentIds) > 50) {
+                throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
+            }
+            $query->whereIn('e.id', array_map('intval', $enrollmentIds));
+        }
         $items = [];
         foreach ($this->db->setQuery($query)->loadObjectList() as $row) {
             $snapshot = json_decode((string) $row->identity_snapshot_json, true, 32, JSON_THROW_ON_ERROR);

@@ -24,7 +24,7 @@ final class DashboardService
         $id = (int) $actor->id;
         $q = $this->db->createQuery()->select(('e.id, e.user_id, e.course_id, e.course_version_id, e.status, '
             . 'e.required_total, e.completed_total, e.started_at, e.completed_at, '
-            . 'e.last_activity_at, e.starts_at, e.ends_at, v.title_snapshot, '
+            . 'e.last_activity_at, e.starts_at, e.ends_at, v.title_snapshot, v.presentation_json, '
             . 'v.status AS version_status, v.rules_json, ed.status AS '
             . 'edition_status, ed.starts_at AS edition_starts_at, ed.ends_at AS '
             . 'edition_ends_at, c.language'))
@@ -51,7 +51,7 @@ final class DashboardService
      * Counts cover the entire history, rather than the paginated My Courses list.
      * Resume is offered only for a recent activity passing the existing ACL projection.
      *
-     * @return array{not_started:int,in_progress:int,completed:int,latest:?array}
+     * @return array{not_started:int,in_progress:int,completed:int,latest:?array,upcoming:array}
      */
     public function summary(User $identity, string $uiLanguage): array
     {
@@ -83,6 +83,15 @@ final class DashboardService
             $recent = $this->db->setQuery($recentQuery, $offset, 50)->loadObjectList() ?: [];
             foreach ($this->cards($identity, $uiLanguage, $recent) as $card) {
                 if ($card['access'] === 'available') {
+                    try {
+                        $target = $this->learning->resumeTarget($identity, $uiLanguage, $card['id'], true);
+                        $card['lesson_title'] = $target['lesson_title'] ?? null;
+                    } catch (\RuntimeException $error) {
+                        if (!in_array($error->getCode(), [403, 404, 409], true)) {
+                            throw $error;
+                        }
+                        continue;
+                    }
                     $latest = $card;
                     break;
                 }
@@ -90,7 +99,9 @@ final class DashboardService
             $offset += count($recent);
         } while ($latest === null && count($recent) === 50);
 
+        $upcomingRows = $this->db->setQuery($this->query($identity, 'not_started'), 0, 3)->loadObjectList();
         return [
+            'upcoming' => $this->cards($identity, $uiLanguage, $upcomingRows ?: []),
             'not_started' => max(0, $total - $completed - $active),
             'in_progress' => $active,
             'completed' => $completed,
@@ -121,7 +132,7 @@ final class DashboardService
         // At most one enrollment per requested course (50); preserve current
         // authorization and presentation checks for each resulting card.
         $rows = $this->db->setQuery($query, 0, 50)->loadObjectList();
-        $cards = $this->cards($identity, $uiLanguage, $rows ?: []);
+        $cards = $this->cards($identity, $uiLanguage, $rows ?: [], false);
         $states = [];
         foreach ($cards as $index => $card) {
             $id = (int) $rows[$index]->course_id;
@@ -149,8 +160,12 @@ final class DashboardService
         };
     }
 
-    public function cards(User $identity, string $uiLanguage, array $rows): array
-    {
+    public function cards(
+        User $identity,
+        string $uiLanguage,
+        array $rows,
+        bool $includePresentation = true
+    ): array {
         $actor = $this->learning->freshActor($identity);
         if (count($rows) > 50) {
             throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
@@ -175,6 +190,7 @@ final class DashboardService
         }
         $now = (new \DateTimeImmutable('now', new \DateTimeZone('UTC')))->format('Y-m-d H:i:s.u');
         $cards = [];
+        $presentations = [];
         foreach ($rows as $row) {
             $tag = $row->language === '*' ? $uiLanguage : (string) $row->language;
             $state = $row->completed_at !== null ? 'completed' : (($row->started_at !== null || $row
@@ -222,10 +238,31 @@ final class DashboardService
             $consultation = isset($rules) && is_array($rules) && $rules['mode'] === 'consultation';
             $percent = !$consultation && $total > 0 && $done <= $total ? min($row->completed_at !==
                  null ? 100 : 99, (int) floor(100 * $done / $total)) : null;
-            $cards[] = ['id' => (int) $row->id, 'title' => (string) ($row->title_snapshot ?? '')
+            $presentation = ['cover' => '', 'cover_alt' => '', 'teachers' => []];
+            if ($includePresentation && $reason === 'available') {
+                $version = (int) $row->course_version_id;
+                if (!isset($presentations[$version])) {
+                    $presentations[$version] = $presentation;
+                    try {
+                        $details = CoursePresentation::fromSnapshot((string) $row->presentation_json);
+                        $presentations[$version]['cover'] = (string) ($details['image'] ?? '');
+                        $presentations[$version]['cover_alt'] = (string) ($details['image_alt'] ?? '');
+                        $teachers = TeacherProfiles::visible($this->db, $actor, $tag, (string) $row->presentation_json);
+                        $presentations[$version]['teachers'] = array_map(static fn (array $teacher): array => [
+                            'id' => (int) $teacher['id'], 'title' => (string) $teacher['title'],
+                        ], $teachers);
+                    } catch (\InvalidArgumentException | \JsonException | \RuntimeException | \TypeError $error) {
+                        // Fail closed on malformed or no longer publishable presentation metadata.
+                        $presentations[$version] = $presentation;
+                    }
+                }
+                $presentation = $presentations[$version];
+            }
+            $cards[] = $presentation + ['id' => (int) $row->id, 'title' => (string) ($row->title_snapshot ?? '')
                 , 'learning_state' => $state,
                 'access' => $reason, 'next_action' => self::nextAction($reason), 'percent' => $percent,
-                'progress_applicable' => !$consultation, 'completed' => $row->completed_at !== null];
+                'progress_applicable' => !$consultation, 'completed' => $row->completed_at !== null,
+                'completed_at' => $row->completed_at];
         }
         return $cards;
     }
