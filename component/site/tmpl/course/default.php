@@ -70,6 +70,7 @@ if ($canResume) {
             ? 'COM_JLMS_COURSE_BEGIN'
             : 'COM_JLMS_DASHBOARD_RESUME');
 }
+$publicLessonCount = array_sum(array_map('count', $this->item['lessons']));
 $completionDetails = $this->item['completion'] ?? null;
 $sequenceLabel = !empty($completionDetails) && $completionDetails['sequence_mode'] === 'sequential'
     ? 'COM_JLMS_COURSE_COMPLETION_SEQUENTIAL'
@@ -115,7 +116,7 @@ if ($teacherImage !== '') : ?>
     alt="" loading="lazy" decoding="async">
 <?php else : ?>
                 <span class="jlms-teacher-avatar jlms-teacher-avatar--fallback" aria-hidden="true"><?=
-    $this->escape(\Joomla\String\StringHelper::substr((string) $teacher['title'], 0, 1)) ?></span>
+                $this->escape(\Joomla\String\StringHelper::substr((string) $teacher['title'], 0, 1)) ?></span>
 <?php endif; ?>
                 <span><?= $this->escape($teacher['title']) ?></span></a></h3></article><?php
         endforeach; ?></section><?php
@@ -208,7 +209,9 @@ if ($teacherImage !== '') : ?>
                 Text::sprintf('COM_JLMS_COURSE_DURATION_VALUE', (int) $presentation['estimated_minutes']) ?></dd><?php
         endif; ?>
   <dt><?= Text::_('COM_JLMS_CURRICULUM') ?></dt>
-  <dd><?= Text::sprintf('COM_JLMS_COURSE_MODULE_COUNT', count($this->item['modules'])) ?></dd>
+  <dd><?= Text::sprintf('COM_JLMS_COURSE_MODULE_COUNT', count($this->item['modules'])) ?>
+    · <?= Text::sprintf($publicLessonCount === 1 ? 'COM_JLMS_COURSE_LESSONS_1'
+        : 'COM_JLMS_COURSE_LESSONS_MORE', $publicLessonCount) ?></dd>
  </dl></section>
 
  <?php if (!empty($this->item['completion'])) :

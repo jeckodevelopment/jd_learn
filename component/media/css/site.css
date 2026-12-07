@@ -452,7 +452,22 @@
   font-weight: var(--jlms-font-weight-strong);
 }
 :where(#jlms-courses) .jlms-catalog-disclosure form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
   align-items: center;
+}
+:where(#jlms-courses) .jlms-catalog-disclosure form :is(select, input[type="search"]) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+:where(#jlms-courses) .jlms-catalog-disclosure button {
+  grid-column: 2;
+  justify-self: start;
+}
+@container jlms-catalog (max-width: 37rem) {
+  :where(#jlms-courses) .jlms-catalog-disclosure form { grid-template-columns: minmax(0, 1fr); }
+  :where(#jlms-courses) .jlms-catalog-disclosure button { grid-column: 1; }
 }
 :where(#jlms-courses) .jlms-course-card__action {
   margin-block-start: auto;
@@ -496,3 +511,14 @@
   width: 100%;
 }
 :where(#jlms-course) [id="jlms-course-cover"] img { object-fit: contain; }
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 41rem) {
+    :where(#jlms-courses) .jlms-course-grid--list .jlms-course-card,
+    :where(#jlms-courses) .jlms-catalog-disclosure form { grid-template-columns: minmax(0, 1fr); }
+    :where(#jlms-courses) .jlms-catalog-disclosure button { grid-column: 1; }
+  }
+}
+@media (max-height: 50rem) {
+  :where(#jlms-course-sidebar) .jlms-course-sidebar__inner { position: static; }
+}

@@ -70,9 +70,12 @@ for language in ("it-IT", "en-GB"):
 
 assert "COM_JLMS_CATALOG_CLEAR_FILTERS" in template
 assert 'id="jlms-catalog-clear-filters"' in template
-assert "$this->showFilters && ($this->search !== ''" in template
+assert "if ($this->filtersActive)" in template
+assert "$this->filtersActive = $this->showFilters && (" in view
+assert "$this->search !== ''" in view
 assert re.search(r"\(\$this->categoryId\s*\?\s*'&catid='\s*\.\s*\(int\)\s*\$this->categoryId\s*:\s*''\)", template)
 assert "filter[search]" not in template.split('id="jlms-catalog-clear-filters"')[1].split("<?php endif; ?>")[0]
+assert template.index('id="jlms-catalog-clear-filters"') < template.index('</details>')
 for language in ("it-IT", "en-GB"):
     ini = (root / "component/site/language" / language / "com_jlms.ini").read_text()
     assert "COM_JLMS_CATALOG_CLEAR_FILTERS=" in ini
