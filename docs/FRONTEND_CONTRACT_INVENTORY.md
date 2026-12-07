@@ -9,9 +9,9 @@
 | Catalogo corsi | `courses/default.php` | `#jlms-courses` / `.jlms-catalog` | `.jlms-course-grid`, `.jlms-card.jlms-course-card` | Implementato |
 | Scheda corso | `course/default.php` | `#jlms-course` | `.jlms-module`, `.jlms-lesson`, `.jlms-material` | Implementato |
 | Catalogo percorsi | `pathways/default.php` | `#jlms-pathways` | `.jlms-course-grid`, `.jlms-card.jlms-course-card` | Implementato, stile percorso dedicato in FE-07 |
-| Dettaglio percorso | `pathway/default.php` | `#jlms-pathway` | `.jlms-course-list__item` | Implementato FE-07; collaudo Joomla pendente |
+| Dettaglio percorso | `pathway/default.php` | `#jlms-pathway` | `.jlms-pathway-timeline__item`, `.jlms-pathway-timeline__action` | Visual-06 candidata; collaudo Joomla pendente |
 | Categorie | `categories/default.php` | `#jlms-categories` | `.jlms-category-grid`, `.jlms-card.jlms-category-card` | Implementato |
-| Dettaglio categoria | `category/default.php` | `#jlms-category` | `.jlms-course-grid`, `.jlms-course-card` | Implementato |
+| Dettaglio categoria | `category/default.php` | `#jlms-category` | `.jlms-course-grid`, `.jlms-course-card`, `courses/_catalog_card.php` | Visual-06 candidata |
 | La mia formazione | `dashboard/default.php` | `#jlms-dashboard`, `#jlms-dashboard-summary` | `.jlms-summary-stats`, `.jlms-card.jlms-my-course` | Quarta tranche FE-05 candidata: sola sintesi, collaudo pendente |
 | I miei corsi | `mycourses/default.php` | `#jlms-dashboard` / `.jlms-my-courses-view` | `dashboard/_courses.php` | Implementato; collaudo Joomla pendente |
 | I miei attestati | `mycertificates/default.php` | `#jlms-my-certificates-view` / `.jlms-my-certificates-view` | `dashboard/_certificates.php` | PR #510; collaudo Joomla pendente |
@@ -81,9 +81,9 @@ La mappa versione 1.0.0 in [FRONTEND_DOM_CONTRACTS_1.0.0.json](FRONTEND_DOM_CONT
 
 ## UI-07 — contratti definitivi dei partial per baseline 1.0.0
 
-Il registro `FRONTEND_DOM_CONTRACTS_1.0.0.json` inventaria **17 layout di vista e quattro partial condivisi**, ciascuno con ID/classi letterali e mappa delle viste consumatrici. `tests/frontend-dom-contracts.py` verifica drift, nuovi file non registrati, collisioni di ID dei partial nella stessa pagina e assenza di moduli bundled nel manifest. `tests/frontend-dom-runtime.py` include fixture con componenti, partial e moduli Joomla esterni che riutilizzano uno stesso ID: la collisione deve essere respinta anche se il modulo si trova fuori dalla root del componente. Le due personalizzazioni CSS A/B sono contratti separati e conservano i selector legacy.
+Il registro `FRONTEND_DOM_CONTRACTS_1.0.0.json` inventaria **17 layout di vista e cinque partial condivisi**, ciascuno con ID/classi letterali e mappa delle viste consumatrici. `tests/frontend-dom-contracts.py` verifica drift, nuovi file non registrati, collisioni di ID dei partial nella stessa pagina e assenza di moduli bundled nel manifest. `tests/frontend-dom-runtime.py` include fixture con componenti, partial e moduli Joomla esterni che riutilizzano uno stesso ID: la collisione deve essere respinta anche se il modulo si trova fuori dalla root del componente. Le due personalizzazioni CSS A/B sono contratti separati e conservano i selector legacy.
 
-La risoluzione dei quattro partial condivisi usa DashboardPartials::resolve; un override isolato non richiede la copia dei file distribuiti e i partial possono essere sostituiti indipendentemente. Gli ID dinamici dipendono dalle chiavi dei record e non devono essere costruiti da titoli/localizzazioni. Le regioni condizionali e i plugin di terze parti richiedono ancora collaudo su installazioni Joomla effettive. Questo **completa la mappa implementativa UI-07**, senza dichiarare l'accettazione manuale su override o temi esterni.
+I quattro partial personali usano DashboardPartials::resolve; il partial comune courses/_catalog_card.php usa CatalogCard::resolve; un override isolato non richiede la copia dei file distribuiti e i partial possono essere sostituiti indipendentemente. Gli ID dinamici dipendono dalle chiavi dei record e non devono essere costruiti da titoli/localizzazioni. Le regioni condizionali e i plugin di terze parti richiedono ancora collaudo su installazioni Joomla effettive. Questo **completa la mappa implementativa UI-07**, senza dichiarare l'accettazione manuale su override o temi esterni.
 
 - `video.js`: `#jlms-video-poster` (opzionale), immagine locale protetta; visibile prima dell'avvio e durante il ripristino del player.
 
