@@ -397,10 +397,11 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
             }
 
             // Release only checkouts held by the erased identity, not other editors.
-            foreach ([
+            $checkoutTables = [
                 '#__jlms_courses', '#__jlms_course_versions', '#__jlms_lessons',
                 '#__jlms_teachers', '#__jlms_pathways', '#__jlms_questions',
-            ] as $table) {
+            ];
+            foreach ($checkoutTables as $table) {
                 $db->setQuery($db->createQuery()->update($db->quoteName($table))
                     ->set($db->quoteName('checked_out') . ' = NULL')
                     ->set($db->quoteName('checked_out_time') . ' = NULL')
