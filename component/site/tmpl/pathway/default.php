@@ -53,7 +53,7 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
     <div class="jlms-card jlms-pathway-timeline__card">
      <p class="jlms-pathway-timeline__step"><?= Text::sprintf('COM_JLMS_PATHWAY_STEP', (int) $index + 1) ?></p>
         <?php if ($course['id'] !== null) : ?>
-      <?php if (!empty($course['image'])) : ?>
+            <?php if (!empty($course['image'])) : ?>
        <img class="jlms-pathway-timeline__image" src="<?=
            $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $course['image'])))) ?>"
            alt="<?= $this->escape($course['image_alt']) ?>" loading="lazy" decoding="async">
@@ -81,7 +81,8 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
             <?php endif; ?>
             <?php if (!$this->isGuest && !empty($course['enrollment_id']) && $course['access'] === 'available') : ?>
              <a class="jlms-pathway-timeline__action" href="<?=
-                 Route::_('index.php?option=com_jlms&task=enrollment.resume&id=' . (int) $course['enrollment_id']) ?>"><?=
+                 Route::_('index.php?option=com_jlms&task=enrollment.resume&id='
+                     . (int) $course['enrollment_id']) ?>"><?=
                  Text::_($course['learning_state'] === 'completed'
                      ? 'COM_JLMS_DASHBOARD_REVIEW' : 'COM_JLMS_DASHBOARD_RESUME') ?></a>
             <?php else : ?>

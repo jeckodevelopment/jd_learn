@@ -46,7 +46,7 @@ $hasCourses = $this->showCourses && ((int) $this->pagination->total > 0
    <li id="jlms-subcategory-<?=
        (int) $child->id ?>" class="jlms-card jlms-category-card jlms-subcategory"><span class="jlms-category-card__icon"
         aria-hidden="true"></span><a href="<?=
-       Route::_('index.php?option=com_jlms&view=category&id=' . (int) $child->id) ?>"><?=
+        Route::_('index.php?option=com_jlms&view=category&id=' . (int) $child->id) ?>"><?=
        $this->escape($child->title) ?></a></li>
                                                               <?php endforeach; ?></ul>
         <?php if (!$this->children) :
@@ -160,7 +160,7 @@ value="<?= (int) $this->category->id ?>">
    <article id="jlms-course-card-<?=
        (int) $item->id ?>" class="jlms-card jlms-course-card" data-course-id="<?=
        (int) $item->id ?>">
-    <?php
+        <?php
         $cardHeading = 'h3';
         require CatalogCard::resolve(__DIR__); // courses/_catalog_card.php
         ?>

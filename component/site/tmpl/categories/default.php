@@ -19,7 +19,7 @@ use Jlms\Component\Jlms\Administrator\Application\CategoryArtwork;
         ?>
   <article id="jlms-category-card-<?= (int) $item
       ->id ?>" class="jlms-card jlms-category-card" data-category-id="<?= (int) $item->id ?>">
-   <?php if ($artwork['image'] !== '') : ?>
+        <?php if ($artwork['image'] !== '') : ?>
     <div class="jlms-category-card__cover"><img src="<?=
         $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $artwork['image'])))) ?>"
         alt="<?= $this->escape($artwork['alt']) ?>" loading="lazy" decoding="async"></div>
@@ -28,14 +28,13 @@ use Jlms\Component\Jlms\Administrator\Application\CategoryArtwork;
    <?php endif; ?>
    <h2 class="jlms-category-card__title"><a href="<?= Route::_('index.php?option=com_jlms&view=category&id='
        . (int) $item->id) ?>"><?= $this->escape($item->title) ?></a></h2>
-   <?php if (trim(strip_tags((string) $item->description)) !== '') : ?>
+        <?php if (trim(strip_tags((string) $item->description)) !== '') : ?>
    <p class="jlms-category-card__description"><?= $this
        ->escape(\Joomla\String\StringHelper::substr(strip_tags((string) $item->description), 0, 300)) ?></p>
    <?php endif; ?>
-   <p class="jlms-category-card__meta"><?= Text::sprintf(
-       'COM_JLMS_CATEGORY_VISIBLE_COURSE_COUNT',
-       $this->courseCounts[(int) $item->id] ?? 0
-   ) ?></p>
+   <p class="jlms-category-card__meta"><?=
+        Text::sprintf('COM_JLMS_CATEGORY_VISIBLE_COURSE_COUNT', $this->courseCounts[(int) $item->id] ?? 0)
+        ?></p>
   </article>
  <?php endforeach; ?>
  <?php if (!$this->items) :

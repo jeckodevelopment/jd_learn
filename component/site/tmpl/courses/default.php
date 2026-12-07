@@ -150,10 +150,10 @@ use Jlms\Component\Jlms\Site\Helper\CatalogCard;
   <article id="jlms-course-card-<?= (int) $item->id ?>"
     class="jlms-card jlms-course-card"
     data-course-id="<?= (int) $item->id ?>">
-     <?php
-        $cardHeading = 'h2';
-        require CatalogCard::resolve(__DIR__); // courses/_catalog_card.php
-        ?>
+            <?php
+            $cardHeading = 'h2';
+            require CatalogCard::resolve(__DIR__); // courses/_catalog_card.php
+            ?>
   </article>
      <?php endforeach; ?>
      <?php if (!$this->items) : ?>
