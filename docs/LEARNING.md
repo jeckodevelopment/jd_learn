@@ -87,3 +87,7 @@ L’area personale mostra lo storico del tuo account Joomla. **Riprendi** è dis
 ![Illustrazione dell’aula con avanzamento, programma delle lezioni, contenuto corrente e comando di completamento.](assets/doc03/learner-classroom.svg)
 
 Il programma indica le lezioni completate e quella corrente. I comandi disponibili dipendono dal tipo di attività e dalle regole del corso. Il completamento non va dedotto dalla sola apertura della pagina.
+
+## Area personale
+
+La dashboard della formazione, I miei corsi, I miei attestati e Preferenze sono viste menu Joomla autonome. Per ripresa autorizzata, contatori, filtri, storico e attestati consultare [Area personale](LEARNER_DASHBOARD.md). La grafica non cambia il motore didattico, il completamento o la policy di consenso.

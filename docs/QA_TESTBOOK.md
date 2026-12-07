@@ -3685,3 +3685,12 @@ Stato manuale: **Non eseguita**. Fixture disposable: `tests/joomla-smoke.php` e 
 - Iscritto: aprire corso con più moduli e lezioni testo, audio, video, quiz e materiali; verificare programma a destra, modulo corrente aperto, pulsante operabile da tastiera, chiusura con ampliamento contenuto. A 360/768 px e in template a colonna stretta il programma parte chiuso; senza JS resta leggibile.
 - Verificare navigazione consentita, lezione bloccata, stato didattico distinto dal player, salvataggio reale ed errori persistenti. Nessuna mutazione al cambio layout.
 - Ospite: aprire anteprima pubblicata di testo/documento, verificare corso/docenti pubblicabili, contenuto, materiali esplicitamente autorizzati e ritorno al corso; tentare anteprima non pubblicabile e URL privato: nessun accesso o tracciamento. Nessun esito manuale anticipato.
+
+## Visual-04 — accettazione Joomla separata (AC-140–143)
+
+- AC-140: con menu dedicato e account con/senza iscrizioni, verificare titolo menu, tre contatori e attestati, link ai filtri, ripresa autorizzata e titolo lezione, anteprime limitate e stati vuoti. Provare revoca accesso e viewport stretto.
+- AC-141: verificare filtro e paginazione SEF/non SEF, ordine per attività, cover presente/assente, docente pubblico, progresso e azioni Inizia/Riprendi/Rivedi. Dopo scadenza lo storico resta ma non la CTA aula; verificare download proprio.
+- AC-142: verificare griglia, titolo, data, codice, disponibilità effettiva e generazione PDF su richiesta, stato vuoto e tentativo di accesso con altro account; nessuna azione amministrativa.
+- AC-143: verificare titolo menu, form e tastiera, adesione esplicita, conferma pendente, conferma effettiva, revoca e feedback Joomla; comunicazioni operative invariate.
+
+Registrare esiti manuali nella matrice solo dopo verifica effettiva. Le verifiche automatiche non costituiscono accettazione Joomla.

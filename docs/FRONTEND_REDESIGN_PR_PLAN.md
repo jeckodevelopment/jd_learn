@@ -7,7 +7,7 @@ Approvazione progettuale 6 dicembre 2026. Perimetro: 17 viste e layout alternati
 | Visual-01 (UI-08) | Audit layout/tokens, componenti comuni, card, avatar, stato, barra, form, filtri | Contratti UI/FE esistenti; [#1312](https://github.com/jeckodevelopment/jd_learn/pull/1312) integrata; [#1314](https://github.com/jeckodevelopment/jd_learn/pull/1314) integrata |
 | Visual-02 (UI-09/10) | Catalogo e scheda corso | Visual-01 (UI-08); [#1315](https://github.com/jeckodevelopment/jd_learn/pull/1315) integrata |
 | Visual-03 (UI-11/12) | Aula e anteprima | Visual-01/02; [#1316](https://github.com/jeckodevelopment/jd_learn/pull/1316) integrata |
-| Visual-04 (UI-13–16) | Dashboard, miei corsi, attestati, preferenze | Visual-01 (UI-08); candidato in preparazione |
+| Visual-04 (UI-13–16) | Dashboard, miei corsi, attestati, preferenze | Visual-01 (UI-08); [#1317](https://github.com/jeckodevelopment/jd_learn/pull/1317) candidata unica, 13 criteri software riconciliati |
 | Visual-05 (UI-17) | Quiz e stati del tentativo | Visual-03, contratti motore |
 | Visual-06 (UI-18–21) | Percorsi e categorie | Visual-01/02 |
 | Visual-07 (UI-22–24) | Docenti, profilo, layout corsi, modifica docente | Visual-01/02 |
