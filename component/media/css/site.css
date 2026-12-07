@@ -659,9 +659,9 @@
 :where(#jlms-quiz) [data-jlms-state-display="success"] { color: var(--jlms-color-success, #237a43); }
 :where(#jlms-quiz) [data-jlms-state-display="error"] { color: var(--jlms-color-error, #a12626); }
 :where(#jlms-quiz) [data-jlms-state-display="warning"] { color: var(--jlms-color-warning, #805600); }
-:where(#jlms-quiz) .jlms-quiz-result, :where(#jlms-quiz) .jlms-quiz-history, #jlms-quiz-summary { margin-block: 1rem; }
-:where(#jlms-quiz) #jlms-quiz-timer { font-weight: 600; }
-:where(#jlms-quiz) #jlms-quiz-warning:not(:empty) { color: var(--jlms-color-warning, #805600); font-weight: 600; }
+:where(#jlms-quiz) .jlms-quiz-result, :where(#jlms-quiz) .jlms-quiz-history, :where(#jlms-quiz) [id="jlms-quiz-summary"] { margin-block: 1rem; }
+:where(#jlms-quiz) [id="jlms-quiz-timer"] { font-weight: 600; }
+:where(#jlms-quiz) [id="jlms-quiz-warning"]:not(:empty) { color: var(--jlms-color-warning, #805600); font-weight: 600; }
 :where(#jlms-quiz) .jlms-quiz-navigation a { flex-direction: column; overflow-wrap: anywhere; }
 :where(#jlms-quiz) [data-jlms-answered="1"] { border-color: var(--jlms-color-success, #237a43); }
 :where(#jlms-quiz) [data-jlms-quiz-jump-state] { font-size: .85em; }
