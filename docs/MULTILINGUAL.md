@@ -55,3 +55,7 @@ La guida amministrativa alle variabili dei modelli email usa le chiavi `COM_JLMS
 ## CORE-06 — default nativi localizzati e aggiornamenti
 
 I 17 modelli predefiniti registrano chiavi `COM_JLMS_MAIL_DEFAULT_*` per oggetto, testo e HTML nei cataloghi amministrativi IT/EN. Joomla risolve le chiavi nella lingua del destinatario; anteprima e validazione dei segnaposto usano la medesima risoluzione. In Sistema → Modelli email si possono continuare a modificare i contenuti per lingua; gli override lingua sono applicabili alle chiavi dei default. Durante upgrade si convertono soltanto i singoli campi della riga predefinita ancora identici al precedente testo italiano; testi differenti, righe localizzate, parametri, allegati e preferenze restano invariati. Nessun invio SMTP reale implicato dalla CI.
+
+## CORE-07 — verifica delle voci menu corso dedicate
+
+La suite HTTP associa due schede corso pubblicate a voci menu native dedicate, una per lingua. In entrambe le modalità SEF verifica il cambio di lingua in entrambe le direzioni, l'ID del corso e la voce menu di destinazione, senza esporre il corpo della lezione protetta. Gli esiti devono essere acquisiti dalla CI della candidata. Il criterio menu_matrix non viene promosso finché non è completata anche la matrice delle categorie e dei filtri.

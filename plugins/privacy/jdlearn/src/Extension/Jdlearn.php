@@ -47,7 +47,8 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
 
         $user = $event->getUser();
 
-        if (!$user) {
+        // A guest or unresolved account is not a valid data subject.
+        if (!$user || (int) $user->id <= 0) {
             return;
         }
 

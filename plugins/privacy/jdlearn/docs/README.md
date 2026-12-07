@@ -22,3 +22,5 @@ The database integration suite covers schema/package installation and removal/ex
 ## Rimozione e concorrenza
 
 La rimozione ricontrolla i vincoli di conservazione dopo il lock dell'identità e delle iscrizioni; in presenza di mail ancora da consegnare non effettua una dissociazione parziale. Il subject dissociato registra `anonymised_at` una sola volta. I vincoli relativi ad attestati, job ed export non sono aggirati: la conservazione e la gestione dei backup seguono la politica del titolare.
+
+An export event with a missing or non-persisted Joomla user (ID zero) is ignored, consistent with the removal preflight. The disposable smoke test verifies that no JD Learn export domains are contributed for a guest identity. Retention and coverage of indirect personal references still require reconciliation; no automatic deletion period is introduced.

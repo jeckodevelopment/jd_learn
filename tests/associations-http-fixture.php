@@ -103,6 +103,22 @@ foreach (['en-GB' => 'association-home-en','it-IT' => 'association-home-it'] as 
 }
 $fixturePath = dirname($root) . '/associations-fixture.json';
 $fixture = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
+$fixture['course_menus'] = [];
+foreach (['en-GB' => 'en', 'it-IT' => 'it'] as $tag => $code) {
+    $alias = 'association-direct-course-' . $code;
+    $menu = new \Joomla\CMS\Table\Menu($db);
+    $menu->setLocation(1, 'last-child');
+    $menu->bind([
+        'title' => $alias, 'alias' => $alias, 'menutype' => 'mainmenu', 'type' => 'component',
+        'link' => 'index.php?option=com_jlms&view=course&id=' . (int) $fixture[$code],
+        'component_id' => $componentId, 'published' => 1, 'access' => 1, 'language' => $tag,
+        'home' => 0, 'params' => '{}', 'browserNav' => 0,
+    ]);
+    if (!$menu->check() || !$menu->store()) {
+        throw new \RuntimeException('Course menu fixture failed: ' . $menu->getError());
+    }
+    $fixture['course_menus'][$code] = (int) $menu->id;
+}
 $fixture['teacher_menus'] = [];
 foreach (['en-GB' => 'en', 'it-IT' => 'it'] as $tag => $code) {
     foreach (['default', 'courses'] as $layout) {

@@ -601,6 +601,13 @@ if ($privacyDomainNames !== $expectedPrivacyDomainNames) {
 $privacyPlugin = new JdJdlearn((array) PluginHelper::getPlugin('privacy', 'jdlearn'));
 $privacyPlugin->setApplication($app);
 $privacyPlugin->setDatabase($db);
+$guestPrivacyExport = new ExportRequestEvent('onPrivacyExportRequest', [
+    'subject' => $privacyRequest, 'user' => new \Joomla\CMS\User\User(),
+]);
+$privacyPlugin->onPrivacyExportRequest($guestPrivacyExport);
+if ($guestPrivacyExport->getArgument('result', []) !== []) {
+    throw new \RuntimeException('CORE-08 guest identity must not produce JD Learn privacy domains.');
+}
 $privacyUserId = (int) $db->setQuery("SELECT id FROM #__users WHERE username='ciprivacyclean'")->loadResult();
 if (!$privacyUserId) {
     $privacyUser = new \Joomla\CMS\User\User();
