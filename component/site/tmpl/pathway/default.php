@@ -15,6 +15,7 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
 <article id="jlms-pathway" class="jlms-course-page jlms-pathway-page">
  <header id="jlms-pathway-header">
   <h1><?= $this->escape($pathway->title) ?></h1>
+  <p><?= $this->escape($pathway->category_title) ?></p>
   <?php if ($cover['image'] !== '') : ?>
    <div id="jlms-pathway-cover" class="jlms-pathway-cover"><img src="<?=
         $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $cover['image'])))) ?>" alt="<?=
@@ -50,6 +51,11 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
     <div class="jlms-card jlms-pathway-timeline__card">
      <p class="jlms-pathway-timeline__step"><?= Text::sprintf('COM_JLMS_PATHWAY_STEP', (int) $index + 1) ?></p>
         <?php if ($course['id'] !== null) : ?>
+      <?php if (!empty($course['image'])) : ?>
+       <img class="jlms-pathway-timeline__image" src="<?=
+           $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $course['image'])))) ?>"
+           alt="<?= $this->escape($course['image_alt']) ?>" loading="lazy" decoding="async">
+      <?php endif; ?>
       <h3 class="jlms-pathway-timeline__title"><a href="<?=
            Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course['id']) ?>"><?=
            $this->escape($course['title']) ?></a></h3>
@@ -57,6 +63,20 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
                 ?><p class="jlms-pathway-timeline__summary"><?=
                      $this->escape(\Joomla\String\StringHelper::substr((string) $course['summary'], 0, 300)) ?></p><?php
             endif; ?>
+            <?php if (!empty($course['teachers'])) : ?>
+             <p class="jlms-pathway-timeline__teachers">
+                <?php foreach ($course['teachers'] as $teacher) : ?>
+                 <a href="<?= Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?=
+                     $this->escape($teacher['title']) ?></a>
+                <?php endforeach; ?>
+             </p>
+            <?php endif; ?>
+            <?php if (!empty($course['estimated_minutes'])) : ?>
+             <p><?= Text::sprintf('COM_JLMS_COURSE_DURATION_VALUE', (int) $course['estimated_minutes']) ?></p>
+            <?php endif; ?>
+            <a class="jlms-pathway-timeline__action" href="<?=
+                Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course['id']) ?>"><?=
+                Text::_('COM_JLMS_CATALOG_VIEW_COURSE') ?></a>
             <?php if (!$this->isGuest) :
                 $stateKey = match ($course['learning_state']) {
                     'completed' => 'COM_JLMS_PATHWAY_COURSE_STATE_COMPLETED',

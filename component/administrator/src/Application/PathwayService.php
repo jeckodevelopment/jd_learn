@@ -59,6 +59,27 @@ final class PathwayService
             ->order('cat.lft, p.title, p.id');
     }
 
+    /** Count only catalogue-visible courses for the already authorised, paginated pathways. */
+    public function visibleCourseCounts(User $identity, string $language, array $pathways): array
+    {
+        if (!$pathways) {
+            return [];
+        }
+        $ids = array_map(static fn (object $item): int => (int) $item->id, $pathways);
+        $actor = $this->actor($identity);
+        $query = $this->catalog->query($actor, $language)
+            ->clear('select')
+            ->select('pc.pathway_id, COUNT(DISTINCT c.id) AS visible_count')
+            ->innerJoin('#__jlms_pathway_courses AS pc ON pc.course_id = c.id')
+            ->whereIn('pc.pathway_id', $ids)
+            ->group('pc.pathway_id');
+        $counts = [];
+        foreach ($this->db->setQuery($query)->loadObjectList() as $row) {
+            $counts[(int) $row->pathway_id] = (int) $row->visible_count;
+        }
+        return $counts;
+    }
+
     public function detail(User $identity, string $uiLanguage, int $pathwayId): array
     {
         $actor = $this->actor($identity);
@@ -89,6 +110,7 @@ final class PathwayService
         if ($courseIds !== []) {
             $catalogQuery = $this->catalog->query($actor, (string) $pathway
                 ->language === '*' ? $uiLanguage : (string) $pathway->language)
+                ->select('v.presentation_json AS catalog_presentation_json')
                 ->whereIn('c.id', $courseIds);
             $visibleCourses = $this->db->setQuery($catalogQuery, 0, 100)->loadObjectList('id');
 
@@ -191,8 +213,21 @@ final class PathwayService
                 }
             }
 
+            $presentation = [];
+            $teachers = [];
+            try {
+                $snapshot = (string) ($course->catalog_presentation_json ?? '');
+                $presentation = CoursePresentation::fromSnapshot($snapshot);
+                $teachers = TeacherProfiles::visible($this->db, $actor, $uiLanguage, $snapshot);
+            } catch (\InvalidArgumentException | \JsonException | \RuntimeException | \TypeError $error) {
+                // Older malformed public metadata must not break the pathway.
+            }
             $courses[] = [
                 'id' => $courseId,
+                'image' => (string) ($presentation['image'] ?? ''),
+                'image_alt' => (string) ($presentation['image_alt'] ?? ''),
+                'estimated_minutes' => (int) ($presentation['estimated_minutes'] ?? 0),
+                'teachers' => $teachers,
                 'title' => (string) $course->title,
                 'summary' => (string) $course->summary,
                 'category_title' => (string) $course->category_title,

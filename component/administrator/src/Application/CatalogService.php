@@ -290,7 +290,7 @@ final class CatalogService
         $extension = 'com_jlms.course';
         $all = '*';
         $q = $this->db->createQuery()->select(('cat.id, cat.parent_id, cat.title, cat.alias, cat.description, '
-            . 'cat.language, cat.lft, cat.rgt'))
+            . 'cat.language, cat.lft, cat.rgt, cat.params'))
             ->from('#__categories AS cat')->where('cat.id > 1')->where('cat.extension = :categoryExtension')
             ->where('cat.published = 1')->whereIn('cat.access', $levels)
             ->where('(cat.language = :categoryAll OR cat.language = :categoryLanguage)')

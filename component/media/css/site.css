@@ -665,3 +665,100 @@
 :where(#jlms-quiz) .jlms-quiz-navigation a { flex-direction: column; overflow-wrap: anywhere; }
 :where(#jlms-quiz) [data-jlms-answered="1"] { border-color: var(--jlms-color-success, #237a43); }
 :where(#jlms-quiz) [data-jlms-quiz-jump-state] { font-size: .85em; }
+
+/* Visual-06: pathways and categories; use the component container, not the viewport. */
+:where(#jlms-pathways, #jlms-categories, #jlms-category) {
+  container: jlms-taxonomy / inline-size;
+  max-width: var(--jlms-content-max-width,var(--jlms-content-width));
+  margin-inline: auto;
+}
+:where(#jlms-pathways) .jlms-course-grid,
+:where(#jlms-categories, #jlms-category) .jlms-category-grid,
+:where(#jlms-category) .jlms-course-grid:not(.jlms-course-grid--list) {
+  grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch;
+}
+:where(#jlms-pathways) .jlms-pathway-card {
+  padding: 0; display: flex; flex-direction: column; min-width: 0;
+}
+:where(#jlms-pathways) .jlms-pathway-card__cover { background: var(--jlms-color-cover); }
+:where(#jlms-pathways) .jlms-course-card__cover-placeholder {
+  display: block; width: 100%; height: 100%;
+  background: linear-gradient(135deg,var(--jlms-color-cover-start),var(--jlms-color-cover-end));
+}
+:where(#jlms-pathways) .jlms-pathway-card__content {
+  display: flex; flex: 1; flex-direction: column; gap: .55rem;
+  padding: clamp(.85rem,2vw,1.25rem);
+}
+:where(#jlms-pathways) .jlms-pathway-card__title { margin: 0; font-size: clamp(1rem,1.5vw,1.2rem); }
+:where(#jlms-pathways) .jlms-pathway-card__meta { margin-block: auto 0; font-size: var(--jlms-font-size-small); }
+:where(#jlms-pathways) .jlms-pathway-card__action,
+:where(#jlms-pathway) .jlms-pathway-timeline__action {
+  align-self: flex-start; display: inline-flex; align-items: center; min-height: 2.75rem;
+  padding: .4rem .8rem; border: 1px solid currentColor; border-radius: var(--jlms-radius);
+}
+:where(#jlms-pathway) .jlms-pathway-cover { aspect-ratio: auto; }
+:where(#jlms-pathway) .jlms-pathway-cover img,
+:where(#jlms-category) .jlms-category-cover img {
+  display: block; max-width: 100%; width: auto; height: auto; object-fit: contain;
+  border-radius: var(--jlms-radius);
+}
+:where(#jlms-pathway) .jlms-pathway-timeline__image {
+  float: inline-start; width: min(30%,11rem); height: auto; aspect-ratio: 16 / 9;
+  object-fit: cover; margin: 0 .75rem .5rem 0; border-radius: var(--jlms-radius);
+}
+:where(#jlms-pathway) .jlms-pathway-timeline__card { display: flow-root; overflow-wrap: anywhere; }
+:where(#jlms-categories, #jlms-category) .jlms-category-card {
+  display: flex; flex-direction: column; gap: .65rem; min-width: 0;
+  border: var(--jlms-border-width) solid var(--jlms-color-border,currentColor);
+}
+:where(#jlms-categories) .jlms-category-card__cover { aspect-ratio: 16 / 9; overflow: hidden; }
+:where(#jlms-categories) .jlms-category-card__cover img {
+  display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--jlms-radius);
+}
+:where(#jlms-categories, #jlms-category) .jlms-category-card__icon {
+  display: inline-block; flex: 0 0 auto; width: 1.75rem; height: 1.25rem;
+  border: 1px solid currentColor; border-radius: .2rem; position: relative; margin-block-start: .25rem;
+}
+:where(#jlms-categories, #jlms-category) .jlms-category-card__icon::before {
+  content: ""; position: absolute; inset-block-start: -.3rem; inset-inline-start: .1rem;
+  width: .75rem; height: .3rem; border: 1px solid currentColor; border-bottom: 0;
+  border-radius: .2rem .2rem 0 0;
+}
+:where(#jlms-category) .jlms-subcategory { flex-direction: row; align-items: center; }
+:where(#jlms-category) #jlms-subcategories-list { list-style: none; padding: 0; }
+:where(#jlms-pathways, #jlms-pathway) a:focus-visible {
+  outline: 3px solid var(--jlms-color-primary); outline-offset: 3px;
+}
+@container jlms-taxonomy (max-width: 63rem) {
+  :where(#jlms-pathways) .jlms-course-grid,
+  :where(#jlms-categories,#jlms-category) .jlms-category-grid,
+  :where(#jlms-category) .jlms-course-grid:not(.jlms-course-grid--list) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@container jlms-taxonomy (max-width: 37rem) {
+  :where(#jlms-pathways) .jlms-course-grid,
+  :where(#jlms-categories,#jlms-category) .jlms-category-grid,
+  :where(#jlms-category) .jlms-course-grid:not(.jlms-course-grid--list) {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@media (max-width: 40rem) {
+  :where(#jlms-pathway) .jlms-pathway-timeline__image { float: none; width: min(100%,14rem); }
+}
+@supports not (container-type: inline-size) {
+  @media (max-width: 65rem) {
+    :where(#jlms-pathways) .jlms-course-grid,
+    :where(#jlms-categories,#jlms-category) .jlms-category-grid,
+    :where(#jlms-category) .jlms-course-grid:not(.jlms-course-grid--list) {
+      grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+  }
+  @media (max-width: 41rem) {
+    :where(#jlms-pathways) .jlms-course-grid,
+    :where(#jlms-categories,#jlms-category) .jlms-category-grid,
+    :where(#jlms-category) .jlms-course-grid:not(.jlms-course-grid--list) {
+      grid-template-columns: minmax(0,1fr);
+    }
+  }
+}

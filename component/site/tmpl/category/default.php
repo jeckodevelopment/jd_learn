@@ -5,6 +5,9 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Uri\Uri;
+use Jlms\Component\Jlms\Administrator\Application\CategoryArtwork;
+$artwork = CategoryArtwork::fromParams((string) ($this->category->params ?? ''));
 $gridListClass = $this->layout === 'list' ? ' jlms-course-grid--list' : '';
 $anyTeacherLabel = Text::_('COM_JLMS_CATALOG_ANY_TEACHER');
 $anyPathwayLabel = Text::_('COM_JLMS_CATALOG_ANY_PATHWAY');
@@ -19,12 +22,24 @@ $hasActiveCategoryFilters = $this->search !== ''
 <section id="jlms-category" class="jlms-category" data-category-id="<?= (int) $this->category->id ?>">
  <header id="jlms-category-header">
    <h1 id="jlms-category-title"><?= $this->escape($this->category->title) ?></h1></header>
+ <?php if ((int) $this->category->parent_id > 1) : ?>
+ <a href="<?= Route::_('index.php?option=com_jlms&view=category&id=' . (int) $this->category->parent_id) ?>"><?=
+     Text::_('COM_JLMS_CATEGORIES') ?></a>
+ <?php endif; ?>
+ <?php if ($artwork['image'] !== '') : ?>
+ <div class="jlms-category-cover"><img src="<?=
+     $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $artwork['image'])))) ?>"
+     alt="<?= $this->escape($artwork['alt']) ?>" loading="lazy" decoding="async"></div>
+ <?php endif; ?>
+ <?php if (trim(strip_tags((string) ($this->category->description ?? ''))) !== '') : ?>
  <div id="jlms-category-description"><?= (string) ($this->category->description ?? '') ?></div>
+ <?php endif; ?>
  <?php if ($this->showSubcategories) : ?>
  <section id="jlms-subcategories"><h2><?= Text::_('COM_JLMS_SUBCATEGORIES') ?></h2>
   <ul id="jlms-subcategories-list" class="jlms-category-grid"><?php foreach ($this->children as $child) : ?>
    <li id="jlms-subcategory-<?=
-       (int) $child->id ?>" class="jlms-card jlms-category-card jlms-subcategory"><a href="<?=
+       (int) $child->id ?>" class="jlms-card jlms-category-card jlms-subcategory"><span class="jlms-category-card__icon"
+        aria-hidden="true"></span><a href="<?=
        Route::_('index.php?option=com_jlms&view=category&id=' . (int) $child->id) ?>"><?=
        $this->escape($child->title) ?></a></li>
                                                               <?php endforeach; ?></ul>
