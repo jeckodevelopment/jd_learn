@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **722**.
+- Implementati: **724**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **105**.
+- Esaminati con esito non verificabile: **103**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -201,14 +201,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/PathwayProgress.php#L1-L40](../component/administrator/src/Application/PathwayProgress.php#L1-L40)
   - [component/administrator/src/Application/PathwayService.php#L1-L40](../component/administrator/src/Application/PathwayService.php#L1-L40)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `DAT-01/criterion_01` — Dati editoriali. I form e servizi didattici accettano dati editoriali tipizzati e convalide specifiche; la copertura di tutti i campi e limiti del criterio non è dimostrata da una matrice completa.
-  - [docs/AUTHORING.md#L1-L31](../docs/AUTHORING.md#L1-L31)
-  - [component/administrator/src/Application/CurriculumService.php#L1-L25](../component/administrator/src/Application/CurriculumService.php#L1-L25)
-  - [tests/run.php#L1-L25](../tests/run.php#L1-L25)
-- `DAT-01/criterion_10` — i campi custom conservano i vincoli definiti nel core. I campi custom restano integrati con com_fields e vincoli core in viste verificate; la conservazione di ogni constraint nel salvataggio, restore e snapshot non è attestata.
-  - [docs/AUTHORING.md#L1-L31](../docs/AUTHORING.md#L1-L31)
-  - [tests/joomla-course-fields-public.php#L90-L110](../tests/joomla-course-fields-public.php#L90-L110)
-  - [component/administrator/src/Application/CurriculumService.php#L1-L25](../component/administrator/src/Application/CurriculumService.php#L1-L25)
 - `DAT-08/criterion_01` — Configurazione sicura. Le guide documentano configurazioni conservative e storage privato; la verifica end-to-end di tutte le scelte sicure d'installazione per ogni hosting non è attestata.
   - [docs/MATERIALS.md#L3-L5](../docs/MATERIALS.md#L3-L5)
   - [docs/VIDEO.md#L11-L13](../docs/VIDEO.md#L11-L13)
@@ -2027,6 +2019,11 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-provider-lifecycle.php#template override retained](../tests/joomla-provider-lifecycle.php)
   - [tests/joomla-dashboard.php#issued certificate identity and ownership survive package upgrade](../tests/joomla-dashboard.php)
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#ensureRegistered](../component/administrator/src/Infrastructure/MailTemplateInstaller.php)
+- `DAT-01/criterion_01` — Dati editoriali. I confini di scrittura editoriale convalidano i dati e i limiti lato server; le regressioni verificano titoli Unicode limite e richieste invalide senza mutazioni.
+  - [component/administrator/src/Table/CourseTable.php#$this->title = trim](../component/administrator/src/Table/CourseTable.php)
+  - [component/administrator/src/Model/CourseModel.php#COM_JLMS_COURSE_SUMMARY_TOO_LONG](../component/administrator/src/Model/CourseModel.php)
+  - [tests/joomla-editor-access.php#DAT-01: title of 255 Unicode characters accepted](../tests/joomla-editor-access.php)
+  - [docs/DAT_01_02_RECONCILIATION_2026-12-07.md#Matrice di copertura](../docs/DAT_01_02_RECONCILIATION_2026-12-07.md)
 - `DAT-01/criterion_02` — Verificare titolo vuoto, spazi, limite 255. Il controllo server normalizza gli spazi esterni, rifiuta titoli vuoti e misura la lunghezza in caratteri prima della scrittura. Il form imposta lo stesso limite.
   - [component/administrator/src/Table/CourseTable.php#$this->title = trim](../component/administrator/src/Table/CourseTable.php)
   - [component/administrator/forms/course.xml#name="title"](../component/administrator/forms/course.xml)
@@ -2054,6 +2051,15 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `DAT-01/criterion_09` — Le descrizioni sono sanificate secondo configurazione Joomla. Il modello passa le descrizioni al filtro Joomla, poi applica la politica HTML della presentazione prima di serializzare.
   - [component/administrator/src/Model/CourseModel.php#ComponentHelper::filterText](../component/administrator/src/Model/CourseModel.php)
   - [component/administrator/src/Application/CoursePresentation.php#public static function merge](../component/administrator/src/Application/CoursePresentation.php)
+- `DAT-01/criterion_10` — i campi custom conservano i vincoli definiti nel core. Le scritture esplicite dei campi personalizzati riusano filtri, regole native Joomla e autorizzazioni correnti anche nel recupero storico; i campi omessi e gli snapshot didattici già pubblicati sono preservati. Le regressioni coprono il rifiuto atomico dei valori obbligatori invalidi.
+  - [component/administrator/src/Application/EditorialFieldValidation.php#public static function submitted](../component/administrator/src/Application/EditorialFieldValidation.php)
+  - [component/administrator/src/Model/CourseModel.php#EditorialFieldValidation::submitted](../component/administrator/src/Model/CourseModel.php)
+  - [component/administrator/src/Model/TeacherModel.php#EditorialFieldValidation::submitted](../component/administrator/src/Model/TeacherModel.php)
+  - [component/administrator/src/Model/PathwayModel.php#EditorialFieldValidation::submitted](../component/administrator/src/Model/PathwayModel.php)
+  - [component/administrator/src/Application/CurriculumService.php#EditorialFieldValidation::submitted](../component/administrator/src/Application/CurriculumService.php)
+  - [tests/joomla-editorial.php#DAT-01: history restore rejects an empty currently required Joomla field](../tests/joomla-editorial.php)
+  - [tests/joomla-curriculum-builder.php#DAT-01: invalid required lesson field does not modify the native value or draft](../tests/joomla-curriculum-builder.php)
+  - [docs/DAT_01_02_RECONCILIATION_2026-12-07.md#Validazione nativa dei campi](../docs/DAT_01_02_RECONCILIATION_2026-12-07.md)
 - `DAT-02/criterion_01` — Validare appartenenza univoca modulo/versione e lezione/modulo, ordine senza perdita di elementi, dipendenze disponibili e assenza di cicli. Il servizio vincola modulo e lezione alla bozza, impone che il riordino contenga tutti e soli gli ID attuali e rifiuta dipendenze fuori versione e cicli. La fruizione verifica i prerequisiti e la raggiungibilità temporale.
   - [component/administrator/src/Application/CurriculumService.php#public function saveLesson](../component/administrator/src/Application/CurriculumService.php)
   - [component/administrator/src/Application/CurriculumService.php#private function savePrerequisites](../component/administrator/src/Application/CurriculumService.php)
