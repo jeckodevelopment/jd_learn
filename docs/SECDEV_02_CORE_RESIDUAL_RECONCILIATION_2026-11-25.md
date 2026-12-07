@@ -1,3 +1,5 @@
+**Aggiornamento 07/12/2026 — CORE-12/14/15 (PR #1325 candidata):** CORE-12/media_providers e CORE-15/native_workflow passano a implementati nel perimetro software 1.0.0, con lifecycle/capacità provider, consegna privata, transizioni e ACL coperte da regressioni collegate alla CI. CORE-14/index_acl è già implemented nel registro canonico e viene riallineato a Completata nella matrice requisito; gli eventi Finder verificano i link persistiti. L’inventario dei residui tecnici SECDEV-02 scende a tre criteri (CORE-18, CORE-20, CORE-22); AC-02/67, AC-41/69 e AC-23/70 restano accettazione manuale sul sito/provider effettivo, non criteri di sviluppo. Dettaglio: [riconciliazione CORE-12/14/15](CORE_12_14_15_RECONCILIATION_2026-12-07.md).
+
 # SECDEV-02 — Riconciliazione dei 23 criteri CORE residui
 
 **Data:** 25 novembre 2026 · **Perimetro:** CORE-01–23 · **Stato:** sviluppo/CI separati dall'accettazione manuale.

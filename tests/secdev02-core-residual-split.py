@@ -139,12 +139,14 @@ def self_test() -> None:
     register, ledger, plan = deepcopy(original)
     plan["criteria"][0]["canonical_status"] = "implemented"
     assert any("canonical verification status" in x for x in inspect(register, ledger, plan)[0])
-    register, ledger, plan = deepcopy(original)
-    plan["criteria"][0]["implementation_finding"] = "expiry_override_fixed_this_pr"
-    assert any("unrelated" in x for x in inspect(register, ledger, plan)[0])
-    register, ledger, plan = deepcopy(original)
-    plan["criteria"][0]["implementation_finding"] = "teacher_tags_fixed_pr1042"
-    assert any("unrelated" in x for x in inspect(register, ledger, plan)[0])
+    for finding, targets in FIXED_SCOPE.items():
+        register, ledger, plan = deepcopy(original)
+        unrelated_index = next(
+            index for index, row in enumerate(plan["criteria"])
+            if f"{row['service']}/{row['criterion']}" not in targets
+        )
+        plan["criteria"][unrelated_index]["implementation_finding"] = finding
+        assert any("unrelated" in x for x in inspect(register, ledger, plan)[0])
     register, ledger, plan = deepcopy(original)
     plan["criteria"][0]["automated_evidence"] = ["tests/not-reviewed.php"]
     assert any("automatic proof" in x for x in inspect(register, ledger, plan)[0])

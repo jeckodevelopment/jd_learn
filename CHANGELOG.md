@@ -1,3 +1,9 @@
+## 0.73.21-dev — CORE-12/14/15
+
+- Riconciliati i criteri software CORE-12/media_providers e CORE-15/native_workflow come implementati, sulla base di contratti provider, consegna protetta, transizioni native e regressioni Joomla. CORE-14/index_acl riallineato come completato nel perimetro software dopo i test sugli eventi Finder e sui link persistiti.
+- Aggiornati registro funzionale, CSV, dashboard, ledger SECDEV-02 e testbook; restano in attesa i collaudi manuali AC-02/67, AC-41/69 e AC-23/70 su Joomla/provider/hosting effettivi.
+- Nessuna modifica runtime o schema; il pacchetto applicativo rimane 0.73.21-dev.
+
 **0.73.21-dev — CORE-10/11 (PR #1324 candidata):** regressioni Content History estese ai campi ripetibili di docente e percorso; matrice CORE-11 completata per i contesti pubblici e d’aula; ledger SECDEV e riepiloghi funzionali riallineati. Nessun cambiamento runtime o schema; accettazione Joomla resta in attesa.
 
 **0.73.21-dev — CORE-07/08 (PR #1323 in lavorazione):** PATCH compatibile. Verifiche delle voci menu corso/categorie IT/EN e cambio lingua bidirezionale; esportazione Privacy limitata a identità persistite e storico operativo del solo interessato, senza token o identificativi degli operatori. Nessun cambio schema; CI e riconciliazione in preparazione.
