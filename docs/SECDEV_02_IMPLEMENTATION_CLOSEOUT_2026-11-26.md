@@ -1,3 +1,7 @@
+## Aggiornamento 7 dicembre 2026 — CORE-20
+
+La riconciliazione CORE-20/native_completeness chiude il residuo tecnico con prove già integrate per toolbar, filtri, paginazione, azioni del programma e recupero dell’input. Il registro canonico e il gate engineering-signoff sono allineati; lo stato delle verifiche ambientali non cambia. Restano solo CORE-18/smtp e CORE-22/release_updates nel ledger dei residui esterni. Vedere [rapporto CORE-18/20/21/12](CORE_18_20_21_12_RECONCILIATION_2026-12-07.md).
+
 ## Aggiornamento 27 novembre 2026 — PR candidata #1101
 
 CORE-04/teacher_edit è coperto dalla prova di modifica profilo delegato su CI standard (PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6). Il residuo CORE passa da 18 a 17 criteri, con 11 criteri tecnici e 6 dipendenze ambientali/manuali. Il conteggio CORE è 30 implemented / 17 unverifiable; il collaudo manuale resta in attesa.

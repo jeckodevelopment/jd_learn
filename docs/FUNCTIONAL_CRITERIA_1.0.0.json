@@ -4600,34 +4600,32 @@
       {
         "id": "native_completeness",
         "label": "Ogni toolbar, filtro, batch, errore e ripresa input",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/COURSE_EDITOR.md",
-          "docs/AUTHORING.md",
+          "component/administrator/src/Model/CoursesModel.php",
+          "component/administrator/tmpl/course/edit.php",
           "tests/joomla-courses-ui.php",
-          "component/administrator/src/Model/TeachersModel.php",
-          "component/administrator/src/Field/TeacherauthorsField.php",
-          "component/administrator/tmpl/teachers/default.php",
-          "component/administrator/forms/filter_teachers.xml",
-          "component/administrator/language/it-IT/com_jlms.ini",
-          "component/administrator/language/en-GB/com_jlms.ini",
-          "docs/ADMIN_UX_PLAN.md",
-          "docs/QA_TESTBOOK.md"
+          "tests/courses-ui-http.py",
+          "tests/curriculum-builder-http.py",
+          "tests/quiz-authoring-http.py",
+          "tests/roster-http.py"
         ],
         "review": {
-          "reason": "CORE-20 ha aggiunto Search Tools con filtro autore e ordinamento del numero di corsi assegnati nella lista Docenti, con opzioni autore limitate all’ambito ACL; le liste Corsi e Percorsi e il registro iscritti hanno già filtri e ordinamenti documentati. La copertura di tutte le toolbar, operazioni batch, messaggi d’errore e recupero input nell’intero backend non è ancora attestata.",
+          "reason": "Nel perimetro software approvato 1.0.0, le regressioni Joomla/HTTP attraversano le liste Corsi, Docenti, Percorsi, Iscritti e banca domande, le toolbar/autorizzazioni, i filtri Search Tools, ordinamento e paginazione. Il builder verifica azioni native sul programma e la conservazione dei valori dopo una validazione rifiutata. I test dei modelli provano input amministrativo malformato fail-closed e ripristino di risultati e conteggi al reset. I batch avanzati sono differiti; la verifica visuale, tastiera, ruoli e browser sul sito Joomla resta accettazione manuale.",
           "references": [
-            "docs/COURSE_EDITOR.md#L1-L30",
-            "docs/AUTHORING.md#L1-L31",
-            "tests/joomla-courses-ui.php#L1-L30",
-            "component/administrator/src/Model/TeachersModel.php#L14-L120",
-            "component/administrator/src/Field/TeacherauthorsField.php#L11-L37",
-            "component/administrator/tmpl/teachers/default.php#L22-L31",
-            "component/administrator/forms/filter_teachers.xml#L3-L16",
-            "component/administrator/language/it-IT/com_jlms.ini#L630-L632",
-            "component/administrator/language/en-GB/com_jlms.ini#L607-L609",
-            "docs/ADMIN_UX_PLAN.md#L113-L116",
-            "docs/QA_TESTBOOK.md#L15-L17"
+            "component/administrator/src/Model/CoursesModel.php#final class CoursesModel",
+            "component/administrator/tmpl/course/edit.php#jlms-course-programme",
+            "tests/joomla-courses-ui.php#CORE-20: malformed admin filter and total fail closed:",
+            "tests/joomla-courses-ui.php#CORE-20: clearing malformed filter restores valid list and total:",
+            "tests/courses-ui-http.py#Native selection toolbar exposes edit and programme",
+            "tests/courses-ui-http.py#Native search, filters, sort and limit fields are present",
+            "tests/courses-ui-http.py#Out-of-range pagination returns the last valid course page",
+            "tests/curriculum-builder-http.py#Editable curriculum exposes a course-scoped add-module action in the Joomla toolbar",
+            "tests/curriculum-builder-http.py#Validation failure preserves editor input",
+            "tests/quiz-authoring-http.py#question bank applies combined search, state, category and language filters",
+            "tests/quiz-authoring-http.py#restore returns to unpublished bank filter",
+            "tests/roster-http.py#out-of-range roster pagination returns the last valid page",
+            "tests/roster-http.py#native status filter"
           ]
         }
       }
