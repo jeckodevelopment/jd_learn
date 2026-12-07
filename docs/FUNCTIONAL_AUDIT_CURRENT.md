@@ -2,10 +2,10 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **704**.
+- Implementati: **710**.
 - Mancanti con lacuna accertata: **5**.
 - Esaminati con esito non verificabile: **113**.
-- Da esaminare: **10**.
+- Da esaminare: **4**.
 
 Percentuale funzionale globale: **non determinabile**.
 Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti dall’esecuzione dei test e dall’accettazione manuale Joomla.
@@ -2860,3 +2860,44 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Model/TeacherModel.php#ComponentHelper::filterText](../component/administrator/src/Model/TeacherModel.php)
   - [component/site/src/Model/TeachereditModel.php#array_intersect_key](../component/site/src/Model/TeachereditModel.php)
   - [tests/editorial-http.py#Own profile editor hides category and protected account binding](../tests/editorial-http.py)
+- `UI-25/visual_01` — Pannello compatto con conferma, successo e link non valido. Pannello compatto con card comune e tre rami alternativi; il risultato positivo è associato all'esito effettivo del POST.
+  - [component/site/tmpl/mailconsentrevoke/default.php#jlms-mail-consent-revoke__panel](../component/site/tmpl/mailconsentrevoke/default.php)
+  - [component/site/tmpl/mailconsentrevoke/default.php#elseif ($this->canSubmit)](../component/site/tmpl/mailconsentrevoke/default.php)
+  - [component/media/css/site.css#max-inline-size: 35rem](../component/media/css/site.css)
+  - [component/site/src/View/Mailconsentrevoke/HtmlView.php#com_jlms.mailconsent.revocation_completed](../component/site/src/View/Mailconsentrevoke/HtmlView.php)
+  - [tests/frontend-contract-hooks.py#Visual-08 UI-25 consent view source contracts](../tests/frontend-contract-hooks.py)
+- `UI-25/visual_02` — Flusso sicuro esistente, idempotenza e nessuna mutazione GET. Il controller conserva POST, CSRF, revoca per token con revisione e transazione; GET non modifica il consenso e il token non compare nel redirect.
+  - [component/site/src/Controller/MailconsentController.php#public function revokeLink()](../component/site/src/Controller/MailconsentController.php)
+  - [component/site/src/Controller/MailconsentController.php#checkToken('post', false)](../component/site/src/Controller/MailconsentController.php)
+  - [component/administrator/src/Application/CourseAnnouncementConsent.php#public function revokeByToken](../component/administrator/src/Application/CourseAnnouncementConsent.php)
+  - [component/administrator/src/Application/CourseAnnouncementConsent.php#transactionCommit()](../component/administrator/src/Application/CourseAnnouncementConsent.php)
+  - [component/site/src/View/Mailconsentrevoke/HtmlView.php#Referrer-Policy](../component/site/src/View/Mailconsentrevoke/HtmlView.php)
+  - [tests/joomla-smoke.php#Expired unsubscribe token revoked consent.](../tests/joomla-smoke.php)
+  - [tests/frontend-contract-hooks.py#revoke_link](../tests/frontend-contract-hooks.py)
+- `UI-25/visual_03` — Testi chiari, alternativa utile e nessuna esposizione di dati o ostacoli. Testi IT/EN chiariscono che le iscrizioni non cambiano, preferenze e catalogo offrono alternative senza propagare il token o esporre dati personali.
+  - [component/site/tmpl/mailconsentrevoke/default.php#COM_JLMS_MAIL_CONSENT_LINK_SCOPE](../component/site/tmpl/mailconsentrevoke/default.php)
+  - [component/site/tmpl/mailconsentrevoke/default.php#COM_JLMS_MAIL_CONSENT_LINK_ALTERNATIVE](../component/site/tmpl/mailconsentrevoke/default.php)
+  - [component/site/tmpl/mailconsentrevoke/default.php#view=preferences](../component/site/tmpl/mailconsentrevoke/default.php)
+  - [component/site/language/it-IT/com_jlms.ini#COM_JLMS_MAIL_CONSENT_LINK_SCOPE](../component/site/language/it-IT/com_jlms.ini)
+  - [component/site/language/en-GB/com_jlms.ini#COM_JLMS_MAIL_CONSENT_LINK_ALTERNATIVE](../component/site/language/en-GB/com_jlms.ini)
+  - [tests/frontend-contract-hooks.py#COM_JLMS_MAIL_CONSENT_LINK_ALTERNATIVE](../tests/frontend-contract-hooks.py)
+- `UI-26/visual_01` — Riuso effettivo delle primitive in tutte le viste distribuite e layout alternativo. Le radici delle 17 viste condividono token, primitive e ritmo dei titoli; il layout alternativo docente usa la stessa vista. Regressione strutturale per ogni layout distribuito.
+  - [component/media/css/site.css#Visual-08: common page-heading](../component/media/css/site.css)
+  - [component/media/css/site.css#Visual-01: shared presentation primitives](../component/media/css/site.css)
+  - [docs/FRONTEND_DOM_CONTRACTS_1.0.0.json#jlms-mail-consent-revoke](../docs/FRONTEND_DOM_CONTRACTS_1.0.0.json)
+  - [component/site/tmpl/teacher/courses.php#require __DIR__ . '/default.php'](../component/site/tmpl/teacher/courses.php)
+  - [tests/frontend-css-contract.py#Visual-08 UI-26 native heading and token coverage](../tests/frontend-css-contract.py)
+- `UI-26/visual_02` — Titoli, testi localizzati, azioni, stati, spazi e gerarchie coerenti. Titoli nativi e testi localizzati, azioni, card, stati e gerarchie condividono i token della fondazione; il consolidamento applica spazi e tipografia comune ai titoli senza sostituire i contenuti.
+  - [component/media/css/site.css#font-weight: var(--jlms-font-weight-strong)](../component/media/css/site.css)
+  - [component/media/css/site.css#margin-block-end: calc(2 * var(--jlms-space-unit))](../component/media/css/site.css)
+  - [component/media/css/site.css#.jlms-button--secondary](../component/media/css/site.css)
+  - [component/media/css/site.css#.jlms-state-icon](../component/media/css/site.css)
+  - [component/site/tmpl/mailconsentrevoke/default.php#COM_JLMS_MAIL_CONSENT_LINK_TITLE](../component/site/tmpl/mailconsentrevoke/default.php)
+  - [tests/frontend-css-contract.py#common = css.split](../tests/frontend-css-contract.py)
+- `UI-26/visual_03` — Nessun elemento proprietario globale o asset decorativo remoto; contratti DOM/JS/ACL preservati. Le regole aggiunte sono circoscritte alle radici esistenti, senza risorse decorative remote; inventario DOM, hook e controlli server restano invariati. Accettazione cross-template separata.
+  - [component/media/css/site.css#Visual-08: common page-heading](../component/media/css/site.css)
+  - [tests/frontend-css-contract.py#assert "url(" not in common](../tests/frontend-css-contract.py)
+  - [tests/frontend-contract-hooks.py#FE-10 frontend inventory contracts](../tests/frontend-contract-hooks.py)
+  - [docs/FRONTEND_DOM_CONTRACTS_1.0.0.json#jlms-mail-consent-revoke-form](../docs/FRONTEND_DOM_CONTRACTS_1.0.0.json)
+  - [component/site/src/Controller/MailconsentController.php#checkToken('post', false)](../component/site/src/Controller/MailconsentController.php)
+  - [component/site/tmpl/teacher/courses.php#require __DIR__ . '/default.php'](../component/site/tmpl/teacher/courses.php)

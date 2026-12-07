@@ -13801,40 +13801,137 @@
       {
         "id": "visual_01",
         "label": "Pannello compatto con conferma, successo e link non valido",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/tmpl/mailconsentrevoke/default.php",
+          "component/media/css/site.css",
+          "component/site/src/View/Mailconsentrevoke/HtmlView.php",
+          "tests/frontend-contract-hooks.py"
+        ],
+        "review": {
+          "reason": "Pannello compatto con card comune e tre rami alternativi; il risultato positivo è associato all'esito effettivo del POST.",
+          "references": [
+            "component/site/tmpl/mailconsentrevoke/default.php#jlms-mail-consent-revoke__panel",
+            "component/site/tmpl/mailconsentrevoke/default.php#elseif ($this->canSubmit)",
+            "component/media/css/site.css#max-inline-size: 35rem",
+            "component/site/src/View/Mailconsentrevoke/HtmlView.php#com_jlms.mailconsent.revocation_completed",
+            "tests/frontend-contract-hooks.py#Visual-08 UI-25 consent view source contracts"
+          ]
+        }
       },
       {
         "id": "visual_02",
         "label": "Flusso sicuro esistente, idempotenza e nessuna mutazione GET",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/src/Controller/MailconsentController.php",
+          "component/administrator/src/Application/CourseAnnouncementConsent.php",
+          "component/site/src/View/Mailconsentrevoke/HtmlView.php",
+          "tests/joomla-smoke.php",
+          "tests/frontend-contract-hooks.py"
+        ],
+        "review": {
+          "reason": "Il controller conserva POST, CSRF, revoca per token con revisione e transazione; GET non modifica il consenso e il token non compare nel redirect.",
+          "references": [
+            "component/site/src/Controller/MailconsentController.php#public function revokeLink()",
+            "component/site/src/Controller/MailconsentController.php#checkToken('post', false)",
+            "component/administrator/src/Application/CourseAnnouncementConsent.php#public function revokeByToken",
+            "component/administrator/src/Application/CourseAnnouncementConsent.php#transactionCommit()",
+            "component/site/src/View/Mailconsentrevoke/HtmlView.php#Referrer-Policy",
+            "tests/joomla-smoke.php#Expired unsubscribe token revoked consent.",
+            "tests/frontend-contract-hooks.py#revoke_link"
+          ]
+        }
       },
       {
         "id": "visual_03",
         "label": "Testi chiari, alternativa utile e nessuna esposizione di dati o ostacoli",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/site/tmpl/mailconsentrevoke/default.php",
+          "component/site/language/it-IT/com_jlms.ini",
+          "component/site/language/en-GB/com_jlms.ini",
+          "tests/frontend-contract-hooks.py"
+        ],
+        "review": {
+          "reason": "Testi IT/EN chiariscono che le iscrizioni non cambiano, preferenze e catalogo offrono alternative senza propagare il token o esporre dati personali.",
+          "references": [
+            "component/site/tmpl/mailconsentrevoke/default.php#COM_JLMS_MAIL_CONSENT_LINK_SCOPE",
+            "component/site/tmpl/mailconsentrevoke/default.php#COM_JLMS_MAIL_CONSENT_LINK_ALTERNATIVE",
+            "component/site/tmpl/mailconsentrevoke/default.php#view=preferences",
+            "component/site/language/it-IT/com_jlms.ini#COM_JLMS_MAIL_CONSENT_LINK_SCOPE",
+            "component/site/language/en-GB/com_jlms.ini#COM_JLMS_MAIL_CONSENT_LINK_ALTERNATIVE",
+            "tests/frontend-contract-hooks.py#COM_JLMS_MAIL_CONSENT_LINK_ALTERNATIVE"
+          ]
+        }
       }
     ],
     "UI-26": [
       {
         "id": "visual_01",
         "label": "Riuso effettivo delle primitive in tutte le viste distribuite e layout alternativo",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/media/css/site.css",
+          "docs/FRONTEND_DOM_CONTRACTS_1.0.0.json",
+          "component/site/tmpl/teacher/courses.php",
+          "tests/frontend-css-contract.py"
+        ],
+        "review": {
+          "reason": "Le radici delle 17 viste condividono token, primitive e ritmo dei titoli; il layout alternativo docente usa la stessa vista. Regressione strutturale per ogni layout distribuito.",
+          "references": [
+            "component/media/css/site.css#Visual-08: common page-heading",
+            "component/media/css/site.css#Visual-01: shared presentation primitives",
+            "docs/FRONTEND_DOM_CONTRACTS_1.0.0.json#jlms-mail-consent-revoke",
+            "component/site/tmpl/teacher/courses.php#require __DIR__ . '/default.php'",
+            "tests/frontend-css-contract.py#Visual-08 UI-26 native heading and token coverage"
+          ]
+        }
       },
       {
         "id": "visual_02",
         "label": "Titoli, testi localizzati, azioni, stati, spazi e gerarchie coerenti",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/media/css/site.css",
+          "component/site/tmpl/mailconsentrevoke/default.php",
+          "tests/frontend-css-contract.py"
+        ],
+        "review": {
+          "reason": "Titoli nativi e testi localizzati, azioni, card, stati e gerarchie condividono i token della fondazione; il consolidamento applica spazi e tipografia comune ai titoli senza sostituire i contenuti.",
+          "references": [
+            "component/media/css/site.css#font-weight: var(--jlms-font-weight-strong)",
+            "component/media/css/site.css#margin-block-end: calc(2 * var(--jlms-space-unit))",
+            "component/media/css/site.css#.jlms-button--secondary",
+            "component/media/css/site.css#.jlms-state-icon",
+            "component/site/tmpl/mailconsentrevoke/default.php#COM_JLMS_MAIL_CONSENT_LINK_TITLE",
+            "tests/frontend-css-contract.py#common = css.split"
+          ]
+        }
       },
       {
         "id": "visual_03",
         "label": "Nessun elemento proprietario globale o asset decorativo remoto; contratti DOM/JS/ACL preservati",
-        "status": "unassessed",
-        "evidence": []
+        "status": "implemented",
+        "evidence": [
+          "component/media/css/site.css",
+          "tests/frontend-css-contract.py",
+          "tests/frontend-contract-hooks.py",
+          "docs/FRONTEND_DOM_CONTRACTS_1.0.0.json",
+          "component/site/src/Controller/MailconsentController.php",
+          "component/site/tmpl/teacher/courses.php"
+        ],
+        "review": {
+          "reason": "Le regole aggiunte sono circoscritte alle radici esistenti, senza risorse decorative remote; inventario DOM, hook e controlli server restano invariati. Accettazione cross-template separata.",
+          "references": [
+            "component/media/css/site.css#Visual-08: common page-heading",
+            "tests/frontend-css-contract.py#assert \"url(\" not in common",
+            "tests/frontend-contract-hooks.py#FE-10 frontend inventory contracts",
+            "docs/FRONTEND_DOM_CONTRACTS_1.0.0.json#jlms-mail-consent-revoke-form",
+            "component/site/src/Controller/MailconsentController.php#checkToken('post', false)",
+            "component/site/tmpl/teacher/courses.php#require __DIR__ . '/default.php'"
+          ]
+        }
       }
     ],
     "UI-27": [
