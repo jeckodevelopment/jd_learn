@@ -27,6 +27,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Lint tracked PHP sources before candidate selection
+        run: git ls-files -z -- '*.php' | xargs -0 -r -n 1 php -l
       - name: Validate CI policy and choose candidate coverage
         id: plan
         run: |
