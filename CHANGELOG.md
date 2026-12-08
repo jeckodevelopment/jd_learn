@@ -10,6 +10,8 @@
 
 - PATCH compatibile: identificatore Stream canonico obbligatorio al confine API prima di credenziali e rete; gate plugin/task contro sostituzione identità e modifica gruppi. Riconciliazione software 10/10; collaudo manuale separato. Nessuna migrazione schema.
 
+- SECDEV-08 (PR #1345 candidata): regressione build stabile riproducibile e checksum, riconciliazione software 5/5 di rilascio, upgrade, recupero e retest; AC-117 manuale separato. Nessun cambio runtime o incremento SemVer.
+
 ## Documentazione in preparazione per la 1.0.0
 
 - SECDEV-02: riconciliazione 4/4 criteri software, vincolo zero PSR-12, controllo di chiusura canonica e verifica dei file core Joomla prima/dopo installazione e upgrade. Nessuna modifica runtime o schema; AC-111 separato.
