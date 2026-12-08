@@ -61,6 +61,8 @@ Per il **diagramma completo** di ogni tabella e indice leggere sempre il DDL cor
 
 ### Storage protetto e primitive crittografiche (SECDEV-06)
 
+I riferimenti API Stream sono filtrati dal form Joomla prima della persistenza e risolti soltanto nel namespace `JLMS_SECRET_`; la configurazione salva il riferimento, non il valore, e il resolver non conserva cache. Un normale input password non implica cifratura a riposo. Il token playback temporaneo autorizzato è distinto dalla credenziale amministrativa. Vedere [Cloudflare Stream](CLOUDFLARE_STREAM.md) e [riconciliazione SECDEV-06](SECDEV_06_RECONCILIATION_2026-12-08.md).
+
 La fonte del formato corrente è [ProtectedMaterialStorage](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php). Con `material_storage_root` vuoto, allegati e PDF sono cifrati nello storage gestito mediante OpenSSL, **AES-256-GCM** (AEAD), con chiave di 32 byte derivata dal secret Joomla (`configuration.php`) tramite `hash_hkdf('sha256', $siteSecret, 32, 'JD Learn managed asset v1')` (salt omesso, default PHP). HKDF separa il contesto della chiave ma non aumenta l'entropia del secret. Per ogni cifratura: nonce casuale di 12 byte da `random_bytes(12)`, tag di autenticazione di 16 byte, ciphertext binario (`OPENSSL_RAW_DATA`), senza AAD espliciti. Non riutilizzare nonce con la medesima chiave.
 
 Il formato su disco è la concatenazione, senza separatori aggiuntivi, di:

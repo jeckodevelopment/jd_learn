@@ -121,3 +121,7 @@ Il controllo comune degli attestati amministrativi ora rilegge utente Joomla e A
 ## SECDEV-07 — Processo di verifica machine-readable (21/11/2026)
 
 I controlli di source review, dispatch, privacy, segreti, supply-chain e finding sono collegati a test invocati realmente nella CI tramite `docs/SECDEV_07_SECURITY_ASSURANCE_1.0.0.json` e gate `tests/secdev07-assurance-gate.py`. La procedura tecnica bilingue è in `docs/SECDEV_07_ASSURANCE_PROCESS_1.0.0.md`. Questa integrazione non equivale a SAST/SCA completi: sono ancora aperte la revisione delle dipendenze della piattaforma, i segreti e log del sito, il test dinamico di SEC-P5 e la scelta di un analizzatore di stile/SAST con report riproducibile. La sicurezza di una release richiede il riesame dei finding sul commit finale.
+
+## SECDEV-06 — segreti e dati (8/12/2026)
+
+Chiusura software candidata 4/4: [riconciliazione](SECDEV_06_RECONCILIATION_2026-12-08.md). Il filtro Joomla nativo accetta riferimenti server, non valori letterali; entrambi i resolver limitano il namespace, senza cache persistente. Storage managed AES-GCM/HKDF, cache e quiz protetti, whitelist export e diagnostica minimizzata, scansione ZIP. AC-115, configurazione hosting, rotazione reale e gestione di credenziali eventualmente salvate in precedenza restano collaudo/operazioni separati. Nessuna certificazione ASVS implicita.

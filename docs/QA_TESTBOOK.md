@@ -1,3 +1,7 @@
+## SECDEV-06 — segreti, storage e dati (AC-115)
+
+**Stato: In attesa.** Su installazione isolata e account Stream di prova, impostare `env:JLMS_SECRET_NOME` e verificare che un valore letterale/non valido sia respinto prima del salvataggio; non inserire credenziali vere nei form. Cambiare il valore server e verificare il nuovo accesso; rimuoverlo e controllare il fallimento chiuso. Ispezionare DB, export Privacy, log, browser, ZIP e backup con dati fittizi; il token playback temporaneo è destinato soltanto al discente autorizzato, non è la credenziale amministrativa. Con due studenti controllare no-store, isolamento e assenza feedback quiz anticipato. Verificare protezione storage, backup/chiave Joomla e proxy reali. Eventuali token letterali precedentemente salvati richiedono sostituzione, rotazione e riesame di copie/log. Nessun esito manuale presunto.
+
 ## PVD-01/02/03 — PR #1335
 
 Stato: In attesa. AC-97/98: installare il package, verificare quattro plugin jlmsvideo, abilitazione e configurazione distinte. AC-99: iscriversi a un corso con quattro lezioni video; avviare, mettere in pausa, attendere un salvataggio e riprendere. Verificare assenza di messaggi di stato ordinari, progresso confermato, errore di sorgente con avviso funzionale senza dettagli SDK, revoca del consenso, cambio lezione e completamento server. Provare IT/EN. Nessun esito manuale anticipato.
