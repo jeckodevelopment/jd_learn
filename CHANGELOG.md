@@ -1,3 +1,7 @@
+## 0.74.1-dev — SECDEV-04/05 (PR #1339 candidata)
+
+- PATCH compatibile: identificatore Stream canonico obbligatorio al confine API prima di credenziali e rete; gate plugin/task contro sostituzione identità e modifica gruppi. Riconciliazione software 10/10; collaudo manuale separato. Nessuna migrazione schema.
+
 ## Documentazione in preparazione per la 1.0.0
 
 - Registrato US-07 sotto CORE-22: changelog della stabile proposta nel gestore aggiornamenti Joomla. Da implementare; nessuna modifica al pacchetto runtime o al flusso di rilascio.

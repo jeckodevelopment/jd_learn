@@ -10975,54 +10975,64 @@
       {
         "id": "criterion_01",
         "label": "Identita, autorizzazioni e richieste",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/LEARNING.md",
-          "component/administrator/src/Application/LearningService.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md",
+          "docs/HTTP_CORE_CONTRACTS_1.0.0.md",
+          "docs/ACL_DET_04_RECONCILIATION_2026-12-08.md",
+          "tests/acl-det-04-matrix.py"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a identita, autorizzazioni e richieste, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Confini HTTP e ACL censiti con controlli e prove collegate; nessun endpoint aggiuntivo fuori dal perimetro approvato.",
           "references": [
-            "docs/LEARNING.md#L1-L25",
-            "component/administrator/src/Application/LearningService.php#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-04 — identità, autorizzazioni e richieste",
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md#Inventario effettivo e confine",
+            "docs/ACL_DET_04_RECONCILIATION_2026-12-08.md#Esito implementativo",
+            "tests/acl-det-04-matrix.py#L1-L20"
           ]
         }
       },
       {
         "id": "criterion_02",
         "label": "Utenti/sessioni e livelli Joomla",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/LEARNING.md",
-          "component/administrator/src/Application/LearningService.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md",
+          "component/administrator/src/Application/CourseEditorAccess.php",
+          "tests/joomla-editor-access.php",
+          "tests/joomla-learning.php"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a utenti/sessioni e livelli joomla, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Identità e diritti Joomla ricaricati, account bloccati negati; controlli del servizio e prove native.",
           "references": [
-            "docs/LEARNING.md#L1-L25",
-            "component/administrator/src/Application/LearningService.php#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-04 — identità, autorizzazioni e richieste",
+            "component/administrator/src/Application/CourseEditorAccess.php#public static function fresh",
+            "tests/joomla-editor-access.php#L1-L20",
+            "tests/joomla-learning.php#L1-L20"
           ]
         }
       },
       {
         "id": "criterion_03",
         "label": "controllo oggetto/parent a ogni operazione, CSRF su mutazioni browser, metodo HTTP, concorrenza e idempotenza",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/LEARNING.md",
-          "component/administrator/src/Application/LearningService.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md",
+          "docs/HTTP_CORE_CONTRACTS_1.0.0.md",
+          "docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv",
+          "tests/http-core-contracts.py",
+          "tests/joomla-learning.php",
+          "tests/joomla-enrollment-state.php"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a controllo oggetto/parent a ogni operazione, csrf su mutazioni browser, metodo http, concorrenza e idempotenza, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Matrice task/ACL, probe HTTP negativi e invarianti di stato, controlli parent/owner e regressioni concorrenza/replay.",
           "references": [
-            "docs/LEARNING.md#L1-L25",
-            "component/administrator/src/Application/LearningService.php#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-04 — identità, autorizzazioni e richieste",
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md#Concorrenza, retry e consistenza",
+            "docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#controller_tasks",
+            "tests/http-core-contracts.py#L1-L20",
+            "tests/joomla-learning.php#L1-L20",
+            "tests/joomla-enrollment-state.php#L1-L20"
           ]
         }
       },
@@ -11040,18 +11050,20 @@
       {
         "id": "criterion_05",
         "label": "I job e i plugin non acquisiscono privilegi generici da super user",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/LEARNING.md",
-          "component/administrator/src/Application/LearningService.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md",
+          "plugins/task/jlms/src/Extension/Jlms.php",
+          "tests/sec-p1-cross-surface-gate.py",
+          "docs/SEC_P1_THREAT_MODEL_1.0.0.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a i job e i plugin non acquisiscono privilegi generici da super user, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Handler Scheduler limitati a routine e batch dedicati; gate inventario delle Extension e chiamate esplicite di sostituzione identità/gruppi.",
           "references": [
-            "docs/LEARNING.md#L1-L25",
-            "component/administrator/src/Application/LearningService.php#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-04 — identità, autorizzazioni e richieste",
+            "plugins/task/jlms/src/Extension/Jlms.php#TASKS_MAP",
+            "tests/sec-p1-cross-surface-gate.py#plugin identity/group mutation requires explicit security review",
+            "docs/SEC_P1_THREAT_MODEL_1.0.0.md#Scheduler"
           ]
         }
       }
@@ -11060,90 +11072,118 @@
       {
         "id": "criterion_01",
         "label": "File e chiamate esterne",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
-          "component/administrator/src/Application/MaterialService.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md",
+          "docs/SEC_P1_THREAT_MODEL_1.0.0.md",
+          "tests/sec-p1-systematic-source-gate.py",
+          "tests/materials-http.py",
+          "tests/cloudflare.php"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a file e chiamate esterne, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Confine di upload, storage e rete delimitato dal threat model e dal gate dei sink distribuiti; prove materiali e provider.",
           "references": [
-            "docs/MATERIALS.md#L1-L25",
-            "component/administrator/src/Application/MaterialService.php#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-05 — file e chiamate esterne",
+            "docs/SEC_P1_THREAT_MODEL_1.0.0.md#Percorsi applicativi sensibili esaminati",
+            "tests/sec-p1-systematic-source-gate.py#L1-L20",
+            "tests/materials-http.py#L1-L20",
+            "tests/cloudflare.php#L1-L20"
           ]
         }
       },
       {
         "id": "criterion_02",
         "label": "Upload/storage protetti, MIME/limiti, percorsi generati, nessun eseguibile o estrazione ZIP automatica",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
-          "component/administrator/src/Application/MaterialService.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md",
+          "component/administrator/src/Infrastructure/MaterialFilePolicy.php",
+          "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
+          "component/administrator/src/Infrastructure/ProtectedVideoStorage.php",
+          "tests/material-policy.php",
+          "tests/materials-http.py",
+          "tests/html5-http.py"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a upload/storage protetti, mime/limiti, percorsi generati, nessun eseguibile o estrazione zip automatica, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "MIME/estensioni e limiti, archivi senza estrazione, chiavi casuali e radici private, scanner e prova file protetti.",
           "references": [
-            "docs/MATERIALS.md#L1-L25",
-            "component/administrator/src/Application/MaterialService.php#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-05 — file e chiamate esterne",
+            "component/administrator/src/Infrastructure/MaterialFilePolicy.php#L1-L20",
+            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#random_bytes(32)",
+            "component/administrator/src/Infrastructure/ProtectedVideoStorage.php#random_bytes(32)",
+            "tests/material-policy.php#L1-L20",
+            "tests/materials-http.py#L1-L20",
+            "tests/html5-http.py#L1-L20"
           ]
         }
       },
       {
         "id": "criterion_03",
         "label": "API provider su HTTPS verificato e host ammessi, timeout/retry e protezione SSRF anche sui redirect",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
-          "component/administrator/src/Application/MaterialService.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md",
+          "plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php",
+          "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php",
+          "tests/cloudflare.php",
+          "docs/CLOUDFLARE_STREAM.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a api provider su https verificato e host ammessi, timeout/retry e protezione ssrf anche sui redirect, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "API HTTPS fissa, timeout limitato, redirect negato, retry/rinnovo esplicito con nuova autorizzazione; nuovo controllo canonico prima delle credenziali.",
           "references": [
-            "docs/MATERIALS.md#L1-L25",
-            "component/administrator/src/Application/MaterialService.php#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-05 — file e chiamate esterne",
+            "plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php#follow_location",
+            "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#Only canonical persisted IDs",
+            "tests/cloudflare.php#Noncanonical reference must not reach transport",
+            "docs/CLOUDFLARE_STREAM.md#nessun retry automatico server"
           ]
         }
       },
       {
         "id": "criterion_04",
         "label": "nessun fetch di URL server arbitrari",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
-          "component/administrator/src/Application/MaterialService.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md",
+          "tests/sec-p1-systematic-source-gate.py",
+          "libraries/jlms/src/Video/SourceNormalizer.php",
+          "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php",
+          "tests/cloudflare.php"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a nessun fetch di url server arbitrari, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Trasporto server limitato al provider fisso e ffprobe locale; input normalizzato, nessun URL server arbitrario.",
           "references": [
-            "docs/MATERIALS.md#L1-L25",
-            "component/administrator/src/Application/MaterialService.php#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-05 — file e chiamate esterne",
+            "tests/sec-p1-systematic-source-gate.py#New remote HTTP sink requires explicit review",
+            "libraries/jlms/src/Video/SourceNormalizer.php#public static function normalise",
+            "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#Only canonical persisted IDs",
+            "tests/cloudflare.php#Noncanonical reference must not resolve credentials"
           ]
         }
       },
       {
         "id": "criterion_05",
         "label": "Nessun ripiego pubblico dopo errore di sicurezza",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
-          "component/administrator/src/Application/MaterialService.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md",
+          "component/administrator/src/Infrastructure/ProtectedVideoStorage.php",
+          "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php",
+          "tests/cloudflare.php",
+          "tests/html5-http.py",
+          "tests/video-http.py",
+          "docs/CLOUDFLARE_STREAM.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a nessun ripiego pubblico dopo errore di sicurezza, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
+          "reason": "Nessun fallback pubblico dopo errore di protezione, provider o storage; prove di rifiuto e conservazione dei progressi.",
           "references": [
-            "docs/MATERIALS.md#L1-L25",
-            "component/administrator/src/Application/MaterialService.php#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
+            "docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-05 — file e chiamate esterne",
+            "component/administrator/src/Infrastructure/ProtectedVideoStorage.php#COM_JLMS_STORAGE_UNAVAILABLE",
+            "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#COM_JLMS_VIDEO_REMOTE_UNPROTECTED",
+            "tests/cloudflare.php#unprotected video never receives a signing request",
+            "tests/html5-http.py#L1-L20",
+            "tests/video-http.py#L1-L20",
+            "docs/CLOUDFLARE_STREAM.md#fallback pubblico"
           ]
         }
       }

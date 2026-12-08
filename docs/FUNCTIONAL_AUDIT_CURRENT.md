@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **745**.
+- Implementati: **754**.
 - Mancanti con lacuna accertata: **6**.
-- Esaminati con esito non verificabile: **82**.
+- Esaminati con esito non verificabile: **73**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -204,42 +204,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `SECDEV-02/criterion_03` — nessuna modifica del core o dipendenza intenzionale da API rimosse. Il repository contiene codice e prove per flussi specifici collegati a nessuna modifica del core o dipendenza intenzionale da api rimosse, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
   - [component/administrator/services/provider.php#L1-L25](../component/administrator/services/provider.php#L1-L25)
   - [docs/MANUAL_ENROLLMENT.md#L1-L25](../docs/MANUAL_ENROLLMENT.md#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-04/criterion_01` — Identita, autorizzazioni e richieste. Il repository contiene codice e prove per flussi specifici collegati a identita, autorizzazioni e richieste, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/LEARNING.md#L1-L25](../docs/LEARNING.md#L1-L25)
-  - [component/administrator/src/Application/LearningService.php#L1-L25](../component/administrator/src/Application/LearningService.php#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-04/criterion_02` — Utenti/sessioni e livelli Joomla. Il repository contiene codice e prove per flussi specifici collegati a utenti/sessioni e livelli joomla, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/LEARNING.md#L1-L25](../docs/LEARNING.md#L1-L25)
-  - [component/administrator/src/Application/LearningService.php#L1-L25](../component/administrator/src/Application/LearningService.php#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-04/criterion_03` — controllo oggetto/parent a ogni operazione, CSRF su mutazioni browser, metodo HTTP, concorrenza e idempotenza. Il repository contiene codice e prove per flussi specifici collegati a controllo oggetto/parent a ogni operazione, csrf su mutazioni browser, metodo http, concorrenza e idempotenza, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/LEARNING.md#L1-L25](../docs/LEARNING.md#L1-L25)
-  - [component/administrator/src/Application/LearningService.php#L1-L25](../component/administrator/src/Application/LearningService.php#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-04/criterion_05` — I job e i plugin non acquisiscono privilegi generici da super user. Il repository contiene codice e prove per flussi specifici collegati a i job e i plugin non acquisiscono privilegi generici da super user, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/LEARNING.md#L1-L25](../docs/LEARNING.md#L1-L25)
-  - [component/administrator/src/Application/LearningService.php#L1-L25](../component/administrator/src/Application/LearningService.php#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-05/criterion_01` — File e chiamate esterne. Il repository contiene codice e prove per flussi specifici collegati a file e chiamate esterne, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
-  - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-05/criterion_02` — Upload/storage protetti, MIME/limiti, percorsi generati, nessun eseguibile o estrazione ZIP automatica. Il repository contiene codice e prove per flussi specifici collegati a upload/storage protetti, mime/limiti, percorsi generati, nessun eseguibile o estrazione zip automatica, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
-  - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-05/criterion_03` — API provider su HTTPS verificato e host ammessi, timeout/retry e protezione SSRF anche sui redirect. Il repository contiene codice e prove per flussi specifici collegati a api provider su https verificato e host ammessi, timeout/retry e protezione ssrf anche sui redirect, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
-  - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-05/criterion_04` — nessun fetch di URL server arbitrari. Il repository contiene codice e prove per flussi specifici collegati a nessun fetch di url server arbitrari, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
-  - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-05/criterion_05` — Nessun ripiego pubblico dopo errore di sicurezza. Il repository contiene codice e prove per flussi specifici collegati a nessun ripiego pubblico dopo errore di sicurezza, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/MATERIALS.md#L1-L25](../docs/MATERIALS.md#L1-L25)
-  - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
 - `SECDEV-06/criterion_01` — Segreti e dati. Il repository contiene codice e prove per flussi specifici collegati a segreti e dati, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
   - [docs/CLOUDFLARE_STREAM.md#L1-L25](../docs/CLOUDFLARE_STREAM.md#L1-L25)
@@ -2364,6 +2328,62 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/secdev07-sast.py#L57-L57](../tests/secdev07-sast.py#L57-L57)
   - [component/administrator/src/Model/PathwayModel.php#L234-L234](../component/administrator/src/Model/PathwayModel.php#L234-L234)
   - [tests/secdev03-implementation-coverage.py#L23-L23](../tests/secdev03-implementation-coverage.py#L23-L23)
+- `SECDEV-04/criterion_01` — Identita, autorizzazioni e richieste. Confini HTTP e ACL censiti con controlli e prove collegate; nessun endpoint aggiuntivo fuori dal perimetro approvato.
+  - [docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-04 — identità, autorizzazioni e richieste](../docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#Inventario effettivo e confine](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+  - [docs/ACL_DET_04_RECONCILIATION_2026-12-08.md#Esito implementativo](../docs/ACL_DET_04_RECONCILIATION_2026-12-08.md)
+  - [tests/acl-det-04-matrix.py#L1-L20](../tests/acl-det-04-matrix.py#L1-L20)
+- `SECDEV-04/criterion_02` — Utenti/sessioni e livelli Joomla. Identità e diritti Joomla ricaricati, account bloccati negati; controlli del servizio e prove native.
+  - [docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-04 — identità, autorizzazioni e richieste](../docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md)
+  - [component/administrator/src/Application/CourseEditorAccess.php#public static function fresh](../component/administrator/src/Application/CourseEditorAccess.php)
+  - [tests/joomla-editor-access.php#L1-L20](../tests/joomla-editor-access.php#L1-L20)
+  - [tests/joomla-learning.php#L1-L20](../tests/joomla-learning.php#L1-L20)
+- `SECDEV-04/criterion_03` — controllo oggetto/parent a ogni operazione, CSRF su mutazioni browser, metodo HTTP, concorrenza e idempotenza. Matrice task/ACL, probe HTTP negativi e invarianti di stato, controlli parent/owner e regressioni concorrenza/replay.
+  - [docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-04 — identità, autorizzazioni e richieste](../docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#Concorrenza, retry e consistenza](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+  - [docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#controller_tasks](../docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv)
+  - [tests/http-core-contracts.py#L1-L20](../tests/http-core-contracts.py#L1-L20)
+  - [tests/joomla-learning.php#L1-L20](../tests/joomla-learning.php#L1-L20)
+  - [tests/joomla-enrollment-state.php#L1-L20](../tests/joomla-enrollment-state.php#L1-L20)
+- `SECDEV-04/criterion_05` — I job e i plugin non acquisiscono privilegi generici da super user. Handler Scheduler limitati a routine e batch dedicati; gate inventario delle Extension e chiamate esplicite di sostituzione identità/gruppi.
+  - [docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-04 — identità, autorizzazioni e richieste](../docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md)
+  - [plugins/task/jlms/src/Extension/Jlms.php#TASKS_MAP](../plugins/task/jlms/src/Extension/Jlms.php)
+  - [tests/sec-p1-cross-surface-gate.py#plugin identity/group mutation requires explicit security review](../tests/sec-p1-cross-surface-gate.py)
+  - [docs/SEC_P1_THREAT_MODEL_1.0.0.md#Scheduler](../docs/SEC_P1_THREAT_MODEL_1.0.0.md)
+- `SECDEV-05/criterion_01` — File e chiamate esterne. Confine di upload, storage e rete delimitato dal threat model e dal gate dei sink distribuiti; prove materiali e provider.
+  - [docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-05 — file e chiamate esterne](../docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md)
+  - [docs/SEC_P1_THREAT_MODEL_1.0.0.md#Percorsi applicativi sensibili esaminati](../docs/SEC_P1_THREAT_MODEL_1.0.0.md)
+  - [tests/sec-p1-systematic-source-gate.py#L1-L20](../tests/sec-p1-systematic-source-gate.py#L1-L20)
+  - [tests/materials-http.py#L1-L20](../tests/materials-http.py#L1-L20)
+  - [tests/cloudflare.php#L1-L20](../tests/cloudflare.php#L1-L20)
+- `SECDEV-05/criterion_02` — Upload/storage protetti, MIME/limiti, percorsi generati, nessun eseguibile o estrazione ZIP automatica. MIME/estensioni e limiti, archivi senza estrazione, chiavi casuali e radici private, scanner e prova file protetti.
+  - [docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-05 — file e chiamate esterne](../docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md)
+  - [component/administrator/src/Infrastructure/MaterialFilePolicy.php#L1-L20](../component/administrator/src/Infrastructure/MaterialFilePolicy.php#L1-L20)
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#random_bytes(32)](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [component/administrator/src/Infrastructure/ProtectedVideoStorage.php#random_bytes(32)](../component/administrator/src/Infrastructure/ProtectedVideoStorage.php)
+  - [tests/material-policy.php#L1-L20](../tests/material-policy.php#L1-L20)
+  - [tests/materials-http.py#L1-L20](../tests/materials-http.py#L1-L20)
+  - [tests/html5-http.py#L1-L20](../tests/html5-http.py#L1-L20)
+- `SECDEV-05/criterion_03` — API provider su HTTPS verificato e host ammessi, timeout/retry e protezione SSRF anche sui redirect. API HTTPS fissa, timeout limitato, redirect negato, retry/rinnovo esplicito con nuova autorizzazione; nuovo controllo canonico prima delle credenziali.
+  - [docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-05 — file e chiamate esterne](../docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md)
+  - [plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php#follow_location](../plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php)
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#Only canonical persisted IDs](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [tests/cloudflare.php#Noncanonical reference must not reach transport](../tests/cloudflare.php)
+  - [docs/CLOUDFLARE_STREAM.md#nessun retry automatico server](../docs/CLOUDFLARE_STREAM.md)
+- `SECDEV-05/criterion_04` — nessun fetch di URL server arbitrari. Trasporto server limitato al provider fisso e ffprobe locale; input normalizzato, nessun URL server arbitrario.
+  - [docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-05 — file e chiamate esterne](../docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md)
+  - [tests/sec-p1-systematic-source-gate.py#New remote HTTP sink requires explicit review](../tests/sec-p1-systematic-source-gate.py)
+  - [libraries/jlms/src/Video/SourceNormalizer.php#public static function normalise](../libraries/jlms/src/Video/SourceNormalizer.php)
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#Only canonical persisted IDs](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [tests/cloudflare.php#Noncanonical reference must not resolve credentials](../tests/cloudflare.php)
+- `SECDEV-05/criterion_05` — Nessun ripiego pubblico dopo errore di sicurezza. Nessun fallback pubblico dopo errore di protezione, provider o storage; prove di rifiuto e conservazione dei progressi.
+  - [docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md#SECDEV-05 — file e chiamate esterne](../docs/SECDEV_04_05_RECONCILIATION_2026-12-08.md)
+  - [component/administrator/src/Infrastructure/ProtectedVideoStorage.php#COM_JLMS_STORAGE_UNAVAILABLE](../component/administrator/src/Infrastructure/ProtectedVideoStorage.php)
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#COM_JLMS_VIDEO_REMOTE_UNPROTECTED](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [tests/cloudflare.php#unprotected video never receives a signing request](../tests/cloudflare.php)
+  - [tests/html5-http.py#L1-L20](../tests/html5-http.py#L1-L20)
+  - [tests/video-http.py#L1-L20](../tests/video-http.py#L1-L20)
+  - [docs/CLOUDFLARE_STREAM.md#fallback pubblico](../docs/CLOUDFLARE_STREAM.md)
 - `SECDEV-07/criterion_01` — Processo verificabile. Il processo di security assurance applicativa è ora verificabile: 10 controlli minaccia-sorgente-test-runner-limiti e 4 gap espliciti sono inventariati; il preflight CI ne controlla la completezza, la presenza dei test nei runner e il rifiuto di prove e rischi omessi tramite fixture negative. La PR #854 è stata integrata con CI 4/4 verde (run 44906074041) e gate CSV verde (run 44906074069). Sono distinti il criterio 02 (stile/SAST/SCA completi ancora mancanti), i criteri 04-05 non verificabili, l'accettazione manuale e i release blocker esterni.
   - [docs/SECDEV_07_ASSURANCE_PROCESS_1.0.0.md#SECDEV-07](../docs/SECDEV_07_ASSURANCE_PROCESS_1.0.0.md)
   - [docs/SECDEV_07_SECURITY_ASSURANCE_1.0.0.json#"controls"](../docs/SECDEV_07_SECURITY_ASSURANCE_1.0.0.json)

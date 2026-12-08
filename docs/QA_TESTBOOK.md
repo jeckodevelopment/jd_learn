@@ -3770,3 +3770,7 @@ Stato: In attesa. AC-97/98/99/107: installare il pacchetto su Joomla supportato,
 - Creare un utente con iscrizione, progressi, tentativo e notifiche; consultare l'anteprima individuale, richiedere esportazione e rimozione da Privacy Joomla. Verificare che un attestato o una coda attiva impedisca la rimozione, che il secondo utente resti invariato e che il flusso consentito rediga i dati previsti.
 - Ripristinare una copia di prova isolata, riapplicare le richieste privacy registrate e verificare gli esiti prima della riapertura del sito. Non usare dati reali.
 - Con YouTube, Vimeo e Cloudflare Stream, osservare il traffico di rete prima del consenso, dopo il rifiuto e dopo l'accettazione; verificare anche CMP assente o guasta, anteprima editoriale e funzionamento del provider locale. Verificare assenza di chiamate analytics introdotte da JD Learn.
+
+## SECDEV-04/05 — PR #1339 (0.74.1-dev)
+
+Stato: In attesa. AC-113: provare ruoli/oggetti distinti, token senza ACL, revoca e replay; verificare assenza di mutazioni dopo diniego. AC-114: verificare MIME/limiti, scanner reale, root privata, GET/HEAD/Range, provider reale con errore e ripresa autorizzata senza fallback pubblico. Nessun esito manuale anticipato.
