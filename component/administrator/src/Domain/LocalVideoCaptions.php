@@ -82,7 +82,11 @@ final class LocalVideoCaptions
         $language = $input['video_captions_language'] ?? '';
         $track = self::parse($vtt, $language, isset($fields['duration_ms']) ? (int) $fields['duration_ms'] : null);
         $params = json_decode((string) $fields['params_json'], true, 16, JSON_THROW_ON_ERROR);
-        unset($params['video_captions_vtt'], $params['video_captions_language'], $params['video_captions_needs_review']);
+        unset(
+            $params['video_captions_vtt'],
+            $params['video_captions_language'],
+            $params['video_captions_needs_review']
+        );
         if ($track !== null) {
             $params['video_captions_vtt'] = $vtt;
             $params['video_captions_language'] = $language;
