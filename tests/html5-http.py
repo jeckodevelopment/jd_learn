@@ -103,6 +103,9 @@ try:
  expect(asset['sha256']==hashlib.sha256(source.read_bytes()).hexdigest(),'stored video hash verified')
  initial_params=json.loads(first['lesson']['params_json'])
  expect(initial_params['video_threshold_basis_points']==8500 and 'Initial transcript' in initial_params['video_transcript'],'initial upload preserves editorial threshold and transcript')
+ expect(initial_params['video_captions_language']=='en' and 'Initial caption' in initial_params['video_captions_vtt'],'first upload preserves local captions')
+ _,edit_page,_=admin_page()
+ expect(b'name="jform[video_captions_vtt]"' in edit_page and b'Initial caption' in edit_page,'native caption form reloads the track')
  # Reuse the material suite's root so both existing files and the poster survive the upgrade.
  poster_root=Path(original_params.get('material_storage_root') or root.parent/'html5-materials')
  poster_root.mkdir(mode=0o700,exist_ok=True)
@@ -112,6 +115,9 @@ try:
  poster=next(p for p in state()['poster_candidates'] if p['title']=='Private poster')
  invalid=subprocess.run(['php',str(script),str(root),'edit','2147483647'],capture_output=True,text=True)
  expect(invalid.returncode!=0 and not json.loads(state()['lesson']['params_json']).get('video_poster_asset_id'),'forged poster rejected')
+ before_invalid=state()['lesson']
+ invalid_caption=subprocess.run(['php',str(script),str(root),'edit',str(poster['asset_id']),'WEBVTT\n\n00:00:01.000 --> 00:00:99.000\nInvalid'],capture_output=True,text=True)
+ expect(invalid_caption.returncode!=0 and state()['lesson']==before_invalid,'invalid caption cannot change the lesson')
  command('edit',poster['asset_id'])
  edited=state()
  expect(edited['lesson']['media_asset_id']==first['lesson']['media_asset_id']and edited['lesson']['duration_ms']==10000 and edited['lesson']['source_revision']==first['lesson']['source_revision'],'ordinary edits ignore forged asset/duration fields and preserve the server source')
@@ -131,6 +137,9 @@ try:
  expect(current_params['video_threshold_basis_points']==9000 and 'Edited transcript' in current_params['video_transcript'],'replacement preserves edited threshold and transcript')
  expect(current_params['video_poster_asset_id']==int(poster['asset_id']),'replacement preserves the selected poster')
  expect(current_params['local_video']['sha256']==current['asset']['sha256'],'replacement refreshes file-derived metadata')
+ expect('Edited caption' in current_params['video_captions_vtt'] and current_params['video_captions_needs_review'],'replacement preserves caption text but requires explicit review')
+ command('edit',poster['asset_id'])
+ expect(not json.loads(state()['lesson']['params_json']).get('video_captions_needs_review'),'explicit author review re-enables valid captions')
  # Mandatory unavailable scanning must block publication; a later clean scan can promote the same immutable file.
  command('configure',json.dumps({'material_scan_required':1,'material_clamd_socket':str(root.parent/'missing-html5-clamd.sock')}))
  _,scan_page,_=admin_page();scan_form=next(f for f in Page(scan_page.decode()).forms if f['fields'].get('task')=='videofile.scan')
@@ -174,6 +183,8 @@ try:
  expect(config is not None and config['provider']=='html5','native video script options loaded')
  fields={'enrollment_id':config['enrollment'],'lesson_id':config['lesson'],config['token']:'1','consent':'1'}
  _,body,_=request(student,config['urls']['playback'],fields=fields);grant=json.loads(body)['data'];media=grant['options']['url']
+ expect(json.loads(grant['options']['local_captions'])=={'language':'en','cues':[{'start_ms':1000,'end_ms':3000,'text':'Edited caption'}]},'authorized descriptor includes validated caption cues')
+ expect('Edited caption' not in html,'caption cues are not embedded before authorized playback')
  expect(new_key not in media and 'media.stream'in media,'descriptor uses a protected controller rather than a storage URL')
  request(guest,media,expected=401)
  other=client()
