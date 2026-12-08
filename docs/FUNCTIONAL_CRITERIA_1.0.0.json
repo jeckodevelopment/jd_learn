@@ -9304,16 +9304,18 @@
         "label": "Validare provider e formato della sorgente prima della pubblicazione",
         "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
-          "component/administrator/src/Application/MaterialService.php",
-          "tests/material-policy.php"
+          "docs/DAT_04_08_RECONCILIATION_2026-12-08.md",
+          "component/administrator/src/Infrastructure/MaterialFilePolicy.php",
+          "component/administrator/src/Infrastructure/VideoFilePolicy.php",
+          "tests/html5-http.py"
         ],
         "review": {
-          "reason": "Prima della pubblicazione, il servizio valida provider, sorgente e formato; gli upload materiali validano MIME, limiti e stato di scansione.",
+          "reason": "Provider e formati sono verificati nel contratto degli adapter e nei controlli pre-pubblicazione; file materiali e MP4 passano per le policy dedicate.",
           "references": [
-            "docs/MATERIALS.md#L32-L36",
-            "component/administrator/src/Application/MaterialService.php#L1-L25",
-            "tests/material-policy.php#L1-L25"
+            "docs/DAT_04_08_RECONCILIATION_2026-12-08.md#DAT-04 — risorse",
+            "component/administrator/src/Infrastructure/MaterialFilePolicy.php#public static function inspect",
+            "component/administrator/src/Infrastructure/VideoFilePolicy.php#public static function inspect",
+            "tests/html5-http.py#command('delivery','disabled')"
           ]
         }
       },
@@ -9323,13 +9325,19 @@
         "status": "implemented",
         "evidence": [
           "component/administrator/src/Application/MaterialService.php",
-          "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php"
+          "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
+          "component/administrator/src/Infrastructure/ProtectedVideoStorage.php",
+          "tests/pbase04-fresh.php",
+          "tests/materials-http.py"
         ],
         "review": {
-          "reason": "L’upload accetta soltanto file ricevuti da PHP. Lo storage verifica limite e tipo del file, rifiuta sorgenti non regolari o link e genera la chiave di storage indipendentemente dal nome in input.",
+          "reason": "Il limite effettivo è il minimo delle soglie applicative e PHP; l'upload valida file temporaneo, MIME e nome, e lo storage genera chiavi private. I massimali distinti sono verificati anche sul package installato.",
           "references": [
             "component/administrator/src/Application/MaterialService.php#is_uploaded_file",
-            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#MaterialFilePolicy::inspect"
+            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function limit()",
+            "component/administrator/src/Infrastructure/ProtectedVideoStorage.php#public function limit()",
+            "tests/pbase04-fresh.php#DAT-04: unexpected upload default",
+            "tests/materials-http.py#Real ClamAV EICAR signature blocks asset"
           ]
         }
       },
@@ -9338,16 +9346,20 @@
         "label": "Gli errori di risorse/provider sono espliciti e non producono accesso pubblico accidentale",
         "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
+          "docs/DAT_04_08_RECONCILIATION_2026-12-08.md",
           "component/administrator/src/Application/MaterialService.php",
-          "tests/material-policy.php"
+          "component/administrator/src/Infrastructure/ProtectedVideoStorage.php",
+          "tests/materials-http.py",
+          "tests/html5-http.py"
         ],
         "review": {
-          "reason": "Gli errori di storage/provider sono espliciti e il flusso si chiude in modo sicuro senza rendere pubblici asset o link di ripiego.",
+          "reason": "Download e preflight MP4 falliscono in modo chiuso; scanner obbligatorio e provider non disponibili non rendono pubblici i file. Il collaudo hosting reale è separato.",
           "references": [
-            "docs/MATERIALS.md#L23-L29",
-            "component/administrator/src/Application/MaterialService.php#L389-L444",
-            "tests/material-policy.php#L1-L25"
+            "docs/DAT_04_08_RECONCILIATION_2026-12-08.md#criterion_03",
+            "component/administrator/src/Application/MaterialService.php#public function download",
+            "component/administrator/src/Infrastructure/ProtectedVideoStorage.php#COM_JLMS_STORAGE_UNAVAILABLE",
+            "tests/materials-http.py#Real ClamAV EICAR signature blocks asset",
+            "tests/html5-http.py#command('delivery','disabled')"
           ]
         }
       }
@@ -9356,54 +9368,64 @@
       {
         "id": "criterion_01",
         "label": "Configurazione sicura",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
-          "docs/VIDEO.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/DAT_04_08_RECONCILIATION_2026-12-08.md",
+          "component/administrator/src/Application/ConfigurationDiagnostics.php",
+          "tests/doc07-configuration-diagnostics.php",
+          "tests/pbase04-fresh.php"
         ],
         "review": {
-          "reason": "Le guide documentano configurazioni conservative e storage privato; la verifica end-to-end di tutte le scelte sicure d'installazione per ogni hosting non è attestata.",
+          "reason": "Configurazioni iniziali conservative e diagnostica read-only di storage, provider, scanner, task e impostazioni native; i test controllano le scelte sul pacchetto installato, senza attestare l'hosting reale.",
           "references": [
-            "docs/MATERIALS.md#L3-L5",
-            "docs/VIDEO.md#L11-L13",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17"
+            "docs/DAT_04_08_RECONCILIATION_2026-12-08.md#DAT-08 — configurazione sicura",
+            "component/administrator/src/Application/ConfigurationDiagnostics.php#public static function siteSettings",
+            "tests/doc07-configuration-diagnostics.php#DAT-08: native site readiness",
+            "tests/pbase04-fresh.php#DAT-08: unsafe clean component default"
           ]
         }
       },
       {
         "id": "criterion_02",
         "label": "Alla prima installazione componenti/provider non configurati rimangono disabilitati, senza credenziali dimostrative né contenuti pubblicati automaticamente",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/VIDEO.md",
-          "docs/QUIZ_RUNTIME.md",
-          "component/script.php"
+          "tests/pbase04-fresh.php",
+          "docs/PBASE04_PROVIDER_LIFECYCLE.md"
         ],
         "review": {
-          "reason": "Provider esterni e task richiedono configurazione esplicita e non inseriscono credenziali dimostrative; la prima installazione sicura di ogni plugin e contenuto non è stata provata integralmente.",
+          "reason": "L'installazione pulita contiene i quattro provider con playback spento, nessun segreto dimostrativo o dato didattico, e il solo task email preconfigurato disabilitato.",
           "references": [
-            "docs/VIDEO.md#L11-L13",
-            "docs/QUIZ_RUNTIME.md#L48-L52",
-            "component/script.php#L1-L25"
+            "tests/pbase04-fresh.php#PBASE-04: unsafe clean provider default",
+            "tests/pbase04-fresh.php#DAT-08: installation created unexpected records",
+            "tests/pbase04-fresh.php#JOO-04: clean installation must seed only the disabled email task",
+            "docs/PBASE04_PROVIDER_LIFECYCLE.md#tests/joomla-provider-lifecycle.php"
           ]
         }
       },
       {
         "id": "criterion_03",
         "label": "Impostare lingua fallback, contatto supporto, storage riservato e task",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
+          "component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php",
+          "component/administrator/src/Infrastructure/MailTemplateContext.php",
+          "component/administrator/src/Application/ConfigurationDiagnostics.php",
+          "tests/joomla-associations.php",
+          "tests/doc07-configuration-diagnostics.php",
           "docs/MAIL_SCHEDULER_SETUP.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/DAT_04_08_RECONCILIATION_2026-12-08.md"
         ],
         "review": {
-          "reason": "Lingua, contatto, storage e task dipendono anche dalla configurazione del sito; non è documentata una prova completa d'installazione che imposti e verifichi ogni parametro richiesto.",
+          "reason": "Fallback lingua nativo del sito, contatto mailfrom valido o vuoto, diagnostica senza esposizione dei valori; storage e task seguono le policy esistenti. Sono distinti la configurazione reale e il collaudo SMTP/hosting.",
           "references": [
-            "docs/MATERIALS.md#L3-L5",
-            "docs/MAIL_SCHEDULER_SETUP.md#L27-L35",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17"
+            "component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php#public static function locale",
+            "component/administrator/src/Infrastructure/MailTemplateContext.php#'CONTACT_EMAIL' => $contact",
+            "component/administrator/src/Application/ConfigurationDiagnostics.php#public static function siteSettings",
+            "tests/joomla-associations.php#DAT-08: native site fallback",
+            "tests/doc07-configuration-diagnostics.php#DAT-08: native site readiness",
+            "docs/MAIL_SCHEDULER_SETUP.md#jlms.materials.cleanup",
+            "docs/DAT_04_08_RECONCILIATION_2026-12-08.md#criterion_03"
           ]
         }
       },
