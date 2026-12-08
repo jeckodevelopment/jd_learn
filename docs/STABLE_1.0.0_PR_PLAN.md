@@ -1,3 +1,5 @@
+**PVD-04/05/06 — PR #1336 candidata:** 11/11 criteri software riconciliati. Autorizzazione, separazione credenziali, grant privati/no-store, indisponibilità senza fallback, preservazione dei progressi e contratto versionato dei quattro plugin. Verifica CI completa e AC-97/98/99/107 manuali separati; quinto provider e servizi avanzati fase 2.
+
 **PVD-01/02/03 — PR #1335:** 17/17 criteri software già attestati, stati riconciliati nel perimetro 1.0.0. Player pubblico senza feedback tecnico o salvataggi ordinari. AC-97/98/99 manuali separati; quinto provider fase 2.
 
 **CORE-07/08 — PR #1323 candidata:** riconciliazione software 4/4; minimo documentato candidato 85,40%. CI completa obbligatoria prima del merge. Collaudi AC-20/48 e AC-15/58/63 e policy del titolare separati.
