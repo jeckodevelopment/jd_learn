@@ -63,11 +63,24 @@ const root = {querySelector:selector => selector === '#jlms-player-status' ? sta
 const keys = ['youtube_invalid','youtube_playback','youtube_missing','youtube_timeout','youtube_embed','youtube_referrer',
   'vimeo_sdk','vimeo_timeout','vimeo_restricted','vimeo_password','vimeo_playback',
   'cloudflare_sdk','cloudflare_timeout','cloudflare_playback'];
-const labels = Object.fromEntries(keys.map(key => [key, 'translated:' + key]));
+const labels = {...Object.fromEntries(keys.map(key => [key, 'translated:' + key])), startup_provider:'Video unavailable', error:'Playback error', ready:'Player ready', saving:'Saving', saved:'Saved', offline:'Offline', completed:'Completed'};
 const lesson = new VideoLesson({provider:'youtube',policy:'embed',labels}, root);
 lesson.stop = async () => {};
 for (const key of keys) {
   lesson.handleAdapterEvent('error', key);
-  assert.equal(status.textContent, labels[key], 'allowlisted localized message for ' + key);
+  assert.equal(status.textContent, labels.startup_provider, 'generic localized message for ' + key);
 }
-console.log(JSON.stringify({provider_error_contracts:28,status:'passed',environment:'provider error mappers; no live provider calls'}));
+lesson.handleAdapterEvent('error', 'private provider text');
+assert.equal(status.textContent, labels.startup_provider);
+lesson.message('ready');
+assert.equal(status.textContent, '');
+lesson.message('saving');
+assert.equal(status.textContent, '');
+lesson.message('offline');
+lesson.message('saving');
+assert.equal(status.textContent, labels.offline);
+lesson.message('saved');
+assert.equal(status.textContent, '');
+lesson.message('completed');
+assert.equal(status.textContent, labels.completed);
+console.log(JSON.stringify({provider_error_contracts:34,status:'passed',environment:'provider error mappers; no live provider calls'}));
