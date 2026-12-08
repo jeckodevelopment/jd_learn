@@ -621,6 +621,31 @@ if (!$privacyUserId) {
     $privacyUserId = (int) $privacyUser->id;
 }
 $privacyUser = new \Joomla\CMS\User\User($privacyUserId);
+// PRI-01: no implicit age limit, distinct class options, and fresh administrator ACL.
+$retention = new \Jlms\Component\Jlms\Administrator\Application\PrivacyRetentionPreview($db);
+$unsetRetention = $retention->preview($app->getIdentity(), new \Joomla\Registry\Registry());
+if (count($unsetRetention) !== 5 || array_filter($unsetRetention, static fn(array $row): bool => $row['days'] !== 0)) {
+    throw new \RuntimeException('PRI-01 retention must default to unconfigured for every class.');
+}
+$retentionSettings = new \Joomla\Registry\Registry([
+    'privacy_retention_progress_days' => 10,
+    'privacy_retention_attempts_days' => 20,
+    'privacy_retention_certificates_days' => 30,
+    'privacy_retention_audit_days' => 40,
+    'privacy_retention_notifications_days' => 50,
+]);
+$retentionRows = $retention->preview($app->getIdentity(), $retentionSettings);
+if (array_column($retentionRows, 'days') !== [10, 20, 30, 40, 50]) {
+    throw new \RuntimeException('PRI-01 retention classes were not independently configured.');
+}
+try {
+    $retention->preview($privacyUser, $retentionSettings);
+    throw new \LogicException('PRI-01 unauthorized retention preview.');
+} catch (\RuntimeException $error) {
+    if ($error->getCode() !== 403) {
+        throw $error;
+    }
+}
 $db->setQuery("DELETE FROM #__jlms_jobs WHERE kind='privacy-fixture' AND owner_user_id=" . $privacyUserId)->execute();
 $privacyCheck = new CanRemoveDataEvent('onPrivacyCanRemoveData', ['subject' => $privacyRequest, 'user'
     => $privacyUser]);

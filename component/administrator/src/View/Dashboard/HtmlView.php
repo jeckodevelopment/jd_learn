@@ -28,6 +28,8 @@ final class HtmlView extends BaseHtmlView
     /** Non-mutating, local-only configuration checks visible to component managers. */
     public array $configurationDiagnostics = [];
     public bool $canInspectCertificates = false;
+    public bool $canReviewRetention = false;
+    public ?array $privacyRetentionPreview = null;
     public ?array $certificateIntegrity = null;
     public array $certificateBulkJobs = [];
     public ?array $certificateBulkPreview = null;
@@ -360,6 +362,17 @@ final class HtmlView extends BaseHtmlView
             );
         }
         if ($isDiagnostics) {
+            $this->canReviewRetention = $actor->authorise('core.manage', 'com_jlms')
+                && $actor->authorise('core.admin', 'com_jlms')
+                && $actor->authorise('jlms.audit.view', 'com_jlms');
+            if ($this->canReviewRetention && Factory::getApplication()->getInput()->getInt('privacy_review') === 1) {
+                Factory::getApplication()->setHeader('Cache-Control', 'private, no-store', true);
+                $this->privacyRetentionPreview =
+                    (new \Jlms\Component\Jlms\Administrator\Application\PrivacyRetentionPreview($db))->preview(
+                        $actor,
+                        \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')
+                    );
+            }
             $this->canInspectCertificates = $actor->authorise('core.manage', 'com_jlms')
                 && $actor->authorise('jlms.certificates.manage', 'com_jlms');
             if (

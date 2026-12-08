@@ -217,6 +217,40 @@ $certificateBulkStatusKeys = [
     </details>
     <?php endif; ?>
 
+    <?php if ($this->canReviewRetention) : ?>
+    <section id="jlms-privacy-retention" class="card mb-3">
+        <h2 class="card-header h5 mb-0"><?= $this->escape(Text::_('COM_JLMS_RETENTION_TITLE')) ?></h2>
+        <div class="card-body">
+            <p><?= $this->escape(Text::_('COM_JLMS_RETENTION_PREVIEW_HELP')) ?></p>
+            <a class="btn btn-outline-primary" href="<?= \Joomla\CMS\Router\Route::_(
+                'index.php?option=com_jlms&view=dashboard&layout=diagnostics&privacy_review=1'
+            ) ?>"><?= $this->escape(Text::_('COM_JLMS_RETENTION_PREVIEW')) ?></a>
+            <?php if ($this->privacyRetentionPreview !== null) : ?>
+                <div class="table-responsive mt-3">
+                    <table class="table">
+                        <thead><tr>
+                            <th scope="col"><?= Text::_('COM_JLMS_RETENTION_TITLE') ?></th>
+                            <th scope="col"><?= Text::_('COM_JLMS_RETENTION_DAYS') ?></th>
+                            <th scope="col"><?= Text::_('COM_JLMS_RETENTION_REVIEW') ?></th>
+                            <th scope="col"><?= Text::_('COM_JLMS_RETENTION_PROTECTED') ?></th>
+                        </tr></thead>
+                        <tbody>
+                        <?php foreach ($this->privacyRetentionPreview as $kind => $row) : ?>
+                            <tr>
+                                <th scope="row"><?= $this->escape(Text::_('COM_JLMS_RETENTION_' . strtoupper($kind))) ?></th>
+                                <td><?= $row['days'] === 0 ? Text::_('COM_JLMS_RETENTION_UNSET') : (int) $row['days'] ?></td>
+                                <td><?= $row['review'] === null ? '—' : (int) $row['review'] ?></td>
+                                <td><?= $row['protected'] === null ? '—' : (int) $row['protected'] ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php endif; ?>
+        </div>
+    </section>
+    <?php endif; ?>
+
     <?php if ($this->canInspectCertificates) : ?>
     <section id="jlms-certificate-integrity" class="card mb-3">
         <h2 class="card-header h5 mb-0"><?= Text::_('COM_JLMS_CERT_INTEGRITY_TITLE') ?></h2>

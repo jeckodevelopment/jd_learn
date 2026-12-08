@@ -235,6 +235,19 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
             ['mail_unsubscribe_tokens', 'user_id', ['created_at', 'expires_at', 'consent_confirmed_at']],
             ['course_announcement_campaigns', 'requested_by', ['course_id', 'state', 'requested_at']],
             ['certificate_audit', 'actor_user_id', ['action', 'created_at']],
+            ['version_equivalences', 'approved_by', ['source_lesson_id', 'target_lesson_id', 'approved_at']],
+            ['course_operations', 'actor_user_id', ['course_id', 'operation', 'created_at']],
+            ['manual_enrollments', 'actor_user_id', ['created_at']],
+            ['enrollment_state_changes', 'actor_user_id', ['created_at']],
+            ['quiz_time_adjustments', 'actor_user_id', ['created_at']],
+            ['quiz_deadline_extensions', 'actor_user_id', ['created_at']],
+            ['assessment_revisions', 'actor_user_id', ['created_at']],
+            ['enrollment_requests', 'decided_by', ['decided_at']],
+            ['attempts', 'invalidated_by', ['invalidated_at']],
+            ['anomalies', 'resolved_by', ['kind', 'resolved_at']],
+            ['mail_queue', 'reconciliation_by', ['reconciliation_action', 'reconciliation_at']],
+            ['subjects', 'user_id', ['created_at', 'anonymised_at']],
+            ['teachers', 'user_id', ['id', 'title', 'bio']],
         ];
         foreach ($operationalSources as [$table, $subjectColumn, $fields]) {
             $operationalQuery = $db->createQuery()
@@ -245,6 +258,17 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
             foreach ($db->setQuery($operationalQuery)->loadObjectList() as $record) {
                 $historyDomain->addItem($this->createItemFromArray(['type' => $table] + (array) $record));
             }
+        }
+
+        $outboxQuery = $db->createQuery()
+            ->select(['o.event_type', 'o.status', 'o.created_at', 'o.processed_at'])
+            ->from($db->quoteName('#__jlms_outbox', 'o'))
+            ->innerJoin($db->quoteName('#__jlms_enrollments', 'e') . ' ON e.id = o.aggregate_id')
+            ->where($db->quoteName('o.aggregate_type') . ' = ' . $db->quote('enrollment'))
+            ->where($db->quoteName('e.user_id') . ' = :userId')
+            ->bind(':userId', $user->id);
+        foreach ($db->setQuery($outboxQuery)->loadObjectList() as $record) {
+            $historyDomain->addItem($this->createItemFromArray(['type' => 'outbox'] + (array) $record));
         }
 
         $event->addResult([
