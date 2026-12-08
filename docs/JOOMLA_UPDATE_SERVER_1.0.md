@@ -11,6 +11,8 @@ Stato (12 novembre 2026): **infrastruttura e funzionalità di aggiornamento impl
 - **US-05 — Gestione errori.** Feed irraggiungibile, ZIP non disponibile, release incompatibile o download fallito non devono corrompere l'installazione o dichiarare completato un upgrade. Backup/ripristino e rollback operativo sono documentati e verificati.
 - **US-06 — Operatività.** La procedura di release pubblica in ordine ZIP definitivo e checksum, valida il feed, quindi aggiorna atomicamente il feed pubblico; verifica URL, risposta HTTP, XML, versione, compatibilità e riferimenti; conserva i rilasci precedenti per la manutenzione.
 
+- **US-07 — Changelog della versione proposta nell’aggiornamento nativo Joomla.** Prima di avviare l’aggiornamento da Sistema → Aggiornamenti → Estensioni, l’amministratore può aprire il changelog nativo di JD Learn e leggere le note della versione stabile proposta, non di quella già installata. Il rilascio deve produrre un XML nel formato Joomla a partire dalle stesse note validate per GitHub (DOC-10), pubblicarlo su HTTPS e collegarlo tramite `<changelogurl>` nella voce pertinente del feed update. Versione e note devono coincidere; prerelease e build di sviluppo non alimentano il canale stabile. **Stato: da implementare.**
+
 ## Architettura tecnica
 
 - **Endpoint previsto:** `https://www.jeckodevelopment.com/updates/jdlearn.xml`. La directory `updates` esiste sullo hosting e il deploy FTPS è stato verificato con file temporanei; **il feed `jdlearn.xml` non è ancora pubblicato**. Verificare host/canonical URL, HTTPS, redirect, MIME/XML, disponibilità e caching solo quando sarà autorizzata la pubblicazione.
@@ -32,6 +34,8 @@ Stato (12 novembre 2026): **infrastruttura e funzionalità di aggiornamento impl
 6. Verificare SHA-256 dell'asset, integrità del package e installazione/upgrade in ambiente standard Joomla su stack PHP/DB della matrice; registrare build, versione target, URL feed, link CI e prove manuali reali in `docs/QA_TESTBOOK.md`.
 7. Simulare fallimento significativo e ripristinare da backup; descrivere la procedura e l'esito prima del gate release.
 
+8. **US-07 (dopo l’implementazione):** su Joomla di prova, con una versione precedente installata e una stabile successiva nel feed di staging, rilevare l’aggiornamento e aprire il changelog senza installare nulla. Confrontare versione e contenuto con le note GitHub attese e verificare che la versione installata non cambi.
+
 ## Deliverable e gate
 
 **IMP-09:** manifest package e feed di esempio/template validato, test automatici, pipeline publish, istruzioni operatore e implementazione endpoint. **IMP-10:** endpoint produttivo funzionante, rilascio immutabile e checksum, prova end-to-end del Joomla updater, evidenze di regressione/backup/ripristino, link JED e guida pubblicazione. Non considerare US-01–06 completati prima di codice, CI ed evidenze manuali. Dopo il merge delle PR attuative, aggiornare `docs/REQUIREMENTS_STATUS.csv`, testbook, changelog, `docs/IMPLEMENTATION_EVIDENCE.json` e percentuale di avanzamento secondo la metodologia vigente.
@@ -40,6 +44,8 @@ Documentazione di riferimento: https://manual.joomla.org/docs/building-extension
 
 
 ## Stato attuativo tecnico — 12 novembre 2026
+
+Questa sezione descrive US-01–US-06; US-07 è un nuovo requisito da implementare.
 
 **Implementazione disponibile, separata dal collaudo finale:**
 

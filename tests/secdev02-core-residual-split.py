@@ -23,6 +23,7 @@ IMPLEMENTATION = {
     "expiry_override_fixed_this_pr",
     "teacher_tags_fixed_pr1042",
 }
+POST_AUDIT_REQUIREMENTS = {"CORE-22/us07_update_changelog"}
 FIXED_SCOPE = {
     "expiry_override_fixed_this_pr": {"CORE-18/smtp", "CORE-19/idempotent_tasks"},
     "teacher_tags_fixed_pr1042": {"CORE-09/tags_context"},
@@ -36,8 +37,13 @@ def inspect(register: dict, ledger: dict, plan: dict) -> tuple[list[str], dict]:
         f"{core}/{unit['id']}": (core, unit)
         for core, units in requirements.items()
         if core.startswith("CORE-") and isinstance(units, list)
-        for unit in units if unit.get("status") != "implemented"
+        for unit in units
+        if unit.get("status") != "implemented" and f"{core}/{unit['id']}" not in POST_AUDIT_REQUIREMENTS
     }
+    late = next((unit for unit in requirements.get("CORE-22", [])
+                 if unit.get("id") == "us07_update_changelog"), {})
+    if late.get("status") not in {"missing", "implemented"} or not late.get("review"):
+        failures.append("US-07 must be tracked separately from the November verification inventory")
     expected_services = {f"CORE-{i:02d}" for i in range(1, 24)}
     if {core for core in requirements if core.startswith("CORE-")} != expected_services:
         failures.append("CORE service set drift in the canonical register")
@@ -147,6 +153,9 @@ def inputs() -> tuple[dict, dict, dict]:
 def self_test() -> None:
     original = inputs()
     assert inspect(*original)[0] == [], inspect(*original)
+    register, ledger, plan = deepcopy(original)
+    register["requirements"]["CORE-22"].pop()
+    assert any("US-07 must be tracked separately" in x for x in inspect(register, ledger, plan)[0])
     register, ledger, plan = deepcopy(original)
     plan["criteria"].append({"service":"CORE-18","criterion":"smtp","canonical_status":"unverifiable"})
     assert any("reconciliation must cover each pending canonical criterion exactly once" in x for x in inspect(register, ledger, plan)[0])

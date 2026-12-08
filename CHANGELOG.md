@@ -1,3 +1,7 @@
+## Documentazione in preparazione per la 1.0.0
+
+- Registrato US-07 sotto CORE-22: changelog della stabile proposta nel gestore aggiornamenti Joomla. Da implementare; nessuna modifica al pacchetto runtime o al flusso di rilascio.
+
 ## 0.74.0-dev — PRI-01/02/03 (PR #1337 candidata)
 
 - MINOR compatibile: impostazioni distinte di revisione retention e anteprima amministrativa aggregata, motivi specifici di blocco Privacy, metadati operativi esportati e bridge CMP fail-closed in aula/editor. Nessuna migrazione o cancellazione automatica per anzianità; collaudo manuale separato.
