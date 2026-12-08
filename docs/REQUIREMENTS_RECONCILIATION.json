@@ -5,8 +5,8 @@
   "ci_run": 46169236261,
   "counts": {
     "Stato implementazione": {
-      "Completata": 211,
-      "Parziale": 34,
+      "Completata": 212,
+      "Parziale": 33,
       "Non iniziata": 24
     },
     "Perimetro 1.0.0": {
@@ -24,8 +24,8 @@
     }
   },
   "implementation_progress": {
-    "percent": 91.43,
-    "development_evidence_floor_percent": 91.43,
+    "percent": 91.54,
+    "development_evidence_floor_percent": 91.54,
     "manual_acceptance_coverage_percent": 4.27,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -138,11 +138,11 @@
         "label": "Packaging, documentazione e reporting",
         "requirements": 15,
         "weight_percent": 6.41,
-        "development_evidence_floor_percent": 53.33,
+        "development_evidence_floor_percent": 55,
         "manual_acceptance_coverage_percent": 0,
         "manual_fully_accepted_percent": 0,
         "missing_criteria": 5,
-        "unverifiable_criteria": 24,
+        "unverifiable_criteria": 23,
         "unassessed_criteria": 0
       }
     ],
@@ -151,7 +151,7 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 91.43
+        "percent": 91.54
       },
       {
         "id": "manual_acceptance",

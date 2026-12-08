@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **769**.
+- Implementati: **770**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **59**.
+- Esaminati con esito non verificabile: **58**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -201,9 +201,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
   - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
-- `DOC-01/criterion_02` — Primo avvio, configurazione iniziale e dipendenze documentati. Il repository contiene riferimenti pertinenti al criterio «Primo avvio, configurazione iniziale e dipendenze documentati», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [docs/VERSIONING.md#L1-L25](../docs/VERSIONING.md#L1-L25)
-  - [docs/QA_TESTBOOK.md#L1-L25](../docs/QA_TESTBOOK.md#L1-L25)
 - `DOC-02/criterion_04` — Istruzioni confrontate con tutte le schermate amministrative core. Il piano prevede il confronto con ogni schermata e registra solo un primo censimento limitato ai form iniziali. La verifica schermata per schermata resta aperta.
   - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#Ricognizione iniziale](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
   - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
@@ -2497,16 +2494,24 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-provider-lifecycle.php#native package uninstall](../tests/joomla-provider-lifecycle.php)
   - [component/script.php#Deliberately retain learning data and blobs.](../component/script.php)
   - [docs/PBASE04_PROVIDER_LIFECYCLE.md#Il ciclo di vita Joomla](../docs/PBASE04_PROVIDER_LIFECYCLE.md)
-- `DOC-01/criterion_01` — Guida installazione descrive requisiti minimi Joomla, PHP e database. La sezione di installazione elenca Joomla, PHP, MySQL, MariaDB e motore/codifica richiesti.
-  - [README.md#Requisiti documentati](../README.md)
-- `DOC-01/criterion_03` — Procedure di upgrade, backup e rollback documentate. Il README rimanda all’upgrade e la procedura di rilascio distingue la verifica operativa dell’aggiornamento dal ripristino dei siti tramite backup.
-  - [README.md#Per dettagli su upgrade](../README.md)
-  - [docs/RELEASE_PROCEDURE.md#Gestione errori e recupero](../docs/RELEASE_PROCEDURE.md)
-  - [docs/RELEASE_PROCEDURE.md#backup/ripristino verificati](../docs/RELEASE_PROCEDURE.md)
-- `DOC-01/criterion_04` — Installazione pulita e aggiornamento con dati esistenti verificati con evidenze. Il workflow esegue installazione su fixture Joomla e upgrade del pacchetto con dati conservati. Le asserzioni retained rileggono dati e configurazioni dopo l’aggiornamento. L’esito qui riguarda la copertura automatica.
+- `DOC-01/criterion_01` — Guida installazione descrive requisiti minimi Joomla, PHP e database. La guida IT/EN documenta requisiti minimi e preparazione hosting; i controlli dell'installer mantengono i minimi dichiarati.
+  - [docs/INSTALLATION.md#Requisiti e preparazione](../docs/INSTALLATION.md)
+  - [docs/INSTALLATION.en.md#Requirements and preparation](../docs/INSTALLATION.en.md)
+  - [component/script.php#PHP_VERSION_ID < 80300](../component/script.php)
+- `DOC-01/criterion_02` — Primo avvio, configurazione iniziale e dipendenze documentati. Le guide IT/EN descrivono primo avvio, dipendenze, ACL, storage, provider, SMTP/Scheduler, attestati/privacy, primo corso e prova dei ruoli; copie identiche nel package e gate automatico.
+  - [docs/INSTALLATION.md#Primo avvio e configurazione iniziale](../docs/INSTALLATION.md)
+  - [docs/INSTALLATION.en.md#First start and initial configuration](../docs/INSTALLATION.en.md)
+  - [tests/doc01-installation-guide.py#DOC-01 package drift](../tests/doc01-installation-guide.py)
+  - [tests/pbase04-fresh.php#safeDefaults](../tests/pbase04-fresh.php)
+- `DOC-01/criterion_03` — Procedure di upgrade, backup e rollback documentate. Le guide descrivono upgrade, backup coerente e rollback, con collegamento alla procedura di recupero; non confondono rollback del feed e ripristino del sito.
+  - [docs/INSTALLATION.md#Aggiornamento, backup e rollback](../docs/INSTALLATION.md)
+  - [docs/INSTALLATION.en.md#Upgrade, backup and rollback](../docs/INSTALLATION.en.md)
+  - [docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#Disinstallazione e recupero](../docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md)
+- `DOC-01/criterion_04` — Installazione pulita e aggiornamento con dati esistenti verificati con evidenze. La CI esegue installazione pulita con default sicuri, upgrade e restore su database disposable. Il collaudo con amministratore e hosting reali resta separato.
+  - [tests/pbase04-fresh.php#Clean candidate package installation](../tests/pbase04-fresh.php)
   - [.github/workflows/ci.yml#Upgrade the full package with retained data and enabled providers](../.github/workflows/ci.yml)
+  - [.github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence](../.github/workflows/ci.yml)
   - [tests/joomla-smoke.php#retained-data mode](../tests/joomla-smoke.php)
-  - [tests/install-package.php#preserve the registration consent plugin state](../tests/install-package.php)
 - `DOC-02/criterion_01` — Manuale amministratore copre corsi, versioni, programma e iscritti. Le guide distribuite coprono editor, programma e versione, e la guida roster descrive iscrizioni, permessi e filtri operativi.
   - [component/administrator/docs/README.md#La versione attiva](../component/administrator/docs/README.md)
   - [docs/COURSE_EDITOR.md#Recuperare un programma storico](../docs/COURSE_EDITOR.md)

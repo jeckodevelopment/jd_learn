@@ -1,5 +1,7 @@
 # Documentazione JD Learn
 
+Guida DOC-01: [Installazione e primo avvio (IT)](INSTALLATION.md) · [Installation and first start (EN)](INSTALLATION.en.md).
+
 [Installazione, disinstallazione, recupero e prestazioni](JOO_INSTALL_RECOVERY_PERFORMANCE.md).
 
 Manuali amministratore inclusi nel pacchetto e utilizzabili senza rete: [Italiano](../help/it-IT/manual.html) e [English](../help/en-GB/manual.html). Le 29 viste amministrative dispongono del pulsante Joomla **Guida** e di un collegamento al capitolo corrispondente della propria lingua. L'inventario e le prove statiche sono in `docs/ADMIN_HELP_COVERAGE.md`; l'accettazione manuale sull'interfaccia Joomla rimane da eseguire.

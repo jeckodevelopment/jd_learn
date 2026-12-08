@@ -6,6 +6,8 @@
 
 - SEC-P5 (candidata): decisione NO-GO motivata, gate di approvazione della pubblicazione stabile vincolato a commit/ZIP/evidenza candidata e test sintetici fail-closed. Nessun cambio runtime o incremento SemVer.
 
+- DOC-01 (PR #1346 candidata): guide IT/EN di installazione, primo avvio, upgrade e recupero distribuite con il package, verifica di parità e riconciliazione 4/4. Nessuna modifica runtime o incremento SemVer.
+
 ## 0.74.1-dev — SECDEV-04/05 (PR #1339 candidata)
 
 - PATCH compatibile: identificatore Stream canonico obbligatorio al confine API prima di credenziali e rete; gate plugin/task contro sostituzione identità e modifica gruppi. Riconciliazione software 10/10; collaudo manuale separato. Nessuna migrazione schema.
