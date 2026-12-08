@@ -11837,28 +11837,36 @@
         "label": "Guida installazione descrive requisiti minimi Joomla, PHP e database",
         "status": "implemented",
         "evidence": [
-          "README.md"
+          "docs/INSTALLATION.md",
+          "docs/INSTALLATION.en.md",
+          "component/script.php"
         ],
         "review": {
-          "reason": "La sezione di installazione elenca Joomla, PHP, MySQL, MariaDB e motore/codifica richiesti.",
+          "reason": "La guida IT/EN documenta requisiti minimi e preparazione hosting; i controlli dell'installer mantengono i minimi dichiarati.",
           "references": [
-            "README.md#Requisiti documentati"
+            "docs/INSTALLATION.md#Requisiti e preparazione",
+            "docs/INSTALLATION.en.md#Requirements and preparation",
+            "component/script.php#PHP_VERSION_ID < 80300"
           ]
         }
       },
       {
         "id": "criterion_02",
         "label": "Primo avvio, configurazione iniziale e dipendenze documentati",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/VERSIONING.md",
-          "docs/QA_TESTBOOK.md"
+          "docs/INSTALLATION.md",
+          "docs/INSTALLATION.en.md",
+          "tests/doc01-installation-guide.py",
+          "tests/pbase04-fresh.php"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Primo avvio, configurazione iniziale e dipendenze documentati», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Le guide IT/EN descrivono primo avvio, dipendenze, ACL, storage, provider, SMTP/Scheduler, attestati/privacy, primo corso e prova dei ruoli; copie identiche nel package e gate automatico.",
           "references": [
-            "docs/VERSIONING.md#L1-L25",
-            "docs/QA_TESTBOOK.md#L1-L25"
+            "docs/INSTALLATION.md#Primo avvio e configurazione iniziale",
+            "docs/INSTALLATION.en.md#First start and initial configuration",
+            "tests/doc01-installation-guide.py#DOC-01 package drift",
+            "tests/pbase04-fresh.php#safeDefaults"
           ]
         }
       },
@@ -11867,15 +11875,16 @@
         "label": "Procedure di upgrade, backup e rollback documentate",
         "status": "implemented",
         "evidence": [
-          "README.md",
-          "docs/RELEASE_PROCEDURE.md"
+          "docs/INSTALLATION.md",
+          "docs/INSTALLATION.en.md",
+          "docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md"
         ],
         "review": {
-          "reason": "Il README rimanda all’upgrade e la procedura di rilascio distingue la verifica operativa dell’aggiornamento dal ripristino dei siti tramite backup.",
+          "reason": "Le guide descrivono upgrade, backup coerente e rollback, con collegamento alla procedura di recupero; non confondono rollback del feed e ripristino del sito.",
           "references": [
-            "README.md#Per dettagli su upgrade",
-            "docs/RELEASE_PROCEDURE.md#Gestione errori e recupero",
-            "docs/RELEASE_PROCEDURE.md#backup/ripristino verificati"
+            "docs/INSTALLATION.md#Aggiornamento, backup e rollback",
+            "docs/INSTALLATION.en.md#Upgrade, backup and rollback",
+            "docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#Disinstallazione e recupero"
           ]
         }
       },
@@ -11884,16 +11893,17 @@
         "label": "Installazione pulita e aggiornamento con dati esistenti verificati con evidenze",
         "status": "implemented",
         "evidence": [
+          "tests/pbase04-fresh.php",
           ".github/workflows/ci.yml",
-          "tests/joomla-smoke.php",
-          "tests/install-package.php"
+          "tests/joomla-smoke.php"
         ],
         "review": {
-          "reason": "Il workflow esegue installazione su fixture Joomla e upgrade del pacchetto con dati conservati. Le asserzioni retained rileggono dati e configurazioni dopo l’aggiornamento. L’esito qui riguarda la copertura automatica.",
+          "reason": "La CI esegue installazione pulita con default sicuri, upgrade e restore su database disposable. Il collaudo con amministratore e hosting reali resta separato.",
           "references": [
+            "tests/pbase04-fresh.php#Clean candidate package installation",
             ".github/workflows/ci.yml#Upgrade the full package with retained data and enabled providers",
-            "tests/joomla-smoke.php#retained-data mode",
-            "tests/install-package.php#preserve the registration consent plugin state"
+            ".github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence",
+            "tests/joomla-smoke.php#retained-data mode"
           ]
         }
       }

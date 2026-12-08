@@ -10,7 +10,7 @@ JD Learn 1.0.0 deve essere comprensibile anche a chi non ha mai amministrato un 
 
 | ID | Priorità | Deliverable | Accettazione |
 |---|---|---|---|
-| DOC-01 | P0 | Guida installazione, requisiti Joomla/PHP/DB, primo avvio, upgrade e rollback/backup | Verifica su installazione pulita e aggiornamento con dati |
+| DOC-01 | P0 | Guida installazione e primo avvio [IT](INSTALLATION.md) / [EN](INSTALLATION.en.md), requisiti Joomla/PHP/DB, upgrade e rollback/backup | Verifica su installazione pulita e aggiornamento con dati |
 | DOC-02 | P0 | Manuale amministratore: corsi, versioni, lezioni, iscritti, provider, ACL, email, attestati PDF, privacy e manutenzione | Ogni schermata amministrativa della 1.0.0 ha una procedura verificata |
 | DOC-03 | P1 | Manuale docente e studente, con percorsi tipici e screenshot reali accessibili | Eseguibili da utenti non sviluppatori |
 | DOC-04 | P1 | [Riferimento tecnico](TECHNICAL_REFERENCE_1.0.0.md): struttura pacchetto, servizi, plugin, DB, aggiornamenti, task/cron, estensioni e troubleshooting | Collegamenti a sorgente/versioni e operazioni di recupero da collaudare sul sito Joomla; gate di drift nel repository |
