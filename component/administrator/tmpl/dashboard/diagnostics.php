@@ -5,6 +5,32 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
 use Jlms\Component\Jlms\Administrator\Infrastructure\SchedulerHealth;
+$retentionBlockKeys = [
+    'PLG_PRIVACY_JDLEARN_BLOCK_DOCUMENTS' => 'COM_JLMS_RETENTION_BLOCK_DOCUMENTS',
+    'PLG_PRIVACY_JDLEARN_BLOCK_JOBS' => 'COM_JLMS_RETENTION_BLOCK_JOBS',
+    'PLG_PRIVACY_JDLEARN_BLOCK_OUTBOX' => 'COM_JLMS_RETENTION_BLOCK_OUTBOX',
+    'PLG_PRIVACY_JDLEARN_BLOCK_ACTIVE_MAIL' => 'COM_JLMS_RETENTION_BLOCK_ACTIVE_MAIL',
+    'PLG_PRIVACY_JDLEARN_BLOCK_CERTIFICATE_AUDIT' => 'COM_JLMS_RETENTION_BLOCK_CERTIFICATE_AUDIT',
+    'PLG_PRIVACY_JDLEARN_BLOCK_EQUIVALENCES' => 'COM_JLMS_RETENTION_BLOCK_EQUIVALENCES',
+    'PLG_PRIVACY_JDLEARN_BLOCK_CAMPAIGNS' => 'COM_JLMS_RETENTION_BLOCK_CAMPAIGNS',
+];
+$retentionEffectKeys = [
+    'enrollments' => 'COM_JLMS_RETENTION_EFFECT_ENROLLMENTS',
+    'requests' => 'COM_JLMS_RETENTION_EFFECT_REQUESTS',
+    'subjects' => 'COM_JLMS_RETENTION_EFFECT_SUBJECTS',
+    'consents' => 'COM_JLMS_RETENTION_EFFECT_CONSENTS',
+    'tokens' => 'COM_JLMS_RETENTION_EFFECT_TOKENS',
+    'sessions' => 'COM_JLMS_RETENTION_EFFECT_SESSIONS',
+    'answers' => 'COM_JLMS_RETENTION_EFFECT_ANSWERS',
+    'mail' => 'COM_JLMS_RETENTION_EFFECT_MAIL',
+];
+$retentionKindKeys = [
+    'progress' => 'COM_JLMS_RETENTION_PROGRESS',
+    'attempts' => 'COM_JLMS_RETENTION_ATTEMPTS',
+    'certificates' => 'COM_JLMS_RETENTION_CERTIFICATES',
+    'audit' => 'COM_JLMS_RETENTION_AUDIT',
+    'notifications' => 'COM_JLMS_RETENTION_NOTIFICATIONS',
+];
 $safeOperationText = [
     'STORAGE' => [
         'COM_JLMS_SAFE_OPERATIONS_STORAGE_TITLE',
@@ -251,35 +277,14 @@ $certificateBulkStatusKeys = [
                 <?php if ($this->privacySubjectPreview['blockers']) : ?>
                     <p class="fw-semibold"><?= Text::_('COM_JLMS_RETENTION_SUBJECT_BLOCKED') ?></p>
                     <ul>
-                    <?php foreach ($this->privacySubjectPreview['blockers'] as $key => $count) :
-                        $label = match ($key) {
-                            'PLG_PRIVACY_JDLEARN_BLOCK_DOCUMENTS' => 'COM_JLMS_RETENTION_BLOCK_DOCUMENTS',
-                            'PLG_PRIVACY_JDLEARN_BLOCK_JOBS' => 'COM_JLMS_RETENTION_BLOCK_JOBS',
-                            'PLG_PRIVACY_JDLEARN_BLOCK_OUTBOX' => 'COM_JLMS_RETENTION_BLOCK_OUTBOX',
-                            'PLG_PRIVACY_JDLEARN_BLOCK_ACTIVE_MAIL' => 'COM_JLMS_RETENTION_BLOCK_ACTIVE_MAIL',
-                            'PLG_PRIVACY_JDLEARN_BLOCK_CERTIFICATE_AUDIT' => 'COM_JLMS_RETENTION_BLOCK_CERTIFICATE_AUDIT',
-                            'PLG_PRIVACY_JDLEARN_BLOCK_EQUIVALENCES' => 'COM_JLMS_RETENTION_BLOCK_EQUIVALENCES',
-                            'PLG_PRIVACY_JDLEARN_BLOCK_CAMPAIGNS' => 'COM_JLMS_RETENTION_BLOCK_CAMPAIGNS',
-                        };
-                        ?>
-                        <li><?= $this->escape(Text::sprintf($label, $count)) ?></li>
+                    <?php foreach ($this->privacySubjectPreview['blockers'] as $key => $count) : ?>
+                        <li><?= $this->escape(Text::sprintf($retentionBlockKeys[$key], $count)) ?></li>
                     <?php endforeach; ?>
                     </ul>
                 <?php endif; ?>
                 <ul>
-                <?php foreach ($this->privacySubjectPreview['effects'] as $key => $count) :
-                    $effectLabel = match ($key) {
-                        'enrollments' => 'COM_JLMS_RETENTION_EFFECT_ENROLLMENTS',
-                        'requests' => 'COM_JLMS_RETENTION_EFFECT_REQUESTS',
-                        'subjects' => 'COM_JLMS_RETENTION_EFFECT_SUBJECTS',
-                        'consents' => 'COM_JLMS_RETENTION_EFFECT_CONSENTS',
-                        'tokens' => 'COM_JLMS_RETENTION_EFFECT_TOKENS',
-                        'sessions' => 'COM_JLMS_RETENTION_EFFECT_SESSIONS',
-                        'answers' => 'COM_JLMS_RETENTION_EFFECT_ANSWERS',
-                        'mail' => 'COM_JLMS_RETENTION_EFFECT_MAIL',
-                    };
-                    ?>
-                    <li><?= $this->escape(Text::sprintf($effectLabel, $count)) ?></li>
+                <?php foreach ($this->privacySubjectPreview['effects'] as $key => $count) : ?>
+                    <li><?= $this->escape(Text::sprintf($retentionEffectKeys[$key], $count)) ?></li>
                 <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
@@ -294,13 +299,7 @@ $certificateBulkStatusKeys = [
                         </tr></thead>
                         <tbody>
                         <?php foreach ($this->privacyRetentionPreview as $kind => $row) :
-                            $retentionLabel = $this->escape(Text::_(match ($kind) {
-                                'progress' => 'COM_JLMS_RETENTION_PROGRESS',
-                                'attempts' => 'COM_JLMS_RETENTION_ATTEMPTS',
-                                'certificates' => 'COM_JLMS_RETENTION_CERTIFICATES',
-                                'audit' => 'COM_JLMS_RETENTION_AUDIT',
-                                'notifications' => 'COM_JLMS_RETENTION_NOTIFICATIONS',
-                            }));
+                            $retentionLabel = $this->escape(Text::_($retentionKindKeys[$kind]));
                             $retentionDays = $row['days'] === 0
                                 ? Text::_('COM_JLMS_RETENTION_UNSET') : (int) $row['days'];
                             ?>
