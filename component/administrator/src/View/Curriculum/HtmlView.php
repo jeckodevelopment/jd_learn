@@ -321,6 +321,8 @@ final class HtmlView extends BaseHtmlView
                     $lessonData = array_replace($common, ['id' => $lesson->id, 'revision' => $lesson->revision,
                         'title' => $lesson->title, 'module_id' => $lesson->module_id, 'body' => $lesson->body,
                         'audio_transcript' => $audioTranscript, 'video_transcript' => $videoTranscript,
+                        'video_captions_language' => (string) ($lessonParams['video_captions_language'] ?? ''),
+                        'video_captions_vtt' => (string) ($lessonParams['video_captions_vtt'] ?? ''),
                         'video_poster_asset_id' => VideoPoster::selected($lessonParams),
                         'public_preview' => (int) $lesson->preview,
                         'kind' => $lesson->kind, 'required' => $lesson->required,
@@ -421,6 +423,7 @@ final class HtmlView extends BaseHtmlView
                         , 'video_alternative_lesson_id'
                         ,'duration_confirmed','video_threshold_percent','video_completion_rule'
                         ,'audio_transcript','video_transcript','video_poster_asset_id'
+                        ,'video_captions_language','video_captions_vtt'
                         ,'required','kind','required_lesson_ids','publish_up','publish_down'
                         ,'release_after_days','public_preview']));
                     if ($this->editorMode === 'module') {
