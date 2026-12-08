@@ -30,10 +30,10 @@ with zipfile.ZipFile(package) as outer:
             assert data == installed.read_bytes(), ("DOC-01 source drift", name)
             assert data == child.read(f"administrator/docs/{name}"), ("DOC-01 package drift", name)
             body = data.decode("utf-8")
-            assert re.findall(r"^## ([1-6])\\.", body, re.M) == list("123456"), name
+            assert re.findall(r"^## ([1-6])\.", body, re.M) == list("123456"), name
             for marker in MARKERS:
                 assert marker in body, (name, marker)
-            for relative in re.findall(r"\\]\\(([^)#]+\\.md)\\)", body):
+            for relative in re.findall(r"\]\(([^)#]+\.md)\)", body):
                 assert (source.parent / relative).is_file(), (name, relative)
                 assert (installed.parent / relative).is_file(), (name, relative)
             state = "Non eseguita" if name == GUIDES[0] else "Not run"
