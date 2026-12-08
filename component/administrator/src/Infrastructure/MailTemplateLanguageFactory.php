@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Administrator\Infrastructure;
 
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Language\LanguageFactoryInterface;
@@ -24,9 +25,16 @@ final class MailTemplateLanguageFactory implements LanguageFactoryInterface
 
     public static function locale(string $language): string
     {
-        return $language === '' || $language === '*'
-            ? Factory::getApplication()->getLanguage()->getTag()
-            : $language;
+        if (LanguageHelper::isValidTag($language)) {
+            return $language;
+        }
+        // A Scheduler or administrator locale is not the site's configured fallback.
+        $fallback = ComponentHelper::getParams('com_languages')->get(
+            'site',
+            Factory::getConfig()->get('language', 'en-GB')
+        );
+        return LanguageHelper::isValidTag($fallback) && LanguageHelper::exists($fallback, JPATH_SITE)
+            ? $fallback : 'en-GB';
     }
 
     private static function loadCatalog(Language $language): void
