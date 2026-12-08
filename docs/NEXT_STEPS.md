@@ -1,3 +1,5 @@
+**SEC-P4 — PR #1343 candidata, 0.74.2-dev invariata:** riconciliazione software 4/4: inventario IT/EN, bridge CMP fail-closed e nuova scansione Chromium con player di produzione, rete intercettata, desktop/mobile, revoca e nuova autorizzazione. Minimo documentato candidato 90,99%; collaudo manuale invariato 4,27%. CI completa obbligatoria; sito Joomla/CMP/provider reali e gate finale separati. [Riconciliazione](SEC_P4_RECONCILIATION_2026-12-08.md).
+
 **SECDEV-06 — PR #1342 candidata, 0.74.2-dev:** 4/4 criteri software: filtro riferimento segreto Stream nel form Joomla, risoluzione limitata a JLMS_SECRET_ senza cache, primitive native, storage gestito AEAD, cache/quiz, export/log/ZIP minimizzati. Minimo documentato candidato 90,77%; collaudo manuale invariato 4,27%. AC-115 separato. [Riconciliazione](SECDEV_06_RECONCILIATION_2026-12-08.md).
 
 **SECDEV-02 — PR #1341 candidata:** software 4/4 e CORE 48/48. Verificare CI completa; per il collaudo successivo eseguire AC-111 e prove ambientali senza riaprire criteri software salvo difetti riproducibili. [Riconciliazione](SECDEV_02_RECONCILIATION_2026-12-08.md).
