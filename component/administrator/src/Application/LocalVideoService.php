@@ -123,6 +123,9 @@ final class LocalVideoService
                 'video_alternative_lesson_id',
                 'video_poster_asset_id',
             ]));
+            if ((int) $l->media_asset_id > 0 && !empty($params['video_captions_vtt'])) {
+                $params['video_captions_needs_review'] = true;
+            }
             $params['video_duration_confirmed'] = true;
             $params['local_video'] = $metadata;
             $update = (object) ['id' => $lesson, 'media_asset_id' => (int) $asset->id, 'duration_ms' =>
