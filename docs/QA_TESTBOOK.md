@@ -3778,3 +3778,7 @@ Stato: In attesa. AC-97/98/99/107: installare il pacchetto su Joomla supportato,
 ## SECDEV-04/05 — PR #1339 (0.74.1-dev)
 
 Stato: In attesa. AC-113: provare ruoli/oggetti distinti, token senza ACL, revoca e replay; verificare assenza di mutazioni dopo diniego. AC-114: verificare MIME/limiti, scanner reale, root privata, GET/HEAD/Range, provider reale con errore e ripresa autorizzata senza fallback pubblico. Nessun esito manuale anticipato.
+
+### SEC-P4 — evidenze automatiche e collaudo ambientale
+
+Eseguire `tests/sec-p4-browser.mjs` tramite `tests/curriculum-browser.mjs` nella CI Chromium. La fixture verifica i tre provider esterni su viewport desktop/mobile prima del consenso, dopo autorizzazione e revoca; non contatta i provider reali. Registrare separatamente scansione cookie/storage/network del sito Joomla e della CMP effettiva, baseline senza JD Learn, classificazione, comportamento degli SDK reali e verifica di revoca. Stato collaudo manuale: non eseguito.

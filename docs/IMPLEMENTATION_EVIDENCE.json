@@ -2,8 +2,8 @@
   "audited_at": "2026-12-07",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 90.77,
-    "development_evidence_floor_percent": 90.77,
+    "percent": 90.99,
+    "development_evidence_floor_percent": 90.99,
     "manual_acceptance_coverage_percent": 4.27,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -107,6 +107,67 @@
   ],
   "status_semantics": "Stato implementazione Non iniziata/Parziale/Completata indipendente da verifica automatica e accettazione Joomla. Completata riguarda il sottoinsieme core esplicito per i requisiti misti. Fonti e CI parziale non sono scenari baseline integralmente superati. Conteggi e metodo in REQUIREMENTS_RECONCILIATION.json e REQUIREMENTS_STATUS_GUIDE.md.",
   "prior_evidence": [
+    {
+      "audited_at": "2026-12-08",
+      "product": "JD Learn",
+      "ci": {
+        "run_id": 48166677973,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48166677973",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "tested_head": "da350f0a7501447d89662e1aaab387ab76cdb331",
+        "merged_commit": "d8fe15f0cdb1a84d3b0eaeda64eb1d984ae4c4fd",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "requirements_gate": {
+          "run_id": 48163561916,
+          "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48163561916",
+          "status": "completed",
+          "conclusion": "success",
+          "note": "Gate matrice requisiti superato per PR #1342."
+        }
+      },
+      "latest_feature": {
+        "requirement": "SECDEV-06",
+        "pull_request": 1342,
+        "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1342",
+        "tested_head": "da350f0a7501447d89662e1aaab387ab76cdb331",
+        "summary": "Baseline CI completa verificata prima della regressione SEC-P4; non include il nuovo test Chromium SEC-P4.",
+        "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48166677973",
+        "status": "merged; manual Joomla acceptance pending"
+      }
+    },
     {
       "audited_at": "2026-12-08",
       "product": "JD Learn",

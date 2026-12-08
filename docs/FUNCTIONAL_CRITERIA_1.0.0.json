@@ -12614,45 +12614,65 @@
           "docs/PRIVACY_COOKIES.md",
           "docs/PRIVACY_COOKIES_EN.md",
           "tests/privacy-storage-inventory.py",
-          "component/media/js/video.js"
+          "component/media/js/video.js",
+          "tests/sec-p4-browser.mjs"
         ],
         "review": {
-          "reason": "L'inventario statico bilingue ora include entrambe le chiavi first-party effettivamente usate dai player (velocità e lingua caption) con scopo, durata e valutazione consenso distinta. Il test automatico in CI blocca nuove chiamate dirette localStorage non inventariate. I cookie SDK e le scansioni in browser reale restano verifiche separate SEC-P4/criterion_02 e /criterion_03.",
+          "reason": "Inventario bilingue delle due chiavi Web Storage, scopo e durata, gate fail-closed sulle chiavi e sui sink di rete. La prova Chromium candidata usa contesti isolati e rileva anche cookie, sessionStorage, IndexedDB e Cache Storage. Gli SDK e i cookie dell'installazione effettiva restano accettazione ambientale.",
           "references": [
             "docs/PRIVACY_COOKIES.md#jdlearn.video.language.v1",
             "docs/PRIVACY_COOKIES_EN.md#jdlearn.video.language.v1",
             "tests/privacy-storage-inventory.py#EXPECTED",
-            "component/media/js/video.js#jdlearn.video.language.v1"
+            "component/media/js/video.js#jdlearn.video.language.v1",
+            "tests/sec-p4-browser.mjs#async function snapshot(page)"
           ]
         }
       },
       {
         "id": "criterion_02",
         "label": "Integrazione CMP/consenso dei provider video verificata",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/PRIVACY_COOKIES.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "component/media/js/video.js",
+          "tests/video-player.mjs",
+          "tests/video-metadata.mjs",
+          "tests/sec-p4-browser.mjs",
+          "tests/curriculum-browser.mjs",
+          "docs/SEC_P4_RECONCILIATION_2026-12-08.md"
         ],
         "review": {
-          "reason": "Il codice ha un bridge e la guida spiega il collegamento. Il gate richiede un esito con CMP effettiva e provider reali.",
+          "reason": "Contratto software CMP per provider con fail-closed e policy blocked; prove client di aula e anteprima e nuova regressione Chromium candidata con moduli reali, SDK/iframe intercettati, autorizzazione, revoca e nuova autorizzazione. La CI completa deve confermare la candidata; il collegamento alla CMP reale e il comportamento del provider sul sito rimangono accettazione ambientale.",
           "references": [
-            "docs/PRIVACY_COOKIES.md#Configurazione del consenso video",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#SEC-P4"
+            "component/media/js/video.js#allowed()",
+            "tests/video-player.mjs#malformed, throwing and non-boolean CMP results fail closed",
+            "tests/video-metadata.mjs#host.JlmsConsent=bridge",
+            "tests/sec-p4-browser.mjs#blocked policy overrides consent",
+            "tests/sec-p4-browser.mjs#permission can be restored",
+            "tests/curriculum-browser.mjs#await verifyPrivacyBrowser(browser)",
+            "docs/SEC_P4_RECONCILIATION_2026-12-08.md#Accettazione ambientale non eseguita"
           ]
         }
       },
       {
         "id": "criterion_03",
         "label": "Scansioni browser per richieste e storage pre-consenso",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
+          "tests/sec-p4-browser.mjs",
+          "tests/curriculum-browser.mjs",
+          "tests/privacy-storage-inventory.py",
           "docs/PRIVACY_COOKIES.md"
         ],
         "review": {
-          "reason": "Il piano elenca le misure pre/post consenso e dopo revoca. Gli esiti delle scansioni browser reali non sono documentati nell’inventario preliminare.",
+          "reason": "Nuova scansione automatica candidata in Chromium reale, su contesti desktop/mobile per i tre provider esterni: intercetta tutte le richieste, controlla assenza di grant/iframe/traffico esterno e accessi Web Storage prima del consenso, rileva cookie e storage, verifica avvio e revoca. Risposte SDK/iframe simulate; le scansioni effettive Joomla, CMP e SDK reali restano collaudo ambientale obbligatorio per il rilascio.",
           "references": [
-            "docs/PRIVACY_COOKIES.md#Piano di verifica obbligatorio"
+            "tests/sec-p4-browser.mjs#async function snapshot(page)",
+            "tests/sec-p4-browser.mjs#no third-party request in",
+            "tests/sec-p4-browser.mjs#no storage access in",
+            "tests/sec-p4-browser.mjs#no new launch after revocation",
+            "tests/curriculum-browser.mjs#await verifyPrivacyBrowser(browser)",
+            "tests/privacy-storage-inventory.py#EXPECTED_NETWORK",
+            "docs/PRIVACY_COOKIES.md#SEC-P4 — regressione automatica Chromium"
           ]
         }
       },
@@ -12665,11 +12685,12 @@
           "docs/PRIVACY_COOKIES_EN.md"
         ],
         "review": {
-          "reason": "È disponibile una guida amministrativa in inglese con inventario, procedura CMP, comportamento pre/post consenso, revoca, scansione e manutenzione, collegata alla guida italiana. La completezza editoriale IT/EN non certifica l'integrazione con una CMP né le verifiche live, mantenute come criteri non verificabili.",
+          "reason": "Guide amministrative italiana e inglese collegate, con inventario, configurazione CMP, scansioni pre/post consenso, revoca e manutenzione. Aggiornate con limiti espliciti della regressione Chromium; nessuna certificazione legale o di integrazione del sito effettivo.",
           "references": [
             "docs/PRIVACY_COOKIES.md#guida amministrativa inglese",
             "docs/PRIVACY_COOKIES_EN.md#Configure the CMP bridge",
-            "docs/PRIVACY_COOKIES_EN.md#Mandatory pre-release verification"
+            "docs/PRIVACY_COOKIES_EN.md#Mandatory pre-release verification",
+            "docs/PRIVACY_COOKIES_EN.md#SEC-P4 — automated Chromium regression"
           ]
         }
       }
