@@ -506,3 +506,26 @@ echo json_encode(
     ],
     JSON_THROW_ON_ERROR,
 ) . PHP_EOL;
+
+// Keep the isolated native Form fixture after the course lifecycle assertions.
+// SECDEV-06: exercise the installed native plugin manifest through Joomla Form::process.
+$secretForm = new \Joomla\CMS\Form\Form('com_plugins.plugin.secdev06');
+$secretManifest = $root . '/plugins/jlmsvideo/cloudflarestream/cloudflarestream.xml';
+if (!$secretForm->loadFile($secretManifest, false, '//config')) {
+    throw new \RuntimeException('SECDEV-06 installed configuration form missing');
+}
+$filtered = $secretForm->process(['params' => ['api_token_ref' => 'env:JLMS_SECRET_CI_FIXTURE']]);
+if (($filtered['params']['api_token_ref'] ?? null) !== 'env:JLMS_SECRET_CI_FIXTURE') {
+    throw new \RuntimeException('SECDEV-06 valid reference not preserved');
+}
+foreach (['ci-disposable-literal-value', 'env:PATH', ['env:PATH']] as $invalid) {
+    try {
+        $secretForm->process(['params' => ['api_token_ref' => $invalid]]);
+        throw new \LogicException('SECDEV-06 invalid reference reached native persistence');
+    } catch (\RuntimeException $error) {
+        if ($error->getMessage() !== 'COM_JLMS_VIDEO_CONFIGURATION') {
+            throw new \RuntimeException('SECDEV-06 unsafe configuration rejection');
+        }
+    }
+}
+echo "SECDEV-06 native Joomla configuration form rejects literal secrets before persistence\n";

@@ -5,8 +5,8 @@
   "ci_run": 46169236261,
   "counts": {
     "Stato implementazione": {
-      "Completata": 207,
-      "Parziale": 38,
+      "Completata": 208,
+      "Parziale": 37,
       "Non iniziata": 24
     },
     "Perimetro 1.0.0": {
@@ -24,8 +24,8 @@
     }
   },
   "implementation_progress": {
-    "percent": 90.34,
-    "development_evidence_floor_percent": 90.34,
+    "percent": 90.77,
+    "development_evidence_floor_percent": 90.77,
     "manual_acceptance_coverage_percent": 4.27,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -126,11 +126,11 @@
         "label": "Privacy, sicurezza e compatibilità",
         "requirements": 51,
         "weight_percent": 21.79,
-        "development_evidence_floor_percent": 80.27,
+        "development_evidence_floor_percent": 82.23,
         "manual_acceptance_coverage_percent": 0,
         "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
-        "unverifiable_criteria": 29,
+        "unverifiable_criteria": 25,
         "unassessed_criteria": 0
       },
       {
@@ -151,7 +151,7 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 90.34
+        "percent": 90.77
       },
       {
         "id": "manual_acceptance",

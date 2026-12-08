@@ -125,6 +125,13 @@ try:
  managed_download='/administrator/index.php?option=com_jlms&task=material.download&format=raw&course_id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&id='+str(managed_file['id'])
  _,managed_body,_=request(admin,managed_download)
  expect(managed_body==b'MANAGED_HTTP_PRIVATE_PROBE_2026\n','Managed material is decrypted only on authorized delivery')
+ # SECDEV-06: one changed byte must fail authenticated decryption, never release plaintext.
+ try:
+  managed_path.write_bytes(stored[:-1]+bytes([stored[-1]^1]))
+  _,tampered,_=request(admin,managed_download,expected=503)
+  expect(b'MANAGED_HTTP_PRIVATE_PROBE_2026' not in tampered,'Tampered managed ciphertext is never delivered')
+ finally:
+  managed_path.write_bytes(stored)
  configure(material_storage_root=str(private))
  request(admin,managed_download,expected=503)
  configure(material_storage_root='')

@@ -4,19 +4,17 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Administrator\Infrastructure;
 
+use Jlms\Contracts\Security\EnvironmentSecretProvider as ServerSecrets;
 use Jlms\Contracts\Video\SecretProviderInterface;
 
+/** Compatibility adapter: both contracts share the same restricted server namespace. */
 final class EnvironmentSecretProvider implements SecretProviderInterface
 {
-    public function get(string $reference): string
+    public function get(#[\SensitiveParameter] string $reference): string
     {
-        if (!preg_match('/^ENV:([A-Z][A-Z0-9_]{0,127})$/D', $reference, $match)) {
+        if (!str_starts_with($reference, 'ENV:')) {
             throw new \DomainException('INVALID_SECRET_REFERENCE');
         }
-        $value = getenv($match[1]);
-        if ($value === false || $value === '') {
-            throw new \DomainException('SECRET_UNAVAILABLE');
-        }
-        return $value;
+        return (new ServerSecrets())->resolve('env:' . substr($reference, 4));
     }
 }

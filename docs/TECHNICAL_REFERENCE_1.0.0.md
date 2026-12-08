@@ -1,12 +1,12 @@
-# JD Learn 0.74.1-dev — riferimento tecnico per manutentori (DOC-04)
+# JD Learn 0.74.2-dev — riferimento tecnico per manutentori (DOC-04)
 
-> Ambito: implementazione della **build di sviluppo 0.74.1-dev** letta nel repository. Non è un verbale di accettazione della 1.0.0. I comandi che modificano un sito sono indicati come operazioni amministrative da eseguire solo dopo un backup; non eseguire SQL di esempio su produzione.
+> Ambito: implementazione della **build di sviluppo 0.74.2-dev** letta nel repository. Non è un verbale di accettazione della 1.0.0. I comandi che modificano un sito sono indicati come operazioni amministrative da eseguire solo dopo un backup; non eseguire SQL di esempio su produzione.
 
 > CERT-H 0.69.0-dev aggiunge il flusso amministrativo di anteprima/conferma, protezioni POST/CSRF, ACL aggiornata e storico paginato dei job; la CI completa è verde (#47230042004; gate CSV #47228909053). I criteri bulk sono implementati; key_change_recovery e l’accettazione Joomla restano pendenti.
 
 ## 1. Pacchetto e punto d'ingresso
 
-Il manifest canonico [`packages/pkg_jlms.xml`](../packages/pkg_jlms.xml) definisce il package Joomla `pkg_jlms` e la versione numerica `0.74.1`. La build di sviluppo usa il suffisso **di distribuzione** `-dev`, non un diverso numero di manifest ([policy](VERSIONING.md)). Il generatore è [`tools/build.py`](../tools/build.py); il test strutturale è [`tools/check.py`](../tools/check.py).
+Il manifest canonico [`packages/pkg_jlms.xml`](../packages/pkg_jlms.xml) definisce il package Joomla `pkg_jlms` e la versione numerica `0.74.2`. La build di sviluppo usa il suffisso **di distribuzione** `-dev`, non un diverso numero di manifest ([policy](VERSIONING.md)). Il generatore è [`tools/build.py`](../tools/build.py); il test strutturale è [`tools/check.py`](../tools/check.py).
 
 | Artefatto child del package | Origine nel repository | Responsabilità |
 | --- | --- | --- |
@@ -60,6 +60,8 @@ La fonte per il DDL iniziale è [`component/administrator/sql/install.mysql.utf8
 Per il **diagramma completo** di ogni tabella e indice leggere sempre il DDL corrispondente al **commit e manifest installati**. Gli script di integrazione testano schema, FKs e upgrade su MySQL 8.4/MariaDB 10.6; non inferire da questi un restore reale già provato. Il DDL usa InnoDB, UTC, `utf8mb4_unicode_ci`; le tabelle versionate e le chiavi esterne preservano i riferimenti didattici. Nessuno script di manutenzione deve cancellare direttamente dati di utenti, attestati o progressi per “riparare” l'interfaccia.
 
 ### Storage protetto e primitive crittografiche (SECDEV-06)
+
+I riferimenti API Stream sono filtrati dal form Joomla prima della persistenza e risolti soltanto nel namespace `JLMS_SECRET_`; la configurazione salva il riferimento, non il valore, e il resolver non conserva cache. Un normale input password non implica cifratura a riposo. Il token playback temporaneo autorizzato è distinto dalla credenziale amministrativa. Vedere [Cloudflare Stream](CLOUDFLARE_STREAM.md) e [riconciliazione SECDEV-06](SECDEV_06_RECONCILIATION_2026-12-08.md).
 
 La fonte del formato corrente è [ProtectedMaterialStorage](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php). Con `material_storage_root` vuoto, allegati e PDF sono cifrati nello storage gestito mediante OpenSSL, **AES-256-GCM** (AEAD), con chiave di 32 byte derivata dal secret Joomla (`configuration.php`) tramite `hash_hkdf('sha256', $siteSecret, 32, 'JD Learn managed asset v1')` (salt omesso, default PHP). HKDF separa il contesto della chiave ma non aumenta l'entropia del secret. Per ogni cifratura: nonce casuale di 12 byte da `random_bytes(12)`, tag di autenticazione di 16 byte, ciphertext binario (`OPENSSL_RAW_DATA`), senza AAD espliciti. Non riutilizzare nonce con la medesima chiave.
 
