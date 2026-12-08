@@ -1,3 +1,5 @@
+**JD Learn 0.73.24-dev — ACL-DET-01/02, PR #1333 candidata (commit 380481c), 8 dicembre 2026:** residui software riconciliati: ACL-DET-01 4/4 criteri; ACL-DET-02 4/4, inclusi risposte diagnostiche senza valore/riferimento segreto, risoluzione per richiesta e redazione di errori/log. Stato implementativo completato; test di AC-49 e AC-53 su Joomla restano separati e in attesa. [Riconciliazione](ACL_DET_01_02_RECONCILIATION_2026-12-08.md). CI completa 6/6 superata sul commit 33b4bbcd, run 48060395984; dashboard candidata 87,62%.
+
 **ACC-01 — PR #1332 candidata, 0.73.24-dev:** 4/4 criteri software riconciliati; focus, tastiera, contrasto/reflow, trascrizioni e sottotitoli nativi inclusa traccia WebVTT locale protetta. Sviluppo documentato candidato 87,41%; AC-16/90 e FE12-04/05 rimangono collaudi manuali, non certificazione WCAG. CI candidata da verificare. [Riconciliazione](ACC_01_RECONCILIATION_2026-12-08.md).
 
 **DAT-04/08 — integrata #1331:** 7/7 criteri software completati; CI completa superata e collaudo AC-76/80/84/95 separato. [Riconciliazione](DAT_04_08_RECONCILIATION_2026-12-08.md).
@@ -30,7 +32,7 @@
 
 **0.73.10-dev — CORE-04/05/06 (PR #1311 candidata):** PATCH compatibile. Riconciliazione software 7/7: CI #1306 verde in quattro combinazioni, 53 layout nativi, regressione persistenza override dopo upgrade, localizzazione dei 17 modelli email predefiniti (51 chiavi IT/EN per lingua) e delle etichette PDF con snapshot immutabile. I modelli email personalizzati restano invariati; solo i campi default identici al precedente testo italiano vengono convertiti in chiavi. Sviluppo documentato candidato 83,57% (645 implementati, 5 lacune, 113 non verificabili); collaudo manuale invariato 4,67%. CI del nuovo candidato richiesta prima del merge.
 
-**Versione sorgente corrente:** `0.73.21-dev`. Visual-01–09 integrati; CORE-07/08 integrati con #1323. AC-135–154 e CORE-07/08 in attesa di collaudo manuale.
+**Versione sorgente corrente:** `0.73.24-dev`. ACC-01 integrato con #1332; Visual-01–09 e CORE-07/08 integrati. AC-135–154, CORE-07/08, AC-16/90 e FE12-04/05 restano in attesa di collaudo manuale.
 
 **0.73.8-dev — CORE-04/05/06 (PR #1306 candidata):** PATCH compatibile. Le 34 descrizioni dei segnaposto email sono chiavi native IT/EN personalizzabili con Language Overrides; cinque descrizioni menu aggiunte nei cataloghi amministrativi e gate XML esteso anche alle opzioni non quotate. Test nativo di risoluzione di tutti i 53 layout distribuiti e prove HTTP di scheda corso/aula e lingua; nessuna modifica a schema, modelli email salvati o ACL. CORE-04 riconciliato 3/3; CORE-05/06 restano in verifica. CI completa e collaudo manuale distinti.
 

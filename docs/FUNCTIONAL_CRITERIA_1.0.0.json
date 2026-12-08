@@ -5780,36 +5780,44 @@
       {
         "id": "masked_secrets",
         "label": "Segreti mascherati nei form e assenti nelle risposte di consultazione",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/src/Infrastructure/EnvironmentSecretProvider.php",
-          "tests/cloudflare.php",
-          "docs/CLOUDFLARE_STREAM.md"
+          "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php",
+          "component/administrator/src/Application/DashboardProviderStatus.php",
+          "component/administrator/src/Application/ConfigurationDiagnostics.php",
+          "tests/doc07-configuration-diagnostics.php",
+          "tests/cloudflare.php"
         ],
         "review": {
-          "reason": "Il provider Cloudflare usa segreti lato server e dispone di test mirati; l'assenza di esposizione nei form e in tutte le risposte di consultazione richiede una review completa delle superfici core non attestata.",
+          "reason": "Il token provider è risolto esclusivamente lato server da un riferimento ambientale; autore, anteprima e diagnostica di consultazione non ricevono il valore né il riferimento. Le regressioni controllano esplicitamente le proiezioni JSON e il descrittore del provider.",
           "references": [
-            "component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23",
-            "tests/cloudflare.php#L1-L30",
-            "docs/CLOUDFLARE_STREAM.md#L1-L25"
+            "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#Never include provider response bodies, credentials or token URLs",
+            "component/administrator/src/Application/DashboardProviderStatus.php#Read-only, non-secret status projection",
+            "component/administrator/src/Application/ConfigurationDiagnostics.php#Never include the configured path in the diagnostic result",
+            "tests/doc07-configuration-diagnostics.php#ACL-DET-02: read-only provider and configuration projections omit secret values and references",
+            "tests/cloudflare.php#server secret absent from browser descriptor"
           ]
         }
       },
       {
         "id": "secret_lifecycle",
         "label": "Nessuna esposizione dei segreti in cache e log delle operazioni core",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/src/Infrastructure/EnvironmentSecretProvider.php",
+          "libraries/jlms/src/Security/EnvironmentSecretProvider.php",
+          "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php",
+          "component/administrator/src/Application/PublicLearningError.php",
           "tests/cloudflare.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/sec-p1-cross-surface-gate.py"
         ],
         "review": {
-          "reason": "I test e la documentazione coprono la gestione di credenziali provider, ma la verifica trasversale di cache, log e operazioni di tutti i servizi core resta parte del gate di sicurezza ancora aperto.",
+          "reason": "Il resolver viene invocato per le richieste correnti senza cache statica; errori di trasporto e provider sono ridotti a codici stabili, mentre i log applicativi escludono messaggio e stack dell'eccezione. I test coprono rotazione tra richieste, descrittore senza valore e redazione degli errori; il gate mantiene il confine di logging.",
           "references": [
-            "component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23",
-            "tests/cloudflare.php#L1-L30",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7"
+            "libraries/jlms/src/Security/EnvironmentSecretProvider.php#public function resolve",
+            "plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#Never include provider response bodies, credentials or token URLs",
+            "component/administrator/src/Application/PublicLearningError.php#Only callers' fixed operation labels",
+            "tests/cloudflare.php#ACL-DET-02: resolve the current environment value per request and redact transport failures",
+            "tests/sec-p1-cross-surface-gate.py#ACL-DET-02: keep resolved credentials out of provider errors and application logs"
           ]
         }
       }

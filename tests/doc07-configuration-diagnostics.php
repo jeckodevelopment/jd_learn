@@ -3,11 +3,13 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../component/administrator/src/Infrastructure/SchedulerHealth.php';
+require_once __DIR__ . '/../libraries/jlms/src/Video/ProviderDescriptor.php';
 require __DIR__ . '/../component/administrator/src/Application/DashboardProviderStatus.php';
 require __DIR__ . '/../component/administrator/src/Application/ConfigurationDiagnostics.php';
 require __DIR__ . '/../component/administrator/src/Application/MailPreferences.php';
 
 use Jlms\Component\Jlms\Administrator\Application\ConfigurationDiagnostics;
+use Jlms\Component\Jlms\Administrator\Application\DashboardProviderStatus;
 
 $states = ['missing', 'invalid_rules', 'disabled', 'duplicates', 'failed', 'overdue', 'waiting', 'operational'
     , 'unknown'];
@@ -136,6 +138,31 @@ if (
     || str_contains(json_encode($invalidStreamChecks, JSON_THROW_ON_ERROR), 'raw-token-value')
 ) {
     throw new RuntimeException('VID-04 invalid settings must fail closed without disclosure');
+}
+
+// ACL-DET-02: read-only provider and configuration projections omit secret values and references.
+$secretMarker = 'ci-api-secret-never-return-this-value';
+$referenceMarker = 'env:JLMS_SECRET_REFERENCE_MARKER';
+$secretBearingExtension = (object) [
+    'enabled' => 1,
+    'params' => json_encode([
+        'playback_enabled' => '1', 'api_token_ref' => $referenceMarker, 'legacy_api_token' => $secretMarker,
+    ], JSON_THROW_ON_ERROR),
+    'name' => 'Cloudflare Stream',
+];
+$providerProjection = DashboardProviderStatus::inspectLocal(
+    ['cloudflarestream' => $secretBearingExtension],
+    []
+);
+$diagnosticProjection = ConfigurationDiagnostics::cloudflareStream([
+    'playback_enabled' => '1', 'api_token_ref' => $referenceMarker, 'legacy_api_token' => $secretMarker,
+]);
+$projections = json_encode(
+    ['provider' => $providerProjection, 'diagnostics' => $diagnosticProjection],
+    JSON_THROW_ON_ERROR
+);
+if (str_contains($projections, $secretMarker) || str_contains($projections, $referenceMarker)) {
+    throw new RuntimeException('ACL-DET-02 provider and diagnostic responses must omit secrets and secret references');
 }
 
 foreach (

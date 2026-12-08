@@ -2,8 +2,8 @@
   "audited_at": "2026-12-07",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 87.41,
-    "development_evidence_floor_percent": 87.41,
+    "percent": 87.62,
+    "development_evidence_floor_percent": 87.62,
     "manual_acceptance_coverage_percent": 4.27,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -12,7 +12,7 @@
       "requirements_passed": 0,
       "requirements_failed": 0,
       "coverage_percent": 4.27,
-      "fully_accepted_percent": 0
+      "fully_accepted_percent": 0.0
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -22,13 +22,12 @@
   "baseline": "docs/specifications/Matrice_requisiti_test_LMS_1.0.csv",
   "specification": "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
   "ci": {
-    "run_id": 47657283951,
-    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47657283951",
+    "run_id": 48060395984,
+    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48060395984",
     "status": "completed",
     "conclusion": "success",
     "standard_jobs": 4,
-    "tested_head": "05aa0102e28a21b1ef25a0f6e0b118b01d91b409",
-    "merged_commit": "60b070c0d02df8117a25d4927250e0be11d28fab",
+    "tested_head": "33b4bbcd4309d0fec5508ec39f2b37e45dc54f19",
     "jobs": [
       {
         "name": "Candidate plan and lightweight checks",
@@ -41,17 +40,12 @@
         "conclusion": "success"
       },
       {
-        "name": "PHP 8.3 / mariadb:10.6",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
         "name": "PHP 8.3 / mysql:8.4",
         "status": "completed",
         "conclusion": "success"
       },
       {
-        "name": "PHP 8.4 / mariadb:10.6",
+        "name": "PHP 8.3 / mariadb:10.6",
         "status": "completed",
         "conclusion": "success"
       },
@@ -59,14 +53,19 @@
         "name": "PHP 8.4 / mysql:8.4",
         "status": "completed",
         "conclusion": "success"
+      },
+      {
+        "name": "PHP 8.4 / mariadb:10.6",
+        "status": "completed",
+        "conclusion": "success"
       }
     ],
     "requirements_gate": {
-      "run_id": 47657233559,
-      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47657233559",
+      "run_id": 48059953748,
+      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48059953748",
       "status": "completed",
       "conclusion": "success",
-      "note": "Gate matrice requisiti superato per PR #1289."
+      "note": "Gate matrice requisiti superato per PR #1333."
     }
   },
   "package": {
@@ -108,6 +107,67 @@
   ],
   "status_semantics": "Stato implementazione Non iniziata/Parziale/Completata indipendente da verifica automatica e accettazione Joomla. Completata riguarda il sottoinsieme core esplicito per i requisiti misti. Fonti e CI parziale non sono scenari baseline integralmente superati. Conteggi e metodo in REQUIREMENTS_RECONCILIATION.json e REQUIREMENTS_STATUS_GUIDE.md.",
   "prior_evidence": [
+    {
+      "audited_at": "2026-12-08",
+      "product": "JD Learn",
+      "ci": {
+        "run_id": 47657283951,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47657283951",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "tested_head": "05aa0102e28a21b1ef25a0f6e0b118b01d91b409",
+        "merged_commit": "60b070c0d02df8117a25d4927250e0be11d28fab",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "requirements_gate": {
+          "run_id": 47657233559,
+          "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47657233559",
+          "status": "completed",
+          "conclusion": "success",
+          "note": "Gate matrice requisiti superato per PR #1289."
+        }
+      },
+      "latest_feature": {
+        "requirement": "pre-ACL-DET-01/02 baseline",
+        "pull_request": 1332,
+        "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1332",
+        "tested_head": "05aa0102e28a21b1ef25a0f6e0b118b01d91b409",
+        "summary": "CI completa e gate requisiti superato prima del closeout ACL-DET-01/02.",
+        "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/47657283951",
+        "status": "software implemented; manual Joomla acceptance pending"
+      }
+    },
     {
       "audited_at": "2026-12-03",
       "product": "JD Learn",
