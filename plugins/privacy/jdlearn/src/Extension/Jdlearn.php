@@ -228,6 +228,10 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
             }
         }
 
+        $operationsDomain = $this->createDomain(
+            'jdlearn_operational_metadata',
+            'plg_privacy_jdlearn_domain_operational_metadata'
+        );
         // Subject-scoped operational metadata. Deliberately omit credentials,
         // token hashes, payloads, recipient lists and other accounts' identifiers.
         $operationalSources = [
@@ -256,7 +260,7 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
                 ->where($db->quoteName($subjectColumn) . ' = :userId')
                 ->bind(':userId', $user->id);
             foreach ($db->setQuery($operationalQuery)->loadObjectList() as $record) {
-                $historyDomain->addItem($this->createItemFromArray(['type' => $table] + (array) $record));
+                $operationsDomain->addItem($this->createItemFromArray(['type' => $table] + (array) $record));
             }
         }
 
@@ -268,7 +272,53 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
             ->where($db->quoteName('e.user_id') . ' = :userId')
             ->bind(':userId', $user->id);
         foreach ($db->setQuery($outboxQuery)->loadObjectList() as $record) {
-            $historyDomain->addItem($this->createItemFromArray(['type' => 'outbox'] + (array) $record));
+            $operationsDomain->addItem($this->createItemFromArray(['type' => 'outbox'] + (array) $record));
+        }
+
+        // An editorial attribution is personal metadata of the author/editor;
+        // never include document contents or the other editor's account.
+        $editorialSources = [
+            'courses', 'course_versions', 'modules', 'lessons', 'editions',
+            'teachers', 'pathways', 'assets', 'attachments', 'quizzes',
+            'questions', 'question_revisions', 'enrollments', 'enrollment_requests',
+            'certificate_templates',
+        ];
+        foreach ($editorialSources as $table) {
+            foreach (['created_by' => 'created_at', 'modified_by' => 'modified_at'] as $role => $date) {
+                $editorialQuery = $db->createQuery()
+                    ->select([$db->quoteName('id'), $db->quoteName($date)])
+                    ->from($db->quoteName('#__jlms_' . $table))
+                    ->where($db->quoteName($role) . ' = :userId')
+                    ->bind(':userId', $user->id);
+                foreach ($db->setQuery($editorialQuery)->loadObjectList() as $record) {
+                    $operationsDomain->addItem($this->createItemFromArray(
+                        ['type' => $table, 'role' => $role] + (array) $record
+                    ));
+                }
+            }
+        }
+
+        // Export facts of the learner's operational records, not session IDs,
+        // mutation hashes, private grading snapshots or correlation keys.
+        $learnerSources = [
+            ['progress_sessions', 'enrollment_id', ['lesson_id', 'source_revision', 'expires_at']],
+            ['active_attempts', 'enrollment_id', ['quiz_id']],
+            ['anomalies', 'enrollment_id', ['kind', 'status', 'created_at', 'resolved_at']],
+            ['enrollment_migrations', 'source_enrollment_id', ['created_at']],
+            ['enrollment_migrations', 'target_enrollment_id', ['created_at']],
+        ];
+        foreach ($learnerSources as [$table, $relation, $fields]) {
+            $learnerQuery = $db->createQuery()
+                ->select(array_map(static fn(string $field): string => $db->quoteName('r.' . $field), $fields))
+                ->from($db->quoteName('#__jlms_' . $table, 'r'))
+                ->innerJoin($db->quoteName('#__jlms_enrollments', 'e') . ' ON e.id = r.' . $relation)
+                ->where($db->quoteName('e.user_id') . ' = :userId')
+                ->bind(':userId', $user->id);
+            foreach ($db->setQuery($learnerQuery)->loadObjectList() as $record) {
+                $operationsDomain->addItem($this->createItemFromArray(
+                    ['type' => $table, 'relation' => $relation] + (array) $record
+                ));
+            }
         }
 
         $event->addResult([
@@ -280,7 +330,8 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
             $certificateDomain,
             $consentDomain,
             $mailDomain,
-            $historyDomain
+            $historyDomain,
+            $operationsDomain,
         ]);
     }
 

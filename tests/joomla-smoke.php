@@ -594,7 +594,7 @@ foreach ($privacyExportData as $contribution) {
 sort($privacyDomainNames);
 $expectedPrivacyDomainNames = ['jdlearn_answers', 'jdlearn_attempts', 'jdlearn_certificates'
     , 'jdlearn_course_announcement_consent', 'jdlearn_enrollments', 'jdlearn_enrollment_requests'
-    , 'jdlearn_mail_deliveries', 'jdlearn_progress', 'jdlearn_learning_history'];
+    , 'jdlearn_mail_deliveries', 'jdlearn_progress', 'jdlearn_learning_history', 'jdlearn_operational_metadata'];
 sort($expectedPrivacyDomainNames);
 if ($privacyDomainNames !== $expectedPrivacyDomainNames) {
     throw new \RuntimeException('JD Learn privacy export domains missing: ' . implode(', ', $privacyDomainNames));
@@ -668,8 +668,9 @@ $privacyPlugin->onPrivacyExportRequest($jobPrivacyExport);
 $ownedJobExported = false;
 foreach ($jobPrivacyExport->getArgument('result', []) as $contribution) {
     foreach ((array) $contribution as $domain) {
-        if ($domain instanceof NativeDomain && $domain->name === 'jdlearn_learning_history') {
-            $ownedJobExported = count($domain->getItems()) === 1;
+        if ($domain instanceof NativeDomain && $domain->name === 'jdlearn_operational_metadata') {
+            $ownedJobExported = count($domain->getItems()) === 1
+                && str_contains(serialize($domain->getItems()), 'privacy-fixture');
         }
     }
 }
@@ -832,6 +833,16 @@ $privacySubjectExport = new ExportRequestEvent('onPrivacyExportRequest', ['subje
     => $privacyUser]);
 $privacyPlugin->onPrivacyExportRequest($privacySubjectExport);
 $privacySubjectDomains = $privacySubjectExport->getArgument('result', []);
+$serializedPrivacy = serialize($privacySubjectDomains);
+foreach ([$privacyTokenHash, $privacyMailId, $otherPrivacyMailKey, 'other-privacy-fixture@example.invalid',
+    'other-account', 'privacy-fixture@example.invalid'] as $secret) {
+    if (str_contains($serializedPrivacy, $secret)) {
+        throw new \RuntimeException('PRI-02 privacy export included a secret or unrelated recipient.');
+    }
+}
+if (!str_contains($serializedPrivacy, 'mail_unsubscribe_tokens')) {
+    throw new \RuntimeException('PRI-02 token lifecycle metadata was not exported.');
+}
 $privacyMailDomains = [];
 foreach ($privacySubjectDomains as $privacyContribution) {
     foreach ((array) $privacyContribution as $privacyDomain) {
