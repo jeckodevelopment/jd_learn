@@ -398,4 +398,3 @@ Il registro dei criteri è esteso a 129/214 requisiti 1.0.0, includendo STU-05, 
 **SEC-P4 — PR #1343 candidata, 0.74.2-dev invariata:** 4/4 criteri software, regressione Chromium desktop/mobile con moduli video distribuiti, richieste intercettate e fixture CMP per provider. Minimo documentato candidato 90,99%; collaudo manuale invariato 4,27%. CI completa obbligatoria e gate ambientale separato. [Riconciliazione](SEC_P4_RECONCILIATION_2026-12-08.md).
 
 **SEC-P5 — PR #1344 candidata, 0.74.2-dev invariata:** 4/4 criteri software; decisione NO-GO registrata sullo snapshot e gate di pubblicazione vincolato alla candidata esatta, test fail-closed. Minimo documentato candidato 91,09%; collaudo manuale invariato 4,27%. CI completa obbligatoria; assessment indipendente, deployment e autorizzazione finale separati. [Decisione e riconciliazione](SEC_P5_RELEASE_DECISION_1.0.0.md).
-
