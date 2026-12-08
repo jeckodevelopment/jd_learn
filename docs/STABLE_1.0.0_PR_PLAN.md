@@ -1,3 +1,5 @@
+**PVD-01/02/03 — PR #1335:** 17/17 criteri software già attestati, stati riconciliati nel perimetro 1.0.0. Player pubblico senza feedback tecnico o salvataggi ordinari. AC-97/98/99 manuali separati; quinto provider fase 2.
+
 **CORE-07/08 — PR #1323 candidata:** riconciliazione software 4/4; minimo documentato candidato 85,40%. CI completa obbligatoria prima del merge. Collaudi AC-20/48 e AC-15/58/63 e policy del titolare separati.
 
 **Redesign frontend nativo — UI-08–27:** 20 requisiti aggiuntivi in scope 1.0.0, 69 criteri software da riconciliare. Seguire [piano Visual-01–09](FRONTEND_REDESIGN_PR_PLAN.md); mantenere UI-01–07 invariati e separare collaudo visuale e avanzamento implementativo. #1312 deve essere riallineata a UI-08 dopo la formalizzazione.

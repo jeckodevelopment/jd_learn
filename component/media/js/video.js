@@ -37,7 +37,7 @@ export class VideoLesson {
   }
   handleAdapterEvent(event, reason) {
     if (event === 'error') {
-      this.message(providerErrors.has(reason) ? reason : 'startup_provider');
+      this.message('startup_provider');
       this.stop(false);
       return;
     }
@@ -55,7 +55,15 @@ export class VideoLesson {
     return this.config.provider === 'html5' || this.config.policy === 'embed' || (this.config.policy === 'site_consent'
       && window.JlmsConsent?.isAllowed(this.config.provider) === true);
   }
-  message(key) { if (this.status) this.status.textContent = this.config.labels[key] || this.config.labels.error; }
+  message(key) {
+    if (!this.status) return;
+    // Routine playback and successful autosaves must not announce technical state.
+    if (['ready', 'saved', 'saving'].includes(key)) {
+      if (!this.status.textContent || key !== 'saving') this.status.textContent = '';
+      return;
+    }
+    this.status.textContent = this.config.labels[key] || this.config.labels.error;
+  }
   async configurePlaybackSpeed(player) {
     const control = this.root.querySelector('#jlms-video-speed-control');
     const select = this.rateSelect;
@@ -212,7 +220,7 @@ export class VideoLesson {
       this.message('ready');
     } catch (error) {
       if (generation === this.generation) {
-        this.message(error.status === 401 || error.status === 403 || error.status === 404 ? 'denied' : providerErrors.has(error.message) ? error.message : failure);
+        this.message(error.status === 401 || error.status === 403 || error.status === 404 ? 'denied' : providerErrors.has(error.message) ? 'startup_provider' : failure);
         await this.stop(false);
       }
     }

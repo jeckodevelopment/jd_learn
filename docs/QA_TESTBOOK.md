@@ -1,3 +1,7 @@
+## PVD-01/02/03 — PR #1335
+
+Stato: In attesa. AC-97/98: installare il package, verificare quattro plugin jlmsvideo, abilitazione e configurazione distinte. AC-99: iscriversi a un corso con quattro lezioni video; avviare, mettere in pausa, attendere un salvataggio e riprendere. Verificare assenza di messaggi di stato ordinari, progresso confermato, errore di sorgente con avviso funzionale senza dettagli SDK, revoca del consenso, cambio lezione e completamento server. Provare IT/EN. Nessun esito manuale anticipato.
+
 ## CORE-07/08 — candidata #1323
 
 Stato: In attesa. AC-20/48: configurare menu corso e categorie IT/EN con Language Filter, verificare filtri, associazioni e ritorno in entrambe le direzioni con SEF attivo/disattivo, ruoli e livelli di accesso differenti. AC-15/58/63: con due iscritti esportare i rispettivi dati e note operative, verificare isolamento, rimozione/dissociazione e nuova esportazione, conservazione dello storico e blocchi di rimozione; documentare la policy di retention e backup del sito. Nessun esito manuale anticipato.

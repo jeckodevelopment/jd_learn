@@ -20,17 +20,18 @@ await lesson.start(); assert.equal(calls,0); assert.equal(elements['#jlms-player
 window.JlmsConsent = {isAllowed:()=>false}; await lesson.start();assert.equal(calls,0);
 lesson.config.policy='embed'; lesson.session={session_id:'session',source_revision:1,duration_ms:10000};
 lesson.duration=10000; lesson.stopped=false;
+lesson.message('ready');
 lesson.queue=[{id:1,type:'play',position_ms:0,client_ms:0,rate_milli:1000,playing:true}];
 const bodies=[]; let attempt=0;
 lesson.transport=async (_url,options)=>{
-  assert.equal(elements['#jlms-player-status'].textContent,'saving');
+  assert.equal(elements['#jlms-player-status'].textContent, attempt === 0 ? '' : 'offline', 'routine saves stay quiet and retries preserve the actionable warning');
   bodies.push(options.body.toString());
   if (++attempt===1) throw Error('network');
   return {ok:true,json:async()=>({success:true,data:{next_sequence:2,lesson_completed:false,course_percent:0}})};
 };
 await lesson.flush();assert.ok(lesson.pending);assert.equal(lesson.sequence,1);assert.equal(elements['#jlms-player-status'].textContent,'offline');
 lesson.queue.push({id:2,type:'pause',position_ms:1000,client_ms:1000,rate_milli:1000,playing:false});
-await lesson.flush();assert.equal(bodies[0],bodies[1]);assert.equal(lesson.queue.length,1);assert.equal(lesson.sequence,2);assert.equal(elements['#jlms-player-status'].textContent,'saved');
+await lesson.flush();assert.equal(bodies[0],bodies[1]);assert.equal(lesson.queue.length,1);assert.equal(lesson.sequence,2);assert.equal(elements['#jlms-player-status'].textContent,'','successful retry clears the previous warning without announcing a technical status');
 // A completed lesson CTA becomes visible only after a server-confirmed
 // ended YouTube video; a mere ended notification is not completion.
 lesson.youtubeEnded=true;

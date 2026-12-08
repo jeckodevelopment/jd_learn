@@ -4,6 +4,8 @@
 
 Questa guida descrive le **funzioni implementate**, non opzioni pianificate. Fonti: `docs/VIDEO.md`, `docs/CLOUDFLARE_STREAM.md`, `docs/HTML5_VIDEO.md`, i manifest di `plugins/jlmsvideo/{youtube,vimeo,cloudflarestream,html5}` e il contratto `libraries/jlms/src/Video/VideoProviderInterface.php`.
 
+In aula lo studente riceve soltanto feedback funzionale: gli stati ordinari di avvio e salvataggio non generano messaggi persistenti e gli errori tecnici del provider non sono esposti. La classificazione degli adapter rimane separata dall’interfaccia pubblica; per le verifiche tecniche usare la diagnostica amministrativa e le guide specifiche.
+
 ## Amministratore — installazione, policy, sicurezza e ripristino
 
 1. Installare/aggiornare **l'intero pacchetto JD Learn** con il gestore estensioni Joomla; verificare la versione comune del pacchetto e le quattro estensioni nel gruppo `jlmsvideo`. Non sovrascrivere i plugin a mano. Usare un sito di prova e un backup verificabile prima di un upgrade.
