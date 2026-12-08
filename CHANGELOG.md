@@ -1,5 +1,7 @@
 ## 0.73.25-dev — PVD-01/02/03 (PR #1335 candidata)
 
+- PVD-04/05/06 (PR #1336): regressioni su cache HTTP privata/no-store e opzioni dei grant, riconciliazione 11/11 criteri software; nessuna modifica runtime né migrazione; collaudo reale separato.
+
 - PATCH compatibile: player dell'aula senza notifiche ordinarie di avvio e salvataggio; errori di avvio con messaggio funzionale localizzato, senza dettagli SDK. Regressione su quattro provider e avvisi di errore; nessuna modifica a schema, ACL o calcolo del completamento.
 - Riconciliazione 17/17 criteri software PVD-01/02/03; AC-97/98/99 restano collaudo manuale separato.
 

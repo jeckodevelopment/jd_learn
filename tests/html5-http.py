@@ -190,7 +190,11 @@ try:
   except json.JSONDecodeError:pass
  expect(config is not None and config['provider']=='html5','native video script options loaded')
  fields={'enrollment_id':config['enrollment'],'lesson_id':config['lesson'],config['token']:'1','consent':'1'}
- _,body,_=request(student,config['urls']['playback'],fields=fields);grant=json.loads(body)['data'];media=grant['options']['url']
+ _,body,grant_headers=request(student,config['urls']['playback'],fields=fields)
+ grant=json.loads(body)['data']
+ media=grant['options']['url']
+ expect({'private','no-store'} <= {part.strip().lower() for part in grant_headers['Cache-Control'].split(',')},'PVD-04 private HTML5 playback grant')
+ expect(set(grant['options']) <= {'url','autoplay','preload','local_captions'},'PVD-04 HTML5 grant contains only expected player options')
  expect(json.loads(grant['options']['local_captions'])=={'language':'en','cues':[{'start_ms':1000,'end_ms':3000,'text':'Edited caption'}]},'authorized descriptor includes validated caption cues')
  expect('Edited caption' not in html,'caption cues are not embedded before authorized playback')
  expect(new_key not in media and 'media.stream'in media,'descriptor uses a protected controller rather than a storage URL')

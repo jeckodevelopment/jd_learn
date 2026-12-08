@@ -25,14 +25,28 @@ log=open(root.parent/'video-http.log','w+')
 server=subprocess.Popen(['php','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
 def client():return build_opener(HTTPCookieProcessor(CookieJar()))
 verify_rendered_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify_rendered']
-def request(http,path,fields=None,expected=200):
- try:
-  with http.open(urljoin(base,path),data=None if fields is None else urlencode(fields).encode(),timeout=20) as r:status=r.status;url=r.geturl();body=r.read().decode('utf-8')
- except HTTPError as error:status=error.code;url=error.geturl();body=error.read().decode('utf-8',errors='replace')
- if status!=expected:raise RuntimeError('HTTP '+str(status)+' expected '+str(expected)+' for '+path+'; '+re.sub(r'<[^>]+>',' ',body)[-3000:])
- if status == 200 and '/administrator/' not in url:
-  verify_rendered_dom(body)
- return url,body
+def request(http, path, fields=None, expected=200):
+    try:
+        with http.open(urljoin(base, path), data=None if fields is None else urlencode(fields).encode(), timeout=20) as response:
+            status = response.status
+            url = response.geturl()
+            headers = response.headers
+            body = response.read().decode('utf-8')
+    except HTTPError as error:
+        status = error.code
+        url = error.geturl()
+        headers = error.headers
+        body = error.read().decode('utf-8', errors='replace')
+    if status != expected:
+        raise RuntimeError('HTTP ' + str(status) + ' expected ' + str(expected) + ' for ' + path + '; ' + re.sub(r'<[^>]+>', ' ', body)[-3000:])
+    # PVD-04: actual HTTP headers, including rejected requests, not only queued headers.
+    if path in video_task_urls:
+        directives = {part.strip().lower() for value in headers.get_all('Cache-Control', []) for part in value.split(',')}
+        expect({'private', 'no-store'} <= directives and 'public' not in directives, 'PVD-04 private no-store video response: ' + path)
+    if status == 200 and '/administrator/' not in url:
+        verify_rendered_dom(body)
+    return url, body
+video_task_urls=set()
 checks=0
 def expect(ok,message):
  global checks
@@ -65,6 +79,7 @@ try:
    if isinstance(data,dict) and 'com_jlms.video' in data:options=data['com_jlms.video'];break
   except json.JSONDecodeError:pass
  expect(options is not None,'Native Joomla script options contain safe player settings')
+ video_task_urls.update(options['urls'][operation] for operation in ('playback','save','renew','close'))
  fields={'enrollment_id':fixture['enrollment_id'],'lesson_id':fixture['lesson_id'],'consent':'1',options['token']:'1'}
  # CFG-03: shared public error contract, including correlation and redaction.
  error_requests=set()
@@ -102,6 +117,7 @@ try:
  video_error(consent_denied,'COM_JLMS_VIDEO_CONSENT_REQUIRED')
  _,body=request(student,options['urls']['playback'],fields);grant=json.loads(body)['data']
  expect(grant['provider']=='youtube' and grant['options']['reference']=='dQw4w9WgXcQ','Authorised consent POST returns safe playback descriptor')
+ expect(set(grant)=={'tracking','session_id','source_revision','next_sequence','resume_ms','lesson_completed','duration_ms','provider','options','expires_at'},'PVD-04 exact public playback envelope')
  other=client();login(other,'cilearnerother')
  request(other,options['urls']['playback'],fields,expected=403) # CSRF is bound to the authenticated session.
  save=fields|{'session_id':grant['session_id'],'source_revision':grant['source_revision'],'sequence':'1','duration_ms':'10000','events_json':'[]'}

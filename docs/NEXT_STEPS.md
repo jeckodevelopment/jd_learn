@@ -1,3 +1,5 @@
+**PVD-04/05/06 — PR #1336 candidata:** verificare la CI completa delle regressioni HTTP e lifecycle; nessun residuo software nel perimetro approvato. AC-97/98/99/107 rimangono collaudi Joomla manuali, non bloccano la chiusura implementativa.
+
 **PVD-01/02/03 — PR #1335:** 17/17 criteri software già attestati nel registro funzionale; riconciliazione dei tre stati in Completata per il perimetro 1.0.0. Il player mantiene il tracking centralizzato e non mostra conferme ordinarie di avvio/salvataggio o dettagli tecnici degli SDK. AC-97/98/99 su Joomla e provider reali restano da collaudare; il quinto provider è fase 2.
 
 **ACL-DET-01/02 — PR #1333 mergiata:** chiusura software completata (4/4 criteri per requisito), commit `990f23b154c511225d3c8a2ff06590f8d700c7b1`; CI 6/6 e gate CSV verdi. Eseguire sul sito Joomla AC-49 e AC-53 separatamente; non trattare la CI come accettazione manuale.
