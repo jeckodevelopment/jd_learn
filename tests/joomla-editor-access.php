@@ -605,6 +605,33 @@ editorExpect(
     $model->save($validation) && $model->getItem($validationId)->summary === $validation['summary'],
     'Legacy summary can be shortened'
 );
+// DAT-01: boundary and invalid reference checks at the server write boundary.
+$validation['revision'] = (int) $model->getItem($validationId)->revision;
+$validation['title'] = str_repeat('è', 255);
+editorExpect($model->save($validation), 'DAT-01: title of 255 Unicode characters accepted');
+$stored = $model->getItem($validationId);
+editorExpect($stored->title === $validation['title'], 'DAT-01: maximum title stored without truncation');
+$validation['revision'] = (int) $stored->revision;
+$invalidEditorialCases = [
+    ['title' => ''],
+    ['title' => '   '],
+    ['title' => str_repeat('è', 256)],
+    ['language' => 'zz-ZZ'],
+    ['catalog_access' => 2147483647],
+    ['content_access' => 2147483647],
+    ['catid' => 2147483647],
+];
+foreach ($invalidEditorialCases as $invalidEditorial) {
+    editorExpect(
+        !$model->save(array_replace($validation, $invalidEditorial)),
+        'DAT-01: invalid editorial value rejected: ' . array_key_first($invalidEditorial)
+    );
+    $unchanged = $model->getItem($validationId);
+    editorExpect(
+        $unchanged->title === $stored->title && (int) $unchanged->revision === (int) $stored->revision,
+        'DAT-01: invalid editorial input does not mutate the course or its revision'
+    );
+}
 // Preserve one record grant after the category is no longer a creation destination.
 $asset->loadByName('com_jlms.course.' . $courses['own']);
 $rules = json_decode($asset->rules, true);

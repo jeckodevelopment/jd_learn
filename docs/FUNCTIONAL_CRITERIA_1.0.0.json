@@ -9085,18 +9085,20 @@
       {
         "id": "criterion_01",
         "label": "Dati editoriali",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/AUTHORING.md",
-          "component/administrator/src/Application/CurriculumService.php",
-          "tests/run.php"
+          "component/administrator/src/Table/CourseTable.php",
+          "component/administrator/src/Model/CourseModel.php",
+          "tests/joomla-editor-access.php",
+          "docs/DAT_01_02_RECONCILIATION_2026-12-07.md"
         ],
         "review": {
-          "reason": "I form e servizi didattici accettano dati editoriali tipizzati e convalide specifiche; la copertura di tutti i campi e limiti del criterio non è dimostrata da una matrice completa.",
+          "reason": "I confini di scrittura editoriale convalidano i dati e i limiti lato server; le regressioni verificano titoli Unicode limite e richieste invalide senza mutazioni.",
           "references": [
-            "docs/AUTHORING.md#L1-L31",
-            "component/administrator/src/Application/CurriculumService.php#L1-L25",
-            "tests/run.php#L1-L25"
+            "component/administrator/src/Table/CourseTable.php#$this->title = trim",
+            "component/administrator/src/Model/CourseModel.php#COM_JLMS_COURSE_SUMMARY_TOO_LONG",
+            "tests/joomla-editor-access.php#DAT-01: title of 255 Unicode characters accepted",
+            "docs/DAT_01_02_RECONCILIATION_2026-12-07.md#Matrice di copertura"
           ]
         }
       },
@@ -9233,18 +9235,28 @@
       {
         "id": "criterion_10",
         "label": "i campi custom conservano i vincoli definiti nel core",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/AUTHORING.md",
-          "tests/joomla-course-fields-public.php",
-          "component/administrator/src/Application/CurriculumService.php"
+          "component/administrator/src/Application/EditorialFieldValidation.php",
+          "component/administrator/src/Model/CourseModel.php",
+          "component/administrator/src/Model/TeacherModel.php",
+          "component/administrator/src/Model/PathwayModel.php",
+          "component/administrator/src/Application/CurriculumService.php",
+          "tests/joomla-editorial.php",
+          "tests/joomla-curriculum-builder.php",
+          "docs/DAT_01_02_RECONCILIATION_2026-12-07.md"
         ],
         "review": {
-          "reason": "I campi custom restano integrati con com_fields e vincoli core in viste verificate; la conservazione di ogni constraint nel salvataggio, restore e snapshot non è attestata.",
+          "reason": "Le scritture esplicite dei campi personalizzati riusano filtri, regole native Joomla e autorizzazioni correnti anche nel recupero storico; i campi omessi e gli snapshot didattici già pubblicati sono preservati. Le regressioni coprono il rifiuto atomico dei valori obbligatori invalidi.",
           "references": [
-            "docs/AUTHORING.md#L1-L31",
-            "tests/joomla-course-fields-public.php#L90-L110",
-            "component/administrator/src/Application/CurriculumService.php#L1-L25"
+            "component/administrator/src/Application/EditorialFieldValidation.php#public static function submitted",
+            "component/administrator/src/Model/CourseModel.php#EditorialFieldValidation::submitted",
+            "component/administrator/src/Model/TeacherModel.php#EditorialFieldValidation::submitted",
+            "component/administrator/src/Model/PathwayModel.php#EditorialFieldValidation::submitted",
+            "component/administrator/src/Application/CurriculumService.php#EditorialFieldValidation::submitted",
+            "tests/joomla-editorial.php#DAT-01: history restore rejects an empty currently required Joomla field",
+            "tests/joomla-curriculum-builder.php#DAT-01: invalid required lesson field does not modify the native value or draft",
+            "docs/DAT_01_02_RECONCILIATION_2026-12-07.md#Validazione nativa dei campi"
           ]
         }
       }

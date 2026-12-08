@@ -244,6 +244,20 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
                     \Joomla\CMS\Component\ComponentHelper::filterText($data['bio'])
                 );
             }
+            if (array_key_exists('com_fields', $data)) {
+                $subject = (object) [
+                    'id' => $id,
+                    'catid' => (int) ($data['catid'] ?? $record->catid ?? 0),
+                    'language' => (string) ($data['language'] ?? $record->language ?? '*'),
+                ];
+                $data['com_fields'] =
+                    \Jlms\Component\Jlms\Administrator\Application\EditorialFieldValidation::submitted(
+                        $this->typeAlias,
+                        $subject,
+                        $actor,
+                        $data['com_fields']
+                    );
+            }
             unset($data['revision']);
             if (!parent::save($data)) {
                 throw new \RuntimeException('COM_JLMS_SAVE_FAILED');
@@ -281,7 +295,8 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
                 'COM_JLMS_REVISION_CONFLICT',
                 'COM_JLMS_TEACHER_INVALID',
                 'COM_JLMS_COURSE_IMAGE_INVALID',
-                'COM_JLMS_COURSE_IMAGE_ALT_REQUIRED'
+                'COM_JLMS_COURSE_IMAGE_ALT_REQUIRED',
+                'COM_JLMS_INVALID_INPUT'
             ];
             $this->setError(Text::_(in_array($error->getMessage(), $known, true) ? $error->getMessage() :
                  'COM_JLMS_SAVE_FAILED'));

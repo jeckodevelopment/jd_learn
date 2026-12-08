@@ -205,7 +205,8 @@ $historyFieldModel = $app->bootComponent('com_fields')->getMVCFactory()->createM
 if (
     !$historyFieldModel->save(['id' => 0,'context' => 'com_jlms.course','title' => 'History reference',
         'name' => 'history-reference','type' => 'text',
-    'state' => 1,'access' => 1,'language' => '*','group_id' => 0,'default_value' => '','description' => ''
+    'state' => 1,'access' => 1,'language' => '*','group_id' => 0,
+        'required' => 1,'default_value' => '','description' => ''
         ,'params' => [],'fieldparams' => ['filter' => 'string']])
 ) {
     throw new RuntimeException('Native course history field fixture failed: ' . $historyFieldModel->getError());
@@ -273,6 +274,45 @@ editorialExpect(
     )->loadAssocList(),
     'EDGE-11: editorial restoration leaves all teaching version rows unchanged'
 );
+
+// DAT-01: an empty required value may not be restored from an old
+// revision, nor written through a direct model call. The native definition
+// remains current; the stored field, course revision and teaching state stay put.
+$beforeInvalidField = $model->getItem($course);
+editorialExpect(!$model->save([
+    'id' => $course,
+    'revision' => (int) $beforeInvalidField->revision,
+    'com_fields' => ['history-reference' => ''],
+]), 'DAT-01: direct course save rejects an empty required Joomla field');
+$invalidHistory = json_decode($targetHistory->version_data, true, 64, JSON_THROW_ON_ERROR);
+$invalidHistory['com_fields']['history-reference'] = '';
+$invalidHistoryRow = (object) [
+    'version_id' => (int) $targetHistory->version_id,
+    'version_data' => json_encode($invalidHistory, JSON_THROW_ON_ERROR),
+];
+$db->updateObject('#__history', $invalidHistoryRow, 'version_id');
+try {
+    editorialExpect(
+        !$model->loadHistory((int) $targetHistory->version_id),
+        'DAT-01: history restore rejects an empty currently required Joomla field'
+    );
+} finally {
+    $originalHistoryRow = (object) [
+        'version_id' => (int) $targetHistory->version_id,
+        'version_data' => $targetHistory->version_data,
+    ];
+    $db->updateObject('#__history', $originalHistoryRow, 'version_id');
+}
+editorialExpect(
+    $fieldValue() === 'HISTORY_FIELD_ORIGINAL'
+    && (int) $model->getItem($course)->revision === (int) $beforeInvalidField->revision
+    && $versionsBeforeRestore === $db->setQuery(
+        'SELECT * FROM #__jlms_course_versions WHERE course_id=' . $course . ' ORDER BY id'
+    )->loadAssocList(),
+    'DAT-01: rejected native field writes preserve editorial value, revision and frozen programme'
+);
+$optionalHistoryField = (object) ['id' => $historyField, 'required' => 0];
+$db->updateObject('#__fields', $optionalHistoryField, 'id');
 
 // Repeatable Joomla fields can have more than one row for a field/item pair.
 // Preserve the complete set in Content History and restore it through the same

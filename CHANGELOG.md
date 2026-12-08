@@ -1,3 +1,8 @@
+## 0.73.22-dev — DAT-01/02 (PR #1330 candidata)
+
+- PATCH compatibile: validazione dei campi personalizzati mediante filtri e regole native Joomla anche nei salvataggi diretti e nel recupero storico; regressioni dei limiti editoriali e dell'atomicità.
+- Riconciliazione dei 12 criteri software DAT-01/02; nessuna modifica schema. CI della candidata e collaudo Joomla AC-80/96 separati.
+
 ## 0.73.21-dev — riconciliazione CORE-18/20/21/12/22
 
 - Riconciliato CORE-20/native_completeness come implementato nel perimetro software 1.0.0; il gate collega prove Joomla/HTTP per toolbar, filtri, ordinamento, paginazione, programma e recupero dell’input.

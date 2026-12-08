@@ -26,6 +26,8 @@
 
 ## Maintainer delivery conventions
 
+- Candidate preflight: before marking a runtime PR ready, verify the same numeric version in `packages/pkg_jlms.xml`, `component/jlms.xml`, `component/media/joomla.asset.json`, and the current development reference in `docs/TECHNICAL_REFERENCE_1.0.0.md`; align README and CHANGELOG. Run `python3 tools/build.py`, `python3 tools/check.py`, `python3 tools/functional_audit.py --check` and the PR metadata checks, or require a successful lightweight draft CI for that exact head when local execution is unavailable. Do not mark the candidate ready on a failed or stale draft run. Historical version references must not be rewritten.
+
 - Implementation completion is ALWAYS independent of manual Joomla acceptance. Once repository evidence establishes that all approved software behavior is implemented, mark the implementation state Completata even with manual or environmental validation pending. Keep such checks in the separate validation fields; do not lower implementation progress for unperformed manual tests. Do not treat actual unimplemented functionality as a manual test or silently change the approved baseline.
 
 - Every pull request that adds or changes user-visible/runtime behavior must include a clearly titled `## Collaudo manuale Joomla` section in its description. Give the maintainer concrete steps to perform on a test Joomla installation, the role/account or course setup needed, and the expected result for each new or corrected behavior. Do not leave this as “please test.” For a documentation-only or otherwise non-functional PR, include the same heading and state that no Joomla behavior changed and no site test is applicable.
