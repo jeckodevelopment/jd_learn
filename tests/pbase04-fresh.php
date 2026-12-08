@@ -55,7 +55,7 @@ $componentConfig = simplexml_load_file($root . '/administrator/components/com_jl
 if ($componentConfig === false) {
     throw new RuntimeException('DAT-08: component configuration form unavailable.');
 }
-foreach ([
+$safeDefaults = [
     'video_external_policy' => 'blocked',
     'video_delivery_mode' => 'disabled',
     'certificate_enabled' => '0',
@@ -63,7 +63,8 @@ foreach ([
     'material_storage_root' => '',
     'video_storage_root' => '',
     'material_clamd_socket' => '',
-] as $key => $default) {
+];
+foreach ($safeDefaults as $key => $default) {
     $field = $componentConfig->xpath('//field[@name="' . $key . '"]');
     if (
         count($field) !== 1 || (string) $field[0]['default'] !== $default
