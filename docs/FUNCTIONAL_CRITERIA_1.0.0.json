@@ -12753,16 +12753,26 @@
       {
         "id": "criterion_04",
         "label": "Decisione go/no-go motivata e registrata",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md",
+          "docs/SEC_P5_RELEASE_DECISION_1.0.0.md",
+          "docs/SEC_P5_RELEASE_DECISION_1.0.0.json",
+          "tools/sec_p5_release_approval.py",
+          "tests/sec-p5-release-approval.py",
+          ".github/workflows/release.yml",
+          ".github/workflows/ci.yml",
           "docs/RELEASE_PROCEDURE.md"
         ],
         "review": {
-          "reason": "Il gate finale prevede una decisione motivata legata alla build e ai risultati. La procedura di release è predisposta e la separata decisione go/no-go resta da registrare.",
+          "reason": "Decisione NO-GO motivata e registrata sullo snapshot main 86c525b1326a3684eec6b6f2423df604964a8ddf (0.74.2-dev, CI PR #1343 verde), con blocker mantenuti. Gate eseguibile candidato prima di ogni pubblicazione stabile, vincolato a versione, commit, ZIP e digest DOC-10; rifiuta approvazione mancante, stale, incompleta o con rischi aperti. Test sintetici integrati in CI. Il deliverable software non autorizza la 1.0.0: assessment indipendente, hosting, collaudo e decisione umana finale sulla candidata restano obbligatori.",
           "references": [
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#go/no-go",
-            "docs/RELEASE_PROCEDURE.md#gate IMP-10"
+            "docs/SEC_P5_RELEASE_DECISION_1.0.0.md#Decisione registrata: NO-GO",
+            "docs/SEC_P5_RELEASE_DECISION_1.0.0.json#\"decision\": \"no-go\"",
+            "tools/sec_p5_release_approval.py#def validate(",
+            "tests/sec-p5-release-approval.py#Invalid approval accepted",
+            ".github/workflows/release.yml#Require SEC-P5 approval bound to the verified candidate",
+            ".github/workflows/ci.yml#python3 tests/sec-p5-release-approval.py",
+            "docs/RELEASE_PROCEDURE.md#SEC-P5 — approvazione vincolata alla candidata"
           ]
         }
       }
