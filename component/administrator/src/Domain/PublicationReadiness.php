@@ -119,6 +119,12 @@ final class PublicationReadiness
                 ) {
                     $warnings[] = "COM_JLMS_READINESS_REMOTE_CAPTIONS_UNVERIFIED";
                 }
+                if (
+                    $lesson->kind === "video" && ($lesson->provider_key ?? "") === "html5"
+                    && LocalVideoCaptions::track($lesson) === null
+                ) {
+                    $warnings[] = "COM_JLMS_READINESS_LOCAL_CAPTIONS_MISSING";
+                }
             }
 
             if (($lesson->kind ?? "") === "document") {
