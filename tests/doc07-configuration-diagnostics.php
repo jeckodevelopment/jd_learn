@@ -239,6 +239,16 @@ try {
     }
     rmdir($separate);
 }
+$siteReady = ConfigurationDiagnostics::siteSettings(true, 'support@example.invalid');
+$siteMissing = ConfigurationDiagnostics::siteSettings(false, 'not-an-email');
+if (
+    array_column($siteReady, 'severity') !== ['ok', 'ok']
+    || array_column($siteMissing, 'severity') !== ['warning', 'warning']
+    || str_contains(json_encode($siteReady, JSON_THROW_ON_ERROR), 'support@example.invalid')
+    || str_contains(json_encode($siteMissing, JSON_THROW_ON_ERROR), 'not-an-email')
+) {
+    throw new RuntimeException('DAT-08: native site readiness must not expose configuration values.');
+}
 $settings = ConfigurationDiagnostics::operationalSettings([]);
 if (
     count($settings) !== 20 || $settings[0]['stateKey'] !== 'COM_JLMS_CONFIG_SCAN_DISABLED'
