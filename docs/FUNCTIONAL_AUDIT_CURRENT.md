@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **758**.
+- Implementati: **762**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **70**.
+- Esaminati con esito non verificabile: **66**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -190,22 +190,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/QUIZ_RUNTIME.md#L21-L29](../docs/QUIZ_RUNTIME.md#L21-L29)
   - [docs/VIDEO.md#L23-L25](../docs/VIDEO.md#L23-L25)
   - [docs/MATERIALS.md#L23-L29](../docs/MATERIALS.md#L23-L29)
-- `SECDEV-06/criterion_01` — Segreti e dati. Il repository contiene codice e prove per flussi specifici collegati a segreti e dati, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/CLOUDFLARE_STREAM.md#L1-L25](../docs/CLOUDFLARE_STREAM.md#L1-L25)
-  - [component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23](../component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-06/criterion_02` — SecretProvider/configurazione server protetta, chiavi separate dal database ove necessarie, nessun segreto nei form lezione, DTO, export, log o pacchetti. Il repository contiene codice e prove per flussi specifici collegati a secretprovider/configurazione server protetta, chiavi separate dal database ove necessarie, nessun segreto nei form lezione, dto, export, log o pacchetti, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/CLOUDFLARE_STREAM.md#L1-L25](../docs/CLOUDFLARE_STREAM.md#L1-L25)
-  - [component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23](../component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-06/criterion_03` — Primitive crittografiche sicure mantenute, cache personale corretta, risposte quiz non anticipate e nessuna crittografia proprietaria improvvisata. Il repository contiene codice e prove per flussi specifici collegati a primitive crittografiche sicure mantenute, cache personale corretta, risposte quiz non anticipate e nessuna crittografia proprietaria improvvisata, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/CLOUDFLARE_STREAM.md#L1-L25](../docs/CLOUDFLARE_STREAM.md#L1-L25)
-  - [component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23](../component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-06/criterion_04` — Un normale campo password del form non viene considerato automaticamente cifratura a riposo. Il repository contiene codice e prove per flussi specifici collegati a un normale campo password del form non viene considerato automaticamente cifratura a riposo, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [docs/CLOUDFLARE_STREAM.md#L1-L25](../docs/CLOUDFLARE_STREAM.md#L1-L25)
-  - [component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23](../component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
 - `SECDEV-07/criterion_04` — Vulnerabilita critiche/alte confermate e pertinenti non risolte bloccano la distribuzione. Il repository contiene codice e prove per flussi specifici collegati a vulnerabilita critiche/alte confermate e pertinenti non risolte bloccano la distribuzione, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
   - [.github/workflows/ci.yml#L1-L25](../.github/workflows/ci.yml#L1-L25)
   - [docs/IMPLEMENTATION_EVIDENCE.json#L1-L25](../docs/IMPLEMENTATION_EVIDENCE.json#L1-L25)
@@ -2395,6 +2379,35 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/html5-http.py#L1-L20](../tests/html5-http.py#L1-L20)
   - [tests/video-http.py#L1-L20](../tests/video-http.py#L1-L20)
   - [docs/CLOUDFLARE_STREAM.md#fallback pubblico](../docs/CLOUDFLARE_STREAM.md)
+- `SECDEV-06/criterion_01` — Segreti e dati. Gestione segreti e dati nel perimetro 1.0.0: risoluzione server a namespace limitato, form nativo con filtro prima della persistenza, errori pubblici minimizzati, export privacy a whitelist e scansione sorgenti/ZIP. La nuova regressione usa il manifest Joomla installato; AC-115 con provider e log hosting reali resta separato.
+  - [libraries/jlms/src/Security/EnvironmentSecretProvider.php#filterReference](../libraries/jlms/src/Security/EnvironmentSecretProvider.php)
+  - [plugins/jlmsvideo/cloudflarestream/src/Filter/SecretreferenceFilter.php#L1-L28](../plugins/jlmsvideo/cloudflarestream/src/Filter/SecretreferenceFilter.php#L1-L28)
+  - [tests/joomla-cloudflare.php#SECDEV-06 native Joomla configuration form rejects literal secrets before persistence](../tests/joomla-cloudflare.php)
+  - [tests/sec-p2-p3-guard.py#L1-L25](../tests/sec-p2-p3-guard.py#L1-L25)
+  - [tests/sec-p2-package-scan.py#L1-L25](../tests/sec-p2-package-scan.py#L1-L25)
+- `SECDEV-06/criterion_02` — SecretProvider/configurazione server protetta, chiavi separate dal database ove necessarie, nessun segreto nei form lezione, DTO, export, log o pacchetti. Credenziali Stream risolte a ogni richiesta, entrambe le interfacce limitate a JLMS_SECRET_, rifiuto di credenziali letterali nel form nativo, descriptor senza segreto amministrativo, errori senza risposta remota, export privacy a whitelist, scansione dei 12 costituenti. La chiave dello storage gestito deriva dal secret Joomla esterno al DB; storage esterno e MP4 in chiaro richiedono root privata. Rotazione e revoca delle credenziali reali, configurazione backup e log restano AC-115; valori errati preesistenti vanno sostituiti e ruotati.
+  - [component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L20](../component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L20)
+  - [libraries/jlms/src/Security/EnvironmentSecretProvider.php#L1-L35](../libraries/jlms/src/Security/EnvironmentSecretProvider.php#L1-L35)
+  - [plugins/jlmsvideo/cloudflarestream/cloudflarestream.xml#L1-L11](../plugins/jlmsvideo/cloudflarestream/cloudflarestream.xml#L1-L11)
+  - [tests/cloudflare.php#same resolver sees rotation](../tests/cloudflare.php)
+  - [tests/joomla-cloudflare.php#SECDEV-06 native Joomla configuration form rejects literal secrets before persistence](../tests/joomla-cloudflare.php)
+  - [tests/sec-p1-cross-surface-gate.py#L1-L25](../tests/sec-p1-cross-surface-gate.py#L1-L25)
+  - [tests/sec-p2-package-scan.py#L1-L25](../tests/sec-p2-package-scan.py#L1-L25)
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#encryptionKey](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#onPrivacyExportRequest](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php)
+- `SECDEV-06/criterion_03` — Primitive crittografiche sicure mantenute, cache personale corretta, risposte quiz non anticipate e nessuna crittografia proprietaria improvvisata. Storage managed AES-256-GCM via OpenSSL, chiave derivata HKDF SHA-256 e nonce random_bytes, digest verificato, rifiuto della manomissione; primitive native PHP per token e HMAC, nessuna firma proprietaria. Gate cache privata e test HTTP con ruoli, quiz attivo senza risposte corrette e feedback soltanto autorizzato. Chiave/backup e proxy dell'hosting restano collaudo AC-115; nessuna garanzia di cifratura a riposo dello storage esterno in chiaro.
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#encryptionKey](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [docs/TECHNICAL_REFERENCE_1.0.0.md#Storage protetto e primitive crittografiche](../docs/TECHNICAL_REFERENCE_1.0.0.md)
+  - [tests/materials-http.py#Managed private file is encrypted and begins with a direct-request guard](../tests/materials-http.py)
+  - [tests/secdev02-core21-task-matrix.py#L1-L25](../tests/secdev02-core21-task-matrix.py#L1-L25)
+  - [tests/quiz-attempts-http.py#Start returns public snapshots only](../tests/quiz-attempts-http.py)
+  - [tests/quiz-review-http.py#Learner receives neither internal reasons nor invalidated grading feedback](../tests/quiz-review-http.py)
+- `SECDEV-06/criterion_04` — Un normale campo password del form non viene considerato automaticamente cifratura a riposo. La configurazione del provider accetta riferimenti e non password/token; la risoluzione avviene dal processo server. La documentazione distingue esplicitamente cifratura AEAD dello storage gestito da protezione ACL/root privata e valori a riposo in chiaro, senza attribuire cifratura ai campi password. Verifica delle configurazioni effettive separata.
+  - [plugins/jlmsvideo/cloudflarestream/cloudflarestream.xml#L1-L11](../plugins/jlmsvideo/cloudflarestream/cloudflarestream.xml#L1-L11)
+  - [plugins/jlmsvideo/cloudflarestream/src/Filter/SecretreferenceFilter.php#L1-L28](../plugins/jlmsvideo/cloudflarestream/src/Filter/SecretreferenceFilter.php#L1-L28)
+  - [docs/CLOUDFLARE_STREAM.md#Configurazione](../docs/CLOUDFLARE_STREAM.md)
+  - [docs/TECHNICAL_REFERENCE_1.0.0.md#Storage protetto e primitive crittografiche](../docs/TECHNICAL_REFERENCE_1.0.0.md)
+  - [tests/joomla-cloudflare.php#SECDEV-06 native Joomla configuration form rejects literal secrets before persistence](../tests/joomla-cloudflare.php)
 - `SECDEV-07/criterion_01` — Processo verificabile. Il processo di security assurance applicativa è ora verificabile: 10 controlli minaccia-sorgente-test-runner-limiti e 4 gap espliciti sono inventariati; il preflight CI ne controlla la completezza, la presenza dei test nei runner e il rifiuto di prove e rischi omessi tramite fixture negative. La PR #854 è stata integrata con CI 4/4 verde (run 44906074041) e gate CSV verde (run 44906074069). Sono distinti il criterio 02 (stile/SAST/SCA completi ancora mancanti), i criteri 04-05 non verificabili, l'accettazione manuale e i release blocker esterni.
   - [docs/SECDEV_07_ASSURANCE_PROCESS_1.0.0.md#SECDEV-07](../docs/SECDEV_07_ASSURANCE_PROCESS_1.0.0.md)
   - [docs/SECDEV_07_SECURITY_ASSURANCE_1.0.0.json#"controls"](../docs/SECDEV_07_SECURITY_ASSURANCE_1.0.0.json)
