@@ -27,9 +27,13 @@ def client():return build_opener(HTTPCookieProcessor(CookieJar()))
 verify_rendered_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify_rendered']
 def request(http,path,fields=None,expected=200):
  try:
-  with http.open(urljoin(base,path),data=None if fields is None else urlencode(fields).encode(),timeout=20) as r:status=r.status;url=r.geturl();body=r.read().decode('utf-8')
- except HTTPError as error:status=error.code;url=error.geturl();body=error.read().decode('utf-8',errors='replace')
+  with http.open(urljoin(base,path),data=None if fields is None else urlencode(fields).encode(),timeout=20) as r:status=r.status;url=r.geturl();headers=r.headers;body=r.read().decode('utf-8')
+ except HTTPError as error:status=error.code;url=error.geturl();headers=error.headers;body=error.read().decode('utf-8',errors='replace')
  if status!=expected:raise RuntimeError('HTTP '+str(status)+' expected '+str(expected)+' for '+path+'; '+re.sub(r'<[^>]+>',' ',body)[-3000:])
+ # PVD-04: actual HTTP headers, including rejected requests, not only queued headers.
+ if re.search(r'(?:[?&])task=video(?:\.|%2E)(?:playback|save|renew|close)(?:&|$)',path,re.I):
+  directives={part.strip().lower() for value in headers.get_all('Cache-Control',[]) for part in value.split(',')}
+  expect({'private','no-store'} <= directives and 'public' not in directives,'PVD-04 private no-store video response: '+path)
  if status == 200 and '/administrator/' not in url:
   verify_rendered_dom(body)
  return url,body
@@ -102,6 +106,7 @@ try:
  video_error(consent_denied,'COM_JLMS_VIDEO_CONSENT_REQUIRED')
  _,body=request(student,options['urls']['playback'],fields);grant=json.loads(body)['data']
  expect(grant['provider']=='youtube' and grant['options']['reference']=='dQw4w9WgXcQ','Authorised consent POST returns safe playback descriptor')
+ expect(set(grant)=={'tracking','session_id','source_revision','next_sequence','resume_ms','lesson_completed','duration_ms','provider','options','expires_at'},'PVD-04 exact public playback envelope')
  other=client();login(other,'cilearnerother')
  request(other,options['urls']['playback'],fields,expected=403) # CSRF is bound to the authenticated session.
  save=fields|{'session_id':grant['session_id'],'source_revision':grant['source_revision'],'sequence':'1','duration_ms':'10000','events_json':'[]'}
