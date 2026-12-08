@@ -128,6 +128,28 @@ try {
  assert.equal(await noJs.locator('#jlms-classroom-outline').isVisible(),true);checks++;
  assert.equal(await noJs.locator('#jlms-classroom-outline-toggle').isVisible(),false);checks++;
  await noJs.close();
+ // ACC-01: exercise the actual native TextTrack and VTTCue API in Chromium.
+ const captionsPage=await browser.newPage();
+ try {
+  await captionsPage.setContent('<video controls></video>');
+  const playerSource=await readFile(new URL('../plugins/jlmsvideo/html5/media/js/player.js',import.meta.url),'utf8');
+  const playerUrl='data:text/javascript;base64,'+Buffer.from(playerSource).toString('base64');
+  const result=await captionsPage.evaluate(async url=>{
+   const {addLocalCaptions}=await import(url);
+   const video=document.querySelector('video');
+   const installed=addLocalCaptions(video,JSON.stringify({language:'it',cues:[
+    {start_ms:1000,end_ms:3000,text:'Voce & suono <testo>'}
+   ]}));
+   const track=video.textTracks[0];
+   const initiallyDisabled=track.mode==='disabled';
+   track.mode='showing';
+   const cue=track.cues[0];
+   return {installed,initiallyDisabled,mode:track.mode,language:track.language,kind:track.kind,
+    start:cue.startTime,end:cue.endTime,text:cue.getCueAsHTML().textContent,requests:performance.getEntriesByType('resource').filter(entry=>entry.name.endsWith('.vtt')).length};
+  },playerUrl);
+  assert.deepEqual(result,{installed:true,initiallyDisabled:true,mode:'showing',language:'it',kind:'captions',
+   start:1,end:3,text:'Voce & suono <testo>',requests:0});checks++;
+ } finally {await captionsPage.close();}
  await verifyFrontendVisual(browser);
  console.log(JSON.stringify({curriculum_browser_checks:checks,status:'passed',scope:'controlled desktop/mobile viewport fixture; not Joomla visual acceptance'}));
 } finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}
