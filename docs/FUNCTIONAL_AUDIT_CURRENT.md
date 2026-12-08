@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **724**.
+- Implementati: **727**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **103**.
+- Esaminati con esito non verificabile: **100**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -201,18 +201,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/PathwayProgress.php#L1-L40](../component/administrator/src/Application/PathwayProgress.php#L1-L40)
   - [component/administrator/src/Application/PathwayService.php#L1-L40](../component/administrator/src/Application/PathwayService.php#L1-L40)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `DAT-08/criterion_01` — Configurazione sicura. Le guide documentano configurazioni conservative e storage privato; la verifica end-to-end di tutte le scelte sicure d'installazione per ogni hosting non è attestata.
-  - [docs/MATERIALS.md#L3-L5](../docs/MATERIALS.md#L3-L5)
-  - [docs/VIDEO.md#L11-L13](../docs/VIDEO.md#L11-L13)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17)
-- `DAT-08/criterion_02` — Alla prima installazione componenti/provider non configurati rimangono disabilitati, senza credenziali dimostrative né contenuti pubblicati automaticamente. Provider esterni e task richiedono configurazione esplicita e non inseriscono credenziali dimostrative; la prima installazione sicura di ogni plugin e contenuto non è stata provata integralmente.
-  - [docs/VIDEO.md#L11-L13](../docs/VIDEO.md#L11-L13)
-  - [docs/QUIZ_RUNTIME.md#L48-L52](../docs/QUIZ_RUNTIME.md#L48-L52)
-  - [component/script.php#L1-L25](../component/script.php#L1-L25)
-- `DAT-08/criterion_03` — Impostare lingua fallback, contatto supporto, storage riservato e task. Lingua, contatto, storage e task dipendono anche dalla configurazione del sito; non è documentata una prova completa d'installazione che imposti e verifichi ogni parametro richiesto.
-  - [docs/MATERIALS.md#L3-L5](../docs/MATERIALS.md#L3-L5)
-  - [docs/MAIL_SCHEDULER_SETUP.md#L27-L35](../docs/MAIL_SCHEDULER_SETUP.md#L27-L35)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17)
 - `REL-01/criterion_03` — Nessun caso obbligatorio lasciato senza esito. Il registro frontend contiene scenari obbligatori con stato da eseguire. Occorrono esiti della build candidata anche per il gate di sicurezza e gli altri casi di accettazione.
   - [docs/FRONTEND_FE12_ACCEPTANCE.md#Stato iniziale](../docs/FRONTEND_FE12_ACCEPTANCE.md)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#Regole di esecuzione](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md)
@@ -2069,17 +2057,41 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Model/CourseModel.php#public function duplicate](../component/administrator/src/Model/CourseModel.php)
   - [component/administrator/src/Application/CourseVersionCopy.php#public function copy](../component/administrator/src/Application/CourseVersionCopy.php)
   - [component/administrator/src/Application/CourseVersionCopy.php#private function nodes](../component/administrator/src/Application/CourseVersionCopy.php)
-- `DAT-04/criterion_01` — Validare provider e formato della sorgente prima della pubblicazione. Prima della pubblicazione, il servizio valida provider, sorgente e formato; gli upload materiali validano MIME, limiti e stato di scansione.
-  - [docs/MATERIALS.md#L32-L36](../docs/MATERIALS.md#L32-L36)
-  - [component/administrator/src/Application/MaterialService.php#L1-L25](../component/administrator/src/Application/MaterialService.php#L1-L25)
-  - [tests/material-policy.php#L1-L25](../tests/material-policy.php#L1-L25)
-- `DAT-04/criterion_02` — Validare percorsi, MIME e dimensioni upload dei materiali core. L’upload accetta soltanto file ricevuti da PHP. Lo storage verifica limite e tipo del file, rifiuta sorgenti non regolari o link e genera la chiave di storage indipendentemente dal nome in input.
+- `DAT-04/criterion_01` — Validare provider e formato della sorgente prima della pubblicazione. Provider e formati sono verificati nel contratto degli adapter e nei controlli pre-pubblicazione; file materiali e MP4 passano per le policy dedicate.
+  - [docs/DAT_04_08_RECONCILIATION_2026-12-08.md#DAT-04 — risorse](../docs/DAT_04_08_RECONCILIATION_2026-12-08.md)
+  - [component/administrator/src/Infrastructure/MaterialFilePolicy.php#public static function inspect](../component/administrator/src/Infrastructure/MaterialFilePolicy.php)
+  - [component/administrator/src/Infrastructure/VideoFilePolicy.php#public static function inspect](../component/administrator/src/Infrastructure/VideoFilePolicy.php)
+  - [tests/html5-http.py#command('delivery','disabled')](../tests/html5-http.py)
+- `DAT-04/criterion_02` — Validare percorsi, MIME e dimensioni upload dei materiali core. Il limite effettivo è il minimo delle soglie applicative e PHP; l'upload valida file temporaneo, MIME e nome, e lo storage genera chiavi private. I massimali distinti sono verificati anche sul package installato.
   - [component/administrator/src/Application/MaterialService.php#is_uploaded_file](../component/administrator/src/Application/MaterialService.php)
-  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#MaterialFilePolicy::inspect](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
-- `DAT-04/criterion_03` — Gli errori di risorse/provider sono espliciti e non producono accesso pubblico accidentale. Gli errori di storage/provider sono espliciti e il flusso si chiude in modo sicuro senza rendere pubblici asset o link di ripiego.
-  - [docs/MATERIALS.md#L23-L29](../docs/MATERIALS.md#L23-L29)
-  - [component/administrator/src/Application/MaterialService.php#L389-L444](../component/administrator/src/Application/MaterialService.php#L389-L444)
-  - [tests/material-policy.php#L1-L25](../tests/material-policy.php#L1-L25)
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function limit()](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [component/administrator/src/Infrastructure/ProtectedVideoStorage.php#public function limit()](../component/administrator/src/Infrastructure/ProtectedVideoStorage.php)
+  - [tests/pbase04-fresh.php#DAT-04: unexpected upload default](../tests/pbase04-fresh.php)
+  - [tests/materials-http.py#Real ClamAV EICAR signature blocks asset](../tests/materials-http.py)
+- `DAT-04/criterion_03` — Gli errori di risorse/provider sono espliciti e non producono accesso pubblico accidentale. Download e preflight MP4 falliscono in modo chiuso; scanner obbligatorio e provider non disponibili non rendono pubblici i file. Il collaudo hosting reale è separato.
+  - [docs/DAT_04_08_RECONCILIATION_2026-12-08.md#criterion_03](../docs/DAT_04_08_RECONCILIATION_2026-12-08.md)
+  - [component/administrator/src/Application/MaterialService.php#public function download](../component/administrator/src/Application/MaterialService.php)
+  - [component/administrator/src/Infrastructure/ProtectedVideoStorage.php#COM_JLMS_STORAGE_UNAVAILABLE](../component/administrator/src/Infrastructure/ProtectedVideoStorage.php)
+  - [tests/materials-http.py#Real ClamAV EICAR signature blocks asset](../tests/materials-http.py)
+  - [tests/html5-http.py#command('delivery','disabled')](../tests/html5-http.py)
+- `DAT-08/criterion_01` — Configurazione sicura. Configurazioni iniziali conservative e diagnostica read-only di storage, provider, scanner, task e impostazioni native; i test controllano le scelte sul pacchetto installato, senza attestare l'hosting reale.
+  - [docs/DAT_04_08_RECONCILIATION_2026-12-08.md#DAT-08 — configurazione sicura](../docs/DAT_04_08_RECONCILIATION_2026-12-08.md)
+  - [component/administrator/src/Application/ConfigurationDiagnostics.php#public static function siteSettings](../component/administrator/src/Application/ConfigurationDiagnostics.php)
+  - [tests/doc07-configuration-diagnostics.php#DAT-08: native site readiness](../tests/doc07-configuration-diagnostics.php)
+  - [tests/pbase04-fresh.php#DAT-08: unsafe clean component default](../tests/pbase04-fresh.php)
+- `DAT-08/criterion_02` — Alla prima installazione componenti/provider non configurati rimangono disabilitati, senza credenziali dimostrative né contenuti pubblicati automaticamente. L'installazione pulita contiene i quattro provider con playback spento, nessun segreto dimostrativo o dato didattico, e il solo task email preconfigurato disabilitato.
+  - [tests/pbase04-fresh.php#PBASE-04: unsafe clean provider default](../tests/pbase04-fresh.php)
+  - [tests/pbase04-fresh.php#DAT-08: installation created unexpected records](../tests/pbase04-fresh.php)
+  - [tests/pbase04-fresh.php#JOO-04: clean installation must seed only the disabled email task](../tests/pbase04-fresh.php)
+  - [docs/PBASE04_PROVIDER_LIFECYCLE.md#tests/joomla-provider-lifecycle.php](../docs/PBASE04_PROVIDER_LIFECYCLE.md)
+- `DAT-08/criterion_03` — Impostare lingua fallback, contatto supporto, storage riservato e task. Fallback lingua nativo del sito, contatto mailfrom valido o vuoto, diagnostica senza esposizione dei valori; storage e task seguono le policy esistenti. Sono distinti la configurazione reale e il collaudo SMTP/hosting.
+  - [component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php#public static function locale](../component/administrator/src/Infrastructure/MailTemplateLanguageFactory.php)
+  - [component/administrator/src/Infrastructure/MailTemplateContext.php#'CONTACT_EMAIL' => $contact](../component/administrator/src/Infrastructure/MailTemplateContext.php)
+  - [component/administrator/src/Application/ConfigurationDiagnostics.php#public static function siteSettings](../component/administrator/src/Application/ConfigurationDiagnostics.php)
+  - [tests/joomla-associations.php#DAT-08: native site fallback](../tests/joomla-associations.php)
+  - [tests/doc07-configuration-diagnostics.php#DAT-08: native site readiness](../tests/doc07-configuration-diagnostics.php)
+  - [docs/MAIL_SCHEDULER_SETUP.md#jlms.materials.cleanup](../docs/MAIL_SCHEDULER_SETUP.md)
+  - [docs/DAT_04_08_RECONCILIATION_2026-12-08.md#criterion_03](../docs/DAT_04_08_RECONCILIATION_2026-12-08.md)
 - `DAT-08/criterion_04` — i corsi senza test o attestato non richiedono parametri di funzioni disattivate. Corsi senza quiz o attestato non richiedono l'attivazione di quelle funzioni opzionali; i gate sono applicati alla pubblicazione soltanto quando la funzione è selezionata.
   - [docs/QUIZ_RUNTIME.md#L3-L7](../docs/QUIZ_RUNTIME.md#L3-L7)
   - [docs/CERTIFICATES_1.0.0.md#L20-L22](../docs/CERTIFICATES_1.0.0.md#L20-L22)
