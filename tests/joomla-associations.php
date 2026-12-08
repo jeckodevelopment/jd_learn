@@ -82,6 +82,26 @@ $factory = $component->getMVCFactory();
 // for both locales, including alternating recipients within the same process.
 $mailDefaults = \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller::class;
 $mailLanguage = \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateLanguageFactory::class;
+// DAT-08: explicit recipient/course locales remain unchanged; unspecified
+// locales use the native site default instead of the current application locale.
+$languageParams = \Joomla\CMS\Component\ComponentHelper::getParams('com_languages');
+$originalSiteLanguage = $languageParams->get('site');
+try {
+    $languageParams->set('site', 'en-GB');
+    if (
+        $mailLanguage::locale('*') !== 'en-GB'
+        || $mailLanguage::locale('') !== 'en-GB'
+        || $mailLanguage::locale('it-IT') !== 'it-IT'
+    ) {
+        throw new \RuntimeException('DAT-08: native site fallback or explicit locale changed.');
+    }
+    $languageParams->set('site', 'not-a-language');
+    if ($mailLanguage::locale('*') !== 'en-GB') {
+        throw new \RuntimeException('DAT-08: invalid site fallback must resolve to English.');
+    }
+} finally {
+    $languageParams->set('site', $originalSiteLanguage);
+}
 $definitions = (new \ReflectionMethod($mailDefaults, 'definitions'))->invoke(null);
 foreach (['it-IT', 'en-GB', 'it-IT'] as $locale) {
     foreach ($definitions as $id => [$subject, $body, $tags, $html]) {
