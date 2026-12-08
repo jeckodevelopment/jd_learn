@@ -4,6 +4,8 @@
 
 - SEC-P4 (PR #1343 candidata): regressione Chromium desktop/mobile per consenso provider e inventario dinamico controllato, guide IT/EN e piano di collaudo. Nessun cambio runtime, migrazione o incremento SemVer.
 
+- SEC-P5 (candidata): decisione NO-GO motivata, gate di approvazione della pubblicazione stabile vincolato a commit/ZIP/evidenza candidata e test sintetici fail-closed. Nessun cambio runtime o incremento SemVer.
+
 ## 0.74.1-dev — SECDEV-04/05 (PR #1339 candidata)
 
 - PATCH compatibile: identificatore Stream canonico obbligatorio al confine API prima di credenziali e rete; gate plugin/task contro sostituzione identità e modifica gruppi. Riconciliazione software 10/10; collaudo manuale separato. Nessuna migrazione schema.
