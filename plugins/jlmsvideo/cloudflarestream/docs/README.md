@@ -47,3 +47,7 @@ Le impostazioni di cache e timeout sono limiti configurativi, non SLA o misure d
 ## Protezioni di fruizione EDGE-12/14
 
 I grant sono verificati rispetto al provider richiesto e alla revisione della sorgente. Stream richiede una scadenza esplicita compatibile con il termine di accesso; un claim `downloadable` presente deve essere esattamente `false` (anche `null` è rifiutato). A ogni rinnovo vengono ricontrollate autorizzazione e protezione remota. Un provider mancante, disabilitato o non conforme non consente fallback pubblico, nuove sessioni, avanzamento o completamento implicito. I test automatizzati usano un provider simulato; il collaudo con Stream reale rimane distinto.
+
+## Confine API SECDEV-05
+
+Il confine API accetta soltanto l'identificativo video canonico di 32 caratteri esadecimali minuscoli. Gli URL riconosciuti in authoring vengono normalizzati prima del salvataggio; un riferimento non canonico in un oggetto runtime viene rifiutato prima di risolvere credenziali o effettuare richieste. Nessun ripiego pubblico.

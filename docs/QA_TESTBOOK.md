@@ -1,3 +1,7 @@
+## SECDEV-04/05 — PR #1339 (0.74.1-dev)
+
+Stato: In attesa. AC-113: provare ruoli/oggetti distinti, token senza ACL, revoca e replay; verificare assenza di mutazioni dopo diniego. AC-114: verificare MIME/limiti, scanner reale, root privata, GET/HEAD/Range, provider reale con errore e ripresa autorizzata senza fallback pubblico. Nessun esito manuale anticipato.
+
 ## PVD-01/02/03 — PR #1335
 
 Stato: In attesa. AC-97/98: installare il package, verificare quattro plugin jlmsvideo, abilitazione e configurazione distinte. AC-99: iscriversi a un corso con quattro lezioni video; avviare, mettere in pausa, attendere un salvataggio e riprendere. Verificare assenza di messaggi di stato ordinari, progresso confermato, errore di sorgente con avviso funzionale senza dettagli SDK, revoca del consenso, cambio lezione e completamento server. Provare IT/EN. Nessun esito manuale anticipato.

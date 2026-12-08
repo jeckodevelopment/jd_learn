@@ -1,3 +1,7 @@
+## 0.74.1-dev — SECDEV-04/05 (PR #1339 candidata)
+
+- PATCH compatibile: identificatore Stream canonico obbligatorio al confine API prima di credenziali e rete; gate plugin/task contro sostituzione identità e modifica gruppi. Riconciliazione software 10/10; collaudo manuale separato. Nessuna migrazione schema.
+
 ## 0.74.0-dev — PRI-01/02/03 (PR #1337 candidata)
 
 - MINOR compatibile: impostazioni distinte di revisione retention e anteprima amministrativa aggregata, motivi specifici di blocco Privacy, metadati operativi esportati e bridge CMP fail-closed in aula/editor. Nessuna migrazione o cancellazione automatica per anzianità; collaudo manuale separato.
