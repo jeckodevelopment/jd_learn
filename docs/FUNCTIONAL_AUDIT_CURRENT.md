@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **762**.
+- Implementati: **764**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **66**.
+- Esaminati con esito non verificabile: **64**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -258,11 +258,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/TROUBLESHOOTING.md#FAQ](../docs/TROUBLESHOOTING.md)
   - [docs/TROUBLESHOOTING.md#CI, installazione e aggiornamento](../docs/TROUBLESHOOTING.md)
   - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
-- `SEC-P4/criterion_02` — Integrazione CMP/consenso dei provider video verificata. Il codice ha un bridge e la guida spiega il collegamento. Il gate richiede un esito con CMP effettiva e provider reali.
-  - [docs/PRIVACY_COOKIES.md#Configurazione del consenso video](../docs/PRIVACY_COOKIES.md)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#SEC-P4](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md)
-- `SEC-P4/criterion_03` — Scansioni browser per richieste e storage pre-consenso. Il piano elenca le misure pre/post consenso e dopo revoca. Gli esiti delle scansioni browser reali non sono documentati nell’inventario preliminare.
-  - [docs/PRIVACY_COOKIES.md#Piano di verifica obbligatorio](../docs/PRIVACY_COOKIES.md)
 - `SEC-P5/criterion_04` — Decisione go/no-go motivata e registrata. Il gate finale prevede una decisione motivata legata alla build e ai risultati. La procedura di release è predisposta e la separata decisione go/no-go resta da registrare.
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#go/no-go](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md)
   - [docs/RELEASE_PROCEDURE.md#gate IMP-10](../docs/RELEASE_PROCEDURE.md)
@@ -2629,15 +2624,33 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-smoke.php#// Immutable audit attribution](../tests/joomla-smoke.php)
   - [tests/sec-p2-p3-guard.py#dependency_guard =](../tests/sec-p2-p3-guard.py)
   - [docs/QA_TESTBOOK.md#SEC-P3](../docs/QA_TESTBOOK.md)
-- `SEC-P4/criterion_01` — Inventario di cookie e storage locali del frontend e dei player. L'inventario statico bilingue ora include entrambe le chiavi first-party effettivamente usate dai player (velocità e lingua caption) con scopo, durata e valutazione consenso distinta. Il test automatico in CI blocca nuove chiamate dirette localStorage non inventariate. I cookie SDK e le scansioni in browser reale restano verifiche separate SEC-P4/criterion_02 e /criterion_03.
+- `SEC-P4/criterion_01` — Inventario di cookie e storage locali del frontend e dei player. Inventario bilingue delle due chiavi Web Storage, scopo e durata, gate fail-closed sulle chiavi e sui sink di rete. La prova Chromium candidata usa contesti isolati e rileva anche cookie, sessionStorage, IndexedDB e Cache Storage. Gli SDK e i cookie dell'installazione effettiva restano accettazione ambientale.
   - [docs/PRIVACY_COOKIES.md#jdlearn.video.language.v1](../docs/PRIVACY_COOKIES.md)
   - [docs/PRIVACY_COOKIES_EN.md#jdlearn.video.language.v1](../docs/PRIVACY_COOKIES_EN.md)
   - [tests/privacy-storage-inventory.py#EXPECTED](../tests/privacy-storage-inventory.py)
   - [component/media/js/video.js#jdlearn.video.language.v1](../component/media/js/video.js)
-- `SEC-P4/criterion_04` — Guida amministrativa privacy in IT/EN. È disponibile una guida amministrativa in inglese con inventario, procedura CMP, comportamento pre/post consenso, revoca, scansione e manutenzione, collegata alla guida italiana. La completezza editoriale IT/EN non certifica l'integrazione con una CMP né le verifiche live, mantenute come criteri non verificabili.
+  - [tests/sec-p4-browser.mjs#async function snapshot(page)](../tests/sec-p4-browser.mjs)
+- `SEC-P4/criterion_02` — Integrazione CMP/consenso dei provider video verificata. Contratto software CMP per provider con fail-closed e policy blocked; prove client di aula e anteprima e nuova regressione Chromium candidata con moduli reali, SDK/iframe intercettati, autorizzazione, revoca e nuova autorizzazione. La CI completa deve confermare la candidata; il collegamento alla CMP reale e il comportamento del provider sul sito rimangono accettazione ambientale.
+  - [component/media/js/video.js#allowed()](../component/media/js/video.js)
+  - [tests/video-player.mjs#malformed, throwing and non-boolean CMP results fail closed](../tests/video-player.mjs)
+  - [tests/video-metadata.mjs#host.JlmsConsent=bridge](../tests/video-metadata.mjs)
+  - [tests/sec-p4-browser.mjs#blocked policy overrides consent](../tests/sec-p4-browser.mjs)
+  - [tests/sec-p4-browser.mjs#permission can be restored](../tests/sec-p4-browser.mjs)
+  - [tests/curriculum-browser.mjs#await verifyPrivacyBrowser(browser)](../tests/curriculum-browser.mjs)
+  - [docs/SEC_P4_RECONCILIATION_2026-12-08.md#Accettazione ambientale non eseguita](../docs/SEC_P4_RECONCILIATION_2026-12-08.md)
+- `SEC-P4/criterion_03` — Scansioni browser per richieste e storage pre-consenso. Nuova scansione automatica candidata in Chromium reale, su contesti desktop/mobile per i tre provider esterni: intercetta tutte le richieste, controlla assenza di grant/iframe/traffico esterno e accessi Web Storage prima del consenso, rileva cookie e storage, verifica avvio e revoca. Risposte SDK/iframe simulate; le scansioni effettive Joomla, CMP e SDK reali restano collaudo ambientale obbligatorio per il rilascio.
+  - [tests/sec-p4-browser.mjs#async function snapshot(page)](../tests/sec-p4-browser.mjs)
+  - [tests/sec-p4-browser.mjs#no third-party request in](../tests/sec-p4-browser.mjs)
+  - [tests/sec-p4-browser.mjs#no storage access in](../tests/sec-p4-browser.mjs)
+  - [tests/sec-p4-browser.mjs#no new launch after revocation](../tests/sec-p4-browser.mjs)
+  - [tests/curriculum-browser.mjs#await verifyPrivacyBrowser(browser)](../tests/curriculum-browser.mjs)
+  - [tests/privacy-storage-inventory.py#EXPECTED_NETWORK](../tests/privacy-storage-inventory.py)
+  - [docs/PRIVACY_COOKIES.md#SEC-P4 — regressione automatica Chromium](../docs/PRIVACY_COOKIES.md)
+- `SEC-P4/criterion_04` — Guida amministrativa privacy in IT/EN. Guide amministrative italiana e inglese collegate, con inventario, configurazione CMP, scansioni pre/post consenso, revoca e manutenzione. Aggiornate con limiti espliciti della regressione Chromium; nessuna certificazione legale o di integrazione del sito effettivo.
   - [docs/PRIVACY_COOKIES.md#guida amministrativa inglese](../docs/PRIVACY_COOKIES.md)
   - [docs/PRIVACY_COOKIES_EN.md#Configure the CMP bridge](../docs/PRIVACY_COOKIES_EN.md)
   - [docs/PRIVACY_COOKIES_EN.md#Mandatory pre-release verification](../docs/PRIVACY_COOKIES_EN.md)
+  - [docs/PRIVACY_COOKIES_EN.md#SEC-P4 — automated Chromium regression](../docs/PRIVACY_COOKIES_EN.md)
 - `SEC-P5/criterion_01` — Test negativi end-to-end pertinenti alla release candidate. Cinque aree E2E negative sono collegate alla matrice CI Joomla e protette da un gate fail-closed che controlla comandi e asserzioni. La CI #4693 sul commit candidato è verde per PHP 8.3/MySQL 8.4, PHP 8.4/MariaDB 10.6 e Chromium. Questo attesta solo le fixture controllate; non attesta penetration testing, hosting o accettazione manuale.
   - [docs/SEC_P5_NEGATIVE_E2E_1.0.0.json#roster-authorization](../docs/SEC_P5_NEGATIVE_E2E_1.0.0.json)
   - [tests/sec-p5-negative-e2e.py#inspect(manifest, workflow](../tests/sec-p5-negative-e2e.py)
