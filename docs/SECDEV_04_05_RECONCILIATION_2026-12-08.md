@@ -1,15 +1,29 @@
-# SECDEV-04 e SECDEV-05 — verifica implementativa 1.0.0
+# SECDEV-04 e SECDEV-05 — riconciliazione implementativa 1.0.0
 
-Bozza di lavoro. Nessuna chiusura o promozione del registro funzionale prima della ricognizione completa e della CI candidata.
+PR #1339, candidata 0.74.1-dev. La revisione riguarda i confini software distribuiti, non un test di penetrazione o l'accettazione dell'installazione reale. La CI completa deve confermare il candidato.
 
-## Identità, autorizzazioni e richieste (SECDEV-04)
+## SECDEV-04 — identità, autorizzazioni e richieste
 
-Il registro HTTP-01–06 e la matrice ACL-DET-04 costituiscono la base della verifica. Il gate SEC-P1 dei dieci plugin distribuiti rifiuta ora chiamate esplicite di sostituzione identità e modifica gruppi Joomla nelle classi Extension. Questo controllo strutturale non è una dimostrazione di assenza di ogni elevazione indiretta. Verificare anche i servizi delegati, i task Scheduler e gli endpoint con controlli parent/owner, CSRF, metodo, concorrenza e replay.
+| Criterio | Evidenza software |
+| --- | --- |
+| 01 | Contratti HTTP-01–06 e matrice ACL-DET-04: allowlist di controller/task, oggetti, permessi, asset e prove associate. |
+| 02 | Identità/sessione nativa e livelli Joomla; CourseEditorAccess ricarica identità e diritti e nega account bloccati, con regressioni editor e apprendimento. |
+| 03 | Matrice ACL-DET-04 e gate HTTP: 242 probe negativi documentati, impronta delle tabelle invariata dopo dinieghi, controlli per parent/owner, lock/revisioni e prove di replay nelle suite Learning, roster, quiz e video. |
+| 04 | Gate POST/token distinto dalla verifica corrente dell'attore e dello scope; test editor nativi e HTTP. |
+| 05 | Dieci Extension e quattro task Scheduler: handler limitati a routine specifiche e batch bounded, senza sostituzione di identità o assegnazione di gruppi. Nuovo gate su chiamate esplicite di elevazione nelle Extension. Non dimostra assenza di elevazione indiretta da estensioni esterne. |
 
-## File e chiamate esterne (SECDEV-05)
+## SECDEV-05 — file e chiamate esterne
 
-Il provider Cloudflare Stream usa riferimenti normalizzati in authoring; la frontiera delle richieste API verifica ora il metodo e l'identificatore canonico di 32 caratteri esadecimali prima di risolvere credenziali o invocare il trasporto. Le URL accettabili in authoring non sono identificatori canonici persistiti. I test iniettati controllano che riferimenti non canonici non provochino chiamate HTTP o risoluzione di segreti. Restano da verificare la matrice delle superfici di upload e storage, i limiti e il comportamento fail-closed delle chiamate remote.
+| Criterio | Evidenza software |
+| --- | --- |
+| 01 | Threat model SEC-P1, gate dei sink PHP, policy materiali/video, contratti provider e prove Joomla. |
+| 02 | MaterialFilePolicy verifica MIME, estensioni e archivi senza estrazione; ProtectedMaterialStorage genera chiavi casuali, rifiuta radici pubbliche configurate e protegge blob managed; ProtectedVideoStorage richiede root privata, verifica digest e non ricade nello storage pubblico. Scanner obbligatorio configurabile e prove negative MAT/HTML5. |
+| 03 | Cloudflare Stream usa l'endpoint HTTPS fisso con TLS del trasporto Joomla, redirect disabilitati e timeout 1–10 secondi. Nessun retry automatico server; retry/rinnovo esplicito del client riattraversa autorizzazione e limiti. Nuova verifica canonica prima di segreti/rete. |
+| 04 | L'inventario SEC-P1 delimita il trasporto HTTP remoto distribuito e ffprobe locale; input di authoring normalizzato in ID, mai URL server arbitrario. YouTube/Vimeo usano SDK browser. |
+| 05 | Errori provider, protezione Stream/origini/token e storage privato non consentono ripiego pubblico; player e servizi mantengono lo storico senza conferire accesso nuovo. Prove Cloudflare, HTML5 e video. |
 
-## Collaudo
+Gli URL riconosciuti in authoring vengono normalizzati, mentre la frontiera API accetta soltanto l'identificativo canonico persistito. I test verificano che riferimenti non canonici non provochino né chiamate HTTP né risoluzione di credenziali.
 
-AC-113 e AC-114 rimangono in attesa di collaudo manuale Joomla e ambientale. Nessun esito CI anticipato; la copertura strutturale e le fixture non equivalgono a penetration test o accettazione di provider/hosting reali.
+## Accettazione separata
+
+AC-113 e AC-114: collaudo con gruppi e ruoli reali, revoca in sessione, token privo di permesso, upload oltre limite e non ammessi, scanner effettivo, radici storage, alias/proxy, provider reale con errori e retry, verifica di assenza di accesso pubblico. Revisione indipendente e SEC-P5 restano separati. Nessun esito manuale o nuova certificazione attribuito.

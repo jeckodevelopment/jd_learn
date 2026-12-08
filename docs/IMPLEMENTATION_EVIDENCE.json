@@ -2,8 +2,8 @@
   "audited_at": "2026-12-07",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 89.25,
-    "development_evidence_floor_percent": 89.25,
+    "percent": 90.02,
+    "development_evidence_floor_percent": 90.02,
     "manual_acceptance_coverage_percent": 4.27,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
