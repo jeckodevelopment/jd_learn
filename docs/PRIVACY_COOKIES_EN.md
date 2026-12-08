@@ -32,3 +32,7 @@ Joomla session/authentication cookies and cookies or storage created by YouTube,
 The Italian source guide is [PRIVACY_COOKIES.md](PRIVACY_COOKIES.md). The current release gate remains **open** for real-world consent checks and browser scans.
 
 **PRI-03 (PR #1337):** the static gate also inventories explicit browser network sinks in shipped JD Learn scripts. First-party requests, the three external player adapters and local HTML5 media are the reviewed paths; JD Learn ships no third-party analytics or telemetry service. Classroom video posters are local protected materials. New sinks require review; deployed Joomla, themes, editorial content and remote SDK traffic require separate site validation.
+
+## SEC-P4 — automated Chromium regression
+
+`tests/sec-p4-browser.mjs` runs production player modules in real Chromium with a provider-specific CMP fixture and intercepted requests. For YouTube, Vimeo and Cloudflare Stream on desktop and mobile viewports it verifies no grant, external requests, iframe, Web Storage access or cookies before consent, including absent, throwing, non-boolean and other-provider permission. It verifies authorised startup, revocation and prevention of new launches. SDK and iframe responses are simulated; no real provider is contacted. Site-specific Joomla, CMP and live provider scans, including any SDK activity after revocation, remain mandatory environmental acceptance checks, not a legal classification.
