@@ -1,3 +1,8 @@
+## 0.73.25-dev — PVD-01/02/03 (PR #1335 candidata)
+
+- PATCH compatibile: player dell'aula senza notifiche ordinarie di avvio e salvataggio; errori di avvio con messaggio funzionale localizzato, senza dettagli SDK. Regressione su quattro provider e avvisi di errore; nessuna modifica a schema, ACL o calcolo del completamento.
+- Riconciliazione 17/17 criteri software PVD-01/02/03; AC-97/98/99 restano collaudo manuale separato.
+
 ## 0.73.24-dev — ACC-01 (PR #1332 candidata)
 
 - PATCH compatibile: traccia WebVTT locale opzionale, validata e versionata, cue nativi autorizzati e riesame dopo sostituzione del file MP4; avviso editoriale indipendente dalla trascrizione.
