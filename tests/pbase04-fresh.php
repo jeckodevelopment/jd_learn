@@ -38,8 +38,38 @@ foreach ($rows as $row) {
         throw new RuntimeException('PBASE-04: unsafe clean provider default: ' . $key);
     }
 }
-if ((int) $db->query("SELECT COUNT(*) FROM pbase04_jlms_lessons")->fetchColumn() !== 0) {
-    throw new RuntimeException('PBASE-04: installation created teaching content.');
+// DAT-08: the clean package must not seed courses, versions, teaching content or learner data.
+foreach (['courses', 'course_versions', 'modules', 'lessons', 'enrollments', 'attempts'] as $table) {
+    if ((int) $db->query('SELECT COUNT(*) FROM pbase04_jlms_' . $table)->fetchColumn() !== 0) {
+        throw new RuntimeException('DAT-08: installation created unexpected records in ' . $table);
+    }
+}
+$config = $db->query(
+    "SELECT params FROM pbase04_extensions WHERE type='component' AND element='com_jlms'"
+)->fetchColumn();
+if (!is_string($config)) {
+    throw new RuntimeException('DAT-08: installed component configuration missing.');
+}
+$params = json_decode($config ?: '{}', true, 32, JSON_THROW_ON_ERROR);
+foreach ([
+    'video_external_policy' => 'blocked',
+    'video_delivery_mode' => 'disabled',
+    'certificate_enabled' => '0',
+    'material_php_delivery' => '0',
+    'material_storage_root' => '',
+    'video_storage_root' => '',
+    'material_clamd_socket' => '',
+] as $key => $default) {
+    if ((string) ($params[$key] ?? $default) !== $default) {
+        throw new RuntimeException('DAT-08: unsafe clean component default: ' . $key);
+    }
+}
+$componentConfig = simplexml_load_file($root . '/administrator/components/com_jlms/config.xml');
+foreach (['material_max_mib' => '20', 'video_max_mib' => '250'] as $name => $default) {
+    $field = $componentConfig->xpath('//field[@name="' . $name . '"]');
+    if (count($field) !== 1 || (string) $field[0]['default'] !== $default) {
+        throw new RuntimeException('DAT-04: unexpected upload default: ' . $name);
+    }
 }
 if (!is_file($root . '/libraries/jlms/bootstrap.php')) {
     throw new RuntimeException('PBASE-04: shared library not installed.');
