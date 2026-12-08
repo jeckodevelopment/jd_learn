@@ -31,12 +31,13 @@ def request(http,path,fields=None,expected=200):
  except HTTPError as error:status=error.code;url=error.geturl();headers=error.headers;body=error.read().decode('utf-8',errors='replace')
  if status!=expected:raise RuntimeError('HTTP '+str(status)+' expected '+str(expected)+' for '+path+'; '+re.sub(r'<[^>]+>',' ',body)[-3000:])
  # PVD-04: actual HTTP headers, including rejected requests, not only queued headers.
- if re.search(r'(?:[?&])task=video(?:\.|%2E)(?:playback|save|renew|close)(?:&|$)',path,re.I):
+ if path in video_task_urls:
   directives={part.strip().lower() for value in headers.get_all('Cache-Control',[]) for part in value.split(',')}
   expect({'private','no-store'} <= directives and 'public' not in directives,'PVD-04 private no-store video response: '+path)
  if status == 200 and '/administrator/' not in url:
   verify_rendered_dom(body)
  return url,body
+video_task_urls=set()
 checks=0
 def expect(ok,message):
  global checks
@@ -69,6 +70,7 @@ try:
    if isinstance(data,dict) and 'com_jlms.video' in data:options=data['com_jlms.video'];break
   except json.JSONDecodeError:pass
  expect(options is not None,'Native Joomla script options contain safe player settings')
+ video_task_urls.update(options['urls'][operation] for operation in ('playback','save','renew','close'))
  fields={'enrollment_id':fixture['enrollment_id'],'lesson_id':fixture['lesson_id'],'consent':'1',options['token']:'1'}
  # CFG-03: shared public error contract, including correlation and redaction.
  error_requests=set()
