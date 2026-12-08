@@ -55,7 +55,27 @@ cfDenied(fn()=>$secrets->resolve('env:PATH'), 'COM_JLMS_VIDEO_CONFIGURATION');
 cfDenied(fn()=>$secrets->resolve('env:JLMS_SECRET_ABSENT_FIXTURE'), 'COM_JLMS_VIDEO_CONFIGURATION');
 putenv('JLMS_SECRET_CI_FIXTURE=ci-disposable-value');
 cfExpect($secrets->resolve('env:JLMS_SECRET_CI_FIXTURE') === 'ci-disposable-value', 'environment reference resolved');
+$legacySecrets = new \Jlms\Component\Jlms\Administrator\Infrastructure\EnvironmentSecretProvider();
+cfExpect($legacySecrets->get('ENV:JLMS_SECRET_CI_FIXTURE') === 'ci-disposable-value', 'legacy adapter scoped');
+putenv('JLMS_SECRET_CI_FIXTURE=ci-rotated-value');
+cfExpect($secrets->resolve('env:JLMS_SECRET_CI_FIXTURE') === 'ci-rotated-value', 'same resolver sees rotation');
+cfExpect($legacySecrets->get('ENV:JLMS_SECRET_CI_FIXTURE') === 'ci-rotated-value', 'legacy adapter sees rotation');
 putenv('JLMS_SECRET_CI_FIXTURE');
+foreach (['env:PATH', 'env:JLMS_SECRET_', 'raw-fixture-value', "env:JLMS_SECRET_CI_FIXTURE\n", ['env:PATH']] as $bad) {
+    try {
+        $secrets::filterReference($bad);
+        throw new \LogicException('Invalid secret reference accepted');
+    } catch (\RuntimeException $error) {
+        cfExpect($error->getMessage() === 'COM_JLMS_VIDEO_CONFIGURATION', 'invalid reference sanitized');
+    }
+}
+cfExpect($secrets::filterReference('') === '', 'blank reference disables configuration');
+cfExpect(
+    $secrets::filterReference('env:JLMS_SECRET_CI_FIXTURE') === 'env:JLMS_SECRET_CI_FIXTURE',
+    'configuration stores reference only'
+);
+cfDenied(fn() => $legacySecrets->get('ENV:PATH'), 'COM_JLMS_VIDEO_CONFIGURATION');
+cfDenied(fn() => $secrets->resolve('env:JLMS_SECRET_CI_FIXTURE'), 'COM_JLMS_VIDEO_CONFIGURATION');
 // SECDEV-05: author-facing URL normalization is not a transport authorization boundary.
 foreach (
     [
