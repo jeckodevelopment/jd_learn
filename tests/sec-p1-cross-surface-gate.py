@@ -77,6 +77,15 @@ cloudflare = (PLUGINS / "jlmsvideo/cloudflarestream/src/Extension/Cloudflarestre
 assert "EnvironmentSecretProvider" in cloudflare, "Cloudflare credentials must be environment references"
 assert "'follow_location' => false" in cloudflare, "Remote video transport must not follow redirects"
 assert "max(1, min(10, (int)" in cloudflare, "Remote transport timeout must be bounded"
+stream_provider = (PLUGINS / "jlmsvideo/cloudflarestream/src/Provider/Provider.php").read_text(encoding="utf-8")
+# ACL-DET-02: keep resolved credentials out of provider errors and application logs.
+assert "Never include provider response bodies, credentials or token URLs in exceptions/logs" in stream_provider
+assert "catch (\\Throwable $error)" in stream_provider and "COM_JLMS_VIDEO_PROVIDER_UNAVAILABLE" in stream_provider
+assert "static $" not in stream_provider, "Provider instances must not cache resolved credentials statically"
+public_error = (ROOT / "component/administrator/src/Application/PublicLearningError.php").read_text(encoding="utf-8")
+log_failure = public_error.split("public static function logFailure(", 1)[1].split("\n    }", 1)[0]
+assert "$error->getMessage()" not in log_failure and "$error->getTrace" not in log_failure
+assert "correlation=' . $request" in log_failure and "code=' . $key" in log_failure
 privacy = (PLUGINS / "privacy/jdlearn/src/Extension/Jdlearn.php").read_text(encoding="utf-8")
 assert "onPrivacyCanRemoveData" in privacy and "onPrivacyRemoveData" in privacy
 assert "transactionStart()" in privacy and "transactionRollback()" in privacy

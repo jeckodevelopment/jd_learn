@@ -4,15 +4,22 @@ declare(strict_types=1);
 
 function cloudflareFixture(): array
 {
-    $state = (object) ['calls' => [], 'protected' => true, 'ready' => true, 'origins' => ['school.example'],
-        'status' => 200, 'tokenMode' => 'valid', 'callback' => null, 'hls' => null];
+    $state = (object) ['calls' => [], 'secretReads' => 0, 'secretValue' => 'ci-disposable-not-a-real-secret',
+        'protected' => true, 'ready' => true, 'origins' => ['school.example'], 'status' => 200,
+        'tokenMode' => 'valid', 'callback' => null, 'hls' => null];
     $config = ['playback_enabled' => 1, 'account_id' => str_repeat('a', 32), 'playback_domain'
         => 'customer-ci.cloudflarestream.com',
         'site_host' => 'school.example', 'api_token_ref' => 'env:JLMS_SECRET_CI_STREAM', 'token_ttl_seconds'
             => 60, 'renew_before_seconds' => 20];
-    $secret = static fn (string $reference): string => 'ci-disposable-not-a-real-secret';
+    $secret = static function (string $reference) use ($state): string {
+        if ($reference !== 'env:JLMS_SECRET_CI_STREAM') {
+            throw new \DomainException('INVALID_SECRET_REFERENCE');
+        }
+        $state->secretReads++;
+        return $state->secretValue;
+    };
     $transport = static function (string $method, string $url, array $headers, ?string $body) use ($state): array {
-        $state->calls[] = ['method' => $method, 'url' => $url, 'body' => $body];
+        $state->calls[] = ['method' => $method, 'url' => $url, 'headers' => $headers, 'body' => $body];
         if ($state->callback) {
             ($state->callback)($method);
         }

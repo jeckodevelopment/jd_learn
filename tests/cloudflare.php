@@ -23,6 +23,10 @@ $context = new PlaybackContext(1, 2, 3, 'it-IT', 0, 'grant', $now);
 $metadataContext = new MetadataContext(1, 'it-IT', true);
 cfExpect(!(new Provider())->getDescriptor()->configured, 'provider closed by default');
 cfExpect($p->getDescriptor()->configured && count($state->calls) === 0, 'configuration check performs no HTTP');
+cfExpect(
+    !str_contains(json_encode($p->getDescriptor(), JSON_THROW_ON_ERROR), $state->secretValue),
+    'provider descriptor never includes the resolved API secret'
+);
 cfExpect((new Provider(
     array_replace($config, ['signing_mode' => 'local_key']),
     $secret,
@@ -117,6 +121,39 @@ foreach (
     cfDenied(fn()=>$p->fetchMetadata($source, $metadataContext), $key);
 }
 $state->status = 200;
+// ACL-DET-02: resolve the current environment value per request and redact transport failures.
+$secretReadsBeforeRequest = $state->secretReads;
+$state->secretValue = 'ci-rotated-secret-marker';
+$p->fetchMetadata($source, $metadataContext);
+cfExpect($state->secretReads > $secretReadsBeforeRequest, 'provider resolves the current secret for each request');
+cfExpect(
+    end($state->calls)['headers']['Authorization'] === 'Bearer ci-rotated-secret-marker',
+    'provider uses the newly resolved secret after rotation'
+);
+cfExpect(
+    !str_contains(json_encode($p->getDescriptor(), JSON_THROW_ON_ERROR), $state->secretValue),
+    'rotated API secret is absent from provider status'
+);
+$state->transportFailure = 'ci-transport-secret-leak-marker';
+$failureProvider = new Provider(
+    $config,
+    $secret,
+    static function () use ($state): array {
+        throw new RuntimeException($state->transportFailure);
+    }
+);
+try {
+    $failureProvider->fetchMetadata($source, $metadataContext);
+    throw new RuntimeException('Expected provider transport failure');
+} catch (RuntimeException $error) {
+    cfExpect(
+        $error->getMessage() === 'COM_JLMS_VIDEO_PROVIDER_UNAVAILABLE'
+        && !str_contains($error->getMessage(), $state->transportFailure)
+        && !str_contains($error->getMessage(), $state->secretValue),
+        'provider errors redact transport details and resolved credentials'
+    );
+}
+$state->secretValue = 'ci-disposable-not-a-real-secret';
 $grant = $p->createPlaybackDescriptor($source, $context);
 cfExpect($grant->expiresAt->getTimestamp() === $now->getTimestamp() + 60 && $grant
     ->playerOptions['renew_after_seconds'] === 40, 'bounded lifetime and early renewal');

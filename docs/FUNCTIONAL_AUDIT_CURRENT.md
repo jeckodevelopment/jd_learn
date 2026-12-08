@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **730**.
+- Implementati: **732**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **97**.
+- Esaminati con esito non verificabile: **95**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -168,14 +168,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/MAIL_SCHEDULER_SETUP.md#L27-L29](../docs/MAIL_SCHEDULER_SETUP.md#L27-L29)
   - [docs/MATERIALS.md#L23-L23](../docs/MATERIALS.md#L23-L23)
   - [docs/CLOUDFLARE_STREAM.md#L1-L25](../docs/CLOUDFLARE_STREAM.md#L1-L25)
-- `ACL-DET-02/masked_secrets` — Segreti mascherati nei form e assenti nelle risposte di consultazione. Il provider Cloudflare usa segreti lato server e dispone di test mirati; l'assenza di esposizione nei form e in tutte le risposte di consultazione richiede una review completa delle superfici core non attestata.
-  - [component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23](../component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23)
-  - [tests/cloudflare.php#L1-L30](../tests/cloudflare.php#L1-L30)
-  - [docs/CLOUDFLARE_STREAM.md#L1-L25](../docs/CLOUDFLARE_STREAM.md#L1-L25)
-- `ACL-DET-02/secret_lifecycle` — Nessuna esposizione dei segreti in cache e log delle operazioni core. I test e la documentazione coprono la gestione di credenziali provider, ma la verifica trasversale di cache, log e operazioni di tutti i servizi core resta parte del gate di sicurezza ancora aperto.
-  - [component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23](../component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23)
-  - [tests/cloudflare.php#L1-L30](../tests/cloudflare.php#L1-L30)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
 - `ACL-DET-04/permission_matrix` — Mappatura delle operazioni core a capacità e asset Joomla. I servizi e test verificano autorizzazioni Joomla in flussi specifici; non è disponibile una mappatura completa di tutte le operazioni core a capacità e asset Joomla con esiti verificati.
   - [docs/LEARNING.md#L17-L23](../docs/LEARNING.md#L17-L23)
   - [tests/joomla-learning.php#L206-L207](../tests/joomla-learning.php#L206-L207)
@@ -1259,6 +1251,18 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Model/CoursepreviewModel.php#createPlaybackDescriptor](../component/administrator/src/Model/CoursepreviewModel.php)
   - [plugins/jlmsvideo/cloudflarestream/cloudflarestream.xml#api_token_ref](../plugins/jlmsvideo/cloudflarestream/cloudflarestream.xml)
   - [plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php#EnvironmentSecretProvider](../plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php)
+- `ACL-DET-02/masked_secrets` — Segreti mascherati nei form e assenti nelle risposte di consultazione. Il token provider è risolto esclusivamente lato server da un riferimento ambientale; autore, anteprima e diagnostica di consultazione non ricevono il valore né il riferimento. Le regressioni controllano esplicitamente le proiezioni JSON e il descrittore del provider.
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#Never include provider response bodies, credentials or token URLs](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [component/administrator/src/Application/DashboardProviderStatus.php#Read-only, non-secret status projection](../component/administrator/src/Application/DashboardProviderStatus.php)
+  - [component/administrator/src/Application/ConfigurationDiagnostics.php#Never include the configured path in the diagnostic result](../component/administrator/src/Application/ConfigurationDiagnostics.php)
+  - [tests/doc07-configuration-diagnostics.php#ACL-DET-02: read-only provider and configuration projections omit secret values and references](../tests/doc07-configuration-diagnostics.php)
+  - [tests/cloudflare.php#server secret absent from browser descriptor](../tests/cloudflare.php)
+- `ACL-DET-02/secret_lifecycle` — Nessuna esposizione dei segreti in cache e log delle operazioni core. Il resolver viene invocato per le richieste correnti senza cache statica; errori di trasporto e provider sono ridotti a codici stabili, mentre i log applicativi escludono messaggio e stack dell'eccezione. I test coprono rotazione tra richieste, descrittore senza valore e redazione degli errori; il gate mantiene il confine di logging.
+  - [libraries/jlms/src/Security/EnvironmentSecretProvider.php#public function resolve](../libraries/jlms/src/Security/EnvironmentSecretProvider.php)
+  - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#Never include provider response bodies, credentials or token URLs](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
+  - [component/administrator/src/Application/PublicLearningError.php#Only callers' fixed operation labels](../component/administrator/src/Application/PublicLearningError.php)
+  - [tests/cloudflare.php#ACL-DET-02: resolve the current environment value per request and redact transport failures](../tests/cloudflare.php)
+  - [tests/sec-p1-cross-surface-gate.py#ACL-DET-02: keep resolved credentials out of provider errors and application logs](../tests/sec-p1-cross-surface-gate.py)
 - `ACL-DET-03/preview_marked` — Anteprima amministrativa visibilmente distinta dalla frequenza reale. La vista dedicata mostra un avviso di anteprima e distingue la simulazione dei livelli dal normale percorso discente.
   - [component/administrator/tmpl/coursepreview/default.php#COM_JLMS_COURSE_PREVIEW_NOTICE](../component/administrator/tmpl/coursepreview/default.php)
   - [component/administrator/tmpl/coursepreview/default.php#COM_JLMS_ACCESS_PREVIEW_NOTICE](../component/administrator/tmpl/coursepreview/default.php)
