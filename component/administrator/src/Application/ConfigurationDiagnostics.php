@@ -247,6 +247,30 @@ final class ConfigurationDiagnostics
         ];
     }
 
+    /** Native Joomla settings; report readiness without exposing the email or locale. */
+    public static function siteSettings(bool $languageAvailable, string $mailFrom): array
+    {
+        $contactValid = filter_var($mailFrom, FILTER_VALIDATE_EMAIL) !== false;
+        return [
+            [
+                'kind' => 'setting',
+                'labelKey' => 'COM_JLMS_CONFIG_FALLBACK_LANGUAGE_LABEL',
+                'severity' => $languageAvailable ? 'ok' : 'warning',
+                'stateKey' => $languageAvailable
+                    ? 'COM_JLMS_CONFIG_SITE_SETTING_READY' : 'COM_JLMS_CONFIG_SITE_SETTING_MISSING',
+                'guidanceKey' => 'COM_JLMS_CONFIG_FALLBACK_LANGUAGE_GUIDANCE',
+            ],
+            [
+                'kind' => 'setting',
+                'labelKey' => 'COM_JLMS_CONFIG_SUPPORT_CONTACT_LABEL',
+                'severity' => $contactValid ? 'ok' : 'warning',
+                'stateKey' => $contactValid
+                    ? 'COM_JLMS_CONFIG_SITE_SETTING_READY' : 'COM_JLMS_CONFIG_SITE_SETTING_MISSING',
+                'guidanceKey' => 'COM_JLMS_CONFIG_SUPPORT_CONTACT_GUIDANCE',
+            ],
+        ];
+    }
+
     /**
      * Fixed, allowlisted operational settings. Never include setting values, paths,
      * secrets or raw administrator inputs in the output. This is configuration
