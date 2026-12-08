@@ -1,4 +1,6 @@
-**DAT-01/02 — PR #1330 candidata, 0.73.22-dev:** 12/12 criteri software riconciliati; validazione editoriale e campi nativi Joomla, integrità e duplicazione della struttura. Sviluppo documentato candidato 86,77%; collaudo AC-80/96 separato e CI della candidata da verificare. [Riconciliazione](DAT_01_02_RECONCILIATION_2026-12-07.md).
+**DAT-04/08 — PR #1331 candidata, 0.73.23-dev:** 7/7 criteri software riconciliati; limiti risorse e scanner, default di installazione, fallback lingua e contatto supporto nativi. Sviluppo documentato candidato 87,09%; collaudo AC-76/80/84/95 separato e CI della candidata da verificare. [Riconciliazione](DAT_04_08_RECONCILIATION_2026-12-08.md).
+
+**DAT-01/02 — integrata #1330:** 12/12 criteri software completati; CI completa superata e collaudo manuale AC-80/96 separato. [Riconciliazione](DAT_01_02_RECONCILIATION_2026-12-07.md).
 
 **CORE-18/20/21/12/22 riconciliati lato software:** nessuna lacuna implementativa resta in questi lotti. CORE-18/20/21/12/22 risultano completati nel perimetro 1.0.0; AC-13/24/57, AC-53/74/126/127/132, AC-38/75, AC-14/76 e AC-02/67 restano collaudi manuali da eseguire e registrare separatamente. [Riconciliazione](CORE_18_21_22_RECONCILIATION_2026-12-07.md).
 

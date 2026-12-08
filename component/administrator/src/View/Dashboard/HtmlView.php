@@ -239,6 +239,19 @@ final class HtmlView extends BaseHtmlView
                 $this->configurationDiagnostics,
                 ...ConfigurationDiagnostics::operationalSettings($settings)
             );
+            $siteLanguage = \Joomla\CMS\Component\ComponentHelper::getParams('com_languages')->get(
+                'site',
+                \Joomla\CMS\Factory::getConfig()->get('language', 'en-GB')
+            );
+            $languageAvailable = \Joomla\CMS\Language\LanguageHelper::isValidTag($siteLanguage)
+                && \Joomla\CMS\Language\LanguageHelper::exists($siteLanguage, JPATH_SITE);
+            array_push(
+                $this->configurationDiagnostics,
+                ...ConfigurationDiagnostics::siteSettings(
+                    $languageAvailable,
+                    (string) \Joomla\CMS\Factory::getConfig()->get('mailfrom', '')
+                )
+            );
             if (isset($extensionMap['cloudflarestream'])) {
                 $rawStreamParams = $extensionMap['cloudflarestream']->params ?? '{}';
                 $streamParams = is_string($rawStreamParams) ? json_decode($rawStreamParams, true, 32) : null;
