@@ -124,6 +124,48 @@ rejects(
     ),
     'lesson transcript payload is bounded'
 );
+// ACC-01: captions are distinct from transcripts and cannot carry active markup.
+$captions = \Jlms\Component\Jlms\Administrator\Domain\LocalVideoCaptions::class;
+$vtt = "WEBVTT\n\n1\n00:01.000 --> 00:03.000\nVoice & sound\n\n00:04.000 --> 00:05.000\nSecond cue";
+$track = $captions::parse($vtt, 'en-GB', 5000);
+expect(
+    $track['language'] === 'en-GB' && $track['cues'][0] === [
+        'start_ms' => 1000, 'end_ms' => 3000, 'text' => 'Voice & sound',
+    ] && count($track['cues']) === 2,
+    'ACC-01 parses bounded native caption cues'
+);
+expect($captions::parse('', '') === null, 'ACC-01 empty caption track is optional');
+$invalidCaptions = [
+    ["WEBVTT\n\n00:02.000 --> 00:01.000\nReverse", 'en'],
+    ["WEBVTT\n\n00:01.000 --> 00:03.000\n<img src=x>", 'en'],
+    ["WEBVTT\n\n00:01.000 --> 00:03.000\nText", '../../en'],
+    ["WEBVTT\n\n00:01.000 --> 00:06.000\nToo long", 'en'],
+    [str_repeat('x', $captions::MAX_BYTES + 1), 'en'],
+];
+foreach ($invalidCaptions as [$invalidVtt, $invalidLanguage]) {
+    rejects(static fn () => $captions::parse($invalidVtt, $invalidLanguage, 5000), 'ACC-01 rejects invalid captions');
+}
+$captionLesson = (object) [
+    'provider_key' => 'html5', 'duration_ms' => 5000,
+    'params_json' => json_encode([
+        'video_captions_vtt' => $vtt, 'video_captions_language' => 'en-GB',
+    ], JSON_THROW_ON_ERROR),
+];
+expect(
+    json_decode($captions::options($captionLesson, [])['local_captions'], true, 16, JSON_THROW_ON_ERROR) === $track,
+    'ACC-01 local captions are delivered in scalar descriptor data'
+);
+$captionLesson->provider_key = 'youtube';
+expect($captions::options($captionLesson, []) === [], 'ACC-01 never forwards local captions to remote providers');
+$captionLesson->provider_key = 'html5';
+$captionLesson->duration_ms = 2000;
+expect($captions::track($captionLesson) === null, 'ACC-01 out-of-range captions are not delivered');
+$captionLesson->duration_ms = 5000;
+$captionParams = json_decode($captionLesson->params_json, true, 16, JSON_THROW_ON_ERROR);
+$captionParams['video_captions_needs_review'] = true;
+$captionLesson->params_json = json_encode($captionParams, JSON_THROW_ON_ERROR);
+expect($captions::track($captionLesson) === null, 'ACC-01 unreviewed replacement captions are not delivered');
+
 $mailCatalog = \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateVariableCatalog::class;
 $escaped = $mailCatalog::tagsRequiringHtmlEscape('com_jlms.enrollment.manager_request');
 expect(
