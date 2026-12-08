@@ -4,6 +4,8 @@
 
 ## Documentazione in preparazione per la 1.0.0
 
+- SECDEV-02: riconciliazione 4/4 criteri software, vincolo zero PSR-12, controllo di chiusura canonica e verifica dei file core Joomla prima/dopo installazione e upgrade. Nessuna modifica runtime o schema; AC-111 separato.
+
 - CORE-22/US-07: la pipeline stabile genera e verifica il changelog XML nativo della versione proposta dalle note DOC-10; pubblica l'asset versionato e verifica i byte prima della promozione del feed. Nessuna modifica al codice installato, nessuna pubblicazione produttiva; collaudo manuale separato.
 
 ## 0.74.0-dev — PRI-01/02/03 (PR #1337 candidata)
