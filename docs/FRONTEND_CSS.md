@@ -413,3 +413,7 @@ La vista `#jlms-mail-consent-revoke` conserva gli hook e usa `.jlms-card` e `.jl
 ## Visual-09 — Reflow e regressioni
 
 L'asset `essential.css` protegge anche gli override e il modo senza CSS grafico: dimensioni inline limitate, spezzatura di contenuti lunghi, `pre` a capo e controlli nativi ridimensionabili. Il gate `tests/frontend-visual-browser.mjs`, eseguito dal job Chromium, esercita fixture controllate delle 17 viste e layout alternativo docente a tre viewport e tre modalità di stile; controlla reflow, focus, contrasto campionato e stati testuali. Le suite HTTP verificano anche Joomla e template installati. Il gate non certifica WCAG o accettazione delle pagine reali; AC-154 resta separato.
+
+## ACC-01 — navigazione e focus
+
+Il gate Chromium esercita le 17 viste e la variante docente, focus visibile, nomi delle etichette, apertura tastiera dei disclosure, ritorno Shift+Tab, contrasto delle azioni primarie e reflow a 320/768/1280 CSS px, anche senza il foglio decorativo. Se il programma dell’aula viene chiuso per cambio di breakpoint mentre contiene il focus, il focus torna al pulsante che lo controlla. La suite HTTP controlla riferimenti DOM e rendering reale dei template inclusi; le fixture non sostituiscono lettori di schermo, zoom reale, verifica dei contenuti editoriali e collaudo di tutti gli override.
