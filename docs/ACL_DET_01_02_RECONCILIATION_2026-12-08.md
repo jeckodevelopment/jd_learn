@@ -35,4 +35,4 @@ Fonti: `libraries/jlms/src/Security/EnvironmentSecretProvider.php`, `plugins/jlm
 
 ## Verifica e limiti
 
-La CI richiesta comprende gate strutturali, audit funzionale, suite PHP/provider, test HTTP e matrice Joomla prevista dalla policy per modifiche ai registri canonici. La PR deve riportare gli esiti effettivi sul commit finale prima del merge. Il runtime/provider reale e i test descritti in AC-49 e AC-53 restano collaudo manuale da eseguire sul sito Joomla di prova; non sono dedotti dalla CI.
+La CI completa 6/6 del candidato `33b4bbcd4309d0fec5508ec39f2b37e45dc54f19` è superata nel [run 48060395984](https://github.com/jeckodevelopment/jd_learn/actions/runs/48060395984); il [gate CSV 48059953748](https://github.com/jeckodevelopment/jd_learn/actions/runs/48059953748) è superato. La sincronizzazione di questi esiti nei registri canonici richiede un nuovo passaggio della matrice sul candidato aggiornato prima del merge. Il runtime/provider reale e i test descritti in AC-49 e AC-53 restano collaudo manuale da eseguire sul sito Joomla di prova; non sono dedotti dalla CI.
