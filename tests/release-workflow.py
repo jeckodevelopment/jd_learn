@@ -2,6 +2,7 @@
 """Offline smoke tests for guarded Joomla package release preparation."""
 from pathlib import Path
 import hashlib
+import html
 import subprocess
 import sys
 import tempfile
@@ -26,14 +27,30 @@ with zipfile.ZipFile(archive) as z:
 with tempfile.TemporaryDirectory() as tmp:
     feed=Path(tmp)/'jdlearn.xml'
     url='https://github.com/jeckodevelopment/jd_learn/releases/download/v1.0.0/pkg_jlms-1.0.0.zip'
-    call('tools/release_feed.py','--version','1.0.0','--zip',archive,'--url',url,'--output',feed)
+    update_changelog=Path(tmp)/'jdlearn-changelog-1.0.0.xml'
+    notes='Prima versione stabile di JD Learn'
+    options=['--release-notes',notes,'--changelog-output',update_changelog]
+    call('tools/release_feed.py','--version','1.0.0','--zip',archive,'--url',url,'--output',feed,*options)
     record=E.parse(feed).getroot().find('./update')
     assert record.findtext('element')=='pkg_jlms'
     assert record.findtext('type')=='package'
     assert record.findtext('version')=='1.0.0'
     assert record.findtext('sha256')==hashlib.sha256(archive.read_bytes()).hexdigest()
     assert record.find('targetplatform').attrib['version']==r'6\.[0-9]+'
-    call('tools/release_feed.py','--version','1.0.0','--zip',archive,'--url','https://example.invalid/malicious.zip','--output',feed,expected=1)
+    expected_changelog_url='https://github.com/jeckodevelopment/jd_learn/releases/download/v1.0.0/jdlearn-changelog-1.0.0.xml'
+    assert record.findtext('changelogurl')==expected_changelog_url
+    entry=E.parse(update_changelog).getroot().find('./changelog')
+    assert entry.findtext('element')=='pkg_jlms' and entry.findtext('type')=='package'
+    assert entry.findtext('version')=='1.0.0' and entry.findtext('note/item')==notes
+    call('tools/release_feed.py','--version','1.0.0','--zip',archive,'--url','https://example.invalid/malicious.zip','--output',feed,*options,expected=1)
+    call('tools/release_feed.py','--version','1.0.0-dev','--zip',archive,'--url',url,'--output',feed,*options,expected=1)
+    call('tools/release_feed.py','--version','1.0.0','--zip',archive,'--url',url,'--output',feed,'--release-notes','   ','--changelog-output',update_changelog,expected=1)
+    sys.path.insert(0,str(root/'tools'))
+    from release_changelog import changelog_bytes
+    special='Novità & correzioni\n<em>test</em>'
+    items=E.fromstring(changelog_bytes('1.0.0',special)).findall('./changelog/note/item')
+    assert [html.unescape(item.text) for item in items]==special.splitlines()
+    assert items[1].text=='&lt;em&gt;test&lt;/em&gt;'
     call('tools/build.py','--release-version','bad-version',expected=1)
     # DOC-10: bind release notes, source commit and feed to exactly one archive.
     sums=Path(tmp)/'SHA256SUMS.txt'
@@ -49,10 +66,20 @@ with tempfile.TemporaryDirectory() as tmp:
     args=[
         '--version','1.0.0','--commit','a'*40,'--package',archive,
         '--feed',feed,'--checksums',sums,'--notes',note,'--changelog',changelog,
-        '--release-notes','Prima versione stabile di JD Learn','--output',evidence,
+        '--release-notes','Prima versione stabile di JD Learn','--update-changelog',update_changelog,'--output',evidence,
     ]
     call('tools/release_candidate_evidence.py',*args)
     call('tools/release_candidate_evidence.py',*args,'--verify')
+    original_xml=update_changelog.read_bytes()
+    update_changelog.write_bytes(original_xml.replace(b'1.0.0',b'0.9.9'))
+    call('tools/release_candidate_evidence.py',*args,'--verify',expected=1)
+    update_changelog.write_bytes(original_xml.replace(b'Prima versione',b'Altra versione'))
+    call('tools/release_candidate_evidence.py',*args,'--verify',expected=1)
+    update_changelog.write_bytes(original_xml)
+    original_feed=feed.read_bytes()
+    feed.write_bytes(original_feed.replace(b'jdlearn-changelog-1.0.0.xml',b'jdlearn-changelog-0.9.9.xml'))
+    call('tools/release_candidate_evidence.py',*args,'--verify',expected=1)
+    feed.write_bytes(original_feed)
     changed=list(args)
     different_changelog=Path(tmp)/'CHANGELOG-different.md'
     different_changelog.write_text(
@@ -74,6 +101,8 @@ with tempfile.TemporaryDirectory() as tmp:
     assert record['status']=='candidate_not_approved'
     assert record['manual_joomla_acceptance']=='not_asserted'
     assert record['changelog_sha256']==hashlib.sha256(changelog.read_bytes()).hexdigest()
+    assert record['update_changelog_sha256']==hashlib.sha256(update_changelog.read_bytes()).hexdigest()
+    assert record['update_changelog_url']==expected_changelog_url
     record['package_sha256']='0'*64
     evidence.write_text(json.dumps(record))
     call('tools/release_candidate_evidence.py',*args,'--verify',expected=1)
