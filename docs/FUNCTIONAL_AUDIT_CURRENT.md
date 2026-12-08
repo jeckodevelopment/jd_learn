@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **735**.
+- Implementati: **739**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **92**.
+- Esaminati con esito non verificabile: **88**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -208,22 +208,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/QUIZ_RUNTIME.md#L21-L29](../docs/QUIZ_RUNTIME.md#L21-L29)
   - [docs/VIDEO.md#L23-L25](../docs/VIDEO.md#L23-L25)
   - [docs/MATERIALS.md#L23-L29](../docs/MATERIALS.md#L23-L29)
-- `PVD-04/criterion_01` — Autorizzazione e segreti. I provider richiedono autorizzazione corrente e i segreti sono server-side nei percorsi esaminati; la matrice completa di permessi e segreti per ogni provider non è stata chiusa.
-  - [docs/VIDEO.md#L11-L19](../docs/VIDEO.md#L11-L19)
-  - [component/administrator/src/Application/VideoProgressService.php#L1-L25](../component/administrator/src/Application/VideoProgressService.php#L1-L25)
-  - [libraries/jlms/src/Video/VideoProviderInterface.php#L1-L16](../libraries/jlms/src/Video/VideoProviderInterface.php#L1-L16)
-- `PVD-04/criterion_05` — cache personale/no-store e nessuna chiave privata nei payload. Le risposte private usano no-store e non includono chiavi private nei payload documentati; l'audit di tutte le cache personali e tutte le risposte provider non è attestato.
-  - [docs/VIDEO.md#L35-L43](../docs/VIDEO.md#L35-L43)
-  - [docs/QUIZ_RUNTIME.md#L29-L42](../docs/QUIZ_RUNTIME.md#L29-L42)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
-- `PVD-05/criterion_02` — Errori dei quattro provider non provocano completamenti falsi o perdita di progressi. La transazione video annulla le scritture fallite e la fixture verifica conflitti senza perdere la posizione salvata. Per generalizzare ai quattro provider servono le prove della matrice sugli errori esterni effettivi.
-  - [component/administrator/src/Application/VideoProgressService.php#transactionRollback](../component/administrator/src/Application/VideoProgressService.php)
-  - [tests/joomla-video.php#stale session keeps the newer resume](../tests/joomla-video.php)
-  - [docs/specifications/Matrice_collaudo_plugin_video_1.0.csv#Risultato atteso](../docs/specifications/Matrice_collaudo_plugin_video_1.0.csv)
-- `PVD-05/criterion_03` — Compatibilità dei plugin verificata con le versioni Joomla/PHP supportate. CI copre Joomla 6 e PHP 8.3/8.4 in configurazioni nominate; la compatibilità dei plugin con ogni minor/versione supportata e ambiente Joomla corrente resta da certificare.
-  - [docs/VIDEO.md#L53-L53](../docs/VIDEO.md#L53-L53)
-  - [docs/QUIZ_RUNTIME.md#L58-L58](../docs/QUIZ_RUNTIME.md#L58-L58)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L17-L17)
 - `SECDEV-02/criterion_01` — Applicare la matrice CORE-01–23 e le best practices Joomla/PHP, PSR-12, namespace e contratti tipizzati/documentati. Il repository contiene codice e prove per flussi specifici collegati a applicare la matrice core-01–23 e le best practices joomla/php, psr-12, namespace e contratti tipizzati/documentati, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
   - [component/administrator/services/provider.php#L1-L25](../component/administrator/services/provider.php#L1-L25)
   - [docs/MANUAL_ENROLLMENT.md#L1-L25](../docs/MANUAL_ENROLLMENT.md#L1-L25)
@@ -2167,6 +2151,12 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/VideoProgressService.php#public function save](../component/administrator/src/Application/VideoProgressService.php)
   - [component/administrator/src/Application/VideoProgressService.php#public function renew](../component/administrator/src/Application/VideoProgressService.php)
   - [component/administrator/src/Application/VideoProgressService.php#Remote work is always outside](../component/administrator/src/Application/VideoProgressService.php)
+- `PVD-04/criterion_01` — Autorizzazione e segreti. Il servizio centrale verifica accesso e consenso prima del registro e ricontrolla l'accesso dopo il descrittore. Gli embed espongono solo opzioni costruite esplicitamente; Stream usa un token a scadenza, HTML5 una route autenticata. I provider reali restano collaudo separato.
+  - [component/administrator/src/Application/VideoProgressService.php#private function context](../component/administrator/src/Application/VideoProgressService.php)
+  - [component/administrator/src/Application/VideoProgressService.php#A second current-access check follows it.](../component/administrator/src/Application/VideoProgressService.php)
+  - [libraries/jlms/src/Video/EmbedProvider.php#$options =](../libraries/jlms/src/Video/EmbedProvider.php)
+  - [tests/cloudflare.php#server secret absent from browser descriptor](../tests/cloudflare.php)
+  - [tests/html5-http.py#descriptor uses a protected controller rather than a storage URL](../tests/html5-http.py)
 - `PVD-04/criterion_02` — AccessPolicyService verifica l'accesso prima del plugin. Il controllo di proprietà dell’iscrizione, accesso corrente, versione, finestra e prerequisiti precede la selezione e l’invocazione del provider.
   - [component/administrator/src/Application/VideoProgressService.php#private function context](../component/administrator/src/Application/VideoProgressService.php)
   - [component/administrator/src/Application/LearningService.php#public function videoContext](../component/administrator/src/Application/LearningService.php)
@@ -2179,9 +2169,26 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#Bearer ](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
   - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#$options =](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
   - [plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php#EnvironmentSecretProvider](../plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php)
+- `PVD-04/criterion_05` — cache personale/no-store e nessuna chiave privata nei payload. Il controller invia private/no-store prima del JSON, anche per errori; i grant degli embed e Stream usano opzioni allowlist, senza credenziali API, e HTML5 passa una route protetta. Le regressioni HTTP verificano intestazioni e payload; verifiche proxy/CDN e servizi reali rimangono ambientali.
+  - [component/site/src/Controller/VideoController.php#$this->app->sendHeaders();](../component/site/src/Controller/VideoController.php)
+  - [tests/video-http.py#PVD-04 private no-store video response](../tests/video-http.py)
+  - [tests/run.php#PVD-04 exact embed playback option keys](../tests/run.php)
+  - [tests/cloudflare.php#server secret absent from browser descriptor](../tests/cloudflare.php)
+  - [tests/html5-http.py#PVD-04 private HTML5 playback grant](../tests/html5-http.py)
+  - [component/site/src/Controller/MediaController.php#private, no-store](../component/site/src/Controller/MediaController.php)
 - `PVD-05/criterion_01` — Provider disabilitato o non configurato produce errore controllato. Una chiave assente dal registro e un descrittore non configurato convergono entrambi in errore controllato di indisponibilità prima di creare la sessione.
   - [libraries/jlms/src/Video/VideoProviderRegistry.php#PROVIDER_UNAVAILABLE](../libraries/jlms/src/Video/VideoProviderRegistry.php)
   - [component/administrator/src/Application/VideoProgressService.php#private function context](../component/administrator/src/Application/VideoProgressService.php)
+- `PVD-05/criterion_02` — Errori dei quattro provider non provocano completamenti falsi o perdita di progressi. Il ciclo comune copre i quattro provider e rifiuta avvio fallito e callback ended tardiva senza scrivere progressi o attribuire completamenti; le transazioni centrali e i test Joomla verificano conservazione di progressi e riferimenti dopo disattivazione o errore. I guasti degli SDK reali restano collaudo AC-98.
+  - [tests/video-player.mjs#no progress/completion write](../tests/video-player.mjs)
+  - [component/administrator/src/Application/VideoProgressService.php#transactionRollback](../component/administrator/src/Application/VideoProgressService.php)
+  - [tests/joomla-cloudflare.php#provider failure preserves progress](../tests/joomla-cloudflare.php)
+  - [tests/joomla-provider-lifecycle.php#uninstall retains video references and progress](../tests/joomla-provider-lifecycle.php)
+- `PVD-05/criterion_03` — Compatibilità dei plugin verificata con le versioni Joomla/PHP supportate. Il pacchetto dei quattro plugin è verificato attraverso installazione/upgrade/rimozione nativi Joomla, manifest e guide; la CI standard e la matrice estesa PHP/database esercitano il lifecycle. La certificazione di servizi remoti e ogni specifica installazione resta collaudo ambientale, non una lacuna software.
+  - [tests/joomla-provider-lifecycle.php#all four extensions installed](../tests/joomla-provider-lifecycle.php)
+  - [tests/joomla-provider-lifecycle.php#native mixed-state package upgrade](../tests/joomla-provider-lifecycle.php)
+  - [tests/joomla-provider-lifecycle.php#uninstall retains video references and progress](../tests/joomla-provider-lifecycle.php)
+  - [docs/CI_POLICY.md#PHP 8.3/MySQL 8.4 e PHP 8.4/MariaDB 10.6](../docs/CI_POLICY.md)
 - `PVD-06/criterion_02` — Progressi e completamento usano le interfacce comuni senza dipendenze dal provider. Il provider fornisce descrittore e capacità. Copertura, soglie ed esito di completamento usano telemetria e regole comuni nel servizio centrale.
   - [libraries/jlms/src/Video/VideoProviderInterface.php#public function createPlaybackDescriptor](../libraries/jlms/src/Video/VideoProviderInterface.php)
   - [component/administrator/src/Application/VideoProgressService.php#VideoTelemetry::consume](../component/administrator/src/Application/VideoProgressService.php)
