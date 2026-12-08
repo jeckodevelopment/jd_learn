@@ -5876,18 +5876,18 @@
       {
         "id": "permission_matrix",
         "label": "Mappatura delle operazioni core a capacità e asset Joomla",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/LEARNING.md",
-          "tests/joomla-learning.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv",
+          "tests/acl-det-04-matrix.py",
+          "component/administrator/access.xml"
         ],
         "review": {
-          "reason": "I servizi e test verificano autorizzazioni Joomla in flussi specifici; non è disponibile una mappatura completa di tutte le operazioni core a capacità e asset Joomla con esiti verificati.",
+          "reason": "La matrice esplicita ciascun task e ciascuna vista consentita del perimetro 1.0.0 con capability Joomla, asset/ambito, controllo server-side, fonti e prove; il gate controlla la corrispondenza completa con le allowlist di dispatch, i permessi custom e il wiring CI.",
           "references": [
-            "docs/LEARNING.md#L17-L23",
-            "tests/joomla-learning.php#L206-L207",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L7-L7"
+            "docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#controller_tasks",
+            "tests/acl-det-04-matrix.py#POLICIES",
+            "component/administrator/access.xml#action name=\"jlms.enrollments.manage\""
           ]
         }
       },
@@ -5896,44 +5896,62 @@
         "label": "Prove autorizzative su URL diretti e richieste manipolate",
         "status": "implemented",
         "evidence": [
-          "component/administrator/src/Controller/CoursesController.php",
-          "tests/courses-ui-http.py",
-          "tests/learning-http.py"
-        ]
+          "docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv",
+          "tests/sec-p1-controller-gates.py",
+          "tests/learning-http.py",
+          "tests/materials-http.py"
+        ],
+        "review": {
+          "reason": "L'azione diretta resta protetta dal dispatch fail-closed; i test HTTP integrati coprono URL e payload manipolati su aula, corsi, roster, quiz, materiali e risorse. La matrice affianca alle verifiche HTTP l'inventario completo dei task, senza confondere controlli dei pulsanti con autorizzazione server-side.",
+          "references": [
+            "docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#controller_tasks",
+            "tests/sec-p1-controller-gates.py#DISPATCH_TASKS",
+            "tests/learning-http.py#L1-L20",
+            "tests/materials-http.py#L1-L20"
+          ]
+        }
       },
       {
         "id": "query_resources",
         "label": "Prove autorizzative su query e risorse protette",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/src/Application/LearningService.php",
-          "tests/joomla-learning.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv",
+          "tests/joomla-editor-access.php",
+          "tests/joomla-smoke.php",
+          "docs/RELEASE_SCOPE_MATRIX.md"
         ],
         "review": {
-          "reason": "Prove negative su accesso a corso e lezione sono presenti per l'aula, ma il criterio copre ogni query e risorsa protetta dell'applicazione e richiede un audit di accesso per l'intero perimetro.",
+          "reason": "Le query di catalogo, elenco/paginazione corsi, roster, aula/progressi/quiz e gli endpoint di allegati, video e attestati sono mappati a scope/owner e collegati alle prove CI effettivamente eseguite. L'export personale Joomla Privacy è subject-scoped; report aggregati ed export roster non hanno endpoint nel core 1.0.0 e sono fuori dallo scope approvato.",
           "references": [
-            "component/administrator/src/Application/LearningService.php#L120-L145",
-            "tests/joomla-learning.php#L206-L207",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7"
+            "docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#query",
+            "docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#resource",
+            "docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#export",
+            "tests/joomla-editor-access.php#L1-L20",
+            "tests/joomla-smoke.php#L578-L608",
+            "docs/RELEASE_SCOPE_MATRIX.md#La dashboard di report e KPI resta fase 2"
           ]
         }
       },
       {
         "id": "cross_role",
         "label": "Negazione e concessione verificate con matrice dei ruoli pertinenti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
+          "docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv",
           "tests/joomla-learning.php",
           "tests/joomla-editor-access.php",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tests/joomla-roster.php",
+          "docs/ACL_DET_04_RECONCILIATION_2026-12-08.md"
         ],
         "review": {
-          "reason": "La suite include scenari di identità e accesso selezionati, ma non una matrice completa di concessioni e dinieghi per tutti i ruoli pertinenti e le operazioni core.",
+          "reason": "Le prove su Joomla disposable verificano allow/deny per guest, studente proprietario/estraneo, editor delegato, docente, gestore corso e amministratore con o senza capability specifiche. La matrice collega ogni superficie ai test di ruolo disponibili e documenta che non si dichiara una combinazione E2E per ogni permutazione o plugin esterno.",
           "references": [
+            "docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#role",
             "tests/joomla-learning.php#L1-L30",
-            "tests/joomla-editor-access.php#L101-L116",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7"
+            "tests/joomla-editor-access.php#L1-L30",
+            "tests/joomla-roster.php#L1-L30",
+            "docs/ACL_DET_04_RECONCILIATION_2026-12-08.md#Evidenze e limiti"
           ]
         }
       }
