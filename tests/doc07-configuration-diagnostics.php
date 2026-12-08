@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../component/administrator/src/Infrastructure/SchedulerHealth.php';
+require_once __DIR__ . '/../libraries/jlms/src/Video/ProviderDescriptor.php';
 require __DIR__ . '/../component/administrator/src/Application/DashboardProviderStatus.php';
 require __DIR__ . '/../component/administrator/src/Application/ConfigurationDiagnostics.php';
 require __DIR__ . '/../component/administrator/src/Application/MailPreferences.php';
