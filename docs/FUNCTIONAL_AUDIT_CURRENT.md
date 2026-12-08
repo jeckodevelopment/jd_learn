@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **732**.
+- Implementati: **735**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **95**.
+- Esaminati con esito non verificabile: **92**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -168,18 +168,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/MAIL_SCHEDULER_SETUP.md#L27-L29](../docs/MAIL_SCHEDULER_SETUP.md#L27-L29)
   - [docs/MATERIALS.md#L23-L23](../docs/MATERIALS.md#L23-L23)
   - [docs/CLOUDFLARE_STREAM.md#L1-L25](../docs/CLOUDFLARE_STREAM.md#L1-L25)
-- `ACL-DET-04/permission_matrix` — Mappatura delle operazioni core a capacità e asset Joomla. I servizi e test verificano autorizzazioni Joomla in flussi specifici; non è disponibile una mappatura completa di tutte le operazioni core a capacità e asset Joomla con esiti verificati.
-  - [docs/LEARNING.md#L17-L23](../docs/LEARNING.md#L17-L23)
-  - [tests/joomla-learning.php#L206-L207](../tests/joomla-learning.php#L206-L207)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L7-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L7-L7)
-- `ACL-DET-04/query_resources` — Prove autorizzative su query e risorse protette. Prove negative su accesso a corso e lezione sono presenti per l'aula, ma il criterio copre ogni query e risorsa protetta dell'applicazione e richiede un audit di accesso per l'intero perimetro.
-  - [component/administrator/src/Application/LearningService.php#L120-L145](../component/administrator/src/Application/LearningService.php#L120-L145)
-  - [tests/joomla-learning.php#L206-L207](../tests/joomla-learning.php#L206-L207)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
-- `ACL-DET-04/cross_role` — Negazione e concessione verificate con matrice dei ruoli pertinenti. La suite include scenari di identità e accesso selezionati, ma non una matrice completa di concessioni e dinieghi per tutti i ruoli pertinenti e le operazioni core.
-  - [tests/joomla-learning.php#L1-L30](../tests/joomla-learning.php#L1-L30)
-  - [tests/joomla-editor-access.php#L101-L116](../tests/joomla-editor-access.php#L101-L116)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
 - `EDGE-04/criterion_01` — Percorso aggregato. Il servizio aggrega progressi e accesso di un percorso, ma la verifica di tutte le varianti dell'esperienza aggregata e delle relative esclusioni 1.0.0 non è attestata integralmente.
   - [component/administrator/src/Application/PathwayProgress.php#L1-L40](../component/administrator/src/Application/PathwayProgress.php#L1-L40)
   - [component/administrator/src/Application/PathwayService.php#L1-L40](../component/administrator/src/Application/PathwayService.php#L1-L40)
@@ -1274,6 +1262,28 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/site/src/Controller/EnrollmentController.php#public function start](../component/site/src/Controller/EnrollmentController.php)
   - [component/administrator/src/Application/LearningService.php#public function start](../component/administrator/src/Application/LearningService.php)
   - [component/administrator/src/Application/LearningService.php#private function course](../component/administrator/src/Application/LearningService.php)
+- `ACL-DET-04/permission_matrix` — Mappatura delle operazioni core a capacità e asset Joomla. La matrice esplicita ciascun task e ciascuna vista consentita del perimetro 1.0.0 con capability Joomla, asset/ambito, controllo server-side, fonti e prove; il gate controlla la corrispondenza completa con le allowlist di dispatch, i permessi custom e il wiring CI.
+  - [docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#controller_tasks](../docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv)
+  - [tests/acl-det-04-matrix.py#POLICIES](../tests/acl-det-04-matrix.py)
+  - [component/administrator/access.xml#action name="jlms.enrollments.manage"](../component/administrator/access.xml)
+- `ACL-DET-04/direct_url` — Prove autorizzative su URL diretti e richieste manipolate. L'azione diretta resta protetta dal dispatch fail-closed; i test HTTP integrati coprono URL e payload manipolati su aula, corsi, roster, quiz, materiali e risorse. La matrice affianca alle verifiche HTTP l'inventario completo dei task, senza confondere controlli dei pulsanti con autorizzazione server-side.
+  - [docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#controller_tasks](../docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv)
+  - [tests/sec-p1-controller-gates.py#DISPATCH_TASKS](../tests/sec-p1-controller-gates.py)
+  - [tests/learning-http.py#L1-L20](../tests/learning-http.py#L1-L20)
+  - [tests/materials-http.py#L1-L20](../tests/materials-http.py#L1-L20)
+- `ACL-DET-04/query_resources` — Prove autorizzative su query e risorse protette. Le query di catalogo, elenco/paginazione corsi, roster, aula/progressi/quiz e gli endpoint di allegati, video e attestati sono mappati a scope/owner e collegati alle prove CI effettivamente eseguite. L'export personale Joomla Privacy è subject-scoped; report aggregati ed export roster non hanno endpoint nel core 1.0.0 e sono fuori dallo scope approvato.
+  - [docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#query](../docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv)
+  - [docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#resource](../docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv)
+  - [docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#export](../docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv)
+  - [tests/joomla-editor-access.php#L1-L20](../tests/joomla-editor-access.php#L1-L20)
+  - [tests/joomla-smoke.php#L578-L608](../tests/joomla-smoke.php#L578-L608)
+  - [docs/RELEASE_SCOPE_MATRIX.md#La dashboard di report e KPI resta fase 2](../docs/RELEASE_SCOPE_MATRIX.md)
+- `ACL-DET-04/cross_role` — Negazione e concessione verificate con matrice dei ruoli pertinenti. Le prove su Joomla disposable verificano allow/deny per guest, studente proprietario/estraneo, editor delegato, docente, gestore corso e amministratore con o senza capability specifiche. La matrice collega ogni superficie ai test di ruolo disponibili e documenta che non si dichiara una combinazione E2E per ogni permutazione o plugin esterno.
+  - [docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv#role](../docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv)
+  - [tests/joomla-learning.php#L1-L30](../tests/joomla-learning.php#L1-L30)
+  - [tests/joomla-editor-access.php#L1-L30](../tests/joomla-editor-access.php#L1-L30)
+  - [tests/joomla-roster.php#L1-L30](../tests/joomla-roster.php#L1-L30)
+  - [docs/ACL_DET_04_RECONCILIATION_2026-12-08.md#Evidenze e limiti](../docs/ACL_DET_04_RECONCILIATION_2026-12-08.md)
 - `STA-01/uniform_time` — Istanti memorizzati in formato temporale uniforme. Le finestre core sono convertite in UTC tramite CourseSchedule e LessonAvailability; i tentativi e le proroghe persistono istanti UTC. La regressione legge direttamente gli istanti SQL del tentativo e verifica che il fuso host non li reinterpreti. Collaudo manuale separato.
   - [component/administrator/src/Application/CourseSchedule.php#public static function toUtc](../component/administrator/src/Application/CourseSchedule.php)
   - [component/administrator/src/Domain/LessonAvailability.php#public static function normalize](../component/administrator/src/Domain/LessonAvailability.php)

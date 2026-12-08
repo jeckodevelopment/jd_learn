@@ -1,4 +1,4 @@
-**ACL-DET-01/02 — PR #1333 candidata (commit 380481c):** software completato (4/4 criteri per requisito), regressioni su ACL, riferimenti segreti, risposte, rotazione per richiesta e redazione errori/log. CI completa 6/6 superata sul commit 33b4bbcd (run 48060395984); ripetere sul candidato aggiornato dopo la sincronizzazione delle evidenze. Dopo merge registrare sviluppo e package. Eseguire separatamente AC-49 e AC-53 sul sito Joomla di prova.
+**ACL-DET-01/02 — PR #1333 mergiata:** chiusura software completata (4/4 criteri per requisito), commit `990f23b154c511225d3c8a2ff06590f8d700c7b1`; CI 6/6 e gate CSV verdi. Eseguire sul sito Joomla AC-49 e AC-53 separatamente; non trattare la CI come accettazione manuale.
 
 **ACC-01 — PR #1332 candidata, 0.73.24-dev:** 4/4 criteri software riconciliati; focus, tastiera, contrasto/reflow, trascrizioni e sottotitoli nativi inclusa traccia WebVTT locale protetta. Sviluppo documentato candidato 87,41%; AC-16/90 e FE12-04/05 rimangono collaudi manuali, non certificazione WCAG. CI candidata da verificare. [Riconciliazione](ACC_01_RECONCILIATION_2026-12-08.md).
 
