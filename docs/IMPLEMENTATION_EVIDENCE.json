@@ -22,13 +22,12 @@
   "baseline": "docs/specifications/Matrice_requisiti_test_LMS_1.0.csv",
   "specification": "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
   "ci": {
-    "run_id": 48063033289,
-    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48063033289",
+    "run_id": 48072901857,
+    "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48072901857",
     "status": "completed",
     "conclusion": "success",
     "standard_jobs": 4,
-    "tested_head": "931b3f606859682c94b1c39f105c6e282a4f701d",
-    "merged_commit": "990f23b154c511225d3c8a2ff06590f8d700c7b1",
+    "tested_head": "f7fb34af497d5b423253927d4f98ba73ab0aeda0",
     "jobs": [
       {
         "name": "Candidate plan and lightweight checks",
@@ -62,11 +61,11 @@
       }
     ],
     "requirements_gate": {
-      "run_id": 48063014051,
-      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48063014051",
+      "run_id": 48072901812,
+      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48072901812",
       "status": "completed",
       "conclusion": "success",
-      "note": "Gate matrice requisiti superato per PR #1333."
+      "note": "Gate matrice requisiti superato per PR #1334."
     }
   },
   "package": {
@@ -108,6 +107,65 @@
   ],
   "status_semantics": "Stato implementazione Non iniziata/Parziale/Completata indipendente da verifica automatica e accettazione Joomla. Completata riguarda il sottoinsieme core esplicito per i requisiti misti. Fonti e CI parziale non sono scenari baseline integralmente superati. Conteggi e metodo in REQUIREMENTS_RECONCILIATION.json e REQUIREMENTS_STATUS_GUIDE.md.",
   "prior_evidence": [
+    {
+      "audited_at": "2026-12-08",
+      "product": "JD Learn",
+      "run_id": 48063033289,
+      "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48063033289",
+      "status": "completed",
+      "conclusion": "success",
+      "standard_jobs": 4,
+      "tested_head": "931b3f606859682c94b1c39f105c6e282a4f701d",
+      "merged_commit": "990f23b154c511225d3c8a2ff06590f8d700c7b1",
+      "jobs": [
+        {
+          "name": "Candidate plan and lightweight checks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Curriculum navigation in Chromium (controlled fixture)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "PHP 8.3 / mysql:8.4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "PHP 8.3 / mariadb:10.6",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "PHP 8.4 / mysql:8.4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "PHP 8.4 / mariadb:10.6",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "requirements_gate": {
+        "run_id": 48063014051,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48063014051",
+        "status": "completed",
+        "conclusion": "success",
+        "note": "Gate matrice requisiti superato per PR #1333."
+      },
+      "latest_feature": {
+        "requirement": "ACL-DET-04",
+        "pull_request": 1334,
+        "pull_request_url": "https://github.com/jeckodevelopment/jd_learn/pull/1334",
+        "tested_head": "f7fb34af497d5b423253927d4f98ba73ab0aeda0",
+        "summary": "Matrice permessi e gate automatico ACL-DET-04, CI completa pre-merge superata.",
+        "automated_verification": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48072901857",
+        "status": "candidate CI green; merge pending; manual Joomla acceptance pending"
+      }
+    },
     {
       "audited_at": "2026-12-08",
       "product": "JD Learn",
@@ -17324,7 +17382,7 @@
     "artifact": "https://github.com/jeckodevelopment/jd_learn/actions/runs/43482627796/artifacts/14065717873"
   },
   "note": "Main 0.56.19-dev integra PR #344 (merge 0fc688bfdbcdacb99616378b69cac30260eef5fb); CI standard 4/4. Avanzamento implementativo 78,67% (79% arrotondato), email 64%. MAIL-04 implementato; accettazione manuale Joomla/SMTP pendente. | Installer updateObject by-reference fixed in merged PR #373; reverting additional packaging, official 79% baseline unchanged pending weighted recalculation after #367. Manual Joomla 6.2.0 installation must be retested.",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-08",
   "sec_p1_mail_transport_candidate": {
     "pull_request": 338,
     "runtime_commit": "5d38e6e47582422be581247de085206abc2c0296",
