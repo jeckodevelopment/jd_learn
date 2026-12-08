@@ -18,6 +18,13 @@ call('tools/build.py','--release-version','1.0.0','--release-date','2026-11-17')
 call('tests/extension-manifest-metadata.py','--zip','dist/pkg_jlms-1.0.0.zip','--version','1.0.0','--date','2026-11-17')
 archive=root/'dist/pkg_jlms-1.0.0.zip'
 assert archive.is_file()
+# SECDEV-08: reproducible stable candidate, independently rebuilt at the same date.
+first_package = archive.read_bytes()
+first_checksum = (root / 'dist/SHA256SUMS.txt').read_text(encoding='utf-8')
+assert first_checksum == hashlib.sha256(first_package).hexdigest() + '  ' + archive.name + '\n'
+call('tools/build.py', '--release-version', '1.0.0', '--release-date', '2026-11-17')
+assert archive.read_bytes() == first_package
+assert (root / 'dist/SHA256SUMS.txt').read_text(encoding='utf-8') == first_checksum
 with zipfile.ZipFile(archive) as z:
     m=E.fromstring(z.read('pkg_jlms.xml'))
     assert m.findtext('version')=='1.0.0'

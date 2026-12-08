@@ -11415,16 +11415,18 @@
       {
         "id": "criterion_01",
         "label": "Rilascio e manutenzione",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "README.md",
-          "component/script.php"
+          "docs/SECDEV_08_RELEASE_MAINTENANCE.md",
+          "docs/RELEASE_PROCEDURE.md",
+          ".github/workflows/release.yml"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Rilascio e manutenzione», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Il processo di manutenzione comprende package, preflight, release e procedure di recupero con gate di pubblicazione separato.",
           "references": [
-            "README.md#L1-L25",
-            "component/script.php#L1-L25"
+            "docs/SECDEV_08_RELEASE_MAINTENANCE.md#Perimetro implementativo",
+            "docs/RELEASE_PROCEDURE.md#Gestione errori e recupero",
+            ".github/workflows/release.yml#Require SEC-P5 approval bound to the verified candidate"
           ]
         }
       },
@@ -11434,63 +11436,74 @@
         "status": "implemented",
         "evidence": [
           "tools/build.py",
-          ".github/workflows/release.yml",
-          "packages/pkg_jlms.xml"
+          "tests/release-workflow.py",
+          "packages/pkg_jlms.xml",
+          ".github/workflows/release.yml"
         ],
         "review": {
-          "reason": "Il builder produce ZIP deterministico e checksum. Il workflow di rilascio verifica l’asset rispetto al candidato e il manifest dichiara il feed di aggiornamento su HTTPS.",
+          "reason": "Il builder verifica ZIP e checksum, il feed Joomla usa HTTPS, e la prova offline ripete la build stabile con data identica e verifica i byte.",
           "references": [
             "tools/build.py#SHA256SUMS.txt",
-            ".github/workflows/release.yml#public release asset checksum mismatch",
-            "packages/pkg_jlms.xml#<updateservers>"
+            "tests/release-workflow.py#SECDEV-08: reproducible stable candidate",
+            "packages/pkg_jlms.xml#<updateservers>",
+            ".github/workflows/release.yml#public release asset checksum mismatch"
           ]
         }
       },
       {
         "id": "criterion_03",
         "label": "Collaudare installazione, aggiornamenti con dati/configurazioni esistenti e recupero",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "README.md",
-          "component/script.php"
+          ".github/workflows/ci.yml",
+          "docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md",
+          "docs/SECDEV_08_RELEASE_MAINTENANCE.md"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Collaudare installazione, aggiornamenti con dati/configurazioni esistenti e recupero», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Il percorso di installazione, upgrade da package precedente e ripristino di database e documenti protetti è eseguibile nella CI disposable. Il recupero hosting e AC-117 manuale restano distinti.",
           "references": [
-            "README.md#L1-L25",
-            "component/script.php#L1-L25"
+            ".github/workflows/ci.yml#Install Joomla 6.2.1 and upgrade the complete JD Learn package",
+            ".github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence",
+            "docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#Disinstallazione e recupero",
+            "docs/SECDEV_08_RELEASE_MAINTENANCE.md#Collaudo manuale Joomla"
           ]
         }
       },
       {
         "id": "criterion_04",
         "label": "ripetere le verifiche pertinenti per modifiche sensibili",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "README.md",
-          "component/script.php"
+          "docs/CI_POLICY.md",
+          ".github/workflows/ci.yml",
+          "docs/SECDEV_08_RELEASE_MAINTENANCE.md"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «ripetere le verifiche pertinenti per modifiche sensibili», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "La policy richiede un nuovo candidato verificato dopo cambiamenti sensibili; la riconciliazione attiva la matrice completa. La prova release è eseguita nel job leggero.",
           "references": [
-            "README.md#L1-L25",
-            "component/script.php#L1-L25"
+            "docs/CI_POLICY.md#Prima del merge controllare esiti reali e commit verificato",
+            ".github/workflows/ci.yml#python3 tests/release-workflow.py",
+            "docs/SECDEV_08_RELEASE_MAINTENANCE.md#Retest:"
           ]
         }
       },
       {
         "id": "criterion_05",
         "label": "Nessuna checklist viene dichiarata superata prima dell'esecuzione",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "README.md",
-          "component/script.php"
+          "tests/release-workflow.py",
+          "tests/sec-p5-release-approval.py",
+          ".github/workflows/release.yml",
+          "docs/SECDEV_08_RELEASE_MAINTENANCE.md"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Nessuna checklist viene dichiarata superata prima dell'esecuzione», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "L'evidenza candidata non è un'approvazione e il gate SEC-P5 blocca la pubblicazione priva di approvazione vincolata; il collaudo AC-117 rimane non eseguito.",
           "references": [
-            "README.md#L1-L25",
-            "component/script.php#L1-L25"
+            "tests/release-workflow.py#candidate_not_approved",
+            "tests/sec-p5-release-approval.py#L1-L5",
+            ".github/workflows/release.yml#Require SEC-P5 approval bound to the verified candidate",
+            "docs/SECDEV_08_RELEASE_MAINTENANCE.md#Collaudo manuale Joomla"
           ]
         }
       }

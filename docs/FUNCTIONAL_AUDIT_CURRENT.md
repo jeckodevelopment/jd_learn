@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **765**.
+- Implementati: **769**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **63**.
+- Esaminati con esito non verificabile: **59**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -198,18 +198,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [.github/workflows/ci.yml#L1-L25](../.github/workflows/ci.yml#L1-L25)
   - [docs/IMPLEMENTATION_EVIDENCE.json#L1-L25](../docs/IMPLEMENTATION_EVIDENCE.json#L1-L25)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-08/criterion_01` — Rilascio e manutenzione. Il repository contiene riferimenti pertinenti al criterio «Rilascio e manutenzione», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [README.md#L1-L25](../README.md#L1-L25)
-  - [component/script.php#L1-L25](../component/script.php#L1-L25)
-- `SECDEV-08/criterion_03` — Collaudare installazione, aggiornamenti con dati/configurazioni esistenti e recupero. Il repository contiene riferimenti pertinenti al criterio «Collaudare installazione, aggiornamenti con dati/configurazioni esistenti e recupero», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [README.md#L1-L25](../README.md#L1-L25)
-  - [component/script.php#L1-L25](../component/script.php#L1-L25)
-- `SECDEV-08/criterion_04` — ripetere le verifiche pertinenti per modifiche sensibili. Il repository contiene riferimenti pertinenti al criterio «ripetere le verifiche pertinenti per modifiche sensibili», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [README.md#L1-L25](../README.md#L1-L25)
-  - [component/script.php#L1-L25](../component/script.php#L1-L25)
-- `SECDEV-08/criterion_05` — Nessuna checklist viene dichiarata superata prima dell'esecuzione. Il repository contiene riferimenti pertinenti al criterio «Nessuna checklist viene dichiarata superata prima dell'esecuzione», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [README.md#L1-L25](../README.md#L1-L25)
-  - [component/script.php#L1-L25](../component/script.php#L1-L25)
 - `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
   - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
@@ -2417,10 +2405,29 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/asvs-reference.py#PIN](../tests/asvs-reference.py)
   - [tests/asvs-reference.py#CERTIFICATION](../tests/asvs-reference.py)
   - [.github/workflows/ci.yml#python3 tests/asvs-reference.py](../.github/workflows/ci.yml)
-- `SECDEV-08/criterion_02` — Build riproducibile, pacchetto senza segreti/file dev, checksum, changelog e aggiornamenti Joomla su HTTPS. Il builder produce ZIP deterministico e checksum. Il workflow di rilascio verifica l’asset rispetto al candidato e il manifest dichiara il feed di aggiornamento su HTTPS.
+- `SECDEV-08/criterion_01` — Rilascio e manutenzione. Il processo di manutenzione comprende package, preflight, release e procedure di recupero con gate di pubblicazione separato.
+  - [docs/SECDEV_08_RELEASE_MAINTENANCE.md#Perimetro implementativo](../docs/SECDEV_08_RELEASE_MAINTENANCE.md)
+  - [docs/RELEASE_PROCEDURE.md#Gestione errori e recupero](../docs/RELEASE_PROCEDURE.md)
+  - [.github/workflows/release.yml#Require SEC-P5 approval bound to the verified candidate](../.github/workflows/release.yml)
+- `SECDEV-08/criterion_02` — Build riproducibile, pacchetto senza segreti/file dev, checksum, changelog e aggiornamenti Joomla su HTTPS. Il builder verifica ZIP e checksum, il feed Joomla usa HTTPS, e la prova offline ripete la build stabile con data identica e verifica i byte.
   - [tools/build.py#SHA256SUMS.txt](../tools/build.py)
-  - [.github/workflows/release.yml#public release asset checksum mismatch](../.github/workflows/release.yml)
+  - [tests/release-workflow.py#SECDEV-08: reproducible stable candidate](../tests/release-workflow.py)
   - [packages/pkg_jlms.xml#<updateservers>](../packages/pkg_jlms.xml)
+  - [.github/workflows/release.yml#public release asset checksum mismatch](../.github/workflows/release.yml)
+- `SECDEV-08/criterion_03` — Collaudare installazione, aggiornamenti con dati/configurazioni esistenti e recupero. Il percorso di installazione, upgrade da package precedente e ripristino di database e documenti protetti è eseguibile nella CI disposable. Il recupero hosting e AC-117 manuale restano distinti.
+  - [.github/workflows/ci.yml#Install Joomla 6.2.1 and upgrade the complete JD Learn package](../.github/workflows/ci.yml)
+  - [.github/workflows/ci.yml#AUT-04 full database backup and restore protects historical course evidence](../.github/workflows/ci.yml)
+  - [docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#Disinstallazione e recupero](../docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md)
+  - [docs/SECDEV_08_RELEASE_MAINTENANCE.md#Collaudo manuale Joomla](../docs/SECDEV_08_RELEASE_MAINTENANCE.md)
+- `SECDEV-08/criterion_04` — ripetere le verifiche pertinenti per modifiche sensibili. La policy richiede un nuovo candidato verificato dopo cambiamenti sensibili; la riconciliazione attiva la matrice completa. La prova release è eseguita nel job leggero.
+  - [docs/CI_POLICY.md#Prima del merge controllare esiti reali e commit verificato](../docs/CI_POLICY.md)
+  - [.github/workflows/ci.yml#python3 tests/release-workflow.py](../.github/workflows/ci.yml)
+  - [docs/SECDEV_08_RELEASE_MAINTENANCE.md#Retest:](../docs/SECDEV_08_RELEASE_MAINTENANCE.md)
+- `SECDEV-08/criterion_05` — Nessuna checklist viene dichiarata superata prima dell'esecuzione. L'evidenza candidata non è un'approvazione e il gate SEC-P5 blocca la pubblicazione priva di approvazione vincolata; il collaudo AC-117 rimane non eseguito.
+  - [tests/release-workflow.py#candidate_not_approved](../tests/release-workflow.py)
+  - [tests/sec-p5-release-approval.py#L1-L5](../tests/sec-p5-release-approval.py#L1-L5)
+  - [.github/workflows/release.yml#Require SEC-P5 approval bound to the verified candidate](../.github/workflows/release.yml)
+  - [docs/SECDEV_08_RELEASE_MAINTENANCE.md#Collaudo manuale Joomla](../docs/SECDEV_08_RELEASE_MAINTENANCE.md)
 - `PBASE-01/criterion_04` — Tutti installati. Il manifest installa il gruppo con YouTube, Vimeo, Cloudflare Stream e HTML5. Lo smoke Joomla verifica la registrazione dei quattro elementi dopo l’installazione del pacchetto.
   - [packages/pkg_jlms.xml#plg_jlmsvideo_youtube.zip](../packages/pkg_jlms.xml)
   - [packages/pkg_jlms.xml#plg_jlmsvideo_html5.zip](../packages/pkg_jlms.xml)
