@@ -17,6 +17,21 @@ const config = {policy:'site_consent',provider:'youtube',enrollment:1,lesson:2,t
   urls:{save:'/save',playback:'/playback',close:'/close'},labels:{consent:'consent',offline:'offline',error:'error',saving:'saving',saved:'saved'}};
 const lesson = new VideoLesson(config,root,async () => { calls++; throw Error('unexpected remote load'); });
 await lesson.start(); assert.equal(calls,0); assert.equal(elements['#jlms-player-status'].textContent,'consent');
+// PRI-03: malformed, throwing and non-boolean CMP results fail closed for every external provider.
+for (const provider of ['youtube', 'vimeo', 'cloudflarestream']) {
+  for (const bridge of [undefined, {}, {isAllowed: false}, {isAllowed: () => { throw Error('CMP'); }},
+    {isAllowed: () => 'true'}, {isAllowed: () => false}]) {
+    window.JlmsConsent = bridge;
+    let attempts = 0;
+    const candidate = new VideoLesson({...config, provider}, root,
+      async () => { attempts++; throw Error('unexpected request'); },
+      async () => { attempts++; throw Error('unexpected adapter'); });
+    await candidate.start();
+    assert.equal(attempts, 0);
+    assert.equal(elements['#jlms-video-poster'].hidden, false);
+    await candidate.destroy();
+  }
+}
 window.JlmsConsent = {isAllowed:()=>false}; await lesson.start();assert.equal(calls,0);
 lesson.config.policy='embed'; lesson.session={session_id:'session',source_revision:1,duration_ms:10000};
 lesson.duration=10000; lesson.stopped=false;

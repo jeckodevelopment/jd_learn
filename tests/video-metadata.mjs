@@ -19,6 +19,15 @@ const transport=async(_url,options)=>{calls++;check(options.body.get('task'),'le
 const editor=new VideoMetadataEditor(form,config,host,transport,async()=>{imports++;return {create:async()=>({sample:async()=>({duration_ms:12000}),destroy:async()=>{destroyed++;}})};});
 clearTimeout(editor.timer); // Keep the constructor's deferred probe from racing the controlled cases.
 await editor.probe(editor.generation);check(calls,0);check(imports,0);
+for (const provider of ['youtube','vimeo','cloudflarestream']) {
+  controls.provider_key.value=provider;
+  for (const bridge of [{}, {isAllowed:false}, {isAllowed:()=>{throw Error('CMP');}}, {isAllowed:()=>1}, {isAllowed:()=>false}]) {
+    host.JlmsConsent=bridge;
+    await editor.probe(editor.generation);check(calls,0);check(imports,0);
+  }
+}
+delete host.JlmsConsent;
+controls.provider_key.value='youtube';
 config.policy='embed';await editor.probe(editor.generation);clearTimeout(editor.timer);clearInterval(editor.poller);
 check(controls.duration_ticket.value,ticket);check(controls.sdk_duration_ms.value,'12000');check(imports,1);
 editor.clear();check(controls.duration_ticket.value,'');check(destroyed,1);

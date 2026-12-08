@@ -22,7 +22,13 @@ export class VideoMetadataEditor {
     this.container.replaceChildren(); this.container.hidden = true;
     this.field('duration_ticket').value = ''; this.field('sdk_duration_ms').value = '';
   }
-  allowed(provider) { return this.config.policy === 'embed' || (this.config.policy === 'site_consent' && this.host.JlmsConsent?.isAllowed(provider) === true); }
+  allowed(provider) {
+    if (this.config.policy === 'embed') return true;
+    if (this.config.policy !== 'site_consent') return false;
+    try {
+      return this.host.JlmsConsent?.isAllowed?.(provider) === true;
+    } catch { return false; }
+  }
   schedule() {
     this.clear(); this.root.hidden = this.field('kind').value !== 'video'; if (this.root.hidden) return;
     const provider = this.field('provider_key').value;
