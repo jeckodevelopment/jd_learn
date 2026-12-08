@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **764**.
+- Implementati: **765**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **64**.
+- Esaminati con esito non verificabile: **63**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -258,9 +258,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/TROUBLESHOOTING.md#FAQ](../docs/TROUBLESHOOTING.md)
   - [docs/TROUBLESHOOTING.md#CI, installazione e aggiornamento](../docs/TROUBLESHOOTING.md)
   - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
-- `SEC-P5/criterion_04` — Decisione go/no-go motivata e registrata. Il gate finale prevede una decisione motivata legata alla build e ai risultati. La procedura di release è predisposta e la separata decisione go/no-go resta da registrare.
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#go/no-go](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md)
-  - [docs/RELEASE_PROCEDURE.md#gate IMP-10](../docs/RELEASE_PROCEDURE.md)
 
 ## Implementazione riscontrata
 
@@ -2663,6 +2660,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/SEC_P5_RISK_REVIEW_1.0.0.md#Finding riesaminati](../docs/SEC_P5_RISK_REVIEW_1.0.0.md)
   - [docs/SEC_P2_FINDINGS_1.0.0.json#VIDEO-ROOT](../docs/SEC_P2_FINDINGS_1.0.0.json)
   - [tests/sec-p5-risk-review.py#def inspect(](../tests/sec-p5-risk-review.py)
+- `SEC-P5/criterion_04` — Decisione go/no-go motivata e registrata. Decisione NO-GO motivata e registrata sullo snapshot main 86c525b1326a3684eec6b6f2423df604964a8ddf (0.74.2-dev, CI PR #1343 verde), con blocker mantenuti. Gate eseguibile candidato prima di ogni pubblicazione stabile, vincolato a versione, commit, ZIP e digest DOC-10; rifiuta approvazione mancante, stale, incompleta o con rischi aperti. Test sintetici integrati in CI. Il deliverable software non autorizza la 1.0.0: assessment indipendente, hosting, collaudo e decisione umana finale sulla candidata restano obbligatori.
+  - [docs/SEC_P5_RELEASE_DECISION_1.0.0.md#Decisione registrata: NO-GO](../docs/SEC_P5_RELEASE_DECISION_1.0.0.md)
+  - [docs/SEC_P5_RELEASE_DECISION_1.0.0.json#"decision": "no-go"](../docs/SEC_P5_RELEASE_DECISION_1.0.0.json)
+  - [tools/sec_p5_release_approval.py#def validate(](../tools/sec_p5_release_approval.py)
+  - [tests/sec-p5-release-approval.py#Invalid approval accepted](../tests/sec-p5-release-approval.py)
+  - [.github/workflows/release.yml#Require SEC-P5 approval bound to the verified candidate](../.github/workflows/release.yml)
+  - [.github/workflows/ci.yml#python3 tests/sec-p5-release-approval.py](../.github/workflows/ci.yml)
+  - [docs/RELEASE_PROCEDURE.md#SEC-P5 — approvazione vincolata alla candidata](../docs/RELEASE_PROCEDURE.md)
 - `LCM-01/criterion_01` — Archiviazione corsi: blocco nuove iscrizioni e fruizione anche da endpoint diretti. Chiusura dei gate core dimostrata da workflow Archive (ammissioni e delivery chiuse atomicamente) e da fixture Joomla: URL diretti aula, completamento, materiali, video e quiz respinti per stati 0, 2 e -2 anche con flag obsoleti; replay e nuova telemetria di sessioni video gia emesse, salvataggio e submit di quiz gia avviati, migrazione e riattivazione amministrativa respinti; dati storici invariati. Evidenza CI #45059160428 con quattro job verdi; accettazione manuale e integrazioni di terze parti restano distinte.
   - [component/administrator/src/Application/PublicationService.php#Preserve student history](../component/administrator/src/Application/PublicationService.php)
   - [component/administrator/src/Application/LearningService.php#private function authorisedEnrollment](../component/administrator/src/Application/LearningService.php)
