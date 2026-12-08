@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "baseline": "1.0.0",
+  "review_date": "2026-12-08",
+  "review_kind": "development_snapshot_not_final_release_candidate",
+  "source_version": "0.74.2-dev",
+  "source_commit": "86c525b1326a3684eec6b6f2423df604964a8ddf",
+  "ci_tested_head": "e2dc950066f672692f40e5119a2403d04cd065ba",
+  "ci_run_id": 48172617191,
+  "ci_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48172617191",
+  "decision": "no-go",
+  "final_release_authorized": false,
+  "independent_penetration_test_performed": false,
+  "manual_joomla_acceptance_performed": false,
+  "live_host_examined": false,
+  "open_critical_high": "not_verified_on_deployment",
+  "open_release_blockers": [
+    "VIDEO-LEGACY-STORAGE",
+    "JOOMLA-CORE-DEPENDENCIES-NOV2026",
+    "SEC-P3-RETENTION-RESTORE",
+    "SEC-P4-LIVE-CMP",
+    "SEC-P5-INDEPENDENT-ASSESSMENT",
+    "IMP-10-MANUAL-ACCEPTANCE",
+    "FINAL-CANDIDATE-NOT-IDENTIFIED"
+  ],
+  "rationale": "CI green on the merged SEC-P4 development baseline does not attest a stable 1.0.0 candidate, hosting remediation, independent security assessment, real CMP, manual acceptance or final release authorization. No stable publication is permitted."
+}
