@@ -53,8 +53,11 @@ final class CoursepreviewModel extends BaseModel
             $courseId,
             $versionId,
         ));
-        return ['provider' => $descriptor->provider, 'options' => LocalVideoCaptions::options($lesson, $descriptor->playerOptions),
-            'source_revision' => $descriptor->sourceRevision];
+        return [
+            'provider' => $descriptor->provider,
+            'options' => LocalVideoCaptions::options($lesson, $descriptor->playerOptions),
+            'source_revision' => $descriptor->sourceRevision,
+        ];
     }
 
     public function getPreview(): array
