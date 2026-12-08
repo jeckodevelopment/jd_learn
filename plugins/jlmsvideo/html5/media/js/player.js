@@ -1,3 +1,20 @@
+/** Install a private, already validated track without another network request. */
+export function addLocalCaptions(video, encoded) {
+  if (!encoded || typeof video.addTextTrack !== 'function' || typeof VTTCue !== 'function') return false;
+  try {
+    const captions = JSON.parse(encoded);
+    if (typeof captions.language !== 'string' || !Array.isArray(captions.cues) || !captions.cues.length) return false;
+    const cues = captions.cues.map(cue => {
+      const text = cue.text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+      return new VTTCue(cue.start_ms / 1000, cue.end_ms / 1000, text);
+    });
+    const track = video.addTextTrack('captions', captions.language, captions.language);
+    track.mode = 'disabled';
+    for (const cue of cues) track.addCue(cue);
+    return true;
+  } catch { return false; }
+}
+
 /** Native media element; source URL is an authorised same-origin controller, never a file path. */
 export async function create(container, descriptor, emit, signal) {
   signal?.throwIfAborted();
@@ -30,19 +47,7 @@ export async function create(container, descriptor, emit, signal) {
     handlers.set('abort',failed); video.addEventListener('abort',failed);
     timer=setTimeout(()=>{destroy();reject(new Error('media timeout'));},30000);
   });
-  // Cues are supplied only in an authorized descriptor; no public VTT URL or additional request.
-  if (descriptor.options.local_captions && typeof video.addTextTrack === 'function' && typeof VTTCue === 'function') {
-    try {
-      const captions = JSON.parse(descriptor.options.local_captions);
-      if (typeof captions.language !== 'string' || !Array.isArray(captions.cues)) throw new Error('caption format');
-      const track = video.addTextTrack('captions', captions.language, captions.language);
-      track.mode = 'disabled';
-      for (const cue of captions.cues) {
-        const text = cue.text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-        track.addCue(new VTTCue(cue.start_ms / 1000, cue.end_ms / 1000, text));
-      }
-    } catch { /* Optional accessibility track: native playback remains available. */ }
-  }
+  addLocalCaptions(video, descriptor.options.local_captions);
   container.append(video); video.src = url.href;
   await ready; signal?.throwIfAborted();
   return {
