@@ -1,6 +1,6 @@
 # JD Learn — Procedura di rilascio e Update Server Joomla
 
-Stato: **workflow predisposto, NON autorizzato a pubblicare 1.0.0 fino al gate IMP-10**. Requisiti: CORE-22, JOO-01/03, SECDEV-08, REL-01–03, PBASE-04; US-01–US-06 descritti in [JOOMLA_UPDATE_SERVER_1.0.md](JOOMLA_UPDATE_SERVER_1.0.md).
+Stato: **workflow predisposto, NON autorizzato a pubblicare 1.0.0 fino al gate IMP-10**. Requisiti: CORE-22, JOO-01/03, SECDEV-08, REL-01–03, PBASE-04; US-01–US-07 descritti in [JOOMLA_UPDATE_SERVER_1.0.md](JOOMLA_UPDATE_SERVER_1.0.md).
 
 
 ## Pacchetti di sviluppo e upgrade template Joomla (fix 0.56.20)
@@ -15,7 +15,7 @@ Le versioni del package seguono [la policy SemVer del progetto](VERSIONING.md). 
 
 ## DOC-10 — evidenza vincolata alla candidata
 
-Il workflow di preparazione `publish=false` produce anche `RELEASE_CANDIDATE_EVIDENCE.json`, con commit sorgente, versione, nome e SHA-256 dello **ZIP Joomla interno**, hash del feed, della bozza controllata, del changelog e del testo effettivo delle note immesso nel workflow. Il changelog deve contenere una sezione `## X.Y.Z — candidata non pubblicata` e le note devono corrispondere al testo di quella sezione; un mismatch interrompe la validazione. Il record è verificato nuovamente dal job di pubblicazione prima di creare la GitHub Release. La verifica fallisce se ZIP, feed, checksum, note o changelog non corrispondono più alla candidata.
+Il workflow di preparazione `publish=false` produce anche `RELEASE_CANDIDATE_EVIDENCE.json`, con commit sorgente, versione, nome e SHA-256 dello **ZIP Joomla interno**, hash del feed, del changelog XML nativo versionato, della bozza controllata, del changelog e del testo effettivo delle note immesso nel workflow. Il changelog deve contenere una sezione `## X.Y.Z — candidata non pubblicata` e le note devono corrispondere al testo di quella sezione; un mismatch interrompe la validazione. Il record è verificato nuovamente dal job di pubblicazione prima di creare la GitHub Release. La verifica fallisce se ZIP, feed, checksum, note o changelog non corrispondono più alla candidata.
 
 L'evidenza non è un'approvazione: `status=candidate_not_approved` e `manual_joomla_acceptance=not_asserted`. Gli amministratori devono comunque registrare nel testbook collaudi, compatibilità e decisione di rilascio; il record non promuove automaticamente criteri DOC-10 né pubblica la 1.0.0.
 
@@ -32,8 +32,8 @@ L'evidenza non è un'approvazione: `status=candidate_not_approved` e `manual_joo
 
 Da GitHub → Actions → **Publish JD Learn release** → Run workflow, selezionare branch `main`, versione (default `1.0.0`), canale (`stable` o `prerelease`), note di rilascio (default `Prima versione stabile di JD Learn`) e flag **publish** e campo di conferma **confirmation**. La pubblicazione reale richiede `JDLEARN_RELEASE_ENABLED=YES` e il testo esatto `PUBLISH JD LEARN X.Y.Z`.
 
-- **publish=false (default, sicuro):** viene creato il candidato ZIP stabile con versione incorporata nel manifest package, SHA-256 e file `jdlearn.xml` da esaminare come artifact GitHub Actions. **Non** crea tag, GitHub Release né deploy.
-- **publish=true + channel=stable:** dopo il gate dell'environment, verifica l'artifact e l'assenza di una release con lo stesso tag, pubblica su GitHub Releases `vX.Y.Z`, controlla che l'asset ZIP sia scaricabile e coerente con il checksum, quindi carica via FTPS esplicito/TLS il feed generato, con upload temporaneo e rename (sostituzione dipendente dal server). Infine rilegge il feed sull'endpoint HTTPS pubblico e verifica la versione.
+- **publish=false (default, sicuro):** viene creato il candidato ZIP stabile con versione incorporata nel manifest package, SHA-256, file `jdlearn.xml` e `jdlearn-changelog-X.Y.Z.xml` da esaminare come artifact GitHub Actions. **Non** crea tag, GitHub Release né deploy.
+- **publish=true + channel=stable:** dopo il gate dell'environment, verifica l'artifact e l'assenza di una release con lo stesso tag, pubblica su GitHub Releases `vX.Y.Z`, pubblica anche il changelog XML versionato dalle stesse note validate, controlla via HTTPS che entrambi gli asset siano scaricabili e corrispondano alla candidata, quindi carica via FTPS esplicito/TLS il feed generato, con upload temporaneo e rename (sostituzione dipendente dal server). Infine rilegge il feed sull'endpoint HTTPS pubblico e verifica la versione.
 - **channel=prerelease:** soltanto build/artifact, anche se si è selezionato publish=true. Questo workflow non distribuisce prerelease; non modifica il canale Joomla stabile.
 - **branch diversa da main:** il workflow non esegue la build. Il CI della PR verifica il codice normalmente.
 

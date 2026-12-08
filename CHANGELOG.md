@@ -4,7 +4,7 @@
 
 ## Documentazione in preparazione per la 1.0.0
 
-- Registrato US-07 sotto CORE-22: changelog della stabile proposta nel gestore aggiornamenti Joomla. Da implementare; nessuna modifica al pacchetto runtime o al flusso di rilascio.
+- CORE-22/US-07: la pipeline stabile genera e verifica il changelog XML nativo della versione proposta dalle note DOC-10; pubblica l'asset versionato e verifica i byte prima della promozione del feed. Nessuna modifica al codice installato, nessuna pubblicazione produttiva; collaudo manuale separato.
 
 ## 0.74.0-dev — PRI-01/02/03 (PR #1337 candidata)
 
