@@ -25,18 +25,27 @@ log=open(root.parent/'video-http.log','w+')
 server=subprocess.Popen(['php','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
 def client():return build_opener(HTTPCookieProcessor(CookieJar()))
 verify_rendered_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify_rendered']
-def request(http,path,fields=None,expected=200):
- try:
-  with http.open(urljoin(base,path),data=None if fields is None else urlencode(fields).encode(),timeout=20) as r:status=r.status;url=r.geturl();headers=r.headers;body=r.read().decode('utf-8')
- except HTTPError as error:status=error.code;url=error.geturl();headers=error.headers;body=error.read().decode('utf-8',errors='replace')
- if status!=expected:raise RuntimeError('HTTP '+str(status)+' expected '+str(expected)+' for '+path+'; '+re.sub(r'<[^>]+>',' ',body)[-3000:])
- # PVD-04: actual HTTP headers, including rejected requests, not only queued headers.
- if path in video_task_urls:
-  directives={part.strip().lower() for value in headers.get_all('Cache-Control',[]) for part in value.split(',')}
-  expect({'private','no-store'} <= directives and 'public' not in directives,'PVD-04 private no-store video response: '+path)
- if status == 200 and '/administrator/' not in url:
-  verify_rendered_dom(body)
- return url,body
+def request(http, path, fields=None, expected=200):
+    try:
+        with http.open(urljoin(base, path), data=None if fields is None else urlencode(fields).encode(), timeout=20) as response:
+            status = response.status
+            url = response.geturl()
+            headers = response.headers
+            body = response.read().decode('utf-8')
+    except HTTPError as error:
+        status = error.code
+        url = error.geturl()
+        headers = error.headers
+        body = error.read().decode('utf-8', errors='replace')
+    if status != expected:
+        raise RuntimeError('HTTP ' + str(status) + ' expected ' + str(expected) + ' for ' + path + '; ' + re.sub(r'<[^>]+>', ' ', body)[-3000:])
+    # PVD-04: actual HTTP headers, including rejected requests, not only queued headers.
+    if path in video_task_urls:
+        directives = {part.strip().lower() for value in headers.get_all('Cache-Control', []) for part in value.split(',')}
+        expect({'private', 'no-store'} <= directives and 'public' not in directives, 'PVD-04 private no-store video response: ' + path)
+    if status == 200 and '/administrator/' not in url:
+        verify_rendered_dom(body)
+    return url, body
 video_task_urls=set()
 checks=0
 def expect(ok,message):
