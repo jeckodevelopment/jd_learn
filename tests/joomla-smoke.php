@@ -636,6 +636,21 @@ $privacyBlocked = new CanRemoveDataEvent('onPrivacyCanRemoveData', ['subject' =>
     => $privacyUser]);
 $privacyPlugin->onPrivacyCanRemoveData($privacyBlocked);
 $privacyBlockedData = $privacyBlocked->getArgument('result', []);
+$jobPrivacyExport = new ExportRequestEvent('onPrivacyExportRequest', [
+    'subject' => $privacyRequest, 'user' => $privacyUser,
+]);
+$privacyPlugin->onPrivacyExportRequest($jobPrivacyExport);
+$ownedJobExported = false;
+foreach ($jobPrivacyExport->getArgument('result', []) as $contribution) {
+    foreach ((array) $contribution as $domain) {
+        if ($domain instanceof NativeDomain && $domain->name === 'jdlearn_learning_history') {
+            $ownedJobExported = count($domain->getItems()) === 1;
+        }
+    }
+}
+if (!$ownedJobExported) {
+    throw new \RuntimeException('PRI-02 owned job metadata missing or outside subject scope.');
+}
 $privacyRejected = false;
 try {
     // Direct event dispatch must never bypass the same retention gate.
@@ -648,7 +663,11 @@ if (!$privacyRejected) {
     throw new \RuntimeException('JD Learn privacy removal bypassed an existing retained job.');
 }
 $db->setQuery("DELETE FROM #__jlms_jobs WHERE kind='privacy-fixture' AND owner_user_id=" . $privacyUserId)->execute();
-if (count($privacyBlockedData) !== 1 || $privacyBlockedData[0]->canRemove || !$privacyBlockedData[0]->reason) {
+if (
+    count($privacyBlockedData) !== 1 || $privacyBlockedData[0]->canRemove
+    || !str_contains($privacyBlockedData[0]->reason, Text::sprintf('PLG_PRIVACY_JDLEARN_BLOCK_JOBS', 1))
+    || str_contains($privacyBlockedData[0]->reason, Text::sprintf('PLG_PRIVACY_JDLEARN_BLOCK_DOCUMENTS', 1))
+) {
     throw new \RuntimeException('JD Learn privacy plugin did not explain the removal blocker for an owned job.');
 }
 // Immutable audit attribution must block removal before modifying any state.
@@ -661,7 +680,11 @@ try {
     $immutableAuditBlock = new CanRemoveDataEvent('onPrivacyCanRemoveData', ['subject' => $privacyRequest
         , 'user' => $privacyUser]);
     $privacyPlugin->onPrivacyCanRemoveData($immutableAuditBlock);
-    if (($immutableAuditBlock->getArgument('result', []))[0]->canRemove) {
+    $campaignRemovalStatus = ($immutableAuditBlock->getArgument('result', []))[0];
+    if (
+        $campaignRemovalStatus->canRemove
+        || !str_contains($campaignRemovalStatus->reason, Text::sprintf('PLG_PRIVACY_JDLEARN_BLOCK_CAMPAIGNS', 1))
+    ) {
         throw new \RuntimeException('Immutable audit reference did not block privacy removal.');
     }
     $immutableRemovalRejected = false;

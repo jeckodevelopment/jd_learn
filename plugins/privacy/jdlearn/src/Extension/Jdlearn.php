@@ -228,6 +228,25 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
             }
         }
 
+        // Subject-scoped operational metadata. Deliberately omit credentials,
+        // token hashes, payloads, recipient lists and other accounts' identifiers.
+        $operationalSources = [
+            ['jobs', 'owner_user_id', ['kind', 'status', 'created_at', 'finished_at', 'expires_at']],
+            ['mail_unsubscribe_tokens', 'user_id', ['created_at', 'expires_at', 'consent_confirmed_at']],
+            ['course_announcement_campaigns', 'requested_by', ['course_id', 'state', 'requested_at']],
+            ['certificate_audit', 'actor_user_id', ['action', 'created_at']],
+        ];
+        foreach ($operationalSources as [$table, $subjectColumn, $fields]) {
+            $operationalQuery = $db->createQuery()
+                ->select(array_map(static fn(string $field): string => $db->quoteName($field), $fields))
+                ->from($db->quoteName('#__jlms_' . $table))
+                ->where($db->quoteName($subjectColumn) . ' = :userId')
+                ->bind(':userId', $user->id);
+            foreach ($db->setQuery($operationalQuery)->loadObjectList() as $record) {
+                $historyDomain->addItem($this->createItemFromArray(['type' => $table] + (array) $record));
+            }
+        }
+
         $event->addResult([
             $enrollmentDomain,
             $requestDomain,
@@ -253,9 +272,15 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
             return;
         }
 
-        if ($this->hasRemovalDependencies((int) $user->id)) {
+        $blockers = $this->removalBlockers((int) $user->id);
+        if ($blockers !== []) {
             $status->canRemove = false;
-            $status->reason = Text::_('PLG_PRIVACY_JDLEARN_ERROR_RETENTION_BLOCK');
+            $reasons = [];
+            foreach ($blockers as $reason => $count) {
+                $reasons[] = Text::sprintf($reason, $count);
+            }
+            $status->reason = Text::_('PLG_PRIVACY_JDLEARN_ERROR_RETENTION_BLOCK') . ' '
+                . implode('; ', $reasons);
         }
 
         $event->addResult($status);
@@ -444,6 +469,12 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
     /** Shared retention guard: never modify learner data while dependent immutable records exist. */
     private function hasRemovalDependencies(int $userId): bool
     {
+        return $this->removalBlockers($userId) !== [];
+    }
+
+    /** Read-only, subject-scoped counts shared by preflight and the removal transaction. */
+    private function removalBlockers(int $userId): array
+    {
         $db = $this->getDatabase();
         $query = $db->createQuery()
             ->select('COUNT(*)')
@@ -486,12 +517,18 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
         // Audit tables with NOT NULL account references cannot be safely
         // anonymized in place without altering legally relevant provenance.
         // Reject removal until the site controller documents disposition.
+        $blockers = [
+            'PLG_PRIVACY_JDLEARN_BLOCK_DOCUMENTS' => $documents,
+            'PLG_PRIVACY_JDLEARN_BLOCK_JOBS' => $jobs,
+            'PLG_PRIVACY_JDLEARN_BLOCK_OUTBOX' => $outbox,
+            'PLG_PRIVACY_JDLEARN_BLOCK_ACTIVE_MAIL' => $pendingMail,
+        ];
         foreach (
             [
-            ['#__jlms_certificate_audit', 'actor_user_id'],
-            ['#__jlms_version_equivalences', 'approved_by'],
-            ['#__jlms_course_announcement_campaigns', 'requested_by'],
-            ] as [$auditTable, $auditColumn]
+            ['#__jlms_certificate_audit', 'actor_user_id', 'PLG_PRIVACY_JDLEARN_BLOCK_CERTIFICATE_AUDIT'],
+            ['#__jlms_version_equivalences', 'approved_by', 'PLG_PRIVACY_JDLEARN_BLOCK_EQUIVALENCES'],
+            ['#__jlms_course_announcement_campaigns', 'requested_by', 'PLG_PRIVACY_JDLEARN_BLOCK_CAMPAIGNS'],
+            ] as [$auditTable, $auditColumn, $reason]
         ) {
             $auditQuery = $db->createQuery()
                 ->select('COUNT(*)')
@@ -499,12 +536,10 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
                 ->where($db->quoteName($auditColumn) . ' = :userId')
                 ->bind(':userId', $userId);
 
-            if ((int) $db->setQuery($auditQuery)->loadResult() > 0) {
-                return true;
-            }
+            $blockers[$reason] = (int) $db->setQuery($auditQuery)->loadResult();
         }
 
-        return $documents > 0 || $jobs > 0 || $outbox > 0 || $pendingMail > 0;
+        return array_filter($blockers, static fn(int $count): bool => $count > 0);
     }
 
     private function loadPrivacyLanguage(): void
