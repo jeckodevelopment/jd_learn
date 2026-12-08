@@ -117,6 +117,8 @@ final class LocalVideoService
             $previous = json_decode((string) $l->params_json, true, 16, JSON_THROW_ON_ERROR);
             $params = array_intersect_key($previous, array_flip([
                 'video_transcript',
+                'video_captions_vtt',
+                'video_captions_language',
                 'video_threshold_basis_points',
                 'video_alternative_lesson_id',
                 'video_poster_asset_id',
