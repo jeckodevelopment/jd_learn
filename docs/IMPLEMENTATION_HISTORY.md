@@ -1,6 +1,6 @@
-# 8 dicembre 2026 — ACL-DET-01/02: riconciliazione e regressioni
+# 8 dicembre 2026 — ACL-DET-01/02: PR #1333 candidata e regressioni
 
-PR candidata per la chiusura software dei due lotti. ACL-DET-01: 4/4 criteri implementati, con capacità distinte, richieste dirette e ruoli docente già applicati da servizi e controller. ACL-DET-02: risolti i due criteri prima non verificabili dopo la revisione dei riferimenti ambientali, delle proiezioni diagnostiche, del provider e del logger applicativo; regressioni aggiunte per valore/riferimento segreto nelle risposte, risoluzione per richiesta e redazione dei dettagli di trasporto. Nessun test automatico è anticipato come superato; AC-49/53 restano collaudo Joomla manuale. Riferimento: [riconciliazione ACL-DET-01/02](ACL_DET_01_02_RECONCILIATION_2026-12-08.md).
+PR [#1333](https://github.com/jeckodevelopment/jd_learn/pull/1333), candidato iniziale `380481ceb369da4a97fe33d30542a8b1c0264238`, per la chiusura software dei due lotti. ACL-DET-01: 4/4 criteri implementati, con capacità distinte, richieste dirette e ruoli docente già applicati da servizi e controller. ACL-DET-02: risolti i due criteri prima non verificabili dopo la revisione dei riferimenti ambientali, delle proiezioni diagnostiche, del provider e del logger applicativo; regressioni aggiunte per valore/riferimento segreto nelle risposte, risoluzione per richiesta e redazione dei dettagli di trasporto. Nessun test automatico è anticipato come superato; AC-49/53 restano collaudo Joomla manuale. Riferimento: [riconciliazione ACL-DET-01/02](ACL_DET_01_02_RECONCILIATION_2026-12-08.md).
 
 ## 8 dicembre 2026 — ACC-01: chiusura implementativa
 

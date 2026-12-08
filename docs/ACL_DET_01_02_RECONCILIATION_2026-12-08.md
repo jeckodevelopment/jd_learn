@@ -2,6 +2,8 @@
 
 ## Perimetro e risultato
 
+PR [#1333](https://github.com/jeckodevelopment/jd_learn/pull/1333), candidato iniziale `380481ceb369da4a97fe33d30542a8b1c0264238`.
+
 Questa PR chiude il residuo software 1.0.0 dei due requisiti. Il registro del 18 novembre descriveva ancora permessi, credenziali, cache e log come verifiche mancanti, mentre il codice e la matrice dei criteri erano già avanzati. La riconciliazione distingue il comportamento distribuito, le prove automatiche e l'accettazione manuale Joomla.
 
 | Requisito | Criteri software | Esito implementativo | Collaudo Joomla |
