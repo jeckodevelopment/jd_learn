@@ -1220,4 +1220,19 @@ expect($playback->playerOptions['reference'] === 'dQw4w9WgXcQ' && $playback
     ->playerOptions['autoplay'] === false, 'canonical whitelisted playback options');
 expect(!(new \Jlms\Plugin\Jlmsvideo\Youtube\Provider\Provider())->getDescriptor()
     ->configured, 'embed disabled by default');
+// PVD-04: both embed adapters expose the same explicit, non-secret options.
+foreach ([[$enabled, $source], [$vimeo, $vimeoSource]] as [$adapter, $videoSource]) {
+    $context = new \Jlms\Contracts\Video\PlaybackContext(1, 2, 3, 'it-IT', 0, 'grant', new \DateTimeImmutable());
+    $options = $adapter->createPlaybackDescriptor($videoSource, $context)->playerOptions;
+    $keys = array_keys($options);
+    sort($keys);
+    expect(
+        $keys === ['autoplay', 'controls', 'locale', 'privacy_enhanced', 'reference'],
+        'PVD-04 exact embed playback option keys'
+    );
+    rejects(fn () => $adapter->createPlaybackDescriptor(
+        $videoSource,
+        new \Jlms\Contracts\Video\PlaybackContext(1, 2, 3, 'it-IT', 0, '', new \DateTimeImmutable())
+    ), 'PVD-04 embed refuses a missing authorisation grant');
+}
 echo json_encode(['unit_assertions' => $passed, 'status' => 'passed'], JSON_THROW_ON_ERROR) . PHP_EOL;
