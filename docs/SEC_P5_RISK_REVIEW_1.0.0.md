@@ -38,3 +38,7 @@ Le suite agiscono su Joomla disposable o su fixture CI: verificano i comportamen
 4. Eseguire collaudi manuali Joomla e registrare separatamente la decisione definitiva **go/no-go** su una precisa build 1.0.0.
 
 **Conclusione:** il riesame implementativo del sorgente e delle mitigazioni conosciute può essere attestato da CI, ma il rilascio stabile è **bloccato** dai rischi esterni irrisolti e dai gate di accettazione ancora pendenti. SEC-P5/criterion_04 non viene promosso; questa non è un'autorizzazione al go-live. Nessun dato personale, segreto o risultato di test sull'hosting è stato acquisito.
+
+## Aggiornamento 8 dicembre 2026
+
+La [decisione NO-GO sullo snapshot corrente](SEC_P5_RELEASE_DECISION_1.0.0.md) e il controllo eseguibile di approvazione costituiscono il deliverable implementativo criterion_04. Il flag `final_go_no_go_taken=false` del rapporto storico rimane corretto: nessuna decisione finale sulla futura candidata stabile. I rischi di deployment e l'assessment indipendente restano bloccanti.
