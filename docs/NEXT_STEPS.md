@@ -1,3 +1,5 @@
+**PVD-01/02/03 — PR #1335:** 17/17 criteri software già attestati nel registro funzionale; riconciliazione dei tre stati in Completata per il perimetro 1.0.0. Il player mantiene il tracking centralizzato e non mostra conferme ordinarie di avvio/salvataggio o dettagli tecnici degli SDK. AC-97/98/99 su Joomla e provider reali restano da collaudare; il quinto provider è fase 2.
+
 **ACL-DET-01/02 — PR #1333 mergiata:** chiusura software completata (4/4 criteri per requisito), commit `990f23b154c511225d3c8a2ff06590f8d700c7b1`; CI 6/6 e gate CSV verdi. Eseguire sul sito Joomla AC-49 e AC-53 separatamente; non trattare la CI come accettazione manuale.
 
 **ACC-01 — PR #1332 candidata, 0.73.24-dev:** 4/4 criteri software riconciliati; focus, tastiera, contrasto/reflow, trascrizioni e sottotitoli nativi inclusa traccia WebVTT locale protetta. Sviluppo documentato candidato 87,41%; AC-16/90 e FE12-04/05 rimangono collaudi manuali, non certificazione WCAG. CI candidata da verificare. [Riconciliazione](ACC_01_RECONCILIATION_2026-12-08.md).
