@@ -266,7 +266,7 @@ Collaudo manuale Joomla: In attesa. Con un corso pubblicato che ammette la previ
 
 **Collaudo manuale Joomla: In attesa.** Per i 6 criteri esterni (`CORE-02, CORE-08, CORE-12, CORE-18, CORE-22, CORE-23`) eseguire test con MFA/IdP, policy di conservazione, provider media, SMTP, host updater/backup/restore e plugin consumer reali. Verificare inoltre sul sito ACL per-record, checkout concorrente, menu e lingua, Finder, tutte le viste private/sessioni/cache e User Actions Log. Registrare data, ambiente, versione Joomla, account/ruolo, precondizioni e risultato di ogni prova; non compilare "Eseguito" senza esito osservato.
 
-**Decisione di rilascio:** SECDEV-02 resta Parziale. Il gate `tests/secdev02-closure-readiness.py --require-complete` deve continuare a bloccare qualsiasi promozione complessiva priva di prove.
+**Stato corrente:** SECDEV-02 4/4 software candidato #1341; il gate `tests/secdev02-closure-readiness.py --require-complete` è obbligatorio per l'implementazione, non certifica AC-111. Su sito isolato registrare patch PHP/Joomla, compat6 disabilitato, installazione/upgrade e flussi nativi, preservazione dei file core e configurazioni/servizi effettivi. Stato manuale: In attesa. Nessuna autorizzazione alla pubblicazione stabile.
 
 ## SECDEV-02 / CORE-01, CORE-03, CORE-07 — Gerarchie, revoche ACL e menu IT/EN (26/11/2026)
 

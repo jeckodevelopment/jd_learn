@@ -1225,7 +1225,7 @@ _progress_subprocess.run([_progress_sys.executable, str(ROOT/'tests/secdev02-cor
 
 # SECDEV-02: preserve closure evidence and reject unsupported completeness claims.
 _progress_subprocess.run([_progress_sys.executable, str(ROOT/'tests/secdev02-closure-readiness.py'), '--self-test'], check=True)
-_progress_subprocess.run([_progress_sys.executable, str(ROOT/'tests/secdev02-closure-readiness.py')], check=True)
+_progress_subprocess.run([_progress_sys.executable, str(ROOT/'tests/secdev02-closure-readiness.py'), '--require-complete'], check=True)
 
 # SECDEV-07: security evidence and explicitly unclosed scanner/hosting gaps must remain traceable.
 runpy.run_path(str(ROOT/'tests/secdev07-assurance-gate.py'), run_name='__main__')

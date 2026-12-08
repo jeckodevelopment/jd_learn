@@ -2,9 +2,9 @@
 """SECDEV-02: fail-closed acceptance inventory, not an automatic sign-off.
 
 The routine CI reports remaining CORE/SECDEV criteria without failing merely
-because work remains. A false 'Completato' claim, malformed register or drift
+because work remains. A false 'Completata' claim, malformed register or drift
 of the pinned Joomla security patch *does* fail CI. --require-complete is the
-strict acceptance check used only when all evidence is actually available.
+strict implementation check; manual Joomla acceptance stays independent.
 """
 from __future__ import annotations
 
@@ -81,10 +81,10 @@ def evaluate(
         if token not in source:
             errors.append("Current Joomla security patch pin is inconsistent across CI/API gates")
             break
-    if csv_status == "Completato" and (pending_core or pending_secdev or errors):
-        errors.append("SECDEV-02 falsely marked Completato without all acceptance evidence")
-    if not csv_status:
-        errors.append("SECDEV-02 missing from status CSV")
+    if csv_status == "Completata" and (pending_core or pending_secdev or errors):
+        errors.append("SECDEV-02 falsely marked Completata without all acceptance evidence")
+    if csv_status not in {"Completata", "Parziale", "Non iniziata"}:
+        errors.append("SECDEV-02 missing or invalid implementation status in CSV")
     return errors, {
         "target_joomla": TARGET_JOOMLA,
         "core_services": len(EXPECTED_CORE),
@@ -93,9 +93,9 @@ def evaluate(
         "secdev02_outstanding": pending_secdev,
         "csv_status": csv_status,
         "closure_ready": not errors and not pending_core and not pending_secdev
-                         and csv_status == "Completato",
-        "notes": "CI covers a bounded installed Joomla API subset; dynamic calls, "
-                 "hosting and manual Joomla acceptance require independent evidence.",
+                         and csv_status == "Completata",
+        "notes": "Implementation readiness is separate from AC-111 and real hosting. "
+                 "Static API inventory and exercised native flows do not certify every dynamic call.",
     }
 
 
@@ -130,11 +130,11 @@ def self_test() -> None:
     ]}
     workflow = "Joomla_6-2-1-Stable-Full_Package.zip " + PACKAGE_SHA256
     check = "$version !== '6.2.1'"
-    errors, report = evaluate({"requirements": requirements}, ledger, "Completato",
+    errors, report = evaluate({"requirements": requirements}, ledger, "Completata",
                               workflow, check, check)
     assert not errors and report["closure_ready"], (errors, report)
     requirements["CORE-02"][0]["status"] = "unverifiable"
-    errors, report = evaluate({"requirements": requirements}, ledger, "Completato",
+    errors, report = evaluate({"requirements": requirements}, ledger, "Completata",
                               workflow, check, check)
     assert any("falsely" in error for error in errors)
     assert not report["closure_ready"] and len(report["outstanding_core_criteria"]) == 1
@@ -164,7 +164,7 @@ def main() -> int:
     for error in errors:
         print("SECDEV-02 readiness error: " + error, file=sys.stderr)
     if opts.require_complete and not report.get("closure_ready", False):
-        print("SECDEV-02 cannot be signed off: outstanding CORE/API/manual evidence", file=sys.stderr)
+        print("SECDEV-02 implementation cannot be signed off: outstanding CORE/API evidence", file=sys.stderr)
         return 1
     return 1 if errors else 0
 

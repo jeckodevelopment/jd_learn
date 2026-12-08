@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **755**.
+- Implementati: **758**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **73**.
+- Esaminati con esito non verificabile: **70**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -190,18 +190,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/QUIZ_RUNTIME.md#L21-L29](../docs/QUIZ_RUNTIME.md#L21-L29)
   - [docs/VIDEO.md#L23-L25](../docs/VIDEO.md#L23-L25)
   - [docs/MATERIALS.md#L23-L29](../docs/MATERIALS.md#L23-L29)
-- `SECDEV-02/criterion_01` — Applicare la matrice CORE-01–23 e le best practices Joomla/PHP, PSR-12, namespace e contratti tipizzati/documentati. Il repository contiene codice e prove per flussi specifici collegati a applicare la matrice core-01–23 e le best practices joomla/php, psr-12, namespace e contratti tipizzati/documentati, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [component/administrator/services/provider.php#L1-L25](../component/administrator/services/provider.php#L1-L25)
-  - [docs/MANUAL_ENROLLMENT.md#L1-L25](../docs/MANUAL_ENROLLMENT.md#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-02/criterion_02` — Usare runtime supportati e verificare API della patch target. Il repository contiene codice e prove per flussi specifici collegati a usare runtime supportati e verificare api della patch target, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [component/administrator/services/provider.php#L1-L25](../component/administrator/services/provider.php#L1-L25)
-  - [docs/MANUAL_ENROLLMENT.md#L1-L25](../docs/MANUAL_ENROLLMENT.md#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-02/criterion_03` — nessuna modifica del core o dipendenza intenzionale da API rimosse. Il repository contiene codice e prove per flussi specifici collegati a nessuna modifica del core o dipendenza intenzionale da api rimosse, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [component/administrator/services/provider.php#L1-L25](../component/administrator/services/provider.php#L1-L25)
-  - [docs/MANUAL_ENROLLMENT.md#L1-L25](../docs/MANUAL_ENROLLMENT.md#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
 - `SECDEV-06/criterion_01` — Segreti e dati. Il repository contiene codice e prove per flussi specifici collegati a segreti e dati, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
   - [docs/CLOUDFLARE_STREAM.md#L1-L25](../docs/CLOUDFLARE_STREAM.md#L1-L25)
   - [component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23](../component/administrator/src/Infrastructure/EnvironmentSecretProvider.php#L1-L23)
@@ -2298,7 +2286,27 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/services/provider.php#ComponentDispatcherFactory](../component/administrator/services/provider.php)
   - [component/administrator/services/provider.php#setMVCFactory](../component/administrator/services/provider.php)
   - [component/jlms.xml#<extension](../component/jlms.xml)
-- `SECDEV-02/criterion_04` — Motivare ogni servizio core non pertinente senza duplicarlo automaticamente. Verificati e motivati individualmente i riusi Joomla e i servizi di dominio per tutti i 23 servizi CORE-01–23. Il registro versionato descrive decisione, razionale, evidenza di codice, evidenza CI e limiti di collaudo per ciascun servizio; il gate dedicato verifica unicità, completezza e distinzione dei sei servizi con dipendenze ambientali. Questo criterio riguarda esclusivamente la decisione architetturale di riuso e non promuove gli altri tre criteri SECDEV-02 né i 23 criteri CORE non verificati.
+- `SECDEV-02/criterion_01` — Applicare la matrice CORE-01–23 e le best practices Joomla/PHP, PSR-12, namespace e contratti tipizzati/documentati. Tutti i 48 criteri CORE-01–23 sono riconciliati nel perimetro software. I gate CI verificano 23 decisioni native, sorgenti e scenari collegati, contratti tipizzati/documentati e mapping PSR-4; PHPCS PSR-12 e igiene senza debito (CI #48151121703). Il nuovo gate richiede zero finding assoluti, non solo zero regressioni. AC-111 e servizi reali restano collaudo separato.
+  - [tests/secdev02-psr12-phpcs.py#--require-zero](../tests/secdev02-psr12-phpcs.py)
+  - [tests/secdev02-psr4-hygiene.py#return 1 if current or delta else 0](../tests/secdev02-psr4-hygiene.py)
+  - [tests/secdev02-core-ci-wiring.py#services_with_ci_evidence](../tests/secdev02-core-ci-wiring.py)
+  - [tests/secdev02-engineering-signoff.py#technical_proofs](../tests/secdev02-engineering-signoff.py)
+  - [docs/TECHNICAL_REFERENCE_1.0.0.md#L1-L20](../docs/TECHNICAL_REFERENCE_1.0.0.md#L1-L20)
+  - [composer.json#autoload](../composer.json)
+- `SECDEV-02/criterion_02` — Usare runtime supportati e verificare API della patch target. Matrice CI PHP 8.3/8.4 con MySQL 8.4/MariaDB 10.6, floor di sicurezza PHP, Joomla 6.2.1 con ZIP SHA-256 fissato, compat6 disabilitato, inventario statico e verifica runtime dei simboli e metodi diretti con regressioni native. CI #48151121703 verde; la patch reale del sito e i contesti dinamici non esercitati restano accettazione AC-111 e manutenzione, senza attestare ogni chiamata.
+  - [tests/sec-p2-php-security-floor.php#SEC-P2 PHP patch floor verified](../tests/sec-p2-php-security-floor.php)
+  - [tests/secdev02-compat6-disabled.php#L1-L20](../tests/secdev02-compat6-disabled.php#L1-L20)
+  - [tests/secdev02-joomla-native-runtime.php#L1-L20](../tests/secdev02-joomla-native-runtime.php#L1-L20)
+  - [tests/secdev02-joomla-api-inventory.php#L1-L20](../tests/secdev02-joomla-api-inventory.php#L1-L20)
+  - [.github/workflows/ci.yml#Install Joomla 6.2.1 and upgrade the complete JD Learn package](../.github/workflows/ci.yml)
+- `SECDEV-02/criterion_03` — nessuna modifica del core o dipendenza intenzionale da API rimosse. Il gate sorgente rifiuta riferimenti legacy conosciuti, l'inventario sul Joomla target verifica simboli e metodi statici/diretti con compat6 off, e il gate ZIP limita tutti i costituenti. La nuova regressione confronta i file ufficiali Joomla presenti dopo l'installazione core prima/dopo installazione e upgrade del package, rilevando modifiche e cancellazioni. Nessuna dipendenza intenzionale da API rimosse identificata; l'inventario non è un'analisi universale delle chiamate dinamiche. AC-111 separato.
+  - [tests/secdev02-package-core-boundary.py#unapproved installation root](../tests/secdev02-package-core-boundary.py)
+  - [tests/secdev02-joomla-api-gate.py#no selected known Joomla legacy API references](../tests/secdev02-joomla-api-gate.py)
+  - [tests/secdev02-joomla-api-inventory.php#unresolved_dynamic_static_sites](../tests/secdev02-joomla-api-inventory.php)
+  - [tests/secdev02-installed-core-integrity.py#Installed Joomla core files changed](../tests/secdev02-installed-core-integrity.py)
+  - [tests/secdev02-core-php.py#Unexpected vendored/modified Joomla core path](../tests/secdev02-core-php.py)
+  - [.github/workflows/ci.yml#secdev02-installed-core-integrity.py verify](../.github/workflows/ci.yml)
+- `SECDEV-02/criterion_04` — Motivare ogni servizio core non pertinente senza duplicarlo automaticamente. Verificati e motivati individualmente i riusi Joomla e i servizi di dominio per tutti i 23 servizi CORE-01–23. Il registro versionato descrive decisione, razionale, evidenza di codice, evidenza CI e limiti di collaudo per ciascun servizio; il gate dedicato verifica unicità, completezza e distinzione dei sei servizi con dipendenze ambientali. Questo criterio riguarda esclusivamente la decisione architetturale di riuso; gli altri tre criteri sono riconciliati separatamente con evidenze dedicate.
   - [docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json#L1-L20](../docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json#L1-L20)
   - [tests/secdev02-core-ledger.py#L1-L20](../tests/secdev02-core-ledger.py#L1-L20)
   - [tests/secdev02-core-decision-signoff.py#L1-L20](../tests/secdev02-core-decision-signoff.py#L1-L20)

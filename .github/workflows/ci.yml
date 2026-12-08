@@ -82,11 +82,12 @@ jobs:
           composer require --working-dir=.runtime/secdev02-phpcs --no-interaction --no-progress --no-plugins --no-scripts 'squizlabs/php_codesniffer:4.0.4'
           .runtime/secdev02-phpcs/vendor/bin/phpcs --version
           python3 tests/secdev02-psr12-phpcs.py --self-test
-          python3 tests/secdev02-psr12-phpcs.py --base-ref origin/main
+          python3 tests/secdev02-psr12-phpcs.py --base-ref origin/main --require-zero
           php tests/secdev02-compat6-disabled.php --self-test
       - name: Lightweight structure, package and documentation checks
         run: |
           python3 tools/build.py
+          python3 tests/secdev02-installed-core-integrity.py --self-test
           python3 tests/secdev02-package-core-boundary.py --self-test
           python3 tests/secdev02-package-core-boundary.py
           python3 tests/secdev02-core-php.py --self-test
@@ -268,12 +269,14 @@ jobs:
           unzip -q /tmp/joomla.zip -d .runtime/joomla
           php .runtime/joomla/installation/joomla.php install --site-name="JD Learn CI" --admin-user="CI Operator" --admin-username=cioperator --admin-password="Ci-only-Long-Password-2026" --admin-email=ci@example.invalid --db-type=mysqli --db-host=db --db-user=jlms_ci --db-pass=ci-disposable-password --db-name=jlms_test --db-prefix=joomla_ --db-encryption=0 --public-folder="" --no-interaction
           php tests/secdev02-compat6-disabled.php .runtime/joomla
+          python3 tests/secdev02-installed-core-integrity.py snapshot .runtime/joomla /tmp/joomla.zip /tmp/jlms-core-integrity.json
           python3 .runtime/previous-source/tools/build.py
           php .runtime/joomla/cli/joomla.php extension:install --path="$(pwd)/.runtime/previous-source/dist/pkg_jlms-0.40.1-dev.zip" --no-interaction
           php -r 'ob_start(); $script = $argv[1]; array_shift($argv); require $script;' .runtime/previous-source/tests/joomla-smoke.php .runtime/joomla
           php tests/legacy-time-fixture.php .runtime/joomla
           PACKAGE_VERSION="$(python3 -c 'import xml.etree.ElementTree as E; print(E.parse("packages/pkg_jlms.xml").findtext("version"))')-dev"
           php tests/install-package.php .runtime/joomla "$(pwd)/dist/pkg_jlms-${PACKAGE_VERSION}.zip"
+          python3 tests/secdev02-installed-core-integrity.py verify .runtime/joomla /tmp/joomla.zip /tmp/jlms-core-integrity.json
           php tests/secdev02-compat6-disabled.php .runtime/joomla
       - name: SECDEV-02 verify native Joomla 6.2.1 API with compat6 disabled
         run: php tests/secdev02-joomla-native-runtime.php .runtime/joomla
@@ -502,6 +505,7 @@ jobs:
         run: |
           PACKAGE_VERSION="$(python3 -c 'import xml.etree.ElementTree as E; print(E.parse("packages/pkg_jlms.xml").findtext("version"))')-dev"
           php tests/install-package.php .runtime/joomla "$(pwd)/dist/pkg_jlms-${PACKAGE_VERSION}.zip" disabled-upgrade
+          python3 tests/secdev02-installed-core-integrity.py verify .runtime/joomla /tmp/joomla.zip /tmp/jlms-core-integrity.json
           php tests/joomla-smoke.php .runtime/joomla retained
       - name: CORE-05/06 verify native overrides survive package update
         run: python3 tests/core05-06-upgrade-overrides.py .runtime/joomla verify

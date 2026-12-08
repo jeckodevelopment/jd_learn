@@ -192,8 +192,23 @@ def inspect(root: Path, cases: dict = CASES,
             errors.append(f"{key}: manual acceptance must not downgrade implemented software")
     if {x["id"] for x in criteria["requirements"]["SECDEV-02"]} != EXPECTED_SECDEV:
         errors.append("SECDEV-02 general criteria inventory drifted")
-    if any(x["status"] != "unverifiable" for x in criteria["requirements"]["SECDEV-02"][:3]):
-        errors.append("Site/technical acceptance cannot be silently promoted in the canonical register")
+    # Software closure requires explicit criterion-specific evidence and CI wiring;
+    # manual AC-111 is deliberately not inferred from these technical checks.
+    technical_proofs = {
+        "criterion_01": {"tests/secdev02-psr12-phpcs.py", "tests/secdev02-psr4-hygiene.py",
+                         "tests/secdev02-core-ci-wiring.py"},
+        "criterion_02": {"tests/sec-p2-php-security-floor.php", "tests/secdev02-compat6-disabled.php",
+                         "tests/secdev02-joomla-native-runtime.php", "tests/secdev02-joomla-api-inventory.php"},
+        "criterion_03": {"tests/secdev02-package-core-boundary.py", "tests/secdev02-joomla-api-gate.py",
+                         "tests/secdev02-installed-core-integrity.py"},
+    }
+    for unit in criteria["requirements"]["SECDEV-02"][:3]:
+        if unit["status"] == "implemented":
+            required = technical_proofs[unit["id"]]
+            if not required <= set(unit.get("evidence", [])) or any(
+                path not in workflow or not (root / path).is_file() for path in required
+            ):
+                errors.append(f"{unit['id']}: technical acceptance silently promoted without mandatory evidence")
     if any(x["status"] != "implemented" for x in criteria["requirements"]["SECDEV-02"][3:]):
         errors.append("Signed-off Joomla core decision criterion unexpectedly downgraded")
 
@@ -279,6 +294,7 @@ def self_test() -> None:
     criteria_path = "docs/FUNCTIONAL_CRITERIA_1.0.0.json"
     criteria = json.loads((ROOT / criteria_path).read_text(encoding="utf-8"))
     criteria["requirements"]["SECDEV-02"][0]["status"] = "implemented"
+    criteria["requirements"]["SECDEV-02"][0]["evidence"] = []
     assert any("silently promoted" in x for x in inspect(
         ROOT, override={criteria_path: json.dumps(criteria)}
     )[0])

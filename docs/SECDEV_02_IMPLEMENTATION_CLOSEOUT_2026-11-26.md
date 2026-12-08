@@ -1,3 +1,7 @@
+## Aggiornamento 8 dicembre 2026 — chiusura software candidata #1341
+
+Il quadro storico sottostante non è più lo stato corrente: 48/48 criteri CORE e 4/4 SECDEV-02 riconciliati nel perimetro implementativo, zero PSR-12/PSR-4, patch CI Joomla 6.2.1 e compat6 off; nuovo controllo dei file core installati. AC-111 e verifiche ambientali restano manuali. Vedere [riconciliazione corrente](SECDEV_02_RECONCILIATION_2026-12-08.md).
+
 ## Aggiornamento 7 dicembre 2026 — CORE-20
 
 La riconciliazione CORE-20/native_completeness chiude il residuo tecnico con prove già integrate per toolbar, filtri, paginazione, azioni del programma e recupero dell’input. Il registro canonico e il gate engineering-signoff sono allineati; lo stato delle verifiche ambientali non cambia. Restano solo CORE-18/smtp e CORE-22/release_updates nel ledger dei residui esterni. Vedere [rapporto CORE-18/20/21/12](CORE_18_20_21_12_RECONCILIATION_2026-12-07.md).
