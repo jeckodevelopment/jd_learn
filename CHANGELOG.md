@@ -1,4 +1,9 @@
-## 0.73.22-dev — DAT-01/02 (PR #1330 candidata)
+## 0.73.23-dev — DAT-04/08 (PR #1331 candidata)
+
+- PATCH compatibile: lingua di fallback delle notifiche dalla configurazione nativa del sito Joomla, diagnostica delle impostazioni iniziali e del contatto supporto senza esposizione dei valori.
+- Riconciliazione dei sette criteri software DAT-04/08, regressioni dei default di installazione pulita e dei limiti upload; import CSV massivo fuori perimetro 1.0.0. Nessuna migrazione schema. CI e collaudo manuale separati.
+
+## 0.73.22-dev — DAT-01/02 (PR #1330 integrata)
 
 - PATCH compatibile: validazione dei campi personalizzati mediante filtri e regole native Joomla anche nei salvataggi diretti e nel recupero storico; regressioni dei limiti editoriali e dell'atomicità.
 - Riconciliazione dei 12 criteri software DAT-01/02; nessuna modifica schema. CI della candidata e collaudo Joomla AC-80/96 separati.
