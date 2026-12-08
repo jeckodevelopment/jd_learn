@@ -231,6 +231,41 @@ $certificateBulkStatusKeys = [
             <a class="btn btn-outline-primary" href="<?= $this->escape($retentionUrl) ?>">
                 <?= $this->escape(Text::_('COM_JLMS_RETENTION_PREVIEW')) ?>
             </a>
+            <form method="get" class="mt-3" action="index.php">
+                <input type="hidden" name="option" value="com_jlms">
+                <input type="hidden" name="view" value="dashboard">
+                <input type="hidden" name="layout" value="diagnostics">
+                <input type="hidden" name="privacy_review" value="1">
+                <label for="jlms-privacy-subject"><?= Text::_('COM_JLMS_RETENTION_SUBJECT') ?></label>
+                <div class="input-group">
+                    <input type="number" min="1" required name="privacy_subject" id="jlms-privacy-subject"
+                           class="form-control" value="<?= $this->privacySubjectId ?: '' ?>">
+                    <button class="btn btn-outline-primary" type="submit">
+                        <?= Text::_('COM_JLMS_RETENTION_SUBJECT_PREVIEW') ?>
+                    </button>
+                </div>
+            </form>
+            <?php if ($this->privacySubjectPreview !== null) : ?>
+                <h3 class="h6 mt-3"><?= Text::_('COM_JLMS_RETENTION_SUBJECT_PREVIEW') ?></h3>
+                <p><?= Text::_('COM_JLMS_RETENTION_SUBJECT_HELP') ?></p>
+                <?php if ($this->privacySubjectPreview['blockers']) : ?>
+                    <p class="fw-semibold"><?= Text::_('COM_JLMS_RETENTION_SUBJECT_BLOCKED') ?></p>
+                    <ul>
+                    <?php foreach ($this->privacySubjectPreview['blockers'] as $key => $count) :
+                        $label = str_replace('PLG_PRIVACY_JDLEARN_BLOCK_', 'COM_JLMS_RETENTION_BLOCK_', $key);
+                        ?>
+                        <li><?= $this->escape(Text::sprintf($label, $count)) ?></li>
+                    <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+                <ul>
+                <?php foreach ($this->privacySubjectPreview['effects'] as $key => $count) :
+                    $effectLabel = 'COM_JLMS_RETENTION_EFFECT_' . strtoupper($key);
+                    ?>
+                    <li><?= $this->escape(Text::sprintf($effectLabel, $count)) ?></li>
+                <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
             <?php if ($this->privacyRetentionPreview !== null) : ?>
                 <div class="table-responsive mt-3">
                     <table class="table">

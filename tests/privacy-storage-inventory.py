@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fail when production JD Learn JavaScript starts using undocumented browser storage."""
+from collections import Counter
 from pathlib import Path
 import re
 
@@ -83,8 +84,6 @@ EXPECTED_NETWORK = {
         'frame.src = url.href;',
     },
 }
-from collections import Counter
-
 for base in roots:
     for path in base.rglob('*.js'):
         rel = path.relative_to(ROOT).as_posix()

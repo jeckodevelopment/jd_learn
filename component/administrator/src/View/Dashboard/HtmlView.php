@@ -30,6 +30,8 @@ final class HtmlView extends BaseHtmlView
     public bool $canInspectCertificates = false;
     public bool $canReviewRetention = false;
     public ?array $privacyRetentionPreview = null;
+    public ?array $privacySubjectPreview = null;
+    public int $privacySubjectId = 0;
     public ?array $certificateIntegrity = null;
     public array $certificateBulkJobs = [];
     public ?array $certificateBulkPreview = null;
@@ -367,11 +369,15 @@ final class HtmlView extends BaseHtmlView
                 && $actor->authorise('jlms.audit.view', 'com_jlms');
             if ($this->canReviewRetention && Factory::getApplication()->getInput()->getInt('privacy_review') === 1) {
                 Factory::getApplication()->setHeader('Cache-Control', 'private, no-store', true);
-                $this->privacyRetentionPreview =
-                    (new \Jlms\Component\Jlms\Administrator\Application\PrivacyRetentionPreview($db))->preview(
-                        $actor,
-                        \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')
-                    );
+                $privacyPreview = new \Jlms\Component\Jlms\Administrator\Application\PrivacyRetentionPreview($db);
+                $this->privacyRetentionPreview = $privacyPreview->preview(
+                    $actor,
+                    \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')
+                );
+                $this->privacySubjectId = Factory::getApplication()->getInput()->getUInt('privacy_subject');
+                if ($this->privacySubjectId > 0) {
+                    $this->privacySubjectPreview = $privacyPreview->subject($actor, $this->privacySubjectId);
+                }
             }
             $this->canInspectCertificates = $actor->authorise('core.manage', 'com_jlms')
                 && $actor->authorise('jlms.certificates.manage', 'com_jlms');

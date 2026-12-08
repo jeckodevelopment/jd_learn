@@ -25,14 +25,7 @@ final class PrivacyRetentionPreview
 
     public function preview(User $identity, Registry $settings, ?\DateTimeImmutable $now = null): array
     {
-        $actor = CourseEditorAccess::fresh($identity);
-        if (
-            !$actor->authorise('core.manage', 'com_jlms')
-            || !$actor->authorise('core.admin', 'com_jlms')
-            || !$actor->authorise('jlms.audit.view', 'com_jlms')
-        ) {
-            throw new \RuntimeException('JERROR_ALERTNOAUTHOR', 403);
-        }
+        $this->assertAdministrator($identity);
 
         $now = ($now ?? new \DateTimeImmutable('now'))->setTimezone(new \DateTimeZone('UTC'));
         $rows = [];
@@ -63,5 +56,28 @@ final class PrivacyRetentionPreview
         }
 
         return $rows;
+    }
+
+    public function subject(User $identity, int $userId): array
+    {
+        $this->assertAdministrator($identity);
+        if ($userId < 1) {
+            throw new \InvalidArgumentException('COM_JLMS_INVALID_INPUT');
+        }
+        $plan = new PrivacyRemovalPlan($this->db);
+
+        return ['effects' => $plan->effects($userId), 'blockers' => $plan->blockers($userId)];
+    }
+
+    private function assertAdministrator(User $identity): void
+    {
+        $actor = CourseEditorAccess::fresh($identity);
+        if (
+            !$actor->authorise('core.manage', 'com_jlms')
+            || !$actor->authorise('core.admin', 'com_jlms')
+            || !$actor->authorise('jlms.audit.view', 'com_jlms')
+        ) {
+            throw new \RuntimeException('JERROR_ALERTNOAUTHOR', 403);
+        }
     }
 }

@@ -834,8 +834,11 @@ $privacySubjectExport = new ExportRequestEvent('onPrivacyExportRequest', ['subje
 $privacyPlugin->onPrivacyExportRequest($privacySubjectExport);
 $privacySubjectDomains = $privacySubjectExport->getArgument('result', []);
 $serializedPrivacy = serialize($privacySubjectDomains);
-foreach ([$privacyTokenHash, $privacyMailId, $otherPrivacyMailKey, 'other-privacy-fixture@example.invalid',
-    'other-account', 'privacy-fixture@example.invalid'] as $secret) {
+$privacySecrets = [
+    $privacyTokenHash, $privacyMailId, $otherPrivacyMailKey, 'other-privacy-fixture@example.invalid',
+    'other-account', 'privacy-fixture@example.invalid',
+];
+foreach ($privacySecrets as $secret) {
     if (str_contains($serializedPrivacy, $secret)) {
         throw new \RuntimeException('PRI-02 privacy export included a secret or unrelated recipient.');
     }
@@ -856,6 +859,14 @@ foreach ($privacySubjectDomains as $privacyContribution) {
 }
 if (count($privacyMailDomains) !== 1 || count($privacyMailDomains[0]->getItems()) !== 1) {
     throw new \RuntimeException('Privacy mail export leaked or lost the requested user scope.');
+}
+$subjectPlan = $retention->subject($app->getIdentity(), $privacyUserId);
+if (
+    $subjectPlan['effects']['consents'] !== 1 || $subjectPlan['effects']['tokens'] !== 1
+    || $subjectPlan['effects']['mail'] !== 0
+    || ($subjectPlan['blockers']['PLG_PRIVACY_JDLEARN_BLOCK_ACTIVE_MAIL'] ?? 0) !== 1
+) {
+    throw new \RuntimeException('PRI-01 subject preview must report scoped effects and active mail blockers.');
 }
 $privacyQueueBlocked = new CanRemoveDataEvent('onPrivacyCanRemoveData', ['subject' => $privacyRequest, 'user'
     => $privacyUser]);
@@ -897,6 +908,10 @@ $db->setQuery($db->createQuery()->update('#__jlms_mail_queue')
     ->where('event_key = ' . $db->quote($privacyMailId)))->execute();
 $privacyRemoval = new RemoveDataEvent('onPrivacyRemoveData', ['subject' => $privacyRequest, 'user' => $privacyUser]);
 $privacyPlugin->onPrivacyRemoveData($privacyRemoval);
+$afterPrivacy = $retention->subject($app->getIdentity(), $privacyUserId);
+if ($afterPrivacy['blockers'] || array_sum($afterPrivacy['effects']) !== 0) {
+    throw new \RuntimeException('PRI-02 subject preview must reflect completed redaction and remain idempotent.');
+}
 foreach ($privacyActorTemplateIds as $index => $templateId) {
     $actors = $db->setQuery($db->createQuery()
         ->select(['created_by', 'modified_by'])

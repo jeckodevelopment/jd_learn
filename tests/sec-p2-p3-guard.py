@@ -38,7 +38,8 @@ assert "->where($db->quoteName('decided_by') . ' = ' . $userId)" in request_scop
 for related in ("#__jlms_subjects", "#__jlms_assessment_revisions"):
     assert related in remove, related
 assert "->set($db->quoteName('user_id') . ' = NULL')" in remove
-dependency_guard = privacy.split("private function hasRemovalDependencies(", 1)[1]
+assert "PrivacyRemovalPlan($this->getDatabase())" in privacy
+dependency_guard = (root / "component/administrator/src/Application/PrivacyRemovalPlan.php").read_text()
 for immutable in ("#__jlms_certificate_audit", "#__jlms_version_equivalences", "#__jlms_course_announcement_campaigns"):
     assert immutable in dependency_guard, immutable
 assert re.search(r"foreach\s*\(\s*\[", dependency_guard).start() < dependency_guard.index("return array_filter($blockers"), "Immutable actor guard must precede final decision"
