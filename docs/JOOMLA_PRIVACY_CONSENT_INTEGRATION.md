@@ -1,6 +1,6 @@
 # PRIV-CONSENT — Integrazione consensi JD Learn con Joomla Privacy (1.0.0)
 
-Stato: **integrazione com_privacy ed export/erasure nel software, test di integrazione Joomla disposable in estensione; verifica dei consensi nel registro core, policy del titolare e accettazione Joomla ancora distinte**. Non dichiarare questa voce completata prima del collaudo Joomla.
+Stato: **integrazione com_privacy ed export/erasure nel software, test di integrazione Joomla disposable in estensione; verifica dei consensi nel registro core, policy del titolare e accettazione Joomla ancora distinte**. Separare la chiusura implementativa dal collaudo manuale Joomla.
 
 ## Risultato dell'analisi del core
 
@@ -42,3 +42,11 @@ La fonte di verità MAIL-11 rimane `#__jlms_mail_consents` senza duplicazione ne
 ## PRIV-C2 — Registro consensi MAIL-11 consultabile (0.64.19-dev)
 
 Nel backend JD Learn → Coda email, il pannello richiudibile **Consensi alle notifiche sui nuovi corsi** rende visibile la sola riga corrente di `#__jlms_mail_consents`: ID utente Joomla, stato, origine, versione dell'informativa e date di richiesta, conferma e revoca. Filtro per ID utente e paginazione 25 record; nessun dato di contatto, token, email o payload. L'accesso usa congiuntamente `core.manage` e `jlms.audit.view` su `com_jlms`, rivalutati per ogni lettura. È una proiezione read-only, senza nuove tabelle e senza scritture nel registro interno del consenso alla privacy policy Joomla. In questa fase **non** viene conservato uno storico immutabile del consenso facoltativo: mostra lo stato corrente, e va descritto così. Test strutturale e verifica DB Joomla disposable nel testbook; collaudo su UI reale e ruoli delegati ancora da effettuare.
+
+## PRI-01/02 — candidata in preparazione
+
+Il preflight nativo Privacy restituisce le categorie di impedimento effettivamente presenti per l'account e il numero di record per categoria, senza identificativi di altri utenti. Il controllo è condiviso con la rimozione transazionale; non autorizza alcuna cancellazione in deroga. Lo storico esportato comprende anche metadati dei job di proprietà, dei token di revoca (mai il token/hash), delle campagne richieste e delle azioni di audit degli attestati svolte dall'interessato. Le soglie distinte, l'anteprima individuale, il dominio operativo e l'inventario delle classi dati completano il perimetro software PRI del candidato; la CI completa precede il merge. Le policy del titolare e il collaudo manuale rimangono separati.
+
+## PRI-03 — comportamento fail-closed del ponte CMP
+
+Aula e rilevamento dei metadati in authoring trattano come diniego il ponte mancante, malformato, che solleva eccezioni o restituisce un valore diverso da `true` booleano. I tre provider esterni restano bloccati, senza richieste di grant o import del modulo, e la locandina locale resta disponibile. Il test Node ripete la matrice per ogni provider; i browser, la CMP del sito e gli SDK remoti reali rimangono collaudo manuale.

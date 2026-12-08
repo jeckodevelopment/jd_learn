@@ -228,6 +228,99 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
             }
         }
 
+        $operationsDomain = $this->createDomain(
+            'jdlearn_operational_metadata',
+            'plg_privacy_jdlearn_domain_operational_metadata'
+        );
+        // Subject-scoped operational metadata. Deliberately omit credentials,
+        // token hashes, payloads, recipient lists and other accounts' identifiers.
+        $operationalSources = [
+            ['jobs', 'owner_user_id', ['kind', 'status', 'created_at', 'finished_at', 'expires_at']],
+            ['mail_unsubscribe_tokens', 'user_id', ['created_at', 'expires_at', 'consent_confirmed_at']],
+            ['course_announcement_campaigns', 'requested_by', ['course_id', 'state', 'requested_at']],
+            ['certificate_audit', 'actor_user_id', ['action', 'created_at']],
+            ['version_equivalences', 'approved_by', ['source_lesson_id', 'target_lesson_id', 'approved_at']],
+            ['course_operations', 'actor_user_id', ['course_id', 'operation', 'created_at']],
+            ['manual_enrollments', 'actor_user_id', ['created_at']],
+            ['enrollment_state_changes', 'actor_user_id', ['created_at']],
+            ['quiz_time_adjustments', 'actor_user_id', ['created_at']],
+            ['quiz_deadline_extensions', 'actor_user_id', ['created_at']],
+            ['assessment_revisions', 'actor_user_id', ['created_at']],
+            ['enrollment_requests', 'decided_by', ['decided_at']],
+            ['attempts', 'invalidated_by', ['invalidated_at']],
+            ['anomalies', 'resolved_by', ['kind', 'resolved_at']],
+            ['mail_queue', 'reconciliation_by', ['reconciliation_action', 'reconciliation_at']],
+            ['subjects', 'user_id', ['created_at', 'anonymised_at']],
+            ['teachers', 'user_id', ['id', 'title', 'bio']],
+        ];
+        foreach ($operationalSources as [$table, $subjectColumn, $fields]) {
+            $operationalQuery = $db->createQuery()
+                ->select(array_map(static fn(string $field): string => $db->quoteName($field), $fields))
+                ->from($db->quoteName('#__jlms_' . $table))
+                ->where($db->quoteName($subjectColumn) . ' = :userId')
+                ->bind(':userId', $user->id);
+            foreach ($db->setQuery($operationalQuery)->loadObjectList() as $record) {
+                $operationsDomain->addItem($this->createItemFromArray(['type' => $table] + (array) $record));
+            }
+        }
+
+        $outboxQuery = $db->createQuery()
+            ->select(['o.event_type', 'o.status', 'o.created_at', 'o.processed_at'])
+            ->from($db->quoteName('#__jlms_outbox', 'o'))
+            ->innerJoin($db->quoteName('#__jlms_enrollments', 'e') . ' ON e.id = o.aggregate_id')
+            ->where($db->quoteName('o.aggregate_type') . ' = ' . $db->quote('enrollment'))
+            ->where($db->quoteName('e.user_id') . ' = :userId')
+            ->bind(':userId', $user->id);
+        foreach ($db->setQuery($outboxQuery)->loadObjectList() as $record) {
+            $operationsDomain->addItem($this->createItemFromArray(['type' => 'outbox'] + (array) $record));
+        }
+
+        // An editorial attribution is personal metadata of the author/editor;
+        // never include document contents or the other editor's account.
+        $editorialSources = [
+            'courses', 'course_versions', 'modules', 'lessons', 'editions',
+            'teachers', 'pathways', 'assets', 'attachments', 'quizzes',
+            'questions', 'question_revisions', 'enrollments', 'enrollment_requests',
+            'certificate_templates',
+        ];
+        foreach ($editorialSources as $table) {
+            foreach (['created_by' => 'created_at', 'modified_by' => 'modified_at'] as $role => $date) {
+                $editorialQuery = $db->createQuery()
+                    ->select([$db->quoteName('id'), $db->quoteName($date)])
+                    ->from($db->quoteName('#__jlms_' . $table))
+                    ->where($db->quoteName($role) . ' = :userId')
+                    ->bind(':userId', $user->id);
+                foreach ($db->setQuery($editorialQuery)->loadObjectList() as $record) {
+                    $operationsDomain->addItem($this->createItemFromArray(
+                        ['type' => $table, 'role' => $role] + (array) $record
+                    ));
+                }
+            }
+        }
+
+        // Export facts of the learner's operational records, not session IDs,
+        // mutation hashes, private grading snapshots or correlation keys.
+        $learnerSources = [
+            ['progress_sessions', 'enrollment_id', ['lesson_id', 'source_revision', 'expires_at']],
+            ['active_attempts', 'enrollment_id', ['quiz_id']],
+            ['anomalies', 'enrollment_id', ['kind', 'status', 'created_at', 'resolved_at']],
+            ['enrollment_migrations', 'source_enrollment_id', ['created_at']],
+            ['enrollment_migrations', 'target_enrollment_id', ['created_at']],
+        ];
+        foreach ($learnerSources as [$table, $relation, $fields]) {
+            $learnerQuery = $db->createQuery()
+                ->select(array_map(static fn(string $field): string => $db->quoteName('r.' . $field), $fields))
+                ->from($db->quoteName('#__jlms_' . $table, 'r'))
+                ->innerJoin($db->quoteName('#__jlms_enrollments', 'e') . ' ON e.id = r.' . $relation)
+                ->where($db->quoteName('e.user_id') . ' = :userId')
+                ->bind(':userId', $user->id);
+            foreach ($db->setQuery($learnerQuery)->loadObjectList() as $record) {
+                $operationsDomain->addItem($this->createItemFromArray(
+                    ['type' => $table, 'relation' => $relation] + (array) $record
+                ));
+            }
+        }
+
         $event->addResult([
             $enrollmentDomain,
             $requestDomain,
@@ -237,7 +330,8 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
             $certificateDomain,
             $consentDomain,
             $mailDomain,
-            $historyDomain
+            $historyDomain,
+            $operationsDomain,
         ]);
     }
 
@@ -253,9 +347,15 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
             return;
         }
 
-        if ($this->hasRemovalDependencies((int) $user->id)) {
+        $blockers = $this->removalBlockers((int) $user->id);
+        if ($blockers !== []) {
             $status->canRemove = false;
-            $status->reason = Text::_('PLG_PRIVACY_JDLEARN_ERROR_RETENTION_BLOCK');
+            $reasons = [];
+            foreach ($blockers as $reason => $count) {
+                $reasons[] = Text::sprintf($reason, $count);
+            }
+            $status->reason = Text::_('PLG_PRIVACY_JDLEARN_ERROR_RETENTION_BLOCK') . ' '
+                . implode('; ', $reasons);
         }
 
         $event->addResult($status);
@@ -444,67 +544,13 @@ final class Jdlearn extends PrivacyPlugin implements SubscriberInterface
     /** Shared retention guard: never modify learner data while dependent immutable records exist. */
     private function hasRemovalDependencies(int $userId): bool
     {
-        $db = $this->getDatabase();
-        $query = $db->createQuery()
-            ->select('COUNT(*)')
-            ->from($db->quoteName('#__jlms_certificate_documents', 'd'))
-            ->innerJoin($db->quoteName('#__jlms_certificates', 'c') . ' ON ' . $db->quoteName('c.id') . ' = '
-                . $db->quoteName('d.certificate_id'))
-            ->innerJoin($db->quoteName('#__jlms_enrollments', 'e') . ' ON ' . $db->quoteName('e.id') . ' = '
-                . $db->quoteName('c.enrollment_id'))
-            ->where($db->quoteName('e.user_id') . ' = :userId')
-            ->bind(':userId', $userId);
-        $documents = (int) $db->setQuery($query)->loadResult();
+        return $this->removalBlockers($userId) !== [];
+    }
 
-        $jobsQuery = $db->createQuery()
-            ->select('COUNT(*)')
-            ->from($db->quoteName('#__jlms_jobs'))
-            ->where($db->quoteName('owner_user_id') . ' = :userId')
-            ->bind(':userId', $userId);
-        $jobs = (int) $db->setQuery($jobsQuery)->loadResult();
-
-        $outboxQuery = $db->createQuery()
-            ->select('COUNT(*)')
-            ->from($db->quoteName('#__jlms_outbox', 'o'))
-            ->where($db->quoteName('o.aggregate_type') . ' = ' . $db->quote('enrollment'))
-            ->where($db->quoteName('o.aggregate_id') . ' IN (' . $db->createQuery()
-                ->select($db->quoteName('id'))
-                ->from($db->quoteName('#__jlms_enrollments'))
-                ->where($db->quoteName('user_id') . ' = ' . (int) $userId) . ')');
-        $outbox = (int) $db->setQuery($outboxQuery)->loadResult();
-
-        // Never orphan deliverable mail or retain recipient PII in an in-flight queue.
-        // Terminal records are sanitized in the same removal transaction below.
-        $pendingMailQuery = $db->createQuery()
-            ->select('COUNT(*)')
-            ->from($db->quoteName('#__jlms_mail_queue'))
-            ->where($db->quoteName('recipient_user_id') . ' = :userId')
-            ->where($db->quoteName('state') . " IN ('pending','retry','sending')")
-            ->bind(':userId', $userId);
-        $pendingMail = (int) $db->setQuery($pendingMailQuery)->loadResult();
-
-        // Audit tables with NOT NULL account references cannot be safely
-        // anonymized in place without altering legally relevant provenance.
-        // Reject removal until the site controller documents disposition.
-        foreach (
-            [
-            ['#__jlms_certificate_audit', 'actor_user_id'],
-            ['#__jlms_version_equivalences', 'approved_by'],
-            ['#__jlms_course_announcement_campaigns', 'requested_by'],
-            ] as [$auditTable, $auditColumn]
-        ) {
-            $auditQuery = $db->createQuery()
-                ->select('COUNT(*)')
-                ->from($db->quoteName($auditTable))
-                ->where($db->quoteName($auditColumn) . ' = :userId')
-                ->bind(':userId', $userId);
-
-            if ((int) $db->setQuery($auditQuery)->loadResult() > 0) {
-                return true;
-            }
-        }
-
-        return $documents > 0 || $jobs > 0 || $outbox > 0 || $pendingMail > 0;
+    private function removalBlockers(int $userId): array
+    {
+        return (new \Jlms\Component\Jlms\Administrator\Application\PrivacyRemovalPlan($this->getDatabase()))
+            ->blockers($userId);
     }
 
     private function loadPrivacyLanguage(): void

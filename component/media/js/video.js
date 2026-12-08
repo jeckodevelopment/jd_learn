@@ -52,8 +52,11 @@ export class VideoLesson {
     });
   }
   allowed() {
-    return this.config.provider === 'html5' || this.config.policy === 'embed' || (this.config.policy === 'site_consent'
-      && window.JlmsConsent?.isAllowed(this.config.provider) === true);
+    if (this.config.provider === 'html5' || this.config.policy === 'embed') return true;
+    if (this.config.policy !== 'site_consent') return false;
+    try {
+      return window.JlmsConsent?.isAllowed?.(this.config.provider) === true;
+    } catch { return false; }
   }
   message(key) {
     if (!this.status) return;

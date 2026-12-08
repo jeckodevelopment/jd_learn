@@ -1,3 +1,5 @@
+**PRI-01/02/03 — PR #1337 candidata, 0.74.0-dev:** 9/9 criteri software riconciliati: cinque soglie, anteprima individuale, impedimenti condivisi, export con inventario dati, CMP fail-closed e inventario rete/storage. Sviluppo documentato candidato 89,25%; collaudo manuale invariato 4,27%. CI completa obbligatoria prima del merge; AC-15/30/63/80 e policy, backup e provider reali separati. [Riconciliazione](PRI_01_03_RECONCILIATION_2026-12-08.md).
+
 **PVD-04/05/06 — PR #1336 candidata:** verificare la CI completa delle regressioni HTTP e lifecycle; nessun residuo software nel perimetro approvato. AC-97/98/99/107 rimangono collaudi Joomla manuali, non bloccano la chiusura implementativa.
 
 **PVD-01/02/03 — PR #1335:** 17/17 criteri software già attestati nel registro funzionale; riconciliazione dei tre stati in Completata per il perimetro 1.0.0. Il player mantiene il tracking centralizzato e non mostra conferme ordinarie di avvio/salvataggio o dettagli tecnici degli SDK. AC-97/98/99 su Joomla e provider reali restano da collaudare; il quinto provider è fase 2.

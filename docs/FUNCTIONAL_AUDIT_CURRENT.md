@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **739**.
+- Implementati: **745**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **88**.
+- Esaminati con esito non verificabile: **82**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -103,24 +103,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `PRI-01/retention_options` — Politiche distinte di conservazione per ciascun dato. La retention dipende da politiche distinte per classi di dati e dal titolare del sito; la documentazione richiede ancora di definire minimizzazione e periodi per storico e log, senza attestare l'intera matrice per progressi, attestati, email e backup.
-  - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L32-L32](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L32-L32)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L9-L9](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L9-L9)
-- `PRI-01/erasure_preview` — Anteprima anonimizzazione/cancellazione con eccezioni motivate. Il flusso di esportazione/rimozione del plugin privacy esiste, ma la preview di anonimizzazione/cancellazione con eccezioni richiede completamento e prove sui diversi stati e dati correlati ancora elencati come pendenti.
-  - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L14-L15](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L14-L15)
-  - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L26](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L26)
-- `PRI-02/all_data_classes` — Completezza export e richieste su tutti gli oggetti 1.0.0. L'integrazione Joomla Privacy dichiara un sottoinsieme di dati e documenta residui da verificare per token, campagne, outbox e audit; non è dimostrata la completezza di export e richieste per tutti gli oggetti del rilascio.
-  - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L14-L15](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L14-L15)
-  - [docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L26](../docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L26)
-- `PRI-02/deletion_backups` — Cancellazione e backup coerenti con policy amministrativa. La pulizia dei materiali è limitata agli asset orfani registrati e dichiara esplicitamente che non sostituisce il backup; non sono documentate prove coerenti di cancellazione e recupero per tutte le classi di dati e policy amministrative.
-  - [docs/MATERIALS.md#L23-L23](../docs/MATERIALS.md#L23-L23)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L9-L9](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L9-L9)
-- `PRI-03/consent_matrix` — Consenso rifiutato/non disponibile su provider e browser reali. Il player verifica consenso prima della richiesta e il test simula lo stato negato e la revoca. Non c’è qui una prova di ciascuna combinazione su browser e provider reali.
-  - [component/media/js/video.js#if (!this.allowed())](../component/media/js/video.js)
-  - [tests/video-player.mjs#A revoked consent must also settle](../tests/video-player.mjs)
-- `PRI-03/no_external_telemetry` — Verifica globale dei tracciamenti esterni e poster remoti. La documentazione dei video applica consenso e caricamento differito degli SDK in contesti coperti, ma richiede ancora test reali su provider, CSP e consenso; una verifica globale di tutti i poster e tracciamenti esterni non è attestata.
-  - [docs/VIDEO.md#L23-L23](../docs/VIDEO.md#L23-L23)
-  - [docs/QA_TESTBOOK.md#L579-L579](../docs/QA_TESTBOOK.md#L579-L579)
 - `PERF-01/concurrency_target` — Carico simultaneo di centinaia di studenti definito e misurato con dataset reale. Il disegno specifica volumi di 300 e 500 studenti e dimensione dei dati. Per confermare il risultato occorre eseguire e registrare il benchmark con quei carichi.
   - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Target:300 studenti attivi](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
   - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-01 — Definizione del carico](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
@@ -844,6 +826,31 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/material-policy.php#Special ZIP entry rejected](../tests/material-policy.php)
   - [tests/materials-http.py#Mandatory unavailable scanner keeps quarantine](../tests/materials-http.py)
   - [docs/MATERIALS.md#Scansione antivirus ClamAV](../docs/MATERIALS.md)
+- `PRI-01/retention_options` — Politiche distinte di conservazione per ciascun dato. Cinque intervalli indipendenti, zero come non configurato, conteggio protetto e soglie di revisione non distruttive; la scelta dei periodi resta al titolare.
+  - [component/administrator/config.xml#privacy_retention_progress_days](../component/administrator/config.xml)
+  - [component/administrator/src/Application/PrivacyRetentionPreview.php#private const SOURCES](../component/administrator/src/Application/PrivacyRetentionPreview.php)
+  - [tests/joomla-smoke.php#PRI-01 retention must default to unconfigured](../tests/joomla-smoke.php)
+- `PRI-01/erasure_preview` — Anteprima anonimizzazione/cancellazione con eccezioni motivate. Anteprima individuale con ACL aggiornata e conteggi di effetti e impedimenti per categoria; il plugin rivaluta la stessa policy nella transazione di rimozione.
+  - [component/administrator/src/Application/PrivacyRetentionPreview.php#public function subject](../component/administrator/src/Application/PrivacyRetentionPreview.php)
+  - [component/administrator/src/Application/PrivacyRemovalPlan.php#public function blockers](../component/administrator/src/Application/PrivacyRemovalPlan.php)
+  - [tests/joomla-smoke.php#PRI-01 subject preview must report scoped effects](../tests/joomla-smoke.php)
+- `PRI-02/all_data_classes` — Completezza export e richieste su tutti gli oggetti 1.0.0. Inventario esplicito delle tabelle con proiezione privacy e motivazione per dati strutturali o segreti esclusi; export circoscritto al soggetto e dominio operativo separato per job, token, campagne, outbox e audit.
+  - [docs/SEC_P3_DATA_INVENTORY_1.0.0.json#privacy_export](../docs/SEC_P3_DATA_INVENTORY_1.0.0.json)
+  - [tests/sec-p3-data-inventory.py#privacy_export](../tests/sec-p3-data-inventory.py)
+  - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#jdlearn_operational_metadata](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php)
+  - [tests/joomla-smoke.php#PRI-02 privacy export included a secret](../tests/joomla-smoke.php)
+- `PRI-02/deletion_backups` — Cancellazione e backup coerenti con policy amministrativa. Rimozione transazionale con impedimenti e redazione idempotente; procedura di conservazione, backup e riapplicazione delle richieste dopo ripristino documentata. Collaudo su backup reale separato.
+  - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#public function onPrivacyRemoveData](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php)
+  - [tests/joomla-smoke.php#PRI-02 subject preview must reflect completed redaction](../tests/joomla-smoke.php)
+  - [docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md#registro di richieste da riapplicare dopo ogni restore](../docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md)
+- `PRI-03/consent_matrix` — Consenso rifiutato/non disponibile su provider e browser reali. Matrice automatica per tre provider esterni con CMP assente, malformata, non booleana o in errore; rifiuto fail-closed in aula e anteprima editoriale. Prove reali per browser e servizi restano collaudo.
+  - [tests/video-player.mjs#PRI-03: malformed](../tests/video-player.mjs)
+  - [tests/video-metadata.mjs#for (const provider of ['youtube','vimeo','cloudflarestream'])](../tests/video-metadata.mjs)
+  - [component/media/js/video.js#if (!this.allowed())](../component/media/js/video.js)
+- `PRI-03/no_external_telemetry` — Verifica globale dei tracciamenti esterni e poster remoti. Inventario fail-closed delle chiamate di rete esplicite negli script distribuiti e chiavi storage; locandine locali protette e nessun servizio analytics del componente. Traffico effettivo di Joomla, template e SDK esterni da collaudare.
+  - [tests/privacy-storage-inventory.py#EXPECTED_NETWORK](../tests/privacy-storage-inventory.py)
+  - [docs/PRIVACY_COOKIES.md#Nessun servizio analytics](../docs/PRIVACY_COOKIES.md)
+  - [component/site/tmpl/classroom/default.php#id="jlms-video-poster"](../component/site/tmpl/classroom/default.php)
 - `CFG-01/precedence_matrix` — Ordine di precedenza per tutte le configurazioni e opzioni menu. Precedenze core riconciliate: override quiz, soglia lezione/versione, fuso, notifiche e certificati; tutti gli override corso sono salvati e il menu Joomla espone l'ereditarietà senza alterare ACL o regole didattiche.
   - [docs/CFG_01_04_CONFIGURATION_CONTRACT.md#CFG-01 — Precedenze](../docs/CFG_01_04_CONFIGURATION_CONTRACT.md)
   - [component/administrator/src/Model/CourseModel.php#COM_JLMS_CFG_MAIL_INHERIT_EFFECTIVE](../component/administrator/src/Model/CourseModel.php)

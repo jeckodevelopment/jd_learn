@@ -30,3 +30,5 @@ Joomla session/authentication cookies and cookies or storage created by YouTube,
 - Have the site privacy owner or adviser assess categorization, legal basis, retention and published notices. Review after Joomla, JD Learn, CMP or video SDK updates.
 
 The Italian source guide is [PRIVACY_COOKIES.md](PRIVACY_COOKIES.md). The current release gate remains **open** for real-world consent checks and browser scans.
+
+**PRI-03 (PR #1337):** the static gate also inventories explicit browser network sinks in shipped JD Learn scripts. First-party requests, the three external player adapters and local HTML5 media are the reviewed paths; JD Learn ships no third-party analytics or telemetry service. Classroom video posters are local protected materials. New sinks require review; deployed Joomla, themes, editorial content and remote SDK traffic require separate site validation.

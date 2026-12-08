@@ -594,7 +594,7 @@ foreach ($privacyExportData as $contribution) {
 sort($privacyDomainNames);
 $expectedPrivacyDomainNames = ['jdlearn_answers', 'jdlearn_attempts', 'jdlearn_certificates'
     , 'jdlearn_course_announcement_consent', 'jdlearn_enrollments', 'jdlearn_enrollment_requests'
-    , 'jdlearn_mail_deliveries', 'jdlearn_progress', 'jdlearn_learning_history'];
+    , 'jdlearn_mail_deliveries', 'jdlearn_progress', 'jdlearn_learning_history', 'jdlearn_operational_metadata'];
 sort($expectedPrivacyDomainNames);
 if ($privacyDomainNames !== $expectedPrivacyDomainNames) {
     throw new \RuntimeException('JD Learn privacy export domains missing: ' . implode(', ', $privacyDomainNames));
@@ -621,6 +621,31 @@ if (!$privacyUserId) {
     $privacyUserId = (int) $privacyUser->id;
 }
 $privacyUser = new \Joomla\CMS\User\User($privacyUserId);
+// PRI-01: no implicit age limit, distinct class options, and fresh administrator ACL.
+$retention = new \Jlms\Component\Jlms\Administrator\Application\PrivacyRetentionPreview($db);
+$unsetRetention = $retention->preview($app->getIdentity(), new \Joomla\Registry\Registry());
+if (count($unsetRetention) !== 5 || array_filter($unsetRetention, static fn(array $row): bool => $row['days'] !== 0)) {
+    throw new \RuntimeException('PRI-01 retention must default to unconfigured for every class.');
+}
+$retentionSettings = new \Joomla\Registry\Registry([
+    'privacy_retention_progress_days' => 10,
+    'privacy_retention_attempts_days' => 20,
+    'privacy_retention_certificates_days' => 30,
+    'privacy_retention_audit_days' => 40,
+    'privacy_retention_notifications_days' => 50,
+]);
+$retentionRows = $retention->preview($app->getIdentity(), $retentionSettings);
+if (array_column($retentionRows, 'days') !== [10, 20, 30, 40, 50]) {
+    throw new \RuntimeException('PRI-01 retention classes were not independently configured.');
+}
+try {
+    $retention->preview($privacyUser, $retentionSettings);
+    throw new \LogicException('PRI-01 unauthorized retention preview.');
+} catch (\RuntimeException $error) {
+    if ($error->getCode() !== 403) {
+        throw $error;
+    }
+}
 $db->setQuery("DELETE FROM #__jlms_jobs WHERE kind='privacy-fixture' AND owner_user_id=" . $privacyUserId)->execute();
 $privacyCheck = new CanRemoveDataEvent('onPrivacyCanRemoveData', ['subject' => $privacyRequest, 'user'
     => $privacyUser]);
@@ -636,6 +661,22 @@ $privacyBlocked = new CanRemoveDataEvent('onPrivacyCanRemoveData', ['subject' =>
     => $privacyUser]);
 $privacyPlugin->onPrivacyCanRemoveData($privacyBlocked);
 $privacyBlockedData = $privacyBlocked->getArgument('result', []);
+$jobPrivacyExport = new ExportRequestEvent('onPrivacyExportRequest', [
+    'subject' => $privacyRequest, 'user' => $privacyUser,
+]);
+$privacyPlugin->onPrivacyExportRequest($jobPrivacyExport);
+$ownedJobExported = false;
+foreach ($jobPrivacyExport->getArgument('result', []) as $contribution) {
+    foreach ((array) $contribution as $domain) {
+        if ($domain instanceof NativeDomain && $domain->name === 'jdlearn_operational_metadata') {
+            $ownedJobExported = count($domain->getItems()) === 1
+                && str_contains(serialize($domain->getItems()), 'privacy-fixture');
+        }
+    }
+}
+if (!$ownedJobExported) {
+    throw new \RuntimeException('PRI-02 owned job metadata missing or outside subject scope.');
+}
 $privacyRejected = false;
 try {
     // Direct event dispatch must never bypass the same retention gate.
@@ -648,7 +689,11 @@ if (!$privacyRejected) {
     throw new \RuntimeException('JD Learn privacy removal bypassed an existing retained job.');
 }
 $db->setQuery("DELETE FROM #__jlms_jobs WHERE kind='privacy-fixture' AND owner_user_id=" . $privacyUserId)->execute();
-if (count($privacyBlockedData) !== 1 || $privacyBlockedData[0]->canRemove || !$privacyBlockedData[0]->reason) {
+if (
+    count($privacyBlockedData) !== 1 || $privacyBlockedData[0]->canRemove
+    || !str_contains($privacyBlockedData[0]->reason, Text::sprintf('PLG_PRIVACY_JDLEARN_BLOCK_JOBS', 1))
+    || str_contains($privacyBlockedData[0]->reason, Text::sprintf('PLG_PRIVACY_JDLEARN_BLOCK_DOCUMENTS', 1))
+) {
     throw new \RuntimeException('JD Learn privacy plugin did not explain the removal blocker for an owned job.');
 }
 // Immutable audit attribution must block removal before modifying any state.
@@ -661,7 +706,11 @@ try {
     $immutableAuditBlock = new CanRemoveDataEvent('onPrivacyCanRemoveData', ['subject' => $privacyRequest
         , 'user' => $privacyUser]);
     $privacyPlugin->onPrivacyCanRemoveData($immutableAuditBlock);
-    if (($immutableAuditBlock->getArgument('result', []))[0]->canRemove) {
+    $campaignRemovalStatus = ($immutableAuditBlock->getArgument('result', []))[0];
+    if (
+        $campaignRemovalStatus->canRemove
+        || !str_contains($campaignRemovalStatus->reason, Text::sprintf('PLG_PRIVACY_JDLEARN_BLOCK_CAMPAIGNS', 1))
+    ) {
         throw new \RuntimeException('Immutable audit reference did not block privacy removal.');
     }
     $immutableRemovalRejected = false;
@@ -784,6 +833,19 @@ $privacySubjectExport = new ExportRequestEvent('onPrivacyExportRequest', ['subje
     => $privacyUser]);
 $privacyPlugin->onPrivacyExportRequest($privacySubjectExport);
 $privacySubjectDomains = $privacySubjectExport->getArgument('result', []);
+$serializedPrivacy = serialize($privacySubjectDomains);
+$privacySecrets = [
+    $privacyTokenHash, $privacyMailId, $otherPrivacyMailKey, 'other-privacy-fixture@example.invalid',
+    'other-account', 'privacy-fixture@example.invalid',
+];
+foreach ($privacySecrets as $secret) {
+    if (str_contains($serializedPrivacy, $secret)) {
+        throw new \RuntimeException('PRI-02 privacy export included a secret or unrelated recipient.');
+    }
+}
+if (!str_contains($serializedPrivacy, 'mail_unsubscribe_tokens')) {
+    throw new \RuntimeException('PRI-02 token lifecycle metadata was not exported.');
+}
 $privacyMailDomains = [];
 foreach ($privacySubjectDomains as $privacyContribution) {
     foreach ((array) $privacyContribution as $privacyDomain) {
@@ -797,6 +859,14 @@ foreach ($privacySubjectDomains as $privacyContribution) {
 }
 if (count($privacyMailDomains) !== 1 || count($privacyMailDomains[0]->getItems()) !== 1) {
     throw new \RuntimeException('Privacy mail export leaked or lost the requested user scope.');
+}
+$subjectPlan = $retention->subject($app->getIdentity(), $privacyUserId);
+if (
+    $subjectPlan['effects']['consents'] !== 1 || $subjectPlan['effects']['tokens'] !== 1
+    || $subjectPlan['effects']['mail'] !== 0
+    || ($subjectPlan['blockers']['PLG_PRIVACY_JDLEARN_BLOCK_ACTIVE_MAIL'] ?? 0) !== 1
+) {
+    throw new \RuntimeException('PRI-01 subject preview must report scoped effects and active mail blockers.');
 }
 $privacyQueueBlocked = new CanRemoveDataEvent('onPrivacyCanRemoveData', ['subject' => $privacyRequest, 'user'
     => $privacyUser]);
@@ -838,6 +908,10 @@ $db->setQuery($db->createQuery()->update('#__jlms_mail_queue')
     ->where('event_key = ' . $db->quote($privacyMailId)))->execute();
 $privacyRemoval = new RemoveDataEvent('onPrivacyRemoveData', ['subject' => $privacyRequest, 'user' => $privacyUser]);
 $privacyPlugin->onPrivacyRemoveData($privacyRemoval);
+$afterPrivacy = $retention->subject($app->getIdentity(), $privacyUserId);
+if ($afterPrivacy['blockers'] || array_sum($afterPrivacy['effects']) !== 0) {
+    throw new \RuntimeException('PRI-02 subject preview must reflect completed redaction and remain idempotent.');
+}
 foreach ($privacyActorTemplateIds as $index => $templateId) {
     $actors = $db->setQuery($db->createQuery()
         ->select(['created_by', 'modified_by'])

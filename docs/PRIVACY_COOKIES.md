@@ -46,3 +46,5 @@ Esempi verificati staticamente: `jdlearn.video.speed.v1` conserva una velocità 
 ## Manutenzione e guida bilingue
 
 La [guida amministrativa inglese](PRIVACY_COOKIES_EN.md) descrive l'inventario e la configurazione CMP per i gestori di siti multilingua. Il controllo statico `python3 tests/privacy-storage-inventory.py` verifica che l'uso diretto di `localStorage` negli script distribuiti da componente e plugin video coincida con le due chiavi documentate in IT/EN. Non equivale alla scansione live dei cookie/SDK dei provider: conservare l'accettazione browser/consenso distinta.
+
+**PRI-03 (PR #1337):** il gate statico censisce anche le chiamate di rete esplicite negli script distribuiti: richieste prima parte, adapter SDK/iframe dei tre provider esterni e media HTML5 locale. Nessun servizio analytics o invio telemetria di JD Learn a terzi è incluso. Le locandine video dell'aula sono materiali locali protetti. Ogni nuovo sink deve essere riesaminato; gli SDK di terzi e il traffico generato da Joomla, template o contenuti editoriali restano fuori da questa verifica del sorgente JD Learn e vanno verificati sul sito.

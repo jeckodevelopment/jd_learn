@@ -1,3 +1,7 @@
+## 0.74.0-dev — PRI-01/02/03 (PR #1337 candidata)
+
+- MINOR compatibile: impostazioni distinte di revisione retention e anteprima amministrativa aggregata, motivi specifici di blocco Privacy, metadati operativi esportati e bridge CMP fail-closed in aula/editor. Nessuna migrazione o cancellazione automatica per anzianità; collaudo manuale separato.
+
 ## 0.73.25-dev — PVD-01/02/03 (PR #1335 candidata)
 
 - PVD-04/05/06 (PR #1336): regressioni su cache HTTP privata/no-store e opzioni dei grant, riconciliazione 11/11 criteri software; nessuna modifica runtime né migrazione; collaudo reale separato.

@@ -31,3 +31,11 @@ Revisione statica dei 31 layout amministrativi dell'inventario CORE-05/20, mirat
 ## Integrità dei riferimenti nativi (EDGE-14)
 
 La diagnostica segnala corsi con categoria o livello di accesso inesistente o non valido, anche quando il corso ha già iscritti. La fruizione resta chiusa fino alla riparazione della configurazione. Il controllo è in sola lettura e non modifica riferimenti, iscrizioni o progressi.
+
+## Conservazione dei dati (PRI-01)
+
+Le Opzioni JD Learn consentono di configurare separatamente gli intervalli di revisione in giorni per progressi, tentativi, attestati, audit attestati e notifiche; zero significa non configurato, non un termine normativo. In Diagnostica → Anteprima conservazione, un amministratore con `core.manage`, `core.admin` e `jlms.audit.view` può consultare i conteggi oltre intervallo e i record protetti. Nessun dato personale è mostrato e nessuna riga è modificata. La scadenza per anzianità non autorizza la cancellazione di storico didattico, attestati, audit o mail attive. Le rimozioni individuali passano per Joomla Privacy; backup e conservazione legittima restano disciplinati dalla politica del titolare.
+
+### Anteprima individuale privacy
+
+Con i permessi di amministrazione e audit del componente, aprire Diagnostica → Revisione conservazione e inserire l'ID utente Joomla. L'anteprima elenca conteggi di record interessati e impedimenti alla rimozione senza esporre contenuti o modificare dati. Eseguire la richiesta effettiva nella gestione Privacy di Joomla; gli impedimenti vengono rivalutati nella transazione. Una soglia di revisione temporale non costituisce autorizzazione alla cancellazione automatica.

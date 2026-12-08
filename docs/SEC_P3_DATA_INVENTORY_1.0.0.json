@@ -10,7 +10,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "created_by and modified_by account attribution only; public course content is not a learner record"
     },
     {
       "table": "#__jlms_course_versions",
@@ -18,7 +19,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "created_by and modified_by account attribution; published content stays immutable"
     },
     {
       "table": "#__jlms_modules",
@@ -26,7 +28,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "created_by and modified_by account attribution only"
     },
     {
       "table": "#__jlms_lessons",
@@ -34,7 +37,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "created_by and modified_by account attribution; no provider credentials or private content"
     },
     {
       "table": "#__jlms_prerequisites",
@@ -42,7 +46,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "Structural course relation; no direct personal identifier; no separate domain"
     },
     {
       "table": "#__jlms_editions",
@@ -50,7 +55,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "created_by and modified_by account attribution only"
     },
     {
       "table": "#__jlms_teachers",
@@ -58,7 +64,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "Linked account profile and created_by/modified_by attribution"
     },
     {
       "table": "#__jlms_course_teachers",
@@ -66,7 +73,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "Structural assignment; linked teacher profile identifies relationship; no secret payload"
     },
     {
       "table": "#__jlms_pathways",
@@ -74,7 +82,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "created_by and modified_by account attribution only"
     },
     {
       "table": "#__jlms_pathway_courses",
@@ -82,7 +91,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "Structural course relationship; no direct personal identifier"
     },
     {
       "table": "#__jlms_assets",
@@ -90,7 +100,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "created_by and modified_by attribution; no private paths, storage keys or file bytes"
     },
     {
       "table": "#__jlms_attachments",
@@ -98,7 +109,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "created_by and modified_by attribution; no private file content or storage grant"
     },
     {
       "table": "#__jlms_quizzes",
@@ -106,7 +118,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "created_by and modified_by attribution; no grading definition in privacy export"
     },
     {
       "table": "#__jlms_questions",
@@ -114,7 +127,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "created_by and modified_by attribution; answer keys excluded"
     },
     {
       "table": "#__jlms_question_revisions",
@@ -122,7 +136,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "created_by and modified_by attribution; answer keys excluded"
     },
     {
       "table": "#__jlms_quiz_questions",
@@ -130,7 +145,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "Structural quiz relation; no independent subject data"
     },
     {
       "table": "#__jlms_certificate_templates",
@@ -138,7 +154,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "created_by and modified_by attribution; template contents excluded"
     },
     {
       "table": "#__jlms_version_equivalences",
@@ -146,7 +163,8 @@
       "processing": "Pubblicazione e gestione di contenuti didattici, attività e metadati editoriali",
       "disposition": "I dati didattici restano; identificativi di autori, docenti e operatori vanno valutati e minimizzati secondo la policy del titolare. La rimozione account Joomla non equivale a cancellazione del corso.",
       "retention": "Calendario editoriale e obblighi organizzativi: definire sul sito",
-      "accountable": "Titolare del sito; editor Joomla"
+      "accountable": "Titolare del sito; editor Joomla",
+      "privacy_export": "Metadata of approving account, protected immutable attribution"
     },
     {
       "table": "#__jlms_enrollments",
@@ -154,7 +172,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject enrolments, status, timestamps and editor attribution"
     },
     {
       "table": "#__jlms_enrollment_requests",
@@ -162,7 +181,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject request, status and reason; decision actor metadata without requester identity"
     },
     {
       "table": "#__jlms_lesson_progress",
@@ -170,7 +190,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject lesson progress, timing and completion"
     },
     {
       "table": "#__jlms_progress_sessions",
@@ -178,7 +199,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject session expiry and lesson metadata; no session ID or batch hash"
     },
     {
       "table": "#__jlms_attempts",
@@ -186,7 +208,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject quiz results and invalidation actor metadata; no rules snapshot"
     },
     {
       "table": "#__jlms_active_attempts",
@@ -194,7 +217,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject quiz identifier; no credential or attempt session token"
     },
     {
       "table": "#__jlms_attempt_questions",
@@ -202,7 +226,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Display order and answer association through subject attempts; grading keys excluded"
     },
     {
       "table": "#__jlms_attempt_answers",
@@ -210,7 +235,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject saved answer content and timestamps; erased answers redacted"
     },
     {
       "table": "#__jlms_assessment_revisions",
@@ -218,7 +244,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject assessment revision facts and actor metadata; rule snapshots excluded"
     },
     {
       "table": "#__jlms_subjects",
@@ -226,7 +253,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject creation/anonymisation metadata; internal subject key excluded"
     },
     {
       "table": "#__jlms_quiz_time_adjustments",
@@ -234,7 +262,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject adjustment history and actor timestamp"
     },
     {
       "table": "#__jlms_quiz_deadline_extensions",
@@ -242,7 +271,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject deadline history and actor timestamp; no request/rules hash"
     },
     {
       "table": "#__jlms_enrollment_state_changes",
@@ -250,7 +280,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject transition history and actor timestamp; no mutation hash"
     },
     {
       "table": "#__jlms_manual_enrollments",
@@ -258,7 +289,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject manual enrolment notes and actor timestamp; no claim token"
     },
     {
       "table": "#__jlms_enrollment_migrations",
@@ -266,7 +298,8 @@
       "processing": "Iscrizione, progressi, quiz, accessi e audit didattico",
       "disposition": "Il plugin anonimizza la relazione utente su iscrizioni e alcune note/risposte; le relazioni storiche non sono eliminate indiscriminatamente. Riesaminare identificativi indiretti e record figli.",
       "retention": "Periodi di conservazione dei risultati didattici da approvare prima del rilascio",
-      "accountable": "Titolare del sito; utente e amministratore autorizzato"
+      "accountable": "Titolare del sito; utente e amministratore autorizzato",
+      "privacy_export": "Subject source/target relationship and timestamp; no mapping snapshot"
     },
     {
       "table": "#__jlms_certificates",
@@ -274,7 +307,8 @@
       "processing": "Emissione attestati, identificazione allo stato di emissione e tracciamento",
       "disposition": "Documenti esistenti impediscono la cancellazione automatica; non cancellare PDF/seriali senza una decisione documentata. Gestire accesso/rettifica con procedura autorizzata.",
       "retention": "Obblighi di conservazione attestati e backup da approvare",
-      "accountable": "Titolare del sito; amministratore attestati"
+      "accountable": "Titolare del sito; amministratore attestati",
+      "privacy_export": "Subject issued certificate facts and identity snapshot where present"
     },
     {
       "table": "#__jlms_certificate_documents",
@@ -282,7 +316,8 @@
       "processing": "Emissione attestati, identificazione allo stato di emissione e tracciamento",
       "disposition": "Documenti esistenti impediscono la cancellazione automatica; non cancellare PDF/seriali senza una decisione documentata. Gestire accesso/rettifica con procedura autorizzata.",
       "retention": "Obblighi di conservazione attestati e backup da approvare",
-      "accountable": "Titolare del sito; amministratore attestati"
+      "accountable": "Titolare del sito; amministratore attestati",
+      "privacy_export": "Subject serial, identity snapshot, issue date and status; no verification hash"
     },
     {
       "table": "#__jlms_certificate_audit",
@@ -290,7 +325,8 @@
       "processing": "Emissione attestati, identificazione allo stato di emissione e tracciamento",
       "disposition": "Documenti esistenti impediscono la cancellazione automatica; non cancellare PDF/seriali senza una decisione documentata. Gestire accesso/rettifica con procedura autorizzata.",
       "retention": "Obblighi di conservazione attestati e backup da approvare",
-      "accountable": "Titolare del sito; amministratore attestati"
+      "accountable": "Titolare del sito; amministratore attestati",
+      "privacy_export": "Actor action and timestamp; immutable raw context not exported"
     },
     {
       "table": "#__jlms_idempotency",
@@ -298,7 +334,8 @@
       "processing": "Idempotenza, job, outbox, audit e riconciliazione",
       "disposition": "Job e outbox collegati al soggetto possono bloccare la rimozione. Gli eventi contenenti payload o riferimenti indiretti richiedono riesame prima della cancellazione; non rimuovere job pendenti.",
       "retention": "Durate dei log tecnici e code definite dal titolare",
-      "accountable": "Titolare del sito; operatore tecnico autorizzato"
+      "accountable": "Titolare del sito; operatore tecnico autorizzato",
+      "privacy_export": "Technical replay hashes/results without independent account index; protected bounded technical lifecycle, no raw export"
     },
     {
       "table": "#__jlms_quiz_mutations",
@@ -306,7 +343,8 @@
       "processing": "Idempotenza, job, outbox, audit e riconciliazione",
       "disposition": "Job e outbox collegati al soggetto possono bloccare la rimozione. Gli eventi contenenti payload o riferimenti indiretti richiedono riesame prima della cancellazione; non rimuovere job pendenti.",
       "retention": "Durate dei log tecnici e code definite dal titolare",
-      "accountable": "Titolare del sito; operatore tecnico autorizzato"
+      "accountable": "Titolare del sito; operatore tecnico autorizzato",
+      "privacy_export": "Technical replay IDs and request hashes; no independent personal payload exported"
     },
     {
       "table": "#__jlms_jobs",
@@ -314,7 +352,8 @@
       "processing": "Idempotenza, job, outbox, audit e riconciliazione",
       "disposition": "Job e outbox collegati al soggetto possono bloccare la rimozione. Gli eventi contenenti payload o riferimenti indiretti richiedono riesame prima della cancellazione; non rimuovere job pendenti.",
       "retention": "Durate dei log tecnici e code definite dal titolare",
-      "accountable": "Titolare del sito; operatore tecnico autorizzato"
+      "accountable": "Titolare del sito; operatore tecnico autorizzato",
+      "privacy_export": "Owned job kind/state/timing; no lease, scope, cursor or payload"
     },
     {
       "table": "#__jlms_outbox",
@@ -322,7 +361,8 @@
       "processing": "Idempotenza, job, outbox, audit e riconciliazione",
       "disposition": "Job e outbox collegati al soggetto possono bloccare la rimozione. Gli eventi contenenti payload o riferimenti indiretti richiedono riesame prima della cancellazione; non rimuovere job pendenti.",
       "retention": "Durate dei log tecnici e code definite dal titolare",
-      "accountable": "Titolare del sito; operatore tecnico autorizzato"
+      "accountable": "Titolare del sito; operatore tecnico autorizzato",
+      "privacy_export": "Subject enrolment event type, state and timing; no event key, payload or lease"
     },
     {
       "table": "#__jlms_delivery_receipts",
@@ -330,7 +370,8 @@
       "processing": "Idempotenza, job, outbox, audit e riconciliazione",
       "disposition": "Job e outbox collegati al soggetto possono bloccare la rimozione. Gli eventi contenenti payload o riferimenti indiretti richiedono riesame prima della cancellazione; non rimuovere job pendenti.",
       "retention": "Durate dei log tecnici e code definite dal titolare",
-      "accountable": "Titolare del sito; operatore tecnico autorizzato"
+      "accountable": "Titolare del sito; operatore tecnico autorizzato",
+      "privacy_export": "Technical correlation and channel receipt; subject delivery represented by mail/outbox metadata; no provider reference"
     },
     {
       "table": "#__jlms_anomalies",
@@ -338,7 +379,8 @@
       "processing": "Idempotenza, job, outbox, audit e riconciliazione",
       "disposition": "Job e outbox collegati al soggetto possono bloccare la rimozione. Gli eventi contenenti payload o riferimenti indiretti richiedono riesame prima della cancellazione; non rimuovere job pendenti.",
       "retention": "Durate dei log tecnici e code definite dal titolare",
-      "accountable": "Titolare del sito; operatore tecnico autorizzato"
+      "accountable": "Titolare del sito; operatore tecnico autorizzato",
+      "privacy_export": "Subject anomaly kind/status/timing and resolver attribution; raw details excluded"
     },
     {
       "table": "#__jlms_course_operations",
@@ -346,7 +388,8 @@
       "processing": "Idempotenza, job, outbox, audit e riconciliazione",
       "disposition": "Job e outbox collegati al soggetto possono bloccare la rimozione. Gli eventi contenenti payload o riferimenti indiretti richiedono riesame prima della cancellazione; non rimuovere job pendenti.",
       "retention": "Durate dei log tecnici e code definite dal titolare",
-      "accountable": "Titolare del sito; operatore tecnico autorizzato"
+      "accountable": "Titolare del sito; operatore tecnico autorizzato",
+      "privacy_export": "Actor course operation and timestamp; raw reason and mutation hashes excluded"
     },
     {
       "table": "#__jlms_mail_queue",
@@ -354,7 +397,8 @@
       "processing": "Consenso facoltativo MAIL-11, notifiche e consegna, eventuale revoca",
       "disposition": "Rimozione token e consenso; blocco su righe di mail attive; anonimizzazione email, nomi, payload e diagnostici nelle righe terminali.",
       "retention": "Distinguere consenso attivo, code pendenti, log terminali e backup",
-      "accountable": "Titolare del sito; amministratore comunicazioni"
+      "accountable": "Titolare del sito; amministratore comunicazioni",
+      "privacy_export": "Recipient delivery metadata and reconciliation actor metadata; no addresses, payload or diagnostics"
     },
     {
       "table": "#__jlms_course_announcement_campaigns",
@@ -362,7 +406,8 @@
       "processing": "Consenso facoltativo MAIL-11, notifiche e consegna, eventuale revoca",
       "disposition": "Rimozione token e consenso; blocco su righe di mail attive; anonimizzazione email, nomi, payload e diagnostici nelle righe terminali.",
       "retention": "Distinguere consenso attivo, code pendenti, log terminali e backup",
-      "accountable": "Titolare del sito; amministratore comunicazioni"
+      "accountable": "Titolare del sito; amministratore comunicazioni",
+      "privacy_export": "Requester campaign/course/state/timing; no recipient list"
     },
     {
       "table": "#__jlms_mail_consents",
@@ -370,7 +415,8 @@
       "processing": "Consenso facoltativo MAIL-11, notifiche e consegna, eventuale revoca",
       "disposition": "Rimozione token e consenso; blocco su righe di mail attive; anonimizzazione email, nomi, payload e diagnostici nelle righe terminali.",
       "retention": "Distinguere consenso attivo, code pendenti, log terminali e backup",
-      "accountable": "Titolare del sito; amministratore comunicazioni"
+      "accountable": "Titolare del sito; amministratore comunicazioni",
+      "privacy_export": "Current subject consent state and evidence timestamps"
     },
     {
       "table": "#__jlms_mail_unsubscribe_tokens",
@@ -378,7 +424,8 @@
       "processing": "Consenso facoltativo MAIL-11, notifiche e consegna, eventuale revoca",
       "disposition": "Rimozione token e consenso; blocco su righe di mail attive; anonimizzazione email, nomi, payload e diagnostici nelle righe terminali.",
       "retention": "Distinguere consenso attivo, code pendenti, log terminali e backup",
-      "accountable": "Titolare del sito; amministratore comunicazioni"
+      "accountable": "Titolare del sito; amministratore comunicazioni",
+      "privacy_export": "Subject token lifecycle timestamps only; token hash never exported"
     }
   ]
 }

@@ -5,6 +5,32 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
 use Jlms\Component\Jlms\Administrator\Infrastructure\SchedulerHealth;
+$retentionBlockKeys = [
+    'PLG_PRIVACY_JDLEARN_BLOCK_DOCUMENTS' => 'COM_JLMS_RETENTION_BLOCK_DOCUMENTS',
+    'PLG_PRIVACY_JDLEARN_BLOCK_JOBS' => 'COM_JLMS_RETENTION_BLOCK_JOBS',
+    'PLG_PRIVACY_JDLEARN_BLOCK_OUTBOX' => 'COM_JLMS_RETENTION_BLOCK_OUTBOX',
+    'PLG_PRIVACY_JDLEARN_BLOCK_ACTIVE_MAIL' => 'COM_JLMS_RETENTION_BLOCK_ACTIVE_MAIL',
+    'PLG_PRIVACY_JDLEARN_BLOCK_CERTIFICATE_AUDIT' => 'COM_JLMS_RETENTION_BLOCK_CERTIFICATE_AUDIT',
+    'PLG_PRIVACY_JDLEARN_BLOCK_EQUIVALENCES' => 'COM_JLMS_RETENTION_BLOCK_EQUIVALENCES',
+    'PLG_PRIVACY_JDLEARN_BLOCK_CAMPAIGNS' => 'COM_JLMS_RETENTION_BLOCK_CAMPAIGNS',
+];
+$retentionEffectKeys = [
+    'enrollments' => 'COM_JLMS_RETENTION_EFFECT_ENROLLMENTS',
+    'requests' => 'COM_JLMS_RETENTION_EFFECT_REQUESTS',
+    'subjects' => 'COM_JLMS_RETENTION_EFFECT_SUBJECTS',
+    'consents' => 'COM_JLMS_RETENTION_EFFECT_CONSENTS',
+    'tokens' => 'COM_JLMS_RETENTION_EFFECT_TOKENS',
+    'sessions' => 'COM_JLMS_RETENTION_EFFECT_SESSIONS',
+    'answers' => 'COM_JLMS_RETENTION_EFFECT_ANSWERS',
+    'mail' => 'COM_JLMS_RETENTION_EFFECT_MAIL',
+];
+$retentionKindKeys = [
+    'progress' => 'COM_JLMS_RETENTION_PROGRESS',
+    'attempts' => 'COM_JLMS_RETENTION_ATTEMPTS',
+    'certificates' => 'COM_JLMS_RETENTION_CERTIFICATES',
+    'audit' => 'COM_JLMS_RETENTION_AUDIT',
+    'notifications' => 'COM_JLMS_RETENTION_NOTIFICATIONS',
+];
 $safeOperationText = [
     'STORAGE' => [
         'COM_JLMS_SAFE_OPERATIONS_STORAGE_TITLE',
@@ -215,6 +241,81 @@ $certificateBulkStatusKeys = [
         </div>
         </div>
     </details>
+    <?php endif; ?>
+
+    <?php if ($this->canReviewRetention) : ?>
+    <section id="jlms-privacy-retention" class="card mb-3">
+        <h2 class="card-header h5 mb-0"><?= $this->escape(Text::_('COM_JLMS_RETENTION_TITLE')) ?></h2>
+        <div class="card-body">
+            <p><?= $this->escape(Text::_('COM_JLMS_RETENTION_PREVIEW_HELP')) ?></p>
+            <?php
+            $retentionUrl = \Joomla\CMS\Router\Route::_(
+                'index.php?option=com_jlms&view=dashboard&layout=diagnostics&privacy_review=1',
+                false
+            );
+            ?>
+            <a class="btn btn-outline-primary" href="<?= $this->escape($retentionUrl) ?>">
+                <?= $this->escape(Text::_('COM_JLMS_RETENTION_PREVIEW')) ?>
+            </a>
+            <form method="get" class="mt-3" action="index.php">
+                <input type="hidden" name="option" value="com_jlms">
+                <input type="hidden" name="view" value="dashboard">
+                <input type="hidden" name="layout" value="diagnostics">
+                <input type="hidden" name="privacy_review" value="1">
+                <label for="jlms-privacy-subject"><?= Text::_('COM_JLMS_RETENTION_SUBJECT') ?></label>
+                <div class="input-group">
+                    <input type="number" min="1" required name="privacy_subject" id="jlms-privacy-subject"
+                           class="form-control" value="<?= $this->privacySubjectId ?: '' ?>">
+                    <button class="btn btn-outline-primary" type="submit">
+                        <?= Text::_('COM_JLMS_RETENTION_SUBJECT_PREVIEW') ?>
+                    </button>
+                </div>
+            </form>
+            <?php if ($this->privacySubjectPreview !== null) : ?>
+                <h3 class="h6 mt-3"><?= Text::_('COM_JLMS_RETENTION_SUBJECT_PREVIEW') ?></h3>
+                <p><?= Text::_('COM_JLMS_RETENTION_SUBJECT_HELP') ?></p>
+                <?php if ($this->privacySubjectPreview['blockers']) : ?>
+                    <p class="fw-semibold"><?= Text::_('COM_JLMS_RETENTION_SUBJECT_BLOCKED') ?></p>
+                    <ul>
+                    <?php foreach ($this->privacySubjectPreview['blockers'] as $key => $count) : ?>
+                        <li><?= $this->escape(Text::sprintf($retentionBlockKeys[$key], $count)) ?></li>
+                    <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+                <ul>
+                <?php foreach ($this->privacySubjectPreview['effects'] as $key => $count) : ?>
+                    <li><?= $this->escape(Text::sprintf($retentionEffectKeys[$key], $count)) ?></li>
+                <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+            <?php if ($this->privacyRetentionPreview !== null) : ?>
+                <div class="table-responsive mt-3">
+                    <table class="table">
+                        <thead><tr>
+                            <th scope="col"><?= Text::_('COM_JLMS_RETENTION_TITLE') ?></th>
+                            <th scope="col"><?= Text::_('COM_JLMS_RETENTION_DAYS') ?></th>
+                            <th scope="col"><?= Text::_('COM_JLMS_RETENTION_REVIEW') ?></th>
+                            <th scope="col"><?= Text::_('COM_JLMS_RETENTION_PROTECTED') ?></th>
+                        </tr></thead>
+                        <tbody>
+                        <?php foreach ($this->privacyRetentionPreview as $kind => $row) :
+                            $retentionLabel = $this->escape(Text::_($retentionKindKeys[$kind]));
+                            $retentionDays = $row['days'] === 0
+                                ? Text::_('COM_JLMS_RETENTION_UNSET') : (int) $row['days'];
+                            ?>
+                            <tr>
+                                <th scope="row"><?= $retentionLabel ?></th>
+                                <td><?= $retentionDays ?></td>
+                                <td><?= $row['review'] === null ? '—' : (int) $row['review'] ?></td>
+                                <td><?= $row['protected'] === null ? '—' : (int) $row['protected'] ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php endif; ?>
+        </div>
+    </section>
     <?php endif; ?>
 
     <?php if ($this->canInspectCertificates) : ?>

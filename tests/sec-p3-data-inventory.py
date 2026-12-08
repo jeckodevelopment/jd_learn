@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "component/administrator/sql/install.mysql.utf8mb4.sql"
 INVENTORY = ROOT / "docs/SEC_P3_DATA_INVENTORY_1.0.0.json"
-FIELDS = ("processing", "disposition", "retention", "accountable")
+FIELDS = ("processing", "disposition", "retention", "accountable", "privacy_export")
 GROUPS = {"editorial", "learner", "certificate", "asynchronous", "email"}
 
 
@@ -40,6 +40,7 @@ if __name__ == "__main__":
         (ddl.replace("CREATE TABLE IF NOT EXISTS", "CREATE TABLE IF NOT EXISTS `#__jlms_unreviewed` (\n `id` INT\n) ENGINE=InnoDB;\nCREATE TABLE IF NOT EXISTS", 1), inv),
         (ddl, {**inv, "rows": inv["rows"][:-1]}),
         (ddl, {**inv, "rows": [{**inv["rows"][0], "retention": "TBD"}, *inv["rows"][1:]]}),
+        (ddl, {**inv, "rows": [{**inv["rows"][0], "privacy_export": ""}, *inv["rows"][1:]]}),
     ):
         try:
             validate(bad_ddl, bad_inventory)
