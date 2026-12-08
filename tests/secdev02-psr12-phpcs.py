@@ -154,6 +154,7 @@ def main() -> int:
     parser.add_argument("--phpcs", default=".runtime/secdev02-phpcs/vendor/bin/phpcs")
     parser.add_argument("--base-ref", default="origin/main")
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--require-zero", action="store_true", help="Reject all PSR-12 debt")
     args = parser.parse_args()
     if args.self_test:
         self_test()
@@ -216,6 +217,9 @@ def main() -> int:
                           f"{hit['source']}: {hit['message']}", file=sys.stderr)
     if now:
         print("SECDEV-02 PSR-12 debt remains; this gate does NOT certify full PSR-12 compliance.")
+    if args.require_zero and now:
+        print("SECDEV-02: zero PSR-12 findings required for implementation closure", file=sys.stderr)
+        return 1
     if introduced and mechanical_line_length_exception(
         introduced, sum(before.values()), sum(now.values()),
         os.getenv("GITHUB_HEAD_REF", ""),
