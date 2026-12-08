@@ -4,7 +4,7 @@
 
 Il caricamento/sostituzione dell'MP4 mantiene trascrizione, soglia per lezione, alternativa e locandina locale già configurate. La locandina è un'immagine privata dei materiali della stessa lezione, servita mediante il controller inline protetto; viene usata anche dal player HTML5 nativo.
 
-Il provider `plg_jlmsvideo_html5` è incluso nel pacchetto base. Supporta MP4/H.264 a8bit yuv420p con una traccia video e, facoltativamente, una traccia audio AAC. Non effettua transcodifica. Altri container/codec, playlist, video remoti, sottotitoli/trascrizioni gestiti dal componente e CDN/object storage restano da implementare. Questa versione è di sviluppo, non una certificazione per la produzione.
+Il provider `plg_jlmsvideo_html5` è incluso nel pacchetto base. Supporta MP4/H.264 a8bit yuv420p con una traccia video e, facoltativamente, una traccia audio AAC. Non effettua transcodifica. Altri container/codec, playlist, video remoti, generazione automatica di sottotitoli/trascrizioni e CDN/object storage restano fuori da questo incremento. Questa versione è di sviluppo, non una certificazione per la produzione.
 
 ## Configurazione
 
@@ -56,3 +56,7 @@ Fonti primarie: [ffprobe](https://ffmpeg.org/ffprobe-all.html), [protocolli FFmp
 ### Preview editoriale read-only
 
 L’anteprima amministrativa può riprodurre una lezione HTML5 senza enrollment: il descrittore contiene un URL same-origin con corso/versione/lezione/revisione, e ogni richiesta media rivalida ACL di modifica corso e gestione materiali, relazione tra record, stato asset e hash. Questo percorso non apre sessioni di progresso né accredita completamenti. Non confondere la capability di preview con autorizzazione all’accesso aula.
+
+## ACC-01 — sottotitoli locali e verifica dell’accessibilità
+
+Per una lezione video HTML5 l’autore può incollare una traccia WebVTT in testo semplice e indicarne la lingua. È ammessa una traccia locale, fino a 128 KiB e 2.000 cue; niente stili, markup, URL di file esterni o posizionamento arbitrario. Intestazione `WEBVTT`, riga vuota e intervalli `00:00:01.000 --> 00:00:03.000` separati da righe vuote; testo e tempi validati lato server, compresa la durata quando nota. Il contenuto resta nei parametri della versione della lezione. Dopo la sostituzione di un MP4, la traccia viene conservata ma non consegnata finché l’autore non la verifica e salva di nuovo. La checklist segnala l’assenza o l’invalidità, senza confondere trascrizione e sottotitoli né bloccare indiscriminatamente video privi di audio. Il descriptor autorizzato dell’aula o dell’anteprima contiene solo cue e lingua della lezione; il browser crea una TextTrack nativa mediante VTTCue, senza esporre un URL VTT pubblico. Il selettore esistente consente attivazione e disattivazione; i provider remoti continuano a gestire le proprie tracce. Le trascrizioni editoriali audio/video sono indipendenti. Nessuna generazione automatica, conformità WCAG certificata o garanzia di qualità dei contenuti caricati.
