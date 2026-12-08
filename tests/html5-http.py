@@ -186,6 +186,8 @@ try:
  expect(json.loads(grant['options']['local_captions'])=={'language':'en','cues':[{'start_ms':1000,'end_ms':3000,'text':'Edited caption'}]},'authorized descriptor includes validated caption cues')
  expect('Edited caption' not in html,'caption cues are not embedded before authorized playback')
  expect(new_key not in media and 'media.stream'in media,'descriptor uses a protected controller rather than a storage URL')
+ _,denied,_=request(guest,config['urls']['playback'],fields=fields,expected=403)
+ expect(b'Edited caption' not in denied,'unauthorized playback cannot disclose caption text')
  request(guest,media,expected=401)
  other=client()
  login(other,'cilearnerother')
