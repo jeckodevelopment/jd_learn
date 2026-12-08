@@ -120,6 +120,11 @@ try {
    await page.evaluate(()=>scrollTo(0,500));
    const rect=await outline.boundingBox();assert.ok(rect.y>=0&&rect.y<height);checks++;
    assert.equal(await outline.locator('a').last().isVisible(),true);checks++;
+   // ACC-01: responsive collapse must never strand focus inside the hidden navigation.
+   await outline.locator('a').first().focus();
+   await page.setViewportSize({width:320,height:568});
+   await page.waitForFunction(()=>document.querySelector('#jlms-classroom-outline').hidden);
+   assert.equal(await toggle.evaluate(node=>document.activeElement===node),true);checks++;
   }
   await page.close();
  }
