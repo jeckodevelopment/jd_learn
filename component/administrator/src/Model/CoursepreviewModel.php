@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Administrator\Model;
 
 use Jlms\Component\Jlms\Administrator\Application\CourseEditorAccess;
+use Jlms\Component\Jlms\Administrator\Domain\LocalVideoCaptions;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Filter\InputFilter;
 use Joomla\CMS\Language\Text;
@@ -52,7 +53,7 @@ final class CoursepreviewModel extends BaseModel
             $courseId,
             $versionId,
         ));
-        return ['provider' => $descriptor->provider, 'options' => $descriptor->playerOptions,
+        return ['provider' => $descriptor->provider, 'options' => LocalVideoCaptions::options($lesson, $descriptor->playerOptions),
             'source_revision' => $descriptor->sourceRevision];
     }
 
