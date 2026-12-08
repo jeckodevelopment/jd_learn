@@ -140,6 +140,14 @@ try:
  expect('Edited caption' in current_params['video_captions_vtt'] and current_params['video_captions_needs_review'],'replacement preserves caption text but requires explicit review')
  command('edit',poster['asset_id'])
  expect(not json.loads(state()['lesson']['params_json']).get('video_captions_needs_review'),'explicit author review re-enables valid captions')
+ _,preview_form_html,_=admin_page()
+ preview_page=Page(preview_form_html.decode())
+ preview_token=next(k for form in preview_page.forms for k in form['fields'] if re.fullmatch('[a-f0-9]{32}',k))
+ preview_fields={preview_token:'1','course_id':fixture['course_id'],'version_id':fixture['version_id'],'lesson_id':fixture['lesson_id']}
+ _,preview_body,preview_headers=request(admin,'/administrator/index.php?option=com_jlms&task=coursepreview.playback&format=raw',fields=preview_fields)
+ preview_track=json.loads(json.loads(preview_body)['data']['options']['local_captions'])
+ expect(preview_track['cues'][0]['text']=='Edited caption' and 'no-store' in preview_headers['Cache-Control'],'authorized editorial preview delivers private caption cues')
+
  # Mandatory unavailable scanning must block publication; a later clean scan can promote the same immutable file.
  command('configure',json.dumps({'material_scan_required':1,'material_clamd_socket':str(root.parent/'missing-html5-clamd.sock')}))
  _,scan_page,_=admin_page();scan_form=next(f for f in Page(scan_page.decode()).forms if f['fields'].get('task')=='videofile.scan')
