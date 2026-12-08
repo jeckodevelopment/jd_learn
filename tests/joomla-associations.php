@@ -86,7 +86,10 @@ $mailLanguage = \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateLa
 // locales use the native site default instead of the current application locale.
 $languageParams = \Joomla\CMS\Component\ComponentHelper::getParams('com_languages');
 $originalSiteLanguage = $languageParams->get('site');
+$originalApplicationLanguage = $app->getLanguage();
+$siteFallbackFactory = new $mailLanguage($container->get(\Joomla\CMS\Language\LanguageFactoryInterface::class));
 try {
+    $app->loadLanguage($siteFallbackFactory->createLanguage('it-IT'));
     $languageParams->set('site', 'en-GB');
     if (
         $mailLanguage::locale('*') !== 'en-GB'
@@ -101,6 +104,7 @@ try {
     }
 } finally {
     $languageParams->set('site', $originalSiteLanguage);
+    $app->loadLanguage($originalApplicationLanguage);
 }
 $definitions = (new \ReflectionMethod($mailDefaults, 'definitions'))->invoke(null);
 foreach (['it-IT', 'en-GB', 'it-IT'] as $locale) {
