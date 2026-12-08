@@ -98,12 +98,21 @@ export async function verifyPrivacyBrowser(browser) {
           assert.equal(await page.locator('#jlms-player iframe').count(),0);
           assert.equal((await context.cookies()).length,0);
         }
-        const iframeRequest = page.waitForRequest(request => request.url().startsWith(fixture.frame));
+        await page.evaluate(async provider => {
+          window.fixture.config.policy = 'blocked';
+          window.JlmsConsent = {isAllowed:key => key === provider};
+          await window.fixture.start();
+          window.fixture.config.policy = 'site_consent';
+        },provider);
+        assert.deepEqual(external,[],provider + ': blocked policy overrides consent');
+        assert.deepEqual(grants,[]);
+        assert.deepEqual(await snapshot(page),empty);
+        const iframeResponse = page.waitForResponse(response => response.url().startsWith(fixture.frame));
         await page.evaluate(provider => {
           window.JlmsConsent = {isAllowed:key => key === provider};
           window.dispatchEvent(new Event('jlms:consent-changed'));
         },provider);
-        await iframeRequest;
+        await iframeResponse;
         await page.waitForFunction(() => window.fixture.player && !window.fixture.starting);
         assert.equal(await page.locator('#jlms-player iframe').count(),1);
         assert.deepEqual(grants,['POST']);
@@ -116,9 +125,19 @@ export async function verifyPrivacyBrowser(browser) {
         });
         await page.waitForFunction(() => window.fixture.stopped && !document.querySelector('#jlms-player iframe'));
         const count = external.length;
-        await page.evaluate(async () => { await window.fixture.start(); await window.fixture.destroy(); });
+        await page.evaluate(async () => { await window.fixture.start(); });
         assert.equal(external.length,count,provider + ': no new launch after revocation');
         assert.deepEqual(grants,['POST']);
+        const nextFrame = page.waitForResponse(response => response.url().startsWith(fixture.frame));
+        await page.evaluate(provider => {
+          window.JlmsConsent = {isAllowed:key => key === provider};
+          window.dispatchEvent(new Event('jlms:consent-changed'));
+        },provider);
+        await nextFrame;
+        await page.waitForFunction(() => window.fixture.player && !window.fixture.starting);
+        assert.deepEqual(grants,['POST','POST'],provider + ': permission can be restored');
+        await page.evaluate(async () => { window.JlmsConsent = {isAllowed:() => false}; await window.fixture.destroy(); });
+        assert.equal(await page.locator('#jlms-player iframe').count(),0);
         const after = await snapshot(page);
         assert.deepEqual(after.local,[]);
         assert.deepEqual(after.session,[]);
