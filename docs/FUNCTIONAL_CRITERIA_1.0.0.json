@@ -3541,31 +3541,36 @@
       {
         "id": "retention_options",
         "label": "Politiche distinte di conservazione per ciascun dato",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "component/administrator/config.xml",
+          "component/administrator/src/Application/PrivacyRetentionPreview.php",
+          "tests/joomla-smoke.php"
         ],
         "review": {
-          "reason": "La retention dipende da politiche distinte per classi di dati e dal titolare del sito; la documentazione richiede ancora di definire minimizzazione e periodi per storico e log, senza attestare l'intera matrice per progressi, attestati, email e backup.",
+          "reason": "Cinque intervalli indipendenti, zero come non configurato, conteggio protetto e soglie di revisione non distruttive; la scelta dei periodi resta al titolare.",
           "references": [
-            "docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L32-L32",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L9-L9"
+            "component/administrator/config.xml#privacy_retention_progress_days",
+            "component/administrator/src/Application/PrivacyRetentionPreview.php#private const SOURCES",
+            "tests/joomla-smoke.php#PRI-01 retention must default to unconfigured"
           ]
         }
       },
       {
         "id": "erasure_preview",
         "label": "Anteprima anonimizzazione/cancellazione con eccezioni motivate",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md"
+          "component/administrator/src/Application/PrivacyRetentionPreview.php",
+          "component/administrator/src/Application/PrivacyRemovalPlan.php",
+          "tests/joomla-smoke.php"
         ],
         "review": {
-          "reason": "Il flusso di esportazione/rimozione del plugin privacy esiste, ma la preview di anonimizzazione/cancellazione con eccezioni richiede completamento e prove sui diversi stati e dati correlati ancora elencati come pendenti.",
+          "reason": "Anteprima individuale con ACL aggiornata e conteggi di effetti e impedimenti per categoria; il plugin rivaluta la stessa policy nella transazione di rimozione.",
           "references": [
-            "docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L14-L15",
-            "docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L26"
+            "component/administrator/src/Application/PrivacyRetentionPreview.php#public function subject",
+            "component/administrator/src/Application/PrivacyRemovalPlan.php#public function blockers",
+            "tests/joomla-smoke.php#PRI-01 subject preview must report scoped effects"
           ]
         }
       }
@@ -3583,31 +3588,38 @@
       {
         "id": "all_data_classes",
         "label": "Completezza export e richieste su tutti gli oggetti 1.0.0",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md"
+          "docs/SEC_P3_DATA_INVENTORY_1.0.0.json",
+          "tests/sec-p3-data-inventory.py",
+          "plugins/privacy/jdlearn/src/Extension/Jdlearn.php",
+          "tests/joomla-smoke.php"
         ],
         "review": {
-          "reason": "L'integrazione Joomla Privacy dichiara un sottoinsieme di dati e documenta residui da verificare per token, campagne, outbox e audit; non è dimostrata la completezza di export e richieste per tutti gli oggetti del rilascio.",
+          "reason": "Inventario esplicito delle tabelle con proiezione privacy e motivazione per dati strutturali o segreti esclusi; export circoscritto al soggetto e dominio operativo separato per job, token, campagne, outbox e audit.",
           "references": [
-            "docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L14-L15",
-            "docs/JOOMLA_PRIVACY_CONSENT_INTEGRATION.md#L24-L26"
+            "docs/SEC_P3_DATA_INVENTORY_1.0.0.json#privacy_export",
+            "tests/sec-p3-data-inventory.py#privacy_export",
+            "plugins/privacy/jdlearn/src/Extension/Jdlearn.php#jdlearn_operational_metadata",
+            "tests/joomla-smoke.php#PRI-02 privacy export included a secret"
           ]
         }
       },
       {
         "id": "deletion_backups",
         "label": "Cancellazione e backup coerenti con policy amministrativa",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MATERIALS.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "plugins/privacy/jdlearn/src/Extension/Jdlearn.php",
+          "tests/joomla-smoke.php",
+          "docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md"
         ],
         "review": {
-          "reason": "La pulizia dei materiali è limitata agli asset orfani registrati e dichiara esplicitamente che non sostituisce il backup; non sono documentate prove coerenti di cancellazione e recupero per tutte le classi di dati e policy amministrative.",
+          "reason": "Rimozione transazionale con impedimenti e redazione idempotente; procedura di conservazione, backup e riapplicazione delle richieste dopo ripristino documentata. Collaudo su backup reale separato.",
           "references": [
-            "docs/MATERIALS.md#L23-L23",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L9-L9"
+            "plugins/privacy/jdlearn/src/Extension/Jdlearn.php#public function onPrivacyRemoveData",
+            "tests/joomla-smoke.php#PRI-02 subject preview must reflect completed redaction",
+            "docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md#registro di richieste da riapplicare dopo ogni restore"
           ]
         }
       }
@@ -3625,32 +3637,36 @@
       {
         "id": "consent_matrix",
         "label": "Consenso rifiutato/non disponibile su provider e browser reali",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/media/js/video.js",
-          "tests/video-player.mjs"
+          "tests/video-player.mjs",
+          "tests/video-metadata.mjs",
+          "component/media/js/video.js"
         ],
         "review": {
-          "reason": "Il player verifica consenso prima della richiesta e il test simula lo stato negato e la revoca. Non c’è qui una prova di ciascuna combinazione su browser e provider reali.",
+          "reason": "Matrice automatica per tre provider esterni con CMP assente, malformata, non booleana o in errore; rifiuto fail-closed in aula e anteprima editoriale. Prove reali per browser e servizi restano collaudo.",
           "references": [
-            "component/media/js/video.js#if (!this.allowed())",
-            "tests/video-player.mjs#A revoked consent must also settle"
+            "tests/video-player.mjs#PRI-03: malformed",
+            "tests/video-metadata.mjs#for (const provider of ['youtube','vimeo','cloudflarestream'])",
+            "component/media/js/video.js#if (!this.allowed())"
           ]
         }
       },
       {
         "id": "no_external_telemetry",
         "label": "Verifica globale dei tracciamenti esterni e poster remoti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/VIDEO.md",
-          "docs/QA_TESTBOOK.md"
+          "tests/privacy-storage-inventory.py",
+          "docs/PRIVACY_COOKIES.md",
+          "component/site/tmpl/classroom/default.php"
         ],
         "review": {
-          "reason": "La documentazione dei video applica consenso e caricamento differito degli SDK in contesti coperti, ma richiede ancora test reali su provider, CSP e consenso; una verifica globale di tutti i poster e tracciamenti esterni non è attestata.",
+          "reason": "Inventario fail-closed delle chiamate di rete esplicite negli script distribuiti e chiavi storage; locandine locali protette e nessun servizio analytics del componente. Traffico effettivo di Joomla, template e SDK esterni da collaudare.",
           "references": [
-            "docs/VIDEO.md#L23-L23",
-            "docs/QA_TESTBOOK.md#L579-L579"
+            "tests/privacy-storage-inventory.py#EXPECTED_NETWORK",
+            "docs/PRIVACY_COOKIES.md#Nessun servizio analytics",
+            "component/site/tmpl/classroom/default.php#id=\"jlms-video-poster\""
           ]
         }
       }

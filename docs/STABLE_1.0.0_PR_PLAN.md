@@ -1,3 +1,5 @@
+**PRI-01/02/03 — PR #1337 candidata, 0.74.0-dev:** 9/9 criteri software riconciliati: cinque soglie, anteprima individuale, impedimenti condivisi, export con inventario dati, CMP fail-closed e inventario rete/storage. Sviluppo documentato candidato 89,25%; collaudo manuale invariato 4,27%. CI completa obbligatoria prima del merge; AC-15/30/63/80 e policy, backup e provider reali separati. [Riconciliazione](PRI_01_03_RECONCILIATION_2026-12-08.md).
+
 **PVD-04/05/06 — PR #1336 candidata:** 11/11 criteri software riconciliati. Autorizzazione, separazione credenziali, grant privati/no-store, indisponibilità senza fallback, preservazione dei progressi e contratto versionato dei quattro plugin. Verifica CI completa e AC-97/98/99/107 manuali separati; quinto provider e servizi avanzati fase 2.
 
 **PVD-01/02/03 — PR #1335:** 17/17 criteri software già attestati, stati riconciliati nel perimetro 1.0.0. Player pubblico senza feedback tecnico o salvataggi ordinari. AC-97/98/99 manuali separati; quinto provider fase 2.
