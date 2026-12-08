@@ -117,10 +117,15 @@ final class LocalVideoService
             $previous = json_decode((string) $l->params_json, true, 16, JSON_THROW_ON_ERROR);
             $params = array_intersect_key($previous, array_flip([
                 'video_transcript',
+                'video_captions_vtt',
+                'video_captions_language',
                 'video_threshold_basis_points',
                 'video_alternative_lesson_id',
                 'video_poster_asset_id',
             ]));
+            if ((int) $l->media_asset_id > 0 && !empty($params['video_captions_vtt'])) {
+                $params['video_captions_needs_review'] = true;
+            }
             $params['video_duration_confirmed'] = true;
             $params['local_video'] = $metadata;
             $update = (object) ['id' => $lesson, 'media_asset_id' => (int) $asset->id, 'duration_ms' =>

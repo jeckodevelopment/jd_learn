@@ -1,4 +1,9 @@
-## 0.73.23-dev — DAT-04/08 (PR #1331 candidata)
+## 0.73.24-dev — ACC-01 (PR #1332 candidata)
+
+- PATCH compatibile: traccia WebVTT locale opzionale, validata e versionata, cue nativi autorizzati e riesame dopo sostituzione del file MP4; avviso editoriale indipendente dalla trascrizione.
+- Ripristino del focus quando il programma dell’aula viene chiuso al breakpoint, regressioni tastiera, nomi accessibili e cue native Chromium. Riconciliazione 4/4 criteri software ACC-01; nessuna modifica schema, conformità WCAG e collaudo manuale non attestati.
+
+## 0.73.23-dev — DAT-04/08 (PR #1331 integrata)
 
 - PATCH compatibile: lingua di fallback delle notifiche dalla configurazione nativa del sito Joomla, diagnostica delle impostazioni iniziali e del contatto supporto senza esposizione dei valori.
 - Riconciliazione dei sette criteri software DAT-04/08, regressioni dei default di installazione pulita e dei limiti upload; import CSV massivo fuori perimetro 1.0.0. Nessuna migrazione schema. CI e collaudo manuale separati.

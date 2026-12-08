@@ -9,6 +9,7 @@ use Joomla\CMS\User\User;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Jlms\Component\Jlms\Administrator\Domain\Coverage;
+use Jlms\Component\Jlms\Administrator\Domain\LocalVideoCaptions;
 use Jlms\Component\Jlms\Administrator\Domain\VideoTelemetry;
 use Jlms\Contracts\Video\PlaybackContext;
 use Jlms\Contracts\Video\VideoSource;
@@ -150,6 +151,17 @@ final class VideoProgressService
         }
         if ($descriptor->expiresAt && $descriptor->expiresAt->getTimestamp() <= intdiv(($this->clock)(), 1000) + 5) {
             throw new \RuntimeException('COM_JLMS_VIDEO_PROVIDER_UNAVAILABLE', 503);
+        }
+        if ($descriptor->provider === 'html5') {
+            return new \Jlms\Contracts\Video\PlaybackDescriptor(
+                $descriptor->provider,
+                $descriptor->sourceRevision,
+                $descriptor->playerAsset,
+                LocalVideoCaptions::options($lesson, $descriptor->playerOptions),
+                $descriptor->capabilities,
+                $descriptor->expiresAt,
+                $descriptor->playbackToken
+            );
         }
         return $descriptor;
     }

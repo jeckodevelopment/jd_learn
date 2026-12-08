@@ -12,6 +12,9 @@ export function initClassroomOutline({ documentRef = globalThis.document,
   const setExpanded = expanded => {
     toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     toggle.textContent = toggle.dataset[expanded ? 'hideLabel' : 'showLabel'];
+    // A breakpoint can close the outline while a keyboard user is inside it.
+    // Restore focus to the visible controlling button before hiding its target.
+    if (!expanded && outline.contains?.(documentRef.activeElement)) toggle.focus();
     outline.hidden = !expanded;
   };
   const syncCompact = narrow => {

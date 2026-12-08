@@ -42,3 +42,7 @@ La tranche FE-12 HTTP estende `tests/http-smoke.py` con rendering effettivo dell
 Per ogni caso: **data**, versione Joomla/PHP, template, versione e SHA ZIP, utente/ruolo, lingua, viewport/zoom, **pass/fail**, riferimento screenshot o log, issue/regressione e PR di correzione. Non usare `pass` per prove non riproducibili. Le verifiche WCAG richiedono ispezione manuale oltre ai test automatici.
 
 **Stato iniziale:** tutte le dieci righe manuali sono **Da eseguire**. Implementazione FE-01–FE-11 e CI restano evidenze distinte e non costituiscono accettazione FE-12.
+
+## ACC-01 — copertura software
+
+Le fixture Visual-09/ACC-01 verificano focus, nomi dei controlli, apertura disclosure e Shift+Tab, contrasto delle CTA e reflow a 320/768/1280 CSS px. `tests/curriculum-browser.mjs` esercita inoltre il ritorno del focus al toggle quando il programma viene chiuso dal ridimensionamento e il caricamento nativo di cue locali mediante `TextTrack`/`VTTCue`. I test HTTP Joomla verificano i contratti DOM e due template realmente installati. Rimangono da eseguire FE12-04/05, AC-16/90 su un sito reale con lettori di schermo, zoom, dispositivi e contenuti autorizzati; nessuna attestazione di conformità WCAG 2.2 AA.

@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **832**.
 
-- Implementati: **727**.
+- Implementati: **730**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **100**.
+- Esaminati con esito non verificabile: **97**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -121,15 +121,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PRI-03/no_external_telemetry` — Verifica globale dei tracciamenti esterni e poster remoti. La documentazione dei video applica consenso e caricamento differito degli SDK in contesti coperti, ma richiede ancora test reali su provider, CSP e consenso; una verifica globale di tutti i poster e tracciamenti esterni non è attestata.
   - [docs/VIDEO.md#L23-L23](../docs/VIDEO.md#L23-L23)
   - [docs/QA_TESTBOOK.md#L579-L579](../docs/QA_TESTBOOK.md#L579-L579)
-- `ACC-01/wcag_keyboard` — Test WCAG 2.2 AA tastiera, label, focus e lettori di schermo. Il gate strutturale verifica markup e contratti. La navigazione da tastiera, l’ordine del focus e l’uso di lettori di schermo richiedono gli esiti FE-12.
-  - [docs/FRONTEND_FE12_ACCEPTANCE.md#Registro di gate](../docs/FRONTEND_FE12_ACCEPTANCE.md)
-  - [tests/frontend-release-gate.py#NOT VERIFIED: WCAG](../tests/frontend-release-gate.py)
-- `ACC-01/wcag_visual` — Contrasto, zoom e reflow su schermi/dispositivi target. Il controllo sorgenti non misura contrasto, zoom o reflow nel tema effettivo. Servono esiti visivi nei browser e risoluzioni target.
-  - [docs/FRONTEND_FE12_ACCEPTANCE.md#Registro di gate](../docs/FRONTEND_FE12_ACCEPTANCE.md)
-  - [tests/frontend-release-gate.py#NOT VERIFIED: WCAG](../tests/frontend-release-gate.py)
-- `ACC-01/captions` — Sottotitoli e trascrizioni in ogni player e contenuto reale. Trascrizione locale e controlli traccia sono documentati con supporto variabile per provider. La disponibilità e qualità sul contenuto reale vanno verificate per ciascun player.
-  - [docs/VIDEO.md#La trascrizione della lezione video](../docs/VIDEO.md)
-  - [tests/video-player.mjs#player_preference_checks](../tests/video-player.mjs)
 - `PERF-01/concurrency_target` — Carico simultaneo di centinaia di studenti definito e misurato con dataset reale. Il disegno specifica volumi di 300 e 500 studenti e dimensione dei dati. Per confermare il risultato occorre eseguire e registrare il benchmark con quei carichi.
   - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Target:300 studenti attivi](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
   - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-01 — Definizione del carico](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
@@ -1141,6 +1132,31 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/media/js/video.js#handleAdapterEvent(event, reason)](../component/media/js/video.js)
   - [tests/run.php#nontrackable provider blocks learning but not consultation:](../tests/run.php)
   - [tests/video-player.mjs#provider_failure_checks](../tests/video-player.mjs)
+- `ACC-01/accessible_css` — Stili di focus e comportamento responsive previsti nel frontend. Stili essenziali di focus, media fluidi e ridisposizione anche senza asset decorativo; controlli delle 17 viste e variante docente.
+  - [component/media/css/essential.css#:focus-visible](../component/media/css/essential.css)
+  - [component/media/css/site.css#focus-visible](../component/media/css/site.css)
+  - [tests/frontend-visual-browser.mjs#visual09_browser_cases](../tests/frontend-visual-browser.mjs)
+  - [docs/FRONTEND_CSS.md#ACC-01 — navigazione e focus](../docs/FRONTEND_CSS.md)
+- `ACC-01/wcag_keyboard` — Test WCAG 2.2 AA tastiera, label, focus e lettori di schermo. DOM realmente renderizzato con riferimenti risolti, etichette e focus; fixture Chromium per apertura da tastiera, ritorno Shift+Tab e focus del programma ripristinato dopo collasso responsive. Il collaudo con lettori di schermo resta manuale.
+  - [tests/frontend-dom-runtime.py#Unresolved JD Learn ID reference](../tests/frontend-dom-runtime.py)
+  - [tests/frontend-visual-browser.mjs#ACC-01: native controls retain a readable name](../tests/frontend-visual-browser.mjs)
+  - [component/media/js/classroom-outline.js#Restore focus to the visible controlling button](../component/media/js/classroom-outline.js)
+  - [tests/curriculum-browser.mjs#responsive collapse must never strand focus](../tests/curriculum-browser.mjs)
+  - [docs/ACC_01_RECONCILIATION_2026-12-08.md#wcag_keyboard](../docs/ACC_01_RECONCILIATION_2026-12-08.md)
+- `ACC-01/wcag_visual` — Contrasto, zoom e reflow su schermi/dispositivi target. Fixture Chromium sulle viste a 320/768/1280 CSS px e tre modalità di stile; prove di contrasto delle azioni primarie, reflow con testi lunghi e rendering reale di due template. Zoom, contrasto di contenuti e override reali restano collaudo manuale.
+  - [tests/frontend-visual-browser.mjs#primary action contrast](../tests/frontend-visual-browser.mjs)
+  - [tests/joo02-template-http.py#primaryContrast](../tests/joo02-template-http.py)
+  - [tests/frontend-visual-browser.mjs#geometry.scroll](../tests/frontend-visual-browser.mjs)
+  - [docs/FRONTEND_FE12_ACCEPTANCE.md#ACC-01 — copertura software](../docs/FRONTEND_FE12_ACCEPTANCE.md)
+  - [docs/ACC_01_RECONCILIATION_2026-12-08.md#wcag_visual](../docs/ACC_01_RECONCILIATION_2026-12-08.md)
+- `ACC-01/captions` — Sottotitoli e trascrizioni in ogni player e contenuto reale. Trascrizioni locali per audio/video, gestione caption provider e nuovo percorso WebVTT locale versionato: validazione, revisione dopo sostituzione, cue solo in descriptor autorizzato, TextTrack nativa e selezione. Qualità e disponibilità dei media reali restano verifiche manuali.
+  - [component/administrator/src/Domain/LessonTranscript.php#public static function sanitizeInput](../component/administrator/src/Domain/LessonTranscript.php)
+  - [component/administrator/src/Domain/LocalVideoCaptions.php#public static function parse](../component/administrator/src/Domain/LocalVideoCaptions.php)
+  - [tests/html5-http.py#authorized descriptor includes validated caption cues](../tests/html5-http.py)
+  - [tests/html5-http.py#authorized editorial preview delivers private caption cues](../tests/html5-http.py)
+  - [tests/curriculum-browser.mjs#actual native TextTrack and VTTCue API](../tests/curriculum-browser.mjs)
+  - [tests/video-player.mjs#player_preference_checks](../tests/video-player.mjs)
+  - [docs/HTML5_VIDEO.md#ACC-01 — sottotitoli locali e verifica dell’accessibilità](../docs/HTML5_VIDEO.md)
 - `UI-01/all_views` — Inventario completo di ID/classi su tutte le viste della 1.0.0. L'inventario contratti frontend comprende già la sezione Viste aggiuntive distribuite, con lessonpreview e mailconsentrevoke, radici DOM e hook da preservare. La segnalazione di omissione era obsoleta. Non si considera eseguita l'accettazione manuale degli override.
   - [docs/FRONTEND_CONTRACT_INVENTORY.md#Viste aggiuntive distribuite](../docs/FRONTEND_CONTRACT_INVENTORY.md)
   - [component/site/tmpl/lessonpreview/default.php#jlms](../component/site/tmpl/lessonpreview/default.php)

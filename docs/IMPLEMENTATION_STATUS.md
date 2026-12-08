@@ -1,4 +1,6 @@
-**DAT-04/08 — PR #1331 candidata, 0.73.23-dev:** 7/7 criteri software riconciliati; limiti risorse e scanner, default di installazione, fallback lingua e contatto supporto nativi. Sviluppo documentato candidato 87,09%; collaudo AC-76/80/84/95 separato e CI della candidata da verificare. [Riconciliazione](DAT_04_08_RECONCILIATION_2026-12-08.md).
+**ACC-01 — PR #1332 candidata, 0.73.24-dev:** 4/4 criteri software riconciliati; focus, tastiera, contrasto/reflow, trascrizioni e sottotitoli nativi inclusa traccia WebVTT locale protetta. Sviluppo documentato candidato 87,41%; AC-16/90 e FE12-04/05 rimangono collaudi manuali, non certificazione WCAG. CI candidata da verificare. [Riconciliazione](ACC_01_RECONCILIATION_2026-12-08.md).
+
+**DAT-04/08 — integrata #1331:** 7/7 criteri software completati; CI completa superata e collaudo AC-76/80/84/95 separato. [Riconciliazione](DAT_04_08_RECONCILIATION_2026-12-08.md).
 
 **DAT-01/02 — integrata #1330:** 12/12 criteri software completati; CI completa superata e collaudo manuale AC-80/96 separato. [Riconciliazione](DAT_01_02_RECONCILIATION_2026-12-07.md).
 

@@ -65,6 +65,21 @@ export async function verifyFrontendVisual(browser) {
      await page.locator('#outside').focus();
      await page.keyboard.press('Tab');
      assert.ok(await control.evaluate(el=>document.activeElement===el && el.matches(':focus-visible') && getComputedStyle(el).outlineStyle!=='none' && parseFloat(getComputedStyle(el).outlineWidth)>=2), label+' keyboard focus');
+     // ACC-01: native controls retain a readable name, and details open from the keyboard.
+     if (await control.evaluate(el=>el.tagName==='SUMMARY')) {
+      assert.ok((await control.textContent()).trim(),label+' summary name');
+      await page.keyboard.press('Enter');
+      assert.ok(await control.evaluate(el=>el.parentElement.open),label+' keyboard disclosure');
+     }
+     for(const input of await root.locator('input:not([type=hidden]),select,textarea').all()){
+      if(await input.isVisible()){
+       assert.ok(await input.evaluate(el=>Array.from(el.labels||[]).some(l=>l.textContent.trim())||
+        !!el.getAttribute('aria-label')||!!el.getAttribute('aria-labelledby')),label+' form control name');
+      }
+     }
+     await page.keyboard.press('Shift+Tab');
+     assert.ok(await page.locator('#outside').evaluate(el=>document.activeElement===el),label+' reverse keyboard navigation');
+     await page.keyboard.press('Tab');
      if (mode!=='essential' && await control.evaluate(el=>el.matches('.jlms-button,.btn-primary'))) {
       const contrast = await control.evaluate(el=>{
        const s=getComputedStyle(el);

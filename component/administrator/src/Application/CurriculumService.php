@@ -9,6 +9,7 @@ use Joomla\CMS\User\User;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Jlms\Component\Jlms\Administrator\Domain\LessonTranscript;
+use Jlms\Component\Jlms\Administrator\Domain\LocalVideoCaptions;
 use Jlms\Component\Jlms\Administrator\Domain\DecimalId;
 use Jlms\Component\Jlms\Administrator\Domain\LessonAvailability;
 use Jlms\Component\Jlms\Administrator\Domain\VideoDuration;
@@ -868,6 +869,7 @@ final class CurriculumService
                     $params['video_transcript'] = $transcript;
                     $fields['params_json'] = json_encode($params, JSON_THROW_ON_ERROR);
                 }
+                $fields = LocalVideoCaptions::submitted($fields, $input);
                 $fields = self::withVideoAlternative($fields, $alternativeLessonId);
                 $oldParams = json_decode((string) $lesson->params_json, true, 16, JSON_THROW_ON_ERROR);
                 $effectivePoster = $posterId ?? VideoPoster::selected($oldParams);
@@ -882,6 +884,7 @@ final class CurriculumService
                     $params['video_threshold_basis_points'] = $threshold;
                     $fields['params_json'] = json_encode($params, JSON_THROW_ON_ERROR);
                 }
+                $fields = LocalVideoCaptions::submitted($fields, $input);
                 $fields = self::withVideoAlternative($fields, $alternativeLessonId);
                 $fields = $this->withVideoPoster($fields, $versionId, 0, $posterId ?? 0);
                 $fields = array_replace($fields, LessonAvailability::normalize($input['publish_up'] ??
