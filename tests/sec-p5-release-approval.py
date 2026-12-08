@@ -4,14 +4,17 @@ from copy import deepcopy
 import hashlib
 import json
 import os
+import runpy
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-from sec_p5_release_approval import REQUIRED_CHECKS, validate, decode
+module = runpy.run_path(str(ROOT / "tools/sec_p5_release_approval.py"))
+REQUIRED_CHECKS = module["REQUIRED_CHECKS"]
+validate = module["validate"]
+decode = module["decode"]
 
 candidate = {
     "schema_version": 2, "status": "candidate_not_approved",
