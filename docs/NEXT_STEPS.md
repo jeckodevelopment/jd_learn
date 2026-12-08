@@ -14,7 +14,7 @@
 
 **DAT-01/02 — integrata #1330:** 12/12 criteri software completati; CI completa superata e collaudo manuale AC-80/96 separato. [Riconciliazione](DAT_01_02_RECONCILIATION_2026-12-07.md).
 
-**CORE-18/20/21/12 e aggiornamenti nativi:** i criteri già chiusi restano implementati. Per CORE-22, implementare US-07: esporre nella schermata Aggiornamenti di Joomla il changelog della versione stabile proposta. Per i criteri già completati, AC-13/24/57, AC-53/74/126/127/132, AC-38/75, AC-14/76 e AC-02/67 restano collaudi manuali da eseguire e registrare separatamente. [Riconciliazione](CORE_18_21_22_RECONCILIATION_2026-12-07.md).
+**CORE-18/20/21/12 e aggiornamenti nativi:** i criteri già chiusi restano implementati. CORE-22/US-07 è implementato; resta il collaudo della consultazione del changelog della stabile proposta nella schermata Aggiornamenti di Joomla, senza installare nulla. Per i criteri già completati, AC-13/24/57, AC-53/74/126/127/132, AC-38/75, AC-14/76 e AC-02/67 restano collaudi manuali da eseguire e registrare separatamente. [Riconciliazione](CORE_18_21_22_RECONCILIATION_2026-12-07.md).
 
 **CORE-07/08 — PR #1323 candidata:** verificare la matrice CI completa della riconciliazione software 4/4 e registrare separatamente AC-20/48 e AC-15/58/63. Conservazione legale e backup del sito restano sotto responsabilità del titolare.
 

@@ -67,12 +67,13 @@ jobs:
           python3 tools/release_feed.py --version "$VERSION" \
             --zip "dist/pkg_jlms-$VERSION.zip" \
             --url "https://github.com/jeckodevelopment/jd_learn/releases/download/v$VERSION/pkg_jlms-$VERSION.zip" \
-            --output dist/jdlearn.xml
+            --output dist/jdlearn.xml --release-notes "$RELEASE_NOTES" \
+            --changelog-output "dist/jdlearn-changelog-$VERSION.xml"
           sha256sum "dist/pkg_jlms-$VERSION.zip" > dist/RELEASE_SHA256SUMS.txt
           python3 tools/release_candidate_evidence.py \
             --version "$VERSION" --commit "$GITHUB_SHA" \
             --package "dist/pkg_jlms-$VERSION.zip" --feed dist/jdlearn.xml \
-            --checksums dist/RELEASE_SHA256SUMS.txt \
+            --checksums dist/RELEASE_SHA256SUMS.txt --update-changelog "dist/jdlearn-changelog-$VERSION.xml" \
             --notes docs/RELEASE_NOTES_CANDIDATE_1.0.0.md --changelog CHANGELOG.md \
             --release-notes "$RELEASE_NOTES" \
             --output dist/RELEASE_CANDIDATE_EVIDENCE.json
@@ -88,6 +89,7 @@ jobs:
             dist/RELEASE_SHA256SUMS.txt
             dist/RELEASE_CANDIDATE_EVIDENCE.json
             dist/jdlearn.xml
+            dist/jdlearn-changelog-${{ inputs.version }}.xml
           if-no-files-found: error
           retention-days: 14
   publish:
@@ -127,7 +129,7 @@ jobs:
           python3 tools/release_candidate_evidence.py \
             --version "$VERSION" --commit "$GITHUB_SHA" \
             --package "dist/pkg_jlms-$VERSION.zip" --feed dist/jdlearn.xml \
-            --checksums dist/RELEASE_SHA256SUMS.txt \
+            --checksums dist/RELEASE_SHA256SUMS.txt --update-changelog "dist/jdlearn-changelog-$VERSION.xml" \
             --notes docs/RELEASE_NOTES_CANDIDATE_1.0.0.md --changelog CHANGELOG.md \
             --release-notes "$RELEASE_NOTES" \
             --output dist/RELEASE_CANDIDATE_EVIDENCE.json --verify
@@ -151,8 +153,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh release create "v$VERSION" "dist/pkg_jlms-$VERSION.zip" dist/RELEASE_SHA256SUMS.txt \
+            "dist/jdlearn-changelog-$VERSION.xml" \
             --target "$GITHUB_SHA" --title "JD Learn $VERSION" --notes "$NOTES"
-      - name: Verify public ZIP URL before promoting update feed
+      - name: Verify public ZIP and changelog URLs before promoting update feed
         env:
           VERSION: ${{ inputs.version }}
         run: |
@@ -165,6 +168,11 @@ jobs:
               data=r.read()
           local=open(f'dist/pkg_jlms-{v}.zip','rb').read()
           assert hashlib.sha256(data).digest()==hashlib.sha256(local).digest(), 'public release asset checksum mismatch'
+          name=f'jdlearn-changelog-{v}.xml'
+          url=f'https://github.com/jeckodevelopment/jd_learn/releases/download/v{v}/{name}'
+          with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'JD-Learn-release-verification'}),timeout=60) as r:
+              assert r.status==200
+              assert r.read()==open(f'dist/{name}','rb').read(), 'public changelog differs from candidate'
           PY
       - name: Publish update feed using verified explicit FTPS
         env:
@@ -188,4 +196,6 @@ jobs:
               assert r.status==200
               root=E.fromstring(r.read())
           assert root.findtext('./update/version')==os.environ['VERSION']
+          version=os.environ['VERSION']
+          assert root.findtext('./update/changelogurl')==f'https://github.com/jeckodevelopment/jd_learn/releases/download/v{version}/jdlearn-changelog-{version}.xml'
           PY

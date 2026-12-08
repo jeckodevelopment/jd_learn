@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 import zipfile
+from release_changelog import changelog_bytes, changelog_filename, changelog_url
 
 
 def sha256(path):
@@ -22,6 +23,7 @@ def verify(args):
     sums = Path(args.checksums)
     notes = Path(args.notes)
     changelog = Path(args.changelog)
+    update_changelog = Path(args.update_changelog)
     assert re.fullmatch(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)", args.version)
     assert re.fullmatch(r"[a-f0-9]{40}", args.commit), "Full commit SHA required"
     assert changelog.is_file(), "Candidate changelog is missing"
@@ -46,6 +48,11 @@ def verify(args):
     )
     assert update.findtext("./downloads/downloadurl") == expected_url
     assert args.release_notes.strip(), "Release notes must not be empty"
+    assert update_changelog.name == changelog_filename(args.version)
+    assert update.findtext("changelogurl") == changelog_url(args.version), "Incorrect Joomla changelog URL"
+    assert update_changelog.read_bytes() == changelog_bytes(args.version, args.release_notes), (
+        "Joomla changelog differs from the exact version and validated release notes"
+    )
     source = notes.read_text(encoding="utf-8")
     changelog_source = changelog.read_text(encoding="utf-8")
     release_notes_in_changelog = re.search(
@@ -62,7 +69,7 @@ def verify(args):
     assert "## Gate prima di pubblicare le note definitive" in source
     assert "non" in source.lower() and "pubblicata" in source.lower()
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": "candidate_not_approved",
         "manual_joomla_acceptance": "not_asserted",
         "version": args.version,
@@ -70,6 +77,8 @@ def verify(args):
         "package_filename": package.name,
         "package_sha256": digest,
         "feed_sha256": sha256(feed),
+        "update_changelog_sha256": sha256(update_changelog),
+        "update_changelog_url": changelog_url(args.version),
         "draft_release_notes_sha256": sha256(notes),
         "changelog_sha256": sha256(changelog),
         "actual_release_notes_sha256": hashlib.sha256(args.release_notes.encode("utf-8")).hexdigest(),
@@ -82,6 +91,7 @@ def main():
     for flag in ("version", "commit", "package", "feed", "checksums", "notes", "changelog", "output"):
         parser.add_argument("--" + flag, required=True)
     parser.add_argument("--release-notes", required=True)
+    parser.add_argument("--update-changelog", required=True)
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
     evidence = verify(args)

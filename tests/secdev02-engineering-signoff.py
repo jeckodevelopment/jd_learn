@@ -103,6 +103,11 @@ COMPLETED_CASES = {
         ("tests/joomla-smoke.php", "JD Learn mail template is not registered in Joomla:"),
         ("tests/joomla-roster.php", "MAIL-10 accepts every canonical template filter"),
     ),
+    "CORE-22/us07_update_changelog": (
+        "tools/release_changelog.py",
+        ("tests/release-workflow.py", "record.findtext('changelogurl')==expected_changelog_url"),
+        ("tests/release-workflow.py", "original_xml.replace(b'1.0.0',b'0.9.9')"),
+    ),
     "CORE-22/release_updates": (
         "tools/release_feed.py",
         ("tests/install-package.php", "retained-data mode must not alter state"),
@@ -162,8 +167,8 @@ def inspect(root: Path, cases: dict = CASES,
         if service.startswith("CORE-")
         for item in units if item["status"] != "implemented"
     }
-    # US-07 was added after the historical SECDEV-02 review. It remains a
-    # canonical development gap, not an external acceptance case in that review.
+    # US-07 was added after the historical SECDEV-02 review and is now
+    # implemented; its own manual test stays outside that historical ledger.
     post_audit = {"CORE-22/us07_update_changelog"}
     historical = {key: item for key, item in actual.items() if key not in post_audit}
     if set(historical) != set(expected) or len(plan["criteria"]) != len(expected):

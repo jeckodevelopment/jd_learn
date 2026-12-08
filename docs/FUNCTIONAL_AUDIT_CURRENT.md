@@ -2,8 +2,8 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **754**.
-- Mancanti con lacuna accertata: **6**.
+- Implementati: **755**.
+- Mancanti con lacuna accertata: **5**.
 - Esaminati con esito non verificabile: **73**.
 - Da esaminare: **0**.
 
@@ -12,9 +12,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Lacune confermate
 
-- `CORE-22/us07_update_changelog` — US-07 — Changelog della versione proposta nell’aggiornamento nativo Joomla. Il feed stabile non dichiara changelogurl e non pubblica note XML per la versione proposta. Il changelog Markdown e le note di rilascio DOC-10 non soddisfano la visualizzazione nel gestore aggiornamenti. Il collaudo manuale si esegue dopo l’implementazione.
-  - [docs/JOOMLA_UPDATE_SERVER_1.0.md#US-07 — Changelog della versione proposta nell’aggiornamento nativo Joomla](../docs/JOOMLA_UPDATE_SERVER_1.0.md)
-  - [tools/release_feed.py#Generate/validate a native Joomla package update feed (no network I/O).](../tools/release_feed.py)
 - `REL-01/criterion_01` — Accettazione funzionale. Non esiste ancora un record di accettazione funzionale completa della candidata 1.0.0 con esiti e riferimenti per i requisiti; l'audit del codice è distinto dall'accettazione.
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3)
@@ -1045,6 +1042,12 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/install-package.php#retained-data mode must not alter state](../tests/install-package.php)
   - [tests/release-workflow.py#record.findtext('sha256')==hashlib.sha256(archive.read_bytes()).hexdigest()](../tests/release-workflow.py)
   - [docs/RELEASE_PROCEDURE.md#non è stata introdotta una firma crittografica Joomla](../docs/RELEASE_PROCEDURE.md)
+- `CORE-22/us07_update_changelog` — US-07 — Changelog della versione proposta nell’aggiornamento nativo Joomla. La pipeline genera il changelog XML Joomla per pkg_jlms/package e la versione stabile proposta dalle stesse note DOC-10; il feed punta al file versionato, il record candidato ne verifica bytes e URL, la pubblicazione protetta verifica entrambi gli asset HTTPS prima di promuovere il feed. Regressioni su versione, note, escaping e manomissione. Collaudo Joomla separato, non eseguito.
+  - [tools/release_changelog.py#def changelog_bytes(version, notes)](../tools/release_changelog.py)
+  - [tools/release_feed.py#ET.SubElement(entry,'changelogurl').text=changelog_url(args.version)](../tools/release_feed.py)
+  - [tools/release_candidate_evidence.py#Joomla changelog differs from the exact version and validated release notes](../tools/release_candidate_evidence.py)
+  - [.github/workflows/release.yml#Verify public ZIP and changelog URLs before promoting update feed](../.github/workflows/release.yml)
+  - [tests/release-workflow.py#expected_changelog_url](../tests/release-workflow.py)
 - `CORE-23/event_contracts` — Eventi LMS pubblici, payload minimo e plugin terzi supportati. Nel perimetro core AC-77, il contratto pubblico v1 CourseTransitionEvent mantiene i cinque campi scalari del precedente evento Action Log e usa il dispatcher Joomla dopo il commit. La regressione Joomla della PR #1243 verifica ricezione da un subscriber indipendente, assenza di eventi sui rollback, payload minimo e rifiuto della chiamata senza identità autorizzata. La CI #47420693489 è verde 4/4. Il registry provider resta distinto; installazione e compatibilità di plugin terzi reali e altri eventi di fase 2 non sono attestati dalla fixture.
   - [libraries/jlms/src/Event/CourseTransitionEvent.php#CONTRACT_MAJOR](../libraries/jlms/src/Event/CourseTransitionEvent.php)
   - [component/administrator/src/Application/PublicationService.php#CourseTransitionEvent::NAME](../component/administrator/src/Application/PublicationService.php)

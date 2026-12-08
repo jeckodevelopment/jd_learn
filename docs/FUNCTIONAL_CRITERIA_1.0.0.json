@@ -4720,16 +4720,22 @@
       {
         "id": "us07_update_changelog",
         "label": "US-07 — Changelog della versione proposta nell’aggiornamento nativo Joomla",
-        "status": "missing",
+        "status": "implemented",
         "evidence": [
-          "docs/JOOMLA_UPDATE_SERVER_1.0.md",
-          "tools/release_feed.py"
+          "tools/release_changelog.py",
+          "tools/release_feed.py",
+          "tools/release_candidate_evidence.py",
+          ".github/workflows/release.yml",
+          "tests/release-workflow.py"
         ],
         "review": {
-          "reason": "Il feed stabile non dichiara changelogurl e non pubblica note XML per la versione proposta. Il changelog Markdown e le note di rilascio DOC-10 non soddisfano la visualizzazione nel gestore aggiornamenti. Il collaudo manuale si esegue dopo l’implementazione.",
+          "reason": "La pipeline genera il changelog XML Joomla per pkg_jlms/package e la versione stabile proposta dalle stesse note DOC-10; il feed punta al file versionato, il record candidato ne verifica bytes e URL, la pubblicazione protetta verifica entrambi gli asset HTTPS prima di promuovere il feed. Regressioni su versione, note, escaping e manomissione. Collaudo Joomla separato, non eseguito.",
           "references": [
-            "docs/JOOMLA_UPDATE_SERVER_1.0.md#US-07 — Changelog della versione proposta nell’aggiornamento nativo Joomla",
-            "tools/release_feed.py#Generate/validate a native Joomla package update feed (no network I/O)."
+            "tools/release_changelog.py#def changelog_bytes(version, notes)",
+            "tools/release_feed.py#ET.SubElement(entry,'changelogurl').text=changelog_url(args.version)",
+            "tools/release_candidate_evidence.py#Joomla changelog differs from the exact version and validated release notes",
+            ".github/workflows/release.yml#Verify public ZIP and changelog URLs before promoting update feed",
+            "tests/release-workflow.py#expected_changelog_url"
           ]
         }
       }

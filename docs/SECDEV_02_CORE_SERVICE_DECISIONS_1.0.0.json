@@ -784,7 +784,7 @@
       "service": "Installazione e update",
       "decision": "native",
       "rationale": "Installer, manifest e update server Joomla; migrazioni versionate JD Learn",
-      "remaining_verification": "Updater Joomla, conservazione dati e backup/restore su hosting di destinazione restano accettazione manuale. US-07 (changelog nativo) è un nuovo criterio da implementare e poi collaudare.",
+      "remaining_verification": "Updater Joomla, conservazione dati e backup/restore su hosting di destinazione e consultazione del changelog US-07 della versione proposta restano accettazione manuale separata. Nessun residuo software nel perimetro approvato.",
       "implementation_evidence": [
         "component/script.php",
         "tests/install-package.php",
@@ -792,7 +792,10 @@
         "tools/build.py",
         "tools/release_feed.py",
         "tests/release-workflow.py",
-        "docs/RELEASE_PROCEDURE.md"
+        "docs/RELEASE_PROCEDURE.md",
+        "tools/release_changelog.py",
+        "tools/release_candidate_evidence.py",
+        ".github/workflows/release.yml"
       ],
       "automated_test_evidence": [
         "tests/install-package.php",
@@ -800,18 +803,17 @@
       ],
       "reconciliation": {
         "reviewed_on": "2026-12-08",
-        "pending_criteria": [
-          "us07_update_changelog"
-        ],
+        "pending_criteria": [],
         "existing_automated_evidence": [
           "tests/install-package.php",
           "tests/release-workflow.py"
         ],
         "acceptance_mode": "site_and_external",
-        "assessment": "partial_test_coverage",
-        "limitation": "Updater Joomla, conservazione dati e backup/restore su hosting di destinazione restano accettazione manuale. US-07 (changelog nativo) è un nuovo criterio da implementare e poi collaudare.",
+        "assessment": "code_criteria_implemented",
+        "limitation": "Updater Joomla, conservazione dati e backup/restore su hosting di destinazione e consultazione del changelog US-07 della versione proposta restano accettazione manuale separata. Nessun residuo software nel perimetro approvato.",
         "manual_acceptance_pending": [
-          "release_updates"
+          "release_updates",
+          "us07_update_changelog"
         ]
       }
     },

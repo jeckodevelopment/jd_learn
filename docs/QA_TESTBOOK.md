@@ -3425,7 +3425,7 @@ Le **17 attività tecniche** classificate `developer_work_pending` non sono coll
 2. **CORE-08:** esportazione, rimozione e retention per tutte le categorie di dati secondo policy del titolare; anonimizzare le prove.
 3. **CORE-12:** sorgenti video/provider supportati, file media pubblici e consegna protetta risorse private; nessuna esposizione a utenti non autorizzati.
 4. **CORE-18:** SMTP con template IT/EN, opt-in corso a globale OFF, opt-out corso a globale ON, retry e deduplicazione e-mail; nessun doppio invio.
-5. **CORE-22:** feed update server, aggiornamento del pacchetto e ripristino dati su un ambiente omologo all'hosting di destinazione. **US-07 (non eseguito; richiede implementazione):** con il package precedente installato e la stabile successiva nel feed di staging, aprire Sistema → Aggiornamenti → Estensioni e consultare il changelog prima dell’upgrade. Atteso: note della versione proposta coerenti con GitHub e versione installata invariata.
+5. **CORE-22:** feed update server, aggiornamento del pacchetto e ripristino dati su un ambiente omologo all'hosting di destinazione. **US-07 (collaudo manuale non eseguito):** con il package precedente installato e la stabile successiva nel feed di staging, aprire Sistema → Aggiornamenti → Estensioni e consultare il changelog prima dell’upgrade. Atteso: note della versione proposta coerenti con GitHub e versione installata invariata.
 6. **CORE-23:** plugin provider/eventi terzi realmente installati, compatibilità payload minimo, casi di errore e isolamento.
 
 Per ogni caso registrare data, versione Joomla, ambiente, configurazione anonimizzata, passi, risultato atteso/effettivo e ID eventuale issue. Il superamento della CI sul repository **non marca queste prove come eseguite**.
