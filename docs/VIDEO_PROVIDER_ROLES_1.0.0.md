@@ -84,3 +84,7 @@ Per una lezione video HTML5 l’autore può incollare una traccia WebVTT in test
 ## PVD-04/05/06 — verifiche di sicurezza e lifecycle
 
 PVD-04/05/06 — PR #1336: riconciliazione degli 11 criteri software, incluse autorizzazione corrente, segregazione dei segreti, cache privata/no-store, indisponibilità isolata, conservazione dei progressi e contratto versionato. I test HTTP verificano i grant e gli errori; la suite comune esercita i quattro adapter, il lifecycle nativo e la compatibilità della distribuzione. Il collaudo AC-97/98/99/107 su provider reali, proxy/CDN e installazione target resta separato; quinto provider e servizi avanzati fase 2.
+
+## PRI-03 — bridge CMP fail-closed
+
+L'aula e l'anteprima editoriale non richiedono grant o moduli provider con policy `site_consent` quando il ponte manca, è malformato, genera eccezioni o restituisce un valore diverso da `true` booleano. Le fixture `tests/video-player.mjs` e `tests/video-metadata.mjs` esercitano YouTube, Vimeo e Cloudflare Stream. HTML5 locale e modalità `embed` esplicitamente selezionata restano distinti; collaudo con CMP, browser e servizi reali separato.

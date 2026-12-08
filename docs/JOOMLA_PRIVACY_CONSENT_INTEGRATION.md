@@ -46,3 +46,7 @@ Nel backend JD Learn → Coda email, il pannello richiudibile **Consensi alle no
 ## PRI-01/02 — candidata in preparazione
 
 Il preflight nativo Privacy restituisce le categorie di impedimento effettivamente presenti per l'account e il numero di record per categoria, senza identificativi di altri utenti. Il controllo è condiviso con la rimozione transazionale; non autorizza alcuna cancellazione in deroga. Lo storico esportato comprende anche metadati dei job di proprietà, dei token di revoca (mai il token/hash), delle campagne richieste e delle azioni di audit degli attestati svolte dall'interessato. Restano da completare e provare i criteri residui PRI prima della chiusura del lotto. Le policy del titolare e il collaudo manuale rimangono separati.
+
+## PRI-03 — comportamento fail-closed del ponte CMP
+
+Aula e rilevamento dei metadati in authoring trattano come diniego il ponte mancante, malformato, che solleva eccezioni o restituisce un valore diverso da `true` booleano. I tre provider esterni restano bloccati, senza richieste di grant o import del modulo, e la locandina locale resta disponibile. Il test Node ripete la matrice per ogni provider; i browser, la CMP del sito e gli SDK remoti reali rimangono collaudo manuale.
