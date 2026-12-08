@@ -1,10 +1,8 @@
-## SEC-P4 — candidata, test e documentazione (nessun cambio runtime)
-
-- Regressione Chromium desktop/mobile per consenso provider e inventario dinamico controllato; integrazione nella suite esistente, guide IT/EN e piano di collaudo aggiornati. Nessuna migrazione o modifica SemVer.
-
 ## 0.74.2-dev — SECDEV-06 (PR #1342 candidata)
 
 - PATCH compatibile: rifiuto di credenziali letterali nel form nativo Stream, adapter legacy limitato allo stesso namespace server, regressioni rotazione/configurazione e integrità del contenuto cifrato. Riconciliazione software 4/4, collaudo AC-115 distinto. Nessuna migrazione schema.
+
+- SEC-P4 (PR #1343 candidata): regressione Chromium desktop/mobile per consenso provider e inventario dinamico controllato, guide IT/EN e piano di collaudo. Nessun cambio runtime, migrazione o incremento SemVer.
 
 ## 0.74.1-dev — SECDEV-04/05 (PR #1339 candidata)
 
