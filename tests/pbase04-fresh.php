@@ -51,6 +51,10 @@ if (!is_string($config)) {
     throw new RuntimeException('DAT-08: installed component configuration missing.');
 }
 $params = json_decode($config ?: '{}', true, 32, JSON_THROW_ON_ERROR);
+$componentConfig = simplexml_load_file($root . '/administrator/components/com_jlms/config.xml');
+if ($componentConfig === false) {
+    throw new RuntimeException('DAT-08: component configuration form unavailable.');
+}
 foreach ([
     'video_external_policy' => 'blocked',
     'video_delivery_mode' => 'disabled',
@@ -60,11 +64,14 @@ foreach ([
     'video_storage_root' => '',
     'material_clamd_socket' => '',
 ] as $key => $default) {
-    if ((string) ($params[$key] ?? $default) !== $default) {
+    $field = $componentConfig->xpath('//field[@name="' . $key . '"]');
+    if (
+        count($field) !== 1 || (string) $field[0]['default'] !== $default
+        || (string) ($params[$key] ?? $default) !== $default
+    ) {
         throw new RuntimeException('DAT-08: unsafe clean component default: ' . $key);
     }
 }
-$componentConfig = simplexml_load_file($root . '/administrator/components/com_jlms/config.xml');
 foreach (['material_max_mib' => '20', 'video_max_mib' => '250'] as $name => $default) {
     $field = $componentConfig->xpath('//field[@name="' . $name . '"]');
     if (count($field) !== 1 || (string) $field[0]['default'] !== $default) {
