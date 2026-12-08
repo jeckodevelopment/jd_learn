@@ -4845,55 +4845,86 @@
         "label": "Stili di focus e comportamento responsive previsti nel frontend",
         "status": "implemented",
         "evidence": [
+          "component/media/css/essential.css",
           "component/media/css/site.css",
+          "tests/frontend-visual-browser.mjs",
           "docs/FRONTEND_CSS.md"
-        ]
+        ],
+        "review": {
+          "reason": "Stili essenziali di focus, media fluidi e ridisposizione anche senza asset decorativo; controlli delle 17 viste e variante docente.",
+          "references": [
+            "component/media/css/essential.css#:focus-visible",
+            "component/media/css/site.css#focus-visible",
+            "tests/frontend-visual-browser.mjs#visual09_browser_cases",
+            "docs/FRONTEND_CSS.md#ACC-01 — navigazione e focus"
+          ]
+        }
       },
       {
         "id": "wcag_keyboard",
         "label": "Test WCAG 2.2 AA tastiera, label, focus e lettori di schermo",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/FRONTEND_FE12_ACCEPTANCE.md",
-          "tests/frontend-release-gate.py"
+          "tests/frontend-dom-runtime.py",
+          "tests/frontend-visual-browser.mjs",
+          "component/media/js/classroom-outline.js",
+          "tests/curriculum-browser.mjs",
+          "docs/ACC_01_RECONCILIATION_2026-12-08.md"
         ],
         "review": {
-          "reason": "Il gate strutturale verifica markup e contratti. La navigazione da tastiera, l’ordine del focus e l’uso di lettori di schermo richiedono gli esiti FE-12.",
+          "reason": "DOM realmente renderizzato con riferimenti risolti, etichette e focus; fixture Chromium per apertura da tastiera, ritorno Shift+Tab e focus del programma ripristinato dopo collasso responsive. Il collaudo con lettori di schermo resta manuale.",
           "references": [
-            "docs/FRONTEND_FE12_ACCEPTANCE.md#Registro di gate",
-            "tests/frontend-release-gate.py#NOT VERIFIED: WCAG"
+            "tests/frontend-dom-runtime.py#Unresolved JD Learn ID reference",
+            "tests/frontend-visual-browser.mjs#ACC-01: native controls retain a readable name",
+            "component/media/js/classroom-outline.js#Restore focus to the visible controlling button",
+            "tests/curriculum-browser.mjs#responsive collapse must never strand focus",
+            "docs/ACC_01_RECONCILIATION_2026-12-08.md#wcag_keyboard"
           ]
         }
       },
       {
         "id": "wcag_visual",
         "label": "Contrasto, zoom e reflow su schermi/dispositivi target",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
+          "tests/frontend-visual-browser.mjs",
+          "tests/joo02-template-http.py",
           "docs/FRONTEND_FE12_ACCEPTANCE.md",
-          "tests/frontend-release-gate.py"
+          "docs/ACC_01_RECONCILIATION_2026-12-08.md"
         ],
         "review": {
-          "reason": "Il controllo sorgenti non misura contrasto, zoom o reflow nel tema effettivo. Servono esiti visivi nei browser e risoluzioni target.",
+          "reason": "Fixture Chromium sulle viste a 320/768/1280 CSS px e tre modalità di stile; prove di contrasto delle azioni primarie, reflow con testi lunghi e rendering reale di due template. Zoom, contrasto di contenuti e override reali restano collaudo manuale.",
           "references": [
-            "docs/FRONTEND_FE12_ACCEPTANCE.md#Registro di gate",
-            "tests/frontend-release-gate.py#NOT VERIFIED: WCAG"
+            "tests/frontend-visual-browser.mjs#primary action contrast",
+            "tests/joo02-template-http.py#primaryContrast",
+            "tests/frontend-visual-browser.mjs#geometry.scroll",
+            "docs/FRONTEND_FE12_ACCEPTANCE.md#ACC-01 — copertura software",
+            "docs/ACC_01_RECONCILIATION_2026-12-08.md#wcag_visual"
           ]
         }
       },
       {
         "id": "captions",
         "label": "Sottotitoli e trascrizioni in ogni player e contenuto reale",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/VIDEO.md",
-          "tests/video-player.mjs"
+          "component/administrator/src/Domain/LessonTranscript.php",
+          "component/administrator/src/Domain/LocalVideoCaptions.php",
+          "tests/html5-http.py",
+          "tests/curriculum-browser.mjs",
+          "tests/video-player.mjs",
+          "docs/HTML5_VIDEO.md"
         ],
         "review": {
-          "reason": "Trascrizione locale e controlli traccia sono documentati con supporto variabile per provider. La disponibilità e qualità sul contenuto reale vanno verificate per ciascun player.",
+          "reason": "Trascrizioni locali per audio/video, gestione caption provider e nuovo percorso WebVTT locale versionato: validazione, revisione dopo sostituzione, cue solo in descriptor autorizzato, TextTrack nativa e selezione. Qualità e disponibilità dei media reali restano verifiche manuali.",
           "references": [
-            "docs/VIDEO.md#La trascrizione della lezione video",
-            "tests/video-player.mjs#player_preference_checks"
+            "component/administrator/src/Domain/LessonTranscript.php#public static function sanitizeInput",
+            "component/administrator/src/Domain/LocalVideoCaptions.php#public static function parse",
+            "tests/html5-http.py#authorized descriptor includes validated caption cues",
+            "tests/html5-http.py#authorized editorial preview delivers private caption cues",
+            "tests/curriculum-browser.mjs#actual native TextTrack and VTTCue API",
+            "tests/video-player.mjs#player_preference_checks",
+            "docs/HTML5_VIDEO.md#ACC-01 — sottotitoli locali e verifica dell’accessibilità"
           ]
         }
       }
