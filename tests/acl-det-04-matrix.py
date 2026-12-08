@@ -320,7 +320,7 @@ def expected_rows() -> list[dict[str, str]]:
     rows.append({
         "tipo": "inherited_tasks", "superficie": "site",
         "controller_o_dato": "LessonController.php",
-        "azioni": "begin;complete", 
+        "azioni": "begin;complete",
         **policy(
             "identità Joomla; enrollment owner e accesso corrente alla lezione",
             "enrollment_id + lesson_id della versione assegnata",
