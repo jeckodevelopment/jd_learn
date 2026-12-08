@@ -2381,7 +2381,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/CLOUDFLARE_STREAM.md#fallback pubblico](../docs/CLOUDFLARE_STREAM.md)
 - `SECDEV-06/criterion_01` — Segreti e dati. Gestione segreti e dati nel perimetro 1.0.0: risoluzione server a namespace limitato, form nativo con filtro prima della persistenza, errori pubblici minimizzati, export privacy a whitelist e scansione sorgenti/ZIP. La nuova regressione usa il manifest Joomla installato; AC-115 con provider e log hosting reali resta separato.
   - [libraries/jlms/src/Security/EnvironmentSecretProvider.php#filterReference](../libraries/jlms/src/Security/EnvironmentSecretProvider.php)
-  - [plugins/jlmsvideo/cloudflarestream/src/Filter/SecretreferenceFilter.php#L1-L28](../plugins/jlmsvideo/cloudflarestream/src/Filter/SecretreferenceFilter.php#L1-L28)
+  - [plugins/jlmsvideo/cloudflarestream/src/Filter/SecretreferenceFilter.php#L1-L26](../plugins/jlmsvideo/cloudflarestream/src/Filter/SecretreferenceFilter.php#L1-L26)
   - [tests/joomla-cloudflare.php#SECDEV-06 native Joomla configuration form rejects literal secrets before persistence](../tests/joomla-cloudflare.php)
   - [tests/sec-p2-p3-guard.py#L1-L25](../tests/sec-p2-p3-guard.py#L1-L25)
   - [tests/sec-p2-package-scan.py#L1-L25](../tests/sec-p2-package-scan.py#L1-L25)
@@ -2404,7 +2404,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/quiz-review-http.py#Learner receives neither internal reasons nor invalidated grading feedback](../tests/quiz-review-http.py)
 - `SECDEV-06/criterion_04` — Un normale campo password del form non viene considerato automaticamente cifratura a riposo. La configurazione del provider accetta riferimenti e non password/token; la risoluzione avviene dal processo server. La documentazione distingue esplicitamente cifratura AEAD dello storage gestito da protezione ACL/root privata e valori a riposo in chiaro, senza attribuire cifratura ai campi password. Verifica delle configurazioni effettive separata.
   - [plugins/jlmsvideo/cloudflarestream/cloudflarestream.xml#L1-L11](../plugins/jlmsvideo/cloudflarestream/cloudflarestream.xml#L1-L11)
-  - [plugins/jlmsvideo/cloudflarestream/src/Filter/SecretreferenceFilter.php#L1-L28](../plugins/jlmsvideo/cloudflarestream/src/Filter/SecretreferenceFilter.php#L1-L28)
+  - [plugins/jlmsvideo/cloudflarestream/src/Filter/SecretreferenceFilter.php#L1-L26](../plugins/jlmsvideo/cloudflarestream/src/Filter/SecretreferenceFilter.php#L1-L26)
   - [docs/CLOUDFLARE_STREAM.md#Configurazione](../docs/CLOUDFLARE_STREAM.md)
   - [docs/TECHNICAL_REFERENCE_1.0.0.md#Storage protetto e primitive crittografiche](../docs/TECHNICAL_REFERENCE_1.0.0.md)
   - [tests/joomla-cloudflare.php#SECDEV-06 native Joomla configuration form rejects literal secrets before persistence](../tests/joomla-cloudflare.php)
