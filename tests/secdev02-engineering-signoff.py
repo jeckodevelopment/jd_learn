@@ -162,7 +162,11 @@ def inspect(root: Path, cases: dict = CASES,
         if service.startswith("CORE-")
         for item in units if item["status"] != "implemented"
     }
-    if set(actual) != set(expected) or len(plan["criteria"]) != len(expected):
+    # US-07 was added after the historical SECDEV-02 review. It remains a
+    # canonical development gap, not an external acceptance case in that review.
+    post_audit = {"CORE-22/us07_update_changelog"}
+    historical = {key: item for key, item in actual.items() if key not in post_audit}
+    if set(historical) != set(expected) or len(plan["criteria"]) != len(expected):
         errors.append("Historical residual ledger differs from the canonical CORE inventory")
     manual_rows = plan.get("manual_acceptance_pending", [])
     planned_manual = {
@@ -172,7 +176,7 @@ def inspect(root: Path, cases: dict = CASES,
         errors.append("Manual acceptance plan differs from the reviewed external CORE cases")
     if set(cases) != {key for key, row in expected.items() if row.get("acceptance_class") == "developer_work_pending"}:
         errors.append("Every developer-side CORE residual needs an executable evidence case")
-    if set(cases) & manual_pending or set(actual) != set(expected):
+    if set(cases) & manual_pending or post_audit & manual_pending or set(historical) != set(expected):
         errors.append("Implementation criteria and manual acceptance scope are conflated")
     if len(cases) != 0 or len(manual_pending) != 2:
         errors.append("Technical/manual separation must be reviewed: expected 0/2")
@@ -231,6 +235,7 @@ def inspect(root: Path, cases: dict = CASES,
         "technical_scope_ready_for_manual_qa": len(cases) if not errors else 0,
         "environmental_criteria_pending_manual_acceptance": len(manual_pending),
         "canonical_core_criteria_pending": len(actual),
+        "new_core_criteria_pending_outside_historical_review": sorted(set(actual) & post_audit),
         "canonical_secdev_criteria_pending": sum(
             item["status"] != "implemented"
             for item in criteria["requirements"]["SECDEV-02"]

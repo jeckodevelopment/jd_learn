@@ -1,4 +1,4 @@
-**SECDEV-04/05 — PR #1339 candidata, 0.74.1-dev:** 10/10 criteri software riconciliati: matrice ACL e HTTP, plugin/task senza elevazione esplicita, upload/storage protetti, API Stream con ID canonico e nessun ripiego pubblico. Minimo documentato candidato 90,02%; collaudo manuale invariato 4,27%. CI completa obbligatoria; AC-113/114 e SEC-P5 separati. [Riconciliazione](SECDEV_04_05_RECONCILIATION_2026-12-08.md).
+**SECDEV-04/05 — PR #1339 candidata, 0.74.1-dev:** 10/10 criteri software riconciliati: matrice ACL e HTTP, plugin/task senza elevazione esplicita, upload/storage protetti, API Stream con ID canonico e nessun ripiego pubblico. Minimo documentato candidato 89,88%; collaudo manuale invariato 4,27%. CI completa obbligatoria; AC-113/114 e SEC-P5 separati. [Riconciliazione](SECDEV_04_05_RECONCILIATION_2026-12-08.md).
 
 **PRI-01/02/03 — PR #1337 integrata, 0.74.0-dev:** 9/9 criteri software riconciliati: cinque soglie, anteprima individuale, impedimenti condivisi, export con inventario dati, CMP fail-closed e inventario rete/storage. Sviluppo documentato candidato 89,25%; collaudo manuale invariato 4,27%. CI completa obbligatoria prima del merge; AC-15/30/63/80 e policy, backup e provider reali separati. [Riconciliazione](PRI_01_03_RECONCILIATION_2026-12-08.md).
 
@@ -14,7 +14,7 @@
 
 **DAT-01/02 — integrata #1330:** 12/12 criteri software completati; CI completa superata e collaudo manuale AC-80/96 separato. [Riconciliazione](DAT_01_02_RECONCILIATION_2026-12-07.md).
 
-**CORE-18/20/21/12/22 riconciliati lato software:** nessuna lacuna implementativa resta in questi lotti. CORE-18/20/21/12/22 risultano completati nel perimetro 1.0.0; AC-13/24/57, AC-53/74/126/127/132, AC-38/75, AC-14/76 e AC-02/67 restano collaudi manuali da eseguire e registrare separatamente. [Riconciliazione](CORE_18_21_22_RECONCILIATION_2026-12-07.md).
+**CORE-18/20/21/12 e aggiornamenti nativi:** i criteri già chiusi restano implementati. Per CORE-22, implementare US-07: esporre nella schermata Aggiornamenti di Joomla il changelog della versione stabile proposta. Per i criteri già completati, AC-13/24/57, AC-53/74/126/127/132, AC-38/75, AC-14/76 e AC-02/67 restano collaudi manuali da eseguire e registrare separatamente. [Riconciliazione](CORE_18_21_22_RECONCILIATION_2026-12-07.md).
 
 **CORE-07/08 — PR #1323 candidata:** verificare la matrice CI completa della riconciliazione software 4/4 e registrare separatamente AC-20/48 e AC-15/58/63. Conservazione legale e backup del sito restano sotto responsabilità del titolare.
 

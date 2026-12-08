@@ -1,9 +1,9 @@
 # Audit funzionale JD Learn 1.0.0
 
-Requisiti in perimetro: **234**. Criteri: **832**.
+Requisiti in perimetro: **234**. Criteri: **833**.
 
 - Implementati: **754**.
-- Mancanti con lacuna accertata: **5**.
+- Mancanti con lacuna accertata: **6**.
 - Esaminati con esito non verificabile: **73**.
 - Da esaminare: **0**.
 
@@ -12,6 +12,9 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Lacune confermate
 
+- `CORE-22/us07_update_changelog` — US-07 — Changelog della versione proposta nell’aggiornamento nativo Joomla. Il feed stabile non dichiara changelogurl e non pubblica note XML per la versione proposta. Il changelog Markdown e le note di rilascio DOC-10 non soddisfano la visualizzazione nel gestore aggiornamenti. Il collaudo manuale si esegue dopo l’implementazione.
+  - [docs/JOOMLA_UPDATE_SERVER_1.0.md#US-07 — Changelog della versione proposta nell’aggiornamento nativo Joomla](../docs/JOOMLA_UPDATE_SERVER_1.0.md)
+  - [tools/release_feed.py#Generate/validate a native Joomla package update feed (no network I/O).](../tools/release_feed.py)
 - `REL-01/criterion_01` — Accettazione funzionale. Non esiste ancora un record di accettazione funzionale completa della candidata 1.0.0 con esiti e riferimenti per i requisiti; l'audit del codice è distinto dall'accettazione.
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3)

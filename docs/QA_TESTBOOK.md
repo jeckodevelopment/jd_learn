@@ -1,7 +1,3 @@
-## SECDEV-04/05 — PR #1339 (0.74.1-dev)
-
-Stato: In attesa. AC-113: provare ruoli/oggetti distinti, token senza ACL, revoca e replay; verificare assenza di mutazioni dopo diniego. AC-114: verificare MIME/limiti, scanner reale, root privata, GET/HEAD/Range, provider reale con errore e ripresa autorizzata senza fallback pubblico. Nessun esito manuale anticipato.
-
 ## PVD-01/02/03 — PR #1335
 
 Stato: In attesa. AC-97/98: installare il package, verificare quattro plugin jlmsvideo, abilitazione e configurazione distinte. AC-99: iscriversi a un corso con quattro lezioni video; avviare, mettere in pausa, attendere un salvataggio e riprendere. Verificare assenza di messaggi di stato ordinari, progresso confermato, errore di sorgente con avviso funzionale senza dettagli SDK, revoca del consenso, cambio lezione e completamento server. Provare IT/EN. Nessun esito manuale anticipato.
@@ -3429,7 +3425,7 @@ Le **17 attività tecniche** classificate `developer_work_pending` non sono coll
 2. **CORE-08:** esportazione, rimozione e retention per tutte le categorie di dati secondo policy del titolare; anonimizzare le prove.
 3. **CORE-12:** sorgenti video/provider supportati, file media pubblici e consegna protetta risorse private; nessuna esposizione a utenti non autorizzati.
 4. **CORE-18:** SMTP con template IT/EN, opt-in corso a globale OFF, opt-out corso a globale ON, retry e deduplicazione e-mail; nessun doppio invio.
-5. **CORE-22:** feed update server, aggiornamento del pacchetto e ripristino dati su un ambiente omologo all'hosting di destinazione.
+5. **CORE-22:** feed update server, aggiornamento del pacchetto e ripristino dati su un ambiente omologo all'hosting di destinazione. **US-07 (non eseguito; richiede implementazione):** con il package precedente installato e la stabile successiva nel feed di staging, aprire Sistema → Aggiornamenti → Estensioni e consultare il changelog prima dell’upgrade. Atteso: note della versione proposta coerenti con GitHub e versione installata invariata.
 6. **CORE-23:** plugin provider/eventi terzi realmente installati, compatibilità payload minimo, casi di errore e isolamento.
 
 Per ogni caso registrare data, versione Joomla, ambiente, configurazione anonimizzata, passi, risultato atteso/effettivo e ID eventuale issue. Il superamento della CI sul repository **non marca queste prove come eseguite**.
@@ -3774,3 +3770,7 @@ Stato: In attesa. AC-97/98/99/107: installare il pacchetto su Joomla supportato,
 - Creare un utente con iscrizione, progressi, tentativo e notifiche; consultare l'anteprima individuale, richiedere esportazione e rimozione da Privacy Joomla. Verificare che un attestato o una coda attiva impedisca la rimozione, che il secondo utente resti invariato e che il flusso consentito rediga i dati previsti.
 - Ripristinare una copia di prova isolata, riapplicare le richieste privacy registrate e verificare gli esiti prima della riapertura del sito. Non usare dati reali.
 - Con YouTube, Vimeo e Cloudflare Stream, osservare il traffico di rete prima del consenso, dopo il rifiuto e dopo l'accettazione; verificare anche CMP assente o guasta, anteprima editoriale e funzionamento del provider locale. Verificare assenza di chiamate analytics introdotte da JD Learn.
+
+## SECDEV-04/05 — PR #1339 (0.74.1-dev)
+
+Stato: In attesa. AC-113: provare ruoli/oggetti distinti, token senza ACL, revoca e replay; verificare assenza di mutazioni dopo diniego. AC-114: verificare MIME/limiti, scanner reale, root privata, GET/HEAD/Range, provider reale con errore e ripresa autorizzata senza fallback pubblico. Nessun esito manuale anticipato.

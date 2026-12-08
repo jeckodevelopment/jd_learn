@@ -784,7 +784,7 @@
       "service": "Installazione e update",
       "decision": "native",
       "rationale": "Installer, manifest e update server Joomla; migrazioni versionate JD Learn",
-      "remaining_verification": "Updater Joomla, conservazione dati e backup/restore su hosting di destinazione restano accettazione manuale.",
+      "remaining_verification": "Updater Joomla, conservazione dati e backup/restore su hosting di destinazione restano accettazione manuale. US-07 (changelog nativo) è un nuovo criterio da implementare e poi collaudare.",
       "implementation_evidence": [
         "component/script.php",
         "tests/install-package.php",
@@ -799,15 +799,17 @@
         "tests/release-workflow.py"
       ],
       "reconciliation": {
-        "reviewed_on": "2026-12-07",
-        "pending_criteria": [],
+        "reviewed_on": "2026-12-08",
+        "pending_criteria": [
+          "us07_update_changelog"
+        ],
         "existing_automated_evidence": [
           "tests/install-package.php",
           "tests/release-workflow.py"
         ],
         "acceptance_mode": "site_and_external",
-        "assessment": "code_criteria_implemented",
-        "limitation": "Updater Joomla, conservazione dati e backup/restore su hosting di destinazione restano accettazione manuale.",
+        "assessment": "partial_test_coverage",
+        "limitation": "Updater Joomla, conservazione dati e backup/restore su hosting di destinazione restano accettazione manuale. US-07 (changelog nativo) è un nuovo criterio da implementare e poi collaudare.",
         "manual_acceptance_pending": [
           "release_updates"
         ]
