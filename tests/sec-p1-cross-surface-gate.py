@@ -34,6 +34,16 @@ for relative, (class_name, events) in EXPECTED.items():
     assert "SubscriberInterface" in text and "getSubscribedEvents()" in text, relative
     for event in events:
         assert event in text.split("getSubscribedEvents()", 1)[1], (relative, event)
+    # SECDEV-04: packaged events and scheduled workers must never replace
+    # the current identity or grant Joomla groups in order to perform work.
+    privilege_mutation = re.compile(
+        r"\b(?:loadIdentity|setIdentity|addUserToGroup|removeUserFromGroup|"
+        r"setUserGroups|setAuthorisedGroups)\s*\(",
+        re.I,
+    )
+    assert not privilege_mutation.search(text), (
+        relative, "plugin identity/group mutation requires explicit security review"
+    )
     # New public actions must receive an explicit reviewer decision.
     public = set(re.findall(r"public (?:static )?function ([A-Za-z0-9_]+)\(", text))
     expected = {

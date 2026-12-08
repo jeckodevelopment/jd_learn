@@ -56,6 +56,23 @@ cfDenied(fn()=>$secrets->resolve('env:JLMS_SECRET_ABSENT_FIXTURE'), 'COM_JLMS_VI
 putenv('JLMS_SECRET_CI_FIXTURE=ci-disposable-value');
 cfExpect($secrets->resolve('env:JLMS_SECRET_CI_FIXTURE') === 'ci-disposable-value', 'environment reference resolved');
 putenv('JLMS_SECRET_CI_FIXTURE');
+// SECDEV-05: author-facing URL normalization is not a transport authorization boundary.
+foreach (
+    [
+        ' ' . $source->reference,
+        'https://videodelivery.net/' . $source->reference . '/iframe',
+        $source->reference . '/token',
+        $source->reference . '?x=1',
+        strtoupper($source->reference),
+    ] as $reference
+) {
+    $unsafe = new VideoSource('cloudflarestream', $reference, 1);
+    $before = count($state->calls);
+    $secretReads = $state->secretReads;
+    cfDenied(fn() => $p->fetchMetadata($unsafe, $metadataContext), 'COM_JLMS_SOURCE_INVALID');
+    cfExpect(count($state->calls) === $before, 'Noncanonical reference must not reach transport');
+    cfExpect($state->secretReads === $secretReads, 'Noncanonical reference must not resolve credentials');
+}
 $state->protected = false;
 cfDenied(fn()=>$p->createPlaybackDescriptor($source, $context), 'COM_JLMS_VIDEO_REMOTE_UNPROTECTED');
 cfExpect(

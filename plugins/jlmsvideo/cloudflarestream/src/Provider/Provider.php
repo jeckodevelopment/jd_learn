@@ -80,6 +80,13 @@ final class Provider extends AbstractFoundationProvider
     private function request(string $method, string $uid, ?array $body = null): array
     {
         $c = $this->configuration();
+        // Only canonical persisted IDs may reach the credential-bearing API.
+        if (
+            !in_array($method, ['GET', 'POST'], true)
+            || !preg_match('/\A[a-f0-9]{32}\z/D', $uid)
+        ) {
+            throw new \RuntimeException('COM_JLMS_SOURCE_INVALID', 400);
+        }
         $this->normaliseSource(new SourceInput($uid));
         $secret = ($this->secrets)((string) ($c['api_token_ref'] ?? ''));
         $url = 'https://api.cloudflare.com/client/v4/accounts/' . $c['account_id'] . '/stream/' . $uid .
