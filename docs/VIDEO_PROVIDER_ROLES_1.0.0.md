@@ -88,3 +88,7 @@ PVD-04/05/06 — PR #1336: riconciliazione degli 11 criteri software, incluse au
 ## PRI-03 — bridge CMP fail-closed
 
 L'aula e l'anteprima editoriale non richiedono grant o moduli provider con policy `site_consent` quando il ponte manca, è malformato, genera eccezioni o restituisce un valore diverso da `true` booleano. Le fixture `tests/video-player.mjs` e `tests/video-metadata.mjs` esercitano YouTube, Vimeo e Cloudflare Stream. HTML5 locale e modalità `embed` esplicitamente selezionata restano distinti; collaudo con CMP, browser e servizi reali separato.
+
+## SECDEV-05 — confine API Stream
+
+Il componente normalizza gli URL Cloudflare Stream riconosciuti durante l'authoring. La richiesta API autenticata accetta esclusivamente l'identificativo video canonico di 32 caratteri esadecimali minuscoli; riferimenti runtime non canonici vengono rifiutati prima della risoluzione delle credenziali e del trasporto. Nessun URL remoto arbitrario o ripiego pubblico. I test negativi in `tests/cloudflare.php` verificano il confine senza contattare servizi reali; il collaudo operativo resta separato.

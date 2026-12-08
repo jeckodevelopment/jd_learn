@@ -182,3 +182,7 @@ Per una lezione video HTML5 l’autore può incollare una traccia WebVTT in test
 PVD-04/05/06 — PR #1336: riconciliazione degli 11 criteri software, incluse autorizzazione corrente, segregazione dei segreti, cache privata/no-store, indisponibilità isolata, conservazione dei progressi e contratto versionato. I test HTTP verificano i grant e gli errori; la suite comune esercita i quattro adapter, il lifecycle nativo e la compatibilità della distribuzione. Il collaudo AC-97/98/99/107 su provider reali, proxy/CDN e installazione target resta separato; quinto provider e servizi avanzati fase 2.
 
 **PRI-03:** la policy `site_consent` nega esplicitamente il caricamento in caso di bridge CMP assente, incompleto, non funzionante o con risposta diversa dal booleano `true`. Il controllo vale anche per l'acquisizione dei metadati in editor; non cambia la policy `embed` esplicitamente configurata né il player MP4 locale. Nessuna telemetria di terze parti viene aggiunta da JD Learn.
+
+## SECDEV-05 — confine API Stream
+
+Il componente normalizza gli URL Cloudflare Stream riconosciuti durante l'authoring. La richiesta API autenticata accetta esclusivamente l'identificativo video canonico di 32 caratteri esadecimali minuscoli; riferimenti runtime non canonici vengono rifiutati prima della risoluzione delle credenziali e del trasporto. Nessun URL remoto arbitrario o ripiego pubblico. I test negativi in `tests/cloudflare.php` verificano il confine senza contattare servizi reali; il collaudo operativo resta separato.
