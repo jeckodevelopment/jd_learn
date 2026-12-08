@@ -99,4 +99,3 @@ assert 'id="jlms-video-poster"' in classroom
 poster = classroom.split('id="jlms-video-poster"', 1)[1].split('>', 1)[0]
 assert 'video_poster_attachment_id' in classroom and 'http://' not in poster and 'https://' not in poster
 print('PRI-03 browser sink inventory: first-party requests and explicit provider adapters only')
-

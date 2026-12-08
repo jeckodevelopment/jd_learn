@@ -3763,3 +3763,10 @@ Stato: In attesa. Eseguire i passi AC-49 e AC-61 e registrare ruolo, gruppo Joom
 ## PVD-04/05/06 — PR #1336
 
 Stato: In attesa. AC-97/98/99/107: installare il pacchetto su Joomla supportato, attivare separatamente i quattro plugin e configurare le sorgenti. Con uno studente iscritto e uno non autorizzato verificare accesso, consenso e revoca prima di grant e rinnovo. Ispezionare header private/no-store (anche dietro proxy/CDN) e grant senza credenziali server. Interrompere ciascun provider dopo progresso parziale, verificare che un errore non completi la lezione né cancelli lo storico; ripristinarlo e riprendere dalla posizione registrata. Provare upgrade e disattivazione/ripristino con dati esistenti, IT/EN. Non registrare segreti; annotare esiti effettivi per provider e ambiente.
+
+### PRI-01, PRI-02, PRI-03 — collaudo manuale Joomla (in attesa)
+
+- Configurare cinque soglie differenti nelle opzioni privacy; lasciare una soglia a zero. Aprire Diagnostica con amministratore autorizzato e verificare conteggi, record protetti e soglia non configurata; ripetere con utente privo dei permessi.
+- Creare un utente con iscrizione, progressi, tentativo e notifiche; consultare l'anteprima individuale, richiedere esportazione e rimozione da Privacy Joomla. Verificare che un attestato o una coda attiva impedisca la rimozione, che il secondo utente resti invariato e che il flusso consentito rediga i dati previsti.
+- Ripristinare una copia di prova isolata, riapplicare le richieste privacy registrate e verificare gli esiti prima della riapertura del sito. Non usare dati reali.
+- Con YouTube, Vimeo e Cloudflare Stream, osservare il traffico di rete prima del consenso, dopo il rifiuto e dopo l'accettazione; verificare anche CMP assente o guasta, anteprima editoriale e funzionamento del provider locale. Verificare assenza di chiamate analytics introdotte da JD Learn.

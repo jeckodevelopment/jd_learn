@@ -1,6 +1,6 @@
 # PRIV-CONSENT — Integrazione consensi JD Learn con Joomla Privacy (1.0.0)
 
-Stato: **integrazione com_privacy ed export/erasure nel software, test di integrazione Joomla disposable in estensione; verifica dei consensi nel registro core, policy del titolare e accettazione Joomla ancora distinte**. Non dichiarare questa voce completata prima del collaudo Joomla.
+Stato: **integrazione com_privacy ed export/erasure nel software, test di integrazione Joomla disposable in estensione; verifica dei consensi nel registro core, policy del titolare e accettazione Joomla ancora distinte**. Separare la chiusura implementativa dal collaudo manuale Joomla.
 
 ## Risultato dell'analisi del core
 

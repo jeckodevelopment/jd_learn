@@ -374,7 +374,7 @@ final class HtmlView extends BaseHtmlView
                     $actor,
                     \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')
                 );
-                $this->privacySubjectId = Factory::getApplication()->getInput()->getUInt('privacy_subject');
+                $this->privacySubjectId = Factory::getApplication()->getInput()->getUInt('privacy_subject', 0);
                 if ($this->privacySubjectId > 0) {
                     $this->privacySubjectPreview = $privacyPreview->subject($actor, $this->privacySubjectId);
                 }
