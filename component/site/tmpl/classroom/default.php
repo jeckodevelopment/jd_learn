@@ -184,6 +184,7 @@ foreach ($item['outline'] as $entry) {
    <p id="jlms-player-status" role="status" aria-live="polite"></p>
             <?php if (!empty($selected->video_poster_attachment_id)) : ?>
    <img id="jlms-video-poster" class="img-fluid" alt=""
+      width="640" height="360" decoding="async"
       src="<?= Route::_('index.php?option=com_jlms&task=attachment.inline&format=raw&id=' .
         (int) $selected->video_poster_attachment_id . '&enrollment_id=' . (int) $item['enrollment_id']) ?>">
             <?php endif; ?>

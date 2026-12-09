@@ -7,16 +7,20 @@ namespace Jlms\Component\Jlms\Site\View\Mycertificates;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Joomla\CMS\Pagination\Pagination;
 
 final class HtmlView extends BaseHtmlView
 {
     public array $items = [];
+
+    public ?Pagination $pagination = null;
 
     public string $pageHeading = '';
 
     public function display($tpl = null)
     {
         $this->items = $this->get('Items');
+        $this->pagination = $this->get('Pagination');
         if ($this->get('Errors')) {
             throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
         }

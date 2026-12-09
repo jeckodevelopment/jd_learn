@@ -19,5 +19,9 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
  <?php else : ?>
   <p><?= Text::_('COM_JLMS_MY_CERTIFICATES_EMPTY') ?></p>
  <?php endif; ?>
+ <?php if ($this->pagination !== null && $this->pagination->pagesTotal > 1) : ?>
+  <nav class="jlms-certificates-pagination" aria-label="<?= Text::_('COM_JLMS_PAGINATION') ?>"><?= $this->pagination
+      ->getPagesLinks() ?></nav>
+ <?php endif; ?>
  <a href="<?= Route::_('index.php?option=com_jlms&view=mycourses') ?>"><?= Text::_('COM_JLMS_MY_COURSES') ?></a>
 </section>

@@ -20,7 +20,7 @@ use Jlms\Component\Jlms\Administrator\Application\PathwayArtwork;
         <?php if ($cover['image'] !== '') : ?>
     <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $cover['image']))))
     ?>" alt="<?=
-       $this->escape($cover['alt']) ?>" loading="lazy" decoding="async">
+       $this->escape($cover['alt']) ?>" loading="lazy" width="640" height="360" decoding="async">
         <?php else : ?>
     <span class="jlms-course-card__cover-placeholder" aria-hidden="true"></span>
         <?php endif; ?>

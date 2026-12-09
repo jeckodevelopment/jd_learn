@@ -12,11 +12,15 @@ const state = '<p data-jlms-state-display="success"><span class="jlms-state-icon
 const card = '<article class="jlms-card jlms-course-card"><div class="jlms-course-card__content"><h2>' + long + '</h2><p>' + long + '</p>' + action + '</div></article>';
 const form = '<form><fieldset><legend>' + long + '</legend><label for="fixture-input">Search</label><input id="fixture-input" type="search" value="Example"><button class="btn btn-primary" type="submit">Apply</button></fieldset></form>';
 const media = '<div class="jlms-lesson__body"><img alt="Illustration" width="1200" height="300" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22300%22/%3E"><pre>' + long + '</pre></div>';
+const artwork = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%22120%22/%3E';
+const layoutImage = '<img src="' + artwork + '" width="640" height="360" decoding="async" alt="Cover">';
 const grid = '<div class="jlms-course-grid">' + card + '</div>';
 const fixtures = {
  courses: ['jlms-catalog', '<details class="jlms-catalog-disclosure"><summary>Filters</summary>' + form + '</details>' + grid],
- course: ['jlms-course', '<div class="jlms-module"><details><summary>Programme</summary><p>' + long + '</p></details>' + action + '</div>'],
- pathways: ['jlms-catalog jlms-pathways-catalog', grid],
+ course: ['jlms-course', '<div id="jlms-course-cover" class="jlms-course-cover">' + layoutImage +
+   '</div><div class="jlms-module"><details><summary>Programme</summary><p>' + long + '</p></details>' + action + '</div>'],
+ pathways: ['jlms-catalog jlms-pathways-catalog', '<div class="jlms-pathway-card__cover">' +
+   layoutImage.replace('decoding=', 'loading="lazy" decoding=') + '</div>' + grid],
  pathway: ['jlms-course-page jlms-pathway-page', '<div class="jlms-pathway-timeline"><article class="jlms-card jlms-pathway-timeline__card"><h2 class="jlms-pathway-timeline__title">' + long + '</h2>' + state + action + '</article></div>'],
  categories: ['jlms-categories', '<div class="jlms-category-grid"><article class="jlms-card jlms-category-card"><h2>' + long + '</h2>' + action + '</article></div>'],
  category: ['jlms-category', grid],
@@ -60,6 +64,15 @@ export async function verifyFrontendVisual(browser) {
      const label = view + '/' + mode + '/' + width;
      const geometry = await root.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth,doc:document.documentElement.scrollWidth,viewport:innerWidth}));
      assert.ok(geometry.scroll <= geometry.client + 2 && geometry.doc <= geometry.viewport + 2, label+' overflow '+JSON.stringify(geometry));
+     if (mode!=='essential' && ['course','pathways'].includes(view)) {
+      const expectedFit = view === 'course' ? 'contain' : 'cover';
+      const image = root.locator('img').first();
+      await image.evaluate(el=>el.decode());
+      const box = await image.evaluate(el=>({width:el.clientWidth,height:el.clientHeight,
+       fit:getComputedStyle(el).objectFit,natural:el.naturalWidth}));
+      assert.equal(box.fit,expectedFit,label+' editorial crop policy');
+      assert.ok(box.width>0 && box.natural===60 && Math.abs(box.height-box.width*9/16)<=1,label+' reserved ratio');
+     }
      const control = root.locator('a[href], button:not([disabled]), input:not([type=hidden]), summary').first();
      assert.ok(await control.isVisible(), label+' first control visible');
      await page.locator('#outside').focus();

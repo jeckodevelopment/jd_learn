@@ -21,17 +21,35 @@ final class CertificateService
     ) {
     }
 
-    /** @return list<array{enrollment_id:int,title:string,serial:string,issued_at:string,status:string}> */
-    public function listForStudent(User $identity, ?array $enrollmentIds = null): array
+    private function studentDocumentsQuery(User $identity): \Joomla\Database\QueryInterface
     {
         $userId = $this->assertCurrentStudent($identity);
-        $query = $this->db->createQuery()->select(('e.id AS enrollment_id, d.serial, d.issued_at, d.status, '
-            . 'd.identity_snapshot_json'))
+
+        return $this->db->createQuery()
             ->from('#__jlms_certificates AS c')->innerJoin('#__jlms_enrollments AS e ON e.id = c.enrollment_id')
             ->innerJoin(('#__jlms_certificate_documents AS d ON d.id = c.current_document_id '
                 . 'AND d.certificate_id = c.id'))
             ->where('e.user_id = :user')->where('e.completed_at IS NOT NULL')->where('d.revoked_at IS NULL')
-            ->bind(':user', $userId, ParameterType::INTEGER)->order('d.issued_at DESC, d.id DESC');
+            ->bind(':user', $userId, ParameterType::INTEGER);
+    }
+
+    public function countForStudent(User $identity): int
+    {
+        $query = $this->studentDocumentsQuery($identity)->select('COUNT(*)');
+
+        return (int) $this->db->setQuery($query)->loadResult();
+    }
+
+    /** @return list<array{enrollment_id:int,title:string,serial:string,issued_at:string,status:string}> */
+    public function listForStudent(
+        User $identity,
+        ?array $enrollmentIds = null,
+        int $offset = 0,
+        int $limit = 0
+    ): array {
+        $query = $this->studentDocumentsQuery($identity)
+            ->select(('e.id AS enrollment_id, d.serial, d.issued_at, d.status, d.identity_snapshot_json'))
+            ->order('d.issued_at DESC, d.id DESC');
         if ($enrollmentIds !== null) {
             if (!$enrollmentIds) {
                 return [];
@@ -42,7 +60,7 @@ final class CertificateService
             $query->whereIn('e.id', array_map('intval', $enrollmentIds));
         }
         $items = [];
-        foreach ($this->db->setQuery($query)->loadObjectList() as $row) {
+        foreach ($this->db->setQuery($query, $offset, $limit)->loadObjectList() as $row) {
             $snapshot = json_decode((string) $row->identity_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
             if (!is_array($snapshot)) {
                 continue;

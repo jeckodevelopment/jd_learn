@@ -923,6 +923,10 @@ try:
  expect(bool(cover) and 'images/jlms-ci-cover.png' in cover.group(0) and 'alt="HTTP cover &quot;quoted&quot; &lt;plain text&gt;"' in cover.group(0),'Public cover uses safe URL and escaped alternative text')
  expect('<title>HTTP published SEO title</title>' in sheet and 'HTTP SEO description &amp; public sheet' in sheet,'Native document head uses the published SEO values')
  expect('#joomlaImage' not in cover.group(0),'Native adapter metadata not emitted in public image URL')
+ expect('width="640" height="360"' in cover.group(0) and 'loading="lazy"' not in cover.group(0),
+        'PERF-09 public cover reserves its ratio and loads before scroll')
+ expect('start="1"' in pathway_page and 'jlms-pathway-pagination' not in pathway_page,
+        'PERF-09 short pathway retains its first absolute step without displaying pagination')
  expect('id="jlms-course-teachers"' in sheet and 'HTTP teacher' in sheet
         and 'HTTP teacher biography' not in sheet and 'jlms-teacher-avatar--fallback' in sheet,
         'Visual-02: assigned teacher identity is visible, biography is not duplicated on course sheet')

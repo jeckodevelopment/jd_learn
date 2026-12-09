@@ -1,3 +1,8 @@
+## 0.74.8-dev — PERF-09 e PERF-10
+
+- Riquadri responsive e caricamento selettivo delle immagini frontend; paginazione della timeline e degli attestati personali.
+- Controllo dei payload WAM; report ripetibile offline da misure già acquisite, senza modifiche alle pipeline di carico o rilascio.
+
 ## 0.74.7-dev — PERF-08
 
 - Recupero PDF a lotti con budget indicativo, retry a 30/60 s e nessun doppio rendering di validazione. Il download studente libera la sessione prima della generazione del primo PDF. Nessuna modifica di schema, al perimetro report o alle pipeline.

@@ -19,7 +19,9 @@ for route_name in ("dashboard", "mycourses", "mycertificates", "preferences", "l
     assert "'" + route_name + "'" in private_routes
 assert "in_array($this->input->getCmd('view'), $privateViews, true)" in controller
 assert "RouterViewConfiguration('mycertificates')" in router
-assert "getCertificateService()->listForStudent($app->getIdentity())" in model
+assert "$service->countForStudent($app->getIdentity())" in model
+assert "$service->listForStudent($app->getIdentity(), null, $pagination->limitstart, 20)" in model
+assert "getPagesLinks()" in page
 assert "get('Items')" in view and "noindex, nofollow" in view
 assert "useStyle('com_jlms.site')" in view
 assert "dashboard/_certificates.php" in page

@@ -30,7 +30,7 @@ use Joomla\CMS\Uri\Uri;
         <?php if (!empty($item['cover'])) : ?>
      <img data-jlms-course-thumbnail src="<?=
         $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $item['cover'])))) ?>"
-        alt="<?= $this->escape($item['cover_alt']) ?>" loading="lazy" decoding="async">
+        alt="<?= $this->escape($item['cover_alt']) ?>" loading="lazy" width="640" height="360" decoding="async">
         <?php else : ?>
      <span data-jlms-cover-placeholder aria-hidden="true"></span>
         <?php endif; ?>

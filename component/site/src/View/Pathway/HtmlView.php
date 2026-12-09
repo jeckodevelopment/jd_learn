@@ -7,6 +7,7 @@ namespace Jlms\Component\Jlms\Site\View\Pathway;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Joomla\CMS\Pagination\Pagination;
 use Jlms\Component\Jlms\Site\Helper\PublicMetadataHelper;
 use Jlms\Component\Jlms\Site\Helper\PublicBreadcrumbHelper;
 use Jlms\Component\Jlms\Site\Helper\PublicContentPreparation;
@@ -15,11 +16,19 @@ final class HtmlView extends BaseHtmlView
 {
     public array $item = [];
     public bool $isGuest = true;
+    public ?Pagination $pagination = null;
 
     public function display($tpl = null)
     {
         $this->item = $this->get('Item');
-        $actor = Factory::getApplication()->getIdentity();
+        $app = Factory::getApplication();
+        $actor = $app->getIdentity();
+        // Keep the all-course aggregate and absolute step numbers; paginate only the rendered timeline.
+        $this->pagination = new Pagination(
+            count($this->item['courses']),
+            $app->getInput()->getInt('limitstart', 0),
+            20
+        );
         $this->isGuest = !(int) $actor->id;
         $pathway = $this->item['pathway'];
         // PathwayService::detail() has already checked current publication, ACL,

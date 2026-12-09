@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **794**.
+- Implementati: **797**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **34**.
+- Esaminati con esito non verificabile: **31**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -103,15 +103,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `PERF-09/asset_budgets` — Lazy loading immagini/player e payload per tutte le viste. Asset e player hanno caricamento condizionale in flussi descritti; non è presente una misurazione di budget payload/lazy loading per tutte le viste incluse nel rilascio.
-  - [component/media/joomla.asset.json#L1-L20](../component/media/joomla.asset.json#L1-L20)
-  - [docs/FRONTEND_CSS.md#L90-L93](../docs/FRONTEND_CSS.md#L90-L93)
-  - [tests/http-smoke.py#L1-L20](../tests/http-smoke.py#L1-L20)
-- `PERF-10/repro_environment` — Documentazione di CPU/RAM/database/PHP/cron/cache/latency per benchmark. La specifica elenca le caratteristiche da dichiarare per il benchmark. Per verificarlo occorre il profilo dell’ambiente realmente misurato.
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-10 — Ambiente e prova](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
-- `PERF-10/load_results` — Report ripetibile throughput, p95, tasso errori e saturazione. Le soglie sono definite. Serve il report con throughput, p95, errori e saturazione misurati e procedura ripetibile.
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-10 — Ambiente e prova](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
-  - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Soglie p95](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
 - `PERF-11/health_views` — Visibilità e correlazione incidenti task, code, storage, permessi senza PII. Sono disponibili controlli operativi per coda email, materiali e provider specifici, ma non una verifica completa di visibilità e correlazione senza PII degli incidenti di tutti i task, code, storage e permessi.
   - [docs/MAIL_SCHEDULER_SETUP.md#L27-L29](../docs/MAIL_SCHEDULER_SETUP.md#L27-L29)
   - [docs/MATERIALS.md#L23-L23](../docs/MATERIALS.md#L23-L23)
@@ -1082,6 +1073,22 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-teaching-rules.php#persisted retry deadline](../tests/joomla-teaching-rules.php)
   - [tests/teaching-rules-http.py#pending PDF is rendered once](../tests/teaching-rules-http.py)
   - [docs/PERF08_LONG_OPERATIONS_1.0.0.md#Collaudo da registrare](../docs/PERF08_LONG_OPERATIONS_1.0.0.md)
+- `PERF-09/asset_budgets` — Lazy loading immagini/player e payload per tutte le viste. Proporzioni riservate, immagini condizionate alla posizione, liste paginate e budget WAM verificati sulle 17 viste. Byte effettivi e controllo cache/hosting/template restano in AC-75.
+  - [component/media/css/site.css#PERF-09: reserve the same responsive box](../component/media/css/site.css)
+  - [component/site/tmpl/pathway/default.php#array_slice](../component/site/tmpl/pathway/default.php)
+  - [component/site/src/Model/MycertificatesModel.php#getPagination](../component/site/src/Model/MycertificatesModel.php)
+  - [tests/perf09-frontend.py#WAM gzip budgets](../tests/perf09-frontend.py)
+  - [tests/http-smoke.py#PERF-09 public cover](../tests/http-smoke.py)
+  - [docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md#AC-75: immagini, player e budget per vista](../docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md)
+- `PERF-10/repro_environment` — Documentazione di CPU/RAM/database/PHP/cron/cache/latency per benchmark. Scheda riproducibile, legata a commit e località dei campioni, con procedura per freddo/caldo, telemetria, integrità e browser provider separati. Scheda e misure effettive da acquisire in AC-36.
+  - [tools/perf01_plan.py#check_environment](../tools/perf01_plan.py)
+  - [docs/PERF01_ENVIRONMENT_TEMPLATE.json#candidate_commit](../docs/PERF01_ENVIRONMENT_TEMPLATE.json)
+  - [docs/PERF10_OBSERVATIONS_TEMPLATE.json#instrumentation](../docs/PERF10_OBSERVATIONS_TEMPLATE.json)
+  - [docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md#AC-36: raccolta e osservazioni](../docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md)
+- `PERF-10/load_results` — Report ripetibile throughput, p95, tasso errori e saturazione. Assemblatore offline confronta campioni e contatori, produce throughput, percentili, errori, integrità e saturazione e separa errori, dati mancanti e fixture; non attesta un benchmark. Evidenze reali in AC-36.
+  - [tools/perf10_report.py#assemble](../tools/perf10_report.py)
+  - [tests/perf10-report.py#offline report](../tests/perf10-report.py)
+  - [docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md#Report offline](../docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md)
 - `QUI-02/admin_list` — Lista banca domande distinta dal form, coerente con pattern articoli Joomla. Il backend dispone di una vista Questionbank con lista paginata e di un form Question separato. L’elenco autorizza le righe e determina le azioni consentite.
   - [component/administrator/src/Model/QuestionbankModel.php#function](../component/administrator/src/Model/QuestionbankModel.php)
   - [component/administrator/src/Model/QuestionModel.php#function](../component/administrator/src/Model/QuestionModel.php)

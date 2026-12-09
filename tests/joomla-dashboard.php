@@ -461,6 +461,13 @@ dashExpect(
 );
 dashExpect($certificates->listForStudent($other) === [], 'foreign learner has no access to another issued certificate');
 dashExpect(
+    $certificates->countForStudent($owner) === 1 && $certificates->countForStudent($other) === 0
+        && count($certificates->listForStudent($owner, null, 0, 20)) === 1
+        && $certificates->listForStudent($owner, null, 20, 20) === []
+        && $certificates->listForStudent($other, null, 0, 20) === [],
+    'PERF-09 certificate count and bounded pagination share the same current-owner scope'
+);
+dashExpect(
     $certificates->listForStudent($other, [$completed]) === [],
     'Visual-04: explicitly selected enrollment still requires certificate ownership'
 );
