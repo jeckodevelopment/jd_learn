@@ -1,0 +1,79 @@
+name: JD Learn performance (manual, disposable)
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_commit:
+        description: Exact SHA on main, shown on the reviewed candidate
+        type: string
+        required: true
+      mode:
+        description: Smoke verifies the runner; campaign measures the full 300/500 profile
+        type: choice
+        options:
+          - smoke
+          - campaign
+        default: smoke
+      confirmation:
+        description: Type RUN DISPOSABLE JD LEARN LOAD
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: jd-learn-performance-manual
+  cancel-in-progress: false
+
+jobs:
+  disposable:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    container: php:8.4-cli-bookworm
+    services:
+      db:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-perf-db-password
+          MYSQL_DATABASE: jlms_perf
+          MYSQL_USER: jlms_perf
+          MYSQL_PASSWORD: disposable-perf-db-password
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pdisposable-perf-db-password --silent"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    env:
+      JLMS_TEST_DISPOSABLE: '1'
+      JLMS_TEST_DSN: mysql:host=db;dbname=jlms_perf;charset=utf8mb4
+      JLMS_TEST_USER: jlms_perf
+      JLMS_TEST_PASSWORD: disposable-perf-db-password
+      PERF_MODE: ${{ inputs.mode }}
+    steps:
+      - name: Require explicit manual confirmation on the exact candidate
+        env:
+          CANDIDATE_COMMIT: ${{ inputs.candidate_commit }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          test "$CONFIRMATION" = "RUN DISPOSABLE JD LEARN LOAD"
+          test "$CANDIDATE_COMMIT" = "$GITHUB_SHA"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install runtime dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 curl unzip openssl libpng-dev libjpeg62-turbo-dev libonig-dev libxml2-dev libzip-dev libsqlite3-dev
+          docker-php-ext-configure gd --with-jpeg
+          docker-php-ext-install -j2 pdo_mysql mysqli gd mbstring dom simplexml zip
+          php -m | grep -qx pdo_sqlite || docker-php-ext-install -j2 pdo_sqlite
+          php tests/sec-p2-php-security-floor.php
+      - name: Prepare disposable Joomla and synthetic identity set
+        run: bash tools/perf_campaign/prepare.sh
+      - name: Execute the explicitly selected manual scenario
+        run: bash tools/perf_campaign/execute.sh
+      - name: Retain sanitized observations only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: JD-Learn-performance-${{ inputs.mode }}-${{ github.run_id }}
+          path: .runtime/perf-evidence/
+          if-no-files-found: ignore
+          retention-days: 7

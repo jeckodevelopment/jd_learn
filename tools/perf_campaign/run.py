@@ -1,0 +1,406 @@
+#!/usr/bin/env python3
+"""Manually run the JD Learn synthetic campaign on the disposable local Joomla only."""
+
+import argparse
+import asyncio
+from collections import Counter, deque
+from concurrent.futures import ThreadPoolExecutor
+import csv
+from html.parser import HTMLParser
+from http.cookiejar import CookieJar
+import json
+import os
+from pathlib import Path
+import random
+import re
+import threading
+import time
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode, urljoin, urlsplit
+from urllib.request import build_opener, HTTPCookieProcessor, HTTPRedirectHandler, ProxyHandler
+import uuid
+
+BASE = "http://127.0.0.1:8093"
+PROFILE = Path(__file__).resolve().parents[2] / "docs/PERF01_PROFILE_1.0.0.json"
+FIELDS = ("sample_id", "phase", "scope", "operation", "outcome", "duration_ms")
+ACTIONS = {"video": {"playback", "save", "close"}, "quiz": {"start", "save", "submit"}}
+MIX = {"video": 300, "quiz": 100, "browse": 75, "progress": 25}
+
+
+class CampaignError(RuntimeError):
+    pass
+
+
+class AuthorizationExposure(CampaignError):
+    pass
+
+
+def target(value, base=BASE + "/"):
+    """Never follow a redirect, action, URL or proxy outside the loopback lab."""
+    parsed = urlsplit(urljoin(base, value))
+    if (parsed.scheme, parsed.netloc) != ("http", "127.0.0.1:8093") or parsed.username or parsed.fragment:
+        raise CampaignError("Unexpected destination outside disposable Joomla")
+    if parsed.path not in ("", "/", "/index.php"):
+        raise CampaignError("Only native frontend routes are permitted")
+    return parsed.geturl()
+
+
+class Redirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, code, msg, headers, target(newurl, req.full_url))
+
+
+class Page(HTMLParser):
+    def __init__(self, body):
+        super().__init__(convert_charrefs=True)
+        self.forms = []
+        self.links = {}
+        self.current = None
+        self.feed(body)
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "form":
+            self.current = [values.get("id"), values.get("action") or "/index.php", {}]
+            self.forms.append(self.current)
+        if tag == "input" and self.current and values.get("name"):
+            self.current[2][values["name"]] = values.get("value", "")
+        if tag == "a" and values.get("id") and values.get("href"):
+            self.links[values["id"]] = values["href"]
+
+    def handle_endtag(self, tag):
+        if tag == "form":
+            self.current = None
+
+
+def options(body, key):
+    for script in re.findall(r"<script[^>]*>(.*?)</script>", body, re.S):
+        try:
+            values = json.loads(script)
+        except ValueError:
+            continue
+        if isinstance(values, dict) and isinstance(values.get(key), dict):
+            return values[key]
+    raise CampaignError("Required native script options missing")
+
+
+def phases(mode):
+    rows = json.loads(PROFILE.read_text())["phases"]
+    if mode == "smoke":
+        return [{"id": "ramp_to_sustained", "from": 4, "to": 4, "seconds": 15}]
+    if mode != "campaign":
+        raise CampaignError("Unknown workload mode")
+    safe = [dict(p) for p in rows if not p.get("exploratory")]
+    safe[-1]["from"] = 500
+    if [(p["to"], p["seconds"]) for p in safe if p["id"] in {"sustained", "peak"}] != [(300, 3600), (500, 600)]:
+        raise CampaignError("Unapproved campaign profile")
+    return safe
+
+
+def load_actors(path, mode):
+    data = json.loads(path.read_text())
+    nonce = os.environ.get("JLMS_PERF_NONCE", "")
+    if (not re.fullmatch(r"[a-f0-9]{32}", nonce) or data["nonce"] != nonce
+            or data["mode"] != mode or os.environ.get("JLMS_TEST_DISPOSABLE") != "1"):
+        raise CampaignError("Fixture not bound to this manual isolated run")
+    actors = data["actors"]
+    expected = MIX if mode == "campaign" else dict.fromkeys(MIX, 1)
+    if Counter(a["activity"] for a in actors) != expected or len({a["user"] for a in actors}) != len(actors):
+        raise CampaignError("Incorrect cohort mix or duplicate synthetic accounts")
+    if mode == "campaign" and (data["registered"], data["enrollments"]) != (10000, 100000):
+        raise CampaignError("The full cohort requires the declared Joomla fixture")
+    return data
+
+
+class Recorder:
+    def __init__(self, stream, phase_at):
+        self.writer = csv.writer(stream)
+        self.writer.writerow(FIELDS)
+        self.phase_at = phase_at
+        self.count = 0
+        self.pending = 0
+        self.in_flight = Counter()
+        self.failures = deque(maxlen=200)
+        self.lock = threading.Lock()
+        self.stop = threading.Event()
+
+    def begin(self, phase):
+        with self.lock:
+            self.pending += 1
+            self.in_flight[phase] = max(self.in_flight[phase], self.pending)
+
+    def record(self, phase, op, success, elapsed):
+        with self.lock:
+            self.count += 1
+            self.pending -= 1
+            self.writer.writerow((f"s{self.count}", phase, "backend", op, success, elapsed))
+            self.failures.append(success not in ("ok", "expected_denial"))
+            if len(self.failures) >= 30 and sum(self.failures) * 10 >= len(self.failures):
+                self.stop.set()
+
+
+class Student:
+    def __init__(self, spec, recorder):
+        self.spec = spec
+        self.recorder = recorder
+        self.opener = build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()), Redirects())
+        self.flow = spec["flow"]
+        self.enrollment = spec["enrollment"]
+        self.logged_in = False
+        self.cycles = 0
+        self.failed = False
+        self.proof = {"quiz": 0, "video": False, "certificate": False}
+
+    def request(self, path, operation="other", fields=None, marker=None, json_request=False, binary_prefix=None,
+                expect_denied=False):
+        if self.recorder.stop.is_set():
+            raise CampaignError("Circuit breaker tripped")
+        phase = self.recorder.phase_at()
+        url = target(path)
+        since = time.monotonic()
+        result = "unexpected_error"
+        self.recorder.begin(phase)
+        try:
+            with self.opener.open(url, None if fields is None else urlencode(fields).encode(), timeout=12) as response:
+                target(response.geturl())
+                if expect_denied:
+                    raise AuthorizationExposure("Unexpected successful authorization response")
+                payload = response.read(2_000_001)
+                if len(payload) > 2_000_000 or response.status != 200:
+                    raise CampaignError("Unexpected frontend response")
+                if binary_prefix is not None:
+                    if not payload.startswith(binary_prefix):
+                        raise CampaignError("Unexpected protected file response")
+                    result = "ok"
+                    return None
+                body = payload.decode()
+            if marker and marker not in body:
+                raise CampaignError("Expected protected Joomla view or form missing")
+            if json_request:
+                value = json.loads(body)
+                if value.get("success") is not True:
+                    raise CampaignError("Native mutation did not succeed")
+                body = value["data"]
+            result = "ok"
+            return body
+        except HTTPError as exc:
+            if expect_denied and exc.code in (403, 404):
+                payload = exc.read(2_000_001)
+                if len(payload) > 2_000_000:
+                    raise CampaignError("Denied response exceeded the probe limit")
+                if b'<p>Synthetic reading.</p>' in payload:
+                    raise AuthorizationExposure("Unexpected content in denied response")
+                result = "expected_denial"
+                return True
+            raise CampaignError("Unexpected HTTP status") from None
+        except (TimeoutError, URLError) as exc:
+            if isinstance(exc, TimeoutError) or isinstance(getattr(exc, "reason", None), TimeoutError):
+                result = "timeout"
+            raise CampaignError("Joomla request failed") from None
+        finally:
+            self.recorder.record(phase, operation, result, round((time.monotonic() - since) * 1000))
+
+    def login(self, password):
+        body = self.request("/index.php?option=com_users&view=login")
+        login_form = next((f for f in Page(body).forms if {"username", "password"} <= set(f[2])), None)
+        if login_form is None:
+            raise CampaignError("Native login form missing")
+        _, action, form = login_form
+        self.request(action, fields={**form, "username": self.spec["user"], "password": password})
+        self.reading()
+        self.logged_in = True
+
+    def reading(self):
+        path = f"/index.php?option=com_jlms&view=classroom&id={self.enrollment}&lesson_id={self.flow['text']}"
+        return self.request(path, "page", marker='id="jlms-classroom"')
+
+    def lecture(self, kind):
+        view = "quiz" if kind == "quiz" else "classroom"
+        path = f"/index.php?option=com_jlms&view={view}&id={self.enrollment}&lesson_id={self.flow[kind]}"
+        body = self.request(path, "page", marker=f'id="jlms-{view}"')
+        config = options(body, f"com_jlms.{kind}")
+        fields = {"enrollment_id": self.enrollment, "lesson_id": self.flow[kind], config["token"]: 1}
+        return fields
+
+    def mutate(self, kind, action, fields, op="other"):
+        if action not in ACTIONS[kind]:
+            raise CampaignError("Unexpected operation")
+        return self.request(f"/index.php?option=com_jlms&task={kind}.{action}&format=json", op, fields,
+                            json_request=True)
+
+    def begin_video(self):
+        fields = {**self.lecture("video"), "consent": 1}
+        grant = self.mutate("video", "playback", fields)
+        if grant.get("tracking") is not True or grant.get("provider") != "youtube":
+            raise CampaignError("Unexpected player grant")
+        return fields, grant, time.monotonic()
+
+    def save_video(self, context):
+        fields, grant, since = context
+        start = int(grant["resume_ms"])
+        duration = int(grant["duration_ms"])
+        # Leave headroom for the synthetic playback loop; no buffer or SDK is fetched.
+        start = start if start < duration - 35000 else 0
+        elapsed = min(30000, max(250, int((time.monotonic() - since) * 1000)))
+        fields = {**fields, "session_id": grant["session_id"]}
+        tracking = [
+            {"id": 1, "type": "play", "position_ms": start, "client_ms": 0, "rate_milli": 1000, "playing": True},
+            {"id": 2, "type": "position", "position_ms": min(duration, start + elapsed), "client_ms": elapsed,
+             "rate_milli": 1000, "playing": True},
+        ]
+        saved = self.mutate("video", "save", {**fields, "duration_ms": duration, "events_json": json.dumps(tracking),
+                            "sequence": grant["next_sequence"], "source_revision": grant["source_revision"]},
+                            "progress_save")
+        self.proof["video"] = self.proof["video"] or int(saved["covered_ms"]) > 0
+        self.mutate("video", "close", fields)
+
+    def begin_quiz(self):
+        fields = self.lecture("quiz")
+        state = self.mutate("quiz", "start", {**fields, "mutation_id": str(uuid.uuid4())})
+        attempt = state["attempt"]
+        return {**fields, "attempt_id": attempt["id"], "revision": attempt["revision"],
+                "answers_json": json.dumps({str(q["id"]): ["first"] for q in state["questions"]})}
+
+    def save_quiz(self, fields):
+        saved = self.mutate("quiz", "save", {**fields, "mutation_id": str(uuid.uuid4())}, "answer_save")
+        self.mutate("quiz", "submit", {**fields, "mutation_id": str(uuid.uuid4()),
+                    "revision": saved["attempt"]["revision"]}, "quiz_submit")
+        self.proof["quiz"] += 1
+
+    def browse(self):
+        self.request("/index.php?option=com_jlms&view=courses", "page", marker='id="jlms-courses"')
+        self.reading()
+        self.request(f"/index.php?option=com_jlms&task=attachment.download&format=raw&id={self.flow['material']}"
+                     f"&enrollment_id={self.enrollment}", binary_prefix=b"\x89PNG")
+
+    def complete(self):
+        form = next((f for f in Page(self.reading()).forms if f[0] == "jlms-complete-form"), None)
+        if form:
+            self.request(form[1], "progress_save", fields=form[2], marker='id="jlms-classroom"')
+        self.request(f"/index.php?option=com_jlms&task=certificate.download&enrollment_id={self.enrollment}",
+                     binary_prefix=b"%PDF")
+        self.proof["certificate"] = True
+
+
+async def study(student, password, enabled, stop, smoke):
+    async def perform(function, *args):
+        return await asyncio.get_running_loop().run_in_executor(None, function, *args)
+
+    rng = random.Random(student.spec["user"])
+    try:
+        if not smoke:
+            await asyncio.sleep(student.spec["start_offset_s"] / 2)
+        while not stop.is_set():
+            if not enabled.is_set():
+                await asyncio.sleep(0.25)
+                continue
+            if not student.logged_in:
+                await perform(student.login, password)
+            kind = student.spec["activity"]
+            think = rng.randint(student.spec["think_min_s"], student.spec["think_max_s"])
+            if kind in {"video", "quiz"}:
+                context = await perform(student.begin_video if kind == "video" else student.begin_quiz)
+                await asyncio.sleep(1.2 if smoke else think)
+                if stop.is_set():
+                    break
+                await perform(student.save_video if kind == "video" else student.save_quiz, context)
+            else:
+                await perform(student.browse if kind == "browse" else student.complete)
+            student.cycles += 1
+            if smoke:
+                return
+            await asyncio.sleep(0.5 if kind in {"video", "quiz"} else think)
+    except (CampaignError, OSError, ValueError, KeyError, TypeError, StopIteration):
+        # No URL, HTML, username, token or response is printed.
+        student.logged_in = False
+        student.failed = not stop.is_set()
+
+
+async def run(data, mode, samples, observations, proofs):
+    smoke = mode == "smoke"
+    phases_to_run = phases(mode)
+    password = os.environ.get("JLMS_PERF_PASSWORD", "")
+    if len(password) < 20:
+        raise CampaignError("Missing disposable identity secret")
+    current = phases_to_run[0]["id"]
+    recorder = Recorder(samples, lambda: current)
+    students = [Student(row, recorder) for row in data["actors"]]
+    enabled = [asyncio.Event() for _ in students]
+    loop = asyncio.get_running_loop()
+    loop.set_default_executor(ThreadPoolExecutor(max_workers=48))
+    tasks = [asyncio.create_task(study(s, password, flag, recorder.stop, smoke))
+             for s, flag in zip(students, enabled)]
+    summary = {}
+    auth = {"checked": 0, "findings": 0}
+    try:
+        # Check authenticated cross-account denial before the measured plateau.
+        visitor, owner = students[:2]
+        await loop.run_in_executor(None, visitor.login, password)
+        auth["checked"] = 1
+        try:
+            path = f"/index.php?option=com_jlms&view=classroom&id={owner.enrollment}"
+            await loop.run_in_executor(None, lambda: visitor.request(path, expect_denied=True))
+        except AuthorizationExposure:
+            auth["findings"] = 1
+            recorder.stop.set()
+        except CampaignError:
+            auth["checked"] = 0
+            recorder.stop.set()
+
+        for phase in phases_to_run:
+            current = phase["id"]
+            start, observed = time.monotonic(), []
+            while time.monotonic() - start < phase["seconds"] and not recorder.stop.is_set():
+                elapsed = time.monotonic() - start
+                ratio = min(1.0, elapsed / phase["seconds"])
+                count = round(phase["from"] + (phase["to"] - phase["from"]) * ratio)
+                for index, flag in enumerate(enabled):
+                    (flag.set if index < count else flag.clear)()
+                active_now = sum(s.logged_in and not task.done() and i < count
+                                 for i, (s, task) in enumerate(zip(students, tasks)))
+                observed.append(active_now)
+                if smoke and all(t.done() for t in tasks):
+                    break
+                await asyncio.sleep(0.5 if smoke else 1)
+            elapsed = int(time.monotonic() - start)
+            summary[current] = {"observed_active_min": min(observed, default=0), "seconds_observed": elapsed}
+            if recorder.stop.is_set():
+                break
+    finally:
+        recorder.stop.set()
+        await asyncio.gather(*tasks, return_exceptions=True)
+    total = sum(s.cycles for s in students)
+    restartable = dict(Counter(s.spec["activity"] for s in students if s.cycles))
+    observations.write_text(json.dumps({
+        "source": "synthetic_smoke" if smoke else "disposable_benchmark",
+        "manual_acceptance": "not_asserted", "registered_students": data["registered"],
+        "enrollments": data["enrollments"], "observations": summary,
+        "requests_in_flight_peak": dict(recorder.in_flight), "completed_cycles": total,
+        "actors_completed_by_flow": restartable,
+        "backend_request_count": recorder.count, "cross_user_exposure": auth,
+    }, indent=2) + "\n")
+    proofs.write_text(json.dumps({s.enrollment: s.proof for s in students}) + "\n")
+    return 0 if (not auth["findings"] and not any(s.failed for s in students) and (
+        total == 4 if smoke else len(summary) == len(phases_to_run) and all(s.cycles > 0 for s in students)
+    )) else 2
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--mode", choices=("smoke", "campaign"), required=True)
+    args = parser.parse_args()
+    try:
+        data = load_actors(args.work / "actors.json", args.mode)
+        marker = (args.work / "isolated-marker").read_text().strip()
+        if marker != data["nonce"]:
+            raise CampaignError("Local environment marker mismatch")
+        with (args.work / "samples.csv").open("x", encoding="utf-8", newline="") as stream:
+            return asyncio.run(run(data, args.mode, stream, args.work / "observations.json",
+                                   args.work / "private-proofs.json"))
+    except (OSError, ValueError, KeyError, TypeError, CampaignError):
+        parser.exit(1, "Performance harness refused invalid or non-isolated setup\n")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
