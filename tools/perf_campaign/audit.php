@@ -44,8 +44,12 @@ foreach ($proofs as $id => $proof) {
     }
 }
 $status = [];
-foreach ($pdo->query("SHOW GLOBAL STATUS WHERE Variable_name IN ('Threads_connected','Max_used_connections',"
-    . "'Innodb_row_lock_waits','Slow_queries')", PDO::FETCH_NUM) as [$key, $value]) {
+$counters = $pdo->query(
+    "SHOW GLOBAL STATUS WHERE Variable_name IN ('Threads_connected','Max_used_connections',"
+    . "'Innodb_row_lock_waits','Slow_queries')",
+    PDO::FETCH_NUM
+);
+foreach ($counters as [$key, $value]) {
     $status[$key] = (int) $value;
 }
 echo json_encode([

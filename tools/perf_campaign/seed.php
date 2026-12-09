@@ -10,7 +10,7 @@ use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Session\SessionInterface;
 
-const PERF_DSN = 'mysql:host=db;dbname=jlms_perf;charset=utf8mb4';
+$dsn = 'mysql:host=db;dbname=jlms_perf;charset=utf8mb4';
 
 $work = realpath($argv[1] ?? '');
 $mode = $argv[2] ?? '';
@@ -18,7 +18,7 @@ $nonce = getenv('JLMS_PERF_NONCE');
 $password = getenv('JLMS_PERF_PASSWORD');
 if (
     !$work || !in_array($mode, ['smoke', 'campaign'], true)
-    || getenv('JLMS_TEST_DISPOSABLE') !== '1' || getenv('JLMS_TEST_DSN') !== PERF_DSN
+    || getenv('JLMS_TEST_DISPOSABLE') !== '1' || getenv('JLMS_TEST_DSN') !== $dsn
     || !is_string($nonce) || !preg_match('/\A[a-f0-9]{32}\z/', $nonce)
     || !is_string($password) || strlen($password) < 20
     || !is_file($work . '/isolated-marker') || !hash_equals($nonce, trim(file_get_contents($work . '/isolated-marker')))
@@ -31,7 +31,7 @@ $config = new JConfig();
 if ($config->host !== 'db' || $config->db !== 'jlms_perf' || $config->dbprefix !== 'joomla_') {
     throw new RuntimeException('Not the dedicated performance database');
 }
-$pdo = new PDO(PERF_DSN, getenv('JLMS_TEST_USER'), getenv('JLMS_TEST_PASSWORD'), [
+$pdo = new PDO($dsn, getenv('JLMS_TEST_USER'), getenv('JLMS_TEST_PASSWORD'), [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_EMULATE_PREPARES => false,
 ]);
@@ -44,7 +44,7 @@ $pdo->exec(
 );
 $pdo->exec(
     "UPDATE joomla_extensions SET params=JSON_SET(COALESCE(NULLIF(params,''),'{}'),"
-    . "'$.video_external_policy','embed','$.certificate_enabled',1,'$.material_scan_required',0)"
+    . "'$.video_external_policy', 'embed', '$.certificate_enabled',1,'$.material_scan_required',0)"
     . " WHERE type='component' AND element='com_jlms'"
 );
 $_SERVER['HTTP_HOST'] = '127.0.0.1:8093';
@@ -53,14 +53,12 @@ $_SERVER['SERVER_PORT'] = '8093';
 $_SERVER['REQUEST_METHOD'] = 'GET';
 $_SERVER['REQUEST_URI'] = '/administrator/index.php?option=com_jlms';
 $_SERVER['SCRIPT_NAME'] = '/administrator/index.php';
+$_SERVER['PHP_SELF'] = '/administrator/index.php';
 $_SERVER['SCRIPT_FILENAME'] = $root . '/administrator/index.php';
-define('_JEXEC', 1);
-define('JPATH_BASE', $root . '/administrator');
+require __DIR__ . '/bootstrap-defines.php';
 require $root . '/administrator/includes/defines.php';
 require $root . '/administrator/includes/framework.php';
-define('JPATH_COMPONENT', JPATH_ADMINISTRATOR . '/components/com_jlms');
-define('JPATH_COMPONENT_ADMINISTRATOR', JPATH_COMPONENT);
-define('JPATH_COMPONENT_SITE', JPATH_SITE . '/components/com_jlms');
+require __DIR__ . '/component-defines.php';
 $container = Factory::getContainer();
 $container->alias('session.web', 'session.web.administrator')
     ->alias('session', 'session.web.administrator')
@@ -81,10 +79,11 @@ $component = $app->bootComponent('com_jlms');
 $categories = $app->bootComponent('com_categories')->getMVCFactory();
 $category = static function (string $extension, string $title) use ($categories): int {
     $categoryModel = $categories->createModel('Category', 'Administrator', ['ignore_request' => true]);
-    if (!$categoryModel->save([
+    $saved = $categoryModel->save([
         'id' => 0, 'parent_id' => 1, 'extension' => $extension, 'title' => $title,
         'alias' => strtolower(str_replace(' ', '-', $title)), 'published' => 1, 'language' => '*', 'access' => 1,
-    ])) {
+    ]);
+    if (!$saved) {
         throw new RuntimeException('Cannot initialize synthetic category');
     }
     return (int) $categoryModel->getState('category.id');
@@ -131,12 +130,14 @@ foreach ($sqlite->query('SELECT id FROM course ORDER BY id')->fetchAll(PDO::FETC
         continue;
     }
     $label = 'Synthetic course ' . $fixtureCourse;
-    if (!$model->save([
+    $saved = $model->save([
         'id' => 0, 'revision' => 1, 'title' => $label, 'alias' => 'perf-course-' . $fixtureCourse,
         'catid' => $catid, 'language' => '*', 'catalog_access' => 1, 'content_access' => 1,
-        'enrollment_mode' => 'auto', 'certificate_enabled' => 'enabled', 'presentation_description' => '<p>Synthetic load course.</p>',
+        'enrollment_mode' => 'auto', 'certificate_enabled' => 'enabled',
+        'presentation_description' => '<p>Synthetic load course.</p>',
         'summary' => 'Synthetic load course.',
-    ])) {
+    ]);
+    if (!$saved) {
         throw new RuntimeException('Cannot initialize synthetic course');
     }
     $id = (int) $model->getState('course.id');
@@ -195,9 +196,9 @@ foreach ($sqlite->query('SELECT id FROM course ORDER BY id')->fetchAll(PDO::FETC
 $active = array_fill_keys(array_column($actors, 'learner_id'), true);
 $bulk = static function (string $table, array $columns, array $rows) use ($pdo): void {
     foreach (array_chunk($rows, 300) as $chunk) {
-        $tuple = '(' . implode(',', array_fill(0, count($columns), '?')) . ')';
-        $sql = 'INSERT INTO joomla_' . $table . ' (' . implode(',', $columns) . ') VALUES '
-            . implode(',', array_fill(0, count($chunk), $tuple));
+        $tuple = '(' . implode(', ', array_fill(0, count($columns), '?')) . ')';
+        $sql = 'INSERT INTO joomla_' . $table . ' (' . implode(', ', $columns) . ') VALUES '
+            . implode(', ', array_fill(0, count($chunk), $tuple));
         $pdo->prepare($sql)->execute(array_merge(...$chunk));
     }
 };
@@ -220,9 +221,9 @@ foreach ($sqlite->query('SELECT * FROM learner ORDER BY id') as $learner) {
 }
 $pdo->beginTransaction();
 try {
-    $bulk('users', ['id','name','username','email','password','block','registerDate','params'], $users);
-    $bulk('user_usergroup_map', ['user_id','group_id'], $groups);
-    $bulk('jlms_subjects', ['subject_key','user_id','created_at'], $subjects);
+    $bulk('users', ['id', 'name', 'username', 'email', 'password', 'block', 'registerDate', 'params'], $users);
+    $bulk('user_usergroup_map', ['user_id', 'group_id'], $groups);
+    $bulk('jlms_subjects', ['subject_key', 'user_id', 'created_at'], $subjects);
     $rows = $enrollmentIds = $progressRows = [];
     $rowId = 0;
     foreach ($sqlite->query('SELECT * FROM enrolment ORDER BY learner_id, course_id') as $row) {
@@ -243,10 +244,14 @@ try {
             $progressRows[] = [$rowId, $r['version'], $r['text'], 1, '[]', 'started', $timestamp];
         }
     }
-    $bulk('jlms_enrollments', ['id','user_id','subject_key','course_id','course_version_id','edition_id',
-        'status','origin','required_total','started_at','last_activity_at','created_at','modified_at'], $rows);
-    $bulk('jlms_lesson_progress', ['enrollment_id','course_version_id','lesson_id','source_revision',
-        'coverage_json','state','last_activity_at'], $progressRows);
+    $bulk('jlms_enrollments', [
+        'id', 'user_id', 'subject_key', 'course_id', 'course_version_id', 'edition_id',
+        'status', 'origin', 'required_total', 'started_at', 'last_activity_at', 'created_at', 'modified_at',
+    ], $rows);
+    $bulk('jlms_lesson_progress', [
+        'enrollment_id', 'course_version_id', 'lesson_id', 'source_revision',
+        'coverage_json', 'state', 'last_activity_at',
+    ], $progressRows);
     $pdo->commit();
 } catch (Throwable $error) {
     $pdo->rollBack();
