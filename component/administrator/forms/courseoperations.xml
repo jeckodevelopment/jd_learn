@@ -5,6 +5,6 @@
  <field name="course_revision" type="hidden" required="true" filter="integer" />
  <field name="impact_hash" type="hidden" required="true" filter="string" />
  <field name="mutation_id" type="hidden" required="true" filter="string" />
- <field name="reason" type="text" label="COM_JLMS_COURSE_OPERATIONS_REASON" required="true" maxlength="500" filter="string" />
- <field name="confirmation" type="checkbox" label="COM_JLMS_COURSE_OPERATIONS_CONFIRM" value="1" required="true" filter="integer" />
+ <field name="reason" description="COM_JLMS_DOC06_COURSEOPERATIONS_REASON" type="text" label="COM_JLMS_COURSE_OPERATIONS_REASON" required="true" maxlength="500" filter="string" />
+ <field name="confirmation" description="COM_JLMS_DOC06_COURSEOPERATIONS_CONFIRMATION" type="checkbox" label="COM_JLMS_COURSE_OPERATIONS_CONFIRM" value="1" required="true" filter="integer" />
 </fieldset></form>

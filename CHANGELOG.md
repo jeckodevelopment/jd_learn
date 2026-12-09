@@ -1,3 +1,7 @@
+## 0.74.3-dev — DOC-06
+
+- Aggiunti aiuti nativi IT/EN ai campi e alle conferme non ovvie di JD Learn. Coprono formati, limiti, valori iniziali ed effetti pertinenti, senza cambiare validazione, dati o schema.
+
 ## 0.74.2-dev — SECDEV-06 e DOC-02
 
 - PATCH compatibile: rifiuto di credenziali letterali nel form nativo Stream, adapter legacy limitato allo stesso namespace server, regressioni rotazione/configurazione e integrità del contenuto cifrato. Riconciliazione software 4/4, collaudo AC-115 distinto. Nessuna migrazione schema.

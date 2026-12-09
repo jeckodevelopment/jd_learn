@@ -14,13 +14,13 @@
  </fieldset>
  <fieldset name="artwork" label="COM_JLMS_PATHWAY_COVER">
   <field name="cover_image" type="media" label="COM_JLMS_PATHWAY_COVER" description="COM_JLMS_PATHWAY_COVER_HELP" types="images" preview="tooltip" filter="raw"/>
-  <field name="cover_alt" type="text" label="COM_JLMS_COURSE_IMAGE_ALT" maxlength="500" filter="raw"/>
-  <field name="cover_decorative" type="radio" layout="joomla.form.field.radio.switcher" label="COM_JLMS_COURSE_IMAGE_DECORATIVE" default="0" filter="raw"><option value="0">JNO</option><option value="1">JYES</option></field>
+  <field name="cover_alt" description="COM_JLMS_DOC06_PATHWAY_COVER_ALT" type="text" label="COM_JLMS_COURSE_IMAGE_ALT" maxlength="500" filter="raw"/>
+  <field name="cover_decorative" description="COM_JLMS_DOC06_PATHWAY_COVER_DECORATIVE" type="radio" layout="joomla.form.field.radio.switcher" label="COM_JLMS_COURSE_IMAGE_DECORATIVE" default="0" filter="raw"><option value="0">JNO</option><option value="1">JYES</option></field>
  </fieldset>
  <fieldset name="courses" label="COM_JLMS_PATHWAY_COURSES">
   <field name="courses" type="subform" label="COM_JLMS_PATHWAY_COURSES" description="COM_JLMS_PATHWAY_COURSES_DESC" multiple="true" min="0" max="100" layout="joomla.form.field.subform.repeatable-table" filter="Subform" validate="Subform"><form>
-   <field name="course_id" type="sql" label="COM_JLMS_PATHWAY_COURSE" required="true" query="SELECT id AS value, title AS text FROM #__jlms_courses ORDER BY title, id" key_field="value" value_field="text" filter="integer" />
-   <field name="ordering" type="number" label="JFIELD_ORDERING_LABEL" default="0" min="0" max="9999" filter="integer" />
+   <field name="course_id" description="COM_JLMS_DOC06_PATHWAY_COURSE_ID" type="sql" label="COM_JLMS_PATHWAY_COURSE" required="true" query="SELECT id AS value, title AS text FROM #__jlms_courses ORDER BY title, id" key_field="value" value_field="text" filter="integer" />
+   <field name="ordering" description="COM_JLMS_DOC06_PATHWAY_ORDERING" type="number" label="JFIELD_ORDERING_LABEL" default="0" min="0" max="9999" filter="integer" />
   </form></field>
  </fieldset>
 </form>
