@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **785**.
+- Implementati: **786**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **43**.
+- Esaminati con esito non verificabile: **42**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -103,9 +103,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `PERF-02/distinct_users` — Utenti simulati indipendenti, think time e token reali. Il modello realistico prescrive utenti indipendenti e tempi di interazione. Occorre una prova con sessioni e token operativi, oltre alle fixture funzionali.
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-02 — Modello realistico](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
-  - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Target:300 studenti attivi](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
 - `PERF-03/latency_budget` — p95 HTTP pagine/progressi/quiz entro i limiti su ambiente di riferimento. I limiti p95 sono specificati per le tre classi di richieste. Serve il report di misurazione end-to-end su ambiente di riferimento.
   - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Soglie p95](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
   - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-03 — Budget di risposta](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
@@ -1053,9 +1050,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/PERF01_LOAD_PROFILE_1.0.0.md#Dichiarazione dell'ambiente](../docs/PERF01_LOAD_PROFILE_1.0.0.md)
   - [tools/perf01_plan.py#def check_environment](../tools/perf01_plan.py)
   - [tests/perf01-plan.py#module.check_environment(env, fields)](../tests/perf01-plan.py)
-- `PERF-02/workload_distribution` — Scenario misto 60% video / 20% quiz / 15% navigazione / 5% avanzamento. Il profilo di riferimento è definito con le quattro quote richieste e coincide con la progettazione tecnica. La sua esecuzione va provata separatamente.
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#Distribuzione di riferimento: 60% video](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
-  - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#mix60%video](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
+- `PERF-02/workload_distribution` — Scenario misto 60% video / 20% quiz / 15% navigazione / 5% avanzamento. Il generatore offline verifica il mix 60/20/15/5 per coorti annidate di 300/500 attivi, con fixture relazionale da 10.000 utenti, 500 corsi, 100.000 iscrizioni, risorse e storico. Le prove concentrate sono separate; nessuna distribuzione osservata su Joomla è dichiarata.
+  - [docs/PERF02_WORKLOAD_1.0.0.md#Mix e comportamento](../docs/PERF02_WORKLOAD_1.0.0.md)
+  - [tools/perf02_fixture.py#MIX_BLOCK](../tools/perf02_fixture.py)
+  - [tests/perf02-fixture.py#for n in (300, 500, 600)](../tests/perf02-fixture.py)
+- `PERF-02/distinct_users` — Utenti simulati indipendenti, think time e token reali. Attori univoci, offset iniziali distribuiti e tempi di interazione distinti per attività. Il piano documenta una sessione e token Joomla effettivi per account, da acquisire nella futura campagna. Non sono stati emessi token veri né eseguiti i flussi su Joomla: AC-36 in attesa.
+  - [docs/PERF02_WORKLOAD_1.0.0.md#Le quote valgono](../docs/PERF02_WORKLOAD_1.0.0.md)
+  - [tools/perf02_fixture.py#def actors](../tools/perf02_fixture.py)
+  - [tests/perf02-fixture.py#COUNT(DISTINCT learner_id)](../tests/perf02-fixture.py)
 - `QUI-02/admin_list` — Lista banca domande distinta dal form, coerente con pattern articoli Joomla. Il backend dispone di una vista Questionbank con lista paginata e di un form Question separato. L’elenco autorizza le righe e determina le azioni consentite.
   - [component/administrator/src/Model/QuestionbankModel.php#function](../component/administrator/src/Model/QuestionbankModel.php)
   - [component/administrator/src/Model/QuestionModel.php#function](../component/administrator/src/Model/QuestionModel.php)
