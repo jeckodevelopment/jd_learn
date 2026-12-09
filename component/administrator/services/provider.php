@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 \defined("_JEXEC") or die();
 
+use Joomla\CMS\Cache\Cache;
 use Joomla\CMS\Dispatcher\ComponentDispatcherFactoryInterface;
 use Joomla\CMS\Extension\ComponentInterface;
 use Joomla\CMS\Extension\Service\Provider\ComponentDispatcherFactory;
@@ -49,6 +50,7 @@ use Jlms\Component\Jlms\Administrator\Application\QuizSnapshotService;
 use Jlms\Component\Jlms\Administrator\Application\QuizTimeService;
 use Jlms\Component\Jlms\Administrator\Application\VideoProgressService;
 use Jlms\Component\Jlms\Administrator\Helper\AssociationsHelper;
+use Jlms\Component\Jlms\Administrator\Infrastructure\CatalogMetadataCache;
 use Jlms\Component\Jlms\Administrator\Infrastructure\AssessmentAudit;
 use Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage;
 use Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedVideoStorage;
@@ -97,7 +99,15 @@ return new class implements ServiceProviderInterface {
         );
         $container->set(
             CatalogService::class,
-            static fn(Container $c) => new CatalogService($c->get(DatabaseInterface::class)),
+            static function (Container $c): CatalogService {
+                $app = Factory::getApplication();
+                $cache = $app->isClient('site') && (int) $app->get('caching', 0) > 0
+                    ? new CatalogMetadataCache(new Cache([
+                        'lifetime' => max(1, min(5, (int) $app->get('cachetime', 5))),
+                    ]))
+                    : null;
+                return new CatalogService($c->get(DatabaseInterface::class), $cache);
+            },
         );
         $container->set(
             LearningService::class,

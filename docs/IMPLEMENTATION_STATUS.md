@@ -1,3 +1,5 @@
+**PERF-06/07 — 0.74.6-dev:** [cache e consegna](PERF06_07_CACHE_DELIVERY_1.0.0.md). Cache del programma per versione e lingua con ACL ricontrollate; esclusione page cache e consegna protetta senza accumulare i binari in memoria PHP. Capacità hosting e collaudi AC-28/36/38 non misurati.
+
 **PERF-05 — 0.74.5-dev:** cadenza video configurabile, invii sfalsati e batch immutabili con backoff; quiz con modifiche raggruppate. Le prove su browser e provider reali (AC-37/52) restano nel [piano di collaudo](PERF05_SAVE_CADENCE_1.0.0.md).
 
 **PERF-04 — 0.74.4-dev:** [piani DB e regressioni](PERF04_DATABASE_QUERY_PLAN_1.0.0.md). La dashboard carica i docenti in gruppi e calcola i contatori senza join di presentazione; ACL e snapshot restano distinti. Piani e misurazioni sulla candidata nel suo ambiente restano AC-36.

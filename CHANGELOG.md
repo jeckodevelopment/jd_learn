@@ -1,3 +1,8 @@
+## 0.74.6-dev — PERF-06 e PERF-07
+
+- Riusa i metadati immutabili del programma via cache Joomla, senza delegare autorizzazioni o HTML alla cache. Le risposte JD Learn sono escluse dalla cache pagine nativa.
+- Consegna a blocchi dei binari protetti dopo chiusura della sessione: nessun buffering PHP rimovibile o compressione PHP per i Range, senza aggiungere dipendenze web server.
+
 ## 0.74.5-dev — PERF-05
 
 - Cadenza video configurabile da 15 a 30 s, predefinita 20 s; invii sfalsati, pausa/fine accorpate, retry dello stesso batch con backoff. Quiz: salvataggi periodici sfalsati a modifiche raggruppate. Nessuna migrazione o modifica alle pipeline.

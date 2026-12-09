@@ -6,6 +6,7 @@ namespace Jlms\Plugin\System\Jlmsmenu\Extension;
 
 use Joomla\CMS\Event\Application\AfterRouteEvent;
 use Joomla\CMS\Event\Menu\PreprocessMenuItemsEvent;
+use Joomla\CMS\Event\PageCache\SetCachingEvent;
 use Joomla\CMS\Event\Model\BeforeDeleteEvent as ModelBeforeDeleteEvent;
 use Joomla\CMS\Event\Table\BeforeDeleteEvent as TableBeforeDeleteEvent;
 use Joomla\CMS\Language\Text;
@@ -25,9 +26,19 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
         return [
             'onPreprocessMenuItems' => 'filterAdministratorMenu',
             'onAfterRoute' => 'redirectFieldsContextSwitch',
+            'onPageCacheSetCaching' => 'excludeJdLearnPageCache',
             'onContentBeforeDelete' => 'guardCategoryModelDeletion',
             'onTableBeforeDelete' => 'guardCategoryTableDeletion',
         ];
+    }
+
+    /** Disable native full-page cache before it can read or store a JD Learn response. */
+    public function excludeJdLearnPageCache(SetCachingEvent $event): void
+    {
+        $app = $this->getApplication();
+        if ($app->isClient('site') && $app->getInput()->getCmd('option') === 'com_jlms') {
+            $event->addResult(false);
+        }
     }
 
     /** Veto the native model before it can delete associations or the ACL tree. */

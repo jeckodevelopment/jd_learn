@@ -46,7 +46,8 @@ params_snapshot=command('snapshot-params')
 original_params=json.loads(json.loads(params_snapshot) or '{}')
 
 log=open(root.parent/'html5-http.log','w+')
-server=subprocess.Popen(['php','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
+server=subprocess.Popen(['php','-d','output_buffering=1048576','-d','zlib.output_compression=1',
+ '-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
 scanner=None
 admin=client();student=client();guest=client()
 source=root.parent/'html5-source.mp4';replacement=root.parent/'html5-replacement.mp4';unsupported=root.parent/'html5-unsupported.mp4'
@@ -209,6 +210,14 @@ try:
  expect(body==movie[:32] and headers['Content-Range']=='bytes 0-31/'+str(len(movie)),'bounded PHP delivery supports exact single ranges')
  expect(headers['Content-Type']=='video/mp4'and headers['Content-Disposition'].startswith('inline')and 'no-store'in headers['Cache-Control'],'protected inline headers')
  _,body,headers=request(student,media,method='HEAD');expect(body==b''and int(headers['Content-Length'])==len(movie),'HEAD never sends video bytes')
+ _,binary,identity_headers=request(student,media,headers={'Accept-Encoding':'gzip'})
+ expect(binary==movie and identity_headers.get('Content-Encoding') is None
+  and identity_headers.get('Content-Length')==str(len(movie)),
+  'PERF-07 raw video bypasses PHP compression and matches its declared byte length')
+ _,tail,identity_range=request(student,media,headers={'Range':'bytes=-64','Accept-Encoding':'gzip'},expected=206)
+ expect(tail==movie[-64:] and identity_range.get('Content-Encoding') is None
+  and 'no-transform' in identity_range.get('Cache-Control',''),
+  'PERF-07 suffix Range is byte-exact and intermediaries must not transform it')
  request(student,media,headers={'Range':'bytes=999999999-'},expected=416)
  request(student,media,headers={'Range':'bytes=0-1,4-5'},expected=416)
  request(student,media,fields={},expected=405)

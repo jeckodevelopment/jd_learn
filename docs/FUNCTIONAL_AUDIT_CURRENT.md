@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **790**.
+- Implementati: **792**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **38**.
+- Esaminati con esito non verificabile: **36**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -103,12 +103,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `PERF-06/cache_matrix` — Audit cache reverse proxy/CDN, invalidazione metadati e sessioni. Le risposte private hanno controlli applicativi, ma i risultati di cache, sessione e invalidazione dipendono dal reverse proxy o CDN effettivo.
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-06](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
-  - [component/site/src/Controller/VideoController.php#private, no-store](../component/site/src/Controller/VideoController.php)
-- `PERF-07/throughput` — Benchmark byte range e flussi locali su hosting di riferimento. I flussi locali hanno modalità di consegna documentate. Throughput e comportamento byte range sotto carico dipendono dall’hosting scelto.
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-07 — Video e file](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
-  - [docs/HTML5_VIDEO.md#Range](../docs/HTML5_VIDEO.md)
 - `PERF-08/large_reports` — Esportazioni pesanti e produzione massiva PDF con worker/batch. Sono presenti limiti e query a batch in alcuni servizi, ma non sono documentati benchmark di esportazioni pesanti o produzione massiva di PDF tramite worker per la candidata 1.0.0.
   - [docs/PUBLICATION.md#L76-L76](../docs/PUBLICATION.md#L76-L76)
   - [docs/CERTIFICATES_1.0.0.md#L39-L42](../docs/CERTIFICATES_1.0.0.md#L39-L42)
@@ -1073,6 +1067,17 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/quiz-player.mjs#rapid changes do not create individual writes](../tests/quiz-player.mjs)
   - [tests/video-http.py#PERF-05 configured native video save interval](../tests/video-http.py)
   - [docs/PERF05_SAVE_CADENCE_1.0.0.md#Collaudo Joomla AC-37 e AC-52](../docs/PERF05_SAVE_CADENCE_1.0.0.md)
+- `PERF-06/cache_matrix` — Cache dei metadati pubblicati e applicazione delle autorizzazioni fuori cache. Cache nativa opzionale di sole righe non personali, segregata per lingua e versione/hash attuali; autorizzazioni, finestre e correzioni editoriali rimangono live. Il plugin esclude JD Learn dalla page cache Joomla. AC-38 sul proxy reale resta accettazione separata.
+  - [component/administrator/src/Infrastructure/CatalogMetadataCache.php#outline](../component/administrator/src/Infrastructure/CatalogMetadataCache.php)
+  - [component/administrator/src/Application/CatalogService.php#outline](../component/administrator/src/Application/CatalogService.php)
+  - [plugins/system/jlmsmenu/src/Extension/Jlmsmenu.php#excludeJdLearnPageCache](../plugins/system/jlmsmenu/src/Extension/Jlmsmenu.php)
+  - [tests/joomla-course-presentation.php#PERF-06 cache hit](../tests/joomla-course-presentation.php)
+  - [tests/dashboard-http.py#PERF-06 native page cache](../tests/dashboard-http.py)
+  - [docs/PERF06_07_CACHE_DELIVERY_1.0.0.md#Cache dei metadati](../docs/PERF06_07_CACHE_DELIVERY_1.0.0.md)
+- `PERF-07/throughput` — Consegna locale limitata a blocchi e collaudo di capacità separato. Il flusso PHP autorizzato chiude la sessione, evita buffer rimovibili, mantiene HEAD/Range byte-esatti e non richiede moduli hosting. La scelta Apache/LiteSpeed senza offload obbligatorio resta invariata; il worker resta occupato e throughput/AC-36 non sono misurati dalla CI.
+  - [component/administrator/src/Infrastructure/MaterialDownload.php#releaseOutputBuffers](../component/administrator/src/Infrastructure/MaterialDownload.php)
+  - [tests/html5-http.py#PERF-07 raw video bypasses PHP compression](../tests/html5-http.py)
+  - [docs/PERF06_07_CACHE_DELIVERY_1.0.0.md#Consegna video e file](../docs/PERF06_07_CACHE_DELIVERY_1.0.0.md)
 - `QUI-02/admin_list` — Lista banca domande distinta dal form, coerente con pattern articoli Joomla. Il backend dispone di una vista Questionbank con lista paginata e di un form Question separato. L’elenco autorizza le righe e determina le azioni consentite.
   - [component/administrator/src/Model/QuestionbankModel.php#function](../component/administrator/src/Model/QuestionbankModel.php)
   - [component/administrator/src/Model/QuestionModel.php#function](../component/administrator/src/Model/QuestionModel.php)

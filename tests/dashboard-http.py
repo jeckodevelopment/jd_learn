@@ -82,6 +82,16 @@ try:
  for _ in range(40):
   try:request(guest,'/index.php?option=com_jlms&view=courses&lang=en');break
   except OSError:time.sleep(.2)
+ fixture('pagecache_on')
+ try:
+  catalog_url='/index.php?option=com_jlms&view=courses&lang=en&perf06=1'
+  for _ in range(2):
+   _,catalog_html,catalog_headers=request(client(),catalog_url)
+   expect('jlms-catalog' in catalog_html and 'no-store' in catalog_headers.get('Cache-Control',''),
+    'PERF-06 native page cache never intercepts the JD Learn response')
+  request(guest,dashboard,expected=401)
+ finally:
+  fixture('pagecache_off')
  request(guest,dashboard,expected=401)
  request(guest,overview,expected=401)
  request(guest,resume+str(f['active'])+'&lang=en',expected=401)

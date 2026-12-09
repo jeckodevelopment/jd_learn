@@ -48,6 +48,10 @@ final class MaterialDownload
                 $status = 206;
             }
             MaterialFilePolicy::name($file["name"]);
+            // Fail before sending a success status if an open stream cannot supply the requested offset.
+            if ($method === "GET" && fseek($handle, $start) !== 0) {
+                throw new \RuntimeException("COM_JLMS_STORAGE_UNAVAILABLE", 503);
+            }
             $ascii =
                 preg_replace(
                     "/[^A-Za-z0-9._-]/",
@@ -71,14 +75,15 @@ final class MaterialDownload
             $app->setHeader("ETag", $file["etag"], true);
             $app->setHeader("X-Content-Type-Options", "nosniff", true);
             $app->setHeader("X-Robots-Tag", "noindex, nofollow", true);
-            $app->setHeader("Cache-Control", "private, no-store", true);
+            $app->setHeader("Cache-Control", "private, no-store, no-transform", true);
             if ($status === 206) {
                 $app->setHeader("Content-Range", "bytes " . $start . "-" . $end . "/" . $size, true);
             }
             $app->getSession()->close();
+            // The raw response is terminal. Do not retain the entire binary in a PHP output buffer.
+            self::releaseOutputBuffers();
             $app->sendHeaders();
             if ($method !== "HEAD") {
-                fseek($handle, $start);
                 $remaining = $end - $start + 1;
                 while ($remaining > 0 && !connection_aborted()) {
                     $chunk = fread($handle, min(65536, $remaining));
@@ -87,11 +92,29 @@ final class MaterialDownload
                     }
                     echo $chunk;
                     $remaining -= strlen($chunk);
+                    if ($remaining > 0) {
+                        flush();
+                    }
                 }
             }
         } finally {
             fclose($handle);
         }
         $app->close();
+    }
+
+    private static function releaseOutputBuffers(): void
+    {
+        // Exact Content-Length and Range refer to the uncompressed representation.
+        $compression = ini_get('zlib.output_compression');
+        if ((int) $compression > 0 || filter_var($compression, FILTER_VALIDATE_BOOLEAN)) {
+            ini_set('zlib.output_compression', '0');
+        }
+        while (ob_get_level() > 0) {
+            $status = ob_get_status();
+            if (!(($status['flags'] ?? 0) & PHP_OUTPUT_HANDLER_REMOVABLE) || !ob_end_clean()) {
+                break;
+            }
+        }
     }
 }

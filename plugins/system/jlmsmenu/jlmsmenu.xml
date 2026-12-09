@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="plugin" group="system" method="upgrade">
- <name>PLG_SYSTEM_JLMSMENU</name><author>Jecko Development</author><version>0.1.0</version>
+ <name>PLG_SYSTEM_JLMSMENU</name><author>Jecko Development</author><version>0.1.1</version>
  <description>PLG_SYSTEM_JLMSMENU_DESCRIPTION</description>
  <namespace path="src">Jlms\Plugin\System\Jlmsmenu</namespace>
  <scriptfile>installer.php</scriptfile>
