@@ -11966,15 +11966,20 @@
       {
         "id": "criterion_04",
         "label": "Istruzioni confrontate con tutte le schermate amministrative core",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/PRODUCT_DOCUMENTATION_1.0.0.md"
+          "docs/DOC02_SCREEN_REVIEW_1.0.0.md",
+          "docs/ADMIN_HELP_COVERAGE.md",
+          "tests/contextual-help-doc05.py",
+          "tests/doc02-admin-manual.py"
         ],
         "review": {
-          "reason": "Il piano prevede il confronto con ogni schermata e registra solo un primo censimento limitato ai form iniziali. La verifica schermata per schermata resta aperta.",
+          "reason": "Revisione statica schermata-per-schermata della candidata 1.0.0: tutte le 29 viste amministrative distribuite sono confrontate con il capitolo operativo omonimo nel manuale locale IT e EN. L’inventario dinamico e il gate verificano corrispondenza delle viste, delle due guide localizzate, degli ancoraggi e del packaging; il report DOC-02 riassume l’ambito controllato per vista. La navigazione effettiva nella UI, il confronto sul sito installato, i ruoli e l’accessibilità restano accettazione manuale Joomla non eseguita.",
           "references": [
-            "docs/PRODUCT_DOCUMENTATION_1.0.0.md#Ricognizione iniziale",
-            "docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5"
+            "docs/DOC02_SCREEN_REVIEW_1.0.0.md#Matrice per schermata",
+            "docs/ADMIN_HELP_COVERAGE.md#DOC-05",
+            "tests/contextual-help-doc05.py#DOC-08",
+            "tests/doc02-admin-manual.py#DOC-02"
           ]
         }
       }

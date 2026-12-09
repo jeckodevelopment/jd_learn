@@ -5,8 +5,8 @@
   "ci_run": 46169236261,
   "counts": {
     "Stato implementazione": {
-      "Completata": 212,
-      "Parziale": 33,
+      "Completata": 213,
+      "Parziale": 32,
       "Non iniziata": 24
     },
     "Perimetro 1.0.0": {
@@ -19,13 +19,13 @@
       "Non eseguita": 259
     },
     "Verifica automatica": {
-      "Superata": 199,
-      "Non eseguita": 70
+      "Superata": 200,
+      "Non eseguita": 69
     }
   },
   "implementation_progress": {
-    "percent": 91.54,
-    "development_evidence_floor_percent": 91.54,
+    "percent": 91.65,
+    "development_evidence_floor_percent": 91.65,
     "manual_acceptance_coverage_percent": 4.27,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -34,7 +34,7 @@
       "requirements_passed": 0,
       "requirements_failed": 0,
       "coverage_percent": 4.27,
-      "fully_accepted_percent": 0
+      "fully_accepted_percent": 0.0
     },
     "macroareas": [
       {
@@ -42,9 +42,9 @@
         "label": "Catalogo, frontend e navigazione",
         "requirements": 43,
         "weight_percent": 18.38,
-        "development_evidence_floor_percent": 100,
+        "development_evidence_floor_percent": 100.0,
         "manual_acceptance_coverage_percent": 6.98,
-        "manual_fully_accepted_percent": 0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
         "unassessed_criteria": 0
@@ -55,8 +55,8 @@
         "requirements": 20,
         "weight_percent": 8.55,
         "development_evidence_floor_percent": 98.33,
-        "manual_acceptance_coverage_percent": 0,
-        "manual_fully_accepted_percent": 0,
+        "manual_acceptance_coverage_percent": 0.0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 1,
         "unassessed_criteria": 0
@@ -68,7 +68,7 @@
         "weight_percent": 8.12,
         "development_evidence_floor_percent": 92.11,
         "manual_acceptance_coverage_percent": 5.26,
-        "manual_fully_accepted_percent": 0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 4,
         "unassessed_criteria": 0
@@ -78,9 +78,9 @@
         "label": "Provider e fruizione video",
         "requirements": 18,
         "weight_percent": 7.69,
-        "development_evidence_floor_percent": 85,
-        "manual_acceptance_coverage_percent": 0,
-        "manual_fully_accepted_percent": 0,
+        "development_evidence_floor_percent": 85.0,
+        "manual_acceptance_coverage_percent": 0.0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 10,
         "unassessed_criteria": 0
@@ -92,7 +92,7 @@
         "weight_percent": 7.26,
         "development_evidence_floor_percent": 97.06,
         "manual_acceptance_coverage_percent": 17.65,
-        "manual_fully_accepted_percent": 0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 1,
         "unassessed_criteria": 0
@@ -104,7 +104,7 @@
         "weight_percent": 5.56,
         "development_evidence_floor_percent": 96.15,
         "manual_acceptance_coverage_percent": 15.38,
-        "manual_fully_accepted_percent": 0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 1,
         "unassessed_criteria": 0
@@ -114,9 +114,9 @@
         "label": "Joomla, ACL e configurazione",
         "requirements": 38,
         "weight_percent": 16.24,
-        "development_evidence_floor_percent": 100,
+        "development_evidence_floor_percent": 100.0,
         "manual_acceptance_coverage_percent": 2.63,
-        "manual_fully_accepted_percent": 0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
         "unassessed_criteria": 0
@@ -127,8 +127,8 @@
         "requirements": 51,
         "weight_percent": 21.79,
         "development_evidence_floor_percent": 85.27,
-        "manual_acceptance_coverage_percent": 0,
-        "manual_fully_accepted_percent": 0,
+        "manual_acceptance_coverage_percent": 0.0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 18,
         "unassessed_criteria": 0
@@ -138,11 +138,11 @@
         "label": "Packaging, documentazione e reporting",
         "requirements": 15,
         "weight_percent": 6.41,
-        "development_evidence_floor_percent": 55,
-        "manual_acceptance_coverage_percent": 0,
-        "manual_fully_accepted_percent": 0,
+        "development_evidence_floor_percent": 56.67,
+        "manual_acceptance_coverage_percent": 0.0,
+        "manual_fully_accepted_percent": 0.0,
         "missing_criteria": 5,
-        "unverifiable_criteria": 23,
+        "unverifiable_criteria": 22,
         "unassessed_criteria": 0
       }
     ],
@@ -151,7 +151,7 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 91.54
+        "percent": 91.65
       },
       {
         "id": "manual_acceptance",

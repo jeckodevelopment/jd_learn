@@ -2,8 +2,8 @@
   "audited_at": "2026-12-07",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 91.54,
-    "development_evidence_floor_percent": 91.54,
+    "percent": 91.65,
+    "development_evidence_floor_percent": 91.65,
     "manual_acceptance_coverage_percent": 4.27,
     "manual_acceptance": {
       "requirements_with_recorded_result": 10,
@@ -12,7 +12,7 @@
       "requirements_passed": 0,
       "requirements_failed": 0,
       "coverage_percent": 4.27,
-      "fully_accepted_percent": 0
+      "fully_accepted_percent": 0.0
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -107,6 +107,50 @@
   ],
   "status_semantics": "Stato implementazione Non iniziata/Parziale/Completata indipendente da verifica automatica e accettazione Joomla. Completata riguarda il sottoinsieme core esplicito per i requisiti misti. Fonti e CI parziale non sono scenari baseline integralmente superati. Conteggi e metodo in REQUIREMENTS_RECONCILIATION.json e REQUIREMENTS_STATUS_GUIDE.md.",
   "prior_evidence": [
+    {
+      "audited_at": "2026-12-09",
+      "product": "JD Learn",
+      "ci": {
+        "run_id": 48245976338,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48245976338",
+        "status": "completed",
+        "conclusion": "success",
+        "standard_jobs": 4,
+        "tested_head": "e97c35c0fd2d334b1ec60cbc18797def66008a80",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
     {
       "audited_at": "2026-12-08",
       "product": "JD Learn",

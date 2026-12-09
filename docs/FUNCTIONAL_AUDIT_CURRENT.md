@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **770**.
+- Implementati: **771**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **58**.
+- Esaminati con esito non verificabile: **57**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -201,9 +201,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
   - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
-- `DOC-02/criterion_04` — Istruzioni confrontate con tutte le schermate amministrative core. Il piano prevede il confronto con ogni schermata e registra solo un primo censimento limitato ai form iniziali. La verifica schermata per schermata resta aperta.
-  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#Ricognizione iniziale](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
-  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
 - `DOC-03/criterion_01` — Manuale docente spiega flussi core effettivamente disponibili. Il repository contiene riferimenti pertinenti al criterio «Manuale docente spiega flussi core effettivamente disponibili», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [docs/LEARNING.md#L1-L25](../docs/LEARNING.md#L1-L25)
   - [docs/TEACHERS.md#L1-L14](../docs/TEACHERS.md#L1-L14)
@@ -2523,6 +2520,11 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `DOC-02/criterion_03` — Manuale copre ACL, privacy e manutenzione. Le guide installabili in entrambe le lingue contengono istruzioni su ACL, privacy, backup e manutenzione, con cautele per storage ed esportazione dati. Accettazione del comportamento runtime e confronto con tutte le viste rimangono aperti.
   - [component/administrator/help/it-IT/manual.html#operations-security](../component/administrator/help/it-IT/manual.html)
   - [component/administrator/help/en-GB/manual.html#operations-security](../component/administrator/help/en-GB/manual.html)
+  - [tests/doc02-admin-manual.py#DOC-02](../tests/doc02-admin-manual.py)
+- `DOC-02/criterion_04` — Istruzioni confrontate con tutte le schermate amministrative core. Revisione statica schermata-per-schermata della candidata 1.0.0: tutte le 29 viste amministrative distribuite sono confrontate con il capitolo operativo omonimo nel manuale locale IT e EN. L’inventario dinamico e il gate verificano corrispondenza delle viste, delle due guide localizzate, degli ancoraggi e del packaging; il report DOC-02 riassume l’ambito controllato per vista. La navigazione effettiva nella UI, il confronto sul sito installato, i ruoli e l’accessibilità restano accettazione manuale Joomla non eseguita.
+  - [docs/DOC02_SCREEN_REVIEW_1.0.0.md#Matrice per schermata](../docs/DOC02_SCREEN_REVIEW_1.0.0.md)
+  - [docs/ADMIN_HELP_COVERAGE.md#DOC-05](../docs/ADMIN_HELP_COVERAGE.md)
+  - [tests/contextual-help-doc05.py#DOC-08](../tests/contextual-help-doc05.py)
   - [tests/doc02-admin-manual.py#DOC-02](../tests/doc02-admin-manual.py)
 - `DOC-03/criterion_03` — Schermate illustrative accessibili e coerenti con la UI. La PR #1082 è integrata (merge 65ddd01a60e97c4ff6ca47ecd7ce217b27399f4d) e aggiunge quattro illustrazioni SVG schematiche per catalogo, area studente, aula e profilo docente. Ogni illustrazione espone semantica immagine, titolo, descrizione e riferimenti ARIA; le guide includono alternative testuali descrittive. Il test tests/doc03-accessible-illustrations.py verifica SVG, accessibilità, assenza di script/risorse esterne e collegamento alle guide ed è incluso nel gate tools/check.py. Il deliverable illustrativo è implementato; il confronto con la UI del pacchetto Joomla installato e il walkthrough non sviluppatore restano accettazione manuale separata.
   - [docs/LEARNING.md#L67-L79](../docs/LEARNING.md#L67-L79)

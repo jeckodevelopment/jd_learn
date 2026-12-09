@@ -520,9 +520,9 @@ Test HTTP automatici su Joomla usa-e-getta: `enrollment.resume` respinge POST (4
 
 ## DOC-02 — capitoli manuale amministratore offline IT/EN (20/11/2026)
 
-**Automatico:** `python3 tests/doc02-admin-manual.py` verifica in entrambe le lingue i quattro nuovi capitoli (provider/consenso; email/scheduler; attestati; ACL/privacy/manutenzione), l'unicità degli ID e la validità degli ancoraggi. Il preflight integra il test nel packaging. La riconciliazione dei criteri documentali è separata dall'accettazione manuale.
+**Implementazione documentale:** 4/4 criteri sono coperti; la revisione statica delle 29 schermate e dei rispettivi capitoli IT/EN è registrata in `docs/DOC02_SCREEN_REVIEW_1.0.0.md`. `tests/doc02-admin-manual.py` verifica capitoli operativi, link e ancore dei manuali offline, e la matrice di revisione rispetto alle viste correnti. `tests/contextual-help-doc05.py` controlla ogni vista, pagina di aiuto localizzata e link relativo al capitolo. Il preflight include entrambi i gate; esito statico non equivale ad accettazione su Joomla.
 
-**Manuale da eseguire:** su package Joomla installato, utilizzare il pulsante **Guida** per aprire il manuale locale IT e EN; controllare indice e capitoli, collegamenti, accessibilità, schermate reali, ruolo amministratore con/ senza permessi e termini di errore. Eseguire gli scenari di consenso e riproduzione per i quattro provider con account di prova, la gestione template e coda SMTP, PDF attestati, log/retention, backup e aggiornamento con dati esistenti. Registrare esiti e build; **non eseguito**.
+**Manuale da eseguire:** su package Joomla installato, utilizzare il pulsante **Guida** in tutte le 29 viste per aprire capitolo e guida locale IT/EN; controllare indice, navigazione, accessibilità tastiera/screen reader, resa mobile e accuratezza rispetto alle schermate reali. Ripetere con amministratore autorizzato e account ACL limitato. Eseguire gli scenari di consenso e riproduzione per i quattro provider con account di prova, la gestione template e coda SMTP, PDF attestati, log/retention, backup e aggiornamento con dati esistenti. Registrare esiti e build; **non eseguito**.
 
 ## DOC-08 — copertura documentale e gate candidato 1.0.0 (20/11/2026)
 

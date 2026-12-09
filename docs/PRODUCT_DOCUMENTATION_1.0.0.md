@@ -65,9 +65,9 @@ Progettare sin d'ora lo stesso modello DOC-05/06/07 per configurazione emittenti
 
 L'[inventario documentale versionato dei flussi 1.0.0](CORE_FLOW_DOCUMENTATION_1.0.0.json) e la [procedura di verifica](DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md) collegano 21 flussi core a guide esistenti. Un controllo di build rifiuta guide scomparse o flussi mancanti; il gate `--release` resta bloccante fino alle accettazioni manuali documentate. Non confondere la copertura di documenti con la completezza editoriale/linguistica o il collaudo reale.
 
-## Consolidamento DOC-02 (20/11/2026)
+## Consolidamento DOC-02 (20/11/2026; revisione schermate 09/12/2026)
 
-Il manuale amministratore offline incluso nel pacchetto, in `component/administrator/help/it-IT/manual.html` e `component/administrator/help/en-GB/manual.html`, contiene i nuovi capitoli `operations-video`, `operations-mail`, `operations-certificates`, `operations-security` per provider, email, attestati, ACL, privacy e manutenzione. Il gate `tests/doc02-admin-manual.py` verifica la presenza di sezioni equivalenti e la validità dei collegamenti. La presenza delle guide è evidenza di implementazione documentale; rimane da collaudare la corrispondenza con tutte le 29 viste Joomla reali.
+Il manuale amministratore offline incluso nel pacchetto, in `component/administrator/help/it-IT/manual.html` e `component/administrator/help/en-GB/manual.html`, contiene i capitoli operativi per provider, email, attestati, ACL, privacy, manutenzione e recupero. La revisione statica schermata-per-schermata ha confrontato tutte le 29 viste amministrative con i capitoli localizzati e le 58 guide contestuali: matrice in [DOC02_SCREEN_REVIEW_1.0.0.md](DOC02_SCREEN_REVIEW_1.0.0.md), inventario e collegamenti in [ADMIN_HELP_COVERAGE.md](ADMIN_HELP_COVERAGE.md), gate in `tests/doc02-admin-manual.py` e `tests/contextual-help-doc05.py`. Questo completa l'implementazione documentale DOC-02. L'apertura reale delle guide, l'accuratezza sul package installato, i ruoli/ACL, accessibilità e i flussi runtime restano accettazione manuale Joomla da eseguire.
 
 ## CFG-04 — ripristino nel manuale distribuito
 
