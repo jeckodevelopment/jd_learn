@@ -1,3 +1,7 @@
+## 0.74.12-dev — Introduzione del quiz (#1368)
+
+- Editor Joomla facoltativo per l’introduzione formattata della lezione quiz, mostrata sopra «Apri il quiz».
+
 ## 0.74.11-dev — Introduzione del catalogo (#1371)
 
 - Editor Joomla facoltativo per mostrare un’introduzione formattata sotto il titolo del catalogo, per voce di menu.

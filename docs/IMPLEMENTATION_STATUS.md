@@ -1,4 +1,4 @@
-**In preparazione (#1368):** testo introduttivo del quiz prima del pulsante di apertura.
+**STU-02 — 0.74.12-dev:** il docente può aggiungere un’introduzione formattata a un quiz in bozza, visibile nell’aula prima dell’apertura del quiz.
 
 **CAT-01 — 0.74.11-dev:** la voce di menu Catalogo corsi può mostrare un testo introduttivo formattato sotto il titolo. Il collaudo manuale resta separato.
 

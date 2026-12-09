@@ -66,7 +66,7 @@ final class QuizAuthoringService
             'revision' => 1, 'required' => '1', 'threshold' => '70', 'max_attempts' => 3, 'time_minutes' => 0
                 , 'retry_minutes' => 0,
             'assessment' => 'graded', 'selection_mode' => 'fixed',
-                'feedback_policy' => 'pass_or_exhausted', 'questions' => []];
+                'feedback_policy' => 'pass_or_exhausted', 'questions' => [], 'body' => ''];
         if ($lesson) {
             $l = $this->row('lessons', $lesson);
             if ((int) $l->course_version_id !== $version || $l->kind !== 'quiz') {
@@ -86,7 +86,7 @@ final class QuizAuthoringService
                 ->from('#__jlms_quiz_questions')->where('quiz_id = :quiz')
                 ->bind(':quiz', $quizId, ParameterType::INTEGER)->order('ordering');
             $data = array_replace($data, ['lesson_id' => $lesson, 'revision' => (int) $quiz->revision,
-                'title' => $l->title,
+                'title' => $l->title, 'body' => (string) ($l->body ?? ''),
                 'module_id' => (int) $l->module_id, 'required' => (string) $l->required, 'threshold' =>
                      (string) ((int) $quiz->pass_basis_points / 100),
                 'max_attempts' => (int) $quiz->max_attempts,
@@ -156,6 +156,16 @@ final class QuizAuthoringService
             || preg_match('/[\x00-\x1f\x7f<>]/', $title)
         ) {
             throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
+        }
+        $body = null;
+        if (array_key_exists('body', $input)) {
+            if (
+                !is_string($input['body']) || strlen($input['body']) > 1048576
+                || preg_match('//u', $input['body']) !== 1
+            ) {
+                throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
+            }
+            $body = CoursePresentation::html($input['body']);
         }
         $required = self::flag($input['required'] ?? '1');
         $assessment = $input['assessment'] ?? 'graded';
@@ -249,6 +259,9 @@ final class QuizAuthoringService
                 $update = (object) ['id' => $lesson, 'title' => trim($title), 'required' => (int) $required
                     , 'revision' => (int) $l->revision + 1,
                     'modified_by' => (int) $actor->id, 'modified_at' => $now];
+                if ($body !== null) {
+                    $update->body = $body;
+                }
                 $this->db->updateObject('#__jlms_lessons', $update, 'id');
             } else {
                 $q = $this->db->createQuery()
@@ -274,7 +287,7 @@ final class QuizAuthoringService
                         substr(bin2hex(random_bytes(2)), 1),
                         bin2hex(random_bytes(6))
                     ), 'alias' => 'quiz-' . bin2hex(random_bytes(8)),
-                    'title' => trim($title), 'kind' => 'quiz', 'required' => (int) $required,
+                    'title' => trim($title), 'kind' => 'quiz', 'required' => (int) $required, 'body' => $body,
                          'ordering' => $order, 'completion_rule' => 'quiz_pass',
                     'params_json' => '{}', 'fields_snapshot_json' => '{}', 'revision' => 1,
                          'created_by' => (int) $actor->id, 'modified_by' => (int) $actor->id,
