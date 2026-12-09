@@ -74,9 +74,12 @@ def assemble(environment, observations, evidence, samples):
             raise ValueError(f"{mode}: active students exceed the population or peak sessions")
         if mode in budgets.PLATEAUS:
             proof = backend["plateaus"][mode]
-            if ((seconds, active) != (proof["continuous_seconds"], proof["active_learners_min"])
-                    or (requests, errors) != (backend["errors_by_plateau"][mode]["valid"],
-                                              backend["errors_by_plateau"][mode]["failed_or_timeout"])):
+            error_counts = backend["errors_by_plateau"][mode]
+            pairs = (
+                (seconds, proof["continuous_seconds"]), (active, proof["active_learners_min"]),
+                (requests, error_counts["valid"]), (errors, error_counts["failed_or_timeout"]),
+            )
+            if any(left is not None and right is not None and left != right for left, right in pairs):
                 raise ValueError(f"{mode}: durations, active counts or sample totals do not reconcile")
         windows[mode] = {
             **window,

@@ -56,6 +56,7 @@ meta["source"] = evidence["source"] = "measured"  # Exercise measured path with 
 assert assemble(environment, meta, evidence, samples)["assessment"] == "review_required"
 missing = copy.deepcopy(meta)
 missing["cache"]["cold_check"] = None
+missing["windows"]["peak"]["backend_requests"] = None
 missing["windows"]["peak"]["telemetry"]["db_lock_waits"] = None
 missing["providers"]["vimeo"] = "not_run"
 report = assemble(environment, missing, evidence, samples)
