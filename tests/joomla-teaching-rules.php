@@ -1093,6 +1093,58 @@ try {
     ruleExpect($error->getCode() === 409, 'CERT-H: changed document revision invalidates the preview');
 }
 
+// PERF-08: an unavailable private store delays the same persisted job with bounded backoff.
+$retryPreview = $certificateService->adminBulkPreview($actor, 'full', $certificateRootId, $certificateRootId);
+$retryJob = $certificateService->adminBulkQueue(
+    $actor,
+    'full',
+    $certificateRootId,
+    $certificateRootId,
+    $retryPreview['hash'],
+    $bulkReason,
+    bin2hex(random_bytes(16))
+);
+$permitRetryNow = static function () use ($db, $retryJob): void {
+    $db->setQuery('UPDATE #__jlms_jobs SET available_at=UTC_TIMESTAMP(6) WHERE id=' . $retryJob)->execute();
+};
+ruleExpect(rename($guardPath, $guardHold), 'PERF-08: isolate the storage guard for the retry fixture');
+try {
+    foreach ([1 => 30, 2 => 60] as $attempt => $delay) {
+        ruleExpect(
+            $certificateService->processCertificateJobs(1) === ['processed' => 0, 'failed' => 1],
+            'PERF-08: temporary storage failure keeps the target for retry'
+        );
+        $row = ruleRow('jobs', $retryJob);
+        $cursor = json_decode((string) $row->cursor_json, true, 32, JSON_THROW_ON_ERROR);
+        $seconds = (int) $db->setQuery(
+            'SELECT TIMESTAMPDIFF(SECOND,UTC_TIMESTAMP(6),available_at) FROM #__jlms_jobs WHERE id=' . $retryJob
+        )->loadResult();
+        ruleExpect(
+            $row->status === 'queued' && (int) $row->progress_done === 0 && $row->lease_token === null
+            && $cursor['attempt'] === $attempt && $seconds >= $delay - 5 && $seconds <= $delay,
+            'PERF-08: persisted retry deadline increases without advancing progress'
+        );
+        ruleExpect(
+            $certificateService->processCertificateJobs(1) === ['processed' => 0, 'failed' => 0],
+            'PERF-08: another Scheduler tick respects the retry deadline'
+        );
+        $permitRetryNow();
+    }
+} finally {
+    rename($guardHold, $guardPath);
+}
+$priorRetryRevision = (int) $renderedDocument->revision;
+$certificateService->processCertificateJobs(1);
+$renderedDocument = ruleRow('certificate_documents', (int) $historicalDocument->id);
+$storedAsset = ruleRow('assets', (int) $renderedDocument->pdf_asset_id);
+$retryStatus = $certificateService->adminBulkStatus($actor, $retryJob);
+ruleExpect(
+    $retryStatus['status'] === 'succeeded' && $retryStatus['done'] === 1
+    && $retryStatus['results'][0]['state'] === 'regenerated'
+    && (int) $renderedDocument->revision === $priorRetryRevision + 1,
+    'PERF-08: restored storage completes once with the same job and document'
+);
+
 // CERT-I: exercise a real key change in the disposable process, not ciphertext tampering.
 $siteConfig = Factory::getConfig();
 $originalSecret = (string) $siteConfig->get('secret');
@@ -1559,6 +1611,7 @@ file_put_contents(
             'original' => $original,
             'certificate_id' => $certificateRootId,
             'certificate_enrollment_id' => $oldEnrollment,
+            'pending_certificate_enrollment_id' => $newEnrollment,
             'certificate_sha256' => (string) $storedAsset->sha256,
             'previous_material_root' => $previousMaterialRoot,
         ],

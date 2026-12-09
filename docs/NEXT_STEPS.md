@@ -1,3 +1,5 @@
+**PERF-08 — collaudo in attesa:** [AC-39/73](PERF08_LONG_OPERATIONS_1.0.0.md), su Joomla effettivo con arresto/ripresa task, controllo aula/quiz e tempi dell’hosting. Nessun benchmark in CI.
+
 **PERF-06/07 — collaudo in attesa:** [AC-28/36/38](PERF06_07_CACHE_DELIVERY_1.0.0.md) su hosting, cache e provider reali, separati dalle regressioni funzionali. La campagna di carico richiede coordinamento esplicito e resta fuori dalle pipeline.
 
 **PERF-05 — collaudo in attesa:** eseguire [AC-37 e AC-52](PERF05_SAVE_CADENCE_1.0.0.md) su browser e player reali e registrare la cadenza e il recupero rete. Le prove automatiche verificano il contratto software, non il volume gestibile dall’hosting.

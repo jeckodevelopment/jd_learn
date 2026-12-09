@@ -1,3 +1,7 @@
+## 0.74.7-dev — PERF-08
+
+- Recupero PDF a lotti con budget indicativo, retry a 30/60 s e nessun doppio rendering di validazione. Il download studente libera la sessione prima della generazione del primo PDF. Nessuna modifica di schema, al perimetro report o alle pipeline.
+
 ## 0.74.6-dev — PERF-06 e PERF-07
 
 - Riusa i metadati immutabili del programma via cache Joomla, senza delegare autorizzazioni o HTML alla cache. Le risposte JD Learn sono escluse dalla cache pagine nativa.

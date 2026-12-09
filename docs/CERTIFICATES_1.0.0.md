@@ -35,6 +35,8 @@
 
 Ogni PR di implementazione: milestone `1.0.0`, elenco requisiti, sezione **Comportamenti da testare** nel sito Joomla, aggiornamento `docs/REQUIREMENTS_STATUS.csv` e testbook, changelog, guide e pacchetto verificato dopo merge. Le PR soltanto documentali non contano nella percentuale implementativa.
 
+**Operazioni lunghe (PERF-08):** [guida a Scheduler, budget e ripresa](PERF08_LONG_OPERATIONS_1.0.0.md). Il primo PDF si rende fuori dal lock della sessione Joomla; il recupero a lotti non rende una seconda volta per verificare lo snapshot. I guasti temporanei lasciano il job visibile e ritentabile.
+
 ## Prove di accettazione minime
 
 1. Corsi con attestati disabilitati e abilitati; completamento reale/non completamento; anteprima e sola consultazione.
