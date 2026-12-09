@@ -1,5 +1,7 @@
 **PERF-11 — 0.74.9-dev:** [diagnostica operativa](PERF11_OPERATIONS_HEALTH_1.0.0.md) di code e storage, riferimenti ed esiti dello Scheduler. Lettura passiva con ACL e senza dati riservati; AC-36/73 in attesa.
 
+**REL-03/04:** [guide versionate e responsabilità](REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md); collaudo e pubblicazione rimangono separati.
+
 **REL-01/02:** [dossier offline](REL_01_02_CANDIDATE_DOSSIER_1.0.0.md) associato alla candidata; collaudi e decisione finale non eseguiti.
 
 **SECDEV-07:** [evidenze di sicurezza associate alla candidata](SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md), senza rilascio o approvazione implicita.

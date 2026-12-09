@@ -75,8 +75,34 @@ with tempfile.TemporaryDirectory() as tmp:
         '--feed',feed,'--checksums',sums,'--notes',note,'--changelog',changelog,
         '--release-notes','Prima versione stabile di JD Learn','--update-changelog',update_changelog,'--output',evidence,
     ]
+    docs_zip=Path(tmp)/'JD-Learn-1.0.0-documentation.zip'
+    delivery_args=[
+        '--version','1.0.0','--commit','a'*40,'--package',archive,
+        '--release-notes','Prima versione stabile di JD Learn','--output',docs_zip,
+    ]
+    call('tools/rel_delivery.py',*delivery_args)
+    delivery_bytes=docs_zip.read_bytes()
+    call('tools/rel_delivery.py',*delivery_args)
+    assert delivery_bytes==docs_zip.read_bytes(), 'REL-03 deterministic document archive'
+    import json
+    from zipfile import ZipFile
+    with ZipFile(docs_zip) as docs_archive:
+        record=json.loads(docs_archive.read('DELIVERY-MANIFEST.json'))
+        assert record['acceptance']=='not_asserted' and record['source_commit']=='a'*40
+        assert record['package_sha256']==hashlib.sha256(archive.read_bytes()).hexdigest()
+        assert 'component/administrator/help/it-IT/manual.html' in record['sha256_by_member']
+        assert 'docs/manuals/learner.en.md' in record['sha256_by_member']
+        assert 'docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv' in record['sha256_by_member']
+        for path, digest in record['sha256_by_member'].items():
+            assert hashlib.sha256(docs_archive.read(path)).hexdigest()==digest
+    args+=['--delivery',docs_zip]
     call('tools/release_candidate_evidence.py',*args)
     call('tools/release_candidate_evidence.py',*args,'--verify')
+    signed=json.loads(evidence.read_text())
+    assert signed['documentation_sha256']==hashlib.sha256(delivery_bytes).hexdigest()
+    docs_zip.write_bytes(delivery_bytes+b'changed')
+    call('tools/release_candidate_evidence.py',*args,'--verify',expected=1)
+    docs_zip.write_bytes(delivery_bytes)
     original_xml=update_changelog.read_bytes()
     update_changelog.write_bytes(original_xml.replace(b'1.0.0',b'0.9.9'))
     call('tools/release_candidate_evidence.py',*args,'--verify',expected=1)

@@ -4734,7 +4734,7 @@
             "tools/release_changelog.py#def changelog_bytes(version, notes)",
             "tools/release_feed.py#ET.SubElement(entry,'changelogurl').text=changelog_url(args.version)",
             "tools/release_candidate_evidence.py#Joomla changelog differs from the exact version and validated release notes",
-            ".github/workflows/release.yml#Verify public ZIP and changelog URLs before promoting update feed",
+            ".github/workflows/release.yml#Verify public ZIP, changelog and documentation before promoting update feed",
             "tests/release-workflow.py#expected_changelog_url"
           ]
         }
@@ -9807,34 +9807,34 @@
         "label": "Documentazione del rilascio",
         "status": "missing",
         "evidence": [
-          "README.md",
-          "docs/RELEASE_PROCEDURE.md",
-          "docs/QA_TESTBOOK.md"
+          "docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md",
+          "docs/RELEASE_PROCEDURE.md"
         ],
         "review": {
-          "reason": "Non è stata pubblicata una candidata installabile stabile 1.0.0 con checksum e documentazione finale verificati; gli artefatti attuali sono build di sviluppo.",
+          "reason": "La preparazione senza pubblicazione e le guide sono disponibili. Resta un evento di rilascio, non una lacuna software: stabile non pubblicata o accettata.",
           "references": [
-            "README.md#L3-L17",
-            "docs/RELEASE_PROCEDURE.md#L1-L30",
-            "docs/QA_TESTBOOK.md#L1013-L1013"
+            "docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md#Indice delle guide",
+            "docs/RELEASE_PROCEDURE.md#DOC-10"
           ]
         }
       },
       {
         "id": "criterion_02",
         "label": "Consegnare ZIP installabile, checksum, changelog, guida amministrazione/autore/studente, guida personalizzazione, mappa permessi e istruzioni task/storage/provider",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "README.md",
-          "docs/IMPLEMENTATION_STATUS.md",
-          "docs/QA_TESTBOOK.md"
+          "tools/rel_delivery.py",
+          "tools/release_candidate_evidence.py",
+          "tests/release-workflow.py",
+          "docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md"
         ],
         "review": {
-          "reason": "Guide amministrative, autore e studente sono distribuite in più documenti; la consegna coordinata di tutte le guide, personalizzazione, permessi e procedure su package candidato non è stata verificata.",
+          "reason": "Archivio versionato con note e guide IT/EN verificato nell’evidenza DOC-10 e rispetto allo ZIP. La CI verifica la generazione e rifiuta modifiche; la consegna pubblica resta autorizzata a parte.",
           "references": [
-            "README.md#L29-L39",
-            "docs/IMPLEMENTATION_STATUS.md#L1-L10",
-            "docs/QA_TESTBOOK.md#L1013-L1013"
+            "tools/rel_delivery.py#build_delivery",
+            "tools/release_candidate_evidence.py#documentation_sha256",
+            "tests/release-workflow.py#REL-03 deterministic document archive",
+            "docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md#Indice delle guide"
           ]
         }
       },
@@ -9858,36 +9858,34 @@
       {
         "id": "criterion_01",
         "label": "Separazione delle responsabilità",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MANUAL_ENROLLMENT.md",
-          "docs/ENROLLMENT_ROSTER.md",
+          "docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md",
           "docs/RELEASE_SCOPE_MATRIX.md"
         ],
         "review": {
-          "reason": "Le guide separano identità Joomla, iscrizioni e fruizione in diversi flussi; il controllo di separazione di tutte le responsabilità del prodotto resta da completare sull'intero perimetro.",
+          "reason": "Confini espliciti tra Joomla, prodotto, estensione commerciale, gestore e provider. Riscontri automatici e prove sull’hosting effettivo restano distinti.",
           "references": [
-            "docs/MANUAL_ENROLLMENT.md#L3-L15",
-            "docs/ENROLLMENT_ROSTER.md#L7-L9",
-            "docs/RELEASE_SCOPE_MATRIX.md#L1-L20"
+            "docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md#Chi è responsabile di cosa",
+            "docs/RELEASE_SCOPE_MATRIX.md#perimetro approvato"
           ]
         }
       },
       {
         "id": "criterion_02",
         "label": "Prodotto: identità Joomla, livelli, fruizione, progressi, valutazione e attestati",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/LEARNING.md",
-          "docs/CERTIFICATES_1.0.0.md",
-          "docs/RELEASE_SCOPE_MATRIX.md"
+          "docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md",
+          "tests/preassignment-http.py",
+          "tests/joomla-video.php"
         ],
         "review": {
-          "reason": "Il prodotto implementa identità, livelli, fruizione, progressi, valutazioni e attestati in aree distinte; non è stata verificata la corrispondenza completa di tutte le responsabilità alla release.",
+          "reason": "L’applicazione usa gruppi correnti Joomla senza attribuirne di nuovi e mantiene l’autorità sui dati didattici; prove sintetiche disponibili e collaudo con l’estensione scelta separato.",
           "references": [
-            "docs/LEARNING.md#L17-L41",
-            "docs/CERTIFICATES_1.0.0.md#L10-L22",
-            "docs/RELEASE_SCOPE_MATRIX.md#L1-L20"
+            "docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md#Riscontri software e verifiche reali",
+            "tests/preassignment-http.py#preserve assignment, progress and native groups",
+            "tests/joomla-video.php#REL-04 unavailable provider must not issue playback"
           ]
         }
       },
@@ -9942,18 +9940,20 @@
       {
         "id": "criterion_06",
         "label": "Nessun errore esterno deve generare dati didattici falsi o aprire contenuti protetti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/QUIZ_RUNTIME.md",
-          "docs/VIDEO.md",
-          "docs/MATERIALS.md"
+          "tests/joomla-video.php",
+          "tests/joomla-smoke.php",
+          "tests/joomla-teaching-rules.php",
+          "docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md"
         ],
         "review": {
-          "reason": "I servizi di quiz, video e materiali negano accesso o progresso in errori selezionati, ma non è dimostrato che ogni errore esterno in ogni provider e servizio eviti dati falsi e aperture protette.",
+          "reason": "I percorsi core verificano che indisponibilità video, SMTP e storage non allentino accesso o alterino indebitamente progressi e attestati. Matrice reale provider e hosting ancora da collaudare.",
           "references": [
-            "docs/QUIZ_RUNTIME.md#L21-L29",
-            "docs/VIDEO.md#L23-L25",
-            "docs/MATERIALS.md#L23-L29"
+            "tests/joomla-video.php#REL-04 no progress, completion or playback session on provider failure",
+            "tests/joomla-smoke.php#controlled transport failure must persist a sanitized backoff",
+            "tests/joomla-teaching-rules.php#PERF-08: temporary storage failure keeps the target for retry",
+            "docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md#Riscontri software e verifiche reali"
           ]
         }
       }

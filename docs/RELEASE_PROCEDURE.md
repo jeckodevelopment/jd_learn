@@ -19,6 +19,14 @@ Il workflow di preparazione `publish=false` produce anche `RELEASE_CANDIDATE_EVI
 
 L'evidenza non è un'approvazione: `status=candidate_not_approved` e `manual_joomla_acceptance=not_asserted`. Gli amministratori devono comunque registrare nel testbook collaudi, compatibilità e decisione di rilascio; il record non promuove automaticamente criteri DOC-10 né pubblica la 1.0.0.
 
+## REL-03 — archivio della documentazione
+
+Il dry run unisce alla candidata lo ZIP separato delle guide. Il record DOC-10
+ne vincola nome e SHA-256. La pubblicazione approvata espone lo stesso archivio;
+prima di promuovere il feed vengono confrontati ZIP Joomla, changelog e guide.
+Vedere [indice per ruolo e procedure](REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md).
+Solo `pkg_jlms-X.Y.Z.zip` va installato in Joomla.
+
 ## Operazioni prima della prima pubblicazione
 
 - **DOC-08 / DOC-P5 (prima stabile 1.0.0):** eseguire e registrare walkthrough, revisione guide IT/EN e accettazione complessiva secondo la [matrice documentale](DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md). Il job protetto verifica `python3 tools/doc08_gate.py --release` prima di pubblicare: il solo dry-run non richiede la firma e non costituisce accettazione.

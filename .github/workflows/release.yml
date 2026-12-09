@@ -70,12 +70,16 @@ jobs:
             --output dist/jdlearn.xml --release-notes "$RELEASE_NOTES" \
             --changelog-output "dist/jdlearn-changelog-$VERSION.xml"
           sha256sum "dist/pkg_jlms-$VERSION.zip" > dist/RELEASE_SHA256SUMS.txt
+          python3 tools/rel_delivery.py \
+            --version "$VERSION" --commit "$GITHUB_SHA" --package "dist/pkg_jlms-$VERSION.zip" \
+            --release-notes "$RELEASE_NOTES" --output "dist/JD-Learn-$VERSION-documentation.zip"
           python3 tools/release_candidate_evidence.py \
             --version "$VERSION" --commit "$GITHUB_SHA" \
             --package "dist/pkg_jlms-$VERSION.zip" --feed dist/jdlearn.xml \
             --checksums dist/RELEASE_SHA256SUMS.txt --update-changelog "dist/jdlearn-changelog-$VERSION.xml" \
             --notes docs/RELEASE_NOTES_CANDIDATE_1.0.0.md --changelog CHANGELOG.md \
             --release-notes "$RELEASE_NOTES" \
+            --delivery "dist/JD-Learn-$VERSION-documentation.zip" \
             --output dist/RELEASE_CANDIDATE_EVIDENCE.json
           python3 -m compileall -q tools/release_feed.py tools/publish_update_feed_ftps.py
           python3 tests/ftps-publish.py
@@ -88,6 +92,7 @@ jobs:
             dist/pkg_jlms-${{ inputs.version }}.zip
             dist/RELEASE_SHA256SUMS.txt
             dist/RELEASE_CANDIDATE_EVIDENCE.json
+            dist/JD-Learn-${{ inputs.version }}-documentation.zip
             dist/jdlearn.xml
             dist/jdlearn-changelog-${{ inputs.version }}.xml
           if-no-files-found: error
@@ -132,6 +137,7 @@ jobs:
             --checksums dist/RELEASE_SHA256SUMS.txt --update-changelog "dist/jdlearn-changelog-$VERSION.xml" \
             --notes docs/RELEASE_NOTES_CANDIDATE_1.0.0.md --changelog CHANGELOG.md \
             --release-notes "$RELEASE_NOTES" \
+            --delivery "dist/JD-Learn-$VERSION-documentation.zip" \
             --output dist/RELEASE_CANDIDATE_EVIDENCE.json --verify
           python3 - <<'PY'
           import os,zipfile,xml.etree.ElementTree as E
@@ -160,9 +166,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh release create "v$VERSION" "dist/pkg_jlms-$VERSION.zip" dist/RELEASE_SHA256SUMS.txt \
-            "dist/jdlearn-changelog-$VERSION.xml" \
+            "dist/jdlearn-changelog-$VERSION.xml" "dist/JD-Learn-$VERSION-documentation.zip" \
             --target "$GITHUB_SHA" --title "JD Learn $VERSION" --notes "$NOTES"
-      - name: Verify public ZIP and changelog URLs before promoting update feed
+      - name: Verify public ZIP, changelog and documentation before promoting update feed
         env:
           VERSION: ${{ inputs.version }}
         run: |
@@ -180,6 +186,11 @@ jobs:
           with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'JD-Learn-release-verification'}),timeout=60) as r:
               assert r.status==200
               assert r.read()==open(f'dist/{name}','rb').read(), 'public changelog differs from candidate'
+          name=f'JD-Learn-{v}-documentation.zip'
+          url=f'https://github.com/jeckodevelopment/jd_learn/releases/download/v{v}/{name}'
+          with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'JD-Learn-release-verification'}),timeout=60) as r:
+              assert r.status==200
+              assert r.read()==open(f'dist/{name}','rb').read(), 'public documentation differs from candidate'
           PY
       - name: Publish update feed using verified explicit FTPS
         env:

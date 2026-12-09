@@ -1,3 +1,5 @@
+**REL-03/04 — strumenti completati:** [consegna e responsabilità](REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md). Collaudare e deliberare separatamente sulla candidata; nessuna pubblicazione avviata.
+
 **REL-01/02 — strumenti completati:** [dossier della candidata](REL_01_02_CANDIDATE_DOSSIER_1.0.0.md). Registrare gli esiti reali del testbook; benchmark da concordare, separato da CI e rilascio.
 
 **SECDEV-07 — riesame effettivo in attesa:** [controllo software della candidata](SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md) nel gate SEC-P5 esistente. Raccogliere AC-116, advisory e assessment indipendente prima del GO.
