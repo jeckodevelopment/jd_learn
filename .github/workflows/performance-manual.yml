@@ -54,12 +54,19 @@ jobs:
         run: |
           test "$CONFIRMATION" = "RUN DISPOSABLE JD LEARN LOAD"
           test "$CANDIDATE_COMMIT" = "$GITHUB_SHA"
+      - name: Install Git before checkout so the build can read the candidate date
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends git ca-certificates
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Verify the exact candidate and its build metadata
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -n "$(git log -1 --format=%cs)"
       - name: Install runtime dependencies
         run: |
-          apt-get update -qq
           apt-get install -y --no-install-recommends python3 curl unzip openssl libpng-dev libjpeg62-turbo-dev libonig-dev libxml2-dev libzip-dev libsqlite3-dev
           docker-php-ext-configure gd --with-jpeg
           docker-php-ext-install -j2 pdo_mysql mysqli gd mbstring dom simplexml zip
