@@ -5283,32 +5283,38 @@
       {
         "id": "latency_budget",
         "label": "p95 HTTP pagine/progressi/quiz entro i limiti su ambiente di riferimento",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md",
-          "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md"
+          "docs/PERF03_RESPONSE_BUDGET_1.0.0.md",
+          "tools/perf03_report.py",
+          "tests/perf03-report.py"
         ],
         "review": {
-          "reason": "I limiti p95 sono specificati per le tre classi di richieste. Serve il report di misurazione end-to-end su ambiente di riferimento.",
+          "reason": "Il valutatore offline calcola p50/p95/p99 per operazione e plateau con i limiti concordati e distingue latenza backend da client/provider. Testati confini e prove incomplete su fixture; latenza del sito reale non misurata.",
           "references": [
-            "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Soglie p95",
-            "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-03 — Budget di risposta"
+            "docs/PERF03_RESPONSE_BUDGET_1.0.0.md#Budget e insieme misurato",
+            "tools/perf03_report.py#LIMITS =",
+            "tests/perf03-report.py#Nearest rank"
           ]
         }
       },
       {
         "id": "error_rate",
         "label": "Tasso errori e saturazione misurati e riproducibili",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md",
-          "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md"
+          "docs/PERF03_RESPONSE_BUDGET_1.0.0.md",
+          "docs/PERF03_EVIDENCE_TEMPLATE.json",
+          "tools/perf03_report.py",
+          "tests/perf03-report.py"
         ],
         "review": {
-          "reason": "Il disegno definisce soglie di errore e integrità dei dati. Il tasso effettivo e la saturazione richiedono una prova ripetibile sotto carico.",
+          "reason": "Il report tiene insieme errori inattesi e timeout con soglia stretta sotto 1%, separa i dinieghi attesi, richiede evidenze di integrità e registra la saturazione osservata o assente entro il tetto. Provati i confini con input sintetici, non il tasso/saturazione reali: AC-36 in attesa.",
           "references": [
-            "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Soglie p95",
-            "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-10 — Ambiente e prova"
+            "docs/PERF03_RESPONSE_BUDGET_1.0.0.md#Dati di ingresso",
+            "docs/PERF03_EVIDENCE_TEMPLATE.json#saturation",
+            "tools/perf03_report.py#def errors",
+            "tests/perf03-report.py#1/100 valid requests"
           ]
         }
       }

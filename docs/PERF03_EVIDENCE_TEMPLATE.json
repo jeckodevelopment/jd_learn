@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source": "synthetic_fixture",
+  "candidate_commit": null,
+  "site_region": null,
+  "probe_region": null,
+  "plateaus": {
+    "sustained": {"continuous_seconds": null, "active_learners_min": null},
+    "peak": {"continuous_seconds": null, "active_learners_min": null}
+  },
+  "integrity": {
+    "confirmed_lost": {"checked": null, "findings": null},
+    "confirmed_duplicate": {"checked": null, "findings": null},
+    "cross_user_exposure": {"checked": null, "findings": null}
+  },
+  "saturation": {"state": "not_tested", "active_learners": null, "limiting_resource": null}
+}

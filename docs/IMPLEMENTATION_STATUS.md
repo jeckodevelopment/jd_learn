@@ -1,3 +1,5 @@
+**PERF-03 — 0.74.3-dev invariata:** [valutatore offline](PERF03_RESPONSE_BUDGET_1.0.0.md) di p95, tasso errori, esiti di integrità e saturazione documentata, con input sintetici. Nessun benchmark avviato; dati effettivi e AC-36 manuale in attesa.
+
 **PERF-02 — 0.74.3-dev invariata:** [modello e generatore offline](PERF02_WORKLOAD_1.0.0.md), 10.000 account sintetici, 500 corsi e 100.000 iscrizioni con storico, mix di attori e prove concentrate definite. Nessun import Joomla o benchmark; AC-36 separato e in attesa.
 
 **PERF-01 — 0.74.3-dev invariata:** [profilo di carico](PERF01_LOAD_PROFILE_1.0.0.md) versionato e validatore offline della scheda ambiente. Obiettivi e fasi formalizzati, non misurati; benchmark AC-36 in attesa e fuori dalle pipeline.

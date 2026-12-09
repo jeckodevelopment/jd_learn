@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **786**.
+- Implementati: **788**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **42**.
+- Esaminati con esito non verificabile: **40**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -103,12 +103,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `PERF-03/latency_budget` — p95 HTTP pagine/progressi/quiz entro i limiti su ambiente di riferimento. I limiti p95 sono specificati per le tre classi di richieste. Serve il report di misurazione end-to-end su ambiente di riferimento.
-  - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Soglie p95](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-03 — Budget di risposta](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
-- `PERF-03/error_rate` — Tasso errori e saturazione misurati e riproducibili. Il disegno definisce soglie di errore e integrità dei dati. Il tasso effettivo e la saturazione richiedono una prova ripetibile sotto carico.
-  - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Soglie p95](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-10 — Ambiente e prova](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
 - `PERF-04/db_plan` — EXPLAIN, verifica indici N+1 e piani query a volume reale. Lo schema e i test di integrazione coprono il database operativo. Il requisito aggiunge piani EXPLAIN e verifica a volume reale, che richiedono dataset e misurazioni dedicati.
   - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-04](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
   - [component/administrator/sql/install.mysql.utf8mb4.sql#ENGINE=InnoDB](../component/administrator/sql/install.mysql.utf8mb4.sql)
@@ -1058,6 +1052,15 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/PERF02_WORKLOAD_1.0.0.md#Le quote valgono](../docs/PERF02_WORKLOAD_1.0.0.md)
   - [tools/perf02_fixture.py#def actors](../tools/perf02_fixture.py)
   - [tests/perf02-fixture.py#COUNT(DISTINCT learner_id)](../tests/perf02-fixture.py)
+- `PERF-03/latency_budget` — p95 HTTP pagine/progressi/quiz entro i limiti su ambiente di riferimento. Il valutatore offline calcola p50/p95/p99 per operazione e plateau con i limiti concordati e distingue latenza backend da client/provider. Testati confini e prove incomplete su fixture; latenza del sito reale non misurata.
+  - [docs/PERF03_RESPONSE_BUDGET_1.0.0.md#Budget e insieme misurato](../docs/PERF03_RESPONSE_BUDGET_1.0.0.md)
+  - [tools/perf03_report.py#LIMITS =](../tools/perf03_report.py)
+  - [tests/perf03-report.py#Nearest rank](../tests/perf03-report.py)
+- `PERF-03/error_rate` — Tasso errori e saturazione misurati e riproducibili. Il report tiene insieme errori inattesi e timeout con soglia stretta sotto 1%, separa i dinieghi attesi, richiede evidenze di integrità e registra la saturazione osservata o assente entro il tetto. Provati i confini con input sintetici, non il tasso/saturazione reali: AC-36 in attesa.
+  - [docs/PERF03_RESPONSE_BUDGET_1.0.0.md#Dati di ingresso](../docs/PERF03_RESPONSE_BUDGET_1.0.0.md)
+  - [docs/PERF03_EVIDENCE_TEMPLATE.json#saturation](../docs/PERF03_EVIDENCE_TEMPLATE.json)
+  - [tools/perf03_report.py#def errors](../tools/perf03_report.py)
+  - [tests/perf03-report.py#1/100 valid requests](../tests/perf03-report.py)
 - `QUI-02/admin_list` — Lista banca domande distinta dal form, coerente con pattern articoli Joomla. Il backend dispone di una vista Questionbank con lista paginata e di un form Question separato. L’elenco autorizza le righe e determina le azioni consentite.
   - [component/administrator/src/Model/QuestionbankModel.php#function](../component/administrator/src/Model/QuestionbankModel.php)
   - [component/administrator/src/Model/QuestionModel.php#function](../component/administrator/src/Model/QuestionModel.php)
