@@ -1,5 +1,6 @@
 """Native Joomla question/quiz forms, subform filtering, CSRF and private answer-key boundaries."""
 from pathlib import Path
+from html import unescape
 from html.parser import HTMLParser
 from urllib.request import build_opener,HTTPCookieProcessor,Request
 from urllib.error import HTTPError
@@ -106,9 +107,12 @@ try:
  quiz='/administrator/index.php?option=com_jlms&view=quiz&id='+str(f['course_id'])+'&version_id='+str(f['version_id'])+'&lesson_id='+str(f['lesson_id'])
  u,form=form_page(quiz,'jlms-quiz-form');fields={k:v for k,v in form['fields'].items()if'questions'not in k}
  fields|={'jform[title]':'Quiz HTTP edit','jform[module_id]':f['module_id'],'jform[required]':'1','jform[assessment]':'graded','jform[threshold]':'70','jform[max_attempts]':'3','jform[time_minutes]':'0','jform[retry_minutes]':'0','jform[selection_mode]':'fixed','jform[feedback_policy]':'pass_or_exhausted','jform[shuffle_questions]':'0','jform[shuffle_options]':'0','jform[questions][item0][revision_id]':f['first_revision'],'jform[questions][item0][points]':'3'}
+ fields['jform[body]']='<p>HTTP <strong>quiz introduction</strong> content.</p>'
  request(admin,'/administrator/index.php?option=com_jlms&task=quiz.save',expected=405)
  bad={k:v for k,v in fields.items()if not re.fullmatch('[a-f0-9]{32}',k)};request(admin,urljoin(u,form['action']),fields=bad,expected=403)
  _,b,_=request(admin,urljoin(u,form['action']),fields=fields);expect('Quiz HTTP edit'in b.decode(),'native quiz subform and config saved')
+ expect('name="jform[body]"' in b.decode() and '<strong>quiz introduction</strong>' in unescape(b.decode()),
+        'native quiz editor round-trips formatted introduction')
  request(admin,urljoin(u,form['action']),fields=fields,expected=409)
  _,outline,_=request(admin,'/administrator/index.php?option=com_jlms&view=curriculum&id='+str(f['course_id'])+'&version_id='+str(f['version_id']))
  expect('view=quiz'in outline.decode()and'Quiz HTTP edit'in outline.decode(),'curriculum links to dedicated quiz editor')

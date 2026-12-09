@@ -63,3 +63,7 @@ Nessuna domanda o spiegazione viene aggiunta al catalogo pubblico o al GET dello
 Test dominio sui tre formati, insiemi esatti, opzioni/ID/punti e hash. Test su Joomla/database per asset/categorie, revisioni immutabili, checkout/checkin, autorizzazioni per oggetto, composizione, estrazioni e cancellazione controllata. Test HTTP su form/subform reali, CSRF, confini delle risposte corrette, conflitti e navigazione dal programma. Upgrade dalla0.8 con conservazione delle revisioni e dei quiz in bozza.
 
 Restano: pubblicazione/snapshot del pool, tentativi atomici e riproducibili, autosave e timer server, consegna idempotente, risultati/miglior tentativo, tempi aggiuntivi, rivalutazioni, reporting, integrazioni privacy/actionlog, audit, accessibilità e carico. Questo documento descrive il perimetro implementato; non sostituisce i criteri completi di accettazione.
+
+### Testo introduttivo
+
+Durante la modifica di un quiz in bozza puoi compilare **Testo introduttivo** con l’editor Joomla. In aula, quando la lezione è disponibile, il testo compare sopra **Inizia il quiz**. Il contenuto fa parte della versione del corso e non apre un tentativo. Lascia il campo vuoto se non vuoi mostrare un’introduzione.

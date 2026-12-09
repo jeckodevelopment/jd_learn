@@ -168,7 +168,9 @@ $base = ['lesson_id' => 0,'revision' => 1,'module_id' => $module,'title' => 'Gra
     'retry_minutes' => '1','selection_mode' => 'random','draw_count' => '2','shuffle_questions' => '1',
     'shuffle_options' => '1','feedback_policy' => 'pass_or_exhausted','questions' => [['revision_id' =>
      $bank['first_revision'],'points' => '3'],['revision_id' => $bank['other_revision'],'points' => '2']]];
-$lesson = $quizzes->save($actor, $scope() + $base);
+$lesson = $quizzes->save($actor, $scope() + $base + [
+    'body' => '<p>Read the <strong>quiz instructions</strong> before you begin.</p>',
+]);
 $practice = $quizzes->save($actor, $scope() + array_replace($base, ['title' => 'Practice quiz','required' => '0'
     ,'assessment' => 'practice','threshold' => '0','feedback_policy' => 'after_submit','max_attempts' => '1'
     ,'retry_minutes' => '0']));

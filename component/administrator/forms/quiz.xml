@@ -2,6 +2,8 @@
 <form addfieldprefix="Jlms\Component\Jlms\Administrator\Field"><fieldset name="details">
  <field name="course_id" type="hidden" filter="integer" /><field name="version_id" type="hidden" filter="integer" /><field name="expected_version_revision" type="hidden" filter="integer" /><field name="lesson_id" type="hidden" default="0" filter="integer" /><field name="revision" type="hidden" default="1" filter="integer" />
  <field name="title" type="text" label="JGLOBAL_TITLE" maxlength="255" required="true" filter="string" />
+ <field name="body" type="editor" label="COM_JLMS_QUIZ_INTRO" description="COM_JLMS_QUIZ_INTRO_HELP"
+   buttons="false" height="180" filter="\Joomla\CMS\Component\ComponentHelper::filterText" />
  <field name="module_id" type="list" label="COM_JLMS_MODULE" required="true" filter="integer" />
  <field name="required_lesson_ids" description="COM_JLMS_DOC06_QUIZ_REQUIRED_LESSON_IDS" type="list" label="COM_JLMS_LESSON_PREREQUISITES" multiple="true" size="6" filter="array" />
  <field name="required" description="COM_JLMS_DOC06_QUIZ_REQUIRED" type="radio" layout="joomla.form.field.radio.switcher" label="COM_JLMS_LESSON_REQUIRED" default="1" filter="string"><option value="0">JNO</option><option value="1">JYES</option></field>

@@ -524,10 +524,15 @@ quizExpect(
 // Dedicated draft removal removes configuration and links, preserving immutable bank revisions.
 $temporary = $quizzes->save($actor, array_replace($input, $scope(), [
     "title" => "Temporary quiz",
+    "body" => "<p><strong>Quiz introduction</strong> before the attempt.</p>",
     "required_lesson_ids" => [$lesson],
 ]));
 $temporaryData = $quizzes->editor($actor, $course, $version, $temporary)["data"];
 quizExpect($temporaryData["required_lesson_ids"] === [$lesson], "EDGE-03: quiz reloads selected prerequisite");
+quizExpect(
+    $temporaryData["body"] === "<p><strong>Quiz introduction</strong> before the attempt.</p>",
+    "quiz introduction is saved and reloaded as formatted text",
+);
 $versionBeforeCycle = $scope()["expected_version_revision"];
 quizReject(
     fn() => $quizzes->save($actor, array_replace($input, $scope(), [
@@ -565,6 +570,13 @@ quizExpect(
     $quizzes->editor($actor, $course, $version, $temporary)["data"]["required_lesson_ids"] === [],
     "EDGE-03: explicit empty quiz selection clears persisted prerequisites",
 );
+$reopened = $quizzes->editor($actor, $course, $version, $temporary)["data"];
+quizExpect($reopened["body"] === $temporaryData["body"], "omitted quiz introduction is retained");
+$quizzes->save($actor, array_replace($input, $scope(), [
+    "lesson_id" => $temporary, "revision" => $reopened["revision"],
+    "title" => "Temporary quiz", "body" => "",
+]));
+quizExpect($quizzes->editor($actor, $course, $version, $temporary)["data"]["body"] === "", "quiz intro clears");
 $quizzes->delete($actor, $course, $version, $temporary, $scope()["expected_version_revision"]);
 quizExpect(
     !(int) $db->setQuery("SELECT COUNT(*) FROM #__jlms_lessons WHERE id=" . $temporary)->loadResult(),

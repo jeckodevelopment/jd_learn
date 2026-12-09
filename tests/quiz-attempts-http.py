@@ -110,6 +110,9 @@ def check_quiz_routes(student,attempt_id=None):
       and params.get('id')==[enrollment],'non-SEF preserves originating menu: '+url)
    classroom='/index.php?option=com_jlms&view=classroom&id='+enrollment+'&lesson_id='+lesson+'&Itemid='+str(menu_id)
    classroom_url,html=request(student,classroom)
+   intro='<strong>quiz instructions</strong>'
+   expect(intro in html and html.index(intro)<html.index('id="jlms-lesson-quiz"'),
+    'formatted quiz intro displays above the classroom CTA')
    quiz_link=next(a['href'] for a in Page(html).links if a.get('id')=='jlms-lesson-quiz')
    quiz_url=urljoin(classroom_url,quiz_link)
    check_route(quiz_url,'quiz')
