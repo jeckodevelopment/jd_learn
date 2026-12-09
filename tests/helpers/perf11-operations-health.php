@@ -67,8 +67,10 @@ function perf11OperationsHealth(DatabaseInterface $db): void
         }
         $before = [$health->mail(), $health->certificates()];
         foreach ($before as $position => $projection) {
-            $expected = array_map(static fn (int $n): int => min(OperationsHealth::CEILING + 1, $n + 1),
-                $baseline[$position]);
+            $expected = array_map(
+                static fn (int $n): int => min(OperationsHealth::CEILING + 1, $n + 1),
+                $baseline[$position]
+            );
             if ($projection !== $expected) {
                 throw new RuntimeException('PERF-11: wrong active, expired, deferred or recent-failure projection');
             }
