@@ -12,7 +12,7 @@ export JLMS_PERF_NONCE="$(openssl rand -hex 16)"
 export JLMS_PERF_PASSWORD="$(openssl rand -hex 24)"
 printf '%s\n' "$JLMS_PERF_NONCE" > "$work/isolated-marker"
 printf 'JLMS_PERF_NONCE=%s\nJLMS_PERF_PASSWORD=%s\n' "$JLMS_PERF_NONCE" "$JLMS_PERF_PASSWORD" > "$work/runner.env"
-curl --fail --location --retry 3 --retry-all-errors --output "$work/joomla.zip"   'https://downloads.joomla.org/cms/joomla6/6-2-1/Joomla_6-2-1-Stable-Full_Package.zip?format=zip'   || curl --fail --location --retry 3 --retry-all-errors --output "$work/joomla.zip"   'https://github.com/joomla/joomla-cms/releases/download/6.2.1/Joomla_6-2-1-Stable-Full_Package.zip'
+curl --fail --location --retry 3 --retry-all-errors --output "$work/joomla.zip"   'https://downloads.joomla.org/cms/joomla6/6-2-1/Joomla_6-2-1-Stable-Full_Package.zip?format=zip'   || curl --fail --location --retry 3 --retry-all-errors --output "$work/joomla.zip"   'https://github.com/joomla/joomla-cms/releases/download/6.2.1/Joomla_6.2.1-Stable-Full_Package.zip'
 printf '1587c4ec74131ac4cbcf44bce20af22f364486c4169d5c569fb53cf8029c169c  %s\n' "$work/joomla.zip" | sha256sum -c
 unzip -q "$work/joomla.zip" -d "$work/joomla"
 php "$work/joomla/installation/joomla.php" install --site-name="JD Learn disposable performance"   --admin-user="Disposable Operator" --admin-username=perfoperator --admin-password="$(openssl rand -hex 24)Aa1"   --admin-email=operator@jdlearn.invalid --db-type=mysqli --db-host=db --db-user="$JLMS_TEST_USER"   --db-pass="$JLMS_TEST_PASSWORD" --db-name=jlms_perf --db-prefix=joomla_ --db-encryption=0   --public-folder="" --no-interaction
