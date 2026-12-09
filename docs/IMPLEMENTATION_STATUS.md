@@ -1,3 +1,5 @@
+**DOC-08 / DOC-09 — 0.74.3-dev invariata:** [matrice](DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md) con 27 flussi e guide backend IT/EN, gate protetto prima della pubblicazione stabile 1.0.0 e [runbook](TROUBLESHOOTING.md) IT/EN per diagnosi e ripristino. Completati 3/3 e 4/4 criteri implementativi; DOC-P5 e collaudo reale restano in attesa.
+
 **DOC-06 — 0.74.3-dev:** [aiuti contestuali IT/EN](DOC06_FIELD_HELP_1.0.0.md) per campi e azioni non ovvie, verifica automatica dell’inventario e dei limiti campionati; 3/3 criteri implementativi. Accettazione Joomla separata e non eseguita.
 
 **DOC-04 — 0.74.2-dev invariata:** [riferimento tecnico](TECHNICAL_REFERENCE_1.0.0.md) allineato a 12 ZIP del package e 23 servizi Joomla, gate anti-drift e procedure verificabili; 4/4 criteri software. Collaudo Joomla separato, ancora in attesa.

@@ -21,6 +21,8 @@ L'evidenza non è un'approvazione: `status=candidate_not_approved` e `manual_joo
 
 ## Operazioni prima della prima pubblicazione
 
+- **DOC-08 / DOC-P5 (prima stabile 1.0.0):** eseguire e registrare walkthrough, revisione guide IT/EN e accettazione complessiva secondo la [matrice documentale](DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md). Il job protetto verifica `python3 tools/doc08_gate.py --release` prima di pubblicare: il solo dry-run non richiede la firma e non costituisce accettazione.
+
 1. Validare la compatibilità della release con la matrice Joomla/PHP approvata; attualmente il generatore usa **Joomla 6.x e PHP minimo 8.3** come default tecnico da verificare rispetto ai target effettivi. Se serve una matrice diversa modificarla esplicitamente, non aumentare arbitrariamente il supporto.
 2. Preparare il percorso HTTPS pubblico `https://www.jeckodevelopment.com/updates/jdlearn.xml`, con directory FTPS remota **già creata**, configurazione del server web Apache/LiteSpeed standard e corretta esposizione di XML statico.
 3. Configurare in GitHub **Settings → Environments → jdlearn-release-production**: required reviewers, restrizione alla branch `main`, protezione dagli accessi non autorizzati. **Senza protezioni di environment il flag publish=true comporta la pubblicazione reale**.

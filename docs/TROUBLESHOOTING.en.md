@@ -80,4 +80,15 @@ Include the JD Learn, Joomla, PHP and database versions; test account role and l
 
 ## Scenarios and verification status
 
-SMTP, video provider, storage/ACL and CI scenarios are mapped in the [DOC-09 testbook](QA_TESTBOOK.md#doc-09--troubleshooting-e-faq). The instructions are supported by the linked operational guides; testing against the candidate Joomla/SMTP/real-provider messages and logs remains pending and must be recorded before DOC-09 criteria can be declared verified.
+SMTP, video provider, storage/ACL and CI scenarios are mapped in the [DOC-09 testbook](QA_TESTBOOK.md#doc-09--troubleshooting-e-faq). The instructions are supported by the linked operational guides; testing against the candidate Joomla/SMTP/real-provider messages and logs remains pending and must be recorded before DOC-09 manual acceptance can be recorded as passed.
+
+## Repeatable checks
+
+Use a restorable clone with a **synthetic** course, lessons, assets and accounts. Do not disconnect production services. Repeat each check in the profile language and record healthy and degraded results separately.
+
+| Case | Reproduction and diagnosis | Restore and verify |
+|---|---|---|
+| **DOC09-SMTP** | Using a test transport, generate one new notification to a test mailbox; compare Scheduler, queue category and SMTP acceptance. On a clone, temporarily choose a port with no listener and generate a different test notification; contrast it with an invalid template in the test language. Do not retry an uncertain delivery. | Restore the original transport and template. Verify a fresh isolated send is accepted once and the previous error remains traceable. [Mail template contract](../tests/mail-template-variables.php). |
+| **DOC09-VIDEO** | With consent denied, open a test lesson for YouTube, Vimeo and Stream and check no provider requests start. Grant consent and use authorised content, then compare with a disabled provider or malformed reference. For HTML5, use a protected MP4 and compare authorised with unauthorised accounts. | Restore plugin and consent settings. Verify playback, duration and server-confirmed completion separately. [Provider regression](../tests/joomla-provider-lifecycle.php), [duration regression](../tests/joomla-video-duration.php). |
+| **DOC09-STORAGE-ACL** | With scanning required on the clone, use an unavailable test socket and upload a small, harmless, allowed file. It must remain unavailable. For a separate, ready asset, compare two profiles and revoke the test profile's access; retry in the existing and a fresh session. | Restore only the test socket and repeat with a fresh test file. The authorised profile can download; the revoked profile cannot. Keep the asset private. [Material HTTP regression](../tests/materials-http.py), [ACL matrix](../tests/acl-det-04-matrix.py). |
+| **DOC09-CI** | Review existing failed, cancelled and skipped runs or use local planner fixtures. Record SHA, base, the first useful error and missing jobs. In a test upgrade distinguish the wrapper archive from the inner Joomla package. | After a fix use only the run for the actual head and base. Verify the required PHP 8.3/8.4 × MySQL 8.4/MariaDB 10.6 jobs, Chromium, preflight and CSV before merge. [Planner test](../tests/ci-plan.py), [package test](../tests/release-workflow.py). |

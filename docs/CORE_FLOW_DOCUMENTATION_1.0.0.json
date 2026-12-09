@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "version": "1.0.0",
   "description": "DOC-08: elenco vincolante dei flussi core del pacchetto; guide esistenti e stato di accettazione per release candidate, distinto da implementazione e test statici.",
   "release_acceptance": "pending",
@@ -7,8 +7,8 @@
     {
       "id": "installation_upgrade",
       "title": "Installazione, aggiornamento e rollback",
-      "guide": "docs/RELEASE_PROCEDURE.md",
-      "requirement": "REL-01",
+      "guide": "docs/INSTALLATION.md",
+      "requirement": "DOC-01",
       "guide_review": "mapped",
       "manual_acceptance": "pending",
       "evidence": null
@@ -17,7 +17,7 @@
       "id": "course_editing",
       "title": "Editor, revisioni e salvataggio corsi",
       "guide": "docs/COURSE_EDITOR.md",
-      "requirement": "COURSE-01",
+      "requirement": "AUT-01",
       "guide_review": "mapped",
       "manual_acceptance": "pending",
       "evidence": null
@@ -26,7 +26,7 @@
       "id": "programme_lessons",
       "title": "Programma, lezioni e prerequisiti",
       "guide": "docs/COURSE_EDITOR.md",
-      "requirement": "LESSON-01",
+      "requirement": "LES-01",
       "guide_review": "mapped",
       "manual_acceptance": "pending",
       "evidence": null
@@ -34,8 +34,8 @@
     {
       "id": "course_publication",
       "title": "Pubblicazione e impatto delle modifiche",
-      "guide": "docs/COURSE_EDITOR.md",
-      "requirement": "COURSE-01",
+      "guide": "docs/PUBLICATION.md",
+      "requirement": "AUT-03",
       "guide_review": "mapped",
       "manual_acceptance": "pending",
       "evidence": null
@@ -43,8 +43,8 @@
     {
       "id": "catalogue_search",
       "title": "Catalogo e accesso corsi",
-      "guide": "docs/FRONTEND_CSS.md",
-      "requirement": "UI-07",
+      "guide": "docs/manuals/learner.it.md",
+      "requirement": "CAT-01",
       "guide_review": "mapped",
       "manual_acceptance": "pending",
       "evidence": null
@@ -52,8 +52,8 @@
     {
       "id": "pathways",
       "title": "Percorsi formativi e stato dello studente",
-      "guide": "docs/LEARNING.md",
-      "requirement": "PBASE-02",
+      "guide": "component/administrator/docs/PATHWAYS.md",
+      "requirement": "CAT-03",
       "guide_review": "mapped",
       "manual_acceptance": "pending",
       "evidence": null
@@ -62,7 +62,7 @@
       "id": "student_progress",
       "title": "Avvio lezioni, progressi e completamento",
       "guide": "docs/LEARNING.md",
-      "requirement": "PBASE-02",
+      "requirement": "PRO-01",
       "guide_review": "mapped",
       "manual_acceptance": "pending",
       "evidence": null
@@ -71,7 +71,7 @@
       "id": "enrolments",
       "title": "Iscrizioni, autorizzazioni e roster",
       "guide": "docs/ENROLLMENT_ROSTER.md",
-      "requirement": "ENROLL-01",
+      "requirement": "ISC-01",
       "guide_review": "mapped",
       "manual_acceptance": "pending",
       "evidence": null
@@ -152,7 +152,7 @@
       "id": "course_archive",
       "title": "Archiviazione e dipendenze",
       "guide": "docs/DOC07_SAFE_OPERATIONS_1.0.0.md",
-      "requirement": "DOC-07",
+      "requirement": "LCM-01",
       "guide_review": "mapped",
       "manual_acceptance": "pending",
       "evidence": null
@@ -160,8 +160,8 @@
     {
       "id": "administration_acl",
       "title": "Permessi e azioni critiche",
-      "guide": "docs/DOC07_SAFE_OPERATIONS_1.0.0.md",
-      "requirement": "DOC-07",
+      "guide": "docs/EDITOR_PERMISSIONS.md",
+      "requirement": "ACL-DET-01",
       "guide_review": "mapped",
       "manual_acceptance": "pending",
       "evidence": null
@@ -169,7 +169,7 @@
     {
       "id": "dashboard",
       "title": "Dashboard e strumenti di configurazione",
-      "guide": "component/administrator/docs/README.md",
+      "guide": "component/administrator/docs/ADMIN_DASHBOARD.md",
       "requirement": "DOC-05",
       "guide_review": "mapped",
       "manual_acceptance": "pending",
@@ -192,6 +192,70 @@
       "guide_review": "mapped",
       "manual_acceptance": "pending",
       "evidence": null
+    },
+    {
+      "id": "quiz_authoring",
+      "title": "Banca domande e preparazione delle verifiche",
+      "requirement": "QUI-02",
+      "guide": "docs/QUIZ_AUTHORING.md",
+      "guide_review": "mapped",
+      "manual_acceptance": "pending",
+      "evidence": null
+    },
+    {
+      "id": "quiz_attempts",
+      "title": "Tentativo di base ed esito del quiz nel progresso del corso",
+      "requirement": "PRO-01",
+      "guide": "docs/QUIZ_RUNTIME.md",
+      "guide_review": "mapped",
+      "manual_acceptance": "pending",
+      "evidence": null
+    },
+    {
+      "id": "materials",
+      "title": "Caricamento, protezione e scaricamento materiali",
+      "requirement": "MAT-01",
+      "guide": "docs/MATERIALS.md",
+      "guide_review": "mapped",
+      "manual_acceptance": "pending",
+      "evidence": null
+    },
+    {
+      "id": "teachers",
+      "title": "Profili docenti, pubblicazione e collegamento contatti",
+      "requirement": "CORE-10",
+      "guide": "docs/TEACHERS.md",
+      "guide_review": "mapped",
+      "manual_acceptance": "pending",
+      "evidence": null
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy, conservazione e interventi sui dati",
+      "requirement": "PRI-01",
+      "guide": "docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md",
+      "guide_review": "mapped",
+      "manual_acceptance": "pending",
+      "evidence": null
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Diagnosi e FAQ per le procedure operative",
+      "requirement": "DOC-09",
+      "guide": "docs/TROUBLESHOOTING.md",
+      "guide_review": "mapped",
+      "manual_acceptance": "pending",
+      "evidence": null
     }
-  ]
+  ],
+  "release_evidence": null,
+  "screen_coverage": {
+    "manuals": {
+      "it-IT": "component/administrator/help/it-IT/manual.html",
+      "en-GB": "component/administrator/help/en-GB/manual.html"
+    },
+    "review": "mapped",
+    "manual_acceptance": "pending",
+    "evidence": null
+  }
 }

@@ -149,6 +149,9 @@ jobs:
         env:
           JDLEARN_SEC_P5_APPROVAL: ${{ secrets.JDLEARN_SEC_P5_APPROVAL }}
         run: python3 tools/sec_p5_release_approval.py --candidate dist/RELEASE_CANDIDATE_EVIDENCE.json
+      - name: Require 1.0.0 documentation and manual review (DOC-08)
+        if: inputs.version == '1.0.0'
+        run: python3 tools/doc08_gate.py --release
       - name: Publish immutable GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
