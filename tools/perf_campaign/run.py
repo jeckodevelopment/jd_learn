@@ -40,6 +40,10 @@ def target(value, base=BASE + "/"):
     parsed = urlsplit(urljoin(base, value))
     if (parsed.scheme, parsed.netloc) != ("http", "127.0.0.1:8093") or parsed.username or parsed.fragment:
         raise CampaignError("Unexpected destination outside disposable Joomla")
+    # Joomla running under the PHP CLI server can emit this duplicate route
+    # in native form actions. Normalize only that exact local alias.
+    if parsed.path == "/index.php/index.php":
+        parsed = parsed._replace(path="/index.php")
     if parsed.path not in ("", "/", "/index.php"):
         raise CampaignError("Only native frontend routes are permitted")
     return parsed.geturl()

@@ -9,7 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 model = runpy.run_path(str(ROOT / "tools/perf_campaign/run.py"))
 target = model["target"]
 assert target("/index.php?option=com_jlms&view=courses").startswith("http://127.0.0.1:8093/")
-for uri in ("https://example.invalid/index.php", "//example.invalid/index.php",
+assert target("/index.php/index.php?option=com_users") == "http://127.0.0.1:8093/index.php?option=com_users"
+for uri in ("https://example.invalid/index.php", "https://example.invalid/index.php/index.php",
+            "/administrator/index.php/index.php", "/index.php/index.php/index.php", "//example.invalid/index.php",
             "http://127.0.0.1:8080/index.php", "http://localhost:8093/index.php", "/administrator/index.php",
             "http://name@127.0.0.1:8093/index.php", "/index.php#fragment"):
     try:

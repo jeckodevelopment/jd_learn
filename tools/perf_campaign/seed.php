@@ -44,7 +44,8 @@ $pdo->exec(
 );
 $pdo->exec(
     "UPDATE joomla_extensions SET params=JSON_SET(COALESCE(NULLIF(params,''),'{}'),"
-    . "'$.video_external_policy', 'embed', '$.certificate_enabled',1,'$.material_scan_required',0)"
+    . "'$.video_external_policy','embed','$.certificate_enabled',1,'$.material_scan_required',0,"
+    . "'$.material_php_delivery',1)"
     . " WHERE type='component' AND element='com_jlms'"
 );
 $_SERVER['HTTP_HOST'] = '127.0.0.1:8093';
