@@ -516,6 +516,43 @@ foreach ([0, 2, -2] as $blockedState) {
 videoFixtureUpdate("jlms_courses", (object) ["id" => $course, "state" => 1, "publish_down" => "2000-01-01 00:00:00"]);
 [, , , $availableVideo] = $learning->videoContext($student, "en-GB", $enrollment, $lesson);
 videoExpect($availableVideo->access_expires_at === null, "promotional end date alone is not a playback deadline");
+// REL-04: no external adapter is a service availability problem, not an entitlement or a completion.
+$withoutProvider = new \Jlms\Component\Jlms\Administrator\Application\CurriculumService(
+    $db,
+    static fn (string $html): string => $html,
+    static fn () => new \Jlms\Contracts\Video\VideoProviderRegistry(),
+);
+$unavailableVideo = new \Jlms\Component\Jlms\Administrator\Application\VideoProgressService(
+    $db,
+    $learning,
+    $withoutProvider,
+    static fn (): int => $now,
+);
+$boundaryState = static function () use ($db, $enrollment): array {
+    $id = (int) $enrollment;
+    return [
+        $db->setQuery("SELECT completed_at, completed_total FROM #__jlms_enrollments WHERE id=" . $id)->loadAssoc(),
+        $db->setQuery("SELECT * FROM #__jlms_lesson_progress WHERE enrollment_id=" . $id . " ORDER BY lesson_id")
+            ->loadAssocList(),
+        $db->setQuery("SELECT id FROM #__jlms_progress_sessions WHERE enrollment_id=" . $id . " ORDER BY id")
+            ->loadColumn(),
+    ];
+};
+$beforeProviderFailure = $boundaryState();
+videoDenied(
+    fn () => $unavailableVideo->playback($student, "en-GB", $enrollment, $lesson, true),
+    503,
+    "REL-04 unavailable provider must not issue playback",
+);
+videoDenied(
+    fn () => $unavailableVideo->playback($other, "en-GB", $enrollment, $lesson, true),
+    404,
+    "REL-04 provider failure cannot relax current access",
+);
+videoExpect(
+    $boundaryState() === $beforeProviderFailure,
+    "REL-04 no progress, completion or playback session on provider failure",
+);
 $a = $service->playback($student, "en-GB", $enrollment, $lesson, true);
 $expiredSession = (object) ["id" => $a["session_id"], "expires_at" => gmdate("Y-m-d H:i:s", time() - 3600)];
 $db->updateObject("#__jlms_progress_sessions", $expiredSession, "id");

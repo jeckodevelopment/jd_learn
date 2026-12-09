@@ -11,6 +11,7 @@ import re
 import xml.etree.ElementTree as ET
 import zipfile
 from release_changelog import changelog_bytes, changelog_filename, changelog_url
+import rel_delivery
 
 
 def sha256(path):
@@ -68,7 +69,7 @@ def verify(args):
     assert "## Incompatibilità e limitazioni note" in source
     assert "## Gate prima di pubblicare le note definitive" in source
     assert "non" in source.lower() and "pubblicata" in source.lower()
-    return {
+    record = {
         "schema_version": 2,
         "status": "candidate_not_approved",
         "manual_joomla_acceptance": "not_asserted",
@@ -84,6 +85,14 @@ def verify(args):
         "actual_release_notes_sha256": hashlib.sha256(args.release_notes.encode("utf-8")).hexdigest(),
         "release_asset_url": expected_url,
     }
+    if args.delivery:
+        delivery = Path(args.delivery)
+        assert delivery.name == rel_delivery.filename(args.version), "Wrong documentation archive name"
+        expected = rel_delivery.build_delivery(args.version, args.commit, package, args.release_notes)
+        assert delivery.read_bytes() == expected, "Documentation delivery differs from the exact candidate"
+        record["documentation_filename"] = delivery.name
+        record["documentation_sha256"] = sha256(delivery)
+    return record
 
 
 def main():
@@ -91,6 +100,7 @@ def main():
     for flag in ("version", "commit", "package", "feed", "checksums", "notes", "changelog", "output"):
         parser.add_argument("--" + flag, required=True)
     parser.add_argument("--release-notes", required=True)
+    parser.add_argument("--delivery")
     parser.add_argument("--update-changelog", required=True)
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()

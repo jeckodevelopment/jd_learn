@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **802**.
+- Implementati: **806**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **26**.
+- Esaminati con esito non verificabile: **22**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -26,10 +26,9 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L17](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L17)
   - [docs/VIDEO.md#L53-L53](../docs/VIDEO.md#L53-L53)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `REL-03/criterion_01` — Documentazione del rilascio. Non è stata pubblicata una candidata installabile stabile 1.0.0 con checksum e documentazione finale verificati; gli artefatti attuali sono build di sviluppo.
-  - [README.md#L3-L17](../README.md#L3-L17)
-  - [docs/RELEASE_PROCEDURE.md#L1-L30](../docs/RELEASE_PROCEDURE.md#L1-L30)
-  - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
+- `REL-03/criterion_01` — Documentazione del rilascio. La preparazione senza pubblicazione e le guide sono disponibili. Resta un evento di rilascio, non una lacuna software: stabile non pubblicata o accettata.
+  - [docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md#Indice delle guide](../docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md)
+  - [docs/RELEASE_PROCEDURE.md#DOC-10](../docs/RELEASE_PROCEDURE.md)
 
 ## Verifiche ancora necessarie
 
@@ -120,22 +119,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `REL-02/criterion_04` — Testare i provider reali su browser supportati con contenuti autorizzati. Le fixture frontend usano SDK simulati. Il collaudo con contenuti autorizzati e browser supportati resta un esito separato. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
   - [docs/QA_TESTBOOK.md#I test CI con SDK simulato](../docs/QA_TESTBOOK.md)
   - [tests/video-player.mjs#Stream SDK double](../tests/video-player.mjs)
-- `REL-03/criterion_02` — Consegnare ZIP installabile, checksum, changelog, guida amministrazione/autore/studente, guida personalizzazione, mappa permessi e istruzioni task/storage/provider. Guide amministrative, autore e studente sono distribuite in più documenti; la consegna coordinata di tutte le guide, personalizzazione, permessi e procedure su package candidato non è stata verificata.
-  - [README.md#L29-L39](../README.md#L29-L39)
-  - [docs/IMPLEMENTATION_STATUS.md#L1-L10](../docs/IMPLEMENTATION_STATUS.md#L1-L10)
-  - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `REL-04/criterion_01` — Separazione delle responsabilità. Le guide separano identità Joomla, iscrizioni e fruizione in diversi flussi; il controllo di separazione di tutte le responsabilità del prodotto resta da completare sull'intero perimetro.
-  - [docs/MANUAL_ENROLLMENT.md#L3-L15](../docs/MANUAL_ENROLLMENT.md#L3-L15)
-  - [docs/ENROLLMENT_ROSTER.md#L7-L9](../docs/ENROLLMENT_ROSTER.md#L7-L9)
-  - [docs/RELEASE_SCOPE_MATRIX.md#L1-L20](../docs/RELEASE_SCOPE_MATRIX.md#L1-L20)
-- `REL-04/criterion_02` — Prodotto: identità Joomla, livelli, fruizione, progressi, valutazione e attestati. Il prodotto implementa identità, livelli, fruizione, progressi, valutazioni e attestati in aree distinte; non è stata verificata la corrispondenza completa di tutte le responsabilità alla release.
-  - [docs/LEARNING.md#L17-L41](../docs/LEARNING.md#L17-L41)
-  - [docs/CERTIFICATES_1.0.0.md#L10-L22](../docs/CERTIFICATES_1.0.0.md#L10-L22)
-  - [docs/RELEASE_SCOPE_MATRIX.md#L1-L20](../docs/RELEASE_SCOPE_MATRIX.md#L1-L20)
-- `REL-04/criterion_06` — Nessun errore esterno deve generare dati didattici falsi o aprire contenuti protetti. I servizi di quiz, video e materiali negano accesso o progresso in errori selezionati, ma non è dimostrato che ogni errore esterno in ogni provider e servizio eviti dati falsi e aperture protette.
-  - [docs/QUIZ_RUNTIME.md#L21-L29](../docs/QUIZ_RUNTIME.md#L21-L29)
-  - [docs/VIDEO.md#L23-L25](../docs/VIDEO.md#L23-L25)
-  - [docs/MATERIALS.md#L23-L29](../docs/MATERIALS.md#L23-L29)
 - `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
   - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
@@ -891,7 +874,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tools/release_changelog.py#def changelog_bytes(version, notes)](../tools/release_changelog.py)
   - [tools/release_feed.py#ET.SubElement(entry,'changelogurl').text=changelog_url(args.version)](../tools/release_feed.py)
   - [tools/release_candidate_evidence.py#Joomla changelog differs from the exact version and validated release notes](../tools/release_candidate_evidence.py)
-  - [.github/workflows/release.yml#Verify public ZIP and changelog URLs before promoting update feed](../.github/workflows/release.yml)
+  - [.github/workflows/release.yml#Verify public ZIP, changelog and documentation before promoting update feed](../.github/workflows/release.yml)
   - [tests/release-workflow.py#expected_changelog_url](../tests/release-workflow.py)
 - `CORE-23/event_contracts` — Eventi LMS pubblici, payload minimo e plugin terzi supportati. Nel perimetro core AC-77, il contratto pubblico v1 CourseTransitionEvent mantiene i cinque campi scalari del precedente evento Action Log e usa il dispatcher Joomla dopo il commit. La regressione Joomla della PR #1243 verifica ricezione da un subscriber indipendente, assenza di eventi sui rollback, payload minimo e rifiuto della chiamata senza identità autorizzata. La CI #47420693489 è verde 4/4. Il registry provider resta distinto; installazione e compatibilità di plugin terzi reali e altri eventi di fase 2 non sono attestati dalla fixture.
   - [libraries/jlms/src/Event/CourseTransitionEvent.php#CONTRACT_MAJOR](../libraries/jlms/src/Event/CourseTransitionEvent.php)
@@ -2028,9 +2011,21 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tools/rel_candidate_dossier.py#assemble](../tools/rel_candidate_dossier.py)
   - [tests/rel-candidate-dossier.py#exact package, scope](../tests/rel-candidate-dossier.py)
   - [docs/REL_01_02_CANDIDATE_DOSSIER_1.0.0.md#REL-01: scenari e anomalie](../docs/REL_01_02_CANDIDATE_DOSSIER_1.0.0.md)
+- `REL-03/criterion_02` — Consegnare ZIP installabile, checksum, changelog, guida amministrazione/autore/studente, guida personalizzazione, mappa permessi e istruzioni task/storage/provider. Archivio versionato con note e guide IT/EN verificato nell’evidenza DOC-10 e rispetto allo ZIP. La CI verifica la generazione e rifiuta modifiche; la consegna pubblica resta autorizzata a parte.
+  - [tools/rel_delivery.py#build_delivery](../tools/rel_delivery.py)
+  - [tools/release_candidate_evidence.py#documentation_sha256](../tools/release_candidate_evidence.py)
+  - [tests/release-workflow.py#REL-03 deterministic document archive](../tests/release-workflow.py)
+  - [docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md#Indice delle guide](../docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md)
 - `REL-03/criterion_03` — La documentazione è parte della verifica, non un'attività facoltativa successiva. Il processo pre-release include un gate documentale con walkthrough, revisione tecnica, verifiche di accessibilità e copertura IT/EN.
   - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
   - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#Criteri di qualità verificabili](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
+- `REL-04/criterion_01` — Separazione delle responsabilità. Confini espliciti tra Joomla, prodotto, estensione commerciale, gestore e provider. Riscontri automatici e prove sull’hosting effettivo restano distinti.
+  - [docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md#Chi è responsabile di cosa](../docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md)
+  - [docs/RELEASE_SCOPE_MATRIX.md#perimetro approvato](../docs/RELEASE_SCOPE_MATRIX.md)
+- `REL-04/criterion_02` — Prodotto: identità Joomla, livelli, fruizione, progressi, valutazione e attestati. L’applicazione usa gruppi correnti Joomla senza attribuirne di nuovi e mantiene l’autorità sui dati didattici; prove sintetiche disponibili e collaudo con l’estensione scelta separato.
+  - [docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md#Riscontri software e verifiche reali](../docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md)
+  - [tests/preassignment-http.py#preserve assignment, progress and native groups](../tests/preassignment-http.py)
+  - [tests/joomla-video.php#REL-04 unavailable provider must not issue playback](../tests/joomla-video.php)
 - `REL-04/criterion_03` — Estensione abbonamenti: assegnazione/revoca gruppi e flussi commerciali. Le responsabilità di abbonamento e assegnazione dei gruppi sono esplicitamente attribuite all’estensione commerciale. Il scope esclude il commercio dal prodotto.
   - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#REL-04](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
   - [docs/RELEASE_SCOPE.md#prima versione stabile](../docs/RELEASE_SCOPE.md)
@@ -2040,6 +2035,11 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `REL-04/criterion_05` — Provider video: disponibilità e distribuzione secondo contratto. Il contratto distingue la distribuzione a carico del provider da policy, persistenza e completamento a carico del componente LMS.
   - [docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md#1.3 Contratto del player](../docs/specifications/Servizi_endpoint_LMS_Joomla_1.0.md)
   - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#REL-04](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
+- `REL-04/criterion_06` — Nessun errore esterno deve generare dati didattici falsi o aprire contenuti protetti. I percorsi core verificano che indisponibilità video, SMTP e storage non allentino accesso o alterino indebitamente progressi e attestati. Matrice reale provider e hosting ancora da collaudare.
+  - [tests/joomla-video.php#REL-04 no progress, completion or playback session on provider failure](../tests/joomla-video.php)
+  - [tests/joomla-smoke.php#controlled transport failure must persist a sanitized backoff](../tests/joomla-smoke.php)
+  - [tests/joomla-teaching-rules.php#PERF-08: temporary storage failure keeps the target for retry](../tests/joomla-teaching-rules.php)
+  - [docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md#Riscontri software e verifiche reali](../docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md)
 - `PVD-02/criterion_07` — Operazioni comuni: descrizione, capacita, normalizzazione/validazione sorgente, metadati, descrittore playback e asset frontend. L’interfaccia pubblica tipizzata dichiara tutte e sette le operazioni. La factory può restituire soltanto oggetti conformi con chiave e major coerenti.
   - [libraries/jlms/src/Video/VideoProviderInterface.php#public function getDescriptor](../libraries/jlms/src/Video/VideoProviderInterface.php)
   - [libraries/jlms/src/Video/VideoProviderInterface.php#public function getFrontendAdapterAsset](../libraries/jlms/src/Video/VideoProviderInterface.php)
