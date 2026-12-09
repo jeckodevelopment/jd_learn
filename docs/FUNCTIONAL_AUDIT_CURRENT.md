@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **771**.
+- Implementati: **774**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **57**.
+- Esaminati con esito non verificabile: **54**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -201,15 +201,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
   - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
-- `DOC-03/criterion_01` — Manuale docente spiega flussi core effettivamente disponibili. Il repository contiene riferimenti pertinenti al criterio «Manuale docente spiega flussi core effettivamente disponibili», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [docs/LEARNING.md#L1-L25](../docs/LEARNING.md#L1-L25)
-  - [docs/TEACHERS.md#L1-L14](../docs/TEACHERS.md#L1-L14)
-- `DOC-03/criterion_02` — Manuale studente spiega catalogo, iscrizione, aula e completamento. Il repository contiene riferimenti pertinenti al criterio «Manuale studente spiega catalogo, iscrizione, aula e completamento», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [docs/LEARNING.md#L1-L25](../docs/LEARNING.md#L1-L25)
-  - [docs/TEACHERS.md#L1-L14](../docs/TEACHERS.md#L1-L14)
-- `DOC-03/criterion_04` — Procedure verificabili da persone non sviluppatrici. Il piano richiede procedure eseguibili da utenti non sviluppatori e walkthrough con i diversi ruoli. L’evidenza di quelle prove deve ancora essere registrata.
-  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
-  - [docs/LEARNER_DASHBOARD.md#Collaudo e perimetro residuo](../docs/LEARNER_DASHBOARD.md)
 - `DOC-04/criterion_01` — Struttura del pacchetto e servizi core descritti. Il repository contiene riferimenti pertinenti al criterio «Struttura del pacchetto e servizi core descritti», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [docs/VERSIONING.md#L1-L25](../docs/VERSIONING.md#L1-L25)
   - [docs/CI_POLICY.md#L1-L25](../docs/CI_POLICY.md#L1-L25)
@@ -2526,6 +2517,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/ADMIN_HELP_COVERAGE.md#DOC-05](../docs/ADMIN_HELP_COVERAGE.md)
   - [tests/contextual-help-doc05.py#DOC-08](../tests/contextual-help-doc05.py)
   - [tests/doc02-admin-manual.py#DOC-02](../tests/doc02-admin-manual.py)
+- `DOC-03/criterion_01` — Manuale docente spiega flussi core effettivamente disponibili. Manuali IT/EN per profilo, programma, pubblicazione e iscrizioni; distinguono i permessi del docente e rinviano ai flussi core. Struttura, link, lingue ed etichette sono controllati automaticamente. Walkthrough Joomla pendente.
+  - [docs/manuals/teacher.it.md#L1](../docs/manuals/teacher.it.md#L1)
+  - [docs/manuals/teacher.en.md#L1](../docs/manuals/teacher.en.md#L1)
+  - [tests/doc03-role-manuals.py#L1](../tests/doc03-role-manuals.py#L1)
+- `DOC-03/criterion_02` — Manuale studente spiega catalogo, iscrizione, aula e completamento. Manuali IT/EN per catalogo, iscrizione, aula, ripresa, completamento e attestati; distinguono anteprima, attesa, accesso e credito. Il test statico controlla le guide; il collaudo con studenti resta pendente.
+  - [docs/manuals/learner.it.md#L1](../docs/manuals/learner.it.md#L1)
+  - [docs/manuals/learner.en.md#L1](../docs/manuals/learner.en.md#L1)
+  - [tests/doc03-role-manuals.py#L1](../tests/doc03-role-manuals.py#L1)
 - `DOC-03/criterion_03` — Schermate illustrative accessibili e coerenti con la UI. La PR #1082 è integrata (merge 65ddd01a60e97c4ff6ca47ecd7ce217b27399f4d) e aggiunge quattro illustrazioni SVG schematiche per catalogo, area studente, aula e profilo docente. Ogni illustrazione espone semantica immagine, titolo, descrizione e riferimenti ARIA; le guide includono alternative testuali descrittive. Il test tests/doc03-accessible-illustrations.py verifica SVG, accessibilità, assenza di script/risorse esterne e collegamento alle guide ed è incluso nel gate tools/check.py. Il deliverable illustrativo è implementato; il confronto con la UI del pacchetto Joomla installato e il walkthrough non sviluppatore restano accettazione manuale separata.
   - [docs/LEARNING.md#L67-L79](../docs/LEARNING.md#L67-L79)
   - [docs/TEACHERS.md#L20-L20](../docs/TEACHERS.md#L20-L20)
@@ -2535,6 +2534,11 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/assets/doc03/teacher-profile.svg#L1-L13](../docs/assets/doc03/teacher-profile.svg#L1-L13)
   - [tests/doc03-accessible-illustrations.py#L21-L47](../tests/doc03-accessible-illustrations.py#L21-L47)
   - [tools/check.py#L1221-L1222](../tools/check.py#L1221-L1222)
+- `DOC-03/criterion_04` — Procedure verificabili da persone non sviluppatrici. Procedure eseguibili senza strumenti di sviluppo: prerequisiti, cinque casi, passi, risultati attesi e registrazione. La presenza delle istruzioni è verificata; walkthrough reale con utenti e catture DOC-P5 non eseguiti.
+  - [docs/QA_TESTBOOK.md#L1](../docs/QA_TESTBOOK.md#L1)
+  - [docs/manuals/README.md#L1](../docs/manuals/README.md#L1)
+  - [tests/doc03-role-manuals.py#L1](../tests/doc03-role-manuals.py#L1)
+  - [tools/check.py#L1](../tools/check.py#L1)
 - `DOC-04/criterion_02` — Contratti plugin e architettura database documentati. Il riferimento tecnico versionato mappa gli effettivi dodici archivi child del manifest, i contratti VideoProviderInterface/Registry e l'evento Joomla, e la struttura del DDL; un test di preflight verifica nomi, API, tabelle e link contro i sorgenti della stessa revisione.
   - [docs/TECHNICAL_REFERENCE_1.0.0.md#VideoProviderRegistryInterface](../docs/TECHNICAL_REFERENCE_1.0.0.md)
   - [docs/TECHNICAL_REFERENCE_1.0.0.md#3. Schema, installazione e integrità](../docs/TECHNICAL_REFERENCE_1.0.0.md)

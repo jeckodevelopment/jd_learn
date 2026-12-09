@@ -73,6 +73,8 @@ Il manuale amministratore offline incluso nel pacchetto, in `component/administr
 
 I manuali amministratore offline IT/EN includono il capitolo `operations-recovery`, raggiungibile dall'indice e verificato da `tests/doc02-admin-manual.py`. La procedura deriva da [JOO-01/03/05](JOO_INSTALL_RECOVERY_PERFORMANCE.md): punto di recupero coerente per database, filesystem, configurazione Joomla e storage privato, sospensione dei worker, restore isolato, verifica degli accessi e dati didattici, riconciliazione delle code e controllo dei quattro provider. L'eventuale rigenerazione degli attestati non recupera materiali perduti. Il collaudo del backup effettivo resta separato; questo capitolo non chiude da solo il criterio CFG-04/full_manual.
 
-## DOC-03 — illustrazioni accessibili (PR #1082)
+## DOC-03 — manuali docente e studente
 
-La PR #1082 è stata integrata. Il criterio illustrativo è implementato: quattro illustrazioni SVG schematiche con titolo, descrizione e alternative testuali sono collegate alle guide studente/docente. Rappresentano dati fittizi e non sono screenshot del sito Joomla. Il controllo automatico di accessibilità è superato in CI. Il walkthrough con utenti non sviluppatori e il confronto con le schermate reali installate restano collaudo manuale pendente; i criteri DOC-03/01, 02 e 04 restano separati.
+I [manuali operativi IT/EN](manuals/README.md) coprono profilo, preparazione e pubblicazione, iscrizioni, catalogo, aula, avanzamento e attestati. I quattro SVG schematici già distribuiti nella documentazione sono collegati con testi alternativi nelle due lingue. Le [procedure DOC-03](QA_TESTBOOK.md#doc-03--walkthrough-docente-e-studente) specificano account, dati iniziali, azioni e risultati attesi per persone non sviluppatrici. Il gate statico verifica percorsi, varianti linguistiche, etichette Joomla e illustrazioni.
+
+La chiusura implementativa non registra il walkthrough. Il confronto visivo e le catture reali del sito di prova richieste dal gate DOC-P5 restano in attesa; gli SVG non sono screenshot reali.

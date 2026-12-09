@@ -254,11 +254,19 @@ Collaudo manuale Joomla: In attesa. Con un corso pubblicato che ammette la previ
 
 ---
 
-## DOC-03 — illustrazioni accessibili di catalogo, aula e profilo docente (PR #1082)
+## DOC-03 — walkthrough docente e studente
 
-**Verifica automatica:** la CI esegue `tests/doc03-accessible-illustrations.py` tramite `tools/check.py`; controlla i quattro SVG, semantica immagine, titolo/descrizione ARIA, link alle guide e testi alternativi.
+**Stato: In attesa.** Usare un sito Joomla di prova, con UI in italiano e inglese, un account docente collegato, un profilo non proprietario e uno studente. Un operatore abilitato prepara un corso di prova con iscrizione automatica, una lezione di testo obbligatoria e un attestato PDF configurato; prepara anche un corso con approvazione. Usare dati fittizi. Consegnare solo i [manuali](manuals/README.md) alle persone che provano: nessun comando, SQL o assistenza tecnica per completare i passi.
 
-**Collaudo manuale Joomla: In attesa.** Su un pacchetto installato confrontare ogni illustrazione con la vista corrispondente; verificare ordine dei contenuti, etichette e comandi visibili per uno studente e un docente autenticati. Provare la lettura con screen reader o funzione equivalente e accertare che l’alternativa testuale descriva struttura e azioni. Segnalare ogni differenza, senza usare esempi fittizi come prova del comportamento runtime. Registrare build, lingua, ruolo, viewport, risultato e riferimento visivo. Le illustrazioni sono schematiche e non costituiscono screenshot di un sito reale.
+| Caso | Passi | Risultato atteso |
+| --- | --- | --- |
+| **D1** | Come docente collegato, aprire la pagina del profilo, modificare la presentazione, salvare e riaprire; ripetere da un account non proprietario. | Il nuovo testo è visibile agli utenti autorizzati; l'altro account non può modificare il profilo. |
+| **D2** | Con permessi delegati, creare una bozza, aggiungere un modulo e una lezione obbligatoria; verificare il riepilogo, pubblicare, poi preparare un aggiornamento. Aprire Iscrizioni per il corso autorizzato. | La bozza non è erogata; la pubblicazione rende accessibile il programma agli aventi diritto. L'aggiornamento non cambia la versione già assegnata; l'elenco non concede gruppi Joomla. |
+| **S1** | Da ospite aprire il catalogo e l'anteprima, se attiva. Accedere come studente; inviare una richiesta sul corso con approvazione. Sul corso automatico iniziare, lasciare l'aula e aprire Riprendi da I miei corsi. | Anteprima senza iscrizione né credito; la richiesta pendente non apre l'aula; Riprendi torna a una lezione disponibile nel corso giusto. |
+| **S2** | Confermare la lezione di testo e tornare a I miei corsi. Nel corso con attestato attivo, aprire I miei attestati e scaricare il PDF quando pronto. | La lezione conta una volta, il corso risulta completato, il PDF appartiene allo studente. Una vista non deve mostrare i dati di altri profili. |
+| **V1** | Ripetere i passi in IT/EN, desktop e mobile; verificare etichette, ordine di lettura, navigazione da tastiera e testi alternativi. Confrontare catalogo, area personale, aula e profilo con i diagrammi. | Le azioni e gli stati descritti sono riconoscibili; nessun passaggio dipende dal colore o dall'immagine. Per DOC-P5 acquisire le schermate reali di prova senza dati personali e aggiungere descrizioni testuali. |
+
+Registrare build, lingua, ruolo, viewport, esito atteso/osservato, passi non comprensibili e riferimenti alle catture. Il controllo statico di manuali e SVG, eseguito da `tools/check.py`, non completa questa accettazione.
 
 ---
 
