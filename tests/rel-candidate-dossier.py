@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """REL dossier exercises sanitized, synthetic-only evidence."""
 
+from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
 from hashlib import sha256
+import io
 import json
 from pathlib import Path
 import runpy
-import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "tools/rel_candidate_dossier.py"
@@ -22,7 +24,7 @@ assert {entry["outcome"] for entry in template["checks"].values()} == {"not_run"
 assert template["candidate_evidence_sha256"] is None
 assemble = model["assemble"]
 payload = b"synthetic release bytes"
-commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+commit = "b" * 40
 candidate = {
     "schema_version": 2, "status": "candidate_not_approved", "manual_joomla_acceptance": "not_asserted",
     "version": "1.0.0", "source_commit": commit, "package_sha256": sha256(payload).hexdigest(),
@@ -119,10 +121,29 @@ with tempfile.TemporaryDirectory() as work:
     package.write_bytes(payload)
     log = folder / "review.json"
     log.write_text(json.dumps({**review, "source": "synthetic_fixture"}))
-    cmd = [sys.executable, str(SCRIPT), "--candidate", str(evidence), "--package", str(package), "--review", str(log)]
-    result = subprocess.run(cmd, capture_output=True, text=True, check=False)
-    assert result.returncode == 4 and json.loads(result.stdout)["assessment"] == "synthetic_only", result.stderr
+    argv = [str(SCRIPT), "--candidate", str(evidence), "--package", str(package), "--review", str(log)]
+    got_commits = []
+
+    def fixture_registry(requested_commit):
+        got_commits.append(requested_commit)
+        return (ROOT / model["REGISTRY"]).read_text()
+
+    def run_cli():
+        out, err = io.StringIO(), io.StringIO()
+        with patch.object(sys, "argv", argv), patch.dict(
+            model["main"].__globals__, registry_at=fixture_registry
+        ), redirect_stdout(out), redirect_stderr(err):
+            try:
+                status = model["main"]()
+            except SystemExit as exc:
+                status = exc.code
+        return status, out.getvalue(), err.getvalue()
+
+    code, stdout, stderr = run_cli()
+    assert code == 4 and json.loads(stdout)["assessment"] == "synthetic_only", stderr
     package.write_bytes(b"wrong bytes")
-    result = subprocess.run(cmd, capture_output=True, text=True, check=False)
-    assert result.returncode == 1 and not result.stdout
+    code, stdout, stderr = run_cli()
+    assert code == 1 and not stdout
+    assert got_commits == [commit]
+
 print("REL-01/02 offline dossier: exact package, scope, missing results, anomalies and CI attempts verified")

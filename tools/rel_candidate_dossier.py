@@ -226,6 +226,13 @@ def assemble(candidate, candidate_digest, requirements, log, exports, performanc
     }
 
 
+def registry_at(commit):
+    return subprocess.run(
+        ["git", "show", f"{commit}:{REGISTRY}"], cwd=ROOT, check=True,
+        capture_output=True, text=True, encoding="utf-8", timeout=15,
+    ).stdout
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("candidate", "package", "review"):
@@ -239,10 +246,7 @@ def main():
         commit, package = identity(candidate)
         require(args.package.name == candidate["package_filename"] and digest(args.package) == package,
                 "ZIP differs from the specific DOC-10 candidate; unwrap the GitHub artifact first")
-        registry = subprocess.run(
-            ["git", "show", f"{commit}:{REGISTRY}"], cwd=ROOT, check=True,
-            capture_output=True, text=True, encoding="utf-8", timeout=15,
-        ).stdout
+        registry = registry_at(commit)
         report = assemble(candidate, sha256(raw).hexdigest(), scope(registry), decode(args.review.read_bytes()),
                           decode(args.ci.read_bytes()) if args.ci else {},
                           decode(args.performance.read_bytes()) if args.performance else None)
