@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "source": "review_log",
+  "candidate_evidence_sha256": null,
+  "cases": [],
+  "anomalies": [],
+  "checks": {
+    "scope_review": {"outcome": "not_run"},
+    "disabled_options": {"outcome": "not_run"},
+    "accessibility_automated": {"outcome": "not_run"},
+    "accessibility_manual": {"outcome": "not_run"},
+    "unique_dom_ids": {"outcome": "not_run"},
+    "security_roles": {"outcome": "not_run"},
+    "upgrade_with_data": {"outcome": "not_run"},
+    "restore": {"outcome": "not_run"},
+    "youtube": {"outcome": "not_run"},
+    "vimeo": {"outcome": "not_run"},
+    "cloudflarestream": {"outcome": "not_run"},
+    "html5": {"outcome": "not_run"}
+  }
+}
