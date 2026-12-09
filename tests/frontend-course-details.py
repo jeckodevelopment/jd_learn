@@ -34,15 +34,17 @@ assert "CoursePresentation::fromSnapshot(" not in VIEW  # view model still suppl
 
 # Public server projection: only identifiers, titles and schedule metadata,
 # no lesson body, attachment URL, provider video details or private quiz.
+rows = SERVICE.split('private function outlineRows(', 1)[1].split('public function outline(', 1)[0]
+rows = re.sub(r"""(['"])\s*\.\s*\1""", '', rows)
+assert "->select('id, title')" in rows
+assert re.search(r"->select\(\s*\(*\s*'id, module_id, title, kind, required, preview, publish_up, publish_down, release_after_days'", rows)
+assert 'l.body' not in rows and "l.video" not in rows
 outline = SERVICE.split('public function outline(', 1)[1].split('public function publicLessonPreview', 1)[0]
-outline = re.sub(r"""(['"])\s*\.\s*\1""", '', outline)
-assert re.search(r"->select\(\s*\(*\s*'id, module_id, title, kind, required, preview, publish_up, publish_down, release_after_days'", outline)
+assert outline.index('$this->course($actor, $language, $id)') < outline.index('$this->metadataCache?->outline(')
 assert 'LessonAvailability::state(' in outline
 assert "=== 'available'" in outline and "if (!$publishable)" in outline
-assert "catch (\InvalidArgumentException $exception)" in outline
-assert "->select('id, title')" in outline
-assert re.search(r"->select\(\s*\(*\s*'id, module_id, title, kind, required, preview, publish_up, publish_down, release_after_days'", outline)
-assert 'l.body' not in outline and "l.video" not in outline
+assert "catch (\\InvalidArgumentException $exception)" in outline
+assert outline.index('$this->metadataCache?->outline(') < outline.index('LessonAvailability::state(')
 assert "TeacherProfiles::current(" in outline
 
 for css in ('[id="jlms-course-layout"]', "grid-template-areas: \"main sidebar\" \"supplement sidebar\"",
