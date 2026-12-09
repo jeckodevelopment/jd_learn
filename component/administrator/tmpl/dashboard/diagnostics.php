@@ -150,6 +150,7 @@ $certificateBulkStatusKeys = [
                     <th scope="col"><?= Text::_('COM_JLMS_SCHEDULER_HEALTH_STATE') ?></th>
                     <th scope="col"><?= Text::_('COM_JLMS_SCHEDULER_HEALTH_LAST') ?></th>
                     <th scope="col"><?= Text::_('COM_JLMS_SCHEDULER_HEALTH_NEXT') ?></th>
+                    <th scope="col"><?= Text::_('COM_JLMS_OPERATIONS_TASK_RESULT') ?></th>
                     <th scope="col"><?= Text::_('COM_JLMS_SCHEDULER_HEALTH_GUIDANCE') ?></th></tr></thead>
                 <tbody>
                 <?php
@@ -182,6 +183,23 @@ $certificateBulkStatusKeys = [
                             endif; ?></td>
                         <td><?= $this->escape((string) ($task['last_execution'] ?: Text::_('JNEVER'))) ?></td>
                         <td><?= $this->escape((string) ($task['next_execution'] ?: '—')) ?></td>
+                        <td>
+                            <?php if ($task['id'] !== null) : ?>
+                                <code>JLMS-TASK-<?= (int) $task['id'] ?></code>
+                                <?php if ($task['last_exit_code'] !== null) : ?>
+                                    <div><?= $this->escape(Text::sprintf(
+                                        'COM_JLMS_OPERATIONS_TASK_EXIT',
+                                        (int) $task['last_exit_code']
+                                    )) ?></div>
+                                <?php endif; ?>
+                                <div><?= $this->escape(Text::sprintf(
+                                    'COM_JLMS_OPERATIONS_TASK_FAILURES',
+                                    (int) $task['times_failed']
+                                )) ?></div>
+                            <?php else : ?>
+                                <?= $this->escape(Text::_('COM_JLMS_OPERATIONS_UNAVAILABLE')) ?>
+                            <?php endif; ?>
+                        </td>
                         <td><?= $taskGuidance ?></td>
                     </tr>
                 <?php endforeach; ?>
@@ -190,6 +208,10 @@ $certificateBulkStatusKeys = [
         </div>
         </div>
     </section>
+    <?php endif; ?>
+
+    <?php if ($this->operationsStorage || $this->operationsQueues) : ?>
+        <?php require __DIR__ . '/_operations_health.php'; ?>
     <?php endif; ?>
 
     <?php if ($this->configurationDiagnostics) : ?>

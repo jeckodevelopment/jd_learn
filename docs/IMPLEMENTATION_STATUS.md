@@ -1,4 +1,4 @@
-**PERF-09/10 — 0.74.8-dev:** [frontend e rapporto offline](PERF09_10_FRONTEND_BENCHMARK_1.0.0.md). Immagini responsive, paginazione timeline/attestati, budget WAM e consolidamento delle evidenze. AC-75/36 in attesa; nessun benchmark nelle pipeline.
+**PERF-11 — 0.74.9-dev:** [diagnostica operativa](PERF11_OPERATIONS_HEALTH_1.0.0.md) di code e storage, riferimenti ed esiti dello Scheduler. Lettura passiva con ACL e senza dati riservati; AC-36/73 in attesa.
 
 **PERF-06/07 — 0.74.6-dev:** [cache e consegna](PERF06_07_CACHE_DELIVERY_1.0.0.md). Cache del programma per versione e lingua con ACL ricontrollate; esclusione page cache e consegna protetta senza accumulare i binari in memoria PHP. Capacità hosting e collaudi AC-28/36/38 non misurati.
 

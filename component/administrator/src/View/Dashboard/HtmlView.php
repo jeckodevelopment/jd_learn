@@ -7,6 +7,7 @@ namespace Jlms\Component\Jlms\Administrator\View\Dashboard;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Jlms\Component\Jlms\Administrator\Application\DashboardProviderStatus;
@@ -14,6 +15,8 @@ use Jlms\Component\Jlms\Administrator\Application\CourseEditorAccess;
 use Jlms\Component\Jlms\Administrator\Application\ConfigurationDiagnostics;
 use Jlms\Component\Jlms\Administrator\Application\CourseReferenceDiagnostics;
 use Joomla\Database\DatabaseInterface;
+use Jlms\Component\Jlms\Administrator\Infrastructure\OperationsHealth;
+use Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage;
 
 final class HtmlView extends BaseHtmlView
 {
@@ -21,6 +24,9 @@ final class HtmlView extends BaseHtmlView
     public bool $canViewProviders = false;
     public array $mailScheduler = [];
     public array $schedulerHealth = [];
+    /** Permission-scoped aggregate counts only, never raw queue rows. */
+    public array $operationsQueues = [];
+    public array $operationsStorage = [];
     public bool $canManageScheduler = false;
     public array $shortcutGroups = [];
     /** Read-only guidance, never actions. Items are shown only with the matching ACL. */
@@ -381,6 +387,16 @@ final class HtmlView extends BaseHtmlView
             }
             $this->canInspectCertificates = $actor->authorise('core.manage', 'com_jlms')
                 && $actor->authorise('jlms.certificates.manage', 'com_jlms');
+            $operationHealth = new OperationsHealth($db);
+            $storage = new ProtectedMaterialStorage(static fn () => ComponentHelper::getParams('com_jlms'));
+            $this->operationsStorage['materials'] = $storage->diagnosticState();
+            if ($actor->authorise('jlms.audit.view', 'com_jlms')) {
+                $this->operationsQueues['mail'] = $operationHealth->mail();
+            }
+            if ($this->canInspectCertificates) {
+                $this->operationsQueues['certificates'] = $operationHealth->certificates();
+                $this->operationsStorage['certificates'] = $storage->diagnosticState(true);
+            }
             if (
                 $this->canInspectCertificates
                 && Factory::getApplication()->getInput()->getInt('cert_integrity') === 1

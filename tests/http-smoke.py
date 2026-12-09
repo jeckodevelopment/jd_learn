@@ -325,7 +325,8 @@ try:
   raise RuntimeError('Dashboard must use native Joomla quick icons without accordion panels')
  if len(re.findall(r'class="quickicon-icon"',html)) < len(dashboard_shortcuts):
   raise RuntimeError('Every visible dashboard shortcut must include a Joomla icon')
- for marker in ('jlms-admin-scheduler-health','jlms-admin-configuration-diagnostics','jlms-admin-safe-operations'):
+ for marker in ('jlms-admin-scheduler-health','jlms-admin-configuration-diagnostics','jlms-admin-safe-operations',
+                'jlms-admin-operations-health'):
   if marker in html:
    raise RuntimeError('Dashboard must not contain expanded diagnostic panels')
  diagnostic_url=next(a.get('href') for a in dashboard_page.anchors if a.get('id')=='jlms-admin-shortcut-dashboard_diagnostics')
@@ -342,9 +343,15 @@ try:
  provider_rows=re.findall(r'<li data-jlms-provider="([^"]+)">',diagnostic_html)
  if provider_rows!=['youtube','vimeo','cloudflarestream','html5']:
   raise RuntimeError('Diagnostics must preserve all bundled providers: '+json.dumps(provider_rows))
- for marker in ('jlms-admin-scheduler-health','jlms-admin-configuration-diagnostics','jlms-admin-safe-operations'):
+ for marker in ('jlms-admin-scheduler-health','jlms-admin-configuration-diagnostics','jlms-admin-safe-operations',
+                'jlms-admin-operations-health'):
   if marker not in diagnostic_html:
    raise RuntimeError('Standalone diagnostics missing '+marker)
+ for marker in ('data-jlms-operations-queue="mail"', 'data-jlms-operations-queue="certificates"',
+                'data-jlms-operations-storage="materials"', 'data-jlms-operations-storage="certificates"',
+                'JLMS-TASK-', 'JLMS-STORAGE-PDF'):
+  if marker not in diagnostic_html:
+   raise RuntimeError('PERF-11 authorized operator cannot correlate '+marker)
  scheduler_types=re.findall(r'<tr data-jlms-scheduler="([^"]+)">',diagnostic_html)
  if set(scheduler_types)!={'jlms.quiz.expire','jlms.materials.cleanup','jlms.mail.dispatch','jlms.certificates.recovery'} or len(scheduler_types)!=4:
   raise RuntimeError('Scheduler onboarding must cover every bundled task type exactly once')
@@ -484,6 +491,11 @@ try:
   if error.code!=403:raise
  else:raise RuntimeError('An editor delegated elsewhere cannot preview the course')
  print(json.dumps({'editorial_preview_http_checks':4,'status':'passed'}))
+ _,delegated_diagnostics=delegated_get('/administrator/index.php?option=com_jlms&view=dashboard&layout=diagnostics')
+ if ('data-jlms-operations-storage="materials"' not in delegated_diagnostics
+     or 'data-jlms-operations-queue=' in delegated_diagnostics
+     or 'data-jlms-operations-storage="certificates"' in delegated_diagnostics):
+  raise RuntimeError('PERF-11 delegated diagnosis must expose only material health')
  du,dh=delegated_get('/administrator/index.php?option=com_jlms&view=courses')
  if 'Editor allowed1' not in dh or 'Editor denied' in dh or 'Editor foreign' in dh or 'Editor other_owner' in dh:
   raise RuntimeError('Administrative course list leaked or omitted native delegated scope')
