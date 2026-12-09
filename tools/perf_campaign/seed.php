@@ -78,9 +78,9 @@ if (!$admin) {
 $app->loadIdentity($container->get(UserFactoryInterface::class)->loadUserById($admin));
 $operator = $app->getIdentity();
 $component = $app->bootComponent('com_jlms');
-$categoryModel = $app->bootComponent('com_categories')->getMVCFactory()
-    ->createModel('Category', 'Administrator', ['ignore_request' => true]);
-$category = static function (string $extension, string $title) use ($categoryModel): int {
+$categories = $app->bootComponent('com_categories')->getMVCFactory();
+$category = static function (string $extension, string $title) use ($categories): int {
+    $categoryModel = $categories->createModel('Category', 'Administrator', ['ignore_request' => true]);
     if (!$categoryModel->save([
         'id' => 0, 'parent_id' => 1, 'extension' => $extension, 'title' => $title,
         'alias' => strtolower(str_replace(' ', '-', $title)), 'published' => 1, 'language' => '*', 'access' => 1,
@@ -171,14 +171,18 @@ foreach ($sqlite->query('SELECT id FROM course ORDER BY id')->fetchAll(PDO::FETC
     ];
     $db->insertObject('#__jlms_attachments', $attachment, 'id');
     $material = (int) $attachment->id;
-    $publication->transition(
-        $operator,
-        $id,
-        $version,
-        $revision(),
-        $scope()['expected_version_revision'],
-        (int) $publication->transitions($operator, $id)[0]->id
-    );
+    $publish = 0;
+    foreach ($publication->transitions($operator, $id, $version) as $transition) {
+        $publishOptions = new \Joomla\Registry\Registry($transition->options);
+        if ((string) $publishOptions->get('publishing') === '1') {
+            $publish = (int) $transition->id;
+            break;
+        }
+    }
+    if ($publish === 0) {
+        throw new RuntimeException('Cannot publish synthetic course through the native workflow');
+    }
+    $publication->transition($operator, $id, $version, $revision(), $scope()['expected_version_revision'], $publish);
     $edition = (int) $db->setQuery(
         'SELECT id FROM #__jlms_editions WHERE course_version_id=' . $version
     )->loadResult();

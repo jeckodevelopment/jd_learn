@@ -75,5 +75,6 @@ jobs:
         with:
           name: JD-Learn-performance-${{ inputs.mode }}-${{ github.run_id }}
           path: .runtime/perf-evidence/
+          include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 7

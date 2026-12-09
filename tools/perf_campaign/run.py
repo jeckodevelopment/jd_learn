@@ -352,7 +352,10 @@ async def run(data, mode, samples, observations, proofs):
             start, observed = time.monotonic(), []
             while time.monotonic() - start < phase["seconds"] and not recorder.stop.is_set():
                 elapsed = time.monotonic() - start
-                ratio = min(1.0, elapsed / phase["seconds"])
+                # Reach the configured cohort before a plateau starts: live Joomla logins
+                # take time and only authenticated learners count.
+                grace = 30 if phase["id"] in {"ramp_to_sustained", "ramp_to_peak"} else 0
+                ratio = min(1.0, elapsed / (phase["seconds"] - grace))
                 count = round(phase["from"] + (phase["to"] - phase["from"]) * ratio)
                 for index, flag in enumerate(enabled):
                     (flag.set if index < count else flag.clear)()
