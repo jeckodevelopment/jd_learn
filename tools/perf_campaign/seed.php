@@ -17,7 +17,7 @@ $mode = $argv[2] ?? '';
 $nonce = getenv('JLMS_PERF_NONCE');
 $password = getenv('JLMS_PERF_PASSWORD');
 if (
-    !$work || !in_array($mode, ['smoke', 'campaign'], true)
+    !$work || !in_array($mode, ['smoke', 'diagnostic', 'campaign'], true)
     || getenv('JLMS_TEST_DISPOSABLE') !== '1' || getenv('JLMS_TEST_DSN') !== $dsn
     || !is_string($nonce) || !preg_match('/\A[a-f0-9]{32}\z/', $nonce)
     || !is_string($password) || strlen($password) < 20
@@ -276,7 +276,7 @@ try {
     }
     $flushLearning();
 
-    if ($mode === 'campaign' && ($registered !== 10000 || count($flows) !== 500 || $rowId !== 100000)) {
+    if ($mode !== 'smoke' && ($registered !== 10000 || count($flows) !== 500 || $rowId !== 100000)) {
         throw new RuntimeException('Fixture does not conform to the full population');
     }
     $pdo->commit();

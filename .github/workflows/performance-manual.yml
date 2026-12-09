@@ -7,10 +7,11 @@ on:
         type: string
         required: true
       mode:
-        description: Smoke verifies the runner; campaign measures the full 300/500 profile
+        description: Smoke checks four actors; diagnostic checks short 300/500 windows; campaign measures the full profile
         type: choice
         options:
           - smoke
+          - diagnostic
           - campaign
         default: smoke
       confirmation:

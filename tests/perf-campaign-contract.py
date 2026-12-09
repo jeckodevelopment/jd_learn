@@ -26,6 +26,11 @@ for uri in ("https://example.invalid/index.php", "https://example.invalid/index.
 phases = model["phases"]("campaign")
 assert [(p["to"], p["seconds"]) for p in phases if p["id"] in {"sustained", "peak"}] == [(300, 3600), (500, 600)]
 assert all(p["to"] <= 500 for p in phases)
+diagnostic = model["phases"]("diagnostic")
+assert [(p["to"], p["seconds"]) for p in diagnostic if p["id"] in {"sustained", "peak"}] == [
+    (300, 120), (500, 120),
+]
+assert sum(p["seconds"] for p in diagnostic) == 900
 assert sum(model["MIX"].values()) == 500
 assert model["phases"]("smoke")[0]["to"] == 4
 page = model["Page"]('<form id="form" action="/index.php"><input name="username"><input name="password"></form>')
@@ -92,6 +97,7 @@ assert events[-1] == ("safety_stop", "browse", "browse", None)
 wf = (ROOT / ".github/workflows/performance-manual.yml").read_text()
 assert wf.split("permissions:", 1)[0].split("\non:\n", 1)[1].startswith("  workflow_dispatch:\n")
 assert all(trigger not in wf.split("permissions:", 1)[0] for trigger in ("push:", "schedule:", "pull_request:"))
+assert "          - diagnostic" in wf
 assert 'test "$CANDIDATE_COMMIT" = "$GITHUB_SHA"' in wf
 assert 'test "$CONFIRMATION" = "RUN DISPOSABLE JD LEARN LOAD"' in wf
 assert "paths:" not in wf and "path: .runtime/perf-evidence/" in wf

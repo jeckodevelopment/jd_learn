@@ -17,11 +17,15 @@ rifiuta uno SHA che non corrisponde al checkout.
    lettura/materiali, telemetria video, salvataggio/consegna quiz e
    completamento/attestato. Non è un benchmark e non va usato nel verbale AC-36.
    Se fallisce, correggere e riprovare lo smoke prima di qualunque campagna.
-2. **campaign**: previa decisione esplicita, usa 300 studenti attivi per 60
+2. **diagnostic**: avvio manuale concordato, stessa fixture e stessi 300/500
+   utenti, ma con finestre di soli due minuti ciascuna e un minuto di rientro
+   (circa 15 minuti di traffico incluse le salite). Verifica se il carico
+   richiesto è raggiunto e mantenuto nel breve; non è accettazione AC-36.
+3. **campaign**: previa decisione esplicita, usa 300 studenti attivi per 60
    minuti e 500 per 10, più le salite e il rientro del piano PERF-01. Questa
    versione non esegue il tratto esplorativo da 600. Il numero di studenti
    attivi non è il numero di richieste simultanee.
-3. Per costo/tempo, una campagna completa per stabile secondo l'accordo; non
+4. Per costo/tempo, una campagna completa per stabile secondo l'accordo; non
    rilanciare automaticamente. Fissare SHA e versione prima del collaudo.
 
 ## Dati e traffico
@@ -42,7 +46,7 @@ interrompe il carico se la finestra degli errori supera il limite di sicurezza.
 Il generatore ha un tetto di richieste simultanee e il rapporto registra il
 picco osservato indipendentemente dal numero di utenti.
 
-Nel profilo `campaign`, un errore temporaneo di trasporto, timeout o HTTP 5xx
+Nei profili `diagnostic` e `campaign`, un errore temporaneo di trasporto, timeout o HTTP 5xx
 resta registrato. L'attore può iniziare un nuovo ciclo dopo una breve attesa
 (con al massimo tre recuperi consecutivi); il runner non reinvia direttamente
 la richiesta fallita. Un attore in recupero non è contato come attivo fino al

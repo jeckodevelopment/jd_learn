@@ -103,12 +103,16 @@ def phases(mode):
     rows = json.loads(PROFILE.read_text())["phases"]
     if mode == "smoke":
         return [{"id": "ramp_to_sustained", "from": 4, "to": 4, "seconds": 15}]
-    if mode != "campaign":
+    if mode not in ("diagnostic", "campaign"):
         raise CampaignError("Unknown workload mode")
     safe = [dict(p) for p in rows if not p.get("exploratory")]
     safe[-1]["from"] = 500
     if [(p["to"], p["seconds"]) for p in safe if p["id"] in {"sustained", "peak"}] != [(300, 3600), (500, 600)]:
         raise CampaignError("Unapproved campaign profile")
+    if mode == "diagnostic":
+        diagnostic_seconds = {"sustained": 120, "peak": 120, "controlled_recovery": 60}
+        for phase in safe:
+            phase["seconds"] = diagnostic_seconds.get(phase["id"], phase["seconds"])
     return safe
 
 
@@ -119,10 +123,10 @@ def load_actors(path, mode):
             or data["mode"] != mode or os.environ.get("JLMS_TEST_DISPOSABLE") != "1"):
         raise CampaignError("Fixture not bound to this manual isolated run")
     actors = data["actors"]
-    expected = MIX if mode == "campaign" else dict.fromkeys(MIX, 1)
+    expected = dict.fromkeys(MIX, 1) if mode == "smoke" else MIX
     if Counter(a["activity"] for a in actors) != expected or len({a["user"] for a in actors}) != len(actors):
         raise CampaignError("Incorrect cohort mix or duplicate synthetic accounts")
-    if mode == "campaign" and (data["registered"], data["enrollments"]) != (10000, 100000):
+    if mode != "smoke" and (data["registered"], data["enrollments"]) != (10000, 100000):
         raise CampaignError("The full cohort requires the declared Joomla fixture")
     return data
 
@@ -437,7 +441,8 @@ async def run(data, mode, samples, observations, proofs):
     total = sum(s.cycles for s in students)
     restartable = dict(Counter(s.spec["activity"] for s in students if s.cycles))
     observations.write_text(json.dumps({
-        "source": "synthetic_smoke" if smoke else "disposable_benchmark",
+        "source": {"smoke": "synthetic_smoke", "diagnostic": "disposable_diagnostic",
+                   "campaign": "disposable_benchmark"}[mode],
         "manual_acceptance": "not_asserted", "registered_students": data["registered"],
         "enrollments": data["enrollments"], "observations": summary,
         "requests_in_flight_peak": dict(recorder.in_flight), "completed_cycles": total,
@@ -457,7 +462,7 @@ async def run(data, mode, samples, observations, proofs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
-    parser.add_argument("--mode", choices=("smoke", "campaign"), required=True)
+    parser.add_argument("--mode", choices=("smoke", "diagnostic", "campaign"), required=True)
     args = parser.parse_args()
     try:
         data = load_actors(args.work / "actors.json", args.mode)
