@@ -1,3 +1,5 @@
+**In preparazione (#1368):** testo introduttivo del quiz prima del pulsante di apertura.
+
 **CAT-01 — 0.74.11-dev:** la voce di menu Catalogo corsi può mostrare un testo introduttivo formattato sotto il titolo. Il collaudo manuale resta separato.
 
 **CAT-01 — 0.74.10-dev:** le voci di menu Catalogo corsi possono configurare separatamente i link Categorie e Percorsi. I filtri non cambiano.
