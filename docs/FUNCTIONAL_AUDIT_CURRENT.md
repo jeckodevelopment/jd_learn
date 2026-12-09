@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **800**.
+- Implementati: **802**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **28**.
+- Esaminati con esito non verificabile: **26**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -12,17 +12,17 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Lacune confermate
 
-- `REL-01/criterion_01` — Accettazione funzionale. Non esiste ancora un record di accettazione funzionale completa della candidata 1.0.0 con esiti e riferimenti per i requisiti; l'audit del codice è distinto dall'accettazione.
+- `REL-01/criterion_01` — Accettazione funzionale. Non esiste ancora un record di accettazione funzionale completa della candidata 1.0.0 con esiti e riferimenti per i requisiti; l'audit del codice è distinto dall'accettazione. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3)
   - [docs/FUNCTIONAL_AUDIT_CURRENT.md#L1-L15](../docs/FUNCTIONAL_AUDIT_CURRENT.md#L1-L15)
-- `REL-01/criterion_02` — Per ogni requisito del rilascio 1, almeno una prova prevista nella matrice, eseguita con risultato e riferimento al build. La matrice non ha una prova eseguita con risultato e build per ogni requisito; risultano ancora criteri da esaminare e verifiche non eseguibili senza collaudo reale.
+- `REL-01/criterion_02` — Per ogni requisito del rilascio 1, almeno una prova prevista nella matrice, eseguita con risultato e riferimento al build. La matrice non ha una prova eseguita con risultato e build per ogni requisito; risultano ancora criteri da esaminare e verifiche non eseguibili senza collaudo reale. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
   - [docs/FUNCTIONAL_AUDIT_CURRENT.md#L1-L15](../docs/FUNCTIONAL_AUDIT_CURRENT.md#L1-L15)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `REL-02/criterion_01` — Accettazione non funzionale. La candidata non ha un verbale completo di accettazione non funzionale che raccolga esiti automatici e manuali; la CI ordinaria non equivale a tale gate.
+- `REL-02/criterion_01` — Accettazione non funzionale. La candidata non ha un verbale completo di accettazione non funzionale che raccolga esiti automatici e manuali; la CI ordinaria non equivale a tale gate. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L17](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L17)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `REL-02/criterion_02` — Prove accessibilità automatiche e manuali, controllo ID unici, test sicurezza degli oggetti e dei ruoli, carico misto e picco, aggiornamento con dati esistenti e ripristino. Audit accessibilità manuale, test di carico misto/picco, verifica integrale di sicurezza e restore release non sono stati eseguiti come set per la candidata 1.0.0.
+- `REL-02/criterion_02` — Prove accessibilità automatiche e manuali, controllo ID unici, test sicurezza degli oggetti e dei ruoli, carico misto e picco, aggiornamento con dati esistenti e ripristino. Audit accessibilità manuale, test di carico misto/picco, verifica integrale di sicurezza e restore release non sono stati eseguiti come set per la candidata 1.0.0. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L17](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L17)
   - [docs/VIDEO.md#L53-L53](../docs/VIDEO.md#L53-L53)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
@@ -107,24 +107,17 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Application/PathwayProgress.php#L1-L40](../component/administrator/src/Application/PathwayProgress.php#L1-L40)
   - [component/administrator/src/Application/PathwayService.php#L1-L40](../component/administrator/src/Application/PathwayService.php#L1-L40)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `REL-01/criterion_03` — Nessun caso obbligatorio lasciato senza esito. Il registro frontend contiene scenari obbligatori con stato da eseguire. Occorrono esiti della build candidata anche per il gate di sicurezza e gli altri casi di accettazione.
+- `REL-01/criterion_03` — Nessun caso obbligatorio lasciato senza esito. Il registro frontend contiene scenari obbligatori con stato da eseguire. Occorrono esiti della build candidata anche per il gate di sicurezza e gli altri casi di accettazione. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
   - [docs/FRONTEND_FE12_ACCEPTANCE.md#Stato iniziale](../docs/FRONTEND_FE12_ACCEPTANCE.md)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#Regole di esecuzione](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md)
-- `REL-01/criterion_04` — anomalie registrate con gravità, riproduzione e decisione. Anomalie e regressioni sono tracciate in issue e report per interventi specifici; non è attestato un registro completo di tutte le anomalie candidate con gravità, riproduzione e decisione finale.
-  - [docs/IMPLEMENTATION_HISTORY.md#L1-L20](../docs/IMPLEMENTATION_HISTORY.md#L1-L20)
-  - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `REL-01/criterion_05` — Le funzioni differite non possono comparire come completate nel report. Il report distingue fase 2 e limitazioni in più voci, ma la verifica che nessuna funzione differita compaia come completata richiede una revisione integrale della candidata.
-  - [docs/FUNCTIONAL_AUDIT_CURRENT.md#L1-L15](../docs/FUNCTIONAL_AUDIT_CURRENT.md#L1-L15)
-  - [docs/CREDENTIALS_IMPLEMENTATION_PLAN.md#L1-L10](../docs/CREDENTIALS_IMPLEMENTATION_PLAN.md#L1-L10)
-  - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `REL-01/criterion_06` — Le opzioni disattivate hanno comportamento testato. Esistono test per modalità e opzioni disattivate selezionate; non è disponibile l'esecuzione documentata per tutte le opzioni disattivate del rilascio.
+- `REL-01/criterion_06` — Le opzioni disattivate hanno comportamento testato. Esistono test per modalità e opzioni disattivate selezionate; non è disponibile l'esecuzione documentata per tutte le opzioni disattivate del rilascio. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
   - [docs/VIDEO.md#L11-L13](../docs/VIDEO.md#L11-L13)
   - [docs/QUIZ_RUNTIME.md#L48-L52](../docs/QUIZ_RUNTIME.md#L48-L52)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `REL-02/criterion_03` — Il report prestazionale contiene l'ambiente e i risultati reali, non solo il numero di utenti virtuali impostato. Il piano definisce ambiente e soglie. Serve un report del benchmark con il profilo del sistema e risultati effettivamente misurati.
+- `REL-02/criterion_03` — Il report prestazionale contiene l'ambiente e i risultati reali, non solo il numero di utenti virtuali impostato. Il piano definisce ambiente e soglie. Serve un report del benchmark con il profilo del sistema e risultati effettivamente misurati. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
   - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-10 — Ambiente e prova](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
   - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Soglie p95](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
-- `REL-02/criterion_04` — Testare i provider reali su browser supportati con contenuti autorizzati. Le fixture frontend usano SDK simulati. Il collaudo con contenuti autorizzati e browser supportati resta un esito separato.
+- `REL-02/criterion_04` — Testare i provider reali su browser supportati con contenuti autorizzati. Le fixture frontend usano SDK simulati. Il collaudo con contenuti autorizzati e browser supportati resta un esito separato. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
   - [docs/QA_TESTBOOK.md#I test CI con SDK simulato](../docs/QA_TESTBOOK.md)
   - [tests/video-player.mjs#Stream SDK double](../tests/video-player.mjs)
 - `REL-03/criterion_02` — Consegnare ZIP installabile, checksum, changelog, guida amministrazione/autore/studente, guida personalizzazione, mappa permessi e istruzioni task/storage/provider. Guide amministrative, autore e studente sono distribuite in più documenti; la consegna coordinata di tutte le guide, personalizzazione, permessi e procedure su package candidato non è stata verificata.
@@ -2027,6 +2020,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/QUIZ_RUNTIME.md#L3-L7](../docs/QUIZ_RUNTIME.md#L3-L7)
   - [docs/CERTIFICATES_1.0.0.md#L20-L22](../docs/CERTIFICATES_1.0.0.md#L20-L22)
   - [docs/PUBLICATION.md#L54-L54](../docs/PUBLICATION.md#L54-L54)
+- `REL-01/criterion_04` — anomalie registrate con gravità, riproduzione e decisione. Registro strutturato con gravità, riproduzione, decisione e riprova per i difetti corretti.
+  - [tools/rel_candidate_dossier.py#assemble](../tools/rel_candidate_dossier.py)
+  - [tests/rel-candidate-dossier.py#exact package, scope](../tests/rel-candidate-dossier.py)
+  - [docs/REL_01_02_CANDIDATE_DOSSIER_1.0.0.md#REL-01: scenari e anomalie](../docs/REL_01_02_CANDIDATE_DOSSIER_1.0.0.md)
+- `REL-01/criterion_05` — Le funzioni differite non possono comparire come completate nel report. Il dossier usa la matrice del commit esatto, esclude la fase 2 e rifiuta prove fuori perimetro. Il riesame della candidata resta separato.
+  - [tools/rel_candidate_dossier.py#assemble](../tools/rel_candidate_dossier.py)
+  - [tests/rel-candidate-dossier.py#exact package, scope](../tests/rel-candidate-dossier.py)
+  - [docs/REL_01_02_CANDIDATE_DOSSIER_1.0.0.md#REL-01: scenari e anomalie](../docs/REL_01_02_CANDIDATE_DOSSIER_1.0.0.md)
 - `REL-03/criterion_03` — La documentazione è parte della verifica, non un'attività facoltativa successiva. Il processo pre-release include un gate documentale con walkthrough, revisione tecnica, verifiche di accessibilità e copertura IT/EN.
   - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
   - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#Criteri di qualità verificabili](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
