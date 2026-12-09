@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **789**.
+- Implementati: **790**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **39**.
+- Esaminati con esito non verificabile: **38**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -103,9 +103,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `PERF-05/timing_matrix` — Frequenza salvataggi ed error recovery su browser/provider reali. Il frontend pianifica invii periodici, conserva un batch pendente e distingue errore temporaneo da rifiuto. Mancano misure sulla matrice dei browser e provider reali in perdita e recupero rete.
-  - [component/media/js/video.js#async flush](../component/media/js/video.js)
-  - [component/media/js/video.js#16000 + Math.random() * 8000](../component/media/js/video.js)
 - `PERF-06/cache_matrix` — Audit cache reverse proxy/CDN, invalidazione metadati e sessioni. Le risposte private hanno controlli applicativi, ma i risultati di cache, sessione e invalidazione dipendono dal reverse proxy o CDN effettivo.
   - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-06](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
   - [component/site/src/Controller/VideoController.php#private, no-store](../component/site/src/Controller/VideoController.php)
@@ -1067,6 +1064,15 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joo05-scale.php#JOO-05 indexed query plans](../tests/joo05-scale.php)
   - [tests/joomla-dashboard.php#dashboard teacher query count is not per version](../tests/joomla-dashboard.php)
   - [docs/PERF04_DATABASE_QUERY_PLAN_1.0.0.md#Come leggere i piani della candidata](../docs/PERF04_DATABASE_QUERY_PLAN_1.0.0.md)
+- `PERF-05/timing_matrix` — Cadenza configurabile, buffer e recupero degli invii video/quiz. Il software gestisce 15–30 s (20 di default), jitter, invii aggiuntivi limitati, batch e backoff video; quiz con risposte raggruppate e retry idempotente. Il collaudo del comportamento su browser/provider reali e rete effettiva non è accreditato: AC-37 e AC-52 restano in attesa nella matrice manuale.
+  - [component/administrator/config.xml#video_save_interval_seconds](../component/administrator/config.xml)
+  - [component/site/src/View/Classroom/HtmlView.php#saveIntervalSeconds](../component/site/src/View/Classroom/HtmlView.php)
+  - [component/media/js/video.js#videoSaveDelay](../component/media/js/video.js)
+  - [component/media/js/quiz.js#quizSaveDelay](../component/media/js/quiz.js)
+  - [tests/video-player.mjs#perf05_video_cadence](../tests/video-player.mjs)
+  - [tests/quiz-player.mjs#rapid changes do not create individual writes](../tests/quiz-player.mjs)
+  - [tests/video-http.py#PERF-05 configured native video save interval](../tests/video-http.py)
+  - [docs/PERF05_SAVE_CADENCE_1.0.0.md#Collaudo Joomla AC-37 e AC-52](../docs/PERF05_SAVE_CADENCE_1.0.0.md)
 - `QUI-02/admin_list` — Lista banca domande distinta dal form, coerente con pattern articoli Joomla. Il backend dispone di una vista Questionbank con lista paginata e di un form Question separato. L’elenco autorizza le righe e determina le azioni consentite.
   - [component/administrator/src/Model/QuestionbankModel.php#function](../component/administrator/src/Model/QuestionbankModel.php)
   - [component/administrator/src/Model/QuestionModel.php#function](../component/administrator/src/Model/QuestionModel.php)
@@ -1382,7 +1388,7 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/media/js/quiz.js#L33-L43](../component/media/js/quiz.js#L33-L43)
   - [docs/QUIZ_RUNTIME.md#L17-L17](../docs/QUIZ_RUNTIME.md#L17-L17)
   - [tests/quiz-player.mjs#L34-L50](../tests/quiz-player.mjs#L34-L50)
-- `SCR-07/criterion_06` — Gli intervalli di salvataggio sono quelli PERF-05: l'ultimo segmento non confermato può dover essere rivisto dopo un arresto improvviso. L'autosalvataggio del quiz opera ogni 20 secondi e la documentazione chiarisce che l'ultimo segmento non confermato può andare perso in caso di chiusura improvvisa.
+- `SCR-07/criterion_06` — Gli intervalli di salvataggio sono quelli PERF-05: l'ultimo segmento non confermato può dover essere rivisto dopo un arresto improvviso. L'autosalvataggio del quiz opera a una cadenza nominale di 20 secondi (18–22 s) e la documentazione chiarisce che l'ultimo segmento non confermato può andare perso in caso di chiusura improvvisa.
   - [component/media/js/quiz.js#L127-L127](../component/media/js/quiz.js#L127-L127)
   - [docs/QUIZ_RUNTIME.md#L17-L17](../docs/QUIZ_RUNTIME.md#L17-L17)
 - `SCR-08/criterion_01` — Contenuto esterno bloccato. La policy bloccata mostra uno stato locale e impedisce l'avvio del player esterno prima della condizione configurata; l'accesso HTTP al playback richiede un consenso esplicito.

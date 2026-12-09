@@ -144,12 +144,12 @@ final class HtmlView extends BaseHtmlView
                     false
                 );
             }
+            $params = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
+            $interval = (int) $params->get('video_save_interval_seconds', 20);
             $this->getDocument()->addScriptOptions('com_jlms.video', ['enrollment' => $this->item['enrollment_id'],
                 'lesson' => (int) $this->item['lesson']->id, 'provider' => $this->item['lesson']->provider_key,
-                'policy' => \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')->get(
-                    'video_external_policy',
-                    'blocked'
-                ),
+                'policy' => $params->get('video_external_policy', 'blocked'),
+                'saveIntervalSeconds' => $interval >= 15 && $interval <= 30 ? $interval : 20,
                 'token' => \Joomla\CMS\Session\Session::getFormToken(), 'urls' => $urls, 'labels' => $labels]);
             $this->getDocument()->getWebAssetManager()->useScript('com_jlms.video');
         }

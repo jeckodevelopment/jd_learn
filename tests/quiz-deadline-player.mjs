@@ -40,7 +40,7 @@ try{
  assert.equal(body.get('revision'),'1');assert.equal(body.get('answers_json'),'{"10":["first"]}');
  assert.equal(input.checked,true); // Timing synchronization never replaces the answer form.
  assert.equal(warning().prevented,false); // Server-acknowledged answers clear the warning.
- ms=3000;phase='conflict';intervals.find(x=>x.delay===20000).callback();await new Promise(r=>setImmediate(r));
+ ms=3000;phase='conflict';intervals.find(x=>x.delay>=18000 && x.delay<=22000).callback();await new Promise(r=>setImmediate(r));
  assert.equal(nodes['jlms-quiz-status'].textContent,'Conflict');
  input.checked=false;assert.equal(warning().prevented,true);await events.get('save')();assert.equal(requests.length,3); // Another tab's answer revision stops this tab.
  console.log(JSON.stringify({quiz_deadline_player_checks:19,status:'passed'}));

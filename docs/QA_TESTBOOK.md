@@ -86,6 +86,10 @@ Stato: In attesa. Le regressioni automatiche non sostituiscono il collaudo Jooml
 
 - AC-54/58/83, solo perimetro core: con amministratore, gestore autorizzato e ruolo escluso, verificare ammissione singola, richiesta pendente, revisione obsoleta e doppia decisione; nessuna duplicazione di iscrizione/notifica. Sospendere e riattivare un discente con progressi, revocare accesso/permessi fra anteprima e conferma, ripetere una richiesta identica; rifiuti senza mutazioni, storico e gruppi Joomla invariati. Migrare esplicitamente verso una versione successiva con mappatura non quiz, motivo e conferma; negare anteprima obsoleta o tentativo quiz aperto, conservare storico sorgente, verificare audit/job e replay senza nuovo destinatario. Nessun collaudo manuale nuovo attribuito; operazioni avanzate differite.
 
+## PERF-05 — salvataggi video e quiz
+
+- [AC-37 e AC-52](PERF05_SAVE_CADENCE_1.0.0.md): registrare frequenza, richieste aggiuntive, risposta dopo perdita rete e assenza di scritture duplicate su Joomla, dispositivi e provider reali. Stato: In attesa. Nessuna esecuzione del benchmark di carico.
+
 ## SCR-05/07/13 — area personale, salvataggio ed editor Joomla
 
 - AC-26/47: discente senza iscrizioni e discente con corsi non iniziati, in corso e completati; aprire I miei corsi, filtrare/paginare, revocare e ripristinare livello. Lo storico resta disponibile senza contenuti privati, Riprendi/Rivedi solo se autorizzati; lo stato vuoto conduce al catalogo autorizzato.

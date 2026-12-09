@@ -1,3 +1,5 @@
+**PERF-05 — 0.74.5-dev:** cadenza video configurabile, invii sfalsati e batch immutabili con backoff; quiz con modifiche raggruppate. Le prove su browser e provider reali (AC-37/52) restano nel [piano di collaudo](PERF05_SAVE_CADENCE_1.0.0.md).
+
 **PERF-04 — 0.74.4-dev:** [piani DB e regressioni](PERF04_DATABASE_QUERY_PLAN_1.0.0.md). La dashboard carica i docenti in gruppi e calcola i contatori senza join di presentazione; ACL e snapshot restano distinti. Piani e misurazioni sulla candidata nel suo ambiente restano AC-36.
 
 **PERF-03 — 0.74.3-dev invariata:** [valutatore offline](PERF03_RESPONSE_BUDGET_1.0.0.md) di p95, tasso errori, esiti di integrità e saturazione documentata, con input sintetici. Nessun benchmark avviato; dati effettivi e AC-36 manuale in attesa.

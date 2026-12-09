@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 const source = (await readFile(new URL('../component/media/js/video.js', import.meta.url), 'utf8'))
   .replaceAll('import.meta.url', JSON.stringify('https://school.example/media/com_jlms/js/video.js'));
-const {VideoLesson} = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+const {VideoLesson, videoSaveDelay} = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
 const listeners = new Map();
 globalThis.window = {addEventListener: (k,v) => listeners.set(k,v), removeEventListener: k => listeners.delete(k)};
 globalThis.document = {hidden:false, addEventListener(){},removeEventListener(){},getElementById(){return null;},createElement:tag=>({tag,options:[],append(option){this.options.push(option);}})};
@@ -46,7 +46,13 @@ lesson.transport=async (_url,options)=>{
 };
 await lesson.flush();assert.ok(lesson.pending);assert.equal(lesson.sequence,1);assert.equal(elements['#jlms-player-status'].textContent,'offline');
 lesson.queue.push({id:2,type:'pause',position_ms:1000,client_ms:1000,rate_milli:1000,playing:false});
-await lesson.flush();assert.equal(bodies[0],bodies[1]);assert.equal(lesson.queue.length,1);assert.equal(lesson.sequence,2);assert.equal(elements['#jlms-player-status'].textContent,'','successful retry clears the previous warning without announcing a technical status');
+await lesson.flush();
+assert.equal(bodies.length,1,'an immediate request must not bypass backoff');
+const savedClock = Object.getOwnPropertyDescriptor(globalThis,'performance');
+Object.defineProperty(globalThis,'performance',{configurable:true,value:{now:()=>lesson.retryAt + 1}});
+await lesson.flush();
+Object.defineProperty(globalThis,'performance',savedClock);
+assert.equal(bodies[0],bodies[1]);assert.equal(lesson.queue.length,1);assert.equal(lesson.sequence,2);assert.equal(elements['#jlms-player-status'].textContent,'','successful retry clears the previous warning without announcing a technical status');
 // A completed lesson CTA becomes visible only after a server-confirmed
 // ended YouTube video; a mere ended notification is not completion.
 lesson.youtubeEnded=true;
@@ -55,9 +61,10 @@ lesson.transport=async()=>({ok:true,json:async()=>({success:true,data:{next_sequ
 await lesson.flush();
 assert.equal(elements['#jlms-youtube-finish'].hidden,false);
 lesson.queue.push({id:3,type:'pause',position_ms:1000,client_ms:2000,rate_milli:1000,playing:false});
-lesson.transport=async()=>({ok:false,status:403,json:async()=>({success:false})});
+lesson.transport=async()=>({ok:false,status:403,json:async()=>{throw new SyntaxError('HTML denial');}});
 let destroyed=0;lesson.player={destroy:async()=>destroyed++};
 await lesson.flush();assert.equal(lesson.stopped,true);assert.equal(destroyed,1);
+assert.equal(lesson.pending,null,'a permanent denial cannot keep a batch eligible for retry');
 assert.equal(elements['#jlms-youtube-finish'].hidden,true,'Stopping the player hides the finished panel');
 // YouTube can be ready for commands before it knows the duration.
 lesson.session = {session_id:'youtube-test', source_revision:1, duration_ms:10000};
@@ -469,3 +476,76 @@ for (const provider of ['youtube', 'vimeo', 'cloudflarestream', 'html5']) {
   }
 }
 console.log(JSON.stringify({provider_failure_checks:12,status:'passed',environment:'common player lifecycle with SDK doubles'}));
+
+// PERF-05: deterministic timers, the production adapter callback path, and one immutable in-flight batch.
+assert.deepEqual([15,20,30,undefined].map(seconds=>[videoSaveDelay(seconds,0), videoSaveDelay(seconds,1)]),
+  [[15000,17000],[18000,22000],[28000,30000],[18000,22000]]);
+const perfOriginals=Object.fromEntries(['setTimeout','clearTimeout','performance']
+  .map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
+const oldRandom=Math.random;
+try {
+  let now=0,timerId=0,position=0,playing=true;
+  const timers=new Map(), sends=[];
+  globalThis.setTimeout=(callback,delay)=>{timers.set(++timerId,{callback,at:now+delay});return timerId;};
+  globalThis.clearTimeout=id=>timers.delete(id);
+  Object.defineProperty(globalThis,'performance',{configurable:true,value:{now:()=>now}});
+  Math.random=()=>0.5;
+  const candidate=new VideoLesson({...config,saveIntervalSeconds:30},root,async (url,options)=>{
+    assert.equal(url,'/save');
+    sends.push({body:options.body.toString(),at:now,keepalive:options.keepalive});
+    if (sends.length===1) return {ok:false,status:503,json:async()=>{throw new SyntaxError('HTML outage');}};
+    const batch=Number(options.body.get('sequence'));
+    if (sends.length===3) return {ok:true,status:200,json:async()=>({success:true,data:{}})};
+    return {ok:true,json:async()=>({success:true,data:{next_sequence:batch+1,lesson_completed:false,course_percent:0}})};
+  });
+  const tick=async()=>{
+    assert.equal(timers.size,1);
+    const [[id,{callback,at}]]=timers; timers.delete(id); now=at;
+    await callback();
+  };
+  Object.assign(candidate,{session:{session_id:'perf05',source_revision:1,duration_ms:120000},
+    stopped:false,started:0,player:{sample:async()=>({position_ms:position,duration_ms:120000,rate_milli:1000,playing}),
+      pause(){playing=false;},destroy(){}}});
+  candidate.schedule();
+  await candidate.record('play');
+  for(now=1000;now<=28000;now+=1000) { position=now;await candidate.record('position'); }
+  assert.equal(sends.length,0,'sampling never sends a request');
+  await tick();
+  assert.equal(sends[0].at,29000);
+  assert.equal(JSON.parse(new URLSearchParams(sends[0].body).get('events_json')).length,29);
+  assert.ok(candidate.pending);
+  position=29000;
+  for(let i=0;i<5;i++) {await candidate.record('pause');await candidate.flushExtra();}
+  assert.equal(sends.length,1,'pause cannot escape the retry deadline');
+  assert.equal(timers.values().next().value.at,31250);
+  await tick();
+  assert.equal(sends[0].body,sends[1].body);
+  assert.equal(candidate.sequence,2);
+  assert.equal(timers.values().next().value.at,32250,'queued final events are coalesced behind the minimum gap');
+  await tick();
+  assert.equal(candidate.sequence,2,'incomplete acknowledgement does not consume the sequence');
+  await tick();
+  assert.equal(sends[2].body,sends[3].body);
+  assert.equal(candidate.sequence,3);
+  assert.equal(candidate.pending,null);
+  for(let i=0;i<4;i++){now+=1000;await candidate.record('position');}
+  assert.equal(candidate.queue.length,0,'there is no idle stream of paused samples');
+  await tick();
+  assert.equal(sends.length,4,'an idle timer does not issue a request');
+  playing=true;
+  for(let i=0;i<81;i++) await candidate.record('play');
+  assert.equal(candidate.queue.length,80,'the in-memory queue is bounded');
+  assert.equal(playing,false,'buffer saturation pauses playback rather than accumulating indefinitely');
+  await candidate.flush(true);
+  assert.equal(sends.at(-1).keepalive,true,'navigation sends a single bounded best effort write');
+  assert.equal(JSON.parse(new URLSearchParams(sends.at(-1).body).get('events_json')).length,80);
+  assert.ok(sends.at(-1).body.length<64000,'the largest tested body fits the browser keepalive budget');
+  await candidate.stop(false);
+  assert.equal(timers.size,0,'stopped playback cancels retry and cadence timers');
+  candidate.session=null;
+  await candidate.destroy();
+} finally {
+  Math.random=oldRandom;
+  for(const [key,descriptor] of Object.entries(perfOriginals)) Object.defineProperty(globalThis,key,descriptor);
+}
+console.log(JSON.stringify({perf05_video_cadence:'passed',coverage:'cadence, immutable backoff, paused idle, navigation'}));

@@ -30,7 +30,8 @@ if (!in_array($argv[2] ?? "", ["retained", "manual-worker", "video-worker"], tru
     );
     $fixtureDb->exec(
         "UPDATE joomla_extensions SET " .
-            "params=JSON_SET(COALESCE(NULLIF(params,''),'{}'),'$.video_external_policy','embed') " .
+            "params=JSON_SET(COALESCE(NULLIF(params,''),'{}')," .
+            "'$.video_external_policy','embed','$.video_save_interval_seconds',27) " .
             "WHERE type='component' AND element='com_jlms'",
     );
     unset($fixtureDb);

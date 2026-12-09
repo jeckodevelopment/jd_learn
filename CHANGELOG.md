@@ -1,3 +1,7 @@
+## 0.74.5-dev — PERF-05
+
+- Cadenza video configurabile da 15 a 30 s, predefinita 20 s; invii sfalsati, pausa/fine accorpate, retry dello stesso batch con backoff. Quiz: salvataggi periodici sfalsati a modifiche raggruppate. Nessuna migrazione o modifica alle pipeline.
+
 ## 0.74.4-dev — PERF-04
 
 - Dashboard studente: letture docenti accorpate, nessuna query ai Contatti per proiettare le etichette; contatori limitati alle iscrizioni dell’utente. Nessun aggiornamento dello schema.

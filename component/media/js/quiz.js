@@ -45,6 +45,11 @@ export function quizWarning(left, previous, total) {
     return null;
 }
 
+// Keep the 20 s average without synchronizing quiz tabs opened together.
+export function quizSaveDelay(random = Math.random()) {
+    return Math.round(18000 + random * 4000);
+}
+
 /** The browser owns the generic beforeunload prompt; never put answers in storage or URLs. */
 export function quizExitRisk(state, currentAnswers, acknowledgedAnswers, busy, pending) {
     return state === 'open' && (currentAnswers !== acknowledgedAnswers || busy || pending !== null);
@@ -224,7 +229,7 @@ export function initialiseQuiz(options, document = globalThis.document, location
             await sync();
         }
     }, 1000);
-    const autosave = globalThis.setInterval(() => { if (attempt?.state === 'open' && (attempt.deadline === null || clockNow() < attempt.deadline)) save(); }, 20000);
+    const autosave = globalThis.setInterval(() => { if (attempt?.state === 'open' && (attempt.deadline === null || clockNow() < attempt.deadline)) save(); }, quizSaveDelay());
     globalThis.addEventListener('pagehide', () => { clearInterval(tick); clearInterval(autosave); });
 }
 if (globalThis.document && globalThis.Joomla) initialiseQuiz(Joomla.getOptions('com_jlms.quiz'));

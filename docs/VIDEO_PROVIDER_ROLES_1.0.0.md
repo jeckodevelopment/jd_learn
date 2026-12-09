@@ -8,6 +8,9 @@ Questa guida descrive le **funzioni implementate**, non opzioni pianificate. Fon
 
 In aula lo studente riceve soltanto feedback funzionale: gli stati ordinari di avvio e salvataggio non generano messaggi persistenti e gli errori tecnici del provider non sono esposti. La classificazione degli adapter rimane separata dall’interfaccia pubblica; per le verifiche tecniche usare la diagnostica amministrativa e le guide specifiche.
 
+Gli adapter normalizzano gli eventi ma non determinano il traffico di salvataggio: il componente raggruppa i campioni, applica una cadenza nominale configurabile (15–30 s), limita gli invii ravvicinati e ritenta lo stesso batch senza delegare crediti al provider. La [prova PERF-05](PERF05_SAVE_CADENCE_1.0.0.md) distingue regressioni simulate da collaudo con SDK reali.
+
+
 ## Amministratore — installazione, policy, sicurezza e ripristino
 
 1. Installare/aggiornare **l'intero pacchetto JD Learn** con il gestore estensioni Joomla; verificare la versione comune del pacchetto e le quattro estensioni nel gruppo `jlmsvideo`. Non sovrascrivere i plugin a mano. Usare un sito di prova e un backup verificabile prima di un upgrade.

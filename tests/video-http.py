@@ -79,6 +79,7 @@ try:
    if isinstance(data,dict) and 'com_jlms.video' in data:options=data['com_jlms.video'];break
   except json.JSONDecodeError:pass
  expect(options is not None,'Native Joomla script options contain safe player settings')
+ expect(options['saveIntervalSeconds'] == 27,'PERF-05 configured native video save interval reaches the classroom')
  video_task_urls.update(options['urls'][operation] for operation in ('playback','save','renew','close'))
  fields={'enrollment_id':fixture['enrollment_id'],'lesson_id':fixture['lesson_id'],'consent':'1',options['token']:'1'}
  # CFG-03: shared public error contract, including correlation and redaction.

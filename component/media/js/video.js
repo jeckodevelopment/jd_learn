@@ -6,11 +6,22 @@ const providerErrors = new Set([
   'cloudflare_sdk', 'cloudflare_timeout', 'cloudflare_playback',
 ]);
 
+// Keep scheduled intervals inside the configured 15–30 s envelope, including its edges.
+export function videoSaveDelay(seconds, random = Math.random()) {
+  const centre = 1000 * (Number.isInteger(seconds) ? Math.min(30, Math.max(15, seconds)) : 20);
+  const low = Math.max(15000, centre - 2000), high = Math.min(30000, centre + 2000);
+  return Math.round(low + (high - low) * random);
+}
+
+const batchLimit = 80;
+const extraSaveGap = 1000;
+
 export class VideoLesson {
   constructor(config, root, transport = (...args) => globalThis.fetch(...args), importer = path => import(path)) {
     this.config = config; this.root = root; this.transport = transport; this.importer = importer;
     this.queue = []; this.pending = null; this.id = 0; this.sequence = 1; this.stopped = true; this.tracking = true;
     this.chain = Promise.resolve(); this.generation = 0;
+    this.retryCount = 0; this.retryAt = 0; this.lastSaveAt = -Infinity; this.extraSave = false;
     this.status = root.querySelector('#jlms-player-status');
     this.poster = root.querySelector('#jlms-video-poster');
     this.youtubeFinish = root.querySelector('#jlms-youtube-finish');
@@ -26,7 +37,7 @@ export class VideoLesson {
       else { this.stop(true); this.message(this.config.policy === 'click' ? 'policy' : 'consent'); }
     };
     this.onPageShow = event => { if (event.persisted) this.start(); };
-    this.onVisibility = () => { if (document.hidden) { this.player?.pause(); if (!this.config.preview && this.tracking) this.record('pause').then(() => this.flush()); } };
+    this.onVisibility = () => { if (document.hidden) { this.player?.pause(); if (!this.config.preview && this.tracking) this.record('pause').then(() => this.flushExtra()); } };
     this.onPageHide = () => { this.player?.pause(); if (!this.config.preview && this.tracking) this.flush(true); this.stop(false); };
     this.onOffline = () => { this.player?.pause(); this.message('offline'); };
     window.addEventListener('jlms:consent-changed', this.onConsent);
@@ -48,7 +59,7 @@ export class VideoLesson {
       } else if (event === 'ended') this.youtubeEnded = true;
     }
     if (this.tracking) this.record(event).then(() => {
-      if (['pause', 'ended'].includes(event)) this.flush();
+      if (['pause', 'ended'].includes(event)) this.flushExtra();
     });
   }
   allowed() {
@@ -166,8 +177,14 @@ export class VideoLesson {
       lesson_id: this.config.lesson, [this.config.token]: '1'});
     const response = await this.transport(this.config.urls[task], {method: 'POST', body,
       credentials: 'same-origin', cache: 'no-store', keepalive, headers: {'Accept': 'application/json'}});
-    const json = await response.json();
-    if (!response.ok || json.success !== true) {
+    if (response.redirected) { const error = new Error('request'); error.status = 401; throw error; }
+    let json;
+    try { json = await response.json(); }
+    catch (error) {
+      if (!response.ok) error.status = response.status;
+      throw error;
+    }
+    if (!response.ok || json?.success !== true) {
       const error = new Error('request'); error.status = response.status; throw error;
     }
     return json.data;
@@ -196,6 +213,7 @@ export class VideoLesson {
       if (grant.provider !== this.config.provider || !/^[a-z][a-z0-9_]{1,63}$/.test(grant.provider)) throw new Error('provider');
       this.tracking = !this.config.preview && grant.tracking !== false;
       this.session = this.tracking ? grant : null; this.sequence = 1; this.id = 0; this.queue = []; this.pending = null;
+      this.retryCount = 0; this.retryAt = 0; this.lastSaveAt = -Infinity; this.extraSave = false;
       this.started = performance.now(); this.previous = null; this.aborter = new AbortController();
       failure = 'startup_module';
       const moduleUrl = new URL(`../../plg_jlmsvideo_${grant.provider}/js/player.js`, import.meta.url);
@@ -243,30 +261,53 @@ export class VideoLesson {
       }
       this.duration = sample.duration_ms;
       if (type === 'ratechange' && this.rateSelect) this.rateSelect.value = String(sample.rate_milli / 1000);
+      if (type === 'position' && !sample.playing && !this.previous?.playing) return;
       const now = Math.round(performance.now() - this.started);
       // SDKs differ in seek notifications: discontinuities also reset the server anchor.
       if (this.previous && type === 'position' && Math.abs(sample.position_ms - this.previous.position_ms
         - (now - this.previous.client_ms) * this.previous.rate_milli / 1000) > 500) type = 'seeked';
       const event = {id: ++this.id, type, position_ms: Math.max(0, Math.min(sample.duration_ms, sample.position_ms)),
         client_ms: now, rate_milli: sample.rate_milli, playing: sample.playing};
-      if (this.queue.length >= 80) { this.player.pause(); this.message('offline'); return; }
+      if (this.queue.length >= batchLimit) {
+        if (sample.playing) this.player.pause();
+        this.message('offline'); return;
+      }
       this.queue.push(event); this.previous = event;
     }).catch(() => { this.message('error'); this.stop(false); });
     return this.chain;
   }
   schedule() {
     clearTimeout(this.timer);
-    if (!this.stopped) this.timer = setTimeout(() => this.flush(), 16000 + Math.random() * 8000);
+    if (this.stopped || !this.session) return;
+    const now = performance.now();
+    const delay = this.pending && this.retryCount ? Math.max(this.retryAt, this.lastSaveAt + extraSaveGap) - now
+      : this.extraSave ? this.lastSaveAt + extraSaveGap - now : videoSaveDelay(this.config.saveIntervalSeconds);
+    this.timer = setTimeout(() => this.flush(), Math.max(0, delay));
+  }
+  flushExtra() {
+    if (this.stopped || !this.queue.length) return;
+    this.extraSave = true;
+    return this.flush();
   }
   async flush(keepalive = false) {
-    if (this.saving || !this.session || (!this.pending && !this.queue.length)) return;
-    this.saving = true;
+    if (this.saving || !this.session) return;
+    const now = performance.now();
+    if ((!this.pending && !this.queue.length) || now < this.retryAt
+      || (this.extraSave && now < this.lastSaveAt + extraSaveGap)) { this.schedule(); return; }
+    clearTimeout(this.timer);
+    this.saving = true; this.lastSaveAt = now;
+    const session = this.session;
     this.message('saving');
-    if (!this.pending) this.pending = {session_id: this.session.session_id, source_revision: this.session.source_revision,
-      sequence: this.sequence, duration_ms: this.duration, events_json: JSON.stringify(this.queue.splice(0))};
+    if (!this.pending) {
+      this.extraSave = false;
+      this.pending = {session_id: session.session_id, source_revision: session.source_revision,
+        sequence: this.sequence, duration_ms: this.duration, events_json: JSON.stringify(this.queue.splice(0, batchLimit))};
+    }
     try {
       const result = await this.request('save', this.pending, keepalive);
-      this.sequence = result.next_sequence; this.pending = null;
+      if (this.session !== session) return;
+      if (result?.next_sequence !== this.sequence + 1) throw new Error('Video acknowledgement incomplete');
+      this.sequence = result.next_sequence; this.pending = null; this.retryAt = 0; this.retryCount = 0;
       this.message(result.lesson_completed ? 'completed' : 'saved');
       // Only show a JD Learn call to action after the server confirms
       // completion of the ended YouTube lesson. It sits below the iframe,
@@ -276,9 +317,16 @@ export class VideoLesson {
       const meter = document.getElementById('jlms-progress-meter');
       if (meter) meter.value = result.course_percent;
     } catch (error) {
+      if (this.session !== session) return;
       if (error.status && error.status !== 429 && error.status < 500) {
+        this.session = null; this.pending = null; this.queue = [];
         this.message(error.status === 409 ? 'conflict' : 'denied'); await this.stop(false);
-      } else { this.player?.pause(); this.message('offline'); }
+      } else {
+        const backoff = Math.min(24000, 2000 * 2 ** Math.min(this.retryCount, 4));
+        this.retryCount = Math.min(5, this.retryCount + 1);
+        this.retryAt = performance.now() + backoff * (1 + Math.random() / 4);
+        this.player?.pause(); this.message('offline');
+      }
     } finally { this.saving = false; this.schedule(); }
   }
   scheduleRenew(delay) {
@@ -292,7 +340,7 @@ export class VideoLesson {
     this.renewing = true; const generation = this.generation;
     try {
       this.player?.pause(); await this.record('pause'); await this.flush();
-      if (this.pending || this.saving) { this.scheduleRenew(5); return; }
+      if (this.pending || this.saving || this.queue.length) { this.scheduleRenew(5); return; }
       const grant = await this.request('renew', {session_id:this.session.session_id,
         source_revision:this.session.source_revision,consent:'1'});
       if (this.stopped || generation !== this.generation || !this.allowed()) return;
