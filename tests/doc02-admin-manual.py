@@ -2,6 +2,7 @@
 """DOC-02: bundled offline IT/EN operations, matched anchors and safe guardrails."""
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = ("video", "mail", "certificates", "security", "recovery", "author", "learner", "acl", "hosting", "overrides")
@@ -45,3 +46,24 @@ for language in ("it-IT", "en-GB"):
         for marker in markers:
             assert marker.lower() in chapter.lower(), (language, section, marker)
 print("DOC-02/CFG-04: ten matching offline IT/EN chapters, valid anchors and role/hosting/ACL guidance")
+
+# DOC-02 criterion_04: keep the screen-by-screen review tied to the actual
+# administrator views and to both shipped manuals. The broader DOC-05 gate
+# checks each contextual help page and relative link; this assertion prevents
+# the DOC-02 review matrix from silently becoming stale.
+admin = ROOT / "component/administrator"
+views = {path.parent.name.lower() for path in (admin / "src/View").glob("*/HtmlView.php")}
+review_path = ROOT / "docs/DOC02_SCREEN_REVIEW_1.0.0.md"
+review = review_path.read_text(encoding="utf-8")
+reviewed = {
+    match.group(1).lower()
+    for match in re.finditer(r"\| [^|]+ \| `([^`]+)` \|", review)
+}
+assert len(reviewed) == len(views), (len(reviewed), len(views))
+assert reviewed == views, (views - reviewed, reviewed - views)
+for language in ("it-IT", "en-GB"):
+    manual = (admin / "help" / language / "manual.html").read_text(encoding="utf-8")
+    for view in views:
+        assert f'id="{view}"' in manual, (language, view)
+        assert f"manual.html#{view}" in review, (language, view)
+print(f"DOC-02: {len(views)}/{len(views)} admin screens reviewed against offline IT/EN manual chapters")
