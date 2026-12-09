@@ -308,6 +308,7 @@ final class CertificateService
         }
         if ($record->status === 'pending_render') {
             $this->renderPending($record, $userId, $enrollmentId);
+            $this->assertCurrentStudent($identity);
             $record = $this->document($userId, $enrollmentId);
         }
         if (!$record || $record->status !== 'ready' || (int) $record->asset_id < 1) {
@@ -635,13 +636,21 @@ final class CertificateService
             throw new \RuntimeException('COM_JLMS_CERTIFICATE_REVISION_CONFLICT', 409);
         }
 
-        $snapshot = json_decode((string) $record->identity_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
-        $template = json_decode((string) $record->template_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
-        if (!is_array($snapshot) || !is_array($template)) {
-            throw new \RuntimeException('COM_JLMS_CERTIFICATE_UNAVAILABLE', 503);
+        try {
+            $snapshot = json_decode((string) $record->identity_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
+            $template = json_decode((string) $record->template_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
+            if (!is_array($snapshot) || !is_array($template)) {
+                throw new \RuntimeException('COM_JLMS_CERTIFICATE_UNAVAILABLE', 503);
+            }
+            $snapshot['serial'] = (string) $record->serial;
+            $pdf = CertificatePdf::render($snapshot, $template, $this->logoFile($template));
+        } catch (\Throwable $error) {
+            if ($jobId > 0) {
+                // A fixed invalid snapshot cannot improve on retry. Do not render twice just to diagnose it.
+                throw new \DomainException('COM_JLMS_CERTIFICATE_RENDER_FAILED', 422, $error);
+            }
+            throw $error;
         }
-        $snapshot['serial'] = (string) $record->serial;
-        $pdf = CertificatePdf::render($snapshot, $template, $this->logoFile($template));
         // Avoid sys_get_temp_dir(): it may be outside open_basedir on shared
         // hosting, and plaintext PDFs must not be staged below public_html.
         $staged = $this->storage->stageGeneratedPdf($pdf);
@@ -966,6 +975,9 @@ final class CertificateService
     public function processCertificateJobs(int $limit = 5): array
     {
         $limit = max(1, min(5, $limit));
+        // Soft wall-time budget: never start another PDF after the allotted time.
+        // An in-flight render may finish; lease fencing still protects the checkpoint.
+        $deadline = hrtime(true) + 15_000_000_000;
         $query = $this->db->createQuery()->select('*')->from('#__jlms_jobs')
             ->where("kind = 'certificate_recovery'")->where("status IN ('queued','running')")
             ->where('available_at <= UTC_TIMESTAMP(6)')
@@ -1021,7 +1033,10 @@ final class CertificateService
             ) {
                 throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 422);
             }
-            while ($processed < $limit && $cursor['offset'] < count($targets)) {
+            while (
+                $processed < $limit && $cursor['offset'] < count($targets)
+                && ($processed === 0 || hrtime(true) < $deadline)
+            ) {
                 $this->assertCertificateAdministrator($actor);
                 $target = $targets[$cursor['offset']];
                 if (
@@ -1044,11 +1059,14 @@ final class CertificateService
                         if ($error->getCode() === 403) {
                             throw $error;
                         }
-                        if ($cursor['attempt'] < 3 && $error->getCode() !== 409) {
+                        if ($error instanceof \DomainException && $error->getCode() === 422) {
+                            $outcome = 'failed_snapshot';
+                        } elseif ($cursor['attempt'] < 3 && $error->getCode() !== 409) {
                             $this->bulkCheckpoint($id, $token, $cursor, 'queued', true);
                             return ['processed' => $processed, 'failed' => $failed + 1];
+                        } else {
+                            $outcome = $error->getCode() === 409 ? 'skipped_changed' : 'failed_retry_limit';
                         }
-                        $outcome = $error->getCode() === 409 ? 'skipped_changed' : 'failed_retry_limit';
                     }
                 }
                 $cursor['results'][] = ['id' => $target[0], 'state' => $outcome];
@@ -1087,7 +1105,9 @@ final class CertificateService
             if ($status === 'succeeded') {
                 $update->set('finished_at = UTC_TIMESTAMP(6)');
             } else {
-                $update->set($retry ? 'available_at = DATE_ADD(UTC_TIMESTAMP(6), INTERVAL 30 SECOND)'
+                // Retry a transient failure at most twice after the original attempt.
+                $delay = $cursor['attempt'] > 1 ? 60 : 30;
+                $update->set($retry ? 'available_at = DATE_ADD(UTC_TIMESTAMP(6), INTERVAL ' . $delay . ' SECOND)'
                     : 'available_at = UTC_TIMESTAMP(6)');
             }
         }
@@ -1132,17 +1152,14 @@ final class CertificateService
         ) {
             return 'skipped_changed';
         }
-        $integrity = $this->integrityRecord($record);
-        if ($integrity['state'] === 'storage_unavailable') {
+        $state = (int) $record->asset_id > 0 ? $this->storage->inspectPdf($record) : 'asset_invalid';
+        if ($state === 'storage_unavailable') {
             throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
         }
-        if ($mode === 'selective' && $integrity['state'] === 'intact') {
+        if ($mode === 'selective' && $state === 'intact') {
             return 'skipped_intact';
         }
-        if (!$integrity['snapshot_valid']) {
-            return 'failed_snapshot';
-        }
-        if (!$integrity['recoverable'] && $integrity['state'] !== 'intact') {
+        if (!in_array($state, ['intact', 'file_missing', 'checksum_mismatch', 'authentication_failed'], true)) {
             return 'failed_asset';
         }
         $this->regenerate($actor, $target[0], $target[2], $payload['reason'], $jobId, $token);

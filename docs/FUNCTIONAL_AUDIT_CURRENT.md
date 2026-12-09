@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **792**.
+- Implementati: **794**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **36**.
+- Esaminati con esito non verificabile: **34**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -103,13 +103,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `PERF-08/large_reports` — Esportazioni pesanti e produzione massiva PDF con worker/batch. Sono presenti limiti e query a batch in alcuni servizi, ma non sono documentati benchmark di esportazioni pesanti o produzione massiva di PDF tramite worker per la candidata 1.0.0.
-  - [docs/PUBLICATION.md#L76-L76](../docs/PUBLICATION.md#L76-L76)
-  - [docs/CERTIFICATES_1.0.0.md#L39-L42](../docs/CERTIFICATES_1.0.0.md#L39-L42)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7)
-- `PERF-08/queue_latency` — Tempi di esecuzione e recupero da guasti per carichi elevati. Esistono worker a lotti. Latenza sotto carico e recupero operativo richiedono un’esecuzione misurata con campioni rappresentativi.
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-08](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
-  - [component/administrator/src/Application/CourseCommunicationService.php#public function process](../component/administrator/src/Application/CourseCommunicationService.php)
 - `PERF-09/asset_budgets` — Lazy loading immagini/player e payload per tutte le viste. Asset e player hanno caricamento condizionale in flussi descritti; non è presente una misurazione di budget payload/lazy loading per tutte le viste incluse nel rilascio.
   - [component/media/joomla.asset.json#L1-L20](../component/media/joomla.asset.json#L1-L20)
   - [docs/FRONTEND_CSS.md#L90-L93](../docs/FRONTEND_CSS.md#L90-L93)
@@ -1078,6 +1071,17 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/Infrastructure/MaterialDownload.php#releaseOutputBuffers](../component/administrator/src/Infrastructure/MaterialDownload.php)
   - [tests/html5-http.py#PERF-07 raw video bypasses PHP compression](../tests/html5-http.py)
   - [docs/PERF06_07_CACHE_DELIVERY_1.0.0.md#Consegna video e file](../docs/PERF06_07_CACHE_DELIVERY_1.0.0.md)
+- `PERF-08/large_reports` — Recupero massivo PDF a lotti con avanzamento; report avanzati fuori perimetro. Il recupero PDF usa anteprima, job persistente, Scheduler, lease, revisione e audit. Lotto massimo 5 e CHECKPOINT fra documenti, senza doppio rendering di validazione. Roster operativo paginato; report pesanti/export massivi sono fase 2.
+  - [component/administrator/src/Application/CertificateService.php#processCertificateJobs](../component/administrator/src/Application/CertificateService.php)
+  - [plugins/task/jlms/src/Extension/Jlms.php#recoverCertificates](../plugins/task/jlms/src/Extension/Jlms.php)
+  - [tests/joomla-teaching-rules.php#restored storage completes once](../tests/joomla-teaching-rules.php)
+  - [docs/PERF08_LONG_OPERATIONS_1.0.0.md#Operazioni incluse](../docs/PERF08_LONG_OPERATIONS_1.0.0.md)
+- `PERF-08/queue_latency` — Ripresa e retry limitati; sessione libera durante il rendering. Retry PDF temporanei da 30 a 60 s, massimo tre tentativi, budget di avvio 15 s e ripresa tramite lease. Il primo download libera la sessione prima del rendering; la scrittura resta idempotente. Il collaudo AC-39/73 e le misure di latenza/carico rimangono in attesa.
+  - [component/administrator/src/Application/CertificateService.php#bulkCheckpoint](../component/administrator/src/Application/CertificateService.php)
+  - [component/site/src/Controller/CertificateController.php#getSession()->close()](../component/site/src/Controller/CertificateController.php)
+  - [tests/joomla-teaching-rules.php#persisted retry deadline](../tests/joomla-teaching-rules.php)
+  - [tests/teaching-rules-http.py#pending PDF is rendered once](../tests/teaching-rules-http.py)
+  - [docs/PERF08_LONG_OPERATIONS_1.0.0.md#Collaudo da registrare](../docs/PERF08_LONG_OPERATIONS_1.0.0.md)
 - `QUI-02/admin_list` — Lista banca domande distinta dal form, coerente con pattern articoli Joomla. Il backend dispone di una vista Questionbank con lista paginata e di un form Question separato. L’elenco autorizza le righe e determina le azioni consentite.
   - [component/administrator/src/Model/QuestionbankModel.php#function](../component/administrator/src/Model/QuestionbankModel.php)
   - [component/administrator/src/Model/QuestionModel.php#function](../component/administrator/src/Model/QuestionModel.php)

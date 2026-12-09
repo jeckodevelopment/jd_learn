@@ -109,6 +109,21 @@ try:
   expect('no-store' in error_meta.get('Cache-Control', '') and 'private' in error_meta.get('Cache-Control', ''), 'Error response remains private and uncached')
   if status == 405:
    expect(error_meta.get('Allow') == 'GET, HEAD', 'Method error advertises the accepted download methods')
+ # PERF-08: first authorised frontend download renders a pending PDF and releases the session.
+ front=build_opener(HTTPCookieProcessor(CookieJar()))
+ with front.open(urljoin(base,'/index.php?option=com_users&view=login'),timeout=20) as response:
+  front_url=response.geturl()
+  login_page=Page(response.read().decode())
+ login_form=next(x for x in login_page.forms if 'username' in x['fields'] and 'password' in x['fields'])
+ login_data=login_form['fields']|{'username':'cioperator','password':'Ci-only-Long-Password-2026'}
+ with front.open(urljoin(urljoin(front_url,login_page.base or ''),login_form['action']),
+                 data=urlencode(login_data).encode(),timeout=20) as response:
+  response.read()
+ pending_path='/index.php?option=com_jlms&task=certificate.download&enrollment_id='+str(f['pending_certificate_enrollment_id'])
+ initial_headers, initial_pdf=pdf_request(target=pending_path,opener=front)
+ replay_headers, replay_pdf=pdf_request(target=pending_path,opener=front)
+ expect(initial_pdf.startswith(b'%PDF-') and initial_pdf==replay_pdf
+  and initial_headers['ETag']==replay_headers['ETag'], 'PERF-08 pending PDF is rendered once and served on replay')
  # CERT-I: exercise the actual recovery diagnostics and historical job detail over HTTP.
  diagnostics = '/administrator/index.php?option=com_jlms&view=dashboard&layout=diagnostics&cert_integrity=1'
  _, diagnostic_html = request(diagnostics)

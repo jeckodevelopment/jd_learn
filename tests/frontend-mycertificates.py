@@ -40,3 +40,8 @@ assert '<svg aria-hidden="true"' in partial
 assert "COM_JLMS_CERTIFICATE_STATE_READY" in partial and "COM_JLMS_CERTIFICATE_GENERATE" in partial
 assert "COM_JLMS_CERTIFICATE_STATE_UNAVAILABLE" in partial
 assert "page_heading" in view and "certificate.download" in partial
+
+# Release the native lock before the protected PDF service can perform a slow render.
+download = read("component/site/src/Controller/CertificateController.php")
+assert download.index("$identity = $this->app->getIdentity();") < download.index("getSession()->close();")
+assert download.index("getSession()->close();") < download.index("->download($identity, $enrollmentId);")

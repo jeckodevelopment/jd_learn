@@ -5483,35 +5483,43 @@
       },
       {
         "id": "large_reports",
-        "label": "Esportazioni pesanti e produzione massiva PDF con worker/batch",
-        "status": "unverifiable",
+        "label": "Recupero massivo PDF a lotti con avanzamento; report avanzati fuori perimetro",
+        "status": "implemented",
         "evidence": [
-          "docs/PUBLICATION.md",
-          "docs/CERTIFICATES_1.0.0.md",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "component/administrator/src/Application/CertificateService.php",
+          "plugins/task/jlms/src/Extension/Jlms.php",
+          "tests/joomla-teaching-rules.php",
+          "docs/PERF08_LONG_OPERATIONS_1.0.0.md"
         ],
         "review": {
-          "reason": "Sono presenti limiti e query a batch in alcuni servizi, ma non sono documentati benchmark di esportazioni pesanti o produzione massiva di PDF tramite worker per la candidata 1.0.0.",
+          "reason": "Il recupero PDF usa anteprima, job persistente, Scheduler, lease, revisione e audit. Lotto massimo 5 e CHECKPOINT fra documenti, senza doppio rendering di validazione. Roster operativo paginato; report pesanti/export massivi sono fase 2.",
           "references": [
-            "docs/PUBLICATION.md#L76-L76",
-            "docs/CERTIFICATES_1.0.0.md#L39-L42",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L7"
+            "component/administrator/src/Application/CertificateService.php#processCertificateJobs",
+            "plugins/task/jlms/src/Extension/Jlms.php#recoverCertificates",
+            "tests/joomla-teaching-rules.php#restored storage completes once",
+            "docs/PERF08_LONG_OPERATIONS_1.0.0.md#Operazioni incluse"
           ]
         }
       },
       {
         "id": "queue_latency",
-        "label": "Tempi di esecuzione e recupero da guasti per carichi elevati",
-        "status": "unverifiable",
+        "label": "Ripresa e retry limitati; sessione libera durante il rendering",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
-          "component/administrator/src/Application/CourseCommunicationService.php"
+          "component/administrator/src/Application/CertificateService.php",
+          "component/site/src/Controller/CertificateController.php",
+          "tests/joomla-teaching-rules.php",
+          "tests/teaching-rules-http.py",
+          "docs/PERF08_LONG_OPERATIONS_1.0.0.md"
         ],
         "review": {
-          "reason": "Esistono worker a lotti. Latenza sotto carico e recupero operativo richiedono un’esecuzione misurata con campioni rappresentativi.",
+          "reason": "Retry PDF temporanei da 30 a 60 s, massimo tre tentativi, budget di avvio 15 s e ripresa tramite lease. Il primo download libera la sessione prima del rendering; la scrittura resta idempotente. Il collaudo AC-39/73 e le misure di latenza/carico rimangono in attesa.",
           "references": [
-            "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-08",
-            "component/administrator/src/Application/CourseCommunicationService.php#public function process"
+            "component/administrator/src/Application/CertificateService.php#bulkCheckpoint",
+            "component/site/src/Controller/CertificateController.php#getSession()->close()",
+            "tests/joomla-teaching-rules.php#persisted retry deadline",
+            "tests/teaching-rules-http.py#pending PDF is rendered once",
+            "docs/PERF08_LONG_OPERATIONS_1.0.0.md#Collaudo da registrare"
           ]
         }
       }

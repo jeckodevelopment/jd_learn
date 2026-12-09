@@ -33,8 +33,11 @@ final class CertificateController extends BaseController
             } catch (\InvalidArgumentException $error) {
                 throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
             }
-            $file = $this->app->bootComponent('com_jlms')->getCertificateService()->download($this->app
-                ->getIdentity(), $enrollmentId);
+            $identity = $this->app->getIdentity();
+            // The service rechecks the account and ownership against the database.
+            // Do not hold the user's session while a pending PDF is rendered or opened.
+            $this->app->getSession()->close();
+            $file = $this->app->bootComponent('com_jlms')->getCertificateService()->download($identity, $enrollmentId);
             MaterialDownload::send($this->app, $file);
         } catch (\Throwable $error) {
             throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(
