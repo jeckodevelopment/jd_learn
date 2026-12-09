@@ -1,12 +1,12 @@
-# JD Learn 0.74.2-dev — riferimento tecnico per manutentori (DOC-04)
+# JD Learn 0.74.3-dev — riferimento tecnico per manutentori (DOC-04)
 
-> Ambito: implementazione della **build di sviluppo 0.74.2-dev** letta nel repository. Non è un verbale di accettazione della 1.0.0. I comandi che modificano un sito sono indicati come operazioni amministrative da eseguire solo dopo un backup; non eseguire SQL di esempio su produzione.
+> Ambito: implementazione della **build di sviluppo 0.74.3-dev** letta nel repository. Non è un verbale di accettazione della 1.0.0. I comandi che modificano un sito sono indicati come operazioni amministrative da eseguire solo dopo un backup; non eseguire SQL di esempio su produzione.
 
 > CERT-H 0.69.0-dev aggiunge il flusso amministrativo di anteprima/conferma, protezioni POST/CSRF, ACL aggiornata e storico paginato dei job; la CI completa è verde (#47230042004; gate CSV #47228909053). I criteri bulk sono implementati; key_change_recovery e l’accettazione Joomla restano pendenti.
 
 ## 1. Pacchetto e punto d'ingresso
 
-Il manifest canonico [`packages/pkg_jlms.xml`](../packages/pkg_jlms.xml) definisce il package Joomla `pkg_jlms` e la versione numerica `0.74.2`. La build di sviluppo usa il suffisso **di distribuzione** `-dev`, non un diverso numero di manifest ([policy](VERSIONING.md)). Il generatore è [`tools/build.py`](../tools/build.py); il test strutturale è [`tools/check.py`](../tools/check.py).
+Il manifest canonico [`packages/pkg_jlms.xml`](../packages/pkg_jlms.xml) definisce il package Joomla `pkg_jlms` e la versione numerica `0.74.3`. La build di sviluppo usa il suffisso **di distribuzione** `-dev`, non un diverso numero di manifest ([policy](VERSIONING.md)). Il generatore è [`tools/build.py`](../tools/build.py); il test strutturale è [`tools/check.py`](../tools/check.py).
 
 | ZIP in `constituents/` | Identità manifest (tipo/gruppo/id) | Sorgenti | Responsabilità |
 | --- | --- | --- | --- |

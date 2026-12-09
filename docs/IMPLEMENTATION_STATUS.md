@@ -1,3 +1,5 @@
+**DOC-06 — 0.74.3-dev:** [aiuti contestuali IT/EN](DOC06_FIELD_HELP_1.0.0.md) per campi e azioni non ovvie, verifica automatica dell’inventario e dei limiti campionati; 3/3 criteri implementativi. Accettazione Joomla separata e non eseguita.
+
 **DOC-04 — 0.74.2-dev invariata:** [riferimento tecnico](TECHNICAL_REFERENCE_1.0.0.md) allineato a 12 ZIP del package e 23 servizi Joomla, gate anti-drift e procedure verificabili; 4/4 criteri software. Collaudo Joomla separato, ancora in attesa.
 
 **DOC-03 — 0.74.2-dev invariata:** [manuali docente e studente IT/EN](manuals/README.md), illustrazioni accessibili e [walkthrough](QA_TESTBOOK.md#doc-03--walkthrough-docente-e-studente) completati come deliverable documentali (4/4 criteri software). Accettazione Joomla DOC-P5 e catture reali in attesa. Nessuna modifica runtime.

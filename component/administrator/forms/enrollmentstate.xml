@@ -7,5 +7,5 @@
  <field name="impact_hash" type="hidden" required="true" filter="string" />
  <field name="mutation_id" type="hidden" required="true" filter="string" />
  <field name="reason" type="text" label="COM_JLMS_ENROLLMENT_STATE_REASON_LABEL" description="COM_JLMS_ENROLLMENT_STATE_REASON_HINT" required="true" maxlength="500" filter="string" />
- <field name="confirmation" type="checkbox" label="COM_JLMS_ENROLLMENT_STATE_CONFIRM" value="1" required="true" filter="integer" />
+ <field name="confirmation" description="COM_JLMS_DOC06_ENROLLMENTSTATE_CONFIRMATION" type="checkbox" label="COM_JLMS_ENROLLMENT_STATE_CONFIRM" value="1" required="true" filter="integer" />
 </fieldset></form>

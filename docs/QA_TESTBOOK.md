@@ -3800,3 +3800,11 @@ Eseguire `tests/sec-p4-browser.mjs` tramite `tests/curriculum-browser.mjs` nella
 ### SEC-P5 — gate di decisione e accettazione finale
 
 Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di approvazione valida e rifiuto di assenza, NO-GO, mismatch, blocker, controlli mancanti e record incompleto. Nel collaudo finale raccogliere prove ambientali, assessment indipendente, retest, patch, privacy/CMP, restore, IMP-10 e decisione del responsabile per la candidata identificata; configurare l'approvazione protetta solo dopo tale esito. Stato: non eseguito. Nessuna pubblicazione reale nei test CI.
+
+## DOC-06 — Aiuti IT/EN nelle opzioni e nei form
+
+**Stato: In attesa.** Su Joomla di prova aggiornato alla candidata usare un amministratore e un docente autorizzato, un corso in bozza con video esterno/locale, un quiz con più domande e almeno un’iscrizione. Ripetere in italiano e inglese.
+
+- Aprire corso, opzioni globali, materiali, percorso e docente: leggere descrizioni, unità e valori iniziali senza usare il puntatore. Verificare che i limiti PDF, MP4 e allegati corrispondano alle opzioni mostrate.
+- Aprire lezione con più tipi/provider, quiz con selezione fissa e casuale e banca domande. Verificare che gli aiuti seguano i campi condizionali, che il significato di zero sia esplicito, e che gli aiuti del gruppo quiz/domande siano leggibili anche nelle righe ripetibili.
+- Aprire le anteprime delle operazioni sul corso e su iscrizioni e tentativi di prova. Leggere le conseguenze prima della conferma e annullare; nessun dato deve cambiare. Verificare ordine del focus, lettore di schermo e viewport mobile; nessuna chiave INI deve apparire all’utente.

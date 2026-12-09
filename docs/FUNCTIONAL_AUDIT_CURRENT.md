@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **775**.
+- Implementati: **778**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **53**.
+- Esaminati con esito non verificabile: **50**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -201,15 +201,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
   - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
-- `DOC-06/criterion_01` — Campi non ovvi dispongono di descrizioni localizzate. Il repository contiene riferimenti pertinenti al criterio «Campi non ovvi dispongono di descrizioni localizzate», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [component/administrator/forms/course.xml#L1-L25](../component/administrator/forms/course.xml#L1-L25)
-  - [component/administrator/config.xml#L1-L25](../component/administrator/config.xml#L1-L25)
-- `DOC-06/criterion_02` — Tooltip indicano scopo e formato dei valori. Il repository contiene riferimenti pertinenti al criterio «Tooltip indicano scopo e formato dei valori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [component/administrator/forms/course.xml#L1-L25](../component/administrator/forms/course.xml#L1-L25)
-  - [component/administrator/config.xml#L1-L25](../component/administrator/config.xml#L1-L25)
-- `DOC-06/criterion_03` — Tooltip indicano limiti, effetti ed eventuali avvertenze. Il repository contiene riferimenti pertinenti al criterio «Tooltip indicano limiti, effetti ed eventuali avvertenze», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [component/administrator/forms/course.xml#L1-L25](../component/administrator/forms/course.xml#L1-L25)
-  - [component/administrator/config.xml#L1-L25](../component/administrator/config.xml#L1-L25)
 - `DOC-08/criterion_03` — Gate documentale e accettazione registrata prima della release. Il gate documentale è specificato. Il progetto deve registrare l’esito della revisione della candidata prima di poterlo accettare.
   - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
   - [docs/RELEASE_PROCEDURE.md#Stato: **workflow predisposto](../docs/RELEASE_PROCEDURE.md)
@@ -2566,6 +2557,23 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/help/it-IT/manual.html#lang="it-IT"](../component/administrator/help/it-IT/manual.html)
   - [component/administrator/help/en-GB/manual.html#lang="en-GB"](../component/administrator/help/en-GB/manual.html)
   - [tests/contextual-help-doc05.py#for lang in ("it-IT", "en-GB")](../tests/contextual-help-doc05.py)
+- `DOC-06/criterion_01` — Campi non ovvi dispongono di descrizioni localizzate. Campi e conferme non ovvie censiti in 14 file; descrizioni native Joomla distinte e verificate in italiano e inglese.
+  - [component/administrator/config.xml#COM_JLMS_DOC06_CONFIG_](../component/administrator/config.xml)
+  - [component/administrator/forms/course.xml#COM_JLMS_DOC06_](../component/administrator/forms/course.xml)
+  - [docs/DOC06_FIELD_HELP_1.0.0.md#Le etichette ovvie](../docs/DOC06_FIELD_HELP_1.0.0.md)
+  - [tests/field-help-doc06.py#INVENTORY](../tests/field-help-doc06.py)
+- `DOC-06/criterion_02` — Tooltip indicano scopo e formato dei valori. Le descrizioni dei controlli indicano scopo, unità e formato pertinenti, inclusi MiB, tempi quiz, percentuali e riferimenti video.
+  - [component/administrator/forms/quiz.xml#COM_JLMS_DOC06_QUIZ_](../component/administrator/forms/quiz.xml)
+  - [component/administrator/forms/curriculum_lesson.xml#COM_JLMS_DOC06_CURRICULUM_LESSON_](../component/administrator/forms/curriculum_lesson.xml)
+  - [component/administrator/language/it-IT/com_jlms.ini#COM_JLMS_DOC06_CONFIG_](../component/administrator/language/it-IT/com_jlms.ini)
+  - [component/administrator/language/en-GB/com_jlms.ini#COM_JLMS_DOC06_CONFIG_](../component/administrator/language/en-GB/com_jlms.ini)
+  - [tests/field-help-doc06.py#INVENTORY](../tests/field-help-doc06.py)
+- `DOC-06/criterion_03` — Tooltip indicano limiti, effetti ed eventuali avvertenze. Le opzioni e le conferme chiariscono valori iniziali, limiti, dipendenze ed effetti operativi. Nessuna accettazione Joomla attribuita.
+  - [component/administrator/config.xml#COM_JLMS_DOC06_CONFIG_](../component/administrator/config.xml)
+  - [component/administrator/forms/courseoperations.xml#COM_JLMS_DOC06_COURSEOPERATIONS_](../component/administrator/forms/courseoperations.xml)
+  - [component/administrator/forms/enrollmentmigration.xml#COM_JLMS_DOC06_ENROLLMENTMIGRATION_CONFIRMATION](../component/administrator/forms/enrollmentmigration.xml)
+  - [docs/DOC06_FIELD_HELP_1.0.0.md#Le etichette ovvie](../docs/DOC06_FIELD_HELP_1.0.0.md)
+  - [tests/field-help-doc06.py#INVENTORY](../tests/field-help-doc06.py)
 - `DOC-07/criterion_01` — Operazioni ad alto rischio hanno procedure guidate. La dashboard ha già una checklist read-only delle operazioni critiche basata sulle ACL correnti, con guida IT/EN e gate strutturale integrato dalla PR #816. La prova manuale dei ruoli e delle azioni effettive resta pendente.
   - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-safe-operations](../component/administrator/tmpl/dashboard/diagnostics.php)
   - [docs/DOC07_SAFE_OPERATIONS_1.0.0.md#Matrice procedure](../docs/DOC07_SAFE_OPERATIONS_1.0.0.md)

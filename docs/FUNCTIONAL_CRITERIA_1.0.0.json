@@ -12206,48 +12206,64 @@
       {
         "id": "criterion_01",
         "label": "Campi non ovvi dispongono di descrizioni localizzate",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
+          "component/administrator/config.xml",
           "component/administrator/forms/course.xml",
-          "component/administrator/config.xml"
+          "docs/DOC06_FIELD_HELP_1.0.0.md",
+          "tests/field-help-doc06.py"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Campi non ovvi dispongono di descrizioni localizzate», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Campi e conferme non ovvie censiti in 14 file; descrizioni native Joomla distinte e verificate in italiano e inglese.",
           "references": [
-            "component/administrator/forms/course.xml#L1-L25",
-            "component/administrator/config.xml#L1-L25"
+            "component/administrator/config.xml#COM_JLMS_DOC06_CONFIG_",
+            "component/administrator/forms/course.xml#COM_JLMS_DOC06_",
+            "docs/DOC06_FIELD_HELP_1.0.0.md#Le etichette ovvie",
+            "tests/field-help-doc06.py#INVENTORY"
           ]
         }
       },
       {
         "id": "criterion_02",
         "label": "Tooltip indicano scopo e formato dei valori",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/forms/course.xml",
-          "component/administrator/config.xml"
+          "component/administrator/forms/quiz.xml",
+          "component/administrator/forms/curriculum_lesson.xml",
+          "component/administrator/language/it-IT/com_jlms.ini",
+          "component/administrator/language/en-GB/com_jlms.ini",
+          "tests/field-help-doc06.py"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Tooltip indicano scopo e formato dei valori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Le descrizioni dei controlli indicano scopo, unità e formato pertinenti, inclusi MiB, tempi quiz, percentuali e riferimenti video.",
           "references": [
-            "component/administrator/forms/course.xml#L1-L25",
-            "component/administrator/config.xml#L1-L25"
+            "component/administrator/forms/quiz.xml#COM_JLMS_DOC06_QUIZ_",
+            "component/administrator/forms/curriculum_lesson.xml#COM_JLMS_DOC06_CURRICULUM_LESSON_",
+            "component/administrator/language/it-IT/com_jlms.ini#COM_JLMS_DOC06_CONFIG_",
+            "component/administrator/language/en-GB/com_jlms.ini#COM_JLMS_DOC06_CONFIG_",
+            "tests/field-help-doc06.py#INVENTORY"
           ]
         }
       },
       {
         "id": "criterion_03",
         "label": "Tooltip indicano limiti, effetti ed eventuali avvertenze",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/administrator/forms/course.xml",
-          "component/administrator/config.xml"
+          "component/administrator/config.xml",
+          "component/administrator/forms/courseoperations.xml",
+          "component/administrator/forms/enrollmentmigration.xml",
+          "docs/DOC06_FIELD_HELP_1.0.0.md",
+          "tests/field-help-doc06.py"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Tooltip indicano limiti, effetti ed eventuali avvertenze», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Le opzioni e le conferme chiariscono valori iniziali, limiti, dipendenze ed effetti operativi. Nessuna accettazione Joomla attribuita.",
           "references": [
-            "component/administrator/forms/course.xml#L1-L25",
-            "component/administrator/config.xml#L1-L25"
+            "component/administrator/config.xml#COM_JLMS_DOC06_CONFIG_",
+            "component/administrator/forms/courseoperations.xml#COM_JLMS_DOC06_COURSEOPERATIONS_",
+            "component/administrator/forms/enrollmentmigration.xml#COM_JLMS_DOC06_ENROLLMENTMIGRATION_CONFIRMATION",
+            "docs/DOC06_FIELD_HELP_1.0.0.md#Le etichette ovvie",
+            "tests/field-help-doc06.py#INVENTORY"
           ]
         }
       }

@@ -3,20 +3,20 @@
  <field name="course_id" type="hidden" filter="integer" /><field name="version_id" type="hidden" filter="integer" /><field name="expected_version_revision" type="hidden" filter="integer" /><field name="lesson_id" type="hidden" default="0" filter="integer" /><field name="revision" type="hidden" default="1" filter="integer" />
  <field name="title" type="text" label="JGLOBAL_TITLE" maxlength="255" required="true" filter="string" />
  <field name="module_id" type="list" label="COM_JLMS_MODULE" required="true" filter="integer" />
- <field name="required_lesson_ids" type="list" label="COM_JLMS_LESSON_PREREQUISITES" multiple="true" size="6" filter="array" />
- <field name="required" type="radio" layout="joomla.form.field.radio.switcher" label="COM_JLMS_LESSON_REQUIRED" default="1" filter="string"><option value="0">JNO</option><option value="1">JYES</option></field>
- <field name="assessment" type="list" label="COM_JLMS_QUIZ_ASSESSMENT" default="graded" filter="cmd"><option value="graded">COM_JLMS_QUIZ_GRADED</option><option value="practice">COM_JLMS_QUIZ_PRACTICE</option></field>
- <field name="threshold" type="number" label="COM_JLMS_QUIZ_THRESHOLD" default="70" min="0" max="100" step="0.01" filter="string" />
- <field name="max_attempts" type="number" label="COM_JLMS_QUIZ_ATTEMPTS" default="3" min="0" max="100" filter="string" />
- <field name="time_minutes" type="number" label="COM_JLMS_QUIZ_TIME" default="0" min="0" max="1440" filter="string" />
- <field name="retry_minutes" type="number" label="COM_JLMS_QUIZ_RETRY" default="0" min="0" max="10080" filter="string" />
- <field name="selection_mode" type="list" label="COM_JLMS_QUIZ_SELECTION" default="fixed" filter="cmd"><option value="fixed">COM_JLMS_QUIZ_FIXED</option><option value="random">COM_JLMS_QUIZ_RANDOM</option></field>
- <field name="draw_count" type="number" label="COM_JLMS_QUIZ_DRAW" default="1" min="1" max="200" showon="selection_mode:random" filter="string" />
- <field name="shuffle_questions" type="checkbox" label="COM_JLMS_QUIZ_SHUFFLE_QUESTIONS" default="0" value="1" filter="integer" />
- <field name="shuffle_options" type="checkbox" label="COM_JLMS_QUIZ_SHUFFLE_OPTIONS" default="0" value="1" filter="integer" />
- <field name="feedback_policy" type="list" label="COM_JLMS_QUIZ_FEEDBACK" default="pass_or_exhausted" filter="cmd"><option value="pass_or_exhausted">COM_JLMS_QUIZ_FEEDBACK_DEFAULT</option><option value="never">COM_JLMS_QUIZ_FEEDBACK_NEVER</option><option value="after_submit">COM_JLMS_QUIZ_FEEDBACK_PRACTICE</option></field>
+ <field name="required_lesson_ids" description="COM_JLMS_DOC06_QUIZ_REQUIRED_LESSON_IDS" type="list" label="COM_JLMS_LESSON_PREREQUISITES" multiple="true" size="6" filter="array" />
+ <field name="required" description="COM_JLMS_DOC06_QUIZ_REQUIRED" type="radio" layout="joomla.form.field.radio.switcher" label="COM_JLMS_LESSON_REQUIRED" default="1" filter="string"><option value="0">JNO</option><option value="1">JYES</option></field>
+ <field name="assessment" description="COM_JLMS_DOC06_QUIZ_ASSESSMENT" type="list" label="COM_JLMS_QUIZ_ASSESSMENT" default="graded" filter="cmd"><option value="graded">COM_JLMS_QUIZ_GRADED</option><option value="practice">COM_JLMS_QUIZ_PRACTICE</option></field>
+ <field name="threshold" description="COM_JLMS_DOC06_QUIZ_THRESHOLD" type="number" label="COM_JLMS_QUIZ_THRESHOLD" default="70" min="0" max="100" step="0.01" filter="string" />
+ <field name="max_attempts" description="COM_JLMS_DOC06_QUIZ_MAX_ATTEMPTS" type="number" label="COM_JLMS_QUIZ_ATTEMPTS" default="3" min="0" max="100" filter="string" />
+ <field name="time_minutes" description="COM_JLMS_DOC06_QUIZ_TIME_MINUTES" type="number" label="COM_JLMS_QUIZ_TIME" default="0" min="0" max="1440" filter="string" />
+ <field name="retry_minutes" description="COM_JLMS_DOC06_QUIZ_RETRY_MINUTES" type="number" label="COM_JLMS_QUIZ_RETRY" default="0" min="0" max="10080" filter="string" />
+ <field name="selection_mode" description="COM_JLMS_DOC06_QUIZ_SELECTION_MODE" type="list" label="COM_JLMS_QUIZ_SELECTION" default="fixed" filter="cmd"><option value="fixed">COM_JLMS_QUIZ_FIXED</option><option value="random">COM_JLMS_QUIZ_RANDOM</option></field>
+ <field name="draw_count" description="COM_JLMS_DOC06_QUIZ_DRAW_COUNT" type="number" label="COM_JLMS_QUIZ_DRAW" default="1" min="1" max="200" showon="selection_mode:random" filter="string" />
+ <field name="shuffle_questions" description="COM_JLMS_DOC06_QUIZ_SHUFFLE_QUESTIONS" type="checkbox" label="COM_JLMS_QUIZ_SHUFFLE_QUESTIONS" default="0" value="1" filter="integer" />
+ <field name="shuffle_options" description="COM_JLMS_DOC06_QUIZ_SHUFFLE_OPTIONS" type="checkbox" label="COM_JLMS_QUIZ_SHUFFLE_OPTIONS" default="0" value="1" filter="integer" />
+ <field name="feedback_policy" description="COM_JLMS_DOC06_QUIZ_FEEDBACK_POLICY" type="list" label="COM_JLMS_QUIZ_FEEDBACK" default="pass_or_exhausted" filter="cmd"><option value="pass_or_exhausted">COM_JLMS_QUIZ_FEEDBACK_DEFAULT</option><option value="never">COM_JLMS_QUIZ_FEEDBACK_NEVER</option><option value="after_submit">COM_JLMS_QUIZ_FEEDBACK_PRACTICE</option></field>
  <field name="questions" type="subform" label="COM_JLMS_QUIZ_POOL" description="COM_JLMS_QUIZ_POOL_DESC" multiple="true" min="1" max="200" layout="joomla.form.field.subform.repeatable-table" filter="Subform" validate="Subform"><form addfieldprefix="Jlms\Component\Jlms\Administrator\Field">
-  <field name="revision_id" type="questionrevision" label="COM_JLMS_QUESTION_REVISION_ID" min="1" required="true" filter="string" />
-  <field name="points" type="number" label="COM_JLMS_QUESTION_POINTS" min="1" max="10000" default="1" required="true" filter="string" />
+  <field name="revision_id" description="COM_JLMS_DOC06_QUIZ_REVISION_ID" type="questionrevision" label="COM_JLMS_QUESTION_REVISION_ID" min="1" required="true" filter="string" />
+  <field name="points" description="COM_JLMS_DOC06_QUIZ_POINTS" type="number" label="COM_JLMS_QUESTION_POINTS" min="1" max="10000" default="1" required="true" filter="string" />
  </form></field>
 </fieldset></form>

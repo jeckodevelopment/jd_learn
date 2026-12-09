@@ -10,5 +10,5 @@
  <field name="impact_hash" type="hidden" filter="string" required="true" />
  <field name="mutation_id" type="hidden" filter="string" required="true" />
  <field name="reason" type="text" label="COM_JLMS_QUIZ_TIME_REASON_LABEL" description="COM_JLMS_QUIZ_TIME_REASON_DESC" maxlength="500" required="true" filter="string" />
- <field name="confirmation" type="checkbox" label="COM_JLMS_QUIZ_EXTEND_CONFIRM" value="1" required="true" filter="integer" />
+ <field name="confirmation" description="COM_JLMS_DOC06_QUIZEXTEND_CONFIRMATION" type="checkbox" label="COM_JLMS_QUIZ_EXTEND_CONFIRM" value="1" required="true" filter="integer" />
 </fieldset></form>
