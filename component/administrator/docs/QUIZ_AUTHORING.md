@@ -66,4 +66,4 @@ Restano: pubblicazione/snapshot del pool, tentativi atomici e riproducibili, aut
 
 ### Testo introduttivo
 
-Durante la modifica di un quiz in bozza puoi compilare **Testo introduttivo** con l’editor Joomla. In aula, quando la lezione è disponibile, il testo compare sopra **Apri il quiz**. Il contenuto fa parte della versione del corso e non apre un tentativo. Lascia il campo vuoto se non vuoi mostrare un’introduzione.
+Durante la modifica di un quiz in bozza puoi compilare **Testo introduttivo** con l’editor Joomla. In aula, quando la lezione è disponibile, il testo compare sopra **Inizia il quiz**. Il contenuto fa parte della versione del corso e non apre un tentativo. Lascia il campo vuoto se non vuoi mostrare un’introduzione.
