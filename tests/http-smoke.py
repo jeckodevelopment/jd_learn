@@ -347,6 +347,7 @@ try:
                 'jlms-admin-operations-health'):
   if marker not in diagnostic_html:
    raise RuntimeError('Standalone diagnostics missing '+marker)
+ # PERF-11 authorized operator can correlate each diagnostic row with its native task.
  for marker in ('data-jlms-operations-queue="mail"', 'data-jlms-operations-queue="certificates"',
                 'data-jlms-operations-storage="materials"', 'data-jlms-operations-storage="certificates"',
                 'JLMS-TASK-', 'JLMS-STORAGE-PDF'):
