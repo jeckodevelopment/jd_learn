@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **778**.
+- Implementati: **783**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **50**.
+- Esaminati con esito non verificabile: **45**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -201,24 +201,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
   - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
-- `DOC-08/criterion_03` — Gate documentale e accettazione registrata prima della release. Il gate documentale è specificato. Il progetto deve registrare l’esito della revisione della candidata prima di poterlo accettare.
-  - [docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5](../docs/PRODUCT_DOCUMENTATION_1.0.0.md)
-  - [docs/RELEASE_PROCEDURE.md#Stato: **workflow predisposto](../docs/RELEASE_PROCEDURE.md)
-- `DOC-09/criterion_01` — Troubleshooting SMTP con diagnosi e rimedi verificati. Le guide IT/EN e le FAQ descrivono diagnosi template/trasporto e riconciliazione sicura. Non è registrata una prova di consegna e recupero SMTP sulla candidata; l'esito del runbook resta da verificare.
-  - [docs/TROUBLESHOOTING.md#Email, SMTP e Scheduler](../docs/TROUBLESHOOTING.md)
-  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
-- `DOC-09/criterion_02` — Troubleshooting video e provider con esiti riproducibili. Le guide IT/EN mappano diagnostica, consenso, completamento e durata ai provider, ma non dimostrano gli esiti del player reale né il comportamento di tutti i provider sulla candidata Joomla.
-  - [docs/TROUBLESHOOTING.md#Video e provider](../docs/TROUBLESHOOTING.md)
-  - [docs/TROUBLESHOOTING.en.md#Video and providers](../docs/TROUBLESHOOTING.en.md)
-  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
-- `DOC-09/criterion_03` — Troubleshooting storage e ACL con controlli sicuri. Le guide IT/EN documentano controlli non distruttivi di storage, scansione, materiali e accesso; non risultano eseguite le prove sullo storage/scanner e sulla matrice ACL dell'installazione candidata.
-  - [docs/TROUBLESHOOTING.md#File, storage e materiali](../docs/TROUBLESHOOTING.md)
-  - [docs/TROUBLESHOOTING.md#ACL, iscrizioni e visibilità](../docs/TROUBLESHOOTING.md)
-  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
-- `DOC-09/criterion_04` — FAQ e CI documentate con procedure collaudate. FAQ e guide CI IT/EN distinguono errori, cancellazioni e job saltati e richiamano una procedura di raccolta evidenze. Il runbook non è stato eseguito sulla candidata e la sola presenza della guida/test non prova l'esito operativo.
-  - [docs/TROUBLESHOOTING.md#FAQ](../docs/TROUBLESHOOTING.md)
-  - [docs/TROUBLESHOOTING.md#CI, installazione e aggiornamento](../docs/TROUBLESHOOTING.md)
-  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
 
 ## Implementazione riscontrata
 
@@ -2589,14 +2571,39 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-configuration-diagnostics](../component/administrator/tmpl/dashboard/diagnostics.php)
   - [tests/doc07-safe-operations.py#DOC-07](../tests/doc07-safe-operations.py)
   - [docs/DOC07_SAFE_OPERATIONS_1.0.0.md#Verifiche effettive di configurazione](../docs/DOC07_SAFE_OPERATIONS_1.0.0.md)
-- `DOC-08/criterion_01` — Matrice collega ogni flusso core alla relativa documentazione. La PR #818 ha distribuito un inventario machine-readable di 21 flussi della baseline 1.0.0 collegati a guide esistenti con verifiche automatiche di completezza e riferimenti; walkthrough manuali separati.
-  - [docs/CORE_FLOW_DOCUMENTATION_1.0.0.json#installation_upgrade](../docs/CORE_FLOW_DOCUMENTATION_1.0.0.json)
-  - [tools/doc08_gate.py#REQUIRED](../tools/doc08_gate.py)
-  - [tests/doc08-gate.py#DOC-08](../tests/doc08-gate.py)
-- `DOC-08/criterion_02` — Nessun flusso core dichiarato completo senza guida. Il gate della PR #818 verifica in ogni preflight la presenza di guida per ciascun flusso del catalogo core definito e rifiuta elementi mancanti/duplicati o guide non valide. Il gate pre-release mantiene le accettazioni pending.
-  - [tools/doc08_gate.py#missing or empty operational guide](../tools/doc08_gate.py)
+- `DOC-08/criterion_01` — Matrice collega ogni flusso core alla relativa documentazione. La matrice collega 27 flussi a requisiti effettivi della 1.0.0; i capitoli di tutte le viste backend sono verificati nei manuali IT/EN.
+  - [docs/CORE_FLOW_DOCUMENTATION_1.0.0.json#screen_coverage](../docs/CORE_FLOW_DOCUMENTATION_1.0.0.json)
+  - [tools/doc08_gate.py#expected = {](../tools/doc08_gate.py)
   - [docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md#Controlli automatici](../docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md)
-  - [tests/doc08-gate.py#DOC-08](../tests/doc08-gate.py)
+- `DOC-08/criterion_02` — Nessun flusso core dichiarato completo senza guida. Inventario, guide e capitoli mancanti, duplicati o fuori perimetro sono respinti nel preflight ordinario. La validazione strutturale non attesta usabilità sul sito.
+  - [tests/doc08-gate.py#missing admin chapters in en-GB](../tests/doc08-gate.py)
+  - [tools/doc08_gate.py#unknown or deferred requirement](../tools/doc08_gate.py)
+  - [docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md#Controlli automatici](../docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md)
+- `DOC-08/criterion_03` — Gate documentale e accettazione registrata prima della release. Il job protetto 1.0.0 richiede prove per ogni flusso e per i manuali backend, oltre al rapporto DOC-P5, prima della creazione della release. Prove reali ancora da registrare.
+  - [.github/workflows/release.yml#Require 1.0.0 documentation and manual review](../.github/workflows/release.yml)
+  - [tools/doc08_gate.py#overall DOC-P5 review](../tools/doc08_gate.py)
+  - [tests/doc08-gate.py#gate.check(positive](../tests/doc08-gate.py)
+  - [docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md#Come registrare un walkthrough](../docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md)
+- `DOC-09/criterion_01` — Troubleshooting SMTP con diagnosi e rimedi verificati. Scheda IT/EN riproducibile con trasporto di prova, distinzione tra Scheduler/coda/SMTP, diagnosi template/trasporto, ripristino e verifica anti-invio duplicato. SMTP reale resta da collaudare.
+  - [docs/TROUBLESHOOTING.md#DOC09-SMTP](../docs/TROUBLESHOOTING.md)
+  - [docs/TROUBLESHOOTING.en.md#DOC09-SMTP](../docs/TROUBLESHOOTING.en.md)
+  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
+  - [tests/doc09-troubleshooting.py#DOC09-SMTP](../tests/doc09-troubleshooting.py)
+- `DOC-09/criterion_02` — Troubleshooting video e provider con esiti riproducibili. Scheda IT/EN per provider esterni e HTML5 protetto: consenso, confronto nominale/degradato e verifica separata di playback, durata e progresso. Provider reali ancora da collaudare.
+  - [docs/TROUBLESHOOTING.md#DOC09-VIDEO](../docs/TROUBLESHOOTING.md)
+  - [docs/TROUBLESHOOTING.en.md#DOC09-VIDEO](../docs/TROUBLESHOOTING.en.md)
+  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
+  - [tests/doc09-troubleshooting.py#DOC09-VIDEO](../tests/doc09-troubleshooting.py)
+- `DOC-09/criterion_03` — Troubleshooting storage e ACL con controlli sicuri. Scheda IT/EN verifica pubblicazione protetta, scanner assente e revoca in sessioni esistenti/nuove in ambiente di prova, senza indebolire le protezioni. Accettazione Joomla separata.
+  - [docs/TROUBLESHOOTING.md#DOC09-STORAGE-ACL](../docs/TROUBLESHOOTING.md)
+  - [docs/TROUBLESHOOTING.en.md#DOC09-STORAGE-ACL](../docs/TROUBLESHOOTING.en.md)
+  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
+  - [tests/doc09-troubleshooting.py#DOC09-STORAGE-ACL](../tests/doc09-troubleshooting.py)
+- `DOC-09/criterion_04` — FAQ e CI documentate con procedure collaudate. FAQ e scheda IT/EN distinguono fallito, annullato e saltato, fissano head/base e matrice attesa e guidano un upgrade su clone. Link a planner e pacchetto con test automatico; walkthrough ancora pendente.
+  - [docs/TROUBLESHOOTING.md#DOC09-CI](../docs/TROUBLESHOOTING.md)
+  - [docs/TROUBLESHOOTING.en.md#DOC09-CI](../docs/TROUBLESHOOTING.en.md)
+  - [docs/QA_TESTBOOK.md#DOC-09](../docs/QA_TESTBOOK.md)
+  - [tests/doc09-troubleshooting.py#DOC09-CI](../tests/doc09-troubleshooting.py)
 - `DOC-10/criterion_01` — Note rilascio e changelog corrispondono alla candidata. La candidata 1.0.0 ha una sezione versionata nel changelog. Il validatore confronta il testo delle note del workflow con la sezione della stessa versione e include l'hash del changelog nel record candidato, verificato nuovamente prima della pubblicazione. L'evidenza resta candidate_not_approved e non dichiara accettazione manuale.
   - [CHANGELOG.md### 1.0.0 — candidata non pubblicata](../CHANGELOG.md)
   - [tools/release_candidate_evidence.py#release_notes_in_changelog](../tools/release_candidate_evidence.py)

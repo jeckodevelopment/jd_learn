@@ -12338,14 +12338,14 @@
         "evidence": [
           "docs/CORE_FLOW_DOCUMENTATION_1.0.0.json",
           "tools/doc08_gate.py",
-          "tests/doc08-gate.py"
+          "docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md"
         ],
         "review": {
-          "reason": "La PR #818 ha distribuito un inventario machine-readable di 21 flussi della baseline 1.0.0 collegati a guide esistenti con verifiche automatiche di completezza e riferimenti; walkthrough manuali separati.",
+          "reason": "La matrice collega 27 flussi a requisiti effettivi della 1.0.0; i capitoli di tutte le viste backend sono verificati nei manuali IT/EN.",
           "references": [
-            "docs/CORE_FLOW_DOCUMENTATION_1.0.0.json#installation_upgrade",
-            "tools/doc08_gate.py#REQUIRED",
-            "tests/doc08-gate.py#DOC-08"
+            "docs/CORE_FLOW_DOCUMENTATION_1.0.0.json#screen_coverage",
+            "tools/doc08_gate.py#expected = {",
+            "docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md#Controlli automatici"
           ]
         }
       },
@@ -12354,32 +12354,36 @@
         "label": "Nessun flusso core dichiarato completo senza guida",
         "status": "implemented",
         "evidence": [
+          "tests/doc08-gate.py",
           "tools/doc08_gate.py",
-          "docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md",
-          "tests/doc08-gate.py"
+          "docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md"
         ],
         "review": {
-          "reason": "Il gate della PR #818 verifica in ogni preflight la presenza di guida per ciascun flusso del catalogo core definito e rifiuta elementi mancanti/duplicati o guide non valide. Il gate pre-release mantiene le accettazioni pending.",
+          "reason": "Inventario, guide e capitoli mancanti, duplicati o fuori perimetro sono respinti nel preflight ordinario. La validazione strutturale non attesta usabilità sul sito.",
           "references": [
-            "tools/doc08_gate.py#missing or empty operational guide",
-            "docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md#Controlli automatici",
-            "tests/doc08-gate.py#DOC-08"
+            "tests/doc08-gate.py#missing admin chapters in en-GB",
+            "tools/doc08_gate.py#unknown or deferred requirement",
+            "docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md#Controlli automatici"
           ]
         }
       },
       {
         "id": "criterion_03",
         "label": "Gate documentale e accettazione registrata prima della release",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/PRODUCT_DOCUMENTATION_1.0.0.md",
-          "docs/RELEASE_PROCEDURE.md"
+          ".github/workflows/release.yml",
+          "tools/doc08_gate.py",
+          "tests/doc08-gate.py",
+          "docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md"
         ],
         "review": {
-          "reason": "Il gate documentale è specificato. Il progetto deve registrare l’esito della revisione della candidata prima di poterlo accettare.",
+          "reason": "Il job protetto 1.0.0 richiede prove per ogni flusso e per i manuali backend, oltre al rapporto DOC-P5, prima della creazione della release. Prove reali ancora da registrare.",
           "references": [
-            "docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5",
-            "docs/RELEASE_PROCEDURE.md#Stato: **workflow predisposto"
+            ".github/workflows/release.yml#Require 1.0.0 documentation and manual review",
+            "tools/doc08_gate.py#overall DOC-P5 review",
+            "tests/doc08-gate.py#gate.check(positive",
+            "docs/DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md#Come registrare un walkthrough"
           ]
         }
       }
@@ -12388,68 +12392,80 @@
       {
         "id": "criterion_01",
         "label": "Troubleshooting SMTP con diagnosi e rimedi verificati",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "docs/TROUBLESHOOTING.md",
-          "docs/QA_TESTBOOK.md"
+          "docs/TROUBLESHOOTING.en.md",
+          "docs/QA_TESTBOOK.md",
+          "tests/doc09-troubleshooting.py"
         ],
         "review": {
-          "reason": "Le guide IT/EN e le FAQ descrivono diagnosi template/trasporto e riconciliazione sicura. Non è registrata una prova di consegna e recupero SMTP sulla candidata; l'esito del runbook resta da verificare.",
+          "reason": "Scheda IT/EN riproducibile con trasporto di prova, distinzione tra Scheduler/coda/SMTP, diagnosi template/trasporto, ripristino e verifica anti-invio duplicato. SMTP reale resta da collaudare.",
           "references": [
-            "docs/TROUBLESHOOTING.md#Email, SMTP e Scheduler",
-            "docs/QA_TESTBOOK.md#DOC-09"
+            "docs/TROUBLESHOOTING.md#DOC09-SMTP",
+            "docs/TROUBLESHOOTING.en.md#DOC09-SMTP",
+            "docs/QA_TESTBOOK.md#DOC-09",
+            "tests/doc09-troubleshooting.py#DOC09-SMTP"
           ]
         }
       },
       {
         "id": "criterion_02",
         "label": "Troubleshooting video e provider con esiti riproducibili",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "docs/TROUBLESHOOTING.md",
           "docs/TROUBLESHOOTING.en.md",
-          "docs/QA_TESTBOOK.md"
+          "docs/QA_TESTBOOK.md",
+          "tests/doc09-troubleshooting.py"
         ],
         "review": {
-          "reason": "Le guide IT/EN mappano diagnostica, consenso, completamento e durata ai provider, ma non dimostrano gli esiti del player reale né il comportamento di tutti i provider sulla candidata Joomla.",
+          "reason": "Scheda IT/EN per provider esterni e HTML5 protetto: consenso, confronto nominale/degradato e verifica separata di playback, durata e progresso. Provider reali ancora da collaudare.",
           "references": [
-            "docs/TROUBLESHOOTING.md#Video e provider",
-            "docs/TROUBLESHOOTING.en.md#Video and providers",
-            "docs/QA_TESTBOOK.md#DOC-09"
+            "docs/TROUBLESHOOTING.md#DOC09-VIDEO",
+            "docs/TROUBLESHOOTING.en.md#DOC09-VIDEO",
+            "docs/QA_TESTBOOK.md#DOC-09",
+            "tests/doc09-troubleshooting.py#DOC09-VIDEO"
           ]
         }
       },
       {
         "id": "criterion_03",
         "label": "Troubleshooting storage e ACL con controlli sicuri",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "docs/TROUBLESHOOTING.md",
-          "docs/QA_TESTBOOK.md"
+          "docs/TROUBLESHOOTING.en.md",
+          "docs/QA_TESTBOOK.md",
+          "tests/doc09-troubleshooting.py"
         ],
         "review": {
-          "reason": "Le guide IT/EN documentano controlli non distruttivi di storage, scansione, materiali e accesso; non risultano eseguite le prove sullo storage/scanner e sulla matrice ACL dell'installazione candidata.",
+          "reason": "Scheda IT/EN verifica pubblicazione protetta, scanner assente e revoca in sessioni esistenti/nuove in ambiente di prova, senza indebolire le protezioni. Accettazione Joomla separata.",
           "references": [
-            "docs/TROUBLESHOOTING.md#File, storage e materiali",
-            "docs/TROUBLESHOOTING.md#ACL, iscrizioni e visibilità",
-            "docs/QA_TESTBOOK.md#DOC-09"
+            "docs/TROUBLESHOOTING.md#DOC09-STORAGE-ACL",
+            "docs/TROUBLESHOOTING.en.md#DOC09-STORAGE-ACL",
+            "docs/QA_TESTBOOK.md#DOC-09",
+            "tests/doc09-troubleshooting.py#DOC09-STORAGE-ACL"
           ]
         }
       },
       {
         "id": "criterion_04",
         "label": "FAQ e CI documentate con procedure collaudate",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
           "docs/TROUBLESHOOTING.md",
-          "docs/QA_TESTBOOK.md"
+          "docs/TROUBLESHOOTING.en.md",
+          "docs/QA_TESTBOOK.md",
+          "tests/doc09-troubleshooting.py"
         ],
         "review": {
-          "reason": "FAQ e guide CI IT/EN distinguono errori, cancellazioni e job saltati e richiamano una procedura di raccolta evidenze. Il runbook non è stato eseguito sulla candidata e la sola presenza della guida/test non prova l'esito operativo.",
+          "reason": "FAQ e scheda IT/EN distinguono fallito, annullato e saltato, fissano head/base e matrice attesa e guidano un upgrade su clone. Link a planner e pacchetto con test automatico; walkthrough ancora pendente.",
           "references": [
-            "docs/TROUBLESHOOTING.md#FAQ",
-            "docs/TROUBLESHOOTING.md#CI, installazione e aggiornamento",
-            "docs/QA_TESTBOOK.md#DOC-09"
+            "docs/TROUBLESHOOTING.md#DOC09-CI",
+            "docs/TROUBLESHOOTING.en.md#DOC09-CI",
+            "docs/QA_TESTBOOK.md#DOC-09",
+            "tests/doc09-troubleshooting.py#DOC09-CI"
           ]
         }
       }
