@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "baseline": "1.0.0",
+  "review_date": "2026-11-28",
+  "source_snapshot_commit": "79d42e57c4364481478974069a7df8ebc31e43a6",
+  "candidate_kind": "development_snapshot_not_final_release_candidate",
+  "method": "Internal repository source risk review: threat surface inventory, seven classified findings, present-code mitigation markers, five negative CI suites. No external probing or independent penetration test.",
+  "independent_penetration_test_performed": false,
+  "live_host_examined": false,
+  "manual_acceptance_performed": false,
+  "scope": [
+    "first_party_runtime",
+    "first_party_package",
+    "first_party_source",
+    "ci_runtime"
+  ],
+  "excluded_scope": [
+    "live_joomla_host",
+    "existing_legacy_media_files",
+    "smtp_and_proxy_logs",
+    "real_media_providers",
+    "third_party_plugins",
+    "independent_penetration_test",
+    "production_incident_response"
+  ],
+  "source_ledgers": [
+    "docs/SEC_P1_THREAT_MODEL_1.0.0.md",
+    "docs/SEC_P1_THREAT_CONTROL_EVIDENCE_1.0.0.csv",
+    "docs/SEC_P2_FINDINGS_1.0.0.json",
+    "docs/SEC_P5_NEGATIVE_E2E_1.0.0.json"
+  ],
+  "reviewed_findings": [
+    {
+      "id": "MAILQUEUE-GLOBAL-ACL",
+      "severity": "high",
+      "surface": "first_party_runtime",
+      "status": "mitigated",
+      "risk_statement": "Global queue audit requires dedicated audit ACL in addition to core.manage.",
+      "review_result": "shipped_scope_mitigation_confirmed_by_existing_source_and_test_evidence",
+      "mitigation_evidence": [
+        "component/administrator/src/Application/MailQueueAuditService.php",
+        "tests/joomla-roster.php",
+        "docs/SEC_P1_THREAT_MODEL_1.0.0.md"
+      ],
+      "remaining_action": "Confermare in CI il doppio vincolo core.manage + jlms.audit.view; ripetere su ruoli installati."
+    },
+    {
+      "id": "VIDEO-ROOT",
+      "severity": "high",
+      "surface": "first_party_runtime",
+      "status": "mitigated",
+      "risk_statement": "Current runtime refuses absent or public-root local video storage configuration.",
+      "review_result": "shipped_scope_mitigation_confirmed_by_existing_source_and_test_evidence",
+      "mitigation_evidence": [
+        "component/administrator/src/Infrastructure/ProtectedVideoStorage.php",
+        "tests/joomla-video.php",
+        "docs/SEC_P1_THREAT_MODEL_1.0.0.md"
+      ],
+      "remaining_action": "La root deve rimanere privata e fallire chiusa; verificare anche la configurazione del webserver."
+    },
+    {
+      "id": "VIDEO-LEGACY-STORAGE",
+      "severity": "high",
+      "surface": "existing_hosted_installations",
+      "status": "deployment_verification_pending",
+      "risk_statement": "Earlier versions may have left unencrypted MP4 .blob files inside a web-exposed managed folder. Runtime fix cannot retroactively deny direct static webserver requests.",
+      "review_result": "hosting_not_verified_release_blocker",
+      "mitigation_evidence": [
+        "tools/audit_legacy_video_storage.py",
+        "docs/SEC_P1_THREAT_MODEL_1.0.0.md",
+        "docs/SEC_P2_RELEASE_HARDENING_1.0.0.md"
+      ],
+      "remaining_action": "BLOCCANTE: audit read-only delle installazioni esistenti, GET/HEAD/Range, isolamento o bonifica dei .blob precedenti."
+    },
+    {
+      "id": "JOOMLA-CORE-DEPENDENCIES-NOV2026",
+      "severity": "unknown",
+      "surface": "hosted_joomla_platform",
+      "status": "deployment_verification_pending",
+      "risk_statement": "Joomla 6.2.1 security/bugfix release published on 2026-11-24; CI now pins the official 6.2.1 package and SHA-256 while the actual installed hosting patch and related dependency advisories remain a separate deployment verification. JD Learn package scanning cannot certify core Joomla dependencies.",
+      "review_result": "hosting_not_verified_release_blocker",
+      "mitigation_evidence": [
+        "docs/SEC_P2_RELEASE_HARDENING_1.0.0.md",
+        ".github/workflows/ci.yml"
+      ],
+      "remaining_action": "BLOCCANTE: verificare la patch Joomla effettivamente installata e gli advisory upstream pertinenti."
+    },
+    {
+      "id": "PHP-PATCH-FLOOR-20261119",
+      "severity": "high",
+      "surface": "ci_runtime",
+      "status": "mitigated",
+      "risk_statement": "CI rejects unpatched PHP 8.3/8.4 before Joomla integration; hosting versions remain external.",
+      "review_result": "shipped_scope_mitigation_confirmed_by_existing_source_and_test_evidence",
+      "mitigation_evidence": [
+        "tests/sec-p2-php-security-floor.php",
+        ".github/workflows/ci.yml"
+      ],
+      "remaining_action": "Controllo CI sulle patch PHP; verificare separatamente versione e patch PHP dell'hosting."
+    },
+    {
+      "id": "DISTRIBUTABLE-ARCHIVE",
+      "severity": "high",
+      "surface": "first_party_package",
+      "status": "mitigated",
+      "risk_statement": "Recursive ZIP inspection and bundled dependency inventory enforced before writing release candidates.",
+      "review_result": "shipped_scope_mitigation_confirmed_by_existing_source_and_test_evidence",
+      "mitigation_evidence": [
+        "tools/sec_p2_package_scan.py",
+        "tools/sec_p2_dependency_gate.py",
+        "tools/build.py",
+        "tests/sec-p2-package-scan.py",
+        "tests/sec-p2-dependency-gate.py"
+      ],
+      "remaining_action": "Eseguire scanner ricorsivo ZIP e inventario dipendenze su ogni artefatto candidato."
+    },
+    {
+      "id": "HISTORICAL-SECRET-SIGNATURES",
+      "severity": "high",
+      "surface": "first_party_source",
+      "status": "mitigated",
+      "risk_statement": "CI scans reachable current and historical source/workflow blobs for known secret signatures without logging payloads.",
+      "review_result": "shipped_scope_mitigation_confirmed_by_existing_source_and_test_evidence",
+      "mitigation_evidence": [
+        "tools/sec_p2_history_scan.py",
+        "tests/sec-p2-history-scan.py",
+        ".github/workflows/ci.yml"
+      ],
+      "remaining_action": "Verificare la scansione delle firme note, incluse le revisioni Git raggiungibili; non implica assenza di altri segreti."
+    }
+  ],
+  "reviewed_negative_suites": [
+    "roster-authorization",
+    "learning-identity-and-revocation",
+    "quiz-http-revocation",
+    "video-csrf-and-ownership",
+    "private-materials-and-upload-controls"
+  ],
+  "blocked_release_on": [
+    "VIDEO-LEGACY-STORAGE",
+    "JOOMLA-CORE-DEPENDENCIES-NOV2026"
+  ],
+  "current_outcome": "source_review_passes_if_ci_gate_passes; stable_release_blocked_pending_host_and_independent_assessment",
+  "final_go_no_go_taken": false
+}

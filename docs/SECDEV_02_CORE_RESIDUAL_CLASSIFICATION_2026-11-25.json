@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "source_of_truth": "docs/FUNCTIONAL_CRITERIA_1.0.0.json",
+  "note": "La classificazione distingue residui di sviluppo dalla verifica manuale ambientale. Nessuna lacuna CORE software resta nel ledger SECDEV-02. CORE-18 e CORE-22 sono implementati e i loro criteri canonici sono implemented; SMTP, template effettivi, updater Joomla e recovery su hosting restano nella lista di accettazione manuale, senza abbassare lo stato implementativo. CORE-21 è completo nel perimetro approvato; proxy/CDN e hosting restano collaudo manuale.",
+  "services_reviewed": 23,
+  "pending_criteria_reviewed": 0,
+  "criteria": [],
+  "manual_acceptance_pending": [
+    {
+      "service": "CORE-18",
+      "criterion": "smtp",
+      "acceptance_class": "site_external_only",
+      "manual_action": "Su Joomla/SMTP configurato, provare gli eventi approvati con template IT/EN personalizzati, preferenze, errori di trasporto, retry, audit e Scheduler; registrare gli esiti AC-13/24/57."
+    },
+    {
+      "service": "CORE-22",
+      "criterion": "release_updates",
+      "acceptance_class": "site_external_only",
+      "manual_action": "Su Joomla e hosting di prova, verificare rilevamento/update del package, conservazione dati, feed/ZIP non disponibile o incompatibile e ripristino backup in ambiente isolato; registrare AC-14/76."
+    }
+  ],
+  "implemented_services_without_pending": [
+    "CORE-17",
+    "CORE-18",
+    "CORE-21",
+    "CORE-22"
+  ]
+}

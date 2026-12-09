@@ -1,0 +1,53 @@
+/* Only panel placement is component-specific. Atum owns quickicon and card styling. */
+#jlms-admin-dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: stretch;
+}
+
+#jlms-admin-dashboard > .card {
+    min-width: 0;
+    container-type: inline-size;
+}
+
+#jlms-admin-dashboard .quick-icons .nav {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 28rem) {
+    #jlms-admin-dashboard .quick-icons .nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 75rem) {
+    #jlms-admin-dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #jlms-admin-dashboard .jlms-dashboard-didactics { grid-area: 1 / 1; }
+    #jlms-admin-dashboard .jlms-dashboard-communication { grid-area: 1 / 2; }
+    #jlms-admin-dashboard .jlms-dashboard-people { grid-area: 2 / 1; }
+    #jlms-admin-dashboard .jlms-dashboard-configuration { grid-area: 2 / 2; }
+}
+
+#jlms-admin-dashboard-diagnostics .jlms-diagnostics-summary {
+    display: flex;
+    align-items: baseline;
+    gap: .625rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+#jlms-admin-dashboard-diagnostics .jlms-diagnostics-summary::-webkit-details-marker {
+    display: none;
+}
+
+#jlms-admin-dashboard-diagnostics details[open] > .jlms-diagnostics-summary .jlms-diagnostics-chevron {
+    transform: rotate(90deg);
+}
+
+#jlms-admin-dashboard-diagnostics .jlms-diagnostics-summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}

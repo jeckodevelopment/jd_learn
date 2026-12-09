@@ -1,0 +1,70 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Jlms\Component\Jlms\Site\Controller;
+
+use Joomla\CMS\MVC\Controller\BaseController;
+use Joomla\CMS\Language\Text;
+use Jlms\Component\Jlms\Administrator\Infrastructure\MaterialDownload;
+use Jlms\Component\Jlms\Administrator\Application\CurriculumService;
+
+final class MediaController extends BaseController
+{
+    public function execute($task)
+    {
+        $this->app->setHeader('Cache-Control', 'private, no-store', true);
+        if (strtolower($task) !== 'stream') {
+            throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
+        }
+        return parent::execute($task);
+    }
+
+    public function stream(): void
+    {
+        $this->app->setHeader('Cache-Control', 'private, no-store', true);
+        if (!in_array(strtoupper($this->input->getMethod()), ['GET', 'HEAD'], true)) {
+            throw new \RuntimeException(Text::_('COM_JLMS_METHOD_NOT_ALLOWED'), 405);
+        }
+        try {
+            if ($this->input->getBool('preview')) {
+                $ids = [];
+                foreach (['course_id', 'version_id', 'lesson_id', 'source_revision'] as $key) {
+                    try {
+                        $ids[] = CurriculumService::id($this->input->get($key, null, 'RAW'));
+                    } catch (\InvalidArgumentException $error) {
+                        throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
+                    }
+                }
+                $file = $this->app->bootComponent('com_jlms')->getLocalVideoService()->previewDelivery($this
+                    ->app->getIdentity(), ...$ids);
+                if ($file['mode'] === 'php_bounded') {
+                    MaterialDownload::send($this->app, $file);
+                    return;
+                }
+                throw new \RuntimeException('COM_JLMS_DELIVERY_DISABLED', 503);
+            }
+            $ids = [];
+            foreach (['enrollment_id', 'lesson_id', 'source_revision'] as $key) {
+                try {
+                    $ids[] = CurriculumService::id($this->input->get($key, null, 'RAW'));
+                } catch (\InvalidArgumentException $error) {
+                    throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
+                }
+            }
+            $file = $this->app->bootComponent('com_jlms')->getLocalVideoService()->delivery($this->app
+                ->getIdentity(), $this->app->getLanguage()->getTag(), ...$ids);
+            if ($file['mode'] === 'php_bounded') {
+                MaterialDownload::send($this->app, $file);
+                return;
+            }
+            throw new \RuntimeException('COM_JLMS_DELIVERY_DISABLED', 503);
+        } catch (\Throwable $error) {
+            throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(
+                $error,
+                'Local video delivery failed',
+                $this->app
+            );
+        }
+    }
+}
