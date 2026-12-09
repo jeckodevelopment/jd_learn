@@ -1,5 +1,11 @@
 # PERF-05 — Frequenza dei salvataggi
 
+## Contratto software
+
+- L’opzione Joomla è in **Opzioni → Video**. La cadenza nominale è 20 s (18–22 s con jitter); a 15 s vale la finestra 15–17 s, a 30 s la finestra 28–30 s. Pausa e fine accorpano gli invii ravvicinati con almeno un secondo di distanza. Una navigazione può tentare un solo invio best effort, senza aggirare un retry in attesa. Consultazione e anteprima non inviano progressi.
+- Un batch video conserva al massimo 80 eventi, con altrettanti campioni accodati. I retry usano lo stesso corpo e la stessa sequenza, sono dilazionati da circa 2 s fino a 30 s e non aggirano dinieghi o conflitti. Le conferme incomplete non avanzano la sequenza.
+- Il quiz raggruppa le modifiche, usa un ciclo di 18–22 s a scheda attiva e non scrive risposte immutate. I retry mantengono UUID e corpo, come prima, senza memorizzare le risposte permanentemente nel browser.
+
 ## Collaudo Joomla AC-37 e AC-52
 
 Usare una candidata in staging, un’iscrizione valida, un video sufficientemente lungo per ciascun provider abilitato e un quiz a più domande. Aprire gli strumenti di rete del browser e contare solo `video.save` o le mutazioni delle risposte, non le richieste media, i grant e le letture di stato. Non salvare i token, le risposte o gli URL privati nei report.

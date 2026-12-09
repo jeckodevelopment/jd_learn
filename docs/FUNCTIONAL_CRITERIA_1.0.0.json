@@ -5371,16 +5371,29 @@
       },
       {
         "id": "timing_matrix",
-        "label": "Frequenza salvataggi ed error recovery su browser/provider reali",
-        "status": "unverifiable",
+        "label": "Cadenza configurabile, buffer e recupero degli invii video/quiz",
+        "status": "implemented",
         "evidence": [
-          "component/media/js/video.js"
+          "component/administrator/config.xml",
+          "component/site/src/View/Classroom/HtmlView.php",
+          "component/media/js/video.js",
+          "component/media/js/quiz.js",
+          "tests/video-player.mjs",
+          "tests/quiz-player.mjs",
+          "tests/video-http.py",
+          "docs/PERF05_SAVE_CADENCE_1.0.0.md"
         ],
         "review": {
-          "reason": "Il frontend pianifica invii periodici, conserva un batch pendente e distingue errore temporaneo da rifiuto. Mancano misure sulla matrice dei browser e provider reali in perdita e recupero rete.",
+          "reason": "Il software gestisce 15–30 s (20 di default), jitter, invii aggiuntivi limitati, batch e backoff video; quiz con risposte raggruppate e retry idempotente. Il collaudo del comportamento su browser/provider reali e rete effettiva non è accreditato: AC-37 e AC-52 restano in attesa nella matrice manuale.",
           "references": [
-            "component/media/js/video.js#async flush",
-            "component/media/js/video.js#16000 + Math.random() * 8000"
+            "component/administrator/config.xml#video_save_interval_seconds",
+            "component/site/src/View/Classroom/HtmlView.php#saveIntervalSeconds",
+            "component/media/js/video.js#videoSaveDelay",
+            "component/media/js/quiz.js#quizSaveDelay",
+            "tests/video-player.mjs#perf05_video_cadence",
+            "tests/quiz-player.mjs#rapid changes do not create individual writes",
+            "tests/video-http.py#PERF-05 configured native video save interval",
+            "docs/PERF05_SAVE_CADENCE_1.0.0.md#Collaudo Joomla AC-37 e AC-52"
           ]
         }
       }
@@ -6930,7 +6943,7 @@
           "docs/QUIZ_RUNTIME.md"
         ],
         "review": {
-          "reason": "L'autosalvataggio del quiz opera ogni 20 secondi e la documentazione chiarisce che l'ultimo segmento non confermato può andare perso in caso di chiusura improvvisa.",
+          "reason": "L'autosalvataggio del quiz opera a una cadenza nominale di 20 secondi (18–22 s) e la documentazione chiarisce che l'ultimo segmento non confermato può andare perso in caso di chiusura improvvisa.",
           "references": [
             "component/media/js/quiz.js#L127-L127",
             "docs/QUIZ_RUNTIME.md#L17-L17"

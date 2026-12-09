@@ -64,3 +64,7 @@ La pipeline verifica dominio, database e installazione Joomla6.0.0 con PHP8.3/8.
 ## Interfaccia del tentativo
 
 Il riepilogo delle condizioni precede l'avvio. Durante il tentativo la navigazione diretta tra domande conserva le risposte locali; i conteggi delle risposte date e mancanti si aggiornano anche cancellando una scelta. Il riepilogo compare prima della consegna e la conferma esplicita può essere annullata. Lo stato modificato non equivale a salvataggio: attendere conferma del server. Il tempo resta autorevole sul server; il browser non modifica scadenze o punteggi. Dopo la consegna, quando la policy consente il feedback, risposte corrette selezionate, errate selezionate e corrette omesse hanno testo e indicatore distinti, con punti assegnati dal server. Se la policy vieta la revisione o il tentativo è invalidato, le marcature non appaiono. Lo storico mostra lo stato effettivo e mantiene il routing Joomla.
+
+### Cadenza dell’autosalvataggio
+
+Le modifiche alle risposte restano in memoria e sono raggruppate: un salvataggio nominale ogni 20 secondi a scheda attiva (18–22 s, sfalsati tra schede) invia soltanto le risposte modificate. Se nulla è cambiato, il controllo dell’accesso non riscrive le risposte. Il salvataggio esplicito, la consegna, la scadenza e i ritentativi con la stessa mutazione mantengono le proprie regole.

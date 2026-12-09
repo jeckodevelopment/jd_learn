@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 const source = await readFile(new URL('../component/media/js/quiz.js',import.meta.url),'utf8');
-const {QuizTransport} = await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const {QuizTransport, quizSaveDelay} = await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+assert.deepEqual([0,0.5,1].map(quizSaveDelay), [18000,20000,22000]);
 const bodies = []; let calls=0;
 const transport = new QuizTransport({save:'/save'},{token:1},async (url,opts)=>{
  bodies.push(opts.body);calls++; if(calls===1)throw new Error('offline');
@@ -82,10 +83,12 @@ try {
  assert.equal(status.textContent,'Unsaved');
  events.get('clear')();assert.equal(input.checked,false,'native data hook clears choices without a class or fieldset');
  assert.equal(answerSummary.textContent,'0 of 1 answered');
- const autosave=intervals.find(x=>x.ms===20000).callback;
+ const autosave=intervals.find(x=>x.ms>=18000 && x.ms<=22000).callback;
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
  autosave();await flush();assert.equal(saved.length,0);assert.equal(reads,1); // Untimed quiz still checks authorization without a write.
- input.checked=true;autosave();await flush();
+ for (const checked of [true,false,true,false,true]) {input.checked=checked;events.get('change')();}
+ assert.equal(saved.length,0,'rapid changes do not create individual writes');
+ autosave();await flush();
  assert.equal(saved.length,1);assert.equal(saved[0].body.get('revision'),'1');assert.equal(saved[0].body.get('answers_json'),'{"10":["first"]}');
  input.checked=false;holdSave=true;autosave();await flush();assert.equal(saved.length,2);
  let confirmation='';
@@ -101,7 +104,7 @@ try {
  conflictMode=false;denyRead=true;input.checked=false;serverRevision=1;
  nativeClear=false;events.delete('clear');initialiseQuiz(options,document,location);
  input.checked=true;events.get('clear')();assert.equal(input.checked,false,'legacy override clear hook remains compatible');
- const idleAutosave=intervals.filter(x=>x.ms===20000).at(-1).callback;
+ const idleAutosave=intervals.filter(x=>x.ms>=18000 && x.ms<=22000).at(-1).callback;
  idleAutosave();await flush();assert.equal(status.textContent,'Access unavailable');
  const writesAfterDenial=saved.length;
  input.checked=true;idleAutosave();events.get('save')();await flush();
@@ -110,7 +113,7 @@ try {
  // STA-03 known educational and delivery denials are distinct and halt the tab.
  for(const [code,label] of [['COM_JLMS_LEARNING_WINDOW','Window closed'],['COM_JLMS_COURSE_DELIVERY_SUSPENDED','Delivery suspended']]){
   denialCode=code;input.checked=false;initialiseQuiz(options,document,location);
-  const poll=intervals.filter(x=>x.ms===20000).at(-1).callback;
+  const poll=intervals.filter(x=>x.ms>=18000 && x.ms<=22000).at(-1).callback;
   poll();await flush();assert.equal(status.textContent,label);
   input.checked=true;events.get('save')();await flush();assert.equal(saved.length,writesAfterDenial);
  }

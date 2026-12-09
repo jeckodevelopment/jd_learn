@@ -1,3 +1,5 @@
+**PERF-05 — collaudo in attesa:** eseguire [AC-37 e AC-52](PERF05_SAVE_CADENCE_1.0.0.md) su browser e player reali e registrare la cadenza e il recupero rete. Le prove automatiche verificano il contratto software, non il volume gestibile dall’hosting.
+
 **SEC-P5 — PR #1344 candidata, 0.74.2-dev invariata:** 4/4 criteri software; decisione NO-GO registrata sullo snapshot e gate di pubblicazione vincolato alla candidata esatta, test fail-closed. Minimo documentato candidato 91,09%; collaudo manuale invariato 4,27%. CI completa obbligatoria; assessment indipendente, deployment e autorizzazione finale separati. [Decisione e riconciliazione](SEC_P5_RELEASE_DECISION_1.0.0.md).
 
 **SEC-P4 — PR #1343 candidata, 0.74.2-dev invariata:** riconciliazione software 4/4: inventario IT/EN, bridge CMP fail-closed e nuova scansione Chromium con player di produzione, rete intercettata, desktop/mobile, revoca e nuova autorizzazione. Minimo documentato candidato 90,99%; collaudo manuale invariato 4,27%. CI completa obbligatoria; sito Joomla/CMP/provider reali e gate finale separati. [Riconciliazione](SEC_P4_RECONCILIATION_2026-12-08.md).
