@@ -34,3 +34,5 @@ Le quote valgono per gli **attori attivi**, non per il numero di richieste. Ogni
 - Avanzamento: apri o completa un percorso consentito e consulta l'attestato solo quando ottenibile. Non classificare come errori tecnici i dinieghi attesi.
 
 La fixture contiene due gruppi concentrati separati dalla misura del mix: apertura dello stesso corso e consegna dello stesso quiz da **account distinti** su uno stesso corso, con offset relativo comune. Per il secondo caso, aprire legittimamente un tentativo nuovo per ciascuno prima della barriera. Eseguire i picchi solo se concordati per il clone e tenerli separati dai plateau. Per ciascuna fase riportare seed, volumi effettivi, attività osservate, temporizzazioni, errori e limiti dell'ambiente. I risultati con sessioni/token reali e i tempi di risposta saranno registrati in AC-36.
+
+Per leggere i campioni salvati separatamente dai plateau e i dati di integrità, usare il [valutatore offline PERF-03](PERF03_RESPONSE_BUDGET_1.0.0.md).

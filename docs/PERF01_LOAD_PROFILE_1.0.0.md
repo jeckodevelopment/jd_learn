@@ -13,7 +13,7 @@ Il piano fa parte di AC-36. Si svolge normalmente una sola campagna separata pri
 | Studenti attivi | Account sintetici distinti che eseguono il flusso assegnato nella fase, con interazioni e attese realistiche. Una sessione inattiva o più tab dello stesso account non aumentano il conteggio. |
 | Richieste simultanee | Richieste HTTP backend in volo nello stesso istante, da rilevare indipendentemente da utenti attivi, sessioni o richieste/s. |
 
-Registrare i quattro conteggi separatamente per fase. Per la parte attiva registrare account schedulati e osservati: non contare come raggiunta una fase se ci si è limitati ad aprire sessioni. [PERF-02](PERF02_WORKLOAD_1.0.0.md) definisce il mix e il dataset; PERF-03 i budget. La fixture deve essere rappresentativa ma **sintetica**, senza utenti o dati reali. Modalità video locale e provider esterni vanno tenute separate; non inviare carico ai provider.
+Registrare i quattro conteggi separatamente per fase. Per la parte attiva registrare account schedulati e osservati: non contare come raggiunta una fase se ci si è limitati ad aprire sessioni. [PERF-02](PERF02_WORKLOAD_1.0.0.md) definisce il mix e il dataset; [PERF-03](PERF03_RESPONSE_BUDGET_1.0.0.md) i budget. La fixture deve essere rappresentativa ma **sintetica**, senza utenti o dati reali. Modalità video locale e provider esterni vanno tenute separate; non inviare carico ai provider.
 
 ## Fasi ripetibili
 
