@@ -8,21 +8,30 @@
 
 Il manifest canonico [`packages/pkg_jlms.xml`](../packages/pkg_jlms.xml) definisce il package Joomla `pkg_jlms` e la versione numerica `0.74.2`. La build di sviluppo usa il suffisso **di distribuzione** `-dev`, non un diverso numero di manifest ([policy](VERSIONING.md)). Il generatore è [`tools/build.py`](../tools/build.py); il test strutturale è [`tools/check.py`](../tools/check.py).
 
-| Artefatto child del package | Origine nel repository | Responsabilità |
-| --- | --- | --- |
-| `lib_jlms.zip` | [`libraries/jlms`](../libraries/jlms) | Contratti PHP condivisi, eventi, provider e registry video |
-| `com_jlms.zip` | [`component`](../component) | Frontend, amministrazione, servizi applicativi, schema e script upgrade |
-| `plg_jlmsvideo_{youtube,vimeo,cloudflarestream,html5}.zip` | [`plugins/jlmsvideo`](../plugins/jlmsvideo) | Adattatori playback, uno per provider |
-| `plg_privacy_jdlearn.zip` | [`plugins/privacy/jdlearn`](../plugins/privacy/jdlearn) | Integrazione Joomla Privacy |
-| `plg_task_jlms.zip` | [`plugins/task/jlms`](../plugins/task/jlms) | Task Scheduler nativo |
-| `plg_system_jlmsmenu.zip` | [`plugins/system/jlmsmenu`](../plugins/system/jlmsmenu) | Integrazione menu di sistema |
-| `plg_finder_jlms.zip` | [`plugins/finder/jlms`](../plugins/finder/jlms) | Indicizzazione Joomla Finder |
-| `plg_user_jdlearnconsent.zip` | [`plugins/user/jdlearnconsent`](../plugins/user/jdlearnconsent) | Consenso dell'utente |
-| `plg_actionlog_jdlearn.zip` | [`plugins/actionlog/jdlearn`](../plugins/actionlog/jdlearn) | Log delle azioni |
+| ZIP in `constituents/` | Identità manifest (tipo/gruppo/id) | Sorgenti | Responsabilità |
+| --- | --- | --- | --- |
+| `lib_jlms.zip` | `library/jlms` | [libraries/jlms](../libraries/jlms) | Contratti PHP, eventi e registry video condivisi |
+| `com_jlms.zip` | `component/com_jlms` | [component](../component) | Sito, amministrazione, asset, guide, schema e upgrade |
+| `plg_jlmsvideo_youtube.zip` | `plugin/jlmsvideo/youtube` | [plugins/jlmsvideo/youtube](../plugins/jlmsvideo/youtube) | Adattatore video YouTube |
+| `plg_jlmsvideo_vimeo.zip` | `plugin/jlmsvideo/vimeo` | [plugins/jlmsvideo/vimeo](../plugins/jlmsvideo/vimeo) | Adattatore video Vimeo |
+| `plg_jlmsvideo_cloudflarestream.zip` | `plugin/jlmsvideo/cloudflarestream` | [plugins/jlmsvideo/cloudflarestream](../plugins/jlmsvideo/cloudflarestream) | Adattatore Cloudflare Stream |
+| `plg_jlmsvideo_html5.zip` | `plugin/jlmsvideo/html5` | [plugins/jlmsvideo/html5](../plugins/jlmsvideo/html5) | Adattatore video MP4 locale |
+| `plg_privacy_jdlearn.zip` | `plugin/privacy/jdlearn` | [plugins/privacy/jdlearn](../plugins/privacy/jdlearn) | Richieste di Joomla Privacy sul dominio didattico |
+| `plg_task_jlms.zip` | `plugin/task/jlms` | [plugins/task/jlms](../plugins/task/jlms) | Task Joomla Scheduler |
+| `plg_system_jlmsmenu.zip` | `plugin/system/jlmsmenu` | [plugins/system/jlmsmenu](../plugins/system/jlmsmenu) | Integrazione menu di sistema |
+| `plg_finder_jlms.zip` | `plugin/finder/jlms` | [plugins/finder/jlms](../plugins/finder/jlms) | Indicizzazione Joomla Smart Search |
+| `plg_user_jdlearnconsent.zip` | `plugin/user/jdlearnconsent` | [plugins/user/jdlearnconsent](../plugins/user/jdlearnconsent) | Consenso utente |
+| `plg_actionlog_jdlearn.zip` | `plugin/actionlog/jdlearn` | [plugins/actionlog/jdlearn](../plugins/actionlog/jdlearn) | Joomla User Actions Log |
 
-I nomi effettivi dei **12 archivi child** di questa versione sono: `lib_jlms.zip`, `com_jlms.zip`, `plg_jlmsvideo_youtube.zip`, `plg_jlmsvideo_vimeo.zip`, `plg_jlmsvideo_cloudflarestream.zip`, `plg_jlmsvideo_html5.zip`, `plg_privacy_jdlearn.zip`, `plg_task_jlms.zip`, `plg_system_jlmsmenu.zip`, `plg_finder_jlms.zip`, `plg_user_jdlearnconsent.zip` e `plg_actionlog_jdlearn.zip`.
+Lo ZIP Joomla contiene `pkg_jlms.xml` alla radice e i **12 ZIP child** nel percorso dichiarato dal manifest. Joomla installa o aggiorna il package come unità: il manifest usa `method="upgrade"` e `blockChildUninstall`. Non installare il solo `com_jlms` né aggiornare i child in ordine arbitrario: le versioni di componente, libreria e plugin devono restare coerenti.
 
-**Non installare solo `com_jlms`** come upgrade completo. Scaricare l'artefatto Actions della build, estrarlo e scegliere **lo ZIP interno `pkg_jlms-0.73.25-dev.zip`**; l'archivio Actions esterno non è installabile in Joomla. Verificare `SHA256SUMS.txt` incluso nella distribuzione come descritto nella [procedura di rilascio](RELEASE_PROCEDURE.md). Nessuna pubblicazione stable 1.0.0 è implicata da una CI verde.
+| Artefatto | Come riconoscerlo e usarlo |
+| --- | --- |
+| Archivio GitHub Actions | Contenitore da estrarre; non installarlo in Joomla. |
+| Build di sviluppo | Installare su un sito di prova lo ZIP interno `pkg_jlms-<version>-dev.zip`, dove la versione è quella numerica del manifest. Verificare il digest in `SHA256SUMS.txt` prima dell'installazione. |
+| Build stabile | Il flusso di rilascio usa una versione stabile esplicita e genera `pkg_jlms-<version>.zip`; il nome senza `-dev` non autorizza la pubblicazione. Feed, gate di accettazione e promozione seguono la [procedura di rilascio](RELEASE_PROCEDURE.md). |
+
+Il generatore allinea la versione dei manifest distribuiti e l'identificatore WAM degli asset. Il checksum riguarda **lo ZIP Joomla interno**, distinto dall'hash dell'archivio GitHub Actions. Un esito verde della CI non è né accettazione Joomla né pubblicazione della stabile.
 
 ## 2. Servizi, eventi e plugin video
 
@@ -36,6 +45,36 @@ Il contratto video non è una stringa libera:
 - I quattro manifest di provider supportati nella distribuzione sono YouTube, Vimeo, Cloudflare Stream e HTML5; **un plugin non presente nel manifest non fa parte della baseline**.
 
 Il controllo di accesso, l'eventuale consenso e il salvataggio del progresso non vanno delegati alla pagina remota del provider. I payload non devono includere API key, token server o segreti. Per aggiungere un adattatore seguire il [contratto e i ruoli documentati](VIDEO_PROVIDER_ROLES_1.0.0.md), mantenere il major supportato e aggiungere test per chiavi duplicate, provider mancanti e registrazione senza rete.
+
+### Mappa dei servizi Joomla (CORE-01–CORE-23)
+
+I servizi con decisione `native` riusano il servizio Joomla; `native_plus_domain` indica che Joomla resta il punto d'ingresso, mentre JD Learn aggiunge regole o dati didattici. Le sorgenti, le prove automatiche e le verifiche di sito ancora aperte per ciascun ID sono nel [registro canonico SECDEV-02](SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json). Questa mappa non certifica configurazioni o plugin terzi.
+
+| ID | Servizio | Decisione | Confine Joomla / JD Learn |
+| --- | --- | --- | --- |
+| `CORE-01` | Categorie | `native` | com_categories gestisce tassonomia e ACL; JD Learn usa categorie native per corsi, percorsi e domande; i contenitori tecnici docente non sono esposti nei profili. |
+| `CORE-02` | Utenti | `native` | com_users gestisce identità, sessioni, MFA e recupero; nessuna gestione parallela delle credenziali |
+| `CORE-03` | Gruppi e livelli | `native` | Joomla gestisce gruppi e viewing access levels; le iscrizioni sono relazioni didattiche, non nuove identità |
+| `CORE-04` | ACL | `native_plus_domain` | Joomla authorise e asset ACL controllano permessi; le regole didattiche per record sono una specializzazione applicativa |
+| `CORE-05` | Layout e override | `native` | Joomla carica layout e template override; JD Learn espone classi e asset specifici |
+| `CORE-06` | Lingue | `native` | Language e language override Joomla rendono l'interfaccia localizzabile; JD Learn fornisce stringhe IT/EN |
+| `CORE-07` | Associazioni multilingua | `native` | Joomla mantiene lingua e associazioni editoriali; i progressi individuali restano distinti |
+| `CORE-08` | Privacy | `native_plus_domain` | com_privacy orchestra richieste; il plugin JD Learn fornisce i dati del dominio didattico |
+| `CORE-09` | Tag | `native` | com_tags e le mappe native associano tag ai contenuti, senza tassonomia duplicata |
+| `CORE-10` | Campi personalizzati | `native` | com_fields gestisce gruppi e ACL; JD Learn associa contesti e visualizzazione dei valori |
+| `CORE-11` | Editor e content plugin | `native` | Joomla configura editor e prepara content plugin; JD Learn valida contenuti didattici e permessi |
+| `CORE-12` | Media Manager | `native_plus_domain` | Media Manager seleziona asset pubblici; storage protetto JD Learn gestisce contenuti riservati |
+| `CORE-13` | Menu e router | `native` | Router, menu, moduli e breadcrumb nativi; JD Learn definisce soltanto le viste del componente |
+| `CORE-14` | Smart Search | `native_plus_domain` | com_finder indicizza contenuti pubblicabili tramite plugin del componente |
+| `CORE-15` | Workflow | `native_plus_domain` | Workflow Joomla gestisce transizioni editoriali dove previste; la pubblicazione didattica resta separata |
+| `CORE-16` | Content History | `native_plus_domain` | Storico e checkout Joomla proteggono contenuti editoriali; versioni assegnate sono snapshot didattici |
+| `CORE-17` | User Actions Log | `native_plus_domain` | Plugin actionlog Joomla registra attività amministrativa; audit didattico separato evita uso improprio del log core |
+| `CORE-18` | Mail Templates | `native_plus_domain` | Mailer e Mail Templates Joomla gestiscono invii e testi; la coda didattica mantiene retry/idempotenza |
+| `CORE-19` | Scheduled Tasks | `native_plus_domain` | Scheduler Joomla attiva task plugin; nessun cron scheduler proprietario obbligatorio |
+| `CORE-20` | Interfaccia admin | `native` | Form, toolbar, lista, filtri e autorizzazioni Joomla; solo servizi di dominio aggiunti |
+| `CORE-21` | Asset e cache | `native_plus_domain` | WAM e sessione Joomla; le cache personali devono essere private/no-store |
+| `CORE-22` | Installazione e update | `native` | Installer, manifest e update server Joomla; migrazioni versionate JD Learn |
+| `CORE-23` | Plugin ed eventi | `native_plus_domain` | Event dispatcher e plugin group Joomla; JD Learn definisce eventi e contratti dominio video |
 
 ### Evento pubblico del workflow corso (CORE-23)
 

@@ -12074,16 +12074,20 @@
       {
         "id": "criterion_01",
         "label": "Struttura del pacchetto e servizi core descritti",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/VERSIONING.md",
-          "docs/CI_POLICY.md"
+          "docs/TECHNICAL_REFERENCE_1.0.0.md",
+          "packages/pkg_jlms.xml",
+          "docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json",
+          "tests/doc04-technical-reference.py"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Struttura del pacchetto e servizi core descritti», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Il riferimento mappa tutti i costituenti e le modalità di distribuzione del package, distingue servizi nativi e regole didattiche e collega sorgenti/prove. Il gate confronta identità, gruppi e decisioni CORE con manifest e registro; installazione e integrazioni su Joomla restano collaudo.",
           "references": [
-            "docs/VERSIONING.md#L1-L25",
-            "docs/CI_POLICY.md#L1-L25"
+            "docs/TECHNICAL_REFERENCE_1.0.0.md#L1",
+            "packages/pkg_jlms.xml#L1",
+            "docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json#L1",
+            "tests/doc04-technical-reference.py#L1"
           ]
         }
       },

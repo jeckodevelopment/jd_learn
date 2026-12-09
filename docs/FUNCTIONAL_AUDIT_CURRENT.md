@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **774**.
+- Implementati: **775**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **54**.
+- Esaminati con esito non verificabile: **53**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -201,9 +201,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
   - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
-- `DOC-04/criterion_01` — Struttura del pacchetto e servizi core descritti. Il repository contiene riferimenti pertinenti al criterio «Struttura del pacchetto e servizi core descritti», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [docs/VERSIONING.md#L1-L25](../docs/VERSIONING.md#L1-L25)
-  - [docs/CI_POLICY.md#L1-L25](../docs/CI_POLICY.md#L1-L25)
 - `DOC-06/criterion_01` — Campi non ovvi dispongono di descrizioni localizzate. Il repository contiene riferimenti pertinenti al criterio «Campi non ovvi dispongono di descrizioni localizzate», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/forms/course.xml#L1-L25](../component/administrator/forms/course.xml#L1-L25)
   - [component/administrator/config.xml#L1-L25](../component/administrator/config.xml#L1-L25)
@@ -2539,6 +2536,11 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/manuals/README.md#L1](../docs/manuals/README.md#L1)
   - [tests/doc03-role-manuals.py#L1](../tests/doc03-role-manuals.py#L1)
   - [tools/check.py#L1](../tools/check.py#L1)
+- `DOC-04/criterion_01` — Struttura del pacchetto e servizi core descritti. Il riferimento mappa tutti i costituenti e le modalità di distribuzione del package, distingue servizi nativi e regole didattiche e collega sorgenti/prove. Il gate confronta identità, gruppi e decisioni CORE con manifest e registro; installazione e integrazioni su Joomla restano collaudo.
+  - [docs/TECHNICAL_REFERENCE_1.0.0.md#L1](../docs/TECHNICAL_REFERENCE_1.0.0.md#L1)
+  - [packages/pkg_jlms.xml#L1](../packages/pkg_jlms.xml#L1)
+  - [docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json#L1](../docs/SECDEV_02_CORE_SERVICE_DECISIONS_1.0.0.json#L1)
+  - [tests/doc04-technical-reference.py#L1](../tests/doc04-technical-reference.py#L1)
 - `DOC-04/criterion_02` — Contratti plugin e architettura database documentati. Il riferimento tecnico versionato mappa gli effettivi dodici archivi child del manifest, i contratti VideoProviderInterface/Registry e l'evento Joomla, e la struttura del DDL; un test di preflight verifica nomi, API, tabelle e link contro i sorgenti della stessa revisione.
   - [docs/TECHNICAL_REFERENCE_1.0.0.md#VideoProviderRegistryInterface](../docs/TECHNICAL_REFERENCE_1.0.0.md)
   - [docs/TECHNICAL_REFERENCE_1.0.0.md#3. Schema, installazione e integrità](../docs/TECHNICAL_REFERENCE_1.0.0.md)
