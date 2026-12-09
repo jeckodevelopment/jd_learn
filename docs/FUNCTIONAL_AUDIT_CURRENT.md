@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **797**.
+- Implementati: **798**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **31**.
+- Esaminati con esito non verificabile: **30**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -103,10 +103,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `PERF-11/health_views` — Visibilità e correlazione incidenti task, code, storage, permessi senza PII. Sono disponibili controlli operativi per coda email, materiali e provider specifici, ma non una verifica completa di visibilità e correlazione senza PII degli incidenti di tutti i task, code, storage e permessi.
-  - [docs/MAIL_SCHEDULER_SETUP.md#L27-L29](../docs/MAIL_SCHEDULER_SETUP.md#L27-L29)
-  - [docs/MATERIALS.md#L23-L23](../docs/MATERIALS.md#L23-L23)
-  - [docs/CLOUDFLARE_STREAM.md#L1-L25](../docs/CLOUDFLARE_STREAM.md#L1-L25)
 - `EDGE-04/criterion_01` — Percorso aggregato. Il servizio aggrega progressi e accesso di un percorso, ma la verifica di tutte le varianti dell'esperienza aggregata e delle relative esclusioni 1.0.0 non è attestata integralmente.
   - [component/administrator/src/Application/PathwayProgress.php#L1-L40](../component/administrator/src/Application/PathwayProgress.php#L1-L40)
   - [component/administrator/src/Application/PathwayService.php#L1-L40](../component/administrator/src/Application/PathwayService.php#L1-L40)
@@ -1089,6 +1085,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tools/perf10_report.py#assemble](../tools/perf10_report.py)
   - [tests/perf10-report.py#offline report](../tests/perf10-report.py)
   - [docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md#Report offline](../docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md)
+- `PERF-11/health_views` — Visibilità e correlazione incidenti task, code, storage, permessi senza PII. Solo contatori e stati consentiti, permessi correnti, lease e SMTP incerto distinti, percorsi verificati senza scritture, correlazione con ora/ID/esito nativi. Collaudi AC-36/73 separati.
+  - [component/administrator/src/Infrastructure/OperationsHealth.php#counts](../component/administrator/src/Infrastructure/OperationsHealth.php)
+  - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#diagnosticState](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
+  - [component/administrator/tmpl/dashboard/_operations_health.php#jlms-admin-operations-health](../component/administrator/tmpl/dashboard/_operations_health.php)
+  - [plugins/task/jlms/src/Extension/Jlms.php#recordRoutineFailure](../plugins/task/jlms/src/Extension/Jlms.php)
+  - [tests/helpers/perf11-operations-health.php#perf11OperationsHealth](../tests/helpers/perf11-operations-health.php)
+  - [tests/http-smoke.py#PERF-11 authorized operator can correlate](../tests/http-smoke.py)
+  - [docs/PERF11_OPERATIONS_HEALTH_1.0.0.md#Correlazione delle esecuzioni](../docs/PERF11_OPERATIONS_HEALTH_1.0.0.md)
 - `QUI-02/admin_list` — Lista banca domande distinta dal form, coerente con pattern articoli Joomla. Il backend dispone di una vista Questionbank con lista paginata e di un form Question separato. L’elenco autorizza le righe e determina le azioni consentite.
   - [component/administrator/src/Model/QuestionbankModel.php#function](../component/administrator/src/Model/QuestionbankModel.php)
   - [component/administrator/src/Model/QuestionModel.php#function](../component/administrator/src/Model/QuestionModel.php)

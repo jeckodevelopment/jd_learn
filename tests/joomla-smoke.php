@@ -1678,6 +1678,9 @@ try {
         $db->setQuery('DELETE FROM #__jlms_mail_queue WHERE id=' . $rowId)->execute();
     }
 }
+require_once __DIR__ . '/helpers/perf11-operations-health.php';
+perf11OperationsHealth($db);
+
 // CORE-19: read native scheduler records for all four routines without changing them.
 $schedulerHealth = \Jlms\Component\Jlms\Administrator\Infrastructure\SchedulerHealth::class;
 $nativeMailTask = $db->setQuery(
@@ -1711,6 +1714,9 @@ try {
         $row->times_executed = $expectedState === 'waiting' ? 0 : 1;
         $row->times_failed = $expectedState === 'failed' ? 1 : 0;
         $row->last_exit_code = $expectedState === 'failed' ? 5 : 0;
+        if ($expectedState === 'failed') {
+            $row->last_execution = '2026-11-19 11:55:00';
+        }
         if ($matches) {
             $db->updateObject('#__scheduler_tasks', $row, 'id');
         } else {
@@ -1725,6 +1731,10 @@ try {
     $health = $schedulerHealth::inspect($db, $clock);
     if (array_column($health, 'state', 'type') != $expectedHealth || $snapshot() !== $before) {
         throw new \RuntimeException('CORE-19: native four-routine diagnostic states must be read-only.');
+    }
+    $failedRoutine = $health['jlms.materials.cleanup'];
+    if ($failedRoutine['last_exit_code'] !== 5 || $failedRoutine['times_failed'] !== 1) {
+        throw new RuntimeException('PERF-11: last execution and native outcome must be correlatable.');
     }
     $duplicate = clone $nativeMailTask;
     unset($duplicate->id);

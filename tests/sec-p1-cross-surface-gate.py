@@ -81,7 +81,12 @@ for kind, handler in {
 }.items():
     assert re.search(r"'" + re.escape(kind) + r"'\s*=>\s*\[[^\]]*'method'\s*=>\s*'" + handler + r"'", task), (kind, handler)
     assert re.search(r"protected\s+function\s+" + re.escape(handler) + r"\(\s*ExecuteTaskEvent\s+\$event\s*\)\s*:\s*int\b", task), handler
-assert task.count("logTask(") == 4, "Task logging requires review for PII/secrets"
+assert task.count("logTask(") == 5, "Task logging requires review for PII/secrets"
+assert "$this->logTask('JLMS-TASK-ERROR; routine=' . $routine, 'error');" in task
+assert task.count("catch (\\Throwable)") == 4 and "getMessage()" not in task
+assert set(re.findall(r"recordRoutineFailure\('([^']+)'\)", task)) == {
+    "jlms.quiz.expire", "jlms.materials.cleanup", "jlms.mail.dispatch", "jlms.certificates.recovery"
+}
 
 # Verify callback-limited SMTP dispatch, quiz expiry and protected orphan cleanup.
 for path, fragment in [

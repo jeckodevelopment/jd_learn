@@ -12,6 +12,9 @@ use Joomla\CMS\User\User;
 /** Durable queue for core learner emails. */
 final class MailQueue
 {
+    /** A possible accepted SMTP delivery must be reconciled, never automatically retried. */
+    public const STALE_CLAIM_MINUTES = 15;
+
     public function __construct(private DatabaseInterface $db)
     {
     }

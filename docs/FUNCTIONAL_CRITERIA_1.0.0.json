@@ -5612,19 +5612,27 @@
       {
         "id": "health_views",
         "label": "Visibilità e correlazione incidenti task, code, storage, permessi senza PII",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/MAIL_SCHEDULER_SETUP.md",
-          "docs/MATERIALS.md",
-          "docs/CLOUDFLARE_STREAM.md"
+          "component/administrator/src/Infrastructure/OperationsHealth.php",
+          "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php",
+          "component/administrator/tmpl/dashboard/_operations_health.php",
+          "plugins/task/jlms/src/Extension/Jlms.php",
+          "tests/helpers/perf11-operations-health.php",
+          "tests/http-smoke.py",
+          "docs/PERF11_OPERATIONS_HEALTH_1.0.0.md"
         ],
         "review": {
-          "reason": "Sono disponibili controlli operativi per coda email, materiali e provider specifici, ma non una verifica completa di visibilità e correlazione senza PII degli incidenti di tutti i task, code, storage e permessi.",
           "references": [
-            "docs/MAIL_SCHEDULER_SETUP.md#L27-L29",
-            "docs/MATERIALS.md#L23-L23",
-            "docs/CLOUDFLARE_STREAM.md#L1-L25"
-          ]
+            "component/administrator/src/Infrastructure/OperationsHealth.php#counts",
+            "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#diagnosticState",
+            "component/administrator/tmpl/dashboard/_operations_health.php#jlms-admin-operations-health",
+            "plugins/task/jlms/src/Extension/Jlms.php#recordRoutineFailure",
+            "tests/helpers/perf11-operations-health.php#perf11OperationsHealth",
+            "tests/http-smoke.py#PERF-11 authorized operator can correlate",
+            "docs/PERF11_OPERATIONS_HEALTH_1.0.0.md#Correlazione delle esecuzioni"
+          ],
+          "reason": "Solo contatori e stati consentiti, permessi correnti, lease e SMTP incerto distinti, percorsi verificati senza scritture, correlazione con ora/ID/esito nativi. Collaudi AC-36/73 separati."
         }
       }
     ],

@@ -73,7 +73,8 @@ final class ProtectedMaterialStorage
                 }
             }
         }
-        if (!is_file($path) || !hash_equals(hash('sha256', $content), hash_file('sha256', $path))) {
+        $actual = is_file($path) ? @hash_file('sha256', $path) : false;
+        if ($actual === false || !hash_equals(hash('sha256', $content), $actual)) {
             throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
         }
     }
@@ -148,6 +149,25 @@ final class ProtectedMaterialStorage
             $this->guard($path . '/index.php', "<?php http_response_code(404); exit;\n", !$readOnly);
         }
         return $path;
+    }
+
+    /** Filesystem checks only. Never creates paths, writes probe files, or exposes paths. */
+    public function diagnosticState(bool $certificates = false): string
+    {
+        try {
+            $root = $this->root(false);
+            if ($certificates) {
+                $path = $root . DIRECTORY_SEPARATOR . self::CERTIFICATE_DIRECTORY;
+                if (!file_exists($path) && !is_link($path)) {
+                    return 'not_initialized';
+                }
+                $this->certificateRoot(false, true);
+            }
+
+            return 'ready';
+        } catch (\RuntimeException) {
+            return 'unavailable';
+        }
     }
 
     private static function validKey(string $key): bool

@@ -1,3 +1,5 @@
+**PERF-11 — collaudi in attesa:** [AC-36/73](PERF11_OPERATIONS_HEALTH_1.0.0.md), dimensionamento e ripresa su hosting reale. Nessuna prova pianificata o avviata.
+
 **PERF-09/10 — collaudi in attesa:** [AC-75 e AC-36](PERF09_10_FRONTEND_BENCHMARK_1.0.0.md), misure browser e campagna separata solo dopo accordo. Il report offline non certifica la capacità.
 
 **PERF-08 — collaudo in attesa:** [AC-39/73](PERF08_LONG_OPERATIONS_1.0.0.md), su Joomla effettivo con arresto/ripresa task, controllo aula/quiz e tempi dell’hosting. Nessun benchmark in CI.

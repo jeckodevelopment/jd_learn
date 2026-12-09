@@ -1,3 +1,7 @@
+## 0.74.9-dev — PERF-11
+
+- Diagnostica operativa di code e storage con permessi distinti, contatori limitati, ID dei task ed esiti nativi. Gli errori inattesi del task si registrano con codice fisso e routine, senza dettagli riservati. Nessun nuovo automatismo.
+
 ## 0.74.8-dev — PERF-09 e PERF-10
 
 - Riquadri responsive e caricamento selettivo delle immagini frontend; paginazione della timeline e degli attestati personali.

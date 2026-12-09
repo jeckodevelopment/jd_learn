@@ -139,6 +139,9 @@ final class SchedulerHealth
             'next_execution' => $next !== '' ? $next : null,
             'id' => $task ? (int) $task->id : null,
             'duplicates' => $duplicates,
+            'last_exit_code' => $last !== '' && $last !== '0000-00-00 00:00:00'
+                && isset($task->last_exit_code) ? (int) $task->last_exit_code : null,
+            'times_failed' => $task ? (int) ($task->times_failed ?? 0) : null,
         ];
     }
 }

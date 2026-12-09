@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Administrator\Application;
 
+use Jlms\Component\Jlms\Administrator\Infrastructure\MailQueue;
 use Joomla\CMS\User\User;
 use Joomla\CMS\Mail\MailTemplate;
 use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateLanguageFactory;
@@ -16,7 +17,7 @@ use Joomla\Database\ParameterType;
 final class MailQueueAuditService
 {
     private const STATES = ['pending', 'retry', 'sending', 'sent', 'failed', 'skipped'];
-    private const STALE_MINUTES = 15;
+    private const STALE_MINUTES = MailQueue::STALE_CLAIM_MINUTES;
 
     public function __construct(private readonly DatabaseInterface $db)
     {

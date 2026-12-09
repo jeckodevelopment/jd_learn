@@ -1,3 +1,7 @@
+## PERF-11 — diagnostica operativa (AC-36/73)
+
+**Stato: In attesa.** Su un clone verificare stati della coda e dello storage, ID e ora dello Scheduler, SMTP incerto e ripresa lease PDF. Con un editor delegato controllare che le code riservate non siano visibili. Usare [la procedura](PERF11_OPERATIONS_HEALTH_1.0.0.md); capacità e ripresa reali non si deducono dalla CI.
+
 ## PERF-09/10 — payload e prove ambientali (AC-75/36)
 
 **Stato: In attesa.** Seguire il [verbale di raccolta](PERF09_10_FRONTEND_BENCHMARK_1.0.0.md); controllare anche la seconda pagina di timeline e attestati con due ruoli, senza modificare il calcolo aggregato o le ACL. Acquisire dati reali solo nella campagna concordata, distinta da CI e rilascio.
