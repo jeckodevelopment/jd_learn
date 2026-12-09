@@ -190,6 +190,81 @@ dashExpect(
     'distinct classroom block reasons'
 );
 dashExpect($byId[$active]['next_action'] === null, 'available course relies on its resume action');
+// PERF-04: same language and teacher union, but one versus twenty distinct snapshots.
+$teacherCategoryModel = $app->bootComponent('com_categories')->getMVCFactory()
+    ->createModel('Category', 'Administrator', ['ignore_request' => true]);
+dashExpect(
+    $teacherCategoryModel->save([
+        'id' => 0, 'parent_id' => 1, 'extension' => 'com_jlms.teacher',
+        'title' => 'CI PERF-04 Teachers', 'alias' => 'ci-perf04-teachers',
+        'published' => 1, 'language' => '*', 'access' => 1,
+    ]),
+    'dashboard performance fixture has a native teacher category'
+);
+$teacherCategory = (int) $teacherCategoryModel->getState('category.id');
+$teacherIds = [];
+foreach (['published' => 1, 'hidden' => 0] as $alias => $state) {
+    $teacher = (object) [
+        'catid' => $teacherCategory, 'title' => 'PERF-04 live ' . $alias, 'alias' => 'ci-perf04-' . $alias,
+        'language' => '*', 'access' => 1, 'state' => $state, 'params_json' => '{}',
+        'created_at' => $now, 'modified_at' => $now,
+    ];
+    $db->insertObject('#__jlms_teachers', $teacher, 'id');
+    $teacherIds[$alias] = (int) $teacher->id;
+}
+$published = [
+    'id' => $teacherIds['published'], 'title' => 'PERF-04 snapshot label', 'access' => 1, 'language' => '*',
+    'category_access' => [1], 'category_language' => ['*'],
+];
+$hidden = array_replace($published, ['id' => $teacherIds['hidden'], 'title' => 'Hidden teacher']);
+$projectionRows = [];
+$activityRow = array_column($rows, null, 'id')[$active];
+for ($n = 0; $n < 20; ++$n) {
+    $fixture = clone $activityRow;
+    $fixture->course_version_id = 400000 + $n;
+    $fixture->presentation_json = json_encode(
+        ['_schema' => 1, 'teachers' => [$hidden, $published]],
+        JSON_THROW_ON_ERROR
+    );
+    $projectionRows[] = $fixture;
+}
+$service->cards($owner, 'en-GB', $projectionRows);
+$baselineQueries = $db->getCount();
+$single = $service->cards($owner, 'en-GB', [$projectionRows[0]]);
+$singleQueries = $db->getCount() - $baselineQueries;
+$baselineQueries = $db->getCount();
+$many = $service->cards($owner, 'en-GB', $projectionRows);
+$manyQueries = $db->getCount() - $baselineQueries;
+$expected = [['id' => $published['id'], 'title' => $published['title']]];
+dashExpect($single[0]['teachers'] === $expected, 'only a live public teacher uses the frozen label');
+dashExpect(count($many) === 20, 'batch retains full page projection');
+foreach ($many as $card) {
+    dashExpect($card['teachers'] === $expected, 'teacher visibility and snapshot title preserved');
+}
+dashExpect(
+    $manyQueries <= $singleQueries + 2,
+    "dashboard teacher query count is not per version: single=$singleQueries many=$manyQueries"
+);
+$private = clone $projectionRows[0];
+$private->course_version_id = 400020;
+$private->presentation_json = json_encode([
+    '_schema' => 1, 'teachers' => [array_replace($published, ['category_access' => [2147483647]])],
+], JSON_THROW_ON_ERROR);
+$corrupt = clone $projectionRows[0];
+$corrupt->course_version_id = 400021;
+$corrupt->presentation_json = '{"_schema":1,"teachers":["bad"]}';
+$sample = $service->cards($owner, 'en-GB', [$projectionRows[0], $private, $corrupt]);
+dashExpect(
+    $sample[0]['teachers'] === $expected && $sample[1]['teachers'] === [] && $sample[2]['teachers'] === [],
+    'a denied or invalid frozen teacher snapshot does not inherit another version visibility'
+);
+$teacherUpdate = (object) ['id' => $teacherIds['published'], 'state' => 0];
+$db->updateObject('#__jlms_teachers', $teacherUpdate, 'id');
+dashExpect(
+    $service->cards($owner, 'en-GB', [$projectionRows[0]])[0]['teachers'] === [],
+    'the next call rechecks live visibility, with no cross-request cache'
+);
+$db->setQuery('DELETE FROM #__jlms_teachers WHERE id IN (' . implode(',', $teacherIds) . ')')->execute();
 $nextActions = [
     $completed => 'COM_JLMS_DASHBOARD_NEXT_EXPIRED',
     $suspended => 'COM_JLMS_DASHBOARD_NEXT_SUSPENDED',

@@ -11,7 +11,12 @@ courses = read("component/site/tmpl/mycourses/default.php")
 http = read("tests/dashboard-http.py")
 css = read("component/media/css/site.css")
 assert "public function summary(User $identity, string $uiLanguage): array" in service
-assert "$base = $this->query($identity);" in service
+summary = service.split("public function summary(", 1)[1]
+counters = summary.split("$summary = $this->db->setQuery($counts)->loadObject();", 1)[0]
+assert "$this->learning->freshActor($identity)->id" in counters
+assert "from('#__jlms_enrollments AS e')->where('e.user_id = :summaryOwner')" in counters
+assert "bind(':summaryOwner', $owner, ParameterType::INTEGER)" in counters
+assert "Join(" not in counters and "$this->query(" not in counters
 assert "COUNT(*) AS history_total" in service and "completed_total" in service and "active_total" in service
 assert "cards($identity, $uiLanguage, $recent)" in service and "['access'] === 'available'" in service
 assert "setQuery($recentQuery, $offset, 50)" in service

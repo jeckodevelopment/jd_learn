@@ -54,6 +54,7 @@ Collaudo manuale non eseguito. Su Joomla predisporre iscritti attivi, completati
 - AC-36/37: consultare il [profilo PERF-01](PERF01_LOAD_PROFILE_1.0.0.md). Dichiarare ambiente e sonda, concordare una campagna fuori dalle pipeline e poi osservare 300 studenti attivi per 60 minuti e 500 per 10 minuti. Registrare p95, errori, query, cache fredda/calda, backlog, isolamento e l’eventuale saturazione. Pianificatore offline e fixture SQL non sostituiscono il benchmark concorrente. **In attesa**.
 - AC-36 / PERF-02: verificare [dataset e coorti sintetiche](PERF02_WORKLOAD_1.0.0.md) sul clone prima della prova; confermare account distinti, token effettivi per sessione e mix degli attori. Tenere separati i picchi accesso corso e consegne quiz. Il file SQLite non è un’installazione Joomla e non costituisce esito.
 - AC-36 / PERF-03: usare il [valutatore offline](PERF03_RESPONSE_BUDGET_1.0.0.md) sui campioni registrati dalla sonda nella stessa regione. Documentare p95 per plateau e classe, errori/timeout, integrità e saturazione; fixture sintetiche e report senza misure reali non valgono come accettazione.
+- AC-36 / PERF-04: usare il [runbook DB](PERF04_DATABASE_QUERY_PLAN_1.0.0.md) per piani e query lente sulla candidata; controllare dashboard paginata, ACL docenti, roster tipico/affollato e letture/scritture del progresso. La regressione Joomla e i piani del DB di prova non attestano prestazioni dell’hosting.
 
 Stato: In attesa. Nessuna accettazione manuale attribuita.
 

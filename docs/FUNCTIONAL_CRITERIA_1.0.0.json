@@ -5326,22 +5326,35 @@
         "status": "implemented",
         "evidence": [
           "component/administrator/src/Application/DashboardService.php",
-          "tests/joomla-dashboard.php"
-        ]
+          "component/administrator/src/Application/TeacherProfiles.php",
+          "tests/joomla-dashboard.php",
+          "component/administrator/src/Application/EnrollmentRosterService.php"
+        ],
+        "review": {
+          "reason": "Roster e storico usano paginazione/filtri. La dashboard raggruppa la proiezione dei nomi docente per lingua, evita i ritratti Contatti non visualizzati e calcola i contatori con query owner-scoped senza join alla presentazione. ACL corrente e snapshot verificati nella regressione Joomla.",
+          "references": [
+            "component/administrator/src/Application/DashboardService.php#One bounded lookup per language",
+            "component/administrator/src/Application/TeacherProfiles.php#visibleNamesByVersion",
+            "tests/joomla-dashboard.php#dashboard teacher query count is not per version",
+            "component/administrator/src/Application/EnrollmentRosterService.php#public function query"
+          ]
+        }
       },
       {
         "id": "db_plan",
         "label": "EXPLAIN, verifica indici N+1 e piani query a volume reale",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
-          "component/administrator/sql/install.mysql.utf8mb4.sql"
+          "tests/joo05-scale.php",
+          "tests/joomla-dashboard.php",
+          "docs/PERF04_DATABASE_QUERY_PLAN_1.0.0.md"
         ],
         "review": {
-          "reason": "Lo schema e i test di integrazione coprono il database operativo. Il requisito aggiunge piani EXPLAIN e verifica a volume reale, che richiedono dataset e misurazioni dedicati.",
+          "reason": "Verifica dei piani SQL esistente JOO-05 su DB di prova con 100.000 iscrizioni e test Joomla sul numero di query per gruppo, con ACL preservata. La guida separa SQL su dati sintetici da piani, lock e prestazioni della candidata sul suo hosting (AC-36, non eseguito).",
           "references": [
-            "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-04",
-            "component/administrator/sql/install.mysql.utf8mb4.sql#ENGINE=InnoDB"
+            "tests/joo05-scale.php#JOO-05 indexed query plans",
+            "tests/joomla-dashboard.php#dashboard teacher query count is not per version",
+            "docs/PERF04_DATABASE_QUERY_PLAN_1.0.0.md#Come leggere i piani della candidata"
           ]
         }
       }

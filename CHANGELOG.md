@@ -1,3 +1,7 @@
+## 0.74.4-dev — PERF-04
+
+- Dashboard studente: letture docenti accorpate, nessuna query ai Contatti per proiettare le etichette; contatori limitati alle iscrizioni dell’utente. Nessun aggiornamento dello schema.
+
 ## 0.74.3-dev — DOC-06
 
 - Aggiunti aiuti nativi IT/EN ai campi e alle conferme non ovvie di JD Learn. Coprono formati, limiti, valori iniziali ed effetti pertinenti, senza cambiare validazione, dati o schema.

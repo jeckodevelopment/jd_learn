@@ -55,15 +55,16 @@ final class DashboardService
      */
     public function summary(User $identity, string $uiLanguage): array
     {
-        $base = $this->query($identity);
-        $counts = clone $base;
-        $counts->clear('select')->clear('order')->select([
+        $owner = (int) $this->learning->freshActor($identity)->id;
+        // Counters need only the owner enrollment projection, never presentation joins.
+        $counts = $this->db->createQuery()->select([
             "COUNT(*) AS history_total",
             "SUM(CASE WHEN e.completed_at IS NOT NULL THEN 1 ELSE 0 END) AS completed_total",
             ("SUM(CASE WHEN e.completed_at IS NULL AND (e.started_at IS NOT NULL "
                 . "OR e.last_activity_at IS NOT NULL OR e.completed_total > 0) THEN 1 "
                 . "ELSE 0 END) AS active_total"),
-        ]);
+        ])->from('#__jlms_enrollments AS e')->where('e.user_id = :summaryOwner')
+            ->bind(':summaryOwner', $owner, ParameterType::INTEGER);
         $summary = $this->db->setQuery($counts)->loadObject();
         $total = (int) ($summary->history_total ?? 0);
         $completed = (int) ($summary->completed_total ?? 0);
@@ -191,6 +192,8 @@ final class DashboardService
         $now = (new \DateTimeImmutable('now', new \DateTimeZone('UTC')))->format('Y-m-d H:i:s.u');
         $cards = [];
         $presentations = [];
+        $teacherSnapshots = [];
+        $presentationKeys = [];
         foreach ($rows as $row) {
             $tag = $row->language === '*' ? $uiLanguage : (string) $row->language;
             $state = $row->completed_at !== null ? 'completed' : (($row->started_at !== null || $row
@@ -241,27 +244,21 @@ final class DashboardService
             $presentation = ['cover' => '', 'cover_alt' => '', 'teachers' => []];
             if ($includePresentation && $reason === 'available') {
                 $version = (int) $row->course_version_id;
-                if (!isset($presentations[$version])) {
-                    $presentations[$version] = $presentation;
+                if (!isset($presentations[$tag][$version])) {
+                    $presentations[$tag][$version] = $presentation;
                     try {
-                        $details = CoursePresentation::fromSnapshot((string) ($row->presentation_json ?? ''));
-                        $presentations[$version]['cover'] = (string) ($details['image'] ?? '');
-                        $presentations[$version]['cover_alt'] = (string) ($details['image_alt'] ?? '');
-                        $teachers = TeacherProfiles::visible(
-                            $this->db,
-                            $actor,
-                            $tag,
-                            (string) ($row->presentation_json ?? '')
-                        );
-                        $presentations[$version]['teachers'] = array_map(static fn (array $teacher): array => [
-                            'id' => (int) $teacher['id'], 'title' => (string) $teacher['title'],
-                        ], $teachers);
+                        $snapshot = (string) ($row->presentation_json ?? '');
+                        $details = CoursePresentation::fromSnapshot($snapshot);
+                        $presentations[$tag][$version]['cover'] = (string) ($details['image'] ?? '');
+                        $presentations[$tag][$version]['cover_alt'] = (string) ($details['image_alt'] ?? '');
+                        $teacherSnapshots[$tag][$version] = $snapshot;
                     } catch (\InvalidArgumentException | \JsonException | \RuntimeException | \TypeError $error) {
                         // Fail closed on malformed or no longer publishable presentation metadata.
-                        $presentations[$version] = $presentation;
+                        $presentations[$tag][$version] = $presentation;
                     }
                 }
-                $presentation = $presentations[$version];
+                $presentation = $presentations[$tag][$version];
+                $presentationKeys[count($cards)] = [$tag, $version];
             }
             $cards[] = $presentation + ['id' => (int) $row->id, 'title' => (string) ($row->title_snapshot ?? '')
                 , 'learning_state' => $state,
@@ -269,6 +266,19 @@ final class DashboardService
                 'progress_applicable' => !$consultation, 'completed' => $row->completed_at !== null,
                 'completed_at' => $row->completed_at];
         }
+        $teacherNames = [];
+        foreach ($teacherSnapshots as $tag => $snapshots) {
+            try {
+                $teacherNames[$tag] = TeacherProfiles::visibleNamesByVersion($this->db, $actor, $tag, $snapshots);
+            } catch (\InvalidArgumentException | \RuntimeException | \TypeError $error) {
+                // In doubt, show no teacher labels for this group.
+                $teacherNames[$tag] = [];
+            }
+        }
+        foreach ($presentationKeys as $index => [$tag, $version]) {
+            $cards[$index]['teachers'] = $teacherNames[$tag][$version] ?? [];
+        }
+
         return $cards;
     }
 }
