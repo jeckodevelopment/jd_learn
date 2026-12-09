@@ -455,9 +455,15 @@ Verificare nella CI `tests/sec-p2-history-scan.py` (fixture con segreto poi elim
 - [ ] Eseguire build dev e candidata stabile con `tools/build.py`, verificando che lo scanner sia invocato **prima** di scrivere ZIP e checksum in entrambi i percorsi.
 - [ ] Sul sito di prova registrare le versioni **effettive** di PHP/Joomla, esiti advisory, CSP/referrer/cookie, log SMTP/provider, file legacy e headers HTTPS, controlli di segreti su history e findings high/critical. Nessuno di questi esiti viene dedotto dalla CI.
 
-## DOC-04 — verifica dei contratti tecnici e delle procedure (21/11/2026)
+## DOC-04 — verifica del riferimento tecnico
 
-La mappa in `docs/TECHNICAL_CONTRACTS_1.0.0.md` documenta l'identità di package/componente/libreria/plugin, la distribuzione dei 12 costituenti e le procedure di build e verifica. **Pendente**: collaudo dell'inventario DDL sul database reale di prova, installazione e upgrade; riproducibilità del package su checkout identico, hash ZIP interno, verifica UI/provider/ACL. Registrare commit, build, ambiente, checksum e risultati prima della promozione di DOC-04. Nessuna accettazione manuale attribuita da questa sola PR.
+Il [riferimento tecnico DOC-04](TECHNICAL_REFERENCE_1.0.0.md) mappa i dodici ZIP del manifest, i 23 servizi Joomla e i contratti plugin/database. Il gate statico confronta i dati con le sorgenti; non registra l'accettazione Joomla.
+
+**Stato: In attesa.** Usare un sito Joomla di prova con dati fittizi, backup consistente di file/database e account amministrativo autorizzato.
+
+- Verificare lo SHA-256 dello ZIP Joomla interno; installare il package intero su un sito pulito e aggiornare una copia con iscrizioni e progressi. Atteso: inventario coerente col manifest e dati di prova conservati.
+- Verificare nell'installazione scelta i flussi nativi configurati (menu, ACL, Smart Search, Privacy, email e Scheduler) e un provider disponibile. Atteso: il componente rispetta stato, configurazione e permessi Joomla; i task disabilitati non sono eseguiti.
+- Su una copia isolata ripristinare insieme database e file da un punto noto. Atteso: accessi, progressi, materiali e attestati campionati corrispondono al backup. Registrare build, ambiente, checksum, esiti osservati e anomalie.
 
 ## UI-07 — inventario completo viste/partial e collisioni DOM (21/11/2026)
 

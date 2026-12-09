@@ -12,6 +12,8 @@
 
 - DOC-03: manuali operativi docente e studente IT/EN, illustrazioni con alternative testuali e walkthrough ripetibile. Collaudo e catture sul sito Joomla in attesa; nessun cambio runtime o SemVer.
 
+- DOC-04: riferimento tecnico allineato al manifest e alle 23 decisioni di riuso Joomla, gate anti-drift ampliato. Nessuna modifica runtime o incremento SemVer.
+
 ## 0.74.1-dev — SECDEV-04/05 (PR #1339 candidata)
 
 - PATCH compatibile: identificatore Stream canonico obbligatorio al confine API prima di credenziali e rete; gate plugin/task contro sostituzione identità e modifica gruppi. Riconciliazione software 10/10; collaudo manuale separato. Nessuna migrazione schema.
