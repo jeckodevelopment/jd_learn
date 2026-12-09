@@ -10,7 +10,7 @@ Motivazioni: i cinque gruppi di test negativi e il risk review interno esistono;
 
 La build di sviluppo e il dry-run candidato restano consentiti. Prima di ogni pubblicazione stabile, dopo la verifica DOC-10 e prima di `gh release create` o FTPS, `tools/sec_p5_release_approval.py` valida un record esplicito, fornito come secret dell'environment protetto `jdlearn-release-production`, denominato `JDLEARN_SEC_P5_APPROVAL`. Assente, invalido, NO-GO, incompleto o riferito a un'altra candidata: blocco. Nessun payload viene stampato. Non è previsto alcun valore predefinito o bypass.
 
-Il responsabile del rilascio, dopo le verifiche reali e l'esame dei rapporti, prepara un record JSON schema 1 contenente:
+Il responsabile del rilascio, dopo le verifiche reali e l'esame dei rapporti, prepara un record JSON schema 2 contenente:
 - `decision`: go; `approved_by`, `approved_on` (YYYY-MM-DD), `rationale` motivata.
 - `version`, `source_commit`, `package_sha256` copiati dalla specifica evidenza DOC-10, e `candidate_evidence_sha256` calcolato sui byte esatti di RELEASE_CANDIDATE_EVIDENCE.json.
 - `open_critical_high`: 0; `open_release_blockers`: array vuoto, solo dopo risoluzione e retest documentati.
@@ -31,6 +31,15 @@ Il responsabile del rilascio, dopo le verifiche reali e l'esame dei rapporti, pr
 | incident_response_and_rollback | Processo incidenti, recupero e responsabilità |
 
 Non inserire il record di GO nel repository o in chat. Conservare separatamente il rapporto approvato e la decisione motivata nel registro di rilascio, impostare il secret soltanto nell'environment protetto, mantenere required reviewers, conferma e flag di pubblicazione preesistenti. Dopo pubblicazione rimuovere l'approvazione. Una nuova versione, commit, ZIP, note o altre modifiche all'evidenza rendono l'approvazione precedente inutilizzabile. Anche una rigenerazione con data diversa può cambiare il digest: ripetere il dry-run e il riesame prima di autorizzare. Il controllo verifica forma, completezza e legame crittografico con la candidata; non certifica la veridicità dei rapporti umani e non sostituisce le protezioni GitHub o i collaudi.
+
+## Riesame strutturato SECDEV-07
+
+Nel record schema 2 includere `security_review`: `candidate_evidence_sha256`,
+`reviewed_by`, `reviewed_on`, riferimento `scan_report`, inventario
+`platform` e lista `findings`. Consultare il
+[contratto dei campi](SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md).
+I vecchi record schema 1 non sono accettati. Non autorizza né programma
+una pubblicazione; il responsabile continua a verificare i riscontri effettivi.
 
 ## Riconciliazione implementativa
 

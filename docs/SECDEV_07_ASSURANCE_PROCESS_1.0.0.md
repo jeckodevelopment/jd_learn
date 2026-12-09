@@ -22,7 +22,7 @@ Il registro include il threat model SEC-P1, controller e plugin, rilevamento sta
 
 Il preflight esegue `tests/secdev07-language-syntax.py` su tutti i file Python, JS, MJS e CJS tracciati in Git, senza dipendere dal set dei file modificati dalla PR. La verifica usa il parser Python e `node --check` per JavaScript; le fixture positive e negative assicurano che un file non valido causi errore. I job PHP 8.3/8.4 mantengono il lint completo dei file PHP. `git diff --check HEAD` non sostituisce un lint di stile del repository.
 
-**Limite:** si tratta di controlli sintattici, non di un'analisi semantica della sicurezza: nessuna classificazione di vulnerabilità, dataflow, verifica CVE di Joomla o SCA piattaforma. SECDEV-07/criterion_02 resta **missing**, e la lacuna FULL-SAST-STYLE resta aperta fino all'integrazione e verifica di strumenti idonei. Nessun effetto runtime, nessun incremento della percentuale implementativa.
+**Limite:** si tratta di controlli sintattici, non di un'analisi semantica della sicurezza: nessuna classificazione di vulnerabilità, dataflow, verifica CVE di Joomla o SCA piattaforma. Questa tranche storica non completava da sola SECDEV-07/criterion_02: l’integrazione scanner descritta sopra è successiva. Le verifiche della candidata restano separate.
 
 ## Limiti espressi e rischio residuo
 
@@ -37,7 +37,7 @@ Il registro conserva quattro attività **di rilascio o valutazione residua**:
 ## Esecuzione, accettazione e matrice
 
 - Il team software può chiudere il **criterio SECDEV-07/criterion_01 sul processo verificabile** solo dopo PR integrata, preflight verde e matrice con prove riferite al commit. Il criterio 02 risulta implemented sul codice e sugli scanner first-party dopo PR #858, CI 4/4 verde e riconciliazione del registro. Questo non approva vulnerabilità ereditate, host o fornitori, né sostituisce gli audit finali.
-- I criteri 04/05 necessitano un report completo di riesame dei finding e delle non applicabilità sulla candidata; non sono promossi da questa PR.
+- I criteri 04/05 hanno un [controllo software verificabile](SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md) nel gate SEC-P5; il report effettivo di riesame dei finding e delle non applicabilità rimane un requisito di accettazione.
 - Il titolare del sito e chi effettua collaudi mantengono un registro **separato** dell'accettazione Joomla, con ruoli diversi, prove sulla candidata finale, log e backup, dipendenze e attacchi negativi, senza riportare dati personali o credenziali.
 
 Per ogni nuova PR: **Comportamenti da testare**, minacce interessate, controlli e fixture, effetto su privacy/cookie, eventuali finding, risultato della CI e registro dei criteri. Dopo il merge registrare SHA, CI, ZIP installabile e checksum nel registro storico senza confondere ZIP Joomla e archivio Actions.

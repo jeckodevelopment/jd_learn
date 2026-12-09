@@ -24,16 +24,39 @@ candidate = {
 raw = json.dumps(candidate).encode()
 digest = hashlib.sha256(raw).hexdigest()
 approval = {
-    "schema": 1, "decision": "go", "candidate_evidence_sha256": digest,
+    "schema": 2, "decision": "go", "candidate_evidence_sha256": digest,
     "version": candidate["version"], "source_commit": candidate["source_commit"],
     "package_sha256": candidate["package_sha256"], "approved_by": "Synthetic reviewer",
     "approved_on": "2026-01-01", "rationale": "Synthetic test only, never a production decision.",
     "open_critical_high": 0, "open_release_blockers": [],
     "checks": {key: {"status": "passed", "evidence": "fixture-only evidence"} for key in REQUIRED_CHECKS},
 }
+review = {
+    "candidate_evidence_sha256": digest,
+    "reviewed_by": "Synthetic security reviewer",
+    "reviewed_on": "2026-01-01",
+    "scan_report": "fixture-only evidence: scan",
+    "platform": {
+        layer: {
+            "status": "reviewed", "version": "fixture version", "rationale": "Synthetic example only.",
+            "evidence": "fixture-only evidence: inventory",
+        }
+        for layer in module["REQUIRED_PLATFORM"] | module["OPTIONAL_PLATFORM"]
+    },
+    "findings": [
+        {
+            "id": key, "severity": "high", "release_blocker": True, "disposition": "fixed",
+            "rationale": "Synthetic example only.", "evidence": "fixture-only evidence: rationale",
+            "retest": "fixture-only evidence: retest",
+        }
+        for key in sorted(module["required_blocker_ids"]())
+    ],
+}
+approval["security_review"] = review
+
 assert validate(approval, candidate, digest)
 for change in (
-    {"decision": "no-go"}, {"candidate_evidence_sha256": "0" * 64},
+    {"schema": 1}, {"security_review": {}}, {"decision": "no-go"}, {"candidate_evidence_sha256": "0" * 64},
     {"source_commit": "c" * 40}, {"package_sha256": "d" * 64},
     {"version": "1.0.1"}, {"approved_by": ""}, {"approved_on": "9999-12-31"},
     {"rationale": " "}, {"open_critical_high": 1}, {"open_critical_high": False},
@@ -60,6 +83,46 @@ for key in REQUIRED_CHECKS:
             pass
         else:
             raise AssertionError("Invalid check accepted")
+for field, replacement in (
+    ("candidate_evidence_sha256", "9" * 64),
+    ("reviewed_on", "2026-01-02"),
+    ("scan_report", ""),
+    ("platform", {}),
+    ("findings", []),
+    ("findings", review["findings"] + review["findings"]),
+    ("findings", [{**review["findings"][0], "retest": ""}, *review["findings"][1:]]),
+    ("findings", [{**review["findings"][0], "disposition": "open"}, *review["findings"][1:]]),
+    ("findings", [{**review["findings"][0], "disposition": "false_positive"}, *review["findings"][1:]]),
+):
+    bad = {**approval, "security_review": {**review, field: replacement}}
+    try:
+        validate(bad, candidate, digest)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Invalid security review accepted")
+
+skip_core = deepcopy(approval)
+skip_core["security_review"]["platform"]["php"]["status"] = "not_applicable"
+reviewed_false_positive = dict(
+    review["findings"][0], id="SYNTHETIC-FINDING", release_blocker=False, disposition="false_positive",
+)
+unexplained = deepcopy(approval)
+unexplained["security_review"]["findings"].append({**reviewed_false_positive, "rationale": ""})
+open_high_risk = deepcopy(approval)
+open_high_risk["security_review"]["findings"].append({**reviewed_false_positive, "disposition": "open"})
+for invalid in (skip_core, unexplained, open_high_risk):
+    try:
+        validate(invalid, candidate, digest)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Skipped required layer or unresolved safety decision")
+with_optional_and_reviewed_false_positive = deepcopy(approval)
+with_optional_and_reviewed_false_positive["security_review"]["platform"]["clamav"]["status"] = "not_applicable"
+with_optional_and_reviewed_false_positive["security_review"]["findings"].append(reviewed_false_positive)
+assert validate(with_optional_and_reviewed_false_positive, candidate, digest)
+
 try:
     decode('{"decision":"no-go","decision":"go"}')
 except ValueError:
@@ -80,6 +143,7 @@ with tempfile.TemporaryDirectory() as tmp:
         )
         assert (result.returncode == 0) == expected
         assert "Synthetic reviewer" not in result.stdout + result.stderr
+        assert "Synthetic security reviewer" not in result.stdout + result.stderr
         assert "fixture-only evidence" not in result.stdout + result.stderr
     run(None, False)
     run("invalid-json", False)

@@ -13,6 +13,9 @@ from pathlib import Path
 import re
 from datetime import date
 
+FINDINGS_LEDGER = Path(__file__).resolve().parents[1] / "docs/SEC_P2_FINDINGS_1.0.0.json"
+REQUIRED_PLATFORM = frozenset({"joomla", "php", "database", "webserver"})
+OPTIONAL_PLATFORM = frozenset({"smtp", "clamav", "ffprobe", "video_providers"})
 REQUIRED_CHECKS = frozenset({
     "full_ci", "sec_p1_threat_model", "sec_p2_hardening_and_advisories",
     "sec_p3_privacy_retention_restore", "sec_p4_live_cmp_and_storage",
@@ -39,9 +42,76 @@ def decode(raw):
     return json.loads(raw, object_pairs_hook=strict_object)
 
 
+def reviewed_date(value):
+    require(isinstance(value, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value) is not None,
+            "Missing review date")
+    return date.fromisoformat(value)
+
+
+def text_field(value, minimum=8):
+    return isinstance(value, str) and minimum <= len(value.strip()) <= 2000
+
+
+def required_blocker_ids():
+    ledger = decode(FINDINGS_LEDGER.read_bytes())
+    findings = ledger["findings"]
+    require(isinstance(findings, list) and all(isinstance(item, dict) for item in findings),
+            "Invalid security finding inventory")
+    blockers = [item["id"] for item in findings if item.get("release_blocker") is True]
+    require(bool(blockers) and len(set(blockers)) == len(blockers), "Missing or duplicate security blockers")
+    return set(blockers)
+
+
+def validate_security_review(review, approved_on, candidate_digest):
+    """Check dispositions; authenticate neither the reviewer nor the underlying evidence."""
+    require(isinstance(review, dict) and review.get("candidate_evidence_sha256") == candidate_digest,
+            "Missing security review for the exact candidate")
+    require(text_field(review.get("reviewed_by"), 1), "Missing security reviewer")
+    require(reviewed_date(review.get("reviewed_on")) <= approved_on, "Review postdates approval")
+    require(text_field(review.get("scan_report")), "Missing scan or advisory report")
+    platform = review.get("platform")
+    require(isinstance(platform, dict) and set(platform) == REQUIRED_PLATFORM | OPTIONAL_PLATFORM,
+            "Incomplete platform review")
+    for layer, record in platform.items():
+        require(isinstance(record, dict) and text_field(record.get("evidence")), "Missing platform evidence")
+        require(text_field(record.get("rationale"), 20), "Missing platform rationale")
+        status = record.get("status")
+        if status == "not_applicable":
+            require(layer in OPTIONAL_PLATFORM, "Required platform layer cannot be skipped")
+        else:
+            require(status == "reviewed" and text_field(record.get("version"), 1), "Missing reviewed version")
+
+    findings = review.get("findings")
+    ids = set()
+    required = required_blocker_ids()
+    require(isinstance(findings, list) and len(findings) <= 500, "Invalid security finding review")
+    for item in findings:
+        require(isinstance(item, dict), "Invalid security finding")
+        key = item.get("id")
+        require(isinstance(key, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}", key)
+                and key not in ids, "Invalid or duplicate finding ID")
+        ids.add(key)
+        severity = item.get("severity")
+        disposition = item.get("disposition")
+        blocking = item.get("release_blocker")
+        require(severity in ("critical", "high", "medium", "low", "info", "unknown")
+                and type(blocking) is bool, "Invalid finding classification")
+        require(disposition in ("fixed", "open", "false_positive", "not_applicable"), "Undecided finding")
+        require(text_field(item.get("rationale"), 20) and text_field(item.get("evidence")),
+                "Finding has no documented disposition")
+        if disposition == "fixed":
+            require(text_field(item.get("retest")), "Fixed finding has no retest")
+        if disposition == "open":
+            require(not blocking and key not in required and severity in ("medium", "low", "info"),
+                    "Confirmed or unclassified release blocker remains open")
+        if key in required:
+            require(disposition in ("fixed", "not_applicable"), "Known blocker has no remediation or scope decision")
+    require(required <= ids, "Known release blockers omitted from review")
+
+
 def validate(approval, candidate, candidate_digest):
     require(isinstance(approval, dict) and isinstance(candidate, dict), "Invalid record")
-    require(type(approval.get("schema")) is int and approval["schema"] == 1, "Unknown approval schema")
+    require(type(approval.get("schema")) is int and approval["schema"] == 2, "Unknown approval schema")
     require(candidate.get("schema_version") == 2 and candidate.get("status") == "candidate_not_approved",
             "Invalid candidate evidence")
     require(candidate.get("manual_joomla_acceptance") == "not_asserted", "Invalid candidate status")
@@ -62,9 +132,8 @@ def validate(approval, candidate, candidate_digest):
     require(isinstance(reviewer, str) and 1 <= len(reviewer.strip()) <= 200, "Missing reviewer")
     require(isinstance(rationale, str) and 20 <= len(rationale.strip()) <= 4000, "Missing decision rationale")
     approved_on = approval.get("approved_on")
-    require(isinstance(approved_on, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", approved_on),
-            "Missing approval date")
-    require(date.fromisoformat(approved_on) <= date.today(), "Future approval date")
+    approved_date = reviewed_date(approved_on)
+    require(approved_date <= date.today(), "Future approval date")
     require(type(approval.get("open_critical_high")) is int and approval["open_critical_high"] == 0,
             "Unresolved or unknown critical/high findings")
     require(approval.get("open_release_blockers") == [], "Unresolved release blockers")
@@ -74,6 +143,7 @@ def validate(approval, candidate, candidate_digest):
         require(isinstance(check, dict) and check.get("status") == "passed", "Release check not passed")
         evidence = check.get("evidence")
         require(isinstance(evidence, str) and 8 <= len(evidence.strip()) <= 2000, "Missing evidence reference")
+    validate_security_review(approval.get("security_review"), approved_date, candidate_digest)
     return True
 
 

@@ -1,5 +1,7 @@
 **PERF-11 — 0.74.9-dev:** [diagnostica operativa](PERF11_OPERATIONS_HEALTH_1.0.0.md) di code e storage, riferimenti ed esiti dello Scheduler. Lettura passiva con ACL e senza dati riservati; AC-36/73 in attesa.
 
+**SECDEV-07:** [evidenze di sicurezza associate alla candidata](SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md), senza rilascio o approvazione implicita.
+
 **PERF-06/07 — 0.74.6-dev:** [cache e consegna](PERF06_07_CACHE_DELIVERY_1.0.0.md). Cache del programma per versione e lingua con ACL ricontrollate; esclusione page cache e consegna protetta senza accumulare i binari in memoria PHP. Capacità hosting e collaudi AC-28/36/38 non misurati.
 
 **PERF-05 — 0.74.5-dev:** cadenza video configurabile, invii sfalsati e batch immutabili con backoff; quiz con modifiche raggruppate. Le prove su browser e provider reali (AC-37/52) restano nel [piano di collaudo](PERF05_SAVE_CADENCE_1.0.0.md).
