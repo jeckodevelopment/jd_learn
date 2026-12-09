@@ -11988,32 +11988,36 @@
       {
         "id": "criterion_01",
         "label": "Manuale docente spiega flussi core effettivamente disponibili",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/LEARNING.md",
-          "docs/TEACHERS.md"
+          "docs/manuals/teacher.it.md",
+          "docs/manuals/teacher.en.md",
+          "tests/doc03-role-manuals.py"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Manuale docente spiega flussi core effettivamente disponibili», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Manuali IT/EN per profilo, programma, pubblicazione e iscrizioni; distinguono i permessi del docente e rinviano ai flussi core. Struttura, link, lingue ed etichette sono controllati automaticamente. Walkthrough Joomla pendente.",
           "references": [
-            "docs/LEARNING.md#L1-L25",
-            "docs/TEACHERS.md#L1-L14"
+            "docs/manuals/teacher.it.md#L1",
+            "docs/manuals/teacher.en.md#L1",
+            "tests/doc03-role-manuals.py#L1"
           ]
         }
       },
       {
         "id": "criterion_02",
         "label": "Manuale studente spiega catalogo, iscrizione, aula e completamento",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/LEARNING.md",
-          "docs/TEACHERS.md"
+          "docs/manuals/learner.it.md",
+          "docs/manuals/learner.en.md",
+          "tests/doc03-role-manuals.py"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «Manuale studente spiega catalogo, iscrizione, aula e completamento», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Manuali IT/EN per catalogo, iscrizione, aula, ripresa, completamento e attestati; distinguono anteprima, attesa, accesso e credito. Il test statico controlla le guide; il collaudo con studenti resta pendente.",
           "references": [
-            "docs/LEARNING.md#L1-L25",
-            "docs/TEACHERS.md#L1-L14"
+            "docs/manuals/learner.it.md#L1",
+            "docs/manuals/learner.en.md#L1",
+            "tests/doc03-role-manuals.py#L1"
           ]
         }
       },
@@ -12048,16 +12052,20 @@
       {
         "id": "criterion_04",
         "label": "Procedure verificabili da persone non sviluppatrici",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/PRODUCT_DOCUMENTATION_1.0.0.md",
-          "docs/LEARNER_DASHBOARD.md"
+          "docs/QA_TESTBOOK.md",
+          "docs/manuals/README.md",
+          "tests/doc03-role-manuals.py",
+          "tools/check.py"
         ],
         "review": {
-          "reason": "Il piano richiede procedure eseguibili da utenti non sviluppatori e walkthrough con i diversi ruoli. L’evidenza di quelle prove deve ancora essere registrata.",
+          "reason": "Procedure eseguibili senza strumenti di sviluppo: prerequisiti, cinque casi, passi, risultati attesi e registrazione. La presenza delle istruzioni è verificata; walkthrough reale con utenti e catture DOC-P5 non eseguiti.",
           "references": [
-            "docs/PRODUCT_DOCUMENTATION_1.0.0.md#DOC-P5",
-            "docs/LEARNER_DASHBOARD.md#Collaudo e perimetro residuo"
+            "docs/QA_TESTBOOK.md#L1",
+            "docs/manuals/README.md#L1",
+            "tests/doc03-role-manuals.py#L1",
+            "tools/check.py#L1"
           ]
         }
       }

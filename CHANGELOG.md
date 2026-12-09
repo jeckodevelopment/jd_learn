@@ -10,6 +10,8 @@
 
 - DOC-02 (PR #1347 integrata): revisione statica delle 29 viste amministrative e corrispondenza con i capitoli IT/EN; 4/4 criteri software. CI e gate CSV superati. Nessuna modifica runtime, versione o accettazione manuale Joomla.
 
+- DOC-03: manuali operativi docente e studente IT/EN, illustrazioni con alternative testuali e walkthrough ripetibile. Collaudo e catture sul sito Joomla in attesa; nessun cambio runtime o SemVer.
+
 ## 0.74.1-dev — SECDEV-04/05 (PR #1339 candidata)
 
 - PATCH compatibile: identificatore Stream canonico obbligatorio al confine API prima di credenziali e rete; gate plugin/task contro sostituzione identità e modifica gruppi. Riconciliazione software 10/10; collaudo manuale separato. Nessuna migrazione schema.

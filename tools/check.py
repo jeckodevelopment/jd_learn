@@ -1254,3 +1254,4 @@ runpy.run_path(str(ROOT / 'tests/doc10-release-notes.py'))
 
 # DOC-03: manual screen illustrations require accessible semantics and guide alt text.
 runpy.run_path(str(ROOT / 'tests/doc03-accessible-illustrations.py'), run_name='__main__')
+runpy.run_path(str(ROOT / 'tests/doc03-role-manuals.py'), run_name='__main__')
