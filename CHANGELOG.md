@@ -1,4 +1,4 @@
-## 0.74.2-dev — SECDEV-06 (PR #1342 candidata)
+## 0.74.2-dev — SECDEV-06 e DOC-02
 
 - PATCH compatibile: rifiuto di credenziali letterali nel form nativo Stream, adapter legacy limitato allo stesso namespace server, regressioni rotazione/configurazione e integrità del contenuto cifrato. Riconciliazione software 4/4, collaudo AC-115 distinto. Nessuna migrazione schema.
 
@@ -7,6 +7,8 @@
 - SEC-P5 (candidata): decisione NO-GO motivata, gate di approvazione della pubblicazione stabile vincolato a commit/ZIP/evidenza candidata e test sintetici fail-closed. Nessun cambio runtime o incremento SemVer.
 
 - DOC-01 (PR #1346 candidata): guide IT/EN di installazione, primo avvio, upgrade e recupero distribuite con il package, verifica di parità e riconciliazione 4/4. Nessuna modifica runtime o incremento SemVer.
+
+- DOC-02 (PR #1347 integrata): revisione statica delle 29 viste amministrative e corrispondenza con i capitoli IT/EN; 4/4 criteri software. CI e gate CSV superati. Nessuna modifica runtime, versione o accettazione manuale Joomla.
 
 ## 0.74.1-dev — SECDEV-04/05 (PR #1339 candidata)
 
