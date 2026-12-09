@@ -220,7 +220,103 @@ final class TeacherProfiles
             $language,
             array_map(static fn(array $profile): int => (int) $profile["id"], $snapshots),
         );
+        $result = self::visibleSnapshots(
+            $snapshots,
+            $current,
+            array_map("intval", $actor->getAuthorisedViewLevels()),
+            $language,
+        );
+        // Resolve a linked Joomla contact portrait only after teacher visibility is confirmed.
+        $contactImages = self::publicContactImages(
+            $db,
+            $actor,
+            $language,
+            array_map(static fn(array $profile): int => (int) $profile["id"], $result),
+        );
+        foreach ($result as &$profile) {
+            $profile["contact_image"] = $contactImages[(int) $profile["id"]] ?? "";
+        }
+        unset($profile);
+
+        return $result;
+    }
+
+    /**
+     * Resolve only teacher labels for a page of course snapshots in one language.
+     * Live Joomla ACL applies to the union; historical ACL and order still apply per version.
+     *
+     * @param array<int, string> $presentations
+     * @return array<int, array<int, array{id:int,title:string}>>
+     */
+    public static function visibleNamesByVersion(
+        DatabaseInterface $db,
+        User $actor,
+        string $language,
+        array $presentations,
+    ): array {
+        if (count($presentations) > 50) {
+            throw new \InvalidArgumentException("COM_JLMS_TEACHER_INVALID");
+        }
+        $groups = [];
+        $ids = [];
+        foreach ($presentations as $version => $json) {
+            try {
+                $data = json_decode($json, true, 32, JSON_THROW_ON_ERROR);
+                $snapshots = $data["teachers"] ?? [];
+                if (!is_array($snapshots) || count($snapshots) > 50) {
+                    continue;
+                }
+                foreach ($snapshots as $profile) {
+                    if (
+                        !is_array($profile) || !is_int($profile["id"] ?? null) || $profile["id"] < 1
+                        || !is_string($profile["title"] ?? null) || !is_int($profile["access"] ?? null)
+                        || !is_string($profile["language"] ?? null) || !is_array($profile["category_access"] ?? null)
+                        || !is_array($profile["category_language"] ?? null)
+                    ) {
+                        continue 2;
+                    }
+                }
+            } catch (\JsonException) {
+                continue;
+            }
+
+            $groups[$version] = $snapshots;
+            foreach ($snapshots as $profile) {
+                $ids[$profile["id"]] = $profile["id"];
+            }
+        }
+        if (!$ids) {
+            return [];
+        }
+        if ($actor->id) {
+            $actor = new User((int) $actor->id);
+            $actor->clearAccessRights();
+            if (!$actor->id || $actor->block) {
+                return [];
+            }
+        }
         $levels = array_map("intval", $actor->getAuthorisedViewLevels());
+        $current = [];
+        // Bounded queries even with 50 versions and 50 distinct teachers per version.
+        foreach (array_chunk($ids, 500) as $chunk) {
+            $current += self::available($db, $actor, $language, $chunk);
+        }
+        $result = [];
+        foreach ($groups as $version => $snapshots) {
+            $result[$version] = array_map(
+                static fn (array $profile): array => ["id" => $profile["id"], "title" => $profile["title"]],
+                self::visibleSnapshots($snapshots, $current, $levels, $language),
+            );
+        }
+        return $result;
+    }
+
+    private static function visibleSnapshots(
+        array $snapshots,
+        array $current,
+        array $levels,
+        string $language,
+    ): array {
         $result = [];
         foreach ($snapshots as $profile) {
             if (
@@ -235,18 +331,6 @@ final class TeacherProfiles
             // Live availability gates historical text; profile edits never rewrite the snapshot.
             $result[] = $profile;
         }
-        // Resolve a linked Joomla contact portrait only after teacher visibility is confirmed.
-        $contactImages = self::publicContactImages(
-            $db,
-            $actor,
-            $language,
-            array_map(static fn(array $profile): int => (int) $profile["id"], $result),
-        );
-        foreach ($result as &$profile) {
-            $profile["contact_image"] = $contactImages[(int) $profile["id"]] ?? "";
-        }
-        unset($profile);
-
         return $result;
     }
 

@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **788**.
+- Implementati: **789**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **40**.
+- Esaminati con esito non verificabile: **39**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -103,9 +103,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `PERF-04/db_plan` — EXPLAIN, verifica indici N+1 e piani query a volume reale. Lo schema e i test di integrazione coprono il database operativo. Il requisito aggiunge piani EXPLAIN e verifica a volume reale, che richiedono dataset e misurazioni dedicati.
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-04](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
-  - [component/administrator/sql/install.mysql.utf8mb4.sql#ENGINE=InnoDB](../component/administrator/sql/install.mysql.utf8mb4.sql)
 - `PERF-05/timing_matrix` — Frequenza salvataggi ed error recovery su browser/provider reali. Il frontend pianifica invii periodici, conserva un batch pendente e distingue errore temporaneo da rifiuto. Mancano misure sulla matrice dei browser e provider reali in perdita e recupero rete.
   - [component/media/js/video.js#async flush](../component/media/js/video.js)
   - [component/media/js/video.js#16000 + Math.random() * 8000](../component/media/js/video.js)
@@ -1061,6 +1058,15 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/PERF03_EVIDENCE_TEMPLATE.json#saturation](../docs/PERF03_EVIDENCE_TEMPLATE.json)
   - [tools/perf03_report.py#def errors](../tools/perf03_report.py)
   - [tests/perf03-report.py#1/100 valid requests](../tests/perf03-report.py)
+- `PERF-04/paginated_queries` — Liste roster/dashboard con filtraggio e paginazione. Roster e storico usano paginazione/filtri. La dashboard raggruppa la proiezione dei nomi docente per lingua, evita i ritratti Contatti non visualizzati e calcola i contatori con query owner-scoped senza join alla presentazione. ACL corrente e snapshot verificati nella regressione Joomla.
+  - [component/administrator/src/Application/DashboardService.php#One bounded lookup per language](../component/administrator/src/Application/DashboardService.php)
+  - [component/administrator/src/Application/TeacherProfiles.php#visibleNamesByVersion](../component/administrator/src/Application/TeacherProfiles.php)
+  - [tests/joomla-dashboard.php#dashboard teacher query count is not per version](../tests/joomla-dashboard.php)
+  - [component/administrator/src/Application/EnrollmentRosterService.php#public function query](../component/administrator/src/Application/EnrollmentRosterService.php)
+- `PERF-04/db_plan` — EXPLAIN, verifica indici N+1 e piani query a volume reale. Verifica dei piani SQL esistente JOO-05 su DB di prova con 100.000 iscrizioni e test Joomla sul numero di query per gruppo, con ACL preservata. La guida separa SQL su dati sintetici da piani, lock e prestazioni della candidata sul suo hosting (AC-36, non eseguito).
+  - [tests/joo05-scale.php#JOO-05 indexed query plans](../tests/joo05-scale.php)
+  - [tests/joomla-dashboard.php#dashboard teacher query count is not per version](../tests/joomla-dashboard.php)
+  - [docs/PERF04_DATABASE_QUERY_PLAN_1.0.0.md#Come leggere i piani della candidata](../docs/PERF04_DATABASE_QUERY_PLAN_1.0.0.md)
 - `QUI-02/admin_list` — Lista banca domande distinta dal form, coerente con pattern articoli Joomla. Il backend dispone di una vista Questionbank con lista paginata e di un form Question separato. L’elenco autorizza le righe e determina le azioni consentite.
   - [component/administrator/src/Model/QuestionbankModel.php#function](../component/administrator/src/Model/QuestionbankModel.php)
   - [component/administrator/src/Model/QuestionModel.php#function](../component/administrator/src/Model/QuestionModel.php)
