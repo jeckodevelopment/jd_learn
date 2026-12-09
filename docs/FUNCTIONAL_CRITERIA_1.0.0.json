@@ -5203,32 +5203,40 @@
       {
         "id": "concurrency_target",
         "label": "Carico simultaneo di centinaia di studenti definito e misurato con dataset reale",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md",
-          "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md"
+          "docs/PERF01_PROFILE_1.0.0.json",
+          "docs/PERF01_LOAD_PROFILE_1.0.0.md",
+          "tools/perf01_plan.py",
+          "tests/perf01-plan.py"
         ],
         "review": {
-          "reason": "Il disegno specifica volumi di 300 e 500 studenti e dimensione dei dati. Per confermare il risultato occorre eseguire e registrare il benchmark con quei carichi.",
+          "reason": "Il piano ripetibile distingue studenti attivi, sessioni e richieste, con plateau 300/3600 s e 500/600 s, salite ed esplorazione condizionata. Verificata offline la rappresentazione, non misurata la capacità con dati rappresentativi: AC-36 in attesa.",
           "references": [
-            "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Target:300 studenti attivi",
-            "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-01 — Definizione del carico"
+            "docs/PERF01_PROFILE_1.0.0.json#ramp_to_sustained",
+            "docs/PERF01_LOAD_PROFILE_1.0.0.md#Le quattro grandezze",
+            "tools/perf01_plan.py#Required plateau or duration changed",
+            "tests/perf01-plan.py#module.check_profile(profile)"
           ]
         }
       },
       {
         "id": "environment_capacity",
         "label": "Capacità hardware e hosting di riferimento dichiarata",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
-          "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md"
+          "docs/PERF01_ENVIRONMENT_TEMPLATE.json",
+          "docs/PERF01_LOAD_PROFILE_1.0.0.md",
+          "tools/perf01_plan.py",
+          "tests/perf01-plan.py"
         ],
         "review": {
-          "reason": "Le specifiche fissano i parametri da riportare. Serve la scheda dell’hosting effettivamente usato con risorse hardware e limiti operativi.",
+          "reason": "La scheda ambiente richiede candidata, CPU/RAM, storage, limiti PHP/database, cache/sessioni, regione della sonda e dichiarazione di ambiente isolato e sintetico. Valida esclusivamente la dichiarazione; capacità effettiva non rilevata e hosting ancora da dichiarare prima di AC-36.",
           "references": [
-            "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-10 — Ambiente e prova",
-            "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Target:300 studenti attivi"
+            "docs/PERF01_ENVIRONMENT_TEMPLATE.json#candidate_commit",
+            "docs/PERF01_LOAD_PROFILE_1.0.0.md#Dichiarazione dell'ambiente",
+            "tools/perf01_plan.py#def check_environment",
+            "tests/perf01-plan.py#module.check_environment(env, fields)"
           ]
         }
       }

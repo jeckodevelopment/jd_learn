@@ -1,0 +1,21 @@
+{
+  "candidate_commit": null,
+  "hosting_class": null,
+  "region": null,
+  "probe_region": null,
+  "cpu_vcpus": null,
+  "ram_mib": null,
+  "storage_class": null,
+  "storage_limit": null,
+  "joomla_version": null,
+  "php_version": null,
+  "php_worker_limit": null,
+  "database": null,
+  "database_connection_limit": null,
+  "cache_backend": null,
+  "session_backend": null,
+  "scheduler_and_workers": null,
+  "media_delivery": null,
+  "isolated_test_site": false,
+  "synthetic_data_only": false
+}

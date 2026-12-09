@@ -4,6 +4,8 @@
 
 - DOC-08/09: copertura dei flussi e delle guide amministrative IT/EN, gate documentale prima della pubblicazione stabile e quattro schede di troubleshooting IT/EN. Nessuna variazione al pacchetto Joomla.
 
+- PERF-01: profilo pre-stabile e scheda ambiente validabili offline. Nessun carico inviato, nessuna modifica alle pipeline o al pacchetto Joomla.
+
 ## 0.74.2-dev — SECDEV-06 e DOC-02
 
 - PATCH compatibile: rifiuto di credenziali letterali nel form nativo Stream, adapter legacy limitato allo stesso namespace server, regressioni rotazione/configurazione e integrità del contenuto cifrato. Riconciliazione software 4/4, collaudo AC-115 distinto. Nessuna migrazione schema.

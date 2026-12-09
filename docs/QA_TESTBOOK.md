@@ -51,7 +51,7 @@ Collaudo manuale non eseguito. Su Joomla predisporre iscritti attivi, completati
 ## JOO-01/03/05 — installazione, recupero e prestazioni
 
 - AC-14/76: installare il package, verificare update site, eseguire upgrade con dati/plugin esistenti, archiviare DB e storage/configurazione, disinstallare solo su clone, ripristinare insieme DB e file; verificare iscrizioni, progressi, quiz, PDF e logo, ACL, override e configurazioni.
-- AC-36/37: eseguire il profilo 17.4 su ambiente dichiarato, 300 studenti attivi per 60 minuti e 500 per 10 minuti; misurare p95, errori, query, cache fredda/calda, backlog e isolamento. La fixture SQL non sostituisce il benchmark HTTP concorrente.
+- AC-36/37: consultare il [profilo PERF-01](PERF01_LOAD_PROFILE_1.0.0.md). Dichiarare ambiente e sonda, concordare una campagna fuori dalle pipeline e poi osservare 300 studenti attivi per 60 minuti e 500 per 10 minuti. Registrare p95, errori, query, cache fredda/calda, backlog, isolamento e l’eventuale saturazione. Pianificatore offline e fixture SQL non sostituiscono il benchmark concorrente. **In attesa**.
 
 Stato: In attesa. Nessuna accettazione manuale attribuita.
 

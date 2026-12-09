@@ -1,3 +1,5 @@
+**PERF-01 — 0.74.3-dev invariata:** [profilo di carico](PERF01_LOAD_PROFILE_1.0.0.md) versionato e validatore offline della scheda ambiente. Obiettivi e fasi formalizzati, non misurati; benchmark AC-36 in attesa e fuori dalle pipeline.
+
 **DOC-08 / DOC-09 — 0.74.3-dev invariata:** [matrice](DOC08_RELEASE_DOCUMENTATION_GATE_1.0.0.md) con 27 flussi e guide backend IT/EN, gate protetto prima della pubblicazione stabile 1.0.0 e [runbook](TROUBLESHOOTING.md) IT/EN per diagnosi e ripristino. Completati 3/3 e 4/4 criteri implementativi; DOC-P5 e collaudo reale restano in attesa.
 
 **DOC-06 — 0.74.3-dev:** [aiuti contestuali IT/EN](DOC06_FIELD_HELP_1.0.0.md) per campi e azioni non ovvie, verifica automatica dell’inventario e dei limiti campionati; 3/3 criteri implementativi. Accettazione Joomla separata e non eseguita.

@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **783**.
+- Implementati: **785**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **45**.
+- Esaminati con esito non verificabile: **43**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -103,12 +103,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
   - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `PERF-01/concurrency_target` — Carico simultaneo di centinaia di studenti definito e misurato con dataset reale. Il disegno specifica volumi di 300 e 500 studenti e dimensione dei dati. Per confermare il risultato occorre eseguire e registrare il benchmark con quei carichi.
-  - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Target:300 studenti attivi](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-01 — Definizione del carico](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
-- `PERF-01/environment_capacity` — Capacità hardware e hosting di riferimento dichiarata. Le specifiche fissano i parametri da riportare. Serve la scheda dell’hosting effettivamente usato con risorse hardware e limiti operativi.
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-10 — Ambiente e prova](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
-  - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Target:300 studenti attivi](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
 - `PERF-02/distinct_users` — Utenti simulati indipendenti, think time e token reali. Il modello realistico prescrive utenti indipendenti e tempi di interazione. Occorre una prova con sessioni e token operativi, oltre alle fixture funzionali.
   - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-02 — Modello realistico](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
   - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Target:300 studenti attivi](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
@@ -1049,6 +1043,16 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/frontend-dom-runtime.py#Simulate an independently installed Joomla module](../tests/frontend-dom-runtime.py)
   - [component/site/tmpl/dashboard/_personal_navigation.php#jlms-personal-navigation](../component/site/tmpl/dashboard/_personal_navigation.php)
   - [packages/pkg_jlms.xml#<files folder=](../packages/pkg_jlms.xml)
+- `PERF-01/concurrency_target` — Carico simultaneo di centinaia di studenti definito e misurato con dataset reale. Il piano ripetibile distingue studenti attivi, sessioni e richieste, con plateau 300/3600 s e 500/600 s, salite ed esplorazione condizionata. Verificata offline la rappresentazione, non misurata la capacità con dati rappresentativi: AC-36 in attesa.
+  - [docs/PERF01_PROFILE_1.0.0.json#ramp_to_sustained](../docs/PERF01_PROFILE_1.0.0.json)
+  - [docs/PERF01_LOAD_PROFILE_1.0.0.md#Le quattro grandezze](../docs/PERF01_LOAD_PROFILE_1.0.0.md)
+  - [tools/perf01_plan.py#Required plateau or duration changed](../tools/perf01_plan.py)
+  - [tests/perf01-plan.py#module.check_profile(profile)](../tests/perf01-plan.py)
+- `PERF-01/environment_capacity` — Capacità hardware e hosting di riferimento dichiarata. La scheda ambiente richiede candidata, CPU/RAM, storage, limiti PHP/database, cache/sessioni, regione della sonda e dichiarazione di ambiente isolato e sintetico. Valida esclusivamente la dichiarazione; capacità effettiva non rilevata e hosting ancora da dichiarare prima di AC-36.
+  - [docs/PERF01_ENVIRONMENT_TEMPLATE.json#candidate_commit](../docs/PERF01_ENVIRONMENT_TEMPLATE.json)
+  - [docs/PERF01_LOAD_PROFILE_1.0.0.md#Dichiarazione dell'ambiente](../docs/PERF01_LOAD_PROFILE_1.0.0.md)
+  - [tools/perf01_plan.py#def check_environment](../tools/perf01_plan.py)
+  - [tests/perf01-plan.py#module.check_environment(env, fields)](../tests/perf01-plan.py)
 - `PERF-02/workload_distribution` — Scenario misto 60% video / 20% quiz / 15% navigazione / 5% avanzamento. Il profilo di riferimento è definito con le quattro quote richieste e coincide con la progettazione tecnica. La sua esecuzione va provata separatamente.
   - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#Distribuzione di riferimento: 60% video](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
   - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#mix60%video](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
