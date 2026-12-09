@@ -221,7 +221,10 @@ $activityRow = array_column($rows, null, 'id')[$active];
 for ($n = 0; $n < 20; ++$n) {
     $fixture = clone $activityRow;
     $fixture->course_version_id = 400000 + $n;
-    $fixture->presentation_json = json_encode(['_schema' => 1, 'teachers' => [$hidden, $published]], JSON_THROW_ON_ERROR);
+    $fixture->presentation_json = json_encode(
+        ['_schema' => 1, 'teachers' => [$hidden, $published]],
+        JSON_THROW_ON_ERROR
+    );
     $projectionRows[] = $fixture;
 }
 $service->cards($owner, 'en-GB', $projectionRows);
