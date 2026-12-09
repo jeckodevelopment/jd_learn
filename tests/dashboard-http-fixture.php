@@ -32,6 +32,22 @@ if ($mode === 'enable') {
     $q->execute([$f['owner']]);
     $q = $db->prepare('INSERT IGNORE INTO joomla_user_usergroup_map(user_id,group_id) VALUES(?,?)');
     $q->execute([$f['owner'],$f['group']]);
+} elseif (in_array($mode, ['pagecache_on', 'pagecache_off'], true)) {
+    $state = dirname($root) . '/dashboard-http-pagecache.json';
+    $where = " WHERE type='plugin' AND folder='system' AND element='cache'";
+    if ($mode === 'pagecache_on') {
+        $row = $db->query('SELECT enabled,params FROM joomla_extensions' . $where)->fetch(\PDO::FETCH_ASSOC);
+        if (!$row) {
+            throw new \RuntimeException('Native page cache plugin missing');
+        }
+        file_put_contents($state, json_encode($row, JSON_THROW_ON_ERROR));
+        $db->exec("UPDATE joomla_extensions SET enabled=1,params='{}'" . $where);
+    } else {
+        $row = json_decode(file_get_contents($state), true, 16, JSON_THROW_ON_ERROR);
+        $db->prepare('UPDATE joomla_extensions SET enabled=?,params=?' . $where)
+            ->execute([$row['enabled'], $row['params']]);
+        unlink($state);
+    }
 } elseif ($mode === 'preview_on') {
     // Opt in exactly one text lesson on the disposable fixture, then restore it.
     $q = $db->prepare(

@@ -32,6 +32,9 @@ La consegna usa l'endpoint Joomla autenticato e autorizzato. PHP apre il file ne
 
 Le installazioni aggiornate che avevano salvato il valore legacy `x_accel` vengono servite tramite lo stesso flusso PHP protetto; salvando le opzioni, selezionare `php_bounded` per rendere persistente il valore corrente. Il pannello non presenta più impostazioni Nginx e non emette header `X-Accel-Redirect`.
 
+La consegna raw chiude la sessione prima del corpo, svuota i buffer PHP rimovibili e non comprime la rappresentazione a cui si riferiscono Length e Range. La risposta privata non è trasformabile né condivisibile. Il worker PHP resta impegnato durante l’effettiva consegna; proxy e hosting possono aggiungere buffer. Il throughput va collaudato sull’ambiente reale, separatamente dalla CI.
+
+
 Il trasferimento mantiene occupato un worker PHP per la durata della risposta. La memoria resta limitata dai blocchi; concorrenza e throughput dipendono dalle risorse e dai limiti PHP/hosting e non sono dichiarati senza benchmark sul profilo target. Il limite di upload continua a dipendere da `video_max_mib`, `upload_max_filesize` e `post_max_size`.
 
 ## Accesso, Range e progresso

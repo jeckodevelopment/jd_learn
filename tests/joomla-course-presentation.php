@@ -70,7 +70,10 @@ $actor = $app->getIdentity();
 $catid = (int) $db
     ->setQuery("SELECT id FROM #__categories WHERE extension='com_jlms.course' AND " . "alias='ci-courses'")
     ->loadResult();
+use Jlms\Component\Jlms\Administrator\Application\CatalogService;
 use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
+use Jlms\Component\Jlms\Administrator\Infrastructure\CatalogMetadataCache;
+use Joomla\CMS\Cache\Cache;
 
 $checks = 0;
 
@@ -454,6 +457,45 @@ presentationExpect(
         !str_contains(json_encode($outline), "retain-me"),
     "Public projection excludes private lesson content and unrelated params",
 );
+$cache = new Cache(['caching' => true, 'storage' => 'file', 'lifetime' => 5]);
+$cache->clean(CatalogMetadataCache::GROUP);
+$cachedCatalog = new CatalogService($db, new CatalogMetadataCache($cache));
+$beforeCache = $db->getCount();
+$coldOutline = $cachedCatalog->outline($guest, 'en-GB', $course);
+$coldQueries = $db->getCount() - $beforeCache;
+$beforeCache = $db->getCount();
+$warmOutline = $cachedCatalog->outline($guest, 'en-GB', $course);
+$warmQueries = $db->getCount() - $beforeCache;
+presentationExpect(
+    json_encode($coldOutline, JSON_THROW_ON_ERROR) === json_encode($warmOutline, JSON_THROW_ON_ERROR)
+        && $warmQueries === $coldQueries - 2,
+    'PERF-06 cache hit skips only the two immutable programme queries',
+);
+$currentVersion = (int) $coldOutline['course']->current_version_id;
+$fingerprint = (string) $db->setQuery(
+    'SELECT structure_hash FROM #__jlms_course_versions WHERE id=' . $currentVersion
+)->loadResult();
+$cacheKey = hash('sha256', $currentVersion . ':' . $fingerprint . ':en-GB');
+$payload = $cache->get($cacheKey, CatalogMetadataCache::GROUP);
+presentationExpect(
+    is_string($payload) && !str_contains($payload, 'PRESENTATION_PRIVATE_LESSON_BODY')
+        && !str_contains($payload, 'retain-me'),
+    'PERF-06 native cache contains only non-personal outline rows',
+);
+foreach ([[$currentVersion, $fingerprint, 'it-IT'], [$currentVersion + 1, $fingerprint, 'en-GB']] as $identity) {
+    [$cacheVersion, $cacheHash, $cacheLanguage] = $identity;
+    $reload = static fn(): array => [[], []];
+    presentationExpect(
+        (new CatalogMetadataCache($cache))->outline($cacheVersion, $cacheHash, $cacheLanguage, $reload) === [[], []],
+        'PERF-06 new language or published version cannot reuse the previous outline',
+    );
+}
+$cache->store('{malformed', $cacheKey, CatalogMetadataCache::GROUP);
+$recovered = $cachedCatalog->outline($guest, 'en-GB', $course);
+presentationExpect(
+    json_encode($recovered, JSON_THROW_ON_ERROR) === json_encode($warmOutline, JSON_THROW_ON_ERROR),
+    'PERF-06 malformed cache falls back to live data',
+);
 $baseline = $db
     ->setQuery(
         "SELECT presentation_json,structure_hash,published_at FROM " . "#__jlms_course_versions WHERE id=" . $version,
@@ -469,7 +511,8 @@ presentationExpect(
     "Published editorial metadata can be updated through the normal editor",
 );
 presentationExpect(
-    $catalog->outline($guest, "en-GB", $course)["presentation"]["objectives"] === "Published editorial correction",
+    $cachedCatalog->outline($guest, "en-GB", $course)["presentation"]["objectives"]
+        === "Published editorial correction",
     "Current public course shows the editorial correction",
 );
 presentationExpect(
@@ -492,6 +535,14 @@ foreach ([0, 1] as $expectedState) {
         $revision(),
         (int) $choices[0]->id,
     );
+    if ($expectedState === 0) {
+        try {
+            $cachedCatalog->outline($guest, 'en-GB', $course);
+            throw new \LogicException('Withdrawn course served from cache');
+        } catch (\RuntimeException $error) {
+            presentationExpect($error->getCode() === 404, 'PERF-06 a warm cache cannot bypass withdrawal');
+        }
+    }
     presentationExpect(
         $db
             ->setQuery(
@@ -503,6 +554,7 @@ foreach ([0, 1] as $expectedState) {
         "Withdrawal/republication retains presentation and hash",
     );
 }
+$cache->clean(CatalogMetadataCache::GROUP);
 $oldPresentation = CoursePresentation::fromSnapshot(
     '{"_schema":1,"summary":"Legacy","details":{"_schema":1,"description":"<p>Existing 0.21 ' . 'presentation</p>"}}',
 );

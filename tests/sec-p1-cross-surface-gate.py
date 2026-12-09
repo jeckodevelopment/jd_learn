@@ -18,7 +18,8 @@ EXPECTED = {
     "jlmsvideo/youtube": ("Youtube", ("RegisterVideoProvidersEvent::NAME",)),
     "privacy/jdlearn": ("Jdlearn", ("onPrivacyCollectAdminCapabilities", "onPrivacyExportRequest",
                                        "onPrivacyCanRemoveData", "onPrivacyRemoveData")),
-    "system/jlmsmenu": ("Jlmsmenu", ("onPreprocessMenuItems", "onAfterRoute", "onContentBeforeDelete", "onTableBeforeDelete")),
+    "system/jlmsmenu": ("Jlmsmenu", ("onPreprocessMenuItems", "onAfterRoute", "onContentBeforeDelete",
+                                      "onTableBeforeDelete", "onPageCacheSetCaching")),
     "task/jlms": ("Jlms", ("onTaskOptionsList", "onExecuteTask", "onContentPrepareForm")),
     "user/jdlearnconsent": ("Jdlearnconsent", ("onContentPrepareForm", "onUserAfterSave")),
 }
@@ -56,11 +57,20 @@ for relative, (class_name, events) in EXPECTED.items():
         "privacy/jdlearn": {"getSubscribedEvents", "onPrivacyCollectAdminCapabilities",
                              "onPrivacyExportRequest", "onPrivacyCanRemoveData", "onPrivacyRemoveData"},
         "system/jlmsmenu": {"getSubscribedEvents", "redirectFieldsContextSwitch", "filterAdministratorMenu",
-                            "guardCategoryModelDeletion", "guardCategoryTableDeletion"},
+                            "guardCategoryModelDeletion", "guardCategoryTableDeletion", "excludeJdLearnPageCache"},
         "task/jlms": {"getSubscribedEvents"},
         "user/jdlearnconsent": {"getSubscribedEvents", "onContentPrepareForm", "onUserAfterSave"},
     }[relative]
     assert public == expected, (relative, "unexpected public methods", sorted(public ^ expected))
+
+# A typed pre-read cache veto must not open a new controller action or enable caching for other components.
+page_cache = (PLUGINS / "system/jlmsmenu/src/Extension/Jlmsmenu.php").read_text(encoding="utf-8")
+assert "'onPageCacheSetCaching' => 'excludeJdLearnPageCache'" in page_cache
+hook = page_cache.split("function excludeJdLearnPageCache(SetCachingEvent $event): void", 1)[1].split(
+    "\n    }", 1
+)[0]
+assert "$app->isClient('site')" in hook and "getCmd('option') === 'com_jlms'" in hook
+assert "$event->addResult(false);" in hook and "$event->addResult(true);" not in hook
 
 task = (PLUGINS / "task/jlms/src/Extension/Jlms.php").read_text(encoding="utf-8")
 for kind, handler in {

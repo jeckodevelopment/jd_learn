@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Administrator\Application;
 
+use Jlms\Component\Jlms\Administrator\Infrastructure\CatalogMetadataCache;
 use Joomla\CMS\User\User;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
@@ -11,8 +12,10 @@ use Joomla\Database\ParameterType;
 /** Promotional data only. This service never selects lesson bodies, media or personal data. */
 final class CatalogService
 {
-    public function __construct(private readonly DatabaseInterface $db)
-    {
+    public function __construct(
+        private readonly DatabaseInterface $db,
+        private readonly ?CatalogMetadataCache $metadataCache = null
+    ) {
     }
 
     public function query(
@@ -369,14 +372,8 @@ final class CatalogService
         return $items;
     }
 
-    public function outline(User $actor, string $language, int $id): array
+    private function outlineRows(int $version): array
     {
-        $course = $this->course($actor, $language, $id);
-        $version = (int) $course->current_version_id;
-        $rulesQuery = $this->db->createQuery()->select('rules_json')->from('#__jlms_course_versions')
-            ->where('id = :previewVersion')->bind(':previewVersion', $version, ParameterType::INTEGER);
-        $rules = \Jlms\Component\Jlms\Administrator\Domain\TeachingRules::decode((string) $this->db
-            ->setQuery($rulesQuery)->loadResult());
         $q = $this->db->createQuery()->select('id, title')->from('#__jlms_modules')
             ->where('course_version_id = :version')->bind(':version', $version, ParameterType::INTEGER)
                 ->order('ordering, id');
@@ -385,7 +382,25 @@ final class CatalogService
             . 'publish_down, release_after_days'))->from('#__jlms_lessons')
             ->where('course_version_id = :version')->bind(':version', $version, ParameterType::INTEGER)
                 ->order('ordering, id');
-        $lessons = $this->db->setQuery($q, 0, 5000)->loadObjectList();
+        return [$modules, $this->db->setQuery($q, 0, 5000)->loadObjectList()];
+    }
+
+    public function outline(User $actor, string $language, int $id): array
+    {
+        // This live check always precedes cache access: ACL, locale, catalogue windows and ancestor state.
+        $course = $this->course($actor, $language, $id);
+        $version = (int) $course->current_version_id;
+        $rulesQuery = $this->db->createQuery()->select('rules_json, structure_hash')->from('#__jlms_course_versions')
+            ->where('id = :previewVersion')->bind(':previewVersion', $version, ParameterType::INTEGER);
+        $published = $this->db->setQuery($rulesQuery)->loadObject();
+        $rules = \Jlms\Component\Jlms\Administrator\Domain\TeachingRules::decode((string) $published->rules_json);
+        $load = fn(): array => $this->outlineRows($version);
+        [$modules, $lessons] = $this->metadataCache?->outline(
+            $version,
+            (string) $published->structure_hash,
+            $language,
+            $load
+        ) ?? $load();
         $grouped = [];
         foreach ($lessons as $lesson) {
             // Only publishable programme metadata may appear to anonymous visitors.

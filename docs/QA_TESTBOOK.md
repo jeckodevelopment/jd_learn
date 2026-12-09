@@ -86,6 +86,10 @@ Stato: In attesa. Le regressioni automatiche non sostituiscono il collaudo Jooml
 
 - AC-54/58/83, solo perimetro core: con amministratore, gestore autorizzato e ruolo escluso, verificare ammissione singola, richiesta pendente, revisione obsoleta e doppia decisione; nessuna duplicazione di iscrizione/notifica. Sospendere e riattivare un discente con progressi, revocare accesso/permessi fra anteprima e conferma, ripetere una richiesta identica; rifiuti senza mutazioni, storico e gruppi Joomla invariati. Migrare esplicitamente verso una versione successiva con mappatura non quiz, motivo e conferma; negare anteprima obsoleta o tentativo quiz aperto, conservare storico sorgente, verificare audit/job e replay senza nuovo destinatario. Nessun collaudo manuale nuovo attribuito; operazioni avanzate differite.
 
+## PERF-06/07 — cache e consegna
+
+- [AC-28/36/38](PERF06_07_CACHE_DELIVERY_1.0.0.md): cache attiva, utenti con livelli diversi e revoca; Stream con protezioni reali; intervalli, processi PHP e capacità sull’hosting selezionato. Stato: In attesa. Nessuna prova di carico in CI.
+
 ## PERF-05 — salvataggi video e quiz
 
 - [AC-37 e AC-52](PERF05_SAVE_CADENCE_1.0.0.md): registrare frequenza, richieste aggiuntive, risposta dopo perdita rete e assenza di scritture duplicate su Joomla, dispositivi e provider reali. Stato: In attesa. Nessuna esecuzione del benchmark di carico.
