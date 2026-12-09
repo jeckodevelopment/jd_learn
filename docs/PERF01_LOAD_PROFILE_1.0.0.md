@@ -2,7 +2,7 @@
 
 **Stato: profilo definito; benchmark non eseguito.** I numeri sono obiettivi da collaudare, non capacità garantita o dimensionamento consigliato per qualsiasi hosting.
 
-Il piano fa parte di AC-36. Si svolge normalmente una sola campagna separata prima di ogni stabile, sulla candidata, in un momento concordato con Luca. Niente benchmark nelle pipeline CI ordinarie, nelle pipeline formali di rilascio o come gate automatico. Questo piano non è un runner e non autorizza alcuna esecuzione.
+Il piano fa parte di AC-36. Si svolge normalmente una sola campagna separata prima di ogni stabile, sulla candidata, in un momento concordato con Luca. Niente benchmark nelle pipeline CI ordinarie, nelle pipeline formali di rilascio o come gate automatico. Questo piano non è un runner e non autorizza alcuna esecuzione. Il [programma separato](PERF_MANUAL_CAMPAIGN_1.0.0.md) richiede uno SHA esatto e avvio manuale; il profilo non ne autorizza l'esecuzione.
 
 ## Le quattro grandezze
 

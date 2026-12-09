@@ -1165,6 +1165,9 @@ assert 'DashboardProviderStatus::guidanceKey(' in provider_template
 runpy.run_path(str(ROOT/'tests/perf09-frontend.py'), run_name='__main__')
 runpy.run_path(str(ROOT/'tests/perf10-report.py'), run_name='__main__')
 
+# Offline validation only: the manual load workflow is never called from here.
+runpy.run_path(str(ROOT/'tests/perf-campaign-contract.py'), run_name='__main__')
+
 # REL-01/02: only synthetic files, no release, site contact, or load test.
 runpy.run_path(str(ROOT/'tests/rel-candidate-dossier.py'), run_name='__main__')
 
