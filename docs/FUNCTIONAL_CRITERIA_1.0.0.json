@@ -5247,30 +5247,34 @@
         "label": "Scenario misto 60% video / 20% quiz / 15% navigazione / 5% avanzamento",
         "status": "implemented",
         "evidence": [
-          "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
-          "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md"
+          "docs/PERF02_WORKLOAD_1.0.0.md",
+          "tools/perf02_fixture.py",
+          "tests/perf02-fixture.py"
         ],
         "review": {
-          "reason": "Il profilo di riferimento è definito con le quattro quote richieste e coincide con la progettazione tecnica. La sua esecuzione va provata separatamente.",
+          "reason": "Il generatore offline verifica il mix 60/20/15/5 per coorti annidate di 300/500 attivi, con fixture relazionale da 10.000 utenti, 500 corsi, 100.000 iscrizioni, risorse e storico. Le prove concentrate sono separate; nessuna distribuzione osservata su Joomla è dichiarata.",
           "references": [
-            "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#Distribuzione di riferimento: 60% video",
-            "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#mix60%video"
+            "docs/PERF02_WORKLOAD_1.0.0.md#Mix e comportamento",
+            "tools/perf02_fixture.py#MIX_BLOCK",
+            "tests/perf02-fixture.py#for n in (300, 500, 600)"
           ]
         }
       },
       {
         "id": "distinct_users",
         "label": "Utenti simulati indipendenti, think time e token reali",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
-          "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md"
+          "docs/PERF02_WORKLOAD_1.0.0.md",
+          "tools/perf02_fixture.py",
+          "tests/perf02-fixture.py"
         ],
         "review": {
-          "reason": "Il modello realistico prescrive utenti indipendenti e tempi di interazione. Occorre una prova con sessioni e token operativi, oltre alle fixture funzionali.",
+          "reason": "Attori univoci, offset iniziali distribuiti e tempi di interazione distinti per attività. Il piano documenta una sessione e token Joomla effettivi per account, da acquisire nella futura campagna. Non sono stati emessi token veri né eseguiti i flussi su Joomla: AC-36 in attesa.",
           "references": [
-            "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-02 — Modello realistico",
-            "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Target:300 studenti attivi"
+            "docs/PERF02_WORKLOAD_1.0.0.md#Le quote valgono",
+            "tools/perf02_fixture.py#def actors",
+            "tests/perf02-fixture.py#COUNT(DISTINCT learner_id)"
           ]
         }
       }
