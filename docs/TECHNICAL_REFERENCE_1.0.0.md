@@ -1,6 +1,6 @@
-# JD Learn 0.74.10-dev — riferimento tecnico per manutentori (DOC-04)
+# JD Learn 0.74.11-dev — riferimento tecnico per manutentori (DOC-04)
 
-> Ambito: implementazione della **build di sviluppo 0.74.10-dev** letta nel repository. Non è un verbale di accettazione della 1.0.0. I comandi che modificano un sito sono indicati come operazioni amministrative da eseguire solo dopo un backup; non eseguire SQL di esempio su produzione.
+> Ambito: implementazione della **build di sviluppo 0.74.11-dev** letta nel repository. Non è un verbale di accettazione della 1.0.0. I comandi che modificano un sito sono indicati come operazioni amministrative da eseguire solo dopo un backup; non eseguire SQL di esempio su produzione.
 
 > CERT-H 0.69.0-dev aggiunge il flusso amministrativo di anteprima/conferma, protezioni POST/CSRF, ACL aggiornata e storico paginato dei job; la CI completa è verde (#47230042004; gate CSV #47228909053). I criteri bulk sono implementati; key_change_recovery e l’accettazione Joomla restano pendenti.
 

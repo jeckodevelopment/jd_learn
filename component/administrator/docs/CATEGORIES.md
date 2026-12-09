@@ -52,3 +52,7 @@ Le categorie usano le immagini native Joomla facoltative: solo media locali vali
 ### Link del Catalogo corsi
 
 Nelle impostazioni della voce di menu **JD Learn → Catalogo corsi** puoi mostrare o nascondere separatamente i link **Categorie dei corsi** e **Percorsi formativi** sopra il catalogo. Per ciascun link puoi anche ereditare l’opzione globale del componente. Il valore globale predefinito è Sì. Il controllo riguarda i link, non le destinazioni, i filtri di ricerca o i permessi di accesso.
+
+### Testo introduttivo
+
+Nelle impostazioni della voce di menu **JD Learn → Catalogo corsi** puoi aggiungere un **Testo introduttivo** con l’editor Joomla. Il componente lo mostra sotto il titolo, prima dei filtri e delle schede. Puoi usare paragrafi, titoli, enfasi, elenchi e link; il testo viene filtrato. Il valore appartiene alla singola voce di menu, anche su un sito multilingue. Se il campo è vuoto, non appare alcun riquadro. Un override del catalogo deve mostrare esplicitamente la proprietà già filtrata `$this->catalogIntro`.

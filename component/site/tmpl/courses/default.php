@@ -20,6 +20,9 @@ use Jlms\Component\Jlms\Site\Helper\CatalogCard;
      Text::_('COM_JLMS_PATHWAYS') ?></a>
     <?php endif; ?>
  </header>
+    <?php if ($this->catalogIntro !== '') : ?>
+  <div class="jlms-catalog-intro"><?= $this->catalogIntro ?></div>
+    <?php endif; ?>
  <?php if ($this->loadFailed) : ?>
  <div id="jlms-catalog-load-error" class="alert alert-warning" role="alert">
   <p><?= Text::_('COM_JLMS_CATALOG_LOAD_ERROR') ?></p>

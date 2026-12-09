@@ -862,3 +862,5 @@
   margin-block-end: calc(2 * var(--jlms-space-unit));
   min-inline-size: 0;
 }
+
+.jlms-catalog-intro{margin-block:calc(2 * var(--jlms-space-unit));overflow-wrap:anywhere}

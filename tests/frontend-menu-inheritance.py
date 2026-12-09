@@ -39,4 +39,10 @@ print("FE-11 Joomla category menu inheritance contract OK")
 for view_name in ("courses", "category"):
     layout_fields = ET.parse(root / f"component/site/tmpl/{view_name}/default.xml").getroot()
     for field in layout_fields.findall(".//fields[@name='params']//field"):
+        if view_name == "courses" and field.get("name") == "catalog_intro":
+            # Editorial page content belongs to this menu item, unlike shared display defaults.
+            assert field.get("type") == "editor" and field.get("useglobal") is None
+            assert field.get("filter", "").endswith("::filterText")
+            assert "catalog_intro" not in global_fields
+            continue
         assert field.get("useglobal") == "com_jlms", field.get("name")
