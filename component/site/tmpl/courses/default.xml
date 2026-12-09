@@ -3,6 +3,9 @@
  <layout title="COM_JLMS_MENU_COURSES_TITLE"><message>COM_JLMS_MENU_COURSES_DESC</message></layout>
  <fields name="params">
   <fieldset name="catalog" label="COM_JLMS_CATALOG_MENU_SETTINGS">
+   <field name="catalog_intro" type="editor" label="COM_JLMS_CATALOG_INTRO"
+     description="COM_JLMS_CATALOG_INTRO_HELP" filter="\Joomla\CMS\Component\ComponentHelper::filterText"
+     buttons="false" height="180" />
    <field name="catalog_show_categories_link" type="list" useglobal="com_jlms" label="COM_JLMS_CATALOG_SHOW_CATEGORIES_LINK" default="" filter="cmd">
     <option value="1">JYES</option><option value="0">JNO</option>
    </field>

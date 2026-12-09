@@ -35,6 +35,7 @@
         "jlms-card",
         "jlms-catalog",
         "jlms-catalog-disclosure",
+        "jlms-catalog-intro",
         "jlms-course-card"
       ]
     },

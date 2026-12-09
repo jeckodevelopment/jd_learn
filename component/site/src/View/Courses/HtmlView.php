@@ -7,6 +7,7 @@ namespace Jlms\Component\Jlms\Site\View\Courses;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Factory;
+use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
 use Jlms\Component\Jlms\Site\Helper\CatalogOptions;
 use Jlms\Component\Jlms\Site\Helper\CatalogPagination;
 
@@ -41,6 +42,7 @@ final class HtmlView extends BaseHtmlView
     public bool $showCover = true;
     public bool $showSummary = true;
     public string $pageHeading = '';
+    public string $catalogIntro = '';
     public bool $filtersActive = false;
 
     public function display($tpl = null)
@@ -111,7 +113,16 @@ final class HtmlView extends BaseHtmlView
             $menu && ($menu->query['option'] ?? '') === 'com_jlms'
             && ($menu->query['view'] ?? '') === 'courses'
         ) {
-            $heading = trim((string) $menu->getParams()->get('page_heading', ''));
+            $menuParams = $menu->getParams();
+            $intro = $menuParams->get('catalog_intro', '');
+            if (is_string($intro) && $intro !== '' && strlen($intro) <= 65535) {
+                $safeIntro = CoursePresentation::html($intro);
+                $text = html_entity_decode(strip_tags($safeIntro), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                if (preg_match('/[^\s\p{Z}\p{Cf}]/u', $text) === 1) {
+                    $this->catalogIntro = $safeIntro;
+                }
+            }
+            $heading = trim((string) $menuParams->get('page_heading', ''));
             $this->pageHeading = $heading !== '' ? $heading : (string) $menu->title;
         }
         $this->filtersActive = $this->showFilters && (

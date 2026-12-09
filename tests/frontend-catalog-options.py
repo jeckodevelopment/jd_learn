@@ -37,6 +37,7 @@ for folder in ("component/site/language", "component/administrator/language"):
                     "COM_JLMS_CATALOG_SHOW_ORDER", "COM_JLMS_CATALOG_SHOW_COVER",
                     "COM_JLMS_CATALOG_SHOW_SUMMARY", "COM_JLMS_CATALOG_PAGE_SIZE",
                     "COM_JLMS_CATALOG_DEFAULT_ORDER", "COM_JLMS_CATALOG_SHOW_CATEGORY",
+                    "COM_JLMS_CATALOG_INTRO", "COM_JLMS_CATALOG_INTRO_HELP",
                     "COM_JLMS_CATALOG_SHOW_CATEGORIES_LINK", "COM_JLMS_CATALOG_SHOW_PATHWAYS_LINK",
                     "COM_JLMS_CATALOG_CATEGORY", "COM_JLMS_CATALOG_ALL_CATEGORIES"):
             assert key + "=" in content, (language, key)
@@ -55,6 +56,13 @@ for field, prop, anchor in (
     assert f"public bool ${prop} = true;" in view
     assert f"CatalogOptions::enabled('{field}')" in view
     assert re.search(fr'<\?php if \(\$this->{prop}\) : \?>\s*<a id="{anchor}"', template)
+assert "$menuParams->get('catalog_intro', '')" in view
+assert "CoursePresentation::html($intro)" in view
+assert view.index("($menu->query['view'] ?? '') === 'courses'") < view.index("$menuParams->get('catalog_intro'")
+assert "$this->catalogIntro = $safeIntro" in view
+intro = template.index('class="jlms-catalog-intro"')
+assert template.index("</header>") < intro < template.index('id="jlms-course-grid"')
+assert "<?php if ($this->catalogIntro !== '') : ?>" in template
 assert "ComponentHelper::getParams('com_jlms')" in helper
 assert "getMenu()->getActive()" in helper
 assert "($menu->query['view'] ?? '') === 'courses'" in helper
