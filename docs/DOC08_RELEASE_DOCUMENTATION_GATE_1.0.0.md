@@ -1,19 +1,18 @@
-# DOC-08 — Matrice di copertura documentale e gate release 1.0.0
+# DOC-08 — Matrice di copertura e gate documentale 1.0.0
 
-La fonte machine-readable del requisito è [CORE_FLOW_DOCUMENTATION_1.0.0.json](CORE_FLOW_DOCUMENTATION_1.0.0.json): **21 flussi della baseline** con descrizione, requisito, percorso della guida realmente presente e accettazione manuale separata. I flussi non sono nuove funzioni: la mappa collega le procedure già disponibili e impedisce riferimenti documentali mancanti. Non si deve considerare `guide_review=mapped` come certificazione che un utente inesperto abbia completato il walkthrough.
+La [matrice](CORE_FLOW_DOCUMENTATION_1.0.0.json) collega 27 flussi di base a requisiti effettivi del perimetro 1.0.0 e a guide non vuote. Include l’uso essenziale delle verifiche, senza promuovere gli extra differiti. Il gate ricava le viste amministrative dal sorgente e verifica che ognuna abbia un capitolo nei due manuali offline IT/EN. Il [controllo DOC-05](../tests/contextual-help-doc05.py) copre anche comandi Guida e link vista-capitolo. “Mapped” non equivale a walkthrough eseguito.
 
 ## Controlli automatici
 
-- `python3 tests/doc08-gate.py` verifica copertura completa e non duplicata, presenza di ogni guida non vuota, riferimenti non relativi fuori dal repository e obbligo dell'evidenza per uno stato `passed`.
-- `python3 tools/doc08_gate.py` valida gli stessi riferimenti. Entrambi sono invocati in `tools/check.py` e quindi nel gate CI e packaging.
-- `python3 tools/doc08_gate.py --release` è il **gate pre-release**: fallisce se anche uno dei 21 flussi è `pending` o `failed`, oppure se manca l'accettazione complessiva. **Lo stato corrente è pending**; il comando deve quindi fallire sulla branch candidata, fino a esecuzione documentata dei collaudi. Il gate standard non deve impedire lo sviluppo ordinario durante la fase pre-accettazione.
+- `python3 tools/doc08_gate.py` verifica inventario, perimetro, guide, capitoli bilingui e coerenza degli stati; consente accettazioni pendenti durante lo sviluppo.
+- `python3 tests/doc08-gate.py` prova inventario incompleto, guida assente, capitolo mancante, requisito fuori perimetro, evidenza mancante o non valida e passaggio con rapporti sintetici isolati. Le fixture non attestano un collaudo del progetto.
+- `python3 tools/doc08_gate.py --release` blocca la pubblicazione **1.0.0 stabile** se ci sono flussi o schermate pending/failed o se mancano le evidenze. Il workflow lo esegue nel job protetto prima della creazione della release e dopo la verifica della candidata e dell’approvazione SEC-P5. Non blocca la preparazione senza pubblicazione e non esegue benchmark o collaudi reali.
 
 ## Come registrare un walkthrough
 
-Per ogni flusso, conservare un file Markdown versionato nel repository con ambiente Joomla/PHP, commit della release candidate, ruolo utilizzato, passaggi eseguiti, esito, messaggi reali e collegamenti a evidenze redatte senza segreti o dati personali. Solo dopo esito positivo impostare `manual_acceptance=passed` e `evidence` al relativo percorso. La presenza di un file non deve essere fabbricata: una review finale indipendente deve verificare il contenuto e l'effettiva corrispondenza alla candidata. Se un test fallisce, mantenere `failed` e lasciare `evidence=null` in questa matrice; registrare il difetto nel testbook e in issue.
+1. Eseguire i casi con profili di prova e guide IT/EN sulla candidata: verificare i flussi e le schermate, inclusi upgrade, tastiera, mobile e lettura assistita nei casi applicabili. Usare [QA Testbook](QA_TESTBOOK.md).
+2. Includere in un rapporto Markdown sotto `docs/acceptance/` versione e SHA del candidato collaudato, ambiente, ruolo e lingua, passaggi, esito positivo/negativo ed evidenza redatta. Non inserire segreti o dati personali. Se una prova fallisce, segnare `failed` e lasciare il riferimento alla prova positiva a `null`.
+3. Solo dopo revisione del rapporto, impostare `manual_acceptance=passed` e `evidence` per i flussi e la copertura delle schermate; inserire il rapporto di sintesi in `release_evidence` con `release_acceptance=passed`. La revisione DOC-P5 deve controllare contenuto, aderenza alla build e localizzazione effettiva, non soltanto l’esistenza dei rapporti.
+4. L’approvazione SEC-P5 rimane distinta e vincolata al commit/ZIP da pubblicare. Se la candidata cambia, verificare che le prove restino applicabili o ripeterle prima della nuova approvazione. Il gate documentale controlla stati e tracciabilità dei file, non autentica osservazioni umane.
 
-Per una nuova funzionalità **in perimetro 1.0.0** aggiungere un ID obbligatorio a `REQUIRED` in `tools/doc08_gate.py` e la relativa riga nella mappa **nella stessa PR**; aggiungere guida, test e QA prima di dichiararla pronta. I flussi differiti alla fase 2 non vanno immessi come funzionalità disponibili della release.
-
-## Limiti
-
-Questo gate prova esistenza e collegamento delle guide, non che le istruzioni siano complete, accessibili, localizzate o funzionanti su un sito Joomla. Le prove manuali IT/EN e i criteri WCAG/ACL/privacy restano in `docs/QA_TESTBOOK.md` e `docs/RELEASE_PROCEDURE.md`. Il guard CLI con `--release` non sostituisce la delibera umana di rilascio.
+Per estendere il perimetro aggiornare insieme `REQUIRED`, la mappa, le guide e i casi di accettazione. Lo stato attuale del gate pre-release è **in attesa**.
