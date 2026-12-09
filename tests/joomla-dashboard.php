@@ -206,7 +206,8 @@ $teacherIds = [];
 foreach (['published' => 1, 'hidden' => 0] as $alias => $state) {
     $teacher = (object) [
         'catid' => $teacherCategory, 'title' => 'PERF-04 live ' . $alias, 'alias' => 'ci-perf04-' . $alias,
-        'language' => '*', 'access' => 1, 'state' => $state, 'params_json' => '{}', 'created_at' => $now,
+        'language' => '*', 'access' => 1, 'state' => $state, 'params_json' => '{}',
+        'created_at' => $now, 'modified_at' => $now,
     ];
     $db->insertObject('#__jlms_teachers', $teacher, 'id');
     $teacherIds[$alias] = (int) $teacher->id;
