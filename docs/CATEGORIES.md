@@ -51,4 +51,4 @@ Le categorie usano le immagini native Joomla facoltative: solo media locali vali
 
 ### Link del Catalogo corsi
 
-Nelle impostazioni della voce di menu **JD Learn → Catalogo corsi** puoi mostrare o nascondere separatamente i link **Categorie dei corsi** e **Percorsi formativi** sopra il catalogo. Entrambi sono visibili per impostazione predefinita. Il controllo riguarda i link, non le destinazioni, i filtri di ricerca o i permessi di accesso.
+Nelle impostazioni della voce di menu **JD Learn → Catalogo corsi** puoi mostrare o nascondere separatamente i link **Categorie dei corsi** e **Percorsi formativi** sopra il catalogo. Per ciascun link puoi anche ereditare l’opzione globale del componente. Il valore globale predefinito è Sì. Il controllo riguarda i link, non le destinazioni, i filtri di ricerca o i permessi di accesso.

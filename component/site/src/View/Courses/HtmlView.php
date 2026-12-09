@@ -45,6 +45,8 @@ final class HtmlView extends BaseHtmlView
 
     public function display($tpl = null)
     {
+        $this->showCategoriesLink = CatalogOptions::enabled('catalog_show_categories_link');
+        $this->showPathwaysLink = CatalogOptions::enabled('catalog_show_pathways_link');
         $this->showFilters = CatalogOptions::enabled('catalog_show_filters');
         $this->showOrder = $this->showFilters && CatalogOptions::enabled('catalog_show_order');
         $this->showCategory = $this->showFilters && CatalogOptions::enabled('catalog_show_category');
@@ -109,10 +111,7 @@ final class HtmlView extends BaseHtmlView
             $menu && ($menu->query['option'] ?? '') === 'com_jlms'
             && ($menu->query['view'] ?? '') === 'courses'
         ) {
-            $menuParams = $menu->getParams();
-            $heading = trim((string) $menuParams->get('page_heading', ''));
-            $this->showCategoriesLink = (string) $menuParams->get('catalog_show_categories_link', '1') !== '0';
-            $this->showPathwaysLink = (string) $menuParams->get('catalog_show_pathways_link', '1') !== '0';
+            $heading = trim((string) $menu->getParams()->get('page_heading', ''));
             $this->pageHeading = $heading !== '' ? $heading : (string) $menu->title;
         }
         $this->filtersActive = $this->showFilters && (

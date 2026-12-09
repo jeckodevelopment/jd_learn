@@ -24,9 +24,11 @@ for options in (menu, component):
 
 for name in ("catalog_show_categories_link", "catalog_show_pathways_link"):
     field = menu.find(f".//field[@name='{name}']")
-    assert field is not None and field.attrib["default"] == "1"
+    assert field is not None and field.attrib["default"] == ""
+    assert field.attrib["useglobal"] == "com_jlms"
     assert {option.attrib["value"] for option in field.findall("option")} == {"0", "1"}
-    assert component.find(f".//field[@name='{name}']") is None
+    global_field = component.find(f".//field[@name='{name}']")
+    assert global_field is not None and global_field.attrib["default"] == "1"
 
 for folder in ("component/site/language", "component/administrator/language"):
     for language in ("it-IT", "en-GB"):
@@ -51,7 +53,7 @@ for field, prop, anchor in (
     ("catalog_show_pathways_link", "showPathwaysLink", "jlms-catalog-pathways"),
 ):
     assert f"public bool ${prop} = true;" in view
-    assert f"$menuParams->get('{field}', '1') !== '0'" in view
+    assert f"CatalogOptions::enabled('{field}')" in view
     assert re.search(fr'<\?php if \(\$this->{prop}\) : \?>\s*<a id="{anchor}"', template)
 assert "ComponentHelper::getParams('com_jlms')" in helper
 assert "getMenu()->getActive()" in helper
