@@ -33,7 +33,7 @@ $difficultyKey = [
       <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $cover)))) ?>"
     alt="<?= $this->escape((string) ($presentation['image_alt'] ?? '')) ?>"
     loading="lazy"
-    decoding="async">
+    width="640" height="360" decoding="async">
                 <?php else :
                     ?><span class="jlms-course-card__cover-placeholder" aria-hidden="true"></span><?php
                 endif; ?>
@@ -66,7 +66,7 @@ if ($teacherImage === '' && (string) ($teacher['image'] ?? '') !== '') {
 if ($teacherImage !== '') : ?>
         <img class="jlms-teacher-avatar" src="<?= $this->escape(Uri::root()
             . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
-            alt="" loading="lazy" decoding="async">
+            alt="" loading="lazy" width="40" height="40" decoding="async">
 <?php else : ?>
         <span class="jlms-teacher-avatar jlms-teacher-avatar--fallback" aria-hidden="true"><?=
         $this->escape(\Joomla\String\StringHelper::substr((string) $teacher['title'], 0, 1)) ?></span>

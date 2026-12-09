@@ -42,7 +42,7 @@ use Jlms\Component\Jlms\Site\Helper\TeacherDisplay;
             <?php if ($portrait['image'] !== '') : ?>
     <img class="jlms-teacher-avatar" src="<?= $this->escape(Uri::root()
         . implode('/', array_map('rawurlencode', explode('/', $portrait['image'])))) ?>"
-        alt="<?= $this->escape($portrait['alt']) ?>" loading="lazy" decoding="async">
+        alt="<?= $this->escape($portrait['alt']) ?>" loading="lazy" width="112" height="112" decoding="async">
             <?php else : ?>
     <span class="jlms-teacher-avatar jlms-teacher-avatar--fallback" aria-hidden="true"><?=
         $this->escape($portrait['initials']) ?></span>

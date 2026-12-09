@@ -164,6 +164,7 @@
         "jlms-pathway-cover",
         "jlms-pathway-description",
         "jlms-pathway-page",
+        "jlms-pathway-pagination",
         "jlms-pathway-sequence__intro",
         "jlms-pathway-timeline",
         "jlms-pathway-timeline__action",
@@ -302,6 +303,7 @@
         "jlms-my-certificates-view"
       ],
       "static_classes": [
+        "jlms-certificates-pagination",
         "jlms-dashboard",
         "jlms-my-certificates-view"
       ]

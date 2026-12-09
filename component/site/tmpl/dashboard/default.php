@@ -45,7 +45,7 @@ use Jlms\Component\Jlms\Site\Helper\DashboardPartials;
         <?php if (!empty($recent['cover'])) : ?>
     <img src="<?= $this->escape(Uri::root()
         . implode('/', array_map('rawurlencode', explode('/', $recent['cover'])))) ?>"
-      alt="<?= $this->escape($recent['cover_alt']) ?>" loading="lazy" decoding="async">
+      alt="<?= $this->escape($recent['cover_alt']) ?>" loading="lazy" width="640" height="360" decoding="async">
         <?php else : ?>
     <span data-jlms-cover-placeholder aria-hidden="true"></span>
         <?php endif; ?>

@@ -1161,6 +1161,10 @@ provider_template = (ROOT / 'component/administrator/tmpl/dashboard/diagnostics.
 assert 'public static function guidanceKey(' in provider_model
 assert 'DashboardProviderStatus::guidanceKey(' in provider_template
 
+# PERF-09/10: inspect local assets and synthetic report inputs only; no load or network.
+runpy.run_path(str(ROOT/'tests/perf09-frontend.py'), run_name='__main__')
+runpy.run_path(str(ROOT/'tests/perf10-report.py'), run_name='__main__')
+
 # Functional criterion reconciliation: no unsupported completion percentage.
 import subprocess as _progress_subprocess
 import sys as _progress_sys

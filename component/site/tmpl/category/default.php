@@ -33,7 +33,7 @@ $hasCourses = $this->showCourses && ((int) $this->pagination->total > 0
  <?php if ($artwork['image'] !== '') : ?>
  <div class="jlms-category-cover"><img src="<?=
      $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $artwork['image'])))) ?>"
-     alt="<?= $this->escape($artwork['alt']) ?>" loading="lazy" decoding="async"></div>
+     alt="<?= $this->escape($artwork['alt']) ?>" width="640" height="360" decoding="async"></div>
  <?php endif; ?>
  <?php if (trim(strip_tags((string) ($this->category->description ?? ''))) !== '') : ?>
  <div id="jlms-category-description"><?= (string) ($this->category->description ?? '') ?></div>

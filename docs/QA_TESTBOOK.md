@@ -1,3 +1,7 @@
+## PERF-09/10 — payload e prove ambientali (AC-75/36)
+
+**Stato: In attesa.** Seguire il [verbale di raccolta](PERF09_10_FRONTEND_BENCHMARK_1.0.0.md); controllare anche la seconda pagina di timeline e attestati con due ruoli, senza modificare il calcolo aggregato o le ACL. Acquisire dati reali solo nella campagna concordata, distinta da CI e rilascio.
+
 ## SECDEV-06 — segreti, storage e dati (AC-115)
 
 **Stato: In attesa.** Su installazione isolata e account Stream di prova, impostare `env:JLMS_SECRET_NOME` e verificare che un valore letterale/non valido sia respinto prima del salvataggio; non inserire credenziali vere nei form. Cambiare il valore server e verificare il nuovo accesso; rimuoverlo e controllare il fallimento chiuso. Ispezionare DB, export Privacy, log, browser, ZIP e backup con dati fittizi; il token playback temporaneo è destinato soltanto al discente autorizzato, non è la credenziale amministrativa. Con due studenti controllare no-store, isolamento e assenza feedback quiz anticipato. Verificare protezione storage, backup/chiave Joomla e proxy reali. Eventuali token letterali precedentemente salvati richiedono sostituzione, rotazione e riesame di copie/log. Nessun esito manuale presunto.

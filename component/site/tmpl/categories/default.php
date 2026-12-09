@@ -22,7 +22,7 @@ use Jlms\Component\Jlms\Administrator\Application\CategoryArtwork;
         <?php if ($artwork['image'] !== '') : ?>
     <div class="jlms-category-card__cover"><img src="<?=
         $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $artwork['image'])))) ?>"
-        alt="<?= $this->escape($artwork['alt']) ?>" loading="lazy" decoding="async"></div>
+        alt="<?= $this->escape($artwork['alt']) ?>" loading="lazy" width="640" height="360" decoding="async"></div>
         <?php else : ?>
     <span class="jlms-category-card__icon" aria-hidden="true"></span>
         <?php endif; ?>

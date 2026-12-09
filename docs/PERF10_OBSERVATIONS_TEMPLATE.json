@@ -1,0 +1,102 @@
+{
+  "candidate_commit": null,
+  "source": "measured",
+  "backend_provider": "simulated",
+  "cache": {
+    "cold_check": null,
+    "plateaus": null
+  },
+  "instrumentation": null,
+  "residual_limits": null,
+  "windows": {
+    "cold_check": {
+      "seconds": null,
+      "registered_students": null,
+      "sessions_peak": null,
+      "active_students_min": null,
+      "in_flight_peak": null,
+      "backend_requests": null,
+      "technical_errors": null,
+      "telemetry": {
+        "cpu_peak_percent": null,
+        "ram_peak_mib": null,
+        "php_workers_peak": null,
+        "db_connections_peak": null,
+        "db_lock_waits": null,
+        "db_slow_queries": null,
+        "storage_read_p95_ms": null,
+        "storage_write_p95_ms": null,
+        "mail_backlog_peak": null,
+        "pdf_backlog_peak": null
+      }
+    },
+    "sustained": {
+      "seconds": null,
+      "registered_students": null,
+      "sessions_peak": null,
+      "active_students_min": null,
+      "in_flight_peak": null,
+      "backend_requests": null,
+      "technical_errors": null,
+      "telemetry": {
+        "cpu_peak_percent": null,
+        "ram_peak_mib": null,
+        "php_workers_peak": null,
+        "db_connections_peak": null,
+        "db_lock_waits": null,
+        "db_slow_queries": null,
+        "storage_read_p95_ms": null,
+        "storage_write_p95_ms": null,
+        "mail_backlog_peak": null,
+        "pdf_backlog_peak": null
+      }
+    },
+    "peak": {
+      "seconds": null,
+      "registered_students": null,
+      "sessions_peak": null,
+      "active_students_min": null,
+      "in_flight_peak": null,
+      "backend_requests": null,
+      "technical_errors": null,
+      "telemetry": {
+        "cpu_peak_percent": null,
+        "ram_peak_mib": null,
+        "php_workers_peak": null,
+        "db_connections_peak": null,
+        "db_lock_waits": null,
+        "db_slow_queries": null,
+        "storage_read_p95_ms": null,
+        "storage_write_p95_ms": null,
+        "mail_backlog_peak": null,
+        "pdf_backlog_peak": null
+      }
+    },
+    "recovery": {
+      "seconds": null,
+      "registered_students": null,
+      "sessions_peak": null,
+      "active_students_min": null,
+      "in_flight_peak": null,
+      "backend_requests": null,
+      "technical_errors": null,
+      "telemetry": {
+        "cpu_peak_percent": null,
+        "ram_peak_mib": null,
+        "php_workers_peak": null,
+        "db_connections_peak": null,
+        "db_lock_waits": null,
+        "db_slow_queries": null,
+        "storage_read_p95_ms": null,
+        "storage_write_p95_ms": null,
+        "mail_backlog_peak": null,
+        "pdf_backlog_peak": null
+      }
+    }
+  },
+  "providers": {
+    "youtube": "not_run",
+    "vimeo": "not_run",
+    "cloudflarestream": "not_run"
+  }
+}

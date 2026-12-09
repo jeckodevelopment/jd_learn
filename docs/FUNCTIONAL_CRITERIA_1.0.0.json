@@ -5537,18 +5537,24 @@
       {
         "id": "asset_budgets",
         "label": "Lazy loading immagini/player e payload per tutte le viste",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "component/media/joomla.asset.json",
-          "docs/FRONTEND_CSS.md",
-          "tests/http-smoke.py"
+          "component/media/css/site.css",
+          "component/site/tmpl/pathway/default.php",
+          "component/site/src/Model/MycertificatesModel.php",
+          "tests/perf09-frontend.py",
+          "tests/http-smoke.py",
+          "docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md"
         ],
         "review": {
-          "reason": "Asset e player hanno caricamento condizionale in flussi descritti; non è presente una misurazione di budget payload/lazy loading per tutte le viste incluse nel rilascio.",
+          "reason": "Proporzioni riservate, immagini condizionate alla posizione, liste paginate e budget WAM verificati sulle 17 viste. Byte effettivi e controllo cache/hosting/template restano in AC-75.",
           "references": [
-            "component/media/joomla.asset.json#L1-L20",
-            "docs/FRONTEND_CSS.md#L90-L93",
-            "tests/http-smoke.py#L1-L20"
+            "component/media/css/site.css#PERF-09: reserve the same responsive box",
+            "component/site/tmpl/pathway/default.php#array_slice",
+            "component/site/src/Model/MycertificatesModel.php#getPagination",
+            "tests/perf09-frontend.py#WAM gzip budgets",
+            "tests/http-smoke.py#PERF-09 public cover",
+            "docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md#AC-75: immagini, player e budget per vista"
           ]
         }
       }
@@ -5557,30 +5563,38 @@
       {
         "id": "repro_environment",
         "label": "Documentazione di CPU/RAM/database/PHP/cron/cache/latency per benchmark",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md"
+          "tools/perf01_plan.py",
+          "docs/PERF01_ENVIRONMENT_TEMPLATE.json",
+          "docs/PERF10_OBSERVATIONS_TEMPLATE.json",
+          "docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md"
         ],
         "review": {
-          "reason": "La specifica elenca le caratteristiche da dichiarare per il benchmark. Per verificarlo occorre il profilo dell’ambiente realmente misurato.",
+          "reason": "Scheda riproducibile, legata a commit e località dei campioni, con procedura per freddo/caldo, telemetria, integrità e browser provider separati. Scheda e misure effettive da acquisire in AC-36.",
           "references": [
-            "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-10 — Ambiente e prova"
+            "tools/perf01_plan.py#check_environment",
+            "docs/PERF01_ENVIRONMENT_TEMPLATE.json#candidate_commit",
+            "docs/PERF10_OBSERVATIONS_TEMPLATE.json#instrumentation",
+            "docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md#AC-36: raccolta e osservazioni"
           ]
         }
       },
       {
         "id": "load_results",
         "label": "Report ripetibile throughput, p95, tasso errori e saturazione",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
-          "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md"
+          "tools/perf10_report.py",
+          "tests/perf10-report.py",
+          "docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md"
         ],
         "review": {
-          "reason": "Le soglie sono definite. Serve il report con throughput, p95, errori e saturazione misurati e procedura ripetibile.",
+          "reason": "Assemblatore offline confronta campioni e contatori, produce throughput, percentili, errori, integrità e saturazione e separa errori, dati mancanti e fixture; non attesta un benchmark. Evidenze reali in AC-36.",
           "references": [
-            "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-10 — Ambiente e prova",
-            "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Soglie p95"
+            "tools/perf10_report.py#assemble",
+            "tests/perf10-report.py#offline report",
+            "docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md#Report offline"
           ]
         }
       }

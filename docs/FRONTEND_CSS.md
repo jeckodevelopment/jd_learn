@@ -1,5 +1,7 @@
 # Contratto frontend CSS v1
 
+**PERF-09:** [contratto media, budget per vista e collaudo](PERF09_10_FRONTEND_BENCHMARK_1.0.0.md). Conservare proporzioni e caricamento differito negli override; non inserire player nelle schede.
+
 **Specifica UX approvata (target, non ancora implementato):** [FRONTEND_UX_SPECIFICATION.md](FRONTEND_UX_SPECIFICATION.md). Gli identificatori proposti nella specifica non sono parte del contratto CSS runtime finché non vengono introdotti e documentati nelle singole PR. Questa guida resta il registro del contratto **effettivamente presente** nel codice.
 
 

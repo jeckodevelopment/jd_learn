@@ -1,4 +1,4 @@
-**PERF-08 — 0.74.7-dev:** [operazioni lunghe](PERF08_LONG_OPERATIONS_1.0.0.md). Recupero PDF con lease, checkpoint e budget; download senza lock di sessione durante il rendering. Report avanzati ed export massivi restano esclusi; AC-39/73 in attesa.
+**PERF-09/10 — 0.74.8-dev:** [frontend e rapporto offline](PERF09_10_FRONTEND_BENCHMARK_1.0.0.md). Immagini responsive, paginazione timeline/attestati, budget WAM e consolidamento delle evidenze. AC-75/36 in attesa; nessun benchmark nelle pipeline.
 
 **PERF-06/07 — 0.74.6-dev:** [cache e consegna](PERF06_07_CACHE_DELIVERY_1.0.0.md). Cache del programma per versione e lingua con ACL ricontrollate; esclusione page cache e consegna protetta senza accumulare i binari in memoria PHP. Capacità hosting e collaudi AC-28/36/38 non misurati.
 

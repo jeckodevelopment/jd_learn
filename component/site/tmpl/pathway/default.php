@@ -21,7 +21,7 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
   <?php if ($cover['image'] !== '') : ?>
    <div id="jlms-pathway-cover" class="jlms-pathway-cover"><img src="<?=
         $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $cover['image'])))) ?>" alt="<?=
-        $this->escape($cover['alt']) ?>" loading="lazy" decoding="async"></div>
+        $this->escape($cover['alt']) ?>" width="640" height="360" decoding="async"></div>
   <?php endif; ?>
   <?php if (trim(strip_tags((string) $pathway->description)) !== '') : ?>
    <div class="jlms-pathway-description content"><?= $pathway->description ?></div>
@@ -43,8 +43,9 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
  <section id="jlms-pathway-sequence" aria-labelledby="jlms-pathway-sequence-title">
   <h2 id="jlms-pathway-sequence-title"><?= Text::_('COM_JLMS_PATHWAY_COURSES') ?></h2>
   <p class="jlms-pathway-sequence__intro"><?= Text::_('COM_JLMS_PATHWAY_SEQUENCE_INFO') ?></p>
-  <ol id="jlms-pathway-courses" class="jlms-pathway-timeline">
-  <?php foreach ($this->item['courses'] as $index => $course) : ?>
+  <?php $timelineStart = $this->pagination?->limitstart ?? 0; ?>
+  <ol id="jlms-pathway-courses" class="jlms-pathway-timeline" start="<?= (int) $timelineStart + 1 ?>">
+  <?php foreach (array_slice($this->item['courses'], $timelineStart, 20, true) as $index => $course) : ?>
    <li class="jlms-pathway-timeline__item"
         <?php if ($course['id'] !== null) : ?>
         id="jlms-pathway-course-<?= (int) $course['id'] ?>"
@@ -56,7 +57,7 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
             <?php if (!empty($course['image'])) : ?>
        <img class="jlms-pathway-timeline__image" src="<?=
            $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $course['image'])))) ?>"
-           alt="<?= $this->escape($course['image_alt']) ?>" loading="lazy" decoding="async">
+           alt="<?= $this->escape($course['image_alt']) ?>" loading="lazy" width="640" height="360" decoding="async">
             <?php endif; ?>
       <h3 class="jlms-pathway-timeline__title"><a href="<?=
            Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course['id']) ?>"><?=
@@ -135,6 +136,10 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
    </li>
   <?php endforeach; ?>
   </ol>
+  <?php if ($this->pagination !== null && $this->pagination->pagesTotal > 1) : ?>
+   <nav class="jlms-pathway-pagination" aria-label="<?= Text::_('COM_JLMS_PAGINATION') ?>"><?= $this->pagination
+       ->getPagesLinks() ?></nav>
+  <?php endif; ?>
   <?php if ($this->item['required_courses'] === 0) :
         ?><p id="jlms-pathway-empty"><?= Text::_('COM_JLMS_PATHWAY_NO_COURSES') ?></p><?php
   endif; ?>

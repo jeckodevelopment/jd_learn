@@ -113,7 +113,7 @@ if ($teacherImage === '' && (string) ($teacher['image'] ?? '') !== '') {
 if ($teacherImage !== '') : ?>
                 <img class="jlms-teacher-avatar" src="<?= $this->escape(Uri::root() .
                     implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
-    alt="" loading="lazy" decoding="async">
+    alt="" loading="lazy" width="40" height="40" decoding="async">
 <?php else : ?>
                 <span class="jlms-teacher-avatar jlms-teacher-avatar--fallback" aria-hidden="true"><?=
                 $this->escape(\Joomla\String\StringHelper::substr((string) $teacher['title'], 0, 1)) ?></span>
@@ -130,7 +130,7 @@ if ($teacherImage !== '') : ?>
  <div id="jlms-course-main" class="jlms-course-main">
  <?php if (!empty($presentation['image'])) : ?>
  <div id="jlms-course-cover" class="jlms-course-cover"><img src="<?= $coverImageSrc ?>"
-    alt="<?= $this->escape($presentation['image_alt']) ?>" loading="lazy" decoding="async"></div>
+    alt="<?= $this->escape($presentation['image_alt']) ?>" width="640" height="360" decoding="async"></div>
  <?php endif; ?>
  <?php if (trim($fieldOutput[2]) !== '') :
         ?><div id="jlms-course-fields-before-content" class="jlms-course-fields"><?= $fieldOutput[2] ?></div><?php

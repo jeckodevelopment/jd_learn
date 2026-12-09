@@ -9,12 +9,12 @@
 | Catalogo corsi | `courses/default.php` | `#jlms-courses` / `.jlms-catalog` | `.jlms-course-grid`, `.jlms-card.jlms-course-card` | Implementato |
 | Scheda corso | `course/default.php` | `#jlms-course` | `.jlms-module`, `.jlms-lesson`, `.jlms-material` | Implementato |
 | Catalogo percorsi | `pathways/default.php` | `#jlms-pathways` | `.jlms-course-grid`, `.jlms-card.jlms-course-card` | Implementato, stile percorso dedicato in FE-07 |
-| Dettaglio percorso | `pathway/default.php` | `#jlms-pathway` | `.jlms-pathway-timeline__item`, `.jlms-pathway-timeline__action` | Visual-06 integrata; collaudo Joomla pendente |
+| Dettaglio percorso | `pathway/default.php` | `#jlms-pathway` | `.jlms-pathway-timeline__item`, `.jlms-pathway-timeline__action`, `.jlms-pathway-pagination` (oltre 20 tappe) | Visual-06 integrata; collaudo Joomla pendente |
 | Categorie | `categories/default.php` | `#jlms-categories` | `.jlms-category-grid`, `.jlms-card.jlms-category-card` | Implementato |
 | Dettaglio categoria | `category/default.php` | `#jlms-category` | `.jlms-course-grid`, `.jlms-course-card`, `courses/_catalog_card.php` | Visual-06 candidata |
 | La mia formazione | `dashboard/default.php` | `#jlms-dashboard`, `#jlms-dashboard-summary` | `.jlms-summary-stats`, `.jlms-card.jlms-my-course` | Quarta tranche FE-05 candidata: sola sintesi, collaudo pendente |
 | I miei corsi | `mycourses/default.php` | `#jlms-dashboard` / `.jlms-my-courses-view` | `dashboard/_courses.php` | Implementato; collaudo Joomla pendente |
-| I miei attestati | `mycertificates/default.php` | `#jlms-my-certificates-view` / `.jlms-my-certificates-view` | `dashboard/_certificates.php` | PR #510; collaudo Joomla pendente |
+| I miei attestati | `mycertificates/default.php` | `#jlms-my-certificates-view` / `.jlms-my-certificates-view` | `dashboard/_certificates.php`, `.jlms-certificates-pagination` (oltre 20 attestati) | PR #510; collaudo Joomla pendente |
 | Preferenze personali | `preferences/default.php` | `#jlms-preferences-view` | `dashboard/_preferences.php` e servizio consenso esistente | Candidata FE-05; collaudo pendente |
 | Aula | `classroom/default.php` | `#jlms-classroom` | `.jlms-classroom-layout`, `.jlms-classroom-lesson`, `.jlms-material` | Implementato, redesign FE-03/04 |
 | Quiz | `quiz/default.php` | `#jlms-quiz` | `.jlms-quiz-question`, `.jlms-quiz-clear`, `.jlms-quiz-navigation`, `.jlms-quiz-option-review` | Visual-05: navigazione, riepilogo, stati e revisione autorizzata |
