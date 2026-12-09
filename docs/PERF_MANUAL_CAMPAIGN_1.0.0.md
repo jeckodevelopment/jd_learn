@@ -42,13 +42,28 @@ interrompe il carico se la finestra degli errori supera il limite di sicurezza.
 Il generatore ha un tetto di richieste simultanee e il rapporto registra il
 picco osservato indipendentemente dal numero di utenti.
 
+Nel profilo `campaign`, un errore temporaneo di trasporto, timeout o HTTP 5xx
+resta registrato. L'attore può iniziare un nuovo ciclo dopo una breve attesa
+(con al massimo tre recuperi consecutivi); il runner non reinvia direttamente
+la richiesta fallita. Un attore in recupero non è contato come attivo fino al
+primo ciclo riuscito. Errori di autorizzazione o di contratto non vengono
+ritentati; una violazione di isolamento arresta il carico. Lo smoke resta
+rigoroso e non ritenta.
+
+
 ## Risultati e limiti
 
 L'artefatto del workflow contiene il commit, il checksum dello ZIP, il CSV delle
-richieste, gli utenti minimi osservati per finestra e il rapporto PERF-03 con
+richieste, gli utenti minimi/massimi e all'inizio/fine di ogni finestra, gli
+eventi aggregati di ingresso, errore, recupero e uscita (per fase, flusso,
+passaggio e categoria), e il rapporto PERF-03 con
 p50/p95/p99, errori e riscontri di persistenza. Le credenziali, gli identificativi
 dei singoli studenti, la configurazione Joomla e i log grezzi restano fuori
-dall'artefatto. Il riscontro controlla gli esiti dichiarati dagli attori rispetto
+dall'artefatto. Una finestra sotto il minimo richiesto resta incompleta anche se i tempi
+rilevati sono buoni. Per indagare, confrontare utenti iniziali e finali con
+gli eventi aggregati: pochi ingressi suggeriscono una salita o login lenti;
+le uscite separano errori HTTP, timeout e risposte inattese. Il riscontro
+controlla gli esiti dichiarati dagli attori rispetto
 al database, i duplicati degli attestati osservati e almeno una separazione
 fra account; non certifica l'integrità di tutte le combinazioni.
 
