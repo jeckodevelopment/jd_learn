@@ -195,38 +195,64 @@ foreach ($sqlite->query('SELECT id FROM course ORDER BY id')->fetchAll(PDO::FETC
 }
 
 $active = array_fill_keys(array_column($actors, 'learner_id'), true);
-$bulk = static function (string $table, array $columns, array $rows) use ($pdo): void {
-    foreach (array_chunk($rows, 300) as $chunk) {
-        $tuple = '(' . implode(', ', array_fill(0, count($columns), '?')) . ')';
-        $sql = 'INSERT INTO joomla_' . $table . ' (' . implode(', ', $columns) . ') VALUES '
-            . implode(', ', array_fill(0, count($chunk), $tuple));
-        $pdo->prepare($sql)->execute(array_merge(...$chunk));
+$chunkSize = 300;
+$bulk = static function (string $table, array $columns, array $rows) use ($pdo, $chunkSize): void {
+    if (!$rows) {
+        return;
     }
+    if (count($rows) > $chunkSize) {
+        throw new RuntimeException('An insert exceeded the disposable fixture batch size');
+    }
+    $tuple = '(' . implode(', ', array_fill(0, count($columns), '?')) . ')';
+    $sql = 'INSERT INTO joomla_' . $table . ' (' . implode(', ', $columns) . ') VALUES '
+        . implode(', ', array_fill(0, count($rows), $tuple));
+    $pdo->prepare($sql)->execute(array_merge(...$rows));
 };
 $now = gmdate('Y-m-d H:i:s');
 $subjectId = static fn (int $id): string => sprintf('00000000-0000-4000-8000-%012d', $id);
 $hash = password_hash($password, PASSWORD_BCRYPT);
 $users = $subjects = $groups = $actorNames = [];
-foreach ($sqlite->query('SELECT * FROM learner ORDER BY id') as $learner) {
-    $key = (int) $learner['id'];
-    if ($mode === 'smoke' && !isset($active[$key])) {
-        continue;
-    }
-    $id = 100000 + $key;
-    $users[] = [$id, 'Synthetic Student', $learner['login'], $learner['email'], $hash, 0, $now, '{}'];
-    $groups[] = [$id, 2];
-    $subjects[] = [$subjectId($id), $id, $now];
-    if (isset($active[$key])) {
-        $actorNames[$key] = $learner['login'];
-    }
-}
-$pdo->beginTransaction();
-try {
+$rows = $enrollmentIds = $progressRows = [];
+$registered = $rowId = 0;
+$flushUsers = static function () use ($bulk, &$users, &$groups, &$subjects): void {
     $bulk('users', ['id', 'name', 'username', 'email', 'password', 'block', 'registerDate', 'params'], $users);
     $bulk('user_usergroup_map', ['user_id', 'group_id'], $groups);
     $bulk('jlms_subjects', ['subject_key', 'user_id', 'created_at'], $subjects);
-    $rows = $enrollmentIds = $progressRows = [];
-    $rowId = 0;
+    $users = $groups = $subjects = [];
+};
+$flushLearning = static function () use ($bulk, &$rows, &$progressRows): void {
+    $bulk('jlms_enrollments', [
+        'id', 'user_id', 'subject_key', 'course_id', 'course_version_id', 'edition_id',
+        'status', 'origin', 'required_total', 'started_at', 'last_activity_at', 'created_at', 'modified_at',
+    ], $rows);
+    $bulk('jlms_lesson_progress', [
+        'enrollment_id', 'course_version_id', 'lesson_id', 'source_revision',
+        'coverage_json', 'state', 'last_activity_at',
+    ], $progressRows);
+    $rows = $progressRows = [];
+};
+
+$pdo->beginTransaction();
+try {
+    foreach ($sqlite->query('SELECT * FROM learner ORDER BY id') as $learner) {
+        $key = (int) $learner['id'];
+        if ($mode === 'smoke' && !isset($active[$key])) {
+            continue;
+        }
+        $id = 100000 + $key;
+        $users[] = [$id, 'Synthetic Student', $learner['login'], $learner['email'], $hash, 0, $now, '{}'];
+        $groups[] = [$id, 2];
+        $subjects[] = [$subjectId($id), $id, $now];
+        ++$registered;
+        if (isset($active[$key])) {
+            $actorNames[$key] = $learner['login'];
+        }
+        if (count($users) === $chunkSize) {
+            $flushUsers();
+        }
+    }
+    $flushUsers();
+
     foreach ($sqlite->query('SELECT * FROM enrolment ORDER BY learner_id, course_id') as $row) {
         $student = (int) $row['learner_id'];
         $courseKey = (int) $row['course_id'];
@@ -244,15 +270,15 @@ try {
         } elseif ($timestamp) {
             $progressRows[] = [$rowId, $r['version'], $r['text'], 1, '[]', 'started', $timestamp];
         }
+        if (count($rows) === $chunkSize) {
+            $flushLearning();
+        }
     }
-    $bulk('jlms_enrollments', [
-        'id', 'user_id', 'subject_key', 'course_id', 'course_version_id', 'edition_id',
-        'status', 'origin', 'required_total', 'started_at', 'last_activity_at', 'created_at', 'modified_at',
-    ], $rows);
-    $bulk('jlms_lesson_progress', [
-        'enrollment_id', 'course_version_id', 'lesson_id', 'source_revision',
-        'coverage_json', 'state', 'last_activity_at',
-    ], $progressRows);
+    $flushLearning();
+
+    if ($mode === 'campaign' && ($registered !== 10000 || count($flows) !== 500 || $rowId !== 100000)) {
+        throw new RuntimeException('Fixture does not conform to the full population');
+    }
     $pdo->commit();
 } catch (Throwable $error) {
     $pdo->rollBack();
@@ -269,12 +295,15 @@ foreach ($actors as $item) {
         'think_min_s' => (int) $item['think_min_s'], 'think_max_s' => (int) $item['think_max_s'],
     ];
 }
-if ($mode === 'campaign' && (count($users) !== 10000 || count($flows) !== 500 || $rowId !== 100000)) {
-    throw new RuntimeException('Fixture does not conform to the full population');
-}
 file_put_contents($work . '/actors.json', json_encode([
-    'nonce' => $nonce, 'mode' => $mode, 'registered' => count($users), 'enrollments' => $rowId,
+    'nonce' => $nonce, 'mode' => $mode, 'registered' => $registered, 'enrollments' => $rowId,
     'actors' => $runActors,
 ], JSON_THROW_ON_ERROR), LOCK_EX);
 chmod($work . '/actors.json', 0600);
-echo 'Synthetic Joomla workloads provisioned; no HTTP traffic generated' . PHP_EOL;
+printf(
+    "Synthetic Joomla fixture: %d students, %d courses, %d enrollments; peak PHP memory %.1f MiB; no HTTP traffic.\n",
+    $registered,
+    count($flows),
+    $rowId,
+    memory_get_peak_usage(true) / 1048576
+);
