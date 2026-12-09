@@ -31,6 +31,8 @@ final class HtmlView extends BaseHtmlView
     public int $pathwayId = 0;
     public array $teachers = [];
     public array $pathways = [];
+    public bool $showCategoriesLink = true;
+    public bool $showPathwaysLink = true;
     public bool $showFilters = true;
     public bool $showOrder = true;
     public bool $showCategory = true;
@@ -43,6 +45,8 @@ final class HtmlView extends BaseHtmlView
 
     public function display($tpl = null)
     {
+        $this->showCategoriesLink = CatalogOptions::enabled('catalog_show_categories_link');
+        $this->showPathwaysLink = CatalogOptions::enabled('catalog_show_pathways_link');
         $this->showFilters = CatalogOptions::enabled('catalog_show_filters');
         $this->showOrder = $this->showFilters && CatalogOptions::enabled('catalog_show_order');
         $this->showCategory = $this->showFilters && CatalogOptions::enabled('catalog_show_category');

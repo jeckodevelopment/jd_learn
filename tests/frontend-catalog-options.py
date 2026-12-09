@@ -22,6 +22,14 @@ for options in (menu, component):
     for key in names:
         assert fields[key].attrib.get("default") is not None, ("missing explicit default", key)
 
+for name in ("catalog_show_categories_link", "catalog_show_pathways_link"):
+    field = menu.find(f".//field[@name='{name}']")
+    assert field is not None and field.attrib["default"] == ""
+    assert field.attrib["useglobal"] == "com_jlms"
+    assert {option.attrib["value"] for option in field.findall("option")} == {"0", "1"}
+    global_field = component.find(f".//field[@name='{name}']")
+    assert global_field is not None and global_field.attrib["default"] == "1"
+
 for folder in ("component/site/language", "component/administrator/language"):
     for language in ("it-IT", "en-GB"):
         content = (root / folder / language / "com_jlms.ini").read_text()
@@ -29,6 +37,7 @@ for folder in ("component/site/language", "component/administrator/language"):
                     "COM_JLMS_CATALOG_SHOW_ORDER", "COM_JLMS_CATALOG_SHOW_COVER",
                     "COM_JLMS_CATALOG_SHOW_SUMMARY", "COM_JLMS_CATALOG_PAGE_SIZE",
                     "COM_JLMS_CATALOG_DEFAULT_ORDER", "COM_JLMS_CATALOG_SHOW_CATEGORY",
+                    "COM_JLMS_CATALOG_SHOW_CATEGORIES_LINK", "COM_JLMS_CATALOG_SHOW_PATHWAYS_LINK",
                     "COM_JLMS_CATALOG_CATEGORY", "COM_JLMS_CATALOG_ALL_CATEGORIES"):
             assert key + "=" in content, (language, key)
 
@@ -39,6 +48,13 @@ model = re.sub(r"""(['"])\s*\.\s*\1""", "", model)
 view = (root / "component/site/src/View/Courses/HtmlView.php").read_text()
 template = (catalog / "default.php").read_text() + (catalog / "_catalog_card.php").read_text()
 css = (root / "component/media/css/site.css").read_text()
+for field, prop, anchor in (
+    ("catalog_show_categories_link", "showCategoriesLink", "jlms-catalog-categories"),
+    ("catalog_show_pathways_link", "showPathwaysLink", "jlms-catalog-pathways"),
+):
+    assert f"public bool ${prop} = true;" in view
+    assert f"CatalogOptions::enabled('{field}')" in view
+    assert re.search(fr'<\?php if \(\$this->{prop}\) : \?>\s*<a id="{anchor}"', template)
 assert "ComponentHelper::getParams('com_jlms')" in helper
 assert "getMenu()->getActive()" in helper
 assert "($menu->query['view'] ?? '') === 'courses'" in helper

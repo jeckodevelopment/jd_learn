@@ -14,6 +14,8 @@ use Joomla\CMS\Factory;
 final class CatalogOptions
 {
     private const DEFAULTS = [
+        'catalog_show_categories_link' => '1',
+        'catalog_show_pathways_link' => '1',
         'catalog_show_filters' => '1',
         'catalog_show_order' => '1',
         'catalog_show_category' => '1',

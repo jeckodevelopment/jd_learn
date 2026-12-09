@@ -1,3 +1,7 @@
+## 0.74.10-dev — Catalogo corsi (#1369)
+
+- La voce di menu può mostrare o nascondere separatamente i link Categorie e Percorsi. I filtri restano invariati.
+
 ## 0.74.9-dev — PERF-11
 
 - Diagnostica operativa di code e storage con permessi distinti, contatori limitati, ID dei task ed esiti nativi. Gli errori inattesi del task si registrano con codice fisso e routine, senza dettagli riservati. Nessun nuovo automatismo.
