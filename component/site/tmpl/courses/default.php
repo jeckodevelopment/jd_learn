@@ -9,12 +9,17 @@ use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Site\Helper\CatalogCard;
 ?>
 <section id="jlms-courses" class="jlms-catalog">
- <header id="jlms-catalog-header"><h1><?=
-     $this->escape($this->pageHeading) ?></h1><a id="jlms-catalog-categories" href="<?=
-     Route::_('index.php?option=com_jlms&view=categories') ?>"><?=
-     Text::_('COM_JLMS_CATEGORIES') ?></a> <a id="jlms-catalog-pathways" href="<?=
-     Route::_('index.php?option=com_jlms&view=pathways') ?>"><?=
-     Text::_('COM_JLMS_PATHWAYS') ?></a></header>
+ <header id="jlms-catalog-header">
+  <h1><?= $this->escape($this->pageHeading) ?></h1>
+    <?php if ($this->showCategoriesLink) : ?>
+  <a id="jlms-catalog-categories" href="<?= Route::_('index.php?option=com_jlms&view=categories') ?>"><?=
+     Text::_('COM_JLMS_CATEGORIES') ?></a>
+    <?php endif; ?>
+    <?php if ($this->showPathwaysLink) : ?>
+  <a id="jlms-catalog-pathways" href="<?= Route::_('index.php?option=com_jlms&view=pathways') ?>"><?=
+     Text::_('COM_JLMS_PATHWAYS') ?></a>
+    <?php endif; ?>
+ </header>
  <?php if ($this->loadFailed) : ?>
  <div id="jlms-catalog-load-error" class="alert alert-warning" role="alert">
   <p><?= Text::_('COM_JLMS_CATALOG_LOAD_ERROR') ?></p>

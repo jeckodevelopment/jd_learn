@@ -48,3 +48,7 @@ La CI verifica API/form/associazioni native, sezioni separate, antenati, spostam
 ## Presentazione del catalogo categorie
 
 Le categorie usano le immagini native Joomla facoltative: solo media locali validi, immagine 16:9 nelle card e intera nel dettaglio. Senza immagine appare un'icona decorativa compatta. I conteggi dei corsi visibili includono soltanto i record del catalogo autorizzato nel ramo e nella lingua corrente. La scheda categoria usa la stessa card del catalogo corsi e conserva i parametri menu per cover e sintesi. I filtri e le due paginazioni restano distinti; una sezione disabilitata non carica i relativi dati, una sezione abilitata senza contenuti viene nascosta salvo il reset dei filtri attivi. Se entrambe mancano compare lo stato vuoto generale. Collaudo visuale AC-147/148 da registrare separatamente.
+
+### Link del Catalogo corsi
+
+Nelle impostazioni della voce di menu **JD Learn → Catalogo corsi** puoi mostrare o nascondere separatamente i link **Categorie dei corsi** e **Percorsi formativi** sopra il catalogo. Entrambi sono visibili per impostazione predefinita. Il controllo riguarda i link, non le destinazioni, i filtri di ricerca o i permessi di accesso.

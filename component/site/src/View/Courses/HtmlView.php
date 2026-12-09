@@ -31,6 +31,8 @@ final class HtmlView extends BaseHtmlView
     public int $pathwayId = 0;
     public array $teachers = [];
     public array $pathways = [];
+    public bool $showCategoriesLink = true;
+    public bool $showPathwaysLink = true;
     public bool $showFilters = true;
     public bool $showOrder = true;
     public bool $showCategory = true;
@@ -107,7 +109,10 @@ final class HtmlView extends BaseHtmlView
             $menu && ($menu->query['option'] ?? '') === 'com_jlms'
             && ($menu->query['view'] ?? '') === 'courses'
         ) {
-            $heading = trim((string) $menu->getParams()->get('page_heading', ''));
+            $menuParams = $menu->getParams();
+            $heading = trim((string) $menuParams->get('page_heading', ''));
+            $this->showCategoriesLink = (string) $menuParams->get('catalog_show_categories_link', '1') !== '0';
+            $this->showPathwaysLink = (string) $menuParams->get('catalog_show_pathways_link', '1') !== '0';
             $this->pageHeading = $heading !== '' ? $heading : (string) $menu->title;
         }
         $this->filtersActive = $this->showFilters && (
