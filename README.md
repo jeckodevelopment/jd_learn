@@ -67,3 +67,5 @@ JD Learn Credentials / Open Badges è pianificato separatamente e non rientra ne
 ## Regole per contribuire
 
 Ogni PR deve indicare requisiti e issue interessati, descrivere i **Comportamenti da testare** in Joomla, aggiornare tracciabilità e guide pertinenti e verificare la CI. Il **README non è un diario delle PR**: lo storico delle modifiche va nel changelog, le evidenze operative e i test nei rispettivi documenti. Una PR esclusivamente documentale non aumenta la percentuale di implementazione.
+
+Per la campagna pre-stabile separata: [profilo di carico PERF-01](docs/PERF01_LOAD_PROFILE_1.0.0.md). Il piano si controlla offline; nessuna prova di carico è avviata dalla CI o dal rilascio.
