@@ -63,6 +63,9 @@ jobs:
           persist-credentials: false
       - name: Verify the exact candidate and its build metadata
         run: |
+          # Checkout trusts this path only in its temporary Git config.
+          # The build runs in a later shell in this disposable job.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -n "$(git log -1 --format=%cs)"
       - name: Install runtime dependencies
