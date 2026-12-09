@@ -11461,37 +11461,37 @@
       {
         "id": "criterion_04",
         "label": "Vulnerabilita critiche/alte confermate e pertinenti non risolte bloccano la distribuzione",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          ".github/workflows/ci.yml",
-          "docs/IMPLEMENTATION_EVIDENCE.json",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tools/sec_p5_release_approval.py",
+          "tests/sec-p5-release-approval.py",
+          "docs/SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a vulnerabilita critiche/alte confermate e pertinenti non risolte bloccano la distribuzione, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
           "references": [
-            ".github/workflows/ci.yml#L1-L25",
-            "docs/IMPLEMENTATION_EVIDENCE.json#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
-          ]
+            "tools/sec_p5_release_approval.py#validate_security_review",
+            "tests/sec-p5-release-approval.py#open_high_risk",
+            "docs/SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md#Controllo implementato"
+          ],
+          "reason": "Il gate SEC-P5 esistente richiede decisioni legate alla candidata per i blocchi noti e respinge irrisolti critici, alti o ignoti; finding effettivi non riesaminati."
         }
       },
       {
         "id": "criterion_05",
         "label": "non applicabilita e falsi positivi motivati",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          ".github/workflows/ci.yml",
-          "docs/IMPLEMENTATION_EVIDENCE.json",
-          "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md"
+          "tools/sec_p5_release_approval.py",
+          "tests/sec-p5-release-approval.py",
+          "docs/SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md"
         ],
         "review": {
-          "reason": "Il repository contiene codice e prove per flussi specifici collegati a non applicabilita e falsi positivi motivati, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.",
           "references": [
-            ".github/workflows/ci.yml#L1-L25",
-            "docs/IMPLEMENTATION_EVIDENCE.json#L1-L25",
-            "docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25"
-          ]
+            "tools/sec_p5_release_approval.py#validate_security_review",
+            "tests/sec-p5-release-approval.py#open_high_risk",
+            "docs/SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md#Controllo implementato"
+          ],
+          "reason": "Il gate richiede motivazione e prova per falsi positivi e non applicabilità; vieta omettere strati core. Le fixture non attestano un riesame o approvazione."
         }
       }
     ],

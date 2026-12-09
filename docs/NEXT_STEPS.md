@@ -1,3 +1,5 @@
+**SECDEV-07 — riesame effettivo in attesa:** [controllo software della candidata](SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md) nel gate SEC-P5 esistente. Raccogliere AC-116, advisory e assessment indipendente prima del GO.
+
 **PERF-11 — collaudi in attesa:** [AC-36/73](PERF11_OPERATIONS_HEALTH_1.0.0.md), dimensionamento e ripresa su hosting reale. Nessuna prova pianificata o avviata.
 
 **PERF-09/10 — collaudi in attesa:** [AC-75 e AC-36](PERF09_10_FRONTEND_BENCHMARK_1.0.0.md), misure browser e campagna separata solo dopo accordo. Il report offline non certifica la capacità.

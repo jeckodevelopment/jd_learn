@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **798**.
+- Implementati: **800**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **30**.
+- Esaminati con esito non verificabile: **28**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -143,14 +143,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/QUIZ_RUNTIME.md#L21-L29](../docs/QUIZ_RUNTIME.md#L21-L29)
   - [docs/VIDEO.md#L23-L25](../docs/VIDEO.md#L23-L25)
   - [docs/MATERIALS.md#L23-L29](../docs/MATERIALS.md#L23-L29)
-- `SECDEV-07/criterion_04` — Vulnerabilita critiche/alte confermate e pertinenti non risolte bloccano la distribuzione. Il repository contiene codice e prove per flussi specifici collegati a vulnerabilita critiche/alte confermate e pertinenti non risolte bloccano la distribuzione, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [.github/workflows/ci.yml#L1-L25](../.github/workflows/ci.yml#L1-L25)
-  - [docs/IMPLEMENTATION_EVIDENCE.json#L1-L25](../docs/IMPLEMENTATION_EVIDENCE.json#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
-- `SECDEV-07/criterion_05` — non applicabilita e falsi positivi motivati. Il repository contiene codice e prove per flussi specifici collegati a non applicabilita e falsi positivi motivati, ma il criterio richiede copertura completa trasversale di endpoint, ruoli e casi limite. La revisione sistematica o l'accettazione ambientale richiesta non è stata registrata, quindi l'esito resta non verificabile senza attribuire implementazioni o lacune non dimostrate.
-  - [.github/workflows/ci.yml#L1-L25](../.github/workflows/ci.yml#L1-L25)
-  - [docs/IMPLEMENTATION_EVIDENCE.json#L1-L25](../docs/IMPLEMENTATION_EVIDENCE.json#L1-L25)
-  - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L1-L25)
 - `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
   - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
   - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
@@ -2401,6 +2393,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/asvs-reference.py#PIN](../tests/asvs-reference.py)
   - [tests/asvs-reference.py#CERTIFICATION](../tests/asvs-reference.py)
   - [.github/workflows/ci.yml#python3 tests/asvs-reference.py](../.github/workflows/ci.yml)
+- `SECDEV-07/criterion_04` — Vulnerabilita critiche/alte confermate e pertinenti non risolte bloccano la distribuzione. Il gate SEC-P5 esistente richiede decisioni legate alla candidata per i blocchi noti e respinge irrisolti critici, alti o ignoti; finding effettivi non riesaminati.
+  - [tools/sec_p5_release_approval.py#validate_security_review](../tools/sec_p5_release_approval.py)
+  - [tests/sec-p5-release-approval.py#open_high_risk](../tests/sec-p5-release-approval.py)
+  - [docs/SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md#Controllo implementato](../docs/SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md)
+- `SECDEV-07/criterion_05` — non applicabilita e falsi positivi motivati. Il gate richiede motivazione e prova per falsi positivi e non applicabilità; vieta omettere strati core. Le fixture non attestano un riesame o approvazione.
+  - [tools/sec_p5_release_approval.py#validate_security_review](../tools/sec_p5_release_approval.py)
+  - [tests/sec-p5-release-approval.py#open_high_risk](../tests/sec-p5-release-approval.py)
+  - [docs/SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md#Controllo implementato](../docs/SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md)
 - `SECDEV-08/criterion_01` — Rilascio e manutenzione. Il processo di manutenzione comprende package, preflight, release e procedure di recupero con gate di pubblicazione separato.
   - [docs/SECDEV_08_RELEASE_MAINTENANCE.md#Perimetro implementativo](../docs/SECDEV_08_RELEASE_MAINTENANCE.md)
   - [docs/RELEASE_PROCEDURE.md#Gestione errori e recupero](../docs/RELEASE_PROCEDURE.md)
