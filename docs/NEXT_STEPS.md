@@ -1,4 +1,4 @@
-**Contesa all’avvio video:** confermare con la diagnostica breve la correzione del blocco riprodotto; indagare separatamente gli errori del database nei quiz. Non avviare campagne di carico senza decisione esplicita.
+**Prova di carico:** la diagnostica 0.74.13-dev non ha rilevato errori all’avvio dei video. Il blocco tra iscrizioni distinte riprodotto nelle query quiz su MySQL 8.4 è affrontato nella 0.74.14-dev; resta da confermare in diagnostica breve sulla build integrata e solo su accordo esplicito.
 
 **AC-36 — runner separato:** [programma manuale](PERF_MANUAL_CAMPAIGN_1.0.0.md). Prima verificare lo smoke effimero; svolgere 300/500 solo dopo accordo sulla candidata. Nessuna prova inserita in CI o nella pipeline di pubblicazione.
 

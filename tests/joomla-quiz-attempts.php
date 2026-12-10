@@ -116,8 +116,9 @@ if (($argv[2] ?? '') === 'worker') {
     fflush(STDOUT);
     fgets(STDIN);
     $f = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
-    $workerUser = new NativeUser($f['concurrent_user']);
-    $r = $service->start($workerUser, 'en-GB', $f['concurrent_enrollment'], $f['lesson_id'], attemptKey());
+    $worker = ($argv[3] ?? '') === 'distinct' ? 'distinct' : 'concurrent';
+    $workerUser = new NativeUser($f[$worker . '_user']);
+    $r = $service->start($workerUser, 'en-GB', $f[$worker . '_enrollment'], $f['lesson_id'], attemptKey());
     echo $r['attempt']['id'] . PHP_EOL;
     exit(0);
 }
@@ -871,9 +872,19 @@ if (!$concurrentUser->bind($userData) || !$concurrentUser->save()) {
 }
 $concurrentUser = new NativeUser((int)$concurrentUser->id);
 $concurrentEnrollment = $learning->start($concurrentUser, 'en-GB', $course, bin2hex(random_bytes(16)));
+$distinctUser = new NativeUser();
+$userData['name'] = 'CI Independent quiz';
+$userData['username'] = 'ciquizindependent';
+$userData['email'] = 'ciquizindependent@example.invalid';
+if (!$distinctUser->bind($userData) || !$distinctUser->save()) {
+    throw new \RuntimeException($distinctUser->getError());
+}
+$distinctUser = new NativeUser((int)$distinctUser->id);
+$distinctEnrollment = $learning->start($distinctUser, 'en-GB', $course, bin2hex(random_bytes(16)));
 $f = ['course_id' => $course,'lesson_id' => $lesson,'practice_id' => $practice,'never_id' => $never
     ,'enrollment_id' => $enrollment,'http_enrollment' => $httpEnrollment,'passed_attempt' => $passedAttempt
-    ,'concurrent_user' => (int)$concurrentUser->id,'concurrent_enrollment' => $concurrentEnrollment];
+    ,'concurrent_user' => (int)$concurrentUser->id,'concurrent_enrollment' => $concurrentEnrollment,
+    'distinct_user' => (int)$distinctUser->id, 'distinct_enrollment' => $distinctEnrollment];
 $snapshotHash = hash('sha256', json_encode($db
     ->setQuery('SELECT * FROM #__jlms_attempt_questions WHERE attempt_id=' . $passedAttempt . ' ORDER BY id')
     ->loadAssocList(), JSON_THROW_ON_ERROR));
@@ -901,6 +912,49 @@ foreach (['courses', 'course'] as $view) {
     $f['route_menus'][$view] = (int) $table->id;
 }
 file_put_contents($fixturePath, json_encode($f, JSON_THROW_ON_ERROR));
+// Hold a missing-slot lookup for one fresh enrollment while another starts the same quiz.
+$quizLookup = $db->createQuery()->select('id')->from('#__jlms_quizzes')
+    ->where('lesson_id = :lesson')->bind(':lesson', $lesson, \Joomla\Database\ParameterType::INTEGER);
+$quizId = (int)$db->setQuery($quizLookup)->loadResult();
+$pipes = [];
+$process = proc_open(
+    [PHP_BINARY, __FILE__, $root, 'worker', 'distinct'],
+    [0 => ['pipe','r'], 1 => ['pipe','w'], 2 => ['pipe','w']],
+    $pipes
+);
+if (!is_resource($process)) {
+    throw new \RuntimeException('Independent quiz worker not started');
+}
+stream_set_timeout($pipes[1], 20);
+try {
+    attemptExpect(trim((string)fgets($pipes[1])) === 'ready', 'independent quiz worker ready');
+    $db->transactionStart();
+    try {
+        $lock = $db->createQuery()->select('id')->from('#__jlms_enrollments')
+            ->where('id = :id')->bind(':id', $concurrentEnrollment, \Joomla\Database\ParameterType::INTEGER);
+        $lock->setQuery((string)$lock . ' FOR UPDATE');
+        $db->setQuery($lock)->loadResult();
+        $active = new \ReflectionMethod(JdQuizAttemptService::class, 'active');
+        attemptExpect(
+            $quizId > 0 && $active->invoke($service, $concurrentEnrollment, $quizId) === null,
+            'fresh enrollment has no active slot yet'
+        );
+        fwrite($pipes[0], "go\n");
+        $independentId = (int)trim((string)fgets($pipes[1]));
+        attemptExpect(
+            $independentId > 0,
+            'independent quiz start completes before the other enrollment releases its transaction'
+        );
+    } finally {
+        $db->transactionRollback();
+    }
+} finally {
+    foreach ($pipes as $pipe) {
+        fclose($pipe);
+    }
+    proc_terminate($process);
+    proc_close($process);
+}
 $workers = [];
 for ($i = 0; $i < 2; $i++) {
     $pipes = [];
