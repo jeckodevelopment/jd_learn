@@ -8,6 +8,9 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
 $item = $this->item;
 $selected = $item['lesson'];
+// Keep the mutation on the classroom route, even under a dedicated course menu.
+$completeAction = Route::_('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id']
+    . '&lesson_id=' . (int) $selected->id);
 $materialRegions = [
     'course' => 'jlms-classroom-course-materials',
     'lesson' => 'jlms-lesson-resources',
@@ -211,7 +214,7 @@ foreach ($item['outline'] as $entry) {
                   </details><?php
             endif; ?>
             <?php if ($item['progress_applicable'] && $selected->completion_rule === 'manual') : ?>
-   <form id="jlms-complete-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
+   <form id="jlms-complete-form" method="post" action="<?= $completeAction ?>">
     <input type="hidden" name="task" value="lesson.complete">
     <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
     <input type="hidden" name="jform[lesson_id]" value="<?= (int) $selected->id ?>">
@@ -252,7 +255,7 @@ foreach ($item['outline'] as $entry) {
                   </details><?php
           endif; ?>
           <?php if ($item['progress_applicable']) :
-                ?><form id="jlms-complete-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
+                ?><form id="jlms-complete-form" method="post" action="<?= $completeAction ?>">
     <input type="hidden" name="task" value="lesson.complete">
     <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
     <input type="hidden" name="jform[lesson_id]" value="<?= (int) $selected->id ?>">
@@ -269,7 +272,7 @@ foreach ($item['outline'] as $entry) {
          Text::_('COM_JLMS_QUIZ_OPEN') ?></a>
       <?php else : ?>
           <?php if ($item['progress_applicable']) :
-                ?><form id="jlms-complete-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
+                ?><form id="jlms-complete-form" method="post" action="<?= $completeAction ?>">
    <input type="hidden" name="task" value="lesson.complete">
    <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
    <input type="hidden" name="jform[lesson_id]" value="<?= (int) $selected->id ?>">

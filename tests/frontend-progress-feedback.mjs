@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const source = await readFile(new URL('../component/media/js/lesson-progress.js', import.meta.url), 'utf8');
 const flush = async () => { for (let i = 0; i < 5; i++) await new Promise(resolve => setImmediate(resolve)); };
 
-async function scenario(result, hasCompleteForm = false, legacy = false, quietStart = false) {
+async function scenario(result, hasCompleteForm = false, legacy = false) {
   const classes = new Set();
   const status = {
     dataset: { state: 'idle' }, attributes: {}, textContent: '',
@@ -30,8 +30,7 @@ async function scenario(result, hasCompleteForm = false, legacy = false, quietSt
   const config = {
     enrollment: 7, lesson: 12, idempotencyKey: 'same-key', token: 'csrf',
     url: '/index.php?option=com_jlms',
-    quietStart,
-    labels: { pending: 'Saving', started: 'Started', completed: 'Completed',
+    labels: { pending: 'Saving', completed: 'Completed',
       inProgress: 'In progress', error: 'Not saved' }
   };
   const context = {
@@ -53,53 +52,43 @@ async function scenario(result, hasCompleteForm = false, legacy = false, quietSt
       requestCount++;
       assert.equal(options.method, 'POST');
       assert.equal(options.body.get('idempotency_key'), 'same-key');
-      return { ok: result === 'success', status: result === 'success' ? 200 : 400,
-        async json() { return result === 'success' ? { success: true, data: { state: 'started' } } : { success: false }; } };
+      return { ok: result !== 'failure', status: result !== 'failure' ? 200 : 400,
+        async json() { return result !== 'failure' ? { success: true, data: { state: result === 'completed' ? 'completed' : 'started' } } : { success: false }; } };
     }
   };
   context.globalThis = context;
   vm.runInNewContext(source, context);
-  assert.equal(status.dataset.state, quietStart ? 'idle' : 'saving');
-  if (quietStart) assert.equal(status.textContent, '');
+  assert.equal(status.dataset.state, 'idle', 'automatic start is silent while pending');
+  assert.equal(status.textContent, '');
   await context.__jlmsLessonBegin.settled;
   await flush();
   return { classes, status, row, display, delays, requestCount, completionHandlers, completionButton, globalHandlers };
 }
 
 const success = await scenario('success');
-assert.equal(success.requestCount, 1);
-assert.equal(success.status.textContent, 'Started');
+assert.equal(success.requestCount, 1, 'Silent start still sends progress');
 assert.equal(success.row.textContent, 'In progress', 'explicit hook works without legacy layout');
 assert.equal(success.display.dataset.jlmsStateDisplay, 'active');
-
-const videoSuccess = await scenario('success', false, false, true);
-assert.equal(videoSuccess.requestCount, 1, 'Silent video start still sends its progress receipt');
-assert.equal(videoSuccess.row.textContent, 'In progress');
-assert.equal(videoSuccess.status.textContent, '');
-assert.equal(videoSuccess.status.dataset.state, 'idle');
-assert.equal(videoSuccess.classes.size, 0);
-assert.equal([...videoSuccess.delays.values()].some(t => t.delay === 5000), false);
-const videoFailure = await scenario('failure', false, false, true);
-assert.equal(videoFailure.status.textContent, 'Not saved');
-assert.equal(videoFailure.status.attributes.role, 'alert');
-assert.equal(videoFailure.status.attributes['aria-live'], 'assertive');
-assert.ok(videoFailure.classes.has('alert') && videoFailure.classes.has('alert-danger'));
-
-const legacy = await scenario('success', false, true);
-assert.equal(legacy.row.textContent, 'In progress', 'legacy override retains progress feedback');
-assert.equal(success.status.dataset.state, 'saved');
-assert.equal(success.status.attributes.role, 'status');
-const timer = [...success.delays.values()].find(t => t.delay === 5000);
-assert.ok(timer, 'Success has a five-second auto-clear');
-timer.callback();
 assert.equal(success.status.textContent, '');
 assert.equal(success.status.dataset.state, 'idle');
+assert.equal(success.classes.size, 0);
+assert.equal([...success.delays.values()].some(t => t.delay === 5000), false);
+
+const completed = await scenario('completed');
+assert.equal(completed.row.textContent, 'Completed');
+assert.equal(completed.display.dataset.jlmsStateDisplay, 'success');
+assert.equal(completed.status.textContent, '', 'opening a completed lesson has no banner');
+
+const legacy = await scenario('success', false, true);
+assert.equal(legacy.row.textContent, 'In progress', 'legacy override retains progress state');
+assert.equal(legacy.status.textContent, '');
 
 const failure = await scenario('failure');
 assert.equal(failure.requestCount, 1, 'Non-transient 400 is not retried');
 assert.equal(failure.status.textContent, 'Not saved');
 assert.equal(failure.status.dataset.state, 'error');
 assert.equal(failure.status.attributes.role, 'alert');
+assert.ok(failure.classes.has('alert') && failure.classes.has('alert-danger'));
 assert.equal(failure.status.attributes['aria-live'], 'assertive');
 assert.equal([...failure.delays.values()].some(t => t.delay === 5000), false);
 
@@ -118,4 +107,4 @@ assert.equal(completion.status.dataset.state, 'idle', 'BFCache restoration never
 completion.completionHandlers.submit({ preventDefault() { prevented++; } });
 assert.equal(prevented, 1, 'Native completion can be retried after returning');
 
-console.log('FE-04 lesson progress save feedback: success/error and native manual completion behavior OK');
+console.log('FE-04 lesson progress save feedback: silent automatic start, errors and native manual completion behavior OK');

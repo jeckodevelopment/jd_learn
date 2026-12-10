@@ -299,6 +299,35 @@ namespace {
             throw new \RuntimeException('Teacher directory did not use the dedicated profile menu');
         }
     }
+    // Links from all native screens must prefer the same profile menu, even when
+    // the layout carries the originating Itemid explicitly.
+    $origins = [
+        'courses', 'course', 'category', 'categories', 'pathways', 'pathway',
+        'classroom', 'dashboard', 'mycourses', 'quiz', 'teacheredit',
+    ];
+    foreach ($origins as $originView) {
+        $origin = (object) [
+            'id' => 34, 'component' => 'com_jlms', 'access' => 2, 'language' => 'en-GB',
+            'query' => ['view' => $originView, 'id' => 42],
+        ];
+        $router->menu->active = $origin;
+        $router->menu->available = [34 => $origin, 32 => $coursesMenu, 31 => $profileMenu];
+        $router->nativeItemid = 34;
+        foreach ([$directoryQuery, $directoryQuery + ['Itemid' => 34]] as $candidate) {
+            $routed = $router->preprocess($candidate);
+            if (($routed['Itemid'] ?? null) !== 31 || $router->build($routed) !== ['native-build']) {
+                throw new \RuntimeException('Teacher link did not select its profile from ' . $originView);
+            }
+        }
+        $profileMenu->access = 9;
+        if (($router->preprocess($directoryQuery)['Itemid'] ?? null) !== 34) {
+            throw new \RuntimeException('Inaccessible profile displaced original context ' . $originView);
+        }
+        $profileMenu->access = 2;
+    }
+    $router->menu->active = $directory;
+    $router->menu->available = [32 => $coursesMenu, 31 => $profileMenu];
+    $router->nativeItemid = 33;
     $profileMenu->access = 9;
     if (($router->preprocess($directoryQuery)['Itemid'] ?? null) !== 33) {
         throw new \RuntimeException('Inaccessible profile displaced the directory fallback');

@@ -1,3 +1,12 @@
+## 0.74.16-dev — Aula e link ai profili docenti
+
+- L’apertura automatica di una lezione non mostra conferme di routine. Registra comunque l’avvio e segnala eventuali errori.
+
+- I link al docente da catalogo, scheda corso e altre viste preferiscono la voce di menu del profilo corrispondente; se non è disponibile o accessibile, conservano il contesto di origine.
+
+- I moduli di completamento manuale inviano alla rotta dell’aula e tornano alla stessa lezione; il POST non usa più la scheda pubblica del corso. Regole di completamento, token e autorizzazioni invariati.
+- Aggiunta una prova HTTP con una voce di menu corso e URL SEF per verificare il reindirizzamento e la pagina di destinazione.
+
 ## 0.74.15-dev — Link ai docenti e feedback video
 
 - La scheda nell’elenco docenti usa la voce di menu dedicata al profilo, se disponibile per la lingua e l’utente.

@@ -2,11 +2,8 @@ const config = globalThis.Joomla?.getOptions?.('com_jlms.lessonProgress');
 
 if (config && Number.isInteger(Number(config.enrollment)) && Number.isInteger(Number(config.lesson))) {
   const status = document.querySelector('#jlms-lesson-progress-status');
-  let feedbackTimer = 0;
   const feedback = (text, state) => {
     if (!status) return;
-    if (feedbackTimer) globalThis.clearTimeout(feedbackTimer);
-    feedbackTimer = 0;
     status.textContent = text;
     status.dataset.state = state;
     status.classList?.toggle('alert', state === 'error');
@@ -14,14 +11,6 @@ if (config && Number.isInteger(Number(config.enrollment)) && Number.isInteger(Nu
     // Failure is never dismissed automatically: the user must know it wasn't saved.
     status.setAttribute('role', state === 'error' ? 'alert' : 'status');
     status.setAttribute('aria-live', state === 'error' ? 'assertive' : 'polite');
-    if (state === 'saved') {
-      feedbackTimer = globalThis.setTimeout(() => {
-        if (status.dataset.state === 'saved') {
-          status.textContent = '';
-          status.dataset.state = 'idle';
-        }
-      }, 5000);
-    }
   };
   // Manual completion is a native HTML POST followed by a server redirect.
   // Show only "saving" until that navigation confirms the result; a receipt
@@ -82,8 +71,6 @@ if (config && Number.isInteger(Number(config.enrollment)) && Number.isInteger(Nu
     return result;
   };
 
-  const quietStart = config.quietStart === true;
-  if (!quietStart) feedback(config.labels?.pending || '', 'saving');
   // A video playback session writes the same enrollment/progress rows. Expose the
   // bounded lesson-start receipt so video.js can avoid overlapping transactions.
   const beginReceipt = send(0).then(result => {
@@ -97,10 +84,6 @@ if (config && Number.isInteger(Number(config.enrollment)) && Number.isInteger(Nu
         row.textContent = completed ? (config.labels?.completed || '') : (config.labels?.inProgress || '');
         const display = row.closest?.('[data-jlms-state-display]');
         if (display) display.dataset.jlmsStateDisplay = completed ? 'success' : 'active';
-      }
-      if (!quietStart) {
-        feedback(result.data?.state === 'completed'
-          ? (config.labels?.completed || '') : (config.labels?.started || ''), 'saved');
       }
     }
   }).catch(() => {

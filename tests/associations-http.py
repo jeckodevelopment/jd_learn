@@ -119,6 +119,24 @@ try:
         target = next(a['href'] for a in Page(untranslated).links if a.get('_text', '').strip().startswith('Italiano'))
         _, fallback = get(target)
         expect('id="jlms-courses"' in fallback and 'id="jlms-course"' not in fallback, 'Missing translation uses native language home fallback')
+        # The catalog and single-course teacher links must both open the dedicated profile.
+        for language, teacher_name in (('en', 'Association teacher EN'), ('it', 'Docente associazione IT')):
+            for url, link_class in [
+                ('/index.php?option=com_jlms&view=courses&lang=' + language
+                 + '&' + urlencode({'filter[search]': 'association-' + language}), 'jlms-course-card__teacher'),
+                ('/index.php?option=com_jlms&view=course&id=' + str(fixture[language]) + '&lang=' + language
+                 + '&Itemid=' + str(fixture['course_menus'][language]), 'jlms-course-teacher__identity'),
+            ]:
+                _, source = get(url)
+                links = [a['href'] for a in Page(source).links
+                         if link_class in a.get('class', '').split() and teacher_name in a['_text']]
+                expect(bool(links), 'Expected teacher link in ' + link_class)
+                for link in links:
+                    _, profile = get(link)
+                    menu_id = fixture['teacher_menus'][language]['default']
+                    expect('id="jlms-teacher-profile"' in profile and 'itemid-' + str(menu_id) in profile
+                           and teacher_name in profile,
+                           'Teacher link uses dedicated menu, in SEF mode ' + str(sef) + ': ' + link_class)
         # CORE-07: dedicated native course menus, in both switch directions.
         for source_lang, target_lang, target_label in (('en', 'it', 'Italiano'), ('it', 'en', 'English')):
             source_id = fixture[source_lang]
