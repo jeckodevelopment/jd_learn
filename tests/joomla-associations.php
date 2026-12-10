@@ -458,6 +458,11 @@ assocExpect(
     count($raceMembers) === 2 && count(array_intersect([$raceEn1,$raceEn2], array_map('intval', $raceMembers))) === 1,
     'race leaves exactly one coherent native translation pair'
 );
+// Attach the public teachers before publication freezes catalogue snapshots.
+foreach ([[$en, $teacherEn], [$it, $teacherIt]] as $pair) {
+    $teaching = (object) ['course_id' => $pair[0], 'teacher_id' => $pair[1], 'ordering' => 1];
+    $db->insertObject('#__jlms_course_teachers', $teaching);
+}
 // Freeze and publish both courses through the actual native workflow.
 $versions = [];
 foreach ([$en,$it,$all] as $course) {
@@ -484,7 +489,7 @@ foreach ([$en,$it,$all] as $course) {
     $versions[$course] = $version;
 }
 // Include published, unpublished and wrong-language courses in the teacher route fixture.
-foreach ([[$en, $teacherEn], [$it, $teacherIt], [$otherEn, $teacherEn], [$it, $teacherEn]] as $pair) {
+foreach ([[$otherEn, $teacherEn], [$it, $teacherEn]] as $pair) {
     $teaching = (object) ['course_id' => $pair[0], 'teacher_id' => $pair[1], 'ordering' => 1];
     $db->insertObject('#__jlms_course_teachers', $teaching);
 }

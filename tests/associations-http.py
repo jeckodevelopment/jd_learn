@@ -122,7 +122,8 @@ try:
         # The catalog and single-course teacher links must both open the dedicated profile.
         for language, teacher_name in (('en', 'Association teacher EN'), ('it', 'Docente associazione IT')):
             for url, link_class in [
-                ('/index.php?option=com_jlms&view=courses&lang=' + language, 'jlms-course-card__teacher'),
+                ('/index.php?option=com_jlms&view=courses&lang=' + language
+                 + '&' + urlencode({'filter[search]': 'association-' + language}), 'jlms-course-card__teacher'),
                 ('/index.php?option=com_jlms&view=course&id=' + str(fixture[language]) + '&lang=' + language
                  + '&Itemid=' + str(fixture['course_menus'][language]), 'jlms-course-teacher__identity'),
             ]:
