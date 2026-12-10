@@ -1,3 +1,5 @@
+**VID-03 — 0.74.13-dev:** la pulizia delle sessioni scadute è separata dalla transazione che apre il player. Il collaudo con 300/500 utenti resta distinto.
+
 **STU-02 — 0.74.12-dev:** il docente può aggiungere un’introduzione formattata a un quiz in bozza, visibile nell’aula prima dell’apertura del quiz.
 
 **CAT-01 — 0.74.11-dev:** la voce di menu Catalogo corsi può mostrare un testo introduttivo formattato sotto il titolo. Il collaudo manuale resta separato.
