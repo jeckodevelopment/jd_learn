@@ -549,3 +549,29 @@ try {
   for(const [key,descriptor] of Object.entries(perfOriginals)) Object.defineProperty(globalThis,key,descriptor);
 }
 console.log(JSON.stringify({perf05_video_cadence:'passed',coverage:'cadence, immutable backoff, paused idle, navigation'}));
+
+// Navigating while the final observation is queued behind the ordinary pause/end debounce
+// must not discard an otherwise eligible save. Do not waive the retry deadline.
+{
+  const sends=[];
+  const last = new VideoLesson({...config,policy:'embed'},root,async (url,options)=>{
+    assert.equal(url,'/save');sends.push(options);
+    return {ok:true,json:async()=>({success:true,data:{next_sequence:2,lesson_completed:true,course_percent:100}})};
+  });
+  const finalSample={id:1,type:'ended',position_ms:10000,client_ms:10000,rate_milli:1000,playing:false};
+  Object.assign(last,{stopped:false,session:{session_id:'leave-video',source_revision:1},duration:10000,
+    queue:[finalSample],extraSave:true,lastSaveAt:performance.now()});
+  await last.flush(false);
+  assert.equal(sends.length,0,'ordinary extra saves remain coalesced');
+  last.retryAt=performance.now()+60000;
+  await last.flush(true);
+  assert.equal(sends.length,0,'navigation cannot skip the retry deadline');
+  last.retryAt=0;
+  await last.flush(true);
+  assert.equal(sends.length,1,'navigation can flush the final queued sample without waiting for the debounce');
+  assert.equal(sends[0].keepalive,true);
+  assert.deepEqual(JSON.parse(sends[0].body.get('events_json')),[finalSample]);
+  last.session=null;
+  await last.destroy();
+}
+console.log(JSON.stringify({video_final_sample_on_exit:'passed'}));

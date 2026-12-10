@@ -39,6 +39,8 @@ L'aula dello studente visualizza il collegamento a **una lezione interna dello s
 
 L'alternativa è utile se il consenso non viene dato, il player restituisce errore o lo studente ha necessità di un contenuto diverso; non sblocca un provider disabilitato globalmente né autorizza una pubblicazione altrimenti vietata. **Nessun iframe, SDK o URL video esterno** è caricato dall'anteprima del collegamento alternativo. Le scelte di consenso rimangono regolate indipendentemente da `video_external_policy`.
 
+Il player dell’aula segnala un caricamento YouTube rimasto in attesa per almeno 15 secondi e permette di ricaricare la lezione su richiesta, senza modificare i controlli del provider o il progresso già salvato. Alla navigazione il browser può ancora inviare un gruppo di eventi già raccolto, senza attendere la pausa tra invii ravvicinati; restano i limiti del payload, la finestra dei tentativi dopo un errore, la verifica server e un solo invio per volta. Il salvataggio durante l’uscita rimane best effort.
+
 ## SCR-06 — regola editoriale esplicita di completamento manuale (26/11/2026)
 
 La lezione video mantiene come regola **predefinita** `video_coverage`: solo la copertura temporale verificata dal server può confermare una lezione video richiesta. Nell’editor del programma l’autore può scegliere, per quella lezione, **Conferma manuale dello studente**; il valore `manual` viene validato lato server, conservato nella bozza e congelato nella versione pubblicata. La scelta non si applica ai corsi senza regole didattiche né alle lezioni di testo/documento/audio, che mantengono le rispettive regole. La durata e l’eventuale configurazione/provider video devono comunque soddisfare i requisiti di pubblicazione.

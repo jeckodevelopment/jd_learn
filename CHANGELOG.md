@@ -1,3 +1,9 @@
+## 0.74.17-dev — Salvataggio video all’uscita e recupero YouTube
+
+- Uscendo subito dopo il video, JD Learn invia gli eventi già raccolti anche quando è ancora attiva la breve pausa tra due salvataggi. Sequenza, autorizzazioni e regola di completamento sono invariate.
+- Se il player YouTube resta a lungo in caricamento, l’aula mostra un avviso e offre «Riprova il video», senza ricaricamenti automatici.
+- Aggiunti test per l’evento finale all’uscita, il caricamento prolungato e il calcolo della soglia su una visione di oltre otto minuti.
+
 ## 0.74.16-dev — Aula e link ai profili docenti
 
 - L’apertura automatica di una lezione non mostra conferme di routine. Registra comunque l’avvio e segnala eventuali errori.

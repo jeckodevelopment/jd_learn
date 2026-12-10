@@ -84,3 +84,52 @@ assert.equal(status.textContent, '');
 lesson.message('completed');
 assert.equal(status.textContent, labels.completed);
 console.log(JSON.stringify({provider_error_contracts:34,status:'passed',environment:'provider error mappers; no live provider calls'}));
+
+
+// The SDK can stay in buffering after readiness without reporting an error.
+// The warning is an affordance, not a second player or a completion signal.
+const timerFns = new Map();
+const savedSet = globalThis.setTimeout, savedClear = globalThis.clearTimeout;
+let timerSerial = 0, reloads = 0, inserted = null;
+const previousLocation = globalThis.location;
+try {
+  globalThis.setTimeout = (fn, delay) => {timerFns.set(++timerSerial, {fn, delay});return timerSerial;};
+  globalThis.clearTimeout = id => timerFns.delete(id);
+  globalThis.location = {reload(){reloads++;}};
+  document.createElement = tag => {
+    assert.equal(tag,'button');
+    return {addEventListener(_type,fn){this.activate=fn;},remove(){inserted=null;}};
+  };
+  const alert = {textContent:'',after(button){inserted=button;}};
+  const mount = {replaceChildren(){}};
+  const playback = new VideoLesson({provider:'youtube',policy:'embed',labels:{
+    ...labels,youtube_stalled:'The stream is not loading',youtube_retry:'Retry the video'
+  }},{querySelector:selector=>({'#jlms-player-status':alert,'#jlms-player':mount}[selector]??null)});
+  playback.stopped=false;playback.tracking=false;
+  playback.handleAdapterEvent('buffering');
+  playback.handleAdapterEvent('buffering');
+  assert.equal(timerFns.size,1,'duplicate buffering callbacks cannot extend the deadline');
+  assert.equal(alert.textContent,'','an ordinary short buffer is silent');
+  const [[id,{fn,delay}]]=timerFns;
+  assert.equal(delay,15000);
+  timerFns.delete(id);fn();
+  assert.equal(alert.textContent,'The stream is not loading');
+  playback.message('saved');
+  assert.equal(alert.textContent,'The stream is not loading','a progress save does not clear a playback warning');
+  assert.equal(inserted.type,'button');
+  assert.equal(reloads,0);
+  inserted.activate();
+  assert.equal(reloads,1,'retry uses a normal reload only after the learner requests it');
+  playback.handleAdapterEvent('play');
+  assert.equal(alert.textContent,'');
+  assert.equal(inserted,null);
+  playback.handleAdapterEvent('buffering');
+  playback.handleAdapterEvent('pause');
+  assert.equal(timerFns.size,0,'a deliberate pause cancels the watchdog');
+  playback.handleAdapterEvent('buffering');
+  await playback.destroy();
+  assert.equal(timerFns.size,0,'leaving discards the watchdog');
+} finally {
+  globalThis.setTimeout=savedSet;globalThis.clearTimeout=savedClear;globalThis.location=previousLocation;
+}
+console.log(JSON.stringify({youtube_buffering_recovery:'passed'}));

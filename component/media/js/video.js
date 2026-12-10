@@ -15,6 +15,7 @@ export function videoSaveDelay(seconds, random = Math.random()) {
 
 const batchLimit = 80;
 const extraSaveGap = 1000;
+const youtubeBufferLimit = 15000;
 
 export class VideoLesson {
   constructor(config, root, transport = (...args) => globalThis.fetch(...args), importer = path => import(path)) {
@@ -26,6 +27,9 @@ export class VideoLesson {
     this.poster = root.querySelector('#jlms-video-poster');
     this.youtubeFinish = root.querySelector('#jlms-youtube-finish');
     this.youtubeEnded = false;
+    this.youtubeBufferTimer = null;
+    this.youtubeBufferWarning = false;
+    this.youtubeRetry = null;
     this.rateSelect = root.querySelector('#jlms-video-speed');
     this.languageSelect = root.querySelector('#jlms-video-language');
     this.onRateChange = () => this.changePlaybackRate();
@@ -37,7 +41,7 @@ export class VideoLesson {
       else { this.stop(true); this.message(this.config.policy === 'click' ? 'policy' : 'consent'); }
     };
     this.onPageShow = event => { if (event.persisted) this.start(); };
-    this.onVisibility = () => { if (document.hidden) { this.player?.pause(); if (!this.config.preview && this.tracking) this.record('pause').then(() => this.flushExtra()); } };
+    this.onVisibility = () => { if (document.hidden) { this.clearYoutubeBufferWarning(); this.player?.pause(); if (!this.config.preview && this.tracking) this.record('pause').then(() => this.flushExtra()); } };
     this.onPageHide = () => { this.player?.pause(); if (!this.config.preview && this.tracking) this.flush(true); this.stop(false); };
     this.onOffline = () => { this.player?.pause(); this.message('offline'); };
     window.addEventListener('jlms:consent-changed', this.onConsent);
@@ -47,6 +51,7 @@ export class VideoLesson {
     document.addEventListener('visibilitychange', this.onVisibility);
   }
   handleAdapterEvent(event, reason) {
+    if (this.config.provider === 'youtube') this.observeYoutubeBuffering(event);
     if (event === 'error') {
       this.message('startup_provider');
       this.stop(false);
@@ -62,6 +67,40 @@ export class VideoLesson {
       if (['pause', 'ended'].includes(event)) this.flushExtra();
     });
   }
+  observeYoutubeBuffering(event) {
+    if (['play', 'pause', 'ended', 'error'].includes(event)) {
+      this.clearYoutubeBufferWarning();
+      return;
+    }
+    if (event !== 'buffering' || this.stopped || document.hidden || !this.config.labels?.youtube_stalled
+      || this.youtubeBufferTimer !== null || this.youtubeBufferWarning) return;
+    this.youtubeBufferTimer = setTimeout(() => {
+      this.youtubeBufferTimer = null;
+      if (this.stopped || document.hidden || !this.allowed() || !this.status) return;
+      this.youtubeBufferWarning = true;
+      this.message('youtube_stalled');
+      // Keep native controls intact. Reload only on an explicit learner action.
+      if (this.config.labels.youtube_retry && typeof this.status.after === 'function') {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn-outline-primary';
+        button.textContent = this.config.labels.youtube_retry;
+        button.addEventListener('click', () => globalThis.location.reload());
+        this.status.after(button);
+        this.youtubeRetry = button;
+      }
+    }, youtubeBufferLimit);
+  }
+  clearYoutubeBufferWarning() {
+    clearTimeout(this.youtubeBufferTimer);
+    this.youtubeBufferTimer = null;
+    if (this.youtubeBufferWarning && this.status?.textContent === this.config.labels.youtube_stalled) {
+      this.status.textContent = '';
+    }
+    this.youtubeBufferWarning = false;
+    this.youtubeRetry?.remove();
+    this.youtubeRetry = null;
+  }
   allowed() {
     if (this.config.provider === 'html5' || this.config.policy === 'embed') return true;
     if (this.config.policy !== 'site_consent') return false;
@@ -73,6 +112,7 @@ export class VideoLesson {
     if (!this.status) return;
     // Routine playback and successful autosaves must not announce technical state.
     if (['ready', 'saved', 'saving'].includes(key)) {
+      if (this.youtubeBufferWarning) return;
       if (!this.status.textContent || key !== 'saving') this.status.textContent = '';
       return;
     }
@@ -292,8 +332,9 @@ export class VideoLesson {
   async flush(keepalive = false) {
     if (this.saving || !this.session) return;
     const now = performance.now();
+    // On page exit there is no later debounce tick. Still respect backoff and the in-flight lock.
     if ((!this.pending && !this.queue.length) || now < this.retryAt
-      || (this.extraSave && now < this.lastSaveAt + extraSaveGap)) { this.schedule(); return; }
+      || (!keepalive && this.extraSave && now < this.lastSaveAt + extraSaveGap)) { this.schedule(); return; }
     clearTimeout(this.timer);
     this.saving = true; this.lastSaveAt = now;
     const session = this.session;
@@ -359,6 +400,7 @@ export class VideoLesson {
   }
   async stop(save) {
     ++this.generation; this.stopped = true; this.aborter?.abort();
+    this.clearYoutubeBufferWarning();
     this.youtubeEnded = false;
     if (this.youtubeFinish) this.youtubeFinish.hidden = true;
     clearInterval(this.sampler); clearTimeout(this.timer); clearTimeout(this.renewTimer);
