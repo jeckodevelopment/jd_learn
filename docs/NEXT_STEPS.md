@@ -1,3 +1,5 @@
+**Contesa all’avvio video:** confermare con la diagnostica breve la correzione del blocco riprodotto; indagare separatamente gli errori del database nei quiz. Non avviare campagne di carico senza decisione esplicita.
+
 **AC-36 — runner separato:** [programma manuale](PERF_MANUAL_CAMPAIGN_1.0.0.md). Prima verificare lo smoke effimero; svolgere 300/500 solo dopo accordo sulla candidata. Nessuna prova inserita in CI o nella pipeline di pubblicazione.
 
 **REL-03/04 — strumenti completati:** [consegna e responsabilità](REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md). Collaudare e deliberare separatamente sulla candidata; nessuna pubblicazione avviata.

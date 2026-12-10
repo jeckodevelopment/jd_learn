@@ -556,6 +556,25 @@ videoExpect(
 $a = $service->playback($student, "en-GB", $enrollment, $lesson, true);
 $expiredSession = (object) ["id" => $a["session_id"], "expires_at" => gmdate("Y-m-d H:i:s", time() - 3600)];
 $db->updateObject("#__jlms_progress_sessions", $expiredSession, "id");
+// This separate enrollment needs a real progress parent for the composite FK.
+$unrelatedProgress = (object) [
+    "enrollment_id" => $manualEnrollment,
+    "course_version_id" => $manualVersion,
+    "lesson_id" => $requiredManualVideo,
+    "source_revision" => 1,
+    "coverage_json" => "[]",
+    "last_activity_at" => $expiredSession->expires_at,
+];
+$db->insertObject("#__jlms_lesson_progress", $unrelatedProgress);
+$unrelatedExpired = (object) [
+    "id" => bin2hex(random_bytes(18)),
+    "enrollment_id" => $manualEnrollment,
+    "lesson_id" => $requiredManualVideo,
+    "source_revision" => 1,
+    "player_state_json" => "{}",
+    "expires_at" => $expiredSession->expires_at,
+];
+$db->insertObject("#__jlms_progress_sessions", $unrelatedExpired);
 $b = $service->playback($student, "en-GB", $enrollment, $lesson, true);
 $expiredCount = (int) $db
     ->setQuery(
@@ -563,12 +582,28 @@ $expiredCount = (int) $db
             ->createQuery()
             ->select("COUNT(*)")
             ->from("#__jlms_progress_sessions")
-            ->where("id = :id")
-            ->bind(":id", $expiredSession->id),
+            ->whereIn("id", [$expiredSession->id, $unrelatedExpired->id], \Joomla\Database\ParameterType::STRING),
     )
     ->loadResult();
-videoExpect($expiredCount === 0, "authorised playback purges expired player sessions");
+videoExpect($expiredCount === 0, "authorised playback purges eligible expired sessions across enrollments");
+$fixtureDelete = $db->createQuery()
+    ->delete($db->quoteName("#__jlms_lesson_progress"))
+    ->where("enrollment_id = :enrollment")
+    ->where("lesson_id = :lesson")
+    ->bind(":enrollment", $manualEnrollment, \Joomla\Database\ParameterType::INTEGER)
+    ->bind(":lesson", $requiredManualVideo, \Joomla\Database\ParameterType::INTEGER);
+$db->setQuery($fixtureDelete)->execute();
 $c = $service->playback($student, "en-GB", $enrollment, $lesson, true);
+$liveCount = (int) $db
+    ->setQuery(
+        $db
+            ->createQuery()
+            ->select("COUNT(*)")
+            ->from("#__jlms_progress_sessions")
+            ->whereIn("id", [$b["session_id"], $c["session_id"]], \Joomla\Database\ParameterType::STRING),
+    )
+    ->loadResult();
+videoExpect($liveCount === 2, "expiry cleanup never deletes live sessions");
 videoExpect($b["options"]["reference"] === "dQw4w9WgXcQ" && !isset($b["playback_token"]), "safe descriptor");
 videoFixtureUpdate("jlms_courses", (object) ["id" => $course, "state" => 1, "publish_down" => null], true);
 $event = static fn(

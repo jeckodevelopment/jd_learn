@@ -1,3 +1,7 @@
+## 0.74.13-dev — Concorrenza all’avvio dei video
+
+- La pulizia delle sessioni scadute non condivide più la transazione che apre il player; elimina solo le righe identificate e ancora scadute.
+
 ## 0.74.12-dev — Introduzione del quiz (#1368)
 
 - Editor Joomla facoltativo per l’introduzione formattata della lezione quiz, mostrata sopra «Apri il quiz».

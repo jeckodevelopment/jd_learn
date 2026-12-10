@@ -87,14 +87,22 @@ final class VideoProgressService
         return $row;
     }
 
-    /** Remove a bounded batch of expired player sessions during an authorised playback start. */
+    /** Select without write locks, then remove only identified, still-expired rows. */
     private function purgeExpiredSessions(int $now): void
     {
+        $cutoff = self::date($now);
         $expired = $this->db->createQuery()->select($this->db->quoteName('id'))->from('#__jlms_progress_sessions')
-            ->where($this->db->quoteName('expires_at') . ' <= ' . $this->db->quote(self::date($now)))
+            ->where($this->db->quoteName('expires_at') . ' <= :cutoff')
+            ->bind(':cutoff', $cutoff)
             ->order('expires_at, id')->setLimit(250);
+        $ids = $this->db->setQuery($expired)->loadColumn();
+        if (!$ids) {
+            return;
+        }
         $delete = $this->db->createQuery()->delete($this->db->quoteName('#__jlms_progress_sessions'))
-            ->where('id IN (SELECT id FROM (' . $expired . ') AS jlms_expired_sessions)');
+            ->whereIn($this->db->quoteName('id'), $ids, ParameterType::STRING)
+            ->where($this->db->quoteName('expires_at') . ' <= :cutoff')
+            ->bind(':cutoff', $cutoff);
         $this->db->setQuery($delete)->execute();
     }
 
@@ -200,6 +208,9 @@ final class VideoProgressService
                 'next_sequence' => null, 'resume_ms' => 0, 'duration_ms' => null, 'provider' => $descriptor->provider,
                 'options' => $descriptor->playerOptions, 'expires_at' => $descriptor->expiresAt?->getTimestamp()];
         }
+        // Global maintenance must not hold locks in the enrollment/session write transaction.
+        $this->purgeExpiredSessions(($this->clock)());
+
         return $this->transaction(function () use (
             $identity,
             $language,
@@ -220,7 +231,6 @@ final class VideoProgressService
             }
             $now = ($this->clock)();
             $date = self::date($now);
-            $this->purgeExpiredSessions($now);
             $q = $this->db->createQuery()->select('COUNT(*)')->from('#__jlms_progress_sessions')
                 ->where('enrollment_id = :enrollment')->where('lesson_id = :lesson')->where('expires_at > :now')
                 ->bind(':enrollment', $enrollmentId, ParameterType::INTEGER)
