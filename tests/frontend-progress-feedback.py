@@ -17,6 +17,8 @@ for path, source in (("lesson", LESSON), ("audio", AUDIO)):
     assert "state === 'error'" in LESSON if path == 'lesson' else "key === 'error'" in AUDIO
 assert "send(0).then(" in LESSON and "send(1)" in LESSON
 assert "config.idempotencyKey" in LESSON
+assert "'quietStart' => $this->item['lesson']->kind === 'video'" in VIEW
+assert "if (!quietStart)" in LESSON and "'alert-danger'" in LESSON
 assert "if (feedbackState !== 'error') setStatus('saving')" in AUDIO
 assert "if (value === lastSent) return;" in AUDIO
 assert AUDIO.index("if (value === lastSent) return;") < AUDIO.index("setStatus('saving')")

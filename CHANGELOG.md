@@ -1,3 +1,8 @@
+## 0.74.15-dev — Link ai docenti e feedback video
+
+- La scheda nell’elenco docenti usa la voce di menu dedicata al profilo, se disponibile per la lingua e l’utente.
+- L’avvio di un video aggiorna lo stato senza mostrare messaggi di routine. Gli errori restano visibili; la conferma manuale rimane solo per i video configurati in quel modo.
+
 ## 0.74.14-dev — Concorrenza durante i quiz
 
 - La lettura dello stato e l’avvio e il salvataggio dei quiz non bloccano intervalli di chiavi di altre iscrizioni. Controlli d’accesso, revisione e idempotenza restano invariati.

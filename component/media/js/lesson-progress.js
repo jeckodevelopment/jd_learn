@@ -9,6 +9,8 @@ if (config && Number.isInteger(Number(config.enrollment)) && Number.isInteger(Nu
     feedbackTimer = 0;
     status.textContent = text;
     status.dataset.state = state;
+    status.classList?.toggle('alert', state === 'error');
+    status.classList?.toggle('alert-danger', state === 'error');
     // Failure is never dismissed automatically: the user must know it wasn't saved.
     status.setAttribute('role', state === 'error' ? 'alert' : 'status');
     status.setAttribute('aria-live', state === 'error' ? 'assertive' : 'polite');
@@ -80,7 +82,8 @@ if (config && Number.isInteger(Number(config.enrollment)) && Number.isInteger(Nu
     return result;
   };
 
-  feedback(config.labels?.pending || '', 'saving');
+  const quietStart = config.quietStart === true;
+  if (!quietStart) feedback(config.labels?.pending || '', 'saving');
   // A video playback session writes the same enrollment/progress rows. Expose the
   // bounded lesson-start receipt so video.js can avoid overlapping transactions.
   const beginReceipt = send(0).then(result => {
@@ -95,8 +98,10 @@ if (config && Number.isInteger(Number(config.enrollment)) && Number.isInteger(Nu
         const display = row.closest?.('[data-jlms-state-display]');
         if (display) display.dataset.jlmsStateDisplay = completed ? 'success' : 'active';
       }
-      feedback(result.data?.state === 'completed'
-        ? (config.labels?.completed || '') : (config.labels?.started || ''), 'saved');
+      if (!quietStart) {
+        feedback(result.data?.state === 'completed'
+          ? (config.labels?.completed || '') : (config.labels?.started || ''), 'saved');
+      }
     }
   }).catch(() => {
     if (!completing) feedback(config.labels?.error || '', 'error');
