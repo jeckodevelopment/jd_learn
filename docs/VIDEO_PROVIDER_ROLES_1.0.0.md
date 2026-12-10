@@ -99,3 +99,5 @@ L'aula e l'anteprima editoriale non richiedono grant o moduli provider con polic
 ## SECDEV-05 — confine API Stream
 
 Il componente normalizza gli URL Cloudflare Stream riconosciuti durante l'authoring. La richiesta API autenticata accetta esclusivamente l'identificativo video canonico di 32 caratteri esadecimali minuscoli; riferimenti runtime non canonici vengono rifiutati prima della risoluzione delle credenziali e del trasporto. Nessun URL remoto arbitrario o ripiego pubblico. I test negativi in `tests/cloudflare.php` verificano il confine senza contattare servizi reali; il collaudo operativo resta separato.
+
+L’apertura di una lezione video non mostra conferme di avvio quando la richiesta riesce. Gli errori rimangono visibili; la regola di completamento della lezione non cambia.

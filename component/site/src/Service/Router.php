@@ -119,15 +119,16 @@ final class Router extends RouterView
             ? $this->menu->getItem((int) $query['Itemid'])
             : null;
 
-        // A validated explicit menu wins, then the actual originating menu.
-        // Do not let native lookup replace a valid origin with a different
-        // dedicated menu (or the site's default menu).
+        // Keep a valid origin except for teacher cards from the directory:
+        // their exact profile menu, if accessible, is the intended destination.
         if (!$this->isContextMenuForQuery($item, $language, $target, $contextQuery)) {
             unset($query['Itemid']);
             $item = $this->menu->getActive();
         }
-        if ($this->isContextMenuForQuery($item, $language, $target, $contextQuery)) {
-            $query['Itemid'] = (int) $item->id;
+        $origin = $this->isContextMenuForQuery($item, $language, $target, $contextQuery) ? $item : null;
+        $teacherFromDirectory = $target === 'teacher' && ($origin->query['view'] ?? '') === 'teachers';
+        if ($origin !== null && !$teacherFromDirectory) {
+            $query['Itemid'] = (int) $origin->id;
 
             return $query;
         }
@@ -148,6 +149,12 @@ final class Router extends RouterView
                     }
                 }
             }
+        }
+
+        if ($origin !== null) {
+            $query['Itemid'] = (int) $origin->id;
+
+            return $query;
         }
 
         // Without an origin, prefer a dedicated menu matching the target,

@@ -82,6 +82,21 @@ try:
  expect(options['saveIntervalSeconds'] == 27,'PERF-05 configured native video save interval reaches the classroom')
  video_task_urls.update(options['urls'][operation] for operation in ('playback','save','renew','close'))
  fields={'enrollment_id':fixture['enrollment_id'],'lesson_id':fixture['lesson_id'],'consent':'1',options['token']:'1'}
+ # The manual form must work from the actual classroom with native Joomla routing and CSRF.
+ manual_path=direct.replace('&lesson_id='+str(fixture['lesson_id']), '&lesson_id='+str(fixture['manual_lesson_id']))
+ manual_url,manual_html=request(student,manual_path)
+ manual_page=Page(manual_html)
+ manual_form=next((form for form in manual_page.forms if form['id']=='jlms-complete-form'),None)
+ expect(manual_form is not None,'Explicitly manual video renders the native completion form')
+ manual_fields=dict(manual_form['fields'])
+ expect(manual_fields.get('task')=='lesson.complete'
+        and manual_fields.get('jform[enrollment_id]')==str(fixture['enrollment_id'])
+        and manual_fields.get('jform[lesson_id]')==str(fixture['manual_lesson_id'])
+        and manual_fields.get(options['token'])=='1','Manual video form has the exact lesson, enrollment and token')
+ manual_action=urljoin(urljoin(manual_url,manual_page.base or ''),manual_form['action'])
+ _,manual_done=request(student,manual_action,manual_fields)
+ expect('id="jlms-video-region"' in manual_done,'Manual confirmation returns the student to the classroom')
+ request(student,manual_action,manual_fields|{'jform[lesson_id]':str(fixture['lesson_id'])},expected=403)
  # CFG-03: shared public error contract, including correlation and redaction.
  error_requests=set()
  def video_error(body,code):

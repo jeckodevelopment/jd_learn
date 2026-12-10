@@ -89,6 +89,7 @@ final class HtmlView extends BaseHtmlView
             $this->getDocument()->addScriptOptions('com_jlms.lessonProgress', [
                 'enrollment' => (int) $this->item['enrollment_id'],
                 'lesson' => (int) $this->item['lesson']->id,
+                'quietStart' => $this->item['lesson']->kind === 'video',
                 'idempotencyKey' => bin2hex(random_bytes(16)),
                 'token' => \Joomla\CMS\Session\Session::getFormToken(),
                 'url' => \Joomla\CMS\Router\Route::_('index.php?option=com_jlms&task=lesson.begin&format=json', false),

@@ -5,9 +5,11 @@ import vm from 'node:vm';
 const source = await readFile(new URL('../component/media/js/lesson-progress.js', import.meta.url), 'utf8');
 const flush = async () => { for (let i = 0; i < 5; i++) await new Promise(resolve => setImmediate(resolve)); };
 
-async function scenario(result, hasCompleteForm = false, legacy = false) {
+async function scenario(result, hasCompleteForm = false, legacy = false, quietStart = false) {
+  const classes = new Set();
   const status = {
-    dataset: {}, attributes: {}, textContent: '',
+    dataset: { state: 'idle' }, attributes: {}, textContent: '',
+    classList: { toggle(name, force) { if (force) classes.add(name); else classes.delete(name); } },
     setAttribute(name, value) { this.attributes[name] = value; }
   };
   const display = { dataset: { jlmsStateDisplay: 'neutral' } };
@@ -28,6 +30,7 @@ async function scenario(result, hasCompleteForm = false, legacy = false) {
   const config = {
     enrollment: 7, lesson: 12, idempotencyKey: 'same-key', token: 'csrf',
     url: '/index.php?option=com_jlms',
+    quietStart,
     labels: { pending: 'Saving', started: 'Started', completed: 'Completed',
       inProgress: 'In progress', error: 'Not saved' }
   };
@@ -56,9 +59,11 @@ async function scenario(result, hasCompleteForm = false, legacy = false) {
   };
   context.globalThis = context;
   vm.runInNewContext(source, context);
-  assert.equal(status.dataset.state, 'saving');
+  assert.equal(status.dataset.state, quietStart ? 'idle' : 'saving');
+  if (quietStart) assert.equal(status.textContent, '');
+  await context.__jlmsLessonBegin.settled;
   await flush();
-  return { status, row, display, delays, requestCount, completionHandlers, completionButton, globalHandlers };
+  return { classes, status, row, display, delays, requestCount, completionHandlers, completionButton, globalHandlers };
 }
 
 const success = await scenario('success');
@@ -66,6 +71,19 @@ assert.equal(success.requestCount, 1);
 assert.equal(success.status.textContent, 'Started');
 assert.equal(success.row.textContent, 'In progress', 'explicit hook works without legacy layout');
 assert.equal(success.display.dataset.jlmsStateDisplay, 'active');
+
+const videoSuccess = await scenario('success', false, false, true);
+assert.equal(videoSuccess.requestCount, 1, 'Silent video start still sends its progress receipt');
+assert.equal(videoSuccess.row.textContent, 'In progress');
+assert.equal(videoSuccess.status.textContent, '');
+assert.equal(videoSuccess.status.dataset.state, 'idle');
+assert.equal(videoSuccess.classes.size, 0);
+assert.equal([...videoSuccess.delays.values()].some(t => t.delay === 5000), false);
+const videoFailure = await scenario('failure', false, false, true);
+assert.equal(videoFailure.status.textContent, 'Not saved');
+assert.equal(videoFailure.status.attributes.role, 'alert');
+assert.equal(videoFailure.status.attributes['aria-live'], 'assertive');
+assert.ok(videoFailure.classes.has('alert') && videoFailure.classes.has('alert-danger'));
 
 const legacy = await scenario('success', false, true);
 assert.equal(legacy.row.textContent, 'In progress', 'legacy override retains progress feedback');

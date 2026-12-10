@@ -1064,6 +1064,7 @@ file_put_contents(
             "course_id" => $course,
             "enrollment_id" => $enrollment,
             "lesson_id" => $lesson,
+            "manual_lesson_id" => $manualVideo,
             "user_id" => (int) $student->id,
         ],
         JSON_THROW_ON_ERROR,

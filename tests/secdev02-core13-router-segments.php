@@ -283,6 +283,37 @@ namespace {
     if (isset($router->preprocess($query)['Itemid'])) {
         throw new RuntimeException('Wrong-language teacher courses menu was inherited');
     }
+    // #1378: a card in the teachers directory prefers the exact, accessible profile menu.
+    $directory = (object) [
+        'id' => 33, 'component' => 'com_jlms', 'access' => 2, 'language' => 'en-GB',
+        'query' => ['view' => 'teachers'],
+    ];
+    $coursesMenu->language = 'en-GB';
+    $router->menu->active = $directory;
+    $router->menu->available = [32 => $coursesMenu, 31 => $profileMenu];
+    $router->nativeItemid = 33;
+    $directoryQuery = ['option' => 'com_jlms', 'view' => 'teacher', 'id' => 42, 'lang' => 'en'];
+    foreach ([$directoryQuery, $directoryQuery + ['Itemid' => 33]] as $candidate) {
+        $routed = $router->preprocess($candidate);
+        if (($routed['Itemid'] ?? null) !== 31 || $router->build($routed) !== ['native-build']) {
+            throw new \RuntimeException('Teacher directory did not use the dedicated profile menu');
+        }
+    }
+    $profileMenu->access = 9;
+    if (($router->preprocess($directoryQuery)['Itemid'] ?? null) !== 33) {
+        throw new \RuntimeException('Inaccessible profile displaced the directory fallback');
+    }
+    $profileMenu->access = 2;
+    $profileMenu->language = 'it-IT';
+    if (($router->preprocess($directoryQuery)['Itemid'] ?? null) !== 33) {
+        throw new \RuntimeException('Wrong-language profile displaced the directory fallback');
+    }
+    $profileMenu->language = 'en-GB';
+    $directoryQuery['id'] = 7;
+    if (($router->preprocess($directoryQuery)['Itemid'] ?? null) !== 33) {
+        throw new \RuntimeException('A dedicated menu displaced an unrelated teacher route');
+    }
+
     // A homepage or external menu must not win when an eligible JD Learn menu exists.
     $router->menu->active = (object) [
         'id' => 1, 'component' => 'com_content', 'access' => 1,

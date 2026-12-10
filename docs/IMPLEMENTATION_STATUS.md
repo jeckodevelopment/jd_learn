@@ -1,3 +1,5 @@
+**CORE-13 / SCR-06 — 0.74.15-dev:** l’elenco docenti preferisce il menu del profilo corrispondente; i video non mostrano conferme di avvio in assenza di errori. Conferma manuale solo per la regola editoriale esplicita.
+
 **PRO-06 — 0.74.14-dev:** i quiz mantengono la serializzazione per iscrizione e per tentativo senza bloccare intervalli di chiavi durante le letture. Prove mirate e diagnostica AC-36 restano distinte.
 
 **VID-03 — 0.74.13-dev:** la pulizia delle sessioni scadute è separata dalla transazione che apre il player. Il collaudo con 300/500 utenti resta distinto.
