@@ -17,6 +17,20 @@ Registro di evidenze per il [QA Testbook](QA_TESTBOOK.md) e la [matrice requisit
 
 **In pausa.** Restano separati: permessi del docente delegato, percorso guidato completo DOC-03 e controlli IT/EN/mobile/accessibilità, isolamento degli attestati, provider e operatività. Backup/restore e aggiornamento nativo con changelog si provano su un clone persistente, non sull’istanza temporanea. Nessuna evidenza di upgrade o restore attribuita a questo lotto.
 
+## Ripresa del collaudo — attestati, permessi docente e quiz
+
+Stessa candidata 0.74.18-dev. I risultati sotto riguardano singoli scenari, non l'accettazione integrale dei requisiti.
+
+| Scenario | Esito | Evidenza e limiti |
+| --- | --- | --- |
+| DOC-03 S2 · Emissione e download di un nuovo attestato | **Superato manualmente, perimetro parziale** | Con un nuovo utente Registered, nessun attestato prima del completamento; completata la lezione obbligatoria e raggiunto il 100%, compare un solo attestato in stato **PDF pending**. **Generate PDF** produce un PDF e lo stato passa ad **Available**. Un successivo **Download PDF** restituisce gli stessi byte; resta un solo record. Non provati resa grafica, logo, isolamento tra utenti e recupero massivo. |
+| DOC-03 S2.2 · Abilitazione degli attestati per corso | **Difetto riprodotto** | Il selettore **Enable completion certificates** compare in **Certificates** e **Email notifications**. Impostando **Yes** nella prima scheda, il salvataggio riporta a **Use global**; impostandolo nella seconda, **Yes** persiste. Due selettori inviano lo stesso campo. L'espediente ha permesso il test S2 senza modificare opzioni globali. |
+| DOC-03 D1 · Profilo e autorizzazioni del docente | **Parziale; D1.4 bloccato** | Creati gruppo dedicato, account e profilo collegato. Dopo aver salvato **Allowed** per **Edit Own**, la schermata mostra **Not Allowed (Locked)** come permesso effettivo; **JACTION_EDIT_OWN** e **JACTION_EDIT_STATE** appaiono non tradotte. Causa della mancata applicazione non confermata dal collaudo; il flusso del docente delegato non è convalidato. |
+| Quiz · Controlli automatici | **Superati** | 60 controlli locali sulla candidata: trasporto 16, adattatore della vista 18, avvisi 7, scadenze 19. Coperti salvataggio e reinvio delle risposte, avvisi e timer con simulazioni. I passaggi di integrazione quiz risultano riusciti in tutte e quattro le combinazioni PHP 8.3/8.4 × MySQL 8.4/MariaDB 10.6 nel [run CI](https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126); il commit CI ha lo stesso albero Git della candidata. |
+| Quiz · Percorso dello studente nell'istanza Joomla | **Non eseguito in questo lotto** | La sessione non è stata riaperta per indisponibilità del browser. Da verificare nell'istanza: salvataggio, ripresa dopo ricarica, consegna alla scadenza e revisione. Le verifiche automatiche non sostituiscono questo passaggio. |
+
+La sessione termina qui; nessun ulteriore collaudo avviato. Gli esiti del lotto non modificano le percentuali di accettazione Joomla.
+
 ## Campagna prestazionale AC-36 — collaudo isolato, 10 dicembre 2026
 
 [GitHub Actions #48639529106](https://github.com/jeckodevelopment/jd_learn/actions/runs/48639529106) · [Artefatto sanitizzato](https://github.com/jeckodevelopment/jd_learn/actions/runs/48639529106/artifacts/16461435379) (conservazione 7 giorni). Modalità manuale `campaign`, esito GitHub `success`; report `within_budgets`, senza misure incomplete. Candidata `b8870b68c2bbaa6df7c7eabf4391081ac03338dd`, SHA-256 del pacchetto Joomla `4095421f894e8384a687b67423f904c87b62bb9d0949436107fea78d527bff9c`. Durata del run 1 h 27 min 50 s; scenario 85 min, inclusi due incrementi e il rientro. Dataset: 10.000 studenti e 100.000 iscrizioni sintetiche.
