@@ -1,3 +1,7 @@
+## 0.74.14-dev — Concorrenza durante i quiz
+
+- La lettura dello stato e l’avvio e il salvataggio dei quiz non bloccano intervalli di chiavi di altre iscrizioni. Controlli d’accesso, revisione e idempotenza restano invariati.
+
 ## 0.74.13-dev — Concorrenza all’avvio dei video
 
 - La pulizia delle sessioni scadute non condivide più la transazione che apre il player; elimina solo le righe identificate e ancora scadute.

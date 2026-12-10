@@ -95,7 +95,7 @@ final class QuizAttemptService
             ->from('#__jlms_active_attempts')
             ->where('enrollment_id = :enrollment')->where('quiz_id = :quiz')
             ->bind(':enrollment', $enrollment, ParameterType::INTEGER)->bind(':quiz', $quiz, ParameterType::INTEGER);
-        $q->setQuery((string)$q . ' FOR UPDATE');
+        // The enrollment lock already serializes this slot; do not lock an empty key range.
         $id = (int)$this->db->setQuery($q)->loadResult();
         return $id ? $this->attempt($id, $enrollment, $quiz) : null;
     }
@@ -107,7 +107,6 @@ final class QuizAttemptService
             . "('submitted','expired') THEN passed ELSE 0 END) AS any_passed"))
             ->from('#__jlms_attempts')->where('enrollment_id = :enrollment')->where('quiz_id = :quiz')
             ->bind(':enrollment', $enrollment, ParameterType::INTEGER)->bind(':quiz', $quiz, ParameterType::INTEGER);
-        $q->setQuery((string)$q . ' FOR UPDATE');
         $r = $this->db->setQuery($q)->loadObject();
         return [
             'used' => (int)$r->used,
@@ -120,32 +119,39 @@ final class QuizAttemptService
     {
         $scope = hash('sha256', $actor . ':quiz.start:' . $key);
         $hash = hash('sha256', $enrollment . ':' . $lesson);
+        if ($result !== null) {
+            $now = self::date(($this->clock)());
+            $expires = self::date(($this->clock)() + 604800);
+            $q = $this->db->createQuery();
+            $q->setQuery(
+                "INSERT INTO #__jlms_idempotency "
+                . "(scope_hash,request_hash,state,result_type,result_id,http_status,created_at,expires_at) "
+                . "VALUES (:scope,:hash,'completed','quiz_attempt',:result,200,:now,:expires) "
+                . "ON DUPLICATE KEY UPDATE scope_hash=scope_hash"
+            )->bind(':scope', $scope)->bind(':hash', $hash)->bind(':result', $result, ParameterType::INTEGER)
+                ->bind(':now', $now)->bind(':expires', $expires);
+            $this->db->setQuery($q)->execute();
+        }
         $q = $this->db->createQuery()
             ->select('request_hash,result_id')
             ->from('#__jlms_idempotency')
             ->where('scope_hash = :scope')->bind(':scope', $scope);
-        $q->setQuery((string)$q . ' FOR UPDATE');
-        $r = $this->db->setQuery($q)->loadObject();
-        if ($r) {
-            if (!hash_equals($r->request_hash, $hash)) {
-                throw new \RuntimeException('COM_JLMS_QUIZ_CONFLICT', 409);
-            }
-            return(int)$r->result_id;
-        }
+        // Probe without a gap lock. After the upsert, read the current row to detect a key won
+        // by a concurrent request in another enrollment, even if our snapshot predates that row.
         if ($result !== null) {
-            $now = self::date(($this->clock)());
-            $expires = self::date(($this->clock)() + 604800);
-            $q = $this->db->createQuery();$q->setQuery(("INSERT INTO #__jlms_idempotency "
-                . ("(scope_hash,request_hash,state,result_type,result_id,http_status,created_at," .
-                    "expires_at) VALUES (:scope,:hash,'completed','quiz_attempt',:result,200,:now,:expires) " .
-                    "ON DUPLICATE KEY UPDATE scope_hash=scope_hash")))
-                ->bind(':scope', $scope)
-                    ->bind(':hash', $hash)
-                    ->bind(':result', $result, ParameterType::INTEGER)
-                    ->bind(':now', $now)->bind(':expires', $expires);
-            $this->db->setQuery($q)->execute();
-            return $this->startLedger($actor, $key, $enrollment, $lesson);
-        }return null;
+            $q->setQuery((string)$q . ' FOR UPDATE');
+        }
+        $r = $this->db->setQuery($q)->loadObject();
+        if (!$r) {
+            if ($result !== null) {
+                throw new \LogicException('Quiz start ledger row missing after upsert.');
+            }
+            return null;
+        }
+        if (!hash_equals($r->request_hash, $hash)) {
+            throw new \RuntimeException('COM_JLMS_QUIZ_CONFLICT', 409);
+        }
+        return (int)$r->result_id;
     }
     private static function shuffle(array $rows): array
     {
@@ -297,8 +303,7 @@ final class QuizAttemptService
             ->leftJoin('#__jlms_attempt_answers AS a ON a.attempt_question_id=q.id')
                 ->where('q.attempt_id = :attempt')
                 ->bind(':attempt', $attempt, ParameterType::INTEGER)->order('q.display_order');
-        $q->setQuery((string)$q . ' LIMIT 201 FOR UPDATE');
-        $rows = $this->db->setQuery($q)->loadObjectList();
+        $rows = $this->db->setQuery($q, 0, 201)->loadObjectList();
         if (!$rows || count($rows) > 200) {
             throw new \RuntimeException('COM_JLMS_QUIZ_INVALID', 422);
         }
@@ -406,7 +411,7 @@ final class QuizAttemptService
                 ->from('#__jlms_quiz_mutations')
                 ->where('attempt_id = :attempt')->where('mutation_id = :mutation')
                 ->bind(':attempt', $attempt, ParameterType::INTEGER)->bind(':mutation', $key);
-            $q->setQuery((string)$q . ' FOR UPDATE');
+            // The attempt row is already locked; stable lookups need no locks on missing mutation keys.
             $mutation = $this->db->setQuery($q)->loadObject();
             $now = ($this->clock)();
             if ($mutation) {
@@ -423,7 +428,6 @@ final class QuizAttemptService
                 ->from('#__jlms_quiz_mutations')
                 ->where('attempt_id = :attempt')
                 ->bind(':attempt', $attempt, ParameterType::INTEGER);
-            $q->setQuery((string)$q . ' FOR UPDATE');
             if ((int)$this->db->setQuery($q)->loadResult() >= 50000) {
                 throw new \RuntimeException('COM_JLMS_QUIZ_LIMIT', 429);
             }
@@ -647,8 +651,7 @@ final class QuizAttemptService
                     ->where('enrollment_id = :enrollment')->where('quiz_id = :quiz')
                     ->bind(':enrollment', $enrollment, ParameterType::INTEGER)
                         ->bind(':quiz', $quizId, ParameterType::INTEGER)->order('attempt_no DESC');
-                $q->setQuery((string)$q . ' LIMIT 1 FOR UPDATE');
-                $id = (int)$this->db->setQuery($q)->loadResult();
+                $id = (int)$this->db->setQuery($q, 0, 1)->loadResult();
                 $a = $id ? $this->attempt($id, $enrollment, $quizId) : null;
             }
             if ($a) {
@@ -777,15 +780,13 @@ final class QuizAttemptService
             ->where('enrollment_id = :enrollment')->where('quiz_id = :quiz')
             ->bind(':enrollment', $enrollment, ParameterType::INTEGER)
                 ->bind(':quiz', $quizId, ParameterType::INTEGER)->order('attempt_no DESC');
-        $q->setQuery((string)$q . ' LIMIT 20 FOR UPDATE');
-        $dto['history'] = $this->db->setQuery($q)->loadAssocList();
+        $dto['history'] = $this->db->setQuery($q, 0, 20)->loadAssocList();
         $q = $this->db->createQuery()
             ->select('coverage_json')
             ->from('#__jlms_lesson_progress')
             ->where('enrollment_id = :enrollment')->where('lesson_id = :lesson');
         $lesson = (int)$l->id;
         $q->bind(':enrollment', $enrollment, ParameterType::INTEGER)->bind(':lesson', $lesson, ParameterType::INTEGER);
-        $q->setQuery((string)$q . ' FOR UPDATE');
         $best = $this->db->setQuery($q)->loadResult();
         $dto['best'] = $best ? (json_decode($best, true, 16, JSON_THROW_ON_ERROR) ?: null) : null;
         return $dto;
