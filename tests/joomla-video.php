@@ -1057,6 +1057,25 @@ videoExpect(
     "PRO-06 cross-endpoint replays preserve completion and certificate identity"
 );
 $raceService->close($raceStudent, "en-GB", $raceEnrollment, $raceVideo, $raceGrant["session_id"]);
+// A dedicated public course menu is a different SEF destination from its classroom.
+$courseMenu = new \Joomla\CMS\Table\Menu($db);
+$courseMenu->setLocation(1, 'last-child');
+$courseMenu->bind([
+    'title' => 'HTTP video course fixture',
+    'alias' => 'ci-video-course',
+    'menutype' => 'mainmenu',
+    'type' => 'component',
+    'link' => 'index.php?option=com_jlms&view=course&id=' . $course,
+    'component_id' => (int) $db->setQuery(
+        "SELECT extension_id FROM #__extensions WHERE type='component' AND element='com_jlms'"
+    )->loadResult(),
+    'published' => 1,
+    'access' => 1,
+    'language' => '*',
+    'home' => 0,
+    'params' => '{}',
+]);
+videoExpect($courseMenu->check() && $courseMenu->store(), 'Native video HTTP course menu fixture');
 file_put_contents(
     dirname($root) . "/video-fixture.json",
     json_encode(
@@ -1065,6 +1084,7 @@ file_put_contents(
             "enrollment_id" => $enrollment,
             "lesson_id" => $lesson,
             "manual_lesson_id" => $manualVideo,
+            "course_menu_id" => (int) $courseMenu->id,
             "user_id" => (int) $student->id,
         ],
         JSON_THROW_ON_ERROR,

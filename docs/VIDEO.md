@@ -8,6 +8,9 @@
 
 Il caricamento e la sostituzione del file MP4 locale aggiornano soltanto i metadati della sorgente: mantengono trascrizione editoriale, soglia della singola lezione e attività formativa alternativa già salvate nella bozza. La durata rimane derivata dal nuovo file e la revisione della sorgente viene incrementata. Le versioni pubblicate restano immutabili.
 
+
+Il modulo di completamento manuale invia alla rotta dell’aula della lezione, non alla scheda del corso, e dopo il salvataggio torna alla stessa lezione. Gli override del template devono conservare quella destinazione, il campo `task=lesson.complete`, i dati del modulo e il token Joomla.
+
 ## VID-07 — gestione delle sorgenti ospitate dal provider
 
 Nel rilascio 1 l'operatore carica e amministra il video nel portale del provider, quindi l'autore collega la lezione usando soltanto un identificativo o URL riconosciuto dal plugin. YouTube e Vimeo non richiedono credenziali amministrative per la sola riproduzione; Cloudflare Stream usa la credenziale tecnica server-side descritta in `CLOUDFLARE_STREAM.md`. La checklist di pubblicazione legge e valida la sorgente tramite l'adapter ufficiale e la lega alla revisione della lezione. Non accetta embed arbitrari o credenziali nella lezione.

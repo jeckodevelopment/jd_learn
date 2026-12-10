@@ -2,9 +2,9 @@
 from pathlib import Path
 import runpy
 from html.parser import HTMLParser
-from urllib.request import build_opener,HTTPCookieProcessor
+from urllib.request import build_opener,HTTPCookieProcessor,HTTPRedirectHandler
 from urllib.error import HTTPError
-from urllib.parse import urljoin,urlencode
+from urllib.parse import parse_qs,urljoin,urlencode,urlsplit
 from http.cookiejar import CookieJar
 import json,subprocess,sys,os,time,re
 root=Path(sys.argv[1]).resolve()
@@ -23,7 +23,13 @@ class Page(HTMLParser):
   if tag=='form':self.current=None
 log=open(root.parent/'video-http.log','w+')
 server=subprocess.Popen(['php','-S','127.0.0.1:8093','-t',str(root)],stdout=log,stderr=log)
-def client():return build_opener(HTTPCookieProcessor(CookieJar()))
+class ObserveRedirect(HTTPRedirectHandler):
+ def __init__(self):self.hops=[]
+ def redirect_request(self,req,fp,code,msg,headers,newurl):
+  self.hops.append((req.get_method(),code,newurl))
+  return super().redirect_request(req,fp,code,msg,headers,newurl)
+def client(redirect=None):
+ return build_opener(HTTPCookieProcessor(CookieJar()), *([redirect] if redirect else []))
 verify_rendered_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify_rendered']
 def request(http, path, fields=None, expected=200):
     try:
@@ -97,6 +103,40 @@ try:
  _,manual_done=request(student,manual_action,manual_fields)
  expect('id="jlms-video-region"' in manual_done,'Manual confirmation returns the student to the classroom')
  request(student,manual_action,manual_fields|{'jform[lesson_id]':str(fixture['lesson_id'])},expected=403)
+ # CORE-13 / SCR-06: use the same direct course menu and SEF classroom entry
+ # as a student. Check the real form destination AND the post/redirect/get.
+ config=root/'configuration.php'
+ original=config.read_bytes()
+ changed,count=re.subn(rb'public\s+\$sef\s*=\s*[^;]+;',b'public $sef = 1;',original)
+ expect(count==1,'SEF test configuration is available')
+ changed,rewrite_count=re.subn(rb'public\s+\$sef_rewrite\s*=\s*[^;]+;',b'public $sef_rewrite = 0;',changed)
+ expect(rewrite_count==1,'SEF rewrite test configuration is available')
+ config.write_bytes(changed)
+ try:
+  observer=ObserveRedirect()
+  sef_student=client(observer)
+  login(sef_student,'cilearner')
+  enrollment_id=str(fixture['enrollment_id'])
+  lesson_id=str(fixture['manual_lesson_id'])
+  sef_path='/index.php/ci-video-course/classroom/'+enrollment_id+'?lesson_id='+lesson_id
+  origin,html=request(sef_student,sef_path)
+  sef_page=Page(html)
+  form=next((x for x in sef_page.forms if x['id']=='jlms-complete-form'),None)
+  expect(form is not None,'Manual video renders under the course SEF context')
+  action=urljoin(urljoin(origin,sef_page.base or ''),form['action'])
+  route=urlsplit(action)
+  expect(route.path.endswith('/ci-video-course/classroom/'+enrollment_id)
+         and parse_qs(route.query).get('lesson_id')==[lesson_id],
+         'Manual video POST targets the exact SEF classroom, not the public course page')
+  observer.hops.clear()
+  final,rendered=request(sef_student,action,form['fields'])
+  expect(len(observer.hops)==1 and observer.hops[0][:2]==('POST',303),
+         'Manual confirmation replies to the POST with a single 303')
+  expect(urlsplit(final).path==route.path and parse_qs(urlsplit(final).query).get('lesson_id')==[lesson_id]
+         and 'id="jlms-video-region"' in rendered,
+         'Manual confirmation lands on the same lesson in the same Joomla menu')
+ finally:
+  config.write_bytes(original)
  # CFG-03: shared public error contract, including correlation and redaction.
  error_requests=set()
  def video_error(body,code):
