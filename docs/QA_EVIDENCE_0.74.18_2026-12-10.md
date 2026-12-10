@@ -36,3 +36,15 @@ Registro di evidenze per il [QA Testbook](QA_TESTBOOK.md) e la [matrice requisit
 291.905 richieste al backend nell’intera campagna; nessuna risposta 5xx. Nelle finestre misurate, 0 errori o timeout su 245.326 richieste valide. Nessuna perdita su 425 verifiche, nessuna duplicazione su 25, nessuna esposizione rilevata nell’unica sonda di isolamento. Picco di richieste contemporaneamente in volo 13/19 nelle due finestre: il target è di studenti attivi, non lo stesso numero di richieste simultanee.
 
 **Conclusione:** AC-36 nei limiti del benchmark isolato su Joomla locale al runner, PHP 8.4 CLI e MySQL 8.4. Sonda e applicazione sullo stesso runner, provider video simulati; saturazione non cercata. Non certifica la capacità di un hosting reale né il collaudo manuale Joomla e non introduce benchmark nelle pipeline CI o di rilascio.
+
+### Esito di collaudo recepito nella matrice
+
+| Evidenza | Esito e perimetro |
+| --- | --- |
+| PERF-01 · Profilo di concorrenza | **Superato in laboratorio**: 300/500 attivi mantenuti nei due plateau. Saturazione oltre il tetto non cercata. |
+| PERF-02 · Mix e attori distinti | **Superato nel profilo di laboratorio**: 300 attori video, 100 quiz, 75 navigazione, 25 avanzamento nella coorte a 500. Picchi concentrati separati non attestati. |
+| PERF-03 · Budget backend e integrità | **Superato in laboratorio** nelle finestre misurate. Rendering, provider reali e saturazione restano separati. |
+| PERF-10 · Risultati misurati | **Acquisiti e validati per AC-36 in laboratorio**, con commit, ambiente, durata, percentili, errori e integrità. Profilazione completa dell’hosting, cache fredda/calda e saturazione non coperte. |
+| JOO-05 / REL-02 · Prova di carico | **Parte AC-36 di laboratorio superata**. Nessuna accettazione aggregata attribuita. |
+
+Gli stessi dati supportano l’analisi DB e dei salvataggi (PERF-04/05), senza chiudere piani di esecuzione, browser o provider. PERF-07 e PERF-11 mantengono le prove di consegna reale e diagnostica operativa. La colonna `Accettazione Joomla` resta distinta: l’artefatto dichiara `manual_acceptance=not_asserted` e questa registrazione non altera gli esiti manuali o le relative percentuali.

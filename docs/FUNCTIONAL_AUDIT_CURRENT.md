@@ -594,13 +594,14 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/src/View/Dashboard/HtmlView.php#schedulerHealth](../component/administrator/src/View/Dashboard/HtmlView.php)
   - [component/administrator/tmpl/dashboard/diagnostics.php#jlms-admin-scheduler-health](../component/administrator/tmpl/dashboard/diagnostics.php)
   - [tests/scheduler-health-joo04.php#checkState](../tests/scheduler-health-joo04.php)
-- `JOO-05/load` — Benchmark centinaia di studenti simultanei, sicurezza cache e query. Il perimetro software impiega paginazione, letture owner-scoped e indici per dashboard/report, code indicizzate e video remoto separato. La prova SQL a 10.000 soggetti, 500 corsi e 100.000 iscrizioni verifica piani indicizzati, pagine disgiunte e isolamento; i test HTTP verificano no-store. Il carico concorrente 300/500 e le soglie temporali restano collaudo sull'hosting, non una capacità attestata.
+- `JOO-05/load` — Benchmark centinaia di studenti simultanei, sicurezza cache e query. Carico applicativo 300/500 AC-36 superato sul runner isolato; nessun esito sull’hosting reale. Restano AC-37 provider/browser, dimensionamento dell’hosting e riscontri ambientali/di cache.
   - [docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md#Prestazioni e collaudo](../docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md)
   - [tests/joo05-scale.php#JOO-05 indexed query plans](../tests/joo05-scale.php)
   - [component/administrator/src/Application/DashboardService.php#One bounded lookup per language](../component/administrator/src/Application/DashboardService.php)
   - [component/administrator/sql/install.mysql.utf8mb4.sql#KEY `ix_job_claim`](../component/administrator/sql/install.mysql.utf8mb4.sql)
   - [tests/dashboard-http.py#CORE-21 no-store missing](../tests/dashboard-http.py)
   - [.github/workflows/ci.yml#JOO-05 indexed queries on a representative dataset](../.github/workflows/ci.yml)
+  - [docs/QA_EVIDENCE_0.74.18_2026-12-10.md#Campagna prestazionale AC-36](../docs/QA_EVIDENCE_0.74.18_2026-12-10.md)
 - `SIC-01/object_acl` — Controlli software di accesso per oggetto e task. SEC-P1 censisce controller e trust boundary, HTTP core copre 120 task con 242 probe negativi senza mutazioni e SEC-P5 mantiene le suite di proprietà/revoca/ruoli; la candidata estende il diniego a GET/HEAD/Range del materiale di un altro iscritto. Matrice esaustiva ruoli personalizzati, verifica indipendente e pen test restano accettazione separata.
   - [docs/SEC_P1_THREAT_MODEL_1.0.0.md#Matrice per macro-superficie](../docs/SEC_P1_THREAT_MODEL_1.0.0.md)
   - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#242 probe negativi](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
@@ -970,33 +971,38 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/frontend-dom-runtime.py#Simulate an independently installed Joomla module](../tests/frontend-dom-runtime.py)
   - [component/site/tmpl/dashboard/_personal_navigation.php#jlms-personal-navigation](../component/site/tmpl/dashboard/_personal_navigation.php)
   - [packages/pkg_jlms.xml#<files folder=](../packages/pkg_jlms.xml)
-- `PERF-01/concurrency_target` — Carico simultaneo di centinaia di studenti definito e misurato con dataset reale. Il piano ripetibile distingue studenti attivi, sessioni e richieste, con plateau 300/3600 s e 500/600 s, salite ed esplorazione condizionata. Verificata offline la rappresentazione, non misurata la capacità con dati rappresentativi: AC-36 in attesa.
+- `PERF-01/concurrency_target` — Carico simultaneo di centinaia di studenti definito e misurato con dataset reale. Profilo AC-36 superato in laboratorio: 300 studenti attivi per 3.600 s e 500 per 600 s. Restano dimensionamento hosting e prova di saturazione oltre 500, non eseguita nel run.
   - [docs/PERF01_PROFILE_1.0.0.json#ramp_to_sustained](../docs/PERF01_PROFILE_1.0.0.json)
   - [docs/PERF01_LOAD_PROFILE_1.0.0.md#Le quattro grandezze](../docs/PERF01_LOAD_PROFILE_1.0.0.md)
   - [tools/perf01_plan.py#Required plateau or duration changed](../tools/perf01_plan.py)
   - [tests/perf01-plan.py#module.check_profile(profile)](../tests/perf01-plan.py)
+  - [docs/QA_EVIDENCE_0.74.18_2026-12-10.md#Campagna prestazionale AC-36](../docs/QA_EVIDENCE_0.74.18_2026-12-10.md)
 - `PERF-01/environment_capacity` — Capacità hardware e hosting di riferimento dichiarata. La scheda ambiente richiede candidata, CPU/RAM, storage, limiti PHP/database, cache/sessioni, regione della sonda e dichiarazione di ambiente isolato e sintetico. Valida esclusivamente la dichiarazione; capacità effettiva non rilevata e hosting ancora da dichiarare prima di AC-36.
   - [docs/PERF01_ENVIRONMENT_TEMPLATE.json#candidate_commit](../docs/PERF01_ENVIRONMENT_TEMPLATE.json)
   - [docs/PERF01_LOAD_PROFILE_1.0.0.md#Dichiarazione dell'ambiente](../docs/PERF01_LOAD_PROFILE_1.0.0.md)
   - [tools/perf01_plan.py#def check_environment](../tools/perf01_plan.py)
   - [tests/perf01-plan.py#module.check_environment(env, fields)](../tests/perf01-plan.py)
-- `PERF-02/workload_distribution` — Scenario misto 60% video / 20% quiz / 15% navigazione / 5% avanzamento. Il generatore offline verifica il mix 60/20/15/5 per coorti annidate di 300/500 attivi, con fixture relazionale da 10.000 utenti, 500 corsi, 100.000 iscrizioni, risorse e storico. Le prove concentrate sono separate; nessuna distribuzione osservata su Joomla è dichiarata.
+- `PERF-02/workload_distribution` — Scenario misto 60% video / 20% quiz / 15% navigazione / 5% avanzamento. Mix e utenti indipendenti superati nel profilo di laboratorio: 300 video, 100 quiz, 75 navigazione, 25 avanzamento nella coorte a 500. Restano picchi concentrati separati dal mix, non attestati dalla campagna.
   - [docs/PERF02_WORKLOAD_1.0.0.md#Mix e comportamento](../docs/PERF02_WORKLOAD_1.0.0.md)
   - [tools/perf02_fixture.py#MIX_BLOCK](../tools/perf02_fixture.py)
   - [tests/perf02-fixture.py#for n in (300, 500, 600)](../tests/perf02-fixture.py)
-- `PERF-02/distinct_users` — Utenti simulati indipendenti, think time e token reali. Attori univoci, offset iniziali distribuiti e tempi di interazione distinti per attività. Il piano documenta una sessione e token Joomla effettivi per account, da acquisire nella futura campagna. Non sono stati emessi token veri né eseguiti i flussi su Joomla: AC-36 in attesa.
+  - [docs/QA_EVIDENCE_0.74.18_2026-12-10.md#Campagna prestazionale AC-36](../docs/QA_EVIDENCE_0.74.18_2026-12-10.md)
+- `PERF-02/distinct_users` — Utenti simulati indipendenti, think time e token reali. Nel clone Joomla la coorte ha eseguito flussi con account sintetici distinti e attività osservata; 500 attori hanno completato almeno un ciclo. Evidenza confinata al runner isolato.
   - [docs/PERF02_WORKLOAD_1.0.0.md#Le quote valgono](../docs/PERF02_WORKLOAD_1.0.0.md)
   - [tools/perf02_fixture.py#def actors](../tools/perf02_fixture.py)
   - [tests/perf02-fixture.py#COUNT(DISTINCT learner_id)](../tests/perf02-fixture.py)
-- `PERF-03/latency_budget` — p95 HTTP pagine/progressi/quiz entro i limiti su ambiente di riferimento. Il valutatore offline calcola p50/p95/p99 per operazione e plateau con i limiti concordati e distingue latenza backend da client/provider. Testati confini e prove incomplete su fixture; latenza del sito reale non misurata.
+  - [docs/QA_EVIDENCE_0.74.18_2026-12-10.md#Campagna prestazionale AC-36](../docs/QA_EVIDENCE_0.74.18_2026-12-10.md)
+- `PERF-03/latency_budget` — p95 HTTP pagine/progressi/quiz entro i limiti su ambiente di riferimento. Budget HTTP, errori/integrità di AC-36 superati sui due plateau nel runner isolato; zero errori e timeout su 245.326 richieste valide. Rendering browser e provider non inclusi.
   - [docs/PERF03_RESPONSE_BUDGET_1.0.0.md#Budget e insieme misurato](../docs/PERF03_RESPONSE_BUDGET_1.0.0.md)
   - [tools/perf03_report.py#LIMITS =](../tools/perf03_report.py)
   - [tests/perf03-report.py#Nearest rank](../tests/perf03-report.py)
-- `PERF-03/error_rate` — Tasso errori e saturazione misurati e riproducibili. Il report tiene insieme errori inattesi e timeout con soglia stretta sotto 1%, separa i dinieghi attesi, richiede evidenze di integrità e registra la saturazione osservata o assente entro il tetto. Provati i confini con input sintetici, non il tasso/saturazione reali: AC-36 in attesa.
+  - [docs/QA_EVIDENCE_0.74.18_2026-12-10.md#Campagna prestazionale AC-36](../docs/QA_EVIDENCE_0.74.18_2026-12-10.md)
+- `PERF-03/error_rate` — Tasso errori e saturazione misurati e riproducibili. Zero errori e timeout sui 245.326 campioni validi dei plateau; 0 HTTP 5xx nell’intero run. Nessuna violazione nelle sonde d’integrità. Saturazione non cercata.
   - [docs/PERF03_RESPONSE_BUDGET_1.0.0.md#Dati di ingresso](../docs/PERF03_RESPONSE_BUDGET_1.0.0.md)
   - [docs/PERF03_EVIDENCE_TEMPLATE.json#saturation](../docs/PERF03_EVIDENCE_TEMPLATE.json)
   - [tools/perf03_report.py#def errors](../tools/perf03_report.py)
   - [tests/perf03-report.py#1/100 valid requests](../tests/perf03-report.py)
+  - [docs/QA_EVIDENCE_0.74.18_2026-12-10.md#Campagna prestazionale AC-36](../docs/QA_EVIDENCE_0.74.18_2026-12-10.md)
 - `PERF-04/paginated_queries` — Liste roster/dashboard con filtraggio e paginazione. Roster e storico usano paginazione/filtri. La dashboard raggruppa la proiezione dei nomi docente per lingua, evita i ritratti Contatti non visualizzati e calcola i contatori con query owner-scoped senza join alla presentazione. ACL corrente e snapshot verificati nella regressione Joomla.
   - [component/administrator/src/Application/DashboardService.php#One bounded lookup per language](../component/administrator/src/Application/DashboardService.php)
   - [component/administrator/src/Application/TeacherProfiles.php#visibleNamesByVersion](../component/administrator/src/Application/TeacherProfiles.php)
@@ -1049,10 +1055,11 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/PERF01_ENVIRONMENT_TEMPLATE.json#candidate_commit](../docs/PERF01_ENVIRONMENT_TEMPLATE.json)
   - [docs/PERF10_OBSERVATIONS_TEMPLATE.json#instrumentation](../docs/PERF10_OBSERVATIONS_TEMPLATE.json)
   - [docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md#AC-36: raccolta e osservazioni](../docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md)
-- `PERF-10/load_results` — Report ripetibile throughput, p95, tasso errori e saturazione. Assemblatore offline confronta campioni e contatori, produce throughput, percentili, errori, integrità e saturazione e separa errori, dati mancanti e fixture; non attesta un benchmark. Evidenze reali in AC-36.
+- `PERF-10/load_results` — Report ripetibile throughput, p95, tasso errori e saturazione. Verbale misurato e riproducibile AC-36 acquisito: ambiente isolato, quote, tempi HTTP, errori, integrità e contatori disponibili. Restano profilo hosting/CPU/RAM, misure freddo/caldo, arretrato e saturazione non strumentati in questa campagna; browser/provider distinti.
   - [tools/perf10_report.py#assemble](../tools/perf10_report.py)
   - [tests/perf10-report.py#offline report](../tests/perf10-report.py)
   - [docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md#Report offline](../docs/PERF09_10_FRONTEND_BENCHMARK_1.0.0.md)
+  - [docs/QA_EVIDENCE_0.74.18_2026-12-10.md#Campagna prestazionale AC-36](../docs/QA_EVIDENCE_0.74.18_2026-12-10.md)
 - `PERF-11/health_views` — Visibilità e correlazione incidenti task, code, storage, permessi senza PII. Solo contatori e stati consentiti, permessi correnti, lease e SMTP incerto distinti, percorsi verificati senza scritture, correlazione con ora/ID/esito nativi. Collaudi AC-36/73 separati.
   - [component/administrator/src/Infrastructure/OperationsHealth.php#counts](../component/administrator/src/Infrastructure/OperationsHealth.php)
   - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#diagnosticState](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
