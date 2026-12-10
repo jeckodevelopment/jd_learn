@@ -4,7 +4,7 @@ set -euo pipefail
 umask 077
 test "${JLMS_TEST_DISPOSABLE:-}" = 1
 test "${JLMS_TEST_DSN:-}" = 'mysql:host=db;dbname=jlms_perf;charset=utf8mb4'
-case "${PERF_MODE:-}" in smoke|campaign) ;; *) exit 1 ;; esac
+case "${PERF_MODE:-}" in smoke|diagnostic|campaign) ;; *) exit 1 ;; esac
 work="$PWD/.runtime/perf-lab"
 mkdir -p "$PWD/.runtime"
 mkdir "$work" "$work/joomla" "$PWD/.runtime/perf-evidence"

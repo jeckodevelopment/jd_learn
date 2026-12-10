@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reports", type=Path, required=True)
-    parser.add_argument("--mode", choices=("smoke", "campaign"), required=True)
+    parser.add_argument("--mode", choices=("smoke", "diagnostic", "campaign"), required=True)
     args = parser.parse_args()
     folder = args.reports
     model = runpy.run_path(str(ROOT / "tools/perf03_report.py"))
@@ -36,9 +36,19 @@ def main():
         report = model["evaluate"](template, handle)
     # This local PHP dev-server result cannot substitute for measured hosting and browser validation.
     report["environment_limit"] = "disposable local Joomla; PHP CLI workers; no live provider or hosting acceptance"
+    if args.mode == "diagnostic":
+        report["diagnostic_reached_targets"] = all(
+            template["plateaus"][phase]["continuous_seconds"] is not None
+            and template["plateaus"][phase]["continuous_seconds"] >= 120
+            and template["plateaus"][phase]["active_learners_min"] is not None
+            and template["plateaus"][phase]["active_learners_min"] >= target
+            for phase, target in (("sustained", 300), ("peak", 500))
+        )
     (folder / "response-report.json").write_text(json.dumps(report, indent=2) + "\n")
     if any(entry["findings"] for entry in template["integrity"].values()):
         return 2
+    if args.mode == "diagnostic" and not report["diagnostic_reached_targets"]:
+        return 3
     if args.mode == "campaign" and report["assessment"] != "within_budgets":
         return 3
     return 0

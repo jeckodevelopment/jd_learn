@@ -25,10 +25,21 @@ PROFILE = Path(__file__).resolve().parents[2] / "docs/PERF01_PROFILE_1.0.0.json"
 FIELDS = ("sample_id", "phase", "scope", "operation", "outcome", "duration_ms")
 ACTIONS = {"video": {"playback", "save", "close"}, "quiz": {"start", "save", "submit"}}
 MIX = {"video": 300, "quiz": 100, "browse": 75, "progress": 25}
+RECOVERY_DELAYS = (1, 2, 4)
 
 
 class CampaignError(RuntimeError):
     pass
+
+
+class IsolationError(CampaignError):
+    pass
+
+
+class RequestFailure(CampaignError):
+    def __init__(self, reason):
+        super().__init__(reason)
+        self.reason = reason
 
 
 class AuthorizationExposure(CampaignError):
@@ -39,13 +50,13 @@ def target(value, base=BASE + "/"):
     """Never follow a redirect, action, URL or proxy outside the loopback lab."""
     parsed = urlsplit(urljoin(base, value))
     if (parsed.scheme, parsed.netloc) != ("http", "127.0.0.1:8093") or parsed.username or parsed.fragment:
-        raise CampaignError("Unexpected destination outside disposable Joomla")
+        raise IsolationError("Unexpected destination outside disposable Joomla")
     # Joomla running under the PHP CLI server can emit this duplicate route
     # in native form actions. Normalize only that exact local alias.
     if parsed.path == "/index.php/index.php":
         parsed = parsed._replace(path="/index.php")
     if parsed.path not in ("", "/", "/index.php"):
-        raise CampaignError("Only native frontend routes are permitted")
+        raise IsolationError("Only native frontend routes are permitted")
     return parsed.geturl()
 
 
@@ -92,12 +103,16 @@ def phases(mode):
     rows = json.loads(PROFILE.read_text())["phases"]
     if mode == "smoke":
         return [{"id": "ramp_to_sustained", "from": 4, "to": 4, "seconds": 15}]
-    if mode != "campaign":
+    if mode not in ("diagnostic", "campaign"):
         raise CampaignError("Unknown workload mode")
     safe = [dict(p) for p in rows if not p.get("exploratory")]
     safe[-1]["from"] = 500
     if [(p["to"], p["seconds"]) for p in safe if p["id"] in {"sustained", "peak"}] != [(300, 3600), (500, 600)]:
         raise CampaignError("Unapproved campaign profile")
+    if mode == "diagnostic":
+        diagnostic_seconds = {"sustained": 120, "peak": 120, "controlled_recovery": 60}
+        for phase in safe:
+            phase["seconds"] = diagnostic_seconds.get(phase["id"], phase["seconds"])
     return safe
 
 
@@ -108,10 +123,10 @@ def load_actors(path, mode):
             or data["mode"] != mode or os.environ.get("JLMS_TEST_DISPOSABLE") != "1"):
         raise CampaignError("Fixture not bound to this manual isolated run")
     actors = data["actors"]
-    expected = MIX if mode == "campaign" else dict.fromkeys(MIX, 1)
+    expected = dict.fromkeys(MIX, 1) if mode == "smoke" else MIX
     if Counter(a["activity"] for a in actors) != expected or len({a["user"] for a in actors}) != len(actors):
         raise CampaignError("Incorrect cohort mix or duplicate synthetic accounts")
-    if mode == "campaign" and (data["registered"], data["enrollments"]) != (10000, 100000):
+    if mode != "smoke" and (data["registered"], data["enrollments"]) != (10000, 100000):
         raise CampaignError("The full cohort requires the declared Joomla fixture")
     return data
 
@@ -153,6 +168,7 @@ class Student:
         self.logged_in = False
         self.cycles = 0
         self.failed = False
+        self.recovering = False
         self.proof = {"quiz": 0, "video": False, "certificate": False}
 
     def request(self, path, operation="other", fields=None, marker=None, json_request=False, binary_prefix=None,
@@ -171,19 +187,19 @@ class Student:
                     raise AuthorizationExposure("Unexpected successful authorization response")
                 payload = response.read(2_000_001)
                 if len(payload) > 2_000_000 or response.status != 200:
-                    raise CampaignError("Unexpected frontend response")
+                    raise RequestFailure("response_contract")
                 if binary_prefix is not None:
                     if not payload.startswith(binary_prefix):
-                        raise CampaignError("Unexpected protected file response")
+                        raise RequestFailure("file_contract")
                     result = "ok"
                     return None
                 body = payload.decode()
             if marker and marker not in body:
-                raise CampaignError("Expected protected Joomla view or form missing")
+                raise RequestFailure("missing_expected_view")
             if json_request:
                 value = json.loads(body)
                 if value.get("success") is not True:
-                    raise CampaignError("Native mutation did not succeed")
+                    raise RequestFailure("mutation_rejected")
                 body = value["data"]
             result = "ok"
             return body
@@ -196,11 +212,11 @@ class Student:
                     raise AuthorizationExposure("Unexpected content in denied response")
                 result = "expected_denial"
                 return True
-            raise CampaignError("Unexpected HTTP status") from None
+            raise RequestFailure(f"http_{exc.code}") from None
         except (TimeoutError, URLError) as exc:
             if isinstance(exc, TimeoutError) or isinstance(getattr(exc, "reason", None), TimeoutError):
                 result = "timeout"
-            raise CampaignError("Joomla request failed") from None
+            raise RequestFailure("timeout" if result == "timeout" else "transport") from None
         finally:
             self.recorder.record(phase, operation, result, round((time.monotonic() - since) * 1000))
 
@@ -286,38 +302,68 @@ class Student:
         self.proof["certificate"] = True
 
 
-async def study(student, password, enabled, stop, smoke):
+async def study(student, password, enabled, stop, smoke, note):
     async def perform(function, *args):
         return await asyncio.get_running_loop().run_in_executor(None, function, *args)
 
     rng = random.Random(student.spec["user"])
-    try:
-        if not smoke:
-            await asyncio.sleep(student.spec["start_offset_s"] / 2)
-        while not stop.is_set():
-            if not enabled.is_set():
-                await asyncio.sleep(0.25)
-                continue
+    kind = student.spec["activity"]
+    started = False
+    consecutive = 0
+    if not smoke:
+        await asyncio.sleep(student.spec["start_offset_s"] / 2)
+    while not stop.is_set():
+        if not enabled.is_set():
+            await asyncio.sleep(0.25)
+            continue
+        stage = "login"
+        try:
             if not student.logged_in:
                 await perform(student.login, password)
-            kind = student.spec["activity"]
+                if not started:
+                    note("entered", kind, stage)
+                    started = True
+            stage = f"{kind}_begin"
             think = rng.randint(student.spec["think_min_s"], student.spec["think_max_s"])
             if kind in {"video", "quiz"}:
                 context = await perform(student.begin_video if kind == "video" else student.begin_quiz)
                 await asyncio.sleep(1.2 if smoke else think)
                 if stop.is_set():
                     break
+                stage = f"{kind}_save"
                 await perform(student.save_video if kind == "video" else student.save_quiz, context)
             else:
+                stage = kind
                 await perform(student.browse if kind == "browse" else student.complete)
             student.cycles += 1
+            if consecutive:
+                student.recovering = False
+                note("recovered", kind, stage)
+                consecutive = 0
             if smoke:
                 return
             await asyncio.sleep(0.5 if kind in {"video", "quiz"} else think)
-    except (CampaignError, OSError, ValueError, KeyError, TypeError, StopIteration):
-        # No URL, HTML, username, token or response is printed.
-        student.logged_in = False
-        student.failed = not stop.is_set()
+        except (IsolationError, AuthorizationExposure):
+            note("safety_stop", kind, stage)
+            student.failed = True
+            stop.set()
+            return
+        except (CampaignError, OSError, ValueError, KeyError, TypeError, StopIteration) as exc:
+            if stop.is_set():
+                return
+            reason = exc.reason if isinstance(exc, RequestFailure) else "scenario_contract"
+            note("error", kind, stage, reason)
+            # Do not replay a failed request or count this actor as active during recovery.
+            # Only transport/server failures are eligible for a fresh scenario cycle.
+            retryable = reason in ("timeout", "transport") or reason.startswith("http_5")
+            if smoke or not retryable or consecutive == len(RECOVERY_DELAYS):
+                note("exited", kind, stage, reason)
+                student.failed = True
+                return
+            student.recovering = True
+            note("recovery", kind, stage, reason)
+            await asyncio.sleep(RECOVERY_DELAYS[consecutive] + rng.random())
+            consecutive += 1
 
 
 async def run(data, mode, samples, observations, proofs):
@@ -332,7 +378,12 @@ async def run(data, mode, samples, observations, proofs):
     enabled = [asyncio.Event() for _ in students]
     loop = asyncio.get_running_loop()
     loop.set_default_executor(ThreadPoolExecutor(max_workers=48))
-    tasks = [asyncio.create_task(study(s, password, flag, recorder.stop, smoke))
+    lifecycle = Counter()
+
+    def note(event, flow, stage, reason=None):
+        lifecycle[current, event, flow, stage, reason] += 1
+
+    tasks = [asyncio.create_task(study(s, password, flag, recorder.stop, smoke, note))
              for s, flag in zip(students, enabled)]
     summary = {}
     auth = {"checked": 0, "findings": 0}
@@ -363,31 +414,47 @@ async def run(data, mode, samples, observations, proofs):
                 count = round(phase["from"] + (phase["to"] - phase["from"]) * ratio)
                 for index, flag in enumerate(enabled):
                     (flag.set if index < count else flag.clear)()
-                active_now = sum(s.logged_in and not task.done() and i < count
+                active_now = sum(s.logged_in and not s.recovering and not task.done() and i < count
                                  for i, (s, task) in enumerate(zip(students, tasks)))
                 observed.append(active_now)
                 if smoke and all(t.done() for t in tasks):
                     break
                 await asyncio.sleep(0.5 if smoke else 1)
             elapsed = int(time.monotonic() - start)
-            summary[current] = {"observed_active_min": min(observed, default=0), "seconds_observed": elapsed}
+            summary[current] = {
+                "seconds_observed": elapsed,
+                "observed_active_min": min(observed, default=0),
+                "observed_active_max": max(observed, default=0),
+                "observed_active_start": observed[0] if observed else 0,
+                "observed_active_end": observed[-1] if observed else 0,
+                "active_samples": len(observed),
+            }
             if recorder.stop.is_set():
                 break
     finally:
         recorder.stop.set()
-        await asyncio.gather(*tasks, return_exceptions=True)
+        outcomes = await asyncio.gather(*tasks, return_exceptions=True)
+        for student, outcome in zip(students, outcomes):
+            if isinstance(outcome, BaseException):
+                student.failed = True
+                note("exited", student.spec["activity"], "worker", "internal_error")
     total = sum(s.cycles for s in students)
     restartable = dict(Counter(s.spec["activity"] for s in students if s.cycles))
     observations.write_text(json.dumps({
-        "source": "synthetic_smoke" if smoke else "disposable_benchmark",
+        "source": {"smoke": "synthetic_smoke", "diagnostic": "disposable_diagnostic",
+                   "campaign": "disposable_benchmark"}[mode],
         "manual_acceptance": "not_asserted", "registered_students": data["registered"],
         "enrollments": data["enrollments"], "observations": summary,
         "requests_in_flight_peak": dict(recorder.in_flight), "completed_cycles": total,
         "actors_completed_by_flow": restartable,
         "backend_request_count": recorder.count, "cross_user_exposure": auth,
+        "actor_lifecycle": [
+            {"phase": phase, "event": event, "flow": flow, "stage": stage, "reason": reason, "count": count}
+            for (phase, event, flow, stage, reason), count in lifecycle.items()
+        ],
     }, indent=2) + "\n")
     proofs.write_text(json.dumps({s.enrollment: s.proof for s in students}) + "\n")
-    return 0 if (not auth["findings"] and not any(s.failed for s in students) and (
+    return 0 if (auth["checked"] and not auth["findings"] and not any(s.failed for s in students) and (
         total == 4 if smoke else len(summary) == len(phases_to_run) and all(s.cycles > 0 for s in students)
     )) else 2
 
@@ -395,7 +462,7 @@ async def run(data, mode, samples, observations, proofs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
-    parser.add_argument("--mode", choices=("smoke", "campaign"), required=True)
+    parser.add_argument("--mode", choices=("smoke", "diagnostic", "campaign"), required=True)
     args = parser.parse_args()
     try:
         data = load_actors(args.work / "actors.json", args.mode)
