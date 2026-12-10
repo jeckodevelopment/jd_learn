@@ -8,6 +8,8 @@ Questa guida descrive le **funzioni implementate**, non opzioni pianificate. Fon
 
 In aula lo studente riceve soltanto feedback funzionale: gli stati ordinari di avvio e salvataggio non generano messaggi persistenti e gli errori tecnici del provider non sono esposti. La classificazione degli adapter rimane separata dall’interfaccia pubblica; per le verifiche tecniche usare la diagnostica amministrativa e le guide specifiche.
 
+Se YouTube rimane in caricamento per almeno 15 secondi, l’aula mostra «Riprova il video». La ripresa è su richiesta dello studente: niente tentativi automatici né modifica alla soglia o ai progressi già confermati. Nel collaudo provare sia il recupero del caricamento sia la riproduzione continua; uscire e riaprire dopo la soglia per distinguere il salvataggio effettivo dal messaggio a schermo.
+
 Gli adapter normalizzano gli eventi ma non determinano il traffico di salvataggio: il componente raggruppa i campioni, applica una cadenza nominale configurabile (15–30 s), limita gli invii ravvicinati e ritenta lo stesso batch senza delegare crediti al provider. La [prova PERF-05](PERF05_SAVE_CADENCE_1.0.0.md) distingue regressioni simulate da collaudo con SDK reali.
 
 
