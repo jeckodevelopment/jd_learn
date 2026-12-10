@@ -7,6 +7,7 @@ from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 import csv
 from html.parser import HTMLParser
+from http.client import HTTPException
 from http.cookiejar import CookieJar
 import json
 import os
@@ -16,7 +17,7 @@ import re
 import threading
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urljoin, urlsplit
+from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from urllib.request import build_opener, HTTPCookieProcessor, HTTPRedirectHandler, ProxyHandler
 import uuid
 
@@ -131,6 +132,38 @@ def load_actors(path, mode):
     return data
 
 
+def error_reference(response):
+    """Use only the server-generated token; never keep error text or payloads."""
+    token = response.headers.get("X-JLMS-Request-Id", "")
+    if re.fullmatch(r"[a-f0-9]{16}", token):
+        return token
+    if response.headers.get_content_type() == "application/json":
+        try:
+            raw = response.read(4097)
+            if len(raw) > 4096:
+                return None
+            body = json.loads(raw)
+            if isinstance(body, dict) and isinstance(body.get("data"), dict):
+                token = body["data"].get("request_id")
+                if isinstance(token, str) and re.fullmatch(r"[a-f0-9]{16}", token):
+                    return token
+        except (ValueError, OSError, HTTPException):
+            pass
+    return None
+
+
+def error_route(url):
+    query = parse_qs(urlsplit(url).query)
+    if query.get("option") != ["com_jlms"]:
+        return "other"
+    task = query.get("task", [""])[0]
+    group, _, action = task.partition(".")
+    if action in ACTIONS.get(group, ()):
+        return task
+    view = query.get("view", [""])[0]
+    return view if view in ("classroom", "quiz", "courses") else "other"
+
+
 class Recorder:
     def __init__(self, stream, phase_at):
         self.writer = csv.writer(stream)
@@ -140,6 +173,7 @@ class Recorder:
         self.pending = 0
         self.in_flight = Counter()
         self.failures = deque(maxlen=200)
+        self.server_errors = []
         self.lock = threading.Lock()
         self.stop = threading.Event()
 
@@ -148,11 +182,14 @@ class Recorder:
             self.pending += 1
             self.in_flight[phase] = max(self.in_flight[phase], self.pending)
 
-    def record(self, phase, op, success, elapsed):
+    def record(self, phase, op, success, elapsed, server_error=None):
         with self.lock:
             self.count += 1
             self.pending -= 1
-            self.writer.writerow((f"s{self.count}", phase, "backend", op, success, elapsed))
+            sample = f"s{self.count}"
+            self.writer.writerow((sample, phase, "backend", op, success, elapsed))
+            if server_error is not None:
+                self.server_errors.append({"sample": sample, "phase": phase, **server_error})
             self.failures.append(success not in ("ok", "expected_denial"))
             if len(self.failures) >= 30 and sum(self.failures) * 10 >= len(self.failures):
                 self.stop.set()
@@ -179,6 +216,7 @@ class Student:
         url = target(path)
         since = time.monotonic()
         result = "unexpected_error"
+        server_error = None
         self.recorder.begin(phase)
         try:
             with self.opener.open(url, None if fields is None else urlencode(fields).encode(), timeout=12) as response:
@@ -212,13 +250,15 @@ class Student:
                     raise AuthorizationExposure("Unexpected content in denied response")
                 result = "expected_denial"
                 return True
+            if 500 <= exc.code <= 599:
+                server_error = {"status": exc.code, "route": error_route(url), "reference": error_reference(exc)}
             raise RequestFailure(f"http_{exc.code}") from None
         except (TimeoutError, URLError) as exc:
             if isinstance(exc, TimeoutError) or isinstance(getattr(exc, "reason", None), TimeoutError):
                 result = "timeout"
             raise RequestFailure("timeout" if result == "timeout" else "transport") from None
         finally:
-            self.recorder.record(phase, operation, result, round((time.monotonic() - since) * 1000))
+            self.recorder.record(phase, operation, result, round((time.monotonic() - since) * 1000), server_error)
 
     def login(self, password):
         body = self.request("/index.php?option=com_users&view=login")
@@ -366,7 +406,7 @@ async def study(student, password, enabled, stop, smoke, note):
             consecutive += 1
 
 
-async def run(data, mode, samples, observations, proofs):
+async def run(data, mode, samples, observations, proofs, private_errors):
     smoke = mode == "smoke"
     phases_to_run = phases(mode)
     password = os.environ.get("JLMS_PERF_PASSWORD", "")
@@ -454,6 +494,7 @@ async def run(data, mode, samples, observations, proofs):
         ],
     }, indent=2) + "\n")
     proofs.write_text(json.dumps({s.enrollment: s.proof for s in students}) + "\n")
+    private_errors.write_text(json.dumps(recorder.server_errors) + "\n")
     return 0 if (auth["checked"] and not auth["findings"] and not any(s.failed for s in students) and (
         total == 4 if smoke else len(summary) == len(phases_to_run) and all(s.cycles > 0 for s in students)
     )) else 2
@@ -471,7 +512,7 @@ def main():
             raise CampaignError("Local environment marker mismatch")
         with (args.work / "samples.csv").open("x", encoding="utf-8", newline="") as stream:
             return asyncio.run(run(data, args.mode, stream, args.work / "observations.json",
-                                   args.work / "private-proofs.json"))
+                                   args.work / "private-proofs.json", args.work / "private-http-errors.json"))
     except (OSError, ValueError, KeyError, TypeError, CampaignError):
         parser.exit(1, "Performance harness refused invalid or non-isolated setup\n")
 

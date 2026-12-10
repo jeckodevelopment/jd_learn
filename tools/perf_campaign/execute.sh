@@ -23,6 +23,10 @@ python3 tools/perf_campaign/run.py --work "$work" --mode "$PERF_MODE" || status=
 for name in samples.csv observations.json candidate-sha package-sha256; do
   if test -f "$work/$name"; then cp "$work/$name" "$report/$name"; fi
 done
+if test -f "$work/private-http-errors.json"; then
+  python3 tools/perf_campaign/error_report.py "$work/private-http-errors.json" \
+    "$work/private-logs/custom-logging.php" "$report/http-5xx-diagnostics.json"
+fi
 php tools/perf_campaign/audit.php "$work" > "$report/database-integrity.json"
 if test -f "$report/observations.json"; then
   python3 tools/perf_campaign/summarize.py --reports "$report" --mode "$PERF_MODE"
