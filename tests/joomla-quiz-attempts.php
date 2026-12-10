@@ -873,12 +873,27 @@ if (!$concurrentUser->bind($userData) || !$concurrentUser->save()) {
 $concurrentUser = new NativeUser((int)$concurrentUser->id);
 $concurrentEnrollment = $learning->start($concurrentUser, 'en-GB', $course, bin2hex(random_bytes(16)));
 $distinctUser = new NativeUser();
-$userData['name'] = 'CI Independent quiz';
-$userData['username'] = 'ciquizindependent';
-$userData['email'] = 'ciquizindependent@example.invalid';
-if (!$distinctUser->bind($userData) || !$distinctUser->save()) {
-    throw new \RuntimeException($distinctUser->getError());
+// Joomla bind() modifies submitted fields (including the password) by reference.
+$distinctData = [
+    'name' => 'CI Independent quiz',
+    'username' => 'ciquizindependent',
+    'email' => 'ciquizindependent@example.invalid',
+    'password' => 'Ci-only-Learner-Password-2026',
+    'password2' => 'Ci-only-Learner-Password-2026',
+    'groups' => [2, $group],
+    'block' => 0,
+    'activation' => '',
+];
+if (!$distinctUser->bind($distinctData)) {
+    throw new \RuntimeException('Independent quiz user bind failed: ' . (string)$distinctUser->getError());
 }
+if (!$distinctUser->save()) {
+    throw new \RuntimeException('Independent quiz user save failed: ' . (string)$distinctUser->getError());
+}
+attemptExpect(
+    (int)$distinctUser->id > 0 && (int)$distinctUser->id !== (int)$concurrentUser->id,
+    'quiz test uses two independent learner identities'
+);
 $distinctUser = new NativeUser((int)$distinctUser->id);
 $distinctEnrollment = $learning->start($distinctUser, 'en-GB', $course, bin2hex(random_bytes(16)));
 $f = ['course_id' => $course,'lesson_id' => $lesson,'practice_id' => $practice,'never_id' => $never
