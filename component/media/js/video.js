@@ -29,6 +29,7 @@ export class VideoLesson {
     this.youtubeEnded = false;
     this.youtubeBufferTimer = null;
     this.youtubeBufferWarning = false;
+    this.durationMismatch = false;
     this.youtubeRetry = null;
     this.rateSelect = root.querySelector('#jlms-video-speed');
     this.languageSelect = root.querySelector('#jlms-video-language');
@@ -95,7 +96,7 @@ export class VideoLesson {
     clearTimeout(this.youtubeBufferTimer);
     this.youtubeBufferTimer = null;
     if (this.youtubeBufferWarning && this.status?.textContent === this.config.labels.youtube_stalled) {
-      this.status.textContent = '';
+      this.status.textContent = this.durationMismatch ? this.config.labels.duration || this.config.labels.error : '';
     }
     this.youtubeBufferWarning = false;
     this.youtubeRetry?.remove();
@@ -112,7 +113,7 @@ export class VideoLesson {
     if (!this.status) return;
     // Routine playback and successful autosaves must not announce technical state.
     if (['ready', 'saved', 'saving'].includes(key)) {
-      if (this.youtubeBufferWarning) return;
+      if (this.youtubeBufferWarning || this.durationMismatch) return;
       if (!this.status.textContent || key !== 'saving') this.status.textContent = '';
       return;
     }
@@ -233,6 +234,7 @@ export class VideoLesson {
     if (!this.stopped || this.starting) return;
     if (!this.allowed()) { this.message(this.config.policy === 'click' ? 'policy' : 'consent'); return; }
     const generation = ++this.generation; this.starting = true;
+    this.durationMismatch = false;
     let failure = 'startup_request';
     this.message('loading');
     this.youtubeEnded = false;
@@ -297,7 +299,18 @@ export class VideoLesson {
       if (this.config.provider === 'youtube' && sample.duration_ms === 0) return;
       if (!Number.isInteger(sample.duration_ms) || sample.duration_ms < 1000 || sample.duration_ms > 28800000
         || Math.abs(sample.duration_ms - this.session.duration_ms) > Math.max(2000, Math.min(5000, Math.ceil(this.session.duration_ms / 100)))) {
-        this.message('duration'); await this.stop(false); return;
+        // Playback has already been authorised. Suspend credit, not the player.
+        // Leave the last valid duration and queued observations available for saving.
+        if (!this.durationMismatch && !this.youtubeBufferWarning) this.message('duration');
+        this.durationMismatch = true;
+        this.previous = null;
+        return;
+      }
+      if (this.durationMismatch) {
+        this.durationMismatch = false;
+        if (this.status?.textContent === this.config.labels.duration) this.message('ready');
+        // A fresh anchor prevents credit for the interval we could not validate.
+        type = 'seeked';
       }
       this.duration = sample.duration_ms;
       if (type === 'ratechange' && this.rateSelect) this.rateSelect.value = String(sample.rate_milli / 1000);

@@ -1,3 +1,8 @@
+## 0.74.18-dev — Riproduzione e controllo della durata video
+
+- Una durata rilevata incompatibile con quella pubblicata non rimuove più il player già autorizzato. JD Learn mostra un avviso e sospende l’accredito dei soli intervalli non verificabili; nessuna modifica a soglie, accesso o versioni pubblicate.
+- Se la durata torna compatibile, il tracciamento riparte da un nuovo riferimento senza attribuire credito per il tratto precedente. Test di regressione per l’avvio, l’avviso persistente e il recupero.
+
 ## 0.74.17-dev — Salvataggio video all’uscita e recupero YouTube
 
 - Uscendo subito dopo il video, JD Learn invia gli eventi già raccolti anche quando è ancora attiva la breve pausa tra due salvataggi. Sequenza, autorizzazioni e regola di completamento sono invariate.
