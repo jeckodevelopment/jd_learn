@@ -71,6 +71,15 @@ controlla gli esiti dichiarati dagli attori rispetto
 al database, i duplicati degli attestati osservati e almeno una separazione
 fra account; non certifica l'integrità di tutte le combinazioni.
 
+Per gli HTTP 5xx, `http-5xx-diagnostics.json` collega l'ID del campione del CSV
+alla rotta JD Learn, allo stato, al tipo di eccezione consentito e alla riga
+quando il log nativo del componente ha lo stesso riferimento. Il laboratorio
+abilita il log Joomla solo per la categoria `com_jlms`, in una cartella
+privata fuori dal sito e dall'artefatto. Il report espone anche i casi senza
+riferimento, senza log corrispondente o ambigui: non li attribuisce a PHP,
+al database o al componente per ipotesi. Il riferimento interno, i log, gli
+URL, i corpi HTTP, i messaggi d'eccezione e le query non vengono pubblicati.
+
 **GitHub misura il clone sul suo runner** (otto worker PHP CLI, database
 container e sonda sullo stesso job). Non dimostra la capacità dell'hosting
 Apache/LiteSpeed, la CDN o l'effettiva integrazione browser con i provider.

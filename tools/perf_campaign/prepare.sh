@@ -7,7 +7,7 @@ test "${JLMS_TEST_DSN:-}" = 'mysql:host=db;dbname=jlms_perf;charset=utf8mb4'
 case "${PERF_MODE:-}" in smoke|diagnostic|campaign) ;; *) exit 1 ;; esac
 work="$PWD/.runtime/perf-lab"
 mkdir -p "$PWD/.runtime"
-mkdir "$work" "$work/joomla" "$PWD/.runtime/perf-evidence"
+mkdir "$work" "$work/joomla" "$work/private-logs" "$PWD/.runtime/perf-evidence"
 export JLMS_PERF_NONCE="$(openssl rand -hex 16)"
 export JLMS_PERF_PASSWORD="$(openssl rand -hex 24)"
 printf '%s\n' "$JLMS_PERF_NONCE" > "$work/isolated-marker"
@@ -21,7 +21,7 @@ version=$(python3 -c 'import xml.etree.ElementTree as E; print(E.parse("packages
 php "$work/joomla/cli/joomla.php" extension:install --path="$PWD/dist/pkg_jlms-$version-dev.zip" --no-interaction
 php tests/secdev02-compat6-disabled.php "$work/joomla"
 chmod u+w "$work/joomla/configuration.php"
-python3 - "$work/joomla/configuration.php" <<'PY'
+python3 - "$work/joomla/configuration.php" "$work/private-logs" <<'PY'
 from pathlib import Path
 import re
 import sys
@@ -32,6 +32,16 @@ for key, value in (("sef", 0), ("sef_rewrite", 0), ("mailonline", 0), ("caching"
     s, count = re.subn(rf"(?m)^(\s*public \${key} = )[^;]+;", rf"\g<1>{value};", s)
     if count != 1:
         raise SystemExit(f"Missing disposable Joomla configuration field: {key}")
+# Enable only JD Learn error logs, in a directory outside both Joomla and the uploaded evidence.
+php_path = "'" + sys.argv[2].replace(chr(92), chr(92) * 2).replace("'", chr(92) + "'") + "'"
+logging = {"log_path": php_path, "log_categories": "'com_jlms'",
+           "log_category_mode": "0", "log_priorities": "['error']"}
+for key, value in logging.items():
+    s, count = re.subn(rf"(?m)^(\s*public \${key} = )[^;]+;", lambda m: m[1] + value + ";", s)
+    if count == 0:
+        s, count = re.subn(r"(?m)^}(?=\s*$)", lambda _: "    public $" + key + " = " + value + ";\n}", s)
+    if count != 1:
+        raise SystemExit(f"Cannot set disposable logging field: {key}")
 p.write_text(s)
 PY
 python3 tools/perf02_fixture.py --output "$work/fixture.sqlite"
