@@ -301,8 +301,11 @@ namespace {
     }
     // Links from all native screens must prefer the same profile menu, even when
     // the layout carries the originating Itemid explicitly.
-    foreach (['courses', 'course', 'category', 'categories', 'pathways', 'pathway',
-        'classroom', 'dashboard', 'mycourses', 'quiz', 'teacheredit'] as $originView) {
+    $origins = [
+        'courses', 'course', 'category', 'categories', 'pathways', 'pathway',
+        'classroom', 'dashboard', 'mycourses', 'quiz', 'teacheredit',
+    ];
+    foreach ($origins as $originView) {
         $origin = (object) [
             'id' => 34, 'component' => 'com_jlms', 'access' => 2, 'language' => 'en-GB',
             'query' => ['view' => $originView, 'id' => 42],
