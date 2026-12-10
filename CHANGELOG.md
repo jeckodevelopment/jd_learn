@@ -1,4 +1,6 @@
-## 0.74.16-dev — Conferma manuale dalla pagina della lezione
+## 0.74.16-dev — Conferma manuale e link ai profili docenti
+
+- I link al docente da catalogo, scheda corso e altre viste preferiscono la voce di menu del profilo corrispondente; se non è disponibile o accessibile, conservano il contesto di origine.
 
 - I moduli di completamento manuale inviano alla rotta dell’aula e tornano alla stessa lezione; il POST non usa più la scheda pubblica del corso. Regole di completamento, token e autorizzazioni invariati.
 - Aggiunta una prova HTTP con una voce di menu corso e URL SEF per verificare il reindirizzamento e la pagina di destinazione.

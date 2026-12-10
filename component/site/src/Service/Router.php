@@ -119,15 +119,14 @@ final class Router extends RouterView
             ? $this->menu->getItem((int) $query['Itemid'])
             : null;
 
-        // Keep a valid origin except for teacher cards from the directory:
-        // their exact profile menu, if accessible, is the intended destination.
+        // A teacher link prefers its exact dedicated menu regardless of where it was rendered.
         if (!$this->isContextMenuForQuery($item, $language, $target, $contextQuery)) {
             unset($query['Itemid']);
             $item = $this->menu->getActive();
         }
         $origin = $this->isContextMenuForQuery($item, $language, $target, $contextQuery) ? $item : null;
-        $teacherFromDirectory = $target === 'teacher' && ($origin->query['view'] ?? '') === 'teachers';
-        if ($origin !== null && !$teacherFromDirectory) {
+        $preferTeacherMenu = $target === 'teacher' && !$this->matchesMenuView($origin, $contextQuery);
+        if ($origin !== null && !$preferTeacherMenu) {
             $query['Itemid'] = (int) $origin->id;
 
             return $query;
