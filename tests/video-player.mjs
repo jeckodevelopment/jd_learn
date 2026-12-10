@@ -71,17 +71,46 @@ lesson.session = {session_id:'youtube-test', source_revision:1, duration_ms:1000
 lesson.stopped = false;
 lesson.tracking = true;
 lesson.queue = [];
-let duration = 0;
-lesson.player = {sample: async () => ({position_ms:0, duration_ms:duration, rate_milli:1000, playing:false})};
+let duration = 0, positionDuringMismatch = 0, mismatchPlayerDestroyed = 0;
+lesson.config.labels.duration = 'Duration mismatch; progress cannot be saved';
+const mismatchPlayer = {
+  sample: async () => ({
+    position_ms:positionDuringMismatch, duration_ms:duration, rate_milli:1000, playing:true
+  }),
+  destroy(){mismatchPlayerDestroyed++;}
+};
+lesson.player = mismatchPlayer;
 await lesson.record('seeked');
 assert.equal(lesson.stopped, false);
-assert.equal(lesson.queue.length, 0);
+assert.equal(lesson.queue.length, 0, 'uninitialised YouTube metadata still waits quietly');
+duration = 20000;
+await lesson.record('seeked');
+assert.equal(lesson.stopped, false, 'mismatched duration at startup cannot remove the player');
+assert.equal(lesson.player, mismatchPlayer);
+assert.equal(mismatchPlayerDestroyed, 0);
+assert.deepEqual(lesson.queue, [], 'an invalid sample never reaches the save queue');
+lesson.message('ready');
+assert.equal(elements['#jlms-player-status'].textContent, lesson.config.labels.duration);
 duration = 10000;
 await lesson.record('play');
 assert.equal(lesson.queue.length, 1);
+assert.equal(lesson.queue[0].type, 'seeked', 'the first valid sample only establishes an anchor');
+const validBeforeGap = lesson.queue[0];
 duration = 20000;
+positionDuringMismatch = 4000;
 await lesson.record('position');
-assert.equal(lesson.stopped, true);
+assert.equal(lesson.stopped, false);
+assert.deepEqual(lesson.queue, [validBeforeGap], 'preserve already validated observations');
+assert.equal(lesson.duration, 10000, 'do not change the duration used by valid queued observations');
+lesson.message('saved');
+assert.equal(elements['#jlms-player-status'].textContent, lesson.config.labels.duration);
+duration = 10000;
+positionDuringMismatch = 6000;
+await lesson.record('position');
+assert.equal(lesson.queue[1].type, 'seeked', 'resume without granting credit for the untracked gap');
+assert.equal(lesson.queue[1].position_ms, 6000);
+assert.equal(elements['#jlms-player-status'].textContent, '');
+assert.equal(mismatchPlayerDestroyed, 0);
 lesson.session = null;
 lesson.queue = [];
 await lesson.destroy();assert.equal(listeners.size,0);

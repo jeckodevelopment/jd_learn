@@ -45,6 +45,8 @@ La directory `docs/examples/video-provider-contract/` contiene `ExampleProvider.
 
 Verifiche dell'esempio: `php tests/provider-contract-example.php` testa registrazione lazy, matching della chiave e rifiuto di chiavi duplicate o major version errate. Per test del nuovo provider vero aggiungere prove server, JavaScript browser e collaudo Joomla. Nessun provider esterno è certificato dalla presenza di questa guida.
 
+Quando la durata rilevata dal player non è compatibile con quella pubblicata, lo studente può comunque vedere il video autorizzato. La copertura nuova non si registra finché i metadati non sono verificabili. In caso di discordanza persistente, verificare la sorgente e usare «Rileva automaticamente» nella bozza; pubblicare la correzione senza alterare le versioni già assegnate. La soglia di visione decide il completamento, non l’avvio del player.
+
 ## Indice delle guide e dei contratti PBASE-03
 
 | Provider incluso | Guida distribuita nel plugin | Prove automatiche di riferimento |
