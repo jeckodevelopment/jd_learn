@@ -8,17 +8,19 @@ VIEW = (ROOT / "component/site/src/View/Classroom/HtmlView.php").read_text()
 CSS = (ROOT / "component/media/css/site.css").read_text()
 for path, source in (("lesson", LESSON), ("audio", AUDIO)):
     for pattern in ("dataset.state", "'alert'", "'status'",
-                     "'assertive'", "'polite'",
-                    "5000", "clearTimeout", "textContent = ''"):
+                     "'assertive'", "'polite'", "clearTimeout"):
         assert pattern in source, (path, pattern)
-    assert ("status.dataset.state === 'saved'" in source or "feedbackState === 'saved'" in source)
+    if path == "audio":
+        assert "feedbackState === 'saved'" in source and "5000" in source and "textContent = ''" in source
     assert ("setAttribute('role'," in source or "setAttribute?.('role'," in source)
     assert ("setAttribute('aria-live'," in source or "setAttribute?.('aria-live'," in source)
     assert "state === 'error'" in LESSON if path == 'lesson' else "key === 'error'" in AUDIO
 assert "send(0).then(" in LESSON and "send(1)" in LESSON
 assert "config.idempotencyKey" in LESSON
-assert "'quietStart' => $this->item['lesson']->kind === 'video'" in VIEW
-assert "if (!quietStart)" in LESSON and "'alert-danger'" in LESSON
+assert "quietStart" not in VIEW and "quietStart" not in LESSON
+assert "config.labels?.started" not in LESSON and "'alert-danger'" in LESSON
+assert LESSON.count("feedback(config.labels?.pending") == 1
+assert LESSON.index("form.addEventListener('submit'") < LESSON.index("feedback(config.labels?.pending")
 assert "if (feedbackState !== 'error') setStatus('saving')" in AUDIO
 assert "if (value === lastSent) return;" in AUDIO
 assert AUDIO.index("if (value === lastSent) return;") < AUDIO.index("setStatus('saving')")

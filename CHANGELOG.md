@@ -1,4 +1,6 @@
-## 0.74.16-dev — Conferma manuale e link ai profili docenti
+## 0.74.16-dev — Aula e link ai profili docenti
+
+- L’apertura automatica di una lezione non mostra conferme di routine. Registra comunque l’avvio e segnala eventuali errori.
 
 - I link al docente da catalogo, scheda corso e altre viste preferiscono la voce di menu del profilo corrispondente; se non è disponibile o accessibile, conservano il contesto di origine.
 

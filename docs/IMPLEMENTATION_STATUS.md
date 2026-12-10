@@ -1,4 +1,4 @@
-**CORE-13 / SCR-06 — 0.74.16-dev:** i link al docente da ogni vista preferiscono il menu del profilo corrispondente, se accessibile; i video non mostrano conferme di avvio in assenza di errori. Conferma manuale solo per la regola editoriale esplicita; il relativo modulo invia alla pagina dell’aula, non alla scheda del corso.
+**CORE-13 / SCR-06 — 0.74.16-dev:** i link al docente da ogni vista preferiscono il menu del profilo corrispondente, se accessibile; nessun tipo di lezione mostra conferme di routine all’apertura; gli errori restano visibili. Conferma manuale solo per la regola editoriale esplicita; il relativo modulo invia alla pagina dell’aula, non alla scheda del corso.
 
 **PRO-06 — 0.74.14-dev:** i quiz mantengono la serializzazione per iscrizione e per tentativo senza bloccare intervalli di chiavi durante le letture. Prove mirate e diagnostica AC-36 restano distinte.
 
