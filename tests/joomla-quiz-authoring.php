@@ -137,7 +137,7 @@ if (($argv[2] ?? "") === "retained") {
 // Exercise the installed component options through Joomla's native Form filter.
 $rulesForm = new \Joomla\CMS\Form\Form('jlms.ci.component.permissions');
 $rulesPath = $root . '/administrator/components/com_jlms/';
-quizExpect($rulesForm->loadFile($rulesPath . 'config.xml'), 'component options load as a Joomla form');
+quizExpect($rulesForm->loadFile($rulesPath . 'config.xml', true, '/config'), 'component options load as a Joomla form');
 $filtered = $rulesForm->filter([
     'rules' => [
         'core.manage' => [1 => '', 6 => '1'],
