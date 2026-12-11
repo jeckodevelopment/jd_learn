@@ -57,3 +57,19 @@ Non eseguiti: sospensione con quiz aperto, scadenze o cambi di gruppo, duplicazi
 La copia indipendente parte non pubblicata. Il form respinge la copia senza risposta corretta con HTTP 422 e non modifica il dato salvato; una modifica valida crea una nuova revisione. Nel cestino, la copia può essere ripristinata in bozza ed eliminata definitivamente dopo nuova cestinazione. La domanda in uso può essere cestinata e ripristinata, ma l’azione **Delete** è disabilitata. Dopo modifica e cestinazione dell’originale, un tentativo già concluso mostra ancora il testo, la spiegazione e il punteggio della revisione originaria. Al termine è stata ripubblicata la domanda in uso.
 
 **Resta da provare:** azione di eliminazione con operatore amministrativo dotato di accesso alla banca ma privo di `core.delete`. In inglese due etichette del cestino mostrano chiavi non tradotte: [#1395](https://github.com/jeckodevelopment/jd_learn/issues/1395). QUI-02 resta parziale.
+
+## Accettazione ISC-08 nel perimetro 1.0.0
+
+| Criterio inventario | Esito manuale | Evidenza |
+| --- | --- | --- |
+| single_access | Superato | Un solo livello Joomla **Registered** governa l'accesso didattico, separato dalla scheda pubblica. L'ospite vede **Sign in to start** ma non entra nell'aula; l’account Registered può iscriversi esplicitamente. |
+| lesson_scope | Superato | L’anteprima è abilitata per la versione e per una sola lezione testuale: ospite e utente Registered non iscritto vedono esclusivamente l’anteprima in sola lettura; elenco iscrizioni vuoto e nessuna azione didattica. Dopo iscrizione l’aula parte da 0%. Una seconda lezione obbligatoria con apertura un giorno dopo l’iscrizione resta bloccata. Completata la prima, il registro mostra **In progress · 50%**, senza completamento anticipato. L’URL dell’aula, riaperto da ospite, risponde 401. |
+| mixed_pathways | Superato | Nel percorso ad accesso misto già collaudato, l’ospite vede un segnaposto senza titolo o link del corso riservato. L’utente Registered vede i corsi consentiti, ma l'associazione al percorso non lo iscrive né concede ulteriore accesso. |
+
+Esiti AC-60/79 applicati al perimetro di ISC-08. Nessuna prova di rilascio temporale oltre il primo giorno, riapertura di finestre o accesso a materiali di altri provider. Il denominatore con lezione futura costituisce un’evidenza puntuale anche per PRO-02, non una sua accettazione integrale.
+
+## QUI-02: esecuzione del caso ACL con operatore limitato
+
+L’amministratore vede **Delete** attivo per una domanda di prova non collegata, già nel cestino. Per un gruppo dedicato sotto **Manager** sono impostati **Access Administration Interface: Allowed**, **Manage quizzes: Allowed** e **Delete: Denied**. Dopo il salvataggio, i primi due valori restano visualizzati come **Allowed**, ma il permesso effettivo è **Not Allowed (Locked)**. L’utente sintetico è autenticato nel backend sotto la propria identità; l’apertura di **Question bank** restituisce **403**, prima di raggiungere la riga della domanda.
+
+Il caso ACL è **bloccato** ([#1397](https://github.com/jeckodevelopment/jd_learn/issues/1397)), non superato: non è stato possibile verificare un ruolo che entri in banca senza diritto di eliminazione. Non sono state tentate richieste non esposte dall’interfaccia. La sessione amministratore è stata ripristinata.

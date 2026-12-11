@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 40,
       "requirements_not_run": 194,
-      "requirements_partial": 39,
-      "requirements_passed": 1,
+      "requirements_partial": 38,
+      "requirements_passed": 2,
       "requirements_failed": 0,
       "coverage_percent": 17.09,
-      "fully_accepted_percent": 0.43
+      "fully_accepted_percent": 0.85
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -108,6 +108,23 @@
         "progress",
         "visibility",
         "frontend"
+      ],
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      }
+    },
+    "ISC-08": {
+      "report": "docs/QA_EVIDENCE_0.74.18_2026-12-11.md",
+      "evidence_case": "QA-ACCESS-07418-ISC08-FULL",
+      "tested_at": "2026-12-11",
+      "scope": "1.0.0",
+      "criteria": [
+        "single_access",
+        "lesson_scope",
+        "mixed_pathways"
       ],
       "build": {
         "version": "0.74.18-dev",

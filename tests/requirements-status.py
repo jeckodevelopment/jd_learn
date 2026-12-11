@@ -61,7 +61,7 @@ class Reconciliation(unittest.TestCase):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
   for requirement, expected, manual in [('ISC-01', 4, 'Parziale'), ('ISC-02', 3, 'Parziale'),
                                         ('ISC-04', 4, 'Parziale'), ('ISC-05', 3, 'Non eseguita'),
-                                        ('ISC-08', 3, 'Parziale')]:
+                                        ('ISC-08', 3, 'Superata')]:
    with self.subTest(requirement=requirement):
     criteria = inventory[requirement]
     row = next(r for r in self.rows if r['Requisito'] == requirement)
@@ -70,7 +70,7 @@ class Reconciliation(unittest.TestCase):
     self.assertEqual(row['Stato implementazione'], 'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
     self.assertEqual(row['Accettazione Joomla'], manual)
-    self.assertEqual(row['Criteri completi superati'], 'No')
+    self.assertEqual(row['Criteri completi superati'], 'Sì' if requirement == 'ISC-08' else 'No')
   self.check()
  def test_pro04_05_06_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
