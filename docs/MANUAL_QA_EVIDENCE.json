@@ -2064,6 +2064,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-dat-02-nel-perimetro-100",
       "evidence_note": "Evidenze riunite su Joomla 6.2.2, candidata 0.74.18-dev: nuovo ID in bozza, riordino senza perdite, ciclo rifiutato, scelta limitata ai moduli della bozza, spostamento con ID invariato e dipendenza tra moduli che blocca la lezione fino al completamento del prerequisito. Il corso sorgente di prova aveva iscrizione al 100%, tentativo Submitted 1/1, un attestato e il permesso Edit Allowed per un gruppo sintetico. La copia nasce Draft con versione e struttura indipendenti, registro a zero e Edit Inherited. Dopo pubblicazione e nuova iscrizione dello stesso discente, copia allo 0% e quiz con 0/3 tentativi; l’elenco attestati mostra solo quello della sorgente, dove il tentativo originale resta Passed 1/1. Nessuna email inviata. La prova non estende l’accettazione ad ACL globali, provider o migrazioni."
+    },
+    {
+      "id": "QA-LCM-07418-ARCHIVE-OPEN-QUIZ",
+      "requirement_ids": [
+        "LCM-01"
+      ],
+      "title": "Archiviazione di un corso con quiz aperto",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#archiviazione-di-un-corso-con-quiz-aperto",
+      "evidence_note": "Su Joomla 6.2.2, candidata 0.74.18-dev, un discente sintetico con corso completato, un tentativo Submitted 1/1 e un attestato apre il secondo tentativo senza timer. Archiviato il corso, ricaricare il quiz già aperto restituisce 404 e l’elenco attestati conserva lo stesso documento. Restore course riporta il corso a Published ma il quiz restituisce ancora 403, Learning delivery is suspended for this course. L’anteprima di Resume course indica un tentativo aperto preservato. Dopo la conferma esplicita, il discente ritrova il tentativo n. 2 Open e il precedente Submitted 1/1. Open admissions richiede un’azione separata e ripristina le impostazioni iniziali; il registro conserva una sola iscrizione, completamento al 100% e data originaria. Non attestati persistenza della risposta in quella prova, riproduzione video durante l’archiviazione e operatore a permessi ridotti. LCM-01 rimane parziale."
+    },
+    {
+      "id": "QA-LCM-07418-MANAGER-BASELINE",
+      "requirement_ids": [
+        "LCM-01"
+      ],
+      "title": "Operatore Manager e accesso a JD Learn",
+      "result": "blocked",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#operatore-manager-e-accesso-a-jd-learn",
+      "evidence_note": "Su Joomla 6.2.2 un account sintetico con il solo gruppo nativo Manager è riuscito ad accedere al backend, ma nel menu Components non aveva la voce JD Learn. Non è stato quindi possibile stabilire una base di accesso per provare la sola transizione Archive con permessi ridotti. Nessuna modifica ai permessi del componente o del gruppo; l’account sintetico è stato bloccato al termine e Joomla mostra Unblock. Il caso è bloccato dalla configurazione del ruolo di prova, non dimostra un difetto o una corretta negazione specifica di Archive."
     }
   ]
 }
