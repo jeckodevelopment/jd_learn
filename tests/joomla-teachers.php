@@ -909,6 +909,14 @@ teacherExpect(
     !$teacherModel->purgeUnreferenced($emptyTeacherId),
     'unassigned trashed teacher linked to a Joomla account cannot be purged'
 );
+$teacherLanguage = \Joomla\CMS\Factory::getApplication()->getLanguage();
+$teacherLanguage->load('com_jlms', $root . '/administrator/components/com_jlms', 'en-GB');
+$linkedAccountMessage = \Joomla\CMS\Language\Text::_('COM_JLMS_TEACHER_LINKED_ACCOUNT');
+teacherExpect(
+    $linkedAccountMessage !== 'COM_JLMS_TEACHER_LINKED_ACCOUNT'
+    && $teacherModel->getError() === $linkedAccountMessage,
+    'linked Joomla account is reported with its own translated instruction'
+);
 teacherExpect(
     (int)$db->setQuery('SELECT COUNT(*) FROM #__jlms_teachers WHERE id=' . $emptyTeacherId)->loadResult() === 1,
     'linked teacher profile survives denied purge'
@@ -939,6 +947,10 @@ $db->insertObject('#__associations', $association);
 teacherExpect(
     !$teacherModel->purgeUnreferenced($emptyTeacherId),
     'multilingual association blocks permanent teacher deletion'
+);
+teacherExpect(
+    $teacherModel->getError() === \Joomla\CMS\Language\Text::_('COM_JLMS_TEACHER_DEPENDENCIES'),
+    'other dependencies retain their existing message'
 );
 teacherExpect(
     (int)$db->setQuery('SELECT COUNT(*) FROM #__jlms_teachers WHERE id=' . $emptyTeacherId)->loadResult() === 1,
