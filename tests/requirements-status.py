@@ -11,6 +11,25 @@ class Reconciliation(unittest.TestCase):
   self.evidence=json.loads((ROOT/'docs/IMPLEMENTATION_EVIDENCE.json').read_text())
  def check(self):status.check_reconciliation(self.rows,self.evidence)
  def test_implemented_does_not_require_human_acceptance(self):self.check()
+ def test_reported_07418_manual_scenarios_are_linked_without_full_acceptance(self):
+  register=json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())
+  cases={case['id']:case for case in register['cases']}
+  self.assertEqual(len(cases),len(register['cases']))
+  rows={row['Requisito']:row for row in self.rows}
+  recorded={key:case for key,case in cases.items() if key.startswith('QA-07418-')}
+  self.assertIn('QA-07418-CERT-ISSUE',recorded)
+  for key,case in recorded.items():
+   with self.subTest(case=key):
+    self.assertEqual(case['scope'],'partial')
+    self.assertIn(case['result'],{'passed','failed','blocked'})
+    for req in case['requirement_ids']:
+     row=rows[req]
+     self.assertIn(key,row['Evidenza accettazione Joomla'])
+     self.assertEqual(row['Accettazione Joomla'],'Parziale')
+  self.assertEqual(recorded['QA-07418-CERT-OPTION']['result'],'failed')
+  self.assertEqual(recorded['QA-07418-REJECT-RETRY']['result'],'failed')
+  self.assertEqual(recorded['QA-07418-TEACHER-ACL']['result'],'blocked')
+  self.assertFalse(any(key.startswith('QA-07418-QUIZ') for key in recorded))
  def test_core04_05_06_software_closure_separate_from_manual_acceptance(self):
   inventory=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
   for requirement, expected in [('CORE-04',3),('CORE-05',2),('CORE-06',2)]:
@@ -39,8 +58,8 @@ class Reconciliation(unittest.TestCase):
   self.check()
  def test_isc01_02_04_05_08_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
-  for requirement, expected, manual in [('ISC-01', 4, 'Parziale'), ('ISC-02', 3, 'Non eseguita'),
-                                        ('ISC-04', 4, 'Non eseguita'), ('ISC-05', 3, 'Non eseguita'),
+  for requirement, expected, manual in [('ISC-01', 4, 'Parziale'), ('ISC-02', 3, 'Parziale'),
+                                        ('ISC-04', 4, 'Parziale'), ('ISC-05', 3, 'Non eseguita'),
                                         ('ISC-08', 3, 'Non eseguita')]:
    with self.subTest(requirement=requirement):
     criteria = inventory[requirement]
@@ -114,7 +133,7 @@ class Reconciliation(unittest.TestCase):
     self.assertTrue(all(unit['status'] == 'implemented' and unit['evidence'] for unit in units))
     self.assertEqual(row['Stato implementazione'], 'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-    self.assertEqual(row['Accettazione Joomla'], 'Non eseguita')
+    self.assertEqual(row['Accettazione Joomla'], 'Parziale' if requirement == 'STU-01' else 'Non eseguita')
     self.assertEqual(row['Criteri completi superati'], 'No')
   self.check()
  def test_doc04_closed_technical_evidence_separate_from_joomla_acceptance(self):
@@ -155,7 +174,7 @@ class Reconciliation(unittest.TestCase):
   self.assertTrue(all(unit['status']=='implemented' and unit['evidence'] for unit in criteria))
   self.assertEqual(row['Stato implementazione'],'Completata')
   self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-  self.assertEqual(row['Accettazione Joomla'],'Non eseguita')
+  self.assertEqual(row['Accettazione Joomla'],'Parziale')
   self.assertEqual(row['Criteri completi superati'],'No')
   self.check()
  def test_cat04_five_core_criteria_closed_without_manual_acceptance(self):

@@ -4,7 +4,7 @@ Registro di evidenze per il [QA Testbook](QA_TESTBOOK.md) e la [matrice requisit
 
 ## Collaudo funzionale manuale — 0.74.18-dev, 10 dicembre 2026
 
-**Candidata:** `b8870b68c2bbaa6df7c7eabf4391081ac03338dd`. Evidenze dichiarate dal collaudatore su un Joomla pulito e temporaneo con interfaccia inglese, salvo dove indicato. Gli esiti valgono per i casi osservati; non modificano la percentuale di accettazione complessiva.
+**Candidata:** `b8870b68c2bbaa6df7c7eabf4391081ac03338dd`. Evidenze dichiarate dal collaudatore su un Joomla pulito e temporaneo con interfaccia inglese, salvo dove indicato. Gli esiti valgono per i casi osservati, senza attestare l’accettazione integrale dei requisiti.
 
 | Caso | Esito osservato | Tracciabilità |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Stessa candidata 0.74.18-dev. I risultati sotto riguardano singoli scenari, non 
 | Quiz · Controlli automatici | **Superati** | 60 controlli locali sulla candidata: trasporto 16, adattatore della vista 18, avvisi 7, scadenze 19. Coperti salvataggio e reinvio delle risposte, avvisi e timer con simulazioni. I passaggi di integrazione quiz risultano riusciti in tutte e quattro le combinazioni PHP 8.3/8.4 × MySQL 8.4/MariaDB 10.6 nel [run CI](https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126); il commit CI ha lo stesso albero Git della candidata. |
 | Quiz · Percorso dello studente nell'istanza Joomla | **Non eseguito in questo lotto** | La sessione non è stata riaperta per indisponibilità del browser. Da verificare nell'istanza: salvataggio, ripresa dopo ricarica, consegna alla scadenza e revisione. Le verifiche automatiche non sostituiscono questo passaggio. |
 
-La sessione termina qui; nessun ulteriore collaudo avviato. Gli esiti del lotto non modificano le percentuali di accettazione Joomla.
+La sessione termina qui; nessun ulteriore collaudo avviato. Gli esiti manuali osservati sono stati associati a casi puntuali nel [registro strutturato](MANUAL_QA_EVIDENCE.json) e recepiti come **Parziale** nella [matrice](REQUIREMENTS_STATUS.csv). I difetti e i blocchi mantengono il proprio esito a livello di scenario. Il collaudo quiz non eseguito e la CI non contribuiscono alla percentuale manuale.
 
 ## Campagna prestazionale AC-36 — collaudo isolato, 10 dicembre 2026
 

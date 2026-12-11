@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "description": "Registro delle verifiche manuali Joomla puntuali; un caso superato non implica accettazione dell'intero requisito.",
-  "updated_at": "2026-11-17",
+  "updated_at": "2026-12-10",
   "cases": [
     {
       "id": "QA-CERT-EXISTING-PDF-001",
@@ -22,6 +22,244 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/STABLE_1.0.0_PR_PLAN.md",
       "evidence_note": "Il piano documenta la conferma utente del download funzionante dopo installazione dell'artefatto PR #566. Sono esclusi stato ready nel backend, integrità seriale/snapshot, formati alternativi, ACL/HEAD, backup e recupero."
+    },
+    {
+      "id": "QA-07418-INSTALL",
+      "requirement_ids": [
+        "JOO-01",
+        "JOO-03",
+        "CORE-22"
+      ],
+      "title": "Installazione pulita e registrazione del sito aggiornamenti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-10",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
+      "evidence_note": "L1.1–L1.3: installazione riuscita, estensioni 0.74.18, dashboard disponibile e voce JD Learn attiva con URL corretto. Non eseguiti aggiornamento, changelog, backup o ripristino."
+    },
+    {
+      "id": "QA-07418-AUTHOR",
+      "requirement_ids": [
+        "AUT-01",
+        "AUT-02",
+        "AUT-03"
+      ],
+      "title": "Creazione del corso e pubblicazione dopo validazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-10",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
+      "evidence_note": "L2.0–L2.7: categoria, bozza, modulo e lezione obbligatoria salvati. Il controllo impedisce la pubblicazione senza descrizione completa, poi il corso viene pubblicato. Workflow integrale, controlli delle dipendenze e recupero non provati."
+    },
+    {
+      "id": "QA-07418-CATALOG",
+      "requirement_ids": [
+        "CAT-01",
+        "CAT-02",
+        "ISC-04"
+      ],
+      "title": "Catalogo, scheda pubblica e aula riservata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-10",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
+      "evidence_note": "L2.0–L2.7: scheda e programma visibili nel catalogo; aula riservata. Non provati tutti i filtri, le modalità di visualizzazione, i livelli e i prerequisiti."
+    },
+    {
+      "id": "QA-07418-COMPLETE",
+      "requirement_ids": [
+        "ISC-01",
+        "ISC-04",
+        "PRO-01",
+        "PRO-02",
+        "PRO-03",
+        "DOC-03"
+      ],
+      "title": "Iscrizione autonoma e completamento persistente di lezione e corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-10",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
+      "evidence_note": "L3.2–L3.5: uno studente Registered si iscrive e apre la lezione; il completamento manuale conclude la lezione e il corso. Gli stati persistono dopo ricarica. Corso senza quiz; non provati tutti gli stati e le soglie."
+    },
+    {
+      "id": "QA-07418-VERSION",
+      "requirement_ids": [
+        "AUT-04",
+        "DOC-03"
+      ],
+      "title": "Assegnazione della versione e conservazione dei progressi",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-10",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
+      "evidence_note": "L2.8–L2.11: la bozza non modifica V1. Dopo la pubblicazione il primo iscritto mantiene V1 e il completamento; un nuovo iscritto riceve V2 senza ereditarlo. Confronto e ripristino delle revisioni editoriali non provati."
+    },
+    {
+      "id": "QA-07418-DECISION",
+      "requirement_ids": [
+        "ISC-01",
+        "ISC-02",
+        "ISC-04"
+      ],
+      "title": "Richiesta pendente, approvazione e rifiuto",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-10",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
+      "evidence_note": "Dopo ricarica la richiesta pendente permane e non apre l’aula; dopo approvazione l’aula si apre; il rifiuto non crea un’iscrizione. Sospensione, riattivazione e scadenza non provate. Il nuovo invio dopo rifiuto è un caso separato."
+    },
+    {
+      "id": "QA-07418-REJECT-RETRY",
+      "requirement_ids": [
+        "ISC-01",
+        "ISC-02",
+        "ISC-04"
+      ],
+      "title": "Richiesta nuovamente proposta dopo un rifiuto",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-10",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
+      "evidence_note": "La nuova azione Request enrolment dopo un rifiuto conduce a HTTP 409; tracciato nella issue #1388. Non altera il risultato del caso di rifiuto senza accesso."
+    },
+    {
+      "id": "QA-07418-TEACHER-ROUTES",
+      "requirement_ids": [
+        "CAT-02",
+        "CORE-13",
+        "ISC-04",
+        "STU-01"
+      ],
+      "title": "Pagine pubbliche docente e accesso allo spazio personale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-10",
+      "build": null,
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
+      "evidence_note": "Su un ambiente distinto sono osservate scheda pubblica, voce di menu docente nelle due viste, blocco anonimo dell’aula e ripresa confermata. Il verbale cita anche un passaggio quiz e un download PDF ma non ne descrive i criteri; non attribuiti a un collaudo quiz completo. Identificativo esatto dell’artefatto su questo ambiente non attestato."
+    },
+    {
+      "id": "QA-07418-TEACHER-SETUP",
+      "requirement_ids": [
+        "DOC-03",
+        "CORE-03"
+      ],
+      "title": "Preparazione del docente delegato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-10",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
+      "evidence_note": "D1.1–D1.3: gruppo dedicato, account e profilo collegato creati. Non conferma che il ruolo possa operare come docente delegato."
+    },
+    {
+      "id": "QA-07418-TEACHER-ACL",
+      "requirement_ids": [
+        "DOC-03",
+        "CORE-03"
+      ],
+      "title": "Esercizio dei permessi docente delegato",
+      "result": "blocked",
+      "scope": "partial",
+      "tested_at": "2026-12-10",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
+      "evidence_note": "D1.4: Edit Own è impostato su Allowed ma risulta effettivamente Not Allowed (Locked) dopo Save; due etichette non tradotte. Non verificata la causa né l’operatività del ruolo."
+    },
+    {
+      "id": "QA-07418-CERT-ISSUE",
+      "requirement_ids": [
+        "CERT-02",
+        "CERT-03",
+        "CERT-04",
+        "CERT-05",
+        "STU-01",
+        "DOC-03"
+      ],
+      "title": "Emissione e download di un nuovo attestato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-10",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
+      "evidence_note": "S2: nessun attestato prima del completamento; un solo record PDF pending dopo. Generate PDF produce il documento e lo stato Available. Download PDF restituisce gli stessi byte; resta un record. Non provati layout, logo, concorrenza, isolamento tra utenti o recupero."
+    },
+    {
+      "id": "QA-07418-CERT-OPTION",
+      "requirement_ids": [
+        "CERT-01",
+        "DOC-03"
+      ],
+      "title": "Salvataggio dell’abilitazione attestato per corso",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-10",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
+      "evidence_note": "S2.2: Yes in Certificates torna su Use global dopo Save. Yes in Email notifications persiste perché il campo compare due volte. Il percorso alternativo ha consentito il test; non verificate opzione globale e tutti i casi di precedenza."
     }
   ]
 }
