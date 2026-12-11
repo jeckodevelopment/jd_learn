@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 92,
       "requirements_not_run": 142,
-      "requirements_partial": 76,
-      "requirements_passed": 16,
+      "requirements_partial": 75,
+      "requirements_passed": 17,
       "requirements_failed": 0,
       "coverage_percent": 39.32,
-      "fully_accepted_percent": 6.84
+      "fully_accepted_percent": 7.26
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -369,6 +369,28 @@
       "criteria": [
         "states",
         "completion_separate"
+      ],
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      }
+    },
+    "EDGE-05": {
+      "report": "docs/QA_EVIDENCE_0.74.18_2026-12-11.md",
+      "evidence_case": "QA-EDGE-07418-EDGE05-FULL",
+      "tested_at": "2026-12-11",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05",
+        "criterion_06",
+        "criterion_07",
+        "criterion_08"
       ],
       "build": {
         "version": "0.74.18-dev",
