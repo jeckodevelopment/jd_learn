@@ -177,7 +177,11 @@
       "result": "passed",
       "scope": "partial",
       "tested_at": "2026-12-10",
-      "build": null,
+      "build": {
+        "version": null,
+        "artifact_url": null,
+        "commit": null
+      },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
       "evidence_note": "Su un ambiente distinto sono osservate scheda pubblica, voce di menu docente nelle due viste, blocco anonimo dell’aula e ripresa confermata. Il verbale cita anche un passaggio quiz e un download PDF ma non ne descrive i criteri; non attribuiti a un collaudo quiz completo. Identificativo esatto dell’artefatto su questo ambiente non attestato."
     },

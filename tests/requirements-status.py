@@ -21,6 +21,7 @@ class Reconciliation(unittest.TestCase):
   for key,case in recorded.items():
    with self.subTest(case=key):
     self.assertEqual(case['scope'],'partial')
+    self.assertIsInstance(case['build'],dict)
     self.assertIn(case['result'],{'passed','failed','blocked'})
     for req in case['requirement_ids']:
      row=rows[req]
