@@ -151,3 +151,28 @@ Collaudo su corso sintetico, con verifica dell’errore di configurazione 503 a 
 | --- | --- | --- |
 | QA-MAT-07418-PROTECTED-DELIVERY | MAT-04, MAT-05, ISC-07 | **Superato nel perimetro osservato.** Con consegna PHP attiva, il file riservato della lezione è scaricabile per l’iscritto. Lo stesso link, dopo logout, dà 401. Nella stessa sessione autenticata, sospensione del solo discente: 403; riattivazione: lo stesso link scarica di nuovo, senza nuovo login. Ripristinata la configurazione PHP iniziale. Non copre Range, intestazioni, file grandi, tutte le combinazioni di prerequisiti, né revoca in video o quiz. |
 | QA-MAT-07418-NO-IMPLICIT-CREDIT | MAT-07 | **Superato nel perimetro osservato.** I download del materiale della lezione non cambiano la percentuale, 0% anche dopo ricarica. Solo Mark lesson as completed porta al 50%; l’altra lezione obbligatoria ancora non disponibile resta bloccata. Non provati comportamento della lezione di tipo documento e retention dei log. |
+
+
+## Accettazione PBASE-01 nel perimetro 1.0.0
+
+| Criterio inventario | Esito manuale e riscontro sul pacchetto |
+| --- | --- |
+| criterion_01 | Ricostruito lo ZIP base della candidata esatta: SHA-256 identico a quello registrato per l’installazione pulita. |
+| criterion_02 | Manifest e archivio contengono componente, YouTube, Vimeo, Cloudflare Stream e HTML5 locale, come estensioni 0.74.18. |
+| criterion_03 | Le quattro estensioni compaiono separatamente nel gestore nativo Joomla sotto lo stesso pacchetto installato. Nessun download o installazione separata dei plugin. |
+| criterion_04 | In **Extensions: Manage** sono presenti componente, pacchetto e tutti e quattro i plugin video in versione 0.74.18. |
+| criterion_05 | Tutti i provider partono disabilitati. Nei manifest il playback parte spento; non ci sono valori iniziali per token, account, dominio o profilo di storage. La configurazione Joomla del provider esterno è vuota e la diagnostica non dichiara playback disponibile alla sola attivazione. Il pacchetto non aggiunge corsi, percorsi o lezioni dimostrativi. |
+
+Coperto AC-109 (un solo ZIP, nessuna attivazione o esposizione automatica). Upgrade, riproduzione effettiva dei provider e provider aggiuntivi restano distinti.
+
+
+## Accettazione STA-01 nel perimetro 1.0.0
+
+| Criterio inventario | Esito manuale |
+| --- | --- |
+| uniform_time | L’istante della scadenza del tentativo resta identico dopo salvataggio, ricarica e cambi del fuso del discente. Anche le date del calendario del corso mostrano il rispettivo offset. |
+| server_clock | Dopo aver salvato una risposta, il discente lascia la pagina del quiz prima della scadenza, senza consegnare. Rientrando dopo l’istante UTC stabilito, ritrova lo stesso tentativo **Expired · 1/1**: nessun azzeramento del timer o nuovo tentativo, valutata la risposta già salvata. |
+| timezone_display | Scadenza del quiz indicata esplicitamente in UTC; il calendario indica il fuso del corso e l’offset delle date. Verifica sulla UI inglese. |
+| dst | Cambio del profilo Joomla a Tokyo con tentativo aperto: scadenza e risposta invariate. Dopo la scadenza, cambio del profilo a New York: esito e scadenza restano identici e non ricompare l’azione di consegna. Ripristinato il fuso predefinito. |
+
+La prova manuale copre AC-06 con uscita dalla pagina e rientro e la parte di AC-51 relativa al timer. Non attesta una transizione reale all’ora legale, l’esecuzione dello Scheduler né i rami separati di revoca o proroga.

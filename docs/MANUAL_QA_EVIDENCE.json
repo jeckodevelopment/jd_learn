@@ -882,6 +882,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#materiali-riservati-download-e-progresso",
       "evidence_note": "I download del materiale della lezione non cambiano la percentuale, 0% anche dopo ricarica. Solo Mark lesson as completed porta al 50%; l’altra lezione obbligatoria ancora non disponibile resta bloccata. Non provati comportamento della lezione di tipo documento e retention dei log."
+    },
+    {
+      "id": "QA-PBASE-07418-PACKAGE-FULL",
+      "requirement_ids": [
+        "PBASE-01"
+      ],
+      "title": "PBASE-01: distribuzione unica e provider inattivi alla prima installazione",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-pbase-01-nel-perimetro-100",
+      "evidence_note": "ZIP esatto della candidata ricostruito e confrontato via SHA-256. Contiene il componente e i quattro plugin video, tutti presenti sotto lo stesso pacchetto Joomla 0.74.18 dopo l’installazione pulita. All’avvio tutti disabilitati, playback predefinito spento e riferimenti a credenziali assenti; il provider esterno non è configurato."
+    },
+    {
+      "id": "QA-STA-07418-TIMEZONE-FULL",
+      "requirement_ids": [
+        "STA-01"
+      ],
+      "title": "STA-01: istanti UTC, scadenza server e cambio di fuso",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-sta-01-nel-perimetro-100",
+      "evidence_note": "Tentativo a 180 secondi, risposta salvata e scadenza UTC invariata cambiando il profilo Joomla da predefinito a Tokyo. Chiusa la pagina prima della scadenza senza consegna; al ritorno lo stesso tentativo è scaduto e valutato 1/1 sulle risposte salvate. Cambiato il profilo a New York e ricaricato: stesso tentativo, istante ed esito, senza pulsante di consegna. Ripristinato il fuso originale."
     }
   ]
 }
