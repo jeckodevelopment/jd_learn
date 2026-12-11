@@ -1,3 +1,8 @@
+## 0.74.19-dev — Permessi JD Learn
+
+- Il salvataggio delle opzioni usa il filtro ACL nativo di Joomla: i permessi ereditati non vengono trasformati in dinieghi. Restano distinti i permessi concessi e negati esplicitamente; non vengono riscritte regole già salvate.
+- Corrette le etichette delle autorizzazioni per modificare i propri elementi e per modificarne lo stato (#1397).
+
 ## 0.74.18-dev — Riproduzione e controllo della durata video
 
 - Una durata rilevata incompatibile con quella pubblicata non rimuove più il player già autorizzato. JD Learn mostra un avviso e sospende l’accredito dei soli intervalli non verificabili; nessuna modifica a soglie, accesso o versioni pubblicate.
