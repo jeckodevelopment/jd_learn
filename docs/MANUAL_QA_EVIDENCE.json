@@ -826,6 +826,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#struttura-didattica-copia-riordino-e-cicli",
       "evidence_note": "Corso pubblicato con iscrizioni duplicato come bozza v1; corso, versione, moduli e lezioni con nuovi identificativi e registro iscrizioni vuoto, mentre l’originale conserva stati e progressi. Copie di modulo e lezione autonome; ordine salvato e persistente, nessuna lezione persa. Una dipendenza valida persiste; quella inversa è rifiutata per ciclo. Non provati attestati esistenti, ACL specifiche o tutti i valori di confine."
+    },
+    {
+      "id": "QA-PREVIEW-07418-UI12-FULL",
+      "requirement_ids": [
+        "UI-12"
+      ],
+      "title": "UI-12: anteprima pubblica in sola lettura con docente e allegati separati",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-ui-12-nel-perimetro-100",
+      "evidence_note": "Titolo della lezione e del corso, profilo docente pubblico e avviso neutro, nessuna durata inventata. Corpo lezione condiviso, senza player o iframe, form o barra progresso. L’ospite scarica il solo file della lezione esplicitamente autorizzato con consegna PHP attiva; allegato riservato e allegato pubblico di corso non compaiono nella lezione. Ritorno alla scheda verificato, registro iscritti vuoto; impostazione PHP ripristinata."
     }
   ]
 }
