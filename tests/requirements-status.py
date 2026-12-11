@@ -26,7 +26,9 @@ class Reconciliation(unittest.TestCase):
     for req in case['requirement_ids']:
      row=rows[req]
      self.assertIn(key,row['Evidenza accettazione Joomla'])
-     self.assertEqual(row['Accettazione Joomla'],'Parziale')
+     self.assertIn(row['Accettazione Joomla'], {'Parziale', 'Superata'})
+    if row['Accettazione Joomla']=='Superata':
+     self.assertIn(req,self.evidence['full_requirement_acceptance'])
   self.assertEqual(recorded['QA-07418-CERT-OPTION']['result'],'failed')
   self.assertEqual(recorded['QA-07418-REJECT-RETRY']['result'],'failed')
   self.assertEqual(recorded['QA-07418-TEACHER-ACL']['result'],'blocked')

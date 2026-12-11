@@ -627,6 +627,43 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/issues/1397",
       "evidence_note": "Controllo admin positivo: Delete attivo sulla domanda cestinata non collegata. Per il revisore i permessi di accesso/quiz risultano Locked dopo il salvataggio nonostante Allowed; il backend Joomla è accessibile ma la banca risponde 403. Non verificato il diniego specifico di eliminazione."
+    },
+    {
+      "id": "QA-PRO-07418-PRO02-FULL",
+      "requirement_ids": [
+        "PRO-02"
+      ],
+      "title": "PRO-02: denominatore obbligatorie, completamento reale e assenza di attestato a zero obbligatorie",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-pro-02-nel-perimetro-100",
+      "evidence_note": "Tutti i tre criteri 1.0.0 verificati. La lezione futura conta nel denominatore e la facoltativa non lo cambia. Non si anticipa il 100%. Modalità didattica con zero obbligatorie bloccata; consultazione pubblicata con opzione attestati Yes ma nessun completamento o attestato."
+    },
+    {
+      "id": "QA-ENROL-07418-MIGRATE",
+      "requirement_ids": [
+        "SCR-15",
+        "AUT-04"
+      ],
+      "title": "Migrazione esplicita di un completamento non quiz",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#migrazione-esplicita-senza-quiz",
+      "evidence_note": "Mappatura confermata da anteprima, motivazione e conferma. V2 Migrated con 50%, V3 Active con il 50% e la nuova lettura facoltativa; altro discente resta in V1. Non provati tentativi quiz aperti, replay o ruolo non autorizzato. Il Registro azioni utente di Joomla conferma la transizione e il singolo completamento trasferito."
     }
   ]
 }
