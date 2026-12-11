@@ -63,7 +63,7 @@ class Reconciliation(unittest.TestCase):
   self.check()
  def test_isc01_02_04_05_08_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
-  for requirement, expected, manual in [('ISC-01', 4, 'Parziale'), ('ISC-02', 3, 'Parziale'),
+  for requirement, expected, manual in [('ISC-01', 4, 'Parziale'), ('ISC-02', 3, 'Superata'),
                                         ('ISC-04', 4, 'Parziale'), ('ISC-05', 3, 'Superata'),
                                         ('ISC-08', 3, 'Superata')]:
    with self.subTest(requirement=requirement):
@@ -74,7 +74,12 @@ class Reconciliation(unittest.TestCase):
     self.assertEqual(row['Stato implementazione'], 'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
     self.assertEqual(row['Accettazione Joomla'], manual)
-    self.assertEqual(row['Criteri completi superati'], 'Sì' if requirement in {'ISC-05', 'ISC-08'} else 'No')
+    self.assertEqual(row['Criteri completi superati'], 'Sì' if manual == 'Superata' else 'No')
+    if requirement == 'ISC-02':
+     acceptance = self.evidence['full_requirement_acceptance'][requirement]
+     self.assertEqual(acceptance['criteria'], ['states', 'completion_separate'])
+     self.assertEqual(acceptance['evidence_case'], 'QA-ENROL-07418-ISC02-FULL')
+     self.assertIn('annullamento', row['Verifiche residue 1.0.0'])
   self.check()
  def test_pro04_05_06_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
