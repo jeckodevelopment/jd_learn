@@ -13,7 +13,7 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 
 | Macroarea | Peso | Sviluppo comprovato | Collaudo avviato | Accettati | Lacune | Non verificabili |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Catalogo, frontend e navigazione | 18.38% | 100.00% | 46.51% | 11.63% | 0 | 0 |
+| Catalogo, frontend e navigazione | 18.38% | 100.00% | 51.16% | 11.63% | 0 | 0 |
 | Corsi, versioni e pubblicazione | 8.55% | 98.33% | 55.00% | 15.00% | 0 | 1 |
 | Iscrizioni, lezioni e progressi | 8.12% | 92.11% | 47.37% | 21.05% | 0 | 4 |
 | Provider e fruizione video | 7.69% | 85.00% | 11.11% | 5.56% | 0 | 10 |
@@ -21,16 +21,16 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 | Email e notifiche | 5.56% | 96.15% | 15.38% | 0.00% | 0 | 1 |
 | Joomla, ACL e configurazione | 16.24% | 100.00% | 36.84% | 0.00% | 0 | 0 |
 | Privacy, sicurezza e compatibilità | 21.79% | 99.78% | 11.76% | 1.96% | 0 | 1 |
-| Packaging, documentazione e reporting | 6.41% | 86.67% | 6.67% | 0.00% | 5 | 4 |
+| Packaging, documentazione e reporting | 6.41% | 86.67% | 13.33% | 0.00% | 5 | 4 |
 
 I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il delta per macroarea richiede una baseline storica calcolata con la stessa metodologia; le vecchie stime non sono confrontabili.
 
 ## Collaudo manuale Joomla
 
-**32.05%** — requisiti con almeno un esito registrato (75/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **61**
+**33.33%** — requisiti con almeno un esito registrato (78/234). È copertura per requisito, non percentuale di casi di test superati.
+- Parziale / avviato: **64**
 - Superato integralmente: **14** (5.98% del perimetro)
 - Fallito: **0**
-- Non eseguito: **159**
+- Non eseguito: **156**
 
 La verifica automatica CI è un asse separato e non modifica il dato di accettazione Joomla. Un esito parziale conta come collaudo avviato; un esito fallito conta nella copertura perché è stato eseguito, ma resta distinto dai superati.
