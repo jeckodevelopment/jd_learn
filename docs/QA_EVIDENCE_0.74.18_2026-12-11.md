@@ -134,3 +134,13 @@ Non estendere il risultato alle griglie del catalogo, agli altri layout o a tutt
 **QA-DAT-07418-STRUCTURE-ISOLATION — esito parziale DAT-02.** Da un corso pubblicato con iscrizioni e quiz già svolti è stata creata una bozza autonoma. Il corso, la versione, il modulo e le due attività hanno nuovi identificativi. Il registro della copia non contiene iscrizioni; l’originale conserva le righe attive e i progressi. Nella bozza, il riordino porta il quiz sopra il testo e poi ripristina l’ordine originario senza perdere attività dopo ricarica. Una dipendenza del quiz dal testo rimane selezionata dopo salvataggio; aggiungere l’inversa mostra **Prerequisites cannot contain cycles**. Duplicare la singola lezione e poi il modulo crea due moduli e sei attività con identificativi distinti, inclusa la copia del quiz.
 
 La bozza non è stata pubblicata. Non verificati eventuali privilegi espliciti del corso sorgente, copia di attestati esistenti, tentativi interrogabili nella bozza o tutti i casi di valori limite e appartenenza fra versioni (AC-80/AC-96).
+
+## Accettazione UI-12 nel perimetro 1.0.0
+
+| Criterio inventario | Esito manuale | Evidenza |
+| --- | --- | --- |
+| visual_01 | Superato | Anteprima testuale con titolo della lezione, riferimento al corso, avviso neutro di sola lettura e profilo docente pubblico. Il collegamento apre profilo e biografia. Senza una durata della lezione, la pagina non la inventa. |
+| visual_02 | Superato | Il testo autorizzato è visibile col corpo lezione condiviso. La pagina non introduce player, iframe o controlli del consenso per provider in questo tipo di anteprima; nessun contenuto audio/video reso pubblico. |
+| visual_03 | Superato | Al discente non iscritto e all’ospite compare solo l’allegato della lezione autorizzato esplicitamente. Quello riservato resta assente; un altro allegato pubblico di corso compare soltanto nella scheda del corso. Il download ospite del file autorizzato riesce con consegna PHP abilitata. Non compaiono form, tracciamento visuale o azioni di completamento. Il registro resta vuoto e il collegamento di ritorno apre la scheda. |
+
+Collaudo su corso sintetico, con verifica dell’errore di configurazione 503 a consegna PHP disabilitata e successiva prova positiva. L’impostazione iniziale è stata ripristinata. Non attesta riproduzione pubblica di audio/video o tutti gli scenari dei proxy di produzione.
