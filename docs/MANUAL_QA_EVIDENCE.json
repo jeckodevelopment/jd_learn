@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "description": "Registro delle verifiche manuali Joomla puntuali; un caso superato non implica accettazione dell'intero requisito.",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-11",
   "cases": [
     {
       "id": "QA-CERT-EXISTING-PDF-001",
@@ -264,6 +264,125 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/ecbbbdef0fa625b0f6f5b817a37c77848792c3b9/docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
       "evidence_note": "S2.2: Yes in Certificates torna su Use global dopo Save. Yes in Email notifications persiste perché il campo compare due volte. Il percorso alternativo ha consentito il test; non verificate opzione globale e tutti i casi di precedenza."
+    },
+    {
+      "id": "QA-SCHED-07418-DISCOVERY",
+      "title": "Tipi di attività JD Learn e coda email disabilitata",
+      "result": "passed",
+      "evidence_note": "Quattro tipi di attività JD Learn visibili in New, coda email preinstallata e disabilitata. Nessuna esecuzione o diagnostica integrale verificata.",
+      "requirement_ids": [
+        "JOO-04"
+      ],
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/issues/1392"
+    },
+    {
+      "id": "QA-SCHED-07418-EXPIRE-SAVE",
+      "title": "Configurazione della scadenza dei quiz nello Scheduler",
+      "result": "failed",
+      "evidence_note": "Con intervallo valido di 5 minuti e stato Disabled, il task chiusura quiz non viene salvato. Con gli stessi parametri si salva il controllo nativo Global Check-in. Nessun task eseguito.",
+      "requirement_ids": [
+        "JOO-04"
+      ],
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/issues/1392"
+    },
+    {
+      "id": "QA-PATH-07418-EDITOR",
+      "requirement_ids": [
+        "CAT-03",
+        "CORE-01",
+        "UI-19"
+      ],
+      "title": "Categoria nativa, salvataggio e ordine di due corsi",
+      "evidence_note": "Create categorie separate, percorso pubblico e due corsi. Dopo riapertura, stato e ordine editoriale risultano salvati. Non provati eliminazione, gerarchia e riordino di categorie.",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "result": "passed",
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#percorsi-formativi-categorie-native-riservatezza-e-progressi"
+    },
+    {
+      "id": "QA-PATH-07418-GUEST",
+      "requirement_ids": [
+        "CAT-03",
+        "CORE-13",
+        "ISC-08",
+        "UI-02",
+        "UI-18",
+        "UI-19"
+      ],
+      "title": "Menu nativo, catalogo e dettaglio per ospite",
+      "evidence_note": "La voce Learning pathways apre il catalogo con categoria e un corso visibile. Il dettaglio SEF mostra il segnaposto del corso riservato allo step 1 senza titolo, ID o link e il corso pubblico allo step 2. Nessun progresso personale. Non provati non SEF e ACL della categoria.",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "result": "passed",
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#percorsi-formativi-categorie-native-riservatezza-e-progressi"
+    },
+    {
+      "id": "QA-PATH-07418-LEARNER",
+      "requirement_ids": [
+        "CAT-03",
+        "ISC-08",
+        "UI-19"
+      ],
+      "title": "Progresso distinto per corso e nessuna iscrizione cumulativa",
+      "evidence_note": "Registered vede entrambi i corsi, inizialmente Not enrolled. Iscrizione e completamento del solo step 2: Completed, 100%; step 1 resta Not enrolled. Non provati secondo account, sospensione e archivio.",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "result": "passed",
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#percorsi-formativi-categorie-native-riservatezza-e-progressi"
+    },
+    {
+      "id": "QA-PATH-07418-PUBLICATION",
+      "requirement_ids": [
+        "CAT-03",
+        "UI-18",
+        "UI-19"
+      ],
+      "title": "Ritiro e ripubblicazione del percorso",
+      "evidence_note": "Unpublish fa sparire la scheda dalla lista; Publish la ripristina con gli stessi corsi, ordine e progressi. Non testato l’URL diretto mentre non pubblicato.",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "result": "passed",
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#percorsi-formativi-categorie-native-riservatezza-e-progressi"
     }
   ]
 }
