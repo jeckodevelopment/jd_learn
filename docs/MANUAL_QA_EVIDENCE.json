@@ -2028,6 +2028,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#scheda-corso-programma-e-profilo-docente",
       "evidence_note": "Su Joomla 6.2.2 un Registered senza iscrizione apre la scheda pubblicata e vede presentazione, obiettivi, destinatari, prerequisito dichiarato, livello intermedio e durata editoriale di 47 minuti. Nel programma vede modulo e titolo della lezione di testo obbligatoria, senza link alla lezione né corpo. La scheda espone le regole di completamento e segnala che l’edizione non prevede attestato, senza azioni di rilascio. Il link al docente Public apre il profilo con biografia. Impostando temporaneamente il docente a Special, nome e link scompaiono per il Registered mentre la scheda del corso resta visibile; al ripristino Public il link ricompare. Non provati attestato abilitato, media o allegati riservati, né tutte le modalità d’iscrizione. L’evidenza è parziale."
+    },
+    {
+      "id": "QA-DAT-07418-CROSS-MODULE",
+      "requirement_ids": [
+        "DAT-02"
+      ],
+      "title": "Spostamento e dipendenze tra moduli",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#spostamento-e-dipendenze-tra-moduli",
+      "evidence_note": "Su Joomla 6.2.2, nella bozza sintetica ottenuta per duplicazione, Move to another module propone soltanto i due moduli della bozza. Lo spostamento toglie la lezione dal primo modulo e la inserisce una sola volta nel secondo mantenendo il medesimo identificativo; stato verificato dopo ricarica. Una nuova lezione nel primo modulo può selezionare la lezione del secondo come prerequisito; dopo salvataggio e riapertura rimane selezionata la lezione del duplicato, non l’omonima dell’originale. Il corso sorgente resta pubblicato con un modulo e la sua lezione originaria. Questo esito integra il precedente collaudo di riordino e cicli; DAT-02 resta parziale perché mancano riscontri sulla mancata copia di attestati, tentativi e diritti espliciti da un sorgente che li contiene."
     }
   ]
 }
