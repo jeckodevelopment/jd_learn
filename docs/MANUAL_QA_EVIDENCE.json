@@ -1917,6 +1917,25 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#campione-di-accessibilità-identificativi-e-tastiera",
       "evidence_note": "Chrome su Joomla 6.2.2, candidata 0.74.18-dev. Nessun identificativo HTML duplicato nel catalogo (43 ID), scheda corso (45), registro iscrizioni (51) e diagnostica componente (43); un elemento main per pagina. Nel catalogo il riepilogo Search and filters si apre con Invio; Tab porta a Category, Maiusc+Tab torna al riepilogo, il campo Search courses accetta testo da tastiera e Invio filtra al solo corso di prova. Il campione non sostituisce la verifica completa di contrasto, lettori di schermo, dispositivi mobili, altre viste o accessibilità della candidata stabile."
+    },
+    {
+      "id": "QA-REL-07418-EXPLICIT-ADMISSION",
+      "requirement_ids": [
+        "REL-01",
+        "ISC-01"
+      ],
+      "title": "Iscrizione esclusivamente amministrativa",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#iscrizione-esclusivamente-amministrativa",
+      "evidence_note": "Su Joomla 6.2.2 un account Registered non ancora iscritto apre la scheda del corso pubblicato in modalità Explicit enrolment. La scheda conferma il livello Joomla e dichiara che l’iscrizione automatica non è disponibile; non offre Start né Request enrolment. L’amministratore seleziona il discente in Manual enrollment, controlla il riepilogo di versione ed edizione, compila la motivazione e conferma senza concedere gruppi. Il backend conferma Manual enrollment recorded. Ricaricata la stessa scheda, il discente vede Start, entra in aula allo 0% e completa la lezione di testo; al reload il 100% persiste. Lo storico mostra una sola iscrizione Active per il discente, Completed 100%, con date di avvio e completamento. Invio email disattivato. È un campione di REL-01/criterion_06, non il collaudo di tutte le opzioni disattivate né l’accettazione integrale di REL-01 o ISC-01."
     }
   ]
 }
