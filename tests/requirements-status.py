@@ -61,7 +61,7 @@ class Reconciliation(unittest.TestCase):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
   for requirement, expected, manual in [('ISC-01', 4, 'Parziale'), ('ISC-02', 3, 'Parziale'),
                                         ('ISC-04', 4, 'Parziale'), ('ISC-05', 3, 'Non eseguita'),
-                                        ('ISC-08', 3, 'Non eseguita')]:
+                                        ('ISC-08', 3, 'Parziale')]:
    with self.subTest(requirement=requirement):
     criteria = inventory[requirement]
     row = next(r for r in self.rows if r['Requisito'] == requirement)
