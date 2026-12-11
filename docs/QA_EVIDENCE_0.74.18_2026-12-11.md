@@ -176,3 +176,22 @@ Coperto AC-109 (un solo ZIP, nessuna attivazione o esposizione automatica). Upgr
 | dst | Cambio del profilo Joomla a Tokyo con tentativo aperto: scadenza e risposta invariate. Dopo la scadenza, cambio del profilo a New York: esito e scadenza restano identici e non ricompare l’azione di consegna. Ripristinato il fuso predefinito. |
 
 La prova manuale copre AC-06 con uscita dalla pagina e rientro e la parte di AC-51 relativa al timer. Non attesta una transizione reale all’ora legale, l’esecuzione dello Scheduler né i rami separati di revoca o proroga.
+
+
+## Accettazione EDGE-02 nel perimetro 1.0.0
+
+| Criterio inventario | Riscontro manuale |
+| --- | --- |
+| criterion_01 | Verificate sia l’anteprima pubblica sia la fruizione in modalità di sola consultazione, distinte dall’iscrizione didattica tracciata. |
+| criterion_02 | La lezione di testo e quella documento, esplicitamente marcate in un programma con anteprime abilitate, presentano **Open preview**. Le altre lezioni pubblicate non lo mostrano. Il salvataggio di audio e video marcati come anteprima è respinto; il quiz non offre quel controllo. |
+| criterion_03 | Ospite e utente registrato ma non iscritto vedono l’anteprima in sola lettura, senza azioni didattiche, tentativi o attestati; l’accesso didattico richiede un’iscrizione esplicita. |
+| criterion_04 | Per il documento, l’anteprima presenta solo l’allegato esplicitamente pubblico. Il documento didattico riservato resta assente dall’anteprima e viene mostrato in aula dopo iscrizione. L’evidenza UI-12 conferma anche la separazione fra file della lezione e file pubblico del corso. |
+| criterion_05 | Dopo le visite in anteprima, la successiva iscrizione esplicita parte da 0%; il documento non viene completato né dalla visita né dal download. |
+| criterion_06 | Nella prova PRO-02, la modalità dichiarata **Consultation only** con zero attività obbligatorie consente la lettura; non mostra progresso o azioni di completamento, né emette attestati. |
+| criterion_07 | Nella prova PRO-02, lo stesso corso senza attività obbligatorie non viene pubblicato in modalità didattica ordinaria. |
+
+Coperto AC-78 per le anteprime testo/documento e la consultazione core. Il rilascio temporale dei materiali e le autorizzazioni per i download riservati in tutti gli scenari sono trattati separatamente.
+
+## Documento obbligatorio e conferma esplicita
+
+**QA-MAT-07418-REQUIRED-DOCUMENT — esito parziale MAT-07.** La lezione documento con il solo allegato pubblico di anteprima non supera la verifica di pubblicazione. Dopo aver aggiunto un documento didattico riservato e pronto, la versione è pubblicata. Il nuovo iscritto scarica il file riservato in aula senza variazione dal suo 0%; **Mark lesson as completed** porta il progresso al 33% (una obbligatoria su tre). La consegna PHP è stata attivata solo per il collaudo, poi ripristinata. Restano distinti conservazione e controlli dei log del titolare e del web server.
