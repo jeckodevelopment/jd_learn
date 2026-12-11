@@ -403,3 +403,11 @@ Nuova installazione Joomla 6.2.2, candidata 0.74.18-dev, interfaccia inglese. Ne
 ## Iscrizione esclusivamente amministrativa
 
 **QA-REL-07418-EXPLICIT-ADMISSION — Superato nel perimetro osservato (REL-01, ISC-01).** Su Joomla 6.2.2 un account Registered non ancora iscritto apre la scheda del corso pubblicato in modalità Explicit enrolment. La scheda conferma il livello Joomla e dichiara che l’iscrizione automatica non è disponibile; non offre Start né Request enrolment. L’amministratore seleziona il discente in Manual enrollment, controlla il riepilogo di versione ed edizione, compila la motivazione e conferma senza concedere gruppi. Il backend conferma Manual enrollment recorded. Ricaricata la stessa scheda, il discente vede Start, entra in aula allo 0% e completa la lezione di testo; al reload il 100% persiste. Lo storico mostra una sola iscrizione Active per il discente, Completed 100%, con date di avvio e completamento. Invio email disattivato. È un campione di REL-01/criterion_06, non il collaudo di tutte le opzioni disattivate né l’accettazione integrale di REL-01 o ISC-01.
+
+## Modello email nativo modificabile
+
+**QA-MAIL-07418-NATIVE-TEMPLATE — Superato nel perimetro osservato (CORE-18, MAIL-01).** Su Joomla 6.2.2, System → Mail Templates elenca i modelli JD Learn. Enrollment confirmed (en-GB) mostra soggetto, corpo e cinque tag (USER_FULLNAME, COURSE_TITLE, SITE_NAME, COURSE_URL, ENROLLMENT_DATE). Un prefisso sintetico aggiunto al soggetto e salvato resta dopo il reload; il comando Reset To Default Subject seguito dal salvataggio ripristina il testo iniziale, verificato dopo un altro reload. Nessun invio, nessuna prova SMTP, aggiornamento o lingua italiana.
+
+## Anteprima email senza invio
+
+**QA-MAIL-07418-PARTIAL-PREVIEW — Superato nel perimetro osservato (MAIL-06, MAIL-08).** Su Joomla 6.2.2, Message learners carica il modello com_jlms.course.message dal sistema Joomla e propone due discenti sintetici con iscrizione Active nel corso. Deselezionando il secondo, Preview and confirmation conta un solo destinatario, risolve COURSE_TITLE nel soggetto e rende il corpo con un destinatario di esempio. La conferma è inizialmente deselezionata; non sono stati premuti i pulsanti di test o di accodamento. Non valutati destinatari fuori corso o sospesi, concorrenza, invio o SMTP.
