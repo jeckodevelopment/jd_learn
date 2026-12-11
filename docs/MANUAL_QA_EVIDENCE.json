@@ -664,6 +664,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#migrazione-esplicita-senza-quiz",
       "evidence_note": "Mappatura confermata da anteprima, motivazione e conferma. V2 Migrated con 50%, V3 Active con il 50% e la nuova lettura facoltativa; altro discente resta in V1. Non provati tentativi quiz aperti, replay o ruolo non autorizzato. Il Registro azioni utente di Joomla conferma la transizione e il singolo completamento trasferito."
+    },
+    {
+      "id": "QA-ACCESS-07418-ISC05-FULL",
+      "requirement_ids": [
+        "ISC-05"
+      ],
+      "title": "ISC-05: sospensione, ripristino di gruppo e conservazione della stessa edizione",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-isc-05-nel-perimetro-100",
+      "evidence_note": "Tre criteri 1.0.0 verificati. Riattivazione conserva 100% e data. Togliendo e reintegrando il gruppo dedicato in sessione studente già aperta, aula bloccata e poi ripristinata al 50% sulla stessa iscrizione ed edizione. Edizione storica distinta tramite la migrazione esplicita."
+    },
+    {
+      "id": "QA-ACCESS-07418-SAME-SESSION",
+      "requirement_ids": [
+        "ISC-07"
+      ],
+      "title": "Revoca e ripristino del livello Joomla nella sessione già aperta",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-isc-05-nel-perimetro-100",
+      "evidence_note": "Durante la sessione del discente, revoca del gruppo dedicato: accesso all’aula 403, account ancora autenticato. Ripristino del gruppo: stessa aula accessibile e stesso progresso al 50%, storico invariato. Non verificati video, download e quiz in corso."
     }
   ]
 }

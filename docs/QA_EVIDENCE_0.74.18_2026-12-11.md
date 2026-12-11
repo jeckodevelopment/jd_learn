@@ -87,3 +87,13 @@ Il collaudo circoscrive PRO-02 al denominatore e alle condizioni sopra. Non prov
 ## Migrazione esplicita senza quiz
 
 **QA-ENROL-07418-MIGRATE — superato nel perimetro osservato.** Per una sola iscrizione sintetica, da V2 a V3, la mappatura è inizialmente vuota; selezionata l'equivalenza sulla lezione testuale già completata, **Refresh preview** indica un unico completamento da trasferire. Dopo motivazione e conferma, il registro conserva la V2 come **Migrated** al 50% e mostra la nuova V3 **Active** al 50%; il discente torna nell'aula della V3 con la nuova lettura facoltativa disponibile. L'altra iscrizione del corso resta in V1. Il Registro azioni utente di Joomla riporta l’operatore, l’iscrizione di origine e quella nuova, la versione di destinazione e un completamento trasferito. Non provati tentativi aperti, anteprima di migrazione non aggiornata, replay, notifiche o operatore senza autorizzazione.
+
+## Accettazione ISC-05 nel perimetro 1.0.0
+
+| Criterio inventario | Esito manuale | Evidenza |
+| --- | --- | --- |
+| reactivation | Superato | Nell’iscrizione sospesa, l’azione amministrativa **Confirm reactivation** riapre l’accesso e registra la transizione. In una seconda prova, la rimozione del gruppo dal livello Joomla blocca la stessa aula con 403 nella sessione studente già aperta; il ripristino del gruppo riapre il medesimo URL senza un nuovo login. |
+| existing_progress | Superato | Sospensione e riattivazione lasciano invariato il 100% e la data di completamento. Nella prova di revoca e ripristino Joomla, il 50% e le lezioni già completate restano invariati al ritorno in aula. |
+| new_edition | Superato | Il ripristino del gruppo mantiene la stessa iscrizione attiva e la stessa edizione V3. L’edizione precedente V2 rimane nello storico come **Migrated** al 50%, prodotta dalla distinta procedura amministrativa con anteprima e mappatura. |
+
+Eseguito **AC-26** con backend amministrativo e frontend studente in sessioni parallele, su un gruppo/livello dedicati e un solo discente sintetico. Al termine sono stati ripristinati il livello **Registered** del corso e la composizione originaria dei gruppi del discente. La revoca durante video, quiz e download protetti non è stata provata: l’evidenza relativa a ISC-07 resta parziale.
