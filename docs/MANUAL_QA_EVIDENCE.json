@@ -1155,6 +1155,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#smart-search-joomla-indice-e-prima-pubblicazione",
       "evidence_note": "Un corso con catalogo e contenuto pubblici, categoria pubblicata e senza date inserite riceve un valore Publication starts alla prima pubblicazione. Non compare nell’indice anche dopo l’indicizzazione nativa. Svuotando il valore e salvando, compare nell’indice e nella ricerca ospite. Atteso: la pubblicazione immediata di una scheda interamente pubblica deve renderla ricercabile, senza inserimento di date da parte dell’operatore. Non si propone di includere indiscriminatamente corsi con finestre future o scadute."
+    },
+    {
+      "id": "QA-CORE-07418-EDITORIAL-REVIEW",
+      "requirement_ids": [
+        "CORE-15"
+      ],
+      "title": "Workflow: invio in revisione, blocco e pubblicazione controllata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#workflow-e-cronologia-editoriale",
+      "evidence_note": "Una copia di lavoro passa da Draft a In review. Non espone i controlli di modifica; anche un editor lezione già aperto non salva dopo il cambio di stato: Check the submitted values, titolo precedente invariato. Return to draft consente nuovamente di aprire l’editor. Approve and publish apre il confronto tra V1 e V2 (una lezione modificata) e richiede conferma esplicita; dopo conferma risulta Published. Non provati distinti ruoli editoriali o workflow di percorsi e docenti."
+    },
+    {
+      "id": "QA-AUT-07418-HISTORY-RESTORE",
+      "requirement_ids": [
+        "AUT-04"
+      ],
+      "title": "Cronologia editoriale: confronto disponibile, Restore non applicato",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#workflow-e-cronologia-editoriale",
+      "evidence_note": "Un cambio del titolo promozionale aggiorna la scheda pubblicata senza toccare la versione didattica. Versions registra la nota e Compare mostra i due titoli. Con la sola versione precedente selezionata, Restore restituisce la pagina Joomla 500 Layout default not found. Riaprendo l’editor e la ricerca ospite, il titolo modificato permane e il corso è ancora pubblicato. Il confronto è riuscito, il ripristino non è dimostrato e non viene segnato superato."
+    },
+    {
+      "id": "QA-UI-07418-CATEGORY-SECTIONS",
+      "requirement_ids": [
+        "UI-21"
+      ],
+      "title": "Categoria: sezioni indipendenti, stato vuoto e ACL",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#singola-categoria-sezioni-e-visibilità",
+      "evidence_note": "Nel template standard, la voce Course category mostra il titolo della categoria, la descrizione solo quando presente, la sottocategoria e la card del corso. Disattivare alternativamente Show subcategories e Show courses nasconde solo la sezione scelta. Aprendo una sottocategoria vuota compare No categories or courses are available in this section. Impostando la sottocategoria su Registered, sparisce per l’ospite senza rimuovere i corsi pubblici della categoria padre. Cover, più pagine, secondo template e altre viewport non attestati."
     }
   ]
 }
