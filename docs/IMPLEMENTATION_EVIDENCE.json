@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 92,
       "requirements_not_run": 142,
-      "requirements_partial": 78,
-      "requirements_passed": 14,
+      "requirements_partial": 77,
+      "requirements_passed": 15,
       "requirements_failed": 0,
       "coverage_percent": 39.32,
-      "fully_accepted_percent": 5.98
+      "fully_accepted_percent": 6.41
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -337,6 +337,22 @@
       "criteria": [
         "required_activities",
         "server_timestamp"
+      ],
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      }
+    },
+    "DAT-02": {
+      "report": "docs/QA_EVIDENCE_0.74.18_2026-12-11.md",
+      "evidence_case": "QA-DAT-07418-DAT02-FULL",
+      "tested_at": "2026-12-11",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02"
       ],
       "build": {
         "version": "0.74.18-dev",

@@ -2046,6 +2046,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#spostamento-e-dipendenze-tra-moduli",
       "evidence_note": "Su Joomla 6.2.2, nella bozza sintetica ottenuta per duplicazione, Move to another module propone soltanto i due moduli della bozza. Lo spostamento toglie la lezione dal primo modulo e la inserisce una sola volta nel secondo mantenendo il medesimo identificativo; stato verificato dopo ricarica. Una nuova lezione nel primo modulo può selezionare la lezione del secondo come prerequisito; dopo salvataggio e riapertura rimane selezionata la lezione del duplicato, non l’omonima dell’originale. Il corso sorgente resta pubblicato con un modulo e la sua lezione originaria. Questo esito integra il precedente collaudo di riordino e cicli; DAT-02 resta parziale perché mancano riscontri sulla mancata copia di attestati, tentativi e diritti espliciti da un sorgente che li contiene."
+    },
+    {
+      "id": "QA-DAT-07418-DAT02-FULL",
+      "requirement_ids": [
+        "DAT-02"
+      ],
+      "title": "DAT-02: struttura didattica e isolamento della copia",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-dat-02-nel-perimetro-100",
+      "evidence_note": "Evidenze riunite su Joomla 6.2.2, candidata 0.74.18-dev: nuovo ID in bozza, riordino senza perdite, ciclo rifiutato, scelta limitata ai moduli della bozza, spostamento con ID invariato e dipendenza tra moduli che blocca la lezione fino al completamento del prerequisito. Il corso sorgente di prova aveva iscrizione al 100%, tentativo Submitted 1/1, un attestato e il permesso Edit Allowed per un gruppo sintetico. La copia nasce Draft con versione e struttura indipendenti, registro a zero e Edit Inherited. Dopo pubblicazione e nuova iscrizione dello stesso discente, copia allo 0% e quiz con 0/3 tentativi; l’elenco attestati mostra solo quello della sorgente, dove il tentativo originale resta Passed 1/1. Nessuna email inviata. La prova non estende l’accettazione ad ACL globali, provider o migrazioni."
     }
   ]
 }

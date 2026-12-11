@@ -20,7 +20,7 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 | Materiali, quiz e attestati | 7.26% | 97.06% | 58.82% | 0.00% | 0 | 1 |
 | Email e notifiche | 5.56% | 96.15% | 38.46% | 0.00% | 0 | 1 |
 | Joomla, ACL e configurazione | 16.24% | 100.00% | 42.11% | 0.00% | 0 | 0 |
-| Privacy, sicurezza e compatibilità | 21.79% | 99.78% | 11.76% | 1.96% | 0 | 1 |
+| Privacy, sicurezza e compatibilità | 21.79% | 99.78% | 11.76% | 3.92% | 0 | 1 |
 | Packaging, documentazione e reporting | 6.41% | 88.33% | 26.67% | 0.00% | 5 | 3 |
 
 I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il delta per macroarea richiede una baseline storica calcolata con la stessa metodologia; le vecchie stime non sono confrontabili.
@@ -28,8 +28,8 @@ I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il del
 ## Collaudo manuale Joomla
 
 **39.32%** — requisiti con almeno un esito registrato (92/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **78**
-- Superato integralmente: **14** (5.98% del perimetro)
+- Parziale / avviato: **77**
+- Superato integralmente: **15** (6.41% del perimetro)
 - Fallito: **0**
 - Non eseguito: **142**
 
