@@ -116,3 +116,15 @@ Confermati gli stati didattici core e la separazione da tentativi ed esiti. La p
 | visual_03 | Superato | Il discente vede il 100% del singolo corso completato senza un 100% aggregato se non è iscritto all’altro. Nessun progresso personale in vista ospite. Il precedente collaudo CAT-03 sulla stessa candidata conferma l’aggregato al 25% con 50% e 0%, e al 100% con entrambi completati. La pagina distingue esplicitamente l’ordine editoriale dai prerequisiti; il primo corso è stato fruito senza iscriversi all’altro. |
 
 Non estendere il risultato alle griglie del catalogo, agli altri layout o a tutte le risoluzioni.
+
+## Verifiche parziali: area didattica, preferenze e catalogo percorsi
+
+| Requisito | Scenario | Esito osservato e limiti |
+| --- | --- | --- |
+| UI-14 | QA-UI-07418-COURSE-FILTERS | **Superato nel perimetro osservato.** Il filtro In progress non mostra il corso completato e propone il catalogo. Con Completed, il corso riappare con 100% e Review. Non verificati ordinamento a più righe, paginazione, attestati, vista con accesso revocato o adattamento a più viewport. |
+| UI-16 | QA-UI-07418-PREFERENCES-READ | **Superato nel perimetro osservato.** La pagina usa il titolo della voce di menu. Un solo controllo etichettato espone gli annunci come facoltativi e separati dagli avvisi operativi. Spuntare e ricaricare senza usare Request subscription non salva il consenso. Con il controllo non selezionato, il browser blocca la richiesta e indica il campo da selezionare. Il flusso di conferma via email non è stato attivato. |
+| UI-18 | QA-UI-07418-PATHWAY-EMPTY | **Superato nel perimetro osservato.** Titolo dalla voce di menu, copertina locale, categoria, sintesi e un corso visibile su due per l’ospite. Il link apre la scheda. Ritirando l’unica fixture, No learning pathways are available; dopo ripubblicazione la scheda torna accessibile. Non verificata la griglia alle tre larghezze. |
+
+## Provider video: attivazione nativa
+
+**QA-PVD-07418-NATIVE-TOGGLES — esito parziale PVD-01.** Nella lista nativa **System → Plugins** sono presenti YouTube, Vimeo, Cloudflare Stream e HTML5, tutti nel gruppo `jlmsvideo`; **Extensions: Manage** li elenca come estensioni 0.74.18 dello stesso pacchetto. Per ciascuno, attivato singolarmente, **Component diagnostics** passa da **Disabled** a **Playback not yet available**, con il provider registrato ma senza prerequisiti locali; gli altri restano disabilitati. Disattivati dopo il controllo, tutti e quattro tornano **Disabled**. Nessuna credenziale o configurazione di produzione usata; riproduzione, aggiornamento conservativo e quinto provider non verificati.

@@ -736,6 +736,78 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-ui-19-nel-perimetro-100",
       "evidence_note": "Copertina locale caricata senza ritaglio, testo alternativo, descrizione e intestazione; due schede impilate nell’ordine editoriale, Review per l’iscrizione autorizzata ed Explore per l’altro corso. Ospite: il corso riservato resta anonimo e non c’è progresso personale. Calcolo aggregato verificato nella stessa sessione di collaudo con il precedente scenario CAT-03."
+    },
+    {
+      "id": "QA-UI-07418-COURSE-FILTERS",
+      "requirement_ids": [
+        "UI-14"
+      ],
+      "title": "I miei corsi: filtro per stato, stato vuoto e azione di revisione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#verifiche-parziali-area-didattica-preferenze-e-catalogo-percorsi",
+      "evidence_note": "Il filtro In progress non mostra il corso completato e propone il catalogo. Con Completed, il corso riappare con 100% e Review. Non verificati ordinamento a più righe, paginazione, attestati, vista con accesso revocato o adattamento a più viewport."
+    },
+    {
+      "id": "QA-UI-07418-PREFERENCES-READ",
+      "requirement_ids": [
+        "UI-16"
+      ],
+      "title": "Preferenze: titolo di menu, consenso facoltativo e nessun salvataggio senza invio",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#verifiche-parziali-area-didattica-preferenze-e-catalogo-percorsi",
+      "evidence_note": "La pagina usa il titolo della voce di menu. Un solo controllo etichettato espone gli annunci come facoltativi e separati dagli avvisi operativi. Spuntare e ricaricare senza usare Request subscription non salva il consenso. Con il controllo non selezionato, il browser blocca la richiesta e indica il campo da selezionare. Il flusso di conferma via email non è stato attivato."
+    },
+    {
+      "id": "QA-UI-07418-PATHWAY-EMPTY",
+      "requirement_ids": [
+        "UI-18"
+      ],
+      "title": "Catalogo percorsi: copertina, conteggio autorizzato, collegamento e stato vuoto",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#verifiche-parziali-area-didattica-preferenze-e-catalogo-percorsi",
+      "evidence_note": "Titolo dalla voce di menu, copertina locale, categoria, sintesi e un corso visibile su due per l’ospite. Il link apre la scheda. Ritirando l’unica fixture, No learning pathways are available; dopo ripubblicazione la scheda torna accessibile. Non verificata la griglia alle tre larghezze."
+    },
+    {
+      "id": "QA-PVD-07418-NATIVE-TOGGLES",
+      "requirement_ids": [
+        "PVD-01"
+      ],
+      "title": "Quattro provider inclusi e attivazione nativa indipendente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#provider-video-attivazione-nativa",
+      "evidence_note": "YouTube, Vimeo, Cloudflare Stream e HTML5 presenti nel gruppo jlmsvideo, tutti 0.74.18 e appartenenti al pacchetto installato. Abilitati singolarmente da System > Plugins: solo il provider attivato è registrato in diagnostica; senza prerequisiti il playback non è dichiarato disponibile. Dopo disattivazione tutti nuovamente Disabled. Nessun segreto, riproduzione reale, upgrade o quinto plugin provato."
     }
   ]
 }
