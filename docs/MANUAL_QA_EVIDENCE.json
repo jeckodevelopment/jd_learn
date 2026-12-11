@@ -700,6 +700,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-isc-05-nel-perimetro-100",
       "evidence_note": "Durante la sessione del discente, revoca del gruppo dedicato: accesso all’aula 403, account ancora autenticato. Ripristino del gruppo: stessa aula accessibile e stesso progresso al 50%, storico invariato. Non verificati video, download e quiz in corso."
+    },
+    {
+      "id": "QA-PRO-07418-PRO01-FULL",
+      "requirement_ids": [
+        "PRO-01"
+      ],
+      "title": "PRO-01: stati didattici della lezione e separazione dagli esiti del quiz",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-pro-01-nel-perimetro-100",
+      "evidence_note": "In aula: lezione testuale avviata senza credito (0%), quiz non iniziato, lezione testuale completata (50%). Quiz aperto con 0/3 tentativi; dopo avvio e consegna errata (0/1) il quiz resta In progress e il corso al 50%. Secondo tentativo corretto (1/1): entrambi gli esiti restano nello storico e il 100% permane dopo ricarica. Approvazioni e stati avanzati dei compiti fuori perimetro."
+    },
+    {
+      "id": "QA-PATH-07418-UI19-FULL",
+      "requirement_ids": [
+        "UI-19"
+      ],
+      "title": "UI-19: scheda del percorso, timeline e progresso personale",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-ui-19-nel-perimetro-100",
+      "evidence_note": "Copertina locale caricata senza ritaglio, testo alternativo, descrizione e intestazione; due schede impilate nell’ordine editoriale, Review per l’iscrizione autorizzata ed Explore per l’altro corso. Ospite: il corso riservato resta anonimo e non c’è progresso personale. Calcolo aggregato verificato nella stessa sessione di collaudo con il precedente scenario CAT-03."
     }
   ]
 }
