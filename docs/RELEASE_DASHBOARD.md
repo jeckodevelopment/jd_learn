@@ -13,7 +13,7 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 
 | Macroarea | Peso | Sviluppo comprovato | Collaudo avviato | Accettati | Lacune | Non verificabili |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Catalogo, frontend e navigazione | 18.38% | 100.00% | 51.16% | 11.63% | 0 | 0 |
+| Catalogo, frontend e navigazione | 18.38% | 100.00% | 55.81% | 11.63% | 0 | 0 |
 | Corsi, versioni e pubblicazione | 8.55% | 100.00% | 55.00% | 15.00% | 0 | 0 |
 | Iscrizioni, lezioni e progressi | 8.12% | 92.11% | 63.16% | 21.05% | 0 | 4 |
 | Provider e fruizione video | 7.69% | 86.11% | 16.67% | 5.56% | 0 | 9 |
@@ -27,10 +27,10 @@ I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il del
 
 ## Collaudo manuale Joomla
 
-**38.03%** — requisiti con almeno un esito registrato (89/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **75**
+**38.89%** — requisiti con almeno un esito registrato (91/234). È copertura per requisito, non percentuale di casi di test superati.
+- Parziale / avviato: **77**
 - Superato integralmente: **14** (5.98% del perimetro)
 - Fallito: **0**
-- Non eseguito: **145**
+- Non eseguito: **143**
 
 La verifica automatica CI è un asse separato e non modifica il dato di accettazione Joomla. Un esito parziale conta come collaudo avviato; un esito fallito conta nella copertura perché è stato eseguito, ma resta distinto dai superati.
