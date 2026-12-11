@@ -1750,6 +1750,25 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#catalogo-paginato-e-filtri-del-registro-iscrizioni",
       "evidence_note": "Registro di un corso con due iscrizioni attive, una Not started · 0% e l’altra Completed · 100%. Il filtro per avanzamento distingue i risultati; incrociarlo con la ricerca per username incompatibile restituisce 0 e l’esito permane dopo ricarica. I link di sospensione sono visibili al super utente e l’annullamento è offerto solo sulla fixture non iniziata. Permessi di operatori ridotti, copertura di altri stati e azioni non attestati da questo caso."
+    },
+    {
+      "id": "QA-STA-07418-EDITION-END-ACTIVE",
+      "requirement_ids": [
+        "ISC-04",
+        "STA-03"
+      ],
+      "title": "Finestra didattica scaduta: aula bloccata senza perdita di progresso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#scadenza-della-finestra-didattica-con-iscrizione-in-corso",
+      "evidence_note": "Su Joomla 6.2.2, candidata 0.74.18-dev, un corso sintetico viene pubblicato con termine didattico 16:42:00 UTC e pubblicazione ancora attiva. Prima del termine, il discente si iscrive, completa una delle due lezioni obbligatorie e raggiunge il 50%. Dopo il termine, ricaricando lo stesso URL aula si riceve 403 con il dettaglio The enrollment is outside its permitted educational window. La scheda promozionale resta visibile con la data UTC e non offre Resume. Il registro amministrativo conserva la stessa iscrizione attiva, versione, edizione, orari e progresso In progress al 50%, senza data di completamento. Le colonne delle date proprie dell’iscrizione rimangono vuote: la scadenza proviene dall’edizione. Non provati nello stesso scenario quiz aperti, account bloccati, proroghe o confine al singolo secondo."
     }
   ]
 }
