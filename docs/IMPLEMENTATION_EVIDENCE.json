@@ -4,14 +4,14 @@
   "current_implementation_estimate": {
     "percent": 96.73,
     "development_evidence_floor_percent": 96.73,
-    "manual_acceptance_coverage_percent": 33.76,
+    "manual_acceptance_coverage_percent": 34.62,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 79,
-      "requirements_not_run": 155,
-      "requirements_partial": 65,
+      "requirements_with_recorded_result": 81,
+      "requirements_not_run": 153,
+      "requirements_partial": 67,
       "requirements_passed": 14,
       "requirements_failed": 0,
-      "coverage_percent": 33.76,
+      "coverage_percent": 34.62,
       "fully_accepted_percent": 5.98
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
