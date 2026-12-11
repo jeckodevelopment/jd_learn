@@ -97,3 +97,12 @@ Il collaudo circoscrive PRO-02 al denominatore e alle condizioni sopra. Non prov
 | new_edition | Superato | Il ripristino del gruppo mantiene la stessa iscrizione attiva e la stessa edizione V3. L’edizione precedente V2 rimane nello storico come **Migrated** al 50%, prodotta dalla distinta procedura amministrativa con anteprima e mappatura. |
 
 Eseguito **AC-26** con backend amministrativo e frontend studente in sessioni parallele, su un gruppo/livello dedicati e un solo discente sintetico. Al termine sono stati ripristinati il livello **Registered** del corso e la composizione originaria dei gruppi del discente. La revoca durante video, quiz e download protetti non è stata provata: l’evidenza relativa a ISC-07 resta parziale.
+
+## Accettazione PRO-01 nel perimetro 1.0.0
+
+| Criterio inventario | Esito manuale | Evidenza |
+| --- | --- | --- |
+| lesson_states | Superato | Con una nuova iscrizione, l'aula mostra la lezione di testo aperta **In progress** senza credito (0%) e il quiz ancora **Not started**. **Mark lesson as completed** porta il testo a **Completed** e la percentuale al 50%, senza alterare la seconda attività. |
+| quiz_states | Superato | Aprire la pagina del quiz non consuma tentativi (0/3). Avvio e consegna errata producono un tentativo **Submitted · 0/1**: tornando in aula, il quiz resta **In progress**, il testo **Completed**, il corso al 50%. Un secondo tentativo concluso correttamente mostra **Passed: 1/1** e conserva entrambe le consegne nello storico. Dopo ricarica, entrambe le attività risultano **Completed** e il progresso è 100%. |
+
+Confermati gli stati didattici core e la separazione da tentativi ed esiti. La prova non attesta l’intero scenario trasversale AC-89 su audio, PDF e allegati, le funzionalità avanzate dei compiti o invii email.
