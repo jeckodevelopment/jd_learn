@@ -261,3 +261,24 @@ Il collaudo usa il quiz valutato a scelta singola previsto dalla fixture. Non im
 | Scenario | Requisito | Esito osservato e limiti |
 | --- | --- | --- |
 | QA-UI-07418-CATEGORY-SECTIONS | UI-21 | **Superato nel perimetro osservato.** Nel template standard, la voce Course category mostra il titolo della categoria, la descrizione solo quando presente, la sottocategoria e la card del corso. Disattivare alternativamente Show subcategories e Show courses nasconde solo la sezione scelta. Aprendo una sottocategoria vuota compare No categories or courses are available in this section. Impostando la sottocategoria su Registered, sparisce per l’ospite senza rimuovere i corsi pubblici della categoria padre. Cover, più pagine, secondo template e altre viewport non attestati. |
+
+## Ciclo di vita del corso: archivio e cestino
+
+| Scenario | Requisito | Esito osservato e limiti |
+| --- | --- | --- |
+| QA-LCM-07418-COURSE-ARCHIVE | LCM-01 | **Superato nel perimetro osservato.** Dopo Archive course, la scheda e il collegamento già aperto dell’aula restituiscono 404. Restore course ripristina la scheda pubblica ma l’aula resta sospesa e dà 403; anche le ammissioni restano chiuse. Nel registro persistono versione, edizione, due iscrizioni e il completamento al 100%. Solo Resume course, con motivazione e conferma, riapre l’aula dello stesso discente con progresso invariato; Open admissions è un’operazione distinta. Non provati attestati esistenti, ruoli ridotti o una scheda video già aperta. |
+| QA-LCM-07418-COURSE-TRASH | LCM-02 | **Superato nel perimetro osservato.** La toolbar Trash toglie il corso sintetico dall’elenco ordinario e il suo URL aula dà 404. Il filtro Trashed mostra l’elemento. Review permanent deletion impact elenca fra l’altro due iscrizioni e un collegamento da un percorso; vieta la cancellazione senza renderne disponibile la conferma. La toolbar di ripristino lo riporta nella lista normale come Unpublished. Nell’iscrizione preesistente rimangono versione ed esito Completed · 100%; l’aula non si riapre. Non provati utenti con permessi ridotti, selezioni massive miste o cancellazione di un corso privo di dipendenze. |
+| QA-LCM-07418-COURSE-RESTORE-UI | LCM-02 | **Fallito.** Dopo il ripristino dal cestino, la toolbar mostra la chiave JTOOLBAR_RESTORE anziché una stringa localizzata. Il programma indica simultaneamente il corso Unpublished e la stessa Version 1 · Published, ma offre solo Unpublish e Edit curriculum. Nel form del corso Status è disabilitato e rimanda alle transizioni del programma. Non è stato osservato un percorso per ripubblicare direttamente la stessa versione, senza creare una nuova copia. La fixture resta non pubblicata. |
+
+## Attestato PDF: download e storico in archivio
+
+| Scenario | Requisiti | Esito osservato e limiti |
+| --- | --- | --- |
+| QA-CERT-07418-PDF-OWNERSHIP | CERT-05 | **Superato nel perimetro osservato.** Il titolare completa il corso, vede un solo attestato in My certificates, usa Generate PDF e poi Download PDF. I due file hanno SHA-256 identico senza un secondo attestato. Lo stesso link legittimo in assenza di login dà 401. Con un diverso discente autenticato, l’elenco non mostra attestati e il link dà 404. Non attestati HEAD, header di cache o asset separati. |
+| QA-LCM-07418-ARCHIVED-CERTIFICATE | LCM-01, CERT-05 | **Superato nel perimetro osservato.** Archiviato il corso dopo l’emissione dell’attestato. My certificates continua a mostrare l’unico documento emesso; il terzo download, effettuato con il corso ancora archiviato, dà lo stesso SHA-256 già misurato prima. Il ripristino successivo non ha riaperto automaticamente le attività. La prova non include ruoli amministrativi ridotti o accesso a video/quiz aperti. |
+
+I tre PDF scaricati dalla fixture sintetica sono identici byte per byte; non si allegano documenti nominativi. Le notifiche di iscrizione, completamento e disponibilità del PDF sono disabilitate per questa fixture e non si esegue il task di invio.
+
+## Registro azioni nativo Joomla
+
+**QA-CORE-07418-JOOMLA-ACTION-LOG — Superato nel perimetro osservato (CORE-17).** Con JD Learn - Action Log attivo, User Actions Log filtrato per estensione mostra pubblicazione, invio in revisione, ritorno a bozza, archivio e ripristino. Le righe di transizione riportano corso, versione, workflow, autore amministrativo e data, senza contenuti didattici, risposte o dati del discente. Disabilitato solo il plugin JD Learn, una coppia archivio/ripristino riesce e dopo riattivazione il filtro mostra ancora le otto righe precedenti per la fixture, senza recupero retroattivo. Con plugin riattivato, un’altra coppia aggiunge esattamente due righe, una per transizione. Non attestati upgrade, traduzione italiana, ACL ridotte o l’intera correlazione con l’audit transazionale.
