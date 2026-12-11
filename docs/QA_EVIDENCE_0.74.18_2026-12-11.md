@@ -368,3 +368,18 @@ Nuova installazione Joomla 6.2.2, candidata 0.74.18-dev, interfaccia inglese. Ne
 ## Consegna di un quiz aperto dopo la fine della finestra didattica
 
 **QA-STA-07418-OPEN-TIMED-QUIZ-AFTER-WINDOW — Superato nel perimetro osservato (STA-03, STA-02).** Joomla 6.2.2, candidata 0.74.18-dev, discente sintetico. La nuova edizione pubblicata chiude la finestra didattica alle 17:05:38 UTC. Il quiz da 120 secondi viene aperto prima del termine, con deadline originaria 17:03:52 UTC. Una proroga operativa di cinque minuti porta la deadline del tentativo a 17:08:52 UTC; la risposta è salvata prima della fine della finestra. Dopo la scadenza originaria la ricarica mantiene lo stesso tentativo aperto con risposta salvata. Dopo le 17:05:38, e prima delle 17:08:52, la consegna con conferma è accettata: risultato Passed 1/1, storico amministrativo Submitted 1/1, un solo tentativo conteggiato. Nuovi avvii non offerti e URL aula già legittimamente usato restituisce 403 con il dettaglio della finestra didattica. Non estendere questo esito alla revoca di account o livello, alla modalità senza timer o al worker di chiusura.
+
+## Quiz senza timer al termine della finestra didattica
+
+**QA-STA-07418-OPEN-UNTIMED-QUIZ-AFTER-WINDOW — Superato nel perimetro osservato (STA-02, STA-03).** Joomla 6.2.2, candidata 0.74.18-dev, discente sintetico. Quiz senza timer (0 secondi). Il discente apre il primo tentativo (1/3), seleziona 4 e riceve conferma di salvataggio alle 18:48:16 UTC; non consegna. L’edizione termina alle 18:49:43 UTC. Ricaricando la pagina già usata alle 18:49:48 UTC, la UI mostra 403 con il dettaglio The enrollment is outside its permitted educational window; nessun controllo di consegna disponibile. Nel backend lo stesso tentativo #1 resta Open, senza punteggio e conteggiato nel limite; la UI amministrativa non ha mostrato il dettaglio della risposta salvata. Non provati worker, revoca, o invio da scheda lasciata aperta.
+
+## Issue di seguito ai collaudi
+
+| Ambito | Issue |
+| --- | --- |
+| Iscrizioni e aula | [#1388](https://github.com/jeckodevelopment/jd_learn/issues/1388) · [#1422](https://github.com/jeckodevelopment/jd_learn/issues/1422) · [#1423](https://github.com/jeckodevelopment/jd_learn/issues/1423) · [#1431](https://github.com/jeckodevelopment/jd_learn/issues/1431) |
+| Scheduler e ACL | [#1392](https://github.com/jeckodevelopment/jd_learn/issues/1392) · [#1397](https://github.com/jeckodevelopment/jd_learn/issues/1397) |
+| Lingue | [#1395](https://github.com/jeckodevelopment/jd_learn/issues/1395) · [#1427](https://github.com/jeckodevelopment/jd_learn/issues/1427) · [#1435](https://github.com/jeckodevelopment/jd_learn/issues/1435) |
+| Editor, versioni e ripristino | [#1421](https://github.com/jeckodevelopment/jd_learn/issues/1421) · [#1424](https://github.com/jeckodevelopment/jd_learn/issues/1424) · [#1426](https://github.com/jeckodevelopment/jd_learn/issues/1426) · [#1428](https://github.com/jeckodevelopment/jd_learn/issues/1428) · [#1430](https://github.com/jeckodevelopment/jd_learn/issues/1430) |
+| Ricerca, catalogo e SEO | [#1425](https://github.com/jeckodevelopment/jd_learn/issues/1425) · [#1429](https://github.com/jeckodevelopment/jd_learn/issues/1429) · [#1432](https://github.com/jeckodevelopment/jd_learn/issues/1432) |
+| Specifiche da chiarire | [#1433](https://github.com/jeckodevelopment/jd_learn/issues/1433) · [#1434](https://github.com/jeckodevelopment/jd_learn/issues/1434) |
