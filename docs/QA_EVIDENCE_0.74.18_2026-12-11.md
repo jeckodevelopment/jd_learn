@@ -31,3 +31,29 @@ Non eseguiti: copertina, filtri e paginazione con molti record, categoria con AC
 | QA-QUIZ-07418-TIMED-PASS · Chiusura a scadenza e feedback dopo il superamento | **Superato nel perimetro osservato** | Secondo tentativo: salvata la risposta corretta. Senza consegna manuale, alla scadenza risulta superato con 1/1; la correzione è disponibile e il corso arriva al 100%. Prova con la pagina aperta; non attesta l’elaborazione del task Scheduler. |
 
 Non eseguiti: cancellazione della domanda, tentativi simultanei, perdita di rete o accesso, cambio di fuso, limite esaurito, proroga, scadenza con browser chiuso o lavoro dello Scheduler.
+
+## Accettazione CAT-03 nel perimetro 1.0.0
+
+| Criterio inventario | Esito manuale | Evidenza |
+| --- | --- | --- |
+| ordered | Superato | In backend due corsi salvati e riaperti in ordine editoriale; lo stesso ordine è mantenuto sul frontend. |
+| progress | Superato | Nessuna iscrizione automatica. Con un solo corso completato e l'altro non iscritto non compare un 100% del percorso. Con due iscrizioni al 100%, l'aggregato mostra 100%; con un secondo utente Registered partito senza storico e poi iscritto ai due corsi al 50% e 0%, mostra 25%. Ogni corso conserva il proprio progresso. |
+| visibility | Superato | Ospite: il corso fuori livello non espone titolo, identificativo o link; il corso visibile rimane allo step 2. Registered: entrambi visibili; nessun accesso o iscrizione aggiunti dal percorso. |
+| frontend | Superato | Catalogo e scheda tramite voce nativa e URL SEF; lo stato vuoto compare dopo ritiro e i dati ritornano dopo ripubblicazione. |
+
+Tutti i quattro criteri CAT-03 previsti per la 1.0.0 risultano superati; il controllo sul denominatore del percorso riguarda la parte percorso di AC-79. Sblocco sequenziale fra corsi e attestato di percorso sono fuori dal perimetro 1.0.0. Non si estende il risultato a responsive, ACL di categoria, cambio lingua, routing non SEF, né alla parte di AC-79 sul rilascio futuro delle lezioni, coperti da requisiti distinti.
+
+## Iscrizione: sospensione e riattivazione
+
+| Scenario | Esito | Verifica |
+| --- | --- | --- |
+| QA-ENROL-07418-STALE · Anteprima obsoleta | **Superato nel perimetro osservato** | Dopo l'apertura dell’anteprima di sospensione, lo studente ha ripreso l’aula. La conferma della vecchia anteprima è respinta con 409; nel registro l'iscrizione resta **Active**, completata al 100%. |
+| QA-ENROL-07418-STATE · Sospensione e ripristino | **Superato nel perimetro osservato** | Una nuova anteprima consente la sospensione. La scheda non offre **Review** e l’URL diretto dell’aula restituisce 403. Il risultato del quiz del secondo corso rimane disponibile. Dopo riattivazione l’aula torna accessibile al 100% con data di completamento invariata. Lo storico amministrativo registra le due transizioni. |
+
+Non eseguiti: sospensione con quiz aperto, scadenze o cambi di gruppo, duplicazione delle notifiche, operatore con privilegi limitati, nuova ammissione e migrazione didattica.
+
+## QUI-02: esiti aggiuntivi di revisione ed eliminazione
+
+La copia indipendente parte non pubblicata. Il form respinge la copia senza risposta corretta con HTTP 422 e non modifica il dato salvato; una modifica valida crea una nuova revisione. Nel cestino, la copia può essere ripristinata in bozza ed eliminata definitivamente dopo nuova cestinazione. La domanda in uso può essere cestinata e ripristinata, ma l’azione **Delete** è disabilitata. Dopo modifica e cestinazione dell’originale, un tentativo già concluso mostra ancora il testo, la spiegazione e il punteggio della revisione originaria. Al termine è stata ripubblicata la domanda in uso.
+
+**Resta da provare:** azione di eliminazione con operatore amministrativo dotato di accesso alla banca ma privo di `core.delete`. In inglese due etichette del cestino mostrano chiavi non tradotte: [#1395](https://github.com/jeckodevelopment/jd_learn/issues/1395). QUI-02 resta parziale.
