@@ -11660,16 +11660,17 @@
       {
         "id": "criterion_05",
         "label": "attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "packages/pkg_jlms.xml",
-          "docs/VIDEO.md"
+          "docs/QA_EVIDENCE_0.74.18_2026-12-11.md",
+          "packages/pkg_jlms.xml"
         ],
         "review": {
-          "reason": "Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.",
+          "reason": "Il collaudo già accettato AC-109 sulla candidata documenta installazione pulita, quattro provider disabilitati, playback spento, riferimenti credenziali assenti e nessun dato dimostrativo pubblicato. Il controllo successivo riscontra direttamente opzioni Cloudflare vuote e che la sola attivazione del plugin HTML5 non rende disponibile il video. Non certifica playback, upgrade o tutte le configurazioni hosting.",
           "references": [
-            "packages/pkg_jlms.xml#L1-L19",
-            "docs/VIDEO.md#L1-L25"
+            "docs/QA_EVIDENCE_0.74.18_2026-12-11.md#Accettazione PBASE-01 nel perimetro 1.0.0",
+            "docs/QA_EVIDENCE_0.74.18_2026-12-11.md#QA-VID-07418-HTML5-PRIVATE-STORAGE-GATE",
+            "packages/pkg_jlms.xml#<files folder=\"constituents\">"
           ]
         }
       }

@@ -15,9 +15,9 @@
       "Fase 2": 35
     },
     "Accettazione Joomla": {
-      "Parziale": 67,
+      "Parziale": 69,
       "Superata": 14,
-      "Non eseguita": 188
+      "Non eseguita": 186
     },
     "Verifica automatica": {
       "Superata": 200,
@@ -25,16 +25,16 @@
     }
   },
   "implementation_progress": {
-    "percent": 96.98,
-    "development_evidence_floor_percent": 96.98,
-    "manual_acceptance_coverage_percent": 34.62,
+    "percent": 97.07,
+    "development_evidence_floor_percent": 97.07,
+    "manual_acceptance_coverage_percent": 35.47,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 81,
-      "requirements_not_run": 153,
-      "requirements_partial": 67,
+      "requirements_with_recorded_result": 83,
+      "requirements_not_run": 151,
+      "requirements_partial": 69,
       "requirements_passed": 14,
       "requirements_failed": 0,
-      "coverage_percent": 34.62,
+      "coverage_percent": 35.47,
       "fully_accepted_percent": 5.98
     },
     "macroareas": [
@@ -68,7 +68,7 @@
         "requirements": 19,
         "weight_percent": 8.12,
         "development_evidence_floor_percent": 92.11,
-        "manual_acceptance_coverage_percent": 57.89,
+        "manual_acceptance_coverage_percent": 63.16,
         "manual_fully_accepted_percent": 21.05,
         "missing_criteria": 0,
         "unverifiable_criteria": 4,
@@ -79,11 +79,11 @@
         "label": "Provider e fruizione video",
         "requirements": 18,
         "weight_percent": 7.69,
-        "development_evidence_floor_percent": 85.0,
-        "manual_acceptance_coverage_percent": 11.11,
+        "development_evidence_floor_percent": 86.11,
+        "manual_acceptance_coverage_percent": 16.67,
         "manual_fully_accepted_percent": 5.56,
         "missing_criteria": 0,
-        "unverifiable_criteria": 10,
+        "unverifiable_criteria": 9,
         "unassessed_criteria": 0
       },
       {
@@ -152,12 +152,12 @@
       {
         "id": "development",
         "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 96.98
+        "percent": 97.07
       },
       {
         "id": "manual_acceptance",
         "label": "Collaudo manuale Joomla (requisiti con esito almeno parziale)",
-        "percent": 34.62
+        "percent": 35.47
       }
     ],
     "historical_macroarea_estimate": {
