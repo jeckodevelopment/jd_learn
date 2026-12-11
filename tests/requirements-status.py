@@ -101,7 +101,7 @@ class Reconciliation(unittest.TestCase):
  def test_scr05_07_13_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
   for requirement, expected, manual in [('SCR-05', 5, 'Non eseguita'),
-                                         ('SCR-07', 6, 'Non eseguita'),
+                                         ('SCR-07', 6, 'Parziale'),
                                          ('SCR-13', 4, 'Parziale')]:
    with self.subTest(requirement=requirement):
     units = inventory[requirement]
