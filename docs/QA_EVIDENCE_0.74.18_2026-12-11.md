@@ -234,3 +234,10 @@ Il collaudo usa il quiz valutato a scelta singola previsto dalla fixture. Non im
 ## Quiz aperto durante la sospensione dell’erogazione
 
 **QA-EDGE-07418-OPEN-QUIZ-PAUSE — superato nel perimetro osservato.** Con il quiz già aperto, la sospensione dell’erogazione respinge la modifica dalla pagina già aperta; non si perde la risposta già salvata. Primo ripristino prima del termine: stesso tentativo e scadenza UTC. Seconda sospensione fino oltre la scadenza: dopo ripristino il tentativo è Expired, 1/1 sull’ultima risposta confermata. I tentativi precedenti restano nello storico. Non provati tentativi senza timer, revoca del gruppo Joomla durante video o combinazioni con terze parti.
+
+## Ciclo di vita e assegnazioni docente
+
+| Scenario | Requisiti | Esito osservato e limiti |
+| --- | --- | --- |
+| QA-LCM-07418-TEACHER-REFERENCES | LCM-04 | **Superato nel perimetro osservato.** Il profilo assegnato, cestinato, non è più visibile sul frontend. La cancellazione è rifiutata con due corsi collegati e nuovamente rifiutata con zero assegnazioni correnti dopo sostituzione temporanea, mantenendo le versioni storiche. Dopo Restore il profilo resta non pubblicato e non raggiungibile; con Publish riappaiono le stesse due associazioni. Un altro profilo sintetico senza dipendenze viene eliminato dal cestino. Nessun account Joomla eliminato; audit delle estensioni esterne e ruoli limitati non attestato. |
+| QA-TEACHER-07418-LAST-ASSIGNMENT | CORE-20 | **Fallito.** In una scheda con un solo docente, Remove item toglie la selezione sul form. Save & Close conferma Course saved. Riaprendo, il medesimo docente è ancora selezionato. Sostituire con un altro docente e salvare funziona. Ripristinate entrambe le assegnazioni originali. |
