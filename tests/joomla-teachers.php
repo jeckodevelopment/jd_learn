@@ -903,14 +903,14 @@ teacherExpect(
 $emptyTeacherId = (int)$teacherModel->getState('teacher.id');
 teacherExpect($emptyTeacherId > 0, 'empty teacher fixture created');
 teacherExpect($teacherModel->changeStates([$emptyTeacherId], -2), 'empty teacher placed in trash');
+$teacherLanguage = \Joomla\CMS\Factory::getApplication()->getLanguage();
+$teacherLanguage->load('com_jlms', $root . '/administrator/components/com_jlms', 'en-GB');
 // LCM-04: linking a native Joomla account forbids destructive purge even
 // when there are no course assignments or frozen presentation references.
 teacherExpect(
     !$teacherModel->purgeUnreferenced($emptyTeacherId),
     'unassigned trashed teacher linked to a Joomla account cannot be purged'
 );
-$teacherLanguage = \Joomla\CMS\Factory::getApplication()->getLanguage();
-$teacherLanguage->load('com_jlms', $root . '/administrator/components/com_jlms', 'en-GB');
 $linkedAccountMessage = \Joomla\CMS\Language\Text::_('COM_JLMS_TEACHER_LINKED_ACCOUNT');
 teacherExpect(
     $linkedAccountMessage !== 'COM_JLMS_TEACHER_LINKED_ACCOUNT'
