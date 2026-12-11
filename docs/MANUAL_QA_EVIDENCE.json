@@ -2279,7 +2279,25 @@
         "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-edge-05-nel-perimetro-100",
-      "evidence_note": "AC-59 consente di esercitare la revoca tramite perdita del livello oppure blocco account. Si è usato il blocco dell’account Joomla per entrambe le configurazioni. QA-EDGE-07418-TIMED-ACCOUNT-REVOKE copre avviso esplicito, rifiuto di un salvataggio dalla scheda già aperta, disabilitazione dell’input, esclusione della risposta non confermata, conservazione della risposta già salvata e valutazione nello stesso tentativo alla scadenza originale, osservata dopo nuovo accesso. QA-EDGE-07418-UNTIMED-ACCOUNT-REVOKE conferma che il quiz senza timer non è accessibile (401) durante la revoca, ma riapre lo stesso tentativo dopo il ripristino. QA-STA-07418-OPEN-TIMED-QUIZ-AFTER-WINDOW e QA-STA-07418-OPEN-UNTIMED-QUIZ-AFTER-WINDOW attestano la distinzione dalla sola fine della finestra didattica: può restare utilizzabile il timer del quiz già iniziato; senza timer non si può continuare fuori finestra. Non è stato collaudato separatamente il cambio di viewing access level, né l’esecuzione Scheduler senza ricarica o il recapito email."
+      "evidence_note": "AC-59 consente di esercitare la revoca tramite perdita del livello oppure blocco account. Si è usato il blocco dell’account Joomla per entrambe le configurazioni. QA-EDGE-07418-TIMED-ACCOUNT-REVOKE copre avviso esplicito, rifiuto di un salvataggio dalla scheda già aperta, disabilitazione dell’input, esclusione della risposta non confermata, conservazione della risposta già salvata e valutazione nello stesso tentativo alla scadenza originale, osservata dopo nuovo accesso. QA-EDGE-07418-UNTIMED-ACCOUNT-REVOKE conferma che il quiz senza timer non è accessibile (401) durante la revoca, ma riapre lo stesso tentativo dopo il ripristino. QA-STA-07418-OPEN-TIMED-QUIZ-AFTER-WINDOW e QA-STA-07418-OPEN-UNTIMED-QUIZ-AFTER-WINDOW attestano la distinzione dalla sola fine della finestra didattica: può restare utilizzabile il timer del quiz già iniziato; senza timer non si può continuare fuori finestra. QA-EDGE-07418-VIEWING-LEVEL-REVOKE conferma anche la revoca del solo gruppo, senza logout: salvataggio invariato respinto da scheda aperta, 403 a ricarica, stesso tentativo e risposta dopo ripristino. Non attestate l’esecuzione Scheduler senza ricarica o il recapito email."
+    },
+    {
+      "id": "QA-EDGE-07418-VIEWING-LEVEL-REVOKE",
+      "requirement_ids": [
+        "EDGE-05"
+      ],
+      "title": "Revoca del livello Joomla durante il quiz",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#revoca-del-livello-joomla-durante-il-quiz",
+      "evidence_note": "Su Joomla 6.2.2, candidata 0.74.18-dev, un corso sintetico richiede un livello Joomla associato a un solo gruppo di prova; il discente resta anche Registered. In un secondo tentativo a tempo, Save answers conferma la risposta 4. Rimosso soltanto il gruppo di prova, con lo stesso account ancora attivo, premere Save answers senza modificare la risposta dalla scheda già aperta mostra Quiz access is unavailable, e disabilita radio, salvataggio e consegna. A ricarica l’URL del quiz dà 403. Ripristinato il gruppo, ricaricare senza nuovo login riapre Attempt 2, 2/3, con risposta 4 già selezionata. A fine prova il corso torna al livello Registered e il gruppo temporaneo viene rimosso dal discente. Nessun altro account o permesso globale modificato."
     }
   ]
 }
