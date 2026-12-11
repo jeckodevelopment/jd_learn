@@ -15,9 +15,9 @@
       "Fase 2": 35
     },
     "Accettazione Joomla": {
-      "Parziale": 57,
+      "Parziale": 60,
       "Superata": 12,
-      "Non eseguita": 200
+      "Non eseguita": 197
     },
     "Verifica automatica": {
       "Superata": 200,
@@ -27,14 +27,14 @@
   "implementation_progress": {
     "percent": 96.73,
     "development_evidence_floor_percent": 96.73,
-    "manual_acceptance_coverage_percent": 29.49,
+    "manual_acceptance_coverage_percent": 30.77,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 69,
-      "requirements_not_run": 165,
-      "requirements_partial": 57,
+      "requirements_with_recorded_result": 72,
+      "requirements_not_run": 162,
+      "requirements_partial": 60,
       "requirements_passed": 12,
       "requirements_failed": 0,
-      "coverage_percent": 29.49,
+      "coverage_percent": 30.77,
       "fully_accepted_percent": 5.13
     },
     "macroareas": [
@@ -44,7 +44,7 @@
         "requirements": 43,
         "weight_percent": 18.38,
         "development_evidence_floor_percent": 100.0,
-        "manual_acceptance_coverage_percent": 37.21,
+        "manual_acceptance_coverage_percent": 44.19,
         "manual_fully_accepted_percent": 9.3,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
@@ -157,7 +157,7 @@
       {
         "id": "manual_acceptance",
         "label": "Collaudo manuale Joomla (requisiti con esito almeno parziale)",
-        "percent": 29.49
+        "percent": 30.77
       }
     ],
     "historical_macroarea_estimate": {

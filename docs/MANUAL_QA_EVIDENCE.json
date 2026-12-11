@@ -1480,6 +1480,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#categoria-copertina-e-stile-alternativo",
       "evidence_note": "Copertina locale scelta nel Media Manager, con testo alternativo esplicito. L’immagine si carica e usa object-fit: contain sia in Cassiopeia standard sia con lo stile derivato Cassiopeia Extended. Quest’ultimo mantiene intestazione, descrizione preparata e card dei corsi. Ripristinato il template predefinito della sola voce sintetica. Non si tratta di un template indipendente; paginazione su più pagine e altre viewport non attestate."
+    },
+    {
+      "id": "QA-UI-07418-TEACHERS-DIRECTORY",
+      "requirement_ids": [
+        "UI-22"
+      ],
+      "title": "Elenco docenti pubblico, ricerca, conteggi e opzioni di menu",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#elenco-e-profilo-docenti-su-nuova-installazione",
+      "evidence_note": "Joomla 6.2.2, 0.74.18-dev, template Cassiopeia, desktop con viewport 1363 px. Il titolo viene dalla voce di menu; due profili pubblici sono ordinati per nome e mostrano iniziali, sintesi, conteggio e CTA. Il profilo pubblicato riservato e la bozza non compaiono come ospite; la ricerca Bruno restituisce il solo profilo pertinente, Clara e un termine inesistente restituiscono lo stato vuoto. Il conteggio passa da 1 a 0 quando il corso associato diventa Registered e torna a 1 quando ridiventa Public. Disattivare foto/iniziali, conteggio, ricerca e sintesi nella voce menu li rimuove lasciando i link profilo; poi i quattro controlli vengono ripristinati. Aggiungendo una foto locale al primo profilo, viene caricata con alt; il secondo continua a mostrare le iniziali. Da provare separazione per lingue, paginazione oltre la prima pagina e altre larghezze/template."
+    },
+    {
+      "id": "QA-UI-07418-TEACHER-COURSES",
+      "requirement_ids": [
+        "UI-23"
+      ],
+      "title": "Profilo docente e layout alternativo Corsi per docente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#elenco-e-profilo-docenti-su-nuova-installazione",
+      "evidence_note": "Il link della directory apre il profilo con nome e biografia. Senza corsi pubblicati mostra No courses available. Con un corso pubblico la card mostra il corso e il co-docente pubblico ma non ripete il docente corrente. Quando la scheda promozionale del corso è Registered non compare come ospite; torna visibile ripristinando Public. La voce Courses by teacher apre intestazione compatta e scheda con il co-docente; la ricerca senza corrispondenze mostra lo stato vuoto. La foto locale caricata per il docente appare anche nel profilo con alt. Da provare campi nativi con accessi differenziati, altre larghezze e template, override e paginazione reale."
+    },
+    {
+      "id": "QA-UI-07418-CATEGORY-DIRECTORY",
+      "requirement_ids": [
+        "UI-20"
+      ],
+      "title": "Elenco categorie e navigazione gerarchica da ospite",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#elenco-e-profilo-docenti-su-nuova-installazione",
+      "evidence_note": "La voce Course categories usa il titolo configurato e mostra la categoria pubblica radice, senza immagine, con un corso visibile. Dalla card si raggiunge la scheda della categoria con il corso e la sottocategoria pubblica; la seconda sottocategoria, pubblicata ma Registered, non compare nel ramo ospite. Una seconda categoria radice senza corsi mostra una PNG locale caricata con alt, accanto alla prima senza immagine; i conteggi sono rispettivamente 0 e 1. Da provare immagine non valida, variazione del conteggio con un corso non accessibile, lingua e larghezze/template ulteriori."
     }
   ]
 }
