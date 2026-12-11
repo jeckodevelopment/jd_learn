@@ -990,6 +990,99 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#sequenza-dipendenze-dichiarate-e-blocco-aggiuntivo",
       "evidence_note": "Con sequenza e prerequisito esplicito già soddisfatto, una facoltativa collocata dopo una lezione obbligatoria futura resta bloccata. La guida in pagina annuncia il blocco per obbligatorie precedenti, mentre EDGE-03 descrive le dipendenze dichiarate. Da allineare specifica e comportamento; nessuna accettazione integrale."
+    },
+    {
+      "id": "QA-EDGE-07418-COURSE-OPERATIONS",
+      "requirement_ids": [
+        "EDGE-09"
+      ],
+      "title": "Chiusura ammissioni e sospensione erogazione indipendenti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#disponibilita-corso-e-coerenza-delle-azioni",
+      "evidence_note": "Chiudere le ammissioni richiede motivo e conferma; gli iscritti mantengono l’aula e il progresso. Il backend respinge nuove iscrizioni senza creare righe. Sospendere la didattica è distinto: scheda pubblica ancora visibile, aula già aperta respinta con 403. Alla riattivazione l’iscritto ritrova il 100% senza nuovo login; ripristinate le impostazioni. Non attesta archiviazione, cestino e dipendenze esterne."
+    },
+    {
+      "id": "QA-EDGE-07418-CLOSED-ADMISSION-CTA",
+      "requirement_ids": [
+        "CAT-02",
+        "UI-10"
+      ],
+      "title": "Scheda con ammissioni chiuse propone ancora una nuova iscrizione",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#disponibilita-corso-e-coerenza-delle-azioni",
+      "evidence_note": "Utente Registered non iscritto vede ancora Enroll and start. L’azione restituisce pagina Joomla 409 New admissions are closed for this course. Il registro conserva le due righe precedenti e non aggiunge una nuova iscrizione. Atteso: scheda visibile ma CTA coerente con le ammissioni chiuse."
+    },
+    {
+      "id": "QA-UI-07418-SUSPENDED-REVIEW-CTA",
+      "requirement_ids": [
+        "UI-14"
+      ],
+      "title": "I miei corsi propone Rivedi benché l’erogazione sia sospesa",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#disponibilita-corso-e-coerenza-delle-azioni",
+      "evidence_note": "Lo storico conserva il 100%, ma in My courses la riga mostra Classroom available e Review. Seguendo Review si ottiene 403 Learning delivery is suspended for this course. La scheda pubblica mostra invece correttamente l’aula indisponibile. Atteso: storico conservato senza azione non utilizzabile."
+    },
+    {
+      "id": "QA-UI-07418-QUIZ-INTERACTION-FULL",
+      "requirement_ids": [
+        "UI-17"
+      ],
+      "title": "UI-17: condizioni, salvataggio, esiti e revisione del quiz",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-ui-17-nel-perimetro-100",
+      "evidence_note": "Condizioni e tentativi effettivi; radio native, riepilogo, timer UTC e ripresa del tentativo. Salvataggio confermato e consegna esplicita nella prova standard. Durante sospensione, la pagina già aperta segnala modifiche non confermate; al ripristino conserva risposta e scadenza originali. Alla scadenza mostra esito reale, punteggi, revisione autorizzata con testo/stato/icona e storico dei tre tentativi."
+    },
+    {
+      "id": "QA-EDGE-07418-OPEN-QUIZ-PAUSE",
+      "requirement_ids": [
+        "EDGE-09",
+        "EDGE-05",
+        "ISC-07"
+      ],
+      "title": "Quiz aperto durante la sospensione dell’erogazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#quiz-aperto-durante-la-sospensione-dellerogazione",
+      "evidence_note": "Con il quiz già aperto, la sospensione dell’erogazione respinge la modifica dalla pagina già aperta; non si perde la risposta già salvata. Primo ripristino prima del termine: stesso tentativo e scadenza UTC. Seconda sospensione fino oltre la scadenza: dopo ripristino il tentativo è Expired, 1/1 sull’ultima risposta confermata. I tentativi precedenti restano nello storico. Non provati tentativi senza timer, revoca del gruppo Joomla durante video o combinazioni con terze parti."
     }
   ]
 }

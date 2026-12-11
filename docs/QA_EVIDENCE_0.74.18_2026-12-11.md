@@ -210,3 +210,27 @@ Collaudati il blocco prima dell’apertura, il calcolo della data e l’impossib
 ## Sequenza: dipendenze dichiarate e blocco aggiuntivo
 
 **QA-EDGE-07418-SEQUENCE-DIVERGENCE — divergenza da chiarire (EDGE-03).** Una lettura facoltativa in modalità sequenziale dichiara come prerequisito il documento già completato. Rimane tuttavia bloccata se preceduta da un’obbligatoria futura non indicata tra le dipendenze esplicite; spostata prima dell’obbligatoria futura, la stessa regola esplicita porta allo sblocco atteso. L’interfaccia descrive il controllo sulle precedenti obbligatorie, la specifica parla di dipendenze dichiarate. Il caso non viene promosso come collaudo superato per EDGE-03.
+
+## Disponibilità corso e coerenza delle azioni
+
+| Scenario | Requisiti | Esito osservato e limiti |
+| --- | --- | --- |
+| QA-EDGE-07418-COURSE-OPERATIONS | EDGE-09 | **Superato nel perimetro osservato.** Chiudere le ammissioni richiede motivo e conferma; gli iscritti mantengono l’aula e il progresso. Il backend respinge nuove iscrizioni senza creare righe. Sospendere la didattica è distinto: scheda pubblica ancora visibile, aula già aperta respinta con 403. Alla riattivazione l’iscritto ritrova il 100% senza nuovo login; ripristinate le impostazioni. Non attesta archiviazione, cestino e dipendenze esterne. |
+| QA-EDGE-07418-CLOSED-ADMISSION-CTA | CAT-02, UI-10 | **Fallito.** Utente Registered non iscritto vede ancora Enroll and start. L’azione restituisce pagina Joomla 409 New admissions are closed for this course. Il registro conserva le due righe precedenti e non aggiunge una nuova iscrizione. Atteso: scheda visibile ma CTA coerente con le ammissioni chiuse. |
+| QA-UI-07418-SUSPENDED-REVIEW-CTA | UI-14 | **Fallito.** Lo storico conserva il 100%, ma in My courses la riga mostra Classroom available e Review. Seguendo Review si ottiene 403 Learning delivery is suspended for this course. La scheda pubblica mostra invece correttamente l’aula indisponibile. Atteso: storico conservato senza azione non utilizzabile. |
+
+
+## Accettazione UI-17 nel perimetro 1.0.0
+
+| Criterio inventario | Riscontro manuale |
+| --- | --- |
+| visual_01 | La pagina pre-quiz espone condizioni, durata e numero reale di tentativi; aprirla non consuma un tentativo. Il tentativo avviato si riapre senza incrementare il contatore. |
+| visual_02 | Le risposte sono radio native con etichette leggibili, selezionabili anche da tastiera; navigazione e riepilogo indicano risposta mancante o presente. Si mostra la scadenza UTC fornita dal server, non azzerata su ricarica. |
+| visual_03 | In prova standard, salvataggio con conferma e consegna esplicita. Durante sospensione, modificare una risposta dalla pagina già aperta non ottiene conferma del server; anche tentando la consegna, alla riattivazione il tentativo è lo stesso e mantiene risposta salvata e scadenza originaria. |
+| visual_04 | Prima del feedback autorizzato l’esito insufficiente non svela la correzione. A tentativo concluso e feedback autorizzato, vengono resi esito, punti e correzione; testo, indicatore di stato e icona non affidano il risultato al solo colore. Lo storico mostra i tre tentativi con stati e punteggi distinti. |
+
+Il collaudo usa il quiz valutato a scelta singola previsto dalla fixture. Non implica nuovi tipi di domanda, collaudo di tutti i browser o invio di notifiche.
+
+## Quiz aperto durante la sospensione dell’erogazione
+
+**QA-EDGE-07418-OPEN-QUIZ-PAUSE — superato nel perimetro osservato.** Con il quiz già aperto, la sospensione dell’erogazione respinge la modifica dalla pagina già aperta; non si perde la risposta già salvata. Primo ripristino prima del termine: stesso tentativo e scadenza UTC. Seconda sospensione fino oltre la scadenza: dopo ripristino il tentativo è Expired, 1/1 sull’ultima risposta confermata. I tentativi precedenti restano nello storico. Non provati tentativi senza timer, revoca del gruppo Joomla durante video o combinazioni con terze parti.

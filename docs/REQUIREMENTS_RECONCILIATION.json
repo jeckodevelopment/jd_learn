@@ -15,9 +15,9 @@
       "Fase 2": 35
     },
     "Accettazione Joomla": {
-      "Parziale": 43,
-      "Superata": 11,
-      "Non eseguita": 215
+      "Parziale": 46,
+      "Superata": 12,
+      "Non eseguita": 211
     },
     "Verifica automatica": {
       "Superata": 200,
@@ -27,15 +27,15 @@
   "implementation_progress": {
     "percent": 96.73,
     "development_evidence_floor_percent": 96.73,
-    "manual_acceptance_coverage_percent": 23.08,
+    "manual_acceptance_coverage_percent": 24.79,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 54,
-      "requirements_not_run": 180,
-      "requirements_partial": 43,
-      "requirements_passed": 11,
+      "requirements_with_recorded_result": 58,
+      "requirements_not_run": 176,
+      "requirements_partial": 46,
+      "requirements_passed": 12,
       "requirements_failed": 0,
-      "coverage_percent": 23.08,
-      "fully_accepted_percent": 4.7
+      "coverage_percent": 24.79,
+      "fully_accepted_percent": 5.13
     },
     "macroareas": [
       {
@@ -44,8 +44,8 @@
         "requirements": 43,
         "weight_percent": 18.38,
         "development_evidence_floor_percent": 100.0,
-        "manual_acceptance_coverage_percent": 27.91,
-        "manual_fully_accepted_percent": 6.98,
+        "manual_acceptance_coverage_percent": 32.56,
+        "manual_fully_accepted_percent": 9.3,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
         "unassessed_criteria": 0
@@ -128,7 +128,7 @@
         "requirements": 51,
         "weight_percent": 21.79,
         "development_evidence_floor_percent": 99.78,
-        "manual_acceptance_coverage_percent": 5.88,
+        "manual_acceptance_coverage_percent": 9.8,
         "manual_fully_accepted_percent": 1.96,
         "missing_criteria": 0,
         "unverifiable_criteria": 1,
@@ -157,7 +157,7 @@
       {
         "id": "manual_acceptance",
         "label": "Collaudo manuale Joomla (requisiti con esito almeno parziale)",
-        "percent": 23.08
+        "percent": 24.79
       }
     ],
     "historical_macroarea_estimate": {
