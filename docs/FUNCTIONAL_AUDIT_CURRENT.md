@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **806**.
+- Implementati: **808**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **22**.
+- Esaminati con esito non verificabile: **20**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -32,10 +32,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 
 ## Verifiche ancora necessarie
 
-- `PRO-03/approval_quiz` — Interazioni di quiz e approvazioni in tutte le combinazioni. Il flusso didattico tratta quiz e accesso sotto ACL correnti; le richieste e approvazioni hanno un servizio amministrativo dedicato. Il criterio richiede l’intera matrice combinata fra approvazione, accesso e interazione quiz; le prove presenti coprono i due rami separati, non tutte le loro interazioni.
-  - [component/administrator/src/Application/LearningService.php#COM_JLMS_ENROLLMENT_MODE_PENDING](../component/administrator/src/Application/LearningService.php)
-  - [tests/joomla-enrollment-state.php#approval](../tests/joomla-enrollment-state.php)
-  - [tests/joomla-quiz-attempts.php#attempt from another quiz cannot be submitted through this lesson](../tests/joomla-quiz-attempts.php)
 - `LES-02/arbitrary_embeds` — Blocco script e iframe arbitrari in tutti i contesti di editor. I test dimostrano la rimozione di script, iframe, immagini di tracciamento e attributi attivi dalla presentazione corso e dal corpo lezione. Il criterio copre tutti i contesti dell’editor, incluse le estensioni/contenuti Joomla aggiuntivi; manca una verifica completa di tali ingressi e delle configurazioni installate.
   - [tests/joomla-course-presentation.php#Active markup, tracking images and unsafe attributes removed even for super user](../tests/joomla-course-presentation.php)
   - [tests/joomla-learning.php#delivery strips active markup](../tests/joomla-learning.php)
@@ -113,9 +109,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/VIDEO.md#L11-L13](../docs/VIDEO.md#L11-L13)
   - [docs/QUIZ_RUNTIME.md#L48-L52](../docs/QUIZ_RUNTIME.md#L48-L52)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
-- `REL-02/criterion_03` — Il report prestazionale contiene l'ambiente e i risultati reali, non solo il numero di utenti virtuali impostato. Il piano definisce ambiente e soglie. Serve un report del benchmark con il profilo del sistema e risultati effettivamente misurati. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
-  - [docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-10 — Ambiente e prova](../docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md)
-  - [docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Soglie p95](../docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md)
 - `REL-02/criterion_04` — Testare i provider reali su browser supportati con contenuti autorizzati. Le fixture frontend usano SDK simulati. Il collaudo con contenuti autorizzati e browser supportati resta un esito separato. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
   - [docs/QA_TESTBOOK.md#I test CI con SDK simulato](../docs/QA_TESTBOOK.md)
   - [tests/video-player.mjs#Stream SDK double](../tests/video-player.mjs)
@@ -316,6 +309,12 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tests/joomla-learning.php#future required lesson displays its release time without exposing content](../tests/joomla-learning.php)
   - [component/administrator/src/Application/LearningService.php#schedule_blocked](../component/administrator/src/Application/LearningService.php)
   - [docs/LEARNING.md#Apertura assoluta e relativa si intersecano](../docs/LEARNING.md)
+- `PRO-03/approval_quiz` — Interazioni di quiz e approvazioni in tutte le combinazioni. Il collaudo incrocia richiesta in attesa, approvazione e rifiuto, completamento delle lezioni e tentativi quiz insufficiente/superato sullo stesso corso; il ramo senza approvazione è coperto dall’evidenza di quiz preesistente. Solo l’esito positivo chiude lo stesso corso e registra la data server; resta separato il difetto della CTA dopo un rifiuto.
+  - [docs/QA_EVIDENCE_0.74.18_2026-12-11.md#QA-PRO-07418-APPROVAL-QUIZ](../docs/QA_EVIDENCE_0.74.18_2026-12-11.md)
+  - [docs/QA_EVIDENCE_0.74.18_2026-12-11.md#QA-QUIZ-07418-TIMED-PASS](../docs/QA_EVIDENCE_0.74.18_2026-12-11.md)
+  - [component/administrator/src/Application/LearningService.php#COM_JLMS_ENROLLMENT_MODE_PENDING](../component/administrator/src/Application/LearningService.php)
+  - [tests/joomla-enrollment-state.php#approval](../tests/joomla-enrollment-state.php)
+  - [tests/joomla-quiz-attempts.php#attempt from another quiz cannot be submitted through this lesson](../tests/joomla-quiz-attempts.php)
 - `PRO-06/cert_no_duplicates` — Unicità attestati e completamenti fra endpoint concorrenti. I produttori condividono la serializzazione per iscrizione, la chiave course.completed e l'emittente unico. La regressione candidata fa concorrere conferma manuale e copertura video su due processi Joomla e controlla documento, contatore, data e outbox invariati anche al replay; i fixture testo e quiz verificano le rispettive emissioni. Import/job e attestazioni avanzate restano fuori perimetro.
   - [component/administrator/src/Application/LearningService.php#course.completed:](../component/administrator/src/Application/LearningService.php)
   - [component/administrator/src/Application/VideoProgressService.php#course.completed:](../component/administrator/src/Application/VideoProgressService.php)
@@ -2018,6 +2017,9 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [tools/rel_candidate_dossier.py#assemble](../tools/rel_candidate_dossier.py)
   - [tests/rel-candidate-dossier.py#exact package, scope](../tests/rel-candidate-dossier.py)
   - [docs/REL_01_02_CANDIDATE_DOSSIER_1.0.0.md#REL-01: scenari e anomalie](../docs/REL_01_02_CANDIDATE_DOSSIER_1.0.0.md)
+- `REL-02/criterion_03` — Il report prestazionale contiene l'ambiente e i risultati reali, non solo il numero di utenti virtuali impostato. Il verbale AC-36 contiene ambiente isolato Joomla, PHP 8.4 CLI e MySQL 8.4, commit/ZIP, durata, dataset, 300/500 attivi osservati, percentili, 245.326 richieste valide, errori/integrità e limiti. Chiude il solo criterio di reporting; non è accettazione non funzionale completa né prova di hosting reale.
+  - [docs/QA_EVIDENCE_0.74.18_2026-12-10.md#Campagna prestazionale AC-36 — collaudo isolato, 10 dicembre 2026](../docs/QA_EVIDENCE_0.74.18_2026-12-10.md)
+  - [docs/QA_TESTBOOK.md#48639529106](../docs/QA_TESTBOOK.md)
 - `REL-03/criterion_02` — Consegnare ZIP installabile, checksum, changelog, guida amministrazione/autore/studente, guida personalizzazione, mappa permessi e istruzioni task/storage/provider. Archivio versionato con note e guide IT/EN verificato nell’evidenza DOC-10 e rispetto allo ZIP. La CI verifica la generazione e rifiuta modifiche; la consegna pubblica resta autorizzata a parte.
   - [tools/rel_delivery.py#build_delivery](../tools/rel_delivery.py)
   - [tools/release_candidate_evidence.py#documentation_sha256](../tools/release_candidate_evidence.py)

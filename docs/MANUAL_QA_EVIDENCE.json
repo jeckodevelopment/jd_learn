@@ -1844,6 +1844,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#quiz-senza-timer-al-termine-della-finestra-didattica",
       "evidence_note": "Joomla 6.2.2, candidata 0.74.18-dev, discente sintetico. Quiz senza timer (0 secondi). Il discente apre il primo tentativo (1/3), seleziona 4 e riceve conferma di salvataggio alle 18:48:16 UTC; non consegna. L’edizione termina alle 18:49:43 UTC. Ricaricando la pagina già usata alle 18:49:48 UTC, la UI mostra 403 con il dettaglio The enrollment is outside its permitted educational window; nessun controllo di consegna disponibile. Nel backend lo stesso tentativo #1 resta Open, senza punteggio e conteggiato nel limite; la UI amministrativa non ha mostrato il dettaglio della risposta salvata. Non provati worker, revoca, o invio da scheda lasciata aperta."
+    },
+    {
+      "id": "QA-PRO-07418-APPROVAL-QUIZ",
+      "requirement_ids": [
+        "PRO-03"
+      ],
+      "title": "Quiz obbligatorio nei corsi con approvazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#quiz-obbligatorio-nei-corsi-con-approvazione",
+      "evidence_note": "Nel corso sintetico con Request with approval, la richiesta in attesa non espone Start né l’aula o il quiz. Dopo l’approvazione il registro mostra una sola iscrizione attiva allo 0% e compare Start. Con entrambe le lezioni obbligatorie concluse, il primo quiz consegnato a 0/1 lascia l’iscrizione In progress al 66% e senza data di completamento. Il secondo tentativo, 1/1, porta la stessa iscrizione a Completed 100%, con data server 18:56:41 UTC. Il quiz è obbligatorio, la lezione facoltativa non è svolta. Per un secondo discente, il rifiuto della richiesta non crea un’iscrizione né offre accesso all’aula o al quiz; il pulsante Request enrollment ricompare (difetto già aperto in #1388, non riprodotto il submit duplicato in questo lotto). Il ramo senza approvazione è già documentato nei casi di quiz e completamento precedenti."
+    },
+    {
+      "id": "QA-STA-07418-UNTIMED-CONTROL",
+      "requirement_ids": [
+        "STA-02"
+      ],
+      "title": "Persistenza e consegna del quiz senza timer nel corso di controllo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#quiz-obbligatorio-nei-corsi-con-approvazione",
+      "evidence_note": "Su una copia distinta senza termine didattico, il quiz da 0 secondi conserva la risposta 4 dopo Save answers e ricarica completa, con 1/3 tentativi. Annullando la conferma di consegna non si chiude il tentativo; confermando si ottiene Passed 1/1 e nel backend #1 Submitted 1/1, conteggiato una sola volta. Nel diverso caso con termine didattico già registrato, la vista amministrativa Extend attempt deadline mostrava che una prova senza timer non necessita di proroga e non offriva la conferma. La vista amministrativa di revisione non esponeva le singole risposte del tentativo aperto scaduto; la ricarica positiva è del corso di controllo e non prova la lettura post-scadenza del tentativo originale."
     }
   ]
 }

@@ -1338,15 +1338,18 @@
       {
         "id": "approval_quiz",
         "label": "Interazioni di quiz e approvazioni in tutte le combinazioni",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
+          "docs/QA_EVIDENCE_0.74.18_2026-12-11.md",
           "component/administrator/src/Application/LearningService.php",
           "tests/joomla-enrollment-state.php",
           "tests/joomla-quiz-attempts.php"
         ],
         "review": {
-          "reason": "Il flusso didattico tratta quiz e accesso sotto ACL correnti; le richieste e approvazioni hanno un servizio amministrativo dedicato. Il criterio richiede l’intera matrice combinata fra approvazione, accesso e interazione quiz; le prove presenti coprono i due rami separati, non tutte le loro interazioni.",
+          "reason": "Il collaudo incrocia richiesta in attesa, approvazione e rifiuto, completamento delle lezioni e tentativi quiz insufficiente/superato sullo stesso corso; il ramo senza approvazione è coperto dall’evidenza di quiz preesistente. Solo l’esito positivo chiude lo stesso corso e registra la data server; resta separato il difetto della CTA dopo un rifiuto.",
           "references": [
+            "docs/QA_EVIDENCE_0.74.18_2026-12-11.md#QA-PRO-07418-APPROVAL-QUIZ",
+            "docs/QA_EVIDENCE_0.74.18_2026-12-11.md#QA-QUIZ-07418-TIMED-PASS",
             "component/administrator/src/Application/LearningService.php#COM_JLMS_ENROLLMENT_MODE_PENDING",
             "tests/joomla-enrollment-state.php#approval",
             "tests/joomla-quiz-attempts.php#attempt from another quiz cannot be submitted through this lesson"
@@ -9785,16 +9788,16 @@
       {
         "id": "criterion_03",
         "label": "Il report prestazionale contiene l'ambiente e i risultati reali, non solo il numero di utenti virtuali impostato",
-        "status": "unverifiable",
+        "status": "implemented",
         "evidence": [
-          "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md",
-          "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md"
+          "docs/QA_EVIDENCE_0.74.18_2026-12-10.md",
+          "docs/QA_TESTBOOK.md"
         ],
         "review": {
-          "reason": "Il piano definisce ambiente e soglie. Serve un report del benchmark con il profilo del sistema e risultati effettivamente misurati. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.",
+          "reason": "Il verbale AC-36 contiene ambiente isolato Joomla, PHP 8.4 CLI e MySQL 8.4, commit/ZIP, durata, dataset, 300/500 attivi osservati, percentili, 245.326 richieste valide, errori/integrità e limiti. Chiude il solo criterio di reporting; non è accettazione non funzionale completa né prova di hosting reale.",
           "references": [
-            "docs/specifications/Specifica_funzionale_LMS_Joomla_1.0.md#PERF-10 — Ambiente e prova",
-            "docs/specifications/Progettazione_tecnica_esecutiva_LMS_1.0.md#Soglie p95"
+            "docs/QA_EVIDENCE_0.74.18_2026-12-10.md#Campagna prestazionale AC-36 — collaudo isolato, 10 dicembre 2026",
+            "docs/QA_TESTBOOK.md#48639529106"
           ]
         }
       },

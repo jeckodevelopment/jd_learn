@@ -4,8 +4,8 @@ Generato da `tools/functional_audit.py --sync`; verificato da `--check`. Fonte: 
 
 ## Sviluppo documentato (minimo confermato)
 
-**96.73%** — media a peso uguale della quota di criteri `implemented` documentati per ciascun requisito in scope (234 requisiti).
-Il registro contiene 806 criteri implementati con evidenza, 5 lacune accertate, 22 non verificabili e 0 non ancora esaminati. I criteri non verificabili/non esaminati non entrano nel numeratore: il valore è un minimo supportato dalle evidenze, non una stima del codice che potrebbe esistere senza riscontro.
+**96.98%** — media a peso uguale della quota di criteri `implemented` documentati per ciascun requisito in scope (234 requisiti).
+Il registro contiene 808 criteri implementati con evidenza, 5 lacune accertate, 20 non verificabili e 0 non ancora esaminati. I criteri non verificabili/non esaminati non entrano nel numeratore: il valore è un minimo supportato dalle evidenze, non una stima del codice che potrebbe esistere senza riscontro.
 
 La percentuale funzionale globale rigorosa resta **non determinabile** finché i criteri non verificabili non vengono risolti.
 
@@ -14,14 +14,14 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 | Macroarea | Peso | Sviluppo comprovato | Collaudo avviato | Accettati | Lacune | Non verificabili |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Catalogo, frontend e navigazione | 18.38% | 100.00% | 51.16% | 11.63% | 0 | 0 |
-| Corsi, versioni e pubblicazione | 8.55% | 98.33% | 55.00% | 15.00% | 0 | 1 |
+| Corsi, versioni e pubblicazione | 8.55% | 100.00% | 55.00% | 15.00% | 0 | 0 |
 | Iscrizioni, lezioni e progressi | 8.12% | 92.11% | 57.89% | 21.05% | 0 | 4 |
 | Provider e fruizione video | 7.69% | 85.00% | 11.11% | 5.56% | 0 | 10 |
 | Materiali, quiz e attestati | 7.26% | 97.06% | 58.82% | 0.00% | 0 | 1 |
 | Email e notifiche | 5.56% | 96.15% | 15.38% | 0.00% | 0 | 1 |
 | Joomla, ACL e configurazione | 16.24% | 100.00% | 39.47% | 0.00% | 0 | 0 |
 | Privacy, sicurezza e compatibilità | 21.79% | 99.78% | 11.76% | 1.96% | 0 | 1 |
-| Packaging, documentazione e reporting | 6.41% | 86.67% | 13.33% | 0.00% | 5 | 4 |
+| Packaging, documentazione e reporting | 6.41% | 88.33% | 13.33% | 0.00% | 5 | 3 |
 
 I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il delta per macroarea richiede una baseline storica calcolata con la stessa metodologia; le vecchie stime non sono confrontabili.
 
