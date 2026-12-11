@@ -248,3 +248,16 @@ Il collaudo usa il quiz valutato a scelta singola previsto dalla fixture. Non im
 | --- | --- | --- |
 | QA-CORE-07418-FINDER-ACCESS | CORE-14 | **Superato nel perimetro osservato.** Dopo aver svuotato la data iniziale, il corso pubblico compare con titolo e descrizione e il link apre la scheda come ospite. Impostando Learning content access su Registered, sparisce dall’indice e dalla ricerca ospite; tornando a Public ricompare. La ricerca conferma la stessa rimozione e il ripristino dopo la sospensione e ripubblicazione della categoria. Rimossa soltanto la riga sintetica dall’indice, l’indicizzatore Joomla la ricrea. Il corso rimane ricercabile dopo il passaggio da All a English; l’isolamento fra due lingue non è stato provato. |
 | QA-CORE-07418-FINDER-FIRST-PUBLICATION | CORE-14 | **Fallito.** Un corso con catalogo e contenuto pubblici, categoria pubblicata e senza date inserite riceve un valore Publication starts alla prima pubblicazione. Non compare nell’indice anche dopo l’indicizzazione nativa. Svuotando il valore e salvando, compare nell’indice e nella ricerca ospite. Atteso: la pubblicazione immediata di una scheda interamente pubblica deve renderla ricercabile, senza inserimento di date da parte dell’operatore. Non si propone di includere indiscriminatamente corsi con finestre future o scadute. |
+
+## Workflow e cronologia editoriale
+
+| Scenario | Requisito | Esito osservato e limiti |
+| --- | --- | --- |
+| QA-CORE-07418-EDITORIAL-REVIEW | CORE-15 | **Superato nel perimetro osservato.** Una copia di lavoro passa da Draft a In review. Non espone i controlli di modifica; anche un editor lezione già aperto non salva dopo il cambio di stato: Check the submitted values, titolo precedente invariato. Return to draft consente nuovamente di aprire l’editor. Approve and publish apre il confronto tra V1 e V2 (una lezione modificata) e richiede conferma esplicita; dopo conferma risulta Published. Non provati distinti ruoli editoriali o workflow di percorsi e docenti. |
+| QA-AUT-07418-HISTORY-RESTORE | AUT-04 | **Fallito.** Un cambio del titolo promozionale aggiorna la scheda pubblicata senza toccare la versione didattica. Versions registra la nota e Compare mostra i due titoli. Con la sola versione precedente selezionata, Restore restituisce la pagina Joomla 500 Layout default not found. Riaprendo l’editor e la ricerca ospite, il titolo modificato permane e il corso è ancora pubblicato. Il confronto è riuscito, il ripristino non è dimostrato e non viene segnato superato. |
+
+## Singola categoria: sezioni e visibilità
+
+| Scenario | Requisito | Esito osservato e limiti |
+| --- | --- | --- |
+| QA-UI-07418-CATEGORY-SECTIONS | UI-21 | **Superato nel perimetro osservato.** Nel template standard, la voce Course category mostra il titolo della categoria, la descrizione solo quando presente, la sottocategoria e la card del corso. Disattivare alternativamente Show subcategories e Show courses nasconde solo la sezione scelta. Aprendo una sottocategoria vuota compare No categories or courses are available in this section. Impostando la sottocategoria su Registered, sparisce per l’ospite senza rimuovere i corsi pubblici della categoria padre. Cover, più pagine, secondo template e altre viewport non attestati. |
