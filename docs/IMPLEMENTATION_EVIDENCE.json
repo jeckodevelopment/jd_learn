@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 96.73,
     "development_evidence_floor_percent": 96.73,
-    "manual_acceptance_coverage_percent": 21.37,
+    "manual_acceptance_coverage_percent": 21.79,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 50,
-      "requirements_not_run": 184,
-      "requirements_partial": 43,
-      "requirements_passed": 7,
+      "requirements_with_recorded_result": 51,
+      "requirements_not_run": 183,
+      "requirements_partial": 42,
+      "requirements_passed": 9,
       "requirements_failed": 0,
-      "coverage_percent": 21.37,
-      "fully_accepted_percent": 2.99
+      "coverage_percent": 21.79,
+      "fully_accepted_percent": 3.85
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -209,6 +209,43 @@
         "visual_01",
         "visual_02",
         "visual_03"
+      ],
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      }
+    },
+    "PBASE-01": {
+      "report": "docs/QA_EVIDENCE_0.74.18_2026-12-11.md",
+      "evidence_case": "QA-PBASE-07418-PACKAGE-FULL",
+      "tested_at": "2026-12-11",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05"
+      ],
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      }
+    },
+    "STA-01": {
+      "report": "docs/QA_EVIDENCE_0.74.18_2026-12-11.md",
+      "evidence_case": "QA-STA-07418-TIMEZONE-FULL",
+      "tested_at": "2026-12-11",
+      "scope": "1.0.0",
+      "criteria": [
+        "uniform_time",
+        "server_clock",
+        "timezone_display",
+        "dst"
       ],
       "build": {
         "version": "0.74.18-dev",
