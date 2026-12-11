@@ -182,7 +182,7 @@ class Reconciliation(unittest.TestCase):
   self.assertEqual(row['Accettazione Joomla'],'Parziale')
   self.assertEqual(row['Criteri completi superati'],'No')
   self.check()
- def test_cat04_five_core_criteria_closed_without_manual_acceptance(self):
+ def test_cat04_five_core_criteria_closed_with_partial_manual_acceptance(self):
   row=next(r for r in self.rows if r['Requisito']=='CAT-04')
   criteria=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']['CAT-04']
   self.assertEqual(len(criteria),5)
@@ -190,7 +190,14 @@ class Reconciliation(unittest.TestCase):
   self.assertEqual(row['Stato implementazione'],'Completata')
   self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
   self.assertEqual(row['Criteri completi superati'],'No')
-  self.assertEqual(row['Accettazione Joomla'],'Non eseguita')
+  self.assertEqual(row['Accettazione Joomla'],'Parziale')
+  self.assertNotIn('CAT-04',self.evidence['full_requirement_acceptance'])
+  cases={case['id']:case for case in json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']}
+  for case_id,result in [('QA-CAT-07418-SEO-METADATA','passed'),('QA-CAT-07418-SEO-CANONICAL-ROUTES','failed')]:
+   self.assertIn(case_id,row['Evidenza accettazione Joomla'])
+   self.assertEqual(cases[case_id]['scope'],'partial')
+   self.assertEqual(cases[case_id]['result'],result)
+   self.assertIn('CAT-04',cases[case_id]['requirement_ids'])
   self.check()
  def test_secdev01_mvc_software_completed_without_joomla_acceptance(self):
   row=next(r for r in self.rows if r['Requisito']=='SECDEV-01')

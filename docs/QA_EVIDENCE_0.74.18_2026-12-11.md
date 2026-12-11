@@ -282,3 +282,33 @@ I tre PDF scaricati dalla fixture sintetica sono identici byte per byte; non si 
 ## Registro azioni nativo Joomla
 
 **QA-CORE-07418-JOOMLA-ACTION-LOG — Superato nel perimetro osservato (CORE-17).** Con JD Learn - Action Log attivo, User Actions Log filtrato per estensione mostra pubblicazione, invio in revisione, ritorno a bozza, archivio e ripristino. Le righe di transizione riportano corso, versione, workflow, autore amministrativo e data, senza contenuti didattici, risposte o dati del discente. Disabilitato solo il plugin JD Learn, una coppia archivio/ripristino riesce e dopo riattivazione il filtro mostra ancora le otto righe precedenti per la fixture, senza recupero retroattivo. Con plugin riattivato, un’altra coppia aggiunge esattamente due righe, una per transizione. Non attestati upgrade, traduzione italiana, ACL ridotte o l’intera correlazione con l’audit transazionale.
+
+## Tag nativi: docenti, percorsi e editor corso
+
+| Scenario | Requisito | Esito osservato e limiti |
+| --- | --- | --- |
+| QA-CORE-07418-NATIVE-TAG-MAPPING | CORE-09 | **Superato nel perimetro osservato.** Due tag Joomla permangono dopo salvataggio nei form docente e percorso. Una voce Tagged Items per il tag pubblico mostra entrambe le schede e i link aprono i rispettivi dettagli. La rinomina del tag conserva entrambe le associazioni. Dopo la rimozione del tag da un solo percorso, il risultato del docente rimane e quello del percorso scompare. Variando il livello del tag, la voce menu mantenuta Public continua a mostrare le due entità già pubbliche; il collaudo non attesta che una voce pubblica erediti automaticamente il livello del tag. Non provata eliminazione permanente. |
+| QA-CORE-07418-COURSE-TAGS-EDITOR | CORE-09 | **Fallito.** Sono disponibili tag nativi pubblicati e selezionabili in docente e percorso, ma nelle schede dell’editor di un corso pubblicato non compare un selettore Tags. Il form XML dichiara il campo, ma il layout della candidata non lo espone. Atteso: l’autore può assegnare e rimuovere tag nativi da un corso, senza dover usare operazioni fuori dal suo editor. |
+
+## Campi personalizzati: contenuti e versione didattica
+
+| Scenario | Requisito | Esito osservato e limiti |
+| --- | --- | --- |
+| QA-CORE-07418-NATIVE-FIELDS | CORE-10 | **Superato nel perimetro osservato.** Il gestore nativo espone i tre contesti. Il campo testo corso è assegnato alla sua categoria, resta nell’editor dopo salvataggio e compare nella scheda. Cambiandolo a Registered il valore scompare per l’ospite e resta visibile al discente autenticato. Il campo testo del docente è salvato e reso nella sua scheda. Un valore di lezione aggiunto nella V4 è visibile al nuovo iscritto a 0%; il primo discente mantiene V3 al 100% e non vede il valore nuovo. |
+| QA-CORE-07418-LESSON-FIELD-ACCESS-SNAPSHOT | CORE-10 | **Da chiarire: non accettato.** Per il campo della lezione V4, cambiare nel gestore Joomla l’accesso da Public a Special non modifica la resa della versione già assegnata al discente Registered. Il livello Special è confermato nel gestore. La candidata conserva i metadati didattici della versione pubblicata: chiarire se la ridefinizione dell’accesso al campo debba valere immediatamente oppure per una nuova pubblicazione. Ripristinata la configurazione iniziale. Non provati ruoli di authoring ridotti, due lingue effettive, rimozione di gruppi dal discente o diversi tipi di campo. |
+
+## Metadati SEO pubblici e route canonical
+
+| Scenario | Requisiti | Esito osservato e limiti |
+| --- | --- | --- |
+| QA-CAT-07418-SEO-METADATA | CAT-04 | **Superato nel perimetro osservato.** Una scheda con visibilità e contenuto pubblici emette canonical, titolo browser personalizzato, descrizione, og:title, og:description e og:image con immagine locale. Con contenuto limitato a Registered ma promozione pubblica non emette canonical né Open Graph e presenta noindex, nofollow. Aula e My certificates, aperte come discente, hanno lo stesso robots e non espongono metadata di condivisione. Verificato HTML, non tutte le intestazioni HTTP o le lingue. |
+| QA-CAT-07418-SEO-CANONICAL-ROUTES | CAT-04 | **Fallito.** Accesso alla stessa scheda pubblica da una voce Course Catalog e da una voce Course category. Entrambe mostrano titolo e scheda corretti, ma la canonical segue il rispettivo Itemid producendo due URL canonici distinti. Da verificare un’unica destinazione canonica coerente, senza alterare identità e breadcrumb delle voci. |
+| QA-CORE-07418-FINDER-RESTORED-SCHEDULE | CORE-14 | **Fallito.** Dopo il ripristino dall’archivio il corso torna pubblicato e accessibile, ma la ricerca nativa non lo trova. Il form Joomla mostra un inizio pubblicazione generato dopo l’operazione, benché fosse precedentemente vuoto. Questo conferma il rilievo sulla data iniziale anche per il percorso di ripristino; non rende automaticamente indicizzabili le finestre future o scadute. |
+
+## Contenuto editoriale preparato da Joomla
+
+**QA-CORE-07418-CONTENT-PREPARE — Superato nel perimetro osservato (CORE-11).** Un modulo Custom sintetico inserito con il plugin nativo Load Modules è reso come testo nelle descrizioni del corso, della categoria e del percorso e nel corpo di una lezione pubblicata. Nell’ultima prova il marcatore è confermato nel testo salvato prima della pubblicazione; un nuovo iscritto apre la versione e vede il contenuto del modulo. L’ospite che apre il medesimo URL aula riceve 401, senza testo della lezione né del modulo. Restano distinti l’anteprima pubblica, la biografia docente e i campi Editor/trascrizioni, ruoli e altri plugin.
+
+## Categoria: copertina e stile alternativo
+
+**QA-UI-07418-CATEGORY-COVER-STYLE — Superato nel perimetro osservato (UI-21).** Copertina locale scelta nel Media Manager, con testo alternativo esplicito. L’immagine si carica e usa object-fit: contain sia in Cassiopeia standard sia con lo stile derivato Cassiopeia Extended. Quest’ultimo mantiene intestazione, descrizione preparata e card dei corsi. Ripristinato il template predefinito della sola voce sintetica. Non si tratta di un template indipendente; paginazione su più pagine e altre viewport non attestate.
