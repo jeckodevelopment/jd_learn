@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 96.73,
     "development_evidence_floor_percent": 96.73,
-    "manual_acceptance_coverage_percent": 30.77,
+    "manual_acceptance_coverage_percent": 32.05,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 72,
-      "requirements_not_run": 162,
-      "requirements_partial": 60,
-      "requirements_passed": 12,
+      "requirements_with_recorded_result": 75,
+      "requirements_not_run": 159,
+      "requirements_partial": 61,
+      "requirements_passed": 14,
       "requirements_failed": 0,
-      "coverage_percent": 30.77,
-      "fully_accepted_percent": 5.13
+      "coverage_percent": 32.05,
+      "fully_accepted_percent": 5.98
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -302,6 +302,41 @@
         "visual_02",
         "visual_03",
         "visual_04"
+      ],
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      }
+    },
+    "SCR-04": {
+      "report": "docs/QA_EVIDENCE_0.74.18_2026-12-11.md",
+      "evidence_case": "QA-PATH-07418-SCR04-FULL",
+      "tested_at": "2026-12-11",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05"
+      ],
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      }
+    },
+    "PRO-03": {
+      "report": "docs/QA_EVIDENCE_0.74.18_2026-12-11.md",
+      "evidence_case": "QA-PRO-07418-PRO03-FULL",
+      "tested_at": "2026-12-11",
+      "scope": "1.0.0",
+      "criteria": [
+        "required_activities",
+        "server_timestamp"
       ],
       "build": {
         "version": "0.74.18-dev",
