@@ -46,9 +46,9 @@ class Reconciliation(unittest.TestCase):
     self.assertEqual(row['Accettazione Joomla'],'Non eseguita')
     self.assertEqual(row['Criteri completi superati'],'No')
   self.check()
- def test_les01_stu04_core_implementation_completed_without_acceptance(self):
+ def test_les01_stu04_core_implementation_preserves_manual_results(self):
   inventory=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
-  for requirement,expected in [('LES-01',4),('STU-04',3)]:
+  for requirement,expected,manual in [('LES-01',4,'Non eseguita'),('STU-04',3,'Superata')]:
    with self.subTest(requirement=requirement):
     criteria=inventory[requirement]
     row=next(r for r in self.rows if r['Requisito']==requirement)
@@ -56,8 +56,10 @@ class Reconciliation(unittest.TestCase):
     self.assertTrue(all(unit['status']=='implemented' and unit['evidence'] for unit in criteria))
     self.assertEqual(row['Stato implementazione'],'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-    self.assertEqual(row['Accettazione Joomla'],'Non eseguita')
-    self.assertEqual(row['Criteri completi superati'],'No')
+    self.assertEqual(row['Accettazione Joomla'],manual)
+    self.assertEqual(row['Criteri completi superati'],'Sì' if requirement=='STU-04' else 'No')
+    if requirement=='STU-04':
+     self.assertIn('QA-STU-07418-SEQUENCE-FULL',row['Evidenza accettazione Joomla'])
   self.check()
  def test_isc01_02_04_05_08_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
