@@ -128,3 +128,9 @@ Non estendere il risultato alle griglie del catalogo, agli altri layout o a tutt
 ## Provider video: attivazione nativa
 
 **QA-PVD-07418-NATIVE-TOGGLES — esito parziale PVD-01.** Nella lista nativa **System → Plugins** sono presenti YouTube, Vimeo, Cloudflare Stream e HTML5, tutti nel gruppo `jlmsvideo`; **Extensions: Manage** li elenca come estensioni 0.74.18 dello stesso pacchetto. Per ciascuno, attivato singolarmente, **Component diagnostics** passa da **Disabled** a **Playback not yet available**, con il provider registrato ma senza prerequisiti locali; gli altri restano disabilitati. Disattivati dopo il controllo, tutti e quattro tornano **Disabled**. Nessuna credenziale o configurazione di produzione usata; riproduzione, aggiornamento conservativo e quinto provider non verificati.
+
+## Struttura didattica: copia, riordino e cicli
+
+**QA-DAT-07418-STRUCTURE-ISOLATION — esito parziale DAT-02.** Da un corso pubblicato con iscrizioni e quiz già svolti è stata creata una bozza autonoma. Il corso, la versione, il modulo e le due attività hanno nuovi identificativi. Il registro della copia non contiene iscrizioni; l’originale conserva le righe attive e i progressi. Nella bozza, il riordino porta il quiz sopra il testo e poi ripristina l’ordine originario senza perdere attività dopo ricarica. Una dipendenza del quiz dal testo rimane selezionata dopo salvataggio; aggiungere l’inversa mostra **Prerequisites cannot contain cycles**. Duplicare la singola lezione e poi il modulo crea due moduli e sei attività con identificativi distinti, inclusa la copia del quiz.
+
+La bozza non è stata pubblicata. Non verificati eventuali privilegi espliciti del corso sorgente, copia di attestati esistenti, tentativi interrogabili nella bozza o tutti i casi di valori limite e appartenenza fra versioni (AC-80/AC-96).

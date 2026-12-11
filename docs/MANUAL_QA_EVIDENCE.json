@@ -808,6 +808,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#provider-video-attivazione-nativa",
       "evidence_note": "YouTube, Vimeo, Cloudflare Stream e HTML5 presenti nel gruppo jlmsvideo, tutti 0.74.18 e appartenenti al pacchetto installato. Abilitati singolarmente da System > Plugins: solo il provider attivato è registrato in diagnostica; senza prerequisiti il playback non è dichiarato disponibile. Dopo disattivazione tutti nuovamente Disabled. Nessun segreto, riproduzione reale, upgrade o quinto plugin provato."
+    },
+    {
+      "id": "QA-DAT-07418-STRUCTURE-ISOLATION",
+      "requirement_ids": [
+        "DAT-02"
+      ],
+      "title": "Copia didattica isolata, riordino e rifiuto di un ciclo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#struttura-didattica-copia-riordino-e-cicli",
+      "evidence_note": "Corso pubblicato con iscrizioni duplicato come bozza v1; corso, versione, moduli e lezioni con nuovi identificativi e registro iscrizioni vuoto, mentre l’originale conserva stati e progressi. Copie di modulo e lezione autonome; ordine salvato e persistente, nessuna lezione persa. Una dipendenza valida persiste; quella inversa è rifiutata per ciclo. Non provati attestati esistenti, ACL specifiche o tutti i valori di confine."
     }
   ]
 }
