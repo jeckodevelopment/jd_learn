@@ -21,14 +21,14 @@ Ogni voce rappresenta **uno scenario verificato** su una **build identificata**,
 2. Eseguire lo scenario riportato nel testbook, registrare esito e data.
 3. Collegare un'evidenza depurata da dati riservati (PR, report, nota di test); **non** inserire URL completi delle installazioni di prova, nominativi reali, cookie o credenziali.
 4. Aggiungere o aggiornare una voce nel JSON con PR documentale tracciata.
-5. Aggiornare `REQUIREMENTS_STATUS.csv` solo se il risultato giustifica una variazione dello stato aggregato. La sola esecuzione di un test parziale **non** giustifica accettazione completa.
+5. Nella stessa PR, allineare la voce nella matrice e il verbale: riportare l’esito puntuale nel registro, indicare il caso nella colonna **Evidenza accettazione Joomla** e aggiornare lo stato aggregato secondo le evidenze. Una prova parziale eseguita può portare da **Non eseguita** a **Parziale**, senza dichiarare il requisito interamente superato. Conservare il risultato di ogni scenario fallito o bloccato; un caso non eseguito non aumenta la copertura. Non ripetere una prova solo perché mancava la registrazione: usare l’evidenza già confermata se identifica con sufficiente precisione caso, ambiente, versione ed esito.
 6. I dati esposti nella dashboard sono di sola lettura e riportano la data e il riferimento all'artefatto, quando noti. Dopo un nuovo merge, i collaudi storici non diventano automaticamente non validi, ma va valutata l'eventuale necessità di ripetere gli scenari modificati.
 
 ## Registro iniziale
 
 È stata trascritta **una sola verifica documentata** dal piano: il download dell'attestato PDF preesistente con logo PNG dopo installazione dell'artefatto della PR #566, confermato il 17 novembre 2026. Resta **parziale** rispetto ai requisiti CERT-03/05/08; non prova gli ulteriori scenari, compresa la conferma dello stato backend `ready`.
 
-Non sono stati creati esiti fittizi per requisiti senza prova e non sono stati cambiati stati nella matrice.
+Questa voce storica non implica accettazione integrale. I casi del 10 dicembre 2026 sono tracciati separatamente nel [verbale della 0.74.18-dev](QA_EVIDENCE_0.74.18_2026-12-10.md) e nella matrice; la campagna prestazionale automatica resta fuori dall’accettazione manuale.
 
 ## Comportamenti da testare
 
