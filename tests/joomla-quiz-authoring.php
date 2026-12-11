@@ -134,6 +134,36 @@ if (($argv[2] ?? "") === "retained") {
     echo json_encode(["quiz_authoring_upgrade" => "passed", "checks" => $checks], JSON_THROW_ON_ERROR) . PHP_EOL;
     exit(0);
 }
+// Exercise the installed component options through Joomla's native Form filter.
+$rulesForm = new \Joomla\CMS\Form\Form('jlms.ci.component.permissions');
+$rulesPath = $root . '/administrator/components/com_jlms/';
+quizExpect($rulesForm->loadFile($rulesPath . 'config.xml'), 'component options load as a Joomla form');
+$filtered = $rulesForm->filter([
+    'rules' => [
+        'core.manage' => [1 => '', 6 => '1'],
+        'jlms.quiz.manage' => [1 => '', 6 => '1'],
+        'core.delete' => [1 => '', 6 => '0'],
+        'core.edit.own' => [1 => '', 6 => ''],
+    ],
+]);
+quizExpect(
+    ($filtered['rules'] ?? null) === [
+        'core.manage' => [6 => true],
+        'jlms.quiz.manage' => [6 => true],
+        'core.delete' => [6 => false],
+        'core.edit.own' => [],
+    ],
+    'native component ACL filtering omits inheritance without losing explicit allow or deny',
+);
+$access = simplexml_load_file($rulesPath . 'access.xml');
+quizExpect(
+    (string) $access->xpath('//section[@name="component"]/action[@name="core.edit.own"]/@title')[0]
+        === 'JACTION_EDITOWN'
+    && (string) $access->xpath('//section[@name="component"]/action[@name="core.edit.state"]/@title')[0]
+        === 'JACTION_EDITSTATE',
+    'component ACL actions use the core Joomla language keys',
+);
+
 $categoryModel = $app
     ->bootComponent("com_categories")
     ->getMVCFactory()
