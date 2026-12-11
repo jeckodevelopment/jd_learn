@@ -954,6 +954,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#documento-obbligatorio-e-conferma-esplicita",
       "evidence_note": "Con il solo file pubblico di anteprima, la lezione documento non supera il controllo di pubblicazione. Aggiunto un documento didattico riservato pronto, la versione è pubblicata. L’iscritto scarica il documento dalla sua aula ma resta allo 0%; solo la conferma esplicita lo porta al 33% (una obbligatoria su tre). Ripristinata la configurazione PHP; retention web server fuori da questa prova."
+    },
+    {
+      "id": "QA-STU-07418-SEQUENCE-FULL",
+      "requirement_ids": [
+        "STU-04"
+      ],
+      "title": "STU-04: sequenza, attività facoltative e rilascio didattico",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-stu-04-nel-perimetro-100",
+      "evidence_note": "In modalità sequenziale il documento è bloccato all’inizio e si apre dopo il testo, anche con una facoltativa precedente non completata. Un’altra facoltativa con prerequisito esplicito si sblocca dopo il documento e non aumenta il 66%. La terza obbligatoria ha data di disponibilità e resta nel denominatore; una chiusura prima dell’apertura del corso impedisce la pubblicazione. Nel test DAT-02 il ciclo è respinto."
+    },
+    {
+      "id": "QA-EDGE-07418-SEQUENCE-DIVERGENCE",
+      "requirement_ids": [
+        "EDGE-03"
+      ],
+      "title": "Sequenza: blocco aggiuntivo oltre il prerequisito dichiarato",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#sequenza-dipendenze-dichiarate-e-blocco-aggiuntivo",
+      "evidence_note": "Con sequenza e prerequisito esplicito già soddisfatto, una facoltativa collocata dopo una lezione obbligatoria futura resta bloccata. La guida in pagina annuncia il blocco per obbligatorie precedenti, mentre EDGE-03 descrive le dipendenze dichiarate. Da allineare specifica e comportamento; nessuna accettazione integrale."
     }
   ]
 }

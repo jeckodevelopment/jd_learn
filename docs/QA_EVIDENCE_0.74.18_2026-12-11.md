@@ -195,3 +195,18 @@ Coperto AC-78 per le anteprime testo/documento e la consultazione core. Il rilas
 ## Documento obbligatorio e conferma esplicita
 
 **QA-MAT-07418-REQUIRED-DOCUMENT — esito parziale MAT-07.** La lezione documento con il solo allegato pubblico di anteprima non supera la verifica di pubblicazione. Dopo aver aggiunto un documento didattico riservato e pronto, la versione è pubblicata. Il nuovo iscritto scarica il file riservato in aula senza variazione dal suo 0%; **Mark lesson as completed** porta il progresso al 33% (una obbligatoria su tre). La consegna PHP è stata attivata solo per il collaudo, poi ripristinata. Restano distinti conservazione e controlli dei log del titolare e del web server.
+
+
+## Accettazione STU-04 nel perimetro 1.0.0
+
+| Criterio inventario | Riscontro manuale |
+| --- | --- |
+| sequencing | Collaudate la modalità libera nelle prove precedenti e la modalità **Sequential** nella nuova versione. Il documento con dipendenza dalla prima lezione è bloccato allo 0% e si apre al 33% dopo la conferma della prima obbligatoria. L’editor propone l’obbligatoria precedente al momento della creazione. |
+| optional | Una facoltativa collocata prima del documento resta non completata e non impedisce l’apertura del documento. Un’altra facoltativa con dipendenza esplicita dal documento resta bloccata al 33% e diventa disponibile al 66%. Completarla non modifica la percentuale. |
+| availability_dates | La terza obbligatoria, differita di un giorno, non espone un collegamento anticipato, mostra la data di rilascio e mantiene il denominatore a tre. La bozza con chiusura della lezione precedente alla finestra del corso non è pubblicabile; rimosso il limite errato, la nuova versione è pubblicata. Il ciclo tra attività è già stato rifiutato nella prova DAT-02. |
+
+Collaudati il blocco prima dell’apertura, il calcolo della data e l’impossibilità di una pubblicazione irraggiungibile (AC-43 e parte didattica di AC-79); non atteso il giorno successivo. La modalità sequenziale aggiunge inoltre l’attesa delle attività obbligatorie precedenti, anche quando una lezione ha già un prerequisito esplicito soddisfatto: rilevato nella versione precedente, da riconciliare separatamente con EDGE-03. I gruppi originali dell’account sintetico sono stati ripristinati.
+
+## Sequenza: dipendenze dichiarate e blocco aggiuntivo
+
+**QA-EDGE-07418-SEQUENCE-DIVERGENCE — divergenza da chiarire (EDGE-03).** Una lettura facoltativa in modalità sequenziale dichiara come prerequisito il documento già completato. Rimane tuttavia bloccata se preceduta da un’obbligatoria futura non indicata tra le dipendenze esplicite; spostata prima dell’obbligatoria futura, la stessa regola esplicita porta allo sblocco atteso. L’interfaccia descrive il controllo sulle precedenti obbligatorie, la specifica parla di dipendenze dichiarate. Il caso non viene promosso come collaudo superato per EDGE-03.

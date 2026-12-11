@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 96.73,
     "development_evidence_floor_percent": 96.73,
-    "manual_acceptance_coverage_percent": 22.22,
+    "manual_acceptance_coverage_percent": 23.08,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 52,
-      "requirements_not_run": 182,
-      "requirements_partial": 42,
-      "requirements_passed": 10,
+      "requirements_with_recorded_result": 54,
+      "requirements_not_run": 180,
+      "requirements_partial": 43,
+      "requirements_passed": 11,
       "requirements_failed": 0,
-      "coverage_percent": 22.22,
-      "fully_accepted_percent": 4.27
+      "coverage_percent": 23.08,
+      "fully_accepted_percent": 4.7
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -267,6 +267,23 @@
         "criterion_05",
         "criterion_06",
         "criterion_07"
+      ],
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      }
+    },
+    "STU-04": {
+      "report": "docs/QA_EVIDENCE_0.74.18_2026-12-11.md",
+      "evidence_case": "QA-STU-07418-SEQUENCE-FULL",
+      "tested_at": "2026-12-11",
+      "scope": "1.0.0",
+      "criteria": [
+        "sequencing",
+        "optional",
+        "availability_dates"
       ],
       "build": {
         "version": "0.74.18-dev",
