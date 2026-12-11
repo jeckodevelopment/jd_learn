@@ -73,3 +73,17 @@ Esiti AC-60/79 applicati al perimetro di ISC-08. Nessuna prova di rilascio tempo
 L’amministratore vede **Delete** attivo per una domanda di prova non collegata, già nel cestino. Per un gruppo dedicato sotto **Manager** sono impostati **Access Administration Interface: Allowed**, **Manage quizzes: Allowed** e **Delete: Denied**. Dopo il salvataggio, i primi due valori restano visualizzati come **Allowed**, ma il permesso effettivo è **Not Allowed (Locked)**. L’utente sintetico è autenticato nel backend sotto la propria identità; l’apertura di **Question bank** restituisce **403**, prima di raggiungere la riga della domanda.
 
 Il caso ACL è **bloccato** ([#1397](https://github.com/jeckodevelopment/jd_learn/issues/1397)), non superato: non è stato possibile verificare un ruolo che entri in banca senza diritto di eliminazione. Non sono state tentate richieste non esposte dall’interfaccia. La sessione amministratore è stata ripristinata.
+
+## Accettazione PRO-02 nel perimetro 1.0.0
+
+| Criterio inventario | Esito manuale | Evidenza |
+| --- | --- | --- |
+| required_denominator | Superato | La V1 ha due lezioni obbligatorie. Una completata e l'altra con apertura futura danno 50%. Un secondo iscritto in V2 ha lo stesso 50%; dopo migrazione esplicita, in V3 rimane al 50% con la lettura facoltativa aggiunta. Completare anche la facoltativa non cambia la percentuale. Il discente rimasto in V1 non vede la lettura facoltativa della nuova versione. |
+| no_early_100 | Superato | Con una obbligatoria ancora bloccata il corso resta a 50% e non ha data di completamento. Nel corso con quiz obbligatorio la prima consegna insufficiente non produce 100%; quando il quiz viene effettivamente superato, aula e registro conservano il 100%. |
+| no_empty_certificate | Superato | Una fixture con una lezione facoltativa e zero obbligatorie non si pubblica in modalità didattica. Passando a **Consultation only**, si pubblica anche con l'opzione attestati per corso **Yes**. L'utente apre il contenuto, ma il frontend non mostra progresso o azione di completamento, il registro iscrizioni non riporta data di completamento e la ricerca del corso nel registro attestati dà **No Matching Results**. |
+
+Il collaudo circoscrive PRO-02 al denominatore e alle condizioni sopra. Non prova reportistica REP-04, scenari di upgrade o tutte le condizioni di emissione dei certificati. Valore globale attestati non modificato.
+
+## Migrazione esplicita senza quiz
+
+**QA-ENROL-07418-MIGRATE — superato nel perimetro osservato.** Per una sola iscrizione sintetica, da V2 a V3, la mappatura è inizialmente vuota; selezionata l'equivalenza sulla lezione testuale già completata, **Refresh preview** indica un unico completamento da trasferire. Dopo motivazione e conferma, il registro conserva la V2 come **Migrated** al 50% e mostra la nuova V3 **Active** al 50%; il discente torna nell'aula della V3 con la nuova lettura facoltativa disponibile. L'altra iscrizione del corso resta in V1. Il Registro azioni utente di Joomla riporta l’operatore, l’iscrizione di origine e quella nuova, la versione di destinazione e un completamento trasferito. Non provati tentativi aperti, anteprima di migrazione non aggiornata, replay, notifiche o operatore senza autorizzazione.
