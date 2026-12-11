@@ -144,3 +144,10 @@ La bozza non è stata pubblicata. Non verificati eventuali privilegi espliciti d
 | visual_03 | Superato | Al discente non iscritto e all’ospite compare solo l’allegato della lezione autorizzato esplicitamente. Quello riservato resta assente; un altro allegato pubblico di corso compare soltanto nella scheda del corso. Il download ospite del file autorizzato riesce con consegna PHP abilitata. Non compaiono form, tracciamento visuale o azioni di completamento. Il registro resta vuoto e il collegamento di ritorno apre la scheda. |
 
 Collaudo su corso sintetico, con verifica dell’errore di configurazione 503 a consegna PHP disabilitata e successiva prova positiva. L’impostazione iniziale è stata ripristinata. Non attesta riproduzione pubblica di audio/video o tutti gli scenari dei proxy di produzione.
+
+## Materiali riservati: download e progresso
+
+| Scenario | Requisiti | Esito osservato e limiti |
+| --- | --- | --- |
+| QA-MAT-07418-PROTECTED-DELIVERY | MAT-04, MAT-05, ISC-07 | **Superato nel perimetro osservato.** Con consegna PHP attiva, il file riservato della lezione è scaricabile per l’iscritto. Lo stesso link, dopo logout, dà 401. Nella stessa sessione autenticata, sospensione del solo discente: 403; riattivazione: lo stesso link scarica di nuovo, senza nuovo login. Ripristinata la configurazione PHP iniziale. Non copre Range, intestazioni, file grandi, tutte le combinazioni di prerequisiti, né revoca in video o quiz. |
+| QA-MAT-07418-NO-IMPLICIT-CREDIT | MAT-07 | **Superato nel perimetro osservato.** I download del materiale della lezione non cambiano la percentuale, 0% anche dopo ricarica. Solo Mark lesson as completed porta al 50%; l’altra lezione obbligatoria ancora non disponibile resta bloccata. Non provati comportamento della lezione di tipo documento e retention dei log. |

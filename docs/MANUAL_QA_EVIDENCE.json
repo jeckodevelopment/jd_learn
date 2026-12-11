@@ -844,6 +844,44 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-ui-12-nel-perimetro-100",
       "evidence_note": "Titolo della lezione e del corso, profilo docente pubblico e avviso neutro, nessuna durata inventata. Corpo lezione condiviso, senza player o iframe, form o barra progresso. L’ospite scarica il solo file della lezione esplicitamente autorizzato con consegna PHP attiva; allegato riservato e allegato pubblico di corso non compaiono nella lezione. Ritorno alla scheda verificato, registro iscritti vuoto; impostazione PHP ripristinata."
+    },
+    {
+      "id": "QA-MAT-07418-PROTECTED-DELIVERY",
+      "requirement_ids": [
+        "MAT-04",
+        "MAT-05",
+        "ISC-07"
+      ],
+      "title": "Download riservato: iscritto, ospite, sospensione e riattivazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#materiali-riservati-download-e-progresso",
+      "evidence_note": "Con consegna PHP attiva, il file riservato della lezione è scaricabile per l’iscritto. Lo stesso link, dopo logout, dà 401. Nella stessa sessione autenticata, sospensione del solo discente: 403; riattivazione: lo stesso link scarica di nuovo, senza nuovo login. Ripristinata la configurazione PHP iniziale. Non copre Range, intestazioni, file grandi, tutte le combinazioni di prerequisiti, né revoca in video o quiz."
+    },
+    {
+      "id": "QA-MAT-07418-NO-IMPLICIT-CREDIT",
+      "requirement_ids": [
+        "MAT-07"
+      ],
+      "title": "Allegato opzionale senza completamento implicito",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-11",
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.18_2026-12-11.md#materiali-riservati-download-e-progresso",
+      "evidence_note": "I download del materiale della lezione non cambiano la percentuale, 0% anche dopo ricarica. Solo Mark lesson as completed porta al 50%; l’altra lezione obbligatoria ancora non disponibile resta bloccata. Non provati comportamento della lezione di tipo documento e retention dei log."
     }
   ]
 }
