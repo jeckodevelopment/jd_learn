@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 96.73,
     "development_evidence_floor_percent": 96.73,
-    "manual_acceptance_coverage_percent": 16.67,
+    "manual_acceptance_coverage_percent": 17.09,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 39,
-      "requirements_not_run": 195,
+      "requirements_with_recorded_result": 40,
+      "requirements_not_run": 194,
       "requirements_partial": 39,
-      "requirements_passed": 0,
+      "requirements_passed": 1,
       "requirements_failed": 0,
-      "coverage_percent": 16.67,
-      "fully_accepted_percent": 0.0
+      "coverage_percent": 17.09,
+      "fully_accepted_percent": 0.43
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -97,7 +97,26 @@
     "artifact_expires_at": "2026-11-28T21:16:25Z",
     "manual_joomla_acceptance": "MAIL-11.3 revoca anonima via link: eseguire i casi documentati in docs/QA_TESTBOOK.md; CORE-18 e gli altri collaudi manuali restano pendenti."
   },
-  "full_requirement_acceptance": {},
+  "full_requirement_acceptance": {
+    "CAT-03": {
+      "report": "docs/QA_EVIDENCE_0.74.18_2026-12-11.md",
+      "evidence_case": "QA-PATH-07418-CAT03-FULL",
+      "tested_at": "2026-12-11",
+      "scope": "1.0.0",
+      "criteria": [
+        "ordered",
+        "progress",
+        "visibility",
+        "frontend"
+      ],
+      "build": {
+        "version": "0.74.18-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48615147126/artifacts/16437897423",
+        "pr": 1386,
+        "commit": "b8870b68c2bbaa6df7c7eabf4391081ac03338dd"
+      }
+    }
+  },
   "known_gaps": "docs/IMPLEMENTATION_GAPS.md",
   "excluded_evidence": [
     "Nessun benchmark300/500",

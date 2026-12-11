@@ -121,7 +121,7 @@ class Reconciliation(unittest.TestCase):
   self.assertTrue(all(unit['status'] == 'implemented' and unit['evidence'] for unit in units))
   self.assertEqual(row['Stato implementazione'], 'Completata')
   self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-  self.assertEqual(row['Accettazione Joomla'], 'Non eseguita')
+  self.assertEqual(row['Accettazione Joomla'], 'Parziale')
   self.assertEqual(row['Criteri completi superati'], 'No')
   self.check()
  def test_stu01_02_03_05_software_closure_preserves_manual_results(self):
