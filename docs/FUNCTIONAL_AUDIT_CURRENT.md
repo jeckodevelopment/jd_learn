@@ -2,9 +2,9 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **808**.
+- Implementati: **809**.
 - Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **20**.
+- Esaminati con esito non verificabile: **19**.
 - Da esaminare: **0**.
 
 Percentuale funzionale globale: **non determinabile**.
@@ -112,9 +112,6 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `REL-02/criterion_04` — Testare i provider reali su browser supportati con contenuti autorizzati. Le fixture frontend usano SDK simulati. Il collaudo con contenuti autorizzati e browser supportati resta un esito separato. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
   - [docs/QA_TESTBOOK.md#I test CI con SDK simulato](../docs/QA_TESTBOOK.md)
   - [tests/video-player.mjs#Stream SDK double](../tests/video-player.mjs)
-- `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il repository contiene riferimenti pertinenti al criterio «attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [packages/pkg_jlms.xml#L1-L19](../packages/pkg_jlms.xml#L1-L19)
-  - [docs/VIDEO.md#L1-L25](../docs/VIDEO.md#L1-L25)
 
 ## Implementazione riscontrata
 
@@ -2438,6 +2435,10 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [packages/pkg_jlms.xml#plg_jlmsvideo_youtube.zip](../packages/pkg_jlms.xml)
   - [packages/pkg_jlms.xml#plg_jlmsvideo_html5.zip](../packages/pkg_jlms.xml)
   - [tests/joomla-smoke.php#Four video providers were not registered](../tests/joomla-smoke.php)
+- `PBASE-01/criterion_05` — attivazione e segreti sono configurazione del sito, senza credenziali o contenuti pubblicati automaticamente. Il collaudo già accettato AC-109 sulla candidata documenta installazione pulita, quattro provider disabilitati, playback spento, riferimenti credenziali assenti e nessun dato dimostrativo pubblicato. Il controllo successivo riscontra direttamente opzioni Cloudflare vuote e che la sola attivazione del plugin HTML5 non rende disponibile il video. Non certifica playback, upgrade o tutte le configurazioni hosting.
+  - [docs/QA_EVIDENCE_0.74.18_2026-12-11.md#Accettazione PBASE-01 nel perimetro 1.0.0](../docs/QA_EVIDENCE_0.74.18_2026-12-11.md)
+  - [docs/QA_EVIDENCE_0.74.18_2026-12-11.md#QA-VID-07418-HTML5-PRIVATE-STORAGE-GATE](../docs/QA_EVIDENCE_0.74.18_2026-12-11.md)
+  - [packages/pkg_jlms.xml#<files folder="constituents">](../packages/pkg_jlms.xml)
 - `PBASE-02/criterion_01` — Specifiche per singolo plugin. Quattro guide locali per plugin distribuito coprono identità, dipendenze, sorgente, campi del manifest con tipi/default/limiti, capacità, player, privacy, errori, prestazioni, disattivazione/rimozione e casi di collaudo. Il gate di packaging confronta i campi XML e tutte le sezioni richieste; una fixture negativa rifiuta la perdita di un capitolo. Implementazione documentale completata, accettazione browser/hosting reale distinta e pendente.
   - [plugins/jlmsvideo/youtube/docs/README.md#plg_jlmsvideo_youtube](../plugins/jlmsvideo/youtube/docs/README.md)
   - [plugins/jlmsvideo/vimeo/docs/README.md#plg_jlmsvideo_vimeo](../plugins/jlmsvideo/vimeo/docs/README.md)

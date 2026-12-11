@@ -2,16 +2,16 @@
   "audited_at": "2026-12-09",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 96.98,
-    "development_evidence_floor_percent": 96.98,
-    "manual_acceptance_coverage_percent": 34.62,
+    "percent": 97.07,
+    "development_evidence_floor_percent": 97.07,
+    "manual_acceptance_coverage_percent": 35.9,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 81,
-      "requirements_not_run": 153,
-      "requirements_partial": 67,
+      "requirements_with_recorded_result": 84,
+      "requirements_not_run": 150,
+      "requirements_partial": 70,
       "requirements_passed": 14,
       "requirements_failed": 0,
-      "coverage_percent": 34.62,
+      "coverage_percent": 35.9,
       "fully_accepted_percent": 5.98
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
