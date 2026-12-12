@@ -66,6 +66,32 @@ final class HtmlView extends BaseHtmlView
         }
         $this->form->setField($prerequisites);
         $this->form->setField($field);
+        // getItem() has already rechecked the current editor access.
+        $app = \Joomla\CMS\Factory::getApplication();
+        $recovery = $app->getUserState('com_jlms.quiz.draw_recovery');
+        if (
+            is_array($recovery) && (int) ($recovery['user'] ?? 0) === (int) $actor->id
+            && is_array($recovery['data'] ?? null)
+        ) {
+            $restored = $recovery['data'];
+            if (
+                (int) ($restored['course_id'] ?? 0) === (int) $data['course_id']
+                && (int) ($restored['version_id'] ?? 0) === (int) $data['version_id']
+                && (int) ($restored['lesson_id'] ?? 0) === (int) $data['lesson_id']
+            ) {
+                $app->setUserState('com_jlms.quiz.draw_recovery', null);
+                if (
+                    $this->item['version']->status === 'draft'
+                    && (int) ($restored['expected_version_revision'] ?? 0) === (int) $data['expected_version_revision']
+                    && (int) ($restored['revision'] ?? 0) === (int) $data['revision']
+                ) {
+                    foreach (['course_id', 'version_id', 'lesson_id', 'revision', 'expected_version_revision'] as $key) {
+                        unset($restored[$key]);
+                    }
+                    $this->item['data'] = array_replace($this->item['data'], $restored);
+                }
+            }
+        }
         $this->form->bind($this->item['data']);
         \Joomla\CMS\Toolbar\ToolbarHelper::title(\Joomla\CMS\Language\Text::_('COM_JLMS_QUIZ_EDITOR'), 'list');
         ToolbarHelper::help('quiz', true);
