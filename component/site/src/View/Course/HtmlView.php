@@ -21,6 +21,20 @@ final class HtmlView extends BaseHtmlView
     public ?string $approvalStatus = null;
     public string $mutationKey;
 
+    /** Build the component URL independently of the visitor's navigation menu. */
+    private function canonicalCourseLink(int $id): string
+    {
+        $url = 'index.php?option=com_jlms&view=course&id=' . $id;
+        if (\Joomla\CMS\Language\Multilanguage::isEnabled()) {
+            $language = Factory::getApplication()->getLanguage()->getTag();
+            $languages = \Joomla\CMS\Language\LanguageHelper::getLanguages('lang_code');
+            if (isset($languages[$language]->sef)) {
+                $url .= '&lang=' . rawurlencode($languages[$language]->sef);
+            }
+        }
+        return $url;
+    }
+
     public function display($tpl = null)
     {
         $this->item = $this->get('Item');
@@ -84,8 +98,9 @@ final class HtmlView extends BaseHtmlView
                 $this->getDocument(),
                 (string) $title,
                 (string) ($presentation['seo_description'] ?? ''),
-                'index.php?option=com_jlms&view=course&id=' . (int) $this->item['course']->id,
-                (string) ($presentation['image'] ?? '')
+                $this->canonicalCourseLink((int) $this->item['course']->id),
+                (string) ($presentation['image'] ?? ''),
+                route: false
             );
         } else {
             $this->getDocument()->setTitle((string) $title);

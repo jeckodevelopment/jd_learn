@@ -1,3 +1,5 @@
+**#1429 / CAT-04:** aprire lo stesso corso pubblico dal catalogo e dalla categoria; verificare canonical e og:url identici e il percorso di navigazione distinto, con SEF abilitato e disabilitato.
+
 **#1428 / LCM-02:** spostare un corso pubblicato nel cestino, ripristinarlo come non pubblicato, quindi usare Pubblica sul programma corrente. Verificare che non nasca una nuova versione e che i due accessi rimangano chiusi.
 
 **#1426 / AUT-04:** modificare il titolo di un corso pubblicato, aprire lo storico, ripristinare il titolo precedente e verificare che la versione didattica e lo stato di pubblicazione restino invariati.

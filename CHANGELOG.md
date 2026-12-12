@@ -1,3 +1,7 @@
+## 0.74.34-dev — URL canonico delle schede corso
+
+- La scheda pubblica emette lo stesso URL canonico e Open Graph dal catalogo o da una categoria. Le voci di menu, i link e il percorso di navigazione restano indipendenti (#1429).
+
 ## 0.74.33-dev — Ripubblicazione dopo il cestino
 
 - Dopo il ripristino dal cestino, il workflow predefinito offre Pubblica per la versione didattica già corrente. Iscrizioni ed erogazione rimangono chiuse finché riattivate esplicitamente (#1428).

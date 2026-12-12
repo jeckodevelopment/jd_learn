@@ -100,6 +100,26 @@ try:
   if sef:expect('taxonomy-menu-category-en' in category_link,'native category menu selected by router')
   menu_url,menu_page=get(category_link)
   expect('id="jlms-category"' in menu_page and 'Taxonomy English' in menu_page,'native category menu opens correct view')
+  # CAT-04: menu context changes navigation, never the canonical course identity.
+  fixture('public_course')
+  try:
+   catalog_course=next(a['href'] for a in Page(catalog_page).links if a['text'].strip()=='taxonomy-visible-course')
+   category_course=next(a['href'] for a in Page(menu_page).links if a['text'].strip()=='taxonomy-visible-course')
+   expect(catalog_course!=category_course,'Course links retain catalog and category origins')
+   canonical_urls=[]
+   for link in (catalog_course,category_course):
+    _,course_html=get(link)
+    course_page=Page(course_html)
+    canonical=[a.get('href') for a in course_page.head_links if a.get('rel')=='canonical']
+    expect(len(canonical)==1 and canonical[0]==course_page.meta.get('og:url'),
+           'Each public course response has matching canonical and Open Graph URLs')
+    canonical_urls.extend(canonical)
+   expect(len(set(canonical_urls))==1,
+          f'Course canonical URL is independent of its navigation origin: sef={sef}, urls={canonical_urls!r}')
+   _,canonical_course_html=get(canonical_urls[0])
+   expect('taxonomy-visible-course' in canonical_course_html,'Canonical resolves to the same public course')
+  finally:
+   fixture('restricted_course')
   # CORE-07: both the menu-selected and the legacy numeric category URL
   # must resolve the same accessible content in either Joomla SEF mode.
   en_menu=f['menus']['taxonomy-menu-category-en']
