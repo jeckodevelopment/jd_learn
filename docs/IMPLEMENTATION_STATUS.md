@@ -1,3 +1,5 @@
+**CAT-04 — 0.74.34-dev:** i metadati delle schede corso usano un URL pubblico stabile per lingua, senza cambiare il percorso di navigazione. Accettazione Joomla separata.
+
 **LCM-02 — 0.74.33-dev:** nel workflow JD Learn, Pubblica torna disponibile dopo il ripristino dal cestino e riutilizza la versione corrente senza riaprire i due accessi. Accettazione Joomla separata.
 
 **AUT-04 — 0.74.32-dev:** il ripristino dallo storico nativo riapre il corso con i campi editoriali della revisione selezionata. Stato di pubblicazione e versione didattica si conservano. Accettazione Joomla separata.
