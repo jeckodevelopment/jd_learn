@@ -1,12 +1,12 @@
-# JD Learn 0.74.37-dev — riferimento tecnico per manutentori (DOC-04)
+# JD Learn 0.74.38-dev — riferimento tecnico per manutentori (DOC-04)
 
-> Ambito: implementazione della **build di sviluppo 0.74.37-dev** letta nel repository. Non è un verbale di accettazione della 1.0.0. I comandi che modificano un sito sono indicati come operazioni amministrative da eseguire solo dopo un backup; non eseguire SQL di esempio su produzione.
+> Ambito: implementazione della **build di sviluppo 0.74.38-dev** letta nel repository. Non è un verbale di accettazione della 1.0.0. I comandi che modificano un sito sono indicati come operazioni amministrative da eseguire solo dopo un backup; non eseguire SQL di esempio su produzione.
 
 > CERT-H 0.69.0-dev aggiunge il flusso amministrativo di anteprima/conferma, protezioni POST/CSRF, ACL aggiornata e storico paginato dei job; la CI completa è verde (#47230042004; gate CSV #47228909053). I criteri bulk sono implementati; key_change_recovery e l’accettazione Joomla restano pendenti.
 
 ## 1. Pacchetto e punto d'ingresso
 
-Il manifest canonico [`packages/pkg_jlms.xml`](../packages/pkg_jlms.xml) definisce il package Joomla `pkg_jlms` e la versione numerica `0.74.37`. La build di sviluppo usa il suffisso **di distribuzione** `-dev`, non un diverso numero di manifest ([policy](VERSIONING.md)). Il generatore è [`tools/build.py`](../tools/build.py); il test strutturale è [`tools/check.py`](../tools/check.py).
+Il manifest canonico [`packages/pkg_jlms.xml`](../packages/pkg_jlms.xml) definisce il package Joomla `pkg_jlms` e la versione numerica `0.74.38`. La build di sviluppo usa il suffisso **di distribuzione** `-dev`, non un diverso numero di manifest ([policy](VERSIONING.md)). Il generatore è [`tools/build.py`](../tools/build.py); il test strutturale è [`tools/check.py`](../tools/check.py).
 
 | ZIP in `constituents/` | Identità manifest (tipo/gruppo/id) | Sorgenti | Responsabilità |
 | --- | --- | --- | --- |
@@ -156,6 +156,8 @@ Consultare anche [la procedura JOO-01/03/05](JOO_INSTALL_RECOVERY_PERFORMANCE.md
 Consultare [procedura di rilascio](RELEASE_PROCEDURE.md) e [update server](JOOMLA_UPDATE_SERVER_1.0.md) per le verifiche FTPS/TLS, il feed e il gate stabile **non ancora autorizzato**.
 
 ### D. Scheduler e troubleshooting senza perdita di dati
+
+Il modulo nativo mostra i campi della pianificazione una volta sola. Per le routine JD Learn il limite di elementi per esecuzione appartiene ai parametri della routine e non cambia l’intervallo. Per verificare la configurazione senza elaborare dati, salvare il task come disabilitato e riaprirlo.
 
 In Joomla amministrazione controllare il plugin `task/jlms`, il task preconfigurato, la sua abilitazione, le date ultima/prossima esecuzione e l'invocazione del Scheduler nativo. Seguire [`MAIL_SCHEDULER_SETUP.md`](MAIL_SCHEDULER_SETUP.md) per test di recapito, code, errori e riconciliazione. Non dichiarare completato un invio dal solo trigger; verificare il risultato dei worker e il template core.
 
