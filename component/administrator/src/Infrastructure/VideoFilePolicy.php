@@ -9,6 +9,12 @@ final class VideoFilePolicy
 {
     public const MAX_BYTES = 262144000;
 
+    public static function probeConfigured(string $binary): bool
+    {
+        return function_exists('proc_open') && $binary !== '' && $binary[0] === '/' && is_file($binary)
+            && is_executable($binary) && !is_link($binary);
+    }
+
     public static function inspect(string $path, string $name, int $limit, string $binary): array
     {
         MaterialFilePolicy::name($name);
@@ -23,10 +29,7 @@ final class VideoFilePolicy
         ) {
             throw new \RuntimeException('COM_JLMS_VIDEO_FILE_INVALID', 422);
         }
-        if (
-            !function_exists('proc_open') || $binary === '' || $binary[0] !== '/' || !is_file($binary)
-            || !is_executable($binary) || is_link($binary)
-        ) {
+        if (!self::probeConfigured($binary)) {
             throw new \RuntimeException('COM_JLMS_VIDEO_PROBE_UNAVAILABLE', 503);
         }
         $pipes = [];
