@@ -47,3 +47,13 @@ Restano passaggi di stato dei task e della coda, controlli con provider reali, c
 ## Ripristino conservativo di un percorso sintetico
 
 **QA-LCM-07441-PATHWAY-CONSERVATIVE-RESTORE — Verifica parziale (LCM-03).** Su Joomla 6.2.2/JD Learn 0.74.41-dev, creato dal pannello un nuovo percorso sintetico senza corsi, non pubblicato. Cestinato da selezione singola, reso visibile dal filtro Cestinati e ripristinato a Non pubblicato. Poi associato un corso sintetico esistente, archiviato, cestinato e ripristinato: lo stato torna Non pubblicato e l’associazione è ancora selezionata nell’editor. Rimossa la sola relazione aggiunta per la prova: il percorso resta vuoto e non pubblicato. Nell’elenco corsi 34 righe prima e dopo, con i primi cinque record identici. Nessuna cancellazione definitiva eseguita: la conferma del comando indica che opera sul percorso selezionato e vuoto, ma non riepiloga titolo o dipendenze. Da collaudare: purga singola effettiva di un percorso vuoto, blocco su dipendenze dichiarate, ruoli e annullamento atomico su selezioni miste, integrità dopo upgrade. Il controllo finale è un campione di elenco, non una verifica completa dello storico o dei permessi.
+
+## Metadati, ordine e collegamento dei materiali in bozza
+
+**QA-MAT-07441-DRAFT-METADATA-AND-SCOPE — Verifica parziale (MAT-02, MAT-08).**
+
+Su Joomla 6.2.2/JD Learn 0.74.41-dev, caricati nella versione di lavoro due TXT sintetici (91 e 97 B; MIME text/plain, stato Ready, riservati). Titolo, descrizione e finestre UTC sono rimasti salvati. Spostando il secondo a ordine 0 passa davanti al primo, di ordine 1; stato Non pubblicato e nuova descrizione si conservano dopo il salvataggio, con date e file invariati. Il primo file, collegato anche a una lezione mediante Link existing material, è apparso in quella sola lista filtrata con un diverso ID di collegamento; la relazione al corso è rimasta. Rimossi solo i tre collegamenti sintetici creati per la prova: resta il materiale precedente nella bozza e nella versione pubblicata. Nessuna pubblicazione o modifica della versione storica.
+
+Finestra con fine anteriore all’inizio: l’upload è rifiutato, non compare alcuna nuova riga e con date valide si salva. Il rifiuto apre però una pagina di errore fuori dall’editor, senza conservare il form per correggerlo (#1527). L’antivirus non è configurato e non viene dichiarata alcuna scansione.
+
+Da collaudare: scanner effettivo, pubblicazione e disponibilità in frontend con finestre attive/scadute e sostituzione di file sotto gli altri ruoli, override CSS e ambiente hosting. Evidenza parziale; #1527 da correggere e ricollaudare.
