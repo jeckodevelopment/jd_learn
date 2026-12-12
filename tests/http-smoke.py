@@ -656,6 +656,8 @@ try:
   return json.loads(subprocess.check_output(args,text=True))
  u,h=get('/administrator/index.php?option=com_jlms&task=course.add')
  expect('id="jlms-course-publication-help"' in h and 'id="jlms-course-programme-link"' not in h,'New course explains save-before-publication')
+ expect('With Request with approval, learners submit a request' in h and 'Approval mode is reserved' not in h,
+        'Course enrolment help describes the available approval workflow')
  form=next(f for f in Page(h).forms if 'jform[title]' in f['fields'])
  # Read the category from the native category selector, not a guessed database ID.
  category=re.search(r'<select[^>]*name="jform\[catid\]"[^>]*>(.*?)</select>',h,re.S).group(1)
