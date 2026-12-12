@@ -54,6 +54,7 @@ final class CourseController extends FormController
             $this->setRedirect($this->getRedirectUrlToItem($id, 'id'));
             return false;
         }
+        $this->app->setUserState('com_jlms.edit.course.data', null);
         $this->setRedirect($this->getRedirectUrlToItem($id, 'id'));
         return true;
     }
