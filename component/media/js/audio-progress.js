@@ -3,6 +3,15 @@ const player = document.querySelector('#jlms-audio-player');
 
 if (config && player) {
   const status = document.querySelector('#jlms-audio-progress-status');
+  const unavailable = document.querySelector('#jlms-audio-unavailable');
+  let mediaFailed = false;
+  const reportFailure = () => {
+    mediaFailed = true;
+    if (unavailable) unavailable.hidden = false;
+  };
+  // Media source errors do not bubble; capture covers both source and player.
+  player.addEventListener('error', reportFailure, true);
+  if (player.error || player.networkState === 3) reportFailure();
   let queued = null;
   let lastSent = Number(config.resumeMs || 0);
   let request = null;
@@ -73,7 +82,12 @@ if (config && player) {
     return request;
   };
 
-  const queue = () => { queued = position(); void flush(false); };
+  const canSave = () => !mediaFailed && player.readyState > 0;
+  const queue = () => {
+    if (!canSave()) return;
+    queued = position();
+    void flush(false);
+  };
   player.addEventListener('loadedmetadata', () => {
     const saved = Number(config.resumeMs || player.dataset.resumeMs || 0) / 1000;
     if (Number.isFinite(saved) && saved > 0 && (!Number.isFinite(player.duration) || saved < player.duration)) {
@@ -86,6 +100,7 @@ if (config && player) {
   for (const event of ['pause', 'seeked', 'ended']) player.addEventListener(event, queue);
   window.addEventListener('pagehide', () => {
     if (timer) { window.clearTimeout(timer); timer = 0; }
+    if (!canSave()) return;
     queued = position();
     void flush(true);
   });

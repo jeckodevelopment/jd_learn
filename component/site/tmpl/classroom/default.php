@@ -237,8 +237,9 @@ foreach ($item['outline'] as $entry) {
     aria-label="<?= $this->escape(Text::_('COM_JLMS_VIDEO_CAPTIONS_LANGUAGE')) ?>"></select>
    </div>
   </section>
-      <?php elseif ($selected->kind === 'audio' && !empty($selected->audio_attachment)) : ?>
+      <?php elseif ($selected->kind === 'audio') : ?>
   <section id="jlms-audio-region" aria-labelledby="jlms-lesson-title">
+          <?php if (!empty($selected->audio_attachment)) : ?>
    <audio id="jlms-audio-player" controls preload="metadata"
     data-resume-ms="<?= (int) ($selected->resume_ms ?? 0) ?>"
     aria-label="<?= $this->escape($selected->title) ?>">
@@ -248,6 +249,9 @@ foreach ($item['outline'] as $entry) {
       type="<?= $this->escape($selected->audio_attachment['mime']) ?>">
    </audio>
    <p id="jlms-audio-progress-status" role="status" aria-live="polite"></p>
+          <?php endif; ?>
+   <p id="jlms-audio-unavailable" class="alert alert-warning" role="status"<?=
+     !empty($selected->audio_attachment) ? ' hidden' : '' ?>><?= Text::_('COM_JLMS_AUDIO_UNAVAILABLE') ?></p>
           <?php if (!empty($selected->audio_transcript)) :
                 ?><details id="jlms-audio-transcript">
                   <summary><?= Text::_('COM_JLMS_AUDIO_TRANSCRIPT') ?></summary>

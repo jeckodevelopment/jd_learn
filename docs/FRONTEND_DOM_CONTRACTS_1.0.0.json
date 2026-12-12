@@ -331,6 +331,7 @@
         "jlms-audio-progress-status",
         "jlms-audio-region",
         "jlms-audio-transcript",
+        "jlms-audio-unavailable",
         "jlms-classroom",
         "jlms-classroom-back",
         "jlms-classroom-dashboard",

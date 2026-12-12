@@ -421,6 +421,23 @@ learningExpect(
     && ($englishEditorField["values"][0] ?? "") === "<p>CI_CLASSROOM_EDITOR_FIELD_PLUGIN_MARKER</p>",
     "CORE-10: classroom lesson fields follow effective course language and Joomla view-level access"
 );
+// An audio lesson exercises both by-reference Joomla bindings even without
+// a ready attachment, which legitimately produces no audio player.
+$audioLessonId = (int) $lessons[0];
+$originalKind = $englishClassroom["lesson"]->kind;
+try {
+    fixtureUpdate("jlms_lessons", (object) ["id" => $audioLessonId, "kind" => "audio"]);
+    $audioClassroom = $learning->classroom($student, "en-GB", $enrollment, $audioLessonId);
+    learningExpect(
+        $audioClassroom["lesson"]->kind === "audio" && $audioClassroom["lesson"]->resume_ms === 0
+            && property_exists($audioClassroom["lesson"], "audio_attachment")
+            && $audioClassroom["lesson"]->audio_attachment === null,
+        "an authorized audio lesson resolves its saved position without breaking the classroom",
+    );
+} finally {
+    fixtureUpdate("jlms_lessons", (object) ["id" => $audioLessonId, "kind" => $originalKind]);
+}
+
 fixtureUpdate("jlms_courses", (object) ["id" => $course, "admissions_open" => 0]);
 learningExpect(
     $learning->start($student, "en-GB", $course, bin2hex(random_bytes(16))) === $enrollment,
