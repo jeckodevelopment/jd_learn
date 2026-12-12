@@ -46,6 +46,7 @@
       "static_ids": [
         "jlms-course",
         "jlms-course-access",
+        "jlms-course-admissions-closed",
         "jlms-course-approval-pending",
         "jlms-course-back",
         "jlms-course-calendar",

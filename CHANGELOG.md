@@ -1,3 +1,7 @@
+## 0.74.28-dev — Pulsanti di iscrizione con ammissioni chiuse
+
+- La scheda mostra lo stato delle ammissioni al posto del pulsante di iscrizione. L’invio da una scheda non aggiornata torna al corso senza avviare né richiedere un’iscrizione. Gli iscritti possono proseguire (#1423).
+
 ## 0.74.27-dev — Rimozione dell’ultimo docente dal corso
 
 - L’editor salva anche una selezione docenti esplicitamente vuota. Gli invii che non contengono il campo conservano le assegnazioni; le versioni storiche non vengono riscritte (#1421).

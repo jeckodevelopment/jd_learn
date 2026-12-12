@@ -45,8 +45,20 @@ class EnrollmentController extends BaseController
                 $lessonId = CurriculumService::id($data['lesson_id'] ?? null);
                 $service->complete($this->app->getIdentity(), $language, $id, $lessonId, $key);
             } else {
-                $id = $service->start($this->app->getIdentity(), $language, CurriculumService::id($data[
-                    'course_id'] ?? null), $key);
+                $courseId = CurriculumService::id($data['course_id'] ?? null);
+                try {
+                    $id = $service->start($this->app->getIdentity(), $language, $courseId, $key);
+                } catch (\RuntimeException $error) {
+                    if (
+                        $error->getCode() !== 409
+                        || $error->getMessage() !== 'COM_JLMS_COURSE_ADMISSIONS_CLOSED'
+                    ) {
+                        throw $error;
+                    }
+                    $this->app->enqueueMessage(Text::_('COM_JLMS_COURSE_ADMISSIONS_CLOSED'), 'warning');
+                    $this->setRedirect(Route::_('index.php?option=com_jlms&view=course&id=' . $courseId, false));
+                    return;
+                }
                 if (($data['course_announcement_consent'] ?? null) === '1') {
                     $user = $this->app->getIdentity();
                     $consentService = $this->app->bootComponent('com_jlms')->getCourseAnnouncementConsent();
@@ -104,11 +116,17 @@ class EnrollmentController extends BaseController
             } catch (\RuntimeException $error) {
                 if (
                     $error->getCode() !== 409
-                    || $error->getMessage() !== 'COM_JLMS_ENROLLMENT_REQUEST_ALREADY_DECIDED'
+                    || !in_array($error->getMessage(), [
+                        'COM_JLMS_ENROLLMENT_REQUEST_ALREADY_DECIDED',
+                        'COM_JLMS_COURSE_ADMISSIONS_CLOSED',
+                    ], true)
                 ) {
                     throw $error;
                 }
-                $this->app->enqueueMessage(Text::_('COM_JLMS_ENROLLMENT_REQUEST_ALREADY_DECIDED'), 'warning');
+                $notice = $error->getMessage() === 'COM_JLMS_COURSE_ADMISSIONS_CLOSED'
+                    ? Text::_('COM_JLMS_COURSE_ADMISSIONS_CLOSED')
+                    : Text::_('COM_JLMS_ENROLLMENT_REQUEST_ALREADY_DECIDED');
+                $this->app->enqueueMessage($notice, 'warning');
                 $this->setRedirect($target);
                 return;
             }

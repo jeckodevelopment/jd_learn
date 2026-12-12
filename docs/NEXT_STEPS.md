@@ -1,3 +1,5 @@
+**#1423 / CAT-02, UI-10:** chiudere le ammissioni nei corsi con iscrizione automatica e con richiesta; verificare i pulsanti, l’invio da scheda già aperta e la ripresa per chi è già iscritto.
+
 **#1421 / CORE-20:** in un corso con un docente, rimuoverlo, salvare e riaprire l’editor. Verificare che non sia selezionato e che il programma storico resti invariato.
 
 **#1430 / CERT-01:** in un corso di prova salvare e riaprire Attestati con Sì, No e Usa impostazione globale; verificare che Notifiche email conservi il suo selettore separato per la notifica.
