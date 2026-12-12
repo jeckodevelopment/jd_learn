@@ -37,6 +37,7 @@ final class HtmlView extends BaseHtmlView
     public bool $canManageFields = false;
     public bool $canMaterials = false;
     public bool $canUploadLocalVideo = false;
+    public array $localVideoUploadMessages = [];
     public bool $canQuiz = false;
     public string $editorMode = '';
     public string $itemAction = '';
@@ -572,6 +573,13 @@ final class HtmlView extends BaseHtmlView
             );
         }
         ToolbarHelper::help('curriculum', true);
+        if (
+            $this->editable && $this->canUploadLocalVideo && ($this->selectedItem->kind ?? '') === 'video'
+            && $this->selectedItem->provider_key === 'html5'
+        ) {
+            $this->localVideoUploadMessages = $app->bootComponent('com_jlms')
+                ->getLocalVideoService()->uploadSetupMessages();
+        }
         parent::display($tpl);
     }
 }
