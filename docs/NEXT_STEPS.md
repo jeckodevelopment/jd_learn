@@ -1,3 +1,5 @@
+**#1422 / UI-14, SCR-05:** completare un corso, sospendere l’erogazione e verificare che I miei corsi conservi il 100% senza mostrare Ripassa. Riattivare e verificare che Ripassa torni disponibile.
+
 **#1423 / CAT-02, UI-10:** chiudere le ammissioni nei corsi con iscrizione automatica e con richiesta; verificare i pulsanti, l’invio da scheda già aperta e la ripresa per chi è già iscritto.
 
 **#1421 / CORE-20:** in un corso con un docente, rimuoverlo, salvare e riaprire l’editor. Verificare che non sia selezionato e che il programma storico resti invariato.
