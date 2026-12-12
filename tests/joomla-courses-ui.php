@@ -548,8 +548,17 @@ listExpect(
 );
 $republishBefore = $edge09Before;
 $republishAfter = $edge09Dependencies();
-$editorialHistoryBefore = array_column($republishBefore['history'], null, 'version_id');
-$editorialHistoryAfter = array_column($republishAfter['history'], null, 'version_id');
+// Joomla advances is_current when it records a new publication revision.
+$editorialContent = static function (array $history): array {
+    $revisions = [];
+    foreach ($history as $revision) {
+        unset($revision['is_current']);
+        $revisions[(int) $revision['version_id']] = $revision;
+    }
+    return $revisions;
+};
+$editorialHistoryBefore = $editorialContent($republishBefore['history']);
+$editorialHistoryAfter = $editorialContent($republishAfter['history']);
 unset($republishBefore['history'], $republishAfter['history']);
 listExpect($republishAfter === $republishBefore, 'Republishing never changes frozen teaching or student records');
 listExpect(
