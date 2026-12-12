@@ -177,3 +177,39 @@ Istanza di prova Joomla 6.2.2, pacchetto della PR #1475. Dati sintetici; invio e
 ## Registro azioni e audit disponibilità separati
 
 **QA-CORE-07438-WORKFLOW-LOG-AND-AVAILABILITY — Superato nel perimetro osservato (CORE-17).** AC-24/72, Joomla 6.2.2. User Actions Log filtrato per JD Learn mostra una riga per ciascuna pubblicazione V2 e V3 della copia sintetica, con corso, versione, workflow, operatore e data; il messaggio non include testo della lezione o dati del discente. Chiusura e riapertura delle ammissioni hanno due righe operative nella sezione Availability change history della stessa copia. Questo riscontro integra QA-CORE-07418-JOOMLA-ACTION-LOG; non prova tutte le operazioni, i ruoli o i rollback e non chiude CORE-17.
+
+## Associazione dei corsi: rifiuto nell’editor Joomla
+
+**QA-AUT-07438-MULTILINGUAL-COURSE-ASSOCIATION — Fallito nel perimetro osservato (AUT-05).** AC-20/48, Joomla 6.2.2, filtro lingua nativo abilitato durante il test. Due copie pubblicate accettano e mostrano rispettivamente en-GB e it-IT. Multilingual Associations elenca JD Learn → Courses e il corso nella lingua selezionata. I collegamenti verso l’altra lingua da entrambe le direzioni tornano alla lista con Edit not permitted. Lo stesso account modifica i corsi singolarmente e apre l’editor Reference/Target di un articolo nativo di controllo. Issue #1493. Non verificata l’indipendenza di iscrizioni e progressi su traduzioni associate perché l’associazione non è stata possibile. Ripristinate lingue originali e stato del filtro.
+
+## Ripristino del docente con ruolo delegato
+
+**QA-LCM-07438-DELEGATED-TEACHER-RESTORE — Parziale (LCM-01, LCM-04).** Operatore sintetico dotato di accesso amministrativo al componente, Manage teachers, Edit e Edit State, ma senza Delete. Il docente QA è cestinabile e la scheda pubblica restituisce 404. Nel cestino il delegato può ripristinare, non vede Delete e il pulsante mostra JTOOLBAR_RESTORE (#1494). Il ripristino dà Unpublished e il frontend resta 404; solo Publish riapre la stessa scheda. Sul corso copia il medesimo operatore accede al programma ma Joomla segnala che non ha transizioni disponibili, quindi l’archiviazione delegata non è dimostrata senza il distinto permesso workflow. Permessi e blocco account ripristinati.
+
+## Provider dimostrativo registrato senza patch al componente
+
+**QA-PVD-07438-CONTRACT-SAMPLE — Parziale (PVD-01, PVD-06).** Su Joomla 6.2.2 si installa dallo ZIP la fixture Exampleprovider della documentazione, senza modifiche al codice di JD Learn. Compare come plugin jlmsvideo e, dopo attivazione nativa, è selezionabile come provider nell’editor di una lezione video. L’esempio è privo di player, adapter/mappatura sorgente e metadati: una sorgente di prova con durata dichiarata viene respinta come Invalid video source; nessuna lezione pubblicata. Disattivandolo, l’opzione non compare; il corso già pubblicato e l’anteprima di testo restano disponibili. Il solo plugin dimostrativo è stato poi disinstallato. Non provati riproduzione/progresso tramite un quinto provider né versioni incompatibili o chiavi duplicate su Joomla.
+
+## Ritorno dal login senza accesso didattico
+
+**QA-CAT-07438-LOGIN-RETURNS-WITHOUT-ACCESS — Superato nel perimetro osservato (CAT-02, SCR-03).** Joomla 6.2.2. La copia QA mantiene scheda Public e, temporaneamente, fruizione Super Users. Il revisore sintetico entra dal comando Sign in to start e torna alla scheda attraverso il menu catalogo: avviso di livello richiesto, nessuna CTA di iscrizione o aula, nessun corpo didattico nel programma. Il quiz rimane un titolo non interattivo e resta la sola anteprima pubblica esplicitamente autorizzata. Il registro della copia non contiene iscrizioni; livello e blocco dell’account ripristinati. Nessun test di redirect esterno.
+
+## Attestati: emissione, titolarità e ripristino editoriale
+
+**QA-CERT-07438-ISSUE-DOWNLOAD-AND-RESTORE — Superato nel perimetro osservato (CERT-01, CERT-05, UI-15, AUT-04).** Joomla 6.2.2, due copie sintetiche con override certificati Yes, default No e notifiche di iscrizione, completamento e attestato No. Al 50% nessun attestato disponibile. Con il quiz superato e progresso 100% compare PDF pending, Generate PDF lo rende Available e il titolare ottiene un PDF A4. L’ospite riceve 401; il secondo account vede elenco vuoto e il download del primo risponde 404. Successiva modifica promozionale non riscrive il titolo storico. Da Versions si ripristina una revisione editoriale precedente alla pubblicazione V4: titolo originale ripristinato, iscrizione ancora su V4 pubblicata con 100%, stesso attestato e PDF identico byte per byte. Nella vista personale i due attestati sono ordinati dal più recente, Pending generation e Available sono distinti; SVG locali senza immagini remote, a 420 px due schede impilate, larghezza 373 px e documento 405 px. Non provati HEAD/cache, soglia di paginazione oltre 20 attestati, concorrenza checkout o upgrade. Logout, blocco account e coda email vuota.
+
+## Recupero selettivo PDF: anteprima non raggiunta
+
+**QA-CERT-07438-SELECTIVE-RECOVERY-PREVIEW — Fallito nel perimetro osservato (CERT-02).** Con un solo attestato PDF pending, Diagnostica → Bulk certificate recovery → Selective recovery delimitato all’ID QA e motivo valido. Calculate preview torna alla dashboard senza conteggio; il browser invia amp;task e non task. Nessun recupero avviato dalla form; il titolare ha poi generato il PDF dalla pagina I miei attestati. Difetto #1495.
+
+## Attestati amministrativi: download delegato e integrità in sola lettura
+
+**QA-CERT-07438-ADMIN-DELEGATION-INTEGRITY — Superato nel perimetro osservato (CERT-06).** Joomla 6.2.2, due attestati sintetici. Il filtro Available mostra solo il PDF pronto. Amministratore e delegato con Manage certificates consultano il dettaglio e scaricano lo stesso PDF del titolare, identico byte per byte. Con accesso amministrativo al componente ma senza Manage certificates, il delegato riceve 403 su elenco, dettaglio e download. Check integrity distingue un PDF integro e uno in attesa di generazione, entrambi con storico verificato. Ripristinati permesso iniziale e blocco account. Non provati PDF alterati, limiti di dieci elementi, indisponibilità dello storage e recupero puntuale.
+
+## I miei corsi: ordinamento e paginazione su due iscrizioni
+
+**QA-UI-07438-MYCOURSES-PAGINATION-ACTIVITY — Superato nel perimetro osservato (UI-14).** AC-141. A parità di discente, con limite un corso la pagina uno espone il corso più recente, Completed 100%, Review e Download PDF. Go to page 2 apre il corso precedente in progresso al 50% con Resume, senza ripetere il primo. Restano copertina/docente dai dati della versione assegnata e combinazioni con storico e accesso revocato.
+
+## Accettazione UI-14: area I miei corsi
+
+**QA-UI-07438-UI14-FULL — Superato (UI-14).** AC-141. visual_01: QA-UI-07438-MYCOURSES-FILTER-RESUME verifica filtri, stato vuoto e collegamento catalogo; QA-UI-07438-MYCOURSES-PAGINATION-ACTIVITY verifica ordine decrescente di attività, due pagine senza righe duplicate. visual_02: QA-UI-07438-MYCOURSES-TEMPLATES-MOBILE verifica Cassiopeia, template indipendente, viewport 420 px e fallback; una nuova iscrizione ad una versione con copertina 640 × 360 mostra l’immagine con testo alternativo, stato, progresso semantico e il link del docente che apre la scheda corretta. visual_03: documentati Resume, Review, PDF del titolare e stato vuoto; su un altro corso completato, revocando temporaneamente il livello didattico, storico e data restano al 100%, con avviso testuale e senza Review. Ripristinando il livello ritorna Review. L’ospite non vede dati della lista. Controllo negativo aggiuntivo: il corso che eredita attestati disattivati raggiunge 100% senza emettere un attestato. Account bloccato dopo logout, coda email vuota. Accettazione della vista personale, non dei flussi di emissione o ripristino PDF.

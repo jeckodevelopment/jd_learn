@@ -13,11 +13,11 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 
 | Macroarea | Peso | Sviluppo comprovato | Collaudo avviato | Accettati | Lacune | Non verificabili |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Catalogo, frontend e navigazione | 18.38% | 100.00% | 62.79% | 25.58% | 0 | 0 |
-| Corsi, versioni e pubblicazione | 8.55% | 100.00% | 55.00% | 20.00% | 0 | 0 |
+| Catalogo, frontend e navigazione | 18.38% | 100.00% | 65.12% | 27.91% | 0 | 0 |
+| Corsi, versioni e pubblicazione | 8.55% | 100.00% | 60.00% | 20.00% | 0 | 0 |
 | Iscrizioni, lezioni e progressi | 8.12% | 92.11% | 63.16% | 26.32% | 0 | 4 |
-| Provider e fruizione video | 7.69% | 86.11% | 16.67% | 5.56% | 0 | 9 |
-| Materiali, quiz e attestati | 7.26% | 97.06% | 58.82% | 5.88% | 0 | 1 |
+| Provider e fruizione video | 7.69% | 86.11% | 22.22% | 5.56% | 0 | 9 |
+| Materiali, quiz e attestati | 7.26% | 97.06% | 64.71% | 5.88% | 0 | 1 |
 | Email e notifiche | 5.56% | 96.15% | 38.46% | 0.00% | 0 | 1 |
 | Joomla, ACL e configurazione | 16.24% | 100.00% | 47.37% | 5.26% | 0 | 0 |
 | Privacy, sicurezza e compatibilità | 21.79% | 99.78% | 11.76% | 7.84% | 0 | 1 |
@@ -27,10 +27,10 @@ I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il del
 
 ## Collaudo manuale Joomla
 
-**41.45%** — requisiti con almeno un esito registrato (97/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **69**
-- Superato integralmente: **28** (11.97% del perimetro)
-- Fallito: **0**
-- Non eseguito: **137**
+**43.16%** — requisiti con almeno un esito registrato (101/234). È copertura per requisito, non percentuale di casi di test superati.
+- Parziale / avviato: **71**
+- Superato integralmente: **29** (12.39% del perimetro)
+- Fallito: **1**
+- Non eseguito: **133**
 
 La verifica automatica CI è un asse separato e non modifica il dato di accettazione Joomla. Un esito parziale conta come collaudo avviato; un esito fallito conta nella copertura perché è stato eseguito, ma resta distinto dai superati.
