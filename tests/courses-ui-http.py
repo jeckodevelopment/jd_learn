@@ -202,7 +202,15 @@ try:
  restored_url,restored_editor=request(restore_url)
  expect(parse_qs(urlparse(restored_url).query).get('view')==['course'],
         'Restore returns to the native course editor')
- expect(title_field(restored_editor)=='Course editorial baseline','Restore applies the historical editorial title')
+ restored_title=title_field(restored_editor)
+ if restored_title!='Course editorial baseline':
+  messages=re.findall(r'<joomla-alert\b[^>]*>(.*?)</joomla-alert>',restored_editor,re.S)
+  message_text=' '.join(re.sub('<[^>]+>',' ',item).strip() for item in messages)
+  options=re.search(r'"joomla.messages"\s*:\s*\{[^}]*\}',restored_editor)
+  if options:
+   message_text+=' '+options.group(0)
+  raise RuntimeError(f'Restore kept the fixture title {restored_title!r}; Joomla messages: {message_text[:1000]}')
+ expect(restored_title=='Course editorial baseline','Restore applies the historical editorial title')
  # Destructive course purge is never available via GET or without CSRF.
  request('/administrator/index.php?option=com_jlms&task=course.purge',expected=405)
  request(path,{'task':'course.purge','cid[]':str(f['courses']['Alpha'])},expected=403)
