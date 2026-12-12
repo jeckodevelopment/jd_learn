@@ -16,7 +16,15 @@ class Page(HTMLParser):
   a=dict(attrs)
   if 'id'in a:self.ids.append(a['id'])
   if tag=='a'and'href'in a:self.links.append(a)
-  if tag=='form':self.form={'id':a.get('id',''),'name':a.get('name',''),'method':a.get('method',''),'action':a.get('action',''),'fields':{}};self.forms.append(self.form)
+  if tag == 'form':
+   self.form = {
+    'id': a.get('id', ''),
+    'name': a.get('name', ''),
+    'method': a.get('method', ''),
+    'action': a.get('action', ''),
+    'fields': {},
+   }
+   self.forms.append(self.form)
   if tag=='input'and self.form is not None and'name'in a:self.form['fields'][a['name']]=a.get('value','')
  def handle_endtag(self,tag):
   if tag=='form':self.form=None

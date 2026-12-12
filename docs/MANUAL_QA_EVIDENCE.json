@@ -3890,6 +3890,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#scadenze-del-corso-e-tentativo-quiz",
       "evidence_note": "Joomla 6.2.2, candidata 0.74.38-dev. Il discente Registered entra in un corso sintetico con quiz da 60 secondi e 0/3 tentativi. Con la sola fine finestra didattica (Learning ends) impostata a 21:00:07 UTC, la UI indica 60 richiesti e 41 disponibili; con la sola fine pubblicazione (Publication ends) a 21:00:19 UTC indica 60 richiesti e 45 disponibili. In entrambi i casi manca il pulsante di avvio, nessun troncamento e 0/3. Rimosse entrambe le date, il quiz si avvia con deadline 21:00:53 UTC. Reimpostata la sola fine erogazione alle 21:00:26 UTC a tentativo già aperto, la deadline resta 21:00:53 e il discente consegna alle 21:00:31 circa dopo la chiusura del corso: Passed 1/1, Submitted e 1/3. Finestra ripristinata e discente sintetico bloccato. Non provati confine esatto, finestra individuale e della singola lezione da UI. Resta parziale; nessun tentativo fuori dalla UI ordinaria."
+    },
+    {
+      "id": "QA-CORE-07438-BILINGUAL-JOOMLA-OVERRIDES",
+      "requirement_ids": [
+        "CORE-06"
+      ],
+      "title": "Override lingua Joomla nel catalogo IT ed EN",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-12",
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#override-lingua-joomla-nel-catalogo-it-ed-en",
+      "evidence_note": "Joomla 6.2.2/JD Learn 0.74.38-dev. Il catalogo in inglese mostra la regione Search and filters. Da System → Language Overrides, salvato COM_JLMS_CATALOG_FILTERS_HEADING con valori distinti per en-GB Site e it-IT Site, senza toccare i file del pacchetto. Il catalogo guest mostra soltanto il marcatore inglese con en-GB predefinito; dopo il cambio del default Site a it-IT, mostra soltanto il marcatore italiano, allo stesso indirizzo. Ripristinando en-GB ricompare soltanto il marcatore inglese. Entrambi gli override sintetici rimossi via Joomla; dopo il reload si vede nuovamente Search and filters e non il marcatore. Negli override Administrator non è stato cambiato nulla. Non verificate tutte le viste, le stringhe dei plugin o SMTP reale; requisito parziale."
+    },
+    {
+      "id": "QA-SCR-07438-MIGRATION-REPEAT",
+      "requirement_ids": [
+        "SCR-15"
+      ],
+      "title": "Conferma ripetuta di una migrazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-12",
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#conferma-ripetuta-di-una-migrazione",
+      "evidence_note": "Joomla 6.2.2/JD Learn 0.74.38-dev. Il registro del corso sintetico contiene due righe. Due schede amministrative aprono la stessa anteprima v2→v3 con zero completamenti trasferibili. Dopo motivazione e conferma, il registro sale a tre righe: quella originale è Migrated su v2 e la nuova è Active su v3 allo 0%; l’altro discente e il suo progresso restano invariati. Inviando dalla seconda scheda la stessa scelta e lo stesso motivo, si ottiene ancora la conferma senza una quarta riga: lo stesso identificativo della destinazione resta unico. L’account sintetico risulta Blocked account prima e dopo, e la migrazione non lo riattiva. Il trasferimento con mappatura positiva è registrato separatamente nella prova QA-ENROL-07418-MIGRATE. Il registro azioni Joomla mostra una sola riga JD Learn per sorgente, destinazione e zero completamenti trasferiti dopo i due invii. Non provati cambi diversi tra anteprima e conferma, tentativo aperto, né tutti i ruoli; SCR-15 resta parziale."
+    },
+    {
+      "id": "QA-CFG-07438-PUBLICATION-TIMEZONE",
+      "requirement_ids": [
+        "CFG-01"
+      ],
+      "title": "Fuso orario della pubblicazione nel catalogo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-12",
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#fuso-orario-della-pubblicazione-nel-catalogo",
+      "evidence_note": "Joomla 6.2.2/JD Learn 0.74.38-dev. Il sito usa UTC e la scheda pubblica del corso sintetico è inizialmente nel catalogo guest. Nella scheda amministrativa Access and publication selezionato Rome come Entry/display time zone. Il valore 2026-12-12 23:00:00 è conservato al salvataggio e il corso sparisce dal catalogo ricaricato, perché corrisponde a 22:00 UTC e la prova è prima di tale ora. Con 22:00:00 di Roma, pari a 21:00 UTC già trascorse, il corso riappare e il link apre la scheda guest. Il semplice confronto con l'ora di sito, senza conversione, avrebbe tenuto nascosto il secondo caso. Ripristinati Use global e il valore originale del campo (19:59:48 UTC); il catalogo torna al risultato iniziale. Non verificati cambio ora legale, soglie video, notifica reale o tutte le regole di precedenza; nessuna accettazione integrale."
     }
   ]
 }
