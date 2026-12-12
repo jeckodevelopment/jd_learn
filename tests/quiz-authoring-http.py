@@ -122,7 +122,8 @@ try:
  _,stored_form=form_page(quiz,'jlms-quiz-form')
  expect(stored_form['fields'].get('jform[title]')!='HTTP unsaved random quiz',
         'invalid post does not mutate quiz and one-shot recovery does not repeat')
- _,b,_=request(admin,urljoin(u,form['action']),fields=fields|{'jform[selection_mode]':'random','jform[draw_count]':'1'});expect('Quiz HTTP edit'in b.decode(),'native quiz subform accepts corrected draw and saves')
+ _,b,_=request(admin,urljoin(u,form['action']),fields=fields|{'jform[selection_mode]':'random','jform[draw_count]':'1'})
+ expect('Quiz HTTP edit' in b.decode(), 'native quiz subform accepts corrected draw and saves')
  expect('name="jform[body]"' in b.decode() and '<strong>quiz introduction</strong>' in unescape(b.decode()),
         'native quiz editor round-trips formatted introduction')
  request(admin,urljoin(u,form['action']),fields=fields,expected=409)
