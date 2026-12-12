@@ -526,6 +526,8 @@ presentationExpect(
         ->loadAssoc() === $baseline,
     "Editorial correction leaves frozen history unchanged",
 );
+// The CLI administrator fixture skips web initialization, which normally loads the language.
+$app->loadLanguage(\Joomla\CMS\Language\Language::getInstance('en-GB'));
 // SCR-01: an unpublished estimated-duration edit must not change which bucket contains the live card.
 $durationMatches = static function (string $bucket) use ($app, $factory, $guest, $actor, $db, $course): array {
     $app->loadIdentity($guest);
