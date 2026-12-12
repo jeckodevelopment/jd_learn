@@ -3638,6 +3638,8 @@ Stato: in attesa di collaudo Joomla. In Docenti, provare ricerca `id:` con opera
 
 ### EDGE-03 – proposta prerequisiti e quiz
 
+- Pubblicare due corsi con A e B obbligatorie, C facoltativa con prerequisito A e D obbligatoria. Dopo A, C si apre in Libera; in Sequenziale resta bloccata da B, anche se B è programmata per il futuro. Quando B è completata, D si apre senza dover completare C. Distinguere questa prova dalla proposta modificabile dell’editor.
+
 - In una bozza sequenziale, aggiungere testo/video/documento/audio e quiz a un modulo con attività obbligatorie e facoltative; verificare la proposta dell'ultima obbligatoria, anche attraversando moduli vuoti.
 - Cambiare il modulo prima e dopo una modifica esplicita della selezione: la proposta deve seguire la destinazione soltanto finché non si interviene sul selettore.
 - Togliere la selezione e provocare un errore del form lezione; il valore vuoto deve restare vuoto. Salvare e riaprire un quiz con una dipendenza, poi rimuoverla.
