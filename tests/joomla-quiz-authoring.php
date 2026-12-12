@@ -449,7 +449,16 @@ $invalid = array_replace($input, $scope(), [
     "selection_mode" => "random",
     "draw_count" => "3",
 ]);
-quizReject(fn() => $quizzes->save($actor, $invalid), 400, "oversized extraction rejected");
+$drawError = null;
+try {
+    $quizzes->save($actor, $invalid);
+} catch (\RuntimeException $error) {
+    $drawError = $error;
+}
+quizExpect(
+    $drawError?->getCode() === 422 && $drawError->getMessage() === 'COM_JLMS_QUIZ_DRAW_COUNT_INVALID',
+    'oversized extraction rejected with the specific field error',
+);
 quizReject(
     fn() => $quizzes->save(
         $actor,

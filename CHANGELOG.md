@@ -1,3 +1,7 @@
+## 0.74.21-dev — Validazione estrazione quiz
+
+- Se il numero di domande da estrarre eccede il pool, l’editor spiega come correggerlo e conserva i valori inseriti senza salvare il quiz (#1450).
+
 ## 0.74.20-dev — Eliminazione profili docenti
 
 - Quando un profilo è ancora collegato a un account Joomla, JD Learn spiega come scollegarlo prima di eliminare il profilo. I blocchi per le altre dipendenze e l’account Joomla non cambiano (#1452).

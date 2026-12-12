@@ -9,6 +9,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Log\Log;
 use Jlms\Component\Jlms\Administrator\Application\CurriculumService;
+use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
 
 final class QuizController extends BaseController
 {
@@ -47,7 +48,27 @@ final class QuizController extends BaseController
                 if (!$form->validate($data)) {
                     throw new \RuntimeException('COM_JLMS_QUIZ_INVALID', 422);
                 }
-                $lesson = $service->save($this->app->getIdentity(), $data);
+                try {
+                    $lesson = $service->save($this->app->getIdentity(), $data);
+                } catch (\RuntimeException $error) {
+                    if ($error->getCode() !== 422 || $error->getMessage() !== 'COM_JLMS_QUIZ_DRAW_COUNT_INVALID') {
+                        throw $error;
+                    }
+                    $identity = $this->app->getIdentity();
+                    $data['body'] = CoursePresentation::html((string) ($data['body'] ?? ''));
+                    $this->app->setUserState('com_jlms.quiz.draw_recovery', [
+                        'user' => (int) $identity->id,
+                        'data' => $data,
+                    ]);
+                    $target = 'index.php?option=com_jlms&view=quiz&id=' . (int) $data['course_id']
+                        . '&version_id=' . (int) $data['version_id'] . '&lesson_id=' . (int) ($data['lesson_id'] ?? 0);
+                    $this->setRedirect(
+                        Route::link('administrator', $target, false),
+                        Text::_($error->getMessage()),
+                        'error'
+                    );
+                    return;
+                }
                 $target = 'index.php?option=com_jlms&view=quiz&id=' . (int)$data['course_id'] . '&version_id='
                     . (int)$data['version_id'] . '&lesson_id=' . $lesson;
             }
