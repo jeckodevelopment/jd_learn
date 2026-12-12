@@ -1,3 +1,5 @@
+**#1438 / VID-02, LES-03:** aprire una bozza MP4 con cartella privata o ffprobe mancanti; verificare i messaggi e l’assenza del selettore file. Ripetere con configurazione valida e caricare un video campione.
+
 **#1432 / SCR-01:** cambiare la durata di un corso pubblicato senza ripubblicare; filtro, ordinamento e scheda devono continuare a usare la durata pubblicata. Ripetere dopo avere pubblicato una nuova versione.
 
 **#1431 / ISC-01:** selezionare un discente senza accesso, spuntare Preassegnazione, verificare l’avviso e confermare. Verificare che gruppi e livelli non cambino e che l’aula resti inaccessibile finché non viene concesso accesso.
