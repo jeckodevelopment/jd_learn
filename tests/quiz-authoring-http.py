@@ -16,7 +16,9 @@ class Page(HTMLParser):
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if tag=='base':self.base=a.get('href')
-  if tag=='form':self.current={'id':a.get('id',''),'action':a.get('action',''),'fields':{},'input_names':[]};self.forms.append(self.current)
+  if tag=='form':
+   self.current={'id':a.get('id',''),'action':a.get('action',''),'fields':{},'input_names':[]}
+   self.forms.append(self.current)
   if tag=='input' and self.current is not None and 'name' in a:
    self.current['fields'][a['name']]=a.get('value','')
    self.current['input_names'].append(a['name'])
