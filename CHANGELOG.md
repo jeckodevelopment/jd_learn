@@ -1,3 +1,7 @@
+## 0.74.24-dev — Cestinazione e ripristino nel backend
+
+- La banca domande mostra notifiche comprensibili dopo cestinazione e ripristino. Il comando Ripristina è localizzato nella banca domande e nelle liste di corsi e percorsi (#1395, #1427).
+
 ## 0.74.23-dev — Azioni nell’editor delle lezioni
 
 - Salvataggio, annullamento e materiali extra hanno una spaziatura coerente e vanno a capo senza sovrapporsi quando lo spazio si riduce (#1387).

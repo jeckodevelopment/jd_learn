@@ -1,3 +1,5 @@
+**#1395 e #1427:** controllare notifiche e comandi di ripristino nella banca domande, nei corsi e nei percorsi con Joomla in italiano e inglese; verificare invariati i permessi e lo stato dopo il ripristino.
+
 **#1387 / CORE-20:** riaprire una lezione esistente con accesso ai materiali, restringere la finestra e verificare che salvataggio, annullamento e materiali extra rimangano distinguibili e attivabili.
 
 **#1388 / ISC-01:** verificare in Joomla la scheda dopo la decisione e l’invio obsoleto; l’aula resta chiusa e la richiesta non viene duplicata.
