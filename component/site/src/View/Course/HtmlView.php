@@ -18,6 +18,7 @@ final class HtmlView extends BaseHtmlView
     public bool $canStartWindow = false;
     public ?array $enrollmentState = null;
     public bool $pendingApproval = false;
+    public ?string $approvalStatus = null;
     public string $mutationKey;
 
     public function display($tpl = null)
@@ -67,8 +68,9 @@ final class HtmlView extends BaseHtmlView
             $states = Factory::getApplication()->bootComponent('com_jlms')->getDashboardService()
                 ->catalogStates($actor, Factory::getApplication()->getLanguage()->getTag(), [$courseId]);
             $this->enrollmentState = $states[$courseId] ?? null;
-            if ($this->enrollmentState === null) {
-                $this->pendingApproval = $this->getModel()->hasPendingApproval($courseId, (int) $actor->id);
+            if ($this->enrollmentState === null && $this->item['course']->enrollment_mode === 'approval') {
+                $this->approvalStatus = $this->getModel()->approvalStatus($courseId, (int) $actor->id);
+                $this->pendingApproval = $this->approvalStatus === 'pending';
             }
         }
         $presentation = $this->item['presentation'] ?? [];
