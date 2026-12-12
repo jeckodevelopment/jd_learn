@@ -95,6 +95,17 @@ final class PublicationService
                 ? [$defaultStage, (int) $assoc->stage_id]
                 : [$defaultStage];
         }
+        // Trash restoration deliberately leaves the live snapshot intact. Older restores may leave
+        // the shipped workflow in its published/archived stage despite the course being unpublished.
+        $recoveryStage = 0;
+        if (
+            $assoc && $version?->status === 'published'
+            && (int) $version->id === (int) $course->current_version_id && (int) $course->state === 0
+            && $this->canRecoverDefaultPublishStage((int) $assoc->stage_id, $defaultStage)
+        ) {
+            $recoveryStage = $defaultStage;
+            $stageIds[] = $recoveryStage;
+        }
         $stageIds = array_values(array_unique(array_filter($stageIds)));
         $extension = 'com_jlms.course';
         $transitions = [];
@@ -111,6 +122,12 @@ final class PublicationService
                 ->where('w.extension = :extension')->bind(':stage', $stageId, ParameterType::INTEGER)
                 ->bind(':extension', $extension)->order('t.ordering, t.id');
             foreach ($this->db->setQuery($q)->loadObjectList() as $transition) {
+                if (
+                    $stageId === $recoveryStage
+                    && ((int) $transition->from_stage_id !== $recoveryStage || $transition->title !== 'JPUBLISH')
+                ) {
+                    continue;
+                }
                 $transition->jlms_source_stage_id = $stageId;
                 $transitions[(int) $transition->id] = $transition;
             }
@@ -124,12 +141,17 @@ final class PublicationService
             $currentState,
             $returnState,
             $reviewStage,
-            $currentVersionId
+            $currentVersionId,
+            $recoveryStage
         ): bool {
             $options = new Registry($transition->options);
             $state = $options->get('publishing');
             $action = (string) $options->get('jlms_action', (string) $state === '1' ? 'publish' : 'unpublish');
-            if (!in_array((string) $state, ['0', '1', '2'], true)) {
+            if (
+                !in_array((string) $state, ['0', '1', '2'], true)
+                || ((int) $transition->jlms_source_stage_id === $recoveryStage
+                    && ($action !== 'publish' || (int) $state !== 1))
+            ) {
                 return false;
             }
             if ($version?->status === 'draft') {
@@ -153,6 +175,8 @@ final class PublicationService
                 return false;
             } elseif ($action === 'review' || $action === 'return') {
                 return false;
+            } elseif ($action === 'unpublish' && $currentState !== 1) {
+                return false;
             } elseif ($action === 'archive' && ($currentState !== 1 || (int) $state !== 2)) {
                 return false;
             } elseif ($action === 'restore' && ($currentState !== 2 || (int) $state !== 1)) {
@@ -162,6 +186,25 @@ final class PublicationService
             }
             return $actor->authorise('core.execute.transition', 'com_jlms.transition.' . (int) $transition->id);
         }));
+    }
+
+    private function canRecoverDefaultPublishStage(int $currentStage, int $defaultStage): bool
+    {
+        if ($defaultStage < 1 || $currentStage === $defaultStage) {
+            return false;
+        }
+        $query = $this->db->createQuery()->select('w.id')->from('#__workflows AS w')
+            ->innerJoin('#__workflow_stages AS current_stage ON current_stage.workflow_id = w.id')
+            ->innerJoin('#__workflow_stages AS draft_stage ON draft_stage.workflow_id = w.id')
+            ->where('w.extension = ' . $this->db->quote('com_jlms.course'))
+            ->where('w.title = ' . $this->db->quote('JD Learn'))
+            ->where('draft_stage.title = ' . $this->db->quote('COM_JLMS_DRAFT'))
+            ->where('current_stage.title IN (' . $this->db->quote('JPUBLISHED') . ', '
+                . $this->db->quote('JARCHIVED') . ')')
+            ->where('current_stage.id = :jlmsCurrent AND draft_stage.id = :jlmsDefault')
+            ->bind(':jlmsCurrent', $currentStage, ParameterType::INTEGER)
+            ->bind(':jlmsDefault', $defaultStage, ParameterType::INTEGER);
+        return (bool) $this->db->setQuery($query)->loadResult();
     }
 
     private function stageId(string $title): int
