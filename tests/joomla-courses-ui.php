@@ -519,6 +519,34 @@ listExpect(
     !$courseModel->changeStates([$ids['Alpha'],$ids['Alpha']], -2),
     'Duplicate bulk IDs rejected without mutation'
 );
+// LCM-02: publication is explicit and reuses the already frozen programme.
+$restored = $courseModel->getItem((int) $ids['Alpha']);
+$choices = $publication->transitions($actor, (int) $restored->id, (int) $originalVersion);
+$republish = array_values(array_filter($choices, static fn ($choice) => $choice->title === 'JPUBLISH'));
+listExpect(count($republish) === 1, 'Unpublished restored course offers the native Publish transition');
+listExpect(
+    !array_filter($choices, static fn ($choice) => $choice->title === 'JUNPUBLISH'),
+    'Unpublished restored course does not offer Unpublish'
+);
+$publication->transition(
+    $actor,
+    (int) $restored->id,
+    (int) $originalVersion,
+    (int) $restored->revision,
+    (int) $db->setQuery('SELECT revision FROM #__jlms_course_versions WHERE id=' . (int) $originalVersion)
+        ->loadResult(),
+    (int) $republish[0]->id
+);
+$republished = $db->setQuery(
+    'SELECT state,current_version_id,admissions_open,delivery_enabled FROM #__jlms_courses WHERE id='
+    . (int) $restored->id
+)->loadAssoc();
+listExpect(
+    (int) $republished['state'] === 1 && (int) $republished['current_version_id'] === (int) $originalVersion
+    && (int) $republished['admissions_open'] === 0 && (int) $republished['delivery_enabled'] === 0,
+    'Republishing retains the original snapshot and keeps enrolment and delivery closed'
+);
+listExpect($edge09Dependencies() === $edge09Before, 'Republishing never changes frozen teaching or student records');
 // Test fixture cleanup: production lifecycle deliberately forbids implicit publication.
 $db->setQuery('UPDATE #__jlms_courses SET state=1, admissions_open=' . (int)$originalGates['admissions_open']
     . ', delivery_enabled=' . (int)$originalGates['delivery_enabled'] . ', revision=' . (int)$originalRevision
