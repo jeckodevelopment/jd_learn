@@ -1,3 +1,5 @@
+**ISC-01 — 0.74.35-dev:** la casella di preassegnazione invia il valore esplicito richiesto dall’anteprima. Invariati i permessi di accesso del discente. Accettazione Joomla separata.
+
 **CAT-04 — 0.74.34-dev:** i metadati delle schede corso usano un URL pubblico stabile per lingua, senza cambiare il percorso di navigazione. Accettazione Joomla separata.
 
 **LCM-02 — 0.74.33-dev:** nel workflow JD Learn, Pubblica torna disponibile dopo il ripristino dal cestino e riutilizza la versione corrente senza riaprire i due accessi. Accettazione Joomla separata.
