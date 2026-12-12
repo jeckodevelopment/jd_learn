@@ -41,3 +41,19 @@ Istanza di prova Joomla 6.2.2, pacchetto della PR #1475. Dati sintetici; invio e
 ## Scheduler: intervallo unico per la scadenza quiz
 
 **QA-JOO-07438-SCHEDULER-QUIZ-INTERVAL — Superato (JOO-04).** Joomla 6.2.2, Scheduled Tasks: il nuovo task JD Learn: close expired quizzes mostra un solo Interval in Minutes e nessun duplicato in Advanced. Impostando 5 minuti e Disabled il task viene creato. Riaprendolo, intervallo 5 e Disabled sono mantenuti. Nessun task avviato o invio email eseguito. Conferma manuale del salvataggio corretto in #1475, non copre cron, ritardi o diagnostica di esecuzione.
+
+## Ripristino corso con versioni, iscrizione e percorsi
+
+**QA-EDGE-07438-COURSE-RESTORE — Superato (EDGE-09).** Joomla 6.2.2. Pubblicato il programma V2 con conferma esplicita: l’iscrizione preesistente resta sulla V1. Il corso viene cestinato; l’anteprima di cancellazione permanente censisce due versioni, una iscrizione e tre riferimenti da percorsi, e non permette la cancellazione. Restore è tradotto e riporta il corso a Unpublished, con V2 ancora nello storico e l’iscrizione V1 conservata con lo stesso stato e percentuale. Approve and publish ripubblica esplicitamente la stessa V2 e il corso riappare nel catalogo; non viene creata una V3. Dopo la ripubblicazione, ammissioni ed erogazione risultano ancora chiuse: le due anteprime mostrano un’iscrizione da preservare; Resume learning delivery presenta una motivazione obbligatoria e una conferma distinta, non applicata in questo passaggio.
+
+## Accettazione EDGE-09 nel perimetro 1.0.0
+
+**QA-EDGE-07438-EDGE09-FULL — Superato (EDGE-09).** AC-82: QA-EDGE-07418-COURSE-OPERATIONS distingue chiusura ammissioni, che mantiene l’aula agli iscritti e respinge nuove iscrizioni, e sospensione dell’erogazione, che blocca l’aula. QA-EDGE-07418-OPEN-QUIZ-PAUSE verifica il quiz in corso, conservando risposta, tentativo e storico. QA-STA-07418-PROMOTION-END-EXISTING-LEARNER mostra che il semplice ritiro della pagina promozionale non ha lo stesso effetto. QA-LCM-07418-COURSE-TRASH e QA-EDGE-07438-COURSE-RESTORE documentano tutela delle dipendenze, ripristino non pubblicato e conservazione delle versioni e dello storico, anche dopo la nuova pubblicazione. Integrazioni terze e dipendenze non dichiarate restano fuori dal solo perimetro di AC-82.
+
+## Ripristino editoriale conservativo dalla finestra Versions
+
+**QA-CORE-07438-HISTORY-RESTORE — Superato (AUT-04).** Dopo la ripubblicazione V2, si modifica il titolo promozionale e si salva. In Versions si seleziona la sola revisione precedente e si usa Restore. Nessuna pagina 500: titolo originario ripristinato nell’editor e nel catalogo ospite, V2 ancora pubblicata e quiz ancora presente, iscrizione V1 con stesso stato e percentuale. Verifica anche CORE-16. Non provati ripristino di struttura diversa, attestati preesistenti o concorrenza fra operatori.
+
+## Anteprima editoriale negata al revisore
+
+**QA-ACL-07438-EDITORIAL-PREVIEW-DENIED — Superato (ACL-DET-03).** Il revisore sintetico conserva accesso amministrativo al componente e alla banca domande. Su quel solo gruppo Edit e Edit Own sono Denied; l’URL originale dell’anteprima del corso restituisce 403 e non mostra il contenuto. L’account viene nuovamente bloccato dopo il controllo. Persistono i limiti QA-ACL-07438-EDITORIAL-PREVIEW sul riscontro diretto di tentativi e statistiche.
