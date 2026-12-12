@@ -33,3 +33,11 @@ Istanza di prova Joomla 6.2.2, pacchetto della PR #1475. Dati sintetici; invio e
 ## Anteprima editoriale del testo e del quiz senza progresso
 
 **QA-ACL-07438-EDITORIAL-PREVIEW — Superato (ACL-DET-03).** L’anteprima editoriale mostra il proprio avviso. La lezione testuale è visibile e il registro iscritti resta vuoto. L’amministratore entra realmente solo dal frontend tramite Enroll and start: una sola iscrizione attiva, versione 1, con 0% di avanzamento. In anteprima di una bozza distinta, il quiz mostra solo un avviso di sola lettura, senza comandi di avvio o risposte. Tornando al registro, resta la stessa iscrizione v1 con 0% e medesima ultima attività; il registro attestati è vuoto. Nessuna notifica inviata. Restano prova con ruolo escluso e verifica diretta del registro tentativi/statistiche.
+
+## Filtro tag del catalogo JD Learn
+
+**QA-CORE-07438-JDLEARN-TAG-FILTER — Superato (CORE-09).** La voce di menu JD Learn course catalogue espone il tag. Scegliendo il tag e applicando il filtro, il corso pubblico compare. Riaprendo lo stesso URL dopo il logout, il filtro resta selezionato e il corso è ancora presente. Il difetto #1479 è circoscritto alla voce nativa Tagged Items per le configurazioni osservate.
+
+## Scheduler: intervallo unico per la scadenza quiz
+
+**QA-JOO-07438-SCHEDULER-QUIZ-INTERVAL — Superato (JOO-04).** Joomla 6.2.2, Scheduled Tasks: il nuovo task JD Learn: close expired quizzes mostra un solo Interval in Minutes e nessun duplicato in Advanced. Impostando 5 minuti e Disabled il task viene creato. Riaprendolo, intervallo 5 e Disabled sono mantenuti. Nessun task avviato o invio email eseguito. Conferma manuale del salvataggio corretto in #1475, non copre cron, ritardi o diagnostica di esecuzione.
