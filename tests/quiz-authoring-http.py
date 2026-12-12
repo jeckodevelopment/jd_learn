@@ -130,6 +130,28 @@ try:
  _,outline,_=request(admin,'/administrator/index.php?option=com_jlms&view=curriculum&id='+str(f['course_id'])+'&version_id='+str(f['version_id']))
  expect('view=quiz'in outline.decode()and'Quiz HTTP edit'in outline.decode(),'curriculum links to dedicated quiz editor')
  request(guest,'/index.php?option=com_jlms&view=quiz',expected=401) # Student view now exists, but requires native identity.
+ # JOO-04: save the actual rendered native Scheduler form without running it.
+ scheduler_new = '/administrator/index.php?option=com_scheduler&task=task.add&type=jlms.quiz.expire'
+ scheduler_url, scheduler_html, _ = request(admin, scheduler_new)
+ scheduler_form = next(form for form in Page(scheduler_html.decode()).forms if form['id'] == 'task-form')
+ minute_input = 'jform[execution_rules][interval-minutes]'
+ expect(scheduler_html.decode().count('name="' + minute_input + '"') == 1,
+        'Scheduler renders exactly one native minutes input for the JD Learn task')
+ expect('jform[params][limit]' in scheduler_form['fields'],
+        'Scheduler renders the JD Learn task batch-limit field')
+ scheduler_fields = scheduler_form['fields'] | {
+     'task': 'task.save',
+     'jform[title]': 'CI Scheduler quiz interval',
+     'jform[type]': 'jlms.quiz.expire',
+     'jform[state]': '0',
+     'jform[execution_rules][rule-type]': 'interval-minutes',
+     minute_input: '5',
+     'jform[params][limit]': '5',
+ }
+ task_list_url, task_list, _ = request(admin, urljoin(scheduler_url, scheduler_form['action']),
+                                       fields=scheduler_fields)
+ expect('view=tasks' in task_list_url and 'CI Scheduler quiz interval' in task_list.decode(),
+        'native Scheduler saves a disabled JD Learn task with a five-minute interval')
  print(json.dumps({'quiz_authoring_http_checks':checks,'status':'passed','native_forms':'passed','answer_key_boundary':'passed'}))
 except Exception:
  log.flush();log.seek(0);print(log.read()[-8000:],file=sys.stderr);raise
