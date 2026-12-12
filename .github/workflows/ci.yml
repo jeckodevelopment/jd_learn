@@ -312,6 +312,19 @@ jobs:
         run: python3 tests/http-smoke.py .runtime/joomla
       - name: Native question and quiz forms over HTTP
         run: python3 tests/quiz-authoring-http.py .runtime/joomla
+      - name: Diagnostic only - native Scheduler on a separate Joomla 6.2.2 install
+        if: matrix.php == '8.3' && matrix.database == 'mysql:8.4'
+        run: |
+          mkdir -p .runtime/scheduler-622/joomla
+          curl --fail --location --retry 3 --retry-all-errors --retry-delay 2 --output /tmp/joomla-622.zip 'https://downloads.joomla.org/cms/joomla6/6-2-2/Joomla_6-2-2-Stable-Full_Package.zip?format=zip' \
+            || curl --fail --location --retry 3 --retry-all-errors --retry-delay 2 --output /tmp/joomla-622.zip 'https://github.com/joomla/joomla-cms/releases/download/6.2.2/Joomla_6.2.2-Stable-Full_Package.zip'
+          echo 'fd59de10e48f332864fc38565d6ec8d1b8e02ea5  /tmp/joomla-622.zip' | sha1sum --check --status
+          unzip -q /tmp/joomla-622.zip -d .runtime/scheduler-622/joomla
+          php .runtime/scheduler-622/joomla/installation/joomla.php install --site-name="JD Learn Scheduler CI" --admin-user="CI Operator" --admin-username=cioperator --admin-password="Ci-only-Long-Password-2026" --admin-email=ci@example.invalid --db-type=mysqli --db-host=db --db-user=jlms_ci --db-pass=ci-disposable-password --db-name=jlms_test --db-prefix=sched622_ --db-encryption=0 --public-folder="" --no-interaction
+          PACKAGE_VERSION="$(python3 -c 'import xml.etree.ElementTree as E; print(E.parse("packages/pkg_jlms.xml").findtext("version"))')-dev"
+          php tests/install-package.php .runtime/scheduler-622/joomla "$(pwd)/dist/pkg_jlms-${PACKAGE_VERSION}.zip"
+          php tests/joomla-quiz-authoring.php .runtime/scheduler-622/joomla
+          python3 tests/quiz-authoring-http.py .runtime/scheduler-622/joomla
       - name: Text learning, current access and concurrent completion tests
         run: php tests/joomla-learning.php .runtime/joomla
       - name: Real student login, classroom and completion over HTTP
