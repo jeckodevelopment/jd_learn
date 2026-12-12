@@ -182,30 +182,28 @@ try:
   saved = next((form for form in page.forms if form['id'] == 'task-form'), None)
   fields = saved['fields'] if saved else {}
   if status == 200 and fields.get('jform[id]', '0').isdigit() and int(fields.get('jform[id]', '0')) > 0:
-   _, stored = form_page(result_url, 'task-form')
+   _, response_html, _ = request(admin, result_url)
+   persisted_html = response_html.decode()
+   stored = next(form for form in Page(persisted_html).forms if form['id'] == 'task-form')
    values = stored['fields']
    if values.get('jform[title]') == title and values.get(minute_input) == '5':
-    disabled = re.search(r'<select\b[^>]*name="jform\[state\]"[^>]*>(.*?)</select>', html, re.DOTALL)
+    disabled = re.search(r'<select\b[^>]*name="jform\[state\]"[^>]*>(.*?)</select>', persisted_html, re.DOTALL)
     disabled = disabled and re.search(r'<option\b(?=[^>]*\bvalue="0")(?=[^>]*\bselected)[^>]*>',
                                      disabled.group(1))
     if disabled and (expected_limit is None or values.get('jform[params][limit]') == expected_limit):
      return 'saved'
   notices = re.findall(r'<joomla-alert\b[^>]*>(.*?)</joomla-alert>',html,re.DOTALL|re.IGNORECASE)
   return 'HTTP '+str(status)+' '+unescape(re.sub(r'<[^>]+>',' ', ' '.join(notices))).strip()[:300]
- native_url = urljoin(scheduler_url, unescape(native_link.group(1)))
- native_task_type = native_form['fields'].get('jform[type]')
- expect(bool(native_task_type), 'native Scheduler form has a task type')
- core_result = scheduler_result(save_disabled_scheduler_task(
-     native_url, native_form, native_task_type, 'CI Scheduler native comparator', {}),
-     'CI Scheduler native comparator')
+ # The native routine is a read-only control for Scheduler markup. Save and
+ # independently reload the actual JD Learn routine to verify persistence.
  scheduler_url, scheduler_form = form_page(scheduler_new, 'task-form')
  expect('jform[params][limit]' in scheduler_form['fields'],
         'Scheduler renders the JD Learn task batch-limit field')
  plugin_result = scheduler_result(save_disabled_scheduler_task(
      scheduler_url, scheduler_form, 'jlms.quiz.expire', 'CI Scheduler quiz interval', {'jform[params][limit]': '5'}),
      'CI Scheduler quiz interval', '5')
- print(json.dumps({'scheduler_comparator_save': core_result, 'scheduler_jd_learn_save': plugin_result}))
- expect(core_result == plugin_result == 'saved',
+ print(json.dumps({'scheduler_jd_learn_save': plugin_result}))
+ expect(plugin_result == 'saved',
         'native Scheduler saves a disabled JD Learn task with a five-minute interval')
  print(json.dumps({'quiz_authoring_http_checks':checks,'status':'passed','native_forms':'passed','answer_key_boundary':'passed'}))
 except Exception:
