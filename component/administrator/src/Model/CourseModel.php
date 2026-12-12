@@ -373,7 +373,8 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
         $db = $this->getDatabase();
         $this->associationWrite = false;
         $allowed = ['id', 'title', 'alias', 'catid', 'language', 'catalog_access', 'content_access'
-            , 'enrollment_mode', 'summary', 'catalog_position', 'revision', 'associations', 'teacher_ids', 'teacher_ids_present'
+            , 'enrollment_mode', 'summary', 'catalog_position', 'revision', 'associations'
+            , 'teacher_ids', 'teacher_ids_present'
             , 'com_fields', 'tags', 'mail_manager_request', 'mail_course_update', 'mail_lesson_release'
             , 'mail_teacher_assignment', 'mail_enrollment', 'mail_completion', 'mail_suspension'
             , 'mail_reactivation', 'mail_certificate', 'mail_communication', 'mail_expiry', 'certificate_enabled',
