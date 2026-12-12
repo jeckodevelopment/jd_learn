@@ -106,7 +106,7 @@ final class QuestionbankController extends BaseController
             } elseif ($action === 'trash' || $action === 'restore') {
                 $service->trash($this->app->getIdentity(), $id, $action === 'restore');
                 $this->setMessage(Text::_($action ===
-                     'restore' ? 'JLIB_APPLICATION_SUCCESS_ITEM_RESTORED' : 'JLIB_APPLICATION_SUCCESS_ITEM_TRASHED'));
+                     'restore' ? 'COM_JLMS_QUESTION_RESTORED' : 'COM_JLMS_QUESTION_TRASHED'));
                 $this->setRedirect(Route::link('administrator', ('index.php?option=com_jlms&view=' .
                     'questionbank&filter[published]=') . ($action === 'restore' ? '0' : '-2'), false));
             } else {
