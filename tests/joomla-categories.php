@@ -440,10 +440,8 @@ $finderEligible = static function () use ($db, $finder, $finderSelect, $course):
 };
 $db->setQuery('UPDATE #__jlms_courses SET content_access=1 WHERE id=' . $course)->execute();
 // The publication service records publish_up on the newly published fixture.
-// Finder intentionally omits time-bounded publications because the static index
-// cannot enforce their start/end boundaries. Verify that policy first, then
-// make the course unscheduled for the ancestor ACL/language lifecycle checks.
-catExpect(!$finderEligible(), 'CORE-14: scheduled publication is excluded from the static Finder index');
+// Once that opening has been reached and no close is configured, Finder can index the course.
+catExpect($finderEligible(), 'CORE-14: first publication is eligible in Finder after opening');
 $db->setQuery('UPDATE #__jlms_courses SET publish_up=NULL WHERE id=' . $course)->execute();
 // CORE-03: revoke ancestor visibility and verify all public projections in
 // the same Joomla application: direct course, enrolled delivery, category
