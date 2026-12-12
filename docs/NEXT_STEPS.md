@@ -1,3 +1,5 @@
+**#1425 / CORE-14:** pubblicare un corso pubblico con inizio già raggiunto e senza fine, ricostruire l’indice Smart Search e cercarlo come ospite. Verificare che un corso futuro o riservato non compaia.
+
 **#1424 / CORE-09:** aprire un corso, aggiungere un tag Joomla e salvare. Riaprire, rimuovere l’ultimo tag, salvare e riaprire per verificare la selezione vuota.
 
 **#1422 / UI-14, SCR-05:** completare un corso, sospendere l’erogazione e verificare che I miei corsi conservi il 100% senza mostrare Ripassa. Riattivare e verificare che Ripassa torni disponibile.

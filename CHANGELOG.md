@@ -1,3 +1,7 @@
+## 0.74.31-dev — Corsi pubblicati in Smart Search
+
+- Joomla Smart Search può indicizzare un corso pubblico quando la data d’apertura è raggiunta, anche se impostata alla prima pubblicazione. Esclusi corsi futuri, con chiusura programmata e non pubblici (#1425).
+
 ## 0.74.30-dev — Tag Joomla nell’editor dei corsi
 
 - L’editor espone il selettore nativo dei tag, anche per rimuovere l’ultimo tag assegnato. Gli invii che non includono il selettore non azzerano la selezione (#1424).
