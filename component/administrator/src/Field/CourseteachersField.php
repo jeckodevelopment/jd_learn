@@ -12,6 +12,18 @@ use Jlms\Component\Jlms\Administrator\Application\TeacherProfiles;
 final class CourseteachersField extends \Joomla\CMS\Form\Field\ListField
 {
     protected $type = 'Courseteachers';
+
+    protected function getInput(): string
+    {
+        $input = parent::getInput();
+        if (!$this->multiple || $this->disabled || $this->readonly) {
+            return $input;
+        }
+
+        // An empty multiple select is not submitted by the browser.
+        return $this->form->renderField('teacher_ids_present') . $input;
+    }
+
     protected function getOptions()
     {
         $actor = new \Joomla\CMS\User\User((int) Factory::getApplication()->getIdentity()->id);

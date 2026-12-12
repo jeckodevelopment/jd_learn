@@ -693,6 +693,23 @@ try:
  form=next(f for f in Page(h).forms if 'jform[title]' in f['fields'])
  expect(form['fields']['jform[presentation_estimated_minutes]']=='75' and 'HTTP extended' in form['fields']['jform[presentation_description]'],'Presentation saved and reopened in native editor')
  expect('task="course.programme"' in h,'Saved course retains the curriculum action in its Programme tab')
+ teacher_field='jform[teacher_ids][]'
+ expect(form['fields'].get(teacher_field)==str(http_teacher_id),'Existing teacher is selected in the editor')
+ teacher_marker='jform[teacher_ids_present]'
+ expect(form['fields'].get(teacher_marker)=='1' and h.count('name="jform[teacher_ids][]"')==1,
+        'The editable field sends a distinct presence marker, not a duplicate teacher field')
+ partial_form=form | {'fields':{key:value for key,value in form['fields'].items()
+                                 if key not in (teacher_field,teacher_marker)}}
+ u,h=submit(u,partial_form,{'task':'course.apply'})
+ form=next(f for f in Page(h).forms if 'jform[title]' in f['fields'])
+ expect(form['fields'].get(teacher_field)==str(http_teacher_id),'Omitting the teacher field preserves the assignment')
+ empty_form=form | {'fields':{key:value for key,value in form['fields'].items() if key!=teacher_field}}
+ u,h=submit(u,empty_form,{'task':'course.apply'})
+ form=next(f for f in Page(h).forms if 'jform[title]' in f['fields'])
+ expect(form['fields'].get(teacher_field)=='','Saving just the empty marker removes the last teacher')
+ u,h=submit(u,form,{'task':'course.apply',teacher_field:str(http_teacher_id)})
+ form=next(f for f in Page(h).forms if 'jform[title]' in f['fields'])
+ expect(form['fields'].get(teacher_field)==str(http_teacher_id),'The course can be reassigned to a teacher')
  programme='/administrator/index.php?option=com_jlms&view=curriculum&id='+str(course_id)
  # Close through the native controller before leaving the editor.
  close_url,close_html=submit(u,form,{'task':'course.save'})
