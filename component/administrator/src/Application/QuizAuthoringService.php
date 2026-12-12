@@ -195,7 +195,10 @@ final class QuizAuthoringService
         try {
             $draw = $selectionMode === 'fixed' ? count($rows)
                 : QuestionDefinition::integer($input['draw_count'] ?? 0, 1, count($rows));
-        } catch (\InvalidArgumentException $error) {
+        } catch (\RuntimeException $error) {
+            if ($error->getCode() !== 400 || $error->getMessage() !== 'COM_JLMS_INVALID_INPUT') {
+                throw $error;
+            }
             throw new \RuntimeException('COM_JLMS_QUIZ_DRAW_COUNT_INVALID', 422, $error);
         }
         $selection = ['_schema' => 1, 'assessment' => $assessment, 'mode' => $selectionMode, 'draw_count' => $draw,
