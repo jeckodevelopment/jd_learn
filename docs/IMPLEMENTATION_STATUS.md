@@ -1,3 +1,5 @@
+**CORE-20 — 0.74.27-dev:** il modulo corso distingue la rimozione dell’ultima assegnazione docente da un invio che omette il campo. Conservati validazione, limite di 50 docenti e snapshot storici. Accettazione Joomla separata.
+
 **CERT-01 — 0.74.26-dev:** il modulo corso presenta un solo selettore per l’abilitazione degli attestati. Le preferenze email restano separate; nessuna modifica a valori globali, dati o accettazione Joomla.
 
 **ISC-01 — 0.74.25-dev:** la descrizione della modalità Richiesta con approvazione nell’editor del corso riflette il flusso disponibile in italiano e inglese. Nessuna modifica ad accessi o iscrizioni; accettazione Joomla separata.
