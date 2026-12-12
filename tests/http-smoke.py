@@ -695,13 +695,16 @@ try:
  expect('task="course.programme"' in h,'Saved course retains the curriculum action in its Programme tab')
  teacher_field='jform[teacher_ids][]'
  expect(form['fields'].get(teacher_field)==str(http_teacher_id),'Existing teacher is selected in the editor')
- partial_form=form | {'fields':{key:value for key,value in form['fields'].items() if key!=teacher_field}}
+ teacher_marker='jform[teacher_ids_present]'
+ expect(form['fields'].get(teacher_marker)=='1' and h.count('name="jform[teacher_ids][]"')==1,
+        'The editable field sends a distinct presence marker, not a duplicate teacher field')
+ partial_form=form | {'fields':{key:value for key,value in form['fields'].items()
+                                 if key not in (teacher_field,teacher_marker)}}
  u,h=submit(u,partial_form,{'task':'course.apply'})
  form=next(f for f in Page(h).forms if 'jform[title]' in f['fields'])
  expect(form['fields'].get(teacher_field)==str(http_teacher_id),'Omitting the teacher field preserves the assignment')
- empty_marker=re.search(r'<input type="hidden" name="jform\[teacher_ids\]\[\]" value="">',h)
- expect(empty_marker is not None,'The editable teacher field submits an empty marker when no option is selected')
- u,h=submit(u,form,{'task':'course.apply',teacher_field:''})
+ empty_form=form | {'fields':{key:value for key,value in form['fields'].items() if key!=teacher_field}}
+ u,h=submit(u,empty_form,{'task':'course.apply'})
  form=next(f for f in Page(h).forms if 'jform[title]' in f['fields'])
  expect(form['fields'].get(teacher_field)=='','Saving just the empty marker removes the last teacher')
  u,h=submit(u,form,{'task':'course.apply',teacher_field:str(http_teacher_id)})
