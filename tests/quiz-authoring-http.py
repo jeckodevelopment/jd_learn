@@ -135,8 +135,25 @@ try:
  scheduler_url, scheduler_html, _ = request(admin, scheduler_new)
  scheduler_form = next(form for form in Page(scheduler_html.decode()).forms if form['id'] == 'task-form')
  minute_input = 'jform[execution_rules][interval-minutes]'
- expect(scheduler_html.decode().count('name="' + minute_input + '"') == 1,
-        'Scheduler renders exactly one native minutes input for the JD Learn task')
+ minute_count = scheduler_html.decode().count('name="' + minute_input + '"')
+ relevant_names = sorted(set(re.findall(r'name="(jform\[(?:execution_rules|params)\][^"]*)"',
+                                        scheduler_html.decode())))
+ selector = '/administrator/index.php?option=com_scheduler&view=select&layout=edit'
+ _, task_types, _ = request(admin, selector)
+ native_link = re.search(r'<a\b[^>]*href="([^"]+)"[^>]*aria-label="[^"]*Global Check-in[^"]*"',
+                         task_types.decode(), re.IGNORECASE | re.DOTALL)
+ native_count = None
+ if native_link:
+  _, native_html, _ = request(admin, urljoin(scheduler_url, unescape(native_link.group(1))))
+  native_count = native_html.decode().count('name="' + minute_input + '"')
+ print(json.dumps({'scheduler_control': 'interval-minutes', 'jd_learn_count': minute_count,
+                   'core_checkin_count': native_count, 'control_names': relevant_names}))
+ expect(minute_count == 1,
+        f'Scheduler renders exactly one native minutes input: found {minute_count}, core={native_count}')
+ # Selecting the comparison task updates Joomla's task-type session; restore it before submitting.
+ if native_link:
+  scheduler_url, scheduler_html, _ = request(admin, scheduler_new)
+  scheduler_form = next(form for form in Page(scheduler_html.decode()).forms if form['id'] == 'task-form')
  expect('jform[params][limit]' in scheduler_form['fields'],
         'Scheduler renders the JD Learn task batch-limit field')
  scheduler_fields = scheduler_form['fields'] | {
