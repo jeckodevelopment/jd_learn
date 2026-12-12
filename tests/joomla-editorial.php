@@ -224,7 +224,10 @@ $storedEditorialTitle = $db->setQuery('SELECT title FROM #__jlms_courses WHERE i
 editorialExpect($storedEditorialTitle === 'Course editorial changed', 'The second title is persisted before restoring');
 $snapshotJson = $db->setQuery('SELECT version_data FROM #__history WHERE version_id=' . $firstRevision)->loadResult();
 $historySnapshot = json_decode((string) $snapshotJson, true, 64, JSON_THROW_ON_ERROR);
-editorialExpect($historySnapshot['title'] === 'Course editorial baseline', 'Snapshot contains the original editorial title');
+editorialExpect(
+    $historySnapshot['title'] === 'Course editorial baseline',
+    'Snapshot contains the original editorial title'
+);
 $loadedRevision = $historyModel->loadHistory($firstRevision);
 if (!$loadedRevision) {
     $historicalShape = [
@@ -236,7 +239,10 @@ if (!$loadedRevision) {
 }
 editorialExpect($loadedRevision, 'Native model restores the selected revision');
 $storedEditorialTitle = $db->setQuery('SELECT title FROM #__jlms_courses WHERE id=' . $historyId)->loadResult();
-editorialExpect($storedEditorialTitle === 'Course editorial baseline', 'The historical title is persisted by the model');
+editorialExpect(
+    $storedEditorialTitle === 'Course editorial baseline',
+    'The historical title is persisted by the model'
+);
 editorialExpect($historyModel->save([
     'id' => $historyId, 'revision' => (int) $historyModel->getItem($historyId)->revision,
     'title' => 'Course editorial changed',
