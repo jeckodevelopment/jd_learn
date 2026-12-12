@@ -668,6 +668,15 @@ try:
  form=next(f for f in Page(h).forms if 'jform[title]' in f['fields'])
  course_id=int(form['fields']['jform[id]'])
  expect(course_id>0 and 'id="jlms-course-programme-link"' not in h and 'task="course.programme"' in h,'Saved draft keeps the curriculum action without a duplicate link')
+ certificate_field='jform[certificate_enabled]'
+ expect(h.count('name="jform[certificate_enabled]"')==1 and form['fields'].get(certificate_field)=='inherit',
+        'The course has a single certificate selector and starts by inheriting the global setting')
+ expect(h.count('name="jform[mail_certificate]"')==1,'Certificate emails retain a separate notification setting')
+ for certificate_value in ('enabled','disabled','inherit'):
+  u,h=submit(u,form,{'task':'course.apply',certificate_field:certificate_value})
+  form=next(f for f in Page(h).forms if 'jform[title]' in f['fields'])
+  expect(h.count('name="jform[certificate_enabled]"')==1 and form['fields'].get(certificate_field)==certificate_value,
+         'Native course save persists the certificate setting: '+certificate_value)
  expect('joomla-field-media' in h and 'jform[presentation_image]' in h,'Native Media Manager field is available in course editor')
  expect(all('id="'+x+'"' in h for x in ['jlms-course-tabs','jlms-course-general','jlms-course-presentation','jlms-course-access-settings','jlms-course-metadata','jlms-course-calendar','jlms-course-publishing','jlms-course-permissions']),'Native course editor exposes general, presentation, access and publication tabs')
  before=fixture()
