@@ -182,6 +182,23 @@ try:
  _,second_finished=request(second_device,direct)
  expect('id="jlms-course-completed"' in second_finished and 'value="100"' in second_finished,
         'STU-03 second session observes completion without local state')
+ dashboard = '/index.php?option=com_jlms&view=mycourses'
+ review_id = f'id="jlms-my-course-resume-{enrollment}"'
+ card_id = f'id="jlms-my-course-{enrollment}"'
+ _,my_courses = request(student, dashboard)
+ expect(review_id in my_courses and 'value="100"' in my_courses, 'My Courses can review a completed course')
+ fixture_script = str(Path(__file__).with_name('joomla-learning.php'))
+ subprocess.run(['php', fixture_script, str(root), 'suspend-delivery'], check=True)
+ try:
+  _,suspended = request(student, dashboard)
+  card = suspended.split(card_id, 1)[-1].split('</article>', 1)[0]
+  expect(card_id in suspended and 'Course delivery suspended' in card and 'value="100"' in card
+         and review_id not in suspended, 'Suspended delivery retains completed history but removes Review')
+  request(student, direct, expected=403)
+ finally:
+  subprocess.run(['php', fixture_script, str(root), 'restore-delivery'], check=True)
+ _,restored = request(student, dashboard)
+ expect(review_id in restored and 'value="100"' in restored, 'Resumed delivery restores Review without losing progress')
  approval = '/index.php?option=com_jlms&view=course&id=' + str(fixture['approval_course_id'])
  approval_url, open_course = request(student, approval)
  stale_form = next(form for form in Page(open_course).forms if form['id'] == 'jlms-enrollment-request-form')
