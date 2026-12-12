@@ -84,6 +84,14 @@ if (($argv[2] ?? '') === 'retained') {
         . implode(',', array_map('intval', $f['courses'])) . ') ORDER BY id')->loadAssocList();
     listExpect($rows === $f['rows'], ('List and editor navigation preserve course state, version and '
         . 'revision after upgrade'));
+    if (isset($f['history'])) {
+        $current = $db->setQuery('SELECT state,current_version_id FROM #__jlms_courses WHERE id='
+            . (int) $f['history']['course_id'])->loadAssoc();
+        $didactic = $db->setQuery('SELECT status,revision FROM #__jlms_course_versions WHERE id='
+            . (int) $f['history']['teaching_id'])->loadAssoc();
+        listExpect($current === $f['history']['course'] && $didactic === $f['history']['didactic'],
+            'Editorial revision restore preserves publication and teaching state');
+    }
     echo json_encode(['courses_ui_retention_checks' => $checks,'status' => 'passed']) . PHP_EOL;
     exit;
 }
@@ -601,10 +609,40 @@ listExpect($courseTagModel->save([
 ]), 'Create native tag for course editor');
 $courseTagId = (int) $courseTagModel->getState('tag.id');
 listExpect($courseTagId > 1, 'Native course editor tag has an ID');
+$historyModel = $factory->createModel('Course', 'Administrator', ['ignore_request' => true]);
+listExpect($historyModel->save([
+    'id' => 0, 'title' => 'Course editorial baseline', 'alias' => 'editorial-history-fixture',
+    'catid' => $categories['parent'], 'language' => '*', 'catalog_access' => 1,
+    'content_access' => 1, 'enrollment_mode' => 'auto', 'summary' => 'History fixture',
+    'presentation_description' => '<p>Editorial history presentation</p>',
+]), 'Create isolated course revision fixture');
+$historyId = (int) $historyModel->getState('course.id');
+$firstRevision = (int) $db->setQuery(
+    "SELECT MAX(version_id) FROM #__history WHERE item_id='com_jlms.course." . $historyId . "'"
+)->loadResult();
+listExpect($firstRevision > 0, 'Native Joomla stores the original editorial revision');
+$teachingId = $authoring->createDraft($actor, $historyId, (int) $historyModel->getItem($historyId)->revision);
+listExpect($historyModel->save([
+    'id' => $historyId, 'revision' => (int) $historyModel->getItem($historyId)->revision,
+    'title' => 'Course editorial changed',
+]), 'Create a second editable course revision');
+// Give the isolated fixture an active teaching snapshot, independently of editorial history.
+$historyPublishedCourse = (object) ['id' => $historyId, 'state' => 1, 'current_version_id' => $teachingId];
+$historyPublishedVersion = (object) ['id' => $teachingId, 'status' => 'published'];
+$db->updateObject('#__jlms_courses', $historyPublishedCourse, 'id');
+$db->updateObject('#__jlms_course_versions', $historyPublishedVersion, 'id');
+$historyFixture = [
+    'course_id' => $historyId, 'version_id' => $firstRevision, 'teaching_id' => $teachingId,
+    'course' => $db->setQuery('SELECT state,current_version_id FROM #__jlms_courses WHERE id=' . $historyId)
+        ->loadAssoc(),
+    'didactic' => $db->setQuery('SELECT status,revision FROM #__jlms_course_versions WHERE id=' . $teachingId)
+        ->loadAssoc(),
+];
 $rows = $db->setQuery('SELECT id,state,current_version_id,revision FROM #__jlms_courses WHERE id IN ('
     . implode(',', $ids) . ') ORDER BY id')->loadAssocList();
 file_put_contents(dirname($root) . '/courses-ui-fixture.json', json_encode(['courses' => $ids,'versions'
     => $versions,'categories' => $categories,'teacher_id' => $teacherId,'tag_id' => $courseTagId,'editor' => $editor,
+    'history' => $historyFixture,
     'rows'
         => $rows], JSON_THROW_ON_ERROR));
 echo json_encode(['courses_ui_checks' => $checks,'status' => 'passed']) . PHP_EOL;
