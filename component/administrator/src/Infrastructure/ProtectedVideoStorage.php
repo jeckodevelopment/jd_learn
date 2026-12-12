@@ -23,7 +23,7 @@ final class ProtectedVideoStorage
     {
         return ($this->configuration)();
     }
-    public function root(bool $create = true): string
+    public function root(): string
     {
         // Local MP4 blobs are stored as plaintext for bounded PHP streaming.
         // Unlike encrypted material/PDF assets, they must NEVER fall back to
@@ -34,7 +34,7 @@ final class ProtectedVideoStorage
         if (trim((string) $this->config()->get('video_storage_root', '')) === '') {
             throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
         }
-        return $this->files->root($create);
+        return $this->files->root();
     }
 
     /** Non-mutating editor preflight. The upload independently checks the file and runs the inspector. */
@@ -42,7 +42,8 @@ final class ProtectedVideoStorage
     {
         $messages = [];
         try {
-            $this->root(false);
+            // Video requires an explicit external directory; root() validates it without creating files.
+            $this->root();
         } catch (\RuntimeException $error) {
             if ($error->getMessage() !== 'COM_JLMS_STORAGE_UNAVAILABLE') {
                 throw $error;
