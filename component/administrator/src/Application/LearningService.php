@@ -761,10 +761,11 @@ final class LearningService
             ? min($enrollment->completed_at ? 100 : 99, (int) floor(100 * (int) $enrollment
                 ->completed_total / (int) $enrollment->required_total)) : null;
         if (!$blocker && !$scheduleBlocked && $lesson->kind === 'audio') {
+            $audioLessonId = (int) $lesson->id;
             $resumeQuery = $this->db->createQuery()->select('resume_ms')->from('#__jlms_lesson_progress')
                 ->where('enrollment_id = :resumeEnrollment')->where('lesson_id = :resumeLesson')
                 ->bind(':resumeEnrollment', $enrollmentId, ParameterType::INTEGER)
-                ->bind(':resumeLesson', (int) $lesson->id, ParameterType::INTEGER);
+                ->bind(':resumeLesson', $audioLessonId, ParameterType::INTEGER);
             $lesson->resume_ms = (int) ($this->db->setQuery($resumeQuery)->loadResult() ?: 0);
             $availableAt = gmdate('Y-m-d H:i:s.u');
             $audioQuery = $this->db
@@ -780,7 +781,7 @@ final class LearningService
                     . '(a.publish_down IS NULL OR a.publish_down > :audioDown)'))
                 ->bind(':audioUp', $availableAt)->bind(':audioDown', $availableAt)->order('a.ordering, a.id')
                 ->bind(':version', $versionId, ParameterType::INTEGER)
-                    ->bind(':lesson', (int) $lesson->id, ParameterType::INTEGER);
+                    ->bind(':lesson', $audioLessonId, ParameterType::INTEGER);
             $audio = $this->db->setQuery($audioQuery, 0, 2)->loadObjectList();
             if (count($audio) >= 1) {
                 $lesson->audio_attachment = [
@@ -846,6 +847,7 @@ final class LearningService
                 'provider_key' => $lesson->provider_key, 'duration_ms' => $lesson->duration_ms,
                 'completion_rule' => $lesson->completion_rule,
                 'resume_ms' => (int) ($lesson->resume_ms ?? 0), 'audio_transcript' => $audioTranscript,
+                'audio_attachment' => $lesson->audio_attachment ?? null,
                 'video_transcript' => $videoTranscript,
                 'video_poster_attachment_id' => $videoPosterAttachment,
                 'body' => CoursePresentation::html(\Joomla\CMS\Filter\InputFilter::getInstance([], [], 1, 1)

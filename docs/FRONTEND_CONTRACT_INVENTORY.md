@@ -39,7 +39,7 @@ I tre stati della revoca sono alternativi, non simultanei. Il pannello opzionale
 |---|---|---|---|
 | `classroom-outline.js` | `#jlms-classroom-outline-toggle`, `#jlms-classroom-outline`, `aria-expanded`, `data-show-label`, `data-hide-label` | `classroom` | Toggle non funzionante |
 | `lesson-progress.js` | `#jlms-lesson-progress-status`, `[data-jlms-lesson-state="{id}"]` (fallback legacy `#jlms-classroom-lesson-{id} > span`) | `classroom` | Stato aggiornato non visibile |
-| `audio-progress.js` | `#jlms-audio-player`, `#jlms-audio-progress-status` | `classroom` | Progressi audio/stato non funzionanti |
+| `audio-progress.js` | `#jlms-audio-player`, `#jlms-audio-progress-status`, `#jlms-audio-unavailable` | `classroom` | Progressi audio/stato non funzionanti |
 | `video.js` | `#jlms-player`, `#jlms-player-status`, `#jlms-video-region`, `#jlms-video-speed[-control]`, `#jlms-video-language[-control]`, `#jlms-progress-meter` | `classroom` | Player/controlli/tracciamento compromessi |
 | `quiz.js` | `#jlms-quiz`, `#jlms-quiz-form`, `#jlms-quiz-status`, `#jlms-quiz-warning`, `#jlms-quiz-extension`, `#jlms-quiz-duration`, `#jlms-quiz-save`, `#jlms-quiz-start`, `#jlms-quiz-timer`, `[data-jlms-quiz-clear]` (fallback legacy `.jlms-quiz-clear`), `[data-question-id]`, opzionali `[data-jlms-quiz-jump]`, `#jlms-quiz-answered`, `#jlms-quiz-unanswered` | `quiz` | Risposte, navigazione, timer, salvataggio e feedback autorizzato |
 

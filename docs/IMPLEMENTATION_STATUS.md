@@ -1,4 +1,4 @@
-**Versione sorgente corrente: 0.74.40-dev.**
+**Versione sorgente corrente: 0.74.41-dev.**
 
 **JOO-04 — 0.74.38-dev:** parametri JD Learn nello spazio nativo della routine Scheduler, senza ripetere i campi di intervallo. Accettazione Joomla separata.
 

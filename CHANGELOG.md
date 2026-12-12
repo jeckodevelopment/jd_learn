@@ -1,3 +1,7 @@
+## 0.74.41-dev — Lezione audio in aula
+
+- Corretto il caricamento della lezione audio in aula: ripresa e selezione del file usano lo stesso identificativo della lezione, il file autorizzato arriva al player e un errore di riproduzione mostra un avviso senza sovrascrivere la posizione (#1507).
+
 ## 0.74.40-dev — Percorsi senza corsi
 
 - Il programma di un percorso può essere salvato senza righe o dopo la rimozione dell’ultima riga (#1480). Se il campo non viene inviato, i corsi già associati restano invariati.
