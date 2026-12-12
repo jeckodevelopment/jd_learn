@@ -21,6 +21,7 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
     public $typeAlias = 'com_jlms.course';
     protected $associationsContext = 'com_jlms.item';
     private bool $associationWrite = false;
+    private bool $restoringHistory = false;
     private int $preparedAsset = 0;
     private ?array $copyPlan = null;
 
@@ -467,7 +468,8 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
                         $this->typeAlias,
                         $subject,
                         $user,
-                        $data['com_fields']
+                        $data['com_fields'],
+                        preserveEmptyRequired: $this->restoringHistory
                     );
             }
             $this->validateAssociations($data, $user, $id, $record);
@@ -745,7 +747,12 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
             $data,
             CourseSchedule::editor((object) $data, Factory::getApplication()->getIdentity()->getTimezone()->getName())
         );
-        return $this->save($data);
+        $this->restoringHistory = true;
+        try {
+            return $this->save($data);
+        } finally {
+            $this->restoringHistory = false;
+        }
     }
 
     /**
