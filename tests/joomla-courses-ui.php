@@ -546,7 +546,16 @@ listExpect(
     && (int) $republished['admissions_open'] === 0 && (int) $republished['delivery_enabled'] === 0,
     'Republishing retains the original snapshot and keeps enrolment and delivery closed'
 );
-listExpect($edge09Dependencies() === $edge09Before, 'Republishing never changes frozen teaching or student records');
+$republishBefore = $edge09Before;
+$republishAfter = $edge09Dependencies();
+$editorialHistoryBefore = array_column($republishBefore['history'], null, 'version_id');
+$editorialHistoryAfter = array_column($republishAfter['history'], null, 'version_id');
+unset($republishBefore['history'], $republishAfter['history']);
+listExpect($republishAfter === $republishBefore, 'Republishing never changes frozen teaching or student records');
+listExpect(
+    array_intersect_key($editorialHistoryAfter, $editorialHistoryBefore) === $editorialHistoryBefore,
+    'Native publication may record a new editorial event but preserves prior revisions'
+);
 // Test fixture cleanup: production lifecycle deliberately forbids implicit publication.
 $db->setQuery('UPDATE #__jlms_courses SET state=1, admissions_open=' . (int)$originalGates['admissions_open']
     . ', delivery_enabled=' . (int)$originalGates['delivery_enabled'] . ', revision=' . (int)$originalRevision
