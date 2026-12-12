@@ -91,11 +91,19 @@ try:
  request(admin,delete_url,fields={'id':str(question_id),state_token:'1'},expected=409)
  trash_url='/administrator/index.php?option=com_jlms&task=questionbank.trash'
  _,trashed,_=request(admin,trash_url,fields={'id':str(question_id),state_token:'1'})
- expect('HTTP_PRIVATE_QUESTION' in trashed.decode(),'question appears in trash after protected POST')
+ trashed_page=trashed.decode()
+ expect('HTTP_PRIVATE_QUESTION' in trashed_page,'question appears in trash after protected POST')
+ expect('Question moved to Trash.' in trashed_page and re.search(r'>\s*Restore\s*</button>',trashed_page),
+        'question bank translates the trash notice and restore action')
+ expect('JLIB_APPLICATION_SUCCESS_ITEM_TRASHED' not in trashed_page and 'JTOOLBAR_RESTORE' not in trashed_page,
+        'question bank does not expose untranslated legacy keys')
  request(admin,trash_url,fields={'id':str(question_id),state_token:'1'},expected=409)
  restore_url='/administrator/index.php?option=com_jlms&task=questionbank.restore'
  _,restored,_=request(admin,restore_url,fields={'id':str(question_id),state_token:'1'})
- expect('HTTP_PRIVATE_QUESTION' in restored.decode(),'restore returns to unpublished bank filter')
+ restored_page=restored.decode()
+ expect('HTTP_PRIVATE_QUESTION' in restored_page,'restore returns to unpublished bank filter')
+ expect('Question restored.' in restored_page and 'JLIB_APPLICATION_SUCCESS_ITEM_RESTORED' not in restored_page,
+        'question bank translates the restore confirmation')
  request(admin,restore_url,fields={'id':str(question_id),state_token:'1'},expected=409)
  unchecked_name=f'jform[options][{row_keys[1]}][correct]'
  blank_option=fields|{'jform[id]':'0','jform[kind]':'single','jform[prompt]':'<p>HTTP_EMPTY_CHECKBOX_QUESTION</p>',unchecked_name:''}
