@@ -1,3 +1,5 @@
+**LCM-04 — 0.74.20-dev:** il blocco all’eliminazione di un docente collegato a un account Joomla spiega come scollegarlo. Il componente non cambia lo stato o l’identità dell’account. Accettazione Joomla separata.
+
 **QUI-02 / AC-131 — 0.74.19-dev:** le opzioni JD Learn applicano il filtro ACL nativo di Joomla e conservano l’eredità dei permessi. Corretti i due titoli delle azioni di modifica; i dinieghi salvati non vengono alterati. Collaudo con ruolo delegato ancora da eseguire.
 
 **VID-06 / PRO-05 — 0.74.18-dev:** una durata incompatibile sospende l’accredito, non il player già autorizzato. Le osservazioni già validate restano salvabili. Se i metadati tornano validi, si riparte senza credito per gli intervalli non verificati. Collaudo provider reale distinto.

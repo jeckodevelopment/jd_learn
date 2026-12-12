@@ -436,7 +436,7 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
             // including disabled accounts. Unlink explicitly before purging a profile.
             // This operation never changes or deletes the native account.
             if ((int) $record->user_id > 0) {
-                throw new \DomainException('COM_JLMS_TEACHER_DEPENDENCIES');
+                throw new \DomainException('COM_JLMS_TEACHER_LINKED_ACCOUNT');
             }
             $related = $db->createQuery()->select('COUNT(*)')->from('#__jlms_course_teachers')
                 ->where('teacher_id = :teacher')->bind(':teacher', $id, ParameterType::INTEGER);
@@ -502,7 +502,7 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
                 $db->transactionRollback();
             }
             $known = ['JERROR_ALERTNOAUTHOR', 'JERROR_LAYOUT_PAGE_NOT_FOUND',
-                'COM_JLMS_TEACHER_INVALID', 'COM_JLMS_TEACHER_DEPENDENCIES'];
+                'COM_JLMS_TEACHER_INVALID', 'COM_JLMS_TEACHER_DEPENDENCIES', 'COM_JLMS_TEACHER_LINKED_ACCOUNT'];
             $this->setError(Text::_(in_array($error->getMessage(), $known, true)
                 ? $error->getMessage() : 'COM_JLMS_SAVE_FAILED'));
             return false;

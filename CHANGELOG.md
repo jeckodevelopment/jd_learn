@@ -1,3 +1,7 @@
+## 0.74.20-dev — Eliminazione profili docenti
+
+- Quando un profilo è ancora collegato a un account Joomla, JD Learn spiega come scollegarlo prima di eliminare il profilo. I blocchi per le altre dipendenze e l’account Joomla non cambiano (#1452).
+
 ## 0.74.19-dev — Permessi JD Learn
 
 - Il salvataggio delle opzioni usa il filtro ACL nativo di Joomla: i permessi ereditati non vengono trasformati in dinieghi. Restano distinti i permessi concessi e negati esplicitamente; non vengono riscritte regole già salvate.
