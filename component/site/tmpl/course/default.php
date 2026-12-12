@@ -35,9 +35,10 @@ $accessLabel = $this->hasContentAccess
 $canResume = $this->enrollmentState !== null
     && $this->enrollmentState['access'] === 'available'
     && (int) $course->delivery_enabled === 1;
-$canAutoStart = $this->hasContentAccess && $this->canStartWindow
+$canAdmit = (int) $course->admissions_open === 1;
+$canAutoStart = $this->hasContentAccess && $this->canStartWindow && $canAdmit
     && $course->enrollment_mode === 'auto';
-$canRequestApproval = $this->hasContentAccess && $this->canStartWindow
+$canRequestApproval = $this->hasContentAccess && $this->canStartWindow && $canAdmit
     && $course->enrollment_mode === 'approval' && $this->approvalStatus === null;
 $isWindowClosed = $this->hasContentAccess && !$this->canStartWindow;
 $pendingLabel = Text::_('COM_JLMS_ENROLLMENT_MODE_PENDING');
@@ -196,6 +197,8 @@ if ($teacherImage !== '') : ?>
    <button type="submit" class="btn btn-primary"><?= Text::_('COM_JLMS_ENROLLMENT_REQUEST_SUBMIT') ?></button>
   </form>
   <p><?= Text::_('COM_JLMS_ENROLLMENT_REQUEST_EXPLANATION') ?></p>
+                                                              <?php elseif ($this->hasContentAccess && !$canAdmit) : ?>
+  <p id="jlms-course-admissions-closed"><?= Text::_('COM_JLMS_COURSE_ADMISSIONS_CLOSED') ?></p>
                                                               <?php elseif ($isWindowClosed) :
                                                                     ?><p id="jlms-course-window-closed"><?=
                                                                         Text::_('COM_JLMS_CALENDAR_CLOSED') ?></p>
