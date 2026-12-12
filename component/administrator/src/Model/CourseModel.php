@@ -367,7 +367,9 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
     {
         // Native course tag relations are persisted by Joomla's taggable
         // behaviour; ensure it is registered before AdminModel makes its Table.
-        if (isset($data['tags'])) {
+        $tagsSubmitted = (int) ($data['id'] ?? 0) > 0
+            && in_array($data['tags_present'] ?? null, [1, '1'], true);
+        if (isset($data['tags']) || $tagsSubmitted) {
             \Joomla\CMS\Plugin\PluginHelper::importPlugin('behaviour', 'taggable');
         }
         $db = $this->getDatabase();
@@ -471,6 +473,9 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
                     );
             }
             $this->validateAssociations($data, $user, $id, $record);
+            if ($tagsSubmitted) {
+                $data['tags'] ??= [];
+            }
             $teachers = null;
             if ($record && in_array($data['teacher_ids_present'] ?? null, [1, '1'], true)) {
                 $data['teacher_ids'] ??= [];
