@@ -54,6 +54,10 @@ $id = (int) $this->item->id;
    <?= $this->form->renderField('presentation_difficulty') ?><?= $this->form
        ->renderField('presentation_estimated_minutes') ?>
    <?= $this->form->renderField('version_note') ?>
+   <?= $this->form->renderField('tags') ?>
+   <?php if ($id && !$this->readOnly) : ?>
+    <?= $this->form->renderField('tags_present') ?>
+   <?php endif; ?>
   </aside>
  </div>
  <?= HTMLHelper::_('uitab.endTab') ?>
