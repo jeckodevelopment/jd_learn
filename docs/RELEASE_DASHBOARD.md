@@ -13,11 +13,11 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 
 | Macroarea | Peso | Sviluppo comprovato | Collaudo avviato | Accettati | Lacune | Non verificabili |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Catalogo, frontend e navigazione | 18.38% | 100.00% | 69.77% | 32.56% | 0 | 0 |
+| Catalogo, frontend e navigazione | 18.38% | 100.00% | 69.77% | 34.88% | 0 | 0 |
 | Corsi, versioni e pubblicazione | 8.55% | 100.00% | 65.00% | 20.00% | 0 | 0 |
 | Iscrizioni, lezioni e progressi | 8.12% | 92.11% | 73.68% | 26.32% | 0 | 4 |
 | Provider e fruizione video | 7.69% | 86.11% | 27.78% | 5.56% | 0 | 9 |
-| Materiali, quiz e attestati | 7.26% | 97.06% | 76.47% | 11.76% | 0 | 1 |
+| Materiali, quiz e attestati | 7.26% | 97.06% | 76.47% | 17.65% | 0 | 1 |
 | Email e notifiche | 5.56% | 96.15% | 38.46% | 0.00% | 0 | 1 |
 | Joomla, ACL e configurazione | 16.24% | 100.00% | 47.37% | 5.26% | 0 | 0 |
 | Privacy, sicurezza e compatibilità | 21.79% | 99.78% | 15.69% | 11.76% | 0 | 1 |
@@ -28,8 +28,8 @@ I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il del
 ## Collaudo manuale Joomla
 
 **47.86%** — requisiti con almeno un esito registrato (112/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **77**
-- Superato integralmente: **34** (14.53% del perimetro)
+- Parziale / avviato: **75**
+- Superato integralmente: **36** (15.38% del perimetro)
 - Fallito: **1**
 - Non eseguito: **122**
 
