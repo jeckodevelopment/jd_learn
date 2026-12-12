@@ -11,8 +11,15 @@ if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable si
 f=json.loads((root.parent/'courses-ui-fixture.json').read_text());base='http://127.0.0.1:8093'
 class Page(HTMLParser):
  def __init__(self,html):
-  super().__init__(convert_charrefs=True);self.forms=[];self.links=[];self.current=None;self.base=None
-  self.select=None;self.multiple=False;self.textarea=None;self.feed(html)
+  super().__init__(convert_charrefs=True)
+  self.forms = []
+  self.links = []
+  self.current = None
+  self.base = None
+  self.select = None
+  self.multiple = False
+  self.textarea = None
+  self.feed(html)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if tag=='a' and a.get('href'):self.links.append(a['href'])
@@ -156,8 +163,10 @@ try:
   tag_form=next(x for x in Page(editor_html).forms if 'jform[title]' in x['fields'])
   payload=tag_form['fields']|{'task':'course.apply'}
   payload.pop('jform[tags][]',None)
-  if tags is not None:payload['jform[tags][]']=str(tags)
-  if not expose:payload.pop('jform[tags_present]',None)
+  if tags is not None:
+   payload['jform[tags][]'] = str(tags)
+  if not expose:
+   payload.pop('jform[tags_present]', None)
   request(urljoin(tag_edit,tag_form['action']),payload)
   return request(tag_edit)[1]
  tag_id=str(f['tag_id'])
