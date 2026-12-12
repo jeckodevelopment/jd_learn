@@ -3591,6 +3591,65 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#materiali-soglia-paginazione-e-anteprima-pubblica",
       "evidence_note": "Joomla 6.2.2, candidata 0.74.38-dev. Nella v2 in bozza il limite provvisorio di 1 MiB è esposto nell’interfaccia; un TXT sintetico da 1.120.000 byte viene rifiutato in entrambi gli ambiti con messaggio sul limite effettivo, senza creare il collegamento. Caricati più TXT piccoli: con 21 allegati per ambito, ciascun filtro del backend mostra 20 righe più 1 nella seconda pagina, senza mischiare gli ambiti. Aggiornamento pubblicato esplicitamente con confronto di 41 allegati aggiunti e 1 iscrizione che conserva la v1. Nella regione Materiali del corso della scheda pubblica compare solo il TXT marcato per l’anteprima; l’ospite lo scarica con SHA-256 identico alla fixture e nessun file privato è mostrato. Un nuovo studente riceve la v2: in aula le due seconde pagine mostrano ciascuna la risorsa corretta, ma seguire il link del secondo gruppo riporta il primo alla pagina 1 e viceversa (#1506). Progresso fermo a 0%. Limite a 20 MiB e consegna PHP disattivata come in partenza, utenti temporanei disattivati e coda email 0."
+    },
+    {
+      "id": "QA-MAT-07438-HISTORICAL-ASSET-BYTES",
+      "requirement_ids": [
+        "MAT-06"
+      ],
+      "title": "Materiale sostituito: download immutabili per versione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-12",
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#materiale-sostituito-download-immutabili-per-versione",
+      "evidence_note": "Joomla 6.2.2, candidata 0.74.38-dev. Il file privato di corso viene sostituito nella sola bozza v3 mantenendo il titolo, da un TXT di 62 byte a un TXT di 52 byte. Tre download amministrativi verificati con SHA-256: v1 e v2 mantengono lo stesso file originale, la v3 restituisce esclusivamente il nuovo file. Dopo la pubblicazione v2, dalla propria iscrizione v1 lo studente ritrova soltanto i materiali della v1 e scarica di nuovo il file originale con lo stesso SHA-256; nessun progresso da download. Riepilogo v3: un’iscrizione resta su v1 e una su v2. In una successiva bozza v4, rimuovere il solo collegamento generale riduce il conteggio da 45 a 44; la v3 pubblicata conserva titolo, file, dimensione e collegamento. Il registro finale mostra tre iscrizioni distinte, v1/v2 al 0% e v3 al 33%; tutti e tre gli account QA sono disattivati. Non eseguiti pulizia fisica, backup/ripristino o upgrade."
+    },
+    {
+      "id": "QA-MAT-07438-REQUIRED-DOCUMENT-EXPLICIT-CREDIT",
+      "requirement_ids": [
+        "MAT-07",
+        "LES-01",
+        "STU-02",
+        "UI-11"
+      ],
+      "title": "Documento obbligatorio: il download non attribuisce credito",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-12",
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#documento-obbligatorio-il-download-non-attribuisce-credito",
+      "evidence_note": "Joomla 6.2.2, candidata 0.74.38-dev. Nella v3, documento obbligatorio con PDF privato ready nella propria lezione, distinto dagli allegati generali. Nell’anteprima editoriale il documento appare soltanto nella lezione pertinente. In aula l’iscritto alla v3 vede sia View in browser (apre una scheda separata), sia Download file. Il PDF scaricato è identico alla fixture secondo SHA-256. Dopo download e ricarica il progresso resta 0%; il comando Mark lesson as completed porta esplicitamente il corso a 33% (una delle tre lezioni obbligatorie). L’esito persiste dopo navigazione. Non verificati header HTTP del visualizzatore né policy di retention."
+    },
+    {
+      "id": "QA-LES-07438-AUDIO-CLASSROOM-500",
+      "requirement_ids": [
+        "LES-01",
+        "STU-02",
+        "UI-11"
+      ],
+      "title": "Lezione audio: errore 500 all’apertura dell’aula",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-12",
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#lezione-audio-errore-500-allapertura-dellaula",
+      "evidence_note": "Joomla 6.2.2, candidata 0.74.38-dev. Audio lesson facoltativa, MP3 sintetico audio/mpeg da 16.526 byte allegato alla lezione e ready. La versione passa la pubblicazione, l’anteprima editoriale rende un elemento audio con controlli e assenza di accredito. In aula, per un nuovo studente iscritto alla v3 e con consegna PHP attiva, aprire la lezione audio dal programma restituisce 500 Save failed. Check the data and try again. Anche a ricarica, nessun player. Il controllo Documento della stessa iscrizione continua ad aprirsi con progresso 33%. Nessuna riproduzione audio frontend attribuita (#1507). Consegna PHP ripristinata a No, studente disattivato, coda email 0."
     }
   ]
 }
