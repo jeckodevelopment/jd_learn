@@ -1,3 +1,5 @@
+**CORE-14 — 0.74.31-dev:** Finder indicizza i corsi interamente pubblici dopo l’apertura. Le chiusure programmate e i vincoli di accesso restano esclusi dall’indice. Accettazione Joomla separata.
+
 **CORE-09 — 0.74.30-dev:** l’editor rende disponibile il selettore nativo dei tag e distingue una selezione esplicitamente vuota da un invio che omette il campo. Accettazione Joomla separata.
 
 **UI-14 / SCR-05 — 0.74.29-dev:** la scheda del discente distingue l’erogazione sospesa dall’iscrizione sospesa e non offre l’accesso all’aula. Storico e progressi invariati; accettazione Joomla separata.
