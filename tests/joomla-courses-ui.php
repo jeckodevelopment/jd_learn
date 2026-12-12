@@ -583,9 +583,18 @@ $restricted->setState('list.start', 0);
 $restricted->setState('filter.search', 'id:' . $ids['Alpha']);
 listExpect(count($restricted->getItems()) === 0 && (int)$restricted
     ->getTotal() === 0, 'Filters and totals cannot expose an uneditable course');
+$courseTagModel = $app->bootComponent('com_tags')->getMVCFactory()
+    ->createModel('Tag', 'Administrator', ['ignore_request' => true]);
+listExpect($courseTagModel->save([
+    'id' => 0, 'parent_id' => 1, 'title' => 'CI course editor tag', 'alias' => 'ci-course-editor-tag',
+    'published' => 1, 'access' => 1, 'language' => '*', 'description' => '',
+]), 'Create native tag for course editor');
+$courseTagId = (int) $courseTagModel->getState('tag.id');
+listExpect($courseTagId > 1, 'Native course editor tag has an ID');
 $rows = $db->setQuery('SELECT id,state,current_version_id,revision FROM #__jlms_courses WHERE id IN ('
     . implode(',', $ids) . ') ORDER BY id')->loadAssocList();
 file_put_contents(dirname($root) . '/courses-ui-fixture.json', json_encode(['courses' => $ids,'versions'
-    => $versions,'categories' => $categories,'teacher_id' => $teacherId,'editor' => $editor,'rows'
+    => $versions,'categories' => $categories,'teacher_id' => $teacherId,'tag_id' => $courseTagId,'editor' => $editor,
+    'rows'
         => $rows], JSON_THROW_ON_ERROR));
 echo json_encode(['courses_ui_checks' => $checks,'status' => 'passed']) . PHP_EOL;

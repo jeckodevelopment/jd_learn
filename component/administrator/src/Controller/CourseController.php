@@ -120,6 +120,18 @@ final class CourseController extends FormController
         ));
     }
 
+    protected function preSaveHook(\Joomla\CMS\MVC\Model\BaseDatabaseModel $model, array $validData = []): array
+    {
+        $data = $this->input->post->get('jform', [], 'array');
+        // Joomla fills missing tags with [] before this hook. Preserve the difference
+        // between a partial save and an editor submitting an empty selection.
+        if (!array_key_exists('tags', $data) && !in_array($validData['tags_present'] ?? null, [1, '1'], true)) {
+            unset($validData['tags']);
+        }
+
+        return parent::preSaveHook($model, $validData);
+    }
+
     protected function postSaveHook(\Joomla\CMS\MVC\Model\BaseDatabaseModel $model, $validData = [])
     {
         if (in_array(strtolower($this->getTask()), ['programme', 'programmerules'], true)) {

@@ -1,3 +1,5 @@
+**#1424 / CORE-09:** aprire un corso, aggiungere un tag Joomla e salvare. Riaprire, rimuovere l’ultimo tag, salvare e riaprire per verificare la selezione vuota.
+
 **#1422 / UI-14, SCR-05:** completare un corso, sospendere l’erogazione e verificare che I miei corsi conservi il 100% senza mostrare Ripassa. Riattivare e verificare che Ripassa torni disponibile.
 
 **#1423 / CAT-02, UI-10:** chiudere le ammissioni nei corsi con iscrizione automatica e con richiesta; verificare i pulsanti, l’invio da scheda già aperta e la ripresa per chi è già iscritto.

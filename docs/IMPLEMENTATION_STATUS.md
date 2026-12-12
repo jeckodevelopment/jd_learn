@@ -1,3 +1,5 @@
+**CORE-09 — 0.74.30-dev:** l’editor rende disponibile il selettore nativo dei tag e distingue una selezione esplicitamente vuota da un invio che omette il campo. Accettazione Joomla separata.
+
 **UI-14 / SCR-05 — 0.74.29-dev:** la scheda del discente distingue l’erogazione sospesa dall’iscrizione sospesa e non offre l’accesso all’aula. Storico e progressi invariati; accettazione Joomla separata.
 
 **CAT-02, UI-10 — 0.74.28-dev:** con ammissioni chiuse la scheda non propone nuove iscrizioni. Invii obsoleti tornano alla scheda senza scritture; la ripresa degli iscritti è invariata. Accettazione Joomla separata.

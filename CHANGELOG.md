@@ -1,3 +1,7 @@
+## 0.74.30-dev — Tag Joomla nell’editor dei corsi
+
+- L’editor espone il selettore nativo dei tag, anche per rimuovere l’ultimo tag assegnato. Gli invii che non includono il selettore non azzerano la selezione (#1424).
+
 ## 0.74.29-dev — Aula sospesa nei corsi del discente
 
 - I miei corsi non propone Ripassa, Inizia o Riprendi quando è sospesa l’erogazione. Stato di completamento e progressi restano consultabili; alla riattivazione il collegamento torna disponibile (#1422).
