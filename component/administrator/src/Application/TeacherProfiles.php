@@ -96,14 +96,7 @@ final class TeacherProfiles
 
     public static function assignment(DatabaseInterface $db, User $actor, string $language, mixed $input): array
     {
-        if (!is_array($input)) {
-            throw new \InvalidArgumentException("COM_JLMS_TEACHER_INVALID");
-        }
-        // The editable form adds one leading empty marker for an explicit empty selection.
-        if (reset($input) === "") {
-            array_shift($input);
-        }
-        if (count($input) > 50) {
+        if (!is_array($input) || count($input) > 50) {
             throw new \InvalidArgumentException("COM_JLMS_TEACHER_INVALID");
         }
         $available = self::available(
