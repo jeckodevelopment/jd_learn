@@ -8007,19 +8007,19 @@
       },
       {
         "id": "criterion_02",
-        "label": "In modalità sequenziale usare dipendenze dichiarate",
+        "label": "In Sequenziale sommare il precedente obbligatorio ai prerequisiti dichiarati, anche per le lezioni facoltative",
         "status": "implemented",
         "evidence": [
           "docs/LEARNING.md",
           "tests/joomla-learning.php",
-          "component/administrator/src/Application/CurriculumService.php"
+          "component/administrator/src/Application/PublicationService.php"
         ],
         "review": {
-          "reason": "In modalità sequenziale la pubblicazione congela i prerequisiti dichiarati e aula e percorsi protetti li applicano prima di mostrare contenuti.",
+          "reason": "La regola della versione pubblicata richiede anche il precedente obbligatorio per una lezione facoltativa. Una facoltativa non crea un blocco automatico per le successive; in Libera valgono solo le dipendenze esplicite e le finestre di rilascio.",
           "references": [
-            "docs/LEARNING.md#L23-L23",
-            "tests/joomla-learning.php#L154-L168",
-            "component/administrator/src/Application/CurriculumService.php#L1-L40"
+            "docs/LEARNING.md#**Prerequisiti delle lezioni facoltative.**",
+            "tests/joomla-learning.php#EDGE-03: only sequential mode also requires the unfinished previous required lesson",
+            "component/administrator/src/Application/PublicationService.php#if ($rules['sequence_mode'] === 'sequential')"
           ]
         }
       },

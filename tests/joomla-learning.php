@@ -1019,6 +1019,72 @@ $publication->transition(
 $approvalEdition = (int) $db->setQuery('SELECT id FROM #__jlms_editions WHERE course_version_id=' . $approvalVersion)
     ->loadResult();
 learningExpect($approvalEdition > 0, 'Approval default edition exists');
+// EDGE-03: optional content obeys the frozen navigation mode without chaining later lessons.
+foreach (['free', 'sequential'] as $sequenceMode) {
+    $sequenceModel = $factory->createModel('Course', 'Administrator', ['ignore_request' => true]);
+    $sequenceSaved = $sequenceModel->save([
+        'id' => 0,
+        'revision' => 1,
+        'title' => 'Navigation fixture ' . $sequenceMode,
+        'alias' => 'navigation-fixture-' . $sequenceMode,
+        'catid' => $catid,
+        'language' => '*',
+        'catalog_access' => 1,
+        'content_access' => $learningLevel,
+        'enrollment_mode' => 'auto',
+        'presentation_description' => '<p>Navigation course fixture.</p>',
+    ]);
+    learningExpect($sequenceSaved, 'EDGE-03: navigation course is saved');
+    $sequenceCourse = (int) $sequenceModel->getState('course.id');
+    $sequenceVersion = $authoring->createDraft($actor, $sequenceCourse, 1);
+    $sequenceScope = static fn(): array => [
+        'course_id' => $sequenceCourse,
+        'version_id' => $sequenceVersion,
+        'expected_version_revision' => (int) $db
+            ->setQuery('SELECT revision FROM #__jlms_course_versions WHERE id=' . $sequenceVersion)->loadResult(),
+    ];
+    $sequenceModule = $authoring->saveModule($actor, $sequenceScope() + ['id' => 0, 'title' => 'Navigation module']);
+    $sequenceIds = [];
+    foreach (['A', 'B', 'C', 'D'] as $name) {
+        $sequenceIds[] = $authoring->saveLesson($actor, $sequenceScope() + [
+            'id' => 0,
+            'module_id' => $sequenceModule,
+            'title' => 'Navigation lesson ' . $name,
+            'kind' => 'text',
+            'required' => $name === 'C' ? '0' : '1',
+            'body' => '<p>Navigation lesson content.</p>',
+            'required_lesson_ids' => $name === 'C' ? [$sequenceIds[0]] : [],
+        ]);
+    }
+    $authoring->saveTeachingRules($actor, $sequenceScope() + ['mode' => 'learning', 'sequence_mode' => $sequenceMode]);
+    $publication->transition(
+        $actor,
+        $sequenceCourse,
+        $sequenceVersion,
+        (int) $db->setQuery('SELECT revision FROM #__jlms_courses WHERE id=' . $sequenceCourse)->loadResult(),
+        $sequenceScope()['expected_version_revision'],
+        (int) $publication->transitions($actor, $sequenceCourse)[0]->id
+    );
+    [$requiredA, $requiredB, $optionalC, $requiredD] = $sequenceIds;
+    $sequenceEnrollment = $learning->start($other, 'en-GB', $sequenceCourse, bin2hex(random_bytes(16)));
+    $explicitBlock = $learning->classroom($other, 'en-GB', $sequenceEnrollment, $optionalC)['lesson'];
+    learningExpect(
+        $explicitBlock->prerequisite_blocked && $explicitBlock->blocked_by_id === $requiredA,
+        'EDGE-03: explicit prerequisite blocks the optional lesson in both modes'
+    );
+    $learning->complete($other, 'en-GB', $sequenceEnrollment, $requiredA, bin2hex(random_bytes(16)));
+    $afterA = $learning->classroom($other, 'en-GB', $sequenceEnrollment, $optionalC)['lesson'];
+    learningExpect(
+        $sequenceMode === 'sequential'
+            ? $afterA->prerequisite_blocked && $afterA->blocked_by_id === $requiredB
+            : !$afterA->prerequisite_blocked,
+        'EDGE-03: only sequential mode also requires the unfinished previous required lesson'
+    );
+    $learning->complete($other, 'en-GB', $sequenceEnrollment, $requiredB, bin2hex(random_bytes(16)));
+    $afterB = $learning->classroom($other, 'en-GB', $sequenceEnrollment, $requiredD)['lesson'];
+    learningExpect(!$afterB->prerequisite_blocked, 'EDGE-03: an incomplete optional lesson does not block the next');
+}
+
 file_put_contents(
     dirname($root) . "/learning-fixture.json",
     json_encode(
