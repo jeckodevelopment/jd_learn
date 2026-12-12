@@ -167,6 +167,7 @@ final class Jlms extends Adapter implements SubscriberInterface
         $db = $this->getDatabase();
         $query = $query instanceof QueryInterface ? $query : $db->createQuery();
         $all = '*';
+        $now = gmdate('Y-m-d H:i:s');
         $extension = 'com_jlms.course';
         // A language-neutral course within an en-GB/it-IT category has that
         // category's effective language in Smart Search, not a global '*' hit.
@@ -190,8 +191,9 @@ final class Jlms extends Adapter implements SubscriberInterface
                 ->where('cat.published = 1')->where('cat.access = 1')
             ->where('(cat.language = ' . $db->quote($all) . ' OR cat.language = a.language'
                 . ' OR a.language = ' . $db->quote($all) . ')')
-            // Scheduled publication boundaries cannot be maintained by a static search index.
-            ->where('(a.publish_up IS NULL OR a.publish_up = ' . $db->quote('0000-00-00 00:00:00') . ')')
+            // A reached start does not make a stored result stale. A closing date can.
+            ->where('(a.publish_up IS NULL OR a.publish_up <= :jdLearnFinderNow)')
+            ->bind(':jdLearnFinderNow', $now)
             ->where('(a.publish_down IS NULL OR a.publish_down = ' . $db->quote('0000-00-00 00:00:00') . ')');
         $ancestor = $db->createQuery()->select('1')->from($db->quoteName('#__categories', 'ancestor'))
             ->where('ancestor.lft <= cat.lft AND ancestor.rgt >= cat.rgt AND ancestor.id <> 1')
