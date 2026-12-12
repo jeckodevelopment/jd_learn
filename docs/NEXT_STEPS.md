@@ -1,3 +1,5 @@
+**#1387 / CORE-20:** riaprire una lezione esistente con accesso ai materiali, restringere la finestra e verificare che salvataggio, annullamento e materiali extra rimangano distinguibili e attivabili.
+
 **#1388 / ISC-01:** verificare in Joomla la scheda dopo la decisione e l’invio obsoleto; l’aula resta chiusa e la richiesta non viene duplicata.
 
 **#1450 / QUI-02:** sulla candidata, verificare su Joomla che il numero di domande casuali errato non salvi il quiz e che il form restituisca i campi per la correzione.

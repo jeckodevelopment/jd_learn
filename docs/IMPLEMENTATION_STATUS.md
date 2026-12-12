@@ -1,3 +1,5 @@
+**CORE-20 — 0.74.23-dev:** l’editor del programma raggruppa salvataggio, annullamento e materiali extra con ritorno a capo e spaziatura. I permessi, le azioni e i dati non cambiano. Accettazione Joomla separata.
+
 **ISC-01 — 0.74.22-dev:** la scheda del corso mostra il rifiuto senza esporre la motivazione interna. Gli invii non aggiornati tornano alla scheda senza cambiare l’esito. Accettazione Joomla separata.
 
 **QUI-02 / AC-45 — 0.74.21-dev:** l’editor recupera i valori inseriti se l’estrazione casuale è fuori intervallo. Restano invariati rifiuto lato server e controlli di accesso; nessuna accettazione automatica.

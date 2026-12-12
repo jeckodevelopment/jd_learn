@@ -1,3 +1,7 @@
+## 0.74.23-dev — Azioni nell’editor delle lezioni
+
+- Salvataggio, annullamento e materiali extra hanno una spaziatura coerente e vanno a capo senza sovrapporsi quando lo spazio si riduce (#1387).
+
 ## 0.74.22-dev — Esito delle richieste di iscrizione
 
 - La scheda comunica il rifiuto della richiesta senza riproporre l’iscrizione. Un invio da una scheda obsoleta torna al corso senza cambiare la decisione (#1388).

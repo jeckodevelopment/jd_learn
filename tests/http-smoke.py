@@ -425,6 +425,13 @@ try:
  with http.open(urljoin(url,lesson_form['action']),data=urlencode(fields).encode(),timeout=20) as response:
   result=response.read().decode('utf-8')
  if 'HTTP text lesson' not in result:raise RuntimeError('Lesson was not saved through the authenticated MVC form')
+ edit_lesson=next(x for x in Page(result).links if parse_qs(urlparse(x).query).get('edit_lesson'))
+ _,lesson_edit_html=get(edit_lesson)
+ actions=re.search(r'<div id="jlms-programme-editor-actions" class="d-flex flex-wrap gap-2 mt-3">(.*?)</div>',
+                   lesson_edit_html,re.DOTALL)
+ if (not actions or not re.search(r'<button[^>]*type="submit"',actions.group(1))
+     or actions.group(1).count('<a ')!=2 or 'view=materials' not in actions.group(1)):
+  raise RuntimeError('Lesson edit actions must share one wrapping, spaced group with the materials link')
  preview_link=next(link for link in Page(result).links if parse_qs(urlparse(link).query).get('view')==['coursepreview'])
  preview_url,preview=get(preview_link)
  if 'id="jlms-course-preview"' not in preview or 'HTTP text lesson' not in preview:
