@@ -1,3 +1,5 @@
+**LCM-02 — 0.74.33-dev:** nel workflow JD Learn, Pubblica torna disponibile dopo il ripristino dal cestino e riutilizza la versione corrente senza riaprire i due accessi. Accettazione Joomla separata.
+
 **AUT-04 — 0.74.32-dev:** il ripristino dallo storico nativo riapre il corso con i campi editoriali della revisione selezionata. Stato di pubblicazione e versione didattica si conservano. Accettazione Joomla separata.
 
 **CORE-14 — 0.74.31-dev:** Finder indicizza i corsi interamente pubblici dopo l’apertura. Le chiusure programmate e i vincoli di accesso restano esclusi dall’indice. Accettazione Joomla separata.
