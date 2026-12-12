@@ -151,22 +151,42 @@ try:
                    'core_checkin_count': native_count}))
  expect(minute_count == native_count == 1,
         f'Scheduler renders exactly one native minutes input: found {minute_count}, core={native_count}')
- # Selecting the comparison task updates Joomla's task-type session; restore it before submitting.
+ def save_disabled_scheduler_task(form_url, form, task_type, title, params):
+  token = next((name for name in form['fields'] if re.fullmatch(r'[a-f0-9]{32}', name)), None)
+  expect(token is not None, 'native Scheduler form has a Joomla token')
+  post = {
+      token: '1', 'task': 'task.save', 'jform[id]': '0',
+      'jform[title]': title, 'jform[type]': task_type, 'jform[state]': '0', 'jform[priority]': '0',
+      'jform[execution_rules][rule-type]': 'interval-minutes', minute_input: '5',
+      'jform[execution_rules][exec-day]': '', 'jform[execution_rules][exec-time]': '',
+  } | params
+  destination = urljoin(form_url, form['action'])
+  post_request = Request(destination, data=urlencode(post).encode())
+  try:
+   with admin.open(post_request, timeout=25) as response:
+    return response.status, response.geturl(), response.read().decode()
+  except HTTPError as error:
+   return error.code, error.geturl(), error.read().decode()
+ def scheduler_result(result, title):
+  status, result_url, html = result
+  if status == 200 and 'view=tasks' in result_url and title in html:
+   return 'saved'
+  failure = re.search(r'<span class="badge bg-secondary">[^<]*</span>\\s*([^<]+)', html)
+  return 'HTTP ' + str(status) + (': ' + unescape(failure.group(1).strip())[:240] if failure else '')
+ native_url = urljoin(scheduler_url, unescape(native_link.group(1)))
+ native_task_type = native_form['fields'].get('jform[type]')
+ expect(bool(native_task_type), 'native Scheduler form has a task type')
+ core_result = scheduler_result(save_disabled_scheduler_task(
+     native_url, native_form, native_task_type, 'CI Scheduler native comparator', {}),
+     'CI Scheduler native comparator')
  scheduler_url, scheduler_form = form_page(scheduler_new, 'task-form')
  expect('jform[params][limit]' in scheduler_form['fields'],
         'Scheduler renders the JD Learn task batch-limit field')
- scheduler_fields = scheduler_form['fields'] | {
-     'task': 'task.save',
-     'jform[title]': 'CI Scheduler quiz interval',
-     'jform[type]': 'jlms.quiz.expire',
-     'jform[state]': '0',
-     'jform[execution_rules][rule-type]': 'interval-minutes',
-     minute_input: '5',
-     'jform[params][limit]': '5',
- }
- task_list_url, task_list, _ = request(admin, urljoin(scheduler_url, scheduler_form['action']),
-                                       fields=scheduler_fields)
- expect('view=tasks' in task_list_url and 'CI Scheduler quiz interval' in task_list.decode(),
+ plugin_result = scheduler_result(save_disabled_scheduler_task(
+     scheduler_url, scheduler_form, 'jlms.quiz.expire', 'CI Scheduler quiz interval', {'jform[params][limit]': '5'}),
+     'CI Scheduler quiz interval')
+ print(json.dumps({'scheduler_comparator_save': core_result, 'scheduler_jd_learn_save': plugin_result}))
+ expect(core_result == plugin_result == 'saved',
         'native Scheduler saves a disabled JD Learn task with a five-minute interval')
  print(json.dumps({'quiz_authoring_http_checks':checks,'status':'passed','native_forms':'passed','answer_key_boundary':'passed'}))
 except Exception:
