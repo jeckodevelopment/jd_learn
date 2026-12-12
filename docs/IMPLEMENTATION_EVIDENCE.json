@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 94,
       "requirements_not_run": 140,
-      "requirements_partial": 74,
-      "requirements_passed": 20,
+      "requirements_partial": 73,
+      "requirements_passed": 21,
       "requirements_failed": 0,
       "coverage_percent": 40.17,
-      "fully_accepted_percent": 8.55
+      "fully_accepted_percent": 8.97
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -450,6 +450,23 @@
         "criterion_07",
         "criterion_08",
         "criterion_09"
+      ],
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      }
+    },
+    "ACL-DET-03": {
+      "report": "docs/QA_EVIDENCE_0.74.38_2026-12-12.md",
+      "evidence_case": "QA-ACL-07438-DET03-FULL",
+      "tested_at": "2026-12-12",
+      "scope": "1.0.0",
+      "criteria": [
+        "preview_marked",
+        "preview_no_progress",
+        "real_enrollment"
       ],
       "build": {
         "version": "0.74.38-dev",

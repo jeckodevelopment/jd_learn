@@ -57,3 +57,15 @@ Istanza di prova Joomla 6.2.2, pacchetto della PR #1475. Dati sintetici; invio e
 ## Anteprima editoriale negata al revisore
 
 **QA-ACL-07438-EDITORIAL-PREVIEW-DENIED — Superato (ACL-DET-03).** Il revisore sintetico conserva accesso amministrativo al componente e alla banca domande. Su quel solo gruppo Edit e Edit Own sono Denied; l’URL originale dell’anteprima del corso restituisce 403 e non mostra il contenuto. L’account viene nuovamente bloccato dopo il controllo. Persistono i limiti QA-ACL-07438-EDITORIAL-PREVIEW sul riscontro diretto di tentativi e statistiche.
+
+## Tentativo assente in anteprima e presente in aula
+
+**QA-ACL-07438-PREVIEW-ATTEMPT-CONTROL — Superato (ACL-DET-03).** Joomla 6.2.2, corso sintetico. Un nuovo utente solo Registered si iscrive dal frontend e riceve V2; l’iscrizione preesistente resta V1. Dopo l’anteprima amministrativa del quiz, il registro Quiz attempt review è vuoto per il discente e il frontend mostra Attempts 0/3. Dopo l’avvio reale dall’aula, il registro mostra esattamente #1 Open e il contatore 1/3. Ripetendo l’anteprima, restano lo stesso unico tentativo e progresso 0%; non risultano attestati o nuove iscrizioni. Controllo sintetico terminato con logout e blocco dei due account QA. Coda email senza messaggi.
+
+## Accettazione ACL-DET-03 nel perimetro 1.0.0
+
+**QA-ACL-07438-DET03-FULL — Superato (ACL-DET-03).** AC-01/49, limitatamente all’anteprima editoriale: QA-ACL-07438-EDITORIAL-PREVIEW verifica l’avviso, il testo in sola lettura, l’assenza di iscrizione automatica, i risultati invariati e il registro attestati vuoto. L’amministratore entra realmente come gli altri passando da Enroll and start. QA-ACL-07438-EDITORIAL-PREVIEW-DENIED verifica il 403 con revisore autenticato escluso. QA-ACL-07438-PREVIEW-ATTEMPT-CONTROL verifica il contatore e il registro tentativi con controllo positivo dall’aula. Nessun effetto didattico o statistico attribuito alla preview; non estende l’accettazione ad altri requisiti di AC-49.
+
+## Smart Search distingue corso interamente pubblico e sola promozione pubblica
+
+**QA-CORE-07438-FINDER-ACCESS-LEVELS — Superato (CORE-14).** Joomla 6.2.2: il plugin Finder è attivo. Con pagina promozionale Public e fruizione Public, il corso appare nell’indice anche con data di pubblicazione automatica già raggiunta; ripristinando fruizione Registered il corso sparisce immediatamente e l’articolo pubblico di controllo resta. Il catalogo JD Learn conserva la scheda promozionale pubblica. Coerente con il filtro intenzionale del plugin Finder per corsi interamente pubblici; non prova due lingue o rimozione permanente e non decide la policy di Tagged Items (#1479).
