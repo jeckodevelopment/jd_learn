@@ -1,3 +1,7 @@
+## 0.74.38-dev — Intervallo dei task Scheduler
+
+- I task JD Learn conservano un solo campo nativo per l’intervallo in minuti. Il limite di lotto resta separato; nessun task esistente cambia stato o pianificazione (#1392).
+
 ## 0.74.37-dev — Prerequisiti di caricamento MP4
 
 - L’editor della lezione elenca i prerequisiti mancanti per gli MP4 e traduce il pulsante di caricamento. Se la configurazione cambia dopo l’apertura del modulo, si torna alla lezione con un avviso (#1438).
