@@ -1,3 +1,7 @@
+## 0.74.27-dev — Rimozione dell’ultimo docente dal corso
+
+- L’editor salva anche una selezione docenti esplicitamente vuota. Gli invii che non contengono il campo conservano le assegnazioni; le versioni storiche non vengono riscritte (#1421).
+
 ## 0.74.26-dev — Un solo controllo per gli attestati del corso
 
 - L’abilitazione degli attestati si imposta solo nella scheda Attestati del corso. La scheda Notifiche email mantiene la sua preferenza separata per il messaggio di attestato (#1430).
