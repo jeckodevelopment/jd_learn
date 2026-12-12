@@ -56,7 +56,7 @@ $id = (int) $this->item->id;
    <?= $this->form->renderField('version_note') ?>
    <?= $this->form->renderField('tags') ?>
    <?php if ($id && !$this->readOnly) : ?>
-    <?= $this->form->renderField('tags_present') ?>
+        <?= $this->form->renderField('tags_present') ?>
    <?php endif; ?>
   </aside>
  </div>
