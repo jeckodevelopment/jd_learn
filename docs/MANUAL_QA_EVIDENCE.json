@@ -3573,6 +3573,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#materiali-privati-ambiti-corso-e-lezione",
       "evidence_note": "Joomla 6.2.2, candidata 0.74.38-dev. Due file sintetici TXT da 62 byte in una bozza separata: uno generale e uno sulla sola lezione testuale, entrambi ready e privati. Il backend offre filtri distinti per corso, testo e quiz: il quiz restituisce zero. Pubblicata la versione 1, né l’ospite né un utente autenticato non iscritto vedono i due file nella scheda. Iscrizione ordinaria con tutte le notifiche del corso disattivate. Nell’aula lo studente trova il file generale e quello della lezione in gruppi separati; nella pagina del quiz non compare il file della lezione. Con la consegna PHP disabilitata il download restituisce il 503 di configurazione; con l’opzione protetta temporaneamente abilitata entrambi i download riescono, byte identici alle due fixture verificate con SHA-256. Progresso 0% prima e dopo i download e passando al quiz. Opzione riportata a No, studente disattivato, coda email 0. Non verificati paginazione oltre il limite, altri server, intestazioni HTTP, retention o documento obbligatorio."
+    },
+    {
+      "id": "QA-MAT-07438-PAGING-LIMITS-PUBLIC-SAMPLE",
+      "requirement_ids": [
+        "MAT-01"
+      ],
+      "title": "Materiali: soglia, paginazione e anteprima pubblica",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-12",
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#materiali-soglia-paginazione-e-anteprima-pubblica",
+      "evidence_note": "Joomla 6.2.2, candidata 0.74.38-dev. Nella v2 in bozza il limite provvisorio di 1 MiB è esposto nell’interfaccia; un TXT sintetico da 1.120.000 byte viene rifiutato in entrambi gli ambiti con messaggio sul limite effettivo, senza creare il collegamento. Caricati più TXT piccoli: con 21 allegati per ambito, ciascun filtro del backend mostra 20 righe più 1 nella seconda pagina, senza mischiare gli ambiti. Aggiornamento pubblicato esplicitamente con confronto di 41 allegati aggiunti e 1 iscrizione che conserva la v1. Nella regione Materiali del corso della scheda pubblica compare solo il TXT marcato per l’anteprima; l’ospite lo scarica con SHA-256 identico alla fixture e nessun file privato è mostrato. Un nuovo studente riceve la v2: in aula le due seconde pagine mostrano ciascuna la risorsa corretta, ma seguire il link del secondo gruppo riporta il primo alla pagina 1 e viceversa (#1506). Progresso fermo a 0%. Limite a 20 MiB e consegna PHP disattivata come in partenza, utenti temporanei disattivati e coda email 0."
     }
   ]
 }
