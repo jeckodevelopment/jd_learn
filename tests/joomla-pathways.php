@@ -711,8 +711,8 @@ $check(
 );
 $emptyPayload = ['id' => 0,'revision' => 1,'title' => 'Empty CI pathway','alias'
     => 'empty-ci-pathway','description' => '','catid' => $categoryId,
-    'access' => 1,'language' => '*','state' => 1,'courses' => []];
-$check((bool)$pathModel->save($emptyPayload), 'empty pathway can be authored: ' . $pathModel->getError());
+    'access' => 1,'language' => '*','state' => 1,'courses' => ''];
+$check((bool)$pathModel->save($emptyPayload), 'empty Joomla subform can create a pathway: ' . $pathModel->getError());
 $emptyId = (int)$db->setQuery("SELECT id FROM #__jlms_pathways WHERE alias='empty-ci-pathway'")->loadResult();
 // LCM-03: one course may belong to multiple independent pathways. Changes to
 // the first pathway must not alter the second pathway or their shared course.
@@ -1471,7 +1471,22 @@ try {
         'EDGE-04: loss of catalogue visibility prevents aggregation and does not identify a hidden course'
     );
     $basisRevision = (int) $db->setQuery('SELECT revision FROM #__jlms_pathways WHERE id=' . $basisPath)->loadResult();
-    $savedEmpty = $basisPathModel->save(['id' => $basisPath, 'revision' => $basisRevision, 'courses' => []]);
+    $linksBeforeOmission = $db->setQuery(
+        'SELECT course_id FROM #__jlms_pathway_courses WHERE pathway_id=' . $basisPath . ' ORDER BY ordering, course_id'
+    )->loadColumn();
+    $check(
+        $basisPathModel->save(['id' => $basisPath, 'revision' => $basisRevision]),
+        'EDGE-04: an omitted courses field can save without changing membership'
+    );
+    $linksAfterOmission = $db->setQuery(
+        'SELECT course_id FROM #__jlms_pathway_courses WHERE pathway_id=' . $basisPath . ' ORDER BY ordering, course_id'
+    )->loadColumn();
+    $check(
+        count($linksBeforeOmission) === 2 && $linksBeforeOmission === $linksAfterOmission,
+        'EDGE-04: an omitted field preserves existing courses'
+    );
+    $basisRevision = (int) $db->setQuery('SELECT revision FROM #__jlms_pathways WHERE id=' . $basisPath)->loadResult();
+    $savedEmpty = $basisPathModel->save(['id' => $basisPath, 'revision' => $basisRevision, 'courses' => '']);
     $emptyDetail = $basisDetail();
     $check(
         $savedEmpty && $emptyDetail['courses'] === [] && $emptyDetail['progress'] === null,

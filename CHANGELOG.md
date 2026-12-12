@@ -1,3 +1,7 @@
+## 0.74.40-dev — Percorsi senza corsi
+
+- Il programma di un percorso può essere salvato senza righe o dopo la rimozione dell’ultima riga (#1480). Se il campo non viene inviato, i corsi già associati restano invariati.
+
 ## 0.74.39-dev — Paginazione del registro iscritti
 
 - I comandi di paginazione Joomla inviano il form dei filtri del registro, conservando corso, filtri e ordinamento (#1484).

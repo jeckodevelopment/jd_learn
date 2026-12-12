@@ -468,6 +468,11 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
 
     private function normalizeCourses(mixed $rows): array
     {
+        // Joomla's repeatable subform submits an empty string when it has no rows.
+        // An omitted field is handled by the caller and must not remove associations.
+        if ($rows === '') {
+            return [];
+        }
         if (!is_array($rows) || count($rows) > 100) {
             throw new \InvalidArgumentException('COM_JLMS_PATHWAY_INVALID');
         }
