@@ -89,8 +89,10 @@ if (($argv[2] ?? '') === 'retained') {
             . (int) $f['history']['course_id'])->loadAssoc();
         $didactic = $db->setQuery('SELECT status,revision FROM #__jlms_course_versions WHERE id='
             . (int) $f['history']['teaching_id'])->loadAssoc();
-        listExpect($current === $f['history']['course'] && $didactic === $f['history']['didactic'],
-            'Editorial revision restore preserves publication and teaching state');
+        listExpect(
+            $current === $f['history']['course'] && $didactic === $f['history']['didactic'],
+            'Editorial revision restore preserves publication and teaching state'
+        );
     }
     echo json_encode(['courses_ui_retention_checks' => $checks,'status' => 'passed']) . PHP_EOL;
     exit;
