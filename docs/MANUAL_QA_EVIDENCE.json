@@ -3944,6 +3944,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#fuso-orario-della-pubblicazione-nel-catalogo",
       "evidence_note": "Joomla 6.2.2/JD Learn 0.74.38-dev. Il sito usa UTC e la scheda pubblica del corso sintetico è inizialmente nel catalogo guest. Nella scheda amministrativa Access and publication selezionato Rome come Entry/display time zone. Il valore 2026-12-12 23:00:00 è conservato al salvataggio e il corso sparisce dal catalogo ricaricato, perché corrisponde a 22:00 UTC e la prova è prima di tale ora. Con 22:00:00 di Roma, pari a 21:00 UTC già trascorse, il corso riappare e il link apre la scheda guest. Il semplice confronto con l'ora di sito, senza conversione, avrebbe tenuto nascosto il secondo caso. Ripristinati Use global e il valore originale del campo (19:59:48 UTC); il catalogo torna al risultato iniziale. Non verificati cambio ora legale, soglie video, notifica reale o tutte le regole di precedenza; nessuna accettazione integrale."
+    },
+    {
+      "id": "QA-CORE-07438-MEDIA-MANAGER-COVER",
+      "requirement_ids": [
+        "CORE-12"
+      ],
+      "title": "Copertina pubblica da Joomla Media Manager",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-12",
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#copertina-pubblica-da-joomla-media-manager",
+      "evidence_note": "Nel corso sintetico, Course cover > Select apre il selettore nativo Joomla Media Manager; scelto il PNG locale di esempio joomla_black.png e inserito un testo alternativo. Dopo Save, Course saved; Joomla Media Manager ha fornito un riferimento con frammento di metadati, salvato come percorso locale images/joomla_black.png. Ospite: nella scheda pubblica il PNG risulta complete e naturalWidth > 0, sul percorso /images/joomla_black.png, con il testo alternativo impostato. Clear + testo alternativo vuoto + Save hanno ripristinato il corso; verificata l’assenza dell’immagine nella scheda pubblica. Con lo stesso PNG, il salvataggio senza testo alternativo e senza modalità decorativa è stato respinto con indicazione esplicita; selezionando Yes con tastiera, il salvataggio è riuscito e la scheda pubblica ha caricato il PNG con alt=\"\", non con un testo surrogato. Alla fine Clear, modalità decorativa No, Save e ricarica ospite hanno verificato il ripristino senza immagine. Restano provider effettivi configurati e verifiche di consegna privata/hosting AC-02/67; nessuna accettazione integrale."
     }
   ]
 }
