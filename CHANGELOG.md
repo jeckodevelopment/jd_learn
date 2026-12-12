@@ -1,3 +1,7 @@
+## 0.74.22-dev — Esito delle richieste di iscrizione
+
+- La scheda comunica il rifiuto della richiesta senza riproporre l’iscrizione. Un invio da una scheda obsoleta torna al corso senza cambiare la decisione (#1388).
+
 ## 0.74.21-dev — Validazione estrazione quiz
 
 - Se il numero di domande da estrarre eccede il pool, l’editor spiega come correggerlo e conserva i valori inseriti senza salvare il quiz (#1450).
