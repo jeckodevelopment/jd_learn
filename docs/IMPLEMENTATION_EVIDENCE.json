@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 97.07,
     "development_evidence_floor_percent": 97.07,
-    "manual_acceptance_coverage_percent": 40.17,
+    "manual_acceptance_coverage_percent": 40.6,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 94,
-      "requirements_not_run": 140,
-      "requirements_partial": 71,
-      "requirements_passed": 23,
+      "requirements_with_recorded_result": 95,
+      "requirements_not_run": 139,
+      "requirements_partial": 68,
+      "requirements_passed": 27,
       "requirements_failed": 0,
-      "coverage_percent": 40.17,
-      "fully_accepted_percent": 9.83
+      "coverage_percent": 40.6,
+      "fully_accepted_percent": 11.54
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -503,6 +503,74 @@
       "criteria": [
         "finder_plugin",
         "index_acl"
+      ],
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      }
+    },
+    "UI-20": {
+      "report": "docs/QA_EVIDENCE_0.74.38_2026-12-12.md",
+      "evidence_case": "QA-UI-07438-UI20-FULL",
+      "tested_at": "2026-12-12",
+      "scope": "1.0.0",
+      "criteria": [
+        "visual_01",
+        "visual_02",
+        "visual_03"
+      ],
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      }
+    },
+    "UI-21": {
+      "report": "docs/QA_EVIDENCE_0.74.38_2026-12-12.md",
+      "evidence_case": "QA-UI-07438-UI21-FULL",
+      "tested_at": "2026-12-12",
+      "scope": "1.0.0",
+      "criteria": [
+        "visual_01",
+        "visual_02",
+        "visual_03"
+      ],
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      }
+    },
+    "UI-22": {
+      "report": "docs/QA_EVIDENCE_0.74.38_2026-12-12.md",
+      "evidence_case": "QA-UI-07438-UI22-FULL",
+      "tested_at": "2026-12-12",
+      "scope": "1.0.0",
+      "criteria": [
+        "visual_01",
+        "visual_02",
+        "visual_03"
+      ],
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      }
+    },
+    "UI-23": {
+      "report": "docs/QA_EVIDENCE_0.74.38_2026-12-12.md",
+      "evidence_case": "QA-UI-07438-UI23-FULL",
+      "tested_at": "2026-12-12",
+      "scope": "1.0.0",
+      "criteria": [
+        "visual_01",
+        "visual_02",
+        "visual_03"
       ],
       "build": {
         "version": "0.74.38-dev",
