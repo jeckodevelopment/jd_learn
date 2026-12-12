@@ -293,16 +293,17 @@ $actions = function (string $kind, object $item, int $position, int $total) use 
     <button class="btn btn-secondary mb-2" type="button"><?= Text::_('COM_JLMS_VIDEO_DURATION_RETRY') ?></button>
    </section>
             <?php endif; ?>
-            <?= HTMLHelper::_('form.token') ?><button class="btn btn-primary"
-  type="submit"><?= Text::_('JSAVE') ?></button>
-   <a class="btn btn-secondary" href="<?= $link($view) ?>"><?= Text::_('JCANCEL') ?></a>
-  </form>
+            <?= HTMLHelper::_('form.token') ?>
+   <div id="jlms-programme-editor-actions" class="d-flex flex-wrap gap-2 mt-3">
+    <button class="btn btn-primary" type="submit"><?= Text::_('JSAVE') ?></button>
+    <a class="btn btn-secondary" href="<?= $link($view) ?>"><?= Text::_('JCANCEL') ?></a>
             <?php if (!$isModule && $this->canMaterials && $this->selectedItem) : ?>
-   <p><a class="btn btn-secondary" href="<?=
+    <a class="btn btn-secondary" href="<?=
         $link('index.php?option=com_jlms&view=materials&id=' . (int) $course->id . '&version_id=' . (int) $version
-            ->id . '&lesson_id=' . (int) $this->selectedItem->id) ?>"><?=
-        Text::_('COM_JLMS_MATERIALS') ?></a></p>
+            ->id . '&lesson_id=' . (int) $this->selectedItem->id) ?>"><?= Text::_('COM_JLMS_MATERIALS') ?></a>
             <?php endif; ?>
+   </div>
+  </form>
  </section>
      <?php endif; ?>
      <?php $lesson = $this->selectedItem && isset($this->selectedItem->kind) ? $this->selectedItem : null; ?>
