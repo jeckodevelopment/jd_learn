@@ -38,7 +38,7 @@ $canResume = $this->enrollmentState !== null
 $canAutoStart = $this->hasContentAccess && $this->canStartWindow
     && $course->enrollment_mode === 'auto';
 $canRequestApproval = $this->hasContentAccess && $this->canStartWindow
-    && $course->enrollment_mode === 'approval';
+    && $course->enrollment_mode === 'approval' && $this->approvalStatus === null;
 $isWindowClosed = $this->hasContentAccess && !$this->canStartWindow;
 $pendingLabel = Text::_('COM_JLMS_ENROLLMENT_MODE_PENDING');
 $accessText = Text::_($accessLabel);
@@ -171,6 +171,10 @@ if ($teacherImage !== '') : ?>
                                                                   endif; ?>
                                                               <?php elseif ($this->pendingApproval) : ?>
   <p id="jlms-course-approval-pending"><?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
+                                                              <?php elseif ($this->approvalStatus === 'rejected') : ?>
+  <p id="jlms-course-approval-rejected"><?= Text::_('COM_JLMS_COURSE_APPROVAL_REJECTED') ?></p>
+                                                              <?php elseif ($this->approvalStatus === 'approved') : ?>
+  <p><?= Text::_('COM_JLMS_ENROLLMENT_REQUEST_ALREADY_DECIDED') ?></p>
                                                               <?php elseif ($canAutoStart) : ?>
   <form id="jlms-start-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
    <input type="hidden" name="task" value="enrollment.start">
