@@ -14,7 +14,7 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 | Macroarea | Peso | Sviluppo comprovato | Collaudo avviato | Accettati | Lacune | Non verificabili |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Catalogo, frontend e navigazione | 18.38% | 100.00% | 58.14% | 13.95% | 0 | 0 |
-| Corsi, versioni e pubblicazione | 8.55% | 100.00% | 55.00% | 15.00% | 0 | 0 |
+| Corsi, versioni e pubblicazione | 8.55% | 100.00% | 55.00% | 20.00% | 0 | 0 |
 | Iscrizioni, lezioni e progressi | 8.12% | 92.11% | 63.16% | 26.32% | 0 | 4 |
 | Provider e fruizione video | 7.69% | 86.11% | 16.67% | 5.56% | 0 | 9 |
 | Materiali, quiz e attestati | 7.26% | 97.06% | 58.82% | 5.88% | 0 | 1 |
@@ -28,8 +28,8 @@ I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il del
 ## Collaudo manuale Joomla
 
 **40.17%** — requisiti con almeno un esito registrato (94/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **73**
-- Superato integralmente: **21** (8.97% del perimetro)
+- Parziale / avviato: **72**
+- Superato integralmente: **22** (9.40% del perimetro)
 - Fallito: **0**
 - Non eseguito: **140**
 
