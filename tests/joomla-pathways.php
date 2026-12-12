@@ -1478,9 +1478,9 @@ try {
         'EDGE-04: saving an empty pathway leaves the percentage absent'
     );
 } finally {
-    $db->setQuery('UPDATE #__jlms_pathways SET state=0 WHERE id=' . $basisPath)->execute();
+    $db->setQuery('UPDATE #__jlms_pathways SET state=-2 WHERE id=' . $basisPath)->execute();
     $db->setQuery(
-        'UPDATE #__jlms_courses SET state=0, delivery_enabled=0 WHERE id IN (' . $basisFirst . ',' . $basisSecond . ')'
+        'UPDATE #__jlms_courses SET state=-2, delivery_enabled=0 WHERE id IN (' . $basisFirst . ',' . $basisSecond . ')'
     )->execute();
 }
 
