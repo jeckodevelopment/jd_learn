@@ -635,8 +635,19 @@ $db->updateObject('#__jlms_courses', $historyPublishedCourse, 'id');
 $db->updateObject('#__jlms_course_versions', $historyPublishedVersion, 'id');
 $storedEditorialTitle = $db->setQuery('SELECT title FROM #__jlms_courses WHERE id=' . $historyId)->loadResult();
 listExpect($storedEditorialTitle === 'Course editorial changed', 'The second title is persisted before restoring');
+$snapshotJson = $db->setQuery('SELECT version_data FROM #__history WHERE version_id=' . $firstRevision)->loadResult();
+$historySnapshot = json_decode((string) $snapshotJson, true, 64, JSON_THROW_ON_ERROR);
+listExpect($historySnapshot['title'] === 'Course editorial baseline', 'Snapshot contains the original editorial title');
 $loadedRevision = $historyModel->loadHistory($firstRevision);
-listExpect($loadedRevision, 'Native model restores selected editorial history: ' . (string) $historyModel->getError());
+if (!$loadedRevision) {
+    $historicalShape = [
+        'fields' => array_map('get_debug_type', (array) ($historySnapshot['com_fields'] ?? [])),
+        'position' => get_debug_type($historySnapshot['catalog_position'] ?? null),
+    ];
+    throw new \RuntimeException('Native model restores selected editorial history: '
+        . (string) $historyModel->getError() . ' ' . json_encode($historicalShape, JSON_THROW_ON_ERROR));
+}
+listExpect($loadedRevision, 'Native model restores the selected revision');
 $storedEditorialTitle = $db->setQuery('SELECT title FROM #__jlms_courses WHERE id=' . $historyId)->loadResult();
 listExpect($storedEditorialTitle === 'Course editorial baseline', 'The historical title is persisted by the model');
 listExpect($historyModel->save([
