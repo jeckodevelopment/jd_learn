@@ -88,10 +88,11 @@ if (in_array($argv[2] ?? '', ['close-admissions', 'reopen-admissions'], true)) {
     if ($courseId < 1 || $owner < 1) {
         throw new \RuntimeException('Admission fixtures missing.');
     }
-    $db->updateObject('#__jlms_courses', (object) [
+    $courseUpdate = (object) [
         'id' => $courseId,
         'admissions_open' => $argv[2] === 'reopen-admissions' ? 1 : 0,
-    ], 'id');
+    ];
+    $db->updateObject('#__jlms_courses', $courseUpdate, 'id');
     $scope = ' WHERE course_id=' . $courseId . ' AND user_id=' . $owner;
     $enrollments = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_enrollments' . $scope)->loadResult();
     $requests = (int) $db->setQuery(
