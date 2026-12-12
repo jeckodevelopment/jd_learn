@@ -1,3 +1,5 @@
+**#1450 / QUI-02:** sulla candidata, verificare su Joomla che il numero di domande casuali errato non salvi il quiz e che il form restituisca i campi per la correzione.
+
 **#1452 / LCM-04:** verificare su Joomla la nuova indicazione per un docente cestinato con account associato e confermare la conservazione dell’account dopo scollegamento e rimozione del solo profilo.
 
 **#1397 / QUI-02:** sulla prossima istanza con la candidata 0.74.19-dev verificare il salvataggio dei permessi ereditati e l’accesso alla banca domande senza diritto di eliminazione. Non rimuovere dinieghi storici senza confermarne l’origine.
