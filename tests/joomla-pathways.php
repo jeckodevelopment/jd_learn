@@ -1369,6 +1369,121 @@ foreach ($assetTree as $node) {
 }
 $check(count($coordinates) === count(array_unique($coordinates)), '1151: asset tree coordinates remain unique');
 
+// EDGE-04: eligibility for a percentage is separate from zero contribution.
+$basisCourseCategory = (int) $db->setQuery(
+    "SELECT id FROM #__categories WHERE extension='com_jlms.course' AND alias='ci-courses'"
+)->loadResult();
+$basisAuthoring = $component->getCurriculumService();
+$basisPublication = $component->getPublicationService();
+$basisLearning = $component->getLearningService();
+$basisCourses = [];
+$basisLessons = [];
+foreach (['first', 'second'] as $suffix) {
+    $basisCourseModel = $component->getMVCFactory()
+        ->createModel('Course', 'Administrator', ['ignore_request' => true]);
+    $savedCourse = $basisCourseModel->save([
+        'id' => 0,
+        'revision' => 1,
+        'title' => 'Aggregate fixture ' . $suffix,
+        'alias' => 'aggregate-basis-' . $suffix,
+        'catid' => $basisCourseCategory,
+        'language' => '*',
+        'catalog_access' => 1,
+        'content_access' => 1,
+        'enrollment_mode' => 'auto',
+        'presentation_description' => '<p>Course for pathway aggregate checks.</p>',
+    ]);
+    $check($savedCourse, 'EDGE-04: save fixture course');
+    $basisCourse = (int) $basisCourseModel->getState('course.id');
+    $basisVersion = $basisAuthoring->createDraft($operator, $basisCourse, 1);
+    $basisScope = static fn(): array => [
+        'course_id' => $basisCourse,
+        'version_id' => $basisVersion,
+        'expected_version_revision' => (int) $db
+            ->setQuery('SELECT revision FROM #__jlms_course_versions WHERE id=' . $basisVersion)->loadResult(),
+    ];
+    $basisModule = $basisAuthoring->saveModule($operator, $basisScope() + ['id' => 0, 'title' => 'Aggregate unit']);
+    $basisLessons[] = $basisAuthoring->saveLesson($operator, $basisScope() + [
+        'id' => 0,
+        'module_id' => $basisModule,
+        'title' => 'Aggregate lesson',
+        'kind' => 'text',
+        'required' => '1',
+        'body' => '<p>Aggregate lesson content.</p>',
+    ]);
+    $basisPublication->transition(
+        $operator,
+        $basisCourse,
+        $basisVersion,
+        (int) $db->setQuery('SELECT revision FROM #__jlms_courses WHERE id=' . $basisCourse)->loadResult(),
+        $basisScope()['expected_version_revision'],
+        (int) $basisPublication->transitions($operator, $basisCourse)[0]->id
+    );
+    $basisCourses[] = $basisCourse;
+}
+[$basisFirst, $basisSecond] = $basisCourses;
+$basisPathModel = $component->getMVCFactory()->createModel('Pathway', 'Administrator', ['ignore_request' => true]);
+$basisPathSaved = $basisPathModel->save([
+    'id' => 0,
+    'revision' => 1,
+    'title' => 'CI pathway aggregate basis',
+    'alias' => 'ci-pathway-aggregate-basis',
+    'description' => '<p>Pathway aggregate checks.</p>',
+    'catid' => $categoryId,
+    'access' => 1,
+    'language' => '*',
+    'state' => 1,
+    'courses' => [
+        ['course_id' => $basisFirst, 'ordering' => 10],
+        ['course_id' => $basisSecond, 'ordering' => 20],
+    ],
+]);
+$check($basisPathSaved, 'EDGE-04: save a pathway with two published courses');
+$basisPath = (int) $basisPathModel->getState('pathway.id');
+$basisDetail = static fn(): array => $service->detail($operator, 'en-GB', $basisPath);
+$basisEnrollment = $basisLearning->start($operator, 'en-GB', $basisFirst, bin2hex(random_bytes(16)));
+$basisLearning->complete($operator, 'en-GB', $basisEnrollment, $basisLessons[0], bin2hex(random_bytes(16)));
+$notEnrolled = $basisDetail();
+$check(
+    $notEnrolled['progress'] === null && $notEnrolled['courses'][0]['percent'] === 100
+    && $notEnrolled['courses'][1]['learning_state'] === 'not_enrolled',
+    'EDGE-04: a visible course without enrollment prevents a displayed aggregate'
+);
+$basisLearning->start($operator, 'en-GB', $basisSecond, bin2hex(random_bytes(16)));
+$completeBasis = $basisDetail();
+$check(
+    $completeBasis['progress'] === 50 && $completeBasis['courses'][1]['percent'] === 0,
+    'EDGE-04: completed and enrolled-not-started courses average to fifty percent'
+);
+try {
+    $db->setQuery('UPDATE #__jlms_courses SET delivery_enabled=0 WHERE id=' . $basisSecond)->execute();
+    $unavailableDelivery = $basisDetail();
+    $check(
+        $unavailableDelivery['progress'] === 50 && $unavailableDelivery['has_unavailable_courses']
+        && $unavailableDelivery['courses'][1]['delivery_suspended'] === true,
+        'EDGE-04: a still-visible enrolled course with valid basis contributes zero when delivery is suspended'
+    );
+    $db->setQuery('UPDATE #__jlms_courses SET state=0 WHERE id=' . $basisSecond)->execute();
+    $invisible = $basisDetail();
+    $check(
+        $invisible['progress'] === null && $invisible['courses'][1]['id'] === null
+        && $invisible['courses'][1]['title'] === '',
+        'EDGE-04: loss of catalogue visibility prevents aggregation and does not identify a hidden course'
+    );
+    $basisRevision = (int) $db->setQuery('SELECT revision FROM #__jlms_pathways WHERE id=' . $basisPath)->loadResult();
+    $savedEmpty = $basisPathModel->save(['id' => $basisPath, 'revision' => $basisRevision, 'courses' => []]);
+    $emptyDetail = $basisDetail();
+    $check(
+        $savedEmpty && $emptyDetail['courses'] === [] && $emptyDetail['progress'] === null,
+        'EDGE-04: saving an empty pathway leaves the percentage absent'
+    );
+} finally {
+    $db->setQuery('UPDATE #__jlms_pathways SET state=-2 WHERE id=' . $basisPath)->execute();
+    $db->setQuery(
+        'UPDATE #__jlms_courses SET state=-2, delivery_enabled=0 WHERE id IN (' . $basisFirst . ',' . $basisSecond . ')'
+    )->execute();
+}
+
 file_put_contents(
     $lifecycleSnapshotFile,
     json_encode($readLifecycleSnapshot($pathwayId, $courseId), JSON_THROW_ON_ERROR)
