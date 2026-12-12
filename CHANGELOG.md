@@ -1,3 +1,7 @@
+## 0.74.33-dev — Ripubblicazione dopo il cestino
+
+- Dopo il ripristino dal cestino, il workflow predefinito offre Pubblica per la versione didattica già corrente. Iscrizioni ed erogazione rimangono chiuse finché riattivate esplicitamente (#1428).
+
 ## 0.74.32-dev — Ripristino dello storico dei corsi
 
 - Ripristina la revisione editoriale dal pulsante di Joomla Content History, senza cambiare stato di pubblicazione o versione didattica (#1426).
