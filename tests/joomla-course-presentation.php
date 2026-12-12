@@ -506,6 +506,7 @@ presentationExpect(
         array_replace($update, [
             "revision" => (int) $model->getItem($course)->revision,
             "presentation_objectives" => "Published editorial correction",
+            "presentation_estimated_minutes" => "90",
         ]),
     ),
     "Published editorial metadata can be updated through the normal editor",
@@ -525,6 +526,30 @@ presentationExpect(
         ->loadAssoc() === $baseline,
     "Editorial correction leaves frozen history unchanged",
 );
+// SCR-01: an unpublished estimated-duration edit must not change which bucket contains the live card.
+$durationMatches = static function (string $bucket) use ($app, $factory, $guest, $actor, $db, $course): array {
+    $app->loadIdentity($guest);
+    try {
+        $courses = $factory->createModel('Courses', 'Site', ['ignore_request' => true]);
+        $courses->getState('filter.order');
+        $courses->setState('filter.order', 'duration');
+        $courses->setState('filter.duration', $bucket);
+        $query = (new \ReflectionMethod($courses, 'getListQuery'))->invoke($courses)
+            ->where('c.id = ' . (int) $course);
+        return $db->setQuery($query)->loadAssocList();
+    } finally {
+        $app->loadIdentity($actor);
+    }
+};
+$publishedDuration = $durationMatches('30-60');
+presentationExpect(
+    count($publishedDuration) === 1
+        && CoursePresentation::fromSnapshot(
+            $publishedDuration[0]['catalog_presentation_json']
+        )['estimated_minutes'] === 45,
+    'The duration bucket uses the 45-minute snapshot displayed on the course card'
+);
+presentationExpect($durationMatches('61-120') === [], 'The draft 90-minute duration does not affect the public filter');
 foreach ([0, 1] as $expectedState) {
     $choices = $publication->transitions($actor, $course);
     $publication->transition(
