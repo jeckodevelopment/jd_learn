@@ -93,14 +93,27 @@ class EnrollmentController extends BaseController
                 throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
             }
             $courseId = CurriculumService::id($data['course_id'] ?? null);
-            $this->app->bootComponent('com_jlms')->getLearningService()->requestApproval(
-                $this->app->getIdentity(),
-                $this->app->getLanguage()->getTag(),
-                $courseId,
-                $key
-            );
+            $target = Route::_('index.php?option=com_jlms&view=course&id=' . $courseId, false);
+            try {
+                $this->app->bootComponent('com_jlms')->getLearningService()->requestApproval(
+                    $this->app->getIdentity(),
+                    $this->app->getLanguage()->getTag(),
+                    $courseId,
+                    $key
+                );
+            } catch (\RuntimeException $error) {
+                if (
+                    $error->getCode() !== 409
+                    || $error->getMessage() !== 'COM_JLMS_ENROLLMENT_REQUEST_ALREADY_DECIDED'
+                ) {
+                    throw $error;
+                }
+                $this->app->enqueueMessage(Text::_('COM_JLMS_ENROLLMENT_REQUEST_ALREADY_DECIDED'), 'warning');
+                $this->setRedirect($target);
+                return;
+            }
             $this->app->enqueueMessage(Text::_('COM_JLMS_ENROLLMENT_REQUEST_RECEIVED'), 'message');
-            $this->setRedirect(Route::_('index.php?option=com_jlms&view=course&id=' . $courseId, false));
+            $this->setRedirect($target);
         } catch (\Throwable $error) {
             throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(
                 $error,

@@ -9,25 +9,32 @@ use Joomla\CMS\MVC\Model\ItemModel;
 
 final class CourseModel extends ItemModel
 {
-    /** Read-only pending approval state of the current learner, never the course roster. */
-    public function hasPendingApproval(int $courseId, int $userId): bool
+    /** Read-only approval state for the current learner and default edition, never the course roster. */
+    public function approvalStatus(int $courseId, int $userId): ?string
     {
         if ($courseId < 1 || $userId < 1) {
-            return false;
+            return null;
         }
         $query = $this->getDatabase()->createQuery()
-            ->select('1')->from('#__jlms_enrollment_requests AS request')
+            ->select('request.status')->from('#__jlms_enrollment_requests AS request')
             ->innerJoin('#__jlms_editions AS edition ON edition.id = request.edition_id')
             ->innerJoin('#__jlms_subjects AS subject ON subject.subject_key = request.subject_key ' .
                 'AND subject.user_id = request.user_id')
             ->innerJoin('#__jlms_courses AS course ON course.id = edition.course_id')
+            ->innerJoin('#__jlms_course_versions AS version ON version.id = edition.course_version_id')
             ->where('edition.course_id = :pendingCourse')
             ->where('request.user_id = :pendingOwner')
             ->where('edition.course_version_id = course.current_version_id')
-            ->where("request.status = 'pending'")
+            ->where("edition.code = CONCAT('default-v', version.version_no)")
             ->bind(':pendingCourse', $courseId, \Joomla\Database\ParameterType::INTEGER)
             ->bind(':pendingOwner', $userId, \Joomla\Database\ParameterType::INTEGER);
-        return (bool) $this->getDatabase()->setQuery($query, 0, 1)->loadResult();
+        $status = $this->getDatabase()->setQuery($query, 0, 1)->loadResult();
+        return in_array($status, ['pending', 'approved', 'rejected'], true) ? $status : null;
+    }
+
+    public function hasPendingApproval(int $courseId, int $userId): bool
+    {
+        return $this->approvalStatus($courseId, $userId) === 'pending';
     }
 
     public function getItem($pk = null)

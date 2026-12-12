@@ -75,6 +75,33 @@ $component = $app->bootComponent("com_jlms");
 $factory = $component->getMVCFactory();
 
 $learning = $component->getLearningService();
+if (in_array($argv[2] ?? '', ['inspect-approval', 'reject-approval'], true)) {
+    $fixture = json_decode(
+        file_get_contents(dirname($root) . '/learning-fixture.json'),
+        true,
+        16,
+        JSON_THROW_ON_ERROR
+    );
+    $edition = (int) $fixture['approval_edition_id'];
+    $owner = (int) $fixture['http_user_id'];
+    if ($edition < 1 || $owner < 1) {
+        throw new \RuntimeException('Approval fixtures missing.');
+    }
+    $scope = ' WHERE edition_id=' . $edition . ' AND user_id=' . $owner;
+    if ($argv[2] === 'reject-approval') {
+        $db->setQuery(
+            "UPDATE #__jlms_enrollment_requests SET status='rejected', reason='PRIVATE_APPROVAL_REASON_FOR_CI'"
+            . ', revision=revision+1' . $scope . " AND status='pending'"
+        )->execute();
+        if ($db->getAffectedRows() !== 1) {
+            throw new \RuntimeException('Exactly one pending fixture request expected.');
+        }
+    }
+    $requests = $db->setQuery('SELECT id, status, revision FROM #__jlms_enrollment_requests' . $scope)->loadAssocList();
+    $enrollments = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_enrollments' . $scope)->loadResult();
+    echo json_encode(['requests' => $requests, 'enrollments' => $enrollments], JSON_THROW_ON_ERROR) . PHP_EOL;
+    exit(0);
+}
 if (($argv[2] ?? "") === "retained") {
     $owner = (int) $db->setQuery("SELECT id FROM #__users WHERE username='cilearner'")->loadResult();
     $saved = $db
@@ -898,6 +925,50 @@ try {
 } finally {
     $db->transactionRollback();
 }
+learningExpect(
+    $model->save([
+        'id' => 0,
+        'revision' => 1,
+        'title' => 'Approval fixture',
+        'alias' => 'approval-fixture',
+        'catid' => $catid,
+        'language' => '*',
+        'catalog_access' => 1,
+        'content_access' => $learningLevel,
+        'enrollment_mode' => 'approval',
+        'presentation_description' => '<p>Approval course fixture.</p>',
+        'summary' => 'Enrollment approval fixture',
+    ]),
+    'Approval course fixture saved'
+);
+$approvalCourse = (int) $model->getState('course.id');
+$approvalVersion = $authoring->createDraft($actor, $approvalCourse, 1);
+$approvalScope = static fn(): array => [
+    'course_id' => $approvalCourse,
+    'version_id' => $approvalVersion,
+    'expected_version_revision' => (int) $db
+        ->setQuery('SELECT revision FROM #__jlms_course_versions WHERE id=' . $approvalVersion)->loadResult(),
+];
+$approvalModule = $authoring->saveModule($actor, $approvalScope() + ['id' => 0, 'title' => 'Approval module']);
+$authoring->saveLesson($actor, $approvalScope() + [
+    'id' => 0,
+    'module_id' => $approvalModule,
+    'title' => 'Approval lesson',
+    'kind' => 'text',
+    'required' => '1',
+    'body' => '<p>Approval lesson fixture.</p>',
+]);
+$publication->transition(
+    $actor,
+    $approvalCourse,
+    $approvalVersion,
+    (int) $db->setQuery('SELECT revision FROM #__jlms_courses WHERE id=' . $approvalCourse)->loadResult(),
+    $approvalScope()['expected_version_revision'],
+    (int) $publication->transitions($actor, $approvalCourse)[0]->id
+);
+$approvalEdition = (int) $db->setQuery('SELECT id FROM #__jlms_editions WHERE course_version_id=' . $approvalVersion)
+    ->loadResult();
+learningExpect($approvalEdition > 0, 'Approval default edition exists');
 file_put_contents(
     dirname($root) . "/learning-fixture.json",
     json_encode(
@@ -907,6 +978,8 @@ file_put_contents(
             "http_user_id" => (int) $httpStudent->id,
             "group_id" => $learningGroup,
             "access_level_id" => $learningLevel,
+            "approval_course_id" => $approvalCourse,
+            "approval_edition_id" => $approvalEdition,
         ],
         JSON_THROW_ON_ERROR,
     ),

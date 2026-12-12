@@ -160,6 +160,28 @@ try:
  _,second_finished=request(second_device,direct)
  expect('id="jlms-course-completed"' in second_finished and 'value="100"' in second_finished,
         'STU-03 second session observes completion without local state')
+ approval = '/index.php?option=com_jlms&view=course&id=' + str(fixture['approval_course_id'])
+ approval_url, open_course = request(student, approval)
+ stale_form = next(form for form in Page(open_course).forms if form['id'] == 'jlms-enrollment-request-form')
+ _, pending_course = request(student, urljoin(approval_url, stale_form['action']), stale_form['fields'])
+ expect('id="jlms-course-approval-pending"' in pending_course
+        and 'id="jlms-enrollment-request-form"' not in pending_course,
+        'first approval request is accepted as pending without offering a second request')
+ fixture_script = str(Path(__file__).with_name('joomla-learning.php'))
+ rejected_state = json.loads(subprocess.check_output(['php', fixture_script, str(root), 'reject-approval']))
+ _, rejected_course = request(student, approval)
+ expect('data-jlms-approval-state="rejected"' in rejected_course
+        and 'id="jlms-enrollment-request-form"' not in rejected_course
+        and 'PRIVATE_APPROVAL_REASON_FOR_CI' not in rejected_course,
+        'declined course shows the private decision state without exposing the internal reason')
+ _, stale_course = request(student, urljoin(approval_url, stale_form['action']), stale_form['fields'])
+ expect('A decision has already been made on this request.' in stale_course
+        and 'data-jlms-approval-state="rejected"' in stale_course,
+        'stale approval form returns to the course with an explanatory message')
+ state_after = json.loads(subprocess.check_output(['php', fixture_script, str(root), 'inspect-approval']))
+ expect(state_after == rejected_state and len(state_after['requests']) == 1
+        and state_after['requests'][0]['status'] == 'rejected' and state_after['enrollments'] == 0,
+        'stale submission neither mutates nor duplicates decision and creates no enrollment')
  print(json.dumps({'learning_http_checks':checks,'status':'passed','group_revocation_same_session':'passed','ownership':'passed','csrf':'passed'}))
 except Exception:
  log.flush();log.seek(0);print(log.read()[-6000:],file=sys.stderr);raise
