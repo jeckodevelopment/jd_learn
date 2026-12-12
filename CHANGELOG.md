@@ -1,3 +1,7 @@
+## 0.74.26-dev — Un solo controllo per gli attestati del corso
+
+- L’abilitazione degli attestati si imposta solo nella scheda Attestati del corso. La scheda Notifiche email mantiene la sua preferenza separata per il messaggio di attestato (#1430).
+
 ## 0.74.25-dev — Guida all’iscrizione con approvazione
 
 - L’editor del corso descrive il flusso di richiesta e approvazione già disponibile. Nessun cambio al funzionamento delle iscrizioni (#1440).
