@@ -1,3 +1,5 @@
+**#1430 / CERT-01:** in un corso di prova salvare e riaprire Attestati con Sì, No e Usa impostazione globale; verificare che Notifiche email conservi il suo selettore separato per la notifica.
+
 **#1440 / ISC-01:** in un corso nuovo aprire Accesso e pubblicazione e controllare che l’aiuto della modalità di iscrizione illustri la richiesta e la decisione amministrativa in italiano e inglese.
 
 **#1395 e #1427:** controllare notifiche e comandi di ripristino nella banca domande, nei corsi e nei percorsi con Joomla in italiano e inglese; verificare invariati i permessi e lo stato dopo il ripristino.
