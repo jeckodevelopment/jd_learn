@@ -1,4 +1,6 @@
-**JOO-04 — 0.74.39-dev:** parametri JD Learn nello spazio nativo della routine Scheduler, senza ripetere i campi di intervallo. Accettazione Joomla separata.
+**Versione sorgente corrente: 0.74.40-dev.**
+
+**JOO-04 — 0.74.38-dev:** parametri JD Learn nello spazio nativo della routine Scheduler, senza ripetere i campi di intervallo. Accettazione Joomla separata.
 
 **VID-02 / LES-03 — 0.74.37-dev:** la bozza MP4 spiega cartella privata e ffprobe prima di mostrare l’upload, con controlli server invariati. Accettazione Joomla separata.
 

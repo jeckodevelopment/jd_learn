@@ -1,0 +1,7 @@
+# Collaudo Joomla 6.2.2, JD Learn 0.74.40-dev
+
+ZIP della candidata locale, SHA-256: `3d6189f754660af52edd7fc6a92504f9bd25c279061504c69f00f1b5c1d82bc8`.
+
+## Accettazione EDGE-04: aggregato e percorso senza corsi
+
+**QA-PATH-07440-EDGE04-FULL — Superato (EDGE-04).** AC-79, Joomla 6.2.2, candidata locale 0.74.40-dev. Nel backend con categoria pubblicata, nuovo percorso di test salvato Unpublished con zero righe e ID persistente; successiva pubblicazione con zero righe riuscita. Aggiunto e salvato un corso verificando la selezione persistente; rimossa l’unica riga, salvato nuovamente senza errore e riaperto il programma con zero righe mantenendo Published. Scheda del percorso aperta da catalogo ospite e da un diverso discente sintetico solo Registered: This pathway has no required courses yet. Nessuna percentuale, nessun completamento, attestato o azione di iscrizione esposti. Disattivato il discente e riportato il percorso in Unpublished. Nessuna email inviata né accodata. Completa i casi precedenti QA-EDGE-07438-EDGE04-DENOMINATOR, QA-PATH-07418-SCR04-FULL e QA-PATH-07418-CAT03-FULL: 100/100 dà 100%; con base completa e secondo corso iscritto non iniziato o visibile ma sospeso l’aggregato è 50%; se manca l’iscrizione oppure il corso è nascosto non c’è aggregato, il titolo riservato resta anonimo e compare l’indicazione di indisponibilità dove applicabile. I percorsi non emettono attestati e l’associazione non cambia gruppi, livelli o iscrizioni. Supera il precedente rilievo QA-PATH-07438-EDGE04-EMPTY-EDITOR (#1480).
