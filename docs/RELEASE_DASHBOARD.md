@@ -13,14 +13,14 @@ La percentuale funzionale globale rigorosa resta **non determinabile** finché i
 
 | Macroarea | Peso | Sviluppo comprovato | Collaudo avviato | Accettati | Lacune | Non verificabili |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Catalogo, frontend e navigazione | 18.38% | 100.00% | 65.12% | 27.91% | 0 | 0 |
+| Catalogo, frontend e navigazione | 18.38% | 100.00% | 65.12% | 30.23% | 0 | 0 |
 | Corsi, versioni e pubblicazione | 8.55% | 100.00% | 60.00% | 20.00% | 0 | 0 |
 | Iscrizioni, lezioni e progressi | 8.12% | 92.11% | 63.16% | 26.32% | 0 | 4 |
 | Provider e fruizione video | 7.69% | 86.11% | 22.22% | 5.56% | 0 | 9 |
-| Materiali, quiz e attestati | 7.26% | 97.06% | 64.71% | 5.88% | 0 | 1 |
+| Materiali, quiz e attestati | 7.26% | 97.06% | 64.71% | 11.76% | 0 | 1 |
 | Email e notifiche | 5.56% | 96.15% | 38.46% | 0.00% | 0 | 1 |
 | Joomla, ACL e configurazione | 16.24% | 100.00% | 47.37% | 5.26% | 0 | 0 |
-| Privacy, sicurezza e compatibilità | 21.79% | 99.78% | 11.76% | 7.84% | 0 | 1 |
+| Privacy, sicurezza e compatibilità | 21.79% | 99.78% | 11.76% | 9.80% | 0 | 1 |
 | Packaging, documentazione e reporting | 6.41% | 88.33% | 33.33% | 0.00% | 5 | 3 |
 
 I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il delta per macroarea richiede una baseline storica calcolata con la stessa metodologia; le vecchie stime non sono confrontabili.
@@ -28,8 +28,8 @@ I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il del
 ## Collaudo manuale Joomla
 
 **43.16%** — requisiti con almeno un esito registrato (101/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **71**
-- Superato integralmente: **29** (12.39% del perimetro)
+- Parziale / avviato: **68**
+- Superato integralmente: **32** (13.68% del perimetro)
 - Fallito: **1**
 - Non eseguito: **133**
 

@@ -115,7 +115,7 @@ class Reconciliation(unittest.TestCase):
   self.check()
  def test_scr05_07_13_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
-  for requirement, expected, manual in [('SCR-05', 5, 'Parziale'),
+  for requirement, expected, manual in [('SCR-05', 5, 'Superata'),
                                          ('SCR-07', 6, 'Parziale'),
                                          ('SCR-13', 4, 'Parziale')]:
    with self.subTest(requirement=requirement):
@@ -128,7 +128,11 @@ class Reconciliation(unittest.TestCase):
     self.assertEqual(row['Accettazione Joomla'], manual)
     if requirement == 'SCR-05':
      self.assertIn('QA-SCR-07418-MY-COURSES', row['Evidenza accettazione Joomla'])
-    self.assertEqual(row['Criteri completi superati'], 'No')
+     self.assertIn('QA-SCR-07438-SCR05-FULL', row['Evidenza accettazione Joomla'])
+     evidence = json.loads((ROOT / 'docs/IMPLEMENTATION_EVIDENCE.json').read_text())['full_requirement_acceptance']['SCR-05']
+     self.assertEqual(evidence['evidence_case'], 'QA-SCR-07438-SCR05-FULL')
+     self.assertEqual(set(evidence['criteria']), {unit['id'] for unit in units})
+    self.assertEqual(row['Criteri completi superati'], 'Sì' if requirement == 'SCR-05' else 'No')
   self.check()
  def test_scr15_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
