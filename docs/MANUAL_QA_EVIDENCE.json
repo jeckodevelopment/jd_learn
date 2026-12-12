@@ -2641,6 +2641,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#smart-search-distingue-corso-interamente-pubblico-e-sola-promozione-pubblica",
       "evidence_note": "Joomla 6.2.2: il plugin Finder è attivo. Con pagina promozionale Public e fruizione Public, il corso appare nell’indice anche con data di pubblicazione automatica già raggiunta; ripristinando fruizione Registered il corso sparisce immediatamente e l’articolo pubblico di controllo resta. Il catalogo JD Learn conserva la scheda promozionale pubblica. Coerente con il filtro intenzionale del plugin Finder per corsi interamente pubblici; non prova due lingue o rimozione permanente e non decide la policy di Tagged Items (#1479)."
+    },
+    {
+      "id": "QA-LCM-07438-COURSE-PURGE-EMPTY",
+      "requirement_ids": [
+        "LCM-02"
+      ],
+      "title": "Cancellazione della sola bozza senza dipendenze",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-12",
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#cancellazione-della-sola-bozza-senza-dipendenze",
+      "evidence_note": "Su Joomla 6.2.2, nuova bozza sintetica senza programma, iscrizioni o associazioni. Dopo il cestino il riepilogo di eliminazione mostra zero versioni, edizioni, iscrizioni, docenti, percorsi, operazioni, notifiche, campagne e associazioni. La conferma esplicita elimina la sola bozza: non è più nel cestino. Il corso di controllo con storico non è stato eliminato."
+    },
+    {
+      "id": "QA-LCM-07438-COURSE-MIXED-ACL",
+      "requirement_ids": [
+        "LCM-02"
+      ],
+      "title": "Cestinazione e ripristino massivi, con controllo ACL",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-12",
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#cestinazione-e-ripristino-massivi-con-controllo-acl",
+      "evidence_note": "L’amministratore seleziona due soli corsi sintetici, uno pubblicato con iscrizioni sulle versioni V1 e V2, uno in bozza. Trash li porta entrambi nel cestino; Restore in blocco li rende entrambi Unpublished. Dopo la ripubblicazione esplicita della stessa V2 e riapertura di ammissioni ed erogazione, entrambe le iscrizioni conservano ID, versione e avanzamento. Il revisore può consultare e selezionare le righe, ma senza Edit State e Delete non dispone di Trash/Archive né di Restore; il riepilogo di eliminazione non è offerto e il relativo URL amministrativo risponde JERROR_ALERTNOAUTHOR. Regole originarie ripristinate e account bloccato. Nessuna notifica in coda."
+    },
+    {
+      "id": "QA-LCM-07438-LCM02-FULL",
+      "requirement_ids": [
+        "LCM-02"
+      ],
+      "title": "Accettazione LCM-02 nel perimetro 1.0.0",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-12",
+      "build": {
+        "version": "0.74.38-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
+        "pr": 1475,
+        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.38_2026-12-12.md#accettazione-lcm-02-nel-perimetro-100",
+      "evidence_note": "QA-LCM-07418-COURSE-TRASH e QA-EDGE-07438-COURSE-RESTORE attestano toolbar e filtri, blocco con dipendenze, tutela di storico e progresso, ripristino senza riapertura automatica. QA-LCM-07438-COURSE-PURGE-EMPTY dimostra il controllo positivo di eliminazione della sola bozza priva di legami. QA-LCM-07438-COURSE-MIXED-ACL chiude transizione massiva di due stati iniziali e separazione delle azioni consentite per i due ruoli. Non estende l’accettazione al lifecycle di altri tipi di entità."
     }
   ]
 }

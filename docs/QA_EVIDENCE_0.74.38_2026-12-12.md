@@ -69,3 +69,15 @@ Istanza di prova Joomla 6.2.2, pacchetto della PR #1475. Dati sintetici; invio e
 ## Smart Search distingue corso interamente pubblico e sola promozione pubblica
 
 **QA-CORE-07438-FINDER-ACCESS-LEVELS — Superato (CORE-14).** Joomla 6.2.2: il plugin Finder è attivo. Con pagina promozionale Public e fruizione Public, il corso appare nell’indice anche con data di pubblicazione automatica già raggiunta; ripristinando fruizione Registered il corso sparisce immediatamente e l’articolo pubblico di controllo resta. Il catalogo JD Learn conserva la scheda promozionale pubblica. Coerente con il filtro intenzionale del plugin Finder per corsi interamente pubblici; non prova due lingue o rimozione permanente e non decide la policy di Tagged Items (#1479).
+
+## Cancellazione della sola bozza senza dipendenze
+
+**QA-LCM-07438-COURSE-PURGE-EMPTY — Superato (LCM-02).** Su Joomla 6.2.2, nuova bozza sintetica senza programma, iscrizioni o associazioni. Dopo il cestino il riepilogo di eliminazione mostra zero versioni, edizioni, iscrizioni, docenti, percorsi, operazioni, notifiche, campagne e associazioni. La conferma esplicita elimina la sola bozza: non è più nel cestino. Il corso di controllo con storico non è stato eliminato.
+
+## Cestinazione e ripristino massivi, con controllo ACL
+
+**QA-LCM-07438-COURSE-MIXED-ACL — Superato (LCM-02).** L’amministratore seleziona due soli corsi sintetici, uno pubblicato con iscrizioni sulle versioni V1 e V2, uno in bozza. Trash li porta entrambi nel cestino; Restore in blocco li rende entrambi Unpublished. Dopo la ripubblicazione esplicita della stessa V2 e riapertura di ammissioni ed erogazione, entrambe le iscrizioni conservano ID, versione e avanzamento. Il revisore può consultare e selezionare le righe, ma senza Edit State e Delete non dispone di Trash/Archive né di Restore; il riepilogo di eliminazione non è offerto e il relativo URL amministrativo risponde JERROR_ALERTNOAUTHOR. Regole originarie ripristinate e account bloccato. Nessuna notifica in coda.
+
+## Accettazione LCM-02 nel perimetro 1.0.0
+
+**QA-LCM-07438-LCM02-FULL — Superato (LCM-02).** QA-LCM-07418-COURSE-TRASH e QA-EDGE-07438-COURSE-RESTORE attestano toolbar e filtri, blocco con dipendenze, tutela di storico e progresso, ripristino senza riapertura automatica. QA-LCM-07438-COURSE-PURGE-EMPTY dimostra il controllo positivo di eliminazione della sola bozza priva di legami. QA-LCM-07438-COURSE-MIXED-ACL chiude transizione massiva di due stati iniziali e separazione delle azioni consentite per i due ruoli. Non estende l’accettazione al lifecycle di altri tipi di entità.
