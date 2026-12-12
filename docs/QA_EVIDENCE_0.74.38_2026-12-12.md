@@ -81,3 +81,23 @@ Istanza di prova Joomla 6.2.2, pacchetto della PR #1475. Dati sintetici; invio e
 ## Accettazione LCM-02 nel perimetro 1.0.0
 
 **QA-LCM-07438-LCM02-FULL — Superato (LCM-02).** QA-LCM-07418-COURSE-TRASH e QA-EDGE-07438-COURSE-RESTORE attestano toolbar e filtri, blocco con dipendenze, tutela di storico e progresso, ripristino senza riapertura automatica. QA-LCM-07438-COURSE-PURGE-EMPTY dimostra il controllo positivo di eliminazione della sola bozza priva di legami. QA-LCM-07438-COURSE-MIXED-ACL chiude transizione massiva di due stati iniziali e separazione delle azioni consentite per i due ruoli. Non estende l’accettazione al lifecycle di altri tipi di entità.
+
+## Ricerca Finder IT/EN e ritiro dall’indice
+
+**QA-CORE-07438-FINDER-LANG-RETIRE — Superato (CORE-14).** Joomla 6.2.2, Finder e filtro multilingue nativo attivi, voci di ricerca e lingue contenuto en-GB e it-IT distinte. Da ospite, la ricerca in inglese restituisce il solo corso inglese e non trova quello italiano; in italiano accade il contrario. Cambiando in inglese la lingua del corso italiano pubblicato, il risultato scompare immediatamente in italiano e compare in inglese senza reindicizzazione. Ripristinando it-IT torna nella ricerca italiana; il cestino lo toglie subito sia dal frontend italiano, sia dall’elenco Indexed Content, mentre il corso inglese resta nell’indice. Ripristinati lingua e accesso del corso di controllo e stato del plugin multilingue. Non è stato eseguito il purge del corso pubblicato.
+
+## Accettazione CORE-14 nel perimetro 1.0.0
+
+**QA-CORE-07438-CORE14-FULL — Superato (CORE-14).** AC-41 e AC-69: QA-CORE-07418-FINDER-ACCESS dimostra comparsa del corso pubblico, rimozione con fruizione riservata o categoria non pubblicata e ricostruzione dell’indice. QA-CORE-07438-FINDER-ACCESS-LEVELS ripete la separazione su 0.74.38-dev con data iniziale automatica; l’articolo pubblico di controllo resta. QA-CORE-07438-FINDER-LANG-RETIRE completa cambi di lingua, separazione reale IT/EN e ritiro dall’indice via cestino. Il caso AC-69 richiede ritiro dall’indice, non eliminazione fisica di un corso pubblicato con storico. Non estende l’accettazione a Tagged Items o ad altri requisiti di AC-41.
+
+## Registro iscritti: delega e azioni singole
+
+**QA-SCR-07438-ROSTER-DELEGATION — Superato (SCR-14, REP-02).** Joomla 6.2.2, revisore sintetico con Manage enrolments solo sul corso A. A apre il registro con le righe V1 e V2, percentuali e date; il corso B (registro aperto dall’amministratore) risponde 403 allo stesso revisore. Ammissione singola con anteprima, motivo e conferma crea una sola riga V2 Not started 0% con date di attività assenti; l’account era e resta solo Registered. Sospensione e riattivazione della singola iscrizione di controllo sono registrate con motivazione e autore; l’altra riga non cambia. Delega ripristinata, account sintetici bloccati, coda email vuota. Nessuna accettazione integrale dei report o della paginazione.
+
+## Link di paginazione del registro iscritti
+
+**QA-SCR-07438-ROSTER-PAGINATION — Non superato (SCR-14).** Con tre iscrizioni sintetiche e limite Joomla impostato a una riga, clic su Go to page 2 lascia selezionata Page 1 e mostra la stessa riga. L’URL termina con #. Il controllo positivo con offset pagina 2 restituisce la seconda riga e marca Page 2; un nuovo filtro per discente restituisce la sola riga attesa. Tracciato in #1484; SCR-14 rimane parziale.
+
+## Directory categorie: conteggio e segnaposto senza copertina
+
+**QA-UI-07438-CATEGORY-COUNT-FALLBACK — Superato (UI-20).** Joomla 6.2.2, ospite. In Course categories il conteggio della categoria pubblica passa da uno a zero quando la pagina promozionale dell’unico corso viene limitata a Registered; ripristinando Public torna a uno. La categoria non scompare. Una categoria sintetica salvata dopo aver inserito un percorso immagine locale inesistente mostra il segnaposto compatto e nessun elemento immagine. Non attesta un percorso valido cancellato dopo il salvataggio, secondo template indipendente o altri viewport.
