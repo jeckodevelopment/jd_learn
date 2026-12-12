@@ -4054,6 +4054,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.41_2026-12-12.md#guide-contestuali-nelle-viste-amministrative",
       "evidence_note": "Per 27 viste effettive, il comando Aiuto/Help punta al file locale della lingua attiva e ogni file apre il capitolo ancorato corretto del manuale, con titolo e impostazione linguistica coerenti, in italiano e inglese. Apertura effettiva da tastiera confermata per il pannello principale e i materiali (inglese), con clic sul capitolo per i materiali. Le altre destinazioni sono state osservate dal comando reale e aperte nel browser. Editor chiusi senza modifiche e preferenza amministrativa ripristinata a Usa predefinito. Nessuna email inviata o accodata. Le viste secondarie sono state aperte dai collegamenti del corso, registro iscritti, banca domande e attestati; verificati anche anteprima di annuncio e compositore di messaggi senza conferma o invio. Editor quiz collaudato su una bozza sintetica di lavoro, lasciata non pubblicata; la versione pubblicata e le iscrizioni non sono state modificate. Verificati anche la guida dei tempi aggiuntivi e il riepilogo dei tentativi di un quiz pubblicato, senza variare durate o tentativi. Viste: dashboard, courses, pathways, teachers, questionbank, certificates, mailqueue, mailvariables, categoryreassignment, course, curriculum, enrollments, pathway, teacher, materials, manualenrollment, enrollmentstate, enrollmentmigration, coursepreview, certificate, question, courseannouncement, courseoperations, coursemessage, quiz, quiztime, quizreview. Restano publicationreview e quizextend, il test da tastiera con un operatore delegato, lettore di schermo, viewport mobile e verifica dopo upgrade."
+    },
+    {
+      "id": "QA-LCM-07441-PATHWAY-CONSERVATIVE-RESTORE",
+      "requirement_ids": [
+        "LCM-03"
+      ],
+      "title": "Ripristino conservativo di un percorso sintetico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-12",
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49034723496/artifacts/16642049877",
+        "pr": 1522,
+        "commit": "4dbfee801b5b332d0f4e5b229804537f9f17bb38"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.41_2026-12-12.md#ripristino-conservativo-di-un-percorso-sintetico",
+      "evidence_note": "Su Joomla 6.2.2/JD Learn 0.74.41-dev, creato dal pannello un nuovo percorso sintetico senza corsi, non pubblicato. Cestinato da selezione singola, reso visibile dal filtro Cestinati e ripristinato a Non pubblicato. Poi associato un corso sintetico esistente, archiviato, cestinato e ripristinato: lo stato torna Non pubblicato e l’associazione è ancora selezionata nell’editor. Rimossa la sola relazione aggiunta per la prova: il percorso resta vuoto e non pubblicato. Nell’elenco corsi 34 righe prima e dopo, con i primi cinque record identici. Nessuna cancellazione definitiva eseguita: la conferma del comando indica che opera sul percorso selezionato e vuoto, ma non riepiloga titolo o dipendenze. Da collaudare: purga singola effettiva di un percorso vuoto, blocco su dipendenze dichiarate, ruoli e annullamento atomico su selezioni miste, integrità dopo upgrade. Il controllo finale è un campione di elenco, non una verifica completa dello storico o dei permessi."
     }
   ]
 }
