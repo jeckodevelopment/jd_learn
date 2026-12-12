@@ -1,3 +1,5 @@
+**CERT-01 — 0.74.26-dev:** il modulo corso presenta un solo selettore per l’abilitazione degli attestati. Le preferenze email restano separate; nessuna modifica a valori globali, dati o accettazione Joomla.
+
 **ISC-01 — 0.74.25-dev:** la descrizione della modalità Richiesta con approvazione nell’editor del corso riflette il flusso disponibile in italiano e inglese. Nessuna modifica ad accessi o iscrizioni; accettazione Joomla separata.
 
 **QUI-02, LCM-02 e LCM-03 — 0.74.24-dev:** conferme di cestinazione/ripristino della banca domande e comandi di ripristino tradotti nel backend. Nessuna modifica alle transizioni o ai permessi; accettazione Joomla separata.
