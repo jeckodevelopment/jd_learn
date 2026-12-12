@@ -65,7 +65,7 @@ final class HtmlView extends BaseHtmlView
             }
             if ($actor->authorise('core.edit.state', 'com_jlms')) {
                 if ((string) $this->state->get('filter.published') === '-2') {
-                    ToolbarHelper::custom('course.restore', 'refresh', 'refresh', 'JTOOLBAR_RESTORE', true);
+                    ToolbarHelper::custom('course.restore', 'refresh', 'refresh', 'COM_JLMS_RESTORE', true);
                     // Permanent deletion requires a per-course impact preview.
                 } else {
                     ToolbarHelper::trash('course.trash');
