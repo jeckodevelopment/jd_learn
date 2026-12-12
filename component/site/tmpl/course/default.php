@@ -172,7 +172,7 @@ if ($teacherImage !== '') : ?>
                                                               <?php elseif ($this->pendingApproval) : ?>
   <p id="jlms-course-approval-pending"><?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
                                                               <?php elseif ($this->approvalStatus === 'rejected') : ?>
-  <p id="jlms-course-approval-rejected"><?= Text::_('COM_JLMS_COURSE_APPROVAL_REJECTED') ?></p>
+  <p data-jlms-approval-state="rejected"><?= Text::_('COM_JLMS_COURSE_APPROVAL_REJECTED') ?></p>
                                                               <?php elseif ($this->approvalStatus === 'approved') : ?>
   <p><?= Text::_('COM_JLMS_ENROLLMENT_REQUEST_ALREADY_DECIDED') ?></p>
                                                               <?php elseif ($canAutoStart) : ?>
