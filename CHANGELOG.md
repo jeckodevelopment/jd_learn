@@ -1,3 +1,7 @@
+## 0.74.39-dev — Paginazione del registro iscritti
+
+- I comandi di paginazione Joomla inviano il form dei filtri del registro, conservando corso, filtri e ordinamento (#1484).
+
 ## 0.74.38-dev — Intervallo dei task Scheduler
 
 - I task JD Learn conservano un solo campo nativo per l’intervallo in minuti. Il limite di lotto resta separato; nessun task esistente cambia stato o pianificazione (#1392).

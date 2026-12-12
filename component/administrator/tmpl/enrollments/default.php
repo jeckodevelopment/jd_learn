@@ -71,9 +71,11 @@ $sortAria = function (string $field): string {
   </table></div>
  </section>
  <?php endif; ?>
- <form id="jlms-roster-filters"
+ <form id="adminForm"
+    name="adminForm"
     method="get"
     action="<?= Route::_('index.php?option=com_jlms&view=enrollments&id=' . (int) $this->course->id) ?>">
+  <div id="jlms-roster-filters">
   <div class="row">
    <div class="col-md-6">
     <label for="jlms-roster-version-search"><?= Text::_('COM_JLMS_ROSTER_VERSION_OPTIONS_SEARCH') ?></label>
@@ -106,9 +108,11 @@ $sortAria = function (string $field): string {
     value="<?= (int) $this->course->id ?>"><input type="hidden"
     name="limitstart"
     value="0">
+  <input type="hidden" name="limit" value="<?= (int) $this->pagination->limit ?>">
   <input type="hidden" name="filter[ordering]" value="<?= $this->escape($this->rosterOrdering) ?>">
   <input type="hidden" name="filter[direction]" value="<?= $this->escape($this->rosterDirection) ?>">
   <button type="submit" class="btn btn-primary"><?= Text::_('COM_JLMS_ROSTER_FILTER') ?></button>
+  </div>
  </form>
  <p id="jlms-roster-total"><?= Text::_('COM_JLMS_ROSTER_TOTAL') ?>: <?= (int) $this->pagination->total ?></p>
  <div class="table-responsive"><table id="jlms-roster-table" class="table">

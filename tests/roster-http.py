@@ -16,7 +16,7 @@ class Page(HTMLParser):
   a=dict(attrs)
   if 'id'in a:self.ids.append(a['id'])
   if tag=='a'and'href'in a:self.links.append(a)
-  if tag=='form':self.form={'id':a.get('id',''),'action':a.get('action',''),'fields':{}};self.forms.append(self.form)
+  if tag=='form':self.form={'id':a.get('id',''),'name':a.get('name',''),'method':a.get('method',''),'action':a.get('action',''),'fields':{}};self.forms.append(self.form)
   if tag=='input'and self.form is not None and'name'in a:self.form['fields'][a['name']]=a.get('value','')
  def handle_endtag(self,tag):
   if tag=='form':self.form=None
@@ -52,6 +52,13 @@ try:
  _,html,headers=request(admin,roster+'&limitstart=0')
  p=Page(html)
  expect('jlms-roster-table'in p.ids and'jlms-roster-filters'in p.ids,'native roster rendered')
+ forms=[form for form in p.forms if form['id']=='adminForm' or form['name']=='adminForm']
+ expect(len(forms)==1,'native administrator pagination has a single form target')
+ native=forms[0]
+ expect(native['id']==native['name']=='adminForm' and native['method'].lower()=='get',
+  'Joomla pagination can find the read-only roster form by both ID and name')
+ expect(all(native['fields'].get(k)==v for k,v in dict(option='com_jlms',view='enrollments',id=str(f['course']),limitstart='0').items()),
+  'native pagination submits its own offset field and preserves course context')
  expect('name="filter[search]"'in html,'native learner search control rendered')
  expect('data-roster-option-search="filter_version"'in html and 'id="filter_version"' in html,'course version filter has a linked searchable control')
  expect('data-roster-option-search="filter_user"'in html and 'id="filter_user"' in html,'enrolled user filter has a linked searchable control')
@@ -74,6 +81,10 @@ try:
  expect(len(owned)==len(set(owned)),'unique JD Learn roster and filter IDs')
  _,second,_=request(admin,roster+'&limit=20&limitstart=20')
  expect(len(enrollments(second))==f['total']-20,'native second page')
+ _,small,_=request(admin,roster+'&limit=1&limitstart=0')
+ small_form=next(form for form in Page(small).forms if form['id']=='adminForm')
+ expect(small_form['fields'].get('limit')=='1' and len(enrollments(small))==1,
+  'native pagination preserves a non-default list size from the rendered form')
  _,beyond_last,_=request(admin,roster+'&limit=20&limitstart=100')
  expect(enrollments(beyond_last)==enrollments(second),'out-of-range roster pagination returns the last valid page')
  _,empty_beyond,_=request(admin,roster+'&limitstart=100&'+urlencode({'filter[user]':'2147483647'}))
