@@ -1,3 +1,5 @@
+**#1428 / LCM-02:** spostare un corso pubblicato nel cestino, ripristinarlo come non pubblicato, quindi usare Pubblica sul programma corrente. Verificare che non nasca una nuova versione e che i due accessi rimangano chiusi.
+
 **#1426 / AUT-04:** modificare il titolo di un corso pubblicato, aprire lo storico, ripristinare il titolo precedente e verificare che la versione didattica e lo stato di pubblicazione restino invariati.
 
 **#1425 / CORE-14:** pubblicare un corso pubblico con inizio già raggiunto e senza fine, ricostruire l’indice Smart Search e cercarlo come ospite. Verificare che un corso futuro o riservato non compaia.
