@@ -21,10 +21,7 @@ final class CourseteachersField extends \Joomla\CMS\Form\Field\ListField
         }
 
         // An empty multiple select is not submitted by the browser.
-        // Send one empty value before the select so deselecting all teachers is explicit.
-        $name = htmlspecialchars($this->name, ENT_QUOTES, 'UTF-8');
-
-        return '<input type="hidden" name="' . $name . '" value="">' . $input;
+        return $this->form->renderField('teacher_ids_present') . $input;
     }
 
     protected function getOptions()
