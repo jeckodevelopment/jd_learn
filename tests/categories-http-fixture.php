@@ -30,6 +30,9 @@ if ($mode === 'enable') {
     $q->execute([$s['enabled'],$s['params']]);
     $q = $pdo->prepare('UPDATE joomla_categories SET access=1 WHERE id IN (?,?)');
     $q->execute([$f['en'],$f['it']]);
+} elseif (in_array($mode, ['public_course', 'restricted_course'], true)) {
+    $q = $pdo->prepare('UPDATE joomla_jlms_courses SET content_access=? WHERE id=?');
+    $q->execute([$mode === 'public_course' ? 1 : 2, $f['course']]);
 } elseif (in_array($mode, ['hide_parent','restore_parent','hide_target','restore_target'], true)) {
     $id = str_ends_with($mode, 'parent') ? $f['en'] : $f['it'];
     $access = str_starts_with($mode, 'hide') ? 2 : 1;
