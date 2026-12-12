@@ -875,6 +875,9 @@ try:
  def pathway_admin_filter(state):
   _,listing=get('/administrator/index.php?option=com_jlms&view=pathways&'+urlencode({'filter[pathway_state]':state}))
   expect('id="jlms-admin-pathways"' in listing,'Pathway state filter renders the native list')
+  if state=='trashed':
+   expect('pathway.restore' in listing and re.search(r'>\s*Restore\s*<',listing) and 'JTOOLBAR_RESTORE' not in listing,
+          'Trashed pathways show a translated restore action in the native toolbar')
   return 'CI learning pathway' in listing
  expect(pathway_admin_filter('published'),'Published pathway appears in published state filter')
  expect(not pathway_admin_filter('unpublished'),'Published pathway is excluded from unpublished state filter')
