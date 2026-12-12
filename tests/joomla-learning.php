@@ -14,7 +14,11 @@ if (!$root || getenv("JLMS_TEST_DISPOSABLE") !== "1") {
 // Set fixture plugin state before Joomla caches its enabled-plugin list.
 // Retained checks must not alter state. Workers inherit the parent's committed setup;
 // rewriting extension settings concurrently can deadlock before the test barrier.
-if (!in_array($argv[2] ?? "", ["retained", "worker", "start-worker", "close-admissions", "reopen-admissions"], true)) {
+$nonFixtureModes = [
+    'retained', 'worker', 'start-worker', 'close-admissions', 'reopen-admissions',
+    'suspend-delivery', 'restore-delivery',
+];
+if (!in_array($argv[2] ?? '', $nonFixtureModes, true)) {
     $fixtureDb = new \PDO(getenv("JLMS_TEST_DSN"), getenv("JLMS_TEST_USER"), getenv("JLMS_TEST_PASSWORD"), [
         \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
     ]);
@@ -75,6 +79,24 @@ $component = $app->bootComponent("com_jlms");
 $factory = $component->getMVCFactory();
 
 $learning = $component->getLearningService();
+if (in_array($argv[2] ?? '', ['suspend-delivery', 'restore-delivery'], true)) {
+    $fixture = json_decode(
+        file_get_contents(dirname($root) . '/learning-fixture.json'),
+        true,
+        flags: JSON_THROW_ON_ERROR
+    );
+    $courseId = (int) $fixture['course_id'];
+    if ($courseId < 1) {
+        throw new \RuntimeException('Course delivery fixture missing.');
+    }
+    $courseUpdate = (object) [
+        'id' => $courseId,
+        'delivery_enabled' => $argv[2] === 'restore-delivery' ? 1 : 0,
+    ];
+    $db->updateObject('#__jlms_courses', $courseUpdate, 'id');
+    exit(0);
+}
+
 if (in_array($argv[2] ?? '', ['close-admissions', 'reopen-admissions'], true)) {
     $fixture = json_decode(
         file_get_contents(dirname($root) . '/learning-fixture.json'),

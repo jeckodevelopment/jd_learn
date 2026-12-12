@@ -1,3 +1,7 @@
+## 0.74.29-dev — Aula sospesa nei corsi del discente
+
+- I miei corsi non propone Ripassa, Inizia o Riprendi quando è sospesa l’erogazione. Stato di completamento e progressi restano consultabili; alla riattivazione il collegamento torna disponibile (#1422).
+
 ## 0.74.28-dev — Pulsanti di iscrizione con ammissioni chiuse
 
 - La scheda mostra lo stato delle ammissioni al posto del pulsante di iscrizione. L’invio da una scheda non aggiornata torna al corso senza avviare né richiedere un’iscrizione. Gli iscritti possono proseguire (#1423).

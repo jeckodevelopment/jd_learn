@@ -153,6 +153,7 @@ final class DashboardService
             'unavailable' => 'COM_JLMS_DASHBOARD_NEXT_UNAVAILABLE',
             'access' => 'COM_JLMS_DASHBOARD_NEXT_ACCESS',
             'suspended' => 'COM_JLMS_DASHBOARD_NEXT_SUSPENDED',
+            'delivery_suspended' => 'COM_JLMS_DASHBOARD_NEXT_DELIVERY_SUSPENDED',
             'expired' => 'COM_JLMS_DASHBOARD_NEXT_EXPIRED',
             'cancelled' => 'COM_JLMS_DASHBOARD_NEXT_CANCELLED',
             'pending' => 'COM_JLMS_DASHBOARD_NEXT_PENDING',
@@ -221,6 +222,8 @@ final class DashboardService
                 ], true) ? $row->status : 'pending';
             } elseif ($row->version_status !== 'published' || $row->edition_status !== 'open') {
                 $reason = 'unavailable';
+            } elseif (!(int) $visible[$tag][(int) $row->course_id]->delivery_enabled) {
+                $reason = 'delivery_suspended';
             } else {
                 if ($rules === null) {
                     $reason = 'unavailable';
