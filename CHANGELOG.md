@@ -1,3 +1,7 @@
+## 0.74.36-dev — Durata coerente nel catalogo
+
+- Filtro, ordine e scheda usano la durata della versione pubblicata. Una modifica editoriale non pubblicata non sposta il corso in un’altra fascia (#1432).
+
 ## 0.74.35-dev — Selezione della preassegnazione
 
 - La casella nativa invia il consenso esplicito alla preassegnazione e apre l’anteprima per il discente senza il livello corrente. Non modifica gruppi, livelli o accesso alla fruizione (#1431).
