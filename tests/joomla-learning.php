@@ -14,7 +14,7 @@ if (!$root || getenv("JLMS_TEST_DISPOSABLE") !== "1") {
 // Set fixture plugin state before Joomla caches its enabled-plugin list.
 // Retained checks must not alter state. Workers inherit the parent's committed setup;
 // rewriting extension settings concurrently can deadlock before the test barrier.
-if (!in_array($argv[2] ?? "", ["retained", "worker", "start-worker"], true)) {
+if (!in_array($argv[2] ?? "", ["retained", "worker", "start-worker", "close-admissions", "reopen-admissions"], true)) {
     $fixtureDb = new \PDO(getenv("JLMS_TEST_DSN"), getenv("JLMS_TEST_USER"), getenv("JLMS_TEST_PASSWORD"), [
         \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
     ]);
@@ -75,6 +75,33 @@ $component = $app->bootComponent("com_jlms");
 $factory = $component->getMVCFactory();
 
 $learning = $component->getLearningService();
+if (in_array($argv[2] ?? '', ['close-admissions', 'reopen-admissions'], true)) {
+    $fixture = json_decode(
+        file_get_contents(dirname($root) . '/learning-fixture.json'),
+        true,
+        16,
+        JSON_THROW_ON_ERROR
+    );
+    $key = ($argv[3] ?? '') === 'approval' ? 'approval_course_id' : 'course_id';
+    $courseId = (int) $fixture[$key];
+    $owner = (int) $fixture['http_user_id'];
+    if ($courseId < 1 || $owner < 1) {
+        throw new \RuntimeException('Admission fixtures missing.');
+    }
+    $db->updateObject('#__jlms_courses', (object) [
+        'id' => $courseId,
+        'admissions_open' => $argv[2] === 'reopen-admissions' ? 1 : 0,
+    ], 'id');
+    $scope = ' WHERE course_id=' . $courseId . ' AND user_id=' . $owner;
+    $enrollments = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_enrollments' . $scope)->loadResult();
+    $requests = (int) $db->setQuery(
+        'SELECT COUNT(*) FROM #__jlms_enrollment_requests AS r'
+        . ' INNER JOIN #__jlms_editions AS e ON e.id=r.edition_id'
+        . ' WHERE e.course_id=' . $courseId . ' AND r.user_id=' . $owner
+    )->loadResult();
+    echo json_encode(['enrollments' => $enrollments, 'requests' => $requests], JSON_THROW_ON_ERROR) . PHP_EOL;
+    exit(0);
+}
 if (in_array($argv[2] ?? '', ['inspect-approval', 'reject-approval'], true)) {
     $fixture = json_decode(
         file_get_contents(dirname($root) . '/learning-fixture.json'),
