@@ -119,7 +119,7 @@ $categoryOptionLabel = Text::_('JOPTION_SELECT_CATEGORY');
     value="<?= (int)$row->state === -2 ? 'questionbank.restore' : 'questionbank.trash' ?>"><input type="hidden"
     name="id"
     value="<?= $id ?>"><?= HTMLHelper::_('form.token') ?><button class="btn btn-sm btn-secondary"
-    type="submit"><?= Text::_((int)$row->state === -2 ? 'JTOOLBAR_RESTORE' : 'JTOOLBAR_TRASH') ?></button></form><?php
+    type="submit"><?= Text::_((int)$row->state === -2 ? 'COM_JLMS_RESTORE' : 'JTOOLBAR_TRASH') ?></button></form><?php
             endif; ?>
             <?php if ($row->can_delete && (int)$row->state === -2) :
                 $deleteLabel = Text::_('JTOOLBAR_DELETE');
