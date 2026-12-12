@@ -369,9 +369,7 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
         // behaviour; ensure it is registered before AdminModel makes its Table.
         $tagsSubmitted = (int) ($data['id'] ?? 0) > 0
             && in_array($data['tags_present'] ?? null, [1, '1'], true);
-        if (isset($data['tags']) || $tagsSubmitted) {
-            \Joomla\CMS\Plugin\PluginHelper::importPlugin('behaviour', 'taggable');
-        }
+        \Joomla\CMS\Plugin\PluginHelper::importPlugin('behaviour', 'taggable');
         $db = $this->getDatabase();
         $this->associationWrite = false;
         $allowed = ['id', 'title', 'alias', 'catid', 'language', 'catalog_access', 'content_access'
@@ -473,8 +471,11 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
                     );
             }
             $this->validateAssociations($data, $user, $id, $record);
-            if ($tagsSubmitted) {
-                $data['tags'] ??= [];
+            if ($record && !isset($data['tags'])) {
+                // Joomla treats an absent tag array as empty during table storage.
+                // Only an editor that actually showed the selector may clear it by omission.
+                $tagIds = $tagsSubmitted ? '' : (new \Joomla\CMS\Helper\TagsHelper())->getTagIds($id, $this->typeAlias);
+                $data['tags'] = $tagIds ? array_map('intval', explode(',', $tagIds)) : [];
             }
             $teachers = null;
             if ($record && in_array($data['teacher_ids_present'] ?? null, [1, '1'], true)) {
