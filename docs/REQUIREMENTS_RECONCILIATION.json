@@ -15,8 +15,8 @@
       "Fase 2": 35
     },
     "Accettazione Joomla": {
-      "Parziale": 71,
-      "Superata": 29,
+      "Parziale": 68,
+      "Superata": 32,
       "Fallita": 1,
       "Non eseguita": 168
     },
@@ -32,11 +32,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 101,
       "requirements_not_run": 133,
-      "requirements_partial": 71,
-      "requirements_passed": 29,
+      "requirements_partial": 68,
+      "requirements_passed": 32,
       "requirements_failed": 1,
       "coverage_percent": 43.16,
-      "fully_accepted_percent": 12.39
+      "fully_accepted_percent": 13.68
     },
     "macroareas": [
       {
@@ -46,7 +46,7 @@
         "weight_percent": 18.38,
         "development_evidence_floor_percent": 100.0,
         "manual_acceptance_coverage_percent": 65.12,
-        "manual_fully_accepted_percent": 27.91,
+        "manual_fully_accepted_percent": 30.23,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
         "unassessed_criteria": 0
@@ -94,7 +94,7 @@
         "weight_percent": 7.26,
         "development_evidence_floor_percent": 97.06,
         "manual_acceptance_coverage_percent": 64.71,
-        "manual_fully_accepted_percent": 5.88,
+        "manual_fully_accepted_percent": 11.76,
         "missing_criteria": 0,
         "unverifiable_criteria": 1,
         "unassessed_criteria": 0
@@ -130,7 +130,7 @@
         "weight_percent": 21.79,
         "development_evidence_floor_percent": 99.78,
         "manual_acceptance_coverage_percent": 11.76,
-        "manual_fully_accepted_percent": 7.84,
+        "manual_fully_accepted_percent": 9.8,
         "missing_criteria": 0,
         "unverifiable_criteria": 1,
         "unassessed_criteria": 0
