@@ -80,7 +80,15 @@ $checks = 0;
 $fixturePath = dirname($root) . '/courses-ui-fixture.json';
 if (($argv[2] ?? '') === 'retained') {
     $f = json_decode(file_get_contents($fixturePath), true, 32, JSON_THROW_ON_ERROR);
-    $rows = $db->setQuery('SELECT id,state,current_version_id,revision FROM #__jlms_courses WHERE id IN ('
+    $courseTagModel = $app->bootComponent('com_tags')->getMVCFactory()
+    ->createModel('Tag', 'Administrator', ['ignore_request' => true]);
+listExpect($courseTagModel->save([
+    'id' => 0, 'parent_id' => 1, 'title' => 'CI course editor tag', 'alias' => 'ci-course-editor-tag',
+    'published' => 1, 'access' => 1, 'language' => '*', 'description' => '',
+]), 'Create native tag for course editor');
+$courseTagId = (int) $courseTagModel->getState('tag.id');
+listExpect($courseTagId > 1, 'Native course editor tag has an ID');
+$rows = $db->setQuery('SELECT id,state,current_version_id,revision FROM #__jlms_courses WHERE id IN ('
         . implode(',', array_map('intval', $f['courses'])) . ') ORDER BY id')->loadAssocList();
     listExpect($rows === $f['rows'], ('List and editor navigation preserve course state, version and '
         . 'revision after upgrade'));
@@ -586,6 +594,7 @@ listExpect(count($restricted->getItems()) === 0 && (int)$restricted
 $rows = $db->setQuery('SELECT id,state,current_version_id,revision FROM #__jlms_courses WHERE id IN ('
     . implode(',', $ids) . ') ORDER BY id')->loadAssocList();
 file_put_contents(dirname($root) . '/courses-ui-fixture.json', json_encode(['courses' => $ids,'versions'
-    => $versions,'categories' => $categories,'teacher_id' => $teacherId,'editor' => $editor,'rows'
+    => $versions,'categories' => $categories,'teacher_id' => $teacherId,'tag_id' => $courseTagId,'editor' => $editor,
+    'rows'
         => $rows], JSON_THROW_ON_ERROR));
 echo json_encode(['courses_ui_checks' => $checks,'status' => 'passed']) . PHP_EOL;
