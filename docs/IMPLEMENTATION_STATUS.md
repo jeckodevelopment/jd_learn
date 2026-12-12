@@ -1,3 +1,5 @@
+**AUT-04 — 0.74.32-dev:** il ripristino dallo storico nativo riapre il corso con i campi editoriali della revisione selezionata. Stato di pubblicazione e versione didattica si conservano. Accettazione Joomla separata.
+
 **CORE-14 — 0.74.31-dev:** Finder indicizza i corsi interamente pubblici dopo l’apertura. Le chiusure programmate e i vincoli di accesso restano esclusi dall’indice. Accettazione Joomla separata.
 
 **CORE-09 — 0.74.30-dev:** l’editor rende disponibile il selettore nativo dei tag e distingue una selezione esplicitamente vuota da un invio che omette il campo. Accettazione Joomla separata.
