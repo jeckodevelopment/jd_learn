@@ -85,7 +85,8 @@ final class HtmlView extends BaseHtmlView
                     && (int) ($restored['expected_version_revision'] ?? 0) === (int) $data['expected_version_revision']
                     && (int) ($restored['revision'] ?? 0) === (int) $data['revision']
                 ) {
-                    foreach (['course_id', 'version_id', 'lesson_id', 'revision', 'expected_version_revision'] as $key) {
+                    $canonical = ['course_id', 'version_id', 'lesson_id', 'revision', 'expected_version_revision'];
+                    foreach ($canonical as $key) {
                         unset($restored[$key]);
                     }
                     $this->item['data'] = array_replace($this->item['data'], $restored);
