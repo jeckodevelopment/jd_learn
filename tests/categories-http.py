@@ -114,7 +114,8 @@ try:
     expect(len(canonical)==1 and canonical[0]==course_page.meta.get('og:url'),
            'Each public course response has matching canonical and Open Graph URLs')
     canonical_urls.extend(canonical)
-   expect(len(set(canonical_urls))==1,'Course canonical URL is independent of its navigation origin')
+   expect(len(set(canonical_urls))==1,
+          f'Course canonical URL is independent of its navigation origin: sef={sef}, urls={canonical_urls!r}')
    _,canonical_course_html=get(canonical_urls[0])
    expect('taxonomy-visible-course' in canonical_course_html,'Canonical resolves to the same public course')
   finally:
