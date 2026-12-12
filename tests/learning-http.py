@@ -45,6 +45,10 @@ def login(http,username):
  expect(form is not None,'Native frontend login form is available')
  fields=dict(form['fields']);fields.update(username=username,password='Ci-only-Learner-Password-2026')
  return request(http,urljoin(urljoin(url,page.base or ''),form['action']),fields)
+def admissions(action, mode):
+ script = str(Path(__file__).with_name('joomla-learning.php'))
+ return json.loads(subprocess.check_output(['php', script, str(root), action + '-admissions', mode]))
+
 try:
  guest=client()
  for i in range(40):
@@ -98,11 +102,29 @@ try:
  for key in list(bad):
   if re.fullmatch('[a-f0-9]{32}',key):bad.pop(key)
  request(student,urljoin(url,form['action']),bad,expected=403)
+ before_admissions = admissions('close', 'auto')
+ try:
+  _,closed = request(student,course)
+  expect('jlms-course-admissions-closed' in closed and 'id="jlms-start-form"' not in closed,
+         'closed admissions hide the automatic start form')
+  _,stale_start = request(student,urljoin(url,form['action']),fields)
+  expect('jlms-course-admissions-closed' in stale_start and 'id="jlms-classroom"' not in stale_start,
+         'stale start returns to the course without starting learning')
+ finally:
+  after_admissions = admissions('reopen', 'auto')
+ expect(before_admissions == after_admissions and after_admissions['enrollments'] == 0,
+        'closed admissions create no enrollment from a stale form')
  classroom_url,html=request(student,urljoin(url,form['action']),fields)
  expect('id="jlms-classroom"' in html and 'LEARNING_PRIVATE_BODY_1' in html,'Start opens protected text classroom')
  expect('value="0"' in html and 'noindex, nofollow' in html,'Classroom starts at zero and is not indexable')
  enrollment=int(re.search(r'data-enrollment-id="([1-9][0-9]*)"',html).group(1))
  direct='/index.php?option=com_jlms&view=classroom&id='+str(enrollment)
+ admissions('close', 'auto')
+ try:
+  _,existing = request(student,course)
+  expect('id="jlms-course-resume"' in existing,'closed admissions still allow the enrolled learner to resume')
+ finally:
+  admissions('reopen', 'auto')
  request(guest,direct,expected=401)
  # CORE-05: independently override the classroom through Joomla's native loader.
  override=root/'templates/cassiopeia/html/com_jlms/classroom/default.php'
@@ -163,6 +185,18 @@ try:
  approval = '/index.php?option=com_jlms&view=course&id=' + str(fixture['approval_course_id'])
  approval_url, open_course = request(student, approval)
  stale_form = next(form for form in Page(open_course).forms if form['id'] == 'jlms-enrollment-request-form')
+ approval_before = admissions('close', 'approval')
+ try:
+  _,closed_approval = request(student,approval)
+  expect('jlms-course-admissions-closed' in closed_approval and 'jlms-enrollment-request-form' not in closed_approval,
+         'closed admissions hide the approval request form')
+  _,stale_approval = request(student, urljoin(approval_url, stale_form['action']), stale_form['fields'])
+  expect('jlms-course-admissions-closed' in stale_approval and 'jlms-course-approval-pending' not in stale_approval,
+         'stale approval form returns to the closed course without a pending request')
+ finally:
+  approval_after = admissions('reopen', 'approval')
+ expect(approval_before == approval_after and approval_after == {'enrollments': 0, 'requests': 0},
+        'closed admissions do not create a request or enrollment')
  _, pending_course = request(student, urljoin(approval_url, stale_form['action']), stale_form['fields'])
  expect('id="jlms-course-approval-pending"' in pending_course
         and 'id="jlms-enrollment-request-form"' not in pending_course,
