@@ -1,3 +1,7 @@
+## 0.74.35-dev — Selezione della preassegnazione
+
+- La casella nativa invia il consenso esplicito alla preassegnazione e apre l’anteprima per il discente senza il livello corrente. Non modifica gruppi, livelli o accesso alla fruizione (#1431).
+
 ## 0.74.34-dev — URL canonico delle schede corso
 
 - La scheda pubblica emette lo stesso URL canonico e Open Graph dal catalogo o da una categoria. Le voci di menu, i link e il percorso di navigazione restano indipendenti (#1429).

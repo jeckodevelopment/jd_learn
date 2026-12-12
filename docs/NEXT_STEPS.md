@@ -1,3 +1,5 @@
+**#1431 / ISC-01:** selezionare un discente senza accesso, spuntare Preassegnazione, verificare l’avviso e confermare. Verificare che gruppi e livelli non cambino e che l’aula resti inaccessibile finché non viene concesso accesso.
+
 **#1429 / CAT-04:** aprire lo stesso corso pubblico dal catalogo e dalla categoria; verificare canonical e og:url identici e il percorso di navigazione distinto, con SEF abilitato e disabilitato.
 
 **#1428 / LCM-02:** spostare un corso pubblicato nel cestino, ripristinarlo come non pubblicato, quindi usare Pubblica sul programma corrente. Verificare che non nasca una nuova versione e che i due accessi rimangano chiusi.

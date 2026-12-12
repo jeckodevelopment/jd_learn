@@ -43,8 +43,10 @@ def path(user=None,flag=None):
  if user is not None:fields['filter[user_id]']=user
  if flag is not None:fields['filter[preassignment]']=flag
  return url+'&'+urlencode(fields)
-def preview(http):
- url,html,headers=request(http,path(f['http_user'],'1'));form=next(x for x in Page(html).forms if x['id']=='jlms-manual-form');return url,html,headers,form
+def preview(http, flag):
+ url,html,headers=request(http,path(f['http_user'],flag))
+ form=next(x for x in Page(html).forms if x['id']=='jlms-manual-form')
+ return url,html,headers,form
 def command(form,changes=None):return form['fields']|{'jform[reason]':'PRIVATE_HTTP_PREASSIGN_REASON','jform[confirmation]':'1'}|(changes or {})
 def apply(http,url,form,changes=None,expected=200):return request(http,urljoin(url,form['action']),command(form,changes),expected)
 try:
@@ -57,9 +59,11 @@ try:
  manager=client();login(manager,'cirosterreader','Ci-only-Roster-Password-2026')
  _,selection,_=request(manager,path());field=next(x for x in Page(selection).inputs if x.get('name')=='filter[preassignment]')
  expect('checked'not in field,'preassignment is an explicit unchecked default')
+ expect(field.get('value')=='1','Native checkbox submits explicit opt-in when the operator checks it')
  request(manager,path(f['http_user']),expected=403)
  request(manager,path(f['http_user'],'true'),expected=400)
- url,html,headers,form=preview(manager);p=Page(html)
+ url,html,headers,form=preview(manager,field['value'])
+ p=Page(html)
  expect('jlms-manual-access-warning'in p.ids,'missing-access warning is rendered')
  expect(form['fields']['jform[preassignment]']=='1','confirmation binds explicit preassignment')
  expect('no-store'in headers.get('Cache-Control',''),'preassignment page is private')
