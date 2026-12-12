@@ -54,9 +54,12 @@ source=root.parent/'html5-source.mp4';replacement=root.parent/'html5-replacement
 for path,color,codec in [(source,'black','libx264'),(replacement,'blue','libx264'),(unsupported,'red','mpeg4')]:
  subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i','color=c='+color+':s=160x90:r=10','-t','10','-c:v',codec,'-pix_fmt','yuv420p','-movflags','+faststart',str(path)],check=True)
 def admin_page():return request(admin,'/administrator/index.php?option=com_jlms&view=curriculum&id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&edit_lesson='+str(fixture['lesson_id']))
-def upload(name,content,expected=200,no_token=False):
- url,body,_=admin_page();form=next(f for f in Page(body.decode()).forms if f['id']=='jlms-video-upload-'+str(fixture['lesson_id']))
+def upload(name,content,expected=200,no_token=False,page=None,lesson_context=True):
+ url,body,_=admin_page() if page is None else page
+ form=next(f for f in Page(body.decode()).forms if f['id']=='jlms-video-upload-'+str(fixture['lesson_id']))
  fields=dict(form['fields'])
+ if not lesson_context:
+  fields.pop('return_context',None)
  if no_token:fields={k:v for k,v in fields.items() if not re.fullmatch('[a-f0-9]{32}',k)}
  boundary='JDVideo'+uuid.uuid4().hex;parts=[]
  for key,value in fields.items():parts.append(('--'+boundary+'\r\nContent-Disposition: form-data; name="'+key+'"\r\n\r\n'+str(value)+'\r\n').encode())
@@ -122,10 +125,30 @@ try:
  command('edit',poster['asset_id'])
  edited=state()
  expect(edited['lesson']['media_asset_id']==first['lesson']['media_asset_id']and edited['lesson']['duration_ms']==10000 and edited['lesson']['source_revision']==first['lesson']['source_revision'],'ordinary edits ignore forged asset/duration fields and preserve the server source')
+ # VID-02: the editor explains setup before asking for a file. A stale native form
+ # returns to the lesson; direct requests and authorization retain HTTP semantics.
+ ready_page=admin_page()
+ expect(b'type="submit">Upload MP4</button>' in ready_page[1],'the MP4 button is translated')
+ form_id='jlms-video-upload-'+str(fixture['lesson_id'])
+ command('configure',json.dumps({'video_storage_root':'','video_ffprobe_path':''}))
+ _,missing,_=admin_page()
+ expect(b'existing writable directory outside the public web root' in missing,'private storage prerequisite appears')
+ expect(b'Configure an executable ffprobe on the server' in missing,'ffprobe prerequisite appears')
+ expect(not any(f['id']==form_id for f in Page(missing.decode()).forms),'missing setup hides the upload form')
+ back_url,back,_=upload('blocked.mp4',replacement.read_bytes(),page=ready_page)
+ expect('edit_lesson='+str(fixture['lesson_id']) in back_url,'a stale editor returns to the same lesson')
+ expect(b'existing writable directory outside the public web root' in back,'setup help is kept after the redirect')
+ command('configure',json.dumps({'video_storage_root':fixture['video_root']}))
+ _,probe_missing,_=admin_page()
+ expect(b'Configure an executable ffprobe on the server' in probe_missing,'probe is checked independently of storage')
+ expect(b'existing writable directory outside the public web root' not in probe_missing,'good storage needs no warning')
+ upload('blocked.mp4',replacement.read_bytes(),expected=503,page=ready_page,lesson_context=False)
+ expect(state()['lesson']==edited['lesson'],'the failed setup checks do not change the stored video')
+ command('configure',json.dumps({'video_ffprobe_path':'/usr/bin/ffprobe'}))
  # LES-03/04: bad roots and over-limit replacements leave the existing source intact.
  for bad_root in ['',str(root/'images')]:
   command('configure',json.dumps({'video_storage_root':bad_root}))
-  upload('blocked.mp4',replacement.read_bytes(),expected=503)
+  upload('blocked.mp4',replacement.read_bytes(),expected=503,page=ready_page,lesson_context=False)
   expect(state()['lesson']==edited['lesson'],'Invalid MP4 storage never replaces the existing source')
  command('configure',json.dumps({'video_storage_root':fixture['video_root'],'video_max_mib':1}))
  upload('oversized.mp4',b'x'*(1048576+1),expected=413)
