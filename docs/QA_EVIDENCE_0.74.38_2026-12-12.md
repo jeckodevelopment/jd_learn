@@ -101,3 +101,43 @@ Istanza di prova Joomla 6.2.2, pacchetto della PR #1475. Dati sintetici; invio e
 ## Directory categorie: conteggio e segnaposto senza copertina
 
 **QA-UI-07438-CATEGORY-COUNT-FALLBACK — Superato (UI-20).** Joomla 6.2.2, ospite. In Course categories il conteggio della categoria pubblica passa da uno a zero quando la pagina promozionale dell’unico corso viene limitata a Registered; ripristinando Public torna a uno. La categoria non scompare. Una categoria sintetica salvata dopo aver inserito un percorso immagine locale inesistente mostra il segnaposto compatto e nessun elemento immagine. Non attesta un percorso valido cancellato dopo il salvataggio, secondo template indipendente o altri viewport.
+
+## Directory categorie su Cassiopeia e template indipendente
+
+**QA-UI-07438-CATEGORY-DIRECTORY-TEMPLATES — Superato (UI-20).** Joomla 6.2.2, ospite. Il template QA è indipendente da Cassiopeia e non sovrascrive i layout JD Learn. A 1363 px Cassiopeia ospita due colonne da 481 px nel contenitore 986 px; nel template indipendente il contenitore da 1184 px usa la griglia larga, e le due schede miste (copertina PNG 640 px con alt, omessa con segnaposto) hanno stessa posizione verticale e altezza. Alla viewport di 420 px via wrapper nativo, le schede occupano una colonna da 388 px e non si sovrappongono. Titolo, sintesi, link alla categoria e conteggi vengono resi anche in italiano. Nota di testo non funzionale: «1 corsi visibili», issue #1486.
+
+## Accettazione UI-20 nel perimetro 1.0.0
+
+**QA-UI-07438-UI20-FULL — Superato (UI-20).** AC-147: QA-UI-07418-CATEGORY-DIRECTORY verifica la navigazione gerarchica e l’esclusione di una sottocategoria riservata per l’ospite. QA-UI-07438-CATEGORY-COUNT-FALLBACK prova il conteggio che cambia con l’accesso promozionale e il segnaposto. QA-UI-07438-CATEGORY-DIRECTORY-TEMPLATES completa template indipendente, viewport, copertina, sintesi e allineamento. La grammatica del singolare è tracciata separatamente senza difetto del valore o dei permessi.
+
+## Dettaglio categoria con seconda pagina reale
+
+**QA-UI-07438-CATEGORY-DETAIL-PAGES — Superato (UI-21).** Joomla 6.2.2, template indipendente, ospite. Voce Category detail con sei corsi per pagina: sette risultati, prima pagina con sei schede, pagina 2 raggiunta dal pulsante Joomla con start=6 e il settimo corso distinto. La sottocategoria pubblica rimane in entrambe le pagine e la sottocategoria Registered non è mostrata. La sottocategoria pubblica vuota presenta il messaggio previsto. Intestazione, descrizione e cover PNG con alt sono visibili; a 420 px nel wrapper l’immagine risulta caricata, i due blocchi e sei schede sono presenti, senza overflow orizzontale (larghezza documento 405 px).
+
+## Accettazione UI-21 nel perimetro 1.0.0
+
+**QA-UI-07438-UI21-FULL — Superato (UI-21).** AC-148: QA-UI-07418-CATEGORY-SECTIONS verifica Cassiopeia, i due comandi menu indipendenti, lo stato vuoto e ACL; QA-UI-07418-CATEGORY-COVER-STYLE verifica immagine locale integra con testo alternativo e resa nella gerarchia di stile. QA-UI-07438-CATEGORY-DETAIL-PAGES aggiunge il template realmente indipendente, viewport stretto e navigazione reale su due pagine da sei corsi con separazione stabile delle sottocategorie. Non implica accettazione delle altre viste di catalogo o della paginazione del registro iscritti.
+
+## Catalogo: filtri combinati, metadati e riservatezza
+
+**QA-CAT-07438-CATALOG-MULTIFILTER — Superato (CAT-01, UI-09).** Joomla 6.2.2, ospite. Una voce dedicata con limite sei usa titolo da menu, accordion chiuso a riposo e tre colonne a desktop nel template indipendente. La seconda pagina mostra il settimo corso con copertina, alt, categoria, sintesi, link al docente, durata stimata e difficoltà. I filtri combinati categoria, tag, difficoltà, durata, docente, percorso e modalità elenco trovano solo il corso corretto e azzerano la pagina. Con promozione Registered la scheda scompare dalla stessa combinazione; tornando Public riappare. La perdita del contesto menu è un risultato separato.
+
+## Catalogo: perdita della voce di menu dopo Apply
+
+**QA-UI-07438-CATALOG-FILTER-MENU — Non superato (UI-09).** Con due voci catalogo (una standard e una con titolo, template indipendente e limite dedicati), la paginazione resta sulla seconda voce. Aprendo l’accordion e applicando più filtri e la vista elenco, le righe filtrate sono corrette ma si torna all’URL della prima voce, al suo titolo e al suo template. Il limite effettivo non è isolabile con un solo risultato. Tracciato in #1487; UI-09 resta parziale.
+
+## Directory docenti: lingue, paginazione e account non esposto
+
+**QA-UI-07438-TEACHERS-LANG-PAGES — Superato (UI-22).** Joomla 6.2.2, ospite. Il template QA indipendente mostra su desktop una griglia con due profili, uno con iniziali e l’altro con immagine locale e alt. Nel wrapper di 420 px sono impilati su una sola colonna da 373 px. Con limite Joomla di un profilo, il link della seconda pagina mostra il docente inglese successivo, non il primo. Con filtro lingua nativo en-GB e it-IT, il profilo All compare in entrambe, mentre i profili monolingui compaiono solo nella rispettiva lingua. Collegando un account sintetico al profilo inglese, nome e biografia del docente sono visibili, ma nome e username dell’account non compaiono in elenco o profilo. Ripristinati plugin lingua, wrapper e collegamento account.
+
+## Accettazione UI-22 nel perimetro 1.0.0
+
+**QA-UI-07438-UI22-FULL — Superato (UI-22).** AC-149: QA-UI-07418-TEACHERS-DIRECTORY copre Cassiopeia, ordinamento, ricerca, sintesi, avatar o iniziali, conteggio autorizzato, CTA, controlli menu, profili pubblicati e invisibilità degli altri. QA-UI-07438-TEACHERS-LANG-PAGES completa tema indipendente, viewport, paginazione reale, filtro IT/EN e non esposizione dell’account collegato. Non è accettazione integrale del dettaglio docente UI-23.
+
+## Profilo docente: campi autorizzati e seconda pagina
+
+**QA-UI-07438-TEACHER-PROFILE-FIELDS-PAGES — Superato (UI-23).** Joomla 6.2.2, template indipendente. Il profilo presenta avatar, nome, biografia e due corsi pubblici. A 420 px via wrapper nativo, l’avatar è caricato, i due corsi sono presenti e non c’è overflow orizzontale (documento 405 px). Due campi Joomla valorizzati sullo stesso profilo: da ospite il pubblico compare e il Registered non compare; accedendo come discente sintetico Registered compaiono entrambi. Nel layout Corsi del docente, con limite un corso, pagina due mostra l’altro corso mantenendo l’intestazione compatta; ricerca senza corrispondenze dà lo stato vuoto. Il discente è stato bloccato dopo il controllo e il wrapper ripristinato.
+
+## Accettazione UI-23 nel perimetro 1.0.0
+
+**QA-UI-07438-UI23-FULL — Superato (UI-23).** AC-150: QA-UI-07418-TEACHER-COURSES attesta Cassiopeia, avatar e biografia, corso e co-docente pubblico senza ripetere il docente corrente, occultamento della scheda Registered e layout alternativo con ricerca. QA-UI-07438-TEACHER-PROFILE-FIELDS-PAGES completa tema realmente indipendente, viewport 420 px, campi nativi con ACL differenziate e paginazione su due pagine. Questa accettazione riguarda il profilo pubblico e Corsi del docente, non l’editor docente.
