@@ -48,7 +48,7 @@ class Reconciliation(unittest.TestCase):
   self.check()
  def test_les01_stu04_core_implementation_preserves_manual_results(self):
   inventory=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
-  for requirement,expected,manual in [('LES-01',4,'Non eseguita'),('STU-04',3,'Superata')]:
+  for requirement,expected,manual in [('LES-01',4,'Parziale'),('STU-04',3,'Superata')]:
    with self.subTest(requirement=requirement):
     criteria=inventory[requirement]
     row=next(r for r in self.rows if r['Requisito']==requirement)
@@ -60,6 +60,16 @@ class Reconciliation(unittest.TestCase):
     self.assertEqual(row['Criteri completi superati'],'Sì' if requirement=='STU-04' else 'No')
     if requirement=='STU-04':
      self.assertIn('QA-STU-07418-SEQUENCE-FULL',row['Evidenza accettazione Joomla'])
+    else:
+     expected_cases = {'QA-MAT-07438-REQUIRED-DOCUMENT-EXPLICIT-CREDIT': 'passed',
+                       'QA-LES-07438-AUDIO-CLASSROOM-500': 'failed'}
+     register = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())
+     by_id = {item['id']: item for item in register['cases']}
+     for case_id, result in expected_cases.items():
+      self.assertIn(case_id, row['Evidenza accettazione Joomla'])
+      self.assertEqual(by_id[case_id]['scope'], 'partial')
+      self.assertEqual(by_id[case_id]['result'], result)
+      self.assertIn(requirement, by_id[case_id]['requirement_ids'])
   self.check()
  def test_isc01_02_04_05_08_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
