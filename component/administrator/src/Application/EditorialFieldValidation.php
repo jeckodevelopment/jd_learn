@@ -18,8 +18,7 @@ final class EditorialFieldValidation
         object $subject,
         User $actor,
         mixed $values,
-        bool $strict = false,
-        bool $preserveEmptyRequired = false
+        bool $strict = false
     ): array {
         if (!is_array($values)) {
             throw new \DomainException('COM_JLMS_INVALID_INPUT');
@@ -69,14 +68,6 @@ final class EditorialFieldValidation
             // Joomla's Fields plugin uses false as an explicit clear sentinel.
             // Treat an empty multiple-value submission as empty for required fields.
             $candidate = $value === false || $value === [] ? null : $value;
-            // A historical snapshot can predate today's required-field rules.
-            // Leave the current value intact rather than restoring an invalid empty value.
-            if (
-                $preserveEmptyRequired && !empty($definition->required)
-                && ($candidate === '' || $candidate === null)
-            ) {
-                continue;
-            }
             $filtered = $field->filter($candidate, 'com_fields', $input);
             $input->set('com_fields.' . $name, $filtered);
             if ($field->validate($filtered === [] ? null : $filtered, 'com_fields', $input) !== true) {
