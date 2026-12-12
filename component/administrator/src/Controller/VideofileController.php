@@ -51,12 +51,20 @@ final class VideofileController extends BaseController
                     'upload'] ?? []);
             }
             $this->setMessage(Text::_('COM_JLMS_VIDEO_FILE_SAVED'));
-            $this->setRedirect(Route::link('administrator', 'index.php?option=com_jlms&view=curriculum&id='
-                . $course . '&version_id=' . $version . '&edit_lesson=' . $lesson . '#jlms-video-file-'
-                    . $lesson, false));
+            $this->setRedirect(self::lessonUrl($course, $version, $lesson));
         } catch (\Throwable $error) {
             $code = (int) $error->getCode();
             $key = $error->getMessage();
+            if (
+                !$scan && $code === 503 && $this->input->post->getCmd('return_context') === 'lesson'
+                && in_array($key, ['COM_JLMS_STORAGE_UNAVAILABLE', 'COM_JLMS_VIDEO_PROBE_UNAVAILABLE'], true)
+            ) {
+                $message = $key === 'COM_JLMS_STORAGE_UNAVAILABLE' ? 'COM_JLMS_VIDEO_PRIVATE_DIRECTORY_REQUIRED'
+                    : 'COM_JLMS_VIDEO_FFPROBE_REQUIRED';
+                $this->setMessage(Text::_($message), 'warning');
+                $this->setRedirect(self::lessonUrl($course, $version, $lesson));
+                return;
+            }
             if (in_array($code, [400,403,404,409,413,422,503], true) && preg_match('/\ACOM_JLMS_[A-Z_]+\z/D', $key)) {
                 throw new \RuntimeException(Text::_($key), $code);
             }
@@ -67,6 +75,16 @@ final class VideofileController extends BaseController
             throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
         }
     }
+    private static function lessonUrl(int $course, int $version, int $lesson): string
+    {
+        return Route::link(
+            'administrator',
+            'index.php?option=com_jlms&view=curriculum&id=' . $course . '&version_id=' . $version
+                . '&edit_lesson=' . $lesson . '#jlms-video-file-' . $lesson,
+            false
+        );
+    }
+
     public function upload(): void
     {
         $this->perform(false);

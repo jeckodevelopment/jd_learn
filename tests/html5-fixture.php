@@ -189,6 +189,7 @@ if ($mode !== "") {
         $allowed = [
             "material_scan_required", "material_clamd_socket", "video_storage_root",
             "video_max_mib", "material_storage_root", "material_php_delivery",
+            "video_ffprobe_path",
         ];
         if (array_diff(array_keys($changes), $allowed)) {
             throw new \RuntimeException("Unapproved fixture option");

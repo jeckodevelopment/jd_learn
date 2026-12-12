@@ -20,6 +20,11 @@ final class LocalVideoService
     ) {
     }
 
+    public function uploadSetupMessages(): array
+    {
+        return $this->storage->uploadSetupMessages();
+    }
+
     private function row(string $table, int $id, bool $lock = false): object
     {
         $q = $this->db->createQuery()

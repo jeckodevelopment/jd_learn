@@ -4,6 +4,8 @@
 
 # Lezioni video
 
+**Preparazione upload MP4.** Il programma della bozza mostra il pulsante **Carica MP4** dopo il controllo della cartella privata scrivibile (esterna alla directory pubblica) e dell’eseguibile `ffprobe` sul server. Quando manca un prerequisito, la lezione indica cosa configurare senza esporre percorsi locali. Se la configurazione cambia dopo l’apertura del modulo, l’upload nativo rifiutato riporta alla lezione; il video già salvato rimane invariato.
+
 **Locandina locale (VID-02).** Dopo aver salvato una lezione video, caricare un JPEG, PNG o WebP come materiale privato della stessa lezione, quindi selezionarlo nel campo Locandina locale. Sono ammessi soltanto asset pronti e collegati alla lezione/versione corrente, mai URL esterni. In aula l'immagine usa la consegna inline autenticata dei materiali, senza contatti con il provider; viene mostrata mentre il player non è disponibile e nascosta quando il player è pronto. Per HTML5 è anche la locandina del player nativo. Il campo segue la copia della lezione con i suoi materiali: l'identità dell'asset resta immutabile, il collegamento è ricercato nel programma corrente. Una locandina cancellata o sostituita deve essere riselezionata o rimossa prima della pubblicazione. Le finestre dei materiali e le autorizzazioni correnti restano applicate.
 
 Il caricamento e la sostituzione del file MP4 locale aggiornano soltanto i metadati della sorgente: mantengono trascrizione editoriale, soglia della singola lezione e attività formativa alternativa già salvate nella bozza. La durata rimane derivata dal nuovo file e la revisione della sorgente viene incrementata. Le versioni pubblicate restano immutabili.

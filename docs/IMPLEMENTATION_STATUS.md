@@ -1,3 +1,5 @@
+**VID-02 / LES-03 — 0.74.37-dev:** la bozza MP4 spiega cartella privata e ffprobe prima di mostrare l’upload, con controlli server invariati. Accettazione Joomla separata.
+
 **SCR-01 — 0.74.36-dev:** filtro, ordine e dati esposti sulla scheda condividono la durata dello snapshot pubblicato; le durate sconosciute restano in fondo all’ordine. Accettazione Joomla separata.
 
 **ISC-01 — 0.74.35-dev:** la casella di preassegnazione invia il valore esplicito richiesto dall’anteprima. Invariati i permessi di accesso del discente. Accettazione Joomla separata.

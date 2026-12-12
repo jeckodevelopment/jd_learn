@@ -1,3 +1,7 @@
+## 0.74.37-dev — Prerequisiti di caricamento MP4
+
+- L’editor della lezione elenca i prerequisiti mancanti per gli MP4 e traduce il pulsante di caricamento. Se la configurazione cambia dopo l’apertura del modulo, si torna alla lezione con un avviso (#1438).
+
 ## 0.74.36-dev — Durata coerente nel catalogo
 
 - Filtro, ordine e scheda usano la durata della versione pubblicata. Una modifica editoriale non pubblicata non sposta il corso in un’altra fascia (#1432).

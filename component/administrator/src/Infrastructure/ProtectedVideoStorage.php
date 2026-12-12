@@ -37,6 +37,25 @@ final class ProtectedVideoStorage
         return $this->files->root();
     }
 
+    /** Non-mutating editor preflight. The upload independently checks the file and runs the inspector. */
+    public function uploadSetupMessages(): array
+    {
+        $messages = [];
+        try {
+            // Video requires an explicit external directory; root() validates it without creating files.
+            $this->root();
+        } catch (\RuntimeException $error) {
+            if ($error->getMessage() !== 'COM_JLMS_STORAGE_UNAVAILABLE') {
+                throw $error;
+            }
+            $messages[] = 'COM_JLMS_VIDEO_PRIVATE_DIRECTORY_REQUIRED';
+        }
+        if (!VideoFilePolicy::probeConfigured((string) $this->config()->get('video_ffprobe_path', ''))) {
+            $messages[] = 'COM_JLMS_VIDEO_FFPROBE_REQUIRED';
+        }
+        return $messages;
+    }
+
     public function limit(): int
     {
         $limits = [VideoFilePolicy::MAX_BYTES, max(1, min(250, (int) $this->config()
