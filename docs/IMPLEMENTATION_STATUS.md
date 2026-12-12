@@ -1,3 +1,5 @@
+**ISC-01 — 0.74.25-dev:** la descrizione della modalità Richiesta con approvazione nell’editor del corso riflette il flusso disponibile in italiano e inglese. Nessuna modifica ad accessi o iscrizioni; accettazione Joomla separata.
+
 **QUI-02, LCM-02 e LCM-03 — 0.74.24-dev:** conferme di cestinazione/ripristino della banca domande e comandi di ripristino tradotti nel backend. Nessuna modifica alle transizioni o ai permessi; accettazione Joomla separata.
 
 **CORE-20 — 0.74.23-dev:** l’editor del programma raggruppa salvataggio, annullamento e materiali extra con ritorno a capo e spaziatura. I permessi, le azioni e i dati non cambiano. Accettazione Joomla separata.

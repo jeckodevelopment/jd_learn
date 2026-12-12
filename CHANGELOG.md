@@ -1,3 +1,7 @@
+## 0.74.25-dev — Guida all’iscrizione con approvazione
+
+- L’editor del corso descrive il flusso di richiesta e approvazione già disponibile. Nessun cambio al funzionamento delle iscrizioni (#1440).
+
 ## 0.74.24-dev — Cestinazione e ripristino nel backend
 
 - La banca domande mostra notifiche comprensibili dopo cestinazione e ripristino. Il comando Ripristina è localizzato nella banca domande e nelle liste di corsi e percorsi (#1395, #1427).
