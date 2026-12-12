@@ -21,6 +21,44 @@ final class HtmlView extends BaseHtmlView
     public ?string $approvalStatus = null;
     public string $mutationKey;
 
+    /**
+     * Pick a stable public menu for metadata only. Links and breadcrumbs retain their real origin.
+     *
+     * @return array{0: string, 1: bool}
+     */
+    private function canonicalCourseLink(int $id, array $guestLevels): array
+    {
+        $app = Factory::getApplication();
+        $language = $app->getLanguage()->getTag();
+        $multilingual = \Joomla\CMS\Language\Multilanguage::isEnabled();
+        $url = 'index.php?option=com_jlms&view=course&id=' . $id;
+        if ($multilingual) {
+            $languages = \Joomla\CMS\Language\LanguageHelper::getLanguages('lang_code');
+            if (isset($languages[$language]->sef)) {
+                $url .= '&lang=' . rawurlencode($languages[$language]->sef);
+            }
+        }
+        $anchors = [];
+        foreach ((array) $app->getMenu()->getItems('component', 'com_jlms') as $menuItem) {
+            $view = $menuItem->query['view'] ?? '';
+            if (
+                !in_array((int) $menuItem->access, $guestLevels, true)
+                || ($multilingual && $menuItem->language !== '*' && $menuItem->language !== $language)
+                || ($view !== 'courses' && ($view !== 'course' || (int) ($menuItem->query['id'] ?? 0) !== $id))
+            ) {
+                continue;
+            }
+            $anchors[] = [$view === 'course' ? 0 : 1, $menuItem->language === $language ? 0 : 1, (int) $menuItem->id];
+        }
+        sort($anchors);
+        if ($anchors !== []) {
+            return [$url . '&Itemid=' . $anchors[0][2], true];
+        }
+
+        // Without a public course or catalogue menu, keep a stable Joomla component URL.
+        return [$url, false];
+    }
+
     public function display($tpl = null)
     {
         $this->item = $this->get('Item');
@@ -80,12 +118,17 @@ final class HtmlView extends BaseHtmlView
         $discoverable = in_array((int) $this->item['course']->catalog_access, $guestLevels, true)
             && in_array((int) $this->item['course']->content_access, $guestLevels, true);
         if ($discoverable) {
+            [$canonicalUrl, $routeCanonical] = $this->canonicalCourseLink(
+                (int) $this->item['course']->id,
+                $guestLevels
+            );
             PublicMetadataHelper::apply(
                 $this->getDocument(),
                 (string) $title,
                 (string) ($presentation['seo_description'] ?? ''),
-                'index.php?option=com_jlms&view=course&id=' . (int) $this->item['course']->id,
-                (string) ($presentation['image'] ?? '')
+                $canonicalUrl,
+                (string) ($presentation['image'] ?? ''),
+                $routeCanonical
             );
         } else {
             $this->getDocument()->setTitle((string) $title);
