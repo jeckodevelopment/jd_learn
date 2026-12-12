@@ -633,6 +633,16 @@ $historyPublishedCourse = (object) ['id' => $historyId, 'state' => 1, 'current_v
 $historyPublishedVersion = (object) ['id' => $teachingId, 'status' => 'published'];
 $db->updateObject('#__jlms_courses', $historyPublishedCourse, 'id');
 $db->updateObject('#__jlms_course_versions', $historyPublishedVersion, 'id');
+$storedEditorialTitle = $db->setQuery('SELECT title FROM #__jlms_courses WHERE id=' . $historyId)->loadResult();
+listExpect($storedEditorialTitle === 'Course editorial changed', 'The second title is persisted before restoring');
+$loadedRevision = $historyModel->loadHistory($firstRevision);
+listExpect($loadedRevision, 'Native model restores selected editorial history: ' . (string) $historyModel->getError());
+$storedEditorialTitle = $db->setQuery('SELECT title FROM #__jlms_courses WHERE id=' . $historyId)->loadResult();
+listExpect($storedEditorialTitle === 'Course editorial baseline', 'The historical title is persisted by the model');
+listExpect($historyModel->save([
+    'id' => $historyId, 'revision' => (int) $historyModel->getItem($historyId)->revision,
+    'title' => 'Course editorial changed',
+]), 'Rewind the editable title for the separate native modal test');
 $historyFixture = [
     'course_id' => $historyId, 'version_id' => $firstRevision, 'teaching_id' => $teachingId,
     'course' => $db->setQuery('SELECT state,current_version_id FROM #__jlms_courses WHERE id=' . $historyId)
