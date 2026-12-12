@@ -16,8 +16,12 @@ class Page(HTMLParser):
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if tag=='base':self.base=a.get('href')
-  if tag=='form':self.current={'id':a.get('id',''),'action':a.get('action',''),'fields':{}};self.forms.append(self.current)
-  if tag=='input' and self.current is not None and 'name' in a:self.current['fields'][a['name']]=a.get('value','')
+  if tag=='form':
+   self.current={'id':a.get('id',''),'action':a.get('action',''),'fields':{},'input_names':[]}
+   self.forms.append(self.current)
+  if tag=='input' and self.current is not None and 'name' in a:
+   self.current['fields'][a['name']]=a.get('value','')
+   self.current['input_names'].append(a['name'])
  def handle_endtag(self,tag):
   if tag=='form':self.current=None
 checks=0
@@ -138,6 +142,71 @@ try:
  _,outline,_=request(admin,'/administrator/index.php?option=com_jlms&view=curriculum&id='+str(f['course_id'])+'&version_id='+str(f['version_id']))
  expect('view=quiz'in outline.decode()and'Quiz HTTP edit'in outline.decode(),'curriculum links to dedicated quiz editor')
  request(guest,'/index.php?option=com_jlms&view=quiz',expected=401) # Student view now exists, but requires native identity.
+ # JOO-04: save the actual rendered native Scheduler form without running it.
+ scheduler_new = '/administrator/index.php?option=com_scheduler&task=task.add&type=jlms.quiz.expire'
+ scheduler_url, scheduler_html, _ = request(admin, scheduler_new)
+ scheduler_form = next(form for form in Page(scheduler_html.decode()).forms if form['id'] == 'task-form')
+ minute_input = 'jform[execution_rules][interval-minutes]'
+ minute_count = scheduler_form['input_names'].count(minute_input)
+ selector = '/administrator/index.php?option=com_scheduler&view=select&layout=edit'
+ _, task_types, _ = request(admin, selector)
+ native_link = re.search(r'<a\b[^>]*href="([^"]+)"[^>]*aria-label="[^"]*Global Check-in[^"]*"',
+                         task_types.decode(), re.IGNORECASE | re.DOTALL)
+ expect(native_link is not None, 'Scheduler exposes native Global Check-in for comparison')
+ _, native_form = form_page(urljoin(scheduler_url, unescape(native_link.group(1))), 'task-form')
+ native_count = native_form['input_names'].count(minute_input)
+ print(json.dumps({'scheduler_control': 'interval-minutes', 'jd_learn_count': minute_count,
+                   'core_checkin_count': native_count}))
+ expect(minute_count == native_count == 1,
+        f'Scheduler renders exactly one native minutes input: found {minute_count}, core={native_count}')
+ def save_disabled_scheduler_task(form_url, form, task_type, title, params):
+  token = next((name for name in form['fields'] if re.fullmatch(r'[a-f0-9]{32}', name)), None)
+  expect(token is not None, 'native Scheduler form has a Joomla token')
+  post = {
+      token: '1', 'task': 'task.apply', 'jform[id]': '0',
+      'jform[title]': title, 'jform[type]': task_type, 'jform[state]': '0', 'jform[priority]': '0',
+      'jform[execution_rules][rule-type]': 'interval-minutes', minute_input: '5',
+      'jform[execution_rules][exec-day]': '', 'jform[execution_rules][exec-time]': '',
+      'jform[params][individual_log]': '0',
+  } | params
+  destination = urljoin(form_url, form['action'])
+  post_request = Request(destination, data=urlencode(post).encode())
+  try:
+   with admin.open(post_request, timeout=25) as response:
+    return response.status, response.geturl(), response.read().decode()
+  except HTTPError as error:
+   return error.code, error.geturl(), error.read().decode()
+ def scheduler_result(result, title, expected_limit=None):
+  status, result_url, html = result
+  page = Page(html)
+  saved = next((form for form in page.forms if form['id'] == 'task-form'), None)
+  fields = saved['fields'] if saved else {}
+  if status == 200 and fields.get('jform[id]', '0').isdigit() and int(fields.get('jform[id]', '0')) > 0:
+   _, stored = form_page(result_url, 'task-form')
+   values = stored['fields']
+   if values.get('jform[title]') == title and values.get(minute_input) == '5':
+    disabled = re.search(r'<select\b[^>]*name="jform\[state\]"[^>]*>(.*?)</select>', html, re.DOTALL)
+    disabled = disabled and re.search(r'<option\b(?=[^>]*\bvalue="0")(?=[^>]*\bselected)[^>]*>',
+                                     disabled.group(1))
+    if disabled and (expected_limit is None or values.get('jform[params][limit]') == expected_limit):
+     return 'saved'
+  notices = re.findall(r'<joomla-alert\b[^>]*>(.*?)</joomla-alert>',html,re.DOTALL|re.IGNORECASE)
+  return 'HTTP '+str(status)+' '+unescape(re.sub(r'<[^>]+>',' ', ' '.join(notices))).strip()[:300]
+ native_url = urljoin(scheduler_url, unescape(native_link.group(1)))
+ native_task_type = native_form['fields'].get('jform[type]')
+ expect(bool(native_task_type), 'native Scheduler form has a task type')
+ core_result = scheduler_result(save_disabled_scheduler_task(
+     native_url, native_form, native_task_type, 'CI Scheduler native comparator', {}),
+     'CI Scheduler native comparator')
+ scheduler_url, scheduler_form = form_page(scheduler_new, 'task-form')
+ expect('jform[params][limit]' in scheduler_form['fields'],
+        'Scheduler renders the JD Learn task batch-limit field')
+ plugin_result = scheduler_result(save_disabled_scheduler_task(
+     scheduler_url, scheduler_form, 'jlms.quiz.expire', 'CI Scheduler quiz interval', {'jform[params][limit]': '5'}),
+     'CI Scheduler quiz interval', '5')
+ print(json.dumps({'scheduler_comparator_save': core_result, 'scheduler_jd_learn_save': plugin_result}))
+ expect(core_result == plugin_result == 'saved',
+        'native Scheduler saves a disabled JD Learn task with a five-minute interval')
  print(json.dumps({'quiz_authoring_http_checks':checks,'status':'passed','native_forms':'passed','answer_key_boundary':'passed'}))
 except Exception:
  log.flush();log.seek(0);print(log.read()[-8000:],file=sys.stderr);raise
