@@ -192,14 +192,27 @@ class Reconciliation(unittest.TestCase):
   self.assertEqual(row['Accettazione Joomla'],'Non eseguita')
   self.assertEqual(row['Criteri completi superati'],'No')
   self.check()
- def test_doc06_field_help_closed_without_manual_acceptance(self):
+ def test_doc06_field_help_has_traceable_partial_joomla_acceptance(self):
   row=next(row for row in self.rows if row['Requisito']=='DOC-06')
   units=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']['DOC-06']
   self.assertEqual(len(units),3)
   self.assertTrue(all(u['status']=='implemented' and u['evidence'] for u in units))
   self.assertEqual(row['Stato implementazione'],'Completata')
-  self.assertEqual(row['Accettazione Joomla'],'Non eseguita')
+  self.assertEqual(row['Accettazione Joomla'],'Parziale')
   self.assertEqual(row['Criteri completi superati'],'No')
+  cases={case['id']:case for case in json.loads(
+   (ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']}
+  expected={
+   'QA-DOC-07441-DOC06-COURSE-HELP':'passed',
+   'QA-DOC-07441-DOC06-LESSON-CONDITIONAL':'failed',
+  }
+  for evidence_id, result in expected.items():
+   with self.subTest(case=evidence_id):
+    self.assertIn(evidence_id,row['Evidenza accettazione Joomla'])
+    self.assertEqual(cases[evidence_id]['scope'],'partial')
+    self.assertEqual(cases[evidence_id]['result'],result)
+    self.assertIn('DOC-06',cases[evidence_id]['requirement_ids'])
+  self.assertNotIn('DOC-06',self.evidence['full_requirement_acceptance'])
   self.check()
  def test_cat01_five_core_criteria_closed_with_traceable_full_joomla_acceptance(self):
   inventory=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
