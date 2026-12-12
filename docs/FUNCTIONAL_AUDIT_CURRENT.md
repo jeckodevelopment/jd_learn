@@ -1629,10 +1629,10 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `EDGE-03/criterion_01` — Sequenza e rilascio delle lezioni. Le lezioni supportano modalità sequenziale e finestre assolute/relative; i servizi determinano l'accesso e i test negano il completamento prima dell'apertura.
   - [docs/LEARNING.md#L23-L23](../docs/LEARNING.md#L23-L23)
   - [tests/joomla-learning.php#L154-L168](../tests/joomla-learning.php#L154-L168)
-- `EDGE-03/criterion_02` — In modalità sequenziale usare dipendenze dichiarate. In modalità sequenziale la pubblicazione congela i prerequisiti dichiarati e aula e percorsi protetti li applicano prima di mostrare contenuti.
-  - [docs/LEARNING.md#L23-L23](../docs/LEARNING.md#L23-L23)
-  - [tests/joomla-learning.php#L154-L168](../tests/joomla-learning.php#L154-L168)
-  - [component/administrator/src/Application/CurriculumService.php#L1-L40](../component/administrator/src/Application/CurriculumService.php#L1-L40)
+- `EDGE-03/criterion_02` — In Sequenziale sommare il precedente obbligatorio ai prerequisiti dichiarati, anche per le lezioni facoltative. La regola della versione pubblicata richiede anche il precedente obbligatorio per una lezione facoltativa. Una facoltativa non crea un blocco automatico per le successive; in Libera valgono solo le dipendenze esplicite e le finestre di rilascio.
+  - [docs/LEARNING.md#**Prerequisiti delle lezioni facoltative.**](../docs/LEARNING.md)
+  - [tests/joomla-learning.php#EDGE-03: only sequential mode also requires the unfinished previous required lesson](../tests/joomla-learning.php)
+  - [component/administrator/src/Application/PublicationService.php#if ($rules['sequence_mode'] === 'sequential')](../component/administrator/src/Application/PublicationService.php)
 - `EDGE-03/criterion_03` — alla creazione proporre la precedente attività obbligatoria come prerequisito. La PR #1138 è integrata (merge 4e539c3186001a6073e419bc4ebf95419ac95fac; CI standard 4/4 verde 46320138301, gate CSV 46320138337). TeachingRules propone l’ultima attività obbligatoria nell’ordine dei moduli, ignorando le facoltative e attraversando i moduli vuoti. Le viste native dei nuovi editor lezione e quiz preselezionano la proposta in modalità sequenziale; le regressioni Joomla/HTTP verificano entrambi gli editor, la modalità libera e la conservazione della scelta vuota dopo un errore. La PR #1201 irrobustisce il cambio modulo e aggiunge verifiche browser; i nuovi esiti CI sono pendenti. Collaudo manuale Joomla AC-43/AC-79 non eseguito.
   - [component/administrator/src/Domain/TeachingRules.php#public static function prerequisiteProposals](../component/administrator/src/Domain/TeachingRules.php)
   - [component/administrator/src/View/Curriculum/HtmlView.php#TeachingRules::prerequisiteProposals](../component/administrator/src/View/Curriculum/HtmlView.php)
