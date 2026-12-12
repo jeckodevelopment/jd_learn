@@ -46,7 +46,7 @@ final class HtmlView extends BaseHtmlView
         }
         if ($actor->authorise('core.edit.state', 'com_jlms')) {
             if ($this->stateFilter === 'trashed') {
-                ToolbarHelper::custom('pathway.restore', 'refresh', 'refresh', 'JTOOLBAR_RESTORE', true);
+                ToolbarHelper::custom('pathway.restore', 'refresh', 'refresh', 'COM_JLMS_RESTORE', true);
                 if ($actor->authorise('core.delete', 'com_jlms')) {
                     ToolbarHelper::deleteList('COM_JLMS_PATHWAY_PURGE_CONFIRM', 'pathway.purge');
                 }
