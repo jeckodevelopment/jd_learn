@@ -1082,7 +1082,7 @@ foreach (['free', 'sequential'] as $sequenceMode) {
     );
     $learning->complete($other, 'en-GB', $sequenceEnrollment, $requiredB, bin2hex(random_bytes(16)));
     $afterB = $learning->classroom($other, 'en-GB', $sequenceEnrollment, $requiredD)['lesson'];
-    learningExpect(!$afterB->prerequisite_blocked, 'EDGE-03: an incomplete optional lesson does not block the next one');
+    learningExpect(!$afterB->prerequisite_blocked, 'EDGE-03: an incomplete optional lesson does not block the next');
 }
 
 file_put_contents(
