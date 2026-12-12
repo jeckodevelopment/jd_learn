@@ -1,6 +1,7 @@
 """Native article-style course list, Search Tools, selected actions and compact editor."""
 from pathlib import Path
 from html.parser import HTMLParser
+from html import unescape
 from urllib.request import build_opener,HTTPCookieProcessor,Request
 from urllib.error import HTTPError
 from urllib.parse import urljoin,urlencode,urlparse,parse_qs
@@ -181,6 +182,27 @@ try:
  cleared=save_course_tags(kept)
  expect('jform[tags][]' not in next(x for x in Page(cleared).forms if 'jform[title]' in x['fields'])['fields'],
         'Submitting the empty visible tag selector removes its last tag')
+ # AUT-04: use the restore URL emitted by Joomla's native history modal.
+ history=f['history']
+ history_edit='/administrator/index.php?option=com_jlms&task=course.edit&id='+str(history['course_id'])
+ _,history_editor=request(history_edit)
+ def title_field(source):
+  editor_form=next(x for x in Page(source).forms if 'jform[title]' in x['fields'])
+  return editor_form['fields']['jform[title]']
+ expect(title_field(history_editor)=='Course editorial changed','Current editorial revision is visible before restore')
+ history_modal='/administrator/index.php?'+urlencode({
+  'option':'com_contenthistory','view':'history','layout':'modal','tmpl':'component',
+  'item_id':f"com_jlms.course.{history['course_id']}",token:'1',
+ })
+ modal_url,modal=request(history_modal)
+ load_links=re.findall(r'data-url="([^"]*course\.loadhistory[^"]*)"',modal)
+ expect(len(load_links)==1,'Native Joomla history modal emits one Restore action')
+ expect(str(history['version_id']) in modal,'Original revision appears in native content history')
+ restore_url=urljoin(modal_url,unescape(load_links[0]))+'&'+urlencode({'version_id':history['version_id']})
+ restored_url,restored_editor=request(restore_url)
+ expect(parse_qs(urlparse(restored_url).query).get('view')==['course'],
+        'Restore returns to the native course editor')
+ expect(title_field(restored_editor)=='Course editorial baseline','Restore applies the historical editorial title')
  # Destructive course purge is never available via GET or without CSRF.
  request('/administrator/index.php?option=com_jlms&task=course.purge',expected=405)
  request(path,{'task':'course.purge','cid[]':str(f['courses']['Alpha'])},expected=403)
