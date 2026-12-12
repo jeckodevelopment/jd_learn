@@ -11,7 +11,8 @@ if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable si
 f=json.loads((root.parent/'courses-ui-fixture.json').read_text());base='http://127.0.0.1:8093'
 class Page(HTMLParser):
  def __init__(self,html):
-  super().__init__(convert_charrefs=True);self.forms=[];self.links=[];self.current=None;self.base=None;self.select=None;self.textarea=None;self.feed(html)
+  super().__init__(convert_charrefs=True);self.forms=[];self.links=[];self.current=None;self.base=None
+  self.select=None;self.multiple=False;self.textarea=None;self.feed(html)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if tag=='a' and a.get('href'):self.links.append(a['href'])
@@ -22,9 +23,12 @@ class Page(HTMLParser):
   if tag=='textarea':
    self.textarea=a.get('name') if self.current is not None and 'disabled' not in a else None
    if self.textarea:self.current['fields'][self.textarea]=''
-  if tag=='select':self.select=a.get('name') if self.current is not None and 'disabled' not in a else None
+  if tag=='select':
+   self.select=a.get('name') if self.current is not None and 'disabled' not in a else None
+   self.multiple='multiple' in a
   if tag=='option' and self.select and self.current is not None:
-   if self.select not in self.current['fields'] or 'selected' in a:self.current['fields'][self.select]=a.get('value','')
+   if 'selected' in a or (not self.multiple and self.select not in self.current['fields']):
+    self.current['fields'][self.select]=a.get('value','')
  def handle_endtag(self,tag):
   if tag=='form':self.current=None
   if tag=='select':self.select=None
@@ -147,6 +151,27 @@ try:
  new_id=int(parse_qs(urlparse(saved_url).query)['id'][0])
  _,reopened=request('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(new_id))
  expect('Preserved on opening programme' in reopened,'Save-and-open preserves submitted course content')
+ tag_edit='/administrator/index.php?option=com_jlms&task=course.edit&id='+str(new_id)
+ def save_course_tags(editor_html, tags=None, expose=True):
+  tag_form=next(x for x in Page(editor_html).forms if 'jform[title]' in x['fields'])
+  payload=tag_form['fields']|{'task':'course.apply'}
+  payload.pop('jform[tags][]',None)
+  if tags is not None:payload['jform[tags][]']=str(tags)
+  if not expose:payload.pop('jform[tags_present]',None)
+  request(urljoin(tag_edit,tag_form['action']),payload)
+  return request(tag_edit)[1]
+ tag_id=str(f['tag_id'])
+ expect(reopened.count('name="jform[tags][]"')==1 and 'CI course editor tag' in reopened,
+        'Course editor renders native Tags selector once')
+ tagged=save_course_tags(reopened,tag_id)
+ expect(next(x for x in Page(tagged).forms if 'jform[title]' in x['fields'])['fields'].get('jform[tags][]')==tag_id,
+        'Selected tag persists after course save and reload')
+ kept=save_course_tags(tagged,expose=False)
+ expect(next(x for x in Page(kept).forms if 'jform[title]' in x['fields'])['fields'].get('jform[tags][]')==tag_id,
+        'Course saves omitting the tag field preserve the existing tag')
+ cleared=save_course_tags(kept)
+ expect('jform[tags][]' not in next(x for x in Page(cleared).forms if 'jform[title]' in x['fields'])['fields'],
+        'Submitting the empty visible tag selector removes its last tag')
  # Destructive course purge is never available via GET or without CSRF.
  request('/administrator/index.php?option=com_jlms&task=course.purge',expected=405)
  request(path,{'task':'course.purge','cid[]':str(f['courses']['Alpha'])},expected=403)
