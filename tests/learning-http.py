@@ -170,13 +170,13 @@ try:
  fixture_script = str(Path(__file__).with_name('joomla-learning.php'))
  rejected_state = json.loads(subprocess.check_output(['php', fixture_script, str(root), 'reject-approval']))
  _, rejected_course = request(student, approval)
- expect('id="jlms-course-approval-rejected"' in rejected_course
+ expect('data-jlms-approval-state="rejected"' in rejected_course
         and 'id="jlms-enrollment-request-form"' not in rejected_course
         and 'PRIVATE_APPROVAL_REASON_FOR_CI' not in rejected_course,
         'declined course shows the private decision state without exposing the internal reason')
  _, stale_course = request(student, urljoin(approval_url, stale_form['action']), stale_form['fields'])
  expect('A decision has already been made on this request.' in stale_course
-        and 'id="jlms-course-approval-rejected"' in stale_course,
+        and 'data-jlms-approval-state="rejected"' in stale_course,
         'stale approval form returns to the course with an explanatory message')
  state_after = json.loads(subprocess.check_output(['php', fixture_script, str(root), 'inspect-approval']))
  expect(state_after == rejected_state and len(state_after['requests']) == 1
