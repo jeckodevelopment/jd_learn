@@ -110,7 +110,19 @@ try:
  fields['jform[body]']='<p>HTTP <strong>quiz introduction</strong> content.</p>'
  request(admin,'/administrator/index.php?option=com_jlms&task=quiz.save',expected=405)
  bad={k:v for k,v in fields.items()if not re.fullmatch('[a-f0-9]{32}',k)};request(admin,urljoin(u,form['action']),fields=bad,expected=403)
- _,b,_=request(admin,urljoin(u,form['action']),fields=fields);expect('Quiz HTTP edit'in b.decode(),'native quiz subform and config saved')
+ invalid_draw=fields|{'jform[selection_mode]':'random','jform[draw_count]':'2','jform[title]':'HTTP unsaved random quiz','jform[questions][item0][points]':'7'}
+ _,recovery,_=request(admin,urljoin(u,form['action']),fields=invalid_draw)
+ recovery_html=recovery.decode()
+ recovered=next(x for x in Page(recovery_html).forms if x['id']=='jlms-quiz-form')['fields']
+ expect('Number of questions to draw: enter a number between 1 and the number of questions in the pool.' in recovery_html,
+        'random draw outside the pool shows a field-specific warning in the editor')
+ expect(recovered.get('jform[draw_count]')=='2' and recovered.get('jform[title]')=='HTTP unsaved random quiz'
+        and any(k.startswith('jform[questions][') and k.endswith('[points]') and value=='7' for k,value in recovered.items()),
+        'invalid draw retains count, title and the question pool row')
+ _,stored_form=form_page(quiz,'jlms-quiz-form')
+ expect(stored_form['fields'].get('jform[title]')!='HTTP unsaved random quiz',
+        'invalid post does not mutate quiz and one-shot recovery does not repeat')
+ _,b,_=request(admin,urljoin(u,form['action']),fields=fields|{'jform[selection_mode]':'random','jform[draw_count]':'1'});expect('Quiz HTTP edit'in b.decode(),'native quiz subform accepts corrected draw and saves')
  expect('name="jform[body]"' in b.decode() and '<strong>quiz introduction</strong>' in unescape(b.decode()),
         'native quiz editor round-trips formatted introduction')
  request(admin,urljoin(u,form['action']),fields=fields,expected=409)
