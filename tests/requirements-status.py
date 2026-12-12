@@ -155,7 +155,16 @@ class Reconciliation(unittest.TestCase):
     self.assertTrue(all(unit['status'] == 'implemented' and unit['evidence'] for unit in units))
     self.assertEqual(row['Stato implementazione'], 'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-    self.assertEqual(row['Accettazione Joomla'], 'Parziale' if requirement == 'STU-01' else 'Non eseguita')
+    self.assertEqual(row['Accettazione Joomla'],
+                     'Parziale' if requirement in {'STU-01', 'STU-02'} else 'Non eseguita')
+    if requirement == 'STU-02':
+     evidence_id = 'QA-UI-07438-CLASSROOM-OUTLINE-NAVIGATION'
+     self.assertIn(evidence_id, row['Evidenza accettazione Joomla'])
+     register = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())
+     case = next(item for item in register['cases'] if item['id'] == evidence_id)
+     self.assertEqual(case['scope'], 'partial')
+     self.assertEqual(case['result'], 'passed')
+     self.assertIn(requirement, case['requirement_ids'])
     self.assertEqual(row['Criteri completi superati'], 'No')
   self.check()
  def test_doc04_closed_technical_evidence_separate_from_joomla_acceptance(self):
