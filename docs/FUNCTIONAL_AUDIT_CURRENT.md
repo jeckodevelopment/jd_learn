@@ -1659,12 +1659,15 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `EDGE-04/criterion_03` — Percentuale = somma delle percentuali dei corsi richiesti / numero dei corsi richiesti. Il servizio aggrega la percentuale del singolo corso con media aritmetica intera dei corsi applicabili. I percorsi senza termini non producono una percentuale.
   - [component/administrator/src/Application/PathwayService.php#PathwayProgress::summarize](../component/administrator/src/Application/PathwayService.php)
   - [component/administrator/src/Application/PathwayProgress.php#floor($sum / $required)](../component/administrator/src/Application/PathwayProgress.php)
-- `EDGE-04/criterion_04` — corso non iniziato o senza iscrizione vale zero. Il valore iniziale è zero e la riga conserva lo stato not_enrolled se manca l’iscrizione. Questo criterio prescrive il conteggio a zero, mentre SCR-04/criterion_03 richiede un gate diverso: la baseline necessita chiarimento.
-  - [component/administrator/src/Application/PathwayService.php#$state = 'not_enrolled'](../component/administrator/src/Application/PathwayService.php)
+- `EDGE-04/criterion_04` — Con base completa, un corso iscritto ma non iniziato contribuisce zero; senza iscrizione non si mostra l’aggregato. Prima della media si applica il gate SCR-04: serve un’iscrizione personale e una regola valida per ogni corso visibile del percorso, come stabilito dalla PR #688. Lo zero riguarda un corso iscritto a cui si applica il progresso, non l’assenza di evidenza.
+  - [component/administrator/src/Application/PathwayService.php#PathwayProgress::hasCompleteBasis($courses)](../component/administrator/src/Application/PathwayService.php)
   - [component/administrator/src/Application/PathwayProgress.php#public static function summarize](../component/administrator/src/Application/PathwayProgress.php)
-- `EDGE-04/criterion_05` — Corsi non autorizzati contano zero senza rivelare contenuti non pubblicabili. Se il corso non è visibile la proiezione invia ID nullo, titolo vuoto e zero. La card usa un segnaposto senza collegamento al corso.
+  - [tests/joomla-pathways.php#EDGE-04: a visible course without enrollment prevents a displayed aggregate](../tests/joomla-pathways.php)
+- `EDGE-04/criterion_05` — Un corso non visibile impedisce l’aggregato e resta anonimo; un corso visibile ma non fruibile può contribuire zero. Un corso nascosto non fornisce una base personale né espone ID o titolo. Per un corso ancora visibile, con iscrizione e regole valide e a cui si applica il progresso, la mancata fruibilità incide con zero e non espone contenuti riservati.
   - [component/administrator/src/Application/PathwayService.php#if (!isset($visibleCourses[$courseId]))](../component/administrator/src/Application/PathwayService.php)
   - [component/site/tmpl/pathway/default.php#COM_JLMS_PATHWAY_COURSE_UNAVAILABLE](../component/site/tmpl/pathway/default.php)
+  - [component/administrator/src/Application/PathwayProgress.php#public static function summarize](../component/administrator/src/Application/PathwayProgress.php)
+  - [tests/joomla-pathways.php#EDGE-04: loss of catalogue visibility prevents aggregation and does not identify a hidden course](../tests/joomla-pathways.php)
 - `EDGE-04/criterion_06` — etichetta “percorso con corsi non disponibili” dove consentita. Il layout mostra l’avviso di corsi indisponibili insieme all’aggregato personale quando il servizio segnala almeno un corso non disponibile.
   - [component/site/tmpl/pathway/default.php#jlms-pathway-unavailable](../component/site/tmpl/pathway/default.php)
   - [component/administrator/src/Application/PathwayProgress.php#public static function summarize](../component/administrator/src/Application/PathwayProgress.php)
