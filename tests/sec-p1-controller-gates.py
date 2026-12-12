@@ -75,7 +75,7 @@ PUBLIC_METHODS = {
     },
     "administrator": {
         "QuizController.php": {"execute", "save", "delete"},
-        "CourseController.php": {"execute", "trash", "restore", "purge"},
+        "CourseController.php": {"execute", "loadhistory", "trash", "restore", "purge"},
         "LessonController.php": {"execute", "metadata", "move", "duplicate", "save", "delete", "reorder"},
         "CoursesController.php": {"execute", "programme"},
         "TeacherController.php": {"execute", "trash", "restore", "publish", "unpublish", "purge"},
@@ -189,6 +189,12 @@ enrollment_dispatch = (SITE / "EnrollmentController.php").read_text(encoding="ut
 assert "static::class === self::class" in enrollment_dispatch
 check_dispatch_inventory(SITE, PUBLIC_METHODS["site"], WRITE_SITE, DELEGATE_SITE)
 check_dispatch_inventory(ADMIN, PUBLIC_METHODS["administrator"], WRITE_ADMIN, DELEGATE_ADMIN)
+# Joomla's native history modal supplies the token in its GET URL.
+course_history = (ADMIN / "CourseController.php").read_text(encoding="utf-8").split(
+    "public function loadhistory(", 1
+)[1].split("private function requireFormPost(", 1)[0]
+assert course_history.index("checkToken('get', false)") < course_history.index("allowEdit(")
+assert course_history.index("allowEdit(") < course_history.index("$model->loadHistory(")
 category_dispatch = (ADMIN / "CategoryreassignmentController.php").read_text(encoding="utf-8")
 assert "strtolower((string) $task) !== 'reassign'" in category_dispatch
 print("SEC-P1 fail-closed dispatch: public methods and task allowlists reviewed for all "

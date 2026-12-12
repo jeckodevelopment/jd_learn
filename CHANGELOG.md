@@ -1,3 +1,7 @@
+## 0.74.32-dev — Ripristino dello storico dei corsi
+
+- Ripristina la revisione editoriale dal pulsante di Joomla Content History, senza cambiare stato di pubblicazione o versione didattica (#1426).
+
 ## 0.74.31-dev — Corsi pubblicati in Smart Search
 
 - Joomla Smart Search può indicizzare un corso pubblico quando la data d’apertura è raggiunta, anche se impostata alla prima pubblicazione. Esclusi corsi futuri, con chiusura programmata e non pubblici (#1425).

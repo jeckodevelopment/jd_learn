@@ -28,6 +28,37 @@ final class CourseController extends FormController
         return parent::execute($task);
     }
 
+    /**
+     * Joomla Content History opens this administrator action with a session token in its URL.
+     * The model applies only editorial fields and retains the current teaching version.
+     */
+    public function loadhistory(): bool
+    {
+        if (strtoupper($this->input->getMethod()) !== 'GET') {
+            throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
+        }
+        if (!$this->checkToken('get', false)) {
+            throw new \RuntimeException('JINVALID_TOKEN', 403);
+        }
+        $model = $this->getModel();
+        $revision = $this->input->get->getInt('version_id', 0);
+        $id = $revision > 0 ? (int) $model->getItemIdFromHistory($revision) : 0;
+        if ($id < 1 || !$this->allowEdit(['id' => $id])) {
+            $this->setMessage(\Joomla\CMS\Language\Text::_('JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED'), 'error');
+            $this->setRedirect($this->getRedirectUrlToList());
+            return false;
+        }
+        if (!$model->loadHistory($revision)) {
+            $error = (string) $model->getError();
+            $this->setMessage($error ?: \Joomla\CMS\Language\Text::_('COM_JLMS_SAVE_FAILED'), 'error');
+            $this->setRedirect($this->getRedirectUrlToItem($id, 'id'));
+            return false;
+        }
+        $this->app->setUserState('com_jlms.edit.course.data', null);
+        $this->setRedirect($this->getRedirectUrlToItem($id, 'id'));
+        return true;
+    }
+
     private function requireFormPost(): void
     {
         if (strtoupper($this->input->getMethod()) !== 'POST') {
