@@ -11,6 +11,51 @@ $root = realpath($argv[1] ?? '');
 if (!$root || getenv('JLMS_TEST_DISPOSABLE') !== '1') {
     throw new \RuntimeException('Disposable Joomla site required.');
 }
+// Bound fixture records only; the native HTTP test restores each exact previous value.
+if (($argv[2] ?? '') === 'temporal_fixture') {
+    $fixtureDb = new \PDO(
+        getenv('JLMS_TEST_DSN'),
+        getenv('JLMS_TEST_USER'),
+        getenv('JLMS_TEST_PASSWORD'),
+        [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]
+    );
+    $fixture = json_decode(
+        file_get_contents(dirname($root) . '/quiz-attempts-fixture.json'),
+        true,
+        16,
+        JSON_THROW_ON_ERROR
+    );
+    $target = $argv[3] ?? '';
+    [$table, $column, $id] = match ($target) {
+        'lesson' => ['joomla_jlms_lessons', 'publish_down', (int)$fixture['lesson_id']],
+        'enrollment' => ['joomla_jlms_enrollments', 'ends_at', (int)$fixture['http_enrollment']],
+        'course' => ['joomla_jlms_courses', 'params_json', (int)$fixture['course_id']],
+        default => throw new \RuntimeException('Unknown temporal fixture target'),
+    };
+    $query = $fixtureDb->prepare("SELECT $column FROM $table WHERE id = ?");
+    $query->execute([$id]);
+    $original = $query->fetchColumn();
+    if ($original === false) {
+        throw new \RuntimeException('Missing temporal fixture record');
+    }
+    $past = gmdate('Y-m-d H:i:s', time() - 300);
+    if (isset($argv[4])) {
+        $value = json_decode($argv[4], true, 16, JSON_THROW_ON_ERROR);
+    } elseif ($target === 'course') {
+        $params = json_decode((string) $original, true, 16, JSON_THROW_ON_ERROR);
+        $params['calendar'] = array_replace(
+            $params['calendar'] ?? ['_schema' => 1, 'timezone' => 'UTC'],
+            ['ends_at' => $past]
+        );
+        $value = json_encode($params, JSON_THROW_ON_ERROR);
+    } else {
+        $value = $past;
+    }
+    $fixtureDb->prepare("UPDATE $table SET $column = ? WHERE id = ?")->execute([$value, $id]);
+    echo json_encode($original, JSON_THROW_ON_ERROR);
+    exit(0);
+}
+
 // Set fixture plugin state before Joomla caches its enabled-plugin list.
 // Retained checks must not alter state. Workers inherit the parent's committed setup;
 // rewriting extension settings concurrently can deadlock before the test barrier.
