@@ -209,7 +209,7 @@ echo $this->escape(implode(', ', $correctLabels)); ?></p><?= $q['explanation'] /
  <p id="jlms-quiz-window-insufficient"
  role="status"><?= $insufficientWindowSummary ?></p>
  <?php elseif (!empty($i['start_window_closed'])) :
-        ?><p><?= Text::_(!empty($i['start_lesson_closed'])
+        ?><p id="jlms-quiz-window-closed"><?= Text::_(!empty($i['start_lesson_closed'])
             ? 'COM_JLMS_LESSON_CLOSED' : 'COM_JLMS_LEARNING_WINDOW') ?></p><?php
  else :
         ?><p><?= Text::_('COM_JLMS_QUIZ_UNAVAILABLE') ?></p><?php

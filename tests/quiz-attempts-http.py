@@ -165,13 +165,13 @@ try:
  expect('id="jlms-quiz-start"' in html and 'id="jlms-quiz-navigation"' not in html,
         'UI-17: prestart conditions and authorised action, no question navigation')
  # Both restrictions disallow the same action, but give different feedback.
- for target,present,absent in [
-     ('lesson','This lesson is no longer available','The enrollment is outside its permitted educational window.'),
-     ('enrollment','The enrollment is outside its permitted educational window.','This lesson is no longer available'),
+ for target,message in [
+     ('lesson','This lesson is no longer available'),
+     ('enrollment','The enrollment is outside its permitted educational window.'),
  ]:
   with closed_temporal_fixture(target):
    _,closed_html=request(student,path)
-   expect(present in closed_html and absent not in closed_html
+   expect(f'id="jlms-quiz-window-closed">{message}</p>' in closed_html
           and 'id="jlms-quiz-start"' not in closed_html and 'Attempts: 0 / 3' in closed_html,
           'STA-02 closed '+target+' displays its own message and consumes no attempt')
  config=None
