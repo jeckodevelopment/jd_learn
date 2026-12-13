@@ -172,7 +172,7 @@ foreach ($item['outline'] as $entry) {
   <?php elseif (!empty($selected->prerequisite_blocked)) : ?>
   <div id="jlms-lesson-prerequisite-notice" class="alert alert-info" role="status">
    <p><?= Text::_('COM_JLMS_PREREQUISITES_INCOMPLETE') ?></p>
-   <?= $prerequisiteLink($selected) ?>
+      <?= $prerequisiteLink($selected) ?>
   </div>
   <?php else : ?>
   <div id="jlms-lesson-body"><?= $selected->body /* HTML cleaned by the server-side core InputFilter. */ ?></div>
@@ -365,7 +365,7 @@ foreach ($item['outline'] as $entry) {
                 'closed' => 'COM_JLMS_LESSON_CLOSED',
                 default => 'COM_JLMS_LESSON_NOT_YET_AVAILABLE',
             };
-            ?>
+    ?>
             <?php if ($available) : ?>
        <a class="jlms-lesson-navigation__link"
          rel="<?= $direction === 'previous' ? 'prev' : 'next' ?>"
@@ -381,7 +381,7 @@ foreach ($item['outline'] as $entry) {
         <span class="jlms-lesson-navigation__reason"><?=
              Text::_($adjacentReasonKey) ?></span>
        </span>
-       <?= $adjacent->schedule_state === 'available' ? $prerequisiteLink($adjacent) : '' ?>
+                <?= $adjacent->schedule_state === 'available' ? $prerequisiteLink($adjacent) : '' ?>
             <?php endif; ?>
         <?php endif; ?>
     </div>

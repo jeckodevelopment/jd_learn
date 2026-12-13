@@ -794,6 +794,33 @@ foreach (["en-GB" => $en, "it-IT" => $it] as $tag => $categoryId) {
     }
 }
 catExpect(count($menus) === 4, "native category and category-index menus in both languages");
+foreach (['one' => 6, 'two' => 9] as $variant => $pageSize) {
+    $alias = 'taxonomy-menu-catalog-' . $variant;
+    $table = new \Joomla\CMS\Table\Menu($db);
+    $table->setLocation(1, 'last-child');
+    $table->bind([
+        'title' => 'Taxonomy catalogue ' . $variant,
+        'alias' => $alias,
+        'menutype' => 'mainmenu',
+        'type' => 'component',
+        'link' => 'index.php?option=com_jlms&view=courses',
+        'component_id' => $componentId,
+        'published' => 1,
+        'access' => 1,
+        'language' => 'en-GB',
+        'home' => 0,
+        'params' => json_encode(
+            ['catalog_page_size' => $pageSize, 'page_heading' => 'Taxonomy catalogue heading ' . $variant],
+            JSON_THROW_ON_ERROR
+        ),
+        'browserNav' => 0,
+    ]);
+    if (!$table->check() || !$table->store()) {
+        throw new \RuntimeException('Native secondary catalogue menu failed: ' . $table->getError());
+    }
+    $menus[$alias] = (int) $table->id;
+}
+
 // CORE-07: menu routing metadata must remain language-scoped, published,
 // accessible and pinned to the correct translated category in both clients.
 foreach (["en-GB" => $en, "it-IT" => $it] as $locale => $categoryId) {

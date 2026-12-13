@@ -79,7 +79,13 @@ try:
  url,html=request(urljoin(url,form['action']),fields)
  form=next(f for f in Page(html).forms if 'jform[bio]' in f['fields'])
  expect(form['fields']['jform[bio]']=='Pending profile correction','Rejected profile changes preserve the input for correction')
- fields=dict(form['fields']);fields.update({'task':'teacher.save','jform[website]':'','jform[bio]':'Profile <em>edited</em> from the public page\nSecond biography line.','jform[com_fields][teaching-contact]':'frontend@example.invalid'})
+ fields=dict(form['fields'])
+ fields.update({
+  'task':'teacher.save',
+  'jform[website]':'',
+  'jform[bio]':'Profile <em>edited</em> from the public page\nSecond biography line.',
+  'jform[com_fields][teaching-contact]':'frontend@example.invalid',
+ })
  _,html=request(urljoin(url,form['action']),fields)
  expect('Profile edited from the public page' in html and 'frontend@example.invalid' in html,'Linked teacher saves their profile and native field from the frontend: '+re.sub(r'\s+',' ',re.sub(r'<[^>]*>',' ',html))[:10000])
  expect('Teacher profile saved.' in html and 'Course saved.' not in html, 'Save confirms teacher profile, not course')

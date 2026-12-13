@@ -488,7 +488,10 @@ try {
     $video->publish_up = "2099-01-01 00:00:00";
     $db->updateObject("#__jlms_lessons", $video, "id");
     $details = $projection->outline($guest, "en-GB", $course);
-    presentationExpect($details["completion"]["required_video_thresholds"] === [], "Upcoming video remains unadvertised");
+    presentationExpect(
+        $details["completion"]["required_video_thresholds"] === [],
+        "Upcoming video remains unadvertised"
+    );
 } finally {
     $db->updateObject("#__jlms_lessons", $originalLesson, "id");
 }
