@@ -101,7 +101,8 @@ final class CourseVersionCopy
         }
         $query = $this->db->createQuery()->select('DISTINCT f.id, f.access')->from('#__fields AS f')
             ->innerJoin('#__fields_values AS v ON v.field_id = f.id')
-            ->innerJoin('#__jlms_lessons AS l ON v.item_id = CAST(l.id AS CHAR)')
+            // Compare exact textual IDs as bytes: DB connection and field-column collations can differ.
+            ->innerJoin('#__jlms_lessons AS l ON CAST(v.item_id AS BINARY) = CAST(CAST(l.id AS CHAR) AS BINARY)')
             ->where("f.context = 'com_jlms.lesson'")->where('f.state = 1')
             ->where('l.course_version_id = :version')->bind(':version', $versionId, ParameterType::INTEGER);
         $levels = array_map('intval', $actor->getAuthorisedViewLevels());
