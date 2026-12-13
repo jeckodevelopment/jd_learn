@@ -32,26 +32,46 @@ if (($argv[2] ?? '') === 'temporal_fixture') {
         'course' => ['joomla_jlms_courses', 'params_json', (int)$fixture['course_id']],
         default => throw new \RuntimeException('Unknown temporal fixture target'),
     };
-    $query = $fixtureDb->prepare("SELECT $column FROM $table WHERE id = ?");
-    $query->execute([$id]);
-    $original = $query->fetchColumn();
-    if ($original === false) {
-        throw new \RuntimeException('Missing temporal fixture record');
-    }
     $past = gmdate('Y-m-d H:i:s', time() - 300);
-    if (isset($argv[4])) {
-        $value = json_decode($argv[4], true, 16, JSON_THROW_ON_ERROR);
-    } elseif ($target === 'course') {
-        $params = json_decode((string) $original, true, 16, JSON_THROW_ON_ERROR);
-        $params['calendar'] = array_replace(
-            $params['calendar'] ?? ['_schema' => 1, 'timezone' => 'UTC'],
-            ['ends_at' => $past]
-        );
-        $value = json_encode($params, JSON_THROW_ON_ERROR);
+    $restore = isset($argv[4]);
+    if ($target === 'course') {
+        // A newly published fixture can have publish_up later than the desired past cutoff.
+        // Temporarily leave its publication start unbounded, with its exact value restored afterwards.
+        $query = $fixtureDb->prepare('SELECT params_json, publish_up FROM joomla_jlms_courses WHERE id = ?');
+        $query->execute([$id]);
+        $original = $query->fetch(\PDO::FETCH_ASSOC);
+        if (!$original) {
+            throw new \RuntimeException('Missing course calendar fixture record');
+        }
+        if ($restore) {
+            $saved = json_decode($argv[4], true, 16, JSON_THROW_ON_ERROR);
+        } else {
+            $params = json_decode((string) $original['params_json'], true, 16, JSON_THROW_ON_ERROR);
+            $params['calendar'] = array_replace(
+                $params['calendar'] ?? ['_schema' => 1, 'timezone' => 'UTC'],
+                ['starts_at' => null, 'ends_at' => $past]
+            );
+            $saved = ['params_json' => json_encode($params, JSON_THROW_ON_ERROR), 'publish_up' => null];
+        }
+        $fixtureDb->prepare('UPDATE joomla_jlms_courses SET params_json = ?, publish_up = ? WHERE id = ?')
+            ->execute([$saved['params_json'], $saved['publish_up'], $id]);
     } else {
-        $value = $past;
+        $query = $fixtureDb->prepare("SELECT $column FROM $table WHERE id = ?");
+        $query->execute([$id]);
+        $original = $query->fetchColumn();
+        if ($original === false) {
+            throw new \RuntimeException('Missing temporal fixture record');
+        }
+        $value = $restore ? json_decode($argv[4], true, 16, JSON_THROW_ON_ERROR) : $past;
+        $fixtureDb->prepare("UPDATE $table SET $column = ? WHERE id = ?")->execute([$value, $id]);
     }
-    $fixtureDb->prepare("UPDATE $table SET $column = ? WHERE id = ?")->execute([$value, $id]);
+    if ($restore) {
+        $query->execute([$id]);
+        $restored = $target === 'course' ? $query->fetch(\PDO::FETCH_ASSOC) : $query->fetchColumn();
+        if ($restored !== ($target === 'course' ? $saved : $value)) {
+            throw new \RuntimeException('Temporal HTTP fixture was not restored exactly');
+        }
+    }
     echo json_encode($original, JSON_THROW_ON_ERROR);
     exit(0);
 }
