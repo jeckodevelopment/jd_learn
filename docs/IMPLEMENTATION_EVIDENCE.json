@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 137,
       "requirements_not_run": 97,
-      "requirements_partial": 79,
-      "requirements_passed": 57,
+      "requirements_partial": 78,
+      "requirements_passed": 58,
       "requirements_failed": 1,
       "coverage_percent": 58.55,
-      "fully_accepted_percent": 24.36
+      "fully_accepted_percent": 24.79
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1113,6 +1113,24 @@
       ],
       "build": {
         "version": "0.74.47-dev"
+      }
+    },
+    "LCM-03": {
+      "report": "docs/QA_EVIDENCE_PATHWAY_UPGRADE_2026-12-13.md",
+      "evidence_case": "QA-LCM-07447-PATHWAY-NATIVE-UPGRADE-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "archive",
+        "trash_restore",
+        "bulk",
+        "purge",
+        "external_references"
+      ],
+      "build": {
+        "version": "0.74.47-dev",
+        "pr": 1593,
+        "commit": "dea1e4ffaecf8dbf82a6452cb55048242c0d4e4a"
       }
     }
   },

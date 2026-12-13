@@ -1,0 +1,15 @@
+# Collaudi Joomla: aggiornamento dei percorsi e regressioni editoriali
+
+I pacchetti sono candidate di sviluppo. Dati sintetici, nessuna distribuzione e nessuna email.
+
+## Aggiornamento nativo con percorso popolato
+
+**QA-LCM-07447-PATHWAY-NATIVE-UPGRADE-FULL · LCM-03.** In un Joomla 6.2.2 locale isolato, PHP 8.4.28 e MariaDB 11.8.9, installato il pacchetto collaudato 0.74.46-dev (SHA-256 `2cd561dc2c8bb037803c0304d223ffee647b8b62403fe4cb219a1cbf3ef0a799`). Creata sulla .46 una categoria nativa con un percorso pubblicato e due corsi pubblicati nell’ordine 1, 3 tramite i modelli Joomla. Il discente sintetico è iscritto al primo con avanzamento 100%; la scheda del percorso restituisce entrambi i corsi con avanzamenti 100% e 0%. Eseguito un aggiornamento in-place con il comando nativo Joomla CLI `extension:install`, senza disinstallare né ripristinare file o database, verso lo ZIP 0.74.47-dev (SHA-256 `3a0d93070b27159f87e376bb26fecc4297dfc1789e7cdec4d76c4942120bfd0a`). Il manifest passa da 0.74.46 a 0.74.47. I due snapshot coincidono byte per byte (SHA-256 `eabe3a902b47e66fe022bf99c351491dcf2faf64dafacfecddd9b9c52c768276`): identità, titolo, categoria, lingua, livello, revisione e stato pubblicato del percorso, due associazioni nello stesso ordine, stato e categoria dei corsi, identità dell’iscrizione e versione/edizione assegnata, progresso originale a 100% nell’aula, stessi corsi e progressi 100%/0% nella vista del discente. Questa è la prova nativa dell’upgrade; il ciclo operativo nel browser è documentato nei casi QA-LCM-07418-PATHWAY-ARCHIVE-RESTORE, QA-LCM-07438-PATHWAY-MIXED-ARCHIVE-RESTORE, QA-LCM-07441-PATHWAY-CONSERVATIVE-RESTORE, QA-LCM-07441-PATHWAY-BULK-ROLLBACK, QA-LCM-07441-PATHWAY-DELEGATED-RESTORE e QA-LCM-07447-PATHWAY-CONSERVATIVE-RESTORE. I riferimenti esterni dichiarati seguono il contratto supportato in [LCM03_EXTERNAL_REFERENCE_CONTRACT.md](LCM03_EXTERNAL_REFERENCE_CONTRACT.md); non sono attestati riferimenti opachi, ripristino su hosting o ripristino editoriale da Versions (issue #1591).
+
+## Finestra lezione quiz nel programma
+
+**QA-STA-07447-QUIZ-LESSON-WINDOW-ADMIN · STA-02.** Nel browser Joomla 6.2.2/.47, in una copia di lavoro V3, timer di un minuto. Una chiusura anteriore all’apertura viene respinta, senza perdere date, titolo o timer nel modulo. Date valide salvate e persistenti al rientro; svuotati e risalvati entrambi i campi, alla riapertura restano vuoti e il timer resta a un minuto. La bozza non è pubblicata. Il caso non attesta il blocco all’avvio frontend dovuto specificamente al termine di lezione.
+
+## Salvataggio con docente già assegnato non pubblicato
+
+**QA-AUT-07447-UNPUBLISHED-TEACHER-BLOCKS-SAVE · AUT-01.** Nel browser Joomla 6.2.2/.47, un docente già assegnato a un solo corso è non pubblicato. Cambiare soltanto Difficulty da Not specified a Beginner restituisce Check the teacher profile, availability and selected IDs; la modifica non è persistita. Ripubblicando temporaneamente il docente senza riassociare, la stessa modifica viene salvata. Difficoltà e stato del profilo sono ripristinati. [#1596](https://github.com/jeckodevelopment/jd_learn/issues/1596).
