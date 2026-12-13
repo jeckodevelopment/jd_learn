@@ -33,7 +33,8 @@ final class TeachereditModel extends \Jlms\Component\Jlms\Administrator\Model\Te
         $data = array_intersect_key($input, array_flip(self::PUBLIC_FIELDS));
         if (isset($data['bio']) && is_string($data['bio'])) {
             // Keep line breaks while storing only plain text content in the shared HTML field.
-            $data['bio'] = nl2br(htmlspecialchars(self::plainBiography($data['bio']), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), false);
+            $text = self::plainBiography($data['bio']);
+            $data['bio'] = nl2br(htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), false);
         }
         return parent::save($data);
     }
