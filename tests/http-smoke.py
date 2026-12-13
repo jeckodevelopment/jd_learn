@@ -940,6 +940,11 @@ try:
  # 1591: follow the Joomla Versions dialog and its Restore button just as the browser does.
  story_id=str(pathways['history_pathway'])
  story_version=str(pathways['history_version'])
+ def story_field_values():
+  args=['php',str(Path(__file__).with_name('joomla-pathways.php')),str(root),'history-http-field']
+  return json.loads(subprocess.check_output(args,text=True))
+ expect(story_field_values()==['PATHWAY_OPTION_A','PATHWAY_OPTION_B'],
+        'The current version begins with two options selected in the optional field')
  story_editor,story_before=get('/administrator/index.php?option=com_jlms&task=pathway.edit&id='+story_id)
  expect('HTTP pathway version B' in story_before and 'HTTP pathway description B' in story_before,
         'Historical fixture starts at the changed pathway')
@@ -975,9 +980,11 @@ try:
           if re.fullmatch(r'jform\[courses\]\[[^]]+\]\[course_id\]',k) and v]
  expect(restored_programme(story_form['fields'])==[(str(pathways['course']),'0'),(str(pathways['hidden_course']),'1')],
         'Native restore recovers both programme links in their original order')
+ expect(story_field_values()==[],
+        'Restoring the empty historical multiple selection clears the current value without storing a blank option')
  # Release the editor lock before subsequent smoke cases.
  submit(story_url,story_form,{'task':'pathway.cancel'})
- print(json.dumps({'pathway_version_restore_http_checks':6,'status':'passed'}))
+ print(json.dumps({'pathway_version_restore_http_checks':11,'status':'passed'}))
  with public_http.open(base+'/index.php?option=com_jlms&view=pathways',timeout=15) as response:
   pathway_catalog=response.read().decode('utf-8')
  expect('id="jlms-pathways"' in pathway_catalog and 'CI learning pathway' in pathway_catalog,

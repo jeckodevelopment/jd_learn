@@ -94,6 +94,16 @@ if (($argv[2] ?? '') === 'acl-state') {
     echo json_encode($states, JSON_THROW_ON_ERROR) . PHP_EOL;
     return;
 }
+if (($argv[2] ?? '') === 'history-http-field') {
+    $data = json_decode((string) file_get_contents($fixture), true, 16, JSON_THROW_ON_ERROR);
+    $historyField = (int) $data['history_field'];
+    $historyItem = (string) (int) $data['history_pathway'];
+    $query = $db->createQuery()->select('value')->from('#__fields_values')
+        ->where('field_id = :field')->where('item_id = :item')->order('value')
+        ->bind(':field', $historyField, \Joomla\Database\ParameterType::INTEGER)->bind(':item', $historyItem);
+    echo json_encode($db->setQuery($query)->loadColumn(), JSON_THROW_ON_ERROR) . PHP_EOL;
+    return;
+}
 if ($retained) {
     $data = json_decode((string)file_get_contents($fixture), true, 16, JSON_THROW_ON_ERROR);
     $path = $db->setQuery('SELECT id FROM #__jlms_pathways WHERE id=' . (int)$data['pathway'])->loadResult();
@@ -1518,7 +1528,8 @@ $check($pathwayHistoryHttpVersion > 0 && $pathModel->save(array_replace($pathway
     'id' => $pathwayHistoryHttpId, 'revision' => $pathwayHistoryHttpRevision,
     'title' => 'HTTP pathway version B', 'description' => '<p>HTTP pathway description B</p>',
     'courses' => [$pathwayCourses[0]],
-])), '1591: save native HTTP history version B with only one course');
+    'com_fields' => [$pathwayRepeatableFieldName => ['PATHWAY_OPTION_A', 'PATHWAY_OPTION_B']],
+])), '1591: save native HTTP history version B with one course and two optional selections');
 
 file_put_contents(
     $lifecycleSnapshotFile,
@@ -1527,6 +1538,7 @@ file_put_contents(
 file_put_contents($fixture, json_encode(['pathway' => $pathwayId,'course' => $courseId,'hidden_course'
     => $hiddenCourseId,'student' => (int)$operator->id, 'category' => $categoryId,
     'history_pathway' => $pathwayHistoryHttpId, 'history_version' => $pathwayHistoryHttpVersion,
+    'history_field' => $pathwayRepeatableFieldId,
 ], JSON_THROW_ON_ERROR));
 echo json_encode(['pathway_checks' => 26,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
     => $student], JSON_THROW_ON_ERROR) . PHP_EOL;
