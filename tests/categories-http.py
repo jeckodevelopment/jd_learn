@@ -77,6 +77,26 @@ try:
   _,catalog_filtered=submit_catalog_filter(catalog_url,catalog_page,'jlms-catalog-filters','taxonomy-visible-course')
   expect('id="jlms-courses"' in catalog_filtered and 'taxonomy-visible-course' in catalog_filtered
    and 'taxonomy-corso-italiano' not in catalog_filtered,'Catalog GET filter preserves language and visible result')
+  secondary = f['menus']['taxonomy-menu-catalog-two']
+  secondary_route = '/index.php?option=com_jlms&view=courses&lang=en&Itemid=' + str(secondary)
+  secondary_url, secondary_page = get(secondary_route)
+  form = next(x for x in Page(secondary_page).forms if x['id'] == 'jlms-catalog-filters')
+  expect(form['fields'].get('Itemid') == str(secondary), 'Secondary catalogue form carries its active menu')
+  expect('limitstart' not in form['fields'], 'Applying a catalogue filter resets only its offset')
+  if sef:
+   expect(urlsplit(form['action']).path.endswith('/taxonomy-menu-catalog-two'),
+          'SEF filter action routes to the current secondary catalogue alias')
+  _, secondary_filtered = submit_catalog_filter(
+   secondary_url, secondary_page, 'jlms-catalog-filters', 'taxonomy-visible-course'
+  )
+  expect('Taxonomy catalogue heading two' in secondary_filtered and 'itemid-' + str(secondary) in secondary_filtered,
+         'Apply retains the secondary menu heading and Joomla style context')
+  clear = next(a['href'] for a in Page(secondary_filtered).links if a['text'].strip() == 'Clear filters')
+  _, reset = get(urljoin(secondary_url, clear))
+  expect('Taxonomy catalogue heading two' in reset and 'itemid-' + str(secondary) in reset,
+         'Clear filters retains the same native catalogue menu')
+  expect('jlms-catalog-clear-filters' not in reset, 'Clear filters resets catalogue controls')
+
   # CORE-01: only an absent or explicitly zero parent selects the root.
   # Malformed and overflowing IDs must never alias an accessible category.
   for bad_parent in ('-1', 'not-a-number', '999999999999999999999999999999999'):

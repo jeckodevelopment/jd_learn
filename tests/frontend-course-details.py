@@ -37,7 +37,7 @@ assert "CoursePresentation::fromSnapshot(" not in VIEW  # view model still suppl
 rows = SERVICE.split('private function outlineRows(', 1)[1].split('public function outline(', 1)[0]
 rows = re.sub(r"""(['"])\s*\.\s*\1""", '', rows)
 assert "->select('id, title')" in rows
-assert re.search(r"->select\(\s*\(*\s*'id, module_id, title, kind, required, preview, publish_up, publish_down, release_after_days'", rows)
+assert re.search(r"->select\(\s*\(*\s*'id, module_id, title, kind, required, preview, publish_up, publish_down, release_after_days, completion_rule, '", rows)
 assert 'l.body' not in rows and "l.video" not in rows
 outline = SERVICE.split('public function outline(', 1)[1].split('public function publicLessonPreview', 1)[0]
 assert outline.index('$this->course($actor, $language, $id)') < outline.index('$this->metadataCache?->outline(')
@@ -63,3 +63,10 @@ assert VIEW.index('id="jlms-course-completion"') < VIEW.index('id="jlms-course-s
 assert 'jlms-teacher-avatar--fallback' in VIEW
 assert 'COM_JLMS_COURSE_MODULE_COUNT' in VIEW
 assert 'object-fit: contain' in STYLE
+
+# #1503: scope the public coverage hint to visible, required tracked videos.
+assert "AND required = 1 AND completion_rule = 'video_coverage'" in rows
+assert "JSON_EXTRACT(params_json, '$.video_threshold_basis_points')" in rows
+assert "THEN params_json" not in rows
+assert "$this->item['completion']" in VIEW and "['required_video_thresholds']" in VIEW
+assert "if ($completionVideoLabel !== '')" in VIEW

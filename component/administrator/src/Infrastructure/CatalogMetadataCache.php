@@ -9,7 +9,7 @@ use Joomla\CMS\Cache\Cache;
 /** Only a version's non-personal outline rows, never rendered output, ACL or learner state. */
 final class CatalogMetadataCache
 {
-    public const GROUP = 'com_jlms_outline_v1';
+    public const GROUP = 'com_jlms_outline_v2';
     private const MAX_BYTES = 2_097_152;
 
     public function __construct(private readonly Cache $cache)

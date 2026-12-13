@@ -7,6 +7,9 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Site\Helper\CatalogCard;
+$catalogBase = 'index.php?option=com_jlms&view=courses'
+    . ($this->catalogMenuId > 0 ? '&Itemid=' . $this->catalogMenuId : '');
+$filterAction = Route::_($catalogBase . ($this->categoryId ? '&catid=' . (int) $this->categoryId : ''));
 ?>
 <section id="jlms-courses" class="jlms-catalog">
  <header id="jlms-catalog-header">
@@ -33,11 +36,8 @@ use Jlms\Component\Jlms\Site\Helper\CatalogCard;
  <?php else : ?>
      <?php if ($this->showFilters) : ?>
             <?php
-            $filterAction = Route::_(
-                'index.php?option=com_jlms&view=courses'
-                . ($this->categoryId ? '&catid=' . (int) $this->categoryId : '')
-            );
-            // GET form submission replaces the action query; retain the routed context.
+            // GET submission replaces the action query. SEF may encode the menu
+            // in the path instead of Itemid; also retain the verified active ID.
             parse_str(
                 (string) parse_url(html_entity_decode($filterAction, ENT_QUOTES, 'UTF-8'), PHP_URL_QUERY),
                 $filterRoute
@@ -47,8 +47,9 @@ use Jlms\Component\Jlms\Site\Helper\CatalogCard;
   <summary><?= Text::_('COM_JLMS_CATALOG_FILTERS_HEADING') ?></summary>
  <form id="jlms-catalog-filters" method="get" action="<?= $filterAction ?>">
   <input type="hidden" name="option" value="com_jlms"><input type="hidden" name="view" value="courses">
-            <?php if (!empty($filterRoute['Itemid'])) : ?>
-   <input type="hidden" name="Itemid" value="<?= (int) $filterRoute['Itemid'] ?>">
+            <?php $filterMenuId = $this->catalogMenuId ?: (int) ($filterRoute['Itemid'] ?? 0); ?>
+            <?php if ($filterMenuId > 0) : ?>
+   <input type="hidden" name="Itemid" value="<?= $filterMenuId ?>">
             <?php endif; ?>
             <?php if (isset($filterRoute['lang']) && is_string($filterRoute['lang'])) : ?>
    <input type="hidden" name="lang" value="<?= $this->escape($filterRoute['lang']) ?>">
@@ -141,14 +142,13 @@ use Jlms\Component\Jlms\Site\Helper\CatalogCard;
  </form>
             <?php if ($this->filtersActive) : ?>
   <p id="jlms-catalog-clear-filters"><a
-    href="<?= Route::_('index.php?option=com_jlms&view=courses' . ($this->categoryId ? '&catid=' .
-        (int) $this->categoryId : '')) ?>"><?= Text::_('COM_JLMS_CATALOG_CLEAR_FILTERS') ?></a></p>
+    href="<?= $filterAction ?>"><?= Text::_('COM_JLMS_CATALOG_CLEAR_FILTERS') ?></a></p>
             <?php endif; ?>
  </details>
      <?php endif; ?>
      <?php if ($this->categoryId) :
             ?><p id="jlms-category-filter"><?= Text::_('COM_JLMS_CATEGORY_FILTER_ACTIVE') ?> <a href="<?=
-                 Route::_('index.php?option=com_jlms&view=courses') ?>"><?=
+                 Route::_($catalogBase) ?>"><?=
                  Text::_('COM_JLMS_ALL_COURSES') ?></a></p><?php
      endif; ?>
  <div id="jlms-course-grid"

@@ -31,3 +31,15 @@ assert ':where(#jlms-classroom) .jlms-lesson-navigation' in CSS
 assert '@container jlms-classroom (max-width: 34rem)' in CSS
 assert ':where(#jlms-classroom) .jlms-lesson-navigation__link:focus-visible' in CSS
 print("FE-04 manual adjacent navigation, ACL states and i18n: OK")
+
+# #1536: only an actual reachable lesson in the loaded classroom outline is
+# a valid destination. Do not display a title originating from the blocker map.
+assert "$outlineEntry->schedule_state === 'available' && empty($outlineEntry->prerequisite_blocked)" in VIEW
+assert "$availableLessons[(int) ($blocked->blocked_by_id ?? 0)] ?? null" in VIEW
+assert "if ($required === null)" in VIEW
+for blocked in ("$entry", "$selected", "$adjacent"):
+    assert f"$prerequisiteLink({blocked})" in VIEW
+assert "->blocked_by_title" not in VIEW
+for lang in ("it-IT", "en-GB"):
+    data = (ROOT / f"component/site/language/{lang}/com_jlms.ini").read_text()
+    assert data.count("COM_JLMS_OPEN_PREREQUISITE=") == 1

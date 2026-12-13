@@ -46,3 +46,10 @@ assert "CatalogCard::resolve(__DIR__)" in profile and "!== (int) $this->profile-
 assert "teacher_show_search" in metadata.read_text()
 assert "teacher.cancel" in edit and "formnovalidate" in edit and "form.token" in edit
 assert "PUBLIC_FIELDS" in (root / "component/site/src/Model/TeachereditModel.php").read_text()
+
+for lang in ("it-IT", "en-GB"):
+    catalog = (root / f"component/site/language/{lang}/com_jlms.ini").read_text()
+    for key in ("COM_JLMS_TEACHER_IMAGE", "COM_JLMS_COURSE_IMAGE_ALT", "COM_JLMS_COURSE_IMAGE_DECORATIVE",
+                "COM_JLMS_DOC06_TEACHER_IMAGE_ALT", "COM_JLMS_DOC06_TEACHER_IMAGE_DECORATIVE",
+                "COM_JLMS_TEACHER_WEBSITE", "COM_JLMS_DOC06_TEACHER_WEBSITE", "COM_JLMS_TEACHER_PROFILE_SAVED"):
+        assert catalog.count(key + "=") == 1, (lang, key)
