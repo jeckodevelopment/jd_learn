@@ -78,6 +78,12 @@ class FunctionalProgressTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "lacks reviewed boundary"):
             module.calculate(self.rows, self.criteria)
 
+    def test_invalid_assessment_axis_is_rejected(self):
+        unit = self.criteria["requirements"]["CAT-01"][1]
+        unit["assessment_axis"] = "excluded"
+        with self.assertRaisesRegex(ValueError, "Invalid assessment axis"):
+            module.calculate(self.rows, self.criteria)
+
     def test_all_acceptance_requirement_is_rejected(self):
         unit = self.criteria["requirements"]["AUT-01"][0]
         unit.update(assessment_axis="acceptance", axis_reason="External only",
