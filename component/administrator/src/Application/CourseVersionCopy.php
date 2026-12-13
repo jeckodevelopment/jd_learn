@@ -82,6 +82,53 @@ final class CourseVersionCopy
         return $this->nodes($actor, $version, $version, $modules, $lessons, true, false, $title, $destinationModule);
     }
 
+    /** Read-only preflight for the same-course working-copy action. Copy still enforces its own checks. */
+    public function canCopyCourseContent(User $actor, int $courseId, int $versionId): bool
+    {
+        $asset = 'com_jlms.course.' . $courseId;
+        if (!$actor->authorise('jlms.materials.manage', $asset)) {
+            if ($this->hasVersionRows('attachments', $versionId) || $this->hasVersionRows(
+                'lessons',
+                $versionId,
+                'media_asset_id IS NOT NULL AND media_asset_id <> 0'
+            )) {
+                return false;
+            }
+        }
+        if (!$actor->authorise('jlms.quiz.manage', $asset) && $this->hasVersionRows('quizzes', $versionId)) {
+            return false;
+        }
+        $query = $this->db->createQuery()->select('DISTINCT f.id, f.access')->from('#__fields AS f')
+            ->innerJoin('#__fields_values AS v ON v.field_id = f.id')
+            ->innerJoin('#__jlms_lessons AS l ON v.item_id = CAST(l.id AS CHAR)')
+            ->where("f.context = 'com_jlms.lesson'")->where('f.state = 1')
+            ->where('l.course_version_id = :version')->bind(':version', $versionId, ParameterType::INTEGER);
+        $levels = array_map('intval', $actor->getAuthorisedViewLevels());
+        foreach ($this->db->setQuery($query)->loadObjectList() as $field) {
+            if (!self::canCopyField($actor, $levels, $field)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private function hasVersionRows(string $table, int $versionId, ?string $condition = null): bool
+    {
+        $query = $this->db->createQuery()->select('1')->from('#__jlms_' . $table)
+            ->where('course_version_id = :version')->bind(':version', $versionId, ParameterType::INTEGER);
+        if ($condition !== null) {
+            $query->where($condition);
+        }
+        return (int) $this->db->setQuery($query, 0, 1)->loadResult() === 1;
+    }
+
+    /** @param list<int> $levels */
+    private static function canCopyField(User $actor, array $levels, object $field): bool
+    {
+        return in_array((int) $field->access, $levels, true)
+            && $actor->authorise('core.edit.value', 'com_jlms.field.' . (int) $field->id);
+    }
+
     public function copy(
         User $actor,
         object $source,
@@ -263,12 +310,10 @@ final class CourseVersionCopy
         $rows = $this->db->setQuery($q, 0, 1001)->loadObjectList();
         self::requireCompleteFieldCopy(count($rows));
         $values = [];
+        $levels = array_map('intval', $actor->getAuthorisedViewLevels());
         foreach ($rows as $row) {
             $fieldId = (int) $row->id;
-            if (
-                !in_array((int) $row->access, array_map('intval', $actor->getAuthorisedViewLevels()), true)
-                || !$actor->authorise('core.edit.value', 'com_jlms.field.' . $fieldId)
-            ) {
+            if (!self::canCopyField($actor, $levels, $row)) {
                 throw new \DomainException('JERROR_ALERTNOAUTHOR');
             }
             $values[$fieldId][] = (string) $row->value;
