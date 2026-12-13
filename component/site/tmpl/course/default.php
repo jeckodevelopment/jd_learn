@@ -33,11 +33,12 @@ $accessLabel = $this->hasContentAccess
     ? 'COM_JLMS_CONTENT_ACCESS_ALLOWED'
     : 'COM_JLMS_CONTENT_ACCESS_REQUIRED';
 // This sheet describes the current catalogue calendar, not older assigned editions.
-$editorialLearningEnded = !CourseSchedule::within(null, $this->item['calendar']['ends_at'] ?? null);
+$editorialReviewClosed = !empty($this->enrollmentState['completed'])
+    && !CourseSchedule::within(null, $this->item['calendar']['ends_at'] ?? null);
 $hasResumeAccess = $this->enrollmentState !== null
     && $this->enrollmentState['access'] === 'available'
     && (int) $course->delivery_enabled === 1;
-$canResume = $hasResumeAccess && !$editorialLearningEnded;
+$canResume = $hasResumeAccess && !$editorialReviewClosed;
 $canAdmit = (int) $course->admissions_open === 1;
 $canAutoStart = $this->hasContentAccess && $this->canStartWindow && $canAdmit
     && $course->enrollment_mode === 'auto';

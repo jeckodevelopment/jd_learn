@@ -202,6 +202,11 @@ try:
  payload={**common,'attempt_id':attempt['id'],'revision':attempt['revision'],'mutation_id':str(uuid.uuid4()),'answers_json':json.dumps({q['id']:['first','second'] if q['kind']=='multiple' else ['first'] for q in data['questions']})}
  _,saved=request(student,endpoint('save'),payload);saved=json.loads(saved)['data'];expect(saved['attempt']['revision']==2,'HTTP save increments revision')
  request(student,endpoint('save'),{**payload,'mutation_id':str(uuid.uuid4())},expected=409)
+ course_path='/index.php?option=com_jlms&view=course&id='+str(fixture['course_id'])
+ with closed_temporal_fixture('course'):
+  _,ongoing_sheet=request(student,course_path)
+  expect('id="jlms-course-resume"' in ongoing_sheet,
+         'EDGE-01 editorial cutoff does not hide Resume for an ongoing assigned enrolment')
  submit={**payload,'revision':2,'mutation_id':str(uuid.uuid4())}
  _,done=request(student,endpoint('submit'),submit);done=json.loads(done)['data'];expect(done['attempt']['passed'] and done['course_completed'] and done['feedback_available'],'HTTP submit grades and completes')
  _,again=request(student,endpoint('submit'),submit);expect(json.loads(again)['data']['replay'],'HTTP submit replay idempotent')
@@ -212,7 +217,6 @@ try:
         and 'id="jlms-quiz-unanswered"' not in html and 'id="jlms-quiz-submit"' not in html,
         'UI-17: authorised closed review uses explicit answer state, not active controls')
  # Closing the current public calendar must not rewrite this historical edition.
- course_path='/index.php?option=com_jlms&view=course&id='+str(fixture['course_id'])
  _,course_html=request(student,course_path)
  expect(re.search(r'id="jlms-course-resume"[^>]*>\s*Review\s*</a>',course_html) is not None,
         'EDGE-01 completed enrolment can Review from the open course sheet')

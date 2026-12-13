@@ -1,6 +1,6 @@
 ## 0.74.48-dev — Finestre di fruizione nel corso e nel quiz
 
-- La scheda pubblica non propone Inizia/Riprendi/Rivedi dopo il termine formativo editoriale; le finestre assegnate, il rientro storico e gli attestati non vengono modificati (#1571).
+- La scheda pubblica non propone Rivedi dopo il termine formativo editoriale; la ripresa di un corso in svolgimento segue ancora la finestra assegnata e gli attestati non vengono modificati (#1571).
 - Il riepilogo del quiz distingue la chiusura della sola lezione dalla finestra d’iscrizione senza cambiare timer, accesso o conteggio dei tentativi (#1600).
 
 ## 0.74.47-dev — Fine formativa e nuove ammissioni
