@@ -17,6 +17,12 @@ Le versioni del package seguono [la policy SemVer del progetto](VERSIONING.md). 
 
 Il workflow di preparazione `publish=false` produce anche `RELEASE_CANDIDATE_EVIDENCE.json`, con commit sorgente, versione, nome e SHA-256 dello **ZIP Joomla interno**, hash del feed, del changelog XML nativo versionato, della bozza controllata, del changelog e del testo effettivo delle note immesso nel workflow. Il changelog deve contenere una sezione `## X.Y.Z — candidata non pubblicata` e le note devono corrispondere al testo di quella sezione; un mismatch interrompe la validazione. Il record è verificato nuovamente dal job di pubblicazione prima di creare la GitHub Release. La verifica fallisce se ZIP, feed, checksum, note o changelog non corrispondono più alla candidata.
 
+Per `pkg_jlms` il feed deve dichiarare esplicitamente `<client>site</client>`, corrispondente al `client_id=0` del package installato. Il validatore della candidata rifiuta il feed se il client è assente o diverso, prima che possa essere pubblicato.
+
+### Ricollaudo isolato dell’associazione all’update nativo (#1580)
+
+Su Joomla 6.2.1, PHP 8.4.28 e MariaDB 11.8.9, una fixture HTTPS locale parte da JD Learn 0.74.38-dev e propone il pacchetto di test 0.74.41. Gli URL degli asset sono mappati solo nella fixture. Senza il client esplicito, l’updater produce una riga con `client_id=1` ed `extension_id=0`, invece dell’identità del package installato (`client_id=0`). Con la sola aggiunta di `<client>site</client>`, Joomla associa la proposta all’ID già installato; il modello nativo del changelog carica le note della versione proposta senza installare nulla, quindi il modello aggiornamenti installa 0.74.41. È una prova dei modelli nativi nell’ambiente isolato, non della schermata nel browser, del feed pubblico, di un rilascio o di un ripristino da backup.
+
 L'evidenza non è un'approvazione: `status=candidate_not_approved` e `manual_joomla_acceptance=not_asserted`. Gli amministratori devono comunque registrare nel testbook collaudi, compatibilità e decisione di rilascio; il record non promuove automaticamente criteri DOC-10 né pubblica la 1.0.0.
 
 ## REL-03 — archivio della documentazione

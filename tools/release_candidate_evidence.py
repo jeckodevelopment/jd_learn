@@ -42,6 +42,7 @@ def verify(args):
         assert manifest.get("type") == "package" and manifest.findtext("packagename") == "jlms"
     update = ET.parse(feed).getroot().find("./update")
     assert update is not None and update.findtext("version") == args.version
+    assert update.findtext("client") == "site", "Joomla package update feed must declare the site client"
     assert update.findtext("sha256") == digest, "Joomla feed checksum mismatch"
     expected_url = (
         f"https://github.com/jeckodevelopment/jd_learn/releases/download/"

@@ -461,6 +461,8 @@
 - **STU-01 — matrice diagnostica completa (PR #1093 integrata):** prove servizio per ciascuna causa e azione; test HTTP della resa per sospensione, annullamento, attesa, scadenza, finestra futura, revoca ACL, corso ritirato e lingua assente. L’azione Riprendi/Rivedi compare solo con accesso disponibile. Criterio implementativo `blocked_reason` promosso. CI #4903 4/4 e gate requisiti #2285 superati; accettazione manuale Joomla ancora pendente.
 ## 1.0.0 — candidata non pubblicata
 
+- Il feed di aggiornamento di `pkg_jlms` dichiara il client Joomla `site`, così la proposta e il changelog si associano al pacchetto già installato (#1580).
+
 Prima versione stabile di JD Learn
 
 - **CORE-14/index_acl — eventi Finder e revoca dei risultati privati ([PR #1099 integrata](https://github.com/jeckodevelopment/jd_learn/pull/1099), merge `9f1a88dc59ab3ec0b3f7329cb08458e2e5345c2a`):** regressioni Joomla verificano i link Smart Search persistiti dopo salvataggio/cambio stato/rimozione di corsi e categorie, incluse revoche di accesso e lingua e il successivo ripristino. Il criterio è implementato nel perimetro software del plugin Finder core; accettazione manuale Smart Search sul sito effettivo pendente. CI [#4948](https://github.com/jeckodevelopment/jd_learn/actions/runs/46076074058) 4/4 e gate requisiti [#2299](https://github.com/jeckodevelopment/jd_learn/actions/runs/46076054341) superati; pacchetto installabile [JD-Learn-0.64.22-dev](https://github.com/jeckodevelopment/jd_learn/actions/runs/46076074058/artifacts/15235566174), ZIP interno da 882919 byte con SHA-256 `5bdd680bc3b2cfee32dc1feaa643936fbccece17b41011d5c0414dc7daa09500`. Avanzamento minimo 65,78% (514 implementati, 9 mancanti, 234 non verificabili); accettazione manuale pendente.

@@ -41,6 +41,7 @@ with tempfile.TemporaryDirectory() as tmp:
     record=E.parse(feed).getroot().find('./update')
     assert record.findtext('element')=='pkg_jlms'
     assert record.findtext('type')=='package'
+    assert record.findtext('client')=='site', 'Match the installed Joomla package client_id=0'
     assert record.findtext('version')=='1.0.0'
     assert record.findtext('sha256')==hashlib.sha256(archive.read_bytes()).hexdigest()
     assert record.find('targetplatform').attrib['version']==r'6\.[0-9]+'
@@ -110,6 +111,12 @@ with tempfile.TemporaryDirectory() as tmp:
     call('tools/release_candidate_evidence.py',*args,'--verify',expected=1)
     update_changelog.write_bytes(original_xml)
     original_feed=feed.read_bytes()
+    # Candidate validation must fail on an old feed even before evidence comparison.
+    for client in (b'', b'<client>administrator</client>'):
+        assert b'<client>site</client>' in original_feed
+        feed.write_bytes(original_feed.replace(b'<client>site</client>', client))
+        call('tools/release_candidate_evidence.py', *args, expected=1)
+    feed.write_bytes(original_feed)
     feed.write_bytes(original_feed.replace(b'jdlearn-changelog-1.0.0.xml',b'jdlearn-changelog-0.9.9.xml'))
     call('tools/release_candidate_evidence.py',*args,'--verify',expected=1)
     feed.write_bytes(original_feed)
