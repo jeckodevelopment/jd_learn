@@ -16,9 +16,9 @@
     },
     "Accettazione Joomla": {
       "Superata": 60,
-      "Parziale": 76,
+      "Parziale": 80,
       "Fallita": 1,
-      "Non eseguita": 132
+      "Non eseguita": 128
     },
     "Verifica automatica": {
       "Superata": 200,
