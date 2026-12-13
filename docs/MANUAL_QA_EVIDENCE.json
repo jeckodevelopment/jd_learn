@@ -4732,6 +4732,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.41_2026-12-13.md#scheda-italiana-pulsanti-stima-anteprima-e-attestato",
       "evidence_note": "AC-41/42/121/124. Joomla 6.2.2, Cassiopeia, candidata 0.74.41-dev. Su corso sintetico italiano la scheda pubblica riporta obiettivi, destinatari, prerequisiti, livello Intermedio e 73 minuti (stima). Da ospite Accedi per iniziare rientra nella stessa scheda dopo login; il discente Registered non iscritto vede Richiedi iscrizione. Dopo richiesta la scheda mostra attesa e il registro ha una riga pendente senza nuova iscrizione; dopo approvazione il registro mostra la nuova iscrizione a 0% e la scheda Inizia. Aprire senza completare porta a Riprendi; completare la lezione porta a 100% e Rivedi, con la durata sempre etichettata come stima. La V1 annuncia che non prevede attestato; la V2, pubblicata dopo conferma per sole nuove iscrizioni, annuncia l’attestato e apre una lezione testuale come Anteprima pubblica in sola consultazione, senza pulsante di completamento. Il caso con video obbligatorio e soglia positiva non è stato pubblicato: il preflight bloccava l’assetto del provider/consenso della temporanea. Ripristinati plugin e consenso, discente disconnesso e bloccato. Tutte le notifiche del corso disattivate prima della richiesta: la coda non ha aggiunto notifiche del flusso. Nell’outbox erano presenti quattro record sintetici pendenti precedenti, tutti con zero tentativi; task di invio disabilitato, nessuna email inviata."
+    },
+    {
+      "id": "QA-SCR-07441-CATEGORY-ACCESS-DELEGATION-FULL",
+      "requirement_ids": [
+        "SCR-02"
+      ],
+      "title": "Accettazione SCR-02: categoria, fruizione e delega",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-13",
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49061832406/artifacts/16654074355",
+        "pr": 1554,
+        "commit": "58e4dc7f90a8cc5b1a1fc535c2dfd7bf5badcf4e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.41_2026-12-13.md#accettazione-scr-02-categoria-fruizione-e-delega",
+      "evidence_note": "AC-60/85. Joomla 6.2.2, Cassiopeia, candidata 0.74.41-dev. Categoria pubblica e scheda pubblica: un corso resta elencato quando il livello per la fruizione passa da Registered a Special. Il discente Registered già iscritto vede il corso e la sola anteprima autorizzata, ma non trova accesso all’aula o azioni Inizia/Riprendi/Rivedi; il frontend indica il livello richiesto. Ripristinando Registered torna Rivedi, con la stessa iscrizione alla V1 al 100% nel registro. Backend: un Manager sintetico con accesso al componente, Edit ed Edit State, ma Delete negato, apre le categorie, modifica e ripristina il titolo di una categoria con due corsi senza cambiarne il conteggio. Sul filtro Trashed la categoria vuota è visibile e il delegato può ripubblicarla, ma non dispone di Empty Trash o Delete. Al termine ripristinati i permessi iniziali e disconnessi e bloccati gli account sintetici. Integrato con QA-SCR-07418-CATEGORY-HIERARCHY (titolo, descrizione, gerarchia e assenza di titoli/conteggi delle figlie riservate) e QA-SCR-07418-CATEGORY-REASSIGN (riepilogo dipendenze, conteggi diretti/discendenti, blocco con riferimenti, ricollocazione e purga vuota da ruolo autorizzato)."
     }
   ]
 }
