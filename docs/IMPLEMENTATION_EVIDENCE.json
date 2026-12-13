@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 123,
       "requirements_not_run": 111,
-      "requirements_partial": 72,
-      "requirements_passed": 50,
+      "requirements_partial": 70,
+      "requirements_passed": 52,
       "requirements_failed": 1,
       "coverage_percent": 52.56,
-      "fully_accepted_percent": 21.37
+      "fully_accepted_percent": 22.22
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -992,6 +992,39 @@
         "scopes",
         "frontend_sections",
         "pagination_limits"
+      ],
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49061832406/artifacts/16654074355",
+        "pr": 1554,
+        "commit": "58e4dc7f90a8cc5b1a1fc535c2dfd7bf5badcf4e"
+      }
+    },
+    "DOC-07": {
+      "report": "docs/QA_EVIDENCE_0.74.41_2026-12-13.md",
+      "evidence_case": "QA-DOC-07441-DOC07-SAFE-DIAGNOSTICS-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03"
+      ],
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49061832406/artifacts/16654074355",
+        "pr": 1554,
+        "commit": "58e4dc7f90a8cc5b1a1fc535c2dfd7bf5badcf4e"
+      }
+    },
+    "CERT-02": {
+      "report": "docs/QA_EVIDENCE_0.74.41_2026-12-13.md",
+      "evidence_case": "QA-CERT-07441-SERVER-ISSUANCE-AND-RECOVERY-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "issuer",
+        "all_events"
       ],
       "build": {
         "version": "0.74.41-dev",
