@@ -14,9 +14,21 @@ use Jlms\Component\Jlms\Administrator\Infrastructure\SchemaInstaller;
 // Joomla 6 can load the installer as a returned interface implementation.
 return new class () implements InstallerScriptInterface
 {
+    // Keep the five native category contexts and their asset subtree intact.
+    // Joomla's uninstall removes com_jlms and com_jlms.* before removing the extension,
+    // but our retained educational tables deliberately require their category IDs.
+    private const CATEGORY_CONTEXTS = ['com_jlms', 'com_jlms.course', 'com_jlms.pathway',
+        'com_jlms.question', 'com_jlms.teacher'];
+    private const ASSET_ROOT = 'com_jlms';
+    private const UNINSTALL_HOLD = 'com_jlms_uninstall_hold';
+    private bool $nativeStateParked = false;
+
     public function preflight($type, $parent): bool
     {
         if ($type === 'uninstall') {
+            $this->keepRuntimeMedia($parent->getManifest());
+            $this->moveNativeState(true);
+            $this->nativeStateParked = true;
             return true;
         }
         if (
@@ -65,6 +77,13 @@ return new class () implements InstallerScriptInterface
 
     public function postflight($type, $parent): bool
     {
+        if ($type === 'uninstall') {
+            if ($this->nativeStateParked) {
+                $this->moveNativeState(false);
+                $this->nativeStateParked = false;
+            }
+            return true;
+        }
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $component = new Asset($db);
         if (!$component->loadByName('com_jlms')) {
@@ -103,6 +122,73 @@ return new class () implements InstallerScriptInterface
         require_once JPATH_ADMINISTRATOR . '/components/com_jlms/src/Infrastructure/CertificateTemplateInstaller.php';
         \Jlms\Component\Jlms\Administrator\Infrastructure\CertificateTemplateInstaller::ensureDefault($db);
         return true;
+    }
+
+    /**
+     * Joomla removes the whole media destination, not just manifest entries.
+     * Make native uninstall remove the three shipped assets relative to media/
+     * instead. Never move or rewrite guarded private storage or historical logos.
+     */
+    private function keepRuntimeMedia(\SimpleXMLElement $manifest): void
+    {
+        $media = $manifest->media;
+        if ((string) $media['destination'] !== 'com_jlms') {
+            throw new \RuntimeException('JD Learn uninstall cannot verify the managed media destination.');
+        }
+        $shipped = ['css' => 'folder', 'js' => 'folder', 'joomla.asset.json' => 'filename'];
+        foreach ($media->children() as $file) {
+            if (($shipped[(string) $file] ?? null) !== $file->getName()) {
+                throw new \RuntimeException('JD Learn uninstall cannot verify a shipped media entry.');
+            }
+        }
+        unset($media['destination']);
+        foreach ($media->children() as $file) {
+            $file[0] = 'com_jlms/' . (string) $file;
+        }
+    }
+
+    /**
+     * Shield precisely our own native contexts from Joomla's component cleanup.
+     *
+     * Move names, not records: parents, IDs, ACL rules and category foreign keys
+     * remain intact and Joomla can complete normal extension/file cleanup.
+     */
+    private function moveNativeState(bool $parking): void
+    {
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+        $assetFrom = $parking ? self::ASSET_ROOT : self::UNINSTALL_HOLD;
+        $assetTo = $parking ? self::UNINSTALL_HOLD : self::ASSET_ROOT;
+        $db->transactionStart();
+        try {
+            $query = $db->createQuery()->select('COUNT(*)')->from('#__assets')
+                ->where('name = ' . $db->quote($assetTo));
+            if ((int) $db->setQuery($query)->loadResult() !== 0) {
+                throw new \RuntimeException('JD Learn retained ACL state conflicts; restore a coherent backup.');
+            }
+            foreach (self::CATEGORY_CONTEXTS as $context) {
+                $hold = self::UNINSTALL_HOLD . substr($context, strlen(self::ASSET_ROOT));
+                $from = $parking ? $context : $hold;
+                $to = $parking ? $hold : $context;
+                // Do not mix an interrupted uninstall or unrelated records with this operation.
+                $query = $db->createQuery()->select('COUNT(*)')->from('#__categories')
+                    ->where('extension = ' . $db->quote($to));
+                if ((int) $db->setQuery($query)->loadResult() !== 0) {
+                    throw new \RuntimeException(
+                        'JD Learn retained category state conflicts; restore a coherent backup.'
+                    );
+                }
+                $query = $db->createQuery()->update('#__categories')->set('extension = ' . $db->quote($to))
+                    ->where('extension = ' . $db->quote($from));
+                $db->setQuery($query)->execute();
+            }
+            $query = $db->createQuery()->update('#__assets')->set('name = ' . $db->quote($assetTo))
+                ->where('name = ' . $db->quote($assetFrom));
+            $db->setQuery($query)->execute();
+            $db->transactionCommit();
+        } catch (\Throwable $e) {
+            $db->transactionRollback();
+            throw new \RuntimeException('JD Learn category and ACL retention failed: ' . $e->getMessage(), 0, $e);
+        }
     }
 
     public function uninstall($parent): bool

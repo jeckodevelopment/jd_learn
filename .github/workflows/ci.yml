@@ -580,7 +580,9 @@ jobs:
       - name: PBASE-04 mixed provider lifecycle and native package removal
         run: |
           PACKAGE_VERSION="$(python3 -c 'import xml.etree.ElementTree as E; print(E.parse("packages/pkg_jlms.xml").findtext("version"))')-dev"
+          php tests/joomla-teaching-rules.php .runtime/joomla asset-checkpoint
           php tests/joomla-provider-lifecycle.php .runtime/joomla "$(pwd)/dist/pkg_jlms-${PACKAGE_VERSION}.zip"
+          php tests/joomla-teaching-rules.php .runtime/joomla asset-retained
       - name: Read package version for artifact label
         id: package
         run: |
