@@ -80,6 +80,10 @@ final class LearningService
         }
         $window = CourseSchedule::read($course);
         $now = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
+        // Even a course without a dated mandatory lesson cannot admit after the current cutoff.
+        if (!CourseSchedule::within(null, $window['ends_at'], $now)) {
+            throw new \RuntimeException('COM_JLMS_LEARNING_WINDOW', 403);
+        }
         $base = $startedAt ? new \DateTimeImmutable($startedAt, new \DateTimeZone('UTC')) : $now;
         foreach (
             [$window['publish_up'], $window['starts_at'], $edition->starts_at
@@ -321,6 +325,10 @@ final class LearningService
                 ->bind(':subject', $subject)->bind(':edition', $editionId, ParameterType::INTEGER);
             if ($this->db->setQuery($q)->loadResult()) {
                 throw new \RuntimeException('COM_JLMS_IDEMPOTENCY_CONFLICT', 409);
+            }
+            // A pending request above stays idempotent; do not create a new one after the editorial cutoff.
+            if (!CourseSchedule::within(null, CourseSchedule::read($current)['ends_at'])) {
+                throw new \RuntimeException('COM_JLMS_LEARNING_WINDOW', 403);
             }
             // Requests never consume capacity and never create progress, enrollments or Joomla group grants.
             $now = gmdate('Y-m-d H:i:s');

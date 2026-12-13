@@ -1,4 +1,4 @@
-**Versione sorgente corrente: 0.74.46-dev.**
+**Versione sorgente corrente: 0.74.47-dev.**
 
 **JOO-03 — 0.74.44-dev:** la rimozione nativa conserva categorie e relativo sottoalbero ACL richiesti dai dati storici, oltre a PDF gestiti e loghi storici senza modificare le protezioni. La regressione esercita la reinstallazione della stessa build; il collaudo UI è separato.
 

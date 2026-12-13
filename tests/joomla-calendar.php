@@ -73,6 +73,11 @@ use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
 
 
 use Jlms\Component\Jlms\Administrator\Application\CourseSchedule as Schedule;
+// Joomla's user-save plugin uses the administrator language even in the CLI fixture.
+$app->loadLanguage(
+    $container->get(\Joomla\CMS\Language\LanguageFactoryInterface::class)->createLanguage('en-GB', false)
+);
+$app->getConfig()->set('mailonline', false);
 $checks = 0;
 
 
@@ -229,6 +234,48 @@ foreach ([['2099-01-01 00:00:00',null],[null,'2000-01-01 00:00:00']] as [$start,
 }
 $restore = (object)(['id' => $edition] + $window);
 $db->updateObject('#__jlms_editions', $restore, 'id', true);
+// Editorial end moved into the past; the assigned edition, public page and existing learner remain available.
+scheduleExpect($model->save(array_replace($edit, [
+    'revision' => (int) $model->getItem($course)->revision,
+    'calendar_ends_at' => '2001-01-01 01:00:00',
+])), 'Published course accepts the earlier editor end without rewriting its edition');
+scheduleExpect(
+    !$catalog->outline($learner, 'en-GB', $course)['start_window_open'],
+    'An expired current editorial cutoff suppresses new enrollment actions on the public course page'
+);
+$lateLearner = new \Joomla\CMS\User\User();
+$lateUserData = [
+    'name' => 'CI late calendar viewer',
+    'username' => 'cilatecalendarviewer',
+    'email' => 'cilatecalendarviewer@example.invalid',
+    'password' => 'Ci-only-Calendar-Viewer-2026',
+    'password2' => 'Ci-only-Calendar-Viewer-2026',
+    'groups' => [2], 'block' => 0, 'activation' => '',
+];
+if (!$lateLearner->bind($lateUserData) || !$lateLearner->save()) {
+    throw new RuntimeException('Late calendar viewer fixture failed');
+}
+$lateLearner = new \Joomla\CMS\User\User((int) $lateLearner->id);
+$lateStartDenied = false;
+try {
+    $learning->start($lateLearner, 'en-GB', $course, bin2hex(random_bytes(16)));
+} catch (RuntimeException $error) {
+    $lateStartDenied = $error->getCode() === 403 && $error->getMessage() === 'COM_JLMS_LEARNING_WINDOW';
+}
+scheduleExpect($lateStartDenied, 'A new learner cannot start after the editorial cutoff in a still-open edition');
+scheduleExpect(
+    (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_enrollments WHERE course_id=' . $course
+        . ' AND user_id=' . (int) $lateLearner->id)->loadResult() === 0,
+    'The late learner obtains no enrollment'
+);
+scheduleExpect(
+    $learning->start($learner, 'en-GB', $course, $key) === $enrollment
+        && $window === $db->setQuery('SELECT starts_at,ends_at FROM #__jlms_editions WHERE id=' . $edition)->loadAssoc()
+        && $history === $db->setQuery('SELECT revision,completed_total,completed_at FROM #__jlms_enrollments WHERE id='
+            . $enrollment)->loadAssoc(),
+    'The editorial cutoff does not rewrite the edition or affect an existing learner replay and history'
+);
+
 foreach ([['publish_up','2099-01-01 00:00:00'],['publish_down','1999-01-01 00:00:00']] as [$field,$value]) {
     $current = $db->setQuery('SELECT ' . $field . ' FROM #__jlms_courses WHERE id=' . $course)->loadResult();
     $change = (object)['id' => $course,$field => $value];
