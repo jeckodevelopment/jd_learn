@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 121,
       "requirements_not_run": 113,
-      "requirements_partial": 83,
-      "requirements_passed": 37,
+      "requirements_partial": 82,
+      "requirements_passed": 38,
       "requirements_failed": 1,
       "coverage_percent": 51.71,
-      "fully_accepted_percent": 15.81
+      "fully_accepted_percent": 16.24
     },
     "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
     "source": "docs/RELEASE_DASHBOARD.md"
@@ -763,6 +763,22 @@
         "version": "0.74.40-dev",
         "local_package_sha256": "3d6189f754660af52edd7fc6a92504f9bd25c279061504c69f00f1b5c1d82bc8",
         "source_base": "166db27c7f1ccfc22d78231de3a76f941781994c"
+      }
+    },
+    "ISC-06": {
+      "report": "docs/QA_EVIDENCE_0.74.41_2026-12-13.md",
+      "evidence_case": "QA-ISC-07441-ISC06-JOOMLA-GROUP-BOUNDARY",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "joomla_boundary",
+        "subscription_independence"
+      ],
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49034723496/artifacts/16642049877",
+        "pr": 1522,
+        "commit": "4dbfee801b5b332d0f4e5b229804537f9f17bb38"
       }
     }
   },
