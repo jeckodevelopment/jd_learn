@@ -306,6 +306,8 @@ try:
   # Without dedicated menu items the three personal subviews retain the native dashboard menu.
   dashboard_menu=f['menus']['en-GB']
   summary_url,menu_summary,_=request(student,overview+'&Itemid='+str(dashboard_menu))
+  expect(re.search(r'<h1>\s*dashboard-menu-en\s*</h1>',menu_summary),
+   'dashboard heading inherits the title of the active native menu')
   for subview,link_id,root_id in [
    ('mycourses','jlms-dashboard-my-courses-link','jlms-my-courses'),
    ('mycertificates','jlms-dashboard-my-certificates-link','jlms-my-certificates-view'),
@@ -469,7 +471,18 @@ try:
  expect('task=certificate.previewbulk' in diagnostics and 'name="mode"' in diagnostics and 'name="reason"' in diagnostics,'bulk recovery starts from an explicit preview form')
  expect(any(re.fullmatch(r'[a-f0-9]{32}',name) and value=='1' for form in Page(diagnostics).forms for name,value in form['fields'].items()),'certificate bulk preview includes Joomla CSRF token')
  _,html,_=request(admin,'/administrator/index.php?option=com_menus&task=item.edit&id='+str(f['menus']['en-GB']))
- expect('My courses'in html or'My Courses'in html,'native menu manager recognizes dashboard layout metadata')
+ expect('My learning' in html,'native menu manager recognizes dashboard layout metadata')
+ _,chooser,_=request(admin,'/administrator/index.php?option=com_menus&view=menutypes&tmpl=component&client_id=0')
+ learner_menu_views=[]
+ for item in Page(chooser).links:
+  if not item.get('data-request'):
+   continue
+  query=json.loads(item['data-request'])
+  if isinstance(query,dict) and query.get('option')=='com_jlms' and query.get('view') in ('dashboard','mycourses'):
+   learner_menu_views.append(query['view'])
+ expect(sorted(learner_menu_views)==['dashboard','mycourses']
+  and 'My learning' in chooser and 'My courses' in chooser,
+  'native Menu Item Type chooser lists distinct dashboard and course history types')
  expect(json.loads(fixture('snapshot'))==before,'dashboard and resume GETs do not alter enrollment progress or consume attempts')
  print(json.dumps({'dashboard_http_checks':checks,'sef_modes':[0,1],'status':'passed'}))
 except Exception:
