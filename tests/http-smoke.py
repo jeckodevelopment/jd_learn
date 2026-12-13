@@ -955,11 +955,21 @@ try:
  story_query=parse_qs(urlparse(story_url).query)
  expect(story_query.get('view')==['pathway'] and story_query.get('id')==[story_id],
         'Native restore returns to the same pathway editor')
- expect('The selected pathway version was restored.' in story_restored
-        and 'HTTP pathway version A' in story_restored and 'HTTP pathway description A' in story_restored,
-        'Native restore renders the prior editorial fields and a confirmation')
  story_form=next((f for f in Page(story_restored).forms if f['id']=='adminForm'),None)
  expect(story_form is not None,'The restored pathway has an editable form')
+ story_fields=story_form['fields']
+ story_flash=re.findall(r'<joomla-alert\b[^>]*>(.*?)</joomla-alert>',story_restored,re.S)
+ story_options=re.search(r'"joomla\.messages"\s*:\s*\{[^}]*\}',story_restored)
+ story_details=[re.sub(r'<[^>]+>',' ',entry).strip() for entry in story_flash]
+ story_details.append(story_options.group(0) if story_options else '')
+ story_status=unescape(' '.join(story_details))[:1200]
+ expect(story_fields.get('jform[title]')=='HTTP pathway version A',
+        'Native restore applies title A; actual title: '+repr(story_fields.get('jform[title]'))
+        +'; Joomla messages: '+story_status)
+ expect('HTTP pathway description A' in story_fields.get('jform[description]',''),
+        'Native restore applies description A; Joomla messages: '+story_status)
+ expect('The selected pathway version was restored.' in story_restored,
+        'Native restore renders a confirmation; Joomla messages: '+story_status)
  def restored_programme(fields):
   return [(v,fields[k[:-len('[course_id]')]+'[ordering]']) for k,v in fields.items()
           if re.fullmatch(r'jform\[courses\]\[[^]]+\]\[course_id\]',k) and v]
