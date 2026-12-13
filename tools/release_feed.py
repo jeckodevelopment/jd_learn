@@ -41,7 +41,7 @@ changelog_data=changelog_bytes(args.version,args.release_notes)
 digest=hashlib.sha256(zip_path.read_bytes()).hexdigest()
 updates=ET.Element('updates')
 entry=ET.SubElement(updates,'update')
-for tag,value in [('name','JD Learn'),('description','JD Learn for Joomla'),('element','pkg_jlms'),('type','package'),('version',args.version)]:
+for tag,value in [('name','JD Learn'),('description','JD Learn for Joomla'),('element','pkg_jlms'),('type','package'),('client','site'),('version',args.version)]:
     ET.SubElement(entry,tag).text=value
 downloads=ET.SubElement(entry,'downloads')
 ET.SubElement(downloads,'downloadurl',{'type':'full','format':'zip'}).text=args.url
