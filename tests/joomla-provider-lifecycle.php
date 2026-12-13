@@ -195,10 +195,39 @@ try {
         "SELECT extension_id FROM #__extensions WHERE type='package' AND element='pkg_jlms'"
     )->loadResult();
     $expect($packageId > 0, 'native package extension exists');
+    $packageChildren = static fn (int $id): array => $db->setQuery(
+        'SELECT type,element,folder,client_id FROM #__extensions WHERE package_id=' . $id
+        . ' ORDER BY type,element,folder,client_id'
+    )->loadAssocList();
+    $childrenBefore = $packageChildren($packageId);
+    $manifestPath = JPATH_MANIFESTS . '/packages/pkg_jlms.xml';
+    $packageManifest = simplexml_load_file($manifestPath);
+    $expect(
+        $packageManifest !== false && count($childrenBefore) === count($packageManifest->files->children())
+        && count($childrenBefore) === 12,
+        'all native package children registered'
+    );
+    $nativeCourseState = static fn (): array => $db->setQuery(
+        "SELECT c.id,c.title,c.catid,c.asset_id,c.current_version_id, cat.extension,cat.parent_id,cat.access,"
+        . "cat.language,ca.name AS category_asset,ca.rules AS category_rules,"
+        . "a.name AS course_asset,a.rules AS course_rules FROM #__jlms_courses c"
+        . " INNER JOIN #__categories cat ON cat.id=c.catid INNER JOIN #__assets ca ON ca.id=cat.asset_id"
+        . " LEFT JOIN #__assets a ON a.id=c.asset_id WHERE cat.extension='com_jlms.course' ORDER BY c.id"
+    )->loadAssocList();
+    $nativeCourses = $nativeCourseState();
+    $expect($nativeCourses !== [], 'JOO-03: course with native category and category ACL exists');
+    $schemaVersion = static fn (): string => (string) $db->setQuery(
+        "SELECT s.version_id FROM #__schemas s INNER JOIN #__extensions e ON e.extension_id=s.extension_id"
+        . " WHERE e.type='component' AND e.element='com_jlms'"
+    )->loadResult();
+    $schemaBefore = $schemaVersion();
+    $expect($schemaBefore !== '', 'JOO-03: native schema marker exists');
     $remover = new Installer();
     $remover->setDatabase($db);
     $educationalState = static function () use ($db): array {
         return [
+            'courses' => $db->setQuery('SELECT * FROM #__jlms_courses ORDER BY id')->loadAssocList(),
+            'versions' => $db->setQuery('SELECT * FROM #__jlms_course_versions ORDER BY id')->loadAssocList(),
             'enrollments' => $db->setQuery('SELECT * FROM #__jlms_enrollments ORDER BY id')->loadAssocList(),
             'progress' => $db->setQuery(
                 'SELECT * FROM #__jlms_lesson_progress ORDER BY enrollment_id,lesson_id'
@@ -212,20 +241,120 @@ try {
         ];
     };
     $learningBeforeRemoval = $educationalState();
+    $fileManifest = json_decode(
+        file_get_contents(dirname($root) . '/aut04-pdf-file-manifest.json'),
+        true,
+        32,
+        JSON_THROW_ON_ERROR
+    );
+    $key = $fileManifest['key'];
+    $logo = $fileManifest['logo_path'];
+    $expect(
+        preg_match('~\Acertificates/[a-f0-9]{64}\.php\z~D', $key) === 1
+        && preg_match('~\Amedia/com_jlms/certificate-resources/logos/[a-f0-9]{64}\.png\z~D', $logo) === 1,
+        'JOO-03: managed runtime paths from a real ready certificate'
+    );
+    $private = $root . '/media/com_jlms/private';
+    $runtimePaths = [
+        $private . '/' . $key,
+        $private . '/.htaccess',
+        $private . '/index.php',
+        $private . '/certificates/index.php',
+        $root . '/' . $logo,
+    ];
+    $mediaState = static function () use ($runtimePaths, $expect): array {
+        clearstatcache();
+        $result = [];
+        foreach ($runtimePaths as $path) {
+            $expect(is_file($path) && !is_link($path), 'JOO-03: guarded runtime file retained');
+            $result[] = [hash_file('sha256', $path), fileperms($path) & 0777];
+        }
+        return $result;
+    };
+    $mediaBefore = $mediaState();
+    $expect(
+        $mediaBefore[0][0] === $fileManifest['on_disk_sha256']
+        && $mediaBefore[4][0] === $fileManifest['logo_sha256'],
+        'JOO-03: real PDF and historical PNG checksums match current certificate'
+    );
     $expect(count($learningBeforeRemoval['enrollments']) > 0, 'JOO-03: enrollment fixture exists');
     $expect(count($learningBeforeRemoval['attempts']) > 0, 'JOO-03: quiz fixture exists');
+    $app->getMessageQueue(true);
     $removed = $remover->uninstall('package', $packageId);
     // Joomla's native adapter can return integer success rather than bool.
-    $expect($removed === true || $removed === 1, 'native package uninstall');
+    $uninstallMessages = $app->getMessageQueue(true);
+    $expect(
+        $removed === true || $removed === 1,
+        'native package uninstall: ' . json_encode($uninstallMessages, JSON_THROW_ON_ERROR)
+    );
+    foreach ($uninstallMessages as $message) {
+        $expect(
+            !in_array($message['type'], ['warning', 'error'], true),
+            'clean native removal: ' . $message['message']
+        );
+    }
     $remainingPackage = (int) $db->setQuery(
-        "SELECT COUNT(*) FROM #__extensions WHERE extension_id=" . $packageId
+        "SELECT COUNT(*) FROM #__extensions WHERE type='package' AND element='pkg_jlms'"
     )->loadResult();
     $expect($remainingPackage === 0, 'package extension removed');
+    foreach ($childrenBefore as $child) {
+        $remaining = (int) $db->setQuery(
+            "SELECT COUNT(*) FROM #__extensions WHERE type=" . $db->quote($child['type'])
+            . " AND element=" . $db->quote($child['element']) . " AND folder=" . $db->quote($child['folder'])
+            . " AND client_id=" . (int) $child['client_id']
+        )->loadResult();
+        $expect($remaining === 0, 'native child removed: ' . $child['element']);
+    }
+    clearstatcache();
+    $expect(!is_file($manifestPath), 'package manifest removed');
+    $expect(
+        !is_dir(JPATH_ADMINISTRATOR . '/components/com_jlms') && !is_dir(JPATH_SITE . '/components/com_jlms'),
+        'both component directories removed'
+    );
+    $expect($schemaVersion() === '', 'JOO-03: old native schema marker removed');
+    $expect(
+        !is_dir($root . '/media/com_jlms/css') && !is_dir($root . '/media/com_jlms/js')
+        && !is_file($root . '/media/com_jlms/joomla.asset.json'),
+        'JOO-03: only shipped component media removed'
+    );
+    $expect($mediaState() === $mediaBefore, 'JOO-03: uninstall preserves guarded PDF, PNG and guard bytes/modes');
+    $expect($nativeCourseState() === $nativeCourses, 'JOO-03: native course/category IDs and ACL retained');
+    $expect($protectedState()['acl'] === $protectedBefore['acl'], 'JOO-03: native ACL subtree retained');
     $expect($rows() === [], 'four providers removed with package');
     $expect($snapshot() === $history, 'uninstall retains video references and progress');
     $expect($educationalState() === $learningBeforeRemoval, 'JOO-03: uninstall retains educational records');
     $expect(hash_file('sha256', $override) === $overrideDigest, 'uninstall retains template override');
     $expect($resolver->resolve($reference) === $secret, 'uninstall retains external environment secret');
+
+    $package = InstallerHelper::unpack($zip, true);
+    try {
+        $reinstaller = new Installer();
+        $reinstaller->setDatabase($db);
+        $reinstalled = $reinstaller->install($package['extractdir']);
+        $expect(
+            $reinstalled,
+            'native reinstall of the same ZIP: ' . json_encode($app->getMessageQueue(true), JSON_THROW_ON_ERROR)
+        );
+    } finally {
+        InstallerHelper::cleanupInstall('', $package['extractdir']);
+    }
+    $newPackageId = (int) $db->setQuery(
+        "SELECT extension_id FROM #__extensions WHERE type='package' AND element='pkg_jlms'"
+    )->loadResult();
+    $expect(
+        $newPackageId > 0 && $packageChildren($newPackageId) === $childrenBefore,
+        'all native children reinstalled'
+    );
+    $expect(
+        is_file($manifestPath) && is_file(JPATH_ADMINISTRATOR . '/components/com_jlms/jlms.xml'),
+        'package and component manifests restored'
+    );
+    $expect($mediaState() === $mediaBefore, 'JOO-03: reinstall preserves guarded PDF, PNG and guard bytes/modes');
+    $expect($schemaVersion() === $schemaBefore, 'JOO-03: same native schema version registered after reinstall');
+    $expect($nativeCourseState() === $nativeCourses, 'JOO-03: original course/category/ACL relationship remains');
+    $expect($protectedState()['acl'] === $protectedBefore['acl'], 'JOO-03: native ACL subtree unchanged by reinstall');
+    $expect($snapshot() === $history, 'JOO-03: reinstall retains video references and progress');
+    $expect($educationalState() === $learningBeforeRemoval, 'JOO-03: reinstall retains educational records');
 } finally {
     putenv($secretName);
     if (is_file($override)) {

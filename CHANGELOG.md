@@ -1,3 +1,7 @@
+## 0.74.42-dev — Disinstallazione e reinstallazione
+
+- Corretto il ciclo di rimozione nativa del package: conservate categorie collegate, ACL, storico didattico, PDF protetti e loghi storici, senza ripetere le migrazioni di una precedente installazione alla reinstallazione della stessa build (#1577).
+
 ## 0.74.41-dev — Lezione audio in aula
 
 - Corretto il caricamento della lezione audio in aula: ripresa e selezione del file usano lo stesso identificativo della lezione, il file autorizzato arriva al player e un errore di riproduzione mostra un avviso senza sovrascrivere la posizione (#1507).
