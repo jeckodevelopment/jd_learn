@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 52.56,
+    "manual_acceptance_coverage_percent": 52.99,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 123,
-      "requirements_not_run": 111,
-      "requirements_partial": 70,
-      "requirements_passed": 52,
+      "requirements_with_recorded_result": 124,
+      "requirements_not_run": 110,
+      "requirements_partial": 67,
+      "requirements_passed": 56,
       "requirements_failed": 1,
-      "coverage_percent": 52.56,
-      "fully_accepted_percent": 22.22
+      "coverage_percent": 52.99,
+      "fully_accepted_percent": 23.93
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1025,6 +1025,74 @@
       "criteria": [
         "issuer",
         "all_events"
+      ],
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49061832406/artifacts/16654074355",
+        "pr": 1554,
+        "commit": "58e4dc7f90a8cc5b1a1fc535c2dfd7bf5badcf4e"
+      }
+    },
+    "STU-02": {
+      "report": "docs/QA_EVIDENCE_0.74.41_2026-12-13.md",
+      "evidence_case": "QA-STU-07441-CLASSROOM-NAVIGATION-MOBILE-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "classroom",
+        "navigation",
+        "mobile"
+      ],
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49061832406/artifacts/16654074355",
+        "pr": 1554,
+        "commit": "58e4dc7f90a8cc5b1a1fc535c2dfd7bf5badcf4e"
+      }
+    },
+    "CORE-11": {
+      "report": "docs/QA_EVIDENCE_0.74.41_2026-12-13.md",
+      "evidence_case": "QA-CORE-07441-JOOMLA-CONTENT-PREPARE-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "editor",
+        "content_events"
+      ],
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49061832406/artifacts/16654074355",
+        "pr": 1554,
+        "commit": "58e4dc7f90a8cc5b1a1fc535c2dfd7bf5badcf4e"
+      }
+    },
+    "CORE-13": {
+      "report": "docs/QA_EVIDENCE_0.74.41_2026-12-13.md",
+      "evidence_case": "QA-CORE-07441-NATIVE-TEACHER-ROUTES-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "native_routes",
+        "all_routes"
+      ],
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49061832406/artifacts/16654074355",
+        "pr": 1554,
+        "commit": "58e4dc7f90a8cc5b1a1fc535c2dfd7bf5badcf4e"
+      }
+    },
+    "CAT-04": {
+      "report": "docs/QA_EVIDENCE_0.74.41_2026-12-13.md",
+      "evidence_case": "QA-CAT-07441-SEO-ROUTES-AND-INDEXING-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "menus_sef",
+        "metadata",
+        "finder",
+        "robots_security",
+        "seo_combinations"
       ],
       "build": {
         "version": "0.74.41-dev",

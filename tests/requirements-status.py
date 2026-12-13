@@ -179,17 +179,24 @@ class Reconciliation(unittest.TestCase):
     self.assertTrue(all(unit['status'] == 'implemented' and unit['evidence'] for unit in units))
     self.assertEqual(row['Stato implementazione'], 'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-    self.assertEqual(row['Accettazione Joomla'],
-                     'Parziale' if requirement in {'STU-01', 'STU-02'} else 'Non eseguita')
     if requirement == 'STU-02':
-     evidence_id = 'QA-UI-07438-CLASSROOM-OUTLINE-NAVIGATION'
-     self.assertIn(evidence_id, row['Evidenza accettazione Joomla'])
+     self.assertEqual(row['Accettazione Joomla'], 'Superata')
+     self.assertEqual(row['Criteri completi superati'], 'Sì')
+     acceptance = self.evidence['full_requirement_acceptance'][requirement]
+     self.assertEqual(acceptance['evidence_case'], 'QA-STU-07441-CLASSROOM-NAVIGATION-MOBILE-FULL')
+     self.assertEqual(set(acceptance['criteria']), {unit['id'] for unit in units})
      register = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())
-     case = next(item for item in register['cases'] if item['id'] == evidence_id)
-     self.assertEqual(case['scope'], 'partial')
-     self.assertEqual(case['result'], 'passed')
-     self.assertIn(requirement, case['requirement_ids'])
-    self.assertEqual(row['Criteri completi superati'], 'No')
+     for evidence_id, scope in [
+      ('QA-UI-07438-CLASSROOM-OUTLINE-NAVIGATION', 'partial'),
+      (acceptance['evidence_case'], 'full'),
+     ]:
+      self.assertIn(evidence_id, row['Evidenza accettazione Joomla'])
+      case = next(item for item in register['cases'] if item['id'] == evidence_id)
+      self.assertEqual((case['scope'], case['result']), (scope, 'passed'))
+      self.assertIn(requirement, case['requirement_ids'])
+    else:
+     self.assertEqual(row['Accettazione Joomla'], 'Parziale' if requirement == 'STU-01' else 'Non eseguita')
+     self.assertEqual(row['Criteri completi superati'], 'No')
   self.check()
  def test_doc04_closed_technical_evidence_separate_from_joomla_acceptance(self):
   row=next(r for r in self.rows if r['Requisito']=='DOC-04')
@@ -255,20 +262,26 @@ class Reconciliation(unittest.TestCase):
   self.assertEqual((case['requirement_ids'],case['result'],case['scope']),(['CAT-02'],'passed','full'))
   self.assertIn(case['id'],row['Evidenza accettazione Joomla'])
   self.check()
- def test_cat04_five_core_criteria_closed_with_partial_manual_acceptance(self):
+ def test_cat04_five_core_criteria_have_traceable_joomla_acceptance(self):
   row=next(r for r in self.rows if r['Requisito']=='CAT-04')
   criteria=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']['CAT-04']
   self.assertEqual(len(criteria),5)
   self.assertTrue(all(unit['status']=='implemented' and unit['evidence'] for unit in criteria))
   self.assertEqual(row['Stato implementazione'],'Completata')
   self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-  self.assertEqual(row['Criteri completi superati'],'No')
-  self.assertEqual(row['Accettazione Joomla'],'Parziale')
-  self.assertNotIn('CAT-04',self.evidence['full_requirement_acceptance'])
+  self.assertEqual(row['Criteri completi superati'],'Sì')
+  self.assertEqual(row['Accettazione Joomla'],'Superata')
+  acceptance=self.evidence['full_requirement_acceptance']['CAT-04']
+  self.assertEqual(acceptance['evidence_case'],'QA-CAT-07441-SEO-ROUTES-AND-INDEXING-FULL')
+  self.assertEqual(set(acceptance['criteria']),{unit['id'] for unit in criteria})
   cases={case['id']:case for case in json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']}
-  for case_id,result in [('QA-CAT-07418-SEO-METADATA','passed'),('QA-CAT-07418-SEO-CANONICAL-ROUTES','failed')]:
+  for case_id,result,scope in [
+   ('QA-CAT-07418-SEO-METADATA','passed','partial'),
+   ('QA-CAT-07418-SEO-CANONICAL-ROUTES','failed','partial'),
+   (acceptance['evidence_case'],'passed','full'),
+  ]:
    self.assertIn(case_id,row['Evidenza accettazione Joomla'])
-   self.assertEqual(cases[case_id]['scope'],'partial')
+   self.assertEqual(cases[case_id]['scope'],scope)
    self.assertEqual(cases[case_id]['result'],result)
    self.assertIn('CAT-04',cases[case_id]['requirement_ids'])
   self.check()

@@ -15,10 +15,10 @@
       "Fase 2": 35
     },
     "Accettazione Joomla": {
-      "Superata": 52,
-      "Parziale": 70,
+      "Superata": 56,
+      "Parziale": 67,
       "Fallita": 1,
-      "Non eseguita": 146
+      "Non eseguita": 145
     },
     "Verifica automatica": {
       "Superata": 200,
@@ -28,15 +28,15 @@
   "implementation_progress": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 52.56,
+    "manual_acceptance_coverage_percent": 52.99,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 123,
-      "requirements_not_run": 111,
-      "requirements_partial": 70,
-      "requirements_passed": 52,
+      "requirements_with_recorded_result": 124,
+      "requirements_not_run": 110,
+      "requirements_partial": 67,
+      "requirements_passed": 56,
       "requirements_failed": 1,
-      "coverage_percent": 52.56,
-      "fully_accepted_percent": 22.22
+      "coverage_percent": 52.99,
+      "fully_accepted_percent": 23.93
     },
     "macroareas": [
       {
@@ -50,7 +50,7 @@
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 0,
         "manual_acceptance_coverage_percent": 74.42,
-        "manual_fully_accepted_percent": 48.84,
+        "manual_fully_accepted_percent": 51.16,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
         "unassessed_criteria": 0
@@ -82,7 +82,7 @@
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 4,
         "manual_acceptance_coverage_percent": 78.95,
-        "manual_fully_accepted_percent": 31.58,
+        "manual_fully_accepted_percent": 36.84,
         "missing_criteria": 0,
         "unverifiable_criteria": 4,
         "unassessed_criteria": 0
@@ -146,7 +146,7 @@
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 0,
         "manual_acceptance_coverage_percent": 57.89,
-        "manual_fully_accepted_percent": 7.89,
+        "manual_fully_accepted_percent": 13.16,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
         "unassessed_criteria": 0
@@ -161,7 +161,7 @@
         "software_missing_criteria": 0,
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 0,
-        "manual_acceptance_coverage_percent": 15.69,
+        "manual_acceptance_coverage_percent": 17.65,
         "manual_fully_accepted_percent": 13.73,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
@@ -201,7 +201,7 @@
       {
         "id": "manual_acceptance",
         "label": "Collaudo manuale Joomla (requisiti con esito almeno parziale)",
-        "percent": 52.56
+        "percent": 52.99
       }
     ],
     "historical_macroarea_estimate": {
