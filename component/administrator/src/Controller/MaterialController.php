@@ -57,17 +57,19 @@ final class MaterialController extends BaseController
                 if (!is_string($data['title'] ?? null) || !is_string($data['description'] ?? '')) {
                     throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
                 }
+                $lessonId = CurriculumService::id($data['lesson_id'] ?? 0, true);
+                $replaceId = CurriculumService::id($data['replace_id'] ?? 0, true);
                 $files = $this->input->files->get('jform', [], 'array');
                 $service->upload(
                     $this->app->getIdentity(),
                     $courseId,
                     $versionId,
-                    CurriculumService::id($data['lesson_id'] ?? 0, true),
+                    $lessonId,
                     $revision,
                     $data['title'],
                     $data['description'] ?? '',
                     $files['upload'] ?? [],
-                    CurriculumService::id($data['replace_id'] ?? 0, true),
+                    $replaceId,
                     $data['publish_up'] ?? null,
                     $data['publish_down'] ?? null,
                     $data['preview'] ?? 0
@@ -86,8 +88,49 @@ final class MaterialController extends BaseController
             $this->setRedirect(Route::link('administrator', 'index.php?option=com_jlms&view=materials&id='
                 . $courseId . '&version_id=' . $versionId, false));
         } catch (\Throwable $error) {
+            $windowErrors = ['COM_JLMS_CALENDAR_INVALID', 'COM_JLMS_CALENDAR_RANGE', 'COM_JLMS_CALENDAR_DST'];
+            if (
+                $operation === 'upload'
+                && $error instanceof \InvalidArgumentException
+                && in_array($error->getMessage(), $windowErrors, true)
+            ) {
+                // Only recover input rejected by availability validation after course and draft checks.
+                $this->recoverUploadWindow($error, $data, $courseId, $versionId, $revision, $lessonId, $replaceId);
+                return;
+            }
             $this->failure($error);
         }
+    }
+
+    private function recoverUploadWindow(
+        \InvalidArgumentException $error,
+        array $data,
+        int $courseId,
+        int $versionId,
+        int $revision,
+        int $lessonId,
+        int $replaceId
+    ): void {
+        $preview = $data['preview'] ?? 0;
+        $editorValues = [
+            'expected_version_revision' => $revision,
+            'lesson_id' => $lessonId,
+            'title' => mb_substr($data['title'], 0, 255),
+            'description' => mb_strcut($data['description'] ?? '', 0, 4096),
+            'preview' => in_array($preview, [1, '1'], true) ? 1 : 0,
+        ];
+        foreach (['publish_up', 'publish_down'] as $field) {
+            $editorValues[$field] = is_string($data[$field] ?? null) ? substr($data[$field], 0, 32) : '';
+        }
+        // Scope the one-use draft input to this course, version and upload or replacement form.
+        $this->app->setUserState("com_jlms.material.upload.$courseId.$versionId.$replaceId", $editorValues);
+        $url = 'index.php?option=com_jlms&view=materials&id=' . $courseId . '&version_id=' . $versionId
+            . '&material_scope=' . $this->input->post->getInt('material_scope', 0)
+            . '&page=' . max(0, $this->input->post->getInt('page', 0))
+            . ($replaceId > 0 ? '&replace_id=' . $replaceId : '');
+        $this->setRedirect(Route::link('administrator', $url, false) . '#jlms-material-upload');
+        $this->app->enqueueMessage(Text::_($error->getMessage()) . ' '
+            . Text::_('COM_JLMS_MATERIAL_UPLOAD_RESELECT'), 'warning');
     }
 
     private function failure(\Throwable $error): never

@@ -319,8 +319,10 @@ foreach ($item['outline'] as $entry) {
             <?php if (!$files['items']) :
                 ?><p><?= Text::_('COM_JLMS_NO_MATERIALS') ?></p><?php
             endif; ?>
-            <?php $materialsBase = 'index.php?option=com_jlms&view=classroom&id='
+            <?php $otherScope = $scope === 'course' ? 'lesson' : 'course';
+            $materialsBase = 'index.php?option=com_jlms&view=classroom&id='
                 . (int) $item['enrollment_id'] . '&lesson_id=' . (int) $selected->id
+                . '&' . $otherScope . '_material_page=' . (int) $this->materials[$otherScope]['page']
                 . '&' . $scope . '_material_page='; ?>
  <nav aria-label="<?= Text::_('COM_JLMS_PAGINATION') ?>">
             <?php if ($files['page'] > 0) :
