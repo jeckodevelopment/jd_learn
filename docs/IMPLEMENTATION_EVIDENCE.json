@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 137,
       "requirements_not_run": 97,
-      "requirements_partial": 78,
-      "requirements_passed": 58,
+      "requirements_partial": 76,
+      "requirements_passed": 60,
       "requirements_failed": 1,
       "coverage_percent": 58.55,
-      "fully_accepted_percent": 24.79
+      "fully_accepted_percent": 25.64
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1126,6 +1126,38 @@
         "bulk",
         "purge",
         "external_references"
+      ],
+      "build": {
+        "version": "0.74.47-dev",
+        "pr": 1593,
+        "commit": "dea1e4ffaecf8dbf82a6452cb55048242c0d4e4a"
+      }
+    },
+    "CERT-06": {
+      "report": "docs/QA_EVIDENCE_CERTIFICATE_ADMIN_INTEGRITY_2026-12-13.md",
+      "evidence_case": "QA-CERT-07447-ADMIN-INTEGRITY-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "admin",
+        "scoped_acl",
+        "integrity_diagnostics"
+      ],
+      "build": {
+        "version": "0.74.47-dev",
+        "pr": 1593,
+        "commit": "dea1e4ffaecf8dbf82a6452cb55048242c0d4e4a"
+      }
+    },
+    "CERT-05": {
+      "report": "docs/QA_EVIDENCE_CERTIFICATE_ADMIN_INTEGRITY_2026-12-13.md",
+      "evidence_case": "QA-CERT-07447-OWNER-DOWNLOAD-AND-ASSET-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "frontend",
+        "acl_http",
+        "repeat"
       ],
       "build": {
         "version": "0.74.47-dev",
