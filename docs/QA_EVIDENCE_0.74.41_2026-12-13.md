@@ -1,0 +1,9 @@
+# Collaudi Joomla JD Learn 0.74.41-dev (13 dicembre 2026)
+
+Joomla 6.2.2; [pacchetto candidato verificato](https://github.com/jeckodevelopment/jd_learn/actions/runs/49034723496/artifacts/16642049877). Solo dati sintetici, nessun invio o accodamento.
+
+## Livello Joomla e iscrizione indipendenti
+
+**QA-ISC-07441-ISC06-JOOMLA-GROUP-BOUNDARY — Esito parziale (ISC-06).** Joomla 6.2.2, installazione pulita con JD Learn 0.74.41-dev. Un livello Joomla dedicato conteneva il solo gruppo sintetico (figlio di Registered); il corso di prova pubblicato aveva scheda Public, contenuti riservati al nuovo livello e iscrizione esplicita. Discente con Registered e gruppo aggiuntivo: il catalogo mostrava la scheda, l’iscrizione automatica non era disponibile e il registro contava zero. Dopo iscrizione amministrativa esplicita la scheda ha mostrato Start: la lezione di testo era fruibile, il completamento esplicito ha portato il corso da 0 al 100%. I due gruppi erano ancora assegnati dopo il completamento. Rimuovendo solo il gruppo aggiuntivo da Joomla mentre il discente rimaneva collegato, la scheda pubblica era ancora visibile ma mostrava la necessità di un livello autorizzato; il registro conservava la stessa e unica iscrizione attiva, versione/edizione 1 e completamento 100%. Riaggiungendo il gruppo Joomla, nella stessa sessione la scheda mostrava Review e la stessa lezione si apriva al 100% senza nuova iscrizione. Nessun gateway o stato commerciale ha partecipato al flusso. Il discente ha fatto logout ed è stato bloccato; invio posta e notifiche operative disattivati, Scheduler email non eseguito e coda vuota con filtri All.
+
+Provato il lato JD Learn del confine usando il gestore nativo Joomla per aggiungere e rimuovere il gruppo; non è stata installata un’estensione abbonamenti. Resta il caso di integrazione reale con assegnazione e revoca da parte dell’estensione, senza operazioni di pagamento da JD Learn. Evidenza parziale; nessuna accettazione integrale.
