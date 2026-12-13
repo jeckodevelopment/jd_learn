@@ -136,6 +136,8 @@ $sortAria = function (string $field): string {
         $done = (int) $item->completed_total;
         $percent = $total > 0 && $done >= 0 && $done <= $total ? min($item
             ->completed_at !== null ? 100 : 99, (int) floor(100 * $done / $total)) : null;
+        $stateLinkLabel = $item->status === 'cancelled'
+            ? 'COM_JLMS_ENROLLMENT_STATE_READONLY_TITLE' : 'COM_JLMS_ENROLLMENT_STATE_TITLE';
         ?><tr id="jlms-roster-enrollment-<?= (int) $item->id ?>" data-enrollment-id="<?= (int) $item->id ?>">
     <th scope="row"><?= $this->escape($item->learner_name
     ?? Text::_('COM_JLMS_ROSTER_ANONYMIZED')) ?><?php if ($item->username !== null) :
@@ -143,7 +145,7 @@ $sortAria = function (string $field): string {
     endif; ?><br>#<?= (int) $item->id ?> · <a href="<?=
                      Route::_('index.php?option=com_jlms&view=enrollmentstate&id='
                     . (int) $this->course->id . '&enrollment_id=' . (int) $item->id) ?>"><?=
-                     Text::_('COM_JLMS_ENROLLMENT_STATE_TITLE') ?></a><?php if (
+                     Text::_($stateLinkLabel) ?></a><?php if (
                          in_array($item
                          ->status, ['active', 'suspended'], true) && $item->completed_at === null
                      ) :

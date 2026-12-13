@@ -17,8 +17,14 @@ final class HtmlView extends BaseHtmlView
     {
         Factory::getApplication()->setHeader('Cache-Control', 'private, no-store', true);
         $this->item = $this->get('Item');
-        $this->form = $this->get('Form');
         $p = $this->item['impact'];
+        if ($p['previous_status'] === 'cancelled') {
+            ToolbarHelper::title(Text::_('COM_JLMS_ENROLLMENT_STATE_READONLY_TITLE'), 'users');
+            ToolbarHelper::help('enrollmentstate', true);
+            parent::display($tpl);
+            return;
+        }
+        $this->form = $this->get('Form');
         $key = bin2hex(random_bytes(16));
         $key = substr($key, 0, 8) . '-' . substr($key, 8, 4) . '-4' . substr($key, 13, 3) . '-a'
             . substr($key, 17, 3) . '-' . substr($key, 20);

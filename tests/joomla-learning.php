@@ -16,7 +16,7 @@ if (!$root || getenv("JLMS_TEST_DISPOSABLE") !== "1") {
 // rewriting extension settings concurrently can deadlock before the test barrier.
 $nonFixtureModes = [
     'retained', 'worker', 'start-worker', 'close-admissions', 'reopen-admissions',
-    'suspend-delivery', 'restore-delivery',
+    'suspend-delivery', 'restore-delivery', 'set-approval-course-mode', 'inspect-approval', 'reject-approval',
 ];
 if (!in_array($argv[2] ?? '', $nonFixtureModes, true)) {
     $fixtureDb = new \PDO(getenv("JLMS_TEST_DSN"), getenv("JLMS_TEST_USER"), getenv("JLMS_TEST_PASSWORD"), [
@@ -125,7 +125,7 @@ if (in_array($argv[2] ?? '', ['close-admissions', 'reopen-admissions'], true)) {
     echo json_encode(['enrollments' => $enrollments, 'requests' => $requests], JSON_THROW_ON_ERROR) . PHP_EOL;
     exit(0);
 }
-if (in_array($argv[2] ?? '', ['inspect-approval', 'reject-approval'], true)) {
+if (in_array($argv[2] ?? '', ['inspect-approval', 'reject-approval', 'set-approval-course-mode'], true)) {
     $fixture = json_decode(
         file_get_contents(dirname($root) . '/learning-fixture.json'),
         true,
@@ -138,6 +138,14 @@ if (in_array($argv[2] ?? '', ['inspect-approval', 'reject-approval'], true)) {
         throw new \RuntimeException('Approval fixtures missing.');
     }
     $scope = ' WHERE edition_id=' . $edition . ' AND user_id=' . $owner;
+    if ($argv[2] === 'set-approval-course-mode') {
+        $mode = $argv[3] ?? '';
+        if (!in_array($mode, ['approval', 'auto', 'explicit'], true)) {
+            throw new \RuntimeException('Unexpected fixture enrollment mode.');
+        }
+        $courseUpdate = (object) ['id' => (int) $fixture['approval_course_id'], 'enrollment_mode' => $mode];
+        $db->updateObject('#__jlms_courses', $courseUpdate, 'id');
+    }
     if ($argv[2] === 'reject-approval') {
         $db->setQuery(
             "UPDATE #__jlms_enrollment_requests SET status='rejected', reason='PRIVATE_APPROVAL_REASON_FOR_CI'"
