@@ -4658,6 +4658,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.41_2026-12-13.md#preflight-con-anteprima-incoerente",
       "evidence_note": "AC-78/86, ricollaudo #1514. Nella bozza V2 di un corso pubblicato, una lezione di testo ha il flag anteprima attivo e la regola del corso Public lesson previews è impostata su No. Il preflight elenca la lezione per titolo e indica le due correzioni possibili. Dopo il tentativo di transizione la V2 resta in bozza. Spento il flag sulla lezione, il preflight non segnala più il conflitto; la bozza non è stata pubblicata. Esito limitato alla combinazione anteprima testuale."
+    },
+    {
+      "id": "QA-UI-07441-TEACHER-SELF-EDIT-FULL",
+      "requirement_ids": [
+        "UI-24"
+      ],
+      "title": "Accettazione UI-24: editor docente a 390 px",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-13",
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49061832406/artifacts/16654074355",
+        "pr": 1554,
+        "commit": "58e4dc7f90a8cc5b1a1fc535c2dfd7bf5badcf4e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.41_2026-12-13.md#accettazione-ui-24-editor-docente-a-390-px",
+      "evidence_note": "AC-151. Joomla 6.2.2, Cassiopeia en-GB, candidata 0.74.41-dev. Con un wrapper Joomla nativo riservato, l’editor docente è stato aperto in un viewport effettivo di 390 px: documento largo 375 px, contenuto e form 343 px, nessun overflow orizzontale. Ritratto caricato, pulsanti Save e Cancel interamente visibili. Il titolare sintetico con Edit Own modifica la biografia dal frame, riceve Teacher profile saved. e alla riapertura dello stesso editor ritrova il valore salvato. Wrapper poi non pubblicato, permessi temporanei ripristinati, account disconnesso e bloccato. Completa QA-UI-07441-TEACHER-SELF-EDIT-PORTRAIT (foto, alt, feedback, testo semplice e assenza di modifica per ospite in Cassiopeia) e QA-UI-07438-TEACHER-SELF-EDIT (controllo del titolare sull’altro profilo, campi limitati, validazione titolo obbligatorio e annullamento)."
     }
   ]
 }
