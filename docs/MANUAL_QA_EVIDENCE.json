@@ -5415,6 +5415,25 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.41_2026-12-13.md#collaudi-locali-nativi-scheduler-ripristino-e-aggiornamento",
       "evidence_note": "Riprodotti in locale i passi del solo job prepare dal workflow di rilascio del commit d2b9b2c1d5b41a53af2e7e75ad31aca398533127. Generati lo ZIP pkg_jlms-1.0.0.zip, il checksum SHA-256 f9b66ad8515165336ac6d1e1bfccc1452e41ad4db01275bc9d84a39351a0a333, feed, changelog nativo, ZIP delle guide e attestazione JSON candidate_not_approved. Versione 1.0.0 coerente nei 12 manifest dei costituenti; checksum verificato. Due suite FTPS con simulazione, 5 e 7 prove superate; nessuna connessione FTPS reale. Su una copia locale isolata Joomla 6.2.1 / PHP 8.4.28 / MariaDB 11.8.9, il feed generato con i soli URL delle risorse adattati a HTTPS locale propone 1.0.0 a pkg_jlms (client_id=0). Il modello nativo legge il changelog prima dell’aggiornamento; l’Updater installa lo ZIP 1.0.0 esatto da 0.74.41. Restano invariati corso/versione 1, iscrizione al 100%, documento, PDF, configurazione Joomla e blob protetto. In una seconda copia isolata, un feed con piattaforma incompatibile non offre l’aggiornamento; un feed compatibile con ZIP intenzionalmente assente (404) offre 1.0.0 e il changelog ma l’upgrade fallisce senza cambiare 0.74.41. Entrambi lasciano invariati identificativi, configurazione, completamento al 100% e PDF. Nessun workflow GitHub Actions avviato, nessun accesso al feed pubblico, nessuna pubblicazione o prova del browser di hosting. Il collaudo della release resta incompleto."
+    },
+    {
+      "id": "QA-CERT-100-NATIVE-CLI-RECOVERY",
+      "requirement_ids": [
+        "JOO-04",
+        "CORE-19",
+        "CERT-06",
+        "CERT-08"
+      ],
+      "title": "Recupero attestati con Scheduler CLI nativo sulla candidata 1.0.0",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-13",
+      "build": {
+        "version": "1.0.0",
+        "commit": "d2b9b2c1d5b41a53af2e7e75ad31aca398533127"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.41_2026-12-13.md#recupero-attestati-con-scheduler-cli-nativo-sulla-candidata-100",
+      "evidence_note": "Joomla 6.2.1 / PHP 8.4.28 / MariaDB 11.8.9, installazione locale isolata, candidata 1.0.0 non pubblicata. In tre varianti, l’anteprima e l’API amministrativa di JD Learn mettono in coda un solo attestato sintetico prima dell’esecuzione del task nativo da CLI (scheduler:run). Recupero selettivo su PDF integro: 1/1, skipped_intact; documento, progresso e byte del PDF del discente restano identici. Recupero completo: 1/1, regenerated; una sola revisione del documento, stesso ID, seriale, snapshot di identità e modello, stesso progresso e PDF rigenerato leggibile dal discente originario. Recupero selettivo con PDF mancante: rimosso appositamente un solo file nella copia isolata, conservandolo privatamente; il task termina 1/1, regenerated e crea una sola revisione. Restano invariati ID, seriale, snapshot e progresso; il proprietario originario ottiene il nuovo PDF valido. Una seconda esecuzione dopo ciascun job lascia stato e revisione invariati e non produce un’ulteriore rigenerazione. Non provati PDF alterato o non autenticabile, cron del provider, invio posta, browser o hosting remoto. Il caso è parziale e non modifica il conteggio delle accettazioni."
     }
   ]
 }
