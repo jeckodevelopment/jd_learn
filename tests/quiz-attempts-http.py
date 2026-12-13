@@ -171,7 +171,7 @@ try:
  ]:
   with closed_temporal_fixture(target):
    _,closed_html=request(student,path)
-   expect(f'id="jlms-quiz-window-closed">{message}</p>' in closed_html
+   expect(f'<p>{message}</p>' in closed_html
           and 'id="jlms-quiz-start"' not in closed_html and 'Attempts: 0 / 3' in closed_html,
           'STA-02 closed '+target+' displays its own message and consumes no attempt')
  config=None
