@@ -1,3 +1,8 @@
+## 0.74.49-dev — Richieste pendenti e iscrizioni annullate
+
+- La scheda del corso mostra la richiesta già pendente anche dopo un cambio di modalità. Non propone avvii o nuove richieste finché la decisione è in attesa; le regole di ammissione non cambiano (#1595).
+- Un’iscrizione annullata mostra soltanto stato e storico. Il registro conduce a quello storico senza proporre una sospensione o una riattivazione inesistente (#1594).
+
 ## 0.74.48-dev — Finestre di fruizione nel corso e nel quiz
 
 - La scheda pubblica non propone Rivedi dopo il termine formativo editoriale; la ripresa di un corso in svolgimento segue ancora la finestra assegnata e gli attestati non vengono modificati (#1571).

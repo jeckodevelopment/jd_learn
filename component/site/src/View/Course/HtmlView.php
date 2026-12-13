@@ -82,9 +82,12 @@ final class HtmlView extends BaseHtmlView
             $states = Factory::getApplication()->bootComponent('com_jlms')->getDashboardService()
                 ->catalogStates($actor, Factory::getApplication()->getLanguage()->getTag(), [$courseId]);
             $this->enrollmentState = $states[$courseId] ?? null;
-            if ($this->enrollmentState === null && $this->item['course']->enrollment_mode === 'approval') {
-                $this->approvalStatus = $this->getModel()->approvalStatus($courseId, (int) $actor->id);
-                $this->pendingApproval = $this->approvalStatus === 'pending';
+            if ($this->enrollmentState === null) {
+                $approvalStatus = $this->getModel()->approvalStatus($courseId, (int) $actor->id);
+                // Admission policy changes do not decide an existing pending request.
+                $this->pendingApproval = $approvalStatus === 'pending';
+                $this->approvalStatus = $this->pendingApproval || $this->item['course']->enrollment_mode === 'approval'
+                    ? $approvalStatus : null;
             }
         }
         $presentation = $this->item['presentation'] ?? [];

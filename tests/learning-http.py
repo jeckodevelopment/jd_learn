@@ -219,6 +219,27 @@ try:
         and 'id="jlms-enrollment-request-form"' not in pending_course,
         'first approval request is accepted as pending without offering a second request')
  fixture_script = str(Path(__file__).with_name('joomla-learning.php'))
+ def approval_fixture(mode, *args):
+  return json.loads(subprocess.check_output(['php', fixture_script, str(root), mode, *args]))
+
+ pending_state = approval_fixture('inspect-approval')
+ expect(pending_state['enrollments'] == 0 and len(pending_state['requests']) == 1
+        and pending_state['requests'][0]['status'] == 'pending',
+        'exactly one pending request exists before mode changes')
+ try:
+  for mode in ('auto', 'explicit'):
+   expect(approval_fixture('set-approval-course-mode', mode) == pending_state,
+          f'changing mode to {mode} preserves the request')
+   _, changed_mode = request(student, approval)
+   expect('id="jlms-course-approval-pending"' in changed_mode
+          and 'id="jlms-start-form"' not in changed_mode
+          and 'id="jlms-enrollment-request-form"' not in changed_mode,
+          f'pending request retains precedence on the course detail in {mode} mode')
+   expect(approval_fixture('inspect-approval') == pending_state,
+          f'reading the course detail in {mode} mode changes no request or enrollment')
+ finally:
+  approval_fixture('set-approval-course-mode', 'approval')
+
  rejected_state = json.loads(subprocess.check_output(['php', fixture_script, str(root), 'reject-approval']))
  _, rejected_course = request(student, approval)
  expect('data-jlms-approval-state="rejected"' in rejected_course
@@ -233,6 +254,14 @@ try:
  expect(state_after == rejected_state and len(state_after['requests']) == 1
         and state_after['requests'][0]['status'] == 'rejected' and state_after['enrollments'] == 0,
         'stale submission neither mutates nor duplicates decision and creates no enrollment')
+ try:
+  approval_fixture('set-approval-course-mode', 'auto')
+  _, auto_after_rejection = request(student, approval)
+  expect('id="jlms-start-form"' in auto_after_rejection
+         and 'data-jlms-approval-state="rejected"' not in auto_after_rejection,
+         'past rejection is not rendered as a block after switching to auto')
+ finally:
+  approval_fixture('set-approval-course-mode', 'approval')
  print(json.dumps({'learning_http_checks':checks,'status':'passed','group_revocation_same_session':'passed','ownership':'passed','csrf':'passed'}))
 except Exception:
  log.flush();log.seek(0);print(log.read()[-6000:],file=sys.stderr);raise

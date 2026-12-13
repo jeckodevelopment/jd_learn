@@ -105,10 +105,22 @@ try:
  expect(after['state']['status']=='active'and after['history']==before['history']+2 and after['audit']==before['audit']+2,'late retry leaves current state and audit intact')
  expect(after['stable']==before['stable']and after['groups']==before['groups'],'state change preserves all learning evidence and native groups')
  expect(int(after['state']['revision'])==int(before['state']['revision'])+2,'exactly two state revisions')
- _,blocked,_,bf=preview(admin,enrollment=f['cancelled'],target='active')
- expect(bf is None and'jlms-enrollment-state-blocked'in Page(blocked).ids,'cancelled history cannot be reactivated by this flow')
- _,roster,_=request(admin,'/administrator/index.php?option=com_jlms&view=enrollments&id='+str(f['course']))
- expect('view=enrollmentstate'in roster,'roster links to scoped management')
+ for target in (None, 'active', 'cancelled'):
+  _,terminal,headers,terminal_form=preview(admin,enrollment=f['cancelled'],target=target)
+  terminal_ids=Page(terminal).ids
+  expect(terminal_form is None and 'jlms-enrollment-state-current' in terminal_ids
+         and 'jlms-enrollment-state-history' in terminal_ids and 'jlms-enrollment-state-impact' not in terminal_ids,
+         'cancelled enrollment only shows current status and history, even with an explicit target')
+  expect('Enrollment state history' in terminal and 'no-store' in headers.get('Cache-Control', ''),
+         'cancelled enrollment displays a private history page')
+ roster_url='/administrator/index.php?option=com_jlms&view=enrollments&id='+str(f['course'])
+ _,roster,_=request(admin, roster_url+'&limit=50&limitstart=0&'+urlencode({'filter[status]':'cancelled'}))
+ expected_row = f'id="jlms-roster-enrollment-{f["cancelled"]}"'
+ expect(expected_row in roster,'cancelled enrollment remains present in the roster')
+ terminal_row=roster.split(expected_row,1)[1].split('</tr>',1)[0]
+ expect('view=enrollmentstate' in terminal_row and 'Enrollment state history' in terminal_row
+        and 'Suspension and reactivation' not in terminal_row and 'target_status=cancelled' not in terminal_row,
+        'cancelled row links to history rather than a state action')
  print(json.dumps({'enrollment_state_http_checks':checks,'status':'passed'}))
 except Exception:
  log.flush();log.seek(0);print(log.read()[-14000:],file=sys.stderr);raise
