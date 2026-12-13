@@ -1,3 +1,7 @@
+## 0.74.46-dev — Messaggi distinti per la riproduzione esterna
+
+- L’aula e l’anteprima distinguono il blocco deciso dal sito dal consenso mancante, senza cambiare autorizzazioni, policy o caricamento. (#1586).
+
 ## 0.74.45-dev — Ripristino nativo dello storico docente
 
 - Il comando nativo Joomla Versioni ripristina la revisione editoriale del docente e torna alla stessa scheda, conservando accessi e versioni dei corsi. (#1567).

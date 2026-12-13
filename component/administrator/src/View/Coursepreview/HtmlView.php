@@ -44,7 +44,7 @@ final class HtmlView extends BaseHtmlView
                         'startup_provider' => Text::_('COM_JLMS_VIDEO_UNAVAILABLE'),
                     'startup_request' => Text::_('COM_JLMS_VIDEO_UNAVAILABLE'),
                         'startup_module' => Text::_('COM_JLMS_VIDEO_UNAVAILABLE'),
-                    'policy' => Text::_('COM_JLMS_VIDEO_POLICY_BLOCKED'),
+                    'policy' => Text::_('COM_JLMS_VIDEO_EXTERNAL_PLAYBACK_BLOCKED'),
                         'consent' => Text::_('COM_JLMS_VIDEO_CONSENT_REQUIRED')],
             ]);
         }

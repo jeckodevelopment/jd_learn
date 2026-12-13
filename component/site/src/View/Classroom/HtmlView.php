@@ -134,6 +134,7 @@ final class HtmlView extends BaseHtmlView
                     ['COM', 'JLMS', 'VIDEO', strtoupper($key === 'consent' ? 'consent_required' : $key)]
                 ));
             }
+            $labels['policy'] = \Joomla\CMS\Language\Text::_('COM_JLMS_VIDEO_EXTERNAL_PLAYBACK_BLOCKED');
             $labels['rate_unavailable'] = \Joomla\CMS\Language\Text::_('COM_JLMS_VIDEO_SPEED_UNAVAILABLE');
             $labels['captions_off'] = \Joomla\CMS\Language\Text::_('COM_JLMS_VIDEO_CAPTIONS_OFF');
             $labels['captions_unavailable'] = \Joomla\CMS\Language\Text::_('COM_JLMS_VIDEO_CAPTIONS_UNAVAILABLE');
