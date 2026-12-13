@@ -415,7 +415,12 @@ $actions = function (string $kind, object $item, int $position, int $total) use 
  </div><aside class="jlms-programme-sidebar" aria-label="<?= Text::_('COM_JLMS_PUBLICATION_HEADING') ?>">
  <section id="jlms-publication-status"><h2 class="h4"><?= Text::_('COM_JLMS_PUBLICATION_HEADING') ?></h2>
  <p><?= Text::_('JSTATUS') ?>: <strong><?=
-      Text::_((int) $course->state === 1 ? 'JPUBLISHED' : 'JUNPUBLISHED') ?></strong></p>
+      Text::_(match ((int) $course->state) {
+          1 => 'JPUBLISHED',
+          2 => 'JARCHIVED',
+          -2 => 'JTRASHED',
+          default => 'JUNPUBLISHED',
+      }) ?></strong></p>
  <p><?= Text::_('COM_JLMS_VERSION') ?> <?=
       (int) $version->version_no ?> · <?=
       Text::_($this->inReview && $version->status === 'draft' ? 'COM_JLMS_IN_REVIEW' : ($version->status

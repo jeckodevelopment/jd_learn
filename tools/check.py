@@ -1150,6 +1150,7 @@ runpy.run_path(str(ROOT/'tests/frontend-pathway-layout.py'), run_name='__main__'
 
 # FE-08 native category menu options preserve section-specific ACL projections.
 runpy.run_path(str(ROOT/'tests/frontend-category-sections.py'), run_name='__main__')
+runpy.run_path(str(ROOT/'tests/editorial-localization.py'), run_name='__main__')
 
 # DOC-07: video provider remediation messages must remain complete in both locales.
 for locale in ('it-IT', 'en-GB'):

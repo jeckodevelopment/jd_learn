@@ -38,7 +38,7 @@ final class HtmlView extends BaseHtmlView
             && $actor->authorise('core.edit.state', 'com_jlms')
         ) {
             if ((string) $this->state->get('filter.published') === '-2') {
-                ToolbarHelper::custom('teacher.restore', 'refresh', 'refresh', 'JTOOLBAR_RESTORE', true);
+                ToolbarHelper::custom('teacher.restore', 'refresh', 'refresh', 'COM_JLMS_RESTORE', true);
                 if ($actor->authorise('core.delete', 'com_jlms')) {
                     ToolbarHelper::deleteList('COM_JLMS_TEACHER_PURGE_CONFIRM', 'teacher.purge');
                 }

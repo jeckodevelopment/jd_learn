@@ -33,7 +33,7 @@ use Jlms\Component\Jlms\Administrator\Application\CategoryArtwork;
        ->escape(\Joomla\String\StringHelper::substr(strip_tags((string) $item->description), 0, 300)) ?></p>
         <?php endif; ?>
    <p class="jlms-category-card__meta"><?=
-        Text::sprintf('COM_JLMS_CATEGORY_VISIBLE_COURSE_COUNT', $this->courseCounts[(int) $item->id] ?? 0)
+        Text::plural('COM_JLMS_CATEGORY_VISIBLE_COURSE_COUNT', $this->courseCounts[(int) $item->id] ?? 0)
     ?></p>
   </article>
  <?php endforeach; ?>
