@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 123,
       "requirements_not_run": 111,
-      "requirements_partial": 74,
-      "requirements_passed": 48,
+      "requirements_partial": 73,
+      "requirements_passed": 49,
       "requirements_failed": 1,
       "coverage_percent": 52.56,
-      "fully_accepted_percent": 20.51
+      "fully_accepted_percent": 20.94
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -956,6 +956,25 @@
       "criteria": [
         "tags",
         "tags_context"
+      ],
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49061832406/artifacts/16654074355",
+        "pr": 1554,
+        "commit": "58e4dc7f90a8cc5b1a1fc535c2dfd7bf5badcf4e"
+      }
+    },
+    "AUT-04": {
+      "report": "docs/QA_EVIDENCE_0.74.41_2026-12-13.md",
+      "evidence_case": "QA-AUT-07441-EDITORIAL-VERSION-HISTORY-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "editorial_history",
+        "working_version",
+        "impact",
+        "enrollment_mapping",
+        "historical_integrity"
       ],
       "build": {
         "version": "0.74.41-dev",
