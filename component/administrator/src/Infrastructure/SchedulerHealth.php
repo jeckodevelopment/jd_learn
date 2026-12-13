@@ -31,6 +31,8 @@ final class SchedulerHealth
                 'next_execution', 'times_executed', 'times_failed', 'execution_rules']))
             ->from($db->quoteName('#__scheduler_tasks'))
             ->where($db->quoteName('type') . ' IN (' . implode(',', array_map([$db, 'quote'], $types)) . ')')
+            // A task in Joomla's trash is neither a schedule nor a duplicate.
+            ->where($db->quoteName('state') . ' <> -2')
             ->order($db->quoteName('type') . ' ASC')
             ->order($db->quoteName('id') . ' ASC');
         $tasks = $db->setQuery($query)->loadObjectList();

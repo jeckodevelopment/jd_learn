@@ -213,7 +213,7 @@ foreach ([[59, 1], [3601, 120], [900, 0], [900, 900], ['<script>', 20], [['900']
 }
 $requiredTemplates = ['com_jlms.course.completed', 'com_jlms.enrollment.confirmed'];
 $registeredTemplates = [
-    ['template_id' => 'com_jlms.course.completed', 'language' => '*'],
+    ['template_id' => 'com_jlms.course.completed', 'language' => ''],
     ['template_id' => 'com_jlms.enrollment.confirmed', 'language' => '*'],
     ['template_id' => 'com_jlms.course.completed', 'language' => 'it-IT'],
 ];
