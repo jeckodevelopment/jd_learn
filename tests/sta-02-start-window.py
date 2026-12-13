@@ -23,4 +23,8 @@ for lang in ('it-IT','en-GB'):
     ini=(root/f'component/site/language/{lang}/com_jlms.ini').read_text()
     assert 'COM_JLMS_QUIZ_WINDOW_INSUFFICIENT="' in ini
     assert 'COM_JLMS_QUIZ_WINDOW_END="' in ini
+    assert 'COM_JLMS_LESSON_CLOSED="' in ini
+    assert 'COM_JLMS_LEARNING_WINDOW="' in ini
+assert "'start_lesson_closed' => $lessonClosed" in service
+assert "? 'COM_JLMS_LESSON_CLOSED' : 'COM_JLMS_LEARNING_WINDOW'" in layout
 print('STA-02 strict pre-start full timer and no implicit truncation: OK')

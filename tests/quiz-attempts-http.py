@@ -7,6 +7,7 @@ from urllib.error import HTTPError
 from urllib.parse import urljoin,urlencode,urlsplit,parse_qs
 from http.cookiejar import CookieJar
 import json,subprocess,sys,os,time,re
+from contextlib import contextmanager
 root=Path(sys.argv[1]).resolve()
 if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable Joomla site required')
 fixture=json.loads((root.parent/'quiz-attempts-fixture.json').read_text())
@@ -140,6 +141,15 @@ def check_quiz_routes(student,attempt_id=None):
  # Restore original site configuration before the existing authorization tests.
  restart_sef(None)
 
+@contextmanager
+def closed_temporal_fixture(target):
+ command=['php','tests/joomla-quiz-attempts.php',str(root),'temporal_fixture',target]
+ original=subprocess.check_output(command,text=True)
+ try:
+  yield
+ finally:
+  subprocess.run([*command,original],check=True,capture_output=True)
+
 try:
  guest=client()
  for i in range(40):
@@ -154,6 +164,16 @@ try:
  expect('id="jlms-quiz"' in html and 'PRIVATE_QUIZ_PROMPT_V1' not in html,'Prestart view has no questions or grading')
  expect('id="jlms-quiz-start"' in html and 'id="jlms-quiz-navigation"' not in html,
         'UI-17: prestart conditions and authorised action, no question navigation')
+ # Both restrictions disallow the same action, but give different feedback.
+ for target,message in [
+     ('lesson','This lesson is no longer available'),
+     ('enrollment','The enrollment is outside its permitted educational window.'),
+ ]:
+  with closed_temporal_fixture(target):
+   _,closed_html=request(student,path)
+   expect(f'<p>{message}</p>' in closed_html
+          and 'id="jlms-quiz-start"' not in closed_html and 'Attempts: 0 / 3' in closed_html,
+          'STA-02 closed '+target+' displays its own message and consumes no attempt')
  config=None
  for script in re.findall(r'<script[^>]*>(.*?)</script>',html,re.S):
   try:
@@ -182,6 +202,11 @@ try:
  payload={**common,'attempt_id':attempt['id'],'revision':attempt['revision'],'mutation_id':str(uuid.uuid4()),'answers_json':json.dumps({q['id']:['first','second'] if q['kind']=='multiple' else ['first'] for q in data['questions']})}
  _,saved=request(student,endpoint('save'),payload);saved=json.loads(saved)['data'];expect(saved['attempt']['revision']==2,'HTTP save increments revision')
  request(student,endpoint('save'),{**payload,'mutation_id':str(uuid.uuid4())},expected=409)
+ course_path='/index.php?option=com_jlms&view=course&id='+str(fixture['course_id'])
+ with closed_temporal_fixture('course'):
+  _,ongoing_sheet=request(student,course_path)
+  expect('id="jlms-course-resume"' in ongoing_sheet,
+         'EDGE-01 editorial cutoff does not hide Resume for an ongoing assigned enrolment')
  submit={**payload,'revision':2,'mutation_id':str(uuid.uuid4())}
  _,done=request(student,endpoint('submit'),submit);done=json.loads(done)['data'];expect(done['attempt']['passed'] and done['course_completed'] and done['feedback_available'],'HTTP submit grades and completes')
  _,again=request(student,endpoint('submit'),submit);expect(json.loads(again)['data']['replay'],'HTTP submit replay idempotent')
@@ -191,6 +216,18 @@ try:
  expect('class="jlms-quiz-option-review" data-jlms-state-display="success"' in html
         and 'id="jlms-quiz-unanswered"' not in html and 'id="jlms-quiz-submit"' not in html,
         'UI-17: authorised closed review uses explicit answer state, not active controls')
+ # Closing the current public calendar must not rewrite this historical edition.
+ _,course_html=request(student,course_path)
+ expect(re.search(r'id="jlms-course-resume"[^>]*>\s*Review\s*</a>',course_html) is not None,
+        'EDGE-01 completed enrolment can Review from the open course sheet')
+ with closed_temporal_fixture('course'):
+  _,closed_sheet=request(student,course_path)
+  expect('id="jlms-course-window-closed"' in closed_sheet
+         and 'id="jlms-course-resume"' not in closed_sheet and 'id="jlms-start-form"' not in closed_sheet,
+         'EDGE-01 closed editorial window offers no Review or new admission on the public sheet')
+ _,restored_sheet=request(student,course_path)
+ expect(re.search(r'id="jlms-course-resume"[^>]*>\s*Review\s*</a>',restored_sheet) is not None,
+        'EDGE-01 removing the editorial cutoff restores Review without changing completion')
  check_quiz_routes(student,attempt['id'])
  historical=path+'&attempt_id='+str(attempt['id'])
  _,historical_html=request(student,historical,private=True)

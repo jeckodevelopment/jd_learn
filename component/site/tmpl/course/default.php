@@ -32,9 +32,13 @@ $calendarLabels = [
 $accessLabel = $this->hasContentAccess
     ? 'COM_JLMS_CONTENT_ACCESS_ALLOWED'
     : 'COM_JLMS_CONTENT_ACCESS_REQUIRED';
-$canResume = $this->enrollmentState !== null
+// This sheet describes the current catalogue calendar, not older assigned editions.
+$editorialReviewClosed = !empty($this->enrollmentState['completed'])
+    && !CourseSchedule::within(null, $this->item['calendar']['ends_at'] ?? null);
+$hasResumeAccess = $this->enrollmentState !== null
     && $this->enrollmentState['access'] === 'available'
     && (int) $course->delivery_enabled === 1;
+$canResume = $hasResumeAccess && !$editorialReviewClosed;
 $canAdmit = (int) $course->admissions_open === 1;
 $canAutoStart = $this->hasContentAccess && $this->canStartWindow && $canAdmit
     && $course->enrollment_mode === 'auto';
@@ -171,6 +175,8 @@ if ($teacherImage !== '') : ?>
                                                               <?php elseif ($this->enrollmentState !== null) : ?>
                                                                   <?php if ($canResume) : ?>
    <a id="jlms-course-resume" class="btn btn-primary" href="<?= $resumeUrl ?>"><?= Text::_($resumeLabel) ?></a>
+                                                                  <?php elseif ($hasResumeAccess) : ?>
+<p id="jlms-course-window-closed"><?= Text::_('COM_JLMS_CALENDAR_CLOSED') ?></p>
                                                                   <?php else :
                                                                         ?>
 <p id="jlms-course-existing-unavailable"><?= Text::_('COM_JLMS_COURSE_EXISTING_UNAVAILABLE') ?></p><?php

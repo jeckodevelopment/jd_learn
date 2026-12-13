@@ -694,6 +694,7 @@ final class QuizAttemptService
         $next = $history['last_closed'] === null ? $now : $history['last_closed'] + $rules['retry_seconds'];
         $eligible = !$active;
         $windowClosed = false;
+        $lessonClosed = false;
         try {
             if (!$active) {
                 $this->learning->quizContext($identity, $language, $enrollment, (int)$l->id, false, false);
@@ -704,6 +705,7 @@ final class QuizAttemptService
             }
             $eligible = false;
             $windowClosed = true;
+            $lessonClosed = $error->getMessage() === 'COM_JLMS_LESSON_CLOSED';
         }
         // The start action and its preview use the same strict, no-truncation
         // rule. Recheck under enrollment lock when POST actually starts.
@@ -732,6 +734,7 @@ final class QuizAttemptService
             'next_attempt_at' => $next,'start_window_close_at' => $closingAt,
             'remaining_window_seconds' => $closingAt === null ? null : max(0, $closingAt - $now),
             'start_window_insufficient' => $insufficientWindow,'start_window_closed' => $windowClosed,
+            'start_lesson_closed' => $lessonClosed,
             'can_start' => !$active && $eligible && ($remaining === null || $remaining > 0) && $next <= $now,
             'active_attempt_id' => $active ? (int)$active->id : null,'attempt' => null,'questions' => []
                 ,'feedback_available' => false,

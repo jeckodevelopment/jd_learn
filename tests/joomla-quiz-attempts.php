@@ -11,6 +11,71 @@ $root = realpath($argv[1] ?? '');
 if (!$root || getenv('JLMS_TEST_DISPOSABLE') !== '1') {
     throw new \RuntimeException('Disposable Joomla site required.');
 }
+// Bound fixture records only; the native HTTP test restores each exact previous value.
+if (($argv[2] ?? '') === 'temporal_fixture') {
+    $fixtureDb = new \PDO(
+        getenv('JLMS_TEST_DSN'),
+        getenv('JLMS_TEST_USER'),
+        getenv('JLMS_TEST_PASSWORD'),
+        [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]
+    );
+    $fixture = json_decode(
+        file_get_contents(dirname($root) . '/quiz-attempts-fixture.json'),
+        true,
+        16,
+        JSON_THROW_ON_ERROR
+    );
+    $target = $argv[3] ?? '';
+    [$table, $column, $id] = match ($target) {
+        'lesson' => ['joomla_jlms_lessons', 'publish_down', (int)$fixture['lesson_id']],
+        'enrollment' => ['joomla_jlms_enrollments', 'ends_at', (int)$fixture['http_enrollment']],
+        'course' => ['joomla_jlms_courses', 'params_json', (int)$fixture['course_id']],
+        default => throw new \RuntimeException('Unknown temporal fixture target'),
+    };
+    $past = gmdate('Y-m-d H:i:s', time() - 300);
+    $restore = isset($argv[4]);
+    if ($target === 'course') {
+        // A newly published fixture can have publish_up later than the desired past cutoff.
+        // Temporarily leave its publication start unbounded, with its exact value restored afterwards.
+        $query = $fixtureDb->prepare('SELECT params_json, publish_up FROM joomla_jlms_courses WHERE id = ?');
+        $query->execute([$id]);
+        $original = $query->fetch(\PDO::FETCH_ASSOC);
+        if (!$original) {
+            throw new \RuntimeException('Missing course calendar fixture record');
+        }
+        if ($restore) {
+            $saved = json_decode($argv[4], true, 16, JSON_THROW_ON_ERROR);
+        } else {
+            $params = json_decode((string) $original['params_json'], true, 16, JSON_THROW_ON_ERROR);
+            $params['calendar'] = array_replace(
+                $params['calendar'] ?? ['_schema' => 1, 'timezone' => 'UTC'],
+                ['starts_at' => null, 'ends_at' => $past]
+            );
+            $saved = ['params_json' => json_encode($params, JSON_THROW_ON_ERROR), 'publish_up' => null];
+        }
+        $fixtureDb->prepare('UPDATE joomla_jlms_courses SET params_json = ?, publish_up = ? WHERE id = ?')
+            ->execute([$saved['params_json'], $saved['publish_up'], $id]);
+    } else {
+        $query = $fixtureDb->prepare("SELECT $column FROM $table WHERE id = ?");
+        $query->execute([$id]);
+        $original = $query->fetchColumn();
+        if ($original === false) {
+            throw new \RuntimeException('Missing temporal fixture record');
+        }
+        $value = $restore ? json_decode($argv[4], true, 16, JSON_THROW_ON_ERROR) : $past;
+        $fixtureDb->prepare("UPDATE $table SET $column = ? WHERE id = ?")->execute([$value, $id]);
+    }
+    if ($restore) {
+        $query->execute([$id]);
+        $restored = $target === 'course' ? $query->fetch(\PDO::FETCH_ASSOC) : $query->fetchColumn();
+        if ($restored !== ($target === 'course' ? $saved : $value)) {
+            throw new \RuntimeException('Temporal HTTP fixture was not restored exactly');
+        }
+    }
+    echo json_encode($original, JSON_THROW_ON_ERROR);
+    exit(0);
+}
+
 // Set fixture plugin state before Joomla caches its enabled-plugin list.
 // Retained checks must not alter state. Workers inherit the parent's committed setup;
 // rewriting extension settings concurrently can deadlock before the test barrier.
