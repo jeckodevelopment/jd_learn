@@ -25,7 +25,7 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
     {
         return [
             'onPreprocessMenuItems' => 'filterAdministratorMenu',
-            'onAfterRoute' => 'redirectFieldsContextSwitch',
+            'onAfterRoute' => 'prepareNativeAdministratorRoute',
             'onPageCacheSetCaching' => 'excludeJdLearnPageCache',
             'onContentBeforeDelete' => 'guardCategoryModelDeletion',
             'onTableBeforeDelete' => 'guardCategoryTableDeletion',
@@ -86,10 +86,19 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
         return Text::_('PLG_SYSTEM_JLMSMENU_CATEGORY_DELETE_HAS_DEPENDENCIES');
     }
 
-    public function redirectFieldsContextSwitch(AfterRouteEvent $event): void
+    public function prepareNativeAdministratorRoute(AfterRouteEvent $event): void
     {
         $app = $event->getApplication();
         $input = $app->getInput();
+        if (
+            $app->isClient('administrator') && $input->getCmd('option') === 'com_workflow'
+            && $input->getCmd('extension') === 'com_jlms.course'
+        ) {
+            // Native workflow views translate the stored stage/transition keys in the active backend language.
+            $app->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR)
+                || $app->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR . '/components/com_jlms');
+        }
+
         if (
             !$app->isClient('administrator') || $input->getMethod() !== 'POST'
             || $input->getCmd('option') !== 'com_fields' || $input->getCmd('view') !== 'fields'

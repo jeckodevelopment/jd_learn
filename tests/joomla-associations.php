@@ -525,6 +525,10 @@ assocExpect(
     'CORE-13: restored teacher translation reappears immediately'
 );
 $app->loadIdentity($actor);
+assocExpect(
+    $helper->allowEdit('course', $en) && $helper->allowEdit('course', $it),
+    'native association manager permits published editorial course references and targets'
+);
 $selectorModel = $factory->createModel('Course', 'Administrator', ['ignore_request' => true]);
 $selectorItem = $selectorModel->getItem($otherEn);
 $selectorForm = $selectorModel->getForm((array) $selectorItem, false);
@@ -611,6 +615,9 @@ assocExpect(
     'native association graph remains valid after published relink'
 );
 file_put_contents($fixturePath, json_encode([
+    'workflow' => (int) $db->setQuery(
+        "SELECT id FROM #__workflows WHERE extension = 'com_jlms.course' AND title = 'JD Learn'"
+    )->loadResult(),
     'en' => $en, 'it' => $it, 'other_en' => $otherEn, 'other_it' => $otherIt, 'all' => $all,
     'teacher_en' => $teacherEn, 'teacher_it' => $teacherIt,
     'version' => $versions[$en], 'catid' => $catid, 'rows' => $baseline,
