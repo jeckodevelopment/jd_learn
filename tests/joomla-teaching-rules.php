@@ -268,6 +268,29 @@ $publish = static function (int $id) use ($publication, $actor, $course): void {
     $publication->transition($actor, $course, $id, (int)ruleRow('courses', $course)
         ->revision, (int)ruleRow('course_versions', $id)->revision, $transition, $impact['fingerprint'] ?? null);
 };
+$previewScope = [
+    'course_id' => $course,
+    'version_id' => $version,
+    'expected_version_revision' => (int) ruleRow('course_versions', $version)->revision,
+];
+$previewLesson = $authoring->saveLesson($actor, $previewScope + [
+    'module_id' => (int) $db->setQuery('SELECT MIN(id) FROM #__jlms_modules WHERE course_version_id=' . $version)
+        ->loadResult(),
+    'title' => 'Standalone preview',
+    'kind' => 'text',
+    'body' => '<p>Preview</p>',
+    'required' => '0',
+    'public_preview' => '1',
+]);
+ruleDenied(fn() => $publish($version), 'COM_JLMS_PUBLIC_PREVIEW_RULE_REQUIRED');
+$authoring->deleteItem($actor, 'lesson', [
+    'course_id' => $course,
+    'version_id' => $version,
+    'expected_version_revision' => (int) ruleRow('course_versions', $version)->revision,
+    'id' => $previewLesson,
+    'revision' => (int) ruleRow('lessons', $previewLesson)->revision,
+    'confirmation' => '1',
+]);
 ruleExpect(
     $authoring->teachingRules($actor, $course, $version)['video_threshold_basis_points'] === 9000,
     'Default is90 percent'

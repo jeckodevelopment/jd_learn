@@ -51,7 +51,9 @@ final class QuizController extends BaseController
                 try {
                     $lesson = $service->save($this->app->getIdentity(), $data);
                 } catch (\RuntimeException $error) {
-                    if ($error->getCode() !== 422 || $error->getMessage() !== 'COM_JLMS_QUIZ_DRAW_COUNT_INVALID') {
+                    $recoverable = ['COM_JLMS_QUIZ_DRAW_COUNT_INVALID', 'COM_JLMS_CALENDAR_INVALID',
+                        'COM_JLMS_CALENDAR_RANGE', 'COM_JLMS_CALENDAR_DST'];
+                    if ($error->getCode() !== 422 || !in_array($error->getMessage(), $recoverable, true)) {
                         throw $error;
                     }
                     $identity = $this->app->getIdentity();

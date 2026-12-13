@@ -20,6 +20,33 @@ export async function persistOrder(form, group, order, transport = fetch) {
     return result.data.revision;
 }
 
+/** Hide and exclude irrelevant controls without clearing their editor values. */
+export function initLessonFields(root) {
+    const form = root.querySelector('#jlms-lesson-form');
+    if (!form) return;
+    const groups = Array.from(form.querySelectorAll('.control-group[data-showon]')).flatMap(group => {
+        const conditions = JSON.parse(group.dataset.showon);
+        return conditions.some(condition => condition.field === 'jform[kind]')
+            ? [{group, conditions, controls: Array.from(group.querySelectorAll('input, select, textarea, button'))
+                .filter(control => !control.disabled)}]
+            : [];
+    });
+    const refresh = () => {
+        for (const {group, conditions, controls} of groups) {
+            // The component lesson XML only combines single-select conditions with AND.
+            const visible = conditions.every(({field, sign, values}) => {
+                const matches = values.includes(form.elements.namedItem(field)?.value);
+                return sign === '!=' ? !matches : matches;
+            });
+            group.hidden = !visible;
+            group.inert = !visible;
+            for (const control of controls) control.disabled = !visible;
+        }
+    };
+    form.addEventListener('change', refresh);
+    refresh();
+}
+
 /** Protect the focused editor; never persist lesson content in browser storage. */
 export function initUnsavedEditor(root, host = window, editors = () => globalThis.Joomla?.editors?.instances ?? {}) {
     const form = root.querySelector('.jlms-focused-editor form');
@@ -174,7 +201,7 @@ export function initPrerequisiteProposal(root, proposals = globalThis.Joomla?.ge
 
 if (typeof document !== 'undefined') {
     const root = document.getElementById('jlms-admin-curriculum');
-    if (root) { initUnsavedEditor(root); initOutline(root); initPrerequisiteProposal(root); }
+    if (root) { initLessonFields(root); initUnsavedEditor(root); initOutline(root); initPrerequisiteProposal(root); }
     const quiz = document.getElementById('jlms-quiz-editor');
     if (quiz) initPrerequisiteProposal(quiz);
 }

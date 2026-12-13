@@ -10,6 +10,7 @@ use Joomla\CMS\Workflow\Workflow;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Registry\Registry;
+use Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness;
 use Jlms\Contracts\Event\CourseTransitionEvent;
 
 /** Serialises publication with authoring (course, then version). No remote I/O. */
@@ -320,10 +321,13 @@ final class PublicationService
                 if (count($lessons) >= 5000 || !array_key_exists($lesson->module_id, $moduleIds)) {
                     throw new \DomainException('COM_JLMS_INVALID_INPUT');
                 }
+                if (PublicationReadiness::requiresPublicPreviewRule($lesson, $rules)) {
+                    throw new \DomainException('COM_JLMS_PUBLIC_PREVIEW_RULE_REQUIRED');
+                }
                 if (
                     ($lesson->media_asset_id !== null && $lesson->provider_key !== 'html5')
                     || ((int) $lesson->preview !== 0 && (
-                        !in_array($lesson->kind, ['text', 'document'], true) || !$rules['public_previews']
+                        !in_array($lesson->kind, ['text', 'document'], true)
                     ))
                     || strlen((string) $lesson->body) > 1048576
                 ) {

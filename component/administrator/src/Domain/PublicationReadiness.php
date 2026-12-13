@@ -13,7 +13,7 @@ final class PublicationReadiness
      * @param list<object> $attachments
      * @param array<int,array{configured:bool,trackable:bool}> $providerChecks
      *     Local provider capability results keyed by lesson ID.
-     * @return array{blockers:list<string>,warnings:list<string>}
+     * @return array{blockers:list<string>,warnings:list<string>,previewRuleLessons:list<string>}
      */
     public static function inspect(
         object $course,
@@ -26,6 +26,7 @@ final class PublicationReadiness
     ): array {
         $blockers = [];
         $warnings = [];
+        $previewRuleLessons = [];
 
         $params = json_decode((string) ($course->params_json ?? "{}"), true);
         $presentation = is_array($params) && is_array($params["presentation"] ?? null) ? $params["presentation"] : [];
@@ -62,6 +63,10 @@ final class PublicationReadiness
                 !empty($rules["public_previews"]) &&
                 (int) ($lesson->preview ?? 0) === 1 &&
                 in_array($lesson->kind ?? "", ["text", "document"], true);
+            if (self::requiresPublicPreviewRule($lesson, $rules)) {
+                $blockers[] = 'COM_JLMS_PUBLIC_PREVIEW_RULE_REQUIRED';
+                $previewRuleLessons[] = (string) ($lesson->title ?? '');
+            }
             $required += (int) $lesson->required;
             if ((int) $lesson->required === 1 && (int) ($lesson->release_after_days ?? 0) === 0) {
                 $initialRequired++;
@@ -262,6 +267,13 @@ final class PublicationReadiness
             $warnings[] = "COM_JLMS_READINESS_IMAGE_MISSING";
         }
 
-        return ["blockers" => array_values(array_unique($blockers)), "warnings" => $warnings];
+        return ['blockers' => array_values(array_unique($blockers)), 'warnings' => $warnings,
+            'previewRuleLessons' => $previewRuleLessons];
+    }
+    public static function requiresPublicPreviewRule(object $lesson, array $rules): bool
+    {
+        return (int) ($lesson->preview ?? 0) !== 0
+            && in_array($lesson->kind ?? '', ['text', 'document'], true)
+            && empty($rules['public_previews']);
     }
 }
