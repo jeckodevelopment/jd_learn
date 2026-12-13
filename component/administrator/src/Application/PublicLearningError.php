@@ -40,6 +40,7 @@ final class PublicLearningError
         'COM_JLMS_QUIZ_CANCELLED' => [409],
         'COM_JLMS_QUIZ_CLOSED' => [409],
         'COM_JLMS_VIDEO_CONSENT_REQUIRED' => [403],
+        'COM_JLMS_VIDEO_EXTERNAL_PLAYBACK_BLOCKED' => [403],
         'COM_JLMS_VIDEO_CONFLICT' => [409],
         'COM_JLMS_VIDEO_SESSION_LIMIT' => [429],
         'COM_JLMS_VIDEO_EVENTS_INVALID' => [400, 413, 422],

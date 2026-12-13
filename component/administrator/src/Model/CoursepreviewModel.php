@@ -28,7 +28,7 @@ final class CoursepreviewModel extends BaseModel
         }
         $policy = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')->get('video_external_policy', 'blocked');
         if ($lesson->provider_key !== 'html5' && !in_array($policy, ['embed', 'site_consent'], true)) {
-            throw new \RuntimeException(Text::_('COM_JLMS_VIDEO_CONSENT_REQUIRED'), 403);
+            throw new \RuntimeException(Text::_('COM_JLMS_VIDEO_EXTERNAL_PLAYBACK_BLOCKED'), 403);
         }
         $source = json_decode($lesson->source_json, true, 16, JSON_THROW_ON_ERROR);
         $provider = $service->videoProvider((string) $lesson->provider_key);

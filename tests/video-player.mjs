@@ -14,9 +14,24 @@ elements['#jlms-video-poster']={hidden:false};
 const root = {querySelector:k=>elements[k]};
 let calls = 0;
 const config = {policy:'site_consent',provider:'youtube',enrollment:1,lesson:2,token:'csrf',
-  urls:{save:'/save',playback:'/playback',close:'/close'},labels:{consent:'consent',offline:'offline',error:'error',saving:'saving',saved:'saved'}};
+  urls:{save:'/save',playback:'/playback',close:'/close'},labels:{consent:'consent',policy:'site blocked',offline:'offline',error:'error',saving:'saving',saved:'saved'}};
 const lesson = new VideoLesson(config,root,async () => { calls++; throw Error('unexpected remote load'); });
 await lesson.start(); assert.equal(calls,0); assert.equal(elements['#jlms-player-status'].textContent,'consent');
+// A provider blocked by the site must not request consent or start playback, including in preview.
+for (const preview of [false, true]) {
+  for (const policy of ['blocked', 'unknown']) {
+    let calls = 0;
+    window.JlmsConsent = {isAllowed: () => { calls++; return true; }};
+    const candidate = new VideoLesson({...config, policy, preview}, root,
+      async () => { calls++; throw Error('unexpected request'); },
+      async () => { calls++; throw Error('unexpected adapter'); });
+    await candidate.start();
+    assert.equal(elements['#jlms-player-status'].textContent, 'site blocked');
+    assert.equal(elements['#jlms-video-poster'].hidden, false);
+    assert.equal(calls, 0);
+    await candidate.destroy();
+  }
+}
 // PRI-03: malformed, throwing and non-boolean CMP results fail closed for every external provider.
 for (const provider of ['youtube', 'vimeo', 'cloudflarestream']) {
   for (const bridge of [undefined, {}, {isAllowed: false}, {isAllowed: () => { throw Error('CMP'); }},
@@ -28,6 +43,7 @@ for (const provider of ['youtube', 'vimeo', 'cloudflarestream']) {
       async () => { attempts++; throw Error('unexpected adapter'); });
     await candidate.start();
     assert.equal(attempts, 0);
+    assert.equal(elements['#jlms-player-status'].textContent, 'consent');
     assert.equal(elements['#jlms-video-poster'].hidden, false);
     await candidate.destroy();
   }

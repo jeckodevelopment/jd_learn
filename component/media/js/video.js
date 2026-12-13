@@ -232,7 +232,7 @@ export class VideoLesson {
   }
   async start() {
     if (!this.stopped || this.starting) return;
-    if (!this.allowed()) { this.message(this.config.policy === 'click' ? 'policy' : 'consent'); return; }
+    if (!this.allowed()) { this.message(this.config.policy === 'site_consent' ? 'consent' : 'policy'); return; }
     const generation = ++this.generation; this.starting = true;
     this.durationMismatch = false;
     let failure = 'startup_request';
