@@ -138,6 +138,28 @@ foreach (['en-GB' => 'en', 'it-IT' => 'it'] as $tag => $code) {
         $fixture['teacher_menus'][$code][$layout] = (int) $menu->id;
     }
 }
+$tagComponentId = (int) $db->setQuery(
+    "SELECT extension_id FROM #__extensions WHERE type='component' AND element='com_tags'"
+)->loadResult();
+$fixture['tag_menus'] = [];
+foreach ([false, true] as $courseOnly) {
+    $alias = $courseOnly ? 'jd-native-tag-courses' : 'jd-native-tag-all';
+    $request = ['option' => 'com_tags', 'view' => 'tag', 'id' => [(int) $fixture['native_tag']]];
+    if ($courseOnly) {
+        $request['types'] = [(int) $fixture['native_tag_type']];
+    }
+    $menu = new \Joomla\CMS\Table\Menu($db);
+    $menu->setLocation(1, 'last-child');
+    $menu->bind([
+        'title' => $alias, 'alias' => $alias, 'menutype' => 'mainmenu', 'type' => 'component',
+        'link' => 'index.php?' . http_build_query($request), 'component_id' => $tagComponentId,
+        'published' => 1, 'access' => 1, 'language' => 'en-GB', 'home' => 0, 'params' => '{}', 'browserNav' => 0,
+    ]);
+    if (!$menu->check() || !$menu->store()) {
+        throw new \RuntimeException('Native tag menu fixture failed: ' . $menu->getError());
+    }
+    $fixture['tag_menus'][$courseOnly ? 'courses' : 'all'] = (int) $menu->id;
+}
 file_put_contents($fixturePath, json_encode($fixture, JSON_THROW_ON_ERROR));
 $module = new \Joomla\CMS\Table\Module($db);
 $module->bind(['title' => 'Association language switcher','module' => 'mod_languages','position'

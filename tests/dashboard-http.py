@@ -306,6 +306,8 @@ try:
   # Without dedicated menu items the three personal subviews retain the native dashboard menu.
   dashboard_menu=f['menus']['en-GB']
   summary_url,menu_summary,_=request(student,overview+'&Itemid='+str(dashboard_menu))
+  expect(re.search(r'<h1>\s*dashboard-menu-en\s*</h1>',menu_summary),
+   'dashboard heading inherits the title of the active native menu')
   for subview,link_id,root_id in [
    ('mycourses','jlms-dashboard-my-courses-link','jlms-my-courses'),
    ('mycertificates','jlms-dashboard-my-certificates-link','jlms-my-certificates-view'),
@@ -464,12 +466,36 @@ try:
  expect('jlms-catalog' in empty_catalog_html and 'LEARNING_PRIVATE_BODY' not in empty_catalog_html and 'PRIVATE_CATEGORY_LESSON' not in empty_catalog_html,'SCR-05: empty-state link opens the authorized catalogue without private lesson bodies')
  admin=client();url,html,_=request(admin,'/administrator/index.php');form=next(x for x in Page(html).forms if'username'in x['fields']and'passwd'in x['fields'])
  request(admin,urljoin(url,form['action']),form['fields']|{'username':'cioperator','passwd':'Ci-only-Long-Password-2026'})
- _,diagnostics,_=request(admin,'/administrator/index.php?option=com_jlms&view=dashboard&layout=diagnostics')
+ diagnostics_url,diagnostics,_=request(admin,'/administrator/index.php?option=com_jlms&view=dashboard&layout=diagnostics')
  expect('id="jlms-certificate-bulk-recovery"' in diagnostics,'certificate recovery controls are available to a certificate administrator')
- expect('task=certificate.previewbulk' in diagnostics and 'name="mode"' in diagnostics and 'name="reason"' in diagnostics,'bulk recovery starts from an explicit preview form')
- expect(any(re.fullmatch(r'[a-f0-9]{32}',name) and value=='1' for form in Page(diagnostics).forms for name,value in form['fields'].items()),'certificate bulk preview includes Joomla CSRF token')
+ preview_form=next((form for form in Page(diagnostics).forms
+                    if parse_qs(urlsplit(form['action']).query).get('task')==['certificate.previewbulk']),None)
+ expect(preview_form is not None and 'name="mode"' in diagnostics and 'name="reason"' in diagnostics,
+        'bulk recovery starts from an explicit preview form with a valid task parameter')
+ expect(any(re.fullmatch(r'[a-f0-9]{32}',name) and value=='1' for name,value in preview_form['fields'].items()),
+        'certificate bulk preview includes Joomla CSRF token')
+ preview_url,preview_html,_=request(admin,urljoin(diagnostics_url,preview_form['action']),preview_form['fields']|{
+  'mode':'selective','first':'2147483647','last':'2147483647','reason':'Disposable preview regression'})
+ expect('cert_bulk_preview' in parse_qs(urlsplit(preview_url).query) and 'Documents in scope: 0' in preview_html,
+        'normal preview submission returns to diagnostics with an explicit zero count for an empty range')
+ confirm_form=next((form for form in Page(preview_html).forms
+                    if parse_qs(urlsplit(form['action']).query).get('task')==['certificate.queuebulk']),None)
+ expect(confirm_form is not None and confirm_form['fields'].get('confirmation')=='1'
+        and bool(confirm_form['fields'].get('preview_token')),
+        'queue confirmation has a valid action and remains a separate, explicit submission')
  _,html,_=request(admin,'/administrator/index.php?option=com_menus&task=item.edit&id='+str(f['menus']['en-GB']))
- expect('My courses'in html or'My Courses'in html,'native menu manager recognizes dashboard layout metadata')
+ expect('My learning' in html,'native menu manager recognizes dashboard layout metadata')
+ _,chooser,_=request(admin,'/administrator/index.php?option=com_menus&view=menutypes&tmpl=component&client_id=0')
+ learner_menu_views=[]
+ for item in Page(chooser).links:
+  if not item.get('data-request'):
+   continue
+  query=json.loads(item['data-request'])
+  if isinstance(query,dict) and query.get('option')=='com_jlms' and query.get('view') in ('dashboard','mycourses'):
+   learner_menu_views.append(query['view'])
+ expect(sorted(learner_menu_views)==['dashboard','mycourses']
+  and 'My learning' in chooser and 'My courses' in chooser,
+  'native Menu Item Type chooser lists distinct dashboard and course history types')
  expect(json.loads(fixture('snapshot'))==before,'dashboard and resume GETs do not alter enrollment progress or consume attempts')
  print(json.dumps({'dashboard_http_checks':checks,'sef_modes':[0,1],'status':'passed'}))
 except Exception:

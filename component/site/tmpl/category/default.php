@@ -60,7 +60,7 @@ $hasCourses = $this->showCourses && ((int) $this->pagination->total > 0
  <?php if ($this->showCourses) : ?>
  <section id="jlms-category-courses"<?= $hasCourses ? '' : ' hidden' ?>><h2><?= Text::_('COM_JLMS_COURSES') ?></h2>
    <p><?= Text::_('COM_JLMS_CATEGORY_DESCENDANT_COURSES') ?></p>
-   <p><?= Text::sprintf('COM_JLMS_CATEGORY_VISIBLE_COURSE_COUNT', (int) $this->pagination->total) ?></p>
+   <p><?= Text::plural('COM_JLMS_CATEGORY_VISIBLE_COURSE_COUNT', (int) $this->pagination->total) ?></p>
         <?php if ($this->showFilters) : ?>
             <?php
             $filterAction = Route::_('index.php?option=com_jlms&view=category&id=' . (int) $this->category->id);

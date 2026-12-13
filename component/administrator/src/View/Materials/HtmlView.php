@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Administrator\View\Materials;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Language\Text;
@@ -21,6 +22,7 @@ final class HtmlView extends BaseHtmlView
     public function display($tpl = null)
     {
         $this->item = $this->get('Item');
+        $app = Factory::getApplication();
         $this->form = $this->get('Form');
         $field = new \SimpleXMLElement(('<field name="lesson_id" type="list" '
             . 'label="COM_JLMS_MATERIAL_SCOPE" filter="integer" />'));
@@ -35,7 +37,7 @@ final class HtmlView extends BaseHtmlView
         $data['publish_up'] = '';
         $data['publish_down'] = '';
         $this->selectedScope = (int) $this->item['scope'];
-        $selectedLesson = \Joomla\CMS\Factory::getApplication()->getInput()->getInt('lesson_id');
+        $selectedLesson = $app->getInput()->getInt('lesson_id');
         if ($selectedLesson) {
             if (
                 !in_array($selectedLesson, array_map(static fn($lesson): int => (int) $lesson->id, $this
@@ -45,7 +47,7 @@ final class HtmlView extends BaseHtmlView
             }
             $data['lesson_id'] = $selectedLesson;
         }
-        $replaceId = \Joomla\CMS\Factory::getApplication()->getInput()->getInt('replace_id', 0);
+        $replaceId = $app->getInput()->getInt('replace_id', 0);
         if ($replaceId) {
             foreach ($this->item['files']['items'] as $file) {
                 if ((int) $file->id === $replaceId && $this->item['version']->status === 'draft') {
@@ -66,6 +68,21 @@ final class HtmlView extends BaseHtmlView
             if (!$this->replacement) {
                 throw new \RuntimeException(Text::_('COM_JLMS_RESOURCE_NOT_FOUND'), 404);
             }
+        }
+        $stateKey = 'com_jlms.material.upload.' . (int) $data['course_id'] . '.' . (int) $data['version_id']
+            . '.' . $replaceId;
+        $recovered = $app->getUserState($stateKey);
+        $app->setUserState($stateKey, null);
+        if (
+            $this->item['version']->status === 'draft' && is_array($recovered)
+            && $recovered['expected_version_revision'] === (int) $data['expected_version_revision']
+        ) {
+            $lessons = array_map(static fn ($lesson): int => (int) $lesson->id, $this->item['lessons']);
+            if ($replaceId > 0 || !in_array($recovered['lesson_id'], [0, ...$lessons], true)) {
+                unset($recovered['lesson_id']);
+            }
+            unset($recovered['expected_version_revision']);
+            $data = array_replace($data, $recovered);
         }
         foreach ($this->item['files']['items'] as $file) {
             $file->publish_up_editor = \Jlms\Component\Jlms\Administrator\Domain\MaterialAvailability::editor(

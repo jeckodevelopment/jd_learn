@@ -209,6 +209,24 @@ restoreExpect(
     && (int)$certificateBefore['course_version_id'] === $historical,
     'Historical certificate and document are owned by the original course version'
 );
+// Opening a published programme may advertise a new copy only when its contents can be copied.
+$copyPreflight = new \Jlms\Component\Jlms\Administrator\Application\CourseVersionCopy($db);
+$courseSnapshot = (array) restoreRow('courses', $course);
+$versionSnapshot = restoreTree($historical);
+restoreExpect(
+    $copyPreflight->canCopyCourseContent($actor, $course, $historical),
+    'Copy can be offered with material permissions'
+);
+$learnerId = (int) $db->setQuery("SELECT id FROM #__users WHERE username='cilearner'")->loadResult();
+$learner = $container->get(UserFactoryInterface::class)->loadUserById($learnerId);
+restoreExpect(
+    !$copyPreflight->canCopyCourseContent($learner, $course, $historical),
+    'Material permissions are necessary to copy a version with attachments'
+);
+restoreExpect(
+    $courseSnapshot === (array) restoreRow('courses', $course) && $versionSnapshot === restoreTree($historical),
+    'Working copy preflight changes no course, version or curriculum data'
+);
 $version = $authoring->createDraft($actor, $course, (int)restoreRow('courses', $course)->revision);
 $module = (int)$authoring->outline($actor, $course, $version)['modules'][0]->id;
 $authoring->saveLesson($actor, $scope() + ['id' => 0,'module_id' => $module,'title' => 'Current additional text'

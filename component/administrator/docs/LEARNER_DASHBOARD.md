@@ -1,6 +1,6 @@
 # Area personale
 
-Le voci menu Joomla **Area didattica**, **I miei corsi**, **I miei attestati** e **Preferenze** aprono rispettivamente le viste `dashboard`, `mycourses`, `mycertificates` e `preferences`. Ogni vista è riservata all'account autenticato e attivo, indipendentemente dal livello impostato sulla voce menu. Si consiglia un livello menu per utenti registrati. Non esiste un parametro per selezionare un altro utente: anche aggiungendo `user_id` o `id` alla query si vede esclusivamente lo storico del proprio account Joomla.
+Le voci menu Joomla **La mia formazione**, **I miei corsi**, **I miei attestati** e **Preferenze** aprono rispettivamente le viste `dashboard`, `mycourses`, `mycertificates` e `preferences`. Ogni vista è riservata all'account autenticato e attivo, indipendentemente dal livello impostato sulla voce menu. Si consiglia un livello menu per utenti registrati. Non esiste un parametro per selezionare un altro utente: anche aggiungendo `user_id` o `id` alla query si vede esclusivamente lo storico del proprio account Joomla.
 
 ## Storico, apprendimento e disponibilità
 

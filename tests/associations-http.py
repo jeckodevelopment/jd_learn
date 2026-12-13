@@ -219,12 +219,43 @@ try:
             expect(error.code == 404, 'Direct teacher request in the wrong language fails closed')
         else:
             raise RuntimeError('Direct wrong-language teacher profile did not fail closed')
+    tagged_route = ('/index.php?option=com_tags&view=tag&'
+                    + urlencode({'id[0]': fixture['native_tag'], 'lang': 'en'}) + '&Itemid=')
+    _, tagged = get(tagged_route + str(fixture['tag_menus']['all']))
+    expect('association-en' in tagged and 'CI tagged native article' in tagged,
+           'Native Tagged Items lists the public course promotion and ordinary article')
+    expect('association-other-en' not in tagged and 'association-tag-hidden' not in tagged,
+           'Tagged Items hides a draft and respects restricted ancestor categories')
+    expect('PRIVATE_TRANSLATION_BODY' not in tagged,
+           'Tagged promotion does not reveal lesson content')
+    _, filtered_tags = get(tagged_route + str(fixture['tag_menus']['courses'])
+                           + '&' + urlencode({'types[0]': fixture['native_tag_type']}))
+    expect('association-en' in filtered_tags and 'CI tagged native article' not in filtered_tags,
+           'Native tag filter includes the JD Learn course type without articles')
+    course_link = next(a['href'] for a in Page(filtered_tags).links if a['_text'].strip() == 'association-en')
+    _, public_course = get(course_link)
+    expect('id="jlms-course"' in public_course and 'PRIVATE_TRANSLATION_BODY' not in public_course,
+           'Native tagged result opens the public promotional sheet, not reserved delivery')
     url, html = get('/administrator/index.php')
     login = next(f for f in Page(html).forms if 'username' in f['fields'])
     data = login['fields'] | {'username':'cioperator','passwd':'Ci-only-Long-Password-2026'}
     with http.open(urljoin(url, login['action']), data=urlencode(data).encode(), timeout=20) as response: response.read()
+    native_workflow = '/administrator/index.php?option=com_workflow&extension=com_jlms.course'
+    workflow_id = str(fixture['workflow'])
+    _, stages = get(native_workflow + '&view=stages&workflow_id=' + workflow_id)
+    expect('In review' in stages and 'COM_JLMS_IN_REVIEW' not in stages,
+           'Native Joomla stage list loads the JD Learn backend language')
+    _, transitions = get(native_workflow + '&view=transitions&workflow_id=' + workflow_id)
+    expect('Send new course for review' in transitions and 'COM_JLMS_SUBMIT_REVIEW_DRAFT' not in transitions,
+           'Native Joomla transition list renders the translated stored keys')
     _, html = get('/administrator/index.php?option=com_associations&view=associations&itemtype=com_jlms.course&language=en-GB')
     expect('association-en' in html and 'association-it' in html, 'Core associations manager must list courses with mapped access/category fields')
+    _, side_by_side = get(
+        '/administrator/index.php?option=com_associations&view=association&layout=edit&task=association.edit'
+        '&itemtype=com_jlms.course&id=' + str(fixture['en'])
+    )
+    expect('reference-association' in side_by_side and 'target-association' in side_by_side,
+           'Native association manager opens the paired editors for a published course')
     _, html = get('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(fixture['other_en']))
     expect('id="jlms-course-associations"' in html and 'jform[associations][it-IT]' in html, 'Native course editor association controls missing')
     editor = next(f for f in Page(html).forms if 'jform[revision]' in f['fields'])

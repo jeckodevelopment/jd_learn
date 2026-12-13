@@ -10,6 +10,8 @@ final class TeacherController extends FormController
 {
     protected $view_list = 'teachers';
 
+    protected $text_prefix = 'COM_JLMS_TEACHER';
+
     public function execute($task)
     {
         $this->app->setHeader('Cache-Control', 'private, no-store', true);

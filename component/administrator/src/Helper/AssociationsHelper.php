@@ -7,6 +7,7 @@ namespace Jlms\Component\Jlms\Administrator\Helper;
 use Joomla\CMS\Association\AssociationExtensionHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Associations;
+use Jlms\Component\Jlms\Administrator\Application\CourseEditorAccess;
 use Jlms\Component\Jlms\Site\Helper\AssociationHelper;
 
 /** Native association contract for course, teacher, and section-scoped category routes. */
@@ -95,12 +96,11 @@ final class AssociationsHelper extends AssociationExtensionHelper
                 && ($actor->authorise('core.edit', $asset) || ((int) $item->created_by === (int) $actor->id
                     && $actor->authorise('core.edit.own', $asset)));
         }
-        $asset = 'com_jlms.course.' . (int) $id;
-        return $item && !$actor->guest && !$actor->block && (int) $item->state === 0 && $item
-            ->current_version_id === null
+        // Association links are editorial metadata, including on published courses.
+        // The native editor and model still enforce ACL, checkout and association graph rules.
+        return $item && !$actor->guest && in_array((int) $item->state, [0, 1], true)
             && (!$item->checked_out || (int) $item->checked_out === (int) $actor->id)
-            && ($actor->authorise('core.edit', $asset) || ((int) $item->created_by === (int) $actor->id
-                && $actor->authorise('core.edit.own', $asset)));
+            && CourseEditorAccess::canEdit($actor, $item);
     }
 
     public function getType($typeName = '')

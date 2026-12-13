@@ -415,7 +415,12 @@ $actions = function (string $kind, object $item, int $position, int $total) use 
  </div><aside class="jlms-programme-sidebar" aria-label="<?= Text::_('COM_JLMS_PUBLICATION_HEADING') ?>">
  <section id="jlms-publication-status"><h2 class="h4"><?= Text::_('COM_JLMS_PUBLICATION_HEADING') ?></h2>
  <p><?= Text::_('JSTATUS') ?>: <strong><?=
-      Text::_((int) $course->state === 1 ? 'JPUBLISHED' : 'JUNPUBLISHED') ?></strong></p>
+      Text::_(match ((int) $course->state) {
+          1 => 'JPUBLISHED',
+          2 => 'JARCHIVED',
+          -2 => 'JTRASHED',
+          default => 'JUNPUBLISHED',
+      }) ?></strong></p>
  <p><?= Text::_('COM_JLMS_VERSION') ?> <?=
       (int) $version->version_no ?> · <?=
       Text::_($this->inReview && $version->status === 'draft' ? 'COM_JLMS_IN_REVIEW' : ($version->status
@@ -478,13 +483,15 @@ $actions = function (string $kind, object $item, int $position, int $total) use 
                                           endif; ?></button>
  </form>
      <?php endif; ?>
-     <?php if ($version->status === 'published' && (int)$course->current_version_id === (int)$version->id) : ?>
+     <?php if ($this->canOpenWorkingCopy) : ?>
  <form method="post" id="jlms-edit-programme-form" action="<?= $link('index.php?option=com_jlms') ?>">
             <?php $hidden(['course_id' => $course->id, 'revision' => $course->revision]); ?>
   <input type="hidden" name="task" value="curriculum.createVersion">
             <?= HTMLHelper::_('form.token') ?><button class="btn btn-primary"
   type="submit"><?= Text::_('COM_JLMS_EDIT_PROGRAMME') ?></button>
  </form>
+     <?php elseif ($this->workingCopyPermissionRequired) : ?>
+ <p class="small text-muted"><?= Text::_('COM_JLMS_PROGRAMME_WORKING_COPY_PERMISSION_REQUIRED') ?></p>
      <?php endif; ?>
      <?php if ($this->publicationNotice !== '') :
             ?><p id="jlms-publication-notice" class="small text-muted"><?= Text::_($this->publicationNotice) ?></p><?php

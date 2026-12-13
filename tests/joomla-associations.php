@@ -463,9 +463,50 @@ foreach ([[$en, $teacherEn], [$it, $teacherIt]] as $pair) {
     $teaching = (object) ['course_id' => $pair[0], 'teacher_id' => $pair[1], 'ordering' => 1];
     $db->insertObject('#__jlms_course_teachers', $teaching);
 }
-// Freeze and publish both courses through the actual native workflow.
+// Native Tagged Items must distinguish the public catalogue from reserved delivery.
+$tagModel = $app->bootComponent('com_tags')->getMVCFactory()
+    ->createModel('Tag', 'Administrator', ['ignore_request' => true]);
+assocExpect(
+    $tagModel->save(['id' => 0, 'title' => 'CI tagged offerings', 'alias' => 'ci-tagged-offerings',
+        'description' => '', 'published' => 1, 'access' => 1, 'language' => '*', 'parent_id' => 1]),
+    'native tag created: ' . $tagModel->getError()
+);
+$tagId = (int) $tagModel->getState('tag.id');
+$categoryModel = $app->bootComponent('com_categories')->getMVCFactory()
+    ->createModel('Category', 'Administrator', ['ignore_request' => true]);
+$fixtureCategory = static function (string $title, int $parent, int $access) use ($categoryModel): int {
+    assocExpect(
+        $categoryModel->save(['id' => 0, 'parent_id' => $parent, 'extension' => 'com_jlms.course',
+            'title' => $title, 'alias' => strtolower(str_replace(' ', '-', $title)),
+            'published' => 1, 'language' => '*', 'access' => $access]),
+        'native course category created'
+    );
+    return (int) $categoryModel->getState('category.id');
+};
+$hiddenTagParent = $fixtureCategory('CI hidden tag parent', 1, 2);
+$hiddenTagChild = $fixtureCategory('CI visible tag child', $hiddenTagParent, 1);
+$hiddenTaggedCourse = $create('association-tag-hidden', '*');
+foreach ([$en, $otherEn, $hiddenTaggedCourse] as $taggedCourse) {
+    $data = assocData($taggedCourse) + ['tags' => [$tagId]];
+    if ($taggedCourse === $hiddenTaggedCourse) {
+        $data['catid'] = $hiddenTagChild;
+    }
+    assocExpect(assocSave($data), 'native tags saved before publishing a course');
+}
+$articleCategory = (int) $db->setQuery(
+    "SELECT id FROM #__categories WHERE extension='com_content' AND published=1 AND access=1 ORDER BY id"
+)->loadResult();
+$articleModel = $app->bootComponent('com_content')->getMVCFactory()
+    ->createModel('Article', 'Administrator', ['ignore_request' => true]);
+assocExpect(
+    $articleModel->save(['id' => 0, 'catid' => $articleCategory, 'title' => 'CI tagged native article',
+        'alias' => 'ci-tagged-native-article', 'articletext' => '<p>Native tagged article fixture.</p>',
+        'state' => 1, 'access' => 1, 'language' => '*', 'tags' => [$tagId]]),
+    'native tagged article control created'
+);
+// Freeze and publish the translation, fallback and category-visibility fixtures.
 $versions = [];
-foreach ([$en,$it,$all] as $course) {
+foreach ([$en, $it, $all, $hiddenTaggedCourse] as $course) {
     $revision = (int) assocData($course)['revision'];
     $authoring = $component->getCurriculumService();
     $version = $authoring->createDraft($actor, $course, $revision);
@@ -493,6 +534,14 @@ foreach ([[$otherEn, $teacherEn], [$it, $teacherEn]] as $pair) {
     $teaching = (object) ['course_id' => $pair[0], 'teacher_id' => $pair[1], 'ordering' => 1];
     $db->insertObject('#__jlms_course_teachers', $teaching);
 }
+$typeId = (int) $db->setQuery("SELECT type_id FROM #__content_types WHERE type_alias='com_jlms.course'")
+    ->loadResult();
+$publishedTags = (new \Joomla\CMS\Helper\TagsHelper())->getTagIds($en, 'com_jlms.course');
+assocExpect(
+    in_array($tagId, array_map('intval', explode(',', (string) $publishedTags)), true),
+    'the course keeps its native tag after workflow publication'
+);
+
 $app->loadIdentity(new \Joomla\CMS\User\User());
 $links = $helper->getAssociationsForItem($en, 'course');
 assocExpect(
@@ -525,6 +574,10 @@ assocExpect(
     'CORE-13: restored teacher translation reappears immediately'
 );
 $app->loadIdentity($actor);
+assocExpect(
+    $helper->allowEdit('course', $en) && $helper->allowEdit('course', $it),
+    'native association manager permits published editorial course references and targets'
+);
 $selectorModel = $factory->createModel('Course', 'Administrator', ['ignore_request' => true]);
 $selectorItem = $selectorModel->getItem($otherEn);
 $selectorForm = $selectorModel->getForm((array) $selectorItem, false);
@@ -611,6 +664,10 @@ assocExpect(
     'native association graph remains valid after published relink'
 );
 file_put_contents($fixturePath, json_encode([
+    'workflow' => (int) $db->setQuery(
+        "SELECT id FROM #__workflows WHERE extension = 'com_jlms.course' AND title = 'JD Learn'"
+    )->loadResult(),
+    'native_tag' => $tagId, 'native_tag_type' => $typeId,
     'en' => $en, 'it' => $it, 'other_en' => $otherEn, 'other_it' => $otherIt, 'all' => $all,
     'teacher_en' => $teacherEn, 'teacher_it' => $teacherIt,
     'version' => $versions[$en], 'catid' => $catid, 'rows' => $baseline,

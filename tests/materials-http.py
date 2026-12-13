@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from html import unescape
 from urllib.request import build_opener,HTTPCookieProcessor,Request
 from urllib.error import HTTPError
-from urllib.parse import urljoin,urlencode,urlparse
+from urllib.parse import urljoin,urlencode,urlparse,parse_qs
 from http.cookiejar import CookieJar
 import json,subprocess,sys,os,time,re,uuid,hashlib
 root=Path(sys.argv[1]).resolve()
@@ -21,10 +21,13 @@ def configure(**changes):command('configure',json.dumps(changes))
 def files():return json.loads(command('inspect'))['files']
 class Page(HTMLParser):
  def __init__(self,html):
+  self.links = []
   super().__init__(convert_charrefs=True);self.forms=[];self.current=None;self.base=None;self.feed(html)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if tag=='base':self.base=a.get('href')
+  if tag == 'a' and 'href' in a:
+   self.links.append(a['href'])
   if tag=='form':self.current={'id':a.get('id',''),'action':a.get('action',''),'fields':{}};self.forms.append(self.current)
   if tag=='input' and self.current is not None and 'name' in a:self.current['fields'][a['name']]=a.get('value','')
  def handle_endtag(self,tag):
@@ -272,7 +275,19 @@ try:
   infected=files()[-1];expect(infected['status']=='rejected','Positive scanner fixture blocks asset')
  act_material('delete',infected['id'])
  before_invalid=set(private.iterdir());before_invalid_links=len(files())
- upload('bad-window.txt',b'BAD_WINDOW\n','Invalid window',publish_up='2099-01-02T00:00:00',publish_down='2099-01-01T00:00:00',expected=400)
+ failed_url,failed_upload,_=upload('bad-window.txt',b'BAD_WINDOW\n','Invalid window',
+  lesson=fixture['lesson_id'],publish_up='2099-01-02T00:00:00',publish_down='2099-01-01T00:00:00')
+ expect(parse_qs(urlparse(failed_url).query).get('view')==['materials'],
+        'Invalid material window returns to the same draft materials panel')
+ recovered=next(f for f in Page(failed_upload.decode()).forms if f['id']=='jlms-material-upload')
+ expect(recovered['fields'].get('jform[title]')=='Invalid window'
+        and recovered['fields'].get('jform[publish_up]')=='2099-01-02T00:00:00'
+        and recovered['fields'].get('jform[publish_down]')=='2099-01-01T00:00:00'
+        and b'Extra facoltativo' in failed_upload and b'Choose the file again' in failed_upload,
+        'Invalid window preserves editable metadata and asks to reselect the file')
+ _,reset_upload,_=admin_page()
+ expect(b'value="Invalid window"' not in reset_upload,
+        'Material upload recovery is consumed by the first render')
  expect(set(private.iterdir())==before_invalid and len(files())==before_invalid_links,'An invalid date range is rejected before a blob or link is created')
  upload('scheduled.txt',b'SCHEDULED_PRIVATE\n','Scheduled handout',publish_up='2099-01-01T00:00:00',publish_down='2099-01-02T00:00:00')
  upload('public-sample.txt',b'PUBLIC_SAMPLE_CONTENT\n','Public sample',preview=1)
@@ -484,6 +499,24 @@ try:
  _,old_public,_=request(guest,public_url+str(sample['id']))
  expect(old_public==b'PUBLIC_SAMPLE_CONTENT\n','Draft preview changes leave live version unchanged')
  expect(command('publish-material-fixture',new_version)=='materials fixture published','Publish updated working copy with impact review')
+ # A second user may enroll in the newly published version; the original student's assigned version stays unchanged.
+ u,b,_=request(other,course)
+ form=next(f for f in Page(b.decode()).forms if f['id']=='jlms-start-form')
+ u,b,_=request(other,urljoin(u,form['action']),fields=form['fields'])
+ def pages(href):
+  q=parse_qs(urlparse(href).query)
+  return q.get('course_material_page'),q.get('lesson_material_page')
+ def page_link(html,course_page,lesson_page):
+  target=([str(course_page)],[str(lesson_page)])
+  link=next((href for href in Page(html.decode()).links if pages(href)==target),None)
+  expect(link is not None,'Classroom navigation preserves both material pages: '+str(target))
+  return link
+ u,b,_=request(other,urljoin(u,page_link(b,1,0)))
+ expect(b'MAT course page 20' in b and b'MAT lesson page 01' in b,'Only course resources moved to page two')
+ u,b,_=request(other,urljoin(u,page_link(b,1,1)))
+ expect(b'MAT course page 20' in b and b'MAT lesson page 01' not in b,'Lesson paging keeps the selected course page')
+ _,b,_=request(other,urljoin(u,page_link(b,0,1)))
+ expect(b'MAT course page 01' in b and b'MAT lesson page 01' not in b,'Course paging keeps the selected lesson page')
  request(guest,public_url+str(sample['id']),expected=404)
  request(guest,public_url+str(copied['sample']),expected=404)
  request(guest,lesson_preview,expected=404)

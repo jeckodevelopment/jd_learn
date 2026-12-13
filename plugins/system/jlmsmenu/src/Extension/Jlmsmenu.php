@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Jlms\Plugin\System\Jlmsmenu\Extension;
 
+use Jlms\Plugin\System\Jlmsmenu\Service\TaggedItemsFactory;
+use Joomla\CMS\Event\AfterExtensionBootEvent;
+use Joomla\CMS\Extension\ComponentInterface;
 use Joomla\CMS\Event\Application\AfterRouteEvent;
 use Joomla\CMS\Event\Menu\PreprocessMenuItemsEvent;
 use Joomla\CMS\Event\PageCache\SetCachingEvent;
@@ -24,19 +27,35 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
+            'onAfterExtensionBoot' => 'extendNativeTaggedItems',
             'onPreprocessMenuItems' => 'filterAdministratorMenu',
-            'onAfterRoute' => 'redirectFieldsContextSwitch',
+            'onAfterRoute' => 'prepareNativeAdministratorRoute',
             'onPageCacheSetCaching' => 'excludeJdLearnPageCache',
             'onContentBeforeDelete' => 'guardCategoryModelDeletion',
             'onTableBeforeDelete' => 'guardCategoryTableDeletion',
         ];
     }
 
+    public function extendNativeTaggedItems(AfterExtensionBootEvent $event): void
+    {
+        if (
+            $event->getExtensionType() !== ComponentInterface::class || $event->getExtensionName() !== 'tags'
+            || !$this->getApplication()->isClient('site')
+        ) {
+            return;
+        }
+
+        $event->getContainer()->registerServiceProvider(new TaggedItemsFactory('Joomla\\Component\\Tags'));
+    }
+
     /** Disable native full-page cache before it can read or store a JD Learn response. */
     public function excludeJdLearnPageCache(SetCachingEvent $event): void
     {
         $app = $this->getApplication();
-        if ($app->isClient('site') && $app->getInput()->getCmd('option') === 'com_jlms') {
+        $input = $app->getInput();
+        $coursePage = $input->getCmd('option') === 'com_jlms';
+        $taggedItems = $input->getCmd('option') === 'com_tags' && $input->getCmd('view') === 'tag';
+        if ($app->isClient('site') && ($coursePage || $taggedItems)) {
             $event->addResult(false);
         }
     }
@@ -86,10 +105,19 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
         return Text::_('PLG_SYSTEM_JLMSMENU_CATEGORY_DELETE_HAS_DEPENDENCIES');
     }
 
-    public function redirectFieldsContextSwitch(AfterRouteEvent $event): void
+    public function prepareNativeAdministratorRoute(AfterRouteEvent $event): void
     {
         $app = $event->getApplication();
         $input = $app->getInput();
+        if (
+            $app->isClient('administrator') && $input->getCmd('option') === 'com_workflow'
+            && $input->getCmd('extension') === 'com_jlms.course'
+        ) {
+            // Native workflow views translate the stored stage/transition keys in the active backend language.
+            $app->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR)
+                || $app->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR . '/components/com_jlms');
+        }
+
         if (
             !$app->isClient('administrator') || $input->getMethod() !== 'POST'
             || $input->getCmd('option') !== 'com_fields' || $input->getCmd('view') !== 'fields'
