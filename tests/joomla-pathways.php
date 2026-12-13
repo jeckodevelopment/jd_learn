@@ -94,14 +94,24 @@ if (($argv[2] ?? '') === 'acl-state') {
     echo json_encode($states, JSON_THROW_ON_ERROR) . PHP_EOL;
     return;
 }
-if (($argv[2] ?? '') === 'history-http-field') {
+if (($argv[2] ?? '') === 'history-http-state') {
     $data = json_decode((string) file_get_contents($fixture), true, 16, JSON_THROW_ON_ERROR);
     $historyField = (int) $data['history_field'];
-    $historyItem = (string) (int) $data['history_pathway'];
-    $query = $db->createQuery()->select('value')->from('#__fields_values')
+    $historyPathway = (int) $data['history_pathway'];
+    $historyItem = (string) $historyPathway;
+    $fieldsQuery = $db->createQuery()->select('value')->from('#__fields_values')
         ->where('field_id = :field')->where('item_id = :item')->order('value')
         ->bind(':field', $historyField, \Joomla\Database\ParameterType::INTEGER)->bind(':item', $historyItem);
-    echo json_encode($db->setQuery($query)->loadColumn(), JSON_THROW_ON_ERROR) . PHP_EOL;
+    $programmeQuery = $db->createQuery()->select('course_id, ordering')->from('#__jlms_pathway_courses')
+        ->where('pathway_id = :pathway')->order('ordering, course_id')
+        ->bind(':pathway', $historyPathway, \Joomla\Database\ParameterType::INTEGER);
+    echo json_encode([
+        'field' => $db->setQuery($fieldsQuery)->loadColumn(),
+        'programme' => array_map(
+            static fn (array $row): array => [(int) $row['course_id'], (int) $row['ordering']],
+            $db->setQuery($programmeQuery)->loadAssocList()
+        ),
+    ], JSON_THROW_ON_ERROR) . PHP_EOL;
     return;
 }
 if ($retained) {
