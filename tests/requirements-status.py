@@ -238,15 +238,22 @@ class Reconciliation(unittest.TestCase):
   self.assertEqual(acceptance['evidence_case'],'QA-CAT-07438-CAT01-FULL')
   self.assertEqual(set(acceptance['criteria']),{unit['id'] for unit in criteria})
   self.check()
- def test_cat02_core_implementation_is_closed_independently_of_joomla_acceptance(self):
+ def test_cat02_has_separate_traceable_joomla_acceptance(self):
   row=next(r for r in self.rows if r['Requisito']=='CAT-02')
   criteria=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']['CAT-02']
   self.assertEqual(len(criteria),5)
   self.assertTrue(all(unit['status']=='implemented' and unit['evidence'] for unit in criteria))
   self.assertEqual(row['Stato implementazione'],'Completata')
   self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-  self.assertEqual(row['Accettazione Joomla'],'Parziale')
-  self.assertEqual(row['Criteri completi superati'],'No')
+  self.assertEqual(row['Accettazione Joomla'],'Superata')
+  self.assertEqual(row['Criteri completi superati'],'Sì')
+  acceptance=self.evidence['full_requirement_acceptance']['CAT-02']
+  self.assertEqual(acceptance['evidence_case'],'QA-CAT-07441-COURSE-PRESENTATION-FULL')
+  self.assertEqual(set(acceptance['criteria']),{unit['id'] for unit in criteria})
+  cases=json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
+  case=next(c for c in cases if c['id']==acceptance['evidence_case'])
+  self.assertEqual((case['requirement_ids'],case['result'],case['scope']),(['CAT-02'],'passed','full'))
+  self.assertIn(case['id'],row['Evidenza accettazione Joomla'])
   self.check()
  def test_cat04_five_core_criteria_closed_with_partial_manual_acceptance(self):
   row=next(r for r in self.rows if r['Requisito']=='CAT-04')
@@ -294,7 +301,9 @@ class Reconciliation(unittest.TestCase):
   self.assertNotEqual(row['Criteri completi superati'],'Sì')
   self.check()
  def test_green_ci_does_not_grant_acceptance(self):
-  row=next(r for r in self.rows if r['Requisito']=='CAT-02')
+  row=next(r for r in self.rows if r['Verifica automatica']=='Superata'
+           and r['Accettazione Joomla']=='Parziale'
+           and r['Requisito'] not in self.evidence['full_requirement_acceptance'])
   row['Accettazione Joomla']='Superata'
   with self.assertRaisesRegex(AssertionError,'No full human'):self.check()
  def test_completion_cannot_hide_residual_code(self):
@@ -310,7 +319,8 @@ class Reconciliation(unittest.TestCase):
   row['Evidenza automatica']=''
   with self.assertRaisesRegex(AssertionError,'Unregistered CI'):self.check()
  def test_summary_must_follow_rows(self):
-  row=next(r for r in self.rows if r['Requisito']=='CAT-02')
+  row=next(r for r in self.rows if r['Accettazione Joomla']=='Parziale'
+           and r['Criteri completi superati']=='No')
   row['Accettazione Joomla']='Fallita'
   with self.assertRaisesRegex(AssertionError,'summary drift'):self.check()
 if __name__=='__main__':unittest.main()

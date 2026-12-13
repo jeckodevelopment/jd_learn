@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 123,
       "requirements_not_run": 111,
-      "requirements_partial": 79,
-      "requirements_passed": 43,
+      "requirements_partial": 76,
+      "requirements_passed": 46,
       "requirements_failed": 1,
       "coverage_percent": 52.56,
-      "fully_accepted_percent": 18.38
+      "fully_accepted_percent": 19.66
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -868,6 +868,61 @@
         "hidden_children",
         "dependencies",
         "no_granted_access"
+      ],
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49061832406/artifacts/16654074355",
+        "pr": 1554,
+        "commit": "58e4dc7f90a8cc5b1a1fc535c2dfd7bf5badcf4e"
+      }
+    },
+    "CAT-02": {
+      "report": "docs/QA_EVIDENCE_0.74.41_2026-12-13.md",
+      "evidence_case": "QA-CAT-07441-COURSE-PRESENTATION-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "presentation",
+        "teacher",
+        "duration",
+        "actions",
+        "completion_criteria"
+      ],
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49061832406/artifacts/16654074355",
+        "pr": 1554,
+        "commit": "58e4dc7f90a8cc5b1a1fc535c2dfd7bf5badcf4e"
+      }
+    },
+    "REP-02": {
+      "report": "docs/QA_EVIDENCE_0.74.41_2026-12-13.md",
+      "evidence_case": "QA-REP-07441-ROSTER-CORE-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "roster",
+        "dates",
+        "results",
+        "acl_scope"
+      ],
+      "build": {
+        "version": "0.74.41-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49061832406/artifacts/16654074355",
+        "pr": 1554,
+        "commit": "58e4dc7f90a8cc5b1a1fc535c2dfd7bf5badcf4e"
+      }
+    },
+    "UI-09": {
+      "report": "docs/QA_EVIDENCE_0.74.41_2026-12-13.md",
+      "evidence_case": "QA-UI-07441-CATALOG-NATIVE-MENU-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "visual_01",
+        "visual_02",
+        "visual_03",
+        "visual_04"
       ],
       "build": {
         "version": "0.74.41-dev",
