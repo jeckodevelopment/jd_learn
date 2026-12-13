@@ -7,6 +7,8 @@
  <field name="module_id" type="list" label="COM_JLMS_MODULE" required="true" filter="integer" />
  <field name="required_lesson_ids" description="COM_JLMS_DOC06_QUIZ_REQUIRED_LESSON_IDS" type="list" label="COM_JLMS_LESSON_PREREQUISITES" multiple="true" size="6" filter="array" />
  <field name="required" description="COM_JLMS_DOC06_QUIZ_REQUIRED" type="radio" layout="joomla.form.field.radio.switcher" label="COM_JLMS_LESSON_REQUIRED" default="1" filter="string"><option value="0">JNO</option><option value="1">JYES</option></field>
+ <field name="publish_up" description="COM_JLMS_DOC06_CURRICULUM_LESSON_PUBLISH_UP" type="calendar" label="COM_JLMS_LESSON_PUBLISH_UP" format="%Y-%m-%d %H:%M:%S" translateformat="false" showtime="true" timeformat="24" filter="raw" />
+ <field name="publish_down" description="COM_JLMS_DOC06_CURRICULUM_LESSON_PUBLISH_DOWN" type="calendar" label="COM_JLMS_LESSON_PUBLISH_DOWN" format="%Y-%m-%d %H:%M:%S" translateformat="false" showtime="true" timeformat="24" filter="raw" />
  <field name="assessment" description="COM_JLMS_DOC06_QUIZ_ASSESSMENT" type="list" label="COM_JLMS_QUIZ_ASSESSMENT" default="graded" filter="cmd"><option value="graded">COM_JLMS_QUIZ_GRADED</option><option value="practice">COM_JLMS_QUIZ_PRACTICE</option></field>
  <field name="threshold" description="COM_JLMS_DOC06_QUIZ_THRESHOLD" type="number" label="COM_JLMS_QUIZ_THRESHOLD" default="70" min="0" max="100" step="0.01" filter="string" />
  <field name="max_attempts" description="COM_JLMS_DOC06_QUIZ_MAX_ATTEMPTS" type="number" label="COM_JLMS_QUIZ_ATTEMPTS" default="3" min="0" max="100" filter="string" />

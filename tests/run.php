@@ -369,6 +369,35 @@ expect(
 );
 rejects(static fn () => $certificatePrefs::merge(['certificate_enabled'
     => 'yes'], '{}'), 'certificate preference is restricted to inherit, enabled or disabled');
+$previewClass = \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::class;
+$previewLessons = [
+    (object) ['id' => 3, 'module_id' => 1, 'title' => 'Preview A', 'kind' => 'text', 'required' => 1, 'preview' => 1],
+    (object) ['id' => 4, 'module_id' => 1, 'title' => 'Preview B', 'kind' => 'text', 'required' => 0, 'preview' => 1],
+];
+$previewCourse = $readinessCourse('Description');
+$previewModules = [(object) ['id' => 1]];
+$blocked = $previewClass::inspect(
+    $previewCourse,
+    $previewModules,
+    $previewLessons,
+    [],
+    false,
+    ['public_previews' => false],
+);
+expect(
+    $blocked['blockers'] === ['COM_JLMS_PUBLIC_PREVIEW_RULE_REQUIRED']
+        && $blocked['previewRuleLessons'] === ['Preview A', 'Preview B'],
+    'preflight names each flagged lesson when its course preview rule is disabled'
+);
+$allowed = $previewClass::inspect(
+    $previewCourse,
+    $previewModules,
+    $previewLessons,
+    [],
+    false,
+    ['public_previews' => true],
+);
+expect($allowed['blockers'] === [] && $allowed['previewRuleLessons'] === [], 'enabled preview rule clears the blocker');
 $readiness = \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::inspect($readinessCourse('  '), [], []);
 expect(in_array('COM_JLMS_COURSE_DESCRIPTION_REQUIRED', $readiness['blockers'], true)
     && in_array('COM_JLMS_READINESS_MODULES_REQUIRED', $readiness['blockers'], true)
@@ -493,7 +522,7 @@ $readiness = \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::ins
     [(object) ['module_id' => 3, 'required' => 1, 'kind' => 'text']],
 );
 expect(
-    $readiness === ['blockers' => [], 'warnings' => []],
+    $readiness === ['blockers' => [], 'warnings' => [], 'previewRuleLessons' => []],
     'complete basic structure passes preliminary checks without notices'
 );
 $readiness = \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::inspect(

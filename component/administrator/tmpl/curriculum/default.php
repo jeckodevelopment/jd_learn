@@ -436,7 +436,15 @@ $actions = function (string $kind, object $item, int $position, int $total) use 
    <div class="alert alert-danger"
     id="jlms-publication-blockers"><h4 class="h6"><?= Text::_('COM_JLMS_READINESS_BLOCKERS') ?></h4><ul>
                 <?php foreach ($this->publicationReadiness['blockers'] as $message) :
-                    ?><li data-readiness-code="<?= $this->escape($message) ?>"><?= Text::_($message) ?></li><?php
+                    ?><li data-readiness-code="<?= $this->escape($message) ?>"><?= Text::_($message) ?>
+                        <?php if ($message === 'COM_JLMS_PUBLIC_PREVIEW_RULE_REQUIRED') : ?>
+                            <ul>
+                            <?php foreach ($this->publicationReadiness['previewRuleLessons'] as $title) : ?>
+                                <li><?= $this->escape($title) ?></li>
+                            <?php endforeach; ?>
+                            </ul>
+                        <?php endif; ?>
+                    </li><?php
                 endforeach; ?>
    </ul></div>
             <?php else :

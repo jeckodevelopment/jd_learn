@@ -7,6 +7,8 @@ namespace Jlms\Component\Jlms\Administrator\Application;
 use Joomla\CMS\User\User;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
+use Jlms\Component\Jlms\Administrator\Domain\LessonAvailability;
+use Jlms\Component\Jlms\Administrator\Domain\MaterialAvailability;
 use Jlms\Component\Jlms\Administrator\Domain\QuestionDefinition;
 use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
 
@@ -67,6 +69,7 @@ final class QuizAuthoringService
                 , 'retry_minutes' => 0,
             'assessment' => 'graded', 'selection_mode' => 'fixed',
                 'feedback_policy' => 'pass_or_exhausted', 'questions' => [], 'body' => ''];
+        $timezone = CourseSchedule::read($c)['timezone'];
         if ($lesson) {
             $l = $this->row('lessons', $lesson);
             if ((int) $l->course_version_id !== $version || $l->kind !== 'quiz') {
@@ -87,6 +90,8 @@ final class QuizAuthoringService
                 ->bind(':quiz', $quizId, ParameterType::INTEGER)->order('ordering');
             $data = array_replace($data, ['lesson_id' => $lesson, 'revision' => (int) $quiz->revision,
                 'title' => $l->title, 'body' => (string) ($l->body ?? ''),
+                'publish_up' => LessonAvailability::editor($l->publish_up, $timezone),
+                'publish_down' => LessonAvailability::editor($l->publish_down, $timezone),
                 'module_id' => (int) $l->module_id, 'required' => (string) $l->required, 'threshold' =>
                      (string) ((int) $quiz->pass_basis_points / 100),
                 'max_attempts' => (int) $quiz->max_attempts,
@@ -243,6 +248,7 @@ final class QuizAuthoringService
                 $pool[$id] = QuestionDefinition::integer($row['points'] ?? $grading['default_points'], 1, 10000);
                 $questions[$question->id] = true;
             }
+            $timezone = CourseSchedule::read($c)['timezone'];
             $now = gmdate('Y-m-d H:i:s');
             $quiz = null;
             if ($lesson) {
@@ -269,7 +275,10 @@ final class QuizAuthoringService
                 if ($body !== null) {
                     $update->body = $body;
                 }
-                $this->db->updateObject('#__jlms_lessons', $update, 'id');
+                $window = $this->availability($input, $l, $timezone);
+                $update->publish_up = $window['publish_up'];
+                $update->publish_down = $window['publish_down'];
+                $this->db->updateObject('#__jlms_lessons', $update, 'id', true);
             } else {
                 $q = $this->db->createQuery()
                     ->select('COUNT(*)')
@@ -299,6 +308,9 @@ final class QuizAuthoringService
                     'params_json' => '{}', 'fields_snapshot_json' => '{}', 'revision' => 1,
                          'created_by' => (int) $actor->id, 'modified_by' => (int) $actor->id,
                          'created_at' => $now, 'modified_at' => $now];
+                $window = $this->availability($input, null, $timezone);
+                $l->publish_up = $window['publish_up'];
+                $l->publish_down = $window['publish_down'];
                 $this->db->insertObject('#__jlms_lessons', $l, 'id');
                 $lesson = (int) $l->id;
             }
@@ -345,6 +357,17 @@ final class QuizAuthoringService
             throw $error;
         }
     }
+    private function availability(array $input, ?object $lesson, string $timezone): array
+    {
+        try {
+            return $lesson === null
+                ? LessonAvailability::normalize($input['publish_up'] ?? null, $input['publish_down'] ?? null, $timezone)
+                : MaterialAvailability::merge($input, $lesson, $timezone);
+        } catch (\InvalidArgumentException $error) {
+            throw new \RuntimeException($error->getMessage(), 422, $error);
+        }
+    }
+
     public function delete(User $identity, int $course, int $version, int $lesson, int $expected): void
     {
         $this->db->transactionStart();

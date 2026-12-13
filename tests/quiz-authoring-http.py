@@ -119,6 +119,10 @@ try:
  quiz='/administrator/index.php?option=com_jlms&view=quiz&id='+str(f['course_id'])+'&version_id='+str(f['version_id'])+'&lesson_id='+str(f['lesson_id'])
  u,form=form_page(quiz,'jlms-quiz-form');fields={k:v for k,v in form['fields'].items()if'questions'not in k}
  fields|={'jform[title]':'Quiz HTTP edit','jform[module_id]':f['module_id'],'jform[required]':'1','jform[assessment]':'graded','jform[threshold]':'70','jform[max_attempts]':'3','jform[time_minutes]':'0','jform[retry_minutes]':'0','jform[selection_mode]':'fixed','jform[feedback_policy]':'pass_or_exhausted','jform[shuffle_questions]':'0','jform[shuffle_options]':'0','jform[questions][item0][revision_id]':f['first_revision'],'jform[questions][item0][points]':'3'}
+ start, end = '2030-01-15 09:00:00', '2030-01-15 11:00:00'
+ expect(all('jform['+key+']' in fields for key in ('publish_up','publish_down')),
+        'Quiz has both native availability calendars')
+ fields |= {'jform[publish_up]':start,'jform[publish_down]':end}
  fields['jform[body]']='<p>HTTP <strong>quiz introduction</strong> content.</p>'
  request(admin,'/administrator/index.php?option=com_jlms&task=quiz.save',expected=405)
  bad={k:v for k,v in fields.items()if not re.fullmatch('[a-f0-9]{32}',k)};request(admin,urljoin(u,form['action']),fields=bad,expected=403)
@@ -134,11 +138,28 @@ try:
  _,stored_form=form_page(quiz,'jlms-quiz-form')
  expect(stored_form['fields'].get('jform[title]')!='HTTP unsaved random quiz',
         'invalid post does not mutate quiz and one-shot recovery does not repeat')
+ _,bad_window,_=request(admin,urljoin(u,form['action']),
+                         fields=fields|{'jform[publish_up]':end,'jform[publish_down]':start})
+ invalid_window = next(x for x in Page(bad_window.decode()).forms if x['id']=='jlms-quiz-form')['fields']
+ expect(invalid_window.get('jform[revision]')==fields['jform[revision]']
+        and invalid_window.get('jform[publish_up]','').replace('T',' ')==end,
+        'Reversed availability returns to the editor without committing or losing input')
  _,b,_=request(admin,urljoin(u,form['action']),fields=fields|{'jform[selection_mode]':'random','jform[draw_count]':'1'})
  expect('Quiz HTTP edit' in b.decode(), 'native quiz subform accepts corrected draw and saves')
  expect('name="jform[body]"' in b.decode() and '<strong>quiz introduction</strong>' in unescape(b.decode()),
         'native quiz editor round-trips formatted introduction')
  request(admin,urljoin(u,form['action']),fields=fields,expected=409)
+ current_url,current=form_page(quiz,'jlms-quiz-form')
+ current_fields=current['fields']
+ for key,date in (('publish_up',start),('publish_down',end)):
+  expect(current_fields.get('jform['+key+']','').replace('T',' ')==date,
+         'Native quiz calendar round-trips '+key+' in the course timezone')
+ cleared=fields|{key:current_fields[key] for key in ('jform[revision]','jform[expected_version_revision]')}
+ cleared|={'jform[publish_up]':'','jform[publish_down]':''}
+ request(admin,urljoin(current_url,current['action']),fields=cleared)
+ _,saved=form_page(quiz,'jlms-quiz-form')
+ expect(saved['fields'].get('jform[publish_up]')==saved['fields'].get('jform[publish_down]')=='',
+        'Both quiz availability bounds can be cleared')
  _,outline,_=request(admin,'/administrator/index.php?option=com_jlms&view=curriculum&id='+str(f['course_id'])+'&version_id='+str(f['version_id']))
  expect('view=quiz'in outline.decode()and'Quiz HTTP edit'in outline.decode(),'curriculum links to dedicated quiz editor')
  request(guest,'/index.php?option=com_jlms&view=quiz',expected=401) # Student view now exists, but requires native identity.

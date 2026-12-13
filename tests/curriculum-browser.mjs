@@ -29,6 +29,14 @@ const proposalHtml = quiz => `<!doctype html><html><body>
 <option value="103">Required later</option></select></form></div>
 <script>window.Joomla={getOptions:key=>key==='com_jlms.prerequisiteProposals'?{10:101,20:103,30:0}:null};</script>
 <script type="module" src="/curriculum.js"></script></section></body></html>`;
+const kindCondition = values => JSON.stringify([{field:'jform[kind]',sign:'=',values,op:''}]);
+const lessonFieldsHtml = `<!doctype html><section id="jlms-admin-curriculum" data-editor-mode="lesson">
+<div class="jlms-focused-editor"><form id="jlms-lesson-form">
+<select name="jform[kind]"><option value="text">Text</option><option value="video" selected>Video</option><option value="audio">Audio</option></select>
+<div class="control-group" data-showon='${kindCondition(['video'])}'><label for="video-url">Video URL</label><input id="video-url" name="jform[source_reference]" value="https://video.invalid/123" required></div>
+<div class="control-group" data-showon='${kindCondition(['audio'])}'><textarea id="audio-transcript" name="jform[audio_transcript]"></textarea></div>
+<div class="control-group"><input id="available-from" name="jform[publish_up]"></div>
+</form></div><script type="module" src="/curriculum.js"></script></section>`;
 const server = createServer((req,res) => {
  if (req.url === '/site.css') {res.setHeader('Content-Type','text/css');res.end(siteCss);return;}
  if (req.url === '/classroom-outline.js') {res.setHeader('Content-Type','text/javascript');res.end(outlineScript);return;}
@@ -36,7 +44,8 @@ const server = createServer((req,res) => {
  res.setHeader('Content-Type', req.url === '/curriculum.js' ? 'text/javascript' : 'text/html');
  res.end(req.url === '/curriculum.js' ? script : req.url === '/' ? html
   : req.url === '/proposal-lesson' ? proposalHtml(false)
-  : req.url === '/proposal-quiz' ? proposalHtml(true) : '<p>Arrived</p>');
+  : req.url === '/proposal-quiz' ? proposalHtml(true)
+  : req.url === '/lesson-fields' ? lessonFieldsHtml : '<p>Arrived</p>');
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base=`http://127.0.0.1:${server.address().port}`;
@@ -44,6 +53,29 @@ let browser;
 let checks=0;
 try {
  browser=await chromium.launch(process.env.JLMS_BROWSER_CHANNEL === 'chrome' ? {channel:'chrome'} : {});
+ const editor = await browser.newPage();
+ await editor.goto(base+'/lesson-fields');
+ const enabled = async selector => (await editor.locator(selector).isVisible()) && (await editor.locator(selector).isEnabled());
+ const posted = async name => editor.locator('form').evaluate((form, field) => new FormData(form).has(field), name);
+ const kind = editor.locator('[name="jform[kind]"]');
+ const video = editor.locator('#video-url');
+ await video.waitFor({state:'visible'});
+ assert.ok(await enabled('#video-url'));
+ await kind.selectOption('text');
+ assert.equal(await video.isVisible(), false);
+ assert.equal(await video.isEnabled(), false);
+ assert.equal(await posted('jform[source_reference]'), false);
+ assert.ok(await enabled('#available-from'));
+ await kind.selectOption('audio');
+ assert.ok(await enabled('#audio-transcript'));
+ assert.equal(await video.isEnabled(), false);
+ await kind.selectOption('video');
+ assert.ok(await enabled('#video-url'));
+ assert.equal(await video.inputValue(), 'https://video.invalid/123');
+ assert.equal(await posted('jform[source_reference]'), true);
+ assert.equal(await posted('jform[audio_transcript]'), false);
+ await editor.close();
+ checks++;
  for (const viewport of [{width:1280,height:800},{width:390,height:844}]) {
   const page=await browser.newPage({viewport});
   await page.goto(base); await page.locator('#title').click();
