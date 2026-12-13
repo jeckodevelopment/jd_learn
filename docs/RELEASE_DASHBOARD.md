@@ -21,17 +21,17 @@ La percentuale implementativa rigorosa è **100.00%**; collaudo e autorizzazione
 | Provider e fruizione video | 7.69% | 100.00% | 86.11% | 27.78% | 5.56% | 0 | 0 | 9 |
 | Materiali, quiz e attestati | 7.26% | 100.00% | 97.06% | 88.24% | 17.65% | 0 | 0 | 1 |
 | Email e notifiche | 5.56% | 100.00% | 100.00% | 38.46% | 0.00% | 0 | 0 | 0 |
-| Joomla, ACL e configurazione | 16.24% | 100.00% | 100.00% | 57.89% | 5.26% | 0 | 0 | 0 |
+| Joomla, ACL e configurazione | 16.24% | 100.00% | 100.00% | 57.89% | 7.89% | 0 | 0 | 0 |
 | Privacy, sicurezza e compatibilità | 21.79% | 100.00% | 100.00% | 15.69% | 13.73% | 0 | 0 | 0 |
-| Packaging, documentazione e reporting | 6.41% | 100.00% | 88.33% | 53.33% | 6.67% | 0 | 0 | 8 |
+| Packaging, documentazione e reporting | 6.41% | 100.00% | 88.33% | 53.33% | 13.33% | 0 | 0 | 8 |
 
 I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il delta per macroarea richiede una baseline storica calcolata con la stessa metodologia; le vecchie stime non sono confrontabili.
 
 ## Collaudo manuale Joomla
 
 **52.56%** — requisiti con almeno un esito registrato (123/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **76**
-- Superato integralmente: **46** (19.66% del perimetro)
+- Parziale / avviato: **74**
+- Superato integralmente: **48** (20.51% del perimetro)
 - Fallito: **1**
 - Non eseguito: **111**
 
