@@ -463,7 +463,8 @@ $certificateBulkStatusKeys = [
                     <?= $this->escape((string) $preview['reason']) ?></p>
                 <?php
                 $queueUrl = \Joomla\CMS\Router\Route::_(
-                    'index.php?option=com_jlms&task=certificate.queuebulk'
+                    'index.php?option=com_jlms&task=certificate.queuebulk',
+                    false
                 );
                 ?>
                 <form method="post" action="<?= $this->escape($queueUrl) ?>">
@@ -477,7 +478,8 @@ $certificateBulkStatusKeys = [
             <?php else : ?>
                 <?php
                 $previewUrl = \Joomla\CMS\Router\Route::_(
-                    'index.php?option=com_jlms&task=certificate.previewbulk'
+                    'index.php?option=com_jlms&task=certificate.previewbulk',
+                    false
                 );
                 ?>
                 <form method="post" action="<?= $this->escape($previewUrl) ?>" class="row g-3">
@@ -581,7 +583,8 @@ $certificateBulkStatusKeys = [
                 <?php
                 $previousUrl = \Joomla\CMS\Router\Route::_(
                     'index.php?option=com_jlms&view=dashboard&layout=diagnostics&cert_job_offset='
-                    . max(0, $bulkOffset - $bulkLimit)
+                    . max(0, $bulkOffset - $bulkLimit),
+                    false
                 );
                 ?>
                 <a class="btn btn-outline-secondary" href="<?= $this->escape($previousUrl) ?>">
@@ -592,7 +595,8 @@ $certificateBulkStatusKeys = [
                 <?php
                 $nextUrl = \Joomla\CMS\Router\Route::_(
                     'index.php?option=com_jlms&view=dashboard&layout=diagnostics&cert_job_offset='
-                    . ($bulkOffset + $bulkLimit)
+                    . ($bulkOffset + $bulkLimit),
+                    false
                 );
                 ?>
                 <a class="btn btn-outline-secondary" href="<?= $this->escape($nextUrl) ?>">
