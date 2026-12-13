@@ -937,6 +937,37 @@ try:
  expect(pathway_edit_form is not None
         and pathway_edit_form['fields'].get('jform[catid]')==str(pathways['category']),
         'Issue #1151: existing category is selected and submitted by the editable pathway form')
+ # 1591: follow the Joomla Versions dialog and its Restore button just as the browser does.
+ story_id=str(pathways['history_pathway'])
+ story_version=str(pathways['history_version'])
+ story_editor,story_before=get('/administrator/index.php?option=com_jlms&task=pathway.edit&id='+story_id)
+ expect('HTTP pathway version B' in story_before and 'HTTP pathway description B' in story_before,
+        'Historical fixture starts at the changed pathway')
+ dialog_urls=[json.loads(unescape(v)).get('src','') for v in re.findall(r'data-joomla-dialog="([^"]+)"',story_before)]
+ history_src=next((v for v in dialog_urls if parse_qs(urlparse(v).query).get('item_id')==['com_jlms.pathway.'+story_id]),None)
+ expect(history_src is not None,'The native Versions dialog opens for the exact pathway')
+ story_modal,story_versions=get(urljoin(story_editor,history_src))
+ restore_src=next((unescape(v) for v in re.findall(r'data-url="([^"]+)"',story_versions)
+                   if parse_qs(urlparse(unescape(v)).query).get('task')==['pathway.loadhistory']),None)
+ expect(restore_src is not None and re.search(r'value="'+story_version+r'"',story_versions) is not None,
+        'Joomla Versions provides the pathway restore route and the earlier revision')
+ story_url,story_restored=get(urljoin(story_modal,restore_src+'&version_id='+story_version))
+ story_query=parse_qs(urlparse(story_url).query)
+ expect(story_query.get('view')==['pathway'] and story_query.get('id')==[story_id],
+        'Native restore returns to the same pathway editor')
+ expect('The selected pathway version was restored.' in story_restored
+        and 'HTTP pathway version A' in story_restored and 'HTTP pathway description A' in story_restored,
+        'Native restore renders the prior editorial fields and a confirmation')
+ story_form=next((f for f in Page(story_restored).forms if f['id']=='adminForm'),None)
+ expect(story_form is not None,'The restored pathway has an editable form')
+ def restored_programme(fields):
+  return [(v,fields[k[:-len('[course_id]')]+'[ordering]']) for k,v in fields.items()
+          if re.fullmatch(r'jform\[courses\]\[[^]]+\]\[course_id\]',k) and v]
+ expect(restored_programme(story_form['fields'])==[(str(pathways['course']),'0'),(str(pathways['hidden_course']),'1')],
+        'Native restore recovers both programme links in their original order')
+ # Release the editor lock before subsequent smoke cases.
+ submit(story_url,story_form,{'task':'pathway.cancel'})
+ print(json.dumps({'pathway_version_restore_http_checks':6,'status':'passed'}))
  with public_http.open(base+'/index.php?option=com_jlms&view=pathways',timeout=15) as response:
   pathway_catalog=response.read().decode('utf-8')
  expect('id="jlms-pathways"' in pathway_catalog and 'CI learning pathway' in pathway_catalog,

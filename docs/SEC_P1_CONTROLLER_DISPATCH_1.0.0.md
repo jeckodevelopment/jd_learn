@@ -24,7 +24,7 @@
 | Administrator | Lesson | metadata, save, delete, reorder, duplicate, move | Lock versioni e autorizzazione corso; matrice completa pendente |
 | Administrator | Courses | programme | Operazioni collettive POST/CSRF e scope; matrice completa pendente |
 | Administrator | Teacher | add, edit, apply, save, cancel, loadhistory, trash, restore, publish, unpublish, purge | Permessi oggetto, dipendenze, ACL; matrice completa pendente |
-| Administrator | Pathway | add, edit, apply, save, cancel, trash, restore, archive, publish, unpublish, purge | ACL oggetto e associazioni; matrice completa pendente |
+| Administrator | Pathway | add, edit, apply, save, cancel, loadhistory, trash, restore, archive, publish, unpublish, purge | ACL oggetto e associazioni; ripristino nativo della revisione con token Joomla e associazione al percorso |
 | Administrator | Quiztime | save | Timer e autorizzazione; matrice completa pendente |
 | Administrator | Material | upload, reuse, save, delete, scan, download, preview | Upload, MIME, antimalware, IDOR; prove HTTP mirate, matrice completa pendente |
 | Administrator | Videofile | upload, scan | Upload e scanner, ACL; matrice completa pendente |

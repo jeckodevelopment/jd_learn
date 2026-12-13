@@ -1499,11 +1499,34 @@ try {
     )->execute();
 }
 
+/* Provide an independent draft and restore point for the native administrator HTTP test. */
+$pathwayHistoryHttp = array_replace($pathwayBase, [
+    'id' => 0, 'state' => 0, 'title' => 'HTTP pathway version A', 'alias' => 'http-pathway-versions',
+    'description' => '<p>HTTP pathway description A</p>',
+]);
+$check($pathModel->save($pathwayHistoryHttp), '1591: save native HTTP history version A');
+$pathwayHistoryHttpId = (int) $pathModel->getState('pathway.id');
+$pathwayHistoryHttpVersion = (int) $db->setQuery(
+    $db->createQuery()->select('version_id')->from('#__history')
+        ->where('item_id=' . $db->quote('com_jlms.pathway.' . $pathwayHistoryHttpId))
+        ->order('version_id DESC')
+)->loadResult();
+$pathwayHistoryHttpRevision = (int) $db->setQuery(
+    'SELECT revision FROM #__jlms_pathways WHERE id=' . $pathwayHistoryHttpId
+)->loadResult();
+$check($pathwayHistoryHttpVersion > 0 && $pathModel->save(array_replace($pathwayHistoryHttp, [
+    'id' => $pathwayHistoryHttpId, 'revision' => $pathwayHistoryHttpRevision,
+    'title' => 'HTTP pathway version B', 'description' => '<p>HTTP pathway description B</p>',
+    'courses' => [$pathwayCourses[0]],
+])), '1591: save native HTTP history version B with only one course');
+
 file_put_contents(
     $lifecycleSnapshotFile,
     json_encode($readLifecycleSnapshot($pathwayId, $courseId), JSON_THROW_ON_ERROR)
 );
 file_put_contents($fixture, json_encode(['pathway' => $pathwayId,'course' => $courseId,'hidden_course'
-    => $hiddenCourseId,'student' => (int)$operator->id, 'category' => $categoryId], JSON_THROW_ON_ERROR));
+    => $hiddenCourseId,'student' => (int)$operator->id, 'category' => $categoryId,
+    'history_pathway' => $pathwayHistoryHttpId, 'history_version' => $pathwayHistoryHttpVersion,
+], JSON_THROW_ON_ERROR));
 echo json_encode(['pathway_checks' => 26,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
     => $student], JSON_THROW_ON_ERROR) . PHP_EOL;

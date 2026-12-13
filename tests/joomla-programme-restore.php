@@ -318,12 +318,39 @@ restoreExpect($authoring->createDraft($actor, $course, (int)restoreRow('courses'
 restoreDenied(fn()=>$authoring->restoreVersion($actor, $input), 'COM_JLMS_REVISION_CONFLICT');
 restoreExpect((int)$db->setQuery('SELECT COUNT(*) FROM #__jlms_course_versions ' .
     'WHERE course_id=' . $course)->loadResult() === 4, 'Stale replay creates no second recovery');
-$audit = $db->setQuery(("SELECT message FROM #__action_logs WHERE "
-    . "extension='com_jlms.programmerestore' AND item_id=") . $course . ' ORDER BY id DESC')->loadResult();
-$audit = json_decode($audit, true, 32, JSON_THROW_ON_ERROR);
-restoreExpect((int)$audit['source_version_id'] === $historical && (int)$audit['target_version_id'] ===
-     $target, 'Native audit records historical source and ' .
-    'new draft');
+$auditLog = $db->setQuery(("SELECT message_language_key, message, user_id FROM #__action_logs WHERE "
+    . "extension='com_jlms.programmerestore' AND item_id=") . $course . ' ORDER BY id DESC')->loadObject();
+$audit = json_decode($auditLog->message, true, 32, JSON_THROW_ON_ERROR);
+restoreExpect(
+    (int)$audit['source_version_id'] === $historical && (int)$audit['target_version_id'] === $target
+    && (int)$auditLog->user_id === $userId,
+    'Native audit records the actor, historical source and new draft'
+);
+// Keep both old and new messages readable: Joomla stores the actor in its native Name column.
+$actionLogLanguage = $app->getLanguage();
+try {
+    foreach (['en-GB' => 'Recovered programme', 'it-IT' => 'Recuperato il programma'] as $locale => $prefix) {
+        $language = $container->get(NativeLanguageFactoryInterface::class)->createLanguage($locale, false);
+        $app->loadLanguage($language);
+        restoreExpect(
+            $language->load('com_jlms', JPATH_ADMINISTRATOR, $locale, true, false),
+            'Installed audit language is available: ' . $locale
+        );
+        $rendered = \Joomla\Component\Actionlogs\Administrator\Helper\ActionlogsHelper::getHumanReadableLogMessage(
+            $auditLog,
+            false
+        );
+        restoreExpect(
+            str_starts_with($rendered, $prefix . ' v' . $audit['source_version_no'])
+            && str_contains($rendered, 'v' . $audit['target_version_no'])
+            && str_contains($rendered, htmlspecialchars($audit['title'], ENT_QUOTES, 'UTF-8'))
+            && !preg_match('/\{[a-z_]+\}/', $rendered),
+            'Native action log substitutes all placeholders in ' . $locale
+        );
+    }
+} finally {
+    $app->loadLanguage($actionLogLanguage);
+}
 $vimeoEnabled = false;
 restoreDenied(fn()=>$publish($target), 'COM_JLMS_VIDEO_EDITOR_CONFIG_REQUIRED');
 restoreExpect(restoreRow('course_versions', $target)->status === 'draft' &&

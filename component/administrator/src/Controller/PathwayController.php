@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Administrator\Controller;
 
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\User\User;
 
@@ -15,7 +16,7 @@ final class PathwayController extends FormController
     {
         $this->app->setHeader('Cache-Control', 'private, no-store', true);
         if (
-            !in_array(strtolower($task), ['add', 'edit', 'apply', 'save', 'cancel', 'trash', 'restore'
+            !in_array(strtolower($task), ['add', 'edit', 'apply', 'save', 'cancel', 'loadhistory', 'trash', 'restore'
             , 'archive', 'publish', 'unpublish', 'purge'], true)
         ) {
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
@@ -24,6 +25,35 @@ final class PathwayController extends FormController
             $this->requireFormPost();
         }
         return parent::execute($task);
+    }
+
+    /** Joomla Versions sends the selected revision and the session token in a GET request. */
+    public function loadhistory(): bool
+    {
+        if (strtoupper($this->input->getMethod()) !== 'GET') {
+            throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
+        }
+        if (!$this->checkToken('get', false)) {
+            throw new \RuntimeException('JINVALID_TOKEN', 403);
+        }
+        $model = $this->getModel();
+        $revision = $this->input->get->getInt('version_id', 0);
+        $id = $revision > 0 ? (int) $model->getItemIdFromHistory($revision) : 0;
+        if ($id < 1 || !$this->allowEdit(['id' => $id])) {
+            $this->setMessage(Text::_('JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED'), 'error');
+            $this->setRedirect($this->getRedirectUrlToList());
+            return false;
+        }
+        if (!$model->loadHistory($revision)) {
+            $error = (string) $model->getError();
+            $this->setMessage($error ?: Text::_('COM_JLMS_SAVE_FAILED'), 'error');
+            $this->setRedirect($this->getRedirectUrlToItem($id, 'id'));
+            return false;
+        }
+        $this->app->setUserState('com_jlms.edit.pathway.data', null);
+        $this->setMessage(Text::_('COM_JLMS_PATHWAY_HISTORY_RESTORED'));
+        $this->setRedirect($this->getRedirectUrlToItem($id, 'id'));
+        return true;
     }
 
     private function requireFormPost(): void

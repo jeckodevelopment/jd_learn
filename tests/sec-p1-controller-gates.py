@@ -79,7 +79,7 @@ PUBLIC_METHODS = {
         "LessonController.php": {"execute", "metadata", "move", "duplicate", "save", "delete", "reorder"},
         "CoursesController.php": {"execute", "programme"},
         "TeacherController.php": {"execute", "loadhistory", "trash", "restore", "publish", "unpublish", "purge"},
-        "PathwayController.php": {"execute", "trash", "restore", "archive", "publish", "unpublish", "purge"},
+        "PathwayController.php": {"execute", "loadhistory", "trash", "restore", "archive", "publish", "unpublish", "purge"},
         "QuiztimeController.php": {"execute", "save"},
         "MaterialController.php": {"execute", "upload", "reuse", "save", "delete", "scan", "download", "preview"},
         "VideofileController.php": {"execute", "upload", "scan"},
@@ -124,7 +124,7 @@ DISPATCH_TASKS = {
         "LessonController.php": {"metadata", "save", "delete", "reorder", "duplicate", "move"},
         "CoursesController.php": {"programme"},
         "TeacherController.php": {"add", "edit", "apply", "save", "cancel", "loadhistory", "trash", "restore", "publish", "unpublish", "purge"},
-        "PathwayController.php": {"add", "edit", "apply", "save", "cancel", "trash", "restore", "archive", "publish", "unpublish", "purge"},
+        "PathwayController.php": {"add", "edit", "apply", "save", "cancel", "loadhistory", "trash", "restore", "archive", "publish", "unpublish", "purge"},
         "QuiztimeController.php": {"save"},
         "MaterialController.php": {"upload", "reuse", "save", "delete", "scan", "download", "preview"},
         "VideofileController.php": {"upload", "scan"},
@@ -190,7 +190,7 @@ assert "static::class === self::class" in enrollment_dispatch
 check_dispatch_inventory(SITE, PUBLIC_METHODS["site"], WRITE_SITE, DELEGATE_SITE)
 check_dispatch_inventory(ADMIN, PUBLIC_METHODS["administrator"], WRITE_ADMIN, DELEGATE_ADMIN)
 # Joomla's native history modal supplies the token in its GET URL.
-for name in ("CourseController.php", "TeacherController.php"):
+for name in ("CourseController.php", "TeacherController.php", "PathwayController.php"):
     history = (ADMIN / name).read_text(encoding="utf-8").split(
         "public function loadhistory(", 1
     )[1].split("private function ", 1)[0]

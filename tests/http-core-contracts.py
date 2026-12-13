@@ -77,7 +77,7 @@ NATIVE = {
     "administrator": {
         "course": "add edit loadhistory",
         "teacher": "add edit loadhistory",
-        "pathway": "add edit",
+        "pathway": "add edit loadhistory",
         "mailqueue": "display",
     },
 }
@@ -102,7 +102,7 @@ FAMILIES = {
         "lesson": "tests/curriculum-builder-http.py",
         "courses": "tests/courses-ui-http.py",
         "teacher": "tests/joomla-teachers.php",
-        "pathway": "tests/joomla-pathways.php",
+        "pathway": "tests/http-smoke.py",
         "quiztime": "tests/quiz-time-http.py",
         "material": "tests/materials-http.py",
         "videofile": "tests/html5-http.py",

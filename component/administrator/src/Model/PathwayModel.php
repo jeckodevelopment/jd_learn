@@ -33,6 +33,18 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
         return true;
     }
 
+    /** Resolve only editorial revisions whose stored type and item match a pathway. */
+    public function getItemIdFromHistory($historyId)
+    {
+        $history = $this->getHistoryTable($historyId);
+        if (!$history) {
+            return false;
+        }
+        $data = json_decode($history->version_data, true, 64);
+        $id = (int) ($data['id'] ?? 0);
+        return $id > 0 && $history->item_id === $this->typeAlias . '.' . $id ? $id : false;
+    }
+
     public function loadHistory(int $historyId)
     {
         $history = $this->getHistoryTable($historyId);
