@@ -1,6 +1,6 @@
-**Versione sorgente corrente: 0.74.43-dev.**
+**Versione sorgente corrente: 0.74.44-dev.**
 
-**JOO-03 — 0.74.43-dev:** la rimozione nativa conserva categorie e relativo sottoalbero ACL richiesti dai dati storici, oltre a PDF gestiti e loghi storici senza modificare le protezioni. La regressione esercita la reinstallazione della stessa build; il collaudo UI è separato.
+**JOO-03 — 0.74.44-dev:** la rimozione nativa conserva categorie e relativo sottoalbero ACL richiesti dai dati storici, oltre a PDF gestiti e loghi storici senza modificare le protezioni. La regressione esercita la reinstallazione della stessa build; il collaudo UI è separato.
 
 **Riconciliazione implementazione/accettazione — 13/12/2026:** [decisioni per criterio](IMPLEMENTATION_AXIS_RECONCILIATION_2026-12-13.md). EDGE-04 e MAIL-11 riconciliati nel perimetro software; 22 criteri di accettazione/rilascio conservano il loro stato. Sviluppo software 100.00%; audit complessivo 97.33%; collaudo Joomla invariato. Nessuna autorizzazione alla stabile.
 

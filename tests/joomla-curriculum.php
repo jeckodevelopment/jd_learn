@@ -184,6 +184,20 @@ curriculumExpect((int)$outline['modules'][0]->id === $second, 'module ordering p
 $service->reorder($actor, 'lesson', scopeInput() + ['id' => $video,'direction' => 'up']);
 $outline = $service->outline($actor, $course, $version);
 curriculumExpect((int)$outline['lessons'][0]->id === $video, 'lesson ordering persisted');
+curriculumExpect(
+    !property_exists($outline['lessons'][0], 'source_json'),
+    'ordinary outline keeps the video source out of its projection'
+);
+$publicationOutline = $service->outline($actor, $course, $version, withDraftPublicationSources: true);
+$editorVideo = $publicationOutline['lessons'][0];
+$editorSource = json_decode($editorVideo->source_json, true, 16, JSON_THROW_ON_ERROR);
+curriculumExpect(
+    (int) $editorVideo->id === $video
+    && $editorVideo->completion_rule === 'video_coverage'
+    && $editorSource['reference'] === 'dQw4w9WgXcQ',
+    'draft editor preflight sees the configured source and actual completion rule'
+);
+
 $document = $service->saveLesson($actor, scopeInput() + ['id' => 0,'module_id' => $module,'title'
     => 'Document lesson','kind' => 'document','required' => '1','body' => '<p>Read the attached document</p>']);
 $documentRow = $db->setQuery('SELECT * FROM #__jlms_lessons WHERE id=' . $document)->loadObject();

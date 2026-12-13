@@ -1,3 +1,7 @@
+## 0.74.44-dev — Preflight coerente per le lezioni video
+
+- Il programma della bozza usa le impostazioni del video salvate per verificare la pubblicabilità. La tracciabilità richiesta per il completamento automatico non blocca un video configurato per completamento manuale o sola consultazione.
+
 ## 0.74.43-dev — Diagnostica delle attività manuali
 
 - La diagnostica distingue un’attività in esecuzione manuale da una pianificazione sconosciuta, mantenendo visibili esito precedente e anomalie (#1584).

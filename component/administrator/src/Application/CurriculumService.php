@@ -156,8 +156,13 @@ final class CurriculumService
         $this->db->updateObject('#__jlms_' . $table, $update, 'id', true);
     }
 
-    private function listRows(string $table, string $field, int $id, int $limit = 1001): array
-    {
+    private function listRows(
+        string $table,
+        string $field,
+        int $id,
+        int $limit = 1001,
+        bool $withDraftPublicationSources = false
+    ): array {
         $columns = $table === 'modules'
             ? ['id', 'course_version_id', 'title', 'ordering', 'revision']
             : [
@@ -176,6 +181,10 @@ final class CurriculumService
                 'duration_ms',
                 'params_json'
             ];
+        if ($table === 'lessons' && $withDraftPublicationSources) {
+            $columns[] = 'completion_rule';
+            $columns[] = 'source_json';
+        }
         $q = $this->db->createQuery()
             ->select($this
             ->db
@@ -208,8 +217,12 @@ final class CurriculumService
         return $rows;
     }
 
-    public function outline(User $actor, int $courseId, int $versionId = 0): array
-    {
+    public function outline(
+        User $actor,
+        int $courseId,
+        int $versionId = 0,
+        bool $withDraftPublicationSources = false
+    ): array {
         $course = $this->row('courses', $courseId);
         $this->authorise($actor, $course);
         $q = $this->db->createQuery()->select('id, course_id, version_no, status, revision, checked_out')
@@ -250,7 +263,13 @@ final class CurriculumService
         }
         return ['course' => $course, 'versions' => $versions, 'version' => $version,
             'modules' => $version ? $this->listRows('modules', 'course_version_id', $versionId) : [],
-            'lessons' => $version ? $this->listRows('lessons', 'course_version_id', $versionId, 5001) : [],
+            'lessons' => $version ? $this->listRows(
+                'lessons',
+                'course_version_id',
+                $versionId,
+                5001,
+                $withDraftPublicationSources && $version->status === 'draft'
+            ) : [],
             'prerequisites' => $prerequisites,
             'attachments' => $version && $version->status === 'draft' ? $this->publicationAttachments($versionId) : []];
     }
