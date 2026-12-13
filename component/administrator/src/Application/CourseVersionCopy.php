@@ -87,11 +87,12 @@ final class CourseVersionCopy
     {
         $asset = 'com_jlms.course.' . $courseId;
         if (!$actor->authorise('jlms.materials.manage', $asset)) {
-            if ($this->hasVersionRows('attachments', $versionId) || $this->hasVersionRows(
+            $hasMedia = $this->hasVersionRows(
                 'lessons',
                 $versionId,
                 'media_asset_id IS NOT NULL AND media_asset_id <> 0'
-            )) {
+            );
+            if ($hasMedia || $this->hasVersionRows('attachments', $versionId)) {
                 return false;
             }
         }

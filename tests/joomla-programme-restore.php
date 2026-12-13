@@ -213,10 +213,16 @@ restoreExpect(
 $copyPreflight = new \Jlms\Component\Jlms\Administrator\Application\CourseVersionCopy($db);
 $courseSnapshot = (array) restoreRow('courses', $course);
 $versionSnapshot = restoreTree($historical);
-restoreExpect($copyPreflight->canCopyCourseContent($actor, $course, $historical), 'Copy can be offered with material permissions');
+restoreExpect(
+    $copyPreflight->canCopyCourseContent($actor, $course, $historical),
+    'Copy can be offered with material permissions'
+);
 $learnerId = (int) $db->setQuery("SELECT id FROM #__users WHERE username='cilearner'")->loadResult();
 $learner = $container->get(UserFactoryInterface::class)->loadUserById($learnerId);
-restoreExpect(!$copyPreflight->canCopyCourseContent($learner, $course, $historical), 'Material permissions are necessary to copy a version with attachments');
+restoreExpect(
+    !$copyPreflight->canCopyCourseContent($learner, $course, $historical),
+    'Material permissions are necessary to copy a version with attachments'
+);
 restoreExpect(
     $courseSnapshot === (array) restoreRow('courses', $course) && $versionSnapshot === restoreTree($historical),
     'Working copy preflight changes no course, version or curriculum data'
