@@ -303,6 +303,18 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
             return false;
         }
     }
+    /** Resolve only history entries for this exact teacher and content type. */
+    public function getItemIdFromHistory($historyId)
+    {
+        $history = $this->getHistoryTable($historyId);
+        if (!$history) {
+            return false;
+        }
+        $data = json_decode($history->version_data, true, 64);
+        $id = (int) ($data['id'] ?? 0);
+        return $id > 0 && $history->item_id === $this->typeAlias . '.' . $id ? $id : false;
+    }
+
     public function loadHistory(int $historyId)
     {
         $history = $this->getHistoryTable($historyId);
