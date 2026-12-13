@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 137,
       "requirements_not_run": 97,
-      "requirements_partial": 80,
-      "requirements_passed": 56,
+      "requirements_partial": 79,
+      "requirements_passed": 57,
       "requirements_failed": 1,
       "coverage_percent": 58.55,
-      "fully_accepted_percent": 23.93
+      "fully_accepted_percent": 24.36
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1099,6 +1099,20 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49061832406/artifacts/16654074355",
         "pr": 1554,
         "commit": "58e4dc7f90a8cc5b1a1fc535c2dfd7bf5badcf4e"
+      }
+    },
+    "PVD-01": {
+      "report": "docs/QA_EVIDENCE_PROVIDER_REGISTRY_AND_EDITORIAL_2026-12-13.md",
+      "evidence_case": "QA-PVD-07447-BUNDLED-PROVIDER-REGISTRY-FULL",
+      "tested_at": "2026-12-13",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03"
+      ],
+      "build": {
+        "version": "0.74.47-dev"
       }
     }
   },
