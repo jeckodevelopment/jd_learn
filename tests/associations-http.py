@@ -219,6 +219,23 @@ try:
             expect(error.code == 404, 'Direct teacher request in the wrong language fails closed')
         else:
             raise RuntimeError('Direct wrong-language teacher profile did not fail closed')
+    tagged_route = ('/index.php?option=com_tags&view=tag&'
+                    + urlencode({'id[0]': fixture['native_tag'], 'lang': 'en'}) + '&Itemid=')
+    _, tagged = get(tagged_route + str(fixture['tag_menus']['all']))
+    expect('association-en' in tagged and 'CI tagged native article' in tagged,
+           'Native Tagged Items lists the public course promotion and ordinary article')
+    expect('association-other-en' not in tagged and 'association-tag-hidden' not in tagged,
+           'Tagged Items hides a draft and respects restricted ancestor categories')
+    expect('PRIVATE_TRANSLATION_BODY' not in tagged,
+           'Tagged promotion does not reveal lesson content')
+    _, filtered_tags = get(tagged_route + str(fixture['tag_menus']['courses'])
+                           + '&' + urlencode({'types[0]': fixture['native_tag_type']}))
+    expect('association-en' in filtered_tags and 'CI tagged native article' not in filtered_tags,
+           'Native tag filter includes the JD Learn course type without articles')
+    course_link = next(a['href'] for a in Page(filtered_tags).links if a['_text'].strip() == 'association-en')
+    _, public_course = get(course_link)
+    expect('id="jlms-course"' in public_course and 'PRIVATE_TRANSLATION_BODY' not in public_course,
+           'Native tagged result opens the public promotional sheet, not reserved delivery')
     url, html = get('/administrator/index.php')
     login = next(f for f in Page(html).forms if 'username' in f['fields'])
     data = login['fields'] | {'username':'cioperator','passwd':'Ci-only-Long-Password-2026'}

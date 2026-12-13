@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Jlms\Plugin\System\Jlmsmenu\Extension;
 
+use Jlms\Plugin\System\Jlmsmenu\Service\TaggedItemsFactory;
+use Joomla\CMS\Event\AfterExtensionBootEvent;
+use Joomla\CMS\Extension\ComponentInterface;
 use Joomla\CMS\Event\Application\AfterRouteEvent;
 use Joomla\CMS\Event\Menu\PreprocessMenuItemsEvent;
 use Joomla\CMS\Event\PageCache\SetCachingEvent;
@@ -24,6 +27,7 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
+            'onAfterExtensionBoot' => 'extendNativeTaggedItems',
             'onPreprocessMenuItems' => 'filterAdministratorMenu',
             'onAfterRoute' => 'prepareNativeAdministratorRoute',
             'onPageCacheSetCaching' => 'excludeJdLearnPageCache',
@@ -32,11 +36,26 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
         ];
     }
 
+    public function extendNativeTaggedItems(AfterExtensionBootEvent $event): void
+    {
+        if (
+            $event->getExtensionType() !== ComponentInterface::class || $event->getExtensionName() !== 'tags'
+            || !$this->getApplication()->isClient('site')
+        ) {
+            return;
+        }
+
+        $event->getContainer()->registerServiceProvider(new TaggedItemsFactory('Joomla\\Component\\Tags'));
+    }
+
     /** Disable native full-page cache before it can read or store a JD Learn response. */
     public function excludeJdLearnPageCache(SetCachingEvent $event): void
     {
         $app = $this->getApplication();
-        if ($app->isClient('site') && $app->getInput()->getCmd('option') === 'com_jlms') {
+        $input = $app->getInput();
+        $coursePage = $input->getCmd('option') === 'com_jlms';
+        $taggedItems = $input->getCmd('option') === 'com_tags' && $input->getCmd('view') === 'tag';
+        if ($app->isClient('site') && ($coursePage || $taggedItems)) {
             $event->addResult(false);
         }
     }
