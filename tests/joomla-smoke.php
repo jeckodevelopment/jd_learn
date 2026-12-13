@@ -443,6 +443,18 @@ if (
 ) {
     throw new \RuntimeException('Upgrade regression: tags, editor content or idempotency lost.');
 }
+// Installed defaults use Joomla's native empty language, not a locale override.
+$defaultMailIds = \Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateInstaller::templateIds();
+$templateKeys = $db->setQuery($db->createQuery()->select($db->quoteName(['template_id', 'language']))
+    ->from($db->quoteName('#__mail_templates'))
+    ->where('language = ' . $db->quote('')))->loadAssocList();
+$mailDiagnostic = \Jlms\Component\Jlms\Administrator\Application\ConfigurationDiagnostics::mailTemplates(
+    $defaultMailIds,
+    $templateKeys
+);
+if ($mailDiagnostic['severity'] !== 'ok') {
+    throw new \RuntimeException('SCR-16: installed native mail defaults must pass readiness without sending mail.');
+}
 // MAIL-01: every native template preserves localized editor content and non-tag options.
 $db->transactionStart();
 try {
@@ -1739,7 +1751,23 @@ try {
     $duplicate = clone $nativeMailTask;
     unset($duplicate->id);
     $duplicate->title = 'CORE-19 duplicate fixture';
+    $duplicate->state = -2;
     $db->insertObject('#__scheduler_tasks', $duplicate, 'id');
+    $health = $schedulerHealth::inspect($db, $clock);
+    if ($health['jlms.mail.dispatch']['state'] !== 'operational' || $health['jlms.mail.dispatch']['duplicates']) {
+        throw new \RuntimeException('CORE-19: a trashed copy must not affect the active task.');
+    }
+    $original = $db->setQuery('SELECT * FROM #__scheduler_tasks WHERE id=' . (int) $nativeMailTask->id)->loadObject();
+    $original->state = -2;
+    $db->updateObject('#__scheduler_tasks', $original, 'id');
+    $health = $schedulerHealth::inspect($db, $clock);
+    if ($health['jlms.mail.dispatch']['state'] !== 'missing' || $health['jlms.mail.dispatch']['id'] !== null) {
+        throw new \RuntimeException('CORE-19: a trashed-only routine must be reported missing.');
+    }
+    $original->state = 1;
+    $db->updateObject('#__scheduler_tasks', $original, 'id');
+    $duplicate->state = 0;
+    $db->updateObject('#__scheduler_tasks', $duplicate, 'id');
     $health = $schedulerHealth::inspect($db, $clock);
     if ($health['jlms.mail.dispatch']['state'] !== 'duplicates' || !$health['jlms.mail.dispatch']['duplicates']) {
         throw new \RuntimeException('CORE-19: duplicate mail task must be visible to diagnostics.');

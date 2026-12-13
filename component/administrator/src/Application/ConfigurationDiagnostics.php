@@ -225,7 +225,8 @@ final class ConfigurationDiagnostics
             }
             $id = $row['template_id'] ?? null;
             $language = $row['language'] ?? null;
-            if (is_string($id) && is_string($language) && $language === '*') {
+            // Joomla stores the native default with an empty language; retain legacy wildcard support.
+            if (is_string($id) && ($language === '' || $language === '*')) {
                 $available[$id] = true;
             }
         }
