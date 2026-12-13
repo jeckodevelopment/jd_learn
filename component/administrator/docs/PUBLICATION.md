@@ -1,5 +1,7 @@
 # Pubblicazione e catalogo
 
+Nel riquadro di pubblicazione del programma, lo stato amministrativo del corso (pubblicato, non pubblicato, archiviato o cestinato) è distinto dallo stato della versione didattica mostrato sotto.
+
 La prima pubblicazione è disponibile. I contenuti preparabili tramite `onContentPrepare` sono descrizioni pubbliche di corso, docente, categoria e percorso, anteprime pubbliche delle lezioni e corpo, trascrizioni e campi Editor delle lezioni autorizzate in aula. Ogni dispatch segue i controlli di visibilità, lingua, iscrizione e disponibilità applicabili; l’HTML è filtrato prima e dopo il plugin, senza dati dello studente. L’accettazione manuale con plugin reali resta in attesa nel testbook.
 
 ## Anteprima pubblica di una lezione Documento
