@@ -105,6 +105,10 @@ def check_reconciliation(rows, evidence):
     assert progress["percent"] == metrics["development_evidence_floor_percent"], (
         "Development dashboard drift"
     )
+    for key in ("audit_evidence_floor_percent", "software_criteria", "software_implemented_criteria",
+                "software_missing_criteria", "software_unknown_criteria", "acceptance_criteria",
+                "acceptance_pending_criteria"):
+        assert progress[key] == metrics[key], ("Development/acceptance axis drift", key)
     assert (
         progress["manual_acceptance_coverage_percent"]
         == metrics["manual_acceptance"]["coverage_percent"]

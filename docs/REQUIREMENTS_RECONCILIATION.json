@@ -26,8 +26,8 @@
     }
   },
   "implementation_progress": {
-    "percent": 97.07,
-    "development_evidence_floor_percent": 97.07,
+    "percent": 100,
+    "development_evidence_floor_percent": 100,
     "manual_acceptance_coverage_percent": 52.56,
     "manual_acceptance": {
       "requirements_with_recorded_result": 123,
@@ -44,116 +44,152 @@
         "label": "Catalogo, frontend e navigazione",
         "requirements": 43,
         "weight_percent": 18.38,
-        "development_evidence_floor_percent": 100.0,
+        "development_evidence_floor_percent": 100,
         "manual_acceptance_coverage_percent": 74.42,
         "manual_fully_accepted_percent": 34.88,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
-        "unassessed_criteria": 0
+        "unassessed_criteria": 0,
+        "audit_evidence_floor_percent": 100,
+        "software_missing_criteria": 0,
+        "software_unknown_criteria": 0,
+        "acceptance_pending_criteria": 0
       },
       {
         "id": "authoring",
         "label": "Corsi, versioni e pubblicazione",
         "requirements": 20,
         "weight_percent": 8.55,
-        "development_evidence_floor_percent": 100.0,
-        "manual_acceptance_coverage_percent": 65.0,
-        "manual_fully_accepted_percent": 20.0,
+        "development_evidence_floor_percent": 100,
+        "manual_acceptance_coverage_percent": 65,
+        "manual_fully_accepted_percent": 20,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
-        "unassessed_criteria": 0
+        "unassessed_criteria": 0,
+        "audit_evidence_floor_percent": 100,
+        "software_missing_criteria": 0,
+        "software_unknown_criteria": 0,
+        "acceptance_pending_criteria": 0
       },
       {
         "id": "learning",
         "label": "Iscrizioni, lezioni e progressi",
         "requirements": 19,
         "weight_percent": 8.12,
-        "development_evidence_floor_percent": 92.11,
+        "development_evidence_floor_percent": 100,
         "manual_acceptance_coverage_percent": 78.95,
         "manual_fully_accepted_percent": 31.58,
         "missing_criteria": 0,
         "unverifiable_criteria": 4,
-        "unassessed_criteria": 0
+        "unassessed_criteria": 0,
+        "audit_evidence_floor_percent": 92.11,
+        "software_missing_criteria": 0,
+        "software_unknown_criteria": 0,
+        "acceptance_pending_criteria": 4
       },
       {
         "id": "video",
         "label": "Provider e fruizione video",
         "requirements": 18,
         "weight_percent": 7.69,
-        "development_evidence_floor_percent": 86.11,
+        "development_evidence_floor_percent": 100,
         "manual_acceptance_coverage_percent": 27.78,
         "manual_fully_accepted_percent": 5.56,
         "missing_criteria": 0,
         "unverifiable_criteria": 9,
-        "unassessed_criteria": 0
+        "unassessed_criteria": 0,
+        "audit_evidence_floor_percent": 86.11,
+        "software_missing_criteria": 0,
+        "software_unknown_criteria": 0,
+        "acceptance_pending_criteria": 9
       },
       {
         "id": "materials",
         "label": "Materiali, quiz e attestati",
         "requirements": 17,
         "weight_percent": 7.26,
-        "development_evidence_floor_percent": 97.06,
+        "development_evidence_floor_percent": 100,
         "manual_acceptance_coverage_percent": 88.24,
         "manual_fully_accepted_percent": 17.65,
         "missing_criteria": 0,
         "unverifiable_criteria": 1,
-        "unassessed_criteria": 0
+        "unassessed_criteria": 0,
+        "audit_evidence_floor_percent": 97.06,
+        "software_missing_criteria": 0,
+        "software_unknown_criteria": 0,
+        "acceptance_pending_criteria": 1
       },
       {
         "id": "communications",
         "label": "Email e notifiche",
         "requirements": 13,
         "weight_percent": 5.56,
-        "development_evidence_floor_percent": 96.15,
+        "development_evidence_floor_percent": 100,
         "manual_acceptance_coverage_percent": 38.46,
-        "manual_fully_accepted_percent": 0.0,
+        "manual_fully_accepted_percent": 0,
         "missing_criteria": 0,
-        "unverifiable_criteria": 1,
-        "unassessed_criteria": 0
+        "unverifiable_criteria": 0,
+        "unassessed_criteria": 0,
+        "audit_evidence_floor_percent": 100,
+        "software_missing_criteria": 0,
+        "software_unknown_criteria": 0,
+        "acceptance_pending_criteria": 0
       },
       {
         "id": "integration",
         "label": "Joomla, ACL e configurazione",
         "requirements": 38,
         "weight_percent": 16.24,
-        "development_evidence_floor_percent": 100.0,
+        "development_evidence_floor_percent": 100,
         "manual_acceptance_coverage_percent": 57.89,
         "manual_fully_accepted_percent": 5.26,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
-        "unassessed_criteria": 0
+        "unassessed_criteria": 0,
+        "audit_evidence_floor_percent": 100,
+        "software_missing_criteria": 0,
+        "software_unknown_criteria": 0,
+        "acceptance_pending_criteria": 0
       },
       {
         "id": "security",
         "label": "Privacy, sicurezza e compatibilità",
         "requirements": 51,
         "weight_percent": 21.79,
-        "development_evidence_floor_percent": 99.78,
+        "development_evidence_floor_percent": 100,
         "manual_acceptance_coverage_percent": 15.69,
         "manual_fully_accepted_percent": 13.73,
         "missing_criteria": 0,
-        "unverifiable_criteria": 1,
-        "unassessed_criteria": 0
+        "unverifiable_criteria": 0,
+        "unassessed_criteria": 0,
+        "audit_evidence_floor_percent": 100,
+        "software_missing_criteria": 0,
+        "software_unknown_criteria": 0,
+        "acceptance_pending_criteria": 0
       },
       {
         "id": "delivery",
         "label": "Packaging, documentazione e reporting",
         "requirements": 15,
         "weight_percent": 6.41,
-        "development_evidence_floor_percent": 88.33,
+        "development_evidence_floor_percent": 100,
         "manual_acceptance_coverage_percent": 53.33,
-        "manual_fully_accepted_percent": 0.0,
+        "manual_fully_accepted_percent": 0,
         "missing_criteria": 5,
         "unverifiable_criteria": 3,
-        "unassessed_criteria": 0
+        "unassessed_criteria": 0,
+        "audit_evidence_floor_percent": 88.33,
+        "software_missing_criteria": 0,
+        "software_unknown_criteria": 0,
+        "acceptance_pending_criteria": 8
       }
     ],
-    "method": "Equal-weight average by in-scope requirement of documented implemented criteria divided by criteria per requirement. Unverifiable and unassessed criteria count as zero. Manual acceptance is a separate axis.",
+    "method": "Equal-weight average by in-scope requirement of documented implemented software criteria divided by software criteria per requirement. Explicitly reviewed acceptance gates are excluded; unresolved software criteria count as zero. The full audit and manual acceptance are separate axes.",
     "axes": [
       {
         "id": "development",
-        "label": "Sviluppo documentato (minimo confermato)",
-        "percent": 97.07
+        "label": "Sviluppo implementativo documentato",
+        "percent": 100
       },
       {
         "id": "manual_acceptance",
@@ -178,7 +214,14 @@
       ],
       "method": "Media semplice delle nove macroaree (81+81+78+99+68+92+70+72+75)/9 = 79,56% (80% arrotondato). PR #464 amplia i producer di contesto approvati per i template email: area email 70% → 72%. L'accettazione manuale Joomla/SMTP resta pendente; stima implementativa e accettazione sono dimensioni distinte.",
       "status": "historical; do not display as current progress"
-    }
+    },
+    "audit_evidence_floor_percent": 97.33,
+    "software_criteria": 811,
+    "software_implemented_criteria": 811,
+    "software_missing_criteria": 0,
+    "software_unknown_criteria": 0,
+    "acceptance_criteria": 22,
+    "acceptance_pending_criteria": 22
   },
   "note": "Ricognizione degli addenda approvati MAIL-01–10, DOC-01–10 e gate SEC-P1–P5; PR recenti collegate dove verificato. Le classificazioni dei nuovi criteri sono prudenti e richiedono prove puntuali, nessuna accettazione Joomla attribuita; media macroaree invariata. Conferma utente positiva PR #421 sulle sole toolbar #406/#408; accettazione parziale UI-02 e MAIL-11, senza estensione a SMTP o requisiti completi. Conferma manuale utente del 15/11/2026 su PR #418 (issue #411): rimossi H1 duplicati dalle viste Audit coda email, Variabili modelli email e Gestione dipendenze categorie; accettazione parziale MAIL-10 e CAT-01, senza attestare i requisiti completi. Requisiti LCM-01–LCM-05 formalizzati il 15/11/2026 (solo documentazione), non implementati né accettati; stima implementativa invariata. Collaudo utente 17/11/2026 PR #566: attestato preesistente con logo PNG scaricabile, errore 503 risolto; accettazione parziale CERT-03/CERT-05/CERT-08. Restano non attestati stato DB ready, seriale e snapshot invariati, ACL/HEAD, altri formati e backup/ripristino. PR #575: LCM-03 passa da Non iniziata a Parziale per archiviazione dei percorsi e ripristino conservativo in bozza; cestinazione/eliminazione condizionata e collaudo reale pendenti. Stima macroaree invariata fino a riconciliazione ponderata. PR #578: LCM-04 da Non iniziata a Parziale (cestinazione e ripristino docenti, ACL, cronologia conservata); eliminazione condizionata e collaudo reale rinviati. La stima ponderata per macroarea non cambia automaticamente. Aggiornamento LCM-05 PR #581 e #582: test Joomla disposable CI verde, stato Parziale, accettazione manuale Non eseguita. Conteggi riconciliati al 17/11/2026; stima delle macroaree invariata senza una nuova ponderazione integrale. PR #613: LCM-02 passa a Parziale grazie al filtro e badge archiviati; cestino e ripristino restano da implementare. La stima macroarea legacy non è una percentuale di implementazione verificata. LCM-01: PR #617 conferma correzione del ripristino archivio (0.60.1) con chiusura e mancata riapertura dei gate; resta parziale e senza accettazione manuale. PBASE-02: recalculated across all 214 in-scope requirements after verifying four bundled local provider specifications; historical estimates retained separately. Software SECDEV-03 4/4 implemented in PR #975, accettazione Joomla invariata e separata.",
   "updated_at": "2026-11-20",

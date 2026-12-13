@@ -1,5 +1,7 @@
 **Versione sorgente corrente: 0.74.41-dev.**
 
+**Riconciliazione implementazione/accettazione — 13/12/2026:** [decisioni per criterio](IMPLEMENTATION_AXIS_RECONCILIATION_2026-12-13.md). EDGE-04 e MAIL-11 riconciliati nel perimetro software; 22 criteri di accettazione/rilascio conservano il loro stato. Sviluppo software 100.00%; audit complessivo 97.33%; collaudo Joomla invariato. Nessuna autorizzazione alla stabile.
+
 **JOO-04 — 0.74.38-dev:** parametri JD Learn nello spazio nativo della routine Scheduler, senza ripetere i campi di intervallo. Accettazione Joomla separata.
 
 **VID-02 / LES-03 — 0.74.37-dev:** la bozza MP4 spiega cartella privata e ffprobe prima di mostrare l’upload, con controlli server invariati. Accettazione Joomla separata.
