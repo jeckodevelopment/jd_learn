@@ -89,3 +89,31 @@ In una prova separata, cestinato nuovamente solo il percorso vuoto con ID maggio
 ## Tagged Items nativi: scheda pubblica e categoria riservata
 
 **QA-CORE-07441-NATIVE-TAGGED-ITEMS-ACCESS — Esito parziale (CORE-09).** AC-19/64. Joomla 6.2.2, Cassiopeia en-GB, candidata 0.74.41-dev. Creato un tag Joomla pubblico, associato a un solo corso pubblicato. Una voce nativa Tags > Tagged Items con quel tag mostra a un ospite il corso associato, non il secondo corso senza tag. Il link apre la scheda pubblica e propone Sign in to start: il tag non rende fruibile l’aula Registered. Portando la categoria dei corsi da Public a Registered, la stessa pagina tag per l’ospite mostra No matching items were found; ripristinando Public, il corso riappare. Esito positivo del ricollaudo della segnalazione #1479; questa prova non copre upgrade, isolamento per lingua, duplicazione e cancellazione del tag.
+
+## Associazioni Joomla: salvataggio del target pubblicato
+
+**QA-AUT-07441-NATIVE-SAVE-TARGET-RETEST — Fallito (AUT-05).** AC-20/48. Joomla 6.2.2, lingua contenuto EN e IT, Super User, due corsi pubblicati. In Multilingual Associations l’editor affiancato apre il corso inglese e seleziona il corso italiano pubblicato. Save Target rifiuta la variazione della descrizione breve con «Invalid course translation» sia prima sia dopo Save Reference. Alla riapertura, la descrizione italiana è invariata. Save Reference riesce e il selettore frontend da IT apre il corso inglese associato. Il registro del corso italiano conserva una sola iscrizione, stessa versione pubblicata e progresso 100%. Esito del flusso Save Target: fallito (#1558); non è più il diniego di apertura dell’editor di #1493.
+
+## Filtri categoria su menu localizzati
+
+**QA-CAT-07441-CATEGORY-FILTER-SEF — Riscontro positivo puntuale (UI-21).** Joomla 6.2.2, Cassiopeia, SEF e Language Filter nativi; voci Course category distinte (en-GB e it-IT). Su categoria pubblica con due corsi sintetici, ricerca per singolo titolo combinata con disponibilità: entrambe restituiscono il solo corso atteso conservando percorso e voce attiva con prefissi /en/ e /it/. Nessun 404 nella prova manuale. Riscontro supplementare, senza cambiare lo stato di accettazione UI-21.
+
+## Scheda di testo senza soglia video
+
+**QA-CAT-07441-TEXT-ONLY-COMPLETION-PRESENTATION — Riscontro positivo puntuale (CAT-02).** AC-41/42/121/124, riscontro mirato #1503. Scheda pubblica italiana di un corso con una lezione testuale obbligatoria e senza video: mostra regole di completamento, programma, calendario e Accedi per iniziare; non compare alcuna soglia video. Non prova il ramo con video obbligatorio né l'intera scheda CAT-02.
+
+## Persistenza della finestra didattica del quiz
+
+**QA-STA-07441-QUIZ-EDITOR-WINDOW — Riscontro positivo puntuale (STA-02).** AC-51, ricollaudo #1534. Su una copia didattica in bozza, aggiunto un quiz con una revisione di domanda e apertura alle 08:00, fine alle 10:00. Dopo salvataggio e ricarica entrambi i valori restano. Tentato fine alle 07:00 con apertura invariata: la nuova fine non persiste e dopo ricarica rimane 10:00. La bozza resta separata dalla versione pubblicata. Non provati azzeramento e passaggio della finestra nel frontend o un tentativo aperto.
+
+## Campi dell’editor al cambio tipo di lezione
+
+**QA-DOC-07441-EDITOR-TYPE-SWITCH — Riscontro positivo puntuale (DOC-06).** Ricollaudo #1530. Nell’editor nuova lezione in bozza, Video espone provider e durata; i controlli video spariscono e sono disabilitati passando a Testo e Audio. Il calendario resta visibile. Ritornando a Video riappare il valore sintetico inserito prima del cambio. Verificata anche la selezione Documento. Nessuna variazione al corso pubblicato o esecuzione dei media.
+
+## Preflight con anteprima incoerente
+
+**QA-AUT-07441-PUBLIC-PREVIEW-PREFLIGHT — Riscontro positivo puntuale (AUT-03).** AC-78/86, ricollaudo #1514. Nella bozza V2 di un corso pubblicato, una lezione di testo ha il flag anteprima attivo e la regola del corso Public lesson previews è impostata su No. Il preflight elenca la lezione per titolo e indica le due correzioni possibili. Dopo il tentativo di transizione la V2 resta in bozza. Spento il flag sulla lezione, il preflight non segnala più il conflitto; la bozza non è stata pubblicata. Esito limitato alla combinazione anteprima testuale.
+
+## Accettazione UI-24: editor docente a 390 px
+
+**QA-UI-07441-TEACHER-SELF-EDIT-FULL — Superato (UI-24).** AC-151. Joomla 6.2.2, Cassiopeia en-GB, candidata 0.74.41-dev. Con un wrapper Joomla nativo riservato, l’editor docente è stato aperto in un viewport effettivo di 390 px: documento largo 375 px, contenuto e form 343 px, nessun overflow orizzontale. Ritratto caricato, pulsanti Save e Cancel interamente visibili. Il titolare sintetico con Edit Own modifica la biografia dal frame, riceve Teacher profile saved. e alla riapertura dello stesso editor ritrova il valore salvato. Wrapper poi non pubblicato, permessi temporanei ripristinati, account disconnesso e bloccato. Completa QA-UI-07441-TEACHER-SELF-EDIT-PORTRAIT (foto, alt, feedback, testo semplice e assenza di modifica per ospite in Cassiopeia) e QA-UI-07438-TEACHER-SELF-EDIT (controllo del titolare sull’altro profilo, campi limitati, validazione titolo obbligatorio e annullamento).
