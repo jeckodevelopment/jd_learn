@@ -1,3 +1,7 @@
+## 0.74.43-dev — Diagnostica delle attività manuali
+
+- La diagnostica distingue un’attività in esecuzione manuale da una pianificazione sconosciuta, mantenendo visibili esito precedente e anomalie (#1584).
+
 ## 0.74.42-dev — Disinstallazione e reinstallazione
 
 - Corretto il ciclo di rimozione nativa del package: conservate categorie collegate, ACL, storico didattico, PDF protetti e loghi storici, senza ripetere le migrazioni di una precedente installazione alla reinstallazione della stessa build (#1577).

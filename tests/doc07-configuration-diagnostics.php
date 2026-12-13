@@ -29,6 +29,18 @@ $providers = array_map(
 );
 $result = ConfigurationDiagnostics::summarize($scheduler, $providers);
 $providerOffset = count($scheduler);
+$manual = ConfigurationDiagnostics::summarize(
+    [['label' => 'COM_JLMS_SCHEDULER_CERTIFICATES', 'state' => 'manual', 'duplicates' => false]],
+    []
+)[0];
+if (
+    $manual['stateKey'] !== 'COM_JLMS_SCHEDULER_HEALTH_MANUAL'
+    || $manual['severity'] !== 'ok'
+    || $manual['guidanceKey'] !== 'COM_JLMS_SCHEDULER_GUIDANCE_MANUAL'
+) {
+    throw new RuntimeException('An explicitly manual task must not be warned about an unknown schedule');
+}
+
 if ($result[$providerOffset]['labelKey'] !== 'COM_JLMS_PROVIDER_YOUTUBE') {
     throw new RuntimeException('SCR-16 lost a valid provider display label in the diagnostic chain');
 }
