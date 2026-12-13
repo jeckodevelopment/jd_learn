@@ -29,7 +29,7 @@ final class ConfigurationDiagnostics
             $duplicates = (bool) ($entry['duplicates'] ?? false);
             $severity = $duplicates || in_array($state, self::SCHEDULER_ERRORS, true)
                 ? 'error' : (in_array($state, self::SCHEDULER_WARNINGS, true) ? 'warning' : 'ok');
-            if ($state !== 'operational' && $severity === 'ok') {
+            if (!in_array($state, ['operational', 'manual'], true) && $severity === 'ok') {
                 $severity = 'warning';
             }
             $checks[] = [
@@ -632,6 +632,7 @@ final class ConfigurationDiagnostics
             'duplicates' => 'COM_JLMS_SCHEDULER_HEALTH_DUPLICATES',
             'failed' => 'COM_JLMS_SCHEDULER_HEALTH_FAILED',
             'overdue' => 'COM_JLMS_SCHEDULER_HEALTH_OVERDUE',
+            'manual' => 'COM_JLMS_SCHEDULER_HEALTH_MANUAL',
             'waiting' => 'COM_JLMS_SCHEDULER_HEALTH_WAITING',
             'operational' => 'COM_JLMS_SCHEDULER_HEALTH_OPERATIONAL',
             default => 'COM_JLMS_SCHEDULER_HEALTH_UNKNOWN',

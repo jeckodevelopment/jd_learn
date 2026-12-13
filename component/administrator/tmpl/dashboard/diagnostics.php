@@ -90,6 +90,7 @@ $schedulerHealthKeys = [
     'duplicates' => 'COM_JLMS_SCHEDULER_HEALTH_DUPLICATES',
     'failed' => 'COM_JLMS_SCHEDULER_HEALTH_FAILED',
     'overdue' => 'COM_JLMS_SCHEDULER_HEALTH_OVERDUE',
+    'manual' => 'COM_JLMS_SCHEDULER_HEALTH_MANUAL',
     'waiting' => 'COM_JLMS_SCHEDULER_HEALTH_WAITING',
     'operational' => 'COM_JLMS_SCHEDULER_HEALTH_OPERATIONAL',
     'unknown' => 'COM_JLMS_SCHEDULER_HEALTH_UNKNOWN',

@@ -75,6 +75,7 @@ final class SchedulerHealth
             'disabled' => 'COM_JLMS_SCHEDULER_GUIDANCE_DISABLED',
             'failed' => 'COM_JLMS_SCHEDULER_GUIDANCE_FAILED',
             'overdue' => 'COM_JLMS_SCHEDULER_GUIDANCE_OVERDUE',
+            'manual' => 'COM_JLMS_SCHEDULER_GUIDANCE_MANUAL',
             'waiting' => 'COM_JLMS_SCHEDULER_GUIDANCE_WAITING',
             'operational' => 'COM_JLMS_SCHEDULER_GUIDANCE_OPERATIONAL',
             default => 'COM_JLMS_SCHEDULER_GUIDANCE_UNKNOWN',
@@ -84,17 +85,26 @@ final class SchedulerHealth
     /** Validate basic JSON structure only; Joomla owns schedule semantics. */
     public static function validExecutionRules(string $rules): bool
     {
+        return self::executionRuleType($rules) !== null;
+    }
+
+    private static function executionRuleType(string $rules): ?string
+    {
         if (trim($rules) === '') {
-            return false;
+            return null;
         }
         try {
             $decoded = json_decode($rules, true, 32, JSON_THROW_ON_ERROR);
         } catch (\JsonException) {
-            return false;
+            return null;
         }
-        return is_array($decoded) && !array_is_list($decoded)
-            && is_string($decoded['rule-type'] ?? null)
-            && trim($decoded['rule-type']) !== '';
+        if (
+            !is_array($decoded) || array_is_list($decoded)
+            || !is_string($decoded['rule-type'] ?? null) || trim($decoded['rule-type']) === ''
+        ) {
+            return null;
+        }
+        return $decoded['rule-type'];
     }
 
     /**
@@ -109,14 +119,18 @@ final class SchedulerHealth
         $executions = $task ? (int) ($task->times_executed ?? 0) + (int) ($task->times_failed ?? 0) : 0;
 
         if ($task !== null) {
+            $ruleType = self::executionRuleType((string) ($task->execution_rules ?? ''));
             if ($duplicates) {
                 $state = 'duplicates';
             } elseif (!$pluginEnabled || (int) $task->state !== 1) {
                 $state = 'disabled';
-            } elseif (!self::validExecutionRules((string) ($task->execution_rules ?? ''))) {
+            } elseif ($ruleType === null) {
                 $state = 'invalid_rules';
             } elseif ($executions > 0 && (int) ($task->last_exit_code ?? 0) !== 0) {
                 $state = 'failed';
+            } elseif ($ruleType === 'manual') {
+                // Joomla intentionally omits next_execution for manual tasks.
+                $state = 'manual';
             } elseif ($next === '' || $next === '0000-00-00 00:00:00') {
                 $state = 'unknown';
             } else {
