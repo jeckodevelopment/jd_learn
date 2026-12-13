@@ -110,7 +110,10 @@ class Reconciliation(unittest.TestCase):
   self.check()
  def test_scr01_02_03_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
-  for requirement, expected in [('SCR-01', 6), ('SCR-02', 4), ('SCR-03', 5)]:
+  manual_cases = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
+  for requirement, expected, manual in [('SCR-01', 6, 'Parziale'),
+                                         ('SCR-02', 4, 'Superata'),
+                                         ('SCR-03', 5, 'Parziale')]:
    with self.subTest(requirement=requirement):
     units = inventory[requirement]
     row = next(r for r in self.rows if r['Requisito'] == requirement)
@@ -118,14 +121,21 @@ class Reconciliation(unittest.TestCase):
     self.assertTrue(all(unit['status'] == 'implemented' and unit['evidence'] for unit in units))
     self.assertEqual(row['Stato implementazione'], 'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-    self.assertEqual(row['Accettazione Joomla'], 'Parziale' if requirement in ('SCR-01', 'SCR-02', 'SCR-03') else 'Non eseguita')
+    self.assertEqual(row['Accettazione Joomla'], manual)
     if requirement == 'SCR-01':
      self.assertIn('QA-SCR-07418-CATALOG-PAGINATION', row['Evidenza accettazione Joomla'])
     if requirement == 'SCR-02':
      self.assertIn('QA-SCR-07418-CATEGORY-HIERARCHY', row['Evidenza accettazione Joomla'])
+     self.assertIn('QA-SCR-07418-CATEGORY-REASSIGN', row['Evidenza accettazione Joomla'])
+     acceptance = self.evidence['full_requirement_acceptance'][requirement]
+     self.assertEqual(acceptance['evidence_case'], 'QA-SCR-07441-CATEGORY-ACCESS-DELEGATION-FULL')
+     self.assertEqual(set(acceptance['criteria']), {unit['id'] for unit in units})
+     case = next(item for item in manual_cases if item['id'] == acceptance['evidence_case'])
+     self.assertEqual(case['requirement_ids'], [requirement])
+     self.assertEqual((case['result'], case['scope']), ('passed', 'full'))
     if requirement == 'SCR-03':
      self.assertIn('QA-SCR-07418-COURSE-PRESENTATION', row['Evidenza accettazione Joomla'])
-    self.assertEqual(row['Criteri completi superati'], 'No')
+    self.assertEqual(row['Criteri completi superati'], 'Sì' if manual == 'Superata' else 'No')
   self.check()
  def test_scr05_07_13_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
