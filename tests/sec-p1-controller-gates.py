@@ -78,7 +78,7 @@ PUBLIC_METHODS = {
         "CourseController.php": {"execute", "loadhistory", "trash", "restore", "purge"},
         "LessonController.php": {"execute", "metadata", "move", "duplicate", "save", "delete", "reorder"},
         "CoursesController.php": {"execute", "programme"},
-        "TeacherController.php": {"execute", "trash", "restore", "publish", "unpublish", "purge"},
+        "TeacherController.php": {"execute", "loadhistory", "trash", "restore", "publish", "unpublish", "purge"},
         "PathwayController.php": {"execute", "trash", "restore", "archive", "publish", "unpublish", "purge"},
         "QuiztimeController.php": {"execute", "save"},
         "MaterialController.php": {"execute", "upload", "reuse", "save", "delete", "scan", "download", "preview"},
@@ -190,11 +190,13 @@ assert "static::class === self::class" in enrollment_dispatch
 check_dispatch_inventory(SITE, PUBLIC_METHODS["site"], WRITE_SITE, DELEGATE_SITE)
 check_dispatch_inventory(ADMIN, PUBLIC_METHODS["administrator"], WRITE_ADMIN, DELEGATE_ADMIN)
 # Joomla's native history modal supplies the token in its GET URL.
-course_history = (ADMIN / "CourseController.php").read_text(encoding="utf-8").split(
-    "public function loadhistory(", 1
-)[1].split("private function requireFormPost(", 1)[0]
-assert course_history.index("checkToken('get', false)") < course_history.index("allowEdit(")
-assert course_history.index("allowEdit(") < course_history.index("$model->loadHistory(")
+for name in ("CourseController.php", "TeacherController.php"):
+    history = (ADMIN / name).read_text(encoding="utf-8").split(
+        "public function loadhistory(", 1
+    )[1].split("private function ", 1)[0]
+    assert history.index("getMethod()") < history.index("checkToken('get', false)")
+    assert history.index("checkToken('get', false)") < history.index("allowEdit(")
+    assert history.index("allowEdit(") < history.index("$model->loadHistory(")
 category_dispatch = (ADMIN / "CategoryreassignmentController.php").read_text(encoding="utf-8")
 assert "strtolower((string) $task) !== 'reassign'" in category_dispatch
 print("SEC-P1 fail-closed dispatch: public methods and task allowlists reviewed for all "

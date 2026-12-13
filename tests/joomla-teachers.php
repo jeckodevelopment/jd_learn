@@ -1096,6 +1096,7 @@ teacherExpect($teacherModel->save(array_replace($teacherBase, [
     'id' => $public,
     'revision' => $publicRevision,
     'title' => 'Original public teacher',
+    'bio' => '<p>Earlier teacher biography</p>',
     'tags' => [$tagId],
 ])), 'CORE-16: assigned teacher snapshot captures native tags');
 $teacherHistoryId = (int) $db->setQuery(
@@ -1115,6 +1116,7 @@ teacherExpect($teacherModel->save(array_replace($teacherBase, [
     'id' => $public,
     'revision' => $publicRevision,
     'title' => 'Changed public teacher',
+    'bio' => '<p>Newer teacher biography</p>',
     'tags' => [],
 ])), 'CORE-16: teacher edit records removal of native tags');
 $latestTeacherHistory = json_decode((string) $db->setQuery(
@@ -1126,17 +1128,54 @@ teacherExpect(
     ($latestTeacherHistory['tags'] ?? null) === [],
     'CORE-16: teacher history distinguishes an empty tag set from missing data'
 );
-teacherExpect(
-    (bool) $teacherModel->loadHistory($teacherHistoryId),
-    'CORE-16: teacher history restore succeeds'
+// Joomla Content History builds a native tokenised GET for teacher.loadhistory.
+$teacherHistoryInput = $app->getInput();
+$teacherHistoryInput->get->set('version_id', $teacherHistoryId);
+$teacherHistoryInput->get->set(Session::getFormToken(), '1');
+$teacherHistoryController = $component->getMVCFactory()->createController(
+    'Teacher',
+    'Administrator',
+    ['option' => 'com_jlms'],
+    $app,
+    $teacherHistoryInput
 );
-$restoredTeacher = $db->setQuery('SELECT title FROM #__jlms_teachers WHERE id=' . $public)->loadObject();
+$teacherHistoryRedirect = new \ReflectionProperty($teacherHistoryController, 'redirect');
+$teacherHistoryInput->server->set('REQUEST_METHOD', 'POST');
+$teacherHistoryPostDenied = false;
+try {
+    $teacherHistoryController->execute('loadhistory');
+} catch (\RuntimeException $error) {
+    $teacherHistoryPostDenied = $error->getCode() === 405
+        && $error->getMessage() === 'COM_JLMS_METHOD_NOT_ALLOWED';
+} finally {
+    $teacherHistoryInput->server->set('REQUEST_METHOD', 'GET');
+}
+teacherExpect($teacherHistoryPostDenied, 'CORE-16: the native restore action refuses POST');
+teacherExpect(
+    $teacherHistoryController->execute('loadhistory') === true,
+    'CORE-16: native teacher history restore action succeeds'
+);
+$teacherRedirectUrl = $teacherHistoryRedirect->getValue($teacherHistoryController);
+parse_str((string) parse_url($teacherRedirectUrl, PHP_URL_QUERY), $teacherRedirect);
+teacherExpect(
+    ($teacherRedirect['view'] ?? null) === 'teacher' && ($teacherRedirect['layout'] ?? null) === 'edit'
+        && (int) ($teacherRedirect['id'] ?? 0) === $public,
+    'CORE-16: restore returns to the same teacher edit layout'
+);
+$teacherHistoryInput->get->set('version_id', 0);
+teacherExpect(
+    $teacherHistoryController->execute('loadhistory') === false
+        && str_contains($teacherHistoryRedirect->getValue($teacherHistoryController), 'view=teachers'),
+    'CORE-16: a missing history revision redirects to the teacher list'
+);
+$restoredTeacher = $db->setQuery('SELECT title,bio FROM #__jlms_teachers WHERE id=' . $public)->loadObject();
 $restoredTeacherTags = array_map('intval', $db->setQuery(
     $db->createQuery()->select('tag_id')->from('#__contentitem_tag_map')
         ->where('type_alias=' . $db->quote('com_jlms.teacher'))->where('content_item_id=' . $public)
 )->loadColumn());
 teacherExpect(
     $restoredTeacher && $restoredTeacher->title === 'Original public teacher'
+        && str_contains($restoredTeacher->bio, 'Earlier teacher biography')
         && $restoredTeacherTags === [$tagId],
     'CORE-16: restore reinstates teacher fields and native Joomla tags'
 );

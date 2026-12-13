@@ -1,3 +1,7 @@
+## 0.74.45-dev — Ripristino nativo dello storico docente
+
+- Il comando nativo Joomla Versioni ripristina la revisione editoriale del docente e torna alla stessa scheda, conservando accessi e versioni dei corsi. (#1567).
+
 ## 0.74.44-dev — Preflight coerente per le lezioni video
 
 - Il programma della bozza usa le impostazioni del video salvate per verificare la pubblicabilità. La tracciabilità richiesta per il completamento automatico non blocca un video configurato per completamento manuale o sola consultazione.
