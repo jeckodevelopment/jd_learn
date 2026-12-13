@@ -1,3 +1,7 @@
+## 0.74.47-dev — Fine formativa e nuove ammissioni
+
+- Dopo la fine della finestra didattica editoriale non si possono creare nuove iscrizioni o richieste; restano immutate pubblicazione, edizioni assegnate, ammissioni storiche e attestati. (#1588).
+
 ## 0.74.46-dev — Messaggi distinti per la riproduzione esterna
 
 - L’aula e l’anteprima distinguono il blocco deciso dal sito dal consenso mancante, senza cambiare autorizzazioni, policy o caricamento. (#1586).

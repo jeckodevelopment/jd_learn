@@ -452,8 +452,9 @@ final class CatalogService
             ->bind(':windowCourse', $id, ParameterType::INTEGER)
                 ->bind(':windowVersion', $version, ParameterType::INTEGER);
         $edition = $this->db->setQuery($q)->loadObject();
+        $now = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
         $startWindow = $edition && $edition->status === 'open' && CourseSchedule::within($edition
-            ->starts_at, $edition->ends_at);
+            ->starts_at, $edition->ends_at, $now) && CourseSchedule::within(null, $calendar['ends_at'] ?? null, $now);
         $completion = ['mode' => $rules['mode'], 'policy' => $rules['completion_policy'], 'certificate_planned'
             => $rules['mode'] === 'learning' && $rules['certificate_enabled'], 'video_threshold_basis_points'
                 => $rules['video_threshold_basis_points'], 'sequence_mode' => $rules['sequence_mode'],
