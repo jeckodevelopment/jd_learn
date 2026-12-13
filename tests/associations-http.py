@@ -223,8 +223,22 @@ try:
     login = next(f for f in Page(html).forms if 'username' in f['fields'])
     data = login['fields'] | {'username':'cioperator','passwd':'Ci-only-Long-Password-2026'}
     with http.open(urljoin(url, login['action']), data=urlencode(data).encode(), timeout=20) as response: response.read()
+    native_workflow = '/administrator/index.php?option=com_workflow&extension=com_jlms.course'
+    workflow_id = str(fixture['workflow'])
+    _, stages = get(native_workflow + '&view=stages&workflow_id=' + workflow_id)
+    expect('In review' in stages and 'COM_JLMS_IN_REVIEW' not in stages,
+           'Native Joomla stage list loads the JD Learn backend language')
+    _, transitions = get(native_workflow + '&view=transitions&workflow_id=' + workflow_id)
+    expect('Send new course for review' in transitions and 'COM_JLMS_SUBMIT_REVIEW_DRAFT' not in transitions,
+           'Native Joomla transition list renders the translated stored keys')
     _, html = get('/administrator/index.php?option=com_associations&view=associations&itemtype=com_jlms.course&language=en-GB')
     expect('association-en' in html and 'association-it' in html, 'Core associations manager must list courses with mapped access/category fields')
+    _, side_by_side = get(
+        '/administrator/index.php?option=com_associations&view=association&layout=edit&task=association.edit'
+        '&itemtype=com_jlms.course&id=' + str(fixture['en'])
+    )
+    expect('reference-association' in side_by_side and 'target-association' in side_by_side,
+           'Native association manager opens the paired editors for a published course')
     _, html = get('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(fixture['other_en']))
     expect('id="jlms-course-associations"' in html and 'jform[associations][it-IT]' in html, 'Native course editor association controls missing')
     editor = next(f for f in Page(html).forms if 'jform[revision]' in f['fields'])

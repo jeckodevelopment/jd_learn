@@ -56,7 +56,7 @@ for relative, (class_name, events) in EXPECTED.items():
         "jlmsvideo/youtube": {"getSubscribedEvents", "registerProviders"},
         "privacy/jdlearn": {"getSubscribedEvents", "onPrivacyCollectAdminCapabilities",
                              "onPrivacyExportRequest", "onPrivacyCanRemoveData", "onPrivacyRemoveData"},
-        "system/jlmsmenu": {"getSubscribedEvents", "redirectFieldsContextSwitch", "filterAdministratorMenu",
+        "system/jlmsmenu": {"getSubscribedEvents", "prepareNativeAdministratorRoute", "filterAdministratorMenu",
                             "guardCategoryModelDeletion", "guardCategoryTableDeletion", "excludeJdLearnPageCache"},
         "task/jlms": {"getSubscribedEvents"},
         "user/jdlearnconsent": {"getSubscribedEvents", "onContentPrepareForm", "onUserAfterSave"},
