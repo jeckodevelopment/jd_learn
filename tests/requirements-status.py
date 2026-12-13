@@ -105,7 +105,12 @@ class Reconciliation(unittest.TestCase):
     self.assertTrue(all(unit['status'] == 'implemented' and unit['evidence'] for unit in units))
     self.assertEqual(row['Stato implementazione'], 'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-    self.assertEqual(row['Accettazione Joomla'], 'Non eseguita')
+    self.assertEqual(row['Accettazione Joomla'], 'Parziale' if requirement == 'PRO-05' else 'Non eseguita')
+    if requirement == 'PRO-05':
+     manual = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
+     partial = next(case for case in manual if case['id'] == 'QA-VIDEO-07444-TRACKED-BLOCKED-NO-MANUAL-CREDIT')
+     self.assertIn(requirement, partial['requirement_ids'])
+     self.assertEqual((partial['result'], partial['scope']), ('passed', 'partial'))
     self.assertEqual(row['Criteri completi superati'], 'No')
   self.check()
  def test_scr01_02_03_software_closure_preserves_manual_results(self):
