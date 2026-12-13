@@ -1,6 +1,6 @@
 # Riconciliazione asse implementativo — 13 dicembre 2026
 
-Baseline sorgente `b76a6cd7562b6c22bc61aff9391c2c61623a7dc9`; nessuna modifica al runtime, alla versione, ai gate di rilascio o agli esiti del collaudo.
+Baseline sorgente `f1f2a80b004bb8b1fbda0296a7487d8159e81b51` (aggiornamento dei verbali QA #1537 preservato); nessuna modifica al runtime, alla versione, ai gate di rilascio o agli esiti del collaudo.
 
 ## Decisioni sui due criteri software
 
@@ -41,6 +41,6 @@ I seguenti 22 criteri mantengono lo stato di audit (`missing` o `unverifiable`),
 - Sviluppo software: 100.00% (811/811 criteri; 234 requisiti).
 - Audit complessivo storico a pari peso per requisito: 97.33%.
 - Gate pendenti: 22 (17 non verificabili, 5 mancanti).
-- Collaudo Joomla: 52.14% con esito registrato, 16.24% superato integralmente. Invariato.
+- Collaudo Joomla: 52.56% con esito registrato, 16.24% superato integralmente. Invariato.
 
 Il 100% non equivale a zero bug, accettazione della candidata o autorizzazione alla pubblicazione. Le issue di stabilizzazione e i collaudi restano aperti secondo gli esiti effettivi.
