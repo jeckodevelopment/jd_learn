@@ -79,6 +79,7 @@ final class CurriculumModel extends FormModel
                 $app->getIdentity(),
                 $app->getInput()->getInt('id', 0),
                 $app->getInput()->getInt('version_id', 0),
+                withDraftPublicationSources: true,
             );
         } catch (\DomainException $error) {
             $code = $error->getMessage() === 'JERROR_ALERTNOAUTHOR' ? 403 : 404;

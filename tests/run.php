@@ -629,6 +629,7 @@ expect(
 // authoritative publication, without confusing captions with tracking.
 $trackedLesson = [(object) ['id' => 317, 'module_id' => 3, 'required' => 1,
     'kind' => 'video', 'provider_key' => 'vimeo', 'duration_ms' => 60000,
+    'completion_rule' => 'video_coverage',
     'params_json' => '{"video_duration_confirmed":true,"video_transcript":"Dialogue"}']];
 $trackedCourse = $readinessCourse('<p>Course description</p>', 'Summary', 'images/course.png');
 $trackedModules = [(object) ['id' => 3]];
@@ -655,6 +656,28 @@ expect(
 expect(
     in_array('COM_JLMS_READINESS_REMOTE_CAPTIONS_UNVERIFIED', $untrackable['warnings'], true),
     'provider captions remain independent from tracking capability'
+);
+$manualLesson = clone $trackedLesson[0];
+$manualLesson->completion_rule = 'manual';
+$manualWithChecks = static fn(array $checks): array =>
+    \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::inspect(
+        $trackedCourse,
+        $trackedModules,
+        [$manualLesson],
+        [],
+        false,
+        [],
+        [317 => $checks]
+    );
+$manual = $manualWithChecks(['configured' => true, 'trackable' => false]);
+expect(
+    !in_array('COM_JLMS_PUBLICATION_UNSUPPORTED', $manual['blockers'], true),
+    'manual learning completion does not require tracking capabilities'
+);
+$manualUnconfigured = $manualWithChecks(['configured' => false, 'trackable' => false]);
+expect(
+    in_array('COM_JLMS_VIDEO_EDITOR_CONFIG_REQUIRED', $manualUnconfigured['blockers'], true),
+    'manual completion still requires a configured provider'
 );
 $trackable = $capabilityCheck(['configured' => true, 'trackable' => true]);
 expect(
@@ -689,6 +712,7 @@ foreach (['youtube', 'vimeo', 'cloudflarestream', 'html5'] as $providerKey) {
             [(object) ['id' => $lessonId, 'module_id' => 3,
                 'required' => $mode === 'consultation' ? 0 : 1,
                 'kind' => 'video', 'provider_key' => $providerKey,
+                'completion_rule' => 'video_coverage',
                 'duration_ms' => 60000,
                 'params_json' => '{"video_duration_confirmed":true,"video_transcript":"<p>Transcript</p>"}']],
             [],

@@ -173,7 +173,10 @@ final class PublicationReadiness
                 if (is_array($providerCheck)) {
                     if (($providerCheck["configured"] ?? false) !== true) {
                         $blockers[] = "COM_JLMS_VIDEO_EDITOR_CONFIG_REQUIRED";
-                    } elseif (!$consultation && ($providerCheck["trackable"] ?? false) !== true) {
+                    } elseif (
+                        !$consultation && ($lesson->completion_rule ?? "") === "video_coverage"
+                        && ($providerCheck["trackable"] ?? false) !== true
+                    ) {
                         $blockers[] = "COM_JLMS_PUBLICATION_UNSUPPORTED";
                     }
                 }
