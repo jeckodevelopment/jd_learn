@@ -20,6 +20,11 @@ final class TeacherController extends \Joomla\CMS\MVC\Controller\FormController
         return parent::execute($task);
     }
 
+    protected function setSaveSuccessMessage($recordId): void
+    {
+        $this->setMessage(\Joomla\CMS\Language\Text::_('COM_JLMS_TEACHER_PROFILE_SAVED'));
+    }
+
     private function requireFormPost(): void
     {
         if (strtoupper($this->input->getMethod()) !== 'POST') {

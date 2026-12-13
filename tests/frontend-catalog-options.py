@@ -309,3 +309,11 @@ assert "(string) $menu->title" in view
 assert 'aspect-ratio: 16 / 9' in css
 assert '.jlms-course-card__action' in css and 'margin-block-start: auto' in css
 assert 'jlms-teacher-avatar--fallback' in template
+
+# #1487: Joomla SEF may encode Itemid only in the action path. Use the
+# verified active catalogue menu for both Get submission and Clear filters.
+assert "$this->catalogMenuId = (int) $menu->id" in view
+assert "'&Itemid=' . $this->catalogMenuId" in layout
+assert '$filterMenuId = $this->catalogMenuId' in layout
+assert 'name="Itemid" value="<?= $filterMenuId ?>"' in layout
+assert 'href="<?= $filterAction ?>"' in layout.split('id="jlms-catalog-clear-filters"', 1)[1]

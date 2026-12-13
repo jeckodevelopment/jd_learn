@@ -448,6 +448,52 @@ presentationExpect(
     "public completion projection includes no private grading information",
 );
 
+$projection = new CatalogService($db);
+presentationExpect($completion["required_video_thresholds"] === [], "Text has no required video threshold");
+$publicLesson = $outline["lessons"][$module][0];
+$lessonId = (int) $publicLesson->id;
+$originalLesson = $db->setQuery(
+    "SELECT id,kind,required,completion_rule,params_json,publish_up FROM #__jlms_lessons WHERE id=" . $lessonId
+)->loadObject();
+try {
+    // Change normal metadata values on the disposable projection fixture only.
+    $video = clone $originalLesson;
+    $video->kind = "video";
+    $video->required = 0;
+    $video->completion_rule = "video_coverage";
+    $video->params_json = '{"video_threshold_basis_points":8250,"other_setting":"PRIVATE_VIDEO_METADATA"}';
+    $db->updateObject("#__jlms_lessons", $video, "id");
+    $details = $projection->outline($guest, "en-GB", $course);
+    presentationExpect($details["completion"]["required_video_thresholds"] === [], "Optional video has no threshold");
+    $video->required = 1;
+    $video->completion_rule = "manual";
+    $db->updateObject("#__jlms_lessons", $video, "id");
+    $details = $projection->outline($guest, "en-GB", $course);
+    presentationExpect($details["completion"]["required_video_thresholds"] === [], "Manual video has no threshold");
+    $video->completion_rule = "video_coverage";
+    $db->updateObject("#__jlms_lessons", $video, "id");
+    $details = $projection->outline($guest, "en-GB", $course);
+    presentationExpect(
+        $details["completion"]["required_video_thresholds"] === [8250]
+            && !str_contains(json_encode($details), "PRIVATE_VIDEO_METADATA"),
+        "Required tracked video projects only its effective threshold"
+    );
+    $video->params_json = '{}';
+    $db->updateObject("#__jlms_lessons", $video, "id");
+    $details = $projection->outline($guest, "en-GB", $course);
+    presentationExpect(
+        $details["completion"]["required_video_thresholds"] === [$completion["video_threshold_basis_points"]],
+        "Required tracked video inherits the default of its published version"
+    );
+    $video->publish_up = "2099-01-01 00:00:00";
+    $db->updateObject("#__jlms_lessons", $video, "id");
+    $details = $projection->outline($guest, "en-GB", $course);
+    presentationExpect($details["completion"]["required_video_thresholds"] === [], "Upcoming video remains unadvertised");
+} finally {
+    $db->updateObject("#__jlms_lessons", $originalLesson, "id");
+}
+
+
 presentationExpect(
     $outline["presentation"]["objectives"] === "Latest objectives before publication",
     "Publication freezes the latest presentation, not the initial draft copy",

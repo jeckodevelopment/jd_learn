@@ -79,10 +79,15 @@ $sequenceLabel = !empty($completionDetails) && $completionDetails['sequence_mode
 $certificateLabel = !empty($completionDetails) && $completionDetails['certificate_planned']
     ? 'COM_JLMS_COURSE_CERTIFICATE_PLANNED'
     : 'COM_JLMS_COURSE_CERTIFICATE_NOT_PLANNED';
-$completionThreshold = empty($completionDetails)
-    ? 0
-    : TeachingRules::percent((int) $completionDetails['video_threshold_basis_points']);
-$completionVideoLabel = Text::sprintf('COM_JLMS_COURSE_COMPLETION_VIDEO_THRESHOLD', $completionThreshold);
+$completionThresholds = $completionDetails['required_video_thresholds'] ?? [];
+$completionVideoLabel = match (count($completionThresholds)) {
+    0 => '',
+    1 => Text::sprintf(
+        'COM_JLMS_COURSE_COMPLETION_VIDEO_THRESHOLD',
+        TeachingRules::percent((int) $completionThresholds[0])
+    ),
+    default => Text::_('COM_JLMS_COURSE_COMPLETION_VIDEO_THRESHOLDS_VARY'),
+};
 foreach ([1, 2, 3] as $position) {
     $fieldOutput[$position] =
         \Joomla\Component\Fields\Administrator\Helper\FieldsHelper::render('com_jlms.course', 'fields.render', [
@@ -230,7 +235,9 @@ if ($teacherImage !== '') : ?>
         <?php else : ?>
    <p id="jlms-course-completion-policy"><?= Text::_('COM_JLMS_COURSE_COMPLETION_ALL_REQUIRED') ?></p>
    <p id="jlms-course-completion-sequence"><?= Text::_($sequenceLabel) ?></p>
+            <?php if ($completionVideoLabel !== '') : ?>
    <p id="jlms-course-completion-video"><?= $completionVideoLabel ?></p>
+            <?php endif; ?>
    <p id="jlms-course-completion-certificate"><?= Text::_($certificateLabel) ?></p>
             <?php if ($completion['certificate_planned']) :
                 ?>

@@ -17,6 +17,24 @@ $materialRegions = [
 ];
 $inlineMimeTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
 $orderedLessons = array_values($item['outline']);
+$availableLessons = [];
+foreach ($orderedLessons as $outlineEntry) {
+    if ($outlineEntry->schedule_state === 'available' && empty($outlineEntry->prerequisite_blocked)) {
+        $availableLessons[(int) $outlineEntry->id] = $outlineEntry;
+    }
+}
+$prerequisiteLink = static function (object $blocked) use ($availableLessons, $item): string {
+    $required = $availableLessons[(int) ($blocked->blocked_by_id ?? 0)] ?? null;
+    if ($required === null) {
+        return '';
+    }
+    $url = Route::_('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id']
+        . '&lesson_id=' . (int) $required->id);
+    $label = Text::sprintf('COM_JLMS_OPEN_PREREQUISITE', (string) $required->title);
+
+    return '<a data-jlms-prerequisite-link href="' . $url . '">'
+        . htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>';
+};
 $previousLesson = null;
 $nextLesson = null;
 // Navigation is strictly editorial and does not mutate learning progress.
@@ -125,7 +143,7 @@ foreach ($item['outline'] as $entry) {
         <?php elseif ($entry->schedule_state === 'closed') : ?>
             <?= Text::_('COM_JLMS_LESSON_CLOSED') ?>
         <?php elseif (!empty($entry->prerequisite_blocked)) : ?>
-            <?= Text::_('COM_JLMS_PREREQUISITES_INCOMPLETE') ?>
+            <?= Text::_('COM_JLMS_PREREQUISITES_INCOMPLETE') ?> <?= $prerequisiteLink($entry) ?>
         <?php else : ?>
             <?= Text::_($entryProgressKey) ?>
         <?php endif; ?>
@@ -154,9 +172,7 @@ foreach ($item['outline'] as $entry) {
   <?php elseif (!empty($selected->prerequisite_blocked)) : ?>
   <div id="jlms-lesson-prerequisite-notice" class="alert alert-info" role="status">
    <p><?= Text::_('COM_JLMS_PREREQUISITES_INCOMPLETE') ?></p>
-   <a href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id'] .
-    '&lesson_id=' . (int) $selected->blocked_by_id) ?>"><?=
-        $this->escape($selected->blocked_by_title) ?></a>
+   <?= $prerequisiteLink($selected) ?>
   </div>
   <?php else : ?>
   <div id="jlms-lesson-body"><?= $selected->body /* HTML cleaned by the server-side core InputFilter. */ ?></div>
@@ -344,11 +360,11 @@ foreach ($item['outline'] as $entry) {
         <?php if ($adjacent !== null) :
             $label = Text::_($direction === 'previous' ? 'COM_JLMS_PREVIOUS_LESSON' : 'COM_JLMS_NEXT_LESSON');
             $available = $adjacent->schedule_state === 'available' && empty($adjacent->prerequisite_blocked);
-            $adjacentReasonKey = !empty($adjacent->prerequisite_blocked)
-                ? 'COM_JLMS_PREREQUISITES_INCOMPLETE'
-                : ($adjacent->schedule_state === 'closed'
-                    ? 'COM_JLMS_LESSON_CLOSED'
-                    : 'COM_JLMS_LESSON_NOT_YET_AVAILABLE');
+            $adjacentReasonKey = match ($adjacent->schedule_state) {
+                'available' => 'COM_JLMS_PREREQUISITES_INCOMPLETE',
+                'closed' => 'COM_JLMS_LESSON_CLOSED',
+                default => 'COM_JLMS_LESSON_NOT_YET_AVAILABLE',
+            };
             ?>
             <?php if ($available) : ?>
        <a class="jlms-lesson-navigation__link"
@@ -365,6 +381,7 @@ foreach ($item['outline'] as $entry) {
         <span class="jlms-lesson-navigation__reason"><?=
              Text::_($adjacentReasonKey) ?></span>
        </span>
+       <?= $adjacent->schedule_state === 'available' ? $prerequisiteLink($adjacent) : '' ?>
             <?php endif; ?>
         <?php endif; ?>
     </div>

@@ -72,12 +72,21 @@ try:
  form=next(f for f in Page(html).forms if 'jform[bio]' in f['fields'])
  expect('jform[catid]' not in form['fields'] and 'jform[user_id]' not in form['fields'],'Own profile editor hides category and protected account binding')
  expect('jlms-teacher-edit__preview' in html and 'value="teacher.cancel"' in html,'Visual-07 preview and native cancel')
+
+ expect(all(label in html for label in ('Teacher photo', 'Alternative text', 'Decorative image', 'Full public address')),
+  'Own-profile form translates image and website fields in English')
  fields=dict(form['fields']);fields.update({'task':'teacher.save','jform[bio]':'Pending profile correction','jform[website]':'javascript:alert(1)'})
  url,html=request(urljoin(url,form['action']),fields)
  form=next(f for f in Page(html).forms if 'jform[bio]' in f['fields'])
  expect(form['fields']['jform[bio]']=='Pending profile correction','Rejected profile changes preserve the input for correction')
- fields=dict(form['fields']);fields.update({'task':'teacher.save','jform[website]':'','jform[bio]':'Profile edited from the public page','jform[com_fields][teaching-contact]':'frontend@example.invalid'})
+ fields=dict(form['fields']);fields.update({'task':'teacher.save','jform[website]':'','jform[bio]':'Profile <em>edited</em> from the public page\nSecond biography line.','jform[com_fields][teaching-contact]':'frontend@example.invalid'})
  _,html=request(urljoin(url,form['action']),fields)
  expect('Profile edited from the public page' in html and 'frontend@example.invalid' in html,'Linked teacher saves their profile and native field from the frontend: '+re.sub(r'\s+',' ',re.sub(r'<[^>]*>',' ',html))[:10000])
+ expect('Teacher profile saved.' in html and 'Course saved.' not in html, 'Save confirms teacher profile, not course')
+ expect('<em>edited</em>' not in html and 'Second biography line.' in html, 'Biography is rendered as plain text with lines')
+ _,html=request(link)
+ saved=next(f for f in Page(html).forms if 'jform[bio]' in f['fields'])
+ expect(saved['fields']['jform[bio]'].strip()=='Profile edited from the public page\nSecond biography line.',
+  'Reopened teacher editor retains newline but not the original markup')
  print(json.dumps({'editorial_http_checks':checks,'status':'passed'}))
 finally:server.terminate();server.wait(timeout=5)

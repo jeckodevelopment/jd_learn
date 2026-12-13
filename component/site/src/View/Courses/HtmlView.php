@@ -44,6 +44,7 @@ final class HtmlView extends BaseHtmlView
     public string $pageHeading = '';
     public string $catalogIntro = '';
     public bool $filtersActive = false;
+    public int $catalogMenuId = 0;
 
     public function display($tpl = null)
     {
@@ -113,6 +114,7 @@ final class HtmlView extends BaseHtmlView
             $menu && ($menu->query['option'] ?? '') === 'com_jlms'
             && ($menu->query['view'] ?? '') === 'courses'
         ) {
+            $this->catalogMenuId = (int) $menu->id;
             $menuParams = $menu->getParams();
             $intro = $menuParams->get('catalog_intro', '');
             if (is_string($intro) && $intro !== '' && strlen($intro) <= 65535) {

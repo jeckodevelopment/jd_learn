@@ -379,10 +379,20 @@ final class CatalogService
                 ->order('ordering, id');
         $modules = $this->db->setQuery($q, 0, 1000)->loadObjectList('id');
         $q = $this->db->createQuery()->select(('id, module_id, title, kind, required, preview, publish_up, '
-            . 'publish_down, release_after_days'))->from('#__jlms_lessons')
+            . 'publish_down, release_after_days, completion_rule, '
+            . "CASE WHEN kind = 'video' AND required = 1 AND completion_rule = 'video_coverage' "
+            . 'AND JSON_VALID(params_json) THEN '
+            . "JSON_EXTRACT(params_json, '$.video_threshold_basis_points') ELSE NULL END AS coverage_threshold"))
+            ->from('#__jlms_lessons')
             ->where('course_version_id = :version')->bind(':version', $version, ParameterType::INTEGER)
                 ->order('ordering, id');
-        return [$modules, $this->db->setQuery($q, 0, 5000)->loadObjectList()];
+        $lessons = $this->db->setQuery($q, 0, 5000)->loadObjectList();
+        foreach ($lessons as $lesson) {
+            // Project the numeric override only; the lesson parameter document never enters the public cache.
+            $override = json_decode((string) $lesson->coverage_threshold, true, 16);
+            $lesson->coverage_threshold = is_int($override) && $override > 0 && $override <= 10000 ? $override : null;
+        }
+        return [$modules, $lessons];
     }
 
     public function outline(User $actor, string $language, int $id): array
@@ -402,6 +412,7 @@ final class CatalogService
             $load
         ) ?? $load();
         $grouped = [];
+        $requiredVideoThresholds = [];
         foreach ($lessons as $lesson) {
             // Only publishable programme metadata may appear to anonymous visitors.
             // Publication windows and enrollment-relative releases are server-authoritative.
@@ -417,6 +428,13 @@ final class CatalogService
             }
             if (!$publishable) {
                 continue;
+            }
+            if (
+                isset($modules[(int) $lesson->module_id]) && $lesson->kind === 'video' && (int) $lesson->required === 1
+                && $lesson->completion_rule === 'video_coverage'
+            ) {
+                $threshold = $lesson->coverage_threshold ?? $rules['video_threshold_basis_points'];
+                $requiredVideoThresholds[$threshold] = $threshold;
             }
             $grouped[(int) $lesson->module_id][] = $lesson;
         }
@@ -438,7 +456,8 @@ final class CatalogService
             ->starts_at, $edition->ends_at);
         $completion = ['mode' => $rules['mode'], 'policy' => $rules['completion_policy'], 'certificate_planned'
             => $rules['mode'] === 'learning' && $rules['certificate_enabled'], 'video_threshold_basis_points'
-                => $rules['video_threshold_basis_points'], 'sequence_mode' => $rules['sequence_mode']];
+                => $rules['video_threshold_basis_points'], 'sequence_mode' => $rules['sequence_mode'],
+            'required_video_thresholds' => array_values($requiredVideoThresholds)];
         return ['course' => $course, 'modules' => $modules, 'lessons' => $grouped, 'completion'
             => $completion, 'public_previews' => $rules['public_previews'], 'presentation'
                 => $presentation, 'teachers' => $teachers, 'calendar' => $calendar, 'start_window_open'
