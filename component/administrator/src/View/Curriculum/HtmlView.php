@@ -10,6 +10,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Router\Route;
 use Jlms\Component\Jlms\Administrator\Application\CourseSchedule;
+use Jlms\Component\Jlms\Administrator\Application\CourseVersionCopy;
 use Jlms\Component\Jlms\Administrator\Application\VideoPoster;
 use Jlms\Component\Jlms\Administrator\Domain\LessonAvailability;
 use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
@@ -26,6 +27,8 @@ final class HtmlView extends BaseHtmlView
     public bool $editable = false;
     public bool $canDuplicateCourse = false;
     public bool $canRestoreProgramme = false;
+    public bool $canOpenWorkingCopy = false;
+    public bool $workingCopyPermissionRequired = false;
     public bool $canDelete = false;
     public array $transitions = [];
     public string $publicationNotice = '';
@@ -63,6 +66,20 @@ final class HtmlView extends BaseHtmlView
         $locked = ($course->checked_out && (int) $course->checked_out !== (int) $actor->id);
         $locked = $locked || ($version && $version->checked_out && (int) $version->checked_out !== (int) $actor->id);
         $this->editable = $version && $version->status === 'draft' && !$locked && !$this->inReview;
+        if (
+            $version && $version->status === 'published' && (int) $course->current_version_id === (int) $version->id
+            && !$locked && !$this->inReview
+        ) {
+            $hasDraft = in_array('draft', array_column($this->outline['versions'], 'status'), true);
+            $db = Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class);
+            // Returning an existing draft copies nothing. Only a new copy needs content-specific permissions.
+            $this->canOpenWorkingCopy = $hasDraft || (new CourseVersionCopy($db))->canCopyCourseContent(
+                $actor,
+                (int) $course->id,
+                (int) $version->id
+            );
+            $this->workingCopyPermissionRequired = !$this->canOpenWorkingCopy;
+        }
         $this->canRestoreProgramme = $version && !$locked && $course->current_version_id !== null
             && (int)$course->current_version_id !== (int)$version->id
                 && in_array($version->status, ['published','retired'], true);
