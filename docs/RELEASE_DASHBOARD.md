@@ -2,26 +2,28 @@
 
 Generato da `tools/functional_audit.py --sync`; verificato da `--check`. Fonte: `docs/FUNCTIONAL_CRITERIA_1.0.0.json` e `docs/REQUIREMENTS_STATUS.csv`. Il JSON `docs/REQUIREMENTS_RECONCILIATION.json` espone gli stessi indicatori al dashboard di progetto.
 
-## Sviluppo documentato (minimo confermato)
+## Sviluppo implementativo documentato
 
-**97.07%** — media a peso uguale della quota di criteri `implemented` documentati per ciascun requisito in scope (234 requisiti).
-Il registro contiene 809 criteri implementati con evidenza, 5 lacune accertate, 19 non verificabili e 0 non ancora esaminati. I criteri non verificabili/non esaminati non entrano nel numeratore: il valore è un minimo supportato dalle evidenze, non una stima del codice che potrebbe esistere senza riscontro.
+**100.00%** — media a peso uguale per requisito (234 requisiti) dei criteri software implementati e documentati; 811/811 criteri software.
+Residui software: 0 mancanti, 0 non verificabili/non esaminati. Gate di accettazione separati: 22, di cui 22 pendenti.
 
-La percentuale funzionale globale rigorosa resta **non determinabile** finché i criteri non verificabili non vengono risolti.
+Audit storico su tutti i criteri, inclusi i gate: **97.33%** (811 implementati, 5 mancanti, 17 non verificabili, 0 non esaminati). Il dato storico non equivale alla quota di sviluppo software.
+
+La percentuale implementativa rigorosa è **100.00%**; collaudo e autorizzazione al rilascio sono indipendenti.
 
 ## Avanzamento per macroarea
 
-| Macroarea | Peso | Sviluppo comprovato | Collaudo avviato | Accettati | Lacune | Non verificabili |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Catalogo, frontend e navigazione | 18.38% | 100.00% | 72.09% | 34.88% | 0 | 0 |
-| Corsi, versioni e pubblicazione | 8.55% | 100.00% | 65.00% | 20.00% | 0 | 0 |
-| Iscrizioni, lezioni e progressi | 8.12% | 92.11% | 78.95% | 31.58% | 0 | 4 |
-| Provider e fruizione video | 7.69% | 86.11% | 27.78% | 5.56% | 0 | 9 |
-| Materiali, quiz e attestati | 7.26% | 97.06% | 88.24% | 17.65% | 0 | 1 |
-| Email e notifiche | 5.56% | 96.15% | 38.46% | 0.00% | 0 | 1 |
-| Joomla, ACL e configurazione | 16.24% | 100.00% | 57.89% | 5.26% | 0 | 0 |
-| Privacy, sicurezza e compatibilità | 21.79% | 99.78% | 15.69% | 13.73% | 0 | 1 |
-| Packaging, documentazione e reporting | 6.41% | 88.33% | 53.33% | 0.00% | 5 | 3 |
+| Macroarea | Peso | Sviluppo software | Audit storico | Collaudo avviato | Accettati | Lacune software | Software non verificabile/non esaminato | Gate pendenti |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Catalogo, frontend e navigazione | 18.38% | 100.00% | 100.00% | 72.09% | 34.88% | 0 | 0 | 0 |
+| Corsi, versioni e pubblicazione | 8.55% | 100.00% | 100.00% | 65.00% | 20.00% | 0 | 0 | 0 |
+| Iscrizioni, lezioni e progressi | 8.12% | 100.00% | 92.11% | 78.95% | 31.58% | 0 | 0 | 4 |
+| Provider e fruizione video | 7.69% | 100.00% | 86.11% | 27.78% | 5.56% | 0 | 0 | 9 |
+| Materiali, quiz e attestati | 7.26% | 100.00% | 97.06% | 88.24% | 17.65% | 0 | 0 | 1 |
+| Email e notifiche | 5.56% | 100.00% | 100.00% | 38.46% | 0.00% | 0 | 0 | 0 |
+| Joomla, ACL e configurazione | 16.24% | 100.00% | 100.00% | 57.89% | 5.26% | 0 | 0 | 0 |
+| Privacy, sicurezza e compatibilità | 21.79% | 100.00% | 100.00% | 15.69% | 13.73% | 0 | 0 | 0 |
+| Packaging, documentazione e reporting | 6.41% | 100.00% | 88.33% | 53.33% | 0.00% | 0 | 0 | 8 |
 
 I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il delta per macroarea richiede una baseline storica calcolata con la stessa metodologia; le vecchie stime non sono confrontabili.
 

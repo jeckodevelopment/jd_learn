@@ -43,6 +43,23 @@ def calculate(rows, criteria):
                 rel = Path(path)
                 if rel.is_absolute() or ".." in rel.parts or not (ROOT / rel).is_file():
                     raise ValueError("Missing or unsafe evidence " + str(rel))
+        # Reviewed acceptance boundaries stay visible in the full audit.
+        for unit in units:
+            axis = unit.get("assessment_axis", "software")
+            if axis not in {"software", "acceptance"}:
+                raise ValueError("Invalid assessment axis " + requirement_id)
+            if axis == "acceptance" and (
+                not unit.get("axis_reason", "").strip()
+                or not unit.get("review", {}).get("reason", "").strip()
+                or not unit["evidence"]
+                or unit["status"] == "unassessed"
+            ):
+                raise ValueError("Acceptance criterion lacks reviewed boundary " + requirement_id)
+        software = [u for u in units if u.get("assessment_axis", "software") == "software"]
+        if not software:
+            raise ValueError("Requirement lacks software criteria " + requirement_id)
+        software_done = sum(u["status"] == "implemented" for u in software)
+        software_unknown = sum(u["status"] in {"unassessed", "unverifiable"} for u in software)
         done = sum(u["status"] == "implemented" for u in units)
         unknown = sum(u["status"] == "unassessed" for u in units)
         unverifiable = sum(u["status"] == "unverifiable" for u in units)
@@ -54,6 +71,15 @@ def calculate(rows, criteria):
             "missing_criteria": len(units) - done - unknown - unverifiable,
             "provisional_fraction": round(done / len(units), 6),
             "complete_audit": unknown == 0,
+            "software_criteria": len(software),
+            "software_implemented_criteria": software_done,
+            "software_unknown_criteria": software_unknown,
+            "software_missing_criteria": len(software) - software_done - software_unknown,
+            "software_fraction": round(software_done / len(software), 6),
+            "acceptance_criteria": len(units) - len(software),
+            "acceptance_pending_criteria": sum(
+                u["status"] != "implemented" and u.get("assessment_axis") == "acceptance" for u in units
+            ),
         }
     prefix_to_area = {}
     for area_id, (_, prefixes) in MACROAREAS.items():
@@ -80,16 +106,22 @@ def calculate(rows, criteria):
             "id": area_id, "label": label, "requirements": len(ids),
             "weight_percent": round(100 * len(ids) / len(included), 2),
             "development_evidence_floor_percent": round(
+                100 * sum(audited[r]["software_fraction"] for r in ids if r in audited) / len(ids), 2),
+            "audit_evidence_floor_percent": round(
                 100 * sum(audited[r]["provisional_fraction"] for r in ids if r in audited) / len(ids), 2),
+            "software_missing_criteria": sum(audited[r]["software_missing_criteria"] for r in ids if r in audited),
+            "software_unknown_criteria": sum(audited[r]["software_unknown_criteria"] for r in ids if r in audited),
+            "acceptance_pending_criteria": sum(audited[r]["acceptance_pending_criteria"] for r in ids if r in audited),
             "manual_acceptance_coverage_percent": round(100 * accepted / len(ids), 2),
             "manual_fully_accepted_percent": round(100 * passed / len(ids), 2),
             "missing_criteria": sum(audited[r]["missing_criteria"] for r in ids if r in audited),
             "unverifiable_criteria": sum(audited[r]["unverifiable_criteria"] for r in ids if r in audited),
             "unassessed_criteria": sum(audited[r]["unassessed_criteria"] for r in ids if r in audited),
         })
-    # Evidence floor: equal weight per in-scope requirement; unassessed and
-    # unverifiable criteria contribute zero and remain explicitly visible.
-    development_floor = round(100 * sum(v["provisional_fraction"] for v in audited.values()) / len(included), 2)
+    # Equal weight per requirement. Preserve the full audit, but exclude only
+    # explicitly reviewed acceptance boundaries from the software denominator.
+    audit_floor = round(100 * sum(v["provisional_fraction"] for v in audited.values()) / len(included), 2)
+    development_floor = round(100 * sum(v["software_fraction"] for v in audited.values()) / len(included), 2)
     acceptance_states = {"Non eseguita", "Parziale", "Superata", "Fallita"}
     acceptance_counts = {state: 0 for state in acceptance_states}
     for requirement_id, row in included.items():
@@ -100,11 +132,9 @@ def calculate(rows, criteria):
     acceptance_started = acceptance_counts["Parziale"] + acceptance_counts["Superata"] + acceptance_counts["Fallita"]
 
     all_audited = len(audited) == len(included) and all(v["complete_audit"] for v in audited.values())
-    resolved = all_audited and not any(v["unverifiable_criteria"] for v in audited.values())
-    # Equal weight per requirement, not per technical test. A global percentage
-    # must not be published until every baseline requirement has audited criteria.
-    overall = (round(100 * sum(v["provisional_fraction"] for v in audited.values()) / len(included), 2)
-               if resolved else None)
+    audit_resolved = all_audited and not any(v["unverifiable_criteria"] for v in audited.values())
+    resolved = len(audited) == len(included) and not any(v["software_unknown_criteria"] for v in audited.values())
+    overall = development_floor if resolved else None
     return {
         "baseline": "1.0.0", "in_scope_requirements": len(included),
         "audited_requirements": len(audited),
@@ -112,7 +142,15 @@ def calculate(rows, criteria):
         "not_yet_audited_requirements": len(included) - len(audited),
         "functional_implementation_percent": overall,
         "development_evidence_floor_percent": development_floor,
-        "development_evidence_floor_policy": "equal_requirement_weight; unassessed and unverifiable criteria count as zero",
+        "development_evidence_floor_policy": "equal_requirement_weight; reviewed acceptance criteria excluded from software denominator; unresolved software criteria count as zero",
+        "audit_evidence_floor_percent": audit_floor,
+        "audit_functional_percent": audit_floor if audit_resolved else None,
+        "software_criteria": sum(v["software_criteria"] for v in audited.values()),
+        "software_implemented_criteria": sum(v["software_implemented_criteria"] for v in audited.values()),
+        "software_missing_criteria": sum(v["software_missing_criteria"] for v in audited.values()),
+        "software_unknown_criteria": sum(v["software_unknown_criteria"] for v in audited.values()),
+        "acceptance_criteria": sum(v["acceptance_criteria"] for v in audited.values()),
+        "acceptance_pending_criteria": sum(v["acceptance_pending_criteria"] for v in audited.values()),
         "manual_acceptance": {
             "requirements_with_recorded_result": acceptance_started,
             "requirements_not_run": acceptance_counts["Non eseguita"],
@@ -125,7 +163,7 @@ def calculate(rows, criteria):
         "progress_status": "complete" if resolved else "not_yet_measurable",
         "criteria_by_requirement": audited,
         "macroareas": macroareas,
-        "note": "Provisional criterion fractions are NOT a global score; tests and manual acceptance are separate axes.",
+        "note": "Software progress excludes only explicitly reviewed acceptance criteria. The full audit and Joomla acceptance remain separate; no gate is passed by classification.",
     }
 
 def main():

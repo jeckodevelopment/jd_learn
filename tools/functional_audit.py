@@ -129,14 +129,16 @@ def generate_report(rows, inventory):
         f"Requisiti in perimetro: **{progress['in_scope_requirements']}**. "
         f"Criteri: **{sum(counts.values())}**.", "",
         f"- Implementati: **{counts['implemented']}**.",
-        f"- Mancanti con lacuna accertata: **{counts['missing']}**.",
+        f"- Mancanti (software o accettazione): **{counts['missing']}**.",
         f"- Esaminati con esito non verificabile: **{counts['unverifiable']}**.",
         f"- Da esaminare: **{counts['unassessed']}**.", "",
-        f"Percentuale funzionale globale: **{f'{score:.2f}%' if score is not None else 'non determinabile'}**.",
-        "Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti "
-        "dall’esecuzione dei test e dall’accettazione manuale Joomla.", "",
+        f"Percentuale implementativa software: **{f'{score:.2f}%' if score is not None else 'non determinabile'}**.",
+        f"Minimo storico su tutti i criteri (inclusi i gate): **{progress['audit_evidence_floor_percent']:.2f}%**.",
+        f"Criteri di accettazione esplicitamente separati: **{progress['acceptance_criteria']}**; pendenti: **{progress['acceptance_pending_criteria']}**.",
+        "Il calcolo pesa allo stesso modo ogni requisito. I gate di accettazione conservano stato ed evidenze "
+        "e non entrano nel denominatore software; nessun esito di collaudo viene attribuito dalla classificazione.", "",
     ]
-    headings = {"missing": "Lacune confermate", "unverifiable": "Verifiche ancora necessarie",
+    headings = {"missing": "Criteri mancanti (software o accettazione)", "unverifiable": "Verifiche ancora necessarie",
                 "implemented": "Implementazione riscontrata"}
     for status, heading in headings.items():
         lines.extend((f"## {heading}", ""))
@@ -146,6 +148,8 @@ def generate_report(rows, inventory):
                     continue
                 review = unit["review"]
                 lines.append(f"- `{requirement}/{unit['id']}` — {unit['label']}. {review['reason']}")
+                if unit.get("assessment_axis") == "acceptance":
+                    lines.append(f"  - Asse accettazione: {unit['axis_reason']}")
                 for ref in review["references"]:
                     path, _, anchor = ref.partition("#")
                     target = f"../{path}#{anchor}" if re.fullmatch(r"L\d+(?:-L\d+)?", anchor) else f"../{path}"
@@ -165,15 +169,16 @@ def generate_dashboard(progress):
     return "\n".join([
         "# Riepilogo progetto/release JD Learn 1.0.0", "",
         "Generato da `tools/functional_audit.py --sync`; verificato da `--check`. Fonte: `docs/FUNCTIONAL_CRITERIA_1.0.0.json` e `docs/REQUIREMENTS_STATUS.csv`. Il JSON `docs/REQUIREMENTS_RECONCILIATION.json` espone gli stessi indicatori al dashboard di progetto.", "",
-        "## Sviluppo documentato (minimo confermato)", "",
-        f"**{floor:.2f}%** — media a peso uguale della quota di criteri `implemented` documentati per ciascun requisito in scope ({progress['in_scope_requirements']} requisiti).",
-        f"Il registro contiene {implemented} criteri implementati con evidenza, {missing} lacune accertate, {unverifiable} non verificabili e {unassessed} non ancora esaminati. I criteri non verificabili/non esaminati non entrano nel numeratore: il valore è un minimo supportato dalle evidenze, non una stima del codice che potrebbe esistere senza riscontro.", "",
-        "La percentuale funzionale globale rigorosa resta **" + (f"{progress['functional_implementation_percent']:.2f}%" if progress["functional_implementation_percent"] is not None else "non determinabile") + "** finché i criteri non verificabili non vengono risolti.", "",
+        "## Sviluppo implementativo documentato", "",
+        f"**{floor:.2f}%** — media a peso uguale per requisito ({progress['in_scope_requirements']} requisiti) dei criteri software implementati e documentati; {progress['software_implemented_criteria']}/{progress['software_criteria']} criteri software.",
+        f"Residui software: {progress['software_missing_criteria']} mancanti, {progress['software_unknown_criteria']} non verificabili/non esaminati. Gate di accettazione separati: {progress['acceptance_criteria']}, di cui {progress['acceptance_pending_criteria']} pendenti.", "",
+        f"Audit storico su tutti i criteri, inclusi i gate: **{progress['audit_evidence_floor_percent']:.2f}%** ({implemented} implementati, {missing} mancanti, {unverifiable} non verificabili, {unassessed} non esaminati). Il dato storico non equivale alla quota di sviluppo software.", "",
+        "La percentuale implementativa rigorosa è **" + (f"{progress['functional_implementation_percent']:.2f}%" if progress["functional_implementation_percent"] is not None else "non determinabile") + "**; collaudo e autorizzazione al rilascio sono indipendenti.", "",
         "## Avanzamento per macroarea", "",
-        "| Macroarea | Peso | Sviluppo comprovato | Collaudo avviato | Accettati | Lacune | Non verificabili |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Macroarea | Peso | Sviluppo software | Audit storico | Collaudo avviato | Accettati | Lacune software | Software non verificabile/non esaminato | Gate pendenti |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         *[
-            f"| {a['label']} | {a['weight_percent']:.2f}% | {a['development_evidence_floor_percent']:.2f}% | {a['manual_acceptance_coverage_percent']:.2f}% | {a['manual_fully_accepted_percent']:.2f}% | {a['missing_criteria']} | {a['unverifiable_criteria']} |"
+            f"| {a['label']} | {a['weight_percent']:.2f}% | {a['development_evidence_floor_percent']:.2f}% | {a['audit_evidence_floor_percent']:.2f}% | {a['manual_acceptance_coverage_percent']:.2f}% | {a['manual_fully_accepted_percent']:.2f}% | {a['software_missing_criteria']} | {a['software_unknown_criteria']} | {a['acceptance_pending_criteria']} |"
             for a in progress["macroareas"]
         ],
         "",
@@ -214,9 +219,16 @@ def generate_reconciliation(rows, progress, summary, evidence):
         "manual_acceptance_coverage_percent": manual["coverage_percent"],
         "manual_acceptance": manual,
         "macroareas": progress["macroareas"],
-        "method": "Equal-weight average by in-scope requirement of documented implemented criteria divided by criteria per requirement. Unverifiable and unassessed criteria count as zero. Manual acceptance is a separate axis.",
+        "audit_evidence_floor_percent": progress["audit_evidence_floor_percent"],
+        "software_criteria": progress["software_criteria"],
+        "software_implemented_criteria": progress["software_implemented_criteria"],
+        "software_missing_criteria": progress["software_missing_criteria"],
+        "software_unknown_criteria": progress["software_unknown_criteria"],
+        "acceptance_criteria": progress["acceptance_criteria"],
+        "acceptance_pending_criteria": progress["acceptance_pending_criteria"],
+        "method": "Equal-weight average by in-scope requirement of documented implemented software criteria divided by software criteria per requirement. Explicitly reviewed acceptance gates are excluded; unresolved software criteria count as zero. The full audit and manual acceptance are separate axes.",
         "axes": [
-            {"id": "development", "label": "Sviluppo documentato (minimo confermato)",
+            {"id": "development", "label": "Sviluppo implementativo documentato",
              "percent": progress["development_evidence_floor_percent"]},
             {"id": "manual_acceptance", "label": "Collaudo manuale Joomla (requisiti con esito almeno parziale)",
              "percent": manual["coverage_percent"]},
@@ -231,7 +243,14 @@ def generate_reconciliation(rows, progress, summary, evidence):
         "development_evidence_floor_percent": progress["development_evidence_floor_percent"],
         "manual_acceptance_coverage_percent": manual["coverage_percent"],
         "manual_acceptance": manual,
-        "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
+        "audit_evidence_floor_percent": progress["audit_evidence_floor_percent"],
+        "software_criteria": progress["software_criteria"],
+        "software_implemented_criteria": progress["software_implemented_criteria"],
+        "software_missing_criteria": progress["software_missing_criteria"],
+        "software_unknown_criteria": progress["software_unknown_criteria"],
+        "acceptance_criteria": progress["acceptance_criteria"],
+        "acceptance_pending_criteria": progress["acceptance_pending_criteria"],
+        "basis": "Equal-weight software criterion evidence floor per in-scope requirement; explicitly reviewed acceptance gates excluded, unresolved software criteria count as zero. Full audit and manual Joomla acceptance remain separate.",
         "source": "docs/RELEASE_DASHBOARD.md",
     }
     return (

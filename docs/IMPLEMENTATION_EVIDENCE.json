@@ -2,8 +2,8 @@
   "audited_at": "2026-12-09",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 97.07,
-    "development_evidence_floor_percent": 97.07,
+    "percent": 100,
+    "development_evidence_floor_percent": 100,
     "manual_acceptance_coverage_percent": 52.14,
     "manual_acceptance": {
       "requirements_with_recorded_result": 122,
@@ -14,8 +14,15 @@
       "coverage_percent": 52.14,
       "fully_accepted_percent": 16.24
     },
-    "basis": "Criterion-based evidence floor with equal weight per in-scope requirement; unverifiable and unassessed criteria count as zero. Manual acceptance is calculated independently from REQUIREMENTS_STATUS.csv.",
-    "source": "docs/RELEASE_DASHBOARD.md"
+    "basis": "Equal-weight software criterion evidence floor per in-scope requirement; explicitly reviewed acceptance gates excluded, unresolved software criteria count as zero. Full audit and manual Joomla acceptance remain separate.",
+    "source": "docs/RELEASE_DASHBOARD.md",
+    "audit_evidence_floor_percent": 97.33,
+    "software_criteria": 811,
+    "software_implemented_criteria": 811,
+    "software_missing_criteria": 0,
+    "software_unknown_criteria": 0,
+    "acceptance_criteria": 22,
+    "acceptance_pending_criteria": 22
   },
   "version": "0.73.0-dev",
   "code_baseline": "60b070c0d02df8117a25d4927250e0be11d28fab",

@@ -2,80 +2,98 @@
 
 Requisiti in perimetro: **234**. Criteri: **833**.
 
-- Implementati: **809**.
-- Mancanti con lacuna accertata: **5**.
-- Esaminati con esito non verificabile: **19**.
+- Implementati: **811**.
+- Mancanti (software o accettazione): **5**.
+- Esaminati con esito non verificabile: **17**.
 - Da esaminare: **0**.
 
-Percentuale funzionale globale: **non determinabile**.
-Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono distinti dall’esecuzione dei test e dall’accettazione manuale Joomla.
+Percentuale implementativa software: **100.00%**.
+Minimo storico su tutti i criteri (inclusi i gate): **97.33%**.
+Criteri di accettazione esplicitamente separati: **22**; pendenti: **22**.
+Il calcolo pesa allo stesso modo ogni requisito. I gate di accettazione conservano stato ed evidenze e non entrano nel denominatore software; nessun esito di collaudo viene attribuito dalla classificazione.
 
-## Lacune confermate
+## Criteri mancanti (software o accettazione)
 
 - `REL-01/criterion_01` — Accettazione funzionale. Non esiste ancora un record di accettazione funzionale completa della candidata 1.0.0 con esiti e riferimenti per i requisiti; l'audit del codice è distinto dall'accettazione. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
+  - Asse accettazione: Esecuzione, copertura e registrazione del collaudo obbligatorio della candidata.
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L3)
   - [docs/FUNCTIONAL_AUDIT_CURRENT.md#L1-L15](../docs/FUNCTIONAL_AUDIT_CURRENT.md#L1-L15)
 - `REL-01/criterion_02` — Per ogni requisito del rilascio 1, almeno una prova prevista nella matrice, eseguita con risultato e riferimento al build. La matrice non ha una prova eseguita con risultato e build per ogni requisito; risultano ancora criteri da esaminare e verifiche non eseguibili senza collaudo reale. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
+  - Asse accettazione: Esecuzione, copertura e registrazione del collaudo obbligatorio della candidata.
   - [docs/FUNCTIONAL_AUDIT_CURRENT.md#L1-L15](../docs/FUNCTIONAL_AUDIT_CURRENT.md#L1-L15)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
 - `REL-02/criterion_01` — Accettazione non funzionale. La candidata non ha un verbale completo di accettazione non funzionale che raccolga esiti automatici e manuali; la CI ordinaria non equivale a tale gate. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
+  - Asse accettazione: Esecuzione delle prove non funzionali e accettazione della candidata su ambienti effettivi.
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L17](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L17)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
 - `REL-02/criterion_02` — Prove accessibilità automatiche e manuali, controllo ID unici, test sicurezza degli oggetti e dei ruoli, carico misto e picco, aggiornamento con dati esistenti e ripristino. Audit accessibilità manuale, test di carico misto/picco, verifica integrale di sicurezza e restore release non sono stati eseguiti come set per la candidata 1.0.0. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
+  - Asse accettazione: Esecuzione delle prove non funzionali e accettazione della candidata su ambienti effettivi.
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L17](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#L3-L17)
   - [docs/VIDEO.md#L53-L53](../docs/VIDEO.md#L53-L53)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
 - `REL-03/criterion_01` — Documentazione del rilascio. La preparazione senza pubblicazione e le guide sono disponibili. Resta un evento di rilascio, non una lacuna software: stabile non pubblicata o accettata.
+  - Asse accettazione: Consegna pubblica e approvata della release stabile, separata dalla preparazione software.
   - [docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md#Indice delle guide](../docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md)
   - [docs/RELEASE_PROCEDURE.md#DOC-10](../docs/RELEASE_PROCEDURE.md)
 
 ## Verifiche ancora necessarie
 
 - `LES-02/arbitrary_embeds` — Blocco script e iframe arbitrari in tutti i contesti di editor. I test dimostrano la rimozione di script, iframe, immagini di tracciamento e attributi attivi dalla presentazione corso e dal corpo lezione. Il criterio copre tutti i contesti dell’editor, incluse le estensioni/contenuti Joomla aggiuntivi; manca una verifica completa di tali ingressi e delle configurazioni installate.
+  - Asse accettazione: Contesti di editor ed estensioni Joomla aggiuntive e configurazioni installate, oltre ai filtri del software distribuito.
   - [tests/joomla-course-presentation.php#Active markup, tracking images and unsafe attributes removed even for super user](../tests/joomla-course-presentation.php)
   - [tests/joomla-learning.php#delivery strips active markup](../tests/joomla-learning.php)
   - [docs/VIDEO.md#Non inserire credenziali nelle sorgenti](../docs/VIDEO.md)
 - `LES-02/external_credentials` — Nessuna credenziale trasmessa ai link esterni. Il filtro condiviso verifica tutti i parametri senza dipendere da max_input_vars, chiavi annidate e attributi quotati o duplicati; la policy non attesta tutte le superfici di plugin Joomla esterni o credenziali arbitrarie non riconoscibili.
+  - Asse accettazione: Contesti di editor ed estensioni Joomla aggiuntive e configurazioni installate, oltre ai filtri del software distribuito.
   - [docs/VIDEO.md#Non inserire credenziali nelle sorgenti](../docs/VIDEO.md)
   - [docs/CLOUDFLARE_STREAM.md#La credenziale amministrativa](../docs/CLOUDFLARE_STREAM.md)
   - [tests/video-http.py#Authorised consent POST returns safe playback descriptor](../tests/video-http.py)
   - [tests/run.php#LES-02 credential detection is independent of PHP max_input_vars and nested keys](../tests/run.php)
   - [tests/run.php#LES-02 quoted attribute delimiters, duplicates and alternate query separators are checked](../tests/run.php)
 - `LES-03/public_storage` — Audit assenza di fallback pubblico per tutte le configurazioni hosting. La modalità managed rifiuta blob in chiaro e la modalità esterna rifiuta blob cifrati; la consegna autorizzata, il cambio di configurazione e il ripristino sono coperti dalle regressioni. La verifica di alias, proxy e topologie hosting reali resta necessaria.
+  - Asse accettazione: Verifica di alias, proxy, accessi diretti e configurazioni reali di hosting.
   - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#public function root](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
   - [component/administrator/src/Infrastructure/ProtectedMaterialStorage.php#reverse proxy misserves](../component/administrator/src/Infrastructure/ProtectedMaterialStorage.php)
   - [tests/materials-http.py#Restoring the original storage mode recovers the immutable material](../tests/materials-http.py)
   - [tests/materials-fixture.php#LES-03 storage mode mismatch must not acknowledge deletion](../tests/materials-fixture.php)
   - [tests/html5-http.py#Invalid MP4 storage never replaces the existing source](../tests/html5-http.py)
 - `LES-04/capacity_policy` — Validazione operativa dei limiti storage e CDN su ambienti reali. I limiti applicativi di upload MP4 e la conservazione della sorgente in caso di rifiuto sono coperti dalle regressioni HTTP; capacità storage e CDN reali richiedono verifica operativa.
+  - Asse accettazione: Validazione operativa di capacità storage/CDN su infrastruttura reale.
   - [docs/VIDEO.md#benchmark 300/500 studenti](../docs/VIDEO.md)
   - [docs/CLOUDFLARE_STREAM.md#Carichi elevati](../docs/CLOUDFLARE_STREAM.md)
   - [tests/html5-http.py#MP4 size policy rejects oversized replacements without data loss](../tests/html5-http.py)
 - `VID-01/provider_parity` — Equivalenza delle capacità opzionali e attributi UI su tutti i provider reali. Il selettore deriva le opzioni dai valori dichiarati dal player. La fixture verifica velocità e tracce con sorgenti simulate. La disponibilità effettiva varia per sorgente e va rilevata sui quattro provider reali.
+  - Asse accettazione: Capacità delle sorgenti e controlli dei quattro provider reali, oltre alle fixture.
   - [component/media/js/video.js#configurePlaybackSpeed](../component/media/js/video.js)
   - [tests/video-player.mjs#dynamic playback speed and caption tracks](../tests/video-player.mjs)
   - [docs/VIDEO.md#La velocità è disponibile](../docs/VIDEO.md)
 - `VID-02/previews_provider` — Anteprima e diagnosi valide per tutti i provider/contesti. Sono presenti adapter e test mock per le interazioni di playback e anteprima, ma la validità di preview e diagnosi nelle combinazioni provider/browser del criterio richiede prove con sorgenti reali e configurazioni Joomla effettive.
+  - Asse accettazione: Anteprima e diagnostica con sorgenti, browser e configurazioni effettivi.
   - [docs/VIDEO.md#Le prove con video reali](../docs/VIDEO.md)
   - [tests/video-player.mjs#SDK attaches only after iframe is inserted into the DOM](../tests/video-player.mjs)
   - [tests/joomla-video.php#safe descriptor](../tests/joomla-video.php)
 - `VID-03/browser_matrix` — Comportamento iOS Safari, Android Chrome e browser desktop reali. Le fixture usano sostituti degli SDK e dell’elemento media, senza decodifica nativa. Manca un esito per la matrice iOS Safari, Android Chrome e browser desktop con media reali.
+  - Asse accettazione: Matrice reale di browser e dispositivi con decodifica media.
   - [tests/video-player.mjs#Stream SDK double](../tests/video-player.mjs)
   - [tests/video-player.mjs#no browser decoder](../tests/video-player.mjs)
 - `VID-04/credential_leaks` — Assenza chiavi e token sensibili in browser, cache e log in tutte le varianti. Il descrittore non contiene la credenziale amministrativa e i token Cloudflare sono temporanei e visibili soltanto al discente autorizzato. L’assenza di fughe in cache/log su tutte le varianti e gli hosting non è dimostrata dalle fixture, che non usano credenziali reali né scansioni dei log del sito.
+  - Asse accettazione: Scansione di browser, cache, log, risorse correlate e consenso in ambienti reali.
   - [docs/CLOUDFLARE_STREAM.md#La credenziale amministrativa](../docs/CLOUDFLARE_STREAM.md)
   - [docs/CLOUDFLARE_STREAM.md#Nessuna risposta remota](../docs/CLOUDFLARE_STREAM.md)
   - [docs/CLOUDFLARE_STREAM.md#Nessuna chiave reale o chiamata Cloudflare viene utilizzata in CI](../docs/CLOUDFLARE_STREAM.md)
 - `VID-04/remote_posters` — Consenso e protezione risorse remote correlate. La configurazione attuale non emette poster remoti aggiuntivi in Cloudflare e applica consenso prima della creazione dell’iframe. Il criterio estende la protezione a tutte le risorse correlate e provider; manca la scansione browser reale delle richieste prima/dopo consenso e revoca.
+  - Asse accettazione: Scansione di browser, cache, log, risorse correlate e consenso in ambienti reali.
   - [docs/CLOUDFLARE_STREAM.md#nessun poster remoto aggiuntivo](../docs/CLOUDFLARE_STREAM.md)
   - [docs/VIDEO.md#Il consenso apre il player e la revoca lo rimuove](../docs/VIDEO.md)
   - [docs/VIDEO.md#Le prove con video reali](../docs/VIDEO.md)
 - `VID-05/token_expiry` — Tempo residuo e configurazione durata token tracciati e collaudati. Manifest e provider definiscono durata e anticipo configurabili, e l’endpoint riporta la scadenza. Il test di rinnovo è simulato. Resta da verificare la diagnosi e il tempo residuo in una sessione reale.
+  - Asse accettazione: Misura del residuo di validità del token Cloudflare reale dopo revoca.
   - [plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php#token_ttl_seconds](../plugins/jlmsvideo/cloudflarestream/src/Provider/Provider.php)
   - [component/administrator/src/Application/VideoProgressService.php#public function renew](../component/administrator/src/Application/VideoProgressService.php)
   - [tests/video-player.mjs#cloudflare_client_renew_checks](../tests/video-player.mjs)
 - `VID-06/error_messages` — Messaggi distinti per ogni errore provider o rete. Le mappature allowlist e i messaggi IT/EN per gli errori documentati dei provider sono coperti da test con SDK simulati. Cloudflare espone un errore media generico senza codice stabile; le risposte live, i browser e la rete dei quattro provider non sono attestati dalla CI. La prova con CMP effettiva resta separata.
+  - Asse accettazione: Risposte live dei provider, rete e CMP effettiva.
   - [tests/video-provider-errors.mjs#L10-L50](../tests/video-provider-errors.mjs#L10-L50)
   - [component/media/js/video.js#L1-L7](../component/media/js/video.js#L1-L7)
   - [plugins/jlmsvideo/youtube/media/js/player.js#L1-L14](../plugins/jlmsvideo/youtube/media/js/player.js#L1-L14)
@@ -84,32 +102,31 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [docs/VIDEO.md#L44-L45](../docs/VIDEO.md#L44-L45)
   - [component/administrator/docs/VIDEO_PROVIDERS_SPEC.md#L10-L13](../component/administrator/docs/VIDEO_PROVIDERS_SPEC.md#L10-L13)
 - `VID-06/cmp_integration` — Verifica con gestore consensi reale e anteprima. Il controller browser risponde al segnale di cambio consenso e la fixture copre revoca mentre gli SDK sono in inizializzazione. La matrice di anteprima e revoca con una CMP effettiva richiede un collaudo dedicato.
+  - Asse accettazione: Risposte live dei provider, rete e CMP effettiva.
   - [component/media/js/video.js#jlms:consent-changed](../component/media/js/video.js)
   - [tests/video-player.mjs#A revoked consent must also settle](../tests/video-player.mjs)
   - [docs/PRIVACY_COOKIES.md#Configurazione del consenso video e integrazione con la CMP](../docs/PRIVACY_COOKIES.md)
 - `VID-07/operational_setup` — Validazione pratica dei permessi e credenziali tecniche provider. La guida Cloudflare elenca permessi, credenziali e prerequisiti, ma il criterio richiede la validazione pratica dei permessi e delle credenziali tecniche dei provider. Non ci sono prove con account reali e impostazioni host/provider effettive.
+  - Asse accettazione: Validazione di permessi e credenziali tecniche di account provider reali.
   - [docs/CLOUDFLARE_STREAM.md#Configurazione](../docs/CLOUDFLARE_STREAM.md)
   - [docs/CLOUDFLARE_STREAM.md#Nessuna chiave reale o chiamata Cloudflare viene utilizzata in CI](../docs/CLOUDFLARE_STREAM.md)
   - [docs/VIDEO.md#richiedono ancora un ambiente di collaudo](../docs/VIDEO.md)
 - `CERT-07/failure_replay` — Errore SMTP e replay con garanzia di singola notifica. L’evento attestato ha una chiave stabile per documento e usa la coda. Le fixture non accertano l’accettazione dal trasporto e il comportamento dopo un esito SMTP incerto.
+  - Asse accettazione: Esito del trasporto SMTP e comportamento dopo esiti incerti; nessuna garanzia exactly-once sul trasporto.
   - [component/administrator/src/Application/CertificateIssuer.php#certificate.available:](../component/administrator/src/Application/CertificateIssuer.php)
   - [component/administrator/src/Infrastructure/MailQueue.php#public function dispatch](../component/administrator/src/Infrastructure/MailQueue.php)
   - [docs/MAIL_SCHEDULER_SETUP.md#potrebbe essere avvenuta prima del crash](../docs/MAIL_SCHEDULER_SETUP.md)
-- `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Il repository contiene riferimenti pertinenti al criterio «Campagne, deduplicazione e anteprime a prova di errori», ma questi non dimostrano l'intero requisito, tutte le varianti/casi limite o l'esecuzione nel contesto richiesto. In assenza di una registrazione completa delle prove, l'esito resta non verificabile; non viene attribuita accettazione Joomla.
-  - [component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25](../component/administrator/src/Infrastructure/MailTemplateInstaller.php#L1-L25)
-  - [component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25](../component/administrator/src/Application/CourseAnnouncementConsent.php#L1-L25)
-- `EDGE-04/criterion_01` — Percorso aggregato. Il servizio aggrega progressi e accesso di un percorso, ma la verifica di tutte le varianti dell'esperienza aggregata e delle relative esclusioni 1.0.0 non è attestata integralmente.
-  - [component/administrator/src/Application/PathwayProgress.php#L1-L40](../component/administrator/src/Application/PathwayProgress.php#L1-L40)
-  - [component/administrator/src/Application/PathwayService.php#L1-L40](../component/administrator/src/Application/PathwayService.php#L1-L40)
-  - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
 - `REL-01/criterion_03` — Nessun caso obbligatorio lasciato senza esito. Il registro frontend contiene scenari obbligatori con stato da eseguire. Occorrono esiti della build candidata anche per il gate di sicurezza e gli altri casi di accettazione. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
+  - Asse accettazione: Esecuzione, copertura e registrazione del collaudo obbligatorio della candidata.
   - [docs/FRONTEND_FE12_ACCEPTANCE.md#Stato iniziale](../docs/FRONTEND_FE12_ACCEPTANCE.md)
   - [docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md#Regole di esecuzione](../docs/SECURITY_PRIVACY_RELEASE_GATE_1.0.0.md)
 - `REL-01/criterion_06` — Le opzioni disattivate hanno comportamento testato. Esistono test per modalità e opzioni disattivate selezionate; non è disponibile l'esecuzione documentata per tutte le opzioni disattivate del rilascio. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
+  - Asse accettazione: Esecuzione, copertura e registrazione del collaudo obbligatorio della candidata.
   - [docs/VIDEO.md#L11-L13](../docs/VIDEO.md#L11-L13)
   - [docs/QUIZ_RUNTIME.md#L48-L52](../docs/QUIZ_RUNTIME.md#L48-L52)
   - [docs/QA_TESTBOOK.md#L1013-L1013](../docs/QA_TESTBOOK.md#L1013-L1013)
 - `REL-02/criterion_04` — Testare i provider reali su browser supportati con contenuti autorizzati. Le fixture frontend usano SDK simulati. Il collaudo con contenuti autorizzati e browser supportati resta un esito separato. È disponibile il dossier offline; le prove effettive della candidata non sono state ancora registrate.
+  - Asse accettazione: Esecuzione delle prove non funzionali e accettazione della candidata su ambienti effettivi.
   - [docs/QA_TESTBOOK.md#I test CI con SDK simulato](../docs/QA_TESTBOOK.md)
   - [tests/video-player.mjs#Stream SDK double](../tests/video-player.mjs)
 
@@ -568,6 +585,17 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
   - [component/administrator/tmpl/mailqueue/default.php#recipient_masked !== ''](../component/administrator/tmpl/mailqueue/default.php)
   - [plugins/privacy/jdlearn/src/Extension/Jdlearn.php#Preserve non-personal delivery state](../plugins/privacy/jdlearn/src/Extension/Jdlearn.php)
   - [tests/joomla-smoke.php#MAIL-10 retention must be idempotent](../tests/joomla-smoke.php)
+- `MAIL-11/campaign` — Campagne, deduplicazione e anteprime a prova di errori. Riconciliazione software: anteprima non inviante con ACL, visibilità pubblica e URL di revoca non operativo; POST esplicitamente confermato e CSRF; transazione campagna/coda con rollback e chiave stabile corso/utente, unicità SQL del corso e dell'evento, ricontrollo del consenso/visibilità al dispatch. La regressione HTTP verifica il collegamento dell'anteprima e l'esclusione delle bozze; il test PHP verifica l'escaping dei tag. Il collaudo integrale Joomla/SMTP, revoca concorrente, retry e upgrade dei modelli resta pendente, senza promozione dell'accettazione.
+  - [component/administrator/src/Application/CourseAnnouncementService.php#public function preview](../component/administrator/src/Application/CourseAnnouncementService.php)
+  - [component/administrator/src/Application/CourseAnnouncementService.php#public function notify](../component/administrator/src/Application/CourseAnnouncementService.php)
+  - [component/administrator/src/Application/CourseAnnouncementService.php#transactionRollback](../component/administrator/src/Application/CourseAnnouncementService.php)
+  - [component/administrator/src/Application/CourseAnnouncementService.php#jd-learn-course-announcement:](../component/administrator/src/Application/CourseAnnouncementService.php)
+  - [component/administrator/src/Controller/CourseannouncementController.php#checkToken('post', false)](../component/administrator/src/Controller/CourseannouncementController.php)
+  - [component/administrator/src/Infrastructure/MailQueue.php#private function announcementEligible](../component/administrator/src/Infrastructure/MailQueue.php)
+  - [component/administrator/sql/install.mysql.utf8mb4.sql#UNIQUE KEY `uq_event_key` (`event_key`)](../component/administrator/sql/install.mysql.utf8mb4.sql)
+  - [component/administrator/sql/install.mysql.utf8mb4.sql#PRIMARY KEY (`course_id`)](../component/administrator/sql/install.mysql.utf8mb4.sql)
+  - [tests/courses-ui-http.py#Draft course cannot preview announcement](../tests/courses-ui-http.py)
+  - [tests/run.php#course announcement only escapes untrusted raw text](../tests/run.php)
 - `JOO-01/update_server` — Update server e governance di distribuzione release. Il package espone il feed HTTPS. Il workflow separa preparazione, pubblicazione controllata e verifica dell’asset con checksum. Il collaudo dell’aggiornamento reale resta un gate.
   - [packages/pkg_jlms.xml#<updateservers>](../packages/pkg_jlms.xml)
   - [.github/workflows/release.yml#inputs.publish == true](../.github/workflows/release.yml)
@@ -1654,6 +1682,11 @@ Il calcolo pesa allo stesso modo ogni requisito. Gli esiti dell’audit sono dis
 - `EDGE-03/criterion_07` — Scadenze di corso e lezioni non possono rendere irraggiungibile un requisito: validazione bloccante prima della pubblicazione. La pubblicazione verifica la raggiungibilità delle lezioni obbligatorie rispetto alla finestra di corso. Il servizio di iscrizione controlla inoltre la raggiungibilità nel contesto dell’edizione.
   - [component/administrator/src/Application/PublicationService.php#LessonAvailability::reachable](../component/administrator/src/Application/PublicationService.php)
   - [component/administrator/src/Application/LearningService.php#public function assertEnrollmentScheduleReachable](../component/administrator/src/Application/LearningService.php)
+- `EDGE-04/criterion_01` — Percorso aggregato. Il verbale QA-PATH-07440-EDGE04-FULL documenta il superamento AC-79: creazione e pubblicazione senza corsi, aggiunta/rimozione e salvataggio, nessuna percentuale o attestato quando la base non esiste, media uniforme, placeholder anonimo e conservazione di gruppi/livelli/iscrizioni. La regressione del modello copre anche il subform Joomla vuoto. Il precedente esito negativo #1480 è superato; si conserva l'accettazione Joomla già registrata.
+  - [docs/QA_EVIDENCE_0.74.40_2026-12-12.md#QA-PATH-07440-EDGE04-FULL](../docs/QA_EVIDENCE_0.74.40_2026-12-12.md)
+  - [tests/joomla-pathways.php#empty Joomla subform can create a pathway](../tests/joomla-pathways.php)
+  - [tests/joomla-pathways.php#empty pathway has no completion percentage](../tests/joomla-pathways.php)
+  - [component/administrator/src/Application/PathwayProgress.php#public static function summarize](../component/administrator/src/Application/PathwayProgress.php)
 - `EDGE-04/criterion_02` — Ogni corso necessario pesa allo stesso modo. Ogni corso per cui si applica il progresso incrementa di uno il denominatore. La somma non applica pesi per durata, attività o iscritti.
   - [component/administrator/src/Application/PathwayProgress.php#public static function summarize](../component/administrator/src/Application/PathwayProgress.php)
 - `EDGE-04/criterion_03` — Percentuale = somma delle percentuali dei corsi richiesti / numero dei corsi richiesti. Il servizio aggrega la percentuale del singolo corso con media aritmetica intera dei corsi applicabili. I percorsi senza termini non producono una percentuale.

@@ -53,6 +53,38 @@ class FunctionalProgressTests(unittest.TestCase):
         self.assertTrue(output["criteria_by_requirement"]["CAT-01"]["complete_audit"])
         self.assertEqual(output["criteria_by_requirement"]["CAT-01"]["unverifiable_criteria"], 1)
 
+    def test_reviewed_acceptance_boundary_does_not_inflate_audit_or_qa(self):
+        for state in ("missing", "unverifiable"):
+            gate = self.criteria["requirements"]["CAT-01"][1]
+            gate.update(status=state, assessment_axis="acceptance",
+                        axis_reason="External test only", review={"reason": "Reviewed gate"},
+                        evidence=["tools/functional_progress.py"])
+            output = module.calculate(self.rows, self.criteria)
+            self.assertEqual(output["functional_implementation_percent"], 50.0)
+            self.assertEqual(output["development_evidence_floor_percent"], 50.0)
+            self.assertEqual(output["audit_evidence_floor_percent"], 25.0)
+            self.assertEqual(output["acceptance_pending_criteria"], 1)
+            self.assertEqual(output["software_missing_criteria"], 1)
+            self.assertEqual(output["manual_acceptance"]["coverage_percent"], 50.0)
+            self.assertEqual(gate["status"], state)
+
+    def test_unreviewed_or_unassessed_boundary_is_rejected(self):
+        unit = self.criteria["requirements"]["CAT-01"][1]
+        unit["assessment_axis"] = "acceptance"
+        with self.assertRaisesRegex(ValueError, "lacks reviewed boundary"):
+            module.calculate(self.rows, self.criteria)
+        unit.update(status="unassessed", axis_reason="External test only",
+                    review={"reason": "Reviewed"}, evidence=["tools/functional_progress.py"])
+        with self.assertRaisesRegex(ValueError, "lacks reviewed boundary"):
+            module.calculate(self.rows, self.criteria)
+
+    def test_all_acceptance_requirement_is_rejected(self):
+        unit = self.criteria["requirements"]["AUT-01"][0]
+        unit.update(assessment_axis="acceptance", axis_reason="External only",
+                    review={"reason": "Reviewed"}, evidence=["tools/functional_progress.py"])
+        with self.assertRaisesRegex(ValueError, "lacks software criteria"):
+            module.calculate(self.rows, self.criteria)
+
     def test_incomplete_inventory_blocks_score(self):
         del self.criteria["requirements"]["AUT-01"]
         output = module.calculate(self.rows, self.criteria)
