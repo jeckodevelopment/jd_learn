@@ -350,6 +350,23 @@ try:
  _,public_body,public_headers=request(guest,public_url+str(sample['id']))
  expect(public_body==b'PUBLIC_SAMPLE_CONTENT\n' and 'no-store' in public_headers.get('Cache-Control','') and 'noindex, nofollow' in public_headers.get('X-Robots-Tag',''),'Explicit course preview is downloadable without exposing the private asset path')
  request(guest,public_url+str(future_sample['id']),expected=404)
+ configure(material_php_delivery=0)
+ try:
+  _,disabled_course,_=request(guest,course_path)
+  _,disabled_lesson,_=request(guest,lesson_preview)
+  expect(b'id="jlms-course-materials"' not in disabled_course and b'task=attachment.publicpreview' not in disabled_course,
+   'Course preview does not advertise downloads while PHP delivery is disabled')
+  expect(b'task=attachment.publiclessonpreview' not in disabled_lesson and b'Lesson public sample' not in disabled_lesson,
+   'Lesson preview stays readable without advertising its unavailable attachment')
+  _,disabled_editor,_=admin_page()
+  expect(b'id="jlms-material-delivery-disabled"' in disabled_editor,
+   'Materials editor explains why PHP-disabled attachments are missing from public previews')
+  request(guest,public_url+str(sample['id']),expected=503)
+  request(guest,document_path,expected=503)
+ finally:
+  configure(material_php_delivery=1)
+ _,re_enabled,_=request(guest,public_url+str(sample['id']))
+ expect(re_enabled==public_body,'Re-enabling PHP delivery restores the original public sample bytes')
  private_id=public_files['Course handout']['id'];lesson_id=public_files['Lesson handout']['id'];foreign_id=json.loads(command('inspect'))['foreign_files'][0]['id']
  # SEC-P1 targeted IDOR regression: the editor has valid access to both courses,
  # but cannot replay a foreign attachment ID under another course/version context.
