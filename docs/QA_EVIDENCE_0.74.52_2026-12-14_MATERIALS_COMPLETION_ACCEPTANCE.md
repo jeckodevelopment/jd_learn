@@ -1,0 +1,9 @@
+# MAT-07 · completamento della lezione e consegna senza registro download
+
+14 dicembre 2026 · Joomla 6.2.2, JD Learn 0.74.52-dev. Prove in browser su istanza temporanea e verifica delle scritture su clone Joomla isolato, con account, corso e file sintetici.
+
+- **Materiali facoltativi.** Nel [verbale del browser](QA_EVIDENCE_0.74.52_2026-12-14_EVENING_DOCUMENT_MATERIALS.md), l'anteprima pubblica non crea iscrizioni. Il download privato dall'aula restituisce i byte attesi e resta a 0% dopo il ricaricamento. La sostituzione in una nuova versione non modifica il file storico, il progresso o la versione assegnata all'iscritto precedente. L'iscritto sulla nuova versione resta a 0% dopo il download. I due ambiti, corso e lezione, erano stati controllati separatamente anche nel [collaudo precedente](QA_EVIDENCE_0.74.38_2026-12-12.md#materiali-privati-ambiti-corso-e-lezione).
+- **Documento obbligatorio.** In aula il file non completa la lezione Documento. Il comando esplicito **Mark lesson as completed** porta da 0% a 50% (una lezione obbligatoria su due). La verifica sul clone conferma 0 crediti prima della conferma e 1 dopo.
+- **Minimizzazione.** Sul clone con consegna PHP controllata e storage privato: due download autorizzati del TXT di corso, due del PDF di lezione e un'anteprima inline del PDF. Ogni risposta ha lo stesso SHA-256 della fixture. Confronto prima/dopo sulle righe del database: iscrizione, avanzamento, sessioni e Action Logs Joomla identici. Nessuna tabella applicativa di registro download e nessuna nuova riga in coda email. Verifica coerente con [la documentazione dei materiali](MATERIALS.md). I log HTTP e la politica di conservazione dell'hosting o del titolare non sono comportamenti del componente e non sono oggetto di questo verbale.
+
+**Esito:** Superata per il perimetro applicativo di MAT-07. Nessuna modifica runtime.
