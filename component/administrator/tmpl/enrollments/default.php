@@ -6,6 +6,7 @@ declare(strict_types=1);
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 $courseId = (int) $this->course->id;
+$admissionsOpen = (int) $this->course->admissions_open === 1;
 $rosterFilters = $this->rosterFilters;
 $sortUrl = static function (string $field) use ($courseId, $rosterFilters): string {
     $currentField = (string) ($rosterFilters['ordering'] ?? 'id');
@@ -37,6 +38,9 @@ $sortAria = function (string $field): string {
   <h2 id="jlms-pending-title"><?= Text::_('COM_JLMS_ENROLLMENT_APPROVAL_PENDING') ?> (<?=
     count($this->pendingRequests) ?>)</h2>
   <p><?= Text::_('COM_JLMS_ENROLLMENT_APPROVAL_POLICY') ?></p>
+        <?php if (!$admissionsOpen) : ?>
+   <p class="alert alert-info"><?= Text::_('COM_JLMS_COURSE_ADMISSIONS_CLOSED') ?></p>
+        <?php endif; ?>
   <div class="table-responsive"><table class="table">
    <thead><tr><th scope="col"><?= Text::_('JGLOBAL_USERNAME') ?></th>
      <th scope="col"><?= Text::_('JDATE') ?></th>
@@ -48,7 +52,7 @@ $sortAria = function (string $field): string {
     ->username ?? '') ?>) · #<?= (int) $request->id ?></th>
     <td><?= $this->escape($request->created_at) ?> UTC</td>
     <td>
-        <?php foreach (['approved', 'rejected'] as $decision) : ?>
+        <?php foreach ($admissionsOpen ? ['approved', 'rejected'] : ['rejected'] as $decision) : ?>
      <form class="jlms-approval-decision" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
       <input type="hidden" name="task" value="enrollmentapproval.decide">
       <input type="hidden" name="jform[course_id]" value="<?= (int) $this->course->id ?>">

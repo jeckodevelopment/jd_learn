@@ -60,6 +60,12 @@ final class EnrollmentapprovalController extends BaseController
         } catch (\Throwable $error) {
             $key = $error->getMessage();
             $code = (int) $error->getCode();
+            if ($code === 409 && $key === 'COM_JLMS_COURSE_ADMISSIONS_CLOSED' && isset($courseId)) {
+                $this->setMessage(Text::_($key), 'warning');
+                $this->setRedirect(Route::link('administrator', 'index.php?option=com_jlms&view=enrollments&id='
+                    . $courseId, false));
+                return;
+            }
             if ($error instanceof \InvalidArgumentException) {
                 $key = 'COM_JLMS_INVALID_INPUT';
                 $code = 400;

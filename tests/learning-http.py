@@ -229,6 +229,30 @@ try:
   return json.loads(subprocess.check_output(['php', fixture_script, str(root), mode, *args]))
 
  pending_state = approval_fixture('inspect-approval')
+ # #1634: an approval form opened before admissions closed is a normal stale UI action.
+ admin=client()
+ admin_url,admin_login=request(admin,'/administrator/index.php')
+ admin_form=next(x for x in Page(admin_login).forms if 'username' in x['fields'] and 'passwd' in x['fields'])
+ request(admin,urljoin(admin_url,admin_form['action']),dict(admin_form['fields'],username='cioperator',passwd='Ci-only-Long-Password-2026'))
+ registry='/administrator/index.php?option=com_jlms&view=enrollments&id='+str(fixture['approval_course_id'])
+ reg_url,reg_html=request(admin,registry)
+ approval_form=next(x for x in Page(reg_html).forms if x['fields'].get('jform[decision]')=='approved')
+ admissions('close','approval')
+ try:
+  _,registry_closed=request(admin,registry)
+  actions={x['fields'].get('jform[decision]') for x in Page(registry_closed).forms}
+  expect('jlms-pending-requests' in registry_closed and 'New admissions are closed for this course.' in registry_closed
+         and 'approved' not in actions and 'rejected' in actions,
+         'Closed admissions explain why approval is unavailable and preserve pending requests')
+  _,stale_decision=request(admin,urljoin(reg_url,approval_form['action']),approval_form['fields'])
+  expect('jlms-pending-requests' in stale_decision and 'New admissions are closed for this course.' in stale_decision
+         and approval_fixture('inspect-approval')==pending_state,
+         'Stale approval returns to its roster without mutating the request')
+ finally:
+  admissions('reopen','approval')
+ _,registry_restored=request(admin,registry)
+ expect(any(x['fields'].get('jform[decision]')=='approved' for x in Page(registry_restored).forms),
+        'Reopening admissions restores the approval action for the same pending request')
  expect(pending_state['enrollments'] == 0 and len(pending_state['requests']) == 1
         and pending_state['requests'][0]['status'] == 'pending',
         'exactly one pending request exists before mode changes')
