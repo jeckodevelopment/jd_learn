@@ -8608,7 +8608,7 @@
         "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_CATEGORY_CONTEXTS.md",
-      "evidence_note": "Verificati tre contesti nativi distinti, alias omonimo in contesti separati e ripubblicazione di una categoria figlia conservandone il genitore. Esito supplementare, non integrale."
+      "evidence_note": "Verificati tre contesti nativi distinti, alias omonimo in contesti separati e ripubblicazione di una categoria figlia conservandone il genitore. Esito supplementare, non integrale. Verificati anche i filtri gerarchici backend con bozze sintetiche di corso e percorso."
     }
   ]
 }
