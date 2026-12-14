@@ -6783,6 +6783,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MATERIALS_DELIVERY.md",
       "evidence_note": "Dopo download e ricarica dell'aula, corso ancora a 0% e completamento manuale ancora disponibile. Non attesta policy retention o tutti i formati."
+    },
+    {
+      "id": "QA-MAT-07452-REPLACE-WITH-HISTORY",
+      "requirement_ids": [
+        "MAT-06"
+      ],
+      "title": "Sostituzione dell’allegato nella sola nuova versione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MATERIAL_REPLACEMENT.md",
+      "evidence_note": "V2 sostituisce il TXT mentre V1 conserva TXT e PDF storico. Tre download distinti confrontati byte per byte; iscrizioni V1/V2 separate. Restano rimozione fisica, Scheduler e backup/upgrade."
+    },
+    {
+      "id": "QA-ISC-07452-CURRENT-VERSION-MANUAL-NO-DUPLICATE",
+      "requirement_ids": [
+        "ISC-01"
+      ],
+      "title": "Ammissione manuale alla V2 senza duplicazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MATERIAL_REPLACEMENT.md",
+      "evidence_note": "Anteprima con V2 e edizione 8; conferma esplicita per #793. Nuova anteprima segnala iscrizione già presente, una riga V2 Not started; la precedente V1 rimane distinta. Esclusi capienza e ACL variabili."
+    },
+    {
+      "id": "QA-STA-07452-LESSON-DEADLINE-INSUFFICIENT",
+      "requirement_ids": [
+        "STA-02"
+      ],
+      "title": "Finestra della singola lezione insufficiente per avviare quiz",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MATERIAL_REPLACEMENT.md",
+      "evidence_note": "V3 con chiusura solo lezione; il quiz richiede 1800 secondi contro 636 residui, niente Start a new attempt e contatore 0/1. Nessun troncamento né migrazione delle iscrizioni V1/V2."
     }
   ]
 }
