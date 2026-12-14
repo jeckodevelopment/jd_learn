@@ -170,7 +170,7 @@ class Reconciliation(unittest.TestCase):
      self.assertEqual(set(evidence['criteria']), {unit['id'] for unit in units})
     self.assertEqual(row['Criteri completi superati'], 'Sì' if requirement == 'SCR-05' else 'No')
   self.check()
- def test_scr15_software_closure_preserves_manual_results(self):
+ def test_scr15_core_acceptance_preserves_deferred_scope(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
   units = inventory['SCR-15']
   row = next(r for r in self.rows if r['Requisito'] == 'SCR-15')
@@ -178,7 +178,15 @@ class Reconciliation(unittest.TestCase):
   self.assertTrue(all(unit['status'] == 'implemented' and unit['evidence'] for unit in units))
   self.assertEqual(row['Stato implementazione'], 'Completata')
   self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-  self.assertEqual(row['Accettazione Joomla'], 'Parziale')
+  self.assertEqual(row['Accettazione Joomla'], 'Superata')
+  acceptance = self.evidence['full_requirement_acceptance']['SCR-15']
+  self.assertEqual(acceptance['scope'], '1.0.0')
+  self.assertEqual(set(acceptance['criteria']), {unit['id'] for unit in units})
+  register = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())
+  case = next(item for item in register['cases'] if item['id'] == acceptance['evidence_case'])
+  self.assertEqual((case['scope'], case['result']), ('full', 'passed'))
+  self.assertEqual(case['requirement_ids'], ['SCR-15'])
+  self.assertIn('batch avanzati', row['Residui fase 2'])
   self.assertEqual(row['Criteri completi superati'], 'No')
   self.check()
  def test_stu01_02_03_05_software_closure_preserves_manual_results(self):
