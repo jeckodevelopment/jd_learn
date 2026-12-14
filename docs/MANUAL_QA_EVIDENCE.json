@@ -7644,6 +7644,81 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_WINDOW_PRECEDENCE.md",
       "evidence_note": "Entrambi i valori persistono nel menu, ma il titolo tab ripete l’H1. Confermata #1609, poi ripristinate le impostazioni del menu. Nessun messaggio inviato."
+    },
+    {
+      "id": "QA-CONTACT-07452-EVENING-NATIVE-PORTRAIT",
+      "requirement_ids": [
+        "SCR-03"
+      ],
+      "title": "Ritratto dal contatto Joomla collegato",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_CONTACT_PORTRAIT.md",
+      "evidence_note": "Contatto e categoria Public/Published, stesso account sintetico e foto locale nativa persistiti; solo iniziali in profilo e scheda corso. La foto diretta identica funziona, alt presente; #1647."
+    },
+    {
+      "id": "QA-TEACHER-07452-EVENING-SEARCH-AND-ACCESS",
+      "requirement_ids": [
+        "UI-22",
+        "SCR-03"
+      ],
+      "title": "Ricerca docenti e accesso del profilo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_CONTACT_PORTRAIT.md",
+      "evidence_note": "Ricerca assente produce No teachers are available, Clear ripristina. Docente Special scompare da elenco e scheda per ospite mentre il corso è pubblico; ripristinando Public torna il docente."
+    },
+    {
+      "id": "QA-EDGE-07452-EVENING-HISTORICAL-ROUTE-AND-ACCESS",
+      "requirement_ids": [
+        "EDGE-11"
+      ],
+      "title": "Accesso e indicizzazione dell’aula storica",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_HISTORY_ACCESS.md",
+      "evidence_note": "La V1 al 100% in Review ha noindex, nofollow e non mostra la lezione V2. Ospite 401; Registered con corso Special 403 senza lezione, ma scheda pubblica senza Review. Ripristino Registered conserva V1 al 100%."
+    },
+    {
+      "id": "QA-EDGE-07452-EVENING-HISTORY-AND-CURRENT-DEFINITION",
+      "requirement_ids": [
+        "EDGE-11",
+        "CORE-10",
+        "CORE-16"
+      ],
+      "title": "Restore del valore e definizione corrente del campo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_HISTORY_ACCESS.md",
+      "evidence_note": "Dopo rinomina della definizione nativa, il valore B del corso è salvato e poi ripristinato ad A da Versions. Titolo della definizione resta il nuovo; campo Special immutato; registro V1 100%, V2 100% e V2 0%. Non osservati i byte degli snapshot dei campi. Recupero strutturale distinto: V1 copiata in V3 bozza, V2 rimane pubblicata con due lezioni, discente V1 ancora 100%."
     }
   ]
 }
