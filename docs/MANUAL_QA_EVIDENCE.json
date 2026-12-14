@@ -6261,6 +6261,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MULTILINGUAL.md#core-07-menu-delle-schede-corso-nelle-due-lingue",
       "evidence_note": "Coppia di menu Course details su due lingue con home distinte e Language Switcher core: EN → IT → EN con alias e ID corso corretti; SEF con index.php. Non conclude le varianti delle categorie o di visibilità."
+    },
+    {
+      "id": "QA-CORE-07452-MULTILINGUAL-COURSE-CATEGORY-MATRIX",
+      "requirement_ids": [
+        "CORE-07"
+      ],
+      "title": "Corsi e categorie multilingua: menu, filtri e fallback",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MENU_MATRIX.md#collaudo-core-07-menu-multilingua-filtri-e-fallback",
+      "evidence_note": "Joomla 6.2.2, due corsi e due categorie con associazione reciproca, alias dedicati e modulo lingua Joomla: cambio EN/IT bidirezionale con SEF attivo e disattivo, cataloghi isolati per lingua; il visitatore torna alla home IT quando il corso IT è ritirato o la categoria IT è Registered. Ripristini verificati."
+    },
+    {
+      "id": "QA-CFG-07452-CATALOG-MENU-INHERITANCE",
+      "requirement_ids": [
+        "CFG-01"
+      ],
+      "title": "Ereditarietà e override delle opzioni catalogo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MENU_MATRIX.md#cfg-01-precedenza-delle-opzioni-catalogo",
+      "evidence_note": "Opzioni dei link categorie e percorsi passano da Use Global a No e tornano a Use Global nella voce catalogo EN. No persiste e nasconde solo i link, il corso resta visibile; il ripristino fa riapparire i link."
     }
   ]
 }
