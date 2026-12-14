@@ -6711,6 +6711,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_COPY_PREFLIGHT.md#lcm-01-archiviazione-e-riapertura-esplicita",
       "evidence_note": "Archivio nasconde la scheda, attestato conservato. Restore ripristina la scheda ma non erogazione e ammissioni. Riapertura esplicita e registrata; l’aula V5 riappare al 100%."
+    },
+    {
+      "id": "QA-CORE-07452-RECOVERY-AND-CHECKOUT",
+      "requirement_ids": [
+        "CORE-16"
+      ],
+      "title": "Recupero di programmi e check-out fra due ruoli",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_RECOVERY_CHECKOUT.md#checkout-e-rilascio-del-blocco-con-due-ruoli",
+      "evidence_note": "Due programmi storici recuperati in due bozze, attiva V6 e assegnazione V5 al 100% invariate. Check-out della copia in corso rispettato dal Manager, modifica possibile dopo Cancel da Admin. Docente associato e percorso ripristinati come Admin. Verifica delegata docenti bloccata da #1625, percorso 403 con i soli permessi assegnati. Privilegi e account temporaneo ripristinati."
     }
   ]
 }
