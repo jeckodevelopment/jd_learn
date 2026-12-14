@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 141,
       "requirements_not_run": 93,
-      "requirements_partial": 79,
-      "requirements_passed": 62,
+      "requirements_partial": 78,
+      "requirements_passed": 63,
       "requirements_failed": 0,
       "coverage_percent": 60.26,
-      "fully_accepted_percent": 26.5
+      "fully_accepted_percent": 26.92
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1190,6 +1190,22 @@
       "criteria": [
         "video_docs",
         "full_manual"
+      ],
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      }
+    },
+    "CFG-02": {
+      "report": "docs/QA_EVIDENCE_0.74.52_2026-12-14_CFG02_ACCEPTED.md",
+      "evidence_case": "QA-CFG-07452-ASSIGNMENT-SNAPSHOTS-UPGRADE",
+      "tested_at": "2026-12-14",
+      "scope": "1.0.0",
+      "criteria": [
+        "assigned_version",
+        "snapshot_all"
       ],
       "build": {
         "version": "0.74.52-dev",
