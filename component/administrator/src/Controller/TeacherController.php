@@ -106,12 +106,21 @@ final class TeacherController extends FormController
         if (!$model->changeStates($ids, $target)) {
             throw new \RuntimeException((string) $model->getError(), 403);
         }
-        $this->setRedirect(\Joomla\CMS\Router\Route::link(
-            'administrator',
-            'index.php?option=com_jlms&view=teachers'
-            . ($listStatus === null ? '' : '&filter[published]=' . $listStatus),
-            false
-        ));
+        $listUrl = 'index.php?option=com_jlms&view=teachers';
+        if ($listStatus !== null) {
+            // Joomla replaces the list filter group when the redirect supplies a status.
+            // Carry forward the other scalar Search Tools fields from the submitted list.
+            $posted = $this->input->post->get('filter', [], 'array');
+            $filters = ['published' => $listStatus];
+            foreach (['search', 'access', 'language', 'created_by'] as $name) {
+                $value = $posted[$name] ?? null;
+                if (is_string($value) || is_int($value)) {
+                    $filters[$name] = $value;
+                }
+            }
+            $listUrl .= '&' . http_build_query(['filter' => $filters], '', '&', PHP_QUERY_RFC3986);
+        }
+        $this->setRedirect(\Joomla\CMS\Router\Route::link('administrator', $listUrl, false));
     }
 
     public function trash(): void

@@ -121,7 +121,9 @@ try:
  teacher_path='/administrator/index.php?option=com_jlms&view=teachers'
  teacher_marker='data-teacher-id="'+str(f['teacher_id'])+'"'
  def teacher_status(status):
-  return request(teacher_path+'&'+urlencode({'filter[published]':status,'filter[search]':'List UI assigned teacher'}))
+  return request(teacher_path+'&'+urlencode({
+   'filter[published]':status,'filter[search]':'List UI assigned teacher','filter[access]':'1',
+  }))
  def teacher_action(page_url,page_html,task):
   teacher_page=Page(page_html)
   bulk_form=next(x for x in teacher_page.forms if 'boxchecked' in x['fields'])
@@ -135,14 +137,21 @@ try:
         and teacher_marker in unpublished_html and 'teacher.restore' not in unpublished_html,
         'Unpublish opens the Unpublished list and keeps the teacher visible, not the Trash toolbar')
  unpublished_form=next(x for x in Page(unpublished_html).forms if 'boxchecked' in x['fields'])
- expect(unpublished_form['fields'].get('filter[search]')=='List UI assigned teacher',
-        'Unpublish preserves the search text')
+ unpublished_query=parse_qs(urlparse(unpublished_url).query)
+ expect(unpublished_form['fields'].get('filter[search]')=='List UI assigned teacher'
+        and unpublished_query.get('filter[search]')==['List UI assigned teacher']
+        and unpublished_query.get('filter[access]')==['1'],
+        'Unpublish preserves search text and access level in the redirected list')
  teacher_action(unpublished_url,unpublished_html,'teacher.trash')
  trashed_url,trashed_html=teacher_status('-2')
  expect(teacher_marker in trashed_html,'Explicit Trash view shows the trashed teacher')
  restored_url,restored_html=teacher_action(trashed_url,trashed_html,'teacher.restore')
- expect(parse_qs(urlparse(restored_url).query).get('filter[published]')==['-2']
-        and teacher_marker not in restored_html,'Restore returns to Trash without the restored teacher')
+ restored_query=parse_qs(urlparse(restored_url).query)
+ expect(restored_query.get('filter[published]')==['-2']
+        and restored_query.get('filter[search]')==['List UI assigned teacher']
+        and restored_query.get('filter[access]')==['1']
+        and teacher_marker not in restored_html,
+        'Restore returns to filtered Trash without the restored teacher')
  restored_item_url,restored_item_html=teacher_status('0')
  expect(teacher_marker in restored_item_html,'Restored teacher is Unpublished')
  teacher_action(restored_item_url,restored_item_html,'teacher.publish')
