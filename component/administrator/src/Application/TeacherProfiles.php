@@ -94,17 +94,20 @@ final class TeacherProfiles
         return $rows;
     }
 
-    public static function assignment(DatabaseInterface $db, User $actor, string $language, mixed $input): array
-    {
+    /**
+     * The editor may retain the exact persisted IDs for an unchanged course
+     * language. Callers must supply the ordered relation read under its lock.
+     */
+    public static function assignment(
+        DatabaseInterface $db,
+        User $actor,
+        string $language,
+        mixed $input,
+        ?array $unchanged = null,
+    ): array {
         if (!is_array($input) || count($input) > 50) {
             throw new \InvalidArgumentException("COM_JLMS_TEACHER_INVALID");
         }
-        $available = self::available(
-            $db,
-            $actor,
-            $language,
-            array_map(static fn($id): int => is_scalar($id) ? (int) $id : 0, $input),
-        );
         $ids = [];
         foreach ($input as $value) {
             if ($value === "") {
@@ -114,12 +117,22 @@ final class TeacherProfiles
                 throw new \InvalidArgumentException("COM_JLMS_TEACHER_INVALID");
             }
             $id = (int) $value;
-            if (!isset($available[$id]) || isset($ids[$id])) {
+            if (isset($ids[$id])) {
                 throw new \InvalidArgumentException("COM_JLMS_TEACHER_INVALID");
             }
             $ids[$id] = $id;
         }
-        return array_values($ids);
+        $ids = array_values($ids);
+        if ($ids === $unchanged) {
+            return $ids;
+        }
+        $available = self::available($db, $actor, $language, $ids);
+        foreach ($ids as $id) {
+            if (!isset($available[$id])) {
+                throw new \InvalidArgumentException("COM_JLMS_TEACHER_INVALID");
+            }
+        }
+        return $ids;
     }
 
     public static function selected(DatabaseInterface $db, int $course): array

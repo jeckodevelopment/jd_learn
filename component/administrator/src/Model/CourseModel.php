@@ -180,6 +180,14 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
             if (!$target) {
                 continue;
             }
+            // Joomla's side-by-side target pane mirrors its own ID in the
+            // language selector. This is the current item, not an association.
+            if (
+                $record && $tag === $language && $target === $id && isset($languages[$tag])
+                && $language === (string) $record->language
+            ) {
+                continue;
+            }
             if (
                 !isset($languages[$tag])
                 || $tag === $language
@@ -489,12 +497,14 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
                     $db,
                     $user,
                     (string) ($data['language'] ?? $record->language ?? '*'),
-                    $data['teacher_ids']
+                    $data['teacher_ids'],
+                    $record && (string) ($data['language'] ?? $record->language) === (string) $record->language
+                        ? $previousTeacherIds : null
                 );
                 if (!$id && $teachers) {
                     throw new \DomainException('COM_JLMS_TEACHER_SAVE_FIRST');
                 }
-                if ($teachers === \Jlms\Component\Jlms\Administrator\Application\TeacherProfiles::selected($db, $id)) {
+                if ($teachers === $previousTeacherIds) {
                     $teachers = null;
                 } elseif ($id) {
                     $this->associationWrite = true;

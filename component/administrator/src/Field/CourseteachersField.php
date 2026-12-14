@@ -37,18 +37,23 @@ final class CourseteachersField extends \Joomla\CMS\Form\Field\ListField
                 (string) $this->form->getValue('language', null, '*')
             ) as $row
         ) {
-            $visible[] = (int) $row->id;
-            $options[] = HTMLHelper::_('select.option', (int) $row->id, $row->title . ' (#' . (int) $row->id . ')');
+            $id = (int) $row->id;
+            $visible[$id] = HTMLHelper::_('select.option', $id, $row->title . ' (#' . $id . ')');
         }
+        // Native multiple selects submit in option order. Retain the saved
+        // order even when only some of the existing profiles are unavailable.
         foreach ((array) $this->value as $selected) {
-            if ((int) $selected > 0 && !in_array((int) $selected, $visible, true)) {
-                $options[] = HTMLHelper::_(
-                    'select.option',
-                    (int) $selected,
-                    \Joomla\CMS\Language\Text::_('COM_JLMS_TEACHER_UNAVAILABLE') . ' (#' . (int)$selected . ')'
-                );
+            $id = (int) $selected;
+            if ($id < 1) {
+                continue;
             }
+            $options[] = $visible[$id] ?? HTMLHelper::_(
+                'select.option',
+                $id,
+                \Joomla\CMS\Language\Text::_('COM_JLMS_TEACHER_UNAVAILABLE') . ' (#' . $id . ')'
+            );
+            unset($visible[$id]);
         }
-        return array_merge(parent::getOptions(), $options);
+        return array_merge(parent::getOptions(), $options, array_values($visible));
     }
 }

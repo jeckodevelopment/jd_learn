@@ -13,6 +13,24 @@ $pdo = new \PDO(
     [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]
 );
 $state = dirname($root) . '/association-http-plugin.json';
+if (($argv[2] ?? '') === 'verify-target') {
+    $fixturePath = dirname($root) . '/associations-fixture.json';
+    $f = json_decode(file_get_contents($fixturePath), true, 16, JSON_THROW_ON_ERROR);
+    $target = $pdo->prepare(
+        'SELECT c.state, c.current_version_id, c.summary, a.`key` AS group_key '
+        . 'FROM joomla_jlms_courses AS c JOIN joomla_associations AS a ON a.id=c.id AND a.context=? '
+        . 'JOIN joomla_associations AS b ON b.`key`=a.`key` AND b.context=a.context AND b.id=? WHERE c.id=?'
+    );
+    $target->execute(['com_jlms.item', $f['aside_en'], $f['aside_it']]);
+    $stored = $target->fetch(\PDO::FETCH_ASSOC);
+    if (
+        !$stored || (int) $stored['state'] !== 1 || (int) $stored['current_version_id'] !== $f['aside_it_version']
+        || $stored['summary'] !== ($argv[3] ?? null)
+    ) {
+        throw new \RuntimeException('Save Target did not retain the published pair and version');
+    }
+    exit;
+}
 if (in_array(($argv[2] ?? ''), ['disable','verify'], true)) {
     if ($argv[2] === 'verify') {
         $fixturePath = dirname($root) . '/associations-fixture.json';
