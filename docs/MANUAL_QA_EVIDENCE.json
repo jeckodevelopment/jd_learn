@@ -7856,6 +7856,61 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_DASHBOARD_PATHWAY.md",
       "evidence_note": "Creazione di percorso valido e Published, con due corsi, visualizza il messaggio inglese Course saved. Il salvataggio persiste correttamente. Ricollaudata #1608, parte Percorsi."
+    },
+    {
+      "id": "QA-LCM-07452-EVENING-PATHWAY-LIFECYCLE",
+      "requirement_ids": [
+        "LCM-05",
+        "SCR-04"
+      ],
+      "title": "Archivio, cestino e ripristino del percorso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_PATHWAY_LIFECYCLE.md",
+      "evidence_note": "Elenco e URL diretto si chiudono con archivio, cestino e ripristino Unpublished. Ripubblicazione esplicita riapre lo stesso URL, conserva due passi ordinati e progresso 50%; stato SEO HTML osservato noindex,nofollow. Il corso condiviso continua ad aprirsi."
+    },
+    {
+      "id": "QA-CORE-07452-EVENING-PATHWAY-FILTERS-CURRICULUM",
+      "requirement_ids": [
+        "CORE-20"
+      ],
+      "title": "Filtri Percorsi e programma nativo da tastiera",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_PATHWAY_LIFECYCLE.md",
+      "evidence_note": "Categoria, stato e accesso combinati al submit; ricerca letterale di percentuale e underscore. V4 pubblicata immutata mentre la bozza V5 permette editor unico, modulo richiudibile e Add lesson contestuale; annullato senza salvare."
+    },
+    {
+      "id": "QA-LIFE-07452-EVENING-PROFILE-HISTORY",
+      "requirement_ids": [
+        "LIFE-03"
+      ],
+      "title": "Nome nel profilo Joomla e storico JD Learn",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_PATHWAY_LIFECYCLE.md",
+      "evidence_note": "Nome modificato in Joomla Users e poi ripristinato. Stesso ID Joomla e stessa iscrizione V4 annullata allo 0%; altro corso completato al 100% in My courses. Nient’altro modificato."
     }
   ]
 }
