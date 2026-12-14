@@ -1,0 +1,9 @@
+# Collaudo Joomla: versioni V1/V2 e logout · 14 dicembre 2026
+
+**Ambiente:** Joomla 6.2.2, Atum/Cassiopeia en-GB, installazione pulita. Pacchetto 0.74.52-dev verificato con SHA256. Dati sintetici; Joomla Send Mail disattivato, avvisi disattivati sul corso.
+
+- Corso con una lezione obbligatoria. Senza contenuto il preflight indicava modulo e lezione mancanti. Una volta aggiunti, invio in revisione con blocco dell'editing e pubblicazione V1.
+- Ospite: il catalogo conduce alla scheda con descrizione e indice, ma non all'aula. Il primo discente Registered si iscrive su V1, vede 0%, completa la lezione esplicitamente e vede 100% dopo ricarica.
+- Il programma pubblicato produce una V2 in bozza con la prima lezione copiata. Aggiunta una seconda lezione obbligatoria senza esporla all'iscrizione V1. Il confronto prima del rilascio didattico indica una lezione aggiunta, zero modificate/rimosse e un'iscrizione invariata su V1. La conferma esplicita, richiesta e non selezionata inizialmente, pubblica V2. Il primo discente resta a 100% e vede la sola lezione assegnata.
+- Una nuova iscrizione Registered riceve entrambe le lezioni V2, passa da 0% a 50% dopo la prima e a 100% soltanto dopo la seconda. Il messaggio conferma il salvataggio del risultato.
+- **CFG-03, esito parziale con difetto.** Per ciascuno dei due discenti, il logout nativo dalla lezione termina la sessione ma lascia la stessa URL protetta e mostra la pagina Joomla «The requested page can't be found.», con messaggio contestuale 401 di accesso richiesto. Nessun contenuto della lezione nel risultato; tornando alla scheda pubblica compare Sign in to start. [#1639](https://github.com/jeckodevelopment/jd_learn/issues/1639). Il blocco corretto non equivale a verifica di tutti i tipi di errore o delle impostazioni di redirect del modulo.
