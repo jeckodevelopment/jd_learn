@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 58.55,
+    "manual_acceptance_coverage_percent": 58.97,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 137,
-      "requirements_not_run": 97,
+      "requirements_with_recorded_result": 138,
+      "requirements_not_run": 96,
       "requirements_partial": 76,
-      "requirements_passed": 61,
+      "requirements_passed": 62,
       "requirements_failed": 0,
-      "coverage_percent": 58.55,
-      "fully_accepted_percent": 26.07
+      "coverage_percent": 58.97,
+      "fully_accepted_percent": 26.5
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1174,6 +1174,22 @@
         "localization",
         "native_associations",
         "separate_enrollments"
+      ],
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      }
+    },
+    "CFG-04": {
+      "report": "docs/QA_EVIDENCE_0.74.52_2026-12-14_MANUALS.md",
+      "evidence_case": "QA-CFG-07452-MANUALS-DISTRIBUTED",
+      "tested_at": "2026-12-14",
+      "scope": "1.0.0",
+      "criteria": [
+        "video_docs",
+        "full_manual"
       ],
       "build": {
         "version": "0.74.52-dev",
