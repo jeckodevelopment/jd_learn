@@ -43,7 +43,10 @@ class Reconciliation(unittest.TestCase):
     self.assertTrue(all(unit['status']=='implemented' and unit['evidence'] for unit in units))
     self.assertEqual(row['Stato implementazione'],'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-    self.assertEqual(row['Accettazione Joomla'],'Parziale' if requirement=='CORE-06' else 'Non eseguita')
+    self.assertEqual(row['Accettazione Joomla'],'Parziale' if requirement in ('CORE-05','CORE-06') else 'Non eseguita')
+    if requirement=='CORE-05':
+     self.assertTrue(any(c['result']=='passed' and c['scope']=='partial' and requirement in c['requirement_ids'] for c in json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']))
+     self.assertNotIn(requirement,self.evidence['full_requirement_acceptance'])
     if requirement=='CORE-06':
      case=next(c for c in json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases'] if c['id']=='QA-CORE-07438-BILINGUAL-JOOMLA-OVERRIDES')
      self.assertEqual((case['requirement_ids'],case['result'],case['scope']),(['CORE-06'],'passed','partial'))

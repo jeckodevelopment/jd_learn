@@ -15,13 +15,13 @@ La percentuale implementativa rigorosa è **100.00%**; collaudo e autorizzazione
 
 | Macroarea | Peso | Sviluppo software | Audit storico | Collaudo avviato | Accettati | Lacune software | Software non verificabile/non esaminato | Gate pendenti |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Catalogo, frontend e navigazione | 18.38% | 100.00% | 100.00% | 76.74% | 51.16% | 0 | 0 | 0 |
+| Catalogo, frontend e navigazione | 18.38% | 100.00% | 100.00% | 81.40% | 51.16% | 0 | 0 | 0 |
 | Corsi, versioni e pubblicazione | 8.55% | 100.00% | 100.00% | 85.00% | 45.00% | 0 | 0 | 0 |
 | Iscrizioni, lezioni e progressi | 8.12% | 100.00% | 92.11% | 84.21% | 36.84% | 0 | 0 | 4 |
 | Provider e fruizione video | 7.69% | 100.00% | 86.11% | 27.78% | 11.11% | 0 | 0 | 9 |
 | Materiali, quiz e attestati | 7.26% | 100.00% | 97.06% | 88.24% | 47.06% | 0 | 0 | 1 |
 | Email e notifiche | 5.56% | 100.00% | 100.00% | 46.15% | 0.00% | 0 | 0 | 0 |
-| Joomla, ACL e configurazione | 16.24% | 100.00% | 100.00% | 68.42% | 18.42% | 0 | 0 | 0 |
+| Joomla, ACL e configurazione | 16.24% | 100.00% | 100.00% | 71.05% | 21.05% | 0 | 0 | 0 |
 | Privacy, sicurezza e compatibilità | 21.79% | 100.00% | 100.00% | 25.49% | 13.73% | 0 | 0 | 0 |
 | Packaging, documentazione e reporting | 6.41% | 100.00% | 88.33% | 66.67% | 20.00% | 0 | 0 | 8 |
 
@@ -29,10 +29,10 @@ I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il del
 
 ## Collaudo manuale Joomla
 
-**60.26%** — requisiti con almeno un esito registrato (141/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **76**
-- Superato integralmente: **65** (27.78% del perimetro)
+**61.54%** — requisiti con almeno un esito registrato (144/234). È copertura per requisito, non percentuale di casi di test superati.
+- Parziale / avviato: **78**
+- Superato integralmente: **66** (28.21% del perimetro)
 - Fallito: **0**
-- Non eseguito: **93**
+- Non eseguito: **90**
 
 La verifica automatica CI è un asse separato e non modifica il dato di accettazione Joomla. Un esito parziale conta come collaudo avviato; un esito fallito conta nella copertura perché è stato eseguito, ma resta distinto dai superati.

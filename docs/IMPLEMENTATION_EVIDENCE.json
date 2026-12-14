@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 60.26,
+    "manual_acceptance_coverage_percent": 61.54,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 141,
-      "requirements_not_run": 93,
-      "requirements_partial": 76,
-      "requirements_passed": 65,
+      "requirements_with_recorded_result": 144,
+      "requirements_not_run": 90,
+      "requirements_partial": 78,
+      "requirements_passed": 66,
       "requirements_failed": 0,
-      "coverage_percent": 60.26,
-      "fully_accepted_percent": 27.78
+      "coverage_percent": 61.54,
+      "fully_accepted_percent": 28.21
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1242,6 +1242,22 @@
         "visual_locales",
         "error_headers",
         "historical_logo"
+      ],
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      }
+    },
+    "CORE-17": {
+      "report": "docs/QA_EVIDENCE_0.74.52_2026-12-14_CORE17_ACCEPTED.md",
+      "evidence_case": "QA-CORE-07452-TRANSACTIONAL-AND-JOOMLA-AUDIT-FULL",
+      "tested_at": "2026-12-14",
+      "scope": "1.0.0",
+      "criteria": [
+        "audit",
+        "joomla_actions"
       ],
       "build": {
         "version": "0.74.52-dev",
