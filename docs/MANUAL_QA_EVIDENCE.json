@@ -7471,6 +7471,84 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_ACCESS_CALENDAR_PRIVACY.md",
       "evidence_note": "L’amministratore salva e riapre due campi Text. Registered e ospite vedono label e valore Public, non quelli Special, anche nel DOM; questo esito riguarda solo il corso."
+    },
+    {
+      "id": "QA-CORE-07452-EVENING-FIELD-HISTORY-RESTORE",
+      "requirement_ids": [
+        "CORE-16",
+        "CORE-10"
+      ],
+      "title": "Ripristino editoriale del campo senza migrazione didattica",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_HISTORY_CATEGORY.md",
+      "evidence_note": "Valore Public ripristinato dalla revisione precedente, Special preservato; registro V1 100%, V2 100% e V2 0% invariato. Nessuna prova concorrente o su tutte le entità."
+    },
+    {
+      "id": "QA-CORE-07452-EVENING-ANCESTOR-STATE-AND-ACCESS",
+      "requirement_ids": [
+        "CORE-01",
+        "EDGE-01"
+      ],
+      "title": "Categorie Joomla: stato e accesso del genitore",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_HISTORY_CATEGORY.md",
+      "evidence_note": "Dispubblicazione figlia o genitore rende l’aula non accessibile; Joomla propaga lo stato al figlio. Con figlia pubblicata/Public e solo genitore Special, discente Registered non accede. Ripristino conserva 100%."
+    },
+    {
+      "id": "QA-CORE-07452-EVENING-ROSTER-ITALIAN",
+      "requirement_ids": [
+        "CORE-06"
+      ],
+      "title": "Registro iscrizioni nel backend italiano",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_HISTORY_CATEGORY.md",
+      "evidence_note": "Pacchetto nativo it-IT, stati e comandi del registro tradotti e tre iscrizioni con progresso invariato; ripristinato Admin en-GB. Non attesta tutti i moduli né invii."
+    },
+    {
+      "id": "QA-QUIZ-07452-EVENING-PREREQ-EXPIRE-PASS",
+      "requirement_ids": [
+        "AUT-03",
+        "STA-02",
+        "SCR-06",
+        "PRO-01",
+        "PRO-02"
+      ],
+      "title": "Prerequisito e quiz 60s: insufficiente, scaduto, superato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_TIMED_QUIZ.md",
+      "evidence_note": "0% con prerequisito e link, 50% dopo orientamento; 1/2 insufficiente, 1/2 dopo scadenza con sola risposta salvata, 2/2 all’ultimo tentativo e 100% in aula. Niente troncamento o override individuali."
     }
   ]
 }
