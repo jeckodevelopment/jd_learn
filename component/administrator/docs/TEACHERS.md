@@ -11,6 +11,8 @@ Le schede pubbliche mostrano il profilo corrente. Gli snapshot delle versioni di
 
 ## Gestione amministrativa e conteggio corsi
 
+Dopo **Non pubblicare**, la lista mostra i profili non pubblicati mantenendo la ricerca corrente. **Ripristina** è disponibile nel Cestino: il profilo ripristinato diventa non pubblicato e scompare dal Cestino.
+
 La lista Docenti usa Search Tools e toolbar Joomla. La colonna Corsi conta le associazioni ai corsi che l’utente può gestire; il collegamento apre Corsi con il filtro Docente selezionato. La lista Corsi offre lo stesso filtro, combinabile con ricerca e filtri esistenti. I risultati restano limitati ai corsi gestibili dall’utente e le etichette della vista sono tradotte nella lingua amministrativa. La prova completa è in [QA_TESTBOOK.md, AC-133](QA_TESTBOOK.md#ac-133--conteggio-corsi-e-filtro-docente-issue-117).
 
 ## Schermata illustrativa accessibile

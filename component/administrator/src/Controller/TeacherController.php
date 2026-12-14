@@ -79,7 +79,7 @@ final class TeacherController extends FormController
 
 
     /** Server-side POST, CSRF and per-record ACL checks for bulk operations. */
-    private function transition(int $target): void
+    private function transition(int $target, ?int $listStatus = null): void
     {
         if (strtoupper($this->input->getMethod()) !== 'POST') {
             throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
@@ -109,7 +109,7 @@ final class TeacherController extends FormController
         $this->setRedirect(\Joomla\CMS\Router\Route::link(
             'administrator',
             'index.php?option=com_jlms&view=teachers'
-            . ($target === 0 ? '&filter[published]=-2' : ''),
+            . ($listStatus === null ? '' : '&filter[published]=' . $listStatus),
             false
         ));
     }
@@ -120,7 +120,7 @@ final class TeacherController extends FormController
     }
     public function restore(): void
     {
-        $this->transition(0);
+        $this->transition(0, -2);
     }
     public function publish(): void
     {
@@ -128,7 +128,7 @@ final class TeacherController extends FormController
     }
     public function unpublish(): void
     {
-        $this->transition(0);
+        $this->transition(0, 0);
     }
 
     /** Exactly one teacher, explicitly confirmed in the trash view. */
