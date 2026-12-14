@@ -8232,6 +8232,65 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_TEACHER_CHECKOUT_RESPONSIVE.md",
       "evidence_note": "Catalogo, scheda corso, My courses, aula e quiz: scrollWidth 375 identico al clientWidth. Curriculum da tastiera con aria-expanded false→true; quiz con timer/scadenza, salvataggio, conferma e Passed 2/2. Wrapper ritirato."
+    },
+    {
+      "id": "QA-MAT-07452-EVENING-SAME-SESSION-REVOCATION",
+      "requirement_ids": [
+        "MAT-04",
+        "ISC-07",
+        "CORE-03"
+      ],
+      "title": "Revoca di allegato nella stessa sessione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_REVOCATION_MIGRATION_ESSENTIAL.md",
+      "evidence_note": "Il normale link di download torna 403 dopo revoca del livello. Ripristino Registered: stesso file SHA-256 e progresso 50%, senza login nuovo. Consegna PHP ripristinata a No."
+    },
+    {
+      "id": "QA-SCR-07452-EVENING-MIGRATION-UNAVAILABLE-EDITION",
+      "requirement_ids": [
+        "SCR-15"
+      ],
+      "title": "Anteprima migrazione verso edizione non disponibile",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_REVOCATION_MIGRATION_ESSENTIAL.md",
+      "evidence_note": "Equivalenza non quiz da 0 a 1 nella sola anteprima. Le risposte e gli attestati sono esclusi. Destinazione non disponibile senza conferma; origine V4 resta al 100%, nessuna nuova iscrizione."
+    },
+    {
+      "id": "QA-UI-07452-EVENING-ESSENTIAL-REAL-TEMPLATE",
+      "requirement_ids": [
+        "UI-04",
+        "UI-05",
+        "UI-27",
+        "CORE-05"
+      ],
+      "title": "Stile essenziale nativo nel catalogo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_REVOCATION_MIGRATION_ESSENTIAL.md",
+      "evidence_note": "Joomla figlio Cassiopeia con override: essential.css resta, site.css assente. Focus, ricerca, reset e 3 schede restano a 390 px, senza overflow. Ripristinato Use Default."
     }
   ]
 }
