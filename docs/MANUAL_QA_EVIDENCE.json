@@ -8717,6 +8717,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_CATEGORY_ORDER_AND_QUIZ_REVISION.md",
       "evidence_note": "V6 resta selezionata con v7 disponibile; quiz pubblicato mostra la risposta v6, Passed 1/1 persistito e corso completato 100%. Evidenza supplementare, non copre estrazione casuale."
+    },
+    {
+      "id": "QA-REP-07452-ROSTER-STATE-PROGRESS-FILTERS",
+      "requirement_ids": [
+        "REP-02"
+      ],
+      "title": "Filtri indipendenti di stato e progresso su due corsi",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_ROSTER_AND_MANUAL_ADMISSION.md",
+      "evidence_note": "Filtri Active/Not started/In progress/Completed e ricerca per discente; due iscrizioni dello stesso discente con progressi distinti."
+    },
+    {
+      "id": "QA-ISC-07452-MANUAL-ROSTER-CONFIRM",
+      "requirement_ids": [
+        "ISC-01"
+      ],
+      "title": "Conferma e anteprima ripetuta di iscrizione singola",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_ROSTER_AND_MANUAL_ADMISSION.md",
+      "evidence_note": "Conferma singola auditata; ristampa dell’anteprima non consente duplicato, progresso altrui conservato. Capienza non limitata."
+    },
+    {
+      "id": "QA-ISC-07452-APPROVAL-ROSTER-MANUAL-1677",
+      "requirement_ids": [
+        "ISC-01"
+      ],
+      "title": "Pulsante di iscrizione manuale visibile in modalità approvazione",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_ROSTER_AND_MANUAL_ADMISSION.md",
+      "evidence_note": "Regola applicata, ma l’anteprima apre la pagina Joomla 409 anziché mostrare il workflow corretto; issue #1677."
     }
   ]
 }
