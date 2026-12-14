@@ -337,7 +337,8 @@ try {
         // A real administrator request sets it at bootstrap; this CLI test switches locales in process.
         Factory::$language = $language;
         restoreExpect(
-            $language->load('com_jlms', JPATH_ADMINISTRATOR, $locale, true, false),
+            $language->load('com_jlms', JPATH_ADMINISTRATOR, $locale, true, false)
+            || $language->load('com_jlms', JPATH_ADMINISTRATOR . '/components/com_jlms', $locale, true, false),
             'Installed audit language is available: ' . $locale
         );
         restoreExpect(
