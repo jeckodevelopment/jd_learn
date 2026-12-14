@@ -1,0 +1,15 @@
+# Collaudo preflight e pubblicazione su Joomla
+
+14 dicembre 2026. Joomla 6.2.2, JD Learn 0.74.52-dev ufficiale. Nessuna produzione o invio.
+
+## AUT-03 – video obbligatorio configurato e soglia editoriale
+
+Su una copia non pubblicata senza iscritti, verificati quindici avvisi impostati su **No**. Attivati temporaneamente plugin YouTube e SDK ufficiale e la policy **Site consent integration**. Aggiunta lezione video **Required** con completamento a copertura, riferimento YouTube pubblico, soglia 83% e durata manuale 19 s. **Preliminary checks**: *No basic structure blockers were detected*, mentre assenza di trascrizione e verifica delle tracce sono avvisi non bloccanti. **Approve and publish** conclude la V1. La scheda del corso mostra **Required video lesson completion threshold: 83%** e la lezione **Required**, senza riferimento del video nel testo o nei link osservati, né iframe/script YouTube nella scheda. Nessuna riproduzione, consenso o tracciamento del player provati. La copia è stata riportata su **Unpublished** ed è assente dal catalogo; verifica della policy ripristinata a **Blocked** e del plugin **Disabled**. Nessuna nuova accettazione: CAT-02 era già accettato, AUT-03 resta da chiudere sui blocchi residui.
+
+## AUT-03 – documento obbligatorio privo di file; rifiuto e correzione
+
+Aperta V2 distinta dalla V1 della stessa copia; presente dapprima il video copiato con impostazioni di sito ripristinate, quindi rimosso **solo dalla bozza** con il normale comando **Delete** e conferma. La conferma iniziale con video mostra il messaggio specifico della policy video bloccata. Senza video ma con una lezione documento obbligatoria e introduzione testuale, senza file associato, il solo blocco preliminare è **Attach at least one ready document to this lesson before publishing**. Alla conferma **Publish update**, l'operazione non pubblica V2, che resta Draft, ma l'avviso finale riporta solo programma incompleto/moduli/contenuto delle lezioni testuali: nessun riferimento al documento ([#1630](https://github.com/jeckodevelopment/jd_learn/issues/1630)). Aggiunto alla medesima lezione un PDF sintetico privato, stato **ready**. Nessun altro cambio: il preflight non mostra più blocchi e la medesima conferma pubblica V2. La copia viene rimessa **Unpublished**; nessuna iscrizione coinvolta. Prova di validazione riuscita, feedback finale non conforme; AUT-03 resta parziale.
+
+## AUT-03 – ciclo di prerequisiti rifiutato senza mutare la bozza
+
+Dalla V2 della stessa copia non pubblicata è stata aperta una nuova V3 Draft. La lezione documento è stata salvata con **QA Text Lesson 1** come prerequisito. Nella stessa V3 si è selezionato il documento come prerequisito della lezione di testo: **Save & Close** è stato rifiutato con **Prerequisites cannot contain cycles**. Riaprendo i form, il testo ha ancora zero prerequisiti e il documento conserva il prerequisito valido. Il preflight torna senza blocchi; V3 resta Draft, copia Unpublished e nessuna nuova pubblicazione per questo caso.
