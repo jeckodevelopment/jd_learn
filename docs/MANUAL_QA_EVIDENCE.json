@@ -6837,6 +6837,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MATERIAL_REPLACEMENT.md",
       "evidence_note": "V3 con chiusura solo lezione; il quiz richiede 1800 secondi contro 636 residui, niente Start a new attempt e contatore 0/1. Nessun troncamento né migrazione delle iscrizioni V1/V2."
+    },
+    {
+      "id": "QA-LIFE-07452-TRASH-DELETE-ACL",
+      "requirement_ids": [
+        "LIFE-01"
+      ],
+      "title": "Anteprima di purga e controllo del permesso Delete",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_PURGE_QUIZ_CERT.md",
+      "evidence_note": "Copia cestinata e ripristinata; anteprima Admin con una versione e zero iscrizioni, purga comunque bloccata. L’operatore Manager con Delete negato non vede l’azione. Nessuna eliminazione fisica o prova di concorrenza."
+    },
+    {
+      "id": "QA-CERT-07452-KEY-ROTATION-PDF-RECOVERY",
+      "requirement_ids": [
+        "CERT-08"
+      ],
+      "title": "Rigenerazione PDF con cambio di chiave in clone isolato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_PURGE_QUIZ_CERT.md",
+      "evidence_note": "La rotazione in memoria rende il vecchio asset non autenticabile; rigenerazione nativa con audit preserva identità, snapshot e byte del PDF senza logo esterno. Restano asset storici e backup sulla destinazione."
+    },
+    {
+      "id": "QA-STA-07452-LESSON-DEADLINE-OPEN-UNTIMED",
+      "requirement_ids": [
+        "STA-03"
+      ],
+      "title": "Chiusura della singola lezione con quiz aperto e senza timer",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_PURGE_QUIZ_CERT.md",
+      "evidence_note": "Con risposta già salvata, alla chiusura il normale Save mostra This lesson is no longer available e disabilita risposta, salvataggio e consegna. A ricarica 403 specifico; attività storica invariata e nessun completamento. Evidenza IT/EN e combinazioni non integrali."
     }
   ]
 }
