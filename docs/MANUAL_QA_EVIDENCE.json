@@ -8915,6 +8915,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_COURSE_RETENTION.md",
       "evidence_note": "Rimozione definitiva non disponibile in anteprima su corso con cinque iscrizioni; ripristino Unpublished, cinque completamenti invariati."
+    },
+    {
+      "id": "QA-LIFE-07452-COURSE-RETENTION-ACCEPTANCE",
+      "requirement_ids": [
+        "LIFE-01"
+      ],
+      "title": "Conservazione dello storico e cancellazione selettiva",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_RETENTION_TIMERS_ACCEPTANCE.md",
+      "evidence_note": "AC-50/54: archivio/cestino/ripristino con storico, blocco e impatto IT/EN, ACL delegata e revisione concorrente da verbali precedenti, eliminazione della sola bozza; record quiz e attestati verificati in clone."
+    },
+    {
+      "id": "QA-STA-07452-TIMER-WINDOWS-ACCEPTANCE",
+      "requirement_ids": [
+        "STA-02"
+      ],
+      "title": "Timer intero, finestre congelate e proroghe tracciate",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_RETENTION_TIMERS_ACCEPTANCE.md",
+      "evidence_note": "AC-51: 120 s richiesti/63 disponibili in IT, 2/3 invariati, anteprima en-GB, confini 599/600 s su iscrizione ed edizione nel clone, scadenze immutate e proroga autorizzata con audit nei verbali."
     }
   ]
 }
