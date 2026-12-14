@@ -6441,6 +6441,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_VERSIONS.md#cfg-02-ac-48--evidenza-parziale",
       "evidence_note": "Joomla: discente iscritto prima dell'aggiornamento resta a 100% sulla V1 con una lezione; il nuovo iscritto apre la V2 a 0% con due lezioni richieste. Non verifica snapshot di quiz/PDF dopo upgrade o cambi globali."
+    },
+    {
+      "id": "QA-CFG-07452-QUIZ-AND-CERTIFICATE-SNAPSHOTS",
+      "requirement_ids": [
+        "CFG-02"
+      ],
+      "title": "Conservazione di tentativo e PDF in Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_SNAPSHOTS.md#cfg-02-tentativi-e-attestati",
+      "evidence_note": "Il tentativo V3 conserva esito/risposta/soglia/timer dopo una revisione della banca e la V4 con nuove regole. V5 completa e genera un PDF di una pagina; il modello globale cambia ma il PDF rimane identico byte per byte dopo il riscarico. Titolo ripristinato. Upgrade pacchetto non verificato per questo insieme."
     }
   ]
 }
