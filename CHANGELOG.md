@@ -1,3 +1,7 @@
+## 0.74.56-dev — Titolo browser delle preferenze personali
+
+- Le preferenze usano il titolo della scheda della voce di menu Joomla senza modificare l’intestazione della pagina. Se il titolo browser manca, resta il fallback all’intestazione (#1609).
+
 ## 0.74.55-dev — Stato di una lezione già completata
 
 - In aula e in consultazione, lezioni di testo e documento già completate mostrano lo stato senza riproporre il pulsante di conferma. Lezioni ancora da completare e regole didattiche invariate (#1656).

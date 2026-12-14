@@ -718,6 +718,25 @@ try {
      }
      $menus[$tag] = (int)$table->id;
  }
+ $preferenceMenus = [];
+ foreach (['explicit' => 'QA Preferences Browser Title', 'fallback' => ''] as $mode => $pageTitle) {
+     $alias = 'qa-preferences-' . $mode;
+     $table = new \Joomla\CMS\Table\Menu($db);
+     $table->setLocation(1, 'last-child');
+     $table->bind([
+         'title' => $alias, 'alias' => $alias, 'menutype' => 'mainmenu', 'type' => 'component',
+         'link' => 'index.php?option=com_jlms&view=preferences', 'component_id' => (int) $db
+             ->setQuery("SELECT extension_id FROM #__extensions WHERE type='component' AND element='com_jlms'")
+             ->loadResult(),
+         'published' => 0, 'access' => 2, 'language' => 'en-GB', 'home' => 0,
+         'params' => json_encode(['show_page_heading' => 1, 'page_heading' => 'QA My communication choices',
+             'page_title' => $pageTitle], JSON_THROW_ON_ERROR), 'browserNav' => 0,
+     ]);
+     if (!$table->check() || !$table->store()) {
+         throw new \RuntimeException('Preferences native menu fixture failed');
+     }
+     $preferenceMenus[$mode] = (int) $table->id;
+ }
  $learningMenus = [];
  foreach (['courses', 'course', 'categories', 'pathways'] as $view) {
      $alias = 'learning-menu-' . $view;
@@ -763,6 +782,7 @@ try {
              'course' => $f['course_id'],
              'italian' => $italian,
              'menus' => $menus,
+             'preference_menus' => $preferenceMenus,
              'learning_menus' => $learningMenus,
              'route_enrollment' => $latestPage,
              'route_lesson' => $routeTarget['lesson_id'],

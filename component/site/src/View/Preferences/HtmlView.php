@@ -22,14 +22,17 @@ final class HtmlView extends BaseHtmlView
         }
         $menu = Factory::getApplication()->getMenu()->getActive();
         $this->pageHeading = Text::_('COM_JLMS_PREFERENCES');
+        $browserTitle = '';
         if (
             $menu && ($menu->query['option'] ?? '') === 'com_jlms'
             && ($menu->query['view'] ?? '') === 'preferences'
         ) {
-            $heading = trim((string) $menu->getParams()->get('page_heading', ''));
+            $params = $menu->getParams();
+            $heading = trim((string) $params->get('page_heading', ''));
+            $browserTitle = trim((string) $params->get('page_title', ''));
             $this->pageHeading = $heading !== '' ? $heading : (string) $menu->title;
         }
-        $this->getDocument()->setTitle($this->pageHeading);
+        $this->getDocument()->setTitle($browserTitle !== '' ? $browserTitle : $this->pageHeading);
         $this->getDocument()->setMetaData('robots', 'noindex, nofollow');
         $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         parent::display($tpl);
