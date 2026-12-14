@@ -6369,6 +6369,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MAIL.md#mail-05-preferenze-operative",
       "evidence_note": "Persistenza dei 15 override No e successivo ripristino a Use site setting, senza cambi globali né invii o accodamenti avviati. Effetti sulle transizioni non verificati."
+    },
+    {
+      "id": "QA-UI-07452-PUBLIC-DOM",
+      "requirement_ids": [
+        "UI-02"
+      ],
+      "title": "ID, riferimenti e filtri nelle viste pubbliche",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_NAVIGATION.md#ui-02-riferimenti-nelle-viste-pubbliche",
+      "evidence_note": "Su sei pagine pubbliche, zero ID duplicati e zero riferimenti orfani rilevati nel componente. Dieci etichette nel catalogo; Enter apre e richiude. Il percorso mostra il segnaposto del corso non disponibile senza ID di record."
+    },
+    {
+      "id": "QA-CORE-07452-LOG-WORKFLOW-FILTER",
+      "requirement_ids": [
+        "CORE-17"
+      ],
+      "title": "Transizioni nel registro Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_NAVIGATION.md#core-17-azioni-nel-registro-nativo",
+      "evidence_note": "Extension JD Learn e Date Today mostrano quattro eventi di fixture già prodotti: tre pubblicazioni e un ritiro, tutti con corso, versione, workflow, data e attore."
+    },
+    {
+      "id": "QA-MAIL-07452-IT-NATIVE-TEMPLATE",
+      "requirement_ids": [
+        "MAIL-01"
+      ],
+      "title": "Modello italiano nell'editor Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_NAVIGATION.md#mail-01-variante-italiana",
+      "evidence_note": "Aperta la variante it-IT dalla riga Course completed: oggetto e corpo italiani, con tag COURSE_TITLE. Nessuna modifica o consegna."
     }
   ]
 }
