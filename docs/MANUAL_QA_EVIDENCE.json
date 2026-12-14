@@ -6963,6 +6963,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_PREFLIGHT.md",
       "evidence_note": "V3 Draft: testo→documento rifiutato con Prerequisites cannot contain cycles, documento→testo resta salvato, nessun prerequisito sul testo."
+    },
+    {
+      "id": "QA-LCM-07452-TEACHER-DECLARED-REFERENCES-FULL",
+      "requirement_ids": [
+        "LCM-04"
+      ],
+      "title": "Ciclo di vita docenti e protezione delle dipendenze dichiarate",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_LCM04_ACCEPTED.md",
+      "evidence_note": "Su Joomla attivo ritiro, cestino, ripristino conservativo e purga del solo profilo sintetico senza dipendenze. I verbali collegati confermano protezione di corsi, snapshot e account. Sul clone Joomla una FK esterna ON DELETE CASCADE impedisce la purga, preserva entrambe le righe e il ripristino; tolta la sola dipendenza sintetica, purga riuscita. Non include riferimenti opachi o integrazioni non installate."
+    },
+    {
+      "id": "QA-CERT-07452-HISTORICAL-LOGO-SNAPSHOT",
+      "requirement_ids": [
+        "CERT-03"
+      ],
+      "title": "Logo storico identico dopo sostituzione del sorgente e rigenerazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_CERT_HISTORICAL_LOGO.md",
+      "evidence_note": "Attestato A4 orizzontale a una pagina con JPEG rosso 240×120. Sostituito il logo globale e rimosso il sorgente: admin rigenera e il titolare ottiene PDF e JPEG byte-identici. IT/EN esteso e header/Range restano da accertare."
+    },
+    {
+      "id": "QA-CERT-07452-HISTORICAL-LOGO-ADMIN-RECOVERY",
+      "requirement_ids": [
+        "CERT-08"
+      ],
+      "title": "Rigenerazione amministrativa da risorsa congelata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_CERT_HISTORICAL_LOGO.md",
+      "evidence_note": "Rigenerazione effettiva dopo cambio logo e rimozione dell’originale, audit admin_regenerate, stesso codice, data, stato e PDF. Non sostituisce il backup/ripristino sul sito di destinazione."
     }
   ]
 }
