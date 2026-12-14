@@ -1,0 +1,20 @@
+# Collaudo Joomla: conservazione, export Privacy e associazioni
+
+14 dicembre 2026. Joomla 6.2.2, JD Learn 0.74.52-dev. Solo dati sintetici. Le prove nell'interfaccia del sito di test sono distinte da quelle sul modello nativo Joomla in un clone isolato della stessa candidata.
+
+## PRI-01 — Opzioni, anteprima e rimozione selettiva
+
+- In **Opzioni → Conservazione dei dati** si impostano separatamente progressi, tentativi, documenti di attestato, audit e notifiche a 1/2/3/4/5 giorni rispettivamente. **Diagnostica del componente → Anteprima conservazione** espone gli stessi cinque intervalli e separa record oltre intervallo da record protetti. A zero tutte le righe tornano **Non configurato**. Sono valori di prova, non raccomandazioni o scadenze legali; impostazioni originali ripristinate.
+- **Anteprima rimozione account**, per un discente sintetico con storico, indica due iscrizioni e un soggetto da dissociare e una risposta da oscurare. Il pannello dichiara che non autorizza né esegue la rimozione. Il [precedente test a due profili](QA_EVIDENCE_CATEGORIES_TEACHERS_PRIVACY_2026-12-13.md) verifica l'eccezione motivata per il titolare di un documento conservato e l'assenza di impedimenti/dipendenze per il controllo senza dati.
+- Sul clone Joomla, con orologio della sola anteprima 40 giorni avanti, tutti i record oltre soglia nelle cinque classi risultano protetti (24 progressi, 15 tentativi, 12 documenti, 15 record di audit e 10 righe email preesistenti). L'anteprima non cambia iscrizione, progresso, tentativo, risposta o numero di righe email. Due normali transizioni motivate di un'iscrizione (sospensione e riattivazione) generano due fatti di audit presenti nell'esportazione di quel discente.
+- Il modello nativo Privacy rifiuta una rimozione non confermata e quella confermata di un titolare di attestato da conservare. Per il discente senza vincoli, la richiesta confermata di prova dissocia l'identità, oscura la risposta personale e conserva versione, completamento, progresso e tentativo 1/1. Il nuovo account con lo stesso indirizzo parte da zero. Nessuna nuova email inviata o accodata. Coperti i tre criteri PRI-01; non è una validazione della policy legale, del ripristino di backup o della conferma SMTP.
+
+## CORE-08 — Esportazione tramite Joomla Privacy (parziale)
+
+- La vista nativa **Privacy → Capabilities** e il plugin installato sono documentati nel [verbale precedente](QA_EVIDENCE_0.74.52_2026-12-14_EVENING_ACCESS_CALENDAR_PRIVACY.md).
+- Il vero modello **com_privacy → Export** nel clone rifiuta la richiesta non confermata. Con una richiesta confermata predisposta nella fixture, restituisce iscrizione, progresso, tentativo, risposta, due note di storico e metadati operativi del solo discente. L'attestato compare nell'export del titolare, non nell'altro. Dopo rimozione e riuso dell'indirizzo, l'export mostra la sola nuova iscrizione, senza tentativi o risposte precedenti. Nessuna azione di invio. Non sono state popolate e verificate nell'export tutte le classi facoltative: CORE-08 resta parziale.
+
+## CORE-07 — Filtro delle associazioni dei corsi (parziale)
+
+- Nel menu multilingua Joomla, en-GB e it-IT risultano pubblicati e con home per lingua durante la prova. Nel corso inglese sintetico, **Opzioni → Traduzioni del corso** mostra 21 bozze italiane eleggibili. Il filtro del titolo restringe a una voce; il frammento di ID trova la voce attesa e può anche coincidere con il testo di un altro titolo. Una ricerca senza corrispondenze lascia solo l'opzione di scollegamento; svuotandola ritornano i 21 corsi. Il filtro italiano non cambia la lista inglese.
+- Salvata la traduzione italiana, il valore persiste e il corso italiano mostra il collegamento reciproco. Rimosso dal corso inglese, sparisce anche dall'italiano. Ripristinate le impostazioni del filtro lingua e lo stato della lingua contenuti, sospese le due home di prova. Restano da verificare i casi del selettore con operatore limitato e check-out altrui; non estesa l'accettazione.
