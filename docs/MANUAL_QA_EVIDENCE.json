@@ -7270,6 +7270,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_PREFERENCES_TITLE.md",
       "evidence_note": "Browser Page Title e H1 persistono distinti nel menu, ma il frontend usa H1 anche come title su Cassiopeia e figlio. Consenso non attivato. #1609 ricollaudata."
+    },
+    {
+      "id": "QA-DOC-07452-QUESTION-OPTIONS-HELP-IT-EN",
+      "requirement_ids": [
+        "DOC-06"
+      ],
+      "title": "Guida bilingue della banca domande e di sei schede opzioni",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_DOC06_QUESTION_AND_OPTIONS.md",
+      "evidence_note": "Su Atum IT/EN verificati i suggerimenti per tipo/punti/risposte e spiegazione, più 17 controlli descritti per lingua in sei schede selezionate con Enter senza riferimenti mancanti. Nessuna domanda o opzione salvata; non copre tutti i ruoli, moduli o lettori di schermo."
+    },
+    {
+      "id": "QA-UI-07452-ADMIN-DOM-REFERENCE-KEYBOARD",
+      "requirement_ids": [
+        "UI-02"
+      ],
+      "title": "Riferimenti DOM e tastiera nelle viste di gestione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_ADMIN_DOM_REFERENCES.md",
+      "evidence_note": "47 riferimenti senza destinazioni mancanti in cinque viste; quattro senza ID duplicati. In Certificates i due menu colonne si aprono e chiudono singolarmente con Enter/Escape."
+    },
+    {
+      "id": "QA-UI-07452-DUPLICATED-CERTIFICATE-COLUMNLIST",
+      "requirement_ids": [
+        "UI-02"
+      ],
+      "title": "ID di menu colonne duplicato nella vista attestati",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_ADMIN_DOM_REFERENCES.md",
+      "evidence_note": "Nella stessa pagina gli elenchi colonne della tabella attestati e della sezione corsi completati senza attestato hanno ID columnList identico. Nessuna regressione funzionale osservata nel controllo da tastiera. #1637."
     }
   ]
 }
