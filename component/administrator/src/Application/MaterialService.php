@@ -147,12 +147,21 @@ final class MaterialService
             'files' => $this->listing($versionId, $lessonFilter, $page, true),
             'lessons' => $lessons, 'scope' => $scope, 'limit' => $this->storage->limit(),
             'scan_required' => (bool) $this->storage->config()->get('material_scan_required', false),
+            'php_delivery_enabled' => $this->isPhpDeliveryEnabled(),
             'schedule_timezone' => CourseSchedule::read($course)['timezone']];
+    }
+
+    public function isPhpDeliveryEnabled(): bool
+    {
+        return (bool) $this->storage->config()->get('material_php_delivery', false);
     }
 
     /** Explicitly published course-level samples for the current published version only. */
     public function publicPreviewList(int $courseId, int $versionId, int $page = 0): array
     {
+        if (!$this->isPhpDeliveryEnabled()) {
+            return ['items' => [], 'total' => 0, 'page' => 0, 'limit' => 20];
+        }
         $page = max(0, min(10000, $page));
         $now = gmdate('Y-m-d H:i:s');
         $published = 'published';
@@ -205,6 +214,9 @@ final class MaterialService
     /** Public samples explicitly attached to one public text or document lesson. */
     public function publicLessonPreviewList(int $courseId, int $versionId, int $lessonId, int $page = 0): array
     {
+        if (!$this->isPhpDeliveryEnabled()) {
+            return ['items' => [], 'total' => 0, 'page' => 0, 'limit' => 20];
+        }
         $page = max(0, min(10000, $page));
         $now = gmdate('Y-m-d H:i:s');
         $published = 'published';
@@ -713,7 +725,7 @@ final class MaterialService
 
     private function open(int $assetId): array
     {
-        if (!(bool) $this->storage->config()->get('material_php_delivery', false)) {
+        if (!$this->isPhpDeliveryEnabled()) {
             throw new \RuntimeException('COM_JLMS_DELIVERY_DISABLED', 503);
         }
         $asset = $this->row('assets', $assetId);

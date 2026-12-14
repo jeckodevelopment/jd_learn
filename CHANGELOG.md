@@ -1,3 +1,7 @@
+## 0.74.54-dev — Anteprime degli allegati con consegna disattivata
+
+- Le anteprime pubbliche di corso e lezione non propongono allegati quando la consegna PHP è disattivata. L’editor vede il motivo nella gestione materiali; restano invariati i controlli di consegna (#1649).
+
 ## 0.74.53-dev — Nome accessibile della griglia permessi
 
 - La scheda corso usa una legenda per identificare la griglia ACL nativa, senza un’etichetta collegata a un ID assente. Controlli e regole Joomla invariati (#1688).

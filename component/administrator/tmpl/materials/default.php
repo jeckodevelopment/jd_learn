@@ -30,6 +30,10 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
       Text::_('COM_JLMS_EFFECTIVE_LIMIT') ?>: <?=
       number_format($item['limit'] / 1048576, 2) ?> MiB.</p>
  <p><?= Text::_($item['scan_required'] ? 'COM_JLMS_SCAN_REQUIRED' : 'COM_JLMS_SCAN_NOT_CONFIGURED') ?></p>
+ <?php if (empty($item['php_delivery_enabled'])) : ?>
+ <p id="jlms-material-delivery-disabled" class="alert alert-warning"><?=
+     Text::_('COM_JLMS_PUBLIC_MATERIAL_DELIVERY_DISABLED_NOTICE') ?></p>
+ <?php endif; ?>
  <?php if ($editable) : ?>
  <p class="small text-muted"><?= Text::_('COM_JLMS_MATERIAL_SCHEDULE_ZONE') ?>: <?= $this->escape($this
      ->scheduleTimezone) ?></p>
