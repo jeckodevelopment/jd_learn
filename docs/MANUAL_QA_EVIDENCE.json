@@ -8421,6 +8421,45 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_PROVIDER_ASSETS_LOGOUT.md",
       "evidence_note": "Da My courses, fallback predefinito 404 Joomla come ospite; #1639. Con destinazione pubblica nel modulo Login, My courses e aula tornano al pubblico senza errori. Ripristinata opzione originale. Nessun fix runtime."
+    },
+    {
+      "id": "QA-JOO-07452-EVENING-TWO-OVERRIDES-REINSTALL",
+      "requirement_ids": [
+        "JOO-02",
+        "CORE-05",
+        "UI-05",
+        "JOO-03"
+      ],
+      "title": "Due override nativi preservati dal reinstall in-place",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_REINSTALL_TIMED.md",
+      "evidence_note": "Override catalogo e aula separati nel figlio. Al reinstall del medesimo ZIP persistono colore/hook, 100% e PDF con stessa impronta. Ospite negato e template predefinito ripristinato. Non è upgrade di versione."
+    },
+    {
+      "id": "QA-STA-07452-EVENING-NO-TRUNCATION-EXTENSION",
+      "requirement_ids": [
+        "STA-02"
+      ],
+      "title": "Nessun troncamento e proroga esplicita tracciata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_REINSTALL_TIMED.md",
+      "evidence_note": "Avvio negato quando la finestra non accoglie il timer ordinario o individuale, senza nuovo tentativo. Proroga corrente +60 s tracciata con risposta salvata; il ripristino del tempo futuro non altera quello in corso."
     }
   ]
 }
