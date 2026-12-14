@@ -519,11 +519,13 @@ try:
     raise RuntimeError('Guest access to the native field manager must require Joomla login')
  # The native Rules field persists through Joomla com_config, with its own ACL and CSRF guards.
  rules_url,rules_html=get('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(editor_fixture['denied']))
- rules_region=re.search(r'<section id="jlms-course-rules">(.*?)</section>',rules_html,re.S)
- if not rules_region or '<joomla-field-permissions' not in rules_region[1]:
+ rules_region=re.search(r'<fieldset id="jlms-course-rules">\s*<legend[^>]*>([^<]+)</legend>(.*?)</fieldset>',rules_html,re.S)
+ if not rules_region or not rules_region[1].strip() or '<joomla-field-permissions' not in rules_region[2]:
   raise RuntimeError('Authorised saved-course editor must render the native Rules field')
+ if re.search(r'<label\b[^>]*\bfor=["\']jform_rules["\']',rules_region[2]):
+  raise RuntimeError('Native ACL group must not present a label for a nonexistent single control')
  rules_form=next(f for f in Page(rules_html).forms if f['id']=='adminForm')
- rules_endpoint=unescape(re.search(r'data-uri="([^"]+)"',rules_region[1]).group(1))
+ rules_endpoint=unescape(re.search(r'data-uri="([^"]+)"',rules_region[2]).group(1))
  permission={'comp':'com_jlms.course.'+str(editor_fixture['denied']),'action':'core.edit',
   'rule':str(editor_fixture['group']),'value':'1','title':'Editor denied'}
  def update_native_rule(client,endpoint,data):
