@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 162,
       "requirements_not_run": 72,
-      "requirements_partial": 95,
-      "requirements_passed": 67,
+      "requirements_partial": 94,
+      "requirements_passed": 68,
       "requirements_failed": 0,
       "coverage_percent": 69.23,
-      "fully_accepted_percent": 28.63
+      "fully_accepted_percent": 29.06
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1276,6 +1276,22 @@
         "criterion_02",
         "criterion_03",
         "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      }
+    },
+    "CORE-15": {
+      "report": "docs/QA_EVIDENCE_0.74.52_2026-12-14_CORE15_EDITORIAL_WORKFLOW.md",
+      "evidence_case": "QA-CORE-07452-EDITORIAL-WORKFLOW-ACCEPTANCE",
+      "tested_at": "2026-12-14",
+      "scope": "1.0.0",
+      "criteria": [
+        "workflow",
+        "native_workflow"
       ],
       "build": {
         "version": "0.74.52-dev",

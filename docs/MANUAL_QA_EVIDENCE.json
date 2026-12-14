@@ -8825,6 +8825,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_SENSITIVE_ENROLMENT_ACCEPTANCE.md",
       "evidence_note": "AC-54/58/83 nel perimetro core di SCR-15. Ammissione e decisione uniche; ruoli, revoca tra anteprima e conferma, ripristino dello stesso quiz; migrazione non quiz, replay e audit; blocco del quiz aperto e dell’anteprima resa obsoleta dalla pubblicazione V3. Prove cumulative e limiti nel verbale."
+    },
+    {
+      "id": "QA-CORE-07452-EDITORIAL-WORKFLOW-ACCEPTANCE",
+      "requirement_ids": [
+        "CORE-15"
+      ],
+      "title": "Accettazione del workflow editoriale nativo",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_CORE15_EDITORIAL_WORKFLOW.md",
+      "evidence_note": "Workflow corso e programma con blocco lezione/modulo già aperti, confronto e pubblicazione V4 senza migrare quattro iscrizioni. Prove cumulative di revisore non superutente, editor limitato, transizione nativa personalizzata, stati di percorsi, docenti e categorie."
+    },
+    {
+      "id": "QA-ISC-07452-COURSE-MANAGER-MANUAL-ADMISSION",
+      "requirement_ids": [
+        "ISC-01"
+      ],
+      "title": "Ammissione manuale da gestore limitato a un corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_ISC01_DELEGATED_ADMISSION.md",
+      "evidence_note": "Solo corso autorizzato: una riga per la nuova V3, audit del gestore, replay senza conferma, storico intatto; il registro dell’altro corso restituisce 403. Capienza con limite non provata."
     }
   ]
 }
