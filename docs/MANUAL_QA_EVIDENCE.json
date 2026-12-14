@@ -8174,6 +8174,64 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_COPY_WINDOW_ANNOUNCEMENT.md",
       "evidence_note": "Con corso interamente pubblico, soggetto corretto e zero destinatari ma quattro token letterali nel corpo HTML. Outbox 0, nessun invio, registro separato dal template SMTP. #1659."
+    },
+    {
+      "id": "QA-CORE-07452-EVENING-TEACHER-REAL-CHECKOUT",
+      "requirement_ids": [
+        "CORE-16",
+        "UI-24"
+      ],
+      "title": "Checkout con amministratore e docente titolare",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_TEACHER_CHECKOUT_RESPONSIVE.md",
+      "evidence_note": "Il salvataggio del secondo editor è rifiutato, biografia immutata. Dopo rilascio del primo editor, il titolare salva e ripristina. Gruppo e permessi temporanei rimossi."
+    },
+    {
+      "id": "QA-UI-07452-EVENING-TEACHER-LOCK-EDITOR-STILL-OPEN",
+      "requirement_ids": [
+        "CORE-16",
+        "UI-24"
+      ],
+      "title": "Editor docente ancora attivo dopo checkout negato",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_TEACHER_CHECKOUT_RESPONSIVE.md",
+      "evidence_note": "Il checkout fallisce ma mostra Save attivo e campi modificabili. Il salvataggio resta bloccato; #1661."
+    },
+    {
+      "id": "QA-UI-07452-EVENING-NARROW-FOUR-VIEWS",
+      "requirement_ids": [
+        "UI-27",
+        "UI-11",
+        "STU-02"
+      ],
+      "title": "Cinque viste Cassiopeia in frame reale a 390 px",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_TEACHER_CHECKOUT_RESPONSIVE.md",
+      "evidence_note": "Catalogo, scheda corso, My courses, aula e quiz: scrollWidth 375 identico al clientWidth. Curriculum da tastiera con aria-expanded false→true; quiz con timer/scadenza, salvataggio, conferma e Passed 2/2. Wrapper ritirato."
     }
   ]
 }
