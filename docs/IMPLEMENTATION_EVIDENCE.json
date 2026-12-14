@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 162,
       "requirements_not_run": 72,
-      "requirements_partial": 93,
-      "requirements_passed": 69,
+      "requirements_partial": 91,
+      "requirements_passed": 71,
       "requirements_failed": 0,
       "coverage_percent": 69.23,
-      "fully_accepted_percent": 29.49
+      "fully_accepted_percent": 30.34
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1310,6 +1310,42 @@
         "revocation_priority",
         "authorized_autoclose",
         "cross_context"
+      ],
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      }
+    },
+    "LIFE-01": {
+      "report": "docs/QA_EVIDENCE_0.74.52_2026-12-14_RETENTION_TIMERS_ACCEPTANCE.md",
+      "evidence_case": "QA-LIFE-07452-COURSE-RETENTION-ACCEPTANCE",
+      "tested_at": "2026-12-14",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      }
+    },
+    "STA-02": {
+      "report": "docs/QA_EVIDENCE_0.74.52_2026-12-14_RETENTION_TIMERS_ACCEPTANCE.md",
+      "evidence_case": "QA-STA-07452-TIMER-WINDOWS-ACCEPTANCE",
+      "tested_at": "2026-12-14",
+      "scope": "1.0.0",
+      "criteria": [
+        "immutable_window",
+        "deadline_start",
+        "truncate_explicit",
+        "extensions_audit"
       ],
       "build": {
         "version": "0.74.52-dev",
