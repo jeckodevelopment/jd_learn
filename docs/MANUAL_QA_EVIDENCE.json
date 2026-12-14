@@ -7324,6 +7324,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_ADMIN_DOM_REFERENCES.md",
       "evidence_note": "Nella stessa pagina gli elenchi colonne della tabella attestati e della sezione corsi completati senza attestato hanno ID columnList identico. Nessuna regressione funzionale osservata nel controllo da tastiera. #1637."
+    },
+    {
+      "id": "QA-AUT-07452-V1-V2-EVENING-FOLLOWUP",
+      "requirement_ids": [
+        "AUT-04"
+      ],
+      "title": "Due iscrizioni su versioni didattiche distinte",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_VERSION_AND_LOGOUT.md",
+      "evidence_note": "Confronto esplicito, conferma richiesta; V1 conserva 100% e prima lezione, nuova iscrizione vede entrambe in V2 e passa 0→50→100%. Esito supplementare; nessuna nuova accettazione."
+    },
+    {
+      "id": "QA-CFG-07452-CLASSROOM-LOGOUT-401",
+      "requirement_ids": [
+        "CFG-03"
+      ],
+      "title": "Logout Joomla dall'aula termina sulla pagina 401",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_VERSION_AND_LOGOUT.md",
+      "evidence_note": "Riprodotto per due discenti sintetici V1 e V2: sessione terminata, stessa URL aula, pagina errore generica con 401 e nessun contenuto. Dalla scheda pubblica compare Sign in to start. #1639; altri scenari CFG-03 non coperti."
     }
   ]
 }
