@@ -1,3 +1,7 @@
+## 0.74.53-dev — Nome accessibile della griglia permessi
+
+- La scheda corso usa una legenda per identificare la griglia ACL nativa, senza un’etichetta collegata a un ID assente. Controlli e regole Joomla invariati (#1688).
+
 ## 0.74.52-dev — Filtro Docenti dopo la sospensione della pubblicazione
 
 - **Non pubblicare** mantiene visibile il profilo nel filtro **Non pubblicato**. Il ripristino continua a partire dal cestino e restituisce il profilo ai non pubblicati (#1573).
