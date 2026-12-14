@@ -117,6 +117,47 @@ try:
  expect(teacher_link is not None,'Teacher course count links to the matching filtered course list')
  _,linked_courses=request(teacher_link)
  expect(visible(linked_courses)==[f['courses']['Alpha'],f['courses']['Bravo']],'Teacher course count link opens the matching course filter')
+ # LCM-04: Restore and Unpublish share a database state but redirect to different lists.
+ teacher_path='/administrator/index.php?option=com_jlms&view=teachers'
+ teacher_marker='data-teacher-id="'+str(f['teacher_id'])+'"'
+ def teacher_status(status):
+  return request(teacher_path+'&'+urlencode({
+   'filter[published]':status,'filter[search]':'List UI assigned teacher','filter[access]':'1',
+  }))
+ def teacher_action(page_url,page_html,task):
+  teacher_page=Page(page_html)
+  bulk_form=next(x for x in teacher_page.forms if 'boxchecked' in x['fields'])
+  expect(task in page_html, 'Teachers toolbar exposes '+task+' in the applicable filter')
+  fields=bulk_form['fields']|{'task':task,'boxchecked':'1','cid[]':str(f['teacher_id'])}
+  return request(urljoin(urljoin(page_url,teacher_page.base or ''),bulk_form['action']),fields)
+ published_url,published_html=teacher_status('1')
+ expect(teacher_marker in published_html,'Published teacher is visible before the toolbar action')
+ unpublished_url,unpublished_html=teacher_action(published_url,published_html,'teacher.unpublish')
+ expect(parse_qs(urlparse(unpublished_url).query).get('filter[published]')==['0']
+        and teacher_marker in unpublished_html and 'teacher.restore' not in unpublished_html,
+        'Unpublish opens the Unpublished list and keeps the teacher visible, not the Trash toolbar')
+ unpublished_form=next(x for x in Page(unpublished_html).forms if 'boxchecked' in x['fields'])
+ unpublished_query=parse_qs(urlparse(unpublished_url).query)
+ expect(unpublished_form['fields'].get('filter[search]')=='List UI assigned teacher'
+        and unpublished_query.get('filter[search]')==['List UI assigned teacher']
+        and unpublished_query.get('filter[access]')==['1'],
+        'Unpublish preserves search text and access level in the redirected list')
+ teacher_action(unpublished_url,unpublished_html,'teacher.trash')
+ trashed_url,trashed_html=teacher_status('-2')
+ expect(teacher_marker in trashed_html,'Explicit Trash view shows the trashed teacher')
+ restored_url,restored_html=teacher_action(trashed_url,trashed_html,'teacher.restore')
+ restored_query=parse_qs(urlparse(restored_url).query)
+ expect(restored_query.get('filter[published]')==['-2']
+        and restored_query.get('filter[search]')==['List UI assigned teacher']
+        and restored_query.get('filter[access]')==['1']
+        and teacher_marker not in restored_html,
+        'Restore returns to filtered Trash without the restored teacher')
+ restored_item_url,restored_item_html=teacher_status('0')
+ expect(teacher_marker in restored_item_html,'Restored teacher is Unpublished')
+ teacher_action(restored_item_url,restored_item_html,'teacher.publish')
+ _,republished_html=teacher_status('1')
+ expect(teacher_marker in republished_html,'Teacher is published again through the native toolbar')
+ _,_ = request(teacher_path,{'filter[published]':'','filter[search]':''})
  expect('joomla-toolbar-button' in html and 'courses.programme' in html and 'course.edit' in html,'Native selection toolbar exposes edit and programme')
  expect('LIST_UI_PRIVATE_LESSON_BODY' not in html and 'COM_JLMS_FOUNDATION_NOTICE' not in html,'List excludes lesson content and development warning')
  _,filtered=listing({'filter[published]':'1'});expect(visible(filtered)==[f['courses']['Alpha']],'Published filter over HTTP')

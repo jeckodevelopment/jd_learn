@@ -1,3 +1,7 @@
+## 0.74.52-dev — Filtro Docenti dopo la sospensione della pubblicazione
+
+- **Non pubblicare** mantiene visibile il profilo nel filtro **Non pubblicato**. Il ripristino continua a partire dal cestino e restituisce il profilo ai non pubblicati (#1573).
+
 ## 0.74.51-dev — Salvataggio editoriale dei corsi
 
 - Il corso salva i dati editoriali se la selezione dei docenti non cambia, anche quando un docente già assegnato non è pubblicato. Restano vietate le nuove assegnazioni di profili non disponibili (#1596).

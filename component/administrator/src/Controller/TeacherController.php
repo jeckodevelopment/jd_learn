@@ -79,7 +79,7 @@ final class TeacherController extends FormController
 
 
     /** Server-side POST, CSRF and per-record ACL checks for bulk operations. */
-    private function transition(int $target): void
+    private function transition(int $target, ?int $listStatus = null): void
     {
         if (strtoupper($this->input->getMethod()) !== 'POST') {
             throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
@@ -106,12 +106,21 @@ final class TeacherController extends FormController
         if (!$model->changeStates($ids, $target)) {
             throw new \RuntimeException((string) $model->getError(), 403);
         }
-        $this->setRedirect(\Joomla\CMS\Router\Route::link(
-            'administrator',
-            'index.php?option=com_jlms&view=teachers'
-            . ($target === 0 ? '&filter[published]=-2' : ''),
-            false
-        ));
+        $listUrl = 'index.php?option=com_jlms&view=teachers';
+        if ($listStatus !== null) {
+            // Joomla replaces the list filter group when the redirect supplies a status.
+            // Carry forward the other scalar Search Tools fields from the submitted list.
+            $posted = $this->input->post->get('filter', [], 'array');
+            $filters = ['published' => $listStatus];
+            foreach (['search', 'access', 'language', 'created_by'] as $name) {
+                $value = $posted[$name] ?? null;
+                if (is_string($value) || is_int($value)) {
+                    $filters[$name] = $value;
+                }
+            }
+            $listUrl .= '&' . http_build_query(['filter' => $filters], '', '&', PHP_QUERY_RFC3986);
+        }
+        $this->setRedirect(\Joomla\CMS\Router\Route::link('administrator', $listUrl, false));
     }
 
     public function trash(): void
@@ -120,7 +129,7 @@ final class TeacherController extends FormController
     }
     public function restore(): void
     {
-        $this->transition(0);
+        $this->transition(0, -2);
     }
     public function publish(): void
     {
@@ -128,7 +137,7 @@ final class TeacherController extends FormController
     }
     public function unpublish(): void
     {
-        $this->transition(0);
+        $this->transition(0, 0);
     }
 
     /** Exactly one teacher, explicitly confirmed in the trash view. */
