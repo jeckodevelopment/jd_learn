@@ -1,0 +1,11 @@
+# Prima configurazione e verifica end-to-end — 14 dicembre 2026
+
+JD Learn 0.74.52-dev su Joomla 6.2.2, Atum e Cassiopeia. Installazione pulita; account e contenuti sintetici. L’invio email di Joomla è stato disabilitato prima della creazione dei dati di prova.
+
+## DAT-08 — Configurazione iniziale (AC-76 / AC-84, esito parziale)
+
+1. Installato lo ZIP della candidata. Il gestore estensioni mostra package, componente, libreria e dieci plugin JD Learn alla stessa versione. I quattro provider (YouTube, Vimeo, Cloudflare Stream, HTML5) risultano installati ma disattivati anche in diagnostica.
+2. In Diagnostics → Configuration checks, Fallback site language e Support contact risultano OK; la guida riconduce rispettivamente alla lingua predefinita e al mittente impostato in Joomla. I campi per la directory riservata dei materiali, la directory video privata e ffprobe sono vuoti. Non è stato configurato uno storage esterno alla document root.
+3. Creati categoria, corso Public/Registered, modulo e lezione testuale obbligatoria. Nessun quiz, attestato o provider necessario; la checklist permette la pubblicazione di V1. Dal catalogo pubblico si apre la scheda: l’ospite vede “Sign in to start”, non il corpo della lezione. Dopo l’accesso, il discente Registered usa “Enroll and start”, passa da 0% a 100% con “Mark lesson as completed”, vede “Course completed. Your result has been saved.” e trova “Review” sulla scheda. Nessun 403 durante il flusso. Il comando duplicato nella lezione già completata è già registrato in #1656.
+4. Su installazione pulita è presente soltanto il task JD Learn della posta, disabilitato e mai eseguito; gli altri tre risultano Not configured. In Scheduled Tasks è stato creato soltanto un task sintetico “JD Learn: close expired quizzes”, con regola Manual Execution; Run Task restituisce Success e la diagnostica mostra Manual execution, codice 0, zero errori e nessuna prossima esecuzione. Il task di prova è stato disabilitato subito dopo; quello della posta non è stato toccato. Nessun messaggio di prova inviato o accodato.
+5. Il collaudo non prova cambio effettivo della lingua o del contatto, storage protetto dell’hosting, scadenza di un tentativo mediante cron, recapito email o disponibilità dei provider. Il requisito non passa ad accettato.
