@@ -8460,6 +8460,83 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_REINSTALL_TIMED.md",
       "evidence_note": "Avvio negato quando la finestra non accoglie il timer ordinario o individuale, senza nuovo tentativo. Proroga corrente +60 s tracciata con risposta salvata; il ripristino del tempo futuro non altera quello in corso."
+    },
+    {
+      "id": "QA-LES-07452-EVENING-PLAYBACK-LOCAL-OGG",
+      "requirement_ids": [
+        "LES-01",
+        "SCR-06",
+        "STU-03"
+      ],
+      "title": "Audio privato OGG, trascrizione e ripresa",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_AUDIO_TEMPLATE_PROVIDERS.md",
+      "evidence_note": "Playback reale fino a fine, completamento manuale 0%→100%; in una sessione nuova dello stesso secondo discente riprende a 4,294 s senza credito. Ospite negato. Avviso transitorio incoerente #1668."
+    },
+    {
+      "id": "QA-UI-07452-EVENING-INDEPENDENT-TEMPLATE-FIVE",
+      "requirement_ids": [
+        "UI-01",
+        "UI-26",
+        "UI-02",
+        "JOO-02"
+      ],
+      "title": "Cinque viste su un secondo template Joomla indipendente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_AUDIO_TEMPLATE_PROVIDERS.md",
+      "evidence_note": "Catalogo, dettaglio, docente, area personale e aula: root e titoli attesi, zero ID duplicati nel campione, niente overflow desktop. Filtro da tastiera; layout ripristinato dopo prova."
+    },
+    {
+      "id": "QA-REL-07452-EVENING-JOOMLA-GROUP-ACCESS",
+      "requirement_ids": [
+        "REL-04"
+      ],
+      "title": "Accesso didattico tramite assegnazione manuale del gruppo Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_AUDIO_TEMPLATE_PROVIDERS.md",
+      "evidence_note": "Stessa sessione: diniego → aula disponibile → diniego, mantenendo iscrizione e progresso. Nessun componente commerciale. Verifica parziale del requisito."
+    },
+    {
+      "id": "QA-PROVIDER-07452-EVENING-NATIVE-FORMS-FOUR",
+      "requirement_ids": [
+        "PBASE-02"
+      ],
+      "title": "Quattro form provider e README del pacchetto",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_AUDIO_TEMPLATE_PROVIDERS.md",
+      "evidence_note": "Solo nomi dei campi dei quattro form Joomla disattivati; verificati manifest e documentazione in ogni sotto-ZIP. Nessuna credenziale, richiesta esterna o riproduzione."
     }
   ]
 }
