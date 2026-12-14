@@ -7719,6 +7719,66 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_HISTORY_ACCESS.md",
       "evidence_note": "Dopo rinomina della definizione nativa, il valore B del corso è salvato e poi ripristinato ad A da Versions. Titolo della definizione resta il nuovo; campo Special immutato; registro V1 100%, V2 100% e V2 0%. Non osservati i byte degli snapshot dei campi. Recupero strutturale distinto: V1 copiata in V3 bozza, V2 rimane pubblicata con due lezioni, discente V1 ancora 100%."
+    },
+    {
+      "id": "QA-MAT-07452-EVENING-GUEST-AND-EXPLICIT-DOCUMENT",
+      "requirement_ids": [
+        "MAT-04",
+        "MAT-07",
+        "ISC-04",
+        "UI-12",
+        "AUT-03"
+      ],
+      "title": "Anteprime, download privato e completamento esplicito",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_DOCUMENT_MATERIALS.md",
+      "evidence_note": "Preflight blocca anteprima Documento finché non abilitata la regola di versione. Ospite scarica il solo TXT pubblico con SHA invariato, vede introduzione non file privato, e sul normale link privato riceve 401. Nuovo Registered V3 scarica il TXT privato, rimane a 0% dopo reload; comando esplicito porta a 50%."
+    },
+    {
+      "id": "QA-MAT-07452-EVENING-DELIVERY-DISABLED-CTA",
+      "requirement_ids": [
+        "MAT-04",
+        "UI-12"
+      ],
+      "title": "Anteprima offerta con consegna PHP non attiva",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_DOCUMENT_MATERIALS.md",
+      "evidence_note": "Con la consegna PHP disattivata come da default, la scheda pubblica espone il link che rimanda a 503. Configurando PHP delivery il file si scarica. Segnalata #1649; il diniego a backend disattivato resta corretto."
+    },
+    {
+      "id": "QA-MAT-07452-EVENING-REPLACEMENT-BY-ASSIGNED-VERSION",
+      "requirement_ids": [
+        "MAT-06",
+        "MAT-07"
+      ],
+      "title": "SHA dei due file dopo sostituzione versionata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_DOCUMENT_MATERIALS.md",
+      "evidence_note": "V4 sostituisce la copia riservata: la nuova iscrizione V4 ottiene SHA diverso e rimane a 0% dopo download, mentre V3 riscarica l’identico file originale e conserva 50%. Registro preservato e consegna PHP riportata a No. Nessuna prova fisica/backup/upgrade."
     }
   ]
 }
