@@ -80,7 +80,7 @@ class Reconciliation(unittest.TestCase):
   self.check()
  def test_isc01_02_04_05_08_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
-  for requirement, expected, manual in [('ISC-01', 4, 'Parziale'), ('ISC-02', 3, 'Superata'),
+  for requirement, expected, manual in [('ISC-01', 4, 'Superata'), ('ISC-02', 3, 'Superata'),
                                         ('ISC-04', 4, 'Parziale'), ('ISC-05', 3, 'Superata'),
                                         ('ISC-08', 3, 'Superata')]:
    with self.subTest(requirement=requirement):
@@ -97,6 +97,28 @@ class Reconciliation(unittest.TestCase):
      self.assertEqual(acceptance['criteria'], ['states', 'completion_separate'])
      self.assertEqual(acceptance['evidence_case'], 'QA-ENROL-07418-ISC02-FULL')
      self.assertIn('annullamento', row['Verifiche residue 1.0.0'])
+  self.check()
+ def test_07452_editorial_material_and_admission_acceptances_require_full_manual_evidence(self):
+  inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
+  register = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
+  scenarios = {
+   'ISC-01': 'QA-ISC-07452-SINGLE-ADMISSION-AND-SHARED-CAPACITY',
+   'CORE-07': 'QA-CORE-07452-MULTILINGUAL-AND-DELEGATED-SELECTOR',
+   'MAT-07': 'QA-MAT-07452-MANDATORY-DOCUMENT-AND-NO-DOWNLOAD-LEDGER',
+   'DAT-01': 'QA-DAT-07452-NATIVE-EDITORIAL-VALIDATION-FULL',
+  }
+  for req, case_id in scenarios.items():
+   with self.subTest(requirement=req):
+    row = next(r for r in self.rows if r['Requisito'] == req)
+    case = next(c for c in register if c['id'] == case_id)
+    acceptance = self.evidence['full_requirement_acceptance'][req]
+    self.assertEqual(row['Accettazione Joomla'], 'Superata')
+    self.assertEqual(row['Criteri completi superati'], 'Sì')
+    self.assertIn(case_id, row['Evidenza accettazione Joomla'])
+    self.assertEqual((case['result'], case['scope'], case['requirement_ids']), ('passed', 'full', [req]))
+    self.assertEqual(acceptance['evidence_case'], case_id)
+    self.assertCountEqual(acceptance['criteria'], [criterion['id'] for criterion in inventory[req]])
+    self.assertTrue((ROOT / acceptance['report']).is_file())
   self.check()
  def test_pro04_05_06_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
