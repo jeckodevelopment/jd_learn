@@ -8969,6 +8969,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_TEACHER_RETENTION_ACCEPTANCE.md",
       "evidence_note": "AC-54/121/125 nel perimetro LIFE-02: categoria nativa con ricollocazione esplicita e ACL, profilo docente e ritiro senza perdita di storico, PDF rigenerato byte per byte identico. Il totale AC-125 resta distinto."
+    },
+    {
+      "id": "QA-LIFE-07452-IDENTITY-TRANSITIONS-ACCEPTANCE",
+      "requirement_ids": [
+        "LIFE-03"
+      ],
+      "title": "Transizioni core, identità Joomla e storico conservato",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_LIFECYCLE_PRIVACY_ACCEPTANCE.md",
+      "evidence_note": "AC-54: copertura cumulativa delle transizioni, ulteriore conferma di pubblicazione obsoleta respinta con tre iscrizioni V1 immutate, identità dissociata tramite modello Privacy Joomla e nuovo account senza storico."
+    },
+    {
+      "id": "QA-LIFE-07452-NATIVE-PRIVACY-REMOVAL",
+      "requirement_ids": [
+        "LIFE-09"
+      ],
+      "title": "Dissociazione e ritenzione nel modello Privacy Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_LIFECYCLE_PRIVACY_ACCEPTANCE.md",
+      "evidence_note": "AC-63: richiesta non confermata e attestato sottoposto a conservazione rifiutati; rimozione confermata conserva punteggio e dissocia identità; oggetti SMTP/job/backup non collaudati."
     }
   ]
 }
