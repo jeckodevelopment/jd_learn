@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 163,
       "requirements_not_run": 71,
-      "requirements_partial": 86,
-      "requirements_passed": 77,
+      "requirements_partial": 85,
+      "requirements_passed": 78,
       "requirements_failed": 0,
       "coverage_percent": 69.66,
-      "fully_accepted_percent": 32.91
+      "fully_accepted_percent": 33.33
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1450,6 +1450,30 @@
         "auto_enrollment",
         "manual_enrollment",
         "edge_authorization"
+      ],
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      }
+    },
+    "DAT-01": {
+      "report": "docs/QA_EVIDENCE_0.74.52_2026-12-14_EDITORIAL_DATA_ACCEPTANCE.md",
+      "evidence_case": "QA-DAT-07452-NATIVE-EDITORIAL-VALIDATION-FULL",
+      "tested_at": "2026-12-14",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05",
+        "criterion_06",
+        "criterion_07",
+        "criterion_08",
+        "criterion_09",
+        "criterion_10"
       ],
       "build": {
         "version": "0.74.52-dev",

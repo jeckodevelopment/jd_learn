@@ -9113,6 +9113,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_ADMISSION_CAPACITY_ACCEPTANCE.md",
       "evidence_note": "AC-40/55: evidenze cumulative Joomla su livelli, doppio avvio, gestione delegata, richieste pendenti e chiusura. Clone a 1/2 posti: capienza condivisa tra auto e manuale; due righe e una ricevuta, gruppi e coda email invariati."
+    },
+    {
+      "id": "QA-DAT-07452-NATIVE-EDITORIAL-VALIDATION-FULL",
+      "requirement_ids": [
+        "DAT-01"
+      ],
+      "title": "Limiti editoriali, vincoli nativi e storico immutato",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EDITORIAL_DATA_ACCEPTANCE.md",
+      "evidence_note": "AC-80: casi cumulativi nei form Joomla e su modello nativo: limiti senza troncamento, alias duplicato, date invertite, durata negativa, riferimenti obsoleti, campo richiesto e filtro HTML. Il corso dopo i rifiuti e lo storico anche dopo il salvataggio valido sono invariati."
     }
   ]
 }

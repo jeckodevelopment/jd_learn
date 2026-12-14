@@ -1,0 +1,9 @@
+# DAT-01 · limiti, valori Joomla e integrità dello storico
+
+14 dicembre 2026 · Joomla 6.2.2, JD Learn 0.74.52-dev. Accettazione cumulativa su dati sintetici.
+
+- Nell'[editor Joomla della candidata 0.74.38-dev](QA_EVIDENCE_0.74.38_2026-12-12.md#dati-editoriali-limiti-alias-e-ordinamento-delle-date), titolo di soli spazi, alias duplicato nella stessa lingua/categoria e fine prima dell'inizio sono rifiutati. Con alias distinto, titolo da 255 caratteri, descrizione breve da 500 e durata positiva si salvano senza troncamento. [Sulla candidata 0.74.52-dev](QA_EVIDENCE_0.74.52_2026-12-14_COPY_PREFLIGHT.md#dat-01-input-ai-limiti-nel-normale-editor-joomla), 501 caratteri sono rifiutati, marcatore finale ancora visibile nel form; 500 caratteri persistono. Rifiutata anche durata negativa.
+- Sul clone Joomla isolato, un discente sintetico conclude l'unica lezione obbligatoria della versione pubblicata. Il modello nativo di modifica dichiara non validi titolo vuoto/256 caratteri, descrizione breve di 501, durata negativa, date invertite e riferimenti a lingua contenuti, categoria e livello inesistenti. Dopo ogni rifiuto sono identiche le righe di corso, versione, iscrizione e avanzamento.
+- In **Campi** di Joomla sul clone, campo Text richiesto: un valore valido persiste, cancellare il valore richiesto è rifiutato e valore e storico rimangono immutati. Una modifica valida alla descrizione promozionale conserva paragrafo, grassetto e testo, ma rimuove il tag di presentazione legacy `font`; non muta la versione o il progresso. Il [verbale precedente di CORE-11](QA_EVIDENCE_0.74.41_2026-12-13.md#accettazione-core-11-editor-e-preparazione-dei-contenuti-joomla) documenta anche il filtro Safe HTML nel contesto Joomla dell'editor docente.
+
+**Esito:** Superata nel perimetro applicativo AC-80. Nessun invio, nessuna variazione a codice runtime o storico didattico.
