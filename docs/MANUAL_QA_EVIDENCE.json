@@ -8330,6 +8330,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_SCHEDULER_VISUAL.md",
       "evidence_note": "Su scheda corso e My courses, titoli 15,23:1 e azione Resume 14,40:1 nei colori misurati. Focus da tastiera sul campione. Non è un audit o una certificazione."
+    },
+    {
+      "id": "QA-CORE-07452-EVENING-JOOMLA-LANG-OVERRIDES",
+      "requirement_ids": [
+        "CORE-06"
+      ],
+      "title": "Override lingua Joomla Site IT/EN",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_LANGUAGE_IDENTITY.md",
+      "evidence_note": "Una traduzione nativa per lingua sulla stessa chiave. Dopo login nella lingua pertinente e dopo rimozione, link localizzato e fallback verificati. Non attestati backend, upgrade o template mail."
+    },
+    {
+      "id": "QA-LIFE-07452-EVENING-IDENTITY-CERT-SNAPSHOT",
+      "requirement_ids": [
+        "LIFE-03"
+      ],
+      "title": "Cambio profilo e riuso indirizzo con attestato storico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_LANGUAGE_IDENTITY.md",
+      "evidence_note": "Storico al 100% e data immutati; PDF con nome originario scaricato anche durante archivio, stessa impronta. Nuovo utente Registered con indirizzo sintetico riutilizzato non eredita iscrizioni. Eliminazione/anonimizzazione del precedente titolare non provata."
     }
   ]
 }
