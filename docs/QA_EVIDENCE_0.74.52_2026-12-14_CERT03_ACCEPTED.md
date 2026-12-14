@@ -1,0 +1,19 @@
+# Collaudo CERT-03: impaginazione e localizzazione IT/EN
+
+14 dicembre 2026, Joomla 6.2.2, JD Learn 0.74.52-dev. Solo contenuto sintetico; notifiche corso tutte disabilitate.
+
+- **IT.** Installato il pacchetto ufficiale italiano it-IT 6.2.2.1 e impostato temporaneamente Italiano come lingua predefinita del solo frontend. Un utente con lingua personale **Use Default** vede **Iscriviti e inizia** e **Segna la lezione come completata**. Il corso sintetico si completa al 100%. Da **Genera PDF** si scarica un A4 orizzontale a una pagina con **Attestato di completamento**, **Completato il 14/12/2026**, **Codice attestato**, nome e titolo leggibili.
+- **EN.** Riportato English (en-GB) come predefinito. In una copia senza iscrizioni ereditate, impostata esplicitamente la lingua del corso **English (en-GB)**, senza riutilizzare l’attestato italiano. Il medesimo account di prova completa il nuovo corso e scarica un A4 orizzontale a una pagina con **Certificate of completion**, **Completed on December 14, 2026**, **Certificate code**, nome e titolo leggibili. Le due copie sono Unpublished al termine.
+- **Limite emerso.** Il precedente corso con lingua **All** produce un PDF italiano anche quando il frontend è inglese: qui la prova EN è riferita alla lingua del corso impostata esplicitamente, non alla sola lingua del sito. Nessun PDF storico è stato ritradotto.
+
+## Contratto HTTP e file assente su clone Joomla isolato
+
+Candidata identica su Joomla 6.2.1 / PHP 8.4.28 / MariaDB 11.8.9, server HTTP solo loopback. Account nativi sintetici titolare e amministratore; nessun proxy/CDN e nessuna operazione online. Per entrambi: **GET 200** PDF atteso, **HEAD 200** stessi metadati senza corpo, **Range + If-Range corrente 206** sugli otto byte richiesti, If-Range obsoleto **200** corpo completo, intervallo oltre la lunghezza **416** senza PDF. L'amministrazione risponde inoltre **405** per un metodo non supportato e indica GET/HEAD; parametro mancante **400** senza PDF. Verificati MIME, attachment, ETag immutabile, dimensioni, range, cache privata/no-store sulle risposte PDF, noindex e nosniff. Togliendo e rimettendo temporaneamente il solo file sintetico, il titolare riceve **503** senza PDF e con **no-store**, poi lo stesso PDF byte per byte (SHA-256 `18103fbe7534847dacb776d3aa8d683fa61fbe90bc2d049fecee09b301bc0bcf`). Il file è stato ripristinato. La prova ospite/altro discente è registrata nella precedente accettazione CERT-05.
+
+## Logo storico deduplicato e dati certificati
+
+Oltre alla [prova browser della rigenerazione con logo rosso](QA_EVIDENCE_0.74.52_2026-12-14_CERT_HISTORICAL_LOGO.md), sul clone Joomla due utenti hanno completato un corso sintetico con logo blu e comunicazioni disattivate. Due attestati distinti nel normale stato iniziale **pending_render** condividono un unico file JPEG congelato nello snapshot con SHA-256 `d6d0aee7abd2079c6aad5758b6fb1e27dac4b121c88e37e3ec84f396c13c60ad`. La generazione differita di entrambi riesce dopo la rimozione temporanea del sorgente e deselezione del logo corrente. L'assenza del solo file storico blocca invece la rigenerazione, senza sostituire il logo: rimesso il file, lo scaricamento restituisce lo stesso PDF. Nel PDF di prova titolo, sottotitolo, nome, titolo del corso e nota amministrativa con parentesi e & appaiono come testo leggibile; logo, data e codice sono presenti. La verifica positiva non aggiunge righe alla coda mail.
+
+## Esito di accettazione CERT-03
+
+Esaminati i PDF rasterizzati IT/EN in A4 orizzontale: impaginazione, logo e campi non presentano sovrapposizioni o tagli nei campioni. Coperti generazione e dati, impaginazione IT/EN, protocollo/errori di download, logo storico e deduplicazione. Nessuna affermazione su proxy reali, hosting di destinazione o backup; sono verifiche distinte da CERT-03. I limiti sull'uso della lingua **All** restano espliciti.
