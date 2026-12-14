@@ -7779,6 +7779,83 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_DOCUMENT_MATERIALS.md",
       "evidence_note": "V4 sostituisce la copia riservata: la nuova iscrizione V4 ottiene SHA diverso e rimane a 0% dopo download, mentre V3 riscarica l’identico file originale e conserva 50%. Registro preservato e consegna PHP riportata a No. Nessuna prova fisica/backup/upgrade."
+    },
+    {
+      "id": "QA-STU-07452-EVENING-PENDING-NOT-LISTED",
+      "requirement_ids": [
+        "STU-01",
+        "ISC-01"
+      ],
+      "title": "Richiesta pendente non presente in My courses",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_DASHBOARD_PATHWAY.md",
+      "evidence_note": "Richiesta approvazione presente su scheda e registro, nessuna iscrizione. My courses All courses mostra l’altro corso ma non la richiesta e non offre suggerimento. #1651. Richiesta sintetica rifiutata, modo Automatic start ripristinato."
+    },
+    {
+      "id": "QA-STU-07452-EVENING-CANCELLED-AND-HISTORICAL-REVIEW",
+      "requirement_ids": [
+        "STU-01",
+        "ISC-02"
+      ],
+      "title": "Annullamento esplicito, calendario e consultazione storica",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_DASHBOARD_PATHWAY.md",
+      "evidence_note": "Iscrizione sintetica V4 allo 0% annullata senza quiz aperti; un evento, My courses indica Enrollment cancelled e suggerisce di consultare il catalogo, niente Resume o motivazione interna. Il secondo corso resta al 100%. A sola fine erogazione superata, My courses permette consultazione storica del quiz ma non un nuovo tentativo; la scheda toglie Review fino a ripristino."
+    },
+    {
+      "id": "QA-PATH-07452-EVENING-ORDER-ACL-AGGREGATE",
+      "requirement_ids": [
+        "SCR-04",
+        "EDGE-04",
+        "STU-04"
+      ],
+      "title": "Ordine, visibilità e percentuale su due corsi",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_DASHBOARD_PATHWAY.md",
+      "evidence_note": "Due passi invertiti senza variare 50%. Con livello promozionale Special su un passo, il passo scompare e non viene esposto un aggregato incompleto; ripristinando Public torna il 50%. Un secondo discente ha un passo Not enrolled; la sola visita non crea iscrizioni."
+    },
+    {
+      "id": "QA-PATH-07452-EVENING-SAVE-MESSAGE",
+      "requirement_ids": [
+        "CORE-06",
+        "CORE-20"
+      ],
+      "title": "Messaggio backend al salvataggio del percorso",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_DASHBOARD_PATHWAY.md",
+      "evidence_note": "Creazione di percorso valido e Published, con due corsi, visualizza il messaggio inglese Course saved. Il salvataggio persiste correttamente. Ricollaudata #1608, parte Percorsi."
     }
   ]
 }
