@@ -8771,6 +8771,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_ROSTER_AND_MANUAL_ADMISSION.md",
       "evidence_note": "Regola applicata, ma l’anteprima apre la pagina Joomla 409 anziché mostrare il workflow corretto; issue #1677."
+    },
+    {
+      "id": "QA-SCR-07452-OPEN-QUIZ-STATE-ROUNDTRIP",
+      "requirement_ids": [
+        "SCR-15"
+      ],
+      "title": "Ripresa dello stesso quiz dopo sospensione e riattivazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_OPEN_QUIZ_AND_NATIVE_ACCESS.md",
+      "evidence_note": "Due transizioni distinte, 403 durante la sospensione, risposta salvata e 100% dopo riattivazione; permesso Manager sul solo corso non sufficiente per accedere al registro."
+    },
+    {
+      "id": "QA-CORE-07452-NATIVE-GROUP-LEVEL-AND-CACHE",
+      "requirement_ids": [
+        "CORE-03"
+      ],
+      "title": "Revoche native nella stessa sessione e viste con cache conservativa",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_OPEN_QUIZ_AND_NATIVE_ACCESS.md",
+      "evidence_note": "Revoca distinta di gruppo e viewing access level, storico preservato e separazione delle viste con due discenti; non prova token, Finder o un servizio esterno."
     }
   ]
 }
