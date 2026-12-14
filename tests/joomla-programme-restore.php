@@ -328,13 +328,21 @@ restoreExpect(
 );
 // Keep both old and new messages readable: Joomla stores the actor in its native Name column.
 $actionLogLanguage = $app->getLanguage();
+$originalFactoryLanguage = Factory::$language;
 try {
     foreach (['en-GB' => 'Recovered programme', 'it-IT' => 'Recuperato il programma'] as $locale => $prefix) {
         $language = $container->get(NativeLanguageFactoryInterface::class)->createLanguage($locale, false);
         $app->loadLanguage($language);
+        // The native Actionlogs formatter calls Text::_(), which uses the Joomla Factory singleton.
+        // A real administrator request sets it at bootstrap; this CLI test switches locales in process.
+        Factory::$language = $language;
         restoreExpect(
             $language->load('com_jlms', JPATH_ADMINISTRATOR, $locale, true, false),
             'Installed audit language is available: ' . $locale
+        );
+        restoreExpect(
+            str_contains($language->_($auditLog->message_language_key), '<a href="{link}">{title}</a>'),
+            'Native Joomla parses a quoted programme link in ' . $locale
         );
         $rendered = \Joomla\Component\Actionlogs\Administrator\Helper\ActionlogsHelper::getHumanReadableLogMessage(
             $auditLog,
@@ -344,11 +352,13 @@ try {
             str_starts_with($rendered, $prefix . ' v' . $audit['source_version_no'])
             && str_contains($rendered, 'v' . $audit['target_version_no'])
             && str_contains($rendered, htmlspecialchars($audit['title'], ENT_QUOTES, 'UTF-8'))
-            && !preg_match('/\{[a-z_]+\}/', $rendered),
-            'Native action log substitutes all placeholders in ' . $locale
+            && !preg_match('/\{[a-z_]+\}/', $rendered)
+            && !str_contains($rendered, '<a ') && !str_contains($rendered, '_QQ_'),
+            'Native plain action log substitutes all placeholders in ' . $locale . ': ' . $rendered
         );
     }
 } finally {
+    Factory::$language = $originalFactoryLanguage;
     $app->loadLanguage($actionLogLanguage);
 }
 $vimeoEnabled = false;
