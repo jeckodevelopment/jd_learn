@@ -30,9 +30,9 @@ I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il del
 ## Collaudo manuale Joomla
 
 **58.55%** — requisiti con almeno un esito registrato (137/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **76**
+- Parziale / avviato: **77**
 - Superato integralmente: **60** (25.64% del perimetro)
-- Fallito: **1**
+- Fallito: **0**
 - Non eseguito: **97**
 
 La verifica automatica CI è un asse separato e non modifica il dato di accettazione Joomla. Un esito parziale conta come collaudo avviato; un esito fallito conta nella copertura perché è stato eseguito, ma resta distinto dai superati.

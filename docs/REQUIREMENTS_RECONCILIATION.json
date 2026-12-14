@@ -16,8 +16,7 @@
     },
     "Accettazione Joomla": {
       "Superata": 60,
-      "Parziale": 80,
-      "Fallita": 1,
+      "Parziale": 81,
       "Non eseguita": 128
     },
     "Verifica automatica": {
@@ -32,9 +31,9 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 137,
       "requirements_not_run": 97,
-      "requirements_partial": 76,
+      "requirements_partial": 77,
       "requirements_passed": 60,
-      "requirements_failed": 1,
+      "requirements_failed": 0,
       "coverage_percent": 58.55,
       "fully_accepted_percent": 25.64
     },
