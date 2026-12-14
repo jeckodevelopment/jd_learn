@@ -151,6 +151,8 @@ try:
  done_fields=dict(completion['fields'])
  _,done=request(student,urljoin(classroom_url,completion['action']),done_fields)
  expect('value="33"' in done,'First required lesson persists 33 percent')
+ expect('class="jlms-lesson-already-completed"' in done and 'id="jlms-complete-form"' not in done,
+        'Completed text lesson shows its state instead of another completion form')
  _,done=request(student,urljoin(classroom_url,completion['action']),done_fields)
  expect('value="33"' in done,'Repeated completion does not double count')
  # STU-03: a second independent browser session sees the same account progress.
@@ -187,6 +189,10 @@ try:
  card_id = f'id="jlms-my-course-{enrollment}"'
  _,my_courses = request(student, dashboard)
  expect(review_id in my_courses and 'value="100"' in my_courses, 'My Courses can review a completed course')
+ _,review_lesson=request(student,direct+'&lesson_id='+str(fixture['lessons'][0]))
+ expect('class="jlms-lesson-already-completed"' in review_lesson and 'id="jlms-complete-form"' not in review_lesson
+        and 'LEARNING_PRIVATE_BODY_1' in review_lesson,
+        'Review retains the completed text lesson without offering a redundant action')
  fixture_script = str(Path(__file__).with_name('joomla-learning.php'))
  subprocess.run(['php', fixture_script, str(root), 'suspend-delivery'], check=True)
  try:
