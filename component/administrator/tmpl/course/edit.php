@@ -172,7 +172,7 @@ $id = (int) $this->item->id;
     <legend class="h5"><?= Text::_('JCONFIG_PERMISSIONS_LABEL') ?></legend>
     <p><?= Text::_('COM_JLMS_COURSE_RULES_IMMEDIATE') ?></p>
         <?= $this->form->renderField('asset_id') ?>
-        <?= $this->form->renderField('rules') ?>
+        <?= $this->form->getInput('rules') ?>
    </fieldset>
   <?php elseif (!$id) :
         ?><p><?= Text::_('COM_JLMS_COURSE_RULES_SAVE_FIRST') ?></p><?php

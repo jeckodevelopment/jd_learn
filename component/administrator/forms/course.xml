@@ -75,6 +75,6 @@
  </fieldset>
  <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL">
   <field name="asset_id" type="hidden" filter="unset" />
-  <field name="rules" type="rules" component="com_jlms" section="course" label="JCONFIG_PERMISSIONS_LABEL" filter="unset" hiddenLabel="true" />
+  <field name="rules" type="rules" component="com_jlms" section="course" label="JCONFIG_PERMISSIONS_LABEL" filter="unset" />
  </fieldset>
 </form>
