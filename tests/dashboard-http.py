@@ -215,6 +215,20 @@ try:
  if matrix_failures:
   raise RuntimeError('CORE-21 exhaustive HTTP failures: '+'; '.join(matrix_failures))
  checks+=private_cases
+ # #1609: Joomla Browser Page Title and Page Heading are independent.
+ fixture('preferences_menu_enable')
+ try:
+  for mode, menu_id in f['preference_menus'].items():
+   path = '/index.php?' + urlencode({'option':'com_jlms','view':'preferences','lang':'en','Itemid':menu_id})
+   _, rendered, headers = request(student, path)
+   title = re.search(r'<title>([^<]*)</title>', rendered)
+   expected = 'QA Preferences Browser Title' if mode == 'explicit' else 'QA My communication choices'
+   expect('jlms-preferences-view' in rendered
+          and re.search(r'<h1[^>]*>\s*QA My communication choices\s*</h1>', rendered)
+          and title and expected in title[1] and 'no-store' in headers.get('Cache-Control', ''),
+          'Preferences honors native browser title separately from H1: ' + mode)
+ finally:
+  fixture('preferences_menu_disable')
  # FE-06: menu opt-in defaults off; toggling the active Joomla menu must be effective.
  menu_overview=overview+'&Itemid='+str(f['menus']['en-GB'])
  _,hidden_nav,_=request(student,menu_overview)

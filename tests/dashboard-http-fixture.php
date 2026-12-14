@@ -90,6 +90,11 @@ if ($mode === 'enable') {
     $q = $db->prepare("UPDATE joomla_menu SET published=0 WHERE component_id="
         . "(SELECT extension_id FROM joomla_extensions WHERE type='component' AND element='com_jlms') AND id<>?");
     $q->execute([$f['learning_menus']['courses']]);
+} elseif (in_array($mode, ['preferences_menu_enable', 'preferences_menu_disable'], true)) {
+    $q = $db->prepare('UPDATE joomla_menu SET published=? WHERE id=?');
+    foreach ($f['preference_menus'] as $id) {
+        $q->execute([$mode === 'preferences_menu_enable' ? 1 : 0, $id]);
+    }
 } elseif ($mode === 'route_menus_restore') {
     $saved = json_decode(
         file_get_contents(dirname($root) . '/dashboard-route-menus.json'),
