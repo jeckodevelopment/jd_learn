@@ -94,6 +94,26 @@ if (($argv[2] ?? '') === 'acl-state') {
     echo json_encode($states, JSON_THROW_ON_ERROR) . PHP_EOL;
     return;
 }
+if (($argv[2] ?? '') === 'history-http-state') {
+    $data = json_decode((string) file_get_contents($fixture), true, 16, JSON_THROW_ON_ERROR);
+    $historyField = (int) $data['history_field'];
+    $historyPathway = (int) $data['history_pathway'];
+    $historyItem = (string) $historyPathway;
+    $fieldsQuery = $db->createQuery()->select('value')->from('#__fields_values')
+        ->where('field_id = :field')->where('item_id = :item')->order('value')
+        ->bind(':field', $historyField, \Joomla\Database\ParameterType::INTEGER)->bind(':item', $historyItem);
+    $programmeQuery = $db->createQuery()->select('course_id, ordering')->from('#__jlms_pathway_courses')
+        ->where('pathway_id = :pathway')->order('ordering, course_id')
+        ->bind(':pathway', $historyPathway, \Joomla\Database\ParameterType::INTEGER);
+    echo json_encode([
+        'field' => $db->setQuery($fieldsQuery)->loadColumn(),
+        'programme' => array_map(
+            static fn (array $row): array => [(int) $row['course_id'], (int) $row['ordering']],
+            $db->setQuery($programmeQuery)->loadAssocList()
+        ),
+    ], JSON_THROW_ON_ERROR) . PHP_EOL;
+    return;
+}
 if ($retained) {
     $data = json_decode((string)file_get_contents($fixture), true, 16, JSON_THROW_ON_ERROR);
     $path = $db->setQuery('SELECT id FROM #__jlms_pathways WHERE id=' . (int)$data['pathway'])->loadResult();
@@ -1499,11 +1519,36 @@ try {
     )->execute();
 }
 
+/* Provide an independent draft and restore point for the native administrator HTTP test. */
+$pathwayHistoryHttp = array_replace($pathwayBase, [
+    'id' => 0, 'state' => 0, 'title' => 'HTTP pathway version A', 'alias' => 'http-pathway-versions',
+    'description' => '<p>HTTP pathway description A</p>',
+]);
+$check($pathModel->save($pathwayHistoryHttp), '1591: save native HTTP history version A');
+$pathwayHistoryHttpId = (int) $pathModel->getState('pathway.id');
+$pathwayHistoryHttpVersion = (int) $db->setQuery(
+    $db->createQuery()->select('version_id')->from('#__history')
+        ->where('item_id=' . $db->quote('com_jlms.pathway.' . $pathwayHistoryHttpId))
+        ->order('version_id DESC')
+)->loadResult();
+$pathwayHistoryHttpRevision = (int) $db->setQuery(
+    'SELECT revision FROM #__jlms_pathways WHERE id=' . $pathwayHistoryHttpId
+)->loadResult();
+$check($pathwayHistoryHttpVersion > 0 && $pathModel->save(array_replace($pathwayHistoryHttp, [
+    'id' => $pathwayHistoryHttpId, 'revision' => $pathwayHistoryHttpRevision,
+    'title' => 'HTTP pathway version B', 'description' => '<p>HTTP pathway description B</p>',
+    'courses' => [$pathwayCourses[0]],
+    'com_fields' => [$pathwayRepeatableFieldName => ['PATHWAY_OPTION_A', 'PATHWAY_OPTION_B']],
+])), '1591: save native HTTP history version B with one course and two optional selections');
+
 file_put_contents(
     $lifecycleSnapshotFile,
     json_encode($readLifecycleSnapshot($pathwayId, $courseId), JSON_THROW_ON_ERROR)
 );
 file_put_contents($fixture, json_encode(['pathway' => $pathwayId,'course' => $courseId,'hidden_course'
-    => $hiddenCourseId,'student' => (int)$operator->id, 'category' => $categoryId], JSON_THROW_ON_ERROR));
+    => $hiddenCourseId,'student' => (int)$operator->id, 'category' => $categoryId,
+    'history_pathway' => $pathwayHistoryHttpId, 'history_version' => $pathwayHistoryHttpVersion,
+    'history_field' => $pathwayRepeatableFieldId,
+], JSON_THROW_ON_ERROR));
 echo json_encode(['pathway_checks' => 26,'status' => 'passed','pathway_id' => $pathwayId,'student_enrollment'
     => $student], JSON_THROW_ON_ERROR) . PHP_EOL;

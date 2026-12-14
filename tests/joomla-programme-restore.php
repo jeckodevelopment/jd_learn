@@ -318,12 +318,50 @@ restoreExpect($authoring->createDraft($actor, $course, (int)restoreRow('courses'
 restoreDenied(fn()=>$authoring->restoreVersion($actor, $input), 'COM_JLMS_REVISION_CONFLICT');
 restoreExpect((int)$db->setQuery('SELECT COUNT(*) FROM #__jlms_course_versions ' .
     'WHERE course_id=' . $course)->loadResult() === 4, 'Stale replay creates no second recovery');
-$audit = $db->setQuery(("SELECT message FROM #__action_logs WHERE "
-    . "extension='com_jlms.programmerestore' AND item_id=") . $course . ' ORDER BY id DESC')->loadResult();
-$audit = json_decode($audit, true, 32, JSON_THROW_ON_ERROR);
-restoreExpect((int)$audit['source_version_id'] === $historical && (int)$audit['target_version_id'] ===
-     $target, 'Native audit records historical source and ' .
-    'new draft');
+$auditLog = $db->setQuery(("SELECT message_language_key, message, user_id FROM #__action_logs WHERE "
+    . "extension='com_jlms.programmerestore' AND item_id=") . $course . ' ORDER BY id DESC')->loadObject();
+$audit = json_decode($auditLog->message, true, 32, JSON_THROW_ON_ERROR);
+restoreExpect(
+    (int)$audit['source_version_id'] === $historical && (int)$audit['target_version_id'] === $target
+    && (int)$auditLog->user_id === $userId,
+    'Native audit records the actor, historical source and new draft'
+);
+// Keep both old and new messages readable: Joomla stores the actor in its native Name column.
+$actionLogLanguage = $app->getLanguage();
+$originalFactoryLanguage = Factory::$language;
+try {
+    foreach (['en-GB' => 'Recovered programme', 'it-IT' => 'Recuperato il programma'] as $locale => $prefix) {
+        $language = $container->get(NativeLanguageFactoryInterface::class)->createLanguage($locale, false);
+        $app->loadLanguage($language);
+        // The native Actionlogs formatter calls Text::_(), which uses the Joomla Factory singleton.
+        // A real administrator request sets it at bootstrap; this CLI test switches locales in process.
+        Factory::$language = $language;
+        restoreExpect(
+            $language->load('com_jlms', JPATH_ADMINISTRATOR, $locale, true, false)
+            || $language->load('com_jlms', JPATH_ADMINISTRATOR . '/components/com_jlms', $locale, true, false),
+            'Installed audit language is available: ' . $locale
+        );
+        restoreExpect(
+            str_contains($language->_($auditLog->message_language_key), '<a href="{link}">{title}</a>'),
+            'Native Joomla parses a quoted programme link in ' . $locale
+        );
+        $rendered = \Joomla\Component\Actionlogs\Administrator\Helper\ActionlogsHelper::getHumanReadableLogMessage(
+            $auditLog,
+            false
+        );
+        restoreExpect(
+            str_starts_with($rendered, $prefix . ' v' . $audit['source_version_no'])
+            && str_contains($rendered, 'v' . $audit['target_version_no'])
+            && str_contains($rendered, htmlspecialchars($audit['title'], ENT_QUOTES, 'UTF-8'))
+            && !preg_match('/\{[a-z_]+\}/', $rendered)
+            && !str_contains($rendered, '<a ') && !str_contains($rendered, '_QQ_'),
+            'Native plain action log substitutes all placeholders in ' . $locale . ': ' . $rendered
+        );
+    }
+} finally {
+    Factory::$language = $originalFactoryLanguage;
+    $app->loadLanguage($actionLogLanguage);
+}
 $vimeoEnabled = false;
 restoreDenied(fn()=>$publish($target), 'COM_JLMS_VIDEO_EDITOR_CONFIG_REQUIRED');
 restoreExpect(restoreRow('course_versions', $target)->status === 'draft' &&

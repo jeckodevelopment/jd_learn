@@ -33,6 +33,18 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
         return true;
     }
 
+    /** Resolve only editorial revisions whose stored type and item match a pathway. */
+    public function getItemIdFromHistory($historyId)
+    {
+        $history = $this->getHistoryTable($historyId);
+        if (!$history) {
+            return false;
+        }
+        $data = json_decode($history->version_data, true, 64);
+        $id = (int) ($data['id'] ?? 0);
+        return $id > 0 && $history->item_id === $this->typeAlias . '.' . $id ? $id : false;
+    }
+
     public function loadHistory(int $historyId)
     {
         $history = $this->getHistoryTable($historyId);
@@ -53,6 +65,14 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
         $data['cover_image'] = (string) ($artwork['cover_image'] ?? '');
         $data['cover_alt'] = (string) ($artwork['cover_alt'] ?? '');
         $data['cover_decorative'] = !empty($artwork['cover_decorative']) ? '1' : '0';
+        if (is_array($data['com_fields'] ?? null)) {
+            // Old snapshots represent an unset multiple field as one blank value.
+            // Restore an empty selection so Joomla validates and clears it normally.
+            $data['com_fields'] = array_map(
+                static fn (mixed $value): mixed => $value === [''] ? [] : $value,
+                $data['com_fields']
+            );
+        }
         return $this->save($data);
     }
 
@@ -348,7 +368,12 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
             if ($record && $categoryId !== (int) $record->catid) {
                 $table->moveCategoryAsset((int) $category->asset_id);
             }
+            $clearedSelections = [];
             if ($customFieldsProvided) {
+                $clearedSelections = array_keys(array_filter(
+                    $customFields,
+                    static fn (mixed $value): bool => $value === []
+                ));
                 $subject = (object) [
                     'id' => $id,
                     'catid' => $categoryId,
@@ -387,7 +412,10 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
                     ) {
                         throw new \DomainException('JERROR_ALERTNOAUTHOR');
                     }
-                    $values = is_array($value) ? array_values($value) : [$value];
+                    // Joomla can filter an optional empty selection to an empty string.
+                    // Keep the explicit empty set so replacing multiple values adds no blank row.
+                    $values = $value === '' && in_array($name, $clearedSelections, true)
+                        ? [] : (is_array($value) ? array_values($value) : [$value]);
                     foreach ($values as $index => $fieldValue) {
                         if (!is_scalar($fieldValue) && $fieldValue !== null) {
                             throw new \InvalidArgumentException('COM_JLMS_PATHWAY_INVALID');

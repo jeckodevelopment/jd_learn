@@ -2,14 +2,14 @@
 
 ## Inventario effettivo e confine
 
-Il catalogo proposto nella specifica non è un'API distribuita. Il registro eseguibile `tests/http-core-contracts.py` classifica tutti i 120 task delle allowlist dei 37 controller (30 site, 90 administrator), compresi quelli delle funzionalità opzionali già distribuite; le due viste Display mantengono allowlist separate. La classificazione coincide esattamente con il gate SEC-P1. Non è introdotto alcun nuovo endpoint REST, account, gateway pagamento o cron pubblico. Gli utenti, sessioni, menu, campi, categorie, tag, privacy, modelli email e Scheduler rimangono nel core Joomla. I servizi applicativi registrati dal provider DI sono classi in-process, non microservizi.
+Il catalogo proposto nella specifica non è un'API distribuita. Il registro eseguibile `tests/http-core-contracts.py` classifica tutti i 121 task delle allowlist dei 37 controller (30 site, 91 administrator), compresi quelli delle funzionalità opzionali già distribuite; le due viste Display mantengono allowlist separate. La classificazione coincide esattamente con il gate SEC-P1. Non è introdotto alcun nuovo endpoint REST, account, gateway pagamento o cron pubblico. Gli utenti, sessioni, menu, campi, categorie, tag, privacy, modelli email e Scheduler rimangono nel core Joomla. I servizi applicativi registrati dal provider DI sono classi in-process, non microservizi.
 
 | Famiglia | Metodo e autorizzazione | Prova |
 | --- | --- | --- |
 | 96 task di azione | POST, token Joomla e controllo distinto di identità/oggetto nel modello/servizio | GET 405, POST senza token 403 nella matrice HTTP |
 | 13 task di sola lettura/link | GET; GET/HEAD per consegna materiali e documenti; conferma consenso monouso come eccezione documentata | POST 405; prove funzionali dedicate |
 | 1 task a doppio metodo (`quiz.state`) | GET senza mutazioni; POST con CSRF per chiusura alla scadenza | PUT 405, POST senza token 403, regressione con clock controllato |
-| 10 task nativi Joomla | add/edit, loadhistory, display: mantengono il ciclo editoriale, checkout e autorizzazioni core | regressioni form, Content History, ACL e viste |
+| 11 task nativi Joomla | add/edit, loadhistory, display: mantengono il ciclo editoriale, checkout e autorizzazioni core | regressioni form, Content History, ACL e viste |
 | Dispatch sconosciuto | rifiuto 404 prima della logica applicativa | un task sconosciuto per ciascuna delle 35 famiglie |
 
 `mailconsent.confirm` è il link di conferma opzionale one-use, non una sessione o un'autenticazione tramite query. Non modifica iscrizioni, voti o progressi; preserva no-store/no-referrer/noindex. La revoca via link richiede POST con CSRF. Il checkout editoriale e il ripristino Content History tramite Joomla non sono mutazioni didattiche GET.

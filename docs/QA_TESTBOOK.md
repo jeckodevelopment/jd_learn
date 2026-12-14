@@ -3619,6 +3619,11 @@ Le combinazioni di ruoli ulteriori, URL SEF e installazione Joomla di destinazio
 **Collaudo Joomla manuale: In attesa.** In un sito di prova disposable, crea un percorso con almeno due corsi in ordine definito e tag; salva, modifica descrizione e associazioni, poi ripristina la revisione precedente. Conferma titolo, descrizione, tag e ordine. Ripeti il ripristino con il percorso in checkout da un altro editor e verifica che venga negato. Controlla che stato dei corsi, versioni didattiche assegnate, iscrizioni e progressi restino invariati.
 
 
+### Regressioni #1591 e #1569
+
+- **Automatica:** `tests/http-smoke.py` segue il dialogo Versioni nativo di un percorso in bozza fino al ritorno all’editor e verifica descrizione, titolo, entrambi i corsi e ordine. `tests/joomla-programme-restore.php` formatta la riga reale con Joomla in italiano e inglese e verifica l’operatore nella colonna nativa, le versioni e l’assenza di segnaposto.
+- **Collaudo Joomla manuale: In attesa.** Da Versioni ripristinare due corsi ordinati e tornare allo stesso editor. Da una versione storica di un corso recuperare il programma come nuova bozza e verificare il testo e l’operatore in Utenti → Registro azioni, in entrambe le lingue. Non estendere questo esito agli altri casi CORE-16/17.
+
 ## CORE-16 — accesso allo storico dei percorsi (PR #1084)
 
 **Automatico:** il gate dei contratti CORE controlla che la vista amministrativa di un percorso esistente esponga la toolbar Joomla Versioni e che PathwayModel implementi il contratto versionabile. La regressione del modello e del ripristino è coperta separatamente dalla PR #1083.

@@ -1,3 +1,8 @@
+## 0.74.50-dev — Storico editoriale percorsi e registro recuperi
+
+- Il comando Versioni ripristina la revisione del percorso con titolo, descrizione e corsi ordinati e torna al suo editor. Ripristina anche una selezione multipla facoltativa vuota negli snapshot storici (#1591).
+- Il registro nativo del recupero programma mostra la descrizione senza segnaposto in IT/EN; l’operatore resta nella colonna nativa Nome (#1569).
+
 ## 0.74.49-dev — Richieste pendenti e iscrizioni annullate
 
 - La scheda del corso mostra la richiesta già pendente anche dopo un cambio di modalità. Non propone avvii o nuove richieste finché la decisione è in attesa; le regole di ammissione non cambiano (#1595).
