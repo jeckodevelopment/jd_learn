@@ -6729,6 +6729,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_RECOVERY_CHECKOUT.md#checkout-e-rilascio-del-blocco-con-due-ruoli",
       "evidence_note": "Due programmi storici recuperati in due bozze, attiva V6 e assegnazione V5 al 100% invariate. Check-out della copia in corso rispettato dal Manager, modifica possibile dopo Cancel da Admin. Docente associato e percorso ripristinati come Admin. Verifica delegata docenti bloccata da #1625, percorso 403 con i soli permessi assegnati. Privilegi e account temporaneo ripristinati."
+    },
+    {
+      "id": "QA-CFG-07452-ASSIGNMENT-SNAPSHOTS-UPGRADE",
+      "requirement_ids": [
+        "CFG-02"
+      ],
+      "title": "Versioni assegnate e storico invariato da cambio globale e aggiornamento nativo",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_CFG02_ACCEPTED.md",
+      "evidence_note": "AC-48/71. Su Joomla il docente pubblica versioni con lezioni e regole quiz difformi; gli iscritti storici conservano versione, esiti e attestati. Il PDF conserva dati, titolo e hash anche dopo modifica globale e rigenerazione. Upgrade Joomla CLI reale da 0.74.47-dev a 0.74.52-dev su clone popolato: 7 versioni, 16 iscrizioni, 15 progressi, 3 tentativi e 12 snapshot certificato invariati, due PDF intatti. Non è verifica del feed pubblico."
+    },
+    {
+      "id": "QA-MAT-07452-PHP-PUBLIC-AND-PRIVATE",
+      "requirement_ids": [
+        "MAT-05"
+      ],
+      "title": "Consegna PHP di anteprima e PDF riservato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MATERIALS_DELIVERY.md",
+      "evidence_note": "Dopo abilitazione esplicita di PHP delivery, TXT pubblico e PDF di lezione riservata scaricati byte-identici. Il PDF non compare prima dell'iscrizione. Impostazione ripristinata. Niente Range, inline o hosting differenti."
+    },
+    {
+      "id": "QA-MAT-07452-DOWNLOAD-NO-CREDIT",
+      "requirement_ids": [
+        "MAT-07"
+      ],
+      "title": "Download PDF riservato senza accredito",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MATERIALS_DELIVERY.md",
+      "evidence_note": "Dopo download e ricarica dell'aula, corso ancora a 0% e completamento manuale ancora disponibile. Non attesta policy retention o tutti i formati."
     }
   ]
 }
