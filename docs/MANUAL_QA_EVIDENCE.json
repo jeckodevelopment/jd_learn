@@ -6225,6 +6225,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_ASSOCIATIONS.md",
       "evidence_note": "Su Joomla 6.2.2 con JD Learn 0.74.52-dev, installata la lingua italiana dal gestore Joomla, pubblicato it-IT come lingua dei contenuti e abilitati il filtro lingua e le associazioni. Nei corsi JD Learn erano presenti un corso pubblicato en-GB e uno it-IT. In Multilingual Associations, aperto il corso inglese come Reference e scelto il corso italiano pubblicato come Target. Cambiata solo la descrizione breve nel pannello italiano; Save Target ha mostrato “Course saved.”. Dopo la riapertura, il selettore puntava allo stesso Target, la descrizione italiana aggiornata persisteva e quella inglese restava invariata. Il precedente errore #1558 non si è ripresentato. Non sono stati verificati cambio lingua dei menu, associazioni di categorie, varianti di accesso o indipendenza delle iscrizioni e dei progressi."
+    },
+    {
+      "id": "QA-AUT-07452-INDEPENDENT-LANGUAGE-COURSES",
+      "requirement_ids": [
+        "AUT-05"
+      ],
+      "title": "Traduzioni native e iscrizioni indipendenti",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MULTILINGUAL.md#aut-05-traduzioni-dei-corsi-con-iscrizioni-indipendenti",
+      "evidence_note": "AC-20 e AC-48: corsi pubblicati en-GB e it-IT con interfaccia e contenuti nelle rispettive lingue; Save Target e associazione reciproca da backend; selettore Joomla EN → IT → EN con voci dedicate. Il registro EN ha il discente attivo al 100%, il registro IT è vuoto: nessuna iscrizione o progresso copiato."
+    },
+    {
+      "id": "QA-CORE-07452-COURSE-LANGUAGE-MENU-ROUTES",
+      "requirement_ids": [
+        "CORE-07"
+      ],
+      "title": "Cambio lingua su due menu corso dedicati",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MULTILINGUAL.md#core-07-menu-delle-schede-corso-nelle-due-lingue",
+      "evidence_note": "Coppia di menu Course details su due lingue con home distinte e Language Switcher core: EN → IT → EN con alias e ID corso corretti; SEF con index.php. Non conclude le varianti delle categorie o di visibilità."
     }
   ]
 }
