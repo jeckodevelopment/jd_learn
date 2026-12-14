@@ -6333,6 +6333,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MANUALS.md#override-del-catalogo-con-default-globale-no",
       "evidence_note": "Valore globale dei due link catalogo temporaneamente No: Use Global li nasconde, Yes nella voce li fa riapparire, Use Global li nasconde di nuovo. Ripristinati i due valori globali Yes e l'eredità della voce; il corso resta sempre visibile. Non conclude altre precedenze."
+    },
+    {
+      "id": "QA-MAIL-07452-NATIVE-TEMPLATES",
+      "requirement_ids": [
+        "MAIL-01"
+      ],
+      "title": "Modelli email nativi e segnaposto",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MAIL.md#mail-01-modelli-nativi",
+      "evidence_note": "Corrispondenza esatta fra 17 ID nella guida e nei Mail Templates Joomla; oggetto EN modificato, verificato al riaprire, ripristinato manualmente e ricontrollato. Nessun upgrade del modello o invio SMTP."
+    },
+    {
+      "id": "QA-MAIL-07452-COURSE-PREFERENCES",
+      "requirement_ids": [
+        "MAIL-05"
+      ],
+      "title": "Preferenze email del corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MAIL.md#mail-05-preferenze-operative",
+      "evidence_note": "Persistenza dei 15 override No e successivo ripristino a Use site setting, senza cambi globali né invii o accodamenti avviati. Effetti sulle transizioni non verificati."
     }
   ]
 }
