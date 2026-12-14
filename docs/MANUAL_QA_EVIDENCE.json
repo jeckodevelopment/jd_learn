@@ -8555,6 +8555,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_CLEAN_SETUP.md",
       "evidence_note": "Installazione pulita, default disattivati, corso testuale completo e task quiz manuale con exit 0. Non eseguiti storage riservato reale, cambio lingua e contatto, cron o recapito email."
+    },
+    {
+      "id": "QA-ISC-07452-REQUEST-MODE-APPROVAL",
+      "requirement_ids": [
+        "ISC-01"
+      ],
+      "title": "Richiesta pendente dopo cambio modalità e approvazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_APPROVAL_STATE.md",
+      "evidence_note": "Persistenza della richiesta nel frontend; backend propone approvazione non applicabile e restituisce 409, già documentato in #1634. Ripristinata la modalità, la stessa richiesta apre l’aula allo 0% e l’altro discente conserva il 100%. Nessuna accettazione integrale."
+    },
+    {
+      "id": "QA-ISC-07452-SUSPEND-REACTIVATE-LATE",
+      "requirement_ids": [
+        "ISC-02"
+      ],
+      "title": "Sospensione e riattivazione con due transizioni registrate",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_APPROVAL_STATE.md",
+      "evidence_note": "Sospensione in My courses senza Resume; dopo riattivazione Resume apre la stessa lezione allo 0%. Evidenza supplementare rispetto all’accettazione esistente; nessun quiz attivo o timer verificato."
     }
   ]
 }
