@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 141,
       "requirements_not_run": 93,
-      "requirements_partial": 77,
-      "requirements_passed": 64,
+      "requirements_partial": 76,
+      "requirements_passed": 65,
       "requirements_failed": 0,
       "coverage_percent": 60.26,
-      "fully_accepted_percent": 27.35
+      "fully_accepted_percent": 27.78
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1224,6 +1224,24 @@
         "protected_purge",
         "empty_purge",
         "external_references"
+      ],
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      }
+    },
+    "CERT-03": {
+      "report": "docs/QA_EVIDENCE_0.74.52_2026-12-14_CERT03_ACCEPTED.md",
+      "evidence_case": "QA-CERT-07452-A4-LOCALES-HTTP-LOGO-FULL",
+      "tested_at": "2026-12-14",
+      "scope": "1.0.0",
+      "criteria": [
+        "pdf",
+        "visual_locales",
+        "error_headers",
+        "historical_logo"
       ],
       "build": {
         "version": "0.74.52-dev",
