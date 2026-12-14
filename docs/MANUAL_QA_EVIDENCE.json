@@ -8609,6 +8609,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_CATEGORY_CONTEXTS.md",
       "evidence_note": "Verificati tre contesti nativi distinti, alias omonimo in contesti separati e ripubblicazione di una categoria figlia conservandone il genitore. Esito supplementare, non integrale. Verificati anche i filtri gerarchici backend con bozze sintetiche di corso e percorso."
+    },
+    {
+      "id": "QA-CORE-07452-TEACHER-AND-QUESTION-CATEGORY",
+      "requirement_ids": [
+        "CORE-01"
+      ],
+      "title": "Docenti senza categoria e categoria dedicata alle domande",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_TEACHER_AND_QUESTION_BANK.md",
+      "evidence_note": "Docente salvato senza categoria; categoria nativa domande selezionabile e filtrabile, separata da corsi e percorsi."
+    },
+    {
+      "id": "QA-QUI-07452-BANK-DUPLICATE-TRASH-RESTORE",
+      "requirement_ids": [
+        "QUI-02"
+      ],
+      "title": "Copia indipendente, cestinamento e ripristino della bozza",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_TEACHER_AND_QUESTION_BANK.md",
+      "evidence_note": "Modifiche della copia non cambiano v1 dell’originale. Ripristino conserva ID e riporta a Unpublished. Nessuna eliminazione permanente o prova di quiz pubblicato."
+    },
+    {
+      "id": "QA-QUI-07452-BANK-SAVE-CLOSE-1673",
+      "requirement_ids": [
+        "QUI-02"
+      ],
+      "title": "Save & Close nella banca domande",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_TEACHER_AND_QUESTION_BANK.md",
+      "evidence_note": "Scrittura riuscita su nuova domanda e su copia aggiornata, ma l’editor rimane aperto. Difetto #1673."
     }
   ]
 }
