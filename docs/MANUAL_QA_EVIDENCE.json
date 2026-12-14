@@ -7360,6 +7360,117 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_VERSION_AND_LOGOUT.md",
       "evidence_note": "Riprodotto per due discenti sintetici V1 e V2: sessione terminata, stessa URL aula, pagina errore generica con 401 e nessun contenuto. Dalla scheda pubblica compare Sign in to start. #1639; altri scenari CFG-03 non coperti."
+    },
+    {
+      "id": "QA-EDGE-07452-EVENING-RESTORE-LEARNER-ACCESS",
+      "requirement_ids": [
+        "EDGE-01",
+        "ISC-07",
+        "STU-01"
+      ],
+      "title": "Revoca del livello e blocco del discente senza perdita di storico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_ACCESS_CALENDAR_PRIVACY.md",
+      "evidence_note": "Registered→Special: aula 403, scheda pubblica con avviso, My courses conserva 100% senza Review. Ripristino Registered e sblocco account dopo prova nativa recuperano accesso e risultato. Nessun provider/asset/proxy verificato."
+    },
+    {
+      "id": "QA-ISC-07452-EVENING-ENROLLMENT-PREVIEW-DUPLICATE",
+      "requirement_ids": [
+        "ISC-01"
+      ],
+      "title": "Iscrizione amministrativa con anteprima e controllo duplicati",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_ACCESS_CALENDAR_PRIVACY.md",
+      "evidence_note": "Un già iscritto mantiene stato e progresso. Per il discente senza iscrizione, anteprima V2/edizione 2/en-GB, conferma e motivo emettono una sola iscrizione 0% e ricevuta. Capienza non impostata e ruolo delegato non verificato."
+    },
+    {
+      "id": "QA-STA-07452-EVENING-CALENDAR-HELP-DIVERGES",
+      "requirement_ids": [
+        "STA-03",
+        "DOC-06"
+      ],
+      "title": "Fine di pubblicazione promozionale non spiegata nel calendario",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_ACCESS_CALENDAR_PRIVACY.md",
+      "evidence_note": "Learning end rimuove Review dalla scheda ma non cambia l'edizione aperta. Publication end esclude il catalogo ma conserva consultazione autorizzata dell'iscritto. Il testo in pagina suggerisce altro; #1641, nessun bypass rivendicato. Date ripristinate."
+    },
+    {
+      "id": "QA-CORE-07452-EVENING-NATIVE-PRIVACY-CAPABILITIES",
+      "requirement_ids": [
+        "CORE-08"
+      ],
+      "title": "Plugin Privacy nativo e dichiarazione del trattamento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_ACCESS_CALENDAR_PRIVACY.md",
+      "evidence_note": "Installazione pulita: plugin attivo, sei categorie dichiarate nel pannello Capabilities. Requests vuoto; niente esportazione, cancellazione o invio. Non prova policy di retention/backup."
+    },
+    {
+      "id": "QA-UI-07452-EVENING-PREFERENCES-REGISTERED",
+      "requirement_ids": [
+        "UI-16"
+      ],
+      "title": "Voce Registered e ripresa del risultato dal profilo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_ACCESS_CALENDAR_PRIVACY.md",
+      "evidence_note": "Preferenze visibili al discente, consenso facoltativo descritto e separato. Request subscription non premuto. Consultazione My courses del risultato 100% dopo logout/login."
+    },
+    {
+      "id": "QA-CORE-07452-EVENING-COURSE-FIELDS-LEVELS",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Campi Joomla del corso Public/Special",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_ACCESS_CALENDAR_PRIVACY.md",
+      "evidence_note": "L’amministratore salva e riapre due campi Text. Registered e ospite vedono label e valore Public, non quelli Special, anche nel DOM; questo esito riguarda solo il corso."
     }
   ]
 }
