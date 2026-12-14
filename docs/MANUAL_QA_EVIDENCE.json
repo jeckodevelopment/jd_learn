@@ -7911,6 +7911,118 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_PATHWAY_LIFECYCLE.md",
       "evidence_note": "Nome modificato in Joomla Users e poi ripristinato. Stesso ID Joomla e stessa iscrizione V4 annullata allo 0%; altro corso completato al 100% in My courses. Nient’altro modificato."
+    },
+    {
+      "id": "QA-EDGE-07452-EVENING-MISSING-ACL-REFERENCE",
+      "requirement_ids": [
+        "EDGE-14"
+      ],
+      "title": "Riferimento promozionale non più disponibile",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_INVALID_REFERENCES.md",
+      "evidence_note": "Dopo eliminazione del solo livello Joomla di prova, corso assente dal catalogo e URL 404. La diagnostica segnala il riferimento invalido e torna OK dopo correzione esplicita."
+    },
+    {
+      "id": "QA-EDGE-07452-EVENING-MISSING-ACL-EDITOR",
+      "requirement_ids": [
+        "EDGE-14"
+      ],
+      "title": "Indicazione errata nel form dopo rimozione livello",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_INVALID_REFERENCES.md",
+      "evidence_note": "Il form mostra già Public senza avviso mentre la visibilità effettiva non è pubblica. #1654. Non provato salvataggio involontario."
+    },
+    {
+      "id": "QA-EDGE-07452-EVENING-CATEGORY-DEPENDENCY",
+      "requirement_ids": [
+        "EDGE-14",
+        "LIFE-02",
+        "CORE-01"
+      ],
+      "title": "Categoria cestinata e vincolo di eliminazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_INVALID_REFERENCES.md",
+      "evidence_note": "Categoria cestinata nasconde solo il corso dipendente; la rimozione definitiva della categoria con un riferimento viene negata. Ripristino della categoria originaria del corso e cancellazione della sola categoria sintetica a riferimenti zero."
+    },
+    {
+      "id": "QA-EDGE-07452-EVENING-DISABLED-VIDEO-PRESERVES-LESSON",
+      "requirement_ids": [
+        "EDGE-14"
+      ],
+      "title": "Disattivazione plugin e lezione in bozza",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_INVALID_REFERENCES.md",
+      "evidence_note": "Conservati lezione, riferimento, tipo e regola copertura; nessuna conversione a manuale. Anteprima editoriale non misura traffico né completamento studente."
+    },
+    {
+      "id": "QA-REP-07452-EVENING-COMBINED-ROSTER-FILTERS",
+      "requirement_ids": [
+        "REP-02",
+        "SCR-14"
+      ],
+      "title": "Registro: filtri per versione, stato e avanzamento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_INVALID_REFERENCES.md",
+      "evidence_note": "Incrociando stato Active con avanzamento e versione, il registro restituisce 1 al 50%, zero con V5, poi 1 al 100% dopo cambio a Completed. Nessuna modifica alle iscrizioni."
+    },
+    {
+      "id": "QA-CORE-07452-EVENING-JOOMLA-ACCOUNT-BLOCK",
+      "requirement_ids": [
+        "CORE-02",
+        "EDGE-01"
+      ],
+      "title": "Blocco e riaccesso con lo stesso account Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_INVALID_REFERENCES.md",
+      "evidence_note": "Dopo il blocco Joomla la sessione preesistente non vede più la pagina personale (404); dopo sblocco e nuova autenticazione ritornano l’iscrizione annullata e il corso al 100% con Review."
     }
   ]
 }
