@@ -18,7 +18,11 @@ $materialRegions = [
 $inlineMimeTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
 $orderedLessons = array_values($item['outline']);
 $availableLessons = [];
+$selectedCompleted = false;
 foreach ($orderedLessons as $outlineEntry) {
+    if ((int) $outlineEntry->id === (int) $selected->id) {
+        $selectedCompleted = $outlineEntry->state === 'completed';
+    }
     if ($outlineEntry->schedule_state === 'available' && empty($outlineEntry->prerequisite_blocked)) {
         $availableLessons[(int) $outlineEntry->id] = $outlineEntry;
     }
@@ -291,7 +295,10 @@ foreach ($item['outline'] as $entry) {
     '&lesson_id=' . (int)$selected->id) ?>"><?=
          Text::_('COM_JLMS_QUIZ_OPEN') ?></a>
       <?php else : ?>
-          <?php if ($item['progress_applicable']) :
+          <?php if ($item['progress_applicable'] && $selectedCompleted) : ?>
+   <p class="jlms-lesson-already-completed" role="status" data-jlms-state-display="success"><?=
+       Text::_('COM_JLMS_LESSON_COMPLETED') ?></p>
+          <?php elseif ($item['progress_applicable']) :
                 ?><form id="jlms-complete-form" method="post" action="<?= $completeAction ?>">
    <input type="hidden" name="task" value="lesson.complete">
    <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">

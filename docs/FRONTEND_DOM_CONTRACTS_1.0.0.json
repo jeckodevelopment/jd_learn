@@ -379,6 +379,7 @@
         "jlms-classroom-outline-toggle",
         "jlms-classroom-teachers",
         "jlms-custom-fields",
+        "jlms-lesson-already-completed",
         "jlms-lesson-content",
         "jlms-lesson-navigation",
         "jlms-lesson-navigation__item",

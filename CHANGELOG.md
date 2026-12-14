@@ -1,3 +1,7 @@
+## 0.74.55-dev — Stato di una lezione già completata
+
+- In aula e in consultazione, lezioni di testo e documento già completate mostrano lo stato senza riproporre il pulsante di conferma. Lezioni ancora da completare e regole didattiche invariate (#1656).
+
 ## 0.74.54-dev — Anteprime degli allegati con consegna disattivata
 
 - Le anteprime pubbliche di corso e lezione non propongono allegati quando la consegna PHP è disattivata. L’editor vede il motivo nella gestione materiali; restano invariati i controlli di consegna (#1649).
