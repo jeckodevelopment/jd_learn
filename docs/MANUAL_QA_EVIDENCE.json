@@ -7053,6 +7053,97 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_PURGE_CONCURRENCY.md",
       "evidence_note": "Due schede Joomla: nel cestino la conferma sulla vecchia revisione è respinta senza eliminazione, quindi anteprima fresca con conteggi zero e purga del solo corso mai usato. Non comprensivo di tutte le lingue e delle altre combinazioni."
+    },
+    {
+      "id": "QA-ISC-07452-APPROVAL-ADMISSIONS-GATE",
+      "requirement_ids": [
+        "ISC-01",
+        "STA-03"
+      ],
+      "title": "Richiesta pendente conservata con ammissioni chiuse",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_ADMISSION_WINDOW.md",
+      "evidence_note": "Con ammissioni chiuse l’approvazione è negata e la richiesta resta pendente. Dopo riapertura un’unica iscrizione V1 a 0% e Start apre l’aula."
+    },
+    {
+      "id": "QA-ISC-07452-ADMISSIONS-CLOSED-BACKEND-FEEDBACK",
+      "requirement_ids": [
+        "ISC-01"
+      ],
+      "title": "Azione di approvazione offerta nonostante ammissioni chiuse",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_ADMISSION_WINDOW.md",
+      "evidence_note": "Il registro aggiornato espone Approve enrollment ma la decisione è rifiutata con pagina 409. Issue #1634. Nessuna iscrizione o modifica alla richiesta."
+    },
+    {
+      "id": "QA-CORE-07452-ACTIONLOG-ITALIAN-TRANSITIONS",
+      "requirement_ids": [
+        "CORE-17"
+      ],
+      "title": "Registro Joomla in italiano per transizioni e ammissioni",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_ACTIONLOG_IT.md",
+      "evidence_note": "Due righe di pubblicazione/ritiro riportano solo corso, azione, versione e workflow. Due cambi ammissioni e una sola decisione riuscita, nessuna duplicazione per rifiuto 409. Locale ripristinato."
+    },
+    {
+      "id": "QA-CERT-07452-COLD-RESTORE-ROTATION-LOGO",
+      "requirement_ids": [
+        "CERT-08"
+      ],
+      "title": "Backup coerente e recupero dopo cambio chiave su clone con logo storico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_CERT_COLD_RESTORE.md",
+      "evidence_note": "Clone nativo ripristinato a freddo, attestato/dati/audit/secret e file intatti; dopo cambio in memoria l’asset non si autentica, rigenerazione con solo logo storico restituisce lo stesso PDF. Provato storage lab esterno con PDF separati dai materiali. Non è backup del provider."
+    },
+    {
+      "id": "QA-LCM-07452-YOUTUBE-COMPARISON-NO-PLAYBACK",
+      "requirement_ids": [
+        "LCM-01"
+      ],
+      "title": "Riproduzione del video e confronto esterno non completati",
+      "result": "blocked",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_VIDEO_COMPARISON.md",
+      "evidence_note": "Il player incorporato e lo stesso video sul sito ufficiale si fermano a 0:00 / 0:19. Nessuna causa attribuita o riproduzione/completamento accettati."
     }
   ]
 }
