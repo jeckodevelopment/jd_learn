@@ -8291,6 +8291,45 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_REVOCATION_MIGRATION_ESSENTIAL.md",
       "evidence_note": "Joomla figlio Cassiopeia con override: essential.css resta, site.css assente. Focus, ricerca, reset e 3 schede restano a 390 px, senza overflow. Ripristinato Use Default."
+    },
+    {
+      "id": "QA-JOO-07452-EVENING-NATIVE-SCHEDULER-EXPIRY",
+      "requirement_ids": [
+        "JOO-04",
+        "CORE-19"
+      ],
+      "title": "Scadenza del quiz tramite Scheduler Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_SCHEDULER_VISUAL.md",
+      "evidence_note": "Vedere il verbale per risposta confermata, scadenza, avvio manuale del solo task quiz e comportamento finale. Nessuna prova del cron del provider o della posta."
+    },
+    {
+      "id": "QA-UI-07452-EVENING-VISUAL-CONTRAST-SAMPLE",
+      "requirement_ids": [
+        "UI-08",
+        "UI-27",
+        "UI-02"
+      ],
+      "title": "Campione di focus e contrasto su Cassiopeia",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_SCHEDULER_VISUAL.md",
+      "evidence_note": "Su scheda corso e My courses, titoli 15,23:1 e azione Resume 14,40:1 nei colori misurati. Focus da tastiera sul campione. Non è un audit o una certificazione."
     }
   ]
 }
