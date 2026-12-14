@@ -1,0 +1,9 @@
+# Collaudo categorie, storico e localizzazione · 14 dicembre 2026
+
+**Ambiente:** Joomla 6.2.2, JD Learn 0.74.52-dev, installazione isolata; Atum e Cassiopeia. Dati sintetici.
+
+- **CORE-16 / CORE-10.** Su un corso pubblicato con due versioni didattiche, è stato modificato il valore di un campo Text Public nativo con nota temporanea. In Joomla Versions, Restore della revisione editoriale immediatamente precedente ripristina il valore Public, conserva il campo Special, e non cambia le assegnazioni nella lista: V1 al 100%, V2 al 100%, V2 con nuova iscrizione manuale allo 0%. Non equivale a verifica di check-out concorrente, ruoli delegati e altri tipi di entità.
+- **CORE-01 / EDGE-01.** Il corso ha una categoria figlia pubblica, spostata da radice sotto un genitore sintetico Public. La dispubblicazione diretta della figlia ritira il corso dal catalogo e l'aula non restituisce la lezione (404); la ripubblicazione recupera il 100%. La dispubblicazione del genitore propaga lo stato Joomla alla figlia; la sola ripubblicazione del genitore non basta, ripristinando entrambe torna il 100%. Verificato quindi il vero caso di ereditarietà senza propagazione di stato: cambiato solo il livello del genitore in Special, lasciando la figlia Public e pubblicata, il discente Registered riceve 404 dall'aula senza corpo della lezione. Ripristinando Public torna il 100%. Restano lingua, ruoli, ricollocazione autorizzata, cestino e restore su altri contesti.
+- **CORE-06.** Pacchetto italiano ufficiale Joomla installato; contesto amministrazione temporaneamente impostato su it-IT. Il registro nativo del componente mostra “Iscritti al corso”, “Iscrizioni corrispondenti: 3”, e le tre iscrizioni con etichette italiane, ancora V1 100%, V2 100%, V2 0%. Ripristinata e verificata la lingua Admin en-GB. Non equivale a verifica completa di tutte le stringhe o delle email.
+
+**Esiti parziali.** Nessuna nuova accettazione piena in questo lotto.
