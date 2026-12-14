@@ -8366,6 +8366,61 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_LANGUAGE_IDENTITY.md",
       "evidence_note": "Storico al 100% e data immutati; PDF con nome originario scaricato anche durante archivio, stessa impronta. Nuovo utente Registered con indirizzo sintetico riutilizzato non eredita iscrizioni. Eliminazione/anonimizzazione del precedente titolare non provata."
+    },
+    {
+      "id": "QA-PROVIDER-07452-EVENING-INDEPENDENT-REGISTRATION",
+      "requirement_ids": [
+        "CORE-23",
+        "PBASE-03"
+      ],
+      "title": "Registrazione di un plugin di esempio nativo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_PROVIDER_ASSETS_LOGOUT.md",
+      "evidence_note": "ZIP dai quattro file immutati dello scheletro ufficiale. Installa disabilitato; attivato è visibile in diagnostica e nel selettore bozza; rimosso; quattro core invariati. Nessun playback né provider reale."
+    },
+    {
+      "id": "QA-PERF-07452-EVENING-WAM-SAMPLE",
+      "requirement_ids": [
+        "PERF-09"
+      ],
+      "title": "Campione di asset frontend per vista",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_PROVIDER_ASSETS_LOGOUT.md",
+      "evidence_note": "CSS locali versionati su quattro viste. Script outline/progresso nella sola aula testuale, immagine decorativa lazy nel catalogo; nessun iframe esterno o player osservato. Non è un benchmark."
+    },
+    {
+      "id": "QA-CFG-07452-EVENING-LOGOUT-REDIRECT-NATIVE",
+      "requirement_ids": [
+        "CFG-03"
+      ],
+      "title": "Redirect esplicito Joomla dopo logout",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EVENING_PROVIDER_ASSETS_LOGOUT.md",
+      "evidence_note": "Da My courses, fallback predefinito 404 Joomla come ospite; #1639. Con destinazione pubblica nel modulo Login, My courses e aula tornano al pubblico senza errori. Ripristinata opzione originale. Nessun fix runtime."
     }
   ]
 }
