@@ -6297,6 +6297,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MENU_MATRIX.md#cfg-01-precedenza-delle-opzioni-catalogo",
       "evidence_note": "Opzioni dei link categorie e percorsi passano da Use Global a No e tornano a Use Global nella voce catalogo EN. No persiste e nasconde solo i link, il corso resta visibile; il ripristino fa riapparire i link."
+    },
+    {
+      "id": "QA-CFG-07452-MANUALS-DISTRIBUTED",
+      "requirement_ids": [
+        "CFG-04"
+      ],
+      "title": "Manuali bilingui e guide dei provider della candidata",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MANUALS.md",
+      "evidence_note": "AC-93. Due manuali installati con 39 collegamenti validi ciascuno, 10 capitoli aperti con Invio per lingua: autore, discente, ACL, override, hosting e task, backup e recupero, video e comunicazioni. Guide dei quattro provider presenti e lette nel medesimo ZIP. Collaudo della documentazione, non dei servizi o del ripristino reale."
+    },
+    {
+      "id": "QA-CFG-07452-CATALOG-OVERRIDES-GLOBAL-NO",
+      "requirement_ids": [
+        "CFG-01"
+      ],
+      "title": "Override catalogo esplicito sopra un No globale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_MANUALS.md#override-del-catalogo-con-default-globale-no",
+      "evidence_note": "Valore globale dei due link catalogo temporaneamente No: Use Global li nasconde, Yes nella voce li fa riapparire, Use Global li nasconde di nuovo. Ripristinati i due valori globali Yes e l'eredità della voce; il corso resta sempre visibile. Non conclude altre precedenze."
     }
   ]
 }
