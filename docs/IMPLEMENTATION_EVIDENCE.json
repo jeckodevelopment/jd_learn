@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 137,
       "requirements_not_run": 97,
-      "requirements_partial": 77,
-      "requirements_passed": 60,
+      "requirements_partial": 76,
+      "requirements_passed": 61,
       "requirements_failed": 0,
       "coverage_percent": 58.55,
-      "fully_accepted_percent": 25.64
+      "fully_accepted_percent": 26.07
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1163,6 +1163,23 @@
         "version": "0.74.47-dev",
         "pr": 1593,
         "commit": "dea1e4ffaecf8dbf82a6452cb55048242c0d4e4a"
+      }
+    },
+    "AUT-05": {
+      "report": "docs/QA_EVIDENCE_0.74.52_2026-12-14_MULTILINGUAL.md",
+      "evidence_case": "QA-AUT-07452-INDEPENDENT-LANGUAGE-COURSES",
+      "tested_at": "2026-12-14",
+      "scope": "1.0.0",
+      "criteria": [
+        "localization",
+        "native_associations",
+        "separate_enrollments"
+      ],
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
       }
     }
   },
