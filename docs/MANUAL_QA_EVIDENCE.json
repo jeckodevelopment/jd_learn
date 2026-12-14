@@ -8807,6 +8807,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_OPEN_QUIZ_AND_NATIVE_ACCESS.md",
       "evidence_note": "Revoca distinta di gruppo e viewing access level, storico preservato e separazione delle viste con due discenti; non prova token, Finder o un servizio esterno."
+    },
+    {
+      "id": "QA-SCR-07452-SENSITIVE-ENROLMENT-ACCEPTANCE",
+      "requirement_ids": [
+        "SCR-15"
+      ],
+      "title": "Accettazione delle operazioni singole sensibili sulle iscrizioni",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_SENSITIVE_ENROLMENT_ACCEPTANCE.md",
+      "evidence_note": "AC-54/58/83 nel perimetro core di SCR-15. Ammissione e decisione uniche; ruoli, revoca tra anteprima e conferma, ripristino dello stesso quiz; migrazione non quiz, replay e audit; blocco del quiz aperto e dell’anteprima resa obsoleta dalla pubblicazione V3. Prove cumulative e limiti nel verbale."
     }
   ]
 }

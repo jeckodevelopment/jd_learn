@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 162,
       "requirements_not_run": 72,
-      "requirements_partial": 96,
-      "requirements_passed": 66,
+      "requirements_partial": 95,
+      "requirements_passed": 67,
       "requirements_failed": 0,
       "coverage_percent": 69.23,
-      "fully_accepted_percent": 28.21
+      "fully_accepted_percent": 28.63
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
