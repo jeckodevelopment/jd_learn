@@ -1,3 +1,8 @@
+## 0.74.51-dev — Salvataggio editoriale dei corsi
+
+- Il corso salva i dati editoriali se la selezione dei docenti non cambia, anche quando un docente già assegnato non è pubblicato. Restano vietate le nuove assegnazioni di profili non disponibili (#1596).
+- **Save Target** nella vista nativa delle associazioni multilingue Joomla salva la modifica del corso pubblicato senza interpretare il riferimento alla propria lingua come un collegamento. Versioni didattiche e iscrizioni restano invariate (#1558).
+
 ## 0.74.50-dev — Storico editoriale percorsi e registro recuperi
 
 - Il comando Versioni ripristina la revisione del percorso con titolo, descrizione e corsi ordinati e torna al suo editor. Ripristina anche una selezione multipla facoltativa vuota negli snapshot storici (#1591).

@@ -25,6 +25,7 @@ class Page(HTMLParser):
         self.canonicals = []
         self.meta = {}
         self.forms = []
+        self.iframes = {}
         self.form = None
         self.anchor = None
         self.feed(text)
@@ -37,6 +38,8 @@ class Page(HTMLParser):
         if tag == 'a' and 'href' in attrs:
             self.anchor = attrs | {'_text':''}
             self.links.append(self.anchor)
+        if tag == 'iframe' and attrs.get('id'):
+            self.iframes[attrs['id']] = attrs
         if tag == 'form':
             self.form = {'action': attrs.get('action', ''), 'fields': {}}
             self.forms.append(self.form)
@@ -256,6 +259,37 @@ try:
     )
     expect('reference-association' in side_by_side and 'target-association' in side_by_side,
            'Native association manager opens the paired editors for a published course')
+    native_pair_url = (
+        '/administrator/index.php?option=com_associations&view=association&layout=edit&task=association.edit'
+        '&itemtype=com_jlms.course&id=' + str(fixture['aside_en'])
+    )
+    _, pair = get(native_pair_url)
+    native_frames = Page(pair).iframes
+    _, _ = get(urljoin(base + '/administrator/', native_frames['reference-association']['src']))
+    target_uri = urljoin(base + '/administrator/', native_frames['target-association']['data-editurl'])
+    target_uri += '&task=course.edit&id=' + str(fixture['aside_it'])
+    # Model the native sidebyside.js payload after Select Target. The target's
+    # own ID is mirrored in its language selector and the other language holds
+    # the reference. Exercise the real tokenised Joomla course.apply endpoint.
+    for marker in ('Initial native target summary', 'Existing native target summary'):
+        _, target_html = get(target_uri)
+        target_form = next(form for form in Page(target_html).forms if 'jform[revision]' in form['fields'])
+        target_fields = target_form['fields'] | {
+            'task': 'course.apply', 'jform[language]': 'it-IT', 'jform[catid]': fixture['catid'],
+            'jform[catalog_access]': 1, 'jform[content_access]': 2, 'jform[enrollment_mode]': 'auto',
+            'jform[summary]': marker, 'jform[associations][en-GB]': fixture['aside_en'],
+            'jform[associations][it-IT]': fixture['aside_it'],
+        }
+        action = urljoin(base + '/administrator/', target_form['action'])
+        with http.open(action, data=urlencode(target_fields).encode(), timeout=20) as response:
+            saved_target = response.read().decode('utf-8')
+        expect('Invalid course translation' not in saved_target and marker in saved_target,
+               'Save Target must accept the native selector payload')
+        _, reopened_target = get(target_uri)
+        expect(marker in reopened_target, 'The target summary is persisted on reopening')
+        subprocess.run(
+            ['php', 'tests/associations-http-fixture.php', str(root), 'verify-target', marker], check=True
+        )
     _, html = get('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(fixture['other_en']))
     expect('id="jlms-course-associations"' in html and 'jform[associations][it-IT]' in html, 'Native course editor association controls missing')
     editor = next(f for f in Page(html).forms if 'jform[revision]' in f['fields'])

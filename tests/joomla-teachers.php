@@ -843,6 +843,46 @@ teacherExpect(
     $teacherModel->changeStates([$public, $private], 1),
     'teachers are explicitly republished after restoration'
 );
+$teacherSelectionBefore = TeacherProfiles::selected($db, $course);
+$noticesBeforeMetadataSave = $teacherNoticeCount();
+teacherExpect($teacherModel->changeStates([$public], 0), 'AUT-01: unpublish an already assigned teacher');
+$courseEditor = $factory->createModel('Course', 'Administrator', ['ignore_request' => true]);
+$liveCourse = $courseEditor->getItem($course);
+$editorForm = $courseEditor->getForm((array) $liveCourse, false);
+$editorForm->bind((array) $liveCourse);
+$teacherInput = $editorForm->getInput('teacher_ids');
+teacherExpect(
+    preg_match_all('/<option value="([0-9]+)"[^>]*selected/', $teacherInput, $selectedInputs) === 2
+        && array_map('intval', $selectedInputs[1]) === $teacherSelectionBefore,
+    'AUT-01: native edit form submits selected teachers in persisted relation order'
+);
+$unchangedTeachers = [
+    'id' => $course, 'revision' => (int) $liveCourse->revision, 'teacher_ids_present' => '1',
+    'teacher_ids' => array_map('strval', $teacherSelectionBefore),
+];
+teacherExpect(
+    $courseEditor->save($unchangedTeachers + ['presentation_difficulty' => 'beginner']),
+    'AUT-01: native course model saves unrelated metadata with unchanged unavailable teacher'
+);
+$editedCourse = $courseEditor->getItem($course);
+teacherExpect(
+    ($editedCourse->presentation_difficulty ?? null) === 'beginner'
+        && TeacherProfiles::selected($db, $course) === $teacherSelectionBefore
+        && $teacherNoticeCount() === $noticesBeforeMetadataSave,
+    'AUT-01: metadata persists without replacing relations or queuing another assignment notice'
+);
+teacherExpect(
+    !$courseEditor->save(array_replace($unchangedTeachers, [
+        'revision' => (int) $editedCourse->revision, 'teacher_ids' => array_reverse($teacherSelectionBefore),
+    ])),
+    'AUT-01: changed selection cannot use unavailable teacher even when previously assigned'
+);
+teacherExpect(
+    $db->setQuery('SELECT presentation_json,structure_hash,published_at FROM #__jlms_course_versions WHERE id='
+        . $version)->loadAssoc() === $beforeSnapshot,
+    'AUT-01: immutable published teaching snapshot is unchanged'
+);
+teacherExpect($teacherModel->changeStates([$public], 1), 'AUT-01: restore teacher fixture before next scenarios');
 // LCM-04: permanent removal is a deliberate, single-record action with a
 // conservative dependency gate. Native users and course history are immutable.
 $linkedBefore = $db->setQuery('SELECT id, block FROM #__users WHERE id=' . (int) $actor->id)->loadAssoc();

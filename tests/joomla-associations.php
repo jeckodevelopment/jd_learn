@@ -240,6 +240,8 @@ $it = $create('association-it', 'it-IT');
 $otherEn = $create('association-other-en', 'en-GB');
 $otherIt = $create('association-other-it', 'it-IT');
 $all = $create('association-all', '*');
+$asideEn = $create('native-aside-en', 'en-GB');
+$asideIt = $create('native-aside-it', 'it-IT');
 
 $teacherCategoryModel = $app->bootComponent('com_categories')->getMVCFactory()
     ->createModel('Category', 'Administrator', ['ignore_request' => true]);
@@ -506,7 +508,7 @@ assocExpect(
 );
 // Freeze and publish the translation, fallback and category-visibility fixtures.
 $versions = [];
-foreach ([$en, $it, $all, $hiddenTaggedCourse] as $course) {
+foreach ([$en, $it, $all, $hiddenTaggedCourse, $asideEn, $asideIt] as $course) {
     $revision = (int) assocData($course)['revision'];
     $authoring = $component->getCurriculumService();
     $version = $authoring->createDraft($actor, $course, $revision);
@@ -671,6 +673,7 @@ file_put_contents($fixturePath, json_encode([
     'en' => $en, 'it' => $it, 'other_en' => $otherEn, 'other_it' => $otherIt, 'all' => $all,
     'teacher_en' => $teacherEn, 'teacher_it' => $teacherIt,
     'version' => $versions[$en], 'catid' => $catid, 'rows' => $baseline,
+    'aside_en' => $asideEn, 'aside_it' => $asideIt, 'aside_it_version' => $versions[$asideIt],
     'teacher_rows' => json_encode(
         $db->setQuery("SELECT * FROM #__associations WHERE context='com_jlms.teacher' ORDER BY id")
             ->loadObjectList(),
