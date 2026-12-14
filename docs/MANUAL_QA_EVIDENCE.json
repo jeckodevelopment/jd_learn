@@ -6459,6 +6459,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_SNAPSHOTS.md#cfg-02-tentativi-e-attestati",
       "evidence_note": "Il tentativo V3 conserva esito/risposta/soglia/timer dopo una revisione della banca e la V4 con nuove regole. V5 completa e genera un PDF di una pagina; il modello globale cambia ma il PDF rimane identico byte per byte dopo il riscarico. Titolo ripristinato. Upgrade pacchetto non verificato per questo insieme."
+    },
+    {
+      "id": "QA-LIFE-07452-RECREATED-ACCOUNT",
+      "requirement_ids": [
+        "LIFE-03"
+      ],
+      "title": "Riuso dei recapiti senza passaggio dello storico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_LIFECYCLE_PDF.md#life-03-riuso-dei-recapiti-senza-passaggio-dello-storico",
+      "evidence_note": "Account sintetico V2 al 50% rimosso; nuovo ID Joomla con lo stesso nome utente e la stessa email parte senza attestati e da 0% dopo nuova iscrizione V5. Storico V2 al 50% separato nel registro. Non attesta Joomla Privacy."
+    },
+    {
+      "id": "QA-CFG-07452-REGENERATE-HISTORICAL-SNAPSHOT",
+      "requirement_ids": [
+        "CFG-02"
+      ],
+      "title": "Rigenerazione dell'attestato da dati storici",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-14",
+      "build": {
+        "version": "0.74.52-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49187020045/artifacts/16706218570",
+        "pr": 1602,
+        "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_LIFECYCLE_PDF.md#cfg-02-rigenerazione-sotto-un-modello-globale-diverso",
+      "evidence_note": "Modificato e ripristinato il titolo globale. Regenerate certificate PDF mantiene i dati certificati, il titolo originale e lo stesso SHA-256 dell'emissione; evento admin_regenerate presente. Nessun aggiornamento del pacchetto."
     }
   ]
 }
