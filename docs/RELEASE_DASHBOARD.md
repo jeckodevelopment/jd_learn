@@ -15,7 +15,7 @@ La percentuale implementativa rigorosa è **100.00%**; collaudo e autorizzazione
 
 | Macroarea | Peso | Sviluppo software | Audit storico | Collaudo avviato | Accettati | Lacune software | Software non verificabile/non esaminato | Gate pendenti |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Catalogo, frontend e navigazione | 18.38% | 100.00% | 100.00% | 95.35% | 53.49% | 0 | 0 | 0 |
+| Catalogo, frontend e navigazione | 18.38% | 100.00% | 100.00% | 97.67% | 55.81% | 0 | 0 | 0 |
 | Corsi, versioni e pubblicazione | 8.55% | 100.00% | 100.00% | 95.00% | 60.00% | 0 | 0 | 0 |
 | Iscrizioni, lezioni e progressi | 8.12% | 100.00% | 92.11% | 84.21% | 52.63% | 0 | 0 | 4 |
 | Provider e fruizione video | 7.69% | 100.00% | 86.11% | 38.89% | 22.22% | 0 | 0 | 9 |
@@ -29,10 +29,10 @@ I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il del
 
 ## Collaudo manuale Joomla
 
-**70.09%** — requisiti con almeno un esito registrato (164/234). È copertura per requisito, non percentuale di casi di test superati.
+**70.51%** — requisiti con almeno un esito registrato (165/234). È copertura per requisito, non percentuale di casi di test superati.
 - Parziale / avviato: **84**
-- Superato integralmente: **80** (34.19% del perimetro)
+- Superato integralmente: **81** (34.62% del perimetro)
 - Fallito: **0**
-- Non eseguito: **70**
+- Non eseguito: **69**
 
 La verifica automatica CI è un asse separato e non modifica il dato di accettazione Joomla. Un esito parziale conta come collaudo avviato; un esito fallito conta nella copertura perché è stato eseguito, ma resta distinto dai superati.
