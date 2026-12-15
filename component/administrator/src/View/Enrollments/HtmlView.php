@@ -37,8 +37,10 @@ final class HtmlView extends BaseHtmlView
         ToolbarHelper::title(Text::_('COM_JLMS_ENROLLMENTS_TITLE'), 'users');
         $courseId = (int) $this->course->id;
         ToolbarHelper::link('index.php?option=com_jlms&view=courses', 'COM_JLMS_COURSES', 'arrow-left');
-        ToolbarHelper::link('index.php?option=com_jlms&view=manualenrollment&id='
-            . $courseId, 'COM_JLMS_MANUAL_TITLE', 'plus');
+        if ($this->course->enrollment_mode !== 'approval') {
+            ToolbarHelper::link('index.php?option=com_jlms&view=manualenrollment&id='
+                . $courseId, 'COM_JLMS_MANUAL_TITLE', 'plus');
+        }
         ToolbarHelper::link('index.php?option=com_jlms&view=coursemessage&id='
             . $courseId, 'COM_JLMS_COMMUNICATION_TITLE', 'envelope');
         ToolbarHelper::link('index.php?option=com_jlms&view=courseoperations&id=' . $courseId

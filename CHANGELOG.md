@@ -1,3 +1,7 @@
+## 0.74.64-dev — Iscrizione manuale e corsi su approvazione
+
+- Il registro non propone l’iscrizione manuale nei corsi soggetti ad approvazione; un modulo rimasto aperto mostra un avviso con ritorno al registro. Regole di ammissione invariate (#1677).
+
 ## 0.74.63-dev — Anteprime e spiegazioni della pubblicazione
 
 - Il controllo preliminare spiega quando non è disponibile alcuna lezione obbligatoria all’apertura (#1658).
