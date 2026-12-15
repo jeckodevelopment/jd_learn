@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "description": "Registro delle verifiche manuali Joomla puntuali; un caso superato non implica accettazione dell'intero requisito.",
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-15",
   "cases": [
     {
       "id": "QA-CERT-EXISTING-PDF-001",
@@ -9131,6 +9131,97 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.52_2026-12-14_EDITORIAL_DATA_ACCEPTANCE.md",
       "evidence_note": "AC-80: casi cumulativi nei form Joomla e su modello nativo: limiti senza troncamento, alias duplicato, date invertite, durata negativa, riferimenti obsoleti, campo richiesto e filtro HTML. Il corso dopo i rifiuti e lo storico anche dopo il salvataggio valido sono invariati."
+    },
+    {
+      "id": "QA-DOC-07467-CLEAN-AND-FIRST-COURSE",
+      "requirement_ids": [
+        "DOC-01",
+        "JOO-01"
+      ],
+      "title": "Installazione pulita, walkthrough iniziale e verifica delle guide IT/EN",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_INSTALL_LOGOUT_LIFECYCLE.md",
+      "evidence_note": "Su Joomla 6.2.2 con Send Mail No, installazione nativa 0.74.67-dev; categoria, corso, lezione testuale richiesta, pubblicazione V1 e voce menu Joomla. Discente Registered conclude al 100%. Guide IT/EN allineate allo ZIP installato; upgrade e ripristino non rieseguiti."
+    },
+    {
+      "id": "QA-CFG-07467-CLASSROOM-LOGOUT-DEFAULT",
+      "requirement_ids": [
+        "CFG-03"
+      ],
+      "title": "Logout dall’aula SEF e persistenza del progresso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_INSTALL_LOGOUT_LIFECYCLE.md",
+      "evidence_note": "Joomla 6.2.2, aula SEF al 100%. Con Logout Redirection Page vuota: ritorno alla scheda pubblica, o alla home quando la scheda è Registered. Destinazione esplicita: ritorno al catalogo configurato, non alla scheda. URL diretto aula 401 e progresso 100% dopo il login. Modulo e accesso promozionale ripristinati. Non copre l’intera classificazione degli errori."
+    },
+    {
+      "id": "QA-LCM-07467-COURSE-ARCHIVE-RESTORE",
+      "requirement_ids": [
+        "LCM-01"
+      ],
+      "title": "Archivio, ripristino e ripresa esplicita",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_INSTALL_LOGOUT_LIFECYCLE.md",
+      "evidence_note": "Archive produce 404 per scheda e aula. Restore ripristina la scheda ma l’aula resta 403; riga Completed 100% invariata. Resume course con motivo e conferma è registrato e ripristina l’aula al 100%, senza usare Open admissions. Prova testuale, non playback video."
+    },
+    {
+      "id": "QA-PBASE-07467-PACKAGED-PROVIDER-SPECS",
+      "requirement_ids": [
+        "PBASE-02"
+      ],
+      "title": "Specifiche distribuite e form Joomla dei quattro provider",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PROVIDER_GUIDES_PREFERENCES.md",
+      "evidence_note": "Tre criteri documentali: quattro guide specifiche nel pacchetto, capitoli e ciclo di vita, confronto di 6+5+8+9 campi con i rispettivi form nativi. Nessuna configurazione di account, traffico, player o collaudo operativo dei provider dedotto."
+    },
+    {
+      "id": "QA-UI-07467-PREFERENCES-TITLE-CONSENT",
+      "requirement_ids": [
+        "UI-16"
+      ],
+      "title": "Titoli distinti e validazione del consenso nelle preferenze",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PROVIDER_GUIDES_PREFERENCES.md",
+      "evidence_note": "Voce Registered, H1 e titolo browser impostati e distinti; form a colonna singola nel campione Cassiopeia, checkbox etichettata e azionata con Spazio. Request subscription con checkbox vuota resta nel form, focus sul controllo. Nessuna richiesta affermativa, persistenza o invio."
     }
   ]
 }
