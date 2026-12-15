@@ -9782,6 +9782,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_VERSIONED_PROGRESS.md",
       "evidence_note": "La copia V1 Draft riceve due lezioni obbligatorie e registro vuoto; gli esiti sorgente V1/V2 al 100% restano distinti. Non testati nel clone quiz e attestati."
+    },
+    {
+      "id": "QA-CORE-07467-PM-NATIVE-CHECKOUT",
+      "requirement_ids": [
+        "CORE-16"
+      ],
+      "title": "Check-out con due editor e ripristino di percorso e docente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_HISTORY_FIELDS.md",
+      "evidence_note": "Corso in sola lettura; percorso nega il salvataggio durante lock e lo consente dopo il rilascio, ma il form resta attivo (#1730). Ripristinati ordine e biografia. Versioni e progressi preservati."
+    },
+    {
+      "id": "QA-CORE-07467-PM-NATIVE-FIELD-HISTORY",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Campi nativi distinti, ripristino multivalore e snapshot lezione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_HISTORY_FIELDS.md",
+      "evidence_note": "Ripristinati due valori e poi uno nei selettori multipli di corso e docente. Il campo lezione è presente sul nuovo iscritto V3 e non su V1. Legenda en-GB da correggere (#1731)."
     }
   ]
 }
