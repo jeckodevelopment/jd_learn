@@ -9466,6 +9466,46 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_MOCKUP_TRACE.md",
       "evidence_note": "Baseline e progettazione verificate, otto mockup confrontati con le superfici reali Joomla nei ruoli pertinenti, entrambi gli indici guida di 39 link senza ancore mancanti, CSS/criteri/casi tracciati. Non certifica CFG-06 o esiti ambientali."
+    },
+    {
+      "id": "QA-UI-07467-TOKENS-AC32",
+      "requirement_ids": [
+        "UI-03"
+      ],
+      "title": "AC-32: token grafici effettivi su due template e tutte le viste",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_TOKENS_AND_OVERRIDES.md",
+      "evidence_note": "36 combinazioni su 17 viste e layout teacher/courses: font, colore, dimensioni, superficie, bordi, ombra, gap e raggio effettivi; override puntuali prevalgono e body diversi invariati. Focus a 360 px, richiamo alla matrice responsive/essenziale. WCAG e dispositivi fisici distinti."
+    },
+    {
+      "id": "QA-UI-07467-NATIVE-LAYOUT-OVERRIDES-PARTIAL",
+      "requirement_ids": [
+        "CORE-05",
+        "UI-05",
+        "UI-07",
+        "UI-01",
+        "UI-02"
+      ],
+      "title": "Override nativi, partial singolo e stabilità ID sotto ordinamento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_TOKENS_AND_OVERRIDES.md",
+      "evidence_note": "18 marker di override, fallback partial e override indipendente courses, ruoli e storico conservati, due CSS autonomi e ID card invariato dopo ordinamento e rinomina. Aggiornato template sintetico, non il prodotto; nessuna accettazione integrale."
     }
   ]
 }

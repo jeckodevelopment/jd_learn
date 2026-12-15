@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 166,
       "requirements_not_run": 68,
-      "requirements_partial": 83,
-      "requirements_passed": 83,
+      "requirements_partial": 82,
+      "requirements_passed": 84,
       "requirements_failed": 0,
       "coverage_percent": 70.94,
-      "fully_accepted_percent": 35.47
+      "fully_accepted_percent": 35.9
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1560,6 +1560,22 @@
       "criteria": [
         "baseline_specs",
         "complete_trace"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "UI-03": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_TOKENS_AND_OVERRIDES.md",
+      "evidence_case": "QA-UI-07467-TOKENS-AC32",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "css_tokens",
+        "all_tokens"
       ],
       "build": {
         "version": "0.74.67-dev",
