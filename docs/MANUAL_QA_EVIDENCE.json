@@ -9430,6 +9430,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_FRONTEND_VISUAL_MATRIX.md",
       "evidence_note": "162 combinazioni senza overflow o ID duplicati nel campione, CSS essenziale e tastiera; revoca solo stato non valido, nessuna email. Non copre screen reader, zoom, tutte le combinazioni o override esterni."
+    },
+    {
+      "id": "QA-UI-07467-WAM-ESSENTIAL-ACCEPTANCE",
+      "requirement_ids": [
+        "UI-04"
+      ],
+      "title": "Cascata WAM nel template indipendente e funzionamento del player con stile essenziale",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_WAM_ESSENTIAL.md",
+      "evidence_note": "Foglio template dopo quello JD Learn, spaziatura effettiva, nessun !important o modifica al body, filtri da tastiera; stile essenziale misurato su tutte le viste, OGG privato riprodotto fino a ended e trascrizione fruibile, consegna e template ripristinati. WCAG/iframe/provider esterni separati."
+    },
+    {
+      "id": "QA-CFG-07467-AC93-DOCUMENTATION-TRACE",
+      "requirement_ids": [
+        "CFG-05"
+      ],
+      "title": "AC-93: confronto specifiche, otto tavole e guida installata",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_MOCKUP_TRACE.md",
+      "evidence_note": "Baseline e progettazione verificate, otto mockup confrontati con le superfici reali Joomla nei ruoli pertinenti, entrambi gli indici guida di 39 link senza ancore mancanti, CSS/criteri/casi tracciati. Non certifica CFG-06 o esiti ambientali."
     }
   ]
 }
