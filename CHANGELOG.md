@@ -1,3 +1,7 @@
+## 0.74.65-dev — Configurazione del rientro dopo il logout
+
+- La guida spiega come impostare una pagina pubblica dopo il logout nativo Joomla, senza modificare le protezioni di aula e area personale (#1639).
+
 ## 0.74.64-dev — Iscrizione manuale e corsi su approvazione
 
 - Il registro non propone l’iscrizione manuale nei corsi soggetti ad approvazione; un modulo rimasto aperto mostra un avviso con ritorno al registro. Regole di ammissione invariate (#1677).
