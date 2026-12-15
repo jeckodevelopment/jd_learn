@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 168,
       "requirements_not_run": 66,
-      "requirements_partial": 74,
-      "requirements_passed": 94,
+      "requirements_partial": 73,
+      "requirements_passed": 95,
       "requirements_failed": 0,
       "coverage_percent": 71.79,
-      "fully_accepted_percent": 40.17
+      "fully_accepted_percent": 40.6
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1748,6 +1748,23 @@
       "criteria": [
         "dynamic_ids",
         "uniqueness"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "MAT-04": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_TIMED_MATERIALS_AND_CATEGORIES.md",
+      "evidence_case": "QA-MAT-07467-PM-TIMED-ATTACHMENT-ACL-FULL",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "download_acl",
+        "preview_scope",
+        "lesson_preconditions"
       ],
       "build": {
         "version": "0.74.67-dev",
