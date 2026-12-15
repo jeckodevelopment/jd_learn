@@ -9352,6 +9352,44 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_COLUMNS_AND_TEMPLATE.md",
       "evidence_note": "Titolo distinguibile nell’indice effettivo: assente per Registered, presente appena reso pubblico, rimosso da Archive, reinserito da Restore, nuovamente rimosso dopo Registered. Nessun aggiornamento manuale intermediario. LCM-05 resta parziale."
+    },
+    {
+      "id": "QA-CORE-07467-PUBLIC-WORKFLOW-OBSERVER",
+      "requirement_ids": [
+        "CORE-23"
+      ],
+      "title": "Subscriber Joomla esterno osserva le transizioni confermate",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENT_AND_PDF_JOBS.md",
+      "evidence_note": "Installazione/abilitazione/disinstallazione nativa di un observer System; nessun evento su Cancel; un evento Archive e Restore con cinque campi scalari, gate guest invariati."
+    },
+    {
+      "id": "QA-CERT-07467-HISTORICAL-PDF-AND-BULK-REGENERATION",
+      "requirement_ids": [
+        "CERT-08",
+        "JOO-04",
+        "CORE-19"
+      ],
+      "title": "Generazione storica, riconvalida e rigenerazione completa selezionata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENT_AND_PDF_JOBS.md",
+      "evidence_note": "Due download identici, due job Scheduler manuali selettivo e full Completed 1/1, exit 0 e audit di rigenerazione. Terzo PDF byte-identico; solo ID 1, task disabilitato, PHP delivery ripristinata e email ferme."
     }
   ]
 }
