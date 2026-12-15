@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 168,
       "requirements_not_run": 66,
-      "requirements_partial": 75,
-      "requirements_passed": 93,
+      "requirements_partial": 74,
+      "requirements_passed": 94,
       "requirements_failed": 0,
       "coverage_percent": 71.79,
-      "fully_accepted_percent": 39.74
+      "fully_accepted_percent": 40.17
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1732,6 +1732,22 @@
       "criteria": [
         "scheduler",
         "health"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "UI-02": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_MODULE_IDS_AND_DRAFT.md",
+      "evidence_case": "QA-UI-07467-PM-TWO-NATIVE-MODULES-AC33",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "dynamic_ids",
+        "uniqueness"
       ],
       "build": {
         "version": "0.74.67-dev",

@@ -10088,6 +10088,44 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_SCHEDULER_AND_BUNDLE.md",
       "evidence_note": "BUNDLE di documentazione generato localmente senza pubblicazione. FRONTEND_CSS presente, mancano inventario, mappa JSON e guida di contratto. Rilievo #1740, accettazione non promossa."
+    },
+    {
+      "id": "QA-UI-07467-PM-TWO-NATIVE-MODULES-AC33",
+      "requirement_ids": [
+        "UI-02"
+      ],
+      "title": "AC-33: quattro ID di scheda stabili e due moduli nativi senza collisioni",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_MODULE_IDS_AND_DRAFT.md",
+      "evidence_note": "Cassiopeia e template indipendente con due Menu e Login: ID stabili di quattro schede, 36/37 ID totali e zero duplicati/label o ARIA orfane; Invio chiude e apre filtri senza perdita del focus. Anche sette viste Atum senza collisioni. I duplicati Joomla passkey da doppio Login sono un riscontro nativo separato."
+    },
+    {
+      "id": "QA-AUT-07467-PM-DRAFT-COPY-AND-DEPENDENCIES",
+      "requirement_ids": [
+        "AUT-01",
+        "SCR-13",
+        "CORE-20"
+      ],
+      "title": "Duplicazione a tre livelli, ordine e protezione dipendenze in bozza",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_MODULE_IDS_AND_DRAFT.md",
+      "evidence_note": "Corso, modulo e lezione copiati; riordino tastiera e fallback, spostamento, validazione finestre con valori mantenuti; cancellazione dopo aver sciolto prerequisito e allegato solo della copia. Versione sorgente intatta. Trascinamento non confermato; nessuna prova con JS disattivato o di ogni ruolo."
     }
   ]
 }
