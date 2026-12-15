@@ -9404,6 +9404,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_ROSTER_APPROVAL.md",
       "evidence_note": "#1649: allegato a livello corso Ready/public preview. Da ospite non compare il link con PHP No; con PHP Yes il TXT identico è scaricato senza login. A No il link scompare di nuovo. ISC-04 resta parziale."
+    },
+    {
+      "id": "QA-CORE-07467-TEACHER-LOCK-REDIRECT",
+      "requirement_ids": [
+        "CORE-16"
+      ],
+      "title": "Profilo docente: rientro sicuro con checkout occupato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_TEACHER_CHECKOUT.md",
+      "evidence_note": "#1661: con Edit Own e profilo aperto in modifica da amministratore, il titolare frontend torna al profilo con avviso e senza Save. Dopo Cancel backend salva realmente. Biografia e permesso riportati ai valori iniziali. CORE-16 resta parziale."
+    },
+    {
+      "id": "QA-SCR-07467-COURSE-MENU-TITLE",
+      "requirement_ids": [
+        "SCR-03"
+      ],
+      "title": "Scheda corso su due stili: titoli di menu non applicati",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_COURSE_MENU_STYLE.md",
+      "evidence_note": "#1711: in Course details con Browser Page Title e Page Heading espliciti e persistiti, entrambi restano il titolo editoriale del corso. Riprodotto su Cassiopeia standard/Extended, ospite e Registered. Docente, privacy del programma e accesso invariati; voce ritirata. SCR-03 resta parziale."
+    },
+    {
+      "id": "QA-PBASE-07467-PROVIDER-CONTRACT-FULL",
+      "requirement_ids": [
+        "PBASE-03"
+      ],
+      "title": "Guide, contratto ed esempio verificati sul pacchetto Joomla",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PROVIDER_CONTRACT_ACCEPTANCE.md",
+      "evidence_note": "Sei criteri documentali: guide IT/EN installate, schede/dizionari dei quattro plugin, contratto comune, esempio 0.1.0 installato/registrato/visibile in bozza/rimosso senza media, collegamento ai test e fixture negative dei gate di consegna/divergenza. Non collauda player, credenziali, CMP o hosting reali."
     }
   ]
 }

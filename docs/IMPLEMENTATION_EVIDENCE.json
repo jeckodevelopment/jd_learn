@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 163,
       "requirements_not_run": 71,
-      "requirements_partial": 84,
-      "requirements_passed": 79,
+      "requirements_partial": 83,
+      "requirements_passed": 80,
       "requirements_failed": 0,
       "coverage_percent": 69.66,
-      "fully_accepted_percent": 33.76
+      "fully_accepted_percent": 34.19
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1491,6 +1491,26 @@
         "criterion_01",
         "criterion_02",
         "criterion_03"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "PBASE-03": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_PROVIDER_CONTRACT_ACCEPTANCE.md",
+      "evidence_case": "QA-PBASE-07467-PROVIDER-CONTRACT-FULL",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05",
+        "criterion_06"
       ],
       "build": {
         "version": "0.74.67-dev",
