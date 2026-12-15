@@ -9506,6 +9506,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_TOKENS_AND_OVERRIDES.md",
       "evidence_note": "18 marker di override, fallback partial e override indipendente courses, ruoli e storico conservati, due CSS autonomi e ID card invariato dopo ordinamento e rinomina. Aggiornato template sintetico, non il prodotto; nessuna accettazione integrale."
+    },
+    {
+      "id": "QA-UI-07467-PUBLIC-DOM-INVENTORY-FULL",
+      "requirement_ids": [
+        "UI-01"
+      ],
+      "title": "AC-32/93: confronto del contratto DOM di tutte le viste distribuite",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_DOM_INVENTORY.md",
+      "evidence_note": "Confronto reale di 17 radici e layout alternativo, griglia/elenco con stessi ID, stati vuoti catalogo/categoria, aree protette e anteprima, link email non valido senza form, editor docente con Edit Own ripristinato, 5 partial nel controllo strutturale."
+    },
+    {
+      "id": "QA-CORE-07467-COURSE-CATEGORY-HIERARCHY-PARTIAL",
+      "requirement_ids": [
+        "CORE-01"
+      ],
+      "title": "Gerarchia, filtro, ricollocazione, visibilità e ripristino categoria corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_DOM_INVENTORY.md",
+      "evidence_note": "Categoria figlia 12 sotto 9; corso 1 ricollocato e ripristinato, backend e frontend coerenti. Special nasconde la figlia al discente, Public la ripristina, Trash/Publish conserva ID e gerarchia. Non copre upgrade e altri contesti."
     }
   ]
 }
