@@ -739,6 +739,7 @@ file_put_contents(dirname($root) . '/editorial-fixture.json', json_encode([
     'course' => $course,
     'version' => $draft,
     'teacher' => $teacherId,
+    'teacher_author' => (int) $teacher->getItem($teacherId)->created_by,
     'field' => $fieldId
 ], JSON_THROW_ON_ERROR));
 echo json_encode(['editorial_checks' => $checks,'status' => 'passed']) . PHP_EOL;

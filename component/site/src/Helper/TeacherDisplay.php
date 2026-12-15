@@ -40,11 +40,17 @@ final class TeacherDisplay
     public static function portrait(object $profile): array
     {
         $image = '';
-        try {
-            $image = CourseArtwork::path((string) ($profile->contact_image ?? $profile->image ?? ''));
-            CourseArtwork::validateLocal($image);
-        } catch (\InvalidArgumentException $error) {
-            $image = '';
+        $contactImage = (string) ($profile->contact_image ?? '');
+        if ($contactImage !== '') {
+            // The authorized contact image has already passed local-file validation.
+            $image = $contactImage;
+        } else {
+            try {
+                $image = CourseArtwork::path((string) ($profile->image ?? ''));
+                CourseArtwork::validateLocal($image);
+            } catch (\InvalidArgumentException $error) {
+                $image = '';
+            }
         }
         $params = json_decode((string) ($profile->params_json ?? '{}'), true);
         $parts = preg_split('/\s+/u', trim((string) $profile->title), -1, PREG_SPLIT_NO_EMPTY) ?: [];
@@ -55,7 +61,7 @@ final class TeacherDisplay
         return [
             'image' => $image,
             'initials' => $initials,
-            'alt' => !empty($params['image_decorative']) ? '' : (string) ($params['image_alt'] ?? ''),
+            'alt' => $contactImage !== '' || !empty($params['image_decorative']) ? '' : (string) ($params['image_alt'] ?? ''),
         ];
     }
 }

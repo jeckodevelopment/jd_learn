@@ -20,6 +20,24 @@ final class TeacherController extends \Joomla\CMS\MVC\Controller\FormController
         return parent::execute($task);
     }
 
+    protected function attemptCheckout(
+        \Joomla\CMS\MVC\Model\BaseDatabaseModel $model,
+        $recordId,
+        $urlVar
+    ): bool {
+        if ($model->checkout($recordId) !== false) {
+            return true;
+        }
+
+        $this->setMessage(\Joomla\CMS\Language\Text::_('COM_JLMS_TEACHER_PROFILE_CHECKOUT_FAILED'), 'warning');
+        $this->setRedirect(\Joomla\CMS\Router\Route::_(
+            'index.php?option=com_jlms&view=teacher&id=' . (int) $recordId,
+            false
+        ));
+
+        return false;
+    }
+
     protected function postSaveHook(\Joomla\CMS\MVC\Model\BaseDatabaseModel $model, $validData = [])
     {
         $this->setMessage(\Joomla\CMS\Language\Text::_('COM_JLMS_TEACHER_PROFILE_SAVED'));

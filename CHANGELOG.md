@@ -1,3 +1,10 @@
+## 0.74.66-dev — Docenti, foto e livelli promozionali
+
+- Un livello promozionale non più disponibile richiede una nuova selezione e non appare come Public (#1654).
+- Le pagine docenti e corso mostrano la foto locale del contatto Joomla collegato soltanto quando il contatto è visibile e pubblicato (#1647).
+- Un Manager senza il permesso di gestire i docenti mantiene il filtro autori entro il proprio ambito senza errore (#1625).
+- Un profilo docente già aperto da un altro operatore non offre un form che non può salvare (#1661).
+
 ## 0.74.65-dev — Configurazione del rientro dopo il logout
 
 - La guida spiega come impostare una pagina pubblica dopo il logout nativo Joomla, senza modificare le protezioni di aula e area personale (#1639).
