@@ -264,7 +264,15 @@ class Reconciliation(unittest.TestCase):
   self.assertEqual(sum(unit['status']=='unverifiable' for unit in units),0)
   self.assertTrue(all(unit['evidence'] for unit in units if unit['status']=='implemented'))
   self.assertEqual(row['Stato implementazione'],'Completata')
-  self.assertEqual(row['Accettazione Joomla'],'Non eseguita')
+  self.assertEqual(row['Accettazione Joomla'],'Parziale')
+  self.assertNotIn('DOC-04',self.evidence['full_requirement_acceptance'])
+  case_id='QA-DOC-07467-POPULATED-UPGRADE-COLD-RESTORE'
+  self.assertIn(case_id,row['Evidenza accettazione Joomla'])
+  register=json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())
+  case=next(c for c in register['cases'] if c['id']==case_id)
+  self.assertIn('DOC-04',case['requirement_ids'])
+  self.assertEqual((case['scope'],case['result']),('partial','passed'))
+  self.assertIn('allegati',row['Verifiche residue 1.0.0'])
   self.assertEqual(row['Criteri completi superati'],'No')
   self.check()
  def test_doc06_field_help_has_traceable_partial_joomla_acceptance(self):
