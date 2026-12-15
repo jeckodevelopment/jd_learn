@@ -28,8 +28,8 @@ $p = $i['impact'];
      max="1440"
      step="1"
      value="<?= (int)$i['minutes'] ?>" required>
- <button type="submit" class="btn btn-secondary"><?= Text::_('COM_JLMS_QUIZ_REVIEW_PREVIEW') ?></button></form>
- <section id="jlms-quiz-extend-impact"><h3><?= Text::_('COM_JLMS_QUIZ_REVIEW_PREVIEW') ?></h3>
+ <button type="submit" class="btn btn-secondary"><?= Text::_('COM_JLMS_QUIZ_EXTEND_REFRESH_PREVIEW') ?></button></form>
+ <section id="jlms-quiz-extend-impact"><h3><?= Text::_('COM_JLMS_QUIZ_EXTEND_PREVIEW_TITLE') ?></h3>
  <p><?= Text::_('COM_JLMS_QUIZ_EXTEND_DEADLINE') ?>: <?= $p['previous_deadline'] === null ? '—' : $this
      ->escape(gmdate(
          'Y-m-d H:i:s',

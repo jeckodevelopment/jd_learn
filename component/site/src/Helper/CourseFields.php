@@ -29,6 +29,10 @@ final class CourseFields
             if (!isset($positions[$position]) || !in_array($fieldLanguage, ['*', $itemLanguage], true)) {
                 continue;
             }
+            if (trim((string) ($field->label ?? '')) === '' && trim((string) ($field->title ?? '')) !== '') {
+                $field = clone $field;
+                $field->label = $field->title;
+            }
             $positions[$position][] = $field;
         }
         return $positions;
