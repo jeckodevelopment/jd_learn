@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 172,
       "requirements_not_run": 62,
-      "requirements_partial": 71,
-      "requirements_passed": 101,
+      "requirements_partial": 70,
+      "requirements_passed": 102,
       "requirements_failed": 0,
       "coverage_percent": 73.5,
-      "fully_accepted_percent": 43.16
+      "fully_accepted_percent": 43.59
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1868,6 +1868,22 @@
       "criteria": [
         "providers",
         "event_contracts"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "JOO-03": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_PACKAGE_RECOVERY.md",
+      "evidence_case": "QA-JOO-07467-PM-PACKAGE-UNINSTALL-AND-RECOVERY-FULL",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "install_upgrade",
+        "backup_restore"
       ],
       "build": {
         "version": "0.74.67-dev",

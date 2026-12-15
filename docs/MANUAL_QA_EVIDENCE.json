@@ -10498,6 +10498,43 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_OPERATIONAL_MAIL_PREFERENCES.md",
       "evidence_note": "Su clone Joomla, amministratore e Manager con o senza audit mail e gestione certificati vedono rispettivamente le sezioni consentite. Storage materiali e Scheduler disponibili al Manager; nessun percorso privato, socket o riferimento fittizio Stream nel pannello. Quattro letture non mutano corsi, edizioni, coda, job, attività Scheduler o gruppi. Non provati SMTP/provider/cron reali e fallimenti di worker in hosting."
+    },
+    {
+      "id": "QA-JOO-07467-PM-PACKAGE-UNINSTALL-AND-RECOVERY-FULL",
+      "requirement_ids": [
+        "JOO-03"
+      ],
+      "title": "Ciclo Joomla: installazione, upgrade popolato, ripristino a freddo e disinstallazione conservativa",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_PACKAGE_RECOVERY.md",
+      "evidence_note": "La prova nativa con candidata .67 verifica rimozione effettiva del package, dati identici mentre assente e dopo reinstallazione, stesso file didattico protetto e stato Scheduler mail invariato. Si integra con installazione pulita, upgrade .52→.67 con dati e ripristino a freddo di database, risorse protette e PDF già eseguiti. Nessun servizio di backup dell’hosting certificato."
+    },
+    {
+      "id": "QA-CORE-07467-PM-TEACHER-COURSES-AND-QUESTION-COUNTERS",
+      "requirement_ids": [
+        "CORE-20",
+        "SCR-13"
+      ],
+      "title": "Filtri backend per docente e stato, contatore categoria della banca domande",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_PACKAGE_RECOVERY.md",
+      "evidence_note": "Il filtro docente mostra Select teacher, selezionando il profilo assegnato resta l’unico corso; con Unpublished nessun risultato e con Clear tornano 8 corsi. Link 2 non pubblicate della categoria figlia apre Question bank con categoria e stato corretti, due righe. Nessuna promozione integrale."
     }
   ]
 }
