@@ -278,7 +278,8 @@ class Reconciliation(unittest.TestCase):
   case=next(c for c in register['cases'] if c['id']==case_id)
   self.assertIn('DOC-04',case['requirement_ids'])
   self.assertEqual((case['scope'],case['result']),('partial','passed'))
-  self.assertIn('allegati',row['Verifiche residue 1.0.0'])
+  self.assertIn('SMTP',row['Verifiche residue 1.0.0'])
+  self.assertIn('Privacy',row['Verifiche residue 1.0.0'])
   self.assertEqual(row['Criteri completi superati'],'No')
   self.check()
  def test_doc06_field_help_has_traceable_partial_joomla_acceptance(self):
