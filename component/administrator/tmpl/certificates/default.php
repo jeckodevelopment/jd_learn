@@ -17,7 +17,7 @@ $unissuedReasonLabels = [
  'document_missing' => 'COM_JLMS_CERTIFICATE_DIAG_DOCUMENT_MISSING',
  'invalid_configuration' => 'COM_JLMS_CERTIFICATE_DIAG_INVALID_CONFIGURATION',
 ];
-$this->getDocument()->getWebAssetManager()->useScript('table.columns');
+$this->getDocument()->getWebAssetManager()->useScript('com_jlms.certificateColumnGroups');
 $order = $this->escape((string) $this->state->get('list.ordering', 'd.issued_at'));
 $direction = $this->escape((string) $this->state->get('list.direction', 'DESC'));
 ?>
@@ -32,7 +32,7 @@ $direction = $this->escape((string) $this->state->get('list.direction', 'DESC'))
    <?php if (!$this->items) : ?>
     <p id="jlms-certificates-empty" class="alert alert-info"><?= Text::_('JGLOBAL_NO_MATCHING_RESULTS') ?></p>
    <?php else : ?>
-    <table class="table itemList" id="jlms-certificates-list">
+    <table class="table itemList" id="jlms-certificates-list" data-name="jlms-certificates-issued">
      <caption class="visually-hidden"><?= Text::_('COM_JLMS_CERTIFICATES') ?></caption>
      <thead><tr>
       <th scope="col"><?=
@@ -68,7 +68,7 @@ $direction = $this->escape((string) $this->state->get('list.direction', 'DESC'))
      <h3 id="jlms-unissued-title"><?= Text::_('COM_JLMS_CERTIFICATE_UNISSUED_TITLE') ?></h3>
      <p><?= Text::_('COM_JLMS_CERTIFICATE_UNISSUED_HELP') ?></p>
      <div class="table-responsive">
-      <table class="table" id="jlms-unissued-list">
+      <table class="table" id="jlms-unissued-list" data-name="jlms-certificates-unissued">
        <thead><tr>
         <th scope="col"><?= Text::_('COM_JLMS_CERTIFICATE_STUDENT') ?></th>
         <th scope="col"><?= Text::_('COM_JLMS_CERTIFICATE_COURSE') ?></th>

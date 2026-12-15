@@ -69,6 +69,8 @@ try:
  certificate_path='/administrator/index.php?option=com_jlms&view=certificates'
  cert_url,cert_html=request(certificate_path)
  expect('id="jlms-admin-certificates"' in cert_html,'Certificate administrator view renders HTTP 200')
+ expect('certificate-column-groups.js' in cert_html,
+        'Certificate administrator loads the scoped native column ID adapter')
  expect('back-to-dashboard' in cert_html and 'Back to dashboard' in cert_html,
         'Certificate list exposes a translated dashboard button in the Joomla toolbar')
  cert_page=Page(cert_html)
