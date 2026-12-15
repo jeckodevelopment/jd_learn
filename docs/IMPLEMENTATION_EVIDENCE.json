@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 72.22,
+    "manual_acceptance_coverage_percent": 73.08,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 169,
-      "requirements_not_run": 65,
-      "requirements_partial": 71,
-      "requirements_passed": 98,
+      "requirements_with_recorded_result": 171,
+      "requirements_not_run": 63,
+      "requirements_partial": 72,
+      "requirements_passed": 99,
       "requirements_failed": 0,
-      "coverage_percent": 72.22,
-      "fully_accepted_percent": 41.88
+      "coverage_percent": 73.08,
+      "fully_accepted_percent": 42.31
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1818,6 +1818,24 @@
         "protected_stream",
         "headers",
         "large_file"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "ISC-04": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_BILINGUAL_ACCESS_PRECEDENCE.md",
+      "evidence_case": "QA-ISC-07467-PM-BILINGUAL-PRECEDENCE-FULL",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "identity_access",
+        "version_enrollment",
+        "prerequisites",
+        "public_preview"
       ],
       "build": {
         "version": "0.74.67-dev",

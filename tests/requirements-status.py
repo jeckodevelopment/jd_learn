@@ -89,7 +89,7 @@ class Reconciliation(unittest.TestCase):
  def test_isc01_02_04_05_08_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
   for requirement, expected, manual in [('ISC-01', 4, 'Superata'), ('ISC-02', 3, 'Superata'),
-                                        ('ISC-04', 4, 'Parziale'), ('ISC-05', 3, 'Superata'),
+                                        ('ISC-04', 4, 'Superata'), ('ISC-05', 3, 'Superata'),
                                         ('ISC-08', 3, 'Superata')]:
    with self.subTest(requirement=requirement):
     criteria = inventory[requirement]
@@ -105,6 +105,13 @@ class Reconciliation(unittest.TestCase):
      self.assertEqual(acceptance['criteria'], ['states', 'completion_separate'])
      self.assertEqual(acceptance['evidence_case'], 'QA-ENROL-07418-ISC02-FULL')
      self.assertIn('annullamento', row['Verifiche residue 1.0.0'])
+    if requirement == 'ISC-04':
+     acceptance = self.evidence['full_requirement_acceptance'][requirement]
+     self.assertEqual(acceptance['evidence_case'], 'QA-ISC-07467-PM-BILINGUAL-PRECEDENCE-FULL')
+     self.assertCountEqual(acceptance['criteria'], [unit['id'] for unit in criteria])
+     records = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
+     case = next(item for item in records if item['id'] == acceptance['evidence_case'])
+     self.assertEqual((case['result'], case['scope'], case['requirement_ids']), ('passed', 'full', [requirement]))
   self.check()
  def test_07452_editorial_material_and_admission_acceptances_require_full_manual_evidence(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']

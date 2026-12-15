@@ -10351,6 +10351,79 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_PROTECTED_TRANSFER.md",
       "evidence_note": "Catalogo con CSS essenziale e di sito, diagnostica con CSS dashboard di JD Learn nella distribuzione; consegna riservata su Joomla isolato private/no-store e senza byte per ospite. Mancano tutte le viste personali, seconda identità e reverse proxy/CDN reali."
+    },
+    {
+      "id": "QA-ISC-07467-PM-BILINGUAL-PRECEDENCE-FULL",
+      "requirement_ids": [
+        "ISC-04"
+      ],
+      "title": "Precedenza degli accessi e anteprima senza crediti in italiano e inglese",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_BILINGUAL_ACCESS_PRECEDENCE.md",
+      "evidence_note": "Joomla 6.2.2; accessi, iscrizione/versione, prerequisito e finestra controllati. V1 al 75% e V3 nuova da 0 a 25%; livello didattico, antenato o lingua possono impedire la fruizione senza progressi; secondi account, sospensione e blocco utente verificati. L’anteprima di testo non iscrive e non modifica il progresso, con prova Documento richiamata nel verbale."
+    },
+    {
+      "id": "QA-MAT-07467-PM-UNAVAILABLE-SCANNER-AND-ALLOWLIST",
+      "requirement_ids": [
+        "MAT-03",
+        "SIC-02"
+      ],
+      "title": "Upload nativo: limiti, MIME e scanner indisponibile",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_BILINGUAL_ACCESS_PRECEDENCE.md",
+      "evidence_note": "Con storage privato sul clone, un TXT pulito finisce in quarantena con scanner necessario e socket locale assente; tipo fuori allowlist e MIME incoerente 422, oltre 1 MiB 413, nessuna di queste tre risorse creata. Nessun ClamAV attivo, contenuto infetto o hosting esterno provato."
+    },
+    {
+      "id": "QA-SCR-07467-PM-QUESTION-BANK-INVALID-ANSWER",
+      "requirement_ids": [
+        "SCR-13"
+      ],
+      "title": "Banca domande: duplicazione, filtro e uscita indesiderata dall’editor",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_BILINGUAL_ACCESS_PRECEDENCE.md",
+      "evidence_note": "Categoria figlia e lingua it-IT, due risposte corrette; Duplicate conserva tre opzioni in bozza separata. Nessuna risposta corretta: nessuna scrittura, ma pagina di errore a schermo intero invece del form. Tracciato in #1749."
+    },
+    {
+      "id": "QA-UI-07467-PM-DESKTOP-PRIMITIVE-SAMPLE",
+      "requirement_ids": [
+        "UI-08"
+      ],
+      "title": "Stili e controlli Cassiopeia su quattro viste desktop",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_BILINGUAL_ACCESS_PRECEDENCE.md",
+      "evidence_note": "Catalogo, categorie, percorsi e dettaglio: nessuno scorrimento orizzontale a circa 1.350 px. Apply ed Enroll and start con colori risolti bianco su #112855 e altezza 45 px; immagine reale nel catalogo con attributi alt e lazy. Campione, non audit visivo totale."
     }
   ]
 }

@@ -17,22 +17,22 @@ La percentuale implementativa rigorosa è **100.00%**; collaudo e autorizzazione
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Catalogo, frontend e navigazione | 18.38% | 100.00% | 100.00% | 97.67% | 72.09% | 0 | 0 | 0 |
 | Corsi, versioni e pubblicazione | 8.55% | 100.00% | 100.00% | 95.00% | 60.00% | 0 | 0 | 0 |
-| Iscrizioni, lezioni e progressi | 8.12% | 100.00% | 92.11% | 84.21% | 52.63% | 0 | 0 | 4 |
+| Iscrizioni, lezioni e progressi | 8.12% | 100.00% | 92.11% | 84.21% | 57.89% | 0 | 0 | 4 |
 | Provider e fruizione video | 7.69% | 100.00% | 86.11% | 38.89% | 22.22% | 0 | 0 | 9 |
-| Materiali, quiz e attestati | 7.26% | 100.00% | 97.06% | 88.24% | 76.47% | 0 | 0 | 1 |
+| Materiali, quiz e attestati | 7.26% | 100.00% | 97.06% | 94.12% | 76.47% | 0 | 0 | 1 |
 | Email e notifiche | 5.56% | 100.00% | 100.00% | 46.15% | 0.00% | 0 | 0 | 0 |
 | Joomla, ACL e configurazione | 16.24% | 100.00% | 100.00% | 89.47% | 39.47% | 0 | 0 | 0 |
-| Privacy, sicurezza e compatibilità | 21.79% | 100.00% | 100.00% | 33.33% | 17.65% | 0 | 0 | 0 |
+| Privacy, sicurezza e compatibilità | 21.79% | 100.00% | 100.00% | 35.29% | 17.65% | 0 | 0 | 0 |
 | Packaging, documentazione e reporting | 6.41% | 100.00% | 88.33% | 86.67% | 26.67% | 0 | 0 | 8 |
 
 I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il delta per macroarea richiede una baseline storica calcolata con la stessa metodologia; le vecchie stime non sono confrontabili.
 
 ## Collaudo manuale Joomla
 
-**72.22%** — requisiti con almeno un esito registrato (169/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **71**
-- Superato integralmente: **98** (41.88% del perimetro)
+**73.08%** — requisiti con almeno un esito registrato (171/234). È copertura per requisito, non percentuale di casi di test superati.
+- Parziale / avviato: **72**
+- Superato integralmente: **99** (42.31% del perimetro)
 - Fallito: **0**
-- Non eseguito: **65**
+- Non eseguito: **63**
 
 La verifica automatica CI è un asse separato e non modifica il dato di accettazione Joomla. Un esito parziale conta come collaudo avviato; un esito fallito conta nella copertura perché è stato eseguito, ma resta distinto dai superati.
