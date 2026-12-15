@@ -13,6 +13,7 @@ final class HtmlView extends BaseHtmlView
     public array $item;
     public string $mutationKey;
     public array $materials;
+    public bool $materialDeliveryEnabled = false;
 
     public function display($tpl = null)
     {
@@ -66,11 +67,13 @@ final class HtmlView extends BaseHtmlView
             }
         }
         $app = \Joomla\CMS\Factory::getApplication();
+        $materialService = $app->bootComponent('com_jlms')->getMaterialService();
+        $this->materialDeliveryEnabled = $materialService->isPhpDeliveryEnabled();
         $this->materials = (!empty($this->item['lesson']->prerequisite_blocked) || !empty($this->item['lesson']
             ->schedule_blocked))
             ? ['course' => ['items' => [], 'page' => 0, 'total' => 0], 'lesson' => ['items' => [], 'page' => 0
                 , 'total' => 0]]
-            : $app->bootComponent('com_jlms')->getMaterialService()->learnerLists(
+            : $materialService->learnerLists(
                 $app->getIdentity(),
                 $app->getLanguage()->getTag(),
                 $this->item['enrollment_id'],

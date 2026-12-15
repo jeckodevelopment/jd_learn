@@ -90,6 +90,21 @@ try:
  final=state();row=next(l for l in final['lessons'] if int(l['id'])==f['lesson'])
  expect(int(row['duration_ms'])==14500 and json.loads(row['params_json'])['video_duration_origin']=='declared','Explicit manual fallback works without the removed confirmation step')
  expect(final['enrollments']==before['enrollments'] and final['progress']==before['progress'],'Fallback also preserves learning history')
+ # The native Plugin editor must reject bad references before caching or saving them.
+ plugin_id = str(f['stream_plugin'])
+ _, plugin_html = request('/administrator/index.php?option=com_plugins&task=plugin.edit&extension_id=' + plugin_id)
+ reference = 'jform[params][api_token_ref]'
+ plugin_form = next(form for form in Page(plugin_html).forms if reference in form['fields'])
+ saved_reference = plugin_form['fields'][reference]
+ for task, invalid in [('plugin.apply', 'fixture:WRONG_PREFIX'), ('plugin.save', 'ci-disposable-reference-placeholder')]:
+  location, rejected = request(plugin_form['action'], plugin_form['fields'] | {'task': task, reference: invalid})
+  expect(parse_qs(urlparse(location).query).get('extension_id') == [plugin_id]
+         and 'API token reference is invalid.' in rejected
+         and invalid not in rejected, 'Invalid Stream reference returns to the editor without echoing submitted data')
+  plugin_form = next(form for form in Page(rejected).forms if reference in form['fields'])
+  expect(plugin_form['fields'][reference] == saved_reference, 'Rejected reference neither persists nor repopulates')
+ request(plugin_form['action'], plugin_form['fields'] | {'task': 'plugin.cancel'})
+
  subprocess.check_call(['php',str(Path(__file__).with_name('joomla-video-duration.php')),str(root),'checkpoint'])
  print(json.dumps({'video_duration_http_checks':checks,'status':'passed'}))
 except Exception:

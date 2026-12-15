@@ -16,7 +16,8 @@ final class HtmlView extends BaseHtmlView
 
     public function display($tpl = null)
     {
-        $actor = Factory::getApplication()->getIdentity();
+        $app = Factory::getApplication();
+        $actor = $app->getIdentity();
         if (
             !$actor->id ||
             $actor->block ||
@@ -27,6 +28,20 @@ final class HtmlView extends BaseHtmlView
         }
         $this->item = $this->get('Item');
         $this->form = $this->get('Form');
+        $recovery = $app->getUserState('com_jlms.question.correct_recovery');
+        if (
+            is_array($recovery)
+            && ($recovery['user'] ?? 0) === (int) $actor->id
+            && ($recovery['id'] ?? -1) === (int) $this->item['id']
+        ) {
+            $app->setUserState('com_jlms.question.correct_recovery', null);
+            if (
+                ($recovery['revision'] ?? 0) === (int) $this->item['revision']
+                && is_array($recovery['data'] ?? null)
+            ) {
+                $this->item = array_replace($this->item, $recovery['data']);
+            }
+        }
         $this->form->bind($this->item);
         ToolbarHelper::title(Text::_($this->item['id'] ? 'COM_JLMS_QUESTION_EDIT' : 'COM_JLMS_QUESTION_NEW'), 'help');
         ToolbarHelper::save('questionbank.save');

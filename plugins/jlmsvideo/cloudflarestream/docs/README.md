@@ -1,5 +1,7 @@
 # JD Learn — Cloudflare Stream (plugin base)
 
+Un riferimento non valido mostra un errore localizzato e riapre l’editor Joomla senza sostituire le impostazioni salvate.
+
 Plugin `plg_jlmsvideo_cloudflarestream`, gruppo `jlmsvideo`, contratto provider v1, compreso nel package. Il manifest nello ZIP viene versionato dal builder.
 
 ## Configurazione e sorgente

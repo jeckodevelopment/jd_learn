@@ -9,8 +9,10 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 
 /** Native viewing levels with an explicit unselected state for a rejected reference. */
-final class PromotionalaccesslevelField extends AccesslevelField
+class PromotionalaccesslevelField extends AccesslevelField
 {
+    protected const UNAVAILABLE = 'COM_JLMS_CATALOG_ACCESS_UNAVAILABLE';
+
     protected $type = 'Promotionalaccesslevel';
 
     protected function getInput()
@@ -30,7 +32,7 @@ final class PromotionalaccesslevelField extends AccesslevelField
         array_unshift($options, HTMLHelper::_(
             'select.option',
             '',
-            Text::sprintf('COM_JLMS_CATALOG_ACCESS_UNAVAILABLE', $selected),
+            Text::sprintf(static::UNAVAILABLE, $selected),
             'value',
             'text',
             true

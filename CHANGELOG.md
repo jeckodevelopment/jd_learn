@@ -1,3 +1,11 @@
+## 0.74.69-dev — Correzioni dei collaudi Joomla
+
+- Il programma segnala prerequisiti incompatibili con la sola consultazione già nel preflight. La banca domande conserva le risposte durante la correzione di una bozza; l’editor quiz segnala la configurazione incompatibile e Salva e chiudi riporta al programma della versione (#1736, #1749, #1737, #1707).
+- Corrette etichette di docenti e campi lezione, plurali e navigazione, titoli della scheda corso e larghezza del selettore immagine decorativa (#1743, #1731, #1717, #1711, #1723).
+- Un livello didattico mancante richiede una scelta esplicita, i percorsi bloccati non offrono Salva e l’emissione storica non offre azioni disabilitate (#1726, #1730, #1714).
+- Resi coerenti oggetto di aggiornamento corso e anteprima dell’annuncio, senza invii durante il collaudo (#1724, #1706).
+- L’editor del plugin Stream spiega il riferimento non valido senza memorizzarlo. L’aula non offre il download di allegati protetti se la consegna PHP è disabilitata (#1746, #1709).
+
 ## 0.74.68-dev — Avanzamento del video nell’aula
 
 - Dopo il salvataggio del video si aggiornano subito sia la percentuale del corso sia lo stato della lezione, senza ricaricare l’aula (#1754).

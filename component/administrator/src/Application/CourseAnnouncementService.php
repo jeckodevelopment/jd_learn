@@ -184,7 +184,10 @@ final class CourseAnnouncementService
         ];
         $result["template_data"] = $tags;
         // Match native delivery context without adding preview values to the dispatch payload.
-        $renderTags = MailTemplateContext::enrich($this->db, $courseId, $tags);
+        $renderTags = MailTemplateContext::announcementDetails(
+            MailTemplateContext::enrich($this->db, $courseId, $tags),
+            $language
+        );
         $renderer = new CourseAnnouncementPreviewRenderer("com_jlms.course.published", $language);
         $renderer->addUnsafeTags([
             "USER_FULLNAME",

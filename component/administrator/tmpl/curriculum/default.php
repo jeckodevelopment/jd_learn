@@ -276,10 +276,11 @@ $actions = function (string $kind, object $item, int $position, int $total) use 
             <?= $form->renderFieldset('details') ?>
             <?php if (!$isModule && ($fieldsets = $form->getFieldsets('com_fields'))) : ?>
     <fieldset id="jlms-lesson-fields">
-     <legend><?= Text::_('JFIELD_CUSTOM_FIELDS') ?></legend>
+     <legend><?= Text::_('COM_JLMS_CUSTOM_FIELDS') ?></legend>
                 <?php foreach ($fieldsets as $fieldset) : ?>
       <fieldset><legend><?=
-           $this->escape(Text::_($fieldset->label)) ?></legend><?=
+           $this->escape(Text::_($fieldset->label === 'JFIELD_CUSTOM_FIELDS'
+               ? 'COM_JLMS_CUSTOM_FIELDS' : $fieldset->label)) ?></legend><?=
            $form->renderFieldset($fieldset->name) ?></fieldset>
                 <?php endforeach; ?>
     </fieldset>

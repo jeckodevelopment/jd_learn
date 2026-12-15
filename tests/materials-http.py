@@ -439,6 +439,22 @@ try:
    _,denied,_=request(student,invalid,method=verb,headers=extra,expected=400)
    expect(b'NEW_PRIVATE_NOTES' not in denied,'Malformed material ID fails closed on '+task+' '+verb)
  pdf_id=next(f['id'] for f in files() if f['title']=='PDF handout')
+ _,available_materials,_=request(student,classroom_materials_path)
+ enabled_links=Page(available_materials.decode()).links
+ expect(any('task=attachment.download' in link for link in enabled_links)
+        and any('task=attachment.inline' in link for link in enabled_links),
+        'Classroom offers protected material actions while PHP delivery is enabled')
+ configure(material_php_delivery=0)
+ try:
+  _,disabled_materials,_=request(student,classroom_materials_path)
+  disabled_links=Page(disabled_materials.decode()).links
+  expect(b'Course handout' in disabled_materials and b'Lesson handout' in disabled_materials
+         and b'file delivery is disabled on this site' in disabled_materials
+         and not any('task=attachment.download' in link or 'task=attachment.inline' in link
+                     for link in disabled_links),
+         'Disabled PHP delivery keeps classroom materials and explains why no actions are offered')
+ finally:
+  configure(material_php_delivery=1)
  _,pdf_download,pdf_headers=request(student,download.rsplit('&id=',1)[0]+'&id='+str(pdf_id))
  expect(pdf_download==pdf and pdf_headers.get('Content-Type')=='application/pdf' and "filename*=UTF-8''" in pdf_headers.get('Content-Disposition',''),'PDF and UTF-8 filename delivered exactly')
  inline_url=download.replace('attachment.download','attachment.inline')

@@ -49,10 +49,15 @@ final class QuizController extends BaseController
                     throw new \RuntimeException('COM_JLMS_QUIZ_INVALID', 422);
                 }
                 try {
-                    $lesson = $service->save($this->app->getIdentity(), $data);
+                    $service->save($this->app->getIdentity(), $data);
                 } catch (\RuntimeException $error) {
-                    $recoverable = ['COM_JLMS_QUIZ_DRAW_COUNT_INVALID', 'COM_JLMS_CALENDAR_INVALID',
-                        'COM_JLMS_CALENDAR_RANGE', 'COM_JLMS_CALENDAR_DST'];
+                    $recoverable = [
+                        'COM_JLMS_QUIZ_DRAW_COUNT_INVALID',
+                        'COM_JLMS_QUIZ_PRACTICE_REQUIRED',
+                        'COM_JLMS_CALENDAR_INVALID',
+                        'COM_JLMS_CALENDAR_RANGE',
+                        'COM_JLMS_CALENDAR_DST',
+                    ];
                     if ($error->getCode() !== 422 || !in_array($error->getMessage(), $recoverable, true)) {
                         throw $error;
                     }
@@ -71,8 +76,8 @@ final class QuizController extends BaseController
                     );
                     return;
                 }
-                $target = 'index.php?option=com_jlms&view=quiz&id=' . (int)$data['course_id'] . '&version_id='
-                    . (int)$data['version_id'] . '&lesson_id=' . $lesson;
+                $target = 'index.php?option=com_jlms&view=curriculum&id=' . (int) $data['course_id']
+                    . '&version_id=' . (int) $data['version_id'];
             }
             $this->setMessage(Text::_('COM_JLMS_QUIZ_SAVED'));
             $this->setRedirect(Route::link('administrator', $target, false));

@@ -279,7 +279,7 @@ Il registro read-only `MailTemplateVariableCatalog::forTemplate($templateId)` le
 | Attestato disponibile | `USER_FULLNAME`, `COURSE_TITLE`, `SITE_NAME`, `CERTIFICATE_URL` |
 | Scadenza | `USER_FULLNAME`, `COURSE_TITLE`, `COURSE_ENDS_AT`, `COURSE_URL`, `SITE_NAME` |
 | Messaggio operativo | `USER_FULLNAME`, `USER_FULLNAME_HTML`, `COURSE_TITLE`, `COURSE_TITLE_HTML`, `MESSAGE_SUBJECT`, `MESSAGE_BODY_TEXT`, `MESSAGE_BODY_HTML`, `SITE_NAME`, `SITE_NAME_HTML` |
-| Annuncio nuovo corso | `USER_FULLNAME`, `COURSE_TITLE`, `COURSE_TITLE_HTML`, `COURSE_IMAGE_HTML`, `COURSE_INTRO_TEXT`, `COURSE_INTRO_HTML`, `COURSE_LESSONS_TEXT`, `COURSE_LESSONS_HTML`, `COURSE_URL`, `SITE_NAME`, `SITE_NAME_HTML`, `UNSUBSCRIBE_URL`, `UNSUBSCRIBE_URL_HTML`, `UNSUBSCRIBE_URL_TEXT` |
+| Annuncio nuovo corso | `USER_FULLNAME`, `COURSE_TITLE`, `COURSE_TITLE_HTML`, `COURSE_IMAGE_HTML`, `COURSE_INTRO_TEXT`, `COURSE_INTRO_HTML`, `COURSE_DETAILS_HTML`, `COURSE_LESSONS_TEXT`, `COURSE_LESSONS_HTML`, `COURSE_URL`, `SITE_NAME`, `SITE_NAME_HTML`, `UNSUBSCRIBE_URL`, `UNSUBSCRIBE_URL_HTML`, `UNSUBSCRIBE_URL_TEXT` |
 | Conferma consenso | `USER_FULLNAME`, `CONFIRM_URL`, `SITE_NAME` |
 
 **Attenzione:** i tag `*_HTML` rappresentano valori escaped o frammenti HTML predisposti dal componente: non vanno usati come HTML arbitrario. Un tag non presente nell'elenco del modello non deve essere considerato disponibile. `COURSE_ENDS_AT` è una data, mentre `COURSE_URL` e i link di consenso sono URL; la disponibilità del dato dipende dallo specifico evento. La specifica delle nuove variabili non è prova che siano già disponibili. Il confronto con il backend e il collaudo SMTP rimangono da eseguire.

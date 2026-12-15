@@ -1,5 +1,7 @@
 **SECDEV-06:** il campo nativo Stream accetta solo il riferimento `env:JLMS_SECRET_NOME` o vuoto; rifiuta input letterali e nomi arbitrari prima della persistenza. La credenziale è risolta a ogni richiesta, senza cache; eventuali token erroneamente salvati in passato richiedono sostituzione, rotazione e riesame di copie/log. Il token playback temporaneo resta distinto dalla credenziale amministrativa.
 
+Nel gestore plugin Joomla un riferimento Cloudflare non valido riporta all’editor con un messaggio tradotto; resta attiva la configurazione precedente.
+
 Quando la policy del sito blocca la riproduzione esterna, l’aula e l’anteprima indicano che il sito non consente il caricamento. In modalità consenso del sito, il mancato consenso conserva un messaggio distinto. In entrambi i casi il player non avvia il provider; il poster locale e l’alternativa restano disponibili.
 
 **LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Le radici MP4 mancanti o pubbliche e gli upload oltre limite devono fallire senza sostituire la sorgente corrente. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.

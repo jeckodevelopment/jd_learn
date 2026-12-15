@@ -246,6 +246,12 @@ durationExpect($save(2, [$event(4, 'seeked', 0, 3, false),$event(5, 'play', 0, 4
 $draft = $authoring->createDraft($actor, $course, (int)durationRow('courses', $course)->revision);
 $outline = $authoring->outline($actor, $course, $draft);
 $newLesson = (int)array_values(array_filter($outline['lessons'], static fn($l)=>$l->provider_key === 'youtube'))[0]->id;
+$streamPlugin = (int) $db->setQuery(
+    "SELECT extension_id FROM #__extensions WHERE type = 'plugin' AND folder = 'jlmsvideo' "
+        . "AND element = 'cloudflarestream'"
+)->loadResult();
+durationExpect($streamPlugin > 0, 'Cloudflare Stream plugin available for native configuration test');
 file_put_contents($fixture, json_encode(['course' => $course,'version' => $draft,'lesson'
-    => $newLesson,'original' => $version,'foreign_version' => (int)$sourceVersion->id], JSON_THROW_ON_ERROR));
+    => $newLesson,'original' => $version,'foreign_version' => (int)$sourceVersion->id,
+    'stream_plugin' => $streamPlugin], JSON_THROW_ON_ERROR));
 echo json_encode(['video_duration_native_checks' => $checks,'status' => 'passed']) . PHP_EOL;

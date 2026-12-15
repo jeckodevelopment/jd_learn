@@ -53,6 +53,19 @@ final class CertificateController extends BaseController
                 false
             ));
         } catch (\Throwable $error) {
+            if (
+                $error->getCode() === 409
+                && $error->getMessage() === 'COM_JLMS_CERTIFICATE_DIAG_PREFERENCES_DISABLED'
+            ) {
+                $this->setMessage(Text::_($error->getMessage()), 'warning');
+                $this->setRedirect(\Joomla\CMS\Router\Route::link(
+                    'administrator',
+                    'index.php?option=com_jlms&view=certificates',
+                    false
+                ));
+
+                return;
+            }
             $known = ['JERROR_ALERTNOAUTHOR', 'COM_JLMS_INVALID_INPUT', 'COM_JLMS_RESOURCE_NOT_FOUND',
                 'COM_JLMS_CERTIFICATE_UNAVAILABLE', 'COM_JLMS_CERTIFICATE_AUDIT_FAILED'];
             if (in_array($error->getMessage(), $known, true)) {

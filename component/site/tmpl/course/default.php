@@ -100,7 +100,13 @@ foreach ([1, 2, 3] as $position) {
 }
 ?>
 <article id="jlms-course" class="jlms-course" data-course-id="<?= (int) $course->id ?>">
- <header id="jlms-course-header"><h1 id="jlms-course-title"><?= $this->escape($course->title) ?></h1>
+ <header id="jlms-course-header">
+  <?php if ($this->pageHeading !== '' && $this->pageHeading !== (string) $course->title) : ?>
+  <h1 class="page-header"><?= $this->escape($this->pageHeading) ?></h1>
+  <h2 id="jlms-course-title"><?= $this->escape($course->title) ?></h2>
+  <?php else : ?>
+  <h1 id="jlms-course-title"><?= $this->escape($course->title) ?></h1>
+  <?php endif; ?>
   <a id="jlms-course-category" href="<?=
       Route::_('index.php?option=com_jlms&view=category&id=' . (int) $course->catid) ?>"><?=
       $this->escape($course->category_title) ?></a>
@@ -227,7 +233,7 @@ if ($teacherImage !== '') : ?>
                 Text::sprintf('COM_JLMS_COURSE_DURATION_VALUE', (int) $presentation['estimated_minutes']) ?></dd><?php
         endif; ?>
   <dt><?= Text::_('COM_JLMS_CURRICULUM') ?></dt>
-  <dd><?= Text::sprintf('COM_JLMS_COURSE_MODULE_COUNT', count($this->item['modules'])) ?>
+  <dd><?= Text::plural('COM_JLMS_COURSE_MODULE_COUNT', count($this->item['modules'])) ?>
     · <?= Text::sprintf($publicLessonCount === 1 ? 'COM_JLMS_COURSE_LESSONS_1'
         : 'COM_JLMS_COURSE_LESSONS_MORE', $publicLessonCount) ?></dd>
  </dl></section>

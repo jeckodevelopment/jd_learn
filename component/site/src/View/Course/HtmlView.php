@@ -20,6 +20,7 @@ final class HtmlView extends BaseHtmlView
     public bool $pendingApproval = false;
     public ?string $approvalStatus = null;
     public string $mutationKey;
+    public string $pageHeading = '';
 
     /** Build the component URL independently of the visitor's navigation menu. */
     private function canonicalCourseLink(int $id): string
@@ -92,6 +93,21 @@ final class HtmlView extends BaseHtmlView
         }
         $presentation = $this->item['presentation'] ?? [];
         $title = ($presentation['seo_title'] ?? '') ?: $this->item['course']->title;
+        $menu = Factory::getApplication()->getMenu()->getActive();
+        $browserTitle = '';
+        $courseId = (int) $this->item['course']->id;
+        if (
+            $menu && ($menu->query['option'] ?? '') === 'com_jlms'
+            && ($menu->query['view'] ?? '') === 'course'
+            && (int) ($menu->query['id'] ?? 0) === $courseId
+        ) {
+            $params = $menu->getParams();
+            $browserTitle = trim((string) $params->get('page_title', ''));
+            if ($params->get('show_page_heading', 0)) {
+                $heading = trim((string) $params->get('page_heading', ''));
+                $this->pageHeading = $heading !== '' ? $heading : (string) $menu->title;
+            }
+        }
         $guest = Factory::getUser(0);
         $guestLevels = array_map('intval', $guest->getAuthorisedViewLevels());
         $discoverable = in_array((int) $this->item['course']->catalog_access, $guestLevels, true)
@@ -112,6 +128,10 @@ final class HtmlView extends BaseHtmlView
             }
             $this->getDocument()->setMetaData('robots', 'noindex, nofollow');
             Factory::getApplication()->setHeader('X-Robots-Tag', 'noindex, nofollow', true);
+        }
+        // A menu-specific browser title does not replace the course's sharing metadata.
+        if ($browserTitle !== '') {
+            $this->getDocument()->setTitle($browserTitle);
         }
         PublicBreadcrumbHelper::addDetail('course', (int) $this->item['course']->id, (string) $this
             ->item['course']->title);

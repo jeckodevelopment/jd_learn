@@ -98,7 +98,8 @@ final class CertificateService
      * have no certificate issuance. Never creates a certificate or changes
      * the frozen publication rules associated with the enrollment.
      *
-     * @return list<array{enrollment_id:int,student_name:string,course_title:string,completed_at:string,reason:string}>
+     * @return list<array{enrollment_id:int,student_name:string,course_title:string,completed_at:string,reason:string,
+     *     can_recover:bool,recovery_preferences_disabled:bool}>
      */
     public function adminUnissuedCompletions(User $identity, int $limit = 25): array
     {
@@ -129,6 +130,8 @@ final class CertificateService
         $result = [];
         foreach ($records as $record) {
             $reason = 'eligible_missing';
+            $historical = false;
+            $enabled = CertificatePreferences::enabled($globalEnabled, (string) $record->params_json);
             try {
                 $rules = \Jlms\Component\Jlms\Administrator\Domain\TeachingRules::decode((string) $record->rules_json);
                 if (
@@ -136,7 +139,9 @@ final class CertificateService
                     !== true
                 ) {
                     $reason = 'version_disabled';
-                } elseif (!CertificatePreferences::enabled($globalEnabled, (string) $record->params_json)) {
+                    $historical = $rules['mode'] === 'learning' && $rules['certificate_enabled'] === false
+                        && $record->certificate_id === null;
+                } elseif (!$enabled) {
                     $reason = 'preferences_disabled';
                 } elseif (!$templateExists) {
                     $reason = 'template_missing';
@@ -152,6 +157,8 @@ final class CertificateService
                 'course_title' => (string) $record->course_title,
                 'completed_at' => (string) $record->completed_at,
                 'reason' => $reason,
+                'can_recover' => $reason === 'eligible_missing' || ($historical && $enabled),
+                'recovery_preferences_disabled' => $historical && !$enabled,
             ];
         }
         return $result;
@@ -191,7 +198,7 @@ final class CertificateService
             $globalEnabled = (bool) \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')
                 ->get('certificate_enabled', 0);
             if (!CertificatePreferences::enabled($globalEnabled, (string) $row->params_json)) {
-                throw new \RuntimeException('COM_JLMS_CERTIFICATE_UNAVAILABLE', 409);
+                throw new \RuntimeException('COM_JLMS_CERTIFICATE_DIAG_PREFERENCES_DISABLED', 409);
             }
             $courseVersionId = (int) $row->course_version_id;
             $existing = $this->db->createQuery()->select('id')->from('#__jlms_certificates')

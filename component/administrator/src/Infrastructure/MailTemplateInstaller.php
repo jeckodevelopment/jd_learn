@@ -15,6 +15,21 @@ use Joomla\Database\ParameterType;
  */
 final class MailTemplateInstaller
 {
+    // Preserve literal defaults used by installations predating language-key registration.
+    private const PREVIOUS_ITALIAN_DEFAULTS = [
+        'COM_JLMS_MAIL_DEFAULT_COURSE_UPDATED_SUBJECT' => 'Aggiornamento del percorso: {COURSE_TITLE}',
+        'COM_JLMS_MAIL_DEFAULT_COURSE_UPDATED_BODY' => 'Ciao {USER_FULLNAME},' . "\n\n"
+            . 'Il tuo percorso nel corso {COURSE_TITLE} è stato aggiornato a una nuova versione didattica. '
+            . 'Trovi le lezioni attualmente disponibili nella tua area personale.' . "\n\n"
+            . '{DASHBOARD_URL}' . "\n\n"
+            . '{SITE_NAME}',
+        'COM_JLMS_MAIL_DEFAULT_COURSE_UPDATED_HTMLBODY' => '<p>Ciao {USER_FULLNAME_HTML},</p>'
+            . '<p>Il tuo percorso nel corso <strong>{COURSE_TITLE_HTML}</strong> è stato aggiornato '
+            . 'a una nuova versione didattica.</p>'
+            . '<p>Trovi le lezioni attualmente disponibili nella tua area personale.</p>'
+            . '<p><a href="{DASHBOARD_URL}">Apri la tua area personale</a></p><p>{SITE_NAME_HTML}</p>',
+    ];
+
     /** @return array<int, string> IDs created during this invocation. */
     public static function ensureRegistered(): array
     {
@@ -59,7 +74,11 @@ final class MailTemplateInstaller
                     throw new \RuntimeException('Missing JD Learn default mail language key: ' . $key);
                 }
                 $old = str_replace(['\\\\', '\\t', '\\n'], ["\\", "\t", "\n"], $catalog[$key]);
-                if ($row->{$field} === $old) {
+                if (
+                    $row->{$field} === $old
+                    || (isset(self::PREVIOUS_ITALIAN_DEFAULTS[$key])
+                        && $row->{$field} === self::PREVIOUS_ITALIAN_DEFAULTS[$key])
+                ) {
                     $changes->{$field} = $key;
                 }
             }
@@ -208,7 +227,7 @@ final class MailTemplateInstaller
                 'COM_JLMS_MAIL_DEFAULT_COURSE_PUBLISHED_BODY',
                 ['USER_FULLNAME', 'COURSE_TITLE', 'COURSE_TITLE_HTML', 'COURSE_DESCRIPTION',
                     'COURSE_DURATION', 'COURSE_START_DATE', 'CONTACT_EMAIL', 'COURSE_IMAGE_HTML',
-                        'COURSE_INTRO_TEXT', 'COURSE_INTRO_HTML', 'COURSE_LESSONS_TEXT',
+                        'COURSE_INTRO_TEXT', 'COURSE_INTRO_HTML', 'COURSE_DETAILS_HTML', 'COURSE_LESSONS_TEXT',
                             'COURSE_LESSONS_HTML', 'COURSE_URL', 'SITE_NAME', 'SITE_NAME_HTML',
                                 'UNSUBSCRIBE_URL', 'UNSUBSCRIBE_URL_HTML', 'UNSUBSCRIBE_URL_TEXT'],
                 'COM_JLMS_MAIL_DEFAULT_COURSE_PUBLISHED_HTMLBODY',
