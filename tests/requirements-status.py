@@ -43,15 +43,23 @@ class Reconciliation(unittest.TestCase):
     self.assertTrue(all(unit['status']=='implemented' and unit['evidence'] for unit in units))
     self.assertEqual(row['Stato implementazione'],'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-    self.assertEqual(row['Accettazione Joomla'],'Parziale' if requirement in ('CORE-05','CORE-06') else 'Non eseguita')
+    expected_manual={'CORE-04':'Non eseguita','CORE-05':'Superata','CORE-06':'Parziale'}
+    self.assertEqual(row['Accettazione Joomla'],expected_manual[requirement])
     if requirement=='CORE-05':
      self.assertTrue(any(c['result']=='passed' and c['scope']=='partial' and requirement in c['requirement_ids'] for c in json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']))
-     self.assertNotIn(requirement,self.evidence['full_requirement_acceptance'])
+     acceptance=self.evidence['full_requirement_acceptance'][requirement]
+     self.assertEqual(acceptance['criteria'],['overrides','layout_coverage'])
+     self.assertEqual(acceptance['evidence_case'],'QA-CORE-07467-TEMPLATE-OVERRIDE-REINSTALL-FULL')
+     self.assertIn(acceptance['evidence_case'],row['Evidenza accettazione Joomla'])
+     case=next(c for c in json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases'] if c['id']==acceptance['evidence_case'])
+     self.assertEqual((case['requirement_ids'],case['result'],case['scope']),(['CORE-05'],'passed','full'))
+     self.assertEqual(case['build'],acceptance['build'])
+     self.assertTrue((ROOT/acceptance['report']).is_file())
     if requirement=='CORE-06':
      case=next(c for c in json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases'] if c['id']=='QA-CORE-07438-BILINGUAL-JOOMLA-OVERRIDES')
      self.assertEqual((case['requirement_ids'],case['result'],case['scope']),(['CORE-06'],'passed','partial'))
      self.assertNotIn(requirement,self.evidence['full_requirement_acceptance'])
-    self.assertEqual(row['Criteri completi superati'],'No')
+    self.assertEqual(row['Criteri completi superati'],'Sì' if requirement=='CORE-05' else 'No')
   self.check()
  def test_les01_stu04_core_implementation_preserves_manual_results(self):
   inventory=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
