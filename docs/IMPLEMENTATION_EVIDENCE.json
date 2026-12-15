@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 70.51,
+    "manual_acceptance_coverage_percent": 70.94,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 165,
-      "requirements_not_run": 69,
-      "requirements_partial": 84,
-      "requirements_passed": 81,
+      "requirements_with_recorded_result": 166,
+      "requirements_not_run": 68,
+      "requirements_partial": 83,
+      "requirements_passed": 83,
       "requirements_failed": 0,
-      "coverage_percent": 70.51,
-      "fully_accepted_percent": 34.62
+      "coverage_percent": 70.94,
+      "fully_accepted_percent": 35.47
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1528,6 +1528,38 @@
         "visual_01",
         "visual_02",
         "visual_03"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "UI-04": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_WAM_ESSENTIAL.md",
+      "evidence_case": "QA-UI-07467-WAM-ESSENTIAL-ACCEPTANCE",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "scoped_css",
+        "cascade_overrides"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "CFG-05": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_MOCKUP_TRACE.md",
+      "evidence_case": "QA-CFG-07467-AC93-DOCUMENTATION-TRACE",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "baseline_specs",
+        "complete_trace"
       ],
       "build": {
         "version": "0.74.67-dev",
