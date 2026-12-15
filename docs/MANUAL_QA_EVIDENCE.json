@@ -9222,6 +9222,78 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PROVIDER_GUIDES_PREFERENCES.md",
       "evidence_note": "Voce Registered, H1 e titolo browser impostati e distinti; form a colonna singola nel campione Cassiopeia, checkbox etichettata e azionata con Spazio. Request subscription con checkbox vuota resta nel form, focus sul controllo. Nessuna richiesta affermativa, persistenza o invio."
+    },
+    {
+      "id": "QA-CORE-07467-QUESTION-CATEGORY-COUNT",
+      "requirement_ids": [
+        "CORE-01"
+      ],
+      "title": "Banca domande: Save & Close e contatore della categoria",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_QUESTION_BANK_PREFLIGHT.md",
+      "evidence_note": "Nuova domanda Unpublished; Save & Close torna alla banca domande. Il contatore nativo 1 apre la stessa banca senza 404 con categoria e stato selezionati (#1675/#1673). La prova non estende le combinazioni gerarchia e ruoli."
+    },
+    {
+      "id": "QA-AUT-07467-DAY-ZERO-PREFLIGHT",
+      "requirement_ids": [
+        "AUT-03"
+      ],
+      "title": "Blocco coerente per corso senza lezioni richieste a giorno 0",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_QUESTION_BANK_PREFLIGHT.md",
+      "evidence_note": "Nella V2 la sola lezione facoltativa subito disponibile non evita il blocco; preflight e conferma finale mostrano la stessa motivazione e lasciano Draft. Impostata la richiesta a giorno 0, V2 pubblicata; discente su V1 resta 100% e l'aula non mostra la nuova lezione (#1659)."
+    },
+    {
+      "id": "QA-CORE-07467-BACKEND-LABELS-EN",
+      "requirement_ids": [
+        "CORE-06"
+      ],
+      "title": "Ricollaudo etichette del percorso e del docente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_QUESTION_BANK_PREFLIGHT.md",
+      "evidence_note": "Su Atum en-GB, Save & Close mostra Learning pathway saved. e non Course saved.; nell'editor del corso senza docenti la prima opzione Teachers è None e non JNONE (#1608). Non provati italiano e altri form."
+    },
+    {
+      "id": "QA-SCR-07467-NATIVE-CONTACT-PORTRAIT",
+      "requirement_ids": [
+        "SCR-03"
+      ],
+      "title": "Ritratto ereditato da Contatti, sparizione e ripristino",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_QUESTION_BANK_PREFLIGHT.md",
+      "evidence_note": "Contatto Joomla Public/Published, immagine Joomla locale, stesso account sintetico del docente senza foto propria. Corso e profilo mostrano il ritratto con larghezza effettiva 225 px. Unpublish del solo contatto rimuove l’immagine senza nascondere il docente; Publish ripristina il ritratto. Non copre altri template o lingue (#1647)."
     }
   ]
 }
