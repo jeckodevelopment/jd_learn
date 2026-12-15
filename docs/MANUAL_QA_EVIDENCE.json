@@ -10553,6 +10553,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_CONFIGURATION_DIAGNOSTICS.md",
       "evidence_note": "Ruoli admin e Manager senza core.manage; configurazione ereditata e override indipendenti, stati di provider, task, storage e template; IT e EN, valori fittizi non esposti e coda vuota; integrate le letture senza mutazioni del verbale precedente. Nessuna integrazione esterna dichiarata verificata."
+    },
+    {
+      "id": "QA-PVD-07467-EVENING-FIFTH-PROVIDER-FULL",
+      "requirement_ids": [
+        "PVD-06"
+      ],
+      "title": "Quinto provider installato su Joomla, progresso comune e guardie del contratto",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_PROVIDER_AND_MY_COURSES.md",
+      "evidence_note": "Provider sintetico installato separatamente: video di 25 s, ripresa a 5,766 s e completamento persistito, senza cambiare modello runtime. Plugin disabilitato senza perdita; clone Joomla rifiuta major 2 e pubblicazione senza seek, accetta la configurazione compatibile."
+    },
+    {
+      "id": "QA-STU-07467-EVENING-CANCELLED-WITHDRAWN-LANGUAGE-PARTIAL",
+      "requirement_ids": [
+        "STU-01"
+      ],
+      "title": "Ripresa, annullamento, ritiro del corso e lingua indisponibile in My Courses",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_PROVIDER_AND_MY_COURSES.md",
+      "evidence_note": "Il discente apre il quiz da Resume al 50%. In caso di annullamento, ritiro e lingua indisponibile compaiono motivazioni e suggerimenti distinti, senza CTA e con 50% invariato. Il secondo corso ha 100% e Review. Restano finestre personali e combinazioni IT/EN."
     }
   ]
 }
