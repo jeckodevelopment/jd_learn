@@ -9186,6 +9186,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_INSTALL_LOGOUT_LIFECYCLE.md",
       "evidence_note": "Archive produce 404 per scheda e aula. Restore ripristina la scheda ma l’aula resta 403; riga Completed 100% invariata. Resume course con motivo e conferma è registrato e ripristina l’aula al 100%, senza usare Open admissions. Prova testuale, non playback video."
+    },
+    {
+      "id": "QA-PBASE-07467-PACKAGED-PROVIDER-SPECS",
+      "requirement_ids": [
+        "PBASE-02"
+      ],
+      "title": "Specifiche distribuite e form Joomla dei quattro provider",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PROVIDER_GUIDES_PREFERENCES.md",
+      "evidence_note": "Tre criteri documentali: quattro guide specifiche nel pacchetto, capitoli e ciclo di vita, confronto di 6+5+8+9 campi con i rispettivi form nativi. Nessuna configurazione di account, traffico, player o collaudo operativo dei provider dedotto."
+    },
+    {
+      "id": "QA-UI-07467-PREFERENCES-TITLE-CONSENT",
+      "requirement_ids": [
+        "UI-16"
+      ],
+      "title": "Titoli distinti e validazione del consenso nelle preferenze",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PROVIDER_GUIDES_PREFERENCES.md",
+      "evidence_note": "Voce Registered, H1 e titolo browser impostati e distinti; form a colonna singola nel campione Cassiopeia, checkbox etichettata e azionata con Spazio. Request subscription con checkbox vuota resta nel form, focus sul controllo. Nessuna richiesta affermativa, persistenza o invio."
     }
   ]
 }

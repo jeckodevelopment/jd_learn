@@ -2,17 +2,17 @@
   "audited_at": "2026-12-09",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 100.0,
-    "development_evidence_floor_percent": 100.0,
+    "percent": 100,
+    "development_evidence_floor_percent": 100,
     "manual_acceptance_coverage_percent": 69.66,
     "manual_acceptance": {
       "requirements_with_recorded_result": 163,
       "requirements_not_run": 71,
-      "requirements_partial": 85,
-      "requirements_passed": 78,
+      "requirements_partial": 84,
+      "requirements_passed": 79,
       "requirements_failed": 0,
       "coverage_percent": 69.66,
-      "fully_accepted_percent": 33.33
+      "fully_accepted_percent": 33.76
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
