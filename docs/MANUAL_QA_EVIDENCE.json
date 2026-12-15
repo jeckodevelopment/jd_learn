@@ -9279,6 +9279,79 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_AUDIO_RECOVERY.md",
       "evidence_note": "Restore nativo del titolo senza variazione del 100%; V2 pubblicata con un solo titolo lezione modificato e V1 conservata per il discente; recupero V1 in V3 bozza con OGG privato associato e storico V1 invariato."
+    },
+    {
+      "id": "QA-UI-07467-CERTIFICATE-COLUMN-GROUPS",
+      "requirement_ids": [
+        "UI-02"
+      ],
+      "title": "Selettori indipendenti nelle due tabelle attestati",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_COLUMNS_AND_TEMPLATE.md",
+      "evidence_note": "Doppio contesto, ID/aria-controls distinti e colonna Course attivata da tastiera in un solo elenco alla volta. Ripristinato."
+    },
+    {
+      "id": "QA-CERT-07467-HISTORICAL-ISSUANCE-PREFERENCE",
+      "requirement_ids": [
+        "CERT-08"
+      ],
+      "title": "Emissione eccezionale con impostazione globale disattiva",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_COLUMNS_AND_TEMPLATE.md",
+      "evidence_note": "Con opzione disattiva il pulsante resta disponibile e restituisce 409, #1714. Esito positivo con globale Yes, PDF pending; opzione ripristinata, nessuna email."
+    },
+    {
+      "id": "QA-UI-07467-NATIVE-MODULES-AND-TEMPLATE-CSS",
+      "requirement_ids": [
+        "UI-02",
+        "UI-07"
+      ],
+      "title": "Contratto CSS/DOM con due template e moduli Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_COLUMNS_AND_TEMPLATE.md",
+      "evidence_note": "Due personalizzazioni distinte e filtri da tastiera. Nessuna collisione nei tre contesti autenticati; duplicati SVG nativi identici sulla home Joomla con due Login da ospite. Cassiopeia ripristinato."
+    },
+    {
+      "id": "QA-LCM-07467-FINDER-ARCHIVE-RESTORE",
+      "requirement_ids": [
+        "LCM-05"
+      ],
+      "title": "Indice Joomla prima e dopo archivio, ripristino e variazione accesso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_COLUMNS_AND_TEMPLATE.md",
+      "evidence_note": "Titolo distinguibile nell’indice effettivo: assente per Registered, presente appena reso pubblico, rimosso da Archive, reinserito da Restore, nuovamente rimosso dopo Registered. Nessun aggiornamento manuale intermediario. LCM-05 resta parziale."
     }
   ]
 }
