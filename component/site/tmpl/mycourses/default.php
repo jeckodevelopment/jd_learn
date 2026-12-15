@@ -37,6 +37,18 @@ parse_str((string) parse_url(html_entity_decode($filterAction, ENT_QUOTES, 'UTF-
   <?php endif; ?>
   <button type="submit" class="btn btn-secondary"><?= Text::_('COM_JLMS_DASHBOARD_FILTER') ?></button>
  </form>
+ <?php if ($this->pendingAdmissions) : ?>
+  <section data-jlms-pending-admissions aria-label="<?= Text::_('COM_JLMS_DASHBOARD_PENDING_REQUESTS') ?>">
+   <h2><?= Text::_('COM_JLMS_DASHBOARD_PENDING_REQUESTS') ?></h2>
+   <p><?= Text::_('COM_JLMS_DASHBOARD_NEXT_PENDING') ?></p>
+   <ul>
+        <?php foreach ($this->pendingAdmissions as $pending) : ?>
+    <li><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $pending['course_id']) ?>"><?=
+          $this->escape($pending['title']) ?></a></li>
+        <?php endforeach; ?>
+   </ul>
+  </section>
+ <?php endif; ?>
  <?php require DashboardPartials::resolve('dashboard/_courses.php', __DIR__); ?>
  <nav id="jlms-dashboard-pagination" aria-label="<?= Text::_('COM_JLMS_PAGINATION') ?>"><?= $this->pagination
      ->getPagesLinks() ?></nav>

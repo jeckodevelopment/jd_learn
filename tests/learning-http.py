@@ -229,6 +229,18 @@ try:
   return json.loads(subprocess.check_output(['php', fixture_script, str(root), mode, *args]))
 
  pending_state = approval_fixture('inspect-approval')
+ my_courses_path='/index.php?option=com_jlms&view=mycourses'
+ _,owner_history=request(student,my_courses_path)
+ pending_section=re.search(r'<section data-jlms-pending-admissions.*?</section>',owner_history,re.S)
+ expect(pending_section and 'Enrollment requests awaiting approval' in pending_section[0]
+        and ('view=course' in pending_section[0] or '/course/' in pending_section[0])
+        and 'view=classroom' not in pending_section[0] and '/classroom/' not in pending_section[0],
+        'My Courses displays the pending decision as a catalogue link without an enrollment action')
+ _,other_history=request(other,my_courses_path)
+ expect('data-jlms-pending-admissions' not in other_history and approval_fixture('inspect-approval')==pending_state,
+        'Ordinary My Courses views show only their own decisions and do not mutate history')
+ _,completed_only=request(student,my_courses_path+'&filter%5Bprogress%5D=completed')
+ expect('data-jlms-pending-admissions' not in completed_only,'A decision is not completed enrollment history')
  # #1634: an approval form opened before admissions closed is a normal stale UI action.
  admin=client()
  admin_url,admin_login=request(admin,'/administrator/index.php')
@@ -271,6 +283,8 @@ try:
   approval_fixture('set-approval-course-mode', 'approval')
 
  rejected_state = json.loads(subprocess.check_output(['php', fixture_script, str(root), 'reject-approval']))
+ _,after_decision=request(student,my_courses_path)
+ expect('data-jlms-pending-admissions' not in after_decision,'The resolved decision leaves the pending section')
  _, rejected_course = request(student, approval)
  expect('data-jlms-approval-state="rejected"' in rejected_course
         and 'id="jlms-enrollment-request-form"' not in rejected_course
