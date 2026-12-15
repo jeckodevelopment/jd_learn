@@ -112,6 +112,21 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
             $form->load($xml, false);
         }
         parent::preprocessForm($form, $data, $group);
+        foreach (
+            \Joomla\Component\Fields\Administrator\Helper\FieldsHelper::getFields(
+                'com_jlms.course',
+                (object) $data
+            ) as $definition
+        ) {
+            $name = (string) $definition->name;
+            $title = trim((string) ($definition->title ?? ''));
+            if (
+                $title !== '' && $form->getField($name, 'com_fields')
+                && trim((string) $form->getFieldAttribute($name, 'label', '', 'com_fields')) === ''
+            ) {
+                $form->setFieldAttribute($name, 'label', $title, 'com_fields');
+            }
+        }
         $form->setFieldAttribute('calendar_timezone', 'default', '');
         $settings = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
         foreach (\Jlms\Component\Jlms\Administrator\Application\MailPreferences::EVENTS as $event) {

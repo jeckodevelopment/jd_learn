@@ -50,6 +50,8 @@ try:
  path='/administrator/index.php?option=com_jlms&view=quizextend&id='+str(f['course_id'])+'&lesson_id='+str(f['http_lesson'])+'&enrollment_id='+str(f['http_enrollment'])+'&attempt_id='+str(f['http_attempt'])+'&minutes=1'
  u,b,headers=request(admin,path);html=b.decode();form=next(x for x in Page(html).forms if x['id']=='jlms-quiz-extend-form');fields=dict(form['fields'])
  expect('id="jlms-quiz-extend-impact"'in html and fields['jform[minutes]']=='1','Native preview binds the chosen duration')
+ expect('Refresh extension preview' in html and 'Cancellation impact' not in html,
+        'Extension preview has its own action label')
  expect('no-store'in headers.get('Cache-Control',''),'Private extension preview is not cached')
  fields|={'jform[reason]':'HTTP_PRIVATE_EXTENSION_REASON','jform[confirmation]':'1'}
  request(admin,'/administrator/index.php?option=com_jlms&task=quizextend.apply',expected=405)

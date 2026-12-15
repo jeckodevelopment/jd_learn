@@ -1,3 +1,9 @@
+## 0.74.61-dev — Etichette e campi del corso
+
+- La descrizione del calendario distingue la fine della visibilità a catalogo dalla finestra per gli iscritti (#1641).
+- La proroga mostra l’etichetta di anteprima corretta (#1644).
+- I campi personalizzati dei corsi senza label usano il proprio titolo, rispettando lingua e accesso (#1623).
+
 ## 0.74.60-dev — Avviso audio dopo un recupero
 
 - Quando l’elemento audio torna realmente riproducibile, l’aula nasconde l’avviso e riprende a salvare la posizione sui normali eventi. Errori effettivi e completamento manuale invariati (#1668).
