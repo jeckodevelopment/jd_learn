@@ -9312,6 +9312,62 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_QUESTION_BANK_PREFLIGHT.md",
       "evidence_note": "Anteprima del corso di prova senza destinatari confermati: oggetto e HTML risolvono i segnaposto, coda invariata, nessun invio (#1659). Rilievo visuale distinto: descrizione ripetuta ed etichette durata/data senza valore, #1706. Testo semplice e invio non provati."
+    },
+    {
+      "id": "QA-JOO-07467-NATIVE-SCHEDULER-QUIZ-EXPIRED",
+      "requirement_ids": [
+        "JOO-04",
+        "CORE-19"
+      ],
+      "title": "Scheduler nativo: quiz scaduto, nuovo tentativo e ripetizione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_SCHEDULER_QUIZ.md",
+      "evidence_note": "Task quiz Disabled, 5 minuti, valore persistente. Esecuzione manuale dopo 60 s dà Completed e il discente vede Expired 0/1. Il secondo tentativo passa 1/1 e il corso va al 100%; secondo Run Task lascia entrambe le righe invariate. Coda posta invariata. Cron esterno e altre attività non collaudati. Execution History nativo: due esecuzioni con codice 0."
+    },
+    {
+      "id": "QA-MAT-07467-PDF-AFTER-EXPLICIT-MIGRATION",
+      "requirement_ids": [
+        "AUT-04",
+        "MAT-04"
+      ],
+      "title": "Migrazione esplicita e download del PDF privato senza nuovo credito",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_SCHEDULER_QUIZ.md",
+      "evidence_note": "Rimappato un solo completamento V1→V3 con anteprima e conferma; V1 Migrated/100%, nuova V3 50%. Documento privato: con PHP disabilitato il link restituisce 503 (#1709); con PHP attivo PDF identico e progressi 50%. Ripristino opzione No. Verifica supplementare, non copre gli altri ruoli e Range."
+    },
+    {
+      "id": "QA-CORE-07467-BACKEND-LABELS-IT",
+      "requirement_ids": [
+        "CORE-06"
+      ],
+      "title": "Ricollaudo in italiano del selettore docente e del messaggio del percorso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_SCHEDULER_QUIZ.md",
+      "evidence_note": "Installato it-IT tramite Joomla. Nel backend italiano Docenti propone Nessuna, senza chiave JNONE; Salva & Chiudi visualizza Percorso formativo salvato., non il messaggio del corso. Controparte inglese nel verbale precedente, non tutti i form. Inglese ripristinato."
     }
   ]
 }
