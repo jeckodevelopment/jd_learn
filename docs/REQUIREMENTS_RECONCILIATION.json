@@ -15,9 +15,9 @@
       "Fase 2": 35
     },
     "Accettazione Joomla": {
-      "Superata": 106,
+      "Superata": 108,
       "Parziale": 70,
-      "Non eseguita": 93
+      "Non eseguita": 91
     },
     "Verifica automatica": {
       "Superata": 200,
@@ -27,15 +27,15 @@
   "implementation_progress": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 73.5,
+    "manual_acceptance_coverage_percent": 74.36,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 172,
-      "requirements_not_run": 62,
+      "requirements_with_recorded_result": 174,
+      "requirements_not_run": 60,
       "requirements_partial": 66,
-      "requirements_passed": 106,
+      "requirements_passed": 108,
       "requirements_failed": 0,
-      "coverage_percent": 73.5,
-      "fully_accepted_percent": 45.3
+      "coverage_percent": 74.36,
+      "fully_accepted_percent": 46.15
     },
     "macroareas": [
       {
@@ -48,8 +48,8 @@
         "software_missing_criteria": 0,
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 0,
-        "manual_acceptance_coverage_percent": 97.67,
-        "manual_fully_accepted_percent": 74.42,
+        "manual_acceptance_coverage_percent": 100.0,
+        "manual_fully_accepted_percent": 79.07,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
         "unassessed_criteria": 0
@@ -64,7 +64,7 @@
         "software_missing_criteria": 0,
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 0,
-        "manual_acceptance_coverage_percent": 95.0,
+        "manual_acceptance_coverage_percent": 100.0,
         "manual_fully_accepted_percent": 65.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
@@ -200,7 +200,7 @@
       {
         "id": "manual_acceptance",
         "label": "Collaudo manuale Joomla (requisiti con esito almeno parziale)",
-        "percent": 73.5
+        "percent": 74.36
       }
     ],
     "historical_macroarea_estimate": {

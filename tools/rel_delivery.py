@@ -23,6 +23,9 @@ GUIDES = (
     "docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md",
     "docs/REL_01_02_CANDIDATE_DOSSIER_1.0.0.md",
     "docs/FRONTEND_CSS.md",
+    "docs/FRONTEND_CONTRACT_INVENTORY.md",
+    "docs/FRONTEND_DOM_CONTRACTS_1.0.0.json",
+    "docs/UI_07_DOM_CONTRACT_1.0.0.md",
     "docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv",
     "docs/EDITOR_PERMISSIONS.md",
     "docs/MAIL_SCHEDULER_SETUP.md",
@@ -77,6 +80,7 @@ def build_delivery(version, commit, package, notes, root=ROOT):
         f"- SHA-256: `{package_hash}`\n"
         f"- Sorgente / source commit: `{commit}`\n"
         "- [Guida alla consegna e indice per ruolo](docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md)\n"
+        "- [Guida CSS e contratto frontend / CSS and frontend contract](docs/FRONTEND_CSS.md)\n"
         "- [Release notes](RELEASE-NOTES.txt)\n\n"
         "Evidenza tecnica: non certifica l'accettazione. / This is not acceptance evidence.\n"
     ).encode()
