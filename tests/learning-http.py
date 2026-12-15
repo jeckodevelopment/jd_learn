@@ -248,6 +248,12 @@ try:
  request(admin,urljoin(admin_url,admin_form['action']),dict(admin_form['fields'],username='cioperator',passwd='Ci-only-Long-Password-2026'))
  registry='/administrator/index.php?option=com_jlms&view=enrollments&id='+str(fixture['approval_course_id'])
  reg_url,reg_html=request(admin,registry)
+ expect('view=manualenrollment' not in reg_html, 'Approval roster does not offer manual enrollment')
+ manual_url='/administrator/index.php?option=com_jlms&view=manualenrollment&id='+str(fixture['approval_course_id'])
+ _,info=request(admin,manual_url+'&filter%5Buser_id%5D='+str(fixture['http_user_id']))
+ expect('Use the dedicated approval workflow for this course.' in info and 'id="jlms-manual-selection"' not in info
+        and approval_fixture('inspect-approval')==pending_state,
+        'A stale manual preview for the now-approval course shows a recovery message and changes nothing')
  approval_form=next(x for x in Page(reg_html).forms if x['fields'].get('jform[decision]')=='approved')
  admissions('close','approval')
  try:

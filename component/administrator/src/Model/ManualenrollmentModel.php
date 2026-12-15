@@ -44,16 +44,24 @@ final class ManualenrollmentModel extends FormModel
                 throw new \InvalidArgumentException();
             }
             $preassignment = (string) $preassignment === "1";
-            $preview = $user
-                ? $app
-                    ->bootComponent("com_jlms")
-                    ->getManualEnrollmentService()
-                    ->editor($app->getIdentity(), $id, $user, $language, $preassignment)
-                : null;
+            $usesApproval = $course->enrollment_mode === 'approval';
+            $preview = null;
+            if ($user && !$usesApproval) {
+                try {
+                    $preview = $app->bootComponent("com_jlms")->getManualEnrollmentService()
+                        ->editor($app->getIdentity(), $id, $user, $language, $preassignment);
+                } catch (\RuntimeException $error) {
+                    if ($error->getCode() !== 409 || $error->getMessage() !== 'COM_JLMS_MANUAL_MODE_PENDING') {
+                        throw $error;
+                    }
+                    $usesApproval = true;
+                }
+            }
             return [
                 "course" => $course,
                 "selection" => ["user_id" => $user, "language" => $language, "preassignment" => (int) $preassignment],
                 "preview" => $preview,
+                "uses_approval" => $usesApproval,
             ];
         } catch (\Throwable $error) {
             if ($error instanceof \InvalidArgumentException) {

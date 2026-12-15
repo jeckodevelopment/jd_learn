@@ -12,8 +12,11 @@ $i = $this->item;
 <section id="jlms-manual-enrollment">
  <h1><?= Text::_('COM_JLMS_MANUAL_TITLE') ?>: <?= $this->escape($i['course']->title) ?></h1>
  <p id="jlms-manual-policy" class="alert alert-info"><?= Text::_('COM_JLMS_MANUAL_POLICY') ?></p>
+ <?php if ($i['uses_approval']) : ?>
+  <p class="alert alert-info"><?= Text::_('COM_JLMS_MANUAL_MODE_PENDING') ?></p>
+ <?php else : ?>
  <form id="jlms-manual-selection" method="get" action="<?= Route::_('index.php') ?>">
-  <?= $this->selectionForm->renderFieldset('selection') ?><input type="hidden"
+     <?= $this->selectionForm->renderFieldset('selection') ?><input type="hidden"
       name="option"
       value="com_jlms"><input type="hidden"
       name="view"
@@ -22,6 +25,7 @@ $i = $this->item;
       value="<?= (int) $i['course']->id ?>">
   <button type="submit" class="btn btn-secondary"><?= Text::_('COM_JLMS_MANUAL_PREVIEW') ?></button>
  </form>
+ <?php endif; ?>
  <?php if ($i['preview']) :
         $v = $i['preview'];
         $p = $v['impact']; ?>
