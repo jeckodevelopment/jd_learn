@@ -137,13 +137,19 @@ class CurriculumController extends BaseController
                     , 'COM_JLMS_ITEM_HAS_DEPENDENCIES', 'COM_JLMS_COURSE_DESCRIPTION_REQUIRED',
                     'COM_JLMS_PREREQUISITE_CYCLE'
                     , 'COM_JLMS_PUBLICATION_EMPTY', 'COM_JLMS_PUBLICATION_UNSUPPORTED'
+                    , 'COM_JLMS_REQUIRED_INITIAL_LESSON_REQUIRED'
                     , 'COM_JLMS_PUBLIC_PREVIEW_RULE_REQUIRED'
                     , 'COM_JLMS_PUBLICATION_PLUGIN_REQUIRED', 'COM_JLMS_WORKFLOW_REJECTED'
                     , 'COM_JLMS_MATERIAL_NOT_READY', 'COM_JLMS_TEACHER_INVALID', 'COM_JLMS_COURSE_IMAGE_INVALID',
                     'COM_JLMS_VIDEO_POSTER_INVALID', 'COM_JLMS_VIDEO_CAPTIONS_INVALID'
                     , 'COM_JLMS_COURSE_IMAGE_ALT_REQUIRED', 'COM_JLMS_CALENDAR_INVALID'
                     , 'COM_JLMS_CALENDAR_RANGE', 'COM_JLMS_CALENDAR_DST'];
-            $this->setMessage(Text::_(in_array($key, $known, true) ? $key : 'COM_JLMS_INVALID_INPUT'), 'error');
+            if ($error instanceof \Jlms\Component\Jlms\Administrator\Application\DocumentPublicationException) {
+                $title = htmlspecialchars($error->lessonTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+                $this->setMessage(Text::sprintf('COM_JLMS_DOCUMENT_MATERIAL_REQUIRED_FOR_LESSON', $title), 'error');
+            } else {
+                $this->setMessage(Text::_(in_array($key, $known, true) ? $key : 'COM_JLMS_INVALID_INPUT'), 'error');
+            }
         } catch (\Throwable $error) {
             $failed = true;
             $videoErrors = [

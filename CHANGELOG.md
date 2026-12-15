@@ -1,3 +1,9 @@
+## 0.74.63-dev — Anteprime e spiegazioni della pubblicazione
+
+- Il controllo preliminare spiega quando non è disponibile alcuna lezione obbligatoria all’apertura (#1658).
+- La conferma di pubblicazione indica il titolo del documento per cui manca un file idoneo (#1630).
+- L’anteprima dell’annuncio valorizza i segnaposto del corso anche nel corpo HTML, senza invii (#1659).
+
 ## 0.74.62-dev — Navigazione ed etichette negli editor Joomla
 
 - I contatori delle categorie della banca domande aprono la lista correttamente filtrata (#1675).
