@@ -164,12 +164,13 @@ $missingLevel = 2147482999;
 $accessForm->setValue('catalog_access', null, $missingLevel);
 $app->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR, 'en-GB');
 $app->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR . '/components/com_jlms', 'en-GB');
+Factory::$language = $app->getLanguage();
 $staleInput = $accessForm->getInput('catalog_access');
 listExpect(
     preg_match('/<option\b(?=[^>]*\bvalue="")(?=[^>]*\bdisabled)(?=[^>]*\bselected)[^>]*>[^<]*'
         . $missingLevel . '/', $staleInput) === 1
         && preg_match('/<option\b(?=[^>]*\bvalue="1")(?=[^>]*\bselected)[^>]*>/', $staleInput) !== 1,
-    'An unavailable promotional access reference selects the explicit invalid placeholder, not Public'
+    'An unavailable promotional access reference must select its invalid placeholder, not Public: ' . $staleInput
 );
 $staleAccess = (object) ['id' => $ids['Zebra'], 'catalog_access' => $missingLevel];
 $db->updateObject('#__jlms_courses', $staleAccess, 'id');
