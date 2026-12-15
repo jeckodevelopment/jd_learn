@@ -94,6 +94,16 @@ with tempfile.TemporaryDirectory() as tmp:
         assert 'component/administrator/help/it-IT/manual.html' in record['sha256_by_member']
         assert 'docs/manuals/learner.en.md' in record['sha256_by_member']
         assert 'docs/ACL_DET_04_PERMISSION_MATRIX_1.0.0.csv' in record['sha256_by_member']
+        # UI-07: the released guide must resolve the three normative frontend links offline.
+        guide = docs_archive.read('docs/FRONTEND_CSS.md').decode('utf-8')
+        index = docs_archive.read('DELIVERY-INDEX.md').decode('utf-8')
+        assert '(docs/FRONTEND_CSS.md)' in index
+        for frontend_doc in ('FRONTEND_CONTRACT_INVENTORY.md', 'FRONTEND_DOM_CONTRACTS_1.0.0.json',
+                             'UI_07_DOM_CONTRACT_1.0.0.md'):
+            member = 'docs/' + frontend_doc
+            assert f']({frontend_doc})' in guide
+            assert member in record['sha256_by_member']
+            assert docs_archive.read(member) == (root / member).read_bytes()
         for path, digest in record['sha256_by_member'].items():
             assert hashlib.sha256(docs_archive.read(path)).hexdigest()==digest
     args+=['--delivery',docs_zip]

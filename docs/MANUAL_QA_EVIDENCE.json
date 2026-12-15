@@ -10643,6 +10643,78 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_STUDENT_DASHBOARD.md",
       "evidence_note": "Link emessi dal servizio su clone Joomla: scaduto respinto, valido revoca una sola volta e riuso non valido; landmark, indicazioni e collegamenti IT, nessun token nella destinazione, posta/iscrizioni immutate. Non copre la resa visiva completa."
+    },
+    {
+      "id": "QA-UI-07467-EVENING-FUNCTIONAL-HOOKS-FULL",
+      "requirement_ids": [
+        "UI-06"
+      ],
+      "title": "Aula e quiz: comportamento e semantica con template Joomla alternativo",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_CLASSROOM_HOOKS.md",
+      "evidence_note": "Override effettivo dell’aula e del quiz con classi rinominate e struttura cambiata. Tastiera, focus, ARIA, risposte persistite e video con adapter funzionanti su Joomla; completamento al 100%. Fallback legacy verificati con regressioni separate."
+    },
+    {
+      "id": "QA-PRO-07467-EVENING-OVERLAPPING-VIDEO-PARTIAL",
+      "requirement_ids": [
+        "PRO-04"
+      ],
+      "title": "Copertura reale: velocità, visioni sovrapposte e seek",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_CLASSROOM_HOOKS.md",
+      "evidence_note": "Nel browser si riproducono circa 6,77, 10,64 e 8,57 secondi sovrapposti a 1,5×/2×; seek alla fine non dà credito. La visione lineare successiva accredita dopo la ricarica. Non copre altri dispositivi/provider o concorrenza."
+    },
+    {
+      "id": "QA-UI-07467-EVENING-CLASSROOM-TRACKING-PARTIAL",
+      "requirement_ids": [
+        "UI-11"
+      ],
+      "title": "Aula alternativa: testo, quiz, video e feedback del credito",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_CLASSROOM_HOOKS.md",
+      "evidence_note": "Completato il percorso da browser e verificati programma, indice tastiera, navigazione, salvataggio quiz, video e 100% in My Courses. #1754 per la percentuale senza ricarica; perimetro complessivo parziale."
+    },
+    {
+      "id": "QA-UI-07467-EVENING-OFFLINE-OVERRIDE-GUIDE-FULL",
+      "requirement_ids": [
+        "UI-07"
+      ],
+      "title": "Guida CSS e mappe DOM utilizzabili offline dopo il collaudo Joomla",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_FRONTEND_GUIDE.md",
+      "evidence_note": "Archivio locale generato ed estratto: i tre riferimenti del contratto CSS sono risolti e verificati dal manifesto; integrate le prove Joomla su 17 viste, override, due CSS e moduli."
     }
   ]
 }

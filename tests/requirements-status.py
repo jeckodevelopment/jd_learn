@@ -146,6 +146,7 @@ class Reconciliation(unittest.TestCase):
     self.assertEqual(row['Stato implementazione'], 'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
     scenario = {
+      'PRO-04': 'QA-PRO-07467-EVENING-OVERLAPPING-VIDEO-PARTIAL',
       'PRO-05': 'QA-VIDEO-07444-TRACKED-BLOCKED-NO-MANUAL-CREDIT',
       'PRO-06': 'QA-PRO-07452-TWO-TABS',
     }.get(requirement)

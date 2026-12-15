@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 73.5,
+    "manual_acceptance_coverage_percent": 74.36,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 172,
-      "requirements_not_run": 62,
+      "requirements_with_recorded_result": 174,
+      "requirements_not_run": 60,
       "requirements_partial": 66,
-      "requirements_passed": 106,
+      "requirements_passed": 108,
       "requirements_failed": 0,
-      "coverage_percent": 73.5,
-      "fully_accepted_percent": 45.3
+      "coverage_percent": 74.36,
+      "fully_accepted_percent": 46.15
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1955,6 +1955,38 @@
         "criterion_01",
         "criterion_02",
         "criterion_03"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "UI-06": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_CLASSROOM_HOOKS.md",
+      "evidence_case": "QA-UI-07467-EVENING-FUNCTIONAL-HOOKS-FULL",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "behavior_hooks",
+        "semantic_hooks"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "UI-07": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_FRONTEND_GUIDE.md",
+      "evidence_case": "QA-UI-07467-EVENING-OFFLINE-OVERRIDE-GUIDE-FULL",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "css_manual",
+        "versioned_maps"
       ],
       "build": {
         "version": "0.74.67-dev",
