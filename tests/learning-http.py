@@ -327,12 +327,13 @@ try:
    destination = b64decode(fields['return']).decode()
    if mode == 'logout-configured':
     expect(destination == f"index.php?Itemid={settings['home']}", 'An explicit Joomla return remains unchanged')
-   final_url, final_body = request(logout_client, urljoin(urljoin(active_url, page.base or ''), logout_form['action']), fields)
+   _, final_body = request(logout_client, urljoin(urljoin(active_url, page.base or ''), logout_form['action']), fields)
    expect('id="jlms-classroom"' not in final_body and 'LEARNING_PRIVATE_BODY_' not in final_body,
           'Native logout lands outside the classroom without returning lesson content')
    if mode == 'logout-default':
-    expected_url, _ = request(guest, course)
-    expect(final_url == expected_url, 'Default classroom logout returns to the guest-visible course sheet')
+    course_id = fixture['course_id']
+    public_course = re.search(r'<article id="jlms-course"[^>]*data-course-id="' + str(course_id) + '"', final_body)
+    expect(public_course, 'Default classroom logout returns to the guest-visible sheet for the same course')
    else:
     expect(re.search(r'<body[^>]*\bitemid-' + str(settings['home']) + r'\b', final_body),
            'Configured return or unavailable course leads to Joomla’s public home menu item')
