@@ -6,6 +6,7 @@ namespace Jlms\Component\Jlms\Administrator\Application;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Mail\MailTemplate;
+use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateContext;
 use Jlms\Component\Jlms\Administrator\Infrastructure\MailTemplateLanguageFactory;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
@@ -182,10 +183,16 @@ final class CourseAnnouncementService
             "UNSUBSCRIBE_URL_TEXT" => "https://example.invalid/jd-learn-preview-unsubscribe",
         ];
         $result["template_data"] = $tags;
+        // Match native delivery context without adding preview values to the dispatch payload.
+        $renderTags = MailTemplateContext::enrich($this->db, $courseId, $tags);
         $renderer = new CourseAnnouncementPreviewRenderer("com_jlms.course.published", $language);
         $renderer->addUnsafeTags([
             "USER_FULLNAME",
             "COURSE_TITLE",
+            "COURSE_DESCRIPTION",
+            "COURSE_DURATION",
+            "COURSE_START_DATE",
+            "CONTACT_EMAIL",
             "COURSE_INTRO_TEXT",
             "COURSE_LESSONS_TEXT",
             "COURSE_URL",
@@ -195,9 +202,9 @@ final class CourseAnnouncementService
             "UNSUBSCRIBE_URL_TEXT",
         ]);
         $parts = MailTemplateLanguageFactory::parts($template, $language);
-        $result["subject"] = $renderer->render($parts["subject"], $tags);
-        $result["body_text"] = $renderer->render($parts["body"], $tags);
-        $result["body_html"] = $renderer->render($parts["htmlbody"], $tags, true);
+        $result["subject"] = $renderer->render($parts["subject"], $renderTags);
+        $result["body_text"] = $renderer->render($parts["body"], $renderTags);
+        $result["body_html"] = $renderer->render($parts["htmlbody"], $renderTags, true);
         $result["eligible"] = true;
         $result["eligible_count"] = $this->confirmedRecipientCount();
         $result["language"] = $language;

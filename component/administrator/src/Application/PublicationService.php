@@ -399,7 +399,7 @@ final class PublicationService
                         ->bind(':version', $materialVersionId, ParameterType::INTEGER)
                         ->bind(':lesson', $materialLessonId, ParameterType::INTEGER);
                     if ((int) $this->db->setQuery($materialQuery)->loadResult() < 1) {
-                        throw new \DomainException('COM_JLMS_PUBLICATION_EMPTY');
+                        throw new DocumentPublicationException((string) $lesson->title);
                     }
                 } elseif ($lesson->kind === 'audio') {
                     if (

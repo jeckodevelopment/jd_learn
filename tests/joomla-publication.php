@@ -328,6 +328,25 @@ $authoring->saveLesson($actor, pubScope() + ['id' => $lesson,'revision' => 2,'mo
     'required' => '1','body' => '<p>SECRET_LESSON_BODY</p>','public_preview' => '1','publish_up'
         => '','publish_down' => '']);
 $writeFixture('#__jlms_lessons', (object)['id' => $lesson,'release_after_days' => 5], 'id');
+$optionalEntry = $authoring->saveLesson($actor, pubScope() + [
+    'id' => 0, 'module_id' => $module, 'title' => 'Optional day-zero lesson', 'kind' => 'text',
+    'required' => '0', 'body' => '<p>Optional entry.</p>',
+]);
+$publicationBlockers = static function () use ($authoring, $actor, $course, $version): array {
+    $outline = $authoring->outline($actor, $course, $version, true);
+    return \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::inspect(
+        $outline['course'],
+        $outline['modules'],
+        $outline['lessons'],
+        $outline['attachments'],
+        false,
+        ['mode' => 'learning']
+    )['blockers'];
+};
+pubExpect(
+    in_array('COM_JLMS_REQUIRED_INITIAL_LESSON_REQUIRED', $publicationBlockers(), true),
+    'draft preflight rejects a delayed required lesson even when an optional lesson opens on day zero'
+);
 $dripWithoutEntryRejected = false;
 try {
     $publication->transition(
@@ -343,6 +362,25 @@ try {
 }
 pubExpect($dripWithoutEntryRejected, 'publication rejects a programme with no required day-zero entry lesson');
 $writeFixture('#__jlms_lessons', (object)['id' => $lesson,'release_after_days' => null], 'id', true);
+pubExpect(
+    !in_array('COM_JLMS_REQUIRED_INITIAL_LESSON_REQUIRED', $publicationBlockers(), true),
+    'draft preflight clears the day-zero blocker when the required lesson delay is removed'
+);
+$authoring->deleteItem($actor, 'lesson', pubScope() + ['id' => $optionalEntry,'revision' => 1,'confirmation' => '1']);
+$writeFixture('#__jlms_lessons', (object)['id' => $lesson,'kind' => 'document'], 'id');
+$missingDocumentReported = false;
+try {
+    pubTransition();
+} catch (\Jlms\Component\Jlms\Administrator\Application\DocumentPublicationException $error) {
+    $missingDocumentReported = $error->getMessage() === 'COM_JLMS_DOCUMENT_MATERIAL_REQUIRED'
+        && $error->lessonTitle === 'Published lesson';
+}
+pubExpect($missingDocumentReported, 'publication identifies the document lesson missing its private material');
+pubExpect(
+    $db->setQuery('SELECT status FROM #__jlms_course_versions WHERE id=' . $version)->loadResult() === 'draft',
+    'missing document material leaves the course version in draft'
+);
+$writeFixture('#__jlms_lessons', (object)['id' => $lesson,'kind' => 'text'], 'id');
 // CORE-23: simulate an independent Joomla subscriber using the public contract.
 $publicEvents = [];
 $publicEventListener = static function (\Jlms\Contracts\Event\CourseTransitionEvent $event) use (
@@ -418,6 +456,23 @@ pubExpect(
 $frozen = $db->setQuery('SELECT * FROM #__jlms_course_versions WHERE id=' . $version)->loadObject();
 pubExpect($frozen->status === 'published' && strlen($frozen->structure_hash) === 64 && $frozen
     ->published_at !== null, 'publication freezes hash and timestamp');
+$writeFixture('#__jlms_courses', (object)['id' => $course,'content_access' => 1], 'id');
+try {
+    $queuedMailBefore = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_mail_queue')->loadResult();
+    $preview = $component->getCourseAnnouncementService()->preview($actor, $course);
+    $previewBody = $preview['body_text'] . $preview['body_html'];
+    pubExpect(
+        $preview['eligible']
+        && str_contains($preview['body_text'], 'Course presentation for the publication fixture.')
+        && str_contains($preview['body_html'], 'Course presentation for the publication fixture.')
+        && str_contains($preview['body_html'], '45 min')
+        && !preg_match('/\{(?:COURSE_DESCRIPTION|COURSE_DURATION|COURSE_START_DATE|CONTACT_EMAIL)\}/', $previewBody)
+        && (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_mail_queue')->loadResult() === $queuedMailBefore,
+        'announcement preview resolves public context and blanks unset recognized placeholders without notifying'
+    );
+} finally {
+    $writeFixture('#__jlms_courses', (object)['id' => $course,'content_access' => 2], 'id');
+}
 $courseSnapshot = json_decode((string)$frozen->fields_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
 pubExpect(
     ($courseSnapshot['fields']['course-reference']['values'][0] ?? '') === 'COURSE_FIELD_SNAPSHOT',

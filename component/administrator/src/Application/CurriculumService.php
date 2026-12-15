@@ -184,6 +184,9 @@ final class CurriculumService
         if ($table === 'lessons' && $withDraftPublicationSources) {
             $columns[] = 'completion_rule';
             $columns[] = 'source_json';
+            $columns[] = 'publish_up';
+            $columns[] = 'publish_down';
+            $columns[] = 'release_after_days';
         }
         $q = $this->db->createQuery()
             ->select($this
