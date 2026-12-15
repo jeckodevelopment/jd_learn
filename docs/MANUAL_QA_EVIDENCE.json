@@ -9944,6 +9944,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_OVERRIDES_PREFLIGHT.md",
       "evidence_note": "Bloccata pubblicazione senza obbligatorie e con unica obbligatoria al giorno 1; documento mancante nominato dalla validazione finale. Consultazione pubblicabile e senza tracking dopo rimozione dipendenza: il mancato avviso iniziale è #1736."
+    },
+    {
+      "id": "QA-MAT-07467-PM-MATERIAL-LIFECYCLE-FULL",
+      "requirement_ids": [
+        "MAT-06"
+      ],
+      "title": "MAT-06: revisioni immutabili, annullamento individuale, upgrade e ripristino materiali",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_MATERIAL_LIFECYCLE.md",
+      "evidence_note": "Revisioni corso/lezione con byte e assegnazioni distinti, annullamento individuale mantiene file e storia. Upgrade .52→.67 popolato, cleanup selettivo e cold restore con snapshot identico."
+    },
+    {
+      "id": "QA-DOC-07467-PM-MATERIAL-BACKUP-RESTORE",
+      "requirement_ids": [
+        "DOC-04"
+      ],
+      "title": "Procedura tecnica di upgrade, cleanup e ripristino allegati privati",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_MATERIAL_LIFECYCLE.md",
+      "evidence_note": "Verificati clone Joomla isolato, package upgrade, Scheduler nativo e restore a freddo con file privati e riferimenti; restano export/rimozione Privacy, SMTP e integrazioni esterne."
+    },
+    {
+      "id": "QA-JOO-07467-PM-MATERIAL-BACKUP-RESTORE",
+      "requirement_ids": [
+        "JOO-03"
+      ],
+      "title": "Upgrade popolato e ripristino a freddo includono allegati privati",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_MATERIAL_LIFECYCLE.md",
+      "evidence_note": "Oltre ai precedenti PDF: asset allegati, file fisici, versioni e associazioni storiche conservati per .52→.67 e ripristino. Nessuna attestazione sulla procedura dell’hosting."
     }
   ]
 }
