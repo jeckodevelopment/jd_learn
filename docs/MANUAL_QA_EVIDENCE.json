@@ -9368,6 +9368,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_SCHEDULER_QUIZ.md",
       "evidence_note": "Installato it-IT tramite Joomla. Nel backend italiano Docenti propone Nessuna, senza chiave JNONE; Salva & Chiudi visualizza Percorso formativo salvato., non il messaggio del corso. Controparte inglese nel verbale precedente, non tutti i form. Inglese ripristinato."
+    },
+    {
+      "id": "QA-ISC-07467-PENDING-ADMISSIONS-REOPEN",
+      "requirement_ids": [
+        "ISC-01"
+      ],
+      "title": "Conservazione e approvazione della richiesta dopo riapertura",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_ROSTER_APPROVAL.md",
+      "evidence_note": "#1634: Approve enrollment non visibile a nuove ammissioni chiuse; la stessa richiesta resta pendente. Riapertura, approvazione, Active e Start apre l’aula. Seconda chiusura non blocca l’iscritto attivo; ammissioni poi riaperte. Coda invariata, nessun invio."
+    },
+    {
+      "id": "QA-ISC-07467-GUEST-PREVIEW-DELIVERY",
+      "requirement_ids": [
+        "ISC-04"
+      ],
+      "title": "Anteprima TXT pubblica senza link a consegna spenta",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_ROSTER_APPROVAL.md",
+      "evidence_note": "#1649: allegato a livello corso Ready/public preview. Da ospite non compare il link con PHP No; con PHP Yes il TXT identico è scaricato senza login. A No il link scompare di nuovo. ISC-04 resta parziale."
     }
   ]
 }
