@@ -12,6 +12,8 @@ final class PathwayController extends FormController
 {
     protected $view_list = 'pathways';
 
+    protected $text_prefix = 'COM_JLMS_PATHWAY';
+
     public function execute($task)
     {
         $this->app->setHeader('Cache-Control', 'private, no-store', true);

@@ -1,3 +1,9 @@
+## 0.74.62-dev — Navigazione ed etichette negli editor Joomla
+
+- I contatori delle categorie della banca domande aprono la lista correttamente filtrata (#1675).
+- Salva e chiudi riporta alla banca domande dopo il salvataggio (#1673).
+- Tradotti il valore Nessuno nel selettore dei docenti e il messaggio di salvataggio dei percorsi (#1608).
+
 ## 0.74.61-dev — Etichette e campi del corso
 
 - La descrizione del calendario distingue la fine della visibilità a catalogo dalla finestra per gli iscritti (#1641).

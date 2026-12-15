@@ -62,6 +62,16 @@ try:
  filtered=bank+'&'+urlencode({'filter[search]':'id:'+str(f['question_id']),'filter[published]':'1','filter[catid]':str(f['category_id']),'filter[language]':'*'})
  _,filtered_html,_=request(admin,filtered)
  expect('PRIVATE_QUIZ_PROMPT_V2' in filtered_html.decode() and 'PRIVATE_QUIZ_PROMPT_V1' not in filtered_html.decode(),'question bank applies combined search, state, category and language filters')
+ legacy=bank.replace('view=questionbank','view=questions')+'&'+urlencode({'filter[category_id]':f['category_id'],'filter[published]':'1','filter[level]':'1'})
+ _,native_counts,_=request(admin,legacy)
+ expect(b'id="jlms-question-list"' in native_counts and b'PRIVATE_QUIZ_PROMPT_V2' in native_counts,
+        'Joomla category-counter route opens the filtered question bank')
+ for state in ('0','2','-2'):
+  state_route=bank.replace('view=questionbank','view=questions')+'&'+urlencode(
+   {'filter[category_id]':f['category_id'],'filter[published]':state,'filter[level]':'1'})
+  _,state_html,_=request(admin,state_route)
+  expect(b'PRIVATE_QUIZ_PROMPT_V2' not in state_html,
+         'Native category counter preserves the selected state: '+state)
  request(admin,'/administrator/index.php?option=com_jlms&task=questionbank.save',expected=405)
  new_question='/administrator/index.php?option=com_jlms&view=question'
  u,form=form_page(new_question,'adminForm');fields={k:v for k,v in form['fields'].items()if'options'not in k}
@@ -79,8 +89,23 @@ try:
  request(admin,urljoin(u,form['action']),fields=bad,expected=403)
  _,invalid_form,_=request(admin,urljoin(u,form['action']),fields=fields|{'jform[prompt]':''},expected=422)
  expect(b'The form contains invalid fields' in invalid_form and b'Question' in invalid_form,'native form validation identifies its invalid field')
- result,b,_=request(admin,urljoin(u,form['action']),fields=fields);expect('HTTP_PRIVATE_QUESTION'in b.decode()and'HTTP_PRIVATE_ANSWER_KEY'in b.decode(),'native subform saves an authorised private answer definition')
- edit_form=next(x for x in Page(b.decode()).forms if x['id']=='adminForm');question_id=int(edit_form['fields']['jform[id]']);expect(question_id>f['question_id'],'HTTP create received a distinct native ID')
+ result,b,_=request(admin,urljoin(u,form['action']),fields=fields|{'task':'questionbank.save'})
+ expect('view=questionbank' in result and b'HTTP_PRIVATE_QUESTION' in b,
+        'Save & Close creates the question and returns to the list')
+ match=next((row for row in re.finditer(r'<tr data-question-id="([0-9]+)">(.*?)</tr>',b.decode(),re.S)
+             if 'HTTP_PRIVATE_QUESTION' in row[2]),None)
+ expect(match is not None,'the created question is listed with its ID')
+ question_id=int(match[1])
+ expect(question_id>f['question_id'],'HTTP create received a distinct native ID')
+ edit_url, edit_form=form_page(new_question+'&id='+str(question_id),'adminForm')
+ expect(edit_form['fields']['jform[id]']==str(question_id),'created question opens for editing')
+ updated_fields=fields|{'task':'questionbank.save','jform[id]':str(question_id),
+                       'jform[revision]':edit_form['fields']['jform[revision]'],
+                       'jform[prompt]':'<p>HTTP_PRIVATE_QUESTION_UPDATED</p>'}
+ result,b,_=request(admin,urljoin(edit_url,edit_form['action']),fields=updated_fields)
+ expect('view=questionbank' in result and b'HTTP_PRIVATE_QUESTION_UPDATED' in b,
+        'Save & Close updates the question and returns to the list')
+ _,edit_form=form_page(new_question+'&id='+str(question_id),'adminForm')
  # SEC-P1 / SECDEV-04: test protected bank state transitions over real HTTP.
  # Use the unreferenced question created by this test: preserve fixture questions
  # and their pinned revisions for the subsequent quiz-authoring/upgrade checks.

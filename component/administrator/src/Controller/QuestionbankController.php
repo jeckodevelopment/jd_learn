@@ -55,7 +55,8 @@ final class QuestionbankController extends BaseController
                 $service->lock($this->app->getIdentity(), $id, $action === 'checkin');
             }
             $this->setMessage(Text::_('COM_JLMS_QUESTION_SAVED'));
-            $target = 'index.php?option=com_jlms&view=question&id=' . $id;
+            $target = $action === 'save' ? 'index.php?option=com_jlms&view=questionbank'
+                : 'index.php?option=com_jlms&view=question&id=' . $id;
             $this->setRedirect(Route::link('administrator', $target, false));
         } catch (\Throwable $error) {
             $key = $error->getMessage();
