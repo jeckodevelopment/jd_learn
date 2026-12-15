@@ -67,7 +67,11 @@ final class QuestionbankController extends BaseController
                         'data' => $data,
                     ]);
                     $target = 'index.php?option=com_jlms&view=question' . ($id ? '&id=' . $id : '');
-                    $this->setRedirect(Route::link('administrator', $target, false), Text::_($error->getMessage()), 'error');
+                    $this->setRedirect(
+                        Route::link('administrator', $target, false),
+                        Text::_($error->getMessage()),
+                        'error'
+                    );
                     return;
                 }
             } else {

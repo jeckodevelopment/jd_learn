@@ -36,7 +36,7 @@ final class SecretreferenceFilter implements FormFilterInterface
                 if (
                     $app->isClient('administrator') && $request->getMethod() === 'POST'
                     && $request->getCmd('option') === 'com_plugins' && $id > 0
-                    && in_array($request->getCmd('task'), ['plugin.apply', 'plugin.save'], true)
+                    && in_array($request->post->getCmd('task'), ['plugin.apply', 'plugin.save'], true)
                 ) {
                     $app->enqueueMessage(Text::_('PLG_JLMSVIDEO_TOKEN_REF_INVALID'), 'error');
                     $layout = $request->getCmd('layout') === 'modal' ? 'modal' : 'edit';

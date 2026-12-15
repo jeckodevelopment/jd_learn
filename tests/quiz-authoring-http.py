@@ -137,6 +137,8 @@ try:
  unchecked_name=f'jform[options][{row_keys[1]}][correct]'
  blank_option=fields|{'jform[id]':'0','jform[kind]':'single','jform[prompt]':'<p>HTTP_EMPTY_CHECKBOX_QUESTION</p>',unchecked_name:''}
  _,b,_=request(admin,urljoin(u,form['action']),fields=blank_option);expect('HTTP_EMPTY_CHECKBOX_QUESTION'in b.decode(),'native single-choice form accepts Joomla empty unchecked checkbox value')
+ # Trash and Restore advance the revision; reopen to simulate a current editor.
+ edit_url,edit_form=form_page(edit_url,'adminForm')
  invalid_answers=fields|{
   'jform[id]':str(question_id), 'jform[revision]':edit_form['fields']['jform[revision]'],
   'jform[language]':'fr-FR', 'jform[kind]':'multiple', 'jform[prompt]':'<p>HTTP_UNSAVED_QUESTION</p>',

@@ -52,11 +52,12 @@ final class MailTemplateContext
     public static function announcementDetails(array $data, string $locale): array
     {
         $rows = [];
-        foreach ([
+        $labels = [
             'COURSE_DURATION' => 'COM_JLMS_MAIL_COURSE_DETAILS_DURATION',
             'COURSE_START_DATE' => 'COM_JLMS_MAIL_COURSE_DETAILS_START',
             'CONTACT_EMAIL' => 'COM_JLMS_MAIL_COURSE_DETAILS_CONTACT',
-        ] as $tag => $label) {
+        ];
+        foreach ($labels as $tag => $label) {
             $value = trim((string) ($data[$tag] ?? ''));
             if ($value !== '') {
                 $text = MailTemplateLanguageFactory::text($label, $locale) . ': ' . $value;
