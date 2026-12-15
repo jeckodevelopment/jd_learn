@@ -9654,6 +9654,62 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_CERTIFICATE_LIFECYCLE.md",
       "evidence_note": "PDF recuperato, rigenerazioni Scheduler selettiva e completa 1/1 con audit e seriale/snapshot invariati, storage certificates dedicato. Upgrade .52→.67 e ripristino freddo conservano dati e PDF; su clone .67 la rotazione in memoria recupera il PDF byte-identico con solo logo storico. Nessuna email o pretesa di collaudo del provider hosting."
+    },
+    {
+      "id": "QA-MAIL-07467-TEMPLATE-BILINGUAL-NO-DELIVERY",
+      "requirement_ids": [
+        "CORE-06",
+        "MAIL-01"
+      ],
+      "title": "34 form Mail Templates e 102 parti IT/EN risolte senza invii",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_MAIL_AND_SAFE_CONFIGURATION.md",
+      "evidence_note": "17 modelli nativi per lingua, token uguali per ogni coppia, 102 parti soggetto/testo/HTML risolte su clone, nessuna coda. Lessico modello aggiornamento corso tracciato in #1724. Non copre SMTP."
+    },
+    {
+      "id": "QA-DAT-07467-REDACTED-SETUP-FALLBACK",
+      "requirement_ids": [
+        "DAT-08"
+      ],
+      "title": "Diagnostica nativa redatta e fallback di lingua e storage",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_MAIL_AND_SAFE_CONFIGURATION.md",
+      "evidence_note": "Setup nativo, sorgente fallback IT/EN e default tecnico, mittente valido/non valido redatto, radice locale esterna/disponibile o interna rifiutata. Provider disabilitati, task mail Never."
+    },
+    {
+      "id": "QA-DAT-07467-MISSING-LEARNING-LEVEL-FORM",
+      "requirement_ids": [
+        "DAT-08",
+        "EDGE-14"
+      ],
+      "title": "Riferimento rimosso: aula bloccata ma editor mostra Public",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_MAIL_AND_SAFE_CONFIGURATION.md",
+      "evidence_note": "Aula 100% prima, 404 senza livello, form mostra Public senza essere salvato; Registered esplicitamente ripristinato e 100% invariato. #1726."
     }
   ]
 }
