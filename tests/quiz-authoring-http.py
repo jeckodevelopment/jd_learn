@@ -95,7 +95,8 @@ try:
  match=next((row for row in re.finditer(r'<tr data-question-id="([0-9]+)">(.*?)</tr>',b.decode(),re.S)
              if 'HTTP_PRIVATE_QUESTION' in row[2]),None)
  expect(match is not None,'the created question is listed with its ID')
- question_id=int(match[1]);expect(question_id>f['question_id'],'HTTP create received a distinct native ID')
+ question_id=int(match[1])
+ expect(question_id>f['question_id'],'HTTP create received a distinct native ID')
  edit_url, edit_form=form_page(new_question+'&id='+str(question_id),'adminForm')
  expect(edit_form['fields']['jform[id]']==str(question_id),'created question opens for editing')
  updated_fields=fields|{'task':'questionbank.save','jform[id]':str(question_id),
