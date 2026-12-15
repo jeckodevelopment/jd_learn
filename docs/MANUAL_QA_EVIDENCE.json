@@ -9257,7 +9257,7 @@
         "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_QUESTION_BANK_PREFLIGHT.md",
-      "evidence_note": "Nella V2 la sola lezione facoltativa subito disponibile non evita il blocco; preflight e conferma finale mostrano la stessa motivazione e lasciano Draft. Impostata la richiesta a giorno 0, V2 pubblicata; discente su V1 resta 100% e l'aula non mostra la nuova lezione (#1659)."
+      "evidence_note": "Nella V2 la sola lezione facoltativa subito disponibile non evita il blocco; preflight e conferma finale concordano. Con la lezione richiesta a giorno 0 la V2 si pubblica (#1658). Nella V3 senza PDF il rifiuto nomina lezione e documento pronto privato; caricato un PDF sintetico Ready e la V3 si pubblica (#1630). Lo storico V1 resta 100%."
     },
     {
       "id": "QA-CORE-07467-BACKEND-LABELS-EN",
@@ -9294,6 +9294,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_QUESTION_BANK_PREFLIGHT.md",
       "evidence_note": "Contatto Joomla Public/Published, immagine Joomla locale, stesso account sintetico del docente senza foto propria. Corso e profilo mostrano il ritratto con larghezza effettiva 225 px. Unpublish del solo contatto rimuove l’immagine senza nascondere il docente; Publish ripristina il ritratto. Non copre altri template o lingue (#1647)."
+    },
+    {
+      "id": "QA-MAIL-07467-ANNOUNCEMENT-PREVIEW-HTML",
+      "requirement_ids": [
+        "MAIL-08"
+      ],
+      "title": "Anteprima HTML dell’annuncio senza invio o accodamento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_QUESTION_BANK_PREFLIGHT.md",
+      "evidence_note": "Anteprima del corso di prova senza destinatari confermati: oggetto e HTML risolvono i segnaposto, coda invariata, nessun invio (#1659). Rilievo visuale distinto: descrizione ripetuta ed etichette durata/data senza valore, #1706. Testo semplice e invio non provati."
     }
   ]
 }
