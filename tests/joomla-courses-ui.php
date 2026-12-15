@@ -162,10 +162,13 @@ listExpect(
 );
 $missingLevel = 2147482999;
 $accessForm->setValue('catalog_access', null, $missingLevel);
+$app->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR, 'en-GB');
+$app->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR . '/components/com_jlms', 'en-GB');
 $staleInput = $accessForm->getInput('catalog_access');
 listExpect(
-    preg_match('/<option value=""[^>]*disabled[^>]*selected[^>]*>[^<]*' . $missingLevel . '/', $staleInput) === 1
-        && preg_match('/<option value="1"[^>]*selected/', $staleInput) !== 1,
+    preg_match('/<option\b(?=[^>]*\bvalue="")(?=[^>]*\bdisabled)(?=[^>]*\bselected)[^>]*>[^<]*'
+        . $missingLevel . '/', $staleInput) === 1
+        && preg_match('/<option\b(?=[^>]*\bvalue="1")(?=[^>]*\bselected)[^>]*>/', $staleInput) !== 1,
     'An unavailable promotional access reference selects the explicit invalid placeholder, not Public'
 );
 $staleAccess = (object) ['id' => $ids['Zebra'], 'catalog_access' => $missingLevel];
