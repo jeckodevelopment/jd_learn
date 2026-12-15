@@ -1,3 +1,7 @@
+## 0.74.60-dev — Avviso audio dopo un recupero
+
+- Quando l’elemento audio torna realmente riproducibile, l’aula nasconde l’avviso e riprende a salvare la posizione sui normali eventi. Errori effettivi e completamento manuale invariati (#1668).
+
 ## 0.74.59-dev — Richieste pendenti in I miei corsi
 
 - In Tutti i corsi, le richieste in attesa del discente compaiono separatamente con il link alla scheda ancora visibile. Non sono iscrizioni e non cambiano progressi, contatori o accesso all’aula (#1651).
