@@ -6,6 +6,7 @@ namespace Jlms\Component\Jlms\Administrator\Field;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
 use Jlms\Component\Jlms\Administrator\Application\TeacherProfiles;
 
@@ -28,7 +29,7 @@ final class CourseteachersField extends \Joomla\CMS\Form\Field\ListField
     {
         $actor = new \Joomla\CMS\User\User((int) Factory::getApplication()->getIdentity()->id);
         $actor->clearAccessRights();
-        $options = [HTMLHelper::_('select.option', '', 'JNONE')];
+        $options = [HTMLHelper::_('select.option', '', Text::_('JNONE'))];
         $visible = [];
         foreach (
             TeacherProfiles::available(

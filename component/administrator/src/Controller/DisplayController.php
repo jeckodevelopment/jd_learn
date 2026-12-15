@@ -14,6 +14,17 @@ final class DisplayController extends BaseController
     {
         $this->app->setHeader('Cache-Control', 'private, no-store', true);
         $view = $this->input->getCmd('view', 'dashboard');
+        // Joomla's native category counters use the plural extension section.
+        if ($view === 'questions') {
+            $view = 'questionbank';
+            $filters = $this->input->get('filter', [], 'array');
+            if (!isset($filters['catid']) && isset($filters['category_id'])) {
+                $filters['catid'] = $filters['category_id'];
+            }
+            unset($filters['category_id']);
+            $this->input->set('filter', $filters);
+            $this->input->set('view', $view);
+        }
         if (
             !in_array($view, ['dashboard', 'courses', 'course', 'curriculum', 'publicationreview'
             , 'coursepreview', 'courseannouncement', 'materials', 'questionbank', 'question', 'quiz', 'quiztime'
