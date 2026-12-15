@@ -77,7 +77,8 @@ foreach ($item['outline'] as $entry) {
    href="<?= Route::_('index.php?option=com_jlms&view=dashboard') ?>"><?= Text::_('COM_JLMS_MY_COURSES') ?></a></header>
  <?php if ($item['progress_applicable']) : ?>
  <section id="jlms-learning-progress" aria-label="<?= Text::_('COM_JLMS_LEARNING_PROGRESS') ?>">
-  <label for="jlms-progress-meter"><?= Text::_('COM_JLMS_LEARNING_PROGRESS') ?>: <?= (int) $item['percent'] ?>%</label>
+  <label for="jlms-progress-meter"><?= Text::_('COM_JLMS_LEARNING_PROGRESS') ?>:
+    <span data-jlms-course-progress-percent><?= (int) $item['percent'] ?>%</span></label>
   <progress id="jlms-progress-meter"
     max="100"
     value="<?= (int) $item['percent'] ?>"><?= (int) $item['percent'] ?>%</progress>

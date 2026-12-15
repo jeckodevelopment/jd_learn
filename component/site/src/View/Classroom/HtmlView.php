@@ -140,6 +140,7 @@ final class HtmlView extends BaseHtmlView
                 ));
             }
             $labels['policy'] = \Joomla\CMS\Language\Text::_('COM_JLMS_VIDEO_EXTERNAL_PLAYBACK_BLOCKED');
+            $labels['lesson_completed'] = \Joomla\CMS\Language\Text::_('COM_JLMS_LESSON_COMPLETED');
             $labels['rate_unavailable'] = \Joomla\CMS\Language\Text::_('COM_JLMS_VIDEO_SPEED_UNAVAILABLE');
             $labels['captions_off'] = \Joomla\CMS\Language\Text::_('COM_JLMS_VIDEO_CAPTIONS_OFF');
             $labels['captions_unavailable'] = \Joomla\CMS\Language\Text::_('COM_JLMS_VIDEO_CAPTIONS_UNAVAILABLE');

@@ -6,6 +6,10 @@
 - Resi coerenti oggetto di aggiornamento corso e anteprima dell’annuncio, senza invii durante il collaudo (#1724, #1706).
 - L’editor del plugin Stream spiega il riferimento non valido senza memorizzarlo. L’aula non offre il download di allegati protetti se la consegna PHP è disabilitata (#1746, #1709).
 
+## 0.74.68-dev — Avanzamento del video nell’aula
+
+- Dopo il salvataggio del video si aggiornano subito sia la percentuale del corso sia lo stato della lezione, senza ricaricare l’aula (#1754).
+
 ## 0.74.67-dev — Rientro dopo il logout dall’aula
 
 - Il logout nativo dall’aula torna alla scheda pubblica del corso, o alla home se la scheda non è visibile agli ospiti. Le destinazioni Joomla configurate e i controlli di accesso restano invariati (#1639).

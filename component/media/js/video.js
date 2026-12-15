@@ -368,8 +368,7 @@ export class VideoLesson {
       // never hides, masks or intercepts YouTube controls and links.
       if (this.config.provider === 'youtube' && this.youtubeEnded && result.lesson_completed
         && this.youtubeFinish) this.youtubeFinish.hidden = false;
-      const meter = document.getElementById('jlms-progress-meter');
-      if (meter) meter.value = result.course_percent;
+      this.renderConfirmedProgress(result);
     } catch (error) {
       if (this.session !== session) return;
       if (error.status && error.status !== 429 && error.status < 500) {
@@ -382,6 +381,33 @@ export class VideoLesson {
         this.player?.pause(); this.message('offline');
       }
     } finally { this.saving = false; this.schedule(); }
+  }
+  renderConfirmedProgress(result) {
+    // The acknowledged percentage comes from the enrollment, not client-side playback.
+    const percent = result.course_percent;
+    const meter = document.getElementById('jlms-progress-meter');
+    if (meter && Number.isInteger(percent) && percent >= 0 && percent <= 100) {
+      const shown = `${percent}%`;
+      meter.value = percent;
+      meter.textContent = shown;
+      const label = meter.labels?.[0];
+      const value = label?.querySelector('[data-jlms-course-progress-percent]');
+      if (value) value.textContent = shown;
+      // Preserve marked-up legacy labels; change only the suffix of a plain label.
+      else if (label?.childElementCount === 0) {
+        label.textContent = label.textContent.replace(/\d{1,3}%\s*$/, shown);
+      }
+    }
+    const lesson = Number(this.config.lesson);
+    const completed = this.config.labels?.lesson_completed;
+    if (result.lesson_completed === true && Number.isSafeInteger(lesson) && lesson > 0 && completed) {
+      const state = document.querySelector?.(`[data-jlms-lesson-state="${lesson}"]`);
+      if (state) {
+        state.textContent = completed;
+        const display = state.closest('[data-jlms-state-display]');
+        if (display) display.dataset.jlmsStateDisplay = 'success';
+      }
+    }
   }
   scheduleRenew(delay) {
     clearTimeout(this.renewTimer);
