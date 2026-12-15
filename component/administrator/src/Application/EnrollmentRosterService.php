@@ -21,7 +21,7 @@ final class EnrollmentRosterService
         if ($courseId < 1) {
             throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
         }
-        $q = $this->db->createQuery()->select('id, title')->from('#__jlms_courses')
+        $q = $this->db->createQuery()->select('id, title, admissions_open')->from('#__jlms_courses')
             ->where('id = :course')->bind(':course', $courseId, ParameterType::INTEGER);
         $course =
             $this->db->setQuery($q)->loadObject() ?: throw new \RuntimeException('COM_JLMS_RESOURCE_NOT_FOUND', 404);

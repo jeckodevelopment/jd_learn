@@ -1,3 +1,7 @@
+## 0.74.57-dev — Approvazioni con ammissioni chiuse
+
+- Il registro conserva le richieste pendenti e non propone l’approvazione a corso chiuso alle nuove ammissioni. Una conferma rimasta aperta ritorna al registro senza acquisire l’iscrizione (#1634).
+
 ## 0.74.56-dev — Titolo browser delle preferenze personali
 
 - Le preferenze usano il titolo della scheda della voce di menu Joomla senza modificare l’intestazione della pagina. Se il titolo browser manca, resta il fallback all’intestazione (#1609).

@@ -101,9 +101,12 @@ final class EnrollmentApprovalService
                 throw new \RuntimeException('COM_JLMS_RESOURCE_NOT_FOUND', 404);
             }
             if ($decision === 'approved') {
+                if ((int) $course->admissions_open !== 1) {
+                    throw new \RuntimeException('COM_JLMS_COURSE_ADMISSIONS_CLOSED', 409);
+                }
                 if (
                     $course->enrollment_mode !== 'approval' || (int) $course->state !== 1
-                    || (int) $course->admissions_open !== 1 || (int) $course->current_version_id !==
+                    || (int) $course->current_version_id !==
                          (int) $edition->course_version_id
                     || $edition->status !== 'open'
                 ) {
