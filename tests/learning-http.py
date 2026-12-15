@@ -334,10 +334,18 @@ try:
     expected_url, _ = request(guest, course)
     expect(final_url == expected_url, 'Default classroom logout returns to the guest-visible course sheet')
    else:
-    expected_url, _ = request(guest, '/index.php?Itemid=' + str(settings['home']))
-    expect(final_url == expected_url, 'Configured return or unavailable course leads to the public home page')
+    expect(re.search(r'<body[^>]*\bitemid-' + str(settings['home']) + r'\b', final_body),
+           'Configured return or unavailable course leads to Joomla’s public home menu item')
+    if mode == 'logout-restricted':
+     expect(destination == base + '/', 'A guest-hidden course uses the site root as its return')
    request(logout_client, classroom_url, expected=401)
    login(logout_client, 'cilearnerhttp')
+   _, resumed_body = request(logout_client, classroom_url)
+   pattern = r'<progress id="jlms-progress-meter"[^>]*\bvalue="([0-9]+)"'
+   before_meter = re.search(pattern, active_body)
+   after_meter = re.search(pattern, resumed_body)
+   expect(before_meter and after_meter and before_meter[1] == after_meter[1],
+          'The same learner keeps the recorded progress after logging back in')
   settings = approval_fixture('logout-default')
   ordinary_url, ordinary_body = request(logout_client, course)
   ordinary_form = next(form for form in Page(ordinary_body).forms if form['id'] == f"login-form-{settings['module']}")
