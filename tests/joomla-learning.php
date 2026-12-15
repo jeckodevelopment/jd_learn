@@ -16,6 +16,7 @@ if (!$root || getenv("JLMS_TEST_DISPOSABLE") !== "1") {
 // rewriting extension settings concurrently can deadlock before the test barrier.
 $nonFixtureModes = [
     'retained', 'worker', 'start-worker', 'close-admissions', 'reopen-admissions',
+    'logout-default', 'logout-configured', 'logout-restricted', 'logout-cleanup',
     'suspend-delivery', 'restore-delivery', 'set-approval-course-mode', 'inspect-approval', 'reject-approval',
 ];
 if (!in_array($argv[2] ?? '', $nonFixtureModes, true)) {
@@ -79,6 +80,49 @@ $component = $app->bootComponent("com_jlms");
 $factory = $component->getMVCFactory();
 
 $learning = $component->getLearningService();
+$logoutMode = $argv[2] ?? '';
+if (in_array($logoutMode, ['logout-default', 'logout-configured', 'logout-restricted', 'logout-cleanup'], true)) {
+    $fixture = json_decode(
+        file_get_contents(dirname($root) . '/learning-fixture.json'),
+        true,
+        flags: JSON_THROW_ON_ERROR
+    );
+    $courseId = (int) $fixture['course_id'];
+    $home = (int) $db->setQuery('SELECT id FROM #__menu WHERE home = 1 AND client_id = 0')->loadResult();
+    $title = $db->quote('JD Learn CI logout');
+    $moduleId = (int) $db->setQuery('SELECT id FROM #__modules WHERE title = ' . $title)->loadResult();
+    if ($moduleId > 0) {
+        $db->setQuery('DELETE FROM #__modules_menu WHERE moduleid = ' . $moduleId)->execute();
+        $db->setQuery('DELETE FROM #__modules WHERE id = ' . $moduleId)->execute();
+    }
+    $courseUpdate = (object) [
+        'id' => $courseId,
+        'catalog_access' => $logoutMode === 'logout-restricted' ? 2 : 1,
+    ];
+    $db->updateObject('#__jlms_courses', $courseUpdate, 'id');
+    if ($logoutMode !== 'logout-cleanup') {
+        $module = (object) [
+            'id' => 0,
+            'title' => 'JD Learn CI logout',
+            'note' => '',
+            'content' => '',
+            'position' => 'sidebar-right',
+            'published' => 1,
+            'module' => 'mod_login',
+            'access' => 2,
+            'showtitle' => 0,
+            'params' => json_encode(['logout' => $logoutMode === 'logout-configured' ? $home : 0]),
+            'client_id' => 0,
+            'language' => '*',
+        ];
+        $db->insertObject('#__modules', $module, 'id');
+        $menuAssignment = (object) ['moduleid' => (int) $module->id, 'menuid' => 0];
+        $db->insertObject('#__modules_menu', $menuAssignment);
+    }
+    echo json_encode(['home' => $home, 'module' => (int) ($module->id ?? 0)], JSON_THROW_ON_ERROR);
+    exit;
+}
+
 if (in_array($argv[2] ?? '', ['suspend-delivery', 'restore-delivery'], true)) {
     $fixture = json_decode(
         file_get_contents(dirname($root) . '/learning-fixture.json'),

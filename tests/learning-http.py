@@ -7,6 +7,7 @@ from urllib.error import HTTPError
 from urllib.parse import urljoin,urlencode
 from http.cookiejar import CookieJar
 import json,subprocess,sys,os,time,re
+from base64 import b64decode
 root=Path(sys.argv[1]).resolve()
 if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable Joomla site required')
 fixture=json.loads((root.parent/'learning-fixture.json').read_text())
@@ -312,6 +313,47 @@ try:
          'past rejection is not rendered as a block after switching to auto')
  finally:
   approval_fixture('set-approval-course-mode', 'approval')
+ # #1639: ordinary native logout submissions retain Joomla's session handling.
+ logout_client = client()
+ login(logout_client, 'cilearnerhttp')
+ try:
+  for mode in ('logout-default', 'logout-configured', 'logout-restricted'):
+   settings = approval_fixture(mode)
+   active_url, active_body = request(logout_client, classroom_url)
+   page = Page(active_body)
+   logout_form = next(form for form in page.forms if form['id'] == f"login-form-{settings['module']}")
+   fields = logout_form['fields']
+   expect(fields['task'] == 'user.logout', 'The native Joomla logout task remains unchanged')
+   destination = b64decode(fields['return']).decode()
+   if mode == 'logout-configured':
+    expect(destination == f"index.php?Itemid={settings['home']}", 'An explicit Joomla return remains unchanged')
+   _, final_body = request(logout_client, urljoin(urljoin(active_url, page.base or ''), logout_form['action']), fields)
+   expect('id="jlms-classroom"' not in final_body and 'LEARNING_PRIVATE_BODY_' not in final_body,
+          'Native logout lands outside the classroom without returning lesson content')
+   if mode == 'logout-default':
+    course_id = fixture['course_id']
+    public_course = re.search(r'<article id="jlms-course"[^>]*data-course-id="' + str(course_id) + '"', final_body)
+    expect(public_course, 'Default classroom logout returns to the guest-visible sheet for the same course')
+   else:
+    expect(re.search(r'<body[^>]*\bitemid-' + str(settings['home']) + r'\b', final_body),
+           'Configured return or unavailable course leads to Joomla’s public home menu item')
+    if mode == 'logout-restricted':
+     expect(destination == base + '/', 'A guest-hidden course uses the site root as its return')
+   request(logout_client, classroom_url, expected=401)
+   login(logout_client, 'cilearnerhttp')
+   _, resumed_body = request(logout_client, classroom_url)
+   pattern = r'<progress id="jlms-progress-meter"[^>]*\bvalue="([0-9]+)"'
+   before_meter = re.search(pattern, active_body)
+   after_meter = re.search(pattern, resumed_body)
+   expect(before_meter and after_meter and before_meter[1] == after_meter[1],
+          'The same learner keeps the recorded progress after logging back in')
+  settings = approval_fixture('logout-default')
+  ordinary_url, ordinary_body = request(logout_client, course)
+  ordinary_form = next(form for form in Page(ordinary_body).forms if form['id'] == f"login-form-{settings['module']}")
+  expect(b64decode(ordinary_form['fields']['return']).decode() == ordinary_url,
+         'Logout away from the classroom keeps the original module return')
+ finally:
+  approval_fixture('logout-cleanup')
  print(json.dumps({'learning_http_checks':checks,'status':'passed','group_revocation_same_session':'passed','ownership':'passed','csrf':'passed'}))
 except Exception:
  log.flush();log.seek(0);print(log.read()[-6000:],file=sys.stderr);raise

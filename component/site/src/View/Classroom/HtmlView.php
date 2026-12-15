@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Site\View\Classroom;
 
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Jlms\Component\Jlms\Site\Helper\ClassroomLogout;
 use Jlms\Component\Jlms\Site\Helper\PublicContentPreparation;
 
 final class HtmlView extends BaseHtmlView
@@ -77,6 +78,7 @@ final class HtmlView extends BaseHtmlView
                 $app->getInput()->getInt('course_material_page', 0),
                 $app->getInput()->getInt('lesson_material_page', 0)
             );
+        ClassroomLogout::register($app, (int) $this->item['course_id']);
         $this->mutationKey = bin2hex(random_bytes(16));
         $this->getDocument()->setTitle($this->item['title']);
         $this->getDocument()->setMetaData('robots', 'noindex, nofollow');

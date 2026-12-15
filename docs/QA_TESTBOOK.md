@@ -47,7 +47,7 @@ Stato: In attesa. AC-61/80: con ACL distinte, variare globali e override email/a
 ### CFG-03 — logout nativo da una pagina riservata
 
 1. In Joomla configura un catalogo JD Learn su una voce **Public** e **My courses** su una voce con accesso **Registered**. Mostra il modulo frontend nativo **Login** su entrambe le destinazioni di partenza e apri un’aula con un discente sintetico iscritto.
-2. Con **Logout Redirection Page** (*Pagina di reindirizzamento dopo uscita*) vuota, effettua **Log out** separatamente dall’aula e da **My courses**, rientrando fra i due tentativi. Joomla mantiene la URL corrente; la sessione deve terminare e la lezione e i progressi non devono comparire. Il rifiuto può presentarsi come 401 dell’aula o 404 del menu riservato. Questo è il comportamento nativo, non un redirect riuscito.
+2. Lascia vuota **Logout Redirection Page** (*Pagina di reindirizzamento dopo uscita*). Da un’aula con scheda pubblica, **Log out** deve aprire la scheda come ospite; se la scheda è riservata, deve aprire la home. Da **My courses** resta il comportamento Joomla. Riapri direttamente il vecchio URL dell’aula: l’ospite è bloccato.
 3. Imposta nel modulo la voce pubblica del catalogo come destinazione. Ripeti entrambi i logout: la sessione termina e si apre il catalogo come ospite, senza 401/404. Riaprendo direttamente ciascun URL riservato, l’ospite continua a non vedere la lezione o il progresso. Rientra come lo stesso discente e verifica che la percentuale resti invariata. Ripristina la configurazione iniziale a fine prova.
 
 ## CFG-04 — manuale distribuito e ripristino (PR #1294)
