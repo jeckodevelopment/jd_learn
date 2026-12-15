@@ -9908,6 +9908,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_ACCESS_MATERIALS.md",
       "evidence_note": "Tre TXT sintetici byte-identici. Ospite scarica solo l’anteprima; l’iscritto scarica il materiale di lezione dopo il prerequisito, senza cambiare assegnazioni. Alcuni percorsi negativi, cutoff e ambienti restano da verificare."
+    },
+    {
+      "id": "QA-UI-07467-PM-OVERRIDE-BOUNDARY-FULL",
+      "requirement_ids": [
+        "UI-05"
+      ],
+      "title": "UI-05: override Joomla, autorizzazioni e confine iframe cross-origin",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_OVERRIDES_PREFLIGHT.md",
+      "evidence_note": "Stessa aula nativa e override: contenitore 671→544 px, stessa origine del provider, controllo e nome accessibile. Consenso non concesso senza iframe; ACL Special restituisce 403 anche con override. Collegata conservazione dopo upgrade."
+    },
+    {
+      "id": "QA-AUT-07467-PM-PREFLIGHT-CONSULTATION",
+      "requirement_ids": [
+        "AUT-03"
+      ],
+      "title": "Preflight: giorno zero, documento mancante e consultazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_OVERRIDES_PREFLIGHT.md",
+      "evidence_note": "Bloccata pubblicazione senza obbligatorie e con unica obbligatoria al giorno 1; documento mancante nominato dalla validazione finale. Consultazione pubblicabile e senza tracking dopo rimozione dipendenza: il mancato avviso iniziale è #1736."
     }
   ]
 }

@@ -1,0 +1,27 @@
+# UI-05 e AUT-03 — override, iframe e validazione del programma
+
+15 dicembre 2026, installazione isolata Joomla 6.2.2, Atum/Cassiopeia, template QA alternativo, PHP 8.4.28 x86_64, MariaDB 11.4.12, Chromium. Candidata 0.74.67-dev dal commit `3aed6a3cfa9524e987c478e601bdd0c70b7bca10` (#1703); ZIP SHA-256 `cb648d7431abe4261191f2b018b906a424a9641de55a9e112c1392f481f2d983`. Dati sintetici; Send Mail No, nessuna modifica al core, alla produzione o al feed.
+
+## UI-05 — confini dell'override e dell'iframe, AC-21/32
+
+- Verificato il contratto della [guida frontend](FRONTEND_CSS.md). I [verbali degli override e token](QA_EVIDENCE_0.74.67_2026-12-15_TOKENS_AND_OVERRIDES.md) e di [reinstallazione e upgrade](QA_EVIDENCE_0.74.67_2026-12-15_NATIVE_REINSTALL_AND_LOCALE.md) documentano viste native, fallback dei partial, CSS indipendente e persistenza degli override di sito e amministrazione su pacchetto aggiornato. In precedenza l'installazione in place ha preservato marcatori, radici DOM, lingua, progresso e percorsi.
+- Nel laboratorio corrente, installato il template di prova `tpl_jdqa_contract` 1.0.1 (SHA-256 `16ba9c193d54350b4e7da0085f26f1a3b477c74a2f27f39b0bac3e2e0978073d`), con override nativi distinti di **course/default** e **classroom/default**: marcatori senza comportamento didattico e foglio CSS del solo template. Assegnato soltanto al menu Catalogo, senza toccare file del componente.
+- Stessa aula, stesso iscritto, stessa lezione video: Cassiopeia ha radice DOM del componente, nessun marcatore e contenitore player largo 671 CSS px nel campione. Con l'override, un solo marcatore, stessa radice, contenitore largo 544 px. L'iframe resta sulla stessa origine del provider `https://www.youtube-nocookie.com`, stesso nome accessibile, controlli nativi del provider presenti. Nessun comando di completamento manuale compare in nessun tema per la lezione tracciata. Non si presume controllo dei componenti interni dell'iframe mediante CSS del sito.
+- Con lo stesso override e **Site consent integration**, senza consenso il sito conserva il contenitore e mostra “Video consent is required” senza iframe. Il profilo Registered è al 33%; impostando temporaneamente il livello dell'aula a Special, lo stesso URL aula restituisce 403 e non mostra né player né progresso. Nessun override ha cambiato l'autorizzazione.
+- Ripristinati Registered, policy video Blocked, plugin YouTube e SDK disabilitati, corso video non pubblicato e template alternativo non assegnato. Nessun dato di fruizione video attribuito dal collaudo del wrapper.
+
+**Esito:** UI-05 superato per contratto di layout e personalizzazione nativa senza modifica delle autorizzazioni (template standard e matrice QA alternativa). Non è certificazione di player, CSS dei controlli cross-origin, compatibilità di ogni tema terzo o completa matrice di viewport JOO-02/UI-27.
+
+## AUT-03 — confronti tra preflight e pubblicazione
+
+- In una bozza con prima lezione facoltativa al giorno 0 e unica obbligatoria al giorno 1, **Preliminary checks** e la validazione finale mostrano “At least one required lesson must release on day 0 so a student can start the course”. Resta Draft. Se entrambe sono facoltative in Learning with completion, la checklist mostra “Add at least one required lesson” e il server non pubblica.
+- Aggiunta a quel solo programma una lezione documento obbligatoria senza file Ready. La checklist segnala documento mancante. Il tentativo finale nomina “QA documento mancante” e richiede un documento privato pronto, senza pubblicare. Rimossa soltanto quella lezione sintetica tramite conferma di cancellazione della bozza.
+- **Consultation only**, entrambe le lezioni facoltative: con una dipendenza didattica esplicita, il preflight non avverte, il comando finale risponde “Check the submitted values.” e lo stato resta Draft. Rimossa la sola dipendenza con il controllo Joomla, la bozza si pubblica; il discente può leggere, senza barra percentuale né comando di completamento. Tracciato [#1736](https://github.com/jeckodevelopment/jd_learn/issues/1736).
+- Nella [prova delle soglie](QA_EVIDENCE_0.74.67_2026-12-15_PM_CONFIGURATION_PRECEDENCE.md), preflight rifiuta SDK non configurato e durata non stabilita; dopo configurazione distingue l'avvertenza sul transcript locale dall'impossibilità di accertare i sottotitoli remoti. Non attribuita prova di tutti i provider.
+
+**Esito:** parziale per AUT-03; rifiuti effettivi preservati, ma discrepanza di preflight su consultazione e prerequisiti da correggere, oltre agli altri casi previsti.
+
+### Supplemento: validazione quiz
+
+- Nel quiz nuovo, un pool vuoto lascia la selezione obbligatoria da compilare. Con una sola revisione valida, **Practice (optional)** e **Required lesson: Yes** restano selezionabili; il salvataggio è rifiutato con pagina Joomla 422 “Invalid quiz, question pool or assessment settings.”. Nessuna lezione con il titolo del tentativo viene persistita: [#1737](https://github.com/jeckodevelopment/jd_learn/issues/1737).
+- Con **Required lesson: No** la stessa domanda permette di salvare il quiz opzionale nella V2 Draft del corso Consultation. Il preflight spiega “Quizzes are unavailable in a consultation-only course.”; alla conferma finale il messaggio è “Check the submitted values.” e V2 resta Draft, senza incidere sulla V1 pubblicata. Ulteriore riscontro della mancata specificità del messaggio finale in [#1736](https://github.com/jeckodevelopment/jd_learn/issues/1736).
