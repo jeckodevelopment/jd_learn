@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 71.37,
+    "manual_acceptance_coverage_percent": 71.79,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 167,
-      "requirements_not_run": 67,
+      "requirements_with_recorded_result": 168,
+      "requirements_not_run": 66,
       "requirements_partial": 75,
-      "requirements_passed": 92,
+      "requirements_passed": 93,
       "requirements_failed": 0,
-      "coverage_percent": 71.37,
-      "fully_accepted_percent": 39.32
+      "coverage_percent": 71.79,
+      "fully_accepted_percent": 39.74
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1716,6 +1716,22 @@
         "assigned_version",
         "protected_deletion",
         "full_lifecycle"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "JOO-04": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_SCHEDULER_AND_BUNDLE.md",
+      "evidence_case": "QA-JOO-07467-PM-SCHEDULER-HEALTH",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "scheduler",
+        "health"
       ],
       "build": {
         "version": "0.74.67-dev",

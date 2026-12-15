@@ -9998,6 +9998,96 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_MATERIAL_LIFECYCLE.md",
       "evidence_note": "Oltre ai precedenti PDF: asset allegati, file fisici, versioni e associazioni storiche conservati per .52→.67 e ripristino. Nessuna attestazione sulla procedura dell’hosting."
+    },
+    {
+      "id": "QA-JOO-07467-PM-SCHEDULER-HEALTH",
+      "requirement_ids": [
+        "JOO-04"
+      ],
+      "title": "Stati nativi dei quattro tipi Scheduler e diagnostica Joomla bilingue",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_SCHEDULER_AND_BUNDLE.md",
+      "evidence_note": "Installazione pulita, quattro tipi, task email Disabled/Never; quiz e attestati manuali con exit 0; duplicati rimossi dal conteggio dopo cestinamento; pulizia pianificata con attesa, ultima/prossima esecuzione e uscita 0; diagnosi in due lingue. Non è una prova SMTP o cron del provider. Su questa candidata misurato anche Overdue mentre il runner è fermo; il gate didattico scade e conserva lo storico senza dipendere dai task. Collegato fallimento/recupero reale su build precedente."
+    },
+    {
+      "id": "QA-STU-07467-PM-RESUME-IT-EN",
+      "requirement_ids": [
+        "STU-01"
+      ],
+      "title": "Ripresa dalla prossima lezione e blocco di sospensione in italiano",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_SCHEDULER_AND_BUNDLE.md",
+      "evidence_note": "Stesso secondo contenuto e 50% con Resume/Riprendi; sospensione con istruzione italiana e assenza di Riprendi, riattivazione con 50% intatto. V4 storica separata dalla scadenza editoriale; V5 bloccata alla fine della finestra con istruzione e 403, 50% invariato."
+    },
+    {
+      "id": "QA-PRI-07467-PM-JOOMLA-CAPABILITIES",
+      "requirement_ids": [
+        "PRI-02"
+      ],
+      "title": "Registrazione nel componente Privacy e richieste bloccate senza posta",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_SCHEDULER_AND_BUNDLE.md",
+      "evidence_note": "JD Learn appare in Capabilities solo col plugin Privacy attivo, stato iniziale ripristinato. Joomla non consente creazione richieste con invio disabilitato. Non eseguiti export/rimozione/replay."
+    },
+    {
+      "id": "QA-DOC-07467-PM-ADMIN-MANUAL-SCREEN-MATCH",
+      "requirement_ids": [
+        "DOC-02"
+      ],
+      "title": "Confronto del manuale installato con le schermate amministrative",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_SCHEDULER_AND_BUNDLE.md",
+      "evidence_note": "Editor, programma, revisione, registro, modelli e coda, attestati e diagnostica confrontati con le azioni Joomla. Non estende DOC-05 al confronto operativo di tutte le viste e ambienti."
+    },
+    {
+      "id": "QA-UI-07467-PM-DOM-BUNDLE-OFFLINE",
+      "requirement_ids": [
+        "UI-07"
+      ],
+      "title": "Archivio guide: tre riferimenti relativi alla mappa frontend non disponibili",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_SCHEDULER_AND_BUNDLE.md",
+      "evidence_note": "BUNDLE di documentazione generato localmente senza pubblicazione. FRONTEND_CSS presente, mancano inventario, mappa JSON e guida di contratto. Rilievo #1740, accettazione non promossa."
     }
   ]
 }
