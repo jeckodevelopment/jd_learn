@@ -10424,6 +10424,80 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_BILINGUAL_ACCESS_PRECEDENCE.md",
       "evidence_note": "Catalogo, categorie, percorsi e dettaglio: nessuno scorrimento orizzontale a circa 1.350 px. Apply ed Enroll and start con colori risolti bianco su #112855 e altezza 45 px; immagine reale nel catalogo con attributi alt e lazy. Campione, non audit visivo totale."
+    },
+    {
+      "id": "QA-MAIL-07467-PM-PREFERENCES-15X6-FULL",
+      "requirement_ids": [
+        "MAIL-05"
+      ],
+      "title": "Comandi globali e override per corso: matrice 15 eventi × 6 combinazioni",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_OPERATIONAL_MAIL_PREFERENCES.md",
+      "evidence_note": "Su Joomla nativo, Options mostra 15 comandi globali; salvati e riaperti 15 override di una bozza nei tre stati, poi ripristinati. Sul clone Joomla persistono e si risolvono 90 combinazioni del modello del corso, 15 eventi × 2 globali × 3 override, senza invii, nuovi consensi o accodamenti. SMTP, Scheduler, recapito e annunci con consenso sono distinti."
+    },
+    {
+      "id": "QA-UI-07467-PM-ANONYMOUS-ONEUSE-CONSENT-REVOCATION",
+      "requirement_ids": [
+        "UI-25",
+        "MAIL-11"
+      ],
+      "title": "Conferma anonima, conferma di revoca una sola volta e ritorno senza token",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_OPERATIONAL_MAIL_PREFERENCES.md",
+      "evidence_note": "Clone Joomla con consenso sintetico confermato predisposto senza messaggi. Il servizio genera il link; GET due volte non altera il consenso. Il form Joomla POST nativo lo revoca, esito positivo senza token in destinazione. Riutilizzandolo mostra link non valido e ritorno ai corsi. Nessun mutamento alle iscrizioni o alla coda. Non provati template e viewport per l’esito positivo, opt-in SMTP o campagne reali."
+    },
+    {
+      "id": "QA-CORE-07467-PM-WORKFLOW-OBSERVER-ROLES-FULL",
+      "requirement_ids": [
+        "CORE-23"
+      ],
+      "title": "Subscriber Joomla indipendente, sei azioni e separazione dagli ACL",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_WORKFLOW_OBSERVER.md",
+      "evidence_note": "Plugin system sintetico indipendente, installato e rimosso; osservati review, return, publish, unpublish, archive e restore con esattamente cinque campi scalari. Anteprima senza evento. Su clone Joomla l’editor senza Edit State riceve diniego e non cambia stato, versione, edizione, workflow o eventi; amministratore committa e il listener legge il dato già persistito. Registry provider completato con prova preesistente, non riproduzione di video."
+    },
+    {
+      "id": "QA-SCR-07467-PM-DIAGNOSTICS-ROLE-GATES-PASSIVE",
+      "requirement_ids": [
+        "SCR-16",
+        "PERF-11"
+      ],
+      "title": "Diagnostica nativa per ruoli e assenza di effetti collaterali",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_OPERATIONAL_MAIL_PREFERENCES.md",
+      "evidence_note": "Su clone Joomla, amministratore e Manager con o senza audit mail e gestione certificati vedono rispettivamente le sezioni consentite. Storage materiali e Scheduler disponibili al Manager; nessun percorso privato, socket o riferimento fittizio Stream nel pannello. Quattro letture non mutano corsi, edizioni, coda, job, attività Scheduler o gruppi. Non provati SMTP/provider/cron reali e fallimenti di worker in hosting."
     }
   ]
 }
