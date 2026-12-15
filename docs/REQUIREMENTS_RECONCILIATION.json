@@ -15,8 +15,8 @@
       "Fase 2": 35
     },
     "Accettazione Joomla": {
-      "Superata": 87,
-      "Parziale": 84,
+      "Superata": 88,
+      "Parziale": 83,
       "Non eseguita": 98
     },
     "Verifica automatica": {
@@ -31,11 +31,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 167,
       "requirements_not_run": 67,
-      "requirements_partial": 80,
-      "requirements_passed": 87,
+      "requirements_partial": 79,
+      "requirements_passed": 88,
       "requirements_failed": 0,
       "coverage_percent": 71.37,
-      "fully_accepted_percent": 37.18
+      "fully_accepted_percent": 37.61
     },
     "macroareas": [
       {
@@ -177,7 +177,7 @@
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 8,
         "manual_acceptance_coverage_percent": 80.0,
-        "manual_fully_accepted_percent": 20.0,
+        "manual_fully_accepted_percent": 26.67,
         "missing_criteria": 5,
         "unverifiable_criteria": 3,
         "unassessed_criteria": 0

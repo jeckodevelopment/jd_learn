@@ -9710,6 +9710,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_MAIL_AND_SAFE_CONFIGURATION.md",
       "evidence_note": "Aula 100% prima, 404 senza livello, form mostra Public senza essere salvato; Registered esplicitamente ripristinato e 100% invariato. #1726."
+    },
+    {
+      "id": "QA-DOC-07467-PM-FIRST-START-UPGRADE-FULL",
+      "requirement_ids": [
+        "DOC-01"
+      ],
+      "title": "DOC-01: guide IT/EN, nuova installazione, primo avvio, upgrade e ripristino",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_FIRST_START.md",
+      "evidence_note": "Guide IT/EN nel pacchetto identiche alla sorgente. Joomla 6.2.2 pulito, due menu e due account sintetici, corso testuale 100% persistente; guest 401 e Registered non iscritto 404. Collegati upgrade nativi .52→.67 e .66→.67, cold restore con dati e PDF, senza release/feed/SMTP."
     }
   ]
 }
