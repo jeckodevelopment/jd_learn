@@ -1,0 +1,24 @@
+# Candidata 0.74.67-dev · finestre dei materiali e categorie di percorso
+
+15 dicembre 2026 · Joomla 6.2.2, Atum/Cassiopeia, istanza di laboratorio. [Origine e checksum del pacchetto](QA_EVIDENCE_0.74.67_2026-12-15_INSTALL_LOGOUT_LIFECYCLE.md). Dati sintetici; niente email, feed, produzione o modifiche al core Joomla.
+
+## Categorie percorsi — CORE-01, esito parziale
+
+- In **JD Learn → Pathway categories** si apre il gestore categorie nativo. Creati due figli **QA Percorsi sotto A** e **QA Percorsi sotto B** della categoria sintetica 10; ID 13 e 14. La lista nativa li mostra indentati e il form del percorso li propone entrambi con l'indicatore di gerarchia.
+- Ordinamento nativo ascendente. Trascinato B davanti ad A nel backend: l'ordine rimane B/A dopo ricarica. Ripristinato A/B con la stessa azione e verificati ID e gerarchia invariati.
+- Spostato nella sola categoria A il percorso sintetico pubblicato. Il percorso mantiene lo stesso ID, due collegamenti ai corsi nelle posizioni 0 e 1, stato e visibilità; la scheda reale mostra gli stessi due corsi in quell'ordine senza iscrizioni introdotte.
+- Reso temporaneamente **Special** il genitore, con figlia e percorso ancora **Public**. Il discente solo Registered riceve **404** dalla scheda che aveva già aperto; riportando il genitore a Public la scheda ritorna. Percorso riportato sul padre; sequenza e record invariati. Non costituisce prova delle categorie tecniche storiche in upgrade, del multilingua o dei ruoli delegati.
+
+## Banca domande e ricerca docenti — riscontri supplementari
+
+- Da **Question bank → Categories** creata la sottocategoria nativa **QA Banca ramo figlio** (ID 15 sotto 12). La domanda di prova è stata spostata dal padre alla figlia; la banca mostra il nuovo ramo e la nuova revisione, non una seconda domanda. Il conteggio **1** nella categoria apre la banca con il ramo selezionato e la sola domanda, ricollaudo di #1675. Riportata al padre. Non inferito l'esito di un nuovo tentativo o di un quiz storico.
+- In **Teachers**, la ricerca per il nome della persona filtra i docenti, mentre il titolo di un corso non restituisce il docente. L'etichetta inglese del campo è tuttavia **Search courses**. Tracciato [#1743](https://github.com/jeckodevelopment/jd_learn/issues/1743); filtro ripristinato. Nessun cambiamento a profili o template.
+
+## Materiali — confronto prima e dopo il termine della lezione
+
+- Su copia sintetica pubblicata, quattro lezioni e consegna PHP temporaneamente abilitata. Impostato **Available until 15:53 UTC** solo sulla quarta lezione; nessuna scadenza per il materiale generale o per l'iscrizione. Tutti i 15 eventi email del corso erano esplicitamente **No**. Il discente ha completato le tre lezioni precedenti realmente da frontend e raggiunto il **75%**, verificato anche nel registro.
+- Prima della scadenza il link realmente mostrato dall'aula scarica l'allegato di lezione di 77 byte, SHA-256 `74315531a76c4e7e61fdd74f0deb499aa541ad7c17cf3401cca97fcdb7c8f259`. Il TXT generale di 65 byte scaricato dalla stessa aula ha SHA-256 `bdec1ee125a96c04e68c7e3bad512624ccabaabf8b723ad085acf7b3cf87ddef`. Entrambi sono copie dei file sintetici conosciuti, non allegati reali.
+- Dopo le 15:53 UTC, il discente resta nella stessa sessione e riusa il link esatto lasciato aperto prima del termine: **403 · This lesson is no longer available**. La nuova apertura del programma mostra la lezione indisponibile. Da una lezione non scaduta, lo stesso discente scarica ancora il materiale generale: stesso SHA-256 prima e dopo. Registro della stessa iscrizione: **Active · 75%**, nessun nuovo completamento.
+- Da ospite la scheda mostra soltanto il file esplicitamente autorizzato, di 55 byte (SHA-256 `0fd5d4230ad9475a69fc6f85a1e61cc7788fc697a25272b861d9ba44bf648dc4`); il precedente link normale per il materiale privato dà **401**. Secondo discente sintetico, autenticato ma non iscritto a questa copia: nella scheda rimane **Enroll and start**, nessun allegato privato; dal medesimo link di download ottiene **404**. La consegna PHP era attiva durante le prove; riportata al valore originale **No**. Task email mai eseguito e outbox vuota.
+
+**Esito MAT-04: Superata** per i controlli applicativi del perimetro 1.0.0: proprietà e nuova valutazione su link normalmente esposti, anteprima soltanto esplicita, prerequisito e disponibilità di lezione distinguibili dal materiale generale. Completano la prova `QA-MAT-07418-PROTECTED-DELIVERY` (sospensione e ripristino), `QA-MAT-07452-EVENING-SAME-SESSION-REVOCATION` e `QA-MAT-07467-PM-EXPLICIT-PREVIEW-AND-PREREQ` (revoca/ripristino accesso, anteprima e prerequisito). Il collaudo non certifica Range, header, reverse proxy, storage e limiti di altri hosting; prestazioni/trasporto MAT-05, collaudo ISC-04 esteso e profili storage restano distinti.

@@ -10126,6 +10126,72 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_MODULE_IDS_AND_DRAFT.md",
       "evidence_note": "Corso, modulo e lezione copiati; riordino tastiera e fallback, spostamento, validazione finestre con valori mantenuti; cancellazione dopo aver sciolto prerequisito e allegato solo della copia. Versione sorgente intatta. Trascinamento non confermato; nessuna prova con JS disattivato o di ogni ruolo."
+    },
+    {
+      "id": "QA-MAT-07467-PM-TIMED-ATTACHMENT-ACL-FULL",
+      "requirement_ids": [
+        "MAT-04"
+      ],
+      "title": "Materiali generali e di lezione: ACL, anteprima e scadenza effettiva",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_TIMED_MATERIALS_AND_CATEGORIES.md",
+      "evidence_note": "Prima del termine download byte-identico dopo i prerequisiti; dopo il termine il medesimo link vale 403, materiale generale identico e 75% persistito. Ospite: anteprima esplicita e 401 privato; secondo Registered non iscritto 404 sul normale link. Nessuna prova Range o hosting."
+    },
+    {
+      "id": "QA-ISC-07467-PM-TIMED-LESSON",
+      "requirement_ids": "ISC-04",
+      "title": "Lezione scaduta nel programma e rinnovo delle verifiche del materiale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_TIMED_MATERIALS_AND_CATEGORIES.md",
+      "evidence_note": "La quarta lezione non è più disponibile al termine; corso, iscrizione e altre lezioni restano accessibili con il 75% conservato. Non copre ogni lingua e ruolo."
+    },
+    {
+      "id": "QA-CORE-07467-PM-PATHWAY-QUESTION-HIERARCHY",
+      "requirement_ids": "CORE-01",
+      "title": "Gerarchia nativa percorsi e banca domande",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_TIMED_MATERIALS_AND_CATEGORIES.md",
+      "evidence_note": "Due figlie native, riordino per trascinamento persistente e ripristinato, percorso riassegnato senza perdere i due passi. Padre Special nasconde la figlia per Registered; ripristino confermato. Conteggio della figlia domande apre la lista filtrata, #1675 ricollaudata."
+    },
+    {
+      "id": "QA-CORE-07467-PM-TEACHER-SEARCH-LABEL",
+      "requirement_ids": "CORE-20",
+      "title": "Etichetta inglese ricerca docenti incoerente",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_TIMED_MATERIALS_AND_CATEGORIES.md",
+      "evidence_note": "Il campo accessibile Search courses filtra per nome del docente. Rilievo #1743, ricerca non modificata; nessuna accettazione integrale."
     }
   ]
 }
