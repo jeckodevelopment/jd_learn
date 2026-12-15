@@ -1,0 +1,14 @@
+# Verbale Joomla: diagnostica di configurazione SCR-16
+
+- Data: 15 dicembre 2026. Joomla 6.2.2, Atum; build di prova JD Learn 0.74.67-dev da #1703, commit `3aed6a3cfa9524e987c478e601bdd0c70b7bca10`.
+- Ambiente di prova isolato; dati sintetici, posta globale disattivata. Il risultato integra il [verbale su ruoli e letture passive](QA_EVIDENCE_0.74.67_2026-12-15_PM_OPERATIONAL_MAIL_PREFERENCES.md) e le [prove locali di configurazione e redazione](QA_EVIDENCE_0.74.67_2026-12-15_PM_CATALOG_RECOVERY.md).
+
+| Criterio | Prova ed esito |
+|---|---|
+| `criterion_01` | L'amministratore apre la diagnostica. Un Manager sintetico accede a Home Dashboard di Joomla, senza la voce JD Learn; l'apertura normale della medesima pagina diagnostica dà 403. Il permesso effettivo del gruppo era Not Allowed (Inherited), senza modificare le regole del componente. Il verbale precedente copre anche il gestore delegato con accesso e le sezioni condizionate dai permessi. |
+| `criterion_02` | Su installazione pulita, quattro plugin video installati e disabilitati; il preflight mostra stati distinti per task e storage. Il task email è Disabled, Last execution: Never; gli altri task non configurati sono distinti. Verificati i modelli nativi presenti e le indicazioni su impostazioni globali. L'override di copertina della voce di catalogo e quello delle notifiche del corso producono due diagnosi indipendenti. Ripristinata l'ereditarietà della voce di menu. |
+| `criterion_03` | YouTube, Vimeo e HTML5 mostrano i prerequisiti locali. Cloudflare Stream, temporaneamente abilitato con dati di prova, mostra Not verified without a connection, non disponibilità del player. Verificati indicazioni e rimedi in EN e IT cambiando solo la lingua del profilo admin; ripristinato il valore predefinito e confermato `en-gb`. |
+| `criterion_04` | Un identificativo account, un dominio di prova e un riferimento fittizio a un segreto non compaiono nel DOM diagnostico. La pagina indica soltanto la validità formale e che il segreto non è stato ispezionato. Il verbale precedente copre anche l'assenza di percorsi privati/valori grezzi. |
+| `criterion_05` | Consulta diagnostica senza richieste a provider, pubblicazioni o assegnazioni di gruppo da parte della vista. Nel verbale precedente sono state verificate letture senza mutazione di corsi, edizioni, gruppi, job o coda; qui la coda email è vuota e il task di invio non è mai stato eseguito. Rimossi i tre valori fittizi, disattivato il playback del plugin e riportati tutti e quattro i plugin nello stato Disabled. |
+
+**Esito:** superata la diagnostica core SCR-16. Non è un collaudo di playback remoto/MP4, trasporto SMTP, cron/worker di hosting, proxy, log dell'hosting o dei flussi esterni AC-53/73/84. La chiave non tradotta nel rifiuto della configurazione Cloudflare rimane separata in #1746.

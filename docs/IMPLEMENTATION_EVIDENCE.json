@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 172,
       "requirements_not_run": 62,
-      "requirements_partial": 70,
-      "requirements_passed": 102,
+      "requirements_partial": 69,
+      "requirements_passed": 103,
       "requirements_failed": 0,
       "coverage_percent": 73.5,
-      "fully_accepted_percent": 43.59
+      "fully_accepted_percent": 44.02
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1884,6 +1884,25 @@
       "criteria": [
         "install_upgrade",
         "backup_restore"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "SCR-16": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_CONFIGURATION_DIAGNOSTICS.md",
+      "evidence_case": "QA-SCR-07467-EVENING-CONFIGURATION-DIAGNOSTICS-FULL",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05"
       ],
       "build": {
         "version": "0.74.67-dev",
