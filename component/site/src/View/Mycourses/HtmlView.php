@@ -15,12 +15,14 @@ final class HtmlView extends BaseHtmlView
     public $progressForm;
     public string $progressFilter = 'all';
     public array $readyCertificates = [];
+    public array $pendingAdmissions = [];
 
     public string $pageHeading = '';
 
     public function display($tpl = null)
     {
         $this->items = $this->get('Items');
+        $this->pendingAdmissions = $this->get('PendingAdmissions');
         $this->pagination = $this->get('Pagination');
         $this->progressForm = $this->getModel()->getProgressForm();
         $this->progressFilter = (string) $this->getModel()->getState('filter.progress', 'all');

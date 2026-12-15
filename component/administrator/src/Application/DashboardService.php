@@ -46,6 +46,41 @@ final class DashboardService
         return $q->order('e.last_activity_at DESC, e.id DESC');
     }
 
+    /** Upcoming decisions are not enrollments and grant neither progress nor lesson access. */
+    public function pendingAdmissions(User $identity, string $language): array
+    {
+        $actor = $this->learning->freshActor($identity);
+        $owner = (int) $actor->id;
+        $query = $this->db->createQuery()
+            ->select('e.course_id, MAX(r.id) AS latest_request')
+            ->from('#__jlms_enrollment_requests AS r')
+            ->innerJoin('#__jlms_editions AS e ON e.id = r.edition_id')
+            ->innerJoin('#__jlms_courses AS c ON c.id = e.course_id AND c.current_version_id = e.course_version_id')
+            ->where('r.user_id = :pendingOwner')
+            ->where("r.status = 'pending'")
+            ->bind(':pendingOwner', $owner, ParameterType::INTEGER)
+            ->group('e.course_id')
+            ->order('latest_request DESC');
+        $items = [];
+        $offset = 0;
+        do {
+            $batch = $this->db->setQuery($query, $offset, 50)->loadObjectList();
+            foreach ($batch as $row) {
+                try {
+                    $course = $this->catalog->course($actor, $language, (int) $row->course_id);
+                } catch (\RuntimeException $error) {
+                    if (!in_array($error->getCode(), [403, 404], true)) {
+                        throw $error;
+                    }
+                    continue;
+                }
+                $items[] = ['course_id' => (int) $course->id, 'title' => (string) $course->title];
+            }
+            $offset += count($batch);
+        } while (count($batch) === 50);
+        return $items;
+    }
+
     /**
      * Read-only, owner-scoped summary for the private learner landing page.
      * Counts cover the entire history, rather than the paginated My Courses list.

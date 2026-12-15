@@ -1,3 +1,7 @@
+## 0.74.59-dev — Richieste pendenti in I miei corsi
+
+- In Tutti i corsi, le richieste in attesa del discente compaiono separatamente con il link alla scheda ancora visibile. Non sono iscrizioni e non cambiano progressi, contatori o accesso all’aula (#1651).
+
 ## 0.74.58-dev — Selettori colonne distinti negli attestati
 
 - Le due tabelle degli attestati hanno identificatori distinti per i menu Joomla delle colonne e memorizzano le rispettive preferenze separatamente. Filtri, ordinamento e paginazione invariati (#1637).
