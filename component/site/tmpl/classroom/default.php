@@ -320,12 +320,15 @@ foreach ($item['outline'] as $entry) {
             <?php else : ?>
      <h3><?= Text::_('COM_JLMS_LESSON_MATERIALS') ?></h3>
             <?php endif; ?>
+            <?php if ($files['items'] && !$this->materialDeliveryEnabled) : ?>
+  <p class="jlms-material-delivery-disabled"><?= Text::_('COM_JLMS_CLASSROOM_MATERIAL_DELIVERY_DISABLED') ?></p>
+            <?php endif; ?>
             <?php foreach ($files['items'] as $file) : ?>
   <article id="jlms-material-<?= (int) $file->id ?>" class="jlms-material">
    <h4 class="jlms-material__title"><?= $this->escape($file->title) ?></h4>
      <p><?= $this->escape($file->description ?? '') ?></p>
    <p class="jlms-material__meta"><?= $this->escape($file->mime_type) ?> · <?= (int) $file->byte_size ?> B</p>
-                <?php if (in_array($file->mime_type, $inlineMimeTypes, true)) : ?>
+                <?php if ($this->materialDeliveryEnabled && in_array($file->mime_type, $inlineMimeTypes, true)) : ?>
                     <?php $inlineUrl = 'index.php?option=com_jlms&task=attachment.inline&format=raw&id='
                         . (int) $file->id . '&enrollment_id=' . (int) $item['enrollment_id']; ?>
     <a class="jlms-material__preview"
@@ -333,10 +336,12 @@ foreach ($item['outline'] as $entry) {
     rel="noopener"
     href="<?= Route::_($inlineUrl) ?>"><?= Text::_('COM_JLMS_VIEW_INLINE') ?></a>
                 <?php endif; ?>
+                <?php if ($this->materialDeliveryEnabled) : ?>
    <a class="jlms-material__action"
      href="<?= Route::_('index.php?option=com_jlms&task=attachment.download&format=raw&id=' .
         (int) $file->id . '&enrollment_id=' . (int) $item['enrollment_id']) ?>"><?=
           Text::_('COM_JLMS_DOWNLOAD') ?></a>
+                <?php endif; ?>
   </article>
             <?php endforeach; ?>
             <?php if (!$files['items']) :

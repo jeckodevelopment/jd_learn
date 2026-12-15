@@ -359,6 +359,10 @@ final class MailQueue
                         $invalidTemplate = true;
                         throw $invalid;
                     }
+                    if ($templateId === 'com_jlms.course.published') {
+                        // Also covers announcements queued before the optional HTML fragment existed.
+                        $data = MailTemplateContext::announcementDetails($data, $language);
+                    }
                     $unresolved = MailTemplatePlaceholderValidator::unresolved(
                         $templateId,
                         $data,

@@ -48,6 +48,25 @@ final class MailTemplateContext
         ]);
     }
 
+    /** Compose available details for the default announcement; keep individual custom-template tags. */
+    public static function announcementDetails(array $data, string $locale): array
+    {
+        $rows = [];
+        foreach ([
+            'COURSE_DURATION' => 'COM_JLMS_MAIL_COURSE_DETAILS_DURATION',
+            'COURSE_START_DATE' => 'COM_JLMS_MAIL_COURSE_DETAILS_START',
+            'CONTACT_EMAIL' => 'COM_JLMS_MAIL_COURSE_DETAILS_CONTACT',
+        ] as $tag => $label) {
+            $value = trim((string) ($data[$tag] ?? ''));
+            if ($value !== '') {
+                $text = MailTemplateLanguageFactory::text($label, $locale) . ': ' . $value;
+                $rows[] = htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            }
+        }
+        $data['COURSE_DETAILS_HTML'] = $rows === [] ? '' : '<p>' . implode('<br>', $rows) . '</p>';
+        return $data;
+    }
+
     private static function dateValue(mixed $value): string
     {
         if (!is_string($value)) {

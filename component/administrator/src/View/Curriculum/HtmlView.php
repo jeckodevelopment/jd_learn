@@ -135,6 +135,7 @@ final class HtmlView extends BaseHtmlView
                     \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')->get('material_scan_required', false),
                     $this->teachingRules ?? [],
                     $providerChecks,
+                    $this->outline['prerequisites'],
                 );
             }
         }

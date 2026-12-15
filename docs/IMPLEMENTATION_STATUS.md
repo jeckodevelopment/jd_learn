@@ -1,4 +1,4 @@
-**Versione sorgente corrente: 0.74.67-dev.**
+**Versione sorgente corrente: 0.74.69-dev.**
 
 **ISC-01/02 — Iscrizioni singole:** la scheda conserva lo stato della richiesta pendente in tutte le modalità; il pannello delle iscrizioni annullate mostra stato e storico in sola lettura. Regole di ammissione, transizioni e accettazione Joomla invariate.
 

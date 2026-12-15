@@ -137,7 +137,30 @@ try:
  unchecked_name=f'jform[options][{row_keys[1]}][correct]'
  blank_option=fields|{'jform[id]':'0','jform[kind]':'single','jform[prompt]':'<p>HTTP_EMPTY_CHECKBOX_QUESTION</p>',unchecked_name:''}
  _,b,_=request(admin,urljoin(u,form['action']),fields=blank_option);expect('HTTP_EMPTY_CHECKBOX_QUESTION'in b.decode(),'native single-choice form accepts Joomla empty unchecked checkbox value')
- request(admin,urljoin(u,form['action']),fields=fields|{unchecked_name:checkbox_value},expected=422)
+ invalid_answers=fields|{
+  'jform[id]':str(question_id), 'jform[revision]':edit_form['fields']['jform[revision]'],
+  'jform[language]':'fr-FR', 'jform[kind]':'multiple', 'jform[prompt]':'<p>HTTP_UNSAVED_QUESTION</p>',
+  checkbox_name:'', unchecked_name:'',
+  f'jform[options][{row_keys[0]}][label]':'Unsaved answer A',
+  f'jform[options][{row_keys[1]}][label]':'Unsaved answer B',
+ }
+ recovery_url,question_recovery,_=request(admin,urljoin(edit_url,edit_form['action']),fields=invalid_answers)
+ recovered_question=question_recovery.decode()
+ recovered_question_fields=next(x for x in Page(recovered_question).forms if x['id']=='adminForm')['fields']
+ expect('view=question' in recovery_url and f'id={question_id}' in recovery_url and
+        'Select at least one correct answer' in recovered_question and
+        all(marker in recovered_question for marker in ('HTTP_UNSAVED_QUESTION','Unsaved answer A','Unsaved answer B')),
+        'invalid answer selection returns to the same question with the warning and entered text')
+ expect(recovered_question_fields['jform[revision]']==edit_form['fields']['jform[revision]'] and
+        re.search(r'<option(?=[^>]*value="fr-FR")(?=[^>]*selected)[^>]*>',recovered_question) and
+        re.search(r'<option(?=[^>]*value="multiple")(?=[^>]*selected)[^>]*>',recovered_question),
+        'question recovery preserves its revision, language and type')
+ _,saved_question,_=request(admin,edit_url)
+ expect(b'HTTP_UNSAVED_QUESTION' not in saved_question and b'HTTP_PRIVATE_QUESTION_UPDATED' in saved_question,
+        'failed validation does not commit a new revision and recovered input is consumed once')
+ _,too_many_answers,_=request(admin,urljoin(u,form['action']),fields=fields|{unchecked_name:checkbox_value})
+ expect(b'Select at least one correct answer' in too_many_answers,
+        'true/false still rejects more than one correct answer')
  request(guest,'/index.php?option=com_jlms&view=questionbank',expected=404)
  _,public,_=request(guest,'/index.php?option=com_jlms&view=courses');expect(b'HTTP_PRIVATE_ANSWER_KEY'not in public and b'PRIVATE_QUIZ_PROMPT'not in public,'public catalog contains no bank content or grading data')
  _,login,_=request(guest,bank);expect(b'HTTP_PRIVATE_ANSWER_KEY'not in login and b'id="jlms-question-form"'not in login,'native backend sign-in protects question editing')
@@ -151,6 +174,17 @@ try:
  fields['jform[body]']='<p>HTTP <strong>quiz introduction</strong> content.</p>'
  request(admin,'/administrator/index.php?option=com_jlms&task=quiz.save',expected=405)
  bad={k:v for k,v in fields.items()if not re.fullmatch('[a-f0-9]{32}',k)};request(admin,urljoin(u,form['action']),fields=bad,expected=403)
+ mandatory_practice=fields|{'jform[assessment]':'practice','jform[title]':'HTTP unsaved practice quiz'}
+ practice_url,practice_recovery,_=request(admin,urljoin(u,form['action']),fields=mandatory_practice)
+ practice_html=practice_recovery.decode()
+ practice_fields=next(x for x in Page(practice_html).forms if x['id']=='jlms-quiz-form')['fields']
+ expect('view=quiz' in practice_url and 'A practice quiz cannot be required.' in practice_html and
+        practice_fields.get('jform[title]')=='HTTP unsaved practice quiz' and
+        practice_fields['jform[revision]']==fields['jform[revision]'],
+        'required practice returns to the editor with a specific error and retains the unsaved title')
+ _,still_stored=form_page(quiz,'jlms-quiz-form')
+ expect(still_stored['fields'].get('jform[title]')!='HTTP unsaved practice quiz',
+        'required practice is rejected without modifying the stored quiz')
  invalid_draw=fields|{'jform[selection_mode]':'random','jform[draw_count]':'2','jform[title]':'HTTP unsaved random quiz','jform[questions][item0][points]':'7'}
  _,recovery,_=request(admin,urljoin(u,form['action']),fields=invalid_draw)
  recovery_html=recovery.decode()
@@ -169,10 +203,13 @@ try:
  expect(invalid_window.get('jform[revision]')==fields['jform[revision]']
         and invalid_window.get('jform[publish_up]','').replace('T',' ')==end,
         'Reversed availability returns to the editor without committing or losing input')
- _,b,_=request(admin,urljoin(u,form['action']),fields=fields|{'jform[selection_mode]':'random','jform[draw_count]':'1'})
- expect('Quiz HTTP edit' in b.decode(), 'native quiz subform accepts corrected draw and saves')
- expect('name="jform[body]"' in b.decode() and '<strong>quiz introduction</strong>' in unescape(b.decode()),
-        'native quiz editor round-trips formatted introduction')
+ saved_url,b,_=request(admin,urljoin(u,form['action']),fields=fields|{'jform[selection_mode]':'random','jform[draw_count]':'1'})
+ expect('view=curriculum' in saved_url and ('id='+str(f['course_id'])+'&version_id='+str(f['version_id'])) in saved_url
+        and 'Quiz HTTP edit' in b.decode() and b'id="jlms-quiz-form"' not in b,
+        'Save & Close accepts the corrected quiz and returns to the same course version curriculum')
+ _,saved_quiz,_=request(admin,quiz)
+ expect('name="jform[body]"' in saved_quiz.decode() and '<strong>quiz introduction</strong>' in unescape(saved_quiz.decode()),
+        'reopened quiz editor round-trips formatted introduction')
  request(admin,urljoin(u,form['action']),fields=fields,expected=409)
  current_url,current=form_page(quiz,'jlms-quiz-form')
  current_fields=current['fields']

@@ -58,6 +58,17 @@ foreach (['it-IT', 'en-GB'] as $locale) {
         $localizedDefinitions[$locale][$id] = [$parts[0], $parts[1], $tags, $parts[2]];
     }
 }
+foreach ($localizedDefinitions as $templates) {
+    [, $announcementText, , $announcementHtml] = $templates['com_jlms.course.published'];
+    if (
+        substr_count($announcementHtml, '{COURSE_INTRO_HTML}') !== 1
+        || !str_contains($announcementHtml, '{COURSE_DETAILS_HTML}')
+        || preg_match('/\{COURSE_(?:DESCRIPTION|DURATION|START_DATE)\}/', $announcementHtml)
+        || substr_count($announcementText, '{COURSE_INTRO_TEXT}') !== 1
+    ) {
+        throw new RuntimeException('Default announcement must use one introduction and optional HTML details.');
+    }
+}
 foreach ($localizedDefinitions['it-IT'] as $id => $italian) {
     $english = $localizedDefinitions['en-GB'][$id];
     foreach ([0, 1, 3] as $field) {

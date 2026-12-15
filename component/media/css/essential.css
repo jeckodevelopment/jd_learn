@@ -39,3 +39,10 @@
   overflow-wrap: anywhere;
   white-space: normal;
 }
+
+
+/* Contain the native portrait switcher even without Cassiopeia styles. */
+:where(#jlms-teacher-profile-form) .switcher {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+}

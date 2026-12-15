@@ -390,6 +390,7 @@
         "jlms-lesson-navigation__unavailable",
         "jlms-lesson-transcript__content",
         "jlms-material",
+        "jlms-material-delivery-disabled",
         "jlms-material-list",
         "jlms-material__action",
         "jlms-material__meta",

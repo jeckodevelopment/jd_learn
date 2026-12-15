@@ -70,6 +70,8 @@ final class MailTemplateVariableCatalog
 
         'COURSE_INTRO_HTML' => ['html-fragment', 'COM_JLMS_MAIL_TOKEN_COURSE_INTRO_HTML_DESC'],
 
+        'COURSE_DETAILS_HTML' => ['html-fragment', 'COM_JLMS_MAIL_TOKEN_COURSE_DETAILS_HTML_DESC'],
+
         'COURSE_LESSONS_TEXT' => ['text', 'COM_JLMS_MAIL_TOKEN_COURSE_LESSONS_TEXT_DESC'],
 
         'COURSE_LESSONS_HTML' => ['html-fragment', 'COM_JLMS_MAIL_TOKEN_COURSE_LESSONS_HTML_DESC'],

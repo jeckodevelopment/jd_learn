@@ -398,6 +398,28 @@ $allowed = $previewClass::inspect(
     ['public_previews' => true],
 );
 expect($allowed['blockers'] === [] && $allowed['previewRuleLessons'] === [], 'enabled preview rule clears the blocker');
+$consultationOutline = [
+    (object) ['id' => 11, 'module_id' => 3, 'required' => 0, 'kind' => 'text'],
+    (object) ['id' => 12, 'module_id' => 3, 'required' => 0, 'kind' => 'text'],
+];
+$consultationRules = ['mode' => 'consultation', 'completion_policy' => 'none'];
+foreach ([true, false] as $hasPrerequisites) {
+    $consultationReadiness = \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::inspect(
+        $readinessCourse('<p>Course description</p>', 'Short summary', 'images/course.png'),
+        [(object) ['id' => 3]],
+        $consultationOutline,
+        rules: $consultationRules,
+        prerequisites: [12 => $hasPrerequisites ? [11] : []],
+    );
+    expect(
+        in_array(
+            'COM_JLMS_CONSULTATION_PREREQUISITES_UNSUPPORTED',
+            $consultationReadiness['blockers'],
+            true
+        ) === $hasPrerequisites,
+        'consultation publication preflight blocks actual prerequisite edges only'
+    );
+}
 $readiness = \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::inspect($readinessCourse('  '), [], []);
 expect(in_array('COM_JLMS_COURSE_DESCRIPTION_REQUIRED', $readiness['blockers'], true)
     && in_array('COM_JLMS_READINESS_MODULES_REQUIRED', $readiness['blockers'], true)

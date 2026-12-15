@@ -174,6 +174,9 @@ final class QuizAuthoringService
         }
         $required = self::flag($input['required'] ?? '1');
         $assessment = $input['assessment'] ?? 'graded';
+        if ($required && $assessment === 'practice') {
+            throw new \RuntimeException('COM_JLMS_QUIZ_PRACTICE_REQUIRED', 422);
+        }
         $selectionMode = $input['selection_mode'] ?? 'fixed';
         $feedback = $input['feedback_policy'] ?? 'pass_or_exhausted';
         $threshold = $input['threshold'] ?? '70';

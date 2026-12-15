@@ -1,4 +1,6 @@
-# Cloudflare Stream — incremento 0.7
+# Cloudflare Stream
+
+Un riferimento non valido mostra un errore localizzato e riapre l’editor Joomla senza sostituire le impostazioni salvate.
 
 Il plugin base `plg_jlmsvideo_cloudflarestream` supporta video on demand e token temporanei esclusivamente tramite API. È disabilitato inizialmente e richiede `playback_enabled=1` e la policy di consenso del componente. La firma locale non è implementata: il form Joomla non espone più questa modalità né i campi chiave. Eventuali `signing_mode`, `signing_key_ref` o `signing_key_id` salvati da versioni precedenti sono ignorati; la migrazione al plugin 0.7.1 non richiede modifiche ai video o ai segreti API. Il provider HTML5 per i video MP4 locali è documentato separatamente in `HTML5_VIDEO.md`.
 
@@ -14,7 +16,7 @@ Il plugin base `plg_jlmsvideo_cloudflarestream` supporta video on demand e token
 | `renew_before_seconds` | Positivo e inferiore al TTL, default120 |
 | `remote_timeout` | 1–10 secondi per richiesta, default5 |
 
-La dashboard amministrativa esegue controlli locali read-only: formato di account ID, dominio, hostname, riferimento al segreto (solo formato), limiti TTL/rinnovo e timeout. Non legge valori segreti, non prova la presenza della variabile ambiente e non contatta Cloudflare. Lo stato delle protezioni remote resta **non verificato**: sull'account occorre controllare `requireSignedURLs=true` e `allowedOrigins` con l'hostname esatto.
+La dashboard amministrativa esegue controlli locali read-only: formato di account ID, dominio, hostname, riferimento al segreto (solo formato), limiti TTL/rinnovo e timeout. I valori TTL e anticipo di rinnovo validati sono dichiarati nella diagnostica; non rappresentano la durata residua di un token individuale. Non legge valori segreti, non prova la presenza della variabile ambiente e non contatta Cloudflare. Lo stato delle protezioni remote resta **non verificato**: sull'account occorre controllare `requireSignedURLs=true` e `allowedOrigins` con l'hostname esatto.
 
 I metadati remoti non vengono memorizzati in cache: durata, protezione signed URL e origini vengono riletti dal provider prima del rilascio del token, così modifiche o revoche remote non sono nascoste da una cache locale. Il parametro storico `metadata_cache_ttl` è stato rimosso dal form perché non aveva effetto.
 
@@ -22,7 +24,7 @@ Il gestore dell'hosting deve iniettare la variabile nell'ambiente **del processo
 
 La credenziale deve poter leggere i dettagli del video ed emettere token Stream per l'account configurato. Assegnare soltanto i permessi effettivamente richiesti dagli endpoint utilizzati: verificare nella configurazione Cloudflare i permessi dell'account, senza usare una Global API Key. La dashboard include una diagnostica locale read-only; i connettori per vault esterni e il test di connessione autonomo restano da completare.
 
-Sul video Cloudflare impostare `requireSignedURLs=true` e `allowedOrigins` contenente l'hostname esatto del sito. Liste vuote, wildcard `*`, host assente e wildcard di sottodominio non sono accettati da questo incremento. Il plugin non abilita automaticamente queste protezioni. Il server verifica UID/account, video pronto, durata e hostname HLS associato alla configurazione. Il dominio non è scelto dall'autore e nessun endpoint arbitrario viene richiesto.
+Sul video Cloudflare impostare `requireSignedURLs=true` e `allowedOrigins` contenente l'hostname esatto del sito. Liste vuote, host assente, voci non testuali, hostname DNS malformati e qualsiasi wildcard (anche di sottodominio accanto all’host esatto) sono rifiutati prima della richiesta di firma, sia in apertura sia in rinnovo. Il plugin non abilita automaticamente queste protezioni. Il server verifica UID/account, video pronto, durata e hostname HLS associato alla configurazione. L’URL HLS deve corrispondere al manifest HTTPS atteso, senza credenziali, porta esplicita, query o frammento. Il dominio non è scelto dall'autore e nessun endpoint arbitrario viene richiesto.
 
 ## Pubblicazione e rilascio
 
@@ -37,7 +39,7 @@ Per ogni rilascio o rinnovo, il componente:
 
 Il browser riceve dominio e token temporaneo, scadenza e intervallo di rinnovo. La credenziale amministrativa, account config e riferimento al segreto non sono inclusi nel descrittore. Il token playback è necessariamente visibile al destinatario autorizzato e rimane un bearer token fino alla sua scadenza: non è legato crittograficamente all'utente Joomla. Download disabilitato; nessun poster remoto aggiuntivo, traccia o link MP4 viene emesso.
 
-TTL default15 minuti, rinnovo previsto2 minuti prima; per TTL brevi si usa al massimo metà della vita residua come anticipo. Il token è limitato anche dalla fine nota di corso, edizione e iscrizione. Dopo revoca accesso non si rilasciano nuovi token; un token già consegnato e il buffer possono conservare validità residua. Cambiamenti remoti successivi alla verifica non possono essere esclusi dal componente.
+TTL default15 minuti, rinnovo previsto2 minuti prima; per TTL brevi si usa al massimo metà della vita residua come anticipo. Il token è limitato dalla prima scadenza didattica nota fra fine della lezione, dell’edizione e dell’iscrizione. La fine promozionale del corso non limita la fruizione degli iscritti. Il rinnovo rilegge gli stessi limiti e non rilascia un nuovo token quando la lezione è chiusa. Dopo revoca accesso non si rilasciano nuovi token; un token già consegnato e il buffer possono conservare validità residua. Cambiamenti remoti successivi alla verifica non possono essere esclusi dal componente.
 
 ## Rinnovo e progressi
 

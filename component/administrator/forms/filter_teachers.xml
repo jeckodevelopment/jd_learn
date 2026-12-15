@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <form>
  <fields name="filter">
-  <field name="search" type="text" inputmode="search" label="COM_JLMS_COURSES_SEARCH" description="COM_JLMS_COURSES_SEARCH_HELP" hint="JSEARCH_FILTER" maxlength="200" />
+  <field name="search" type="text" inputmode="search" label="COM_JLMS_TEACHERS_SEARCH" description="COM_JLMS_TEACHERS_SEARCH_HELP" hint="JSEARCH_FILTER" maxlength="200" />
   <field name="created_by" type="Teacherauthors" addfieldprefix="Jlms\Component\Jlms\Administrator\Field" label="JAUTHOR" class="js-select-submit-on-change" layout="joomla.form.field.list-fancy-select"><option value="">JOPTION_SELECT_AUTHOR</option></field>
   <field name="access" type="accesslevel" label="JFIELD_ACCESS_LABEL" class="js-select-submit-on-change" layout="joomla.form.field.list-fancy-select"><option value="">JOPTION_SELECT_ACCESS</option></field>
   <field name="published" type="list" label="JSTATUS" class="js-select-submit-on-change" validate="options"><option value="">JOPTION_SELECT_PUBLISHED</option><option value="1">JPUBLISHED</option><option value="0">JUNPUBLISHED</option><option value="-2">JTRASHED</option></field>

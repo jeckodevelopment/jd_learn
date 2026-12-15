@@ -49,7 +49,27 @@ final class QuestionbankController extends BaseController
                     }
                     throw new \RuntimeException('COM_JLMS_QUESTION_FORM_INVALID', 422);
                 }
-                $id = $service->save($this->app->getIdentity(), $data);
+                $actor = $this->app->getIdentity();
+                try {
+                    $id = $service->save($actor, $data);
+                } catch (\RuntimeException $error) {
+                    if ($error->getCode() !== 422 || $error->getMessage() !== 'COM_JLMS_QUESTION_INVALID_CORRECT') {
+                        throw $error;
+                    }
+                    // Store only filtered form values, scoped to this actor and question revision.
+                    $id = CurriculumService::id($data['id'] ?? 0, true);
+                    $revision = CurriculumService::id($data['revision'] ?? 1);
+                    unset($data['id'], $data['revision']);
+                    $this->app->setUserState('com_jlms.question.correct_recovery', [
+                        'user' => (int) $actor->id,
+                        'id' => $id,
+                        'revision' => $revision,
+                        'data' => $data,
+                    ]);
+                    $target = 'index.php?option=com_jlms&view=question' . ($id ? '&id=' . $id : '');
+                    $this->setRedirect(Route::link('administrator', $target, false), Text::_($error->getMessage()), 'error');
+                    return;
+                }
             } else {
                 $id = CurriculumService::id($data['id'] ?? null);
                 $service->lock($this->app->getIdentity(), $id, $action === 'checkin');

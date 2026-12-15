@@ -15,6 +15,21 @@ use Joomla\Database\ParameterType;
  */
 final class MailTemplateInstaller
 {
+    // Preserve literal defaults used by installations predating language-key registration.
+    private const PREVIOUS_ITALIAN_DEFAULTS = [
+        'COM_JLMS_MAIL_DEFAULT_COURSE_UPDATED_SUBJECT' => 'Aggiornamento del percorso: {COURSE_TITLE}',
+        'COM_JLMS_MAIL_DEFAULT_COURSE_UPDATED_BODY' => 'Ciao {USER_FULLNAME},' . "\n\n"
+            . 'Il tuo percorso nel corso {COURSE_TITLE} è stato aggiornato a una nuova versione didattica. '
+            . 'Trovi le lezioni attualmente disponibili nella tua area personale.' . "\n\n"
+            . '{DASHBOARD_URL}' . "\n\n"
+            . '{SITE_NAME}',
+        'COM_JLMS_MAIL_DEFAULT_COURSE_UPDATED_HTMLBODY' => '<p>Ciao {USER_FULLNAME_HTML},</p>'
+            . '<p>Il tuo percorso nel corso <strong>{COURSE_TITLE_HTML}</strong> è stato aggiornato '
+            . 'a una nuova versione didattica.</p>'
+            . '<p>Trovi le lezioni attualmente disponibili nella tua area personale.</p>'
+            . '<p><a href="{DASHBOARD_URL}">Apri la tua area personale</a></p><p>{SITE_NAME_HTML}</p>',
+    ];
+
     /** @return array<int, string> IDs created during this invocation. */
     public static function ensureRegistered(): array
     {
@@ -59,7 +74,11 @@ final class MailTemplateInstaller
                     throw new \RuntimeException('Missing JD Learn default mail language key: ' . $key);
                 }
                 $old = str_replace(['\\\\', '\\t', '\\n'], ["\\", "\t", "\n"], $catalog[$key]);
-                if ($row->{$field} === $old) {
+                if (
+                    $row->{$field} === $old
+                    || (isset(self::PREVIOUS_ITALIAN_DEFAULTS[$key])
+                        && $row->{$field} === self::PREVIOUS_ITALIAN_DEFAULTS[$key])
+                ) {
                     $changes->{$field} = $key;
                 }
             }

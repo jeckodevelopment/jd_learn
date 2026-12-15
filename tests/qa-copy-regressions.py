@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Check JD Learn wording, localization, and pluralization contracts."""
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def read(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def catalog(scope, lang):
+    content = read(f"component/{scope}/language/{lang}/com_jlms.ini")
+    return dict(re.findall(r'^([A-Z][A-Z_0-9]+)="(.+)"$', content, re.M))
+
+
+form = ET.fromstring(read("component/administrator/forms/filter_teachers.xml"))
+search = form.find("./fields[@name='filter']/field[@name='search']")
+assert search is not None
+assert search.get("label") == "COM_JLMS_TEACHERS_SEARCH"
+assert search.get("description") == "COM_JLMS_TEACHERS_SEARCH_HELP"
+
+curriculum = read("component/administrator/tmpl/curriculum/default.php")
+assert "<legend><?= Text::_('COM_JLMS_CUSTOM_FIELDS') ?></legend>" in curriculum
+assert "$fieldset->label === 'JFIELD_CUSTOM_FIELDS'" in curriculum
+assert "? 'COM_JLMS_CUSTOM_FIELDS' : $fieldset->label" in curriculum
+
+for key, view in (
+    ("COM_JLMS_COURSE_MODULE_COUNT", "course"),
+    ("COM_JLMS_MY_CERTIFICATES_COUNT", "mycertificates"),
+):
+    assert f"Text::plural('{key}'," in read(f"component/site/tmpl/{view}/default.php")
+
+for lang, label, legend, subject, module, cert in (
+    ("en-GB", "Search teachers", "Custom fields", "Course update", "module", "certificate available"),
+    ("it-IT", "Cerca docenti", "Campi aggiuntivi", "Aggiornamento del corso", "modulo", "attestato disponibile"),
+):
+    admin = catalog("administrator", lang)
+    site = catalog("site", lang)
+    assert admin["COM_JLMS_TEACHERS_SEARCH"] == label
+    assert "id:123" in admin["COM_JLMS_TEACHERS_SEARCH_HELP"]
+    assert admin["COM_JLMS_CUSTOM_FIELDS"] == legend
+    mail = "COM_JLMS_MAIL_DEFAULT_COURSE_UPDATED"
+    assert admin[mail + "_SUBJECT"] == f"{subject}: {{COURSE_TITLE}}"
+    assert set(re.findall(r"\{[A-Z_]+\}", admin[mail + "_BODY"])) == {
+        "{USER_FULLNAME}", "{COURSE_TITLE}", "{DASHBOARD_URL}", "{SITE_NAME}",
+    }
+    assert set(re.findall(r"\{[A-Z_]+\}", admin[mail + "_HTMLBODY"])) == {
+        "{USER_FULLNAME_HTML}", "{COURSE_TITLE_HTML}", "{DASHBOARD_URL}", "{SITE_NAME_HTML}",
+    }
+    for count in (0, 1, 2):
+        suffix = "_1" if count == 1 else ""
+        for key, singular in (("COM_JLMS_COURSE_MODULE_COUNT", module), ("COM_JLMS_MY_CERTIFICATES_COUNT", cert)):
+            rendered = site[key + suffix] % count
+            assert rendered.startswith(f"{count} ")
+            assert (rendered == f"{count} {singular}") == (count == 1)
+
+print("Teacher search, lesson fieldset, Course update, and frontend plural contracts OK")

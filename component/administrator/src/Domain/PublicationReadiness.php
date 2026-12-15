@@ -23,6 +23,7 @@ final class PublicationReadiness
         bool $scanRequired = false,
         array $rules = [],
         array $providerChecks = [],
+        array $prerequisites = [],
     ): array {
         $blockers = [];
         $warnings = [];
@@ -253,6 +254,9 @@ final class PublicationReadiness
             $blockers[] = "COM_JLMS_CONSULTATION_COURSE_HAS_REQUIRED_LESSONS";
         } elseif (!$consultation && $required === 0) {
             $blockers[] = "COM_JLMS_READINESS_REQUIRED_LESSON";
+        }
+        if ($consultation && array_filter($prerequisites)) {
+            $blockers[] = "COM_JLMS_CONSULTATION_PREREQUISITES_UNSUPPORTED";
         }
         if ($consultation) {
             foreach ($lessons as $lesson) {

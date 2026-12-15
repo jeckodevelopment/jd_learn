@@ -85,7 +85,7 @@ $direction = $this->escape((string) $this->state->get('list.direction', 'DESC'))
           <td><?= Text::_($unissuedReasonLabels[$missing['reason']]
               ?? 'COM_JLMS_CERTIFICATE_DIAG_INVALID_CONFIGURATION') ?></td>
           <td>
-            <?php if (in_array($missing['reason'], ['version_disabled', 'eligible_missing'], true)) : ?>
+            <?php if ($missing['can_recover']) : ?>
                 <?php $recoveryFormId = 'jlms-recover-' . (int) $missing['enrollment_id']; ?>
             <input type="text"
     class="form-control form-control-sm mb-1"
@@ -104,6 +104,8 @@ $direction = $this->escape((string) $this->state->get('list.direction', 'DESC'))
                      $recoveryFormId ?>"><?=
                      Text::_($missing['reason'] === 'eligible_missing' ? 'COM_JLMS_CERTIFICATE_MISSING_ACTION'
                          : 'COM_JLMS_CERTIFICATE_HISTORICAL_ACTION') ?></button>
+            <?php elseif ($missing['recovery_preferences_disabled']) : ?>
+                <?= Text::_('COM_JLMS_CERTIFICATE_DIAG_PREFERENCES_DISABLED') ?>
             <?php endif; ?>
           </td>
          </tr>
@@ -122,7 +124,7 @@ $direction = $this->escape((string) $this->state->get('list.direction', 'DESC'))
 
 <?php // The native list form above must not contain nested forms. ?>
 <?php foreach ($this->unissuedCompletions as $missing) : ?>
-    <?php if (in_array($missing['reason'], ['version_disabled', 'eligible_missing'], true)) : ?>
+    <?php if ($missing['can_recover']) : ?>
   <form id="jlms-recover-<?= (int) $missing['enrollment_id'] ?>"
       action="<?= Route::_('index.php?option=com_jlms&task=certificate.' . ($missing['reason']
           === 'eligible_missing' ? 'recoverMissing' : 'recoverHistorical')) ?>"

@@ -10,6 +10,8 @@ const heading = '<header><h1>' + long + '</h1></header>';
 const action = '<a class="jlms-button" href="#destination">Open course</a>';
 const state = '<p data-jlms-state-display="success"><span class="jlms-state-icon" aria-hidden="true"></span>Completed</p>';
 const card = '<article class="jlms-card jlms-course-card"><div class="jlms-course-card__content"><h2>' + long + '</h2><p>' + long + '</p>' + action + '</div></article>';
+// Joomla system switcher geometry, independent of the selected template.
+const switcher = '<fieldset><legend>Decorative image</legend><div class="switcher" style="width:18rem"><input type="radio" name="decorative" id="fixture-decorative-no" checked><label for="fixture-decorative-no">No</label><input type="radio" name="decorative" id="fixture-decorative-yes"><label for="fixture-decorative-yes">Yes</label></div></fieldset>';
 const form = '<form><fieldset><legend>' + long + '</legend><label for="fixture-input">Search</label><input id="fixture-input" type="search" value="Example"><button class="btn btn-primary" type="submit">Apply</button></fieldset></form>';
 const media = '<div class="jlms-lesson__body"><img alt="Illustration" width="1200" height="300" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22300%22/%3E"><pre>' + long + '</pre></div>';
 const artwork = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%22120%22/%3E';
@@ -31,7 +33,7 @@ const fixtures = {
  classroom: ['jlms-classroom', '<article class="jlms-lesson-content">' + media + state + action + '</article>'],
  quiz: ['jlms-quiz', '<fieldset class="jlms-quiz-question"><legend>' + long + '</legend><div class="jlms-quiz-question__option"><input id="answer" type="radio" name="answer"><label for="answer">' + long + '</label></div><button class="btn btn-primary">Submit</button></fieldset>' + state],
  teacher: ['jlms-teacher-profile--full', grid],
- teacheredit: ['form-validate', form.replace('<form>', '<div>').replace('</form>', '</div>')],
+ teacheredit: ['form-validate', form.replace('<form>', '<div>').replace('</form>', '</div>') + switcher],
  teachers: ['jlms-catalog jlms-teachers-catalog', grid],
  lessonpreview: ['jlms-course', media + action],
  mailconsentrevoke: ['jlms-mail-consent-revoke', '<section class="jlms-card jlms-mail-consent-revoke__panel">' + state + action + '</section>'],
@@ -56,7 +58,8 @@ export async function verifyFrontendVisual(browser) {
     for (const width of [320, 768, 1280]) {
      await page.setViewportSize({width,height:850});
      const custom = mode === 'independent';
-     const host = custom ? 'width:min(100%, 38rem);font-family:serif;' : 'width:100%;';
+     const narrow = view === 'teacheredit' ? '85%' : '100%';
+     const host = custom ? 'width:min(' + narrow + ', 38rem);font-family:serif;' : 'width:100%;';
      const tokens = custom ? '--jlms-color-primary:#243b60;--jlms-color-on-primary:#fff;--jlms-color-surface:#fff;--jlms-color-text:#17263d;--jlms-radius:1rem;' : '';
      const rootTag = view === 'teacheredit' ? 'form' : 'section';
      await page.setContent('<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font:16px sans-serif;color:#17263d;background:#fff}'+essential+(mode==='essential'?'':site)+'</style><body><button id="outside">Host control</button><main style="'+host+'"><'+rootTag+' id="'+contract.root+'" class="'+classes+'" style="'+tokens+'">'+heading+content+'<p id="destination">End</p></'+rootTag+'></main></body></html>');
@@ -64,6 +67,11 @@ export async function verifyFrontendVisual(browser) {
      const label = view + '/' + mode + '/' + width;
      const geometry = await root.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth,doc:document.documentElement.scrollWidth,viewport:innerWidth}));
      assert.ok(geometry.scroll <= geometry.client + 2 && geometry.doc <= geometry.viewport + 2, label+' overflow '+JSON.stringify(geometry));
+     if (view === 'teacheredit') {
+      const switcherFits = await root.locator('.switcher').evaluate(el =>
+       el.getBoundingClientRect().right <= el.closest('form').getBoundingClientRect().right);
+      assert.ok(switcherFits,label+' native switcher reflows within the teacher form');
+     }
      if (mode!=='essential' && ['course','pathways'].includes(view)) {
       const expectedFit = view === 'course' ? 'contain' : 'cover';
       const image = root.locator('img').first();
