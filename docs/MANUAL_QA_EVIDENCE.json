@@ -9542,6 +9542,61 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_DOM_INVENTORY.md",
       "evidence_note": "Categoria figlia 12 sotto 9; corso 1 ricollocato e ripristinato, backend e frontend coerenti. Special nasconde la figlia al discente, Public la ripristina, Trash/Publish conserva ID e gerarchia. Non copre upgrade e altri contesti."
+    },
+    {
+      "id": "QA-CORE-07467-TEMPLATE-OVERRIDE-REINSTALL-FULL",
+      "requirement_ids": [
+        "CORE-05"
+      ],
+      "title": "AC-21/34: override corso/aula dopo reinstallazione e aggiornamento nativo separato",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_NATIVE_REINSTALL_AND_LOCALE.md",
+      "evidence_note": "Joomla 6.2.2: due override distinti prima e dopo l’installazione in place del package, stesso layout, localizzazione e quiz 100%. Joomla 6.2.1: aggiornamento CLI 0.74.66→0.74.67, due override e quattro file lingua byte-identici. Matrice viste, partial e CSS WAM già collaudati."
+    },
+    {
+      "id": "QA-CORE-07467-LANGUAGE-OVERRIDE-PERSISTENCE",
+      "requirement_ids": [
+        "CORE-06",
+        "UI-05"
+      ],
+      "title": "Override Joomla bilingui e persistenza durante aggiornamento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_NATIVE_REINSTALL_AND_LOCALE.md",
+      "evidence_note": "Override IT/EN distinti sullo stesso link, reinstallazione, fallback dei due cataloghi dopo cancellazione; quattro file site/admin conservati nell’upgrade reale isolato. Non include tutte le integrazioni, iframe o invio SMTP."
+    },
+    {
+      "id": "QA-UI-07467-SERVER-CONFIRMED-PROGRESS",
+      "requirement_ids": [
+        "UI-08"
+      ],
+      "title": "Avanzamento in aula solo dopo conferma del server",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_NATIVE_REINSTALL_AND_LOCALE.md",
+      "evidence_note": "Cassiopeia: quiz Passed con icona decorativa/focus da tastiera; aula 345 px, 0% durante richiesta, 100% dopo conferma e azione rimossa. Non include revoca reale o tutti gli stati di errore."
     }
   ]
 }
