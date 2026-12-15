@@ -61,7 +61,9 @@ final class TeacherDisplay
         return [
             'image' => $image,
             'initials' => $initials,
-            'alt' => $contactImage !== '' || !empty($params['image_decorative']) ? '' : (string) ($params['image_alt'] ?? ''),
+            'alt' => $contactImage !== '' || !empty($params['image_decorative'])
+                ? ''
+                : (string) ($params['image_alt'] ?? ''),
         ];
     }
 }
