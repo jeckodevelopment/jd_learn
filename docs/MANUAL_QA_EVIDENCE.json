@@ -10242,6 +10242,61 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_MULTILINGUAL_CATEGORIES.md",
       "evidence_note": "Docente sintetico salvato nel form Joomla senza categoria, lingua en-GB e stato Unpublished; upgrade modello tecnico separato. Non è accettazione integrale dell’editor."
+    },
+    {
+      "id": "QA-SCR-07467-PM-CATALOG-SCR01-FULL",
+      "requirement_ids": [
+        "SCR-01"
+      ],
+      "title": "Catalogo reale: durate pubblicate, URL/pagine, locale e recupero",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_CATALOG_RECOVERY.md",
+      "evidence_note": "Stima editoriale non pubblicata non altera filtro/card; 18 in V2 e 93 in prima pubblicazione, ordinamenti distinti e 75% storico conservato. HTTP Joomla 12+2, ordine e ricerca; fault isolato mostra Try again e non perde filtri, recupero stessi 9 ID. Evidenze precedenti su ACL, due template e indietro/avanti."
+    },
+    {
+      "id": "QA-SCR-07467-PM-CONFIG-LOCAL-REDACTION",
+      "requirement_ids": [
+        "SCR-16"
+      ],
+      "title": "Diagnostica locale distingue formato, remoto e storage senza esporre valori",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_CATALOG_RECOVERY.md",
+      "evidence_note": "Provider Stream sempre disabilitato. Riferimenti fittizi validi, diagnostica locale e remoto non verificato, nessun valore o percorso nel DOM; storage indisponibile diagnosticato e ripristinato. #1746 per la label di rifiuto. SMTP e ruoli estesi non collaudati."
+    },
+    {
+      "id": "QA-VIDEO-07467-PM-VIMEO-PLAYBACK-NOT-CONFIRMED",
+      "requirement_ids": [
+        "PRO-05",
+        "SCR-08"
+      ],
+      "title": "Vimeo: iframe disponibile ma riproduzione non autorizzata nel controllo indipendente",
+      "result": "blocked",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_CATALOG_RECOVERY.md",
+      "evidence_note": "Iframe Vimeo in anteprima su copia non pubblicata; esito Video provider unavailable. Anche il player Vimeo ufficiale diretto rifiuta l’autorizzazione e resta 00:00. Policy e plugin ripristinati; nessun esito su copertura, completamento o CMP reale."
     }
   ]
 }

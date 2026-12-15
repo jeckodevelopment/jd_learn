@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 168,
       "requirements_not_run": 66,
-      "requirements_partial": 72,
-      "requirements_passed": 96,
+      "requirements_partial": 71,
+      "requirements_passed": 97,
       "requirements_failed": 0,
       "coverage_percent": 71.79,
-      "fully_accepted_percent": 41.03
+      "fully_accepted_percent": 41.45
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1781,6 +1781,26 @@
       "criteria": [
         "native_categories",
         "all_hierarchy"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "SCR-01": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_CATALOG_RECOVERY.md",
+      "evidence_case": "QA-SCR-07467-PM-CATALOG-SCR01-FULL",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "url_filters",
+        "pagination",
+        "sorts",
+        "card",
+        "empty_error",
+        "acl_results"
       ],
       "build": {
         "version": "0.74.67-dev",
