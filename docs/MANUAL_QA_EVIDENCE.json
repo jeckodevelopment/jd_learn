@@ -9854,6 +9854,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_PUBLIC_COURSE.md",
       "evidence_note": "Scheda, programma senza contenuto privato, azioni coerenti per ospite/Registered/sospensione/completamento, soglie e attestati, ritratto e routing docente ricollaudati in IT/EN con Cassiopeia e stile QA indipendente; evidenze precedenti integrate e limiti espliciti."
+    },
+    {
+      "id": "QA-CORE-07467-PM-ANCESTOR-AND-MOVE",
+      "requirement_ids": [
+        "CORE-01"
+      ],
+      "title": "Gerarchia nativa, autorizzazione antenata e ricollocazione corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_ACCESS_MATERIALS.md",
+      "evidence_note": "Antenata Special nega categoria e corso; ripristino Public e ricollocazione figlia→padre mantengono 50% e stessa assegnazione."
+    },
+    {
+      "id": "QA-CORE-07467-PM-NATIVE-GROUP-FINDER-DOWNLOAD",
+      "requirement_ids": [
+        "CORE-03"
+      ],
+      "title": "Livello nativo: revoca in sessione, indice e download",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_ACCESS_MATERIALS.md",
+      "evidence_note": "Nessun servizio di abbonamento: solo gruppo Joomla. Revoca nega aula e successiva richiesta di download nella stessa sessione, progresso conservato. Smart Search ritira la riga quando l’aula non è pubblica."
+    },
+    {
+      "id": "QA-MAT-07467-PM-EXPLICIT-PREVIEW-AND-PREREQ",
+      "requirement_ids": [
+        "MAT-04"
+      ],
+      "title": "Consegna riservata, anteprima esplicita e prerequisito",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_ACCESS_MATERIALS.md",
+      "evidence_note": "Tre TXT sintetici byte-identici. Ospite scarica solo l’anteprima; l’iscritto scarica il materiale di lezione dopo il prerequisito, senza cambiare assegnazioni. Alcuni percorsi negativi, cutoff e ambienti restano da verificare."
     }
   ]
 }
