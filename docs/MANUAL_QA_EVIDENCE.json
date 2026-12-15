@@ -10589,6 +10589,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_PROVIDER_AND_MY_COURSES.md",
       "evidence_note": "Il discente apre il quiz da Resume al 50%. In caso di annullamento, ritiro e lingua indisponibile compaiono motivazioni e suggerimenti distinti, senza CTA e con 50% invariato. Il secondo corso ha 100% e Review. Restano finestre personali e combinazioni IT/EN."
+    },
+    {
+      "id": "QA-STU-07467-EVENING-DASHBOARD-ALL-BLOCKS-FULL",
+      "requirement_ids": [
+        "STU-01"
+      ],
+      "title": "Area personale Joomla: Stati, ripresa e tutti i motivi di blocco IT e EN",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_STUDENT_DASHBOARD.md",
+      "evidence_note": "Browser: corso al 50% e Resume apre il quiz, secondo corso completato al 100% con Review. Clone Joomla: 22 riscontri IT e EN per disponibilità e blocchi, incluse finestre personali; assenza CTA durante il blocco e 100% conservato, con CTA ripristinata nella stessa sessione."
+    },
+    {
+      "id": "QA-LCM-07467-EVENING-ARCHIVE-AFTER-VIDEO-FULL",
+      "requirement_ids": [
+        "LCM-01"
+      ],
+      "title": "Archivio e riaperture separate con ripresa video reale",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_STUDENT_DASHBOARD.md",
+      "evidence_note": "Stessa lezione video riprodotta con pausa a 6,643 s: 404 senza player durante Archive, 403 al solo Restore e ripresa effettiva da 6,643 s dopo Resume course. Due iscrizioni, edizione e progresso storico 100% conservati; ammissioni riaperte separatamente; integra prova attestato e ruolo delegato."
+    },
+    {
+      "id": "QA-UI-07467-EVENING-CONSENT-EXPIRED-IT-PARTIAL",
+      "requirement_ids": [
+        "UI-25"
+      ],
+      "title": "Joomla IT: revoca link scaduto, valido e già usato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_STUDENT_DASHBOARD.md",
+      "evidence_note": "Link emessi dal servizio su clone Joomla: scaduto respinto, valido revoca una sola volta e riuso non valido; landmark, indicazioni e collegamenti IT, nessun token nella destinazione, posta/iscrizioni immutate. Non copre la resa visiva completa."
     }
   ]
 }

@@ -248,23 +248,25 @@ class Reconciliation(unittest.TestCase):
     self.assertTrue(all(unit['status'] == 'implemented' and unit['evidence'] for unit in units))
     self.assertEqual(row['Stato implementazione'], 'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-    if requirement == 'STU-02':
+    if requirement in ('STU-01', 'STU-02'):
      self.assertEqual(row['Accettazione Joomla'], 'Superata')
      self.assertEqual(row['Criteri completi superati'], 'Sì')
      acceptance = self.evidence['full_requirement_acceptance'][requirement]
-     self.assertEqual(acceptance['evidence_case'], 'QA-STU-07441-CLASSROOM-NAVIGATION-MOBILE-FULL')
+     prior_case, full_case = {
+      'STU-01': ('QA-STU-07467-EVENING-CANCELLED-WITHDRAWN-LANGUAGE-PARTIAL', 'QA-STU-07467-EVENING-DASHBOARD-ALL-BLOCKS-FULL'),
+      'STU-02': ('QA-UI-07438-CLASSROOM-OUTLINE-NAVIGATION', 'QA-STU-07441-CLASSROOM-NAVIGATION-MOBILE-FULL'),
+     }[requirement]
+     self.assertEqual(acceptance['evidence_case'], full_case)
+     self.assertEqual(acceptance['scope'], '1.0.0')
      self.assertEqual(set(acceptance['criteria']), {unit['id'] for unit in units})
      register = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())
-     for evidence_id, scope in [
-      ('QA-UI-07438-CLASSROOM-OUTLINE-NAVIGATION', 'partial'),
-      (acceptance['evidence_case'], 'full'),
-     ]:
+     for evidence_id, scope in [(prior_case, 'partial'), (full_case, 'full')]:
       self.assertIn(evidence_id, row['Evidenza accettazione Joomla'])
       case = next(item for item in register['cases'] if item['id'] == evidence_id)
       self.assertEqual((case['scope'], case['result']), (scope, 'passed'))
       self.assertIn(requirement, case['requirement_ids'])
     else:
-     self.assertEqual(row['Accettazione Joomla'], 'Parziale' if requirement in ('STU-01', 'STU-03') else 'Non eseguita')
+     self.assertEqual(row['Accettazione Joomla'], 'Parziale' if requirement == 'STU-03' else 'Non eseguita')
      if requirement == 'STU-03':
       evidence_id = 'QA-STU-07441-MY-COURSES-FRESH-SESSION'
       self.assertIn(evidence_id, row['Evidenza accettazione Joomla'])
