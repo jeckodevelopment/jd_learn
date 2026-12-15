@@ -1,3 +1,7 @@
+## 0.74.58-dev — Selettori colonne distinti negli attestati
+
+- Le due tabelle degli attestati hanno identificatori distinti per i menu Joomla delle colonne e memorizzano le rispettive preferenze separatamente. Filtri, ordinamento e paginazione invariati (#1637).
+
 ## 0.74.57-dev — Approvazioni con ammissioni chiuse
 
 - Il registro conserva le richieste pendenti e non propone l’approvazione a corso chiuso alle nuove ammissioni. Una conferma rimasta aperta ritorna al registro senza acquisire l’iscrizione (#1634).

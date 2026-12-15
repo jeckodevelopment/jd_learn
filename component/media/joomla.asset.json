@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
   "name": "com_jlms",
-  "version": "0.74.57",
+  "version": "0.74.58",
   "assets": [
     {
       "name": "com_jlms.essential",
@@ -120,6 +120,17 @@
       },
       "dependencies": [
         "core"
+      ]
+    },
+    {
+      "name": "com_jlms.certificateColumnGroups",
+      "type": "script",
+      "uri": "com_jlms/certificate-column-groups.js",
+      "attributes": {
+        "type": "module"
+      },
+      "dependencies": [
+        "table.columns"
       ]
     }
   ]
