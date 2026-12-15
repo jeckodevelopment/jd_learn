@@ -39,7 +39,7 @@ final class TeacherModel extends ListModel
         $app = Factory::getApplication();
         $id = $app->getInput()->getInt('id');
         $db = Factory::getContainer()->get(DatabaseInterface::class);
-        $rows = TeacherProfiles::available($db, $app->getIdentity(), $app->getLanguage()->getTag(), [$id], true);
+        $rows = TeacherProfiles::available($db, $app->getIdentity(), $app->getLanguage()->getTag(), [$id], true, true);
         if (!isset($rows[$id])) {
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
         }

@@ -617,6 +617,44 @@ teacherExpect(
     count($catalog->outline($actor, 'en-GB', $course)['teachers']) === 2,
     'Authorised account can see both frozen teachers'
 );
+$contactCategoryModel = $app->bootComponent('com_categories')->getMVCFactory()
+    ->createModel('Category', 'Administrator', ['ignore_request' => true]);
+teacherExpect($contactCategoryModel->save([
+    'id' => 0, 'parent_id' => 1, 'extension' => 'com_contact', 'title' => 'CI portrait contacts',
+    'alias' => 'ci-portrait-contacts', 'published' => 1, 'access' => 1, 'language' => '*',
+]), 'Create native Joomla contacts category for the teacher portrait');
+$contact = $app->bootComponent('com_contact')->getMVCFactory()->createTable('Contact', 'Administrator');
+$contactImage = 'images/joomla_black.png';
+teacherExpect($contact->save([
+    'name' => 'CI linked portrait', 'catid' => (int) $contactCategoryModel->getState('category.id'),
+    'published' => 1, 'access' => 1, 'language' => '*', 'user_id' => (int) $actor->id,
+    'image' => $contactImage . '#joomlaImage://local-images/joomla_black.png?width=225&height=50',
+    'email_to' => 'ci-private-portrait@example.invalid',
+]), 'Store a native contact with Media Manager adapter metadata');
+$app->getInput()->set('id', $public);
+$app->loadIdentity($guest);
+$app->getSession()->set('user', $guest);
+$contactProfile = $teacherSiteModel->getProfile();
+$portrait = \Jlms\Component\Jlms\Site\Helper\TeacherDisplay::portrait($contactProfile);
+teacherExpect(
+    $portrait['image'] === $contactImage && $portrait['alt'] === ''
+    && !isset($contactProfile->user_id) && !isset($contactProfile->email_to),
+    'Guest profile renders only the authorized contact portrait, without contact details'
+);
+teacherExpect(
+    $catalog->outline($guest, 'en-GB', $course)['teachers'][0]['contact_image'] === $contactImage,
+    'Guest course outline resolves the same Joomla contact photograph'
+);
+$withdrawnContact = (object) ['id' => (int) $contact->id, 'published' => 0];
+teacherExpect($db->updateObject('#__contact_details', $withdrawnContact, 'id'), 'Withdraw the native contact fixture');
+teacherExpect(
+    \Jlms\Component\Jlms\Site\Helper\TeacherDisplay::portrait($teacherSiteModel->getProfile())['image'] === ''
+    && $catalog->outline($guest, 'en-GB', $course)['teachers'][0]['contact_image'] === '',
+    'Withdrawing a contact restores the normal portrait fallback without withdrawing the teacher'
+);
+$app->getInput()->set('id', 0);
+$app->loadIdentity($operator);
+$app->getSession()->set('user', $operator);
 $edit['title'] = 'Updated public teacher';
 $edit['bio'] = 'Updated public biography';
 teacherExpect($teacherModel->save($edit), 'Public profile can be updated independently');

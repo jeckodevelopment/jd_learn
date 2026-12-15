@@ -152,6 +152,39 @@ foreach (['Zebra','Alpha','Bravo'] as $name) {
                 ->loadResult(), (int)$choices[0]->id);
     }
 }
+$accessEditor = $factory->createModel('Course', 'Administrator', ['ignore_request' => true]);
+$accessForm = $accessEditor->getForm([], false);
+listExpect($accessForm !== false, 'Native course editor form is available');
+$accessForm->setValue('catalog_access', null, 1);
+listExpect(
+    preg_match('/<option value="1"[^>]*selected/', $accessForm->getInput('catalog_access')) === 1,
+    'Public remains selected when it is the actual promotional access level'
+);
+$missingLevel = 2147482999;
+$accessForm->setValue('catalog_access', null, $missingLevel);
+$app->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR, 'en-GB');
+$app->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR . '/components/com_jlms', 'en-GB');
+Factory::$language = $app->getLanguage();
+$staleInput = $accessForm->getInput('catalog_access');
+listExpect(
+    preg_match('/<option\b(?=[^>]*\bvalue="")(?=[^>]*\bdisabled)(?=[^>]*\bselected)[^>]*>[^<]*'
+        . $missingLevel . '/', $staleInput) === 1
+        && preg_match('/<option\b(?=[^>]*\bvalue="1")(?=[^>]*\bselected)[^>]*>/', $staleInput) !== 1,
+    'An unavailable promotional access reference must select its invalid placeholder, not Public: ' . $staleInput
+);
+$staleAccess = (object) ['id' => $ids['Zebra'], 'catalog_access' => $missingLevel];
+$db->updateObject('#__jlms_courses', $staleAccess, 'id');
+$staleData = ['id' => $ids['Zebra'], 'revision' => (int) $accessEditor->getItem($ids['Zebra'])->revision];
+listExpect(
+    !$accessEditor->save($staleData)
+        && (int) $accessEditor->getItem($ids['Zebra'])->catalog_access === $missingLevel,
+    'Omitting the invalid choice cannot widen promotional access'
+);
+listExpect(
+    $accessEditor->save($staleData + ['catalog_access' => 1])
+        && (int) $accessEditor->getItem($ids['Zebra'])->catalog_access === 1,
+    'An explicit valid promotional level repairs the reference'
+);
 // Finder tests use an explicitly public, published *disposable* fixture. The
 // ordinary course-editor fixture is not guaranteed to have reached publication.
 $finderCourseOriginal = $db->setQuery(('SELECT id, state, current_version_id, publish_up, publish_down, '

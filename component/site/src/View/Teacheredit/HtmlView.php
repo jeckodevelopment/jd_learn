@@ -19,6 +19,17 @@ final class HtmlView extends \Joomla\CMS\MVC\View\HtmlView
         ) {
             throw new \RuntimeException('JERROR_ALERTNOAUTHOR', 403);
         }
+        // A bookmark or a previously opened tab must not render a form for another editor's lock.
+        if ((int) $this->item->checked_out > 0 && (int) $this->item->checked_out !== (int) $actor->id) {
+            $app = \Joomla\CMS\Factory::getApplication();
+            $app->enqueueMessage(\Joomla\CMS\Language\Text::_('COM_JLMS_TEACHER_PROFILE_CHECKOUT_FAILED'), 'warning');
+            $app->redirect(\Joomla\CMS\Router\Route::_(
+                'index.php?option=com_jlms&view=teacher&id=' . (int) $this->item->id,
+                false
+            ));
+
+            return;
+        }
         $this->form = $this->get('Form');
         \Joomla\CMS\Factory::getApplication()->setHeader('Cache-Control', 'private, no-store', true);
         \Joomla\CMS\Factory::getApplication()->setHeader('X-Robots-Tag', 'noindex, nofollow', true);

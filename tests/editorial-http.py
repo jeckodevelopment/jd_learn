@@ -12,9 +12,17 @@ if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable si
 fixture=json.loads((root.parent/'editorial-fixture.json').read_text())
 class Page(HTMLParser):
  def __init__(self,html):
-  super().__init__(convert_charrefs=True);self.forms=[];self.links=[];self.current=None;self.textarea=None;self.feed(html)
+  super().__init__(convert_charrefs=True)
+  self.forms=[]
+  self.links=[]
+  self.current=None
+  self.textarea=None
+  self.base=''
+  self.feed(html)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
+  if tag=='base':
+   self.base=a.get('href','')
   if tag=='form':self.current={'action':a.get('action',''),'fields':{}};self.forms.append(self.current)
   if tag=='input' and self.current is not None and 'name' in a and 'disabled' not in a:
    if a.get('type') not in ['checkbox','radio'] or 'checked' in a:self.current['fields'][a['name']]=a.get('value','')
@@ -31,9 +39,9 @@ base='http://127.0.0.1:8093'
 server=subprocess.Popen(['php','-S','127.0.0.1:8093','-t',str(root)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 client=build_opener(HTTPCookieProcessor(CookieJar()))
 verify_rendered_dom = runpy.run_path(str(Path(__file__).resolve().parent / 'frontend-dom-runtime.py'))['verify_rendered']
-def request(path,fields=None,expected=200):
+def request(path,fields=None,expected=200,http=None):
  try:
-  with client.open(urljoin(base,path),data=None if fields is None else urlencode(fields).encode(),timeout=20) as response:
+  with (http or client).open(urljoin(base,path),data=None if fields is None else urlencode(fields).encode(),timeout=20) as response:
    status=response.status;url=response.geturl();body=response.read().decode('utf-8')
  except HTTPError as error:status=error.code;url=error.geturl();body=error.read().decode('utf-8')
  if status!=expected:raise RuntimeError(f'Unexpected HTTP {status}, expected {expected}: {body[-1500:]}')
@@ -68,6 +76,34 @@ try:
  request(urljoin(url,form['action']),fields)
  _,html=request(path)
  link=next(x for x in Page(html).links if parse_qs(urlparse(x).query).get('task')==['teacher.edit'])
+ # A Manager-equivalent without global teacher management only sees the authorized directory rows and author filter.
+ def admin_login(username,password):
+  http=build_opener(HTTPCookieProcessor(CookieJar()))
+  u,body=request('/administrator/index.php',http=http)
+  page=Page(body)
+  login=next(f for f in page.forms if 'username' in f['fields'] and 'passwd' in f['fields'])
+  request(urljoin(urljoin(u,page.base),login['action']),login['fields']|{'username':username,'passwd':password},http=http)
+  return http
+ limited=admin_login('cieditor','Ci-only-Editor-Password-2026')
+ directory_path='/administrator/index.php?option=com_jlms&view=teachers'
+ _,limited_list=request(directory_path,http=limited)
+ select=re.search(r'<select\b[^>]*name="filter\[created_by\]"[^>]*>(.*?)</select>',limited_list,re.S)
+ expect(select is not None and f'value="{fixture["teacher_author"]}"' in select.group(1),
+  'Restricted teacher directory renders the author selector for a linked profile')
+ target=f'data-teacher-id="{fixture["teacher"]}"'
+ _,filtered=request(directory_path+f'&filter[created_by]={fixture["teacher_author"]}',http=limited)
+ expect(target in filtered and 'Updated public teacher' not in filtered, 'Restricted directory author filter preserves available profile scope')
+ admin=admin_login('cioperator','Ci-only-Long-Password-2026')
+ admin_url,admin_body=request('/administrator/index.php?option=com_jlms&task=teacher.edit&id='+str(fixture['teacher']),http=admin)
+ admin_page=Page(admin_body)
+ admin_form=next(f for f in admin_page.forms if 'jform[title]' in f['fields'])
+ for url_locked in (link,path.replace('view=teacher','view=teacheredit')):
+  _,locked=request(url_locked)
+  expect('id="jlms-teacher-profile"' in locked and 'jlms-teacher-profile-form' not in locked
+   and 'This profile cannot be opened for editing.' in locked and 'own@example.invalid' in locked,
+   'Another editor checkout returns to the unchanged public profile without a save form')
+ request(urljoin(urljoin(admin_url,admin_page.base),admin_form['action']),
+  admin_form['fields']|{'task':'teacher.cancel'},http=admin)
  url,html=request(link)
  form=next(f for f in Page(html).forms if 'jform[bio]' in f['fields'])
  expect('jform[catid]' not in form['fields'] and 'jform[user_id]' not in form['fields'],'Own profile editor hides category and protected account binding')

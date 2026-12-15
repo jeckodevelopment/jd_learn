@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Administrator\Application;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\User\User;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
@@ -39,6 +40,7 @@ final class TeacherProfiles
         string $language = "*",
         ?array $only = null,
         bool $details = false,
+        bool $includeContactImage = false,
     ): array {
         if ($only === []) {
             return [];
@@ -90,6 +92,12 @@ final class TeacherProfiles
         $rows = $db->setQuery($q, 0, 2001)->loadObjectList("id");
         if (count($rows) > 2000) {
             throw new \RuntimeException("COM_JLMS_TEACHER_SELECTION_LIMIT");
+        }
+        if ($includeContactImage) {
+            $images = self::publicContactImages($db, $actor, $language, array_keys($rows));
+            foreach ($rows as $id => $row) {
+                $row->contact_image = $images[$id] ?? "";
+            }
         }
         return $rows;
     }
@@ -149,9 +157,10 @@ final class TeacherProfiles
 
     public static function current(DatabaseInterface $db, User $actor, string $language, int $course): array
     {
-        $rows = self::available($db, $actor, $language, self::selected($db, $course), true);
+        $ids = self::selected($db, $course);
+        $rows = self::available($db, $actor, $language, $ids, true, true);
         $profiles = [];
-        foreach (self::selected($db, $course) as $id) {
+        foreach ($ids as $id) {
             if (!isset($rows[$id])) {
                 continue;
             }
@@ -161,6 +170,7 @@ final class TeacherProfiles
                 "id" => $id,
                 "title" => $row->title,
                 "bio" => $row->bio,
+                "contact_image" => $row->contact_image,
                 "image" => $row->image,
                 "image_alt" => $params["image_alt"] ?? "",
                 "image_decorative" => (bool) ($params["image_decorative"] ?? false),
@@ -376,6 +386,8 @@ final class TeacherProfiles
             return [];
         }
         $levelList = implode(",", $levels);
+        $contactStartsBefore = Factory::getDate()->toSql();
+        $contactEndsAfter = $contactStartsBefore;
         $query = $db
             ->createQuery()
             ->select("t.id AS teacher_id,c.image")
@@ -386,6 +398,10 @@ final class TeacherProfiles
             ->where("t.user_id>0")
             ->where("t.state=1")
             ->where("c.published=1")
+            ->where("(c.publish_up IS NULL OR c.publish_up<=:contactStartsBefore)")
+            ->bind(":contactStartsBefore", $contactStartsBefore)
+            ->where("(c.publish_down IS NULL OR c.publish_down>=:contactEndsAfter)")
+            ->bind(":contactEndsAfter", $contactEndsAfter)
             ->where("c.access IN (" . $levelList . ")")
             ->where("cat.published=1")
             ->where("cat.extension='com_contact'")
@@ -411,7 +427,9 @@ final class TeacherProfiles
                 continue;
             }
             try {
-                $images[$teacherId] = CourseArtwork::path((string) $contact->image);
+                $image = CourseArtwork::path((string) $contact->image);
+                CourseArtwork::validateLocal($image);
+                $images[$teacherId] = $image;
             } catch (\InvalidArgumentException $error) {
                 // Ignore invalid or remote images and retain the JD Learn profile image fallback.
             }
