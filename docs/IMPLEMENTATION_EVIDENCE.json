@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 70.94,
+    "manual_acceptance_coverage_percent": 71.37,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 166,
-      "requirements_not_run": 68,
+      "requirements_with_recorded_result": 167,
+      "requirements_not_run": 67,
       "requirements_partial": 80,
-      "requirements_passed": 86,
+      "requirements_passed": 87,
       "requirements_failed": 0,
-      "coverage_percent": 70.94,
-      "fully_accepted_percent": 36.75
+      "coverage_percent": 71.37,
+      "fully_accepted_percent": 37.18
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1608,6 +1608,27 @@
       "criteria": [
         "overrides",
         "layout_coverage"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "CERT-08": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_CERTIFICATE_LIFECYCLE.md",
+      "evidence_case": "QA-CERT-07467-LIFECYCLE-COLD-RESTORE-ROTATION-FULL",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "recovery",
+        "immutability",
+        "upgrade_backup",
+        "dedicated_storage",
+        "selective_bulk_recovery",
+        "full_bulk_regeneration",
+        "key_change_recovery"
       ],
       "build": {
         "version": "0.74.67-dev",

@@ -9597,6 +9597,63 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_NATIVE_REINSTALL_AND_LOCALE.md",
       "evidence_note": "Cassiopeia: quiz Passed con icona decorativa/focus da tastiera; aula 345 px, 0% durante richiesta, 100% dopo conferma e azione rimossa. Non include revoca reale o tutti gli stati di errore."
+    },
+    {
+      "id": "QA-UI-07467-NARROW-320-TEACHER-OVERFLOW",
+      "requirement_ids": [
+        "UI-27",
+        "JOO-02"
+      ],
+      "title": "Viewport reale 320 CSS px: overflow dello switcher in Edit profile",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_NARROW_AND_COLD_RESTORE.md",
+      "evidence_note": "18 viste/layout in due template con titolo lungo. Cassiopeia senza overflow stabile; tema indipendente: solo editor docente 319 px contro client 305 px, focus 3 px funzionante. #1723; nessun esito su zoom o WCAG."
+    },
+    {
+      "id": "QA-DOC-07467-POPULATED-UPGRADE-COLD-RESTORE",
+      "requirement_ids": [
+        "DOC-04",
+        "JOO-03",
+        "CERT-08"
+      ],
+      "title": "Inventario Joomla e upgrade seguito da cold restore di clone popolato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_NARROW_AND_COLD_RESTORE.md",
+      "evidence_note": "13 voci installate, inventario coerente. Clone locale .52→.67 con 16 iscrizioni, 15 progressi, 3 tentativi, 12 attestati/documenti e 2 PDF invariati; dopo ripristino fisico riscontro identico di file/config/DB. Nessun allegato didattico nel clone, niente SMTP o export Privacy."
+    },
+    {
+      "id": "QA-CERT-07467-LIFECYCLE-COLD-RESTORE-ROTATION-FULL",
+      "requirement_ids": [
+        "CERT-08"
+      ],
+      "title": "AC-47: recupero, backup a freddo e rotazione con logo storico",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_CERTIFICATE_LIFECYCLE.md",
+      "evidence_note": "PDF recuperato, rigenerazioni Scheduler selettiva e completa 1/1 con audit e seriale/snapshot invariati, storage certificates dedicato. Upgrade .52→.67 e ripristino freddo conservano dati e PDF; su clone .67 la rotazione in memoria recupera il PDF byte-identico con solo logo storico. Nessuna email o pretesa di collaudo del provider hosting."
     }
   ]
 }
