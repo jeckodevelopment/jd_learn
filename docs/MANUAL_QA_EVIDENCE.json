@@ -10192,6 +10192,56 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_TIMED_MATERIALS_AND_CATEGORIES.md",
       "evidence_note": "Il campo accessibile Search courses filtra per nome del docente. Rilievo #1743, ricerca non modificata; nessuna accettazione integrale."
+    },
+    {
+      "id": "QA-CORE-07467-PM-NATIVE-CATEGORY-FULL",
+      "requirement_ids": [
+        "CORE-01"
+      ],
+      "title": "Categorie Joomla: lingua, gerarchia, ordine, ACL e upgrade del profilo tecnico",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_MULTILINGUAL_CATEGORIES.md",
+      "evidence_note": "Tre contesti con riordino nativo persistito; filtraggio IT/EN corso/categoria e percorso; accesso del padre, delega nativa figlio/padre; update 0.74.52→0.74.67 con snapshot identico e docente aggiornato senza categoria esposta. Configurazione lingua ripristinata."
+    },
+    {
+      "id": "QA-CORE-07467-PM-TEACHER-RELATION-UPGRADE",
+      "requirement_ids": "CORE-16",
+      "title": "Upgrade del profilo tecnico e permanenza dell’asset di categoria",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_MULTILINGUAL_CATEGORIES.md",
+      "evidence_note": "Snapshot prima/dopo identico per categoria tecnica, asset e gruppi; edit successivo del docente mantiene riferimenti, senza coprire tutte le prove storia/lock."
+    },
+    {
+      "id": "QA-AUT-07467-PM-TEACHER-NO-CATEGORY",
+      "requirement_ids": "AUT-01",
+      "title": "Profilo docente creato senza selezione di categoria",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_MULTILINGUAL_CATEGORIES.md",
+      "evidence_note": "Docente sintetico salvato nel form Joomla senza categoria, lingua en-GB e stato Unpublished; upgrade modello tecnico separato. Non è accettazione integrale dell’editor."
     }
   ]
 }
