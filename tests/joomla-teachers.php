@@ -645,8 +645,8 @@ teacherExpect(
     $catalog->outline($guest, 'en-GB', $course)['teachers'][0]['contact_image'] === $contactImage,
     'Guest course outline resolves the same Joomla contact photograph'
 );
-$contact->published = 0;
-teacherExpect($contact->store(), 'Withdraw the native contact fixture');
+$withdrawnContact = (object) ['id' => (int) $contact->id, 'published' => 0];
+teacherExpect($db->updateObject('#__contact_details', $withdrawnContact, 'id'), 'Withdraw the native contact fixture');
 teacherExpect(
     \Jlms\Component\Jlms\Site\Helper\TeacherDisplay::portrait($teacherSiteModel->getProfile())['image'] === ''
     && $catalog->outline($guest, 'en-GB', $course)['teachers'][0]['contact_image'] === '',
