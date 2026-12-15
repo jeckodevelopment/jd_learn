@@ -12,6 +12,13 @@ if (config && player) {
   // Media source errors do not bubble; capture covers both source and player.
   player.addEventListener('error', reportFailure, true);
   if (player.error || player.networkState === 3) reportFailure();
+  const recoverAvailability = () => {
+    // HAVE_FUTURE_DATA is sufficient to play; loadedmetadata alone is not.
+    if (player.error || player.networkState === 3 || player.readyState < 3) return;
+    mediaFailed = false;
+    if (unavailable) unavailable.hidden = true;
+  };
+  for (const event of ['canplay', 'playing']) player.addEventListener(event, recoverAvailability);
   let queued = null;
   let lastSent = Number(config.resumeMs || 0);
   let request = null;
