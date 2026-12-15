@@ -10297,6 +10297,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_CATALOG_RECOVERY.md",
       "evidence_note": "Iframe Vimeo in anteprima su copia non pubblicata; esito Video provider unavailable. Anche il player Vimeo ufficiale diretto rifiuta l’autorizzazione e resta 00:00. Policy e plugin ripristinati; nessun esito su copertura, completamento o CMP reale."
+    },
+    {
+      "id": "QA-MAT-07467-PM-PROTECTED-TRANSFER",
+      "requirement_ids": [
+        "MAT-05"
+      ],
+      "title": "Consegna PHP protetta di file grandi, HEAD, Range e anteprime autorizzate",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_PROTECTED_TRANSFER.md",
+      "evidence_note": "Joomla 6.2.2 isolato, materiale sintetico caricato nel backend e link emesso dall’aula dopo iscrizione. TXT 12 MiB identico, HEAD senza corpo, Range trasversale e If-Range corretto e obsoleto; MIME, Content-Disposition, nosniff, private/no-store; anteprima PDF e PNG, omessa per TXT. Nessun byte privato all’ospite. Hosting esterni, prestazioni e soglie locali non certificati."
+    },
+    {
+      "id": "QA-LIFE-07467-PM-NATIVE-CATEGORY-GUARD-REGRESSION",
+      "requirement_ids": [
+        "LIFE-02"
+      ],
+      "title": "Ricollaudo riassegnazione esplicita e cancellazione nativa",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_PROTECTED_TRANSFER.md",
+      "evidence_note": "Su Joomla nativo, eliminazione negata quando il corso è referenziato; dopo Category dependencies, riferimento 1→0, categoria vuota rimossa e roster sulla stessa V1 al 75%. Non costituisce una nuova accettazione."
+    },
+    {
+      "id": "QA-CORE-07467-PM-WAM-AND-PROTECTED-HEADERS",
+      "requirement_ids": [
+        "CORE-21"
+      ],
+      "title": "Asset WAM su catalogo e diagnostica; header privati per materiale autorizzato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_PROTECTED_TRANSFER.md",
+      "evidence_note": "Catalogo con CSS essenziale e di sito, diagnostica con CSS dashboard di JD Learn nella distribuzione; consegna riservata su Joomla isolato private/no-store e senza byte per ospite. Mancano tutte le viste personali, seconda identità e reverse proxy/CDN reali."
     }
   ]
 }
