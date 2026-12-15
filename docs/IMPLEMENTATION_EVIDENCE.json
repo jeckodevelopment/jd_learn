@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 70.09,
+    "manual_acceptance_coverage_percent": 70.51,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 164,
-      "requirements_not_run": 70,
+      "requirements_with_recorded_result": 165,
+      "requirements_not_run": 69,
       "requirements_partial": 84,
-      "requirements_passed": 80,
+      "requirements_passed": 81,
       "requirements_failed": 0,
-      "coverage_percent": 70.09,
-      "fully_accepted_percent": 34.19
+      "coverage_percent": 70.51,
+      "fully_accepted_percent": 34.62
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1511,6 +1511,23 @@
         "criterion_04",
         "criterion_05",
         "criterion_06"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "UI-26": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_FRONTEND_VISUAL_MATRIX.md",
+      "evidence_case": "QA-UI-07467-AC153-VISUAL-MATRIX",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "visual_01",
+        "visual_02",
+        "visual_03"
       ],
       "build": {
         "version": "0.74.67-dev",

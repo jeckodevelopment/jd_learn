@@ -9390,6 +9390,46 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENT_AND_PDF_JOBS.md",
       "evidence_note": "Due download identici, due job Scheduler manuali selettivo e full Completed 1/1, exit 0 e audit di rigenerazione. Terzo PDF byte-identico; solo ID 1, task disabilitato, PHP delivery ripristinata e email ferme."
+    },
+    {
+      "id": "QA-UI-07467-AC153-VISUAL-MATRIX",
+      "requirement_ids": [
+        "UI-26"
+      ],
+      "title": "AC-153: tutte le viste native sui due template e in stile essenziale",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_FRONTEND_VISUAL_MATRIX.md",
+      "evidence_note": "17 viste più layout teacher/courses, 360/768/1280 px su Cassiopeia, template indipendente e solo essenziale; radici, primitive, titoli/stati, dieci viste italiane senza chiavi esposte, ACL e focus testati. #1717 grammaticale separato. Non è accettazione WCAG/UI-27."
+    },
+    {
+      "id": "QA-UI-07467-FRONTEND-RESPONSIVE-PARTIAL",
+      "requirement_ids": [
+        "UI-01",
+        "UI-04",
+        "UI-27",
+        "UI-25",
+        "JOO-02"
+      ],
+      "title": "Matrice frontend responsive e casi tastiera; revoca senza token",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_FRONTEND_VISUAL_MATRIX.md",
+      "evidence_note": "162 combinazioni senza overflow o ID duplicati nel campione, CSS essenziale e tastiera; revoca solo stato non valido, nessuna email. Non copre screen reader, zoom, tutte le combinazioni o override esterni."
     }
   ]
 }
