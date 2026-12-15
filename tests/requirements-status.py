@@ -153,7 +153,7 @@ class Reconciliation(unittest.TestCase):
  def test_scr01_02_03_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
   manual_cases = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
-  for requirement, expected, manual in [('SCR-01', 6, 'Parziale'),
+  for requirement, expected, manual in [('SCR-01', 6, 'Superata'),
                                          ('SCR-02', 4, 'Superata'),
                                          ('SCR-03', 5, 'Superata')]:
    with self.subTest(requirement=requirement):
@@ -166,6 +166,12 @@ class Reconciliation(unittest.TestCase):
     self.assertEqual(row['Accettazione Joomla'], manual)
     if requirement == 'SCR-01':
      self.assertIn('QA-SCR-07418-CATALOG-PAGINATION', row['Evidenza accettazione Joomla'])
+     acceptance = self.evidence['full_requirement_acceptance'][requirement]
+     self.assertEqual(acceptance['evidence_case'], 'QA-SCR-07467-PM-CATALOG-SCR01-FULL')
+     self.assertEqual(set(acceptance['criteria']), {unit['id'] for unit in units})
+     case = next(item for item in manual_cases if item['id'] == acceptance['evidence_case'])
+     self.assertEqual(case['requirement_ids'], [requirement])
+     self.assertEqual((case['result'], case['scope']), ('passed', 'full'))
     if requirement == 'SCR-02':
      self.assertIn('QA-SCR-07418-CATEGORY-HIERARCHY', row['Evidenza accettazione Joomla'])
      self.assertIn('QA-SCR-07418-CATEGORY-REASSIGN', row['Evidenza accettazione Joomla'])
