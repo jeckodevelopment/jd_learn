@@ -12,10 +12,17 @@ if os.environ.get('JLMS_TEST_DISPOSABLE')!='1':raise RuntimeError('Disposable si
 fixture=json.loads((root.parent/'editorial-fixture.json').read_text())
 class Page(HTMLParser):
  def __init__(self,html):
-  super().__init__(convert_charrefs=True);self.forms=[];self.links=[];self.current=None;self.textarea=None;self.base='';self.feed(html)
+  super().__init__(convert_charrefs=True)
+  self.forms=[]
+  self.links=[]
+  self.current=None
+  self.textarea=None
+  self.base=''
+  self.feed(html)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
-  if tag=='base':self.base=a.get('href','')
+  if tag=='base':
+   self.base=a.get('href','')
   if tag=='form':self.current={'action':a.get('action',''),'fields':{}};self.forms.append(self.current)
   if tag=='input' and self.current is not None and 'name' in a and 'disabled' not in a:
    if a.get('type') not in ['checkbox','radio'] or 'checked' in a:self.current['fields'][a['name']]=a.get('value','')
