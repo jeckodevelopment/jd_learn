@@ -1,3 +1,7 @@
+## 0.74.67-dev — Rientro dopo il logout dall’aula
+
+- Il logout nativo dall’aula torna alla scheda pubblica del corso, o alla home se la scheda non è visibile agli ospiti. Le destinazioni Joomla configurate e i controlli di accesso restano invariati (#1639).
+
 ## 0.74.66-dev — Docenti, foto e livelli promozionali
 
 - Un livello promozionale non più disponibile richiede una nuova selezione e non appare come Public (#1654).
