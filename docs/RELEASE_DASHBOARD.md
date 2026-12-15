@@ -21,18 +21,18 @@ La percentuale implementativa rigorosa è **100.00%**; collaudo e autorizzazione
 | Provider e fruizione video | 7.69% | 100.00% | 86.11% | 38.89% | 22.22% | 0 | 0 | 9 |
 | Materiali, quiz e attestati | 7.26% | 100.00% | 97.06% | 88.24% | 64.71% | 0 | 0 | 1 |
 | Email e notifiche | 5.56% | 100.00% | 100.00% | 46.15% | 0.00% | 0 | 0 | 0 |
-| Joomla, ACL e configurazione | 16.24% | 100.00% | 100.00% | 86.84% | 34.21% | 0 | 0 | 0 |
+| Joomla, ACL e configurazione | 16.24% | 100.00% | 100.00% | 86.84% | 36.84% | 0 | 0 | 0 |
 | Privacy, sicurezza e compatibilità | 21.79% | 100.00% | 100.00% | 33.33% | 17.65% | 0 | 0 | 0 |
-| Packaging, documentazione e reporting | 6.41% | 100.00% | 88.33% | 80.00% | 26.67% | 0 | 0 | 8 |
+| Packaging, documentazione e reporting | 6.41% | 100.00% | 88.33% | 86.67% | 26.67% | 0 | 0 | 8 |
 
 I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il delta per macroarea richiede una baseline storica calcolata con la stessa metodologia; le vecchie stime non sono confrontabili.
 
 ## Collaudo manuale Joomla
 
-**71.37%** — requisiti con almeno un esito registrato (167/234). È copertura per requisito, non percentuale di casi di test superati.
+**71.79%** — requisiti con almeno un esito registrato (168/234). È copertura per requisito, non percentuale di casi di test superati.
 - Parziale / avviato: **75**
-- Superato integralmente: **92** (39.32% del perimetro)
+- Superato integralmente: **93** (39.74% del perimetro)
 - Fallito: **0**
-- Non eseguito: **67**
+- Non eseguito: **66**
 
 La verifica automatica CI è un asse separato e non modifica il dato di accettazione Joomla. Un esito parziale conta come collaudo avviato; un esito fallito conta nella copertura perché è stato eseguito, ma resta distinto dai superati.
