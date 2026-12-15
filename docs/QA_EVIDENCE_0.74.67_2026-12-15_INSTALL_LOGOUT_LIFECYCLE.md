@@ -15,11 +15,14 @@ Esito puntuale positivo. Non ripetuti su questa build l'upgrade con dati o il ri
 
 ## CFG-03 — regressione #1639 in aula SEF
 
-1. Verificare che **System → Site Modules → Login Form** sia pubblicato in sidebar-right, assegnato a **On all pages**, con **Logout Redirection Page** vuota. Nessuna modifica al modulo.
+1. Verificare che **System → Site Modules → Login Form** sia pubblicato in sidebar-right, assegnato a **On all pages**, con **Logout Redirection Page** vuota. Nessuna modifica al modulo per la prima prova.
 2. Dal corso completato, in aula SEF usare **Log out**. La destinazione è la scheda dello stesso corso, ora con frontend ospite e form di accesso; nessun 401/403 nella navigazione di uscita.
 3. Da ospite aprire direttamente lo stesso URL dell'aula: **401** con **Sign in with your account to open the course.** Rientrare con il discente dal form della scheda e riaprire l'aula: lezione **Completed**, progresso ancora **100%**.
 
-Verificato il ritorno predefinito da aula a scheda pubblica e la persistenza del risultato. Non copre destinazione impostata, scheda non pubblica, tutte le classi d'errore o tutte le lingue; CFG-03 rimane parziale.
+4. Nel modulo scegliere come **Logout Redirection Page** la voce pubblica del catalogo, diversa dalla scheda del corso. Ripetendo il logout dall'aula viene aperto proprio il catalogo come ospite. Tornare al modulo, **Clear** e **Save & Close**.
+5. Impostare per prova **Promotional page access → Registered**: l'ospite riceve 404 sulla scheda e il discente accede ancora all'aula al 100%. Con destinazione Joomla di nuovo vuota, **Log out** porta alla home pubblica. Riportare l'accesso promozionale a **Public** e verificare che la scheda torni visibile all'ospite.
+
+Verificati tutti e tre i rami della correzione #1639 in questa installazione. CFG-03 resta parziale per le altre classi d'errore e lingue.
 
 ## LCM-01 — archivio, ripristino e ripresa esplicita
 

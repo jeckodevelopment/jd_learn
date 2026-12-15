@@ -9167,7 +9167,7 @@
         "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_INSTALL_LOGOUT_LIFECYCLE.md",
-      "evidence_note": "Login Form nativo, destinazione vuota. Log out porta alla scheda pubblica come ospite senza errore. URL diretto aula 401 e ritorno dopo login al medesimo 100%. Non copre destinazione esplicita, scheda non pubblica o intera classificazione degli errori."
+      "evidence_note": "Joomla 6.2.2, aula SEF al 100%. Con Logout Redirection Page vuota: ritorno alla scheda pubblica, o alla home quando la scheda è Registered. Destinazione esplicita: ritorno al catalogo configurato, non alla scheda. URL diretto aula 401 e progresso 100% dopo il login. Modulo e accesso promozionale ripristinati. Non copre l’intera classificazione degli errori."
     },
     {
       "id": "QA-LCM-07467-COURSE-ARCHIVE-RESTORE",

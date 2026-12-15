@@ -1481,6 +1481,23 @@
         "pr": 1602,
         "commit": "e809cd8922170e0931fe13601ce5258a2f009b12"
       }
+    },
+    "PBASE-02": {
+      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_PROVIDER_GUIDES_PREFERENCES.md",
+      "evidence_case": "QA-PBASE-07467-PACKAGED-PROVIDER-SPECS",
+      "tested_at": "2026-12-15",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03"
+      ],
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
     }
   },
   "known_gaps": "docs/IMPLEMENTATION_GAPS.md",
