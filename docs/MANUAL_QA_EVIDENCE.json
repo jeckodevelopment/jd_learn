@@ -9836,6 +9836,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_CONFIGURATION_PRECEDENCE.md",
       "evidence_note": "Collegati limiti quiz, fuso e menu Joomla; prerequisito sbloccato dopo il 50%, soglia pubblicata 70% esplicita e 83% ereditata, attestati congelati per versione e preferenze sito/corso persistenti senza coda. Nessuna attestazione di playback o SMTP."
+    },
+    {
+      "id": "QA-SCR-07467-PM-PUBLIC-COURSE-FULL",
+      "requirement_ids": [
+        "SCR-03"
+      ],
+      "title": "SCR-03: scheda pubblica IT/EN con CTA secondo ruolo, docente e regole",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-15",
+      "build": {
+        "version": "0.74.67-dev",
+        "artifact_url": null,
+        "pr": 1703,
+        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_PUBLIC_COURSE.md",
+      "evidence_note": "Scheda, programma senza contenuto privato, azioni coerenti per ospite/Registered/sospensione/completamento, soglie e attestati, ritratto e routing docente ricollaudati in IT/EN con Cassiopeia e stile QA indipendente; evidenze precedenti integrate e limiti espliciti."
     }
   ]
 }
