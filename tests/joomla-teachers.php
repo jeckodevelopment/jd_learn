@@ -635,7 +635,7 @@ $app->getInput()->set('id', $public);
 $app->loadIdentity($guest);
 $app->getSession()->set('user', $guest);
 $contactProfile = $teacherSiteModel->getProfile();
-$portrait = JlmsComponentJlmsSiteHelperTeacherDisplay::portrait($contactProfile);
+$portrait = \Jlms\Component\Jlms\Site\Helper\TeacherDisplay::portrait($contactProfile);
 teacherExpect(
     $portrait['image'] === $contactImage && $portrait['alt'] === ''
     && !isset($contactProfile->user_id) && !isset($contactProfile->email_to),
@@ -648,7 +648,7 @@ teacherExpect(
 $contact->published = 0;
 teacherExpect($contact->store(), 'Withdraw the native contact fixture');
 teacherExpect(
-    JlmsComponentJlmsSiteHelperTeacherDisplay::portrait($teacherSiteModel->getProfile())['image'] === ''
+    \Jlms\Component\Jlms\Site\Helper\TeacherDisplay::portrait($teacherSiteModel->getProfile())['image'] === ''
     && $catalog->outline($guest, 'en-GB', $course)['teachers'][0]['contact_image'] === '',
     'Withdrawing a contact restores the normal portrait fallback without withdrawing the teacher'
 );
