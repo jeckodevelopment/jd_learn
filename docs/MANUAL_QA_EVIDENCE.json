@@ -11021,6 +11021,96 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_SAFE_SETUP.md",
       "evidence_note": "#1709 riprodotta nelle condizioni originali e ricollaudata positivamente. Con No messaggio contestuale e nessun pulsante, con Yes PDF leggibile e byte identici, ripristinato No con esito verificato. Nessuno scanner o provider attestato."
+    },
+    {
+      "id": "QA-MAIL-07469-SUBJECT-IT-RETEST",
+      "requirement_ids": [
+        "MAIL-01"
+      ],
+      "title": "Oggetto italiano del modello aggiornamento corso ricollaudato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LOCALIZATION_ACL.md",
+      "evidence_note": "IT: Aggiornamento del corso, EN: Course update, placeholder preservato. Titolo amministrativo IT resta separatamente errato in #1766. Nessun invio."
+    },
+    {
+      "id": "QA-CORE-07469-NATIVE-LESSON-FIELDSET-IT",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Legenda italiana dei campi lezione ricollaudata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LOCALIZATION_ACL.md",
+      "evidence_note": "Joomla it-IT: Campi aggiuntivi, valore preesistente conservato. Inglese nel secondo verbale. Nessuna attestazione integrale CORE-10."
+    },
+    {
+      "id": "QA-ACL-07469-MANAGER-ROLE-SEPARATION",
+      "requirement_ids": [
+        "ACL-DET-01"
+      ],
+      "title": "Accesso alle iscrizioni separato da transizioni e attestati",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LOCALIZATION_ACL.md",
+      "evidence_note": "Manager sintetico con accesso JD Learn e Manage enrolments, Edit State/Delete/Manage certificates Denied. Roster disponibile, transizione non consentita, vista attestati 403 e nessun pulsante di eliminazione. Ripristinate opzioni, account bloccato."
+    },
+    {
+      "id": "QA-ACL-07469-ASSIGNED-TEACHER-ROLE",
+      "requirement_ids": [
+        "ACL-DET-01"
+      ],
+      "title": "Docente associato non diventa amministratore",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LOCALIZATION_ACL.md",
+      "evidence_note": "Profilo e corso pubblici; email/account e comandi di amministrazione assenti. Rapporto permessi Joomla sul profilo Registered: accesso backend, modifica stato ed eliminazione vietati su componente e asset corso."
+    },
+    {
+      "id": "QA-CORE-07469-TEACHER-RELATION-RESTORE",
+      "requirement_ids": [
+        "CORE-16"
+      ],
+      "title": "Ripristino biografia con corso, account e storico invariati",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LOCALIZATION_ACL.md",
+      "evidence_note": "Versions → Restore conserva stato Published e account Joomla collegato; frontend mostra biografia ripristinata e relazione con il corso, roster V1 100%, V2 Migrated, V3 0%. Non include upgrade o checkout."
     }
   ]
 }
