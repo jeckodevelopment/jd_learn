@@ -10859,6 +10859,96 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_FIRST_PASS.md",
       "evidence_note": "Messaggio mirato, titolo e revisione mantenuti. Disattivando Required lesson, Save & Close torna al corso 1, versione 2 Draft, con conferma Quiz saved e quiz presente. Retest #1737 e #1707."
+    },
+    {
+      "id": "QA-CERT-07469-SUPPRESSED-ISSUANCE",
+      "requirement_ids": [
+        "CERT-08"
+      ],
+      "title": "Attestati: diagnosi senza comando quando emissione disattivata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_SECOND_PASS.md",
+      "evidence_note": "Riga di completamento sintetica: avviso opzioni globali/corso e assenza di Issue certificate; non provata form obsoleta. Retest #1714."
+    },
+    {
+      "id": "QA-CORE-07469-LESSON-FIELD-LABEL",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Campo lezione nativo con gruppo accessibile e valore persistente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_SECOND_PASS.md",
+      "evidence_note": "Atum en-GB: Custom fields, etichetta, valore conservato nella bozza e mostrato all'iscritto V2 dopo pubblicazione. Retest #1731; it-IT non provato."
+    },
+    {
+      "id": "QA-AUT-07469-CONSULTATION-FIRST-PUBLISH",
+      "requirement_ids": [
+        "AUT-03"
+      ],
+      "title": "Prima pubblicazione di sola consultazione bloccata dopo preflight verde",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_SECOND_PASS.md",
+      "evidence_note": "Con un modulo, due lezioni Text facoltative e contenuti verificati, nessun quiz/prerequisito: preflight verde, transizione bloccata e Draft invariato. #1763; il difetto non annulla le altre prove parziali."
+    },
+    {
+      "id": "QA-LCM-07469-VERSION-KEEP",
+      "requirement_ids": [
+        "AUT-04"
+      ],
+      "title": "Versione didattica e progresso distinti per due iscritti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_SECOND_PASS.md",
+      "evidence_note": "Il primo discente mantiene V1 e 100%. In V2 il nuovo discente vede quiz, campo e PDF e parte da 0%. Nessuna migrazione di storico."
+    },
+    {
+      "id": "QA-MAT-07469-PRIVATE-COURSE-PHP-OFF",
+      "requirement_ids": [
+        "MAT-08"
+      ],
+      "title": "PDF privato di corso visibile senza comando di download con consegna disattivata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_SECOND_PASS.md",
+      "evidence_note": "Allegato Ready da 1.378 byte in Course materials del discente V2, messaggio contestuale e nessun Download file. Retest parziale di #1709: non copre il PDF lezione."
     }
   ]
 }
