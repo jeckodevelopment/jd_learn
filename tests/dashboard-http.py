@@ -103,7 +103,8 @@ try:
  student=client();login(student,'cidashboard')
  # #1773: a learner with a valid viewing level but suspended enrolment sees
  # one precise status, not a simultaneous authorisation message.
- second_student=client();login(second_student,'cidashboardother')
+ second_student=client()
+ login(second_student,'cidashboardother')
  sheet='/index.php?option=com_jlms&view=course&id='+str(f['course'])+'&lang=en'
  access_granted='Your account is authorised to access this course.'
  suspended_copy='Your enrolment is suspended. Contact the course manager to regain access to the classroom.'
