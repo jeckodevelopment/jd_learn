@@ -10147,7 +10147,9 @@
     },
     {
       "id": "QA-ISC-07467-PM-TIMED-LESSON",
-      "requirement_ids": "ISC-04",
+      "requirement_ids": [
+        "ISC-04"
+      ],
       "title": "Lezione scaduta nel programma e rinnovo delle verifiche del materiale",
       "result": "passed",
       "scope": "partial",
@@ -10163,7 +10165,9 @@
     },
     {
       "id": "QA-CORE-07467-PM-PATHWAY-QUESTION-HIERARCHY",
-      "requirement_ids": "CORE-01",
+      "requirement_ids": [
+        "CORE-01"
+      ],
       "title": "Gerarchia nativa percorsi e banca domande",
       "result": "passed",
       "scope": "partial",
@@ -10179,7 +10183,9 @@
     },
     {
       "id": "QA-CORE-07467-PM-TEACHER-SEARCH-LABEL",
-      "requirement_ids": "CORE-20",
+      "requirement_ids": [
+        "CORE-20"
+      ],
       "title": "Etichetta inglese ricerca docenti incoerente",
       "result": "failed",
       "scope": "partial",
@@ -10213,7 +10219,9 @@
     },
     {
       "id": "QA-CORE-07467-PM-TEACHER-RELATION-UPGRADE",
-      "requirement_ids": "CORE-16",
+      "requirement_ids": [
+        "CORE-16"
+      ],
       "title": "Upgrade del profilo tecnico e permanenza dell’asset di categoria",
       "result": "passed",
       "scope": "partial",
@@ -10229,7 +10237,9 @@
     },
     {
       "id": "QA-AUT-07467-PM-TEACHER-NO-CATEGORY",
-      "requirement_ids": "AUT-01",
+      "requirement_ids": [
+        "AUT-01"
+      ],
       "title": "Profilo docente creato senza selezione di categoria",
       "result": "passed",
       "scope": "partial",
