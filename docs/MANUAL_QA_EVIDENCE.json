@@ -14039,6 +14039,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_EDITORIAL_UPGRADE.md#qa-07469-evening-editorial-history-full",
       "evidence_note": "Confronto nativo docente, restore dei dati e dei campi, checkout tra due editor e recupero programma in bozza senza mutare V2/iscrizioni. Corso e percorso già verificati su Joomla. Clone 0.74.67→0.74.69: dati e hash identici, discente vecchio 100% e nuovo 0% dopo iscrizione esplicita, gruppi e coda invariati."
+    },
+    {
+      "id": "QA-07469-EVENING-PUBLISHED-QUIZ-LINKS",
+      "requirement_ids": [
+        "DOC-02"
+      ],
+      "title": "Dal programma pubblicato alla gestione quiz",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": null,
+        "pr": 1831,
+        "commit": null
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_PUBLISHED_QUIZ_NAVIGATION.md#qa-07469-evening-published-quiz-links",
+      "evidence_note": "Su V2 pubblicata, tempo aggiuntivo e revisione aprono la lezione/roster giusti, titolo senza editor. Su V3 bozza nessuno dei due link operativi e normale editor disponibile. Inglese e italiano, Aiuto italiano fino al manuale installato. Il discente sintetico consegna: 3/3 frontend e 3/3 backend. Nessuna rettifica amministrativa."
+    },
+    {
+      "id": "QA-07469-EVENING-DOC02-ALL-VIEWS",
+      "requirement_ids": [
+        "DOC-02"
+      ],
+      "title": "Manuale amministratore: riscontro completo delle 29 viste IT/EN",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": null,
+        "pr": 1831,
+        "commit": "6d9cea03b493b34eade3002e0f8a87ec7eb34fca"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_PUBLISHED_QUIZ_NAVIGATION.md#qa-07469-evening-doc02-all-views",
+      "evidence_note": "Aperti e confrontati dieci contesti di aiuto italiani residui pur senza eseguire azioni operative: 29/29 IT cumulativi e 29/29 EN. Verificati titolo, capitolo, percorso e condizioni; #1779 ricollaudato. Non è accettazione operativa di SMTP, backup o fornitori esterni."
     }
   ]
 }

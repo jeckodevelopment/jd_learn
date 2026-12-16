@@ -181,6 +181,19 @@ $actions = function (string $kind, object $item, int $position, int $total) use 
             'text'=>'COM_JLMS_LESSON_TEXT','document'=>'COM_JLMS_LESSON_DOCUMENT','audio'
                 =>'COM_JLMS_LESSON_AUDIO','video'=>'COM_JLMS_LESSON_VIDEO',default=>'COM_JLMS_LESSON_QUIZ'
                                      }) ?> · <?= $requiredLabel ?></div>
+                <?php if ($this->canManagePublishedQuizAttempts && $lesson->kind === 'quiz') :
+                    $quizItem = '&id=' . (int) $course->id . '&lesson_id=' . (int) $lesson->id;
+                    $quizTimeLabel = Text::_('COM_JLMS_QUIZ_TIME_TITLE');
+                    $quizReviewLabel = Text::_('COM_JLMS_QUIZ_REVIEW_TITLE');
+                    $quizTimeUrl = $link('index.php?option=com_jlms&view=quiztime' . $quizItem);
+                    $quizReviewUrl = $link('index.php?option=com_jlms&view=quizreview' . $quizItem);
+                    ?><div class="jlms-programme-buttons mt-1">
+     <a class="btn btn-sm btn-outline-secondary" href="<?= $quizTimeUrl ?>"
+         aria-label="<?= $this->escape($quizTimeLabel . ': ' . $lesson->title) ?>"><?= $quizTimeLabel ?></a>
+     <a class="btn btn-sm btn-outline-secondary" href="<?= $quizReviewUrl ?>"
+         aria-label="<?= $this->escape($quizReviewLabel . ': ' . $lesson->title) ?>"><?= $quizReviewLabel ?></a>
+    </div><?php
+                endif; ?>
       </div>
                 <?php if ($this->editable) :
                     $actions('lesson', $lesson, $position, count($lessons));

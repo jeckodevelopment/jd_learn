@@ -73,6 +73,7 @@ try:
  request(urljoin(urljoin(url,page.base or ''),login['action']),login['fields']|{'username':'cioperator','passwd':'Ci-only-Long-Password-2026'})
  path='/administrator/index.php?option=com_jlms&view=curriculum&id='+str(f['course'])+'&version_id='+str(f['version'])
  url,html=request(path)
+ draft_outline_html=html
  expect('id="jlms-lesson-form"' not in html and 'id="jlms-module-form"' not in html,'Default outline has no unsolicited editing forms')
  expect('data-drag-handle="module"' in html and 'data-drag-handle="lesson"' in html,'Draft exposes scoped drag handles')
  expect('curriculum.js' in html and 'curriculum.css' in html,'Native WAM loads curriculum assets')
@@ -159,6 +160,20 @@ try:
  # A published source has no draft controls, even with an edit query.
  _,published=request('/administrator/index.php?option=com_jlms&view=curriculum&id='+str(f['source'])+'&version_id='+str(f['source_version']))
  expect('data-drag-handle' not in published and 'data-order-kind' not in published and 'id="jlms-lesson-form"' not in published,'Published programme remains read only')
+ attempt_tools={'quiztime','quizreview'}
+ def assessment_links(body):
+  return {params['view'][0]:(link,params) for link in Page(body).links
+          if (params:=parse_qs(urlparse(link).query)).get('view',[''])[0] in attempt_tools}
+ pub_assessment=assessment_links(published)
+ expect(set(pub_assessment)==attempt_tools and not assessment_links(draft_outline_html),
+        'Published quiz exposes operational actions, draft does not')
+ for target,params in pub_assessment.values():
+  expect(params.get('id')==[str(f['source'])] and len(params.get('lesson_id',[]))==1,
+         'Published quiz action refers to its own course and lesson')
+  request(target)
+ expect(not any(parse_qs(urlparse(link).query).get('view')==['quiz'] for link in Page(published).links),
+        'Published quiz remains free of definition editor links')
+
  # EDGE-03: exercise the server-rendered native selector after a rules change.
  _,rules_html=request(path+'&edit_rules=1')
  rules=form(rules_html,'curriculum.saveTeachingRules')

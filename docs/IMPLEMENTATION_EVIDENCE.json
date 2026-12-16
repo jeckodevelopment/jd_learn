@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 191,
       "requirements_not_run": 43,
-      "requirements_partial": 75,
-      "requirements_passed": 116,
+      "requirements_partial": 74,
+      "requirements_passed": 117,
       "requirements_failed": 0,
       "coverage_percent": 81.62,
-      "fully_accepted_percent": 49.57
+      "fully_accepted_percent": 50.0
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2139,6 +2139,24 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49880577027/artifacts/17038078434",
         "pr": 1827,
         "commit": "25f017ff391351ce543998a9775740fe1d512f20"
+      }
+    },
+    "DOC-02": {
+      "report": "docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_PUBLISHED_QUIZ_NAVIGATION.md",
+      "evidence_case": "QA-07469-EVENING-DOC02-ALL-VIEWS",
+      "tested_at": "2026-12-16",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": null,
+        "pr": 1831,
+        "commit": "6d9cea03b493b34eade3002e0f8a87ec7eb34fca"
       }
     }
   },
