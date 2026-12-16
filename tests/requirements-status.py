@@ -69,7 +69,7 @@ class Reconciliation(unittest.TestCase):
   self.check()
  def test_les01_stu04_core_implementation_preserves_manual_results(self):
   inventory=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
-  for requirement,expected,manual in [('LES-01',4,'Parziale'),('STU-04',3,'Superata')]:
+  for requirement,expected,manual in [('LES-01',4,'Superata'),('STU-04',3,'Superata')]:
    with self.subTest(requirement=requirement):
     criteria=inventory[requirement]
     row=next(r for r in self.rows if r['Requisito']==requirement)
@@ -78,7 +78,7 @@ class Reconciliation(unittest.TestCase):
     self.assertEqual(row['Stato implementazione'],'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
     self.assertEqual(row['Accettazione Joomla'],manual)
-    self.assertEqual(row['Criteri completi superati'],'Sì' if requirement=='STU-04' else 'No')
+    self.assertEqual(row['Criteri completi superati'],'Sì')
     if requirement=='STU-04':
      self.assertIn('QA-STU-07418-SEQUENCE-FULL',row['Evidenza accettazione Joomla'])
     else:
@@ -86,6 +86,14 @@ class Reconciliation(unittest.TestCase):
                        'QA-LES-07438-AUDIO-CLASSROOM-500': 'failed'}
      register = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())
      by_id = {item['id']: item for item in register['cases']}
+     acceptance = self.evidence['full_requirement_acceptance'][requirement]
+     self.assertEqual(acceptance['criteria'], [unit['id'] for unit in criteria])
+     full_case = by_id[acceptance['evidence_case']]
+     self.assertIn(full_case['id'], row['Evidenza accettazione Joomla'])
+     self.assertEqual(full_case['scope'], 'full')
+     self.assertEqual(full_case['result'], 'passed')
+     self.assertEqual(full_case['requirement_ids'], [requirement])
+     self.assertEqual(full_case['build'], acceptance['build'])
      for case_id, result in expected_cases.items():
       self.assertIn(case_id, row['Evidenza accettazione Joomla'])
       self.assertEqual(by_id[case_id]['scope'], 'partial')
