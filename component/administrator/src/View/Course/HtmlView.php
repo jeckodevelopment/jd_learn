@@ -8,6 +8,7 @@ use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Factory;
+use Jlms\Component\Jlms\Administrator\Application\CourseVersionCopy;
 
 final class HtmlView extends BaseHtmlView
 {
@@ -20,6 +21,7 @@ final class HtmlView extends BaseHtmlView
     public bool $canConfigure = false;
     public bool $canManageCourseRules = false;
     public bool $canPreviewAnnouncement = false;
+    public bool $canSaveAndOpenProgramme = true;
 
     public function display($tpl = null)
     {
@@ -52,6 +54,21 @@ final class HtmlView extends BaseHtmlView
         ToolbarHelper::title(Text::_('COM_JLMS_COURSE'), 'graduation-cap');
         $this->checkedOutByOther = $id > 0 && $this->item->checked_out && (int)$this->item
             ->checked_out !== (int)$actor->id;
+        $version = $this->programme['version'] ?? null;
+        if (
+            !$this->checkedOutByOther
+            && $version && $version->status === 'published'
+            && (int) $version->id === (int) $this->item->current_version_id
+        ) {
+            // The outline selects an existing working draft first. Only starting
+            // a new draft from the current publication requires content-copy rights.
+            $db = Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class);
+            $this->canSaveAndOpenProgramme = (new CourseVersionCopy($db))->canCopyCourseContent(
+                $actor,
+                $id,
+                (int) $version->id
+            );
+        }
         $this->canPreviewAnnouncement = $id > 0 && !$this->checkedOutByOther && (int) $this->item->state === 1;
         $asset = $id > 0 ? 'com_jlms.course.' . $id : 'com_jlms';
         $this->canConfigure = $actor->authorise('core.options', 'com_jlms') || $actor
@@ -112,11 +129,13 @@ final class HtmlView extends BaseHtmlView
             $programmeMenu->save('course.save', 'COM_JLMS_COURSE_SAVE_AND_CLOSE')
                 ->buttonClass('btn btn-success')
                 ->icon('icon-save');
-            $programmeMenu->standardButton(
-                'course-programme',
-                'COM_JLMS_COURSE_SAVE_PROGRAMME',
-                'course.programme'
-            )->formValidation(true)->icon('icon-list');
+            if ($this->canSaveAndOpenProgramme) {
+                $programmeMenu->standardButton(
+                    'course-programme',
+                    'COM_JLMS_COURSE_SAVE_PROGRAMME',
+                    'course.programme'
+                )->formValidation(true)->icon('icon-list');
+            }
         }
         // Navigation-only preview belongs to Joomla's native editor toolbar, not
         // inside the course form. Keep the existing published/checkout guard.

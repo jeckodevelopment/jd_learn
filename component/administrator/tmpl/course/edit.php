@@ -65,7 +65,8 @@ $id = (int) $this->item->id;
  <?php if (!$id) :
         ?><p><?= Text::_('COM_JLMS_PUBLICATION_SAVE_FIRST') ?></p>
  <?php else : ?>
-  <p><?= Text::_('COM_JLMS_COURSE_PROGRAMME_HELP') ?></p>
+  <p><?= Text::_($this->canSaveAndOpenProgramme
+      ? 'COM_JLMS_COURSE_PROGRAMME_HELP' : 'COM_JLMS_PROGRAMME_WORKING_COPY_PERMISSION_REQUIRED') ?></p>
      <?php if ($this->programme['modules']) : ?>
    <ul id="jlms-course-programme-summary">
             <?php foreach ($this->programme['modules'] as $module) :
@@ -75,7 +76,7 @@ $id = (int) $this->item->id;
      <?php else :
             ?><p><?= Text::_('COM_JLMS_COURSE_PROGRAMME_EMPTY') ?></p><?php
      endif; ?>
-     <?php if (!$this->readOnly) : ?>
+     <?php if (!$this->readOnly && $this->canSaveAndOpenProgramme) : ?>
    <joomla-toolbar-button task="course.programme" form-validation>
     <button type="button" class="btn btn-primary"><?= Text::_('COM_JLMS_COURSE_SAVE_PROGRAMME') ?></button>
    </joomla-toolbar-button>
@@ -84,7 +85,7 @@ $id = (int) $this->item->id;
  <section id="jlms-course-teaching-rules" class="mt-4" aria-labelledby="jlms-course-teaching-rules-heading">
   <h2 id="jlms-course-teaching-rules-heading" class="h4"><?= Text::_('COM_JLMS_TEACHING_RULES') ?></h2>
   <p><?= Text::_('COM_JLMS_TEACHING_RULES_SCOPE') ?></p><p><?= Text::_('COM_JLMS_TEACHING_RULES_SUPPORTED') ?></p>
-  <?php if ($id && !$this->readOnly) :
+  <?php if ($id && !$this->readOnly && $this->canSaveAndOpenProgramme) :
         ?><joomla-toolbar-button task="course.programmeRules" form-validation><button type="button"
     class="btn btn-secondary"><?= Text::_('COM_JLMS_TEACHING_RULES_OPEN') ?></button></joomla-toolbar-button><?php
   endif; ?>
