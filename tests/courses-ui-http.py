@@ -184,6 +184,8 @@ try:
  expect(all(editor.count('name="jform['+x+']"')==1 for x in ['title','content_access','catalog_access','enrollment_mode','presentation_description','presentation_image']) and editor.count('name="jform[teacher_ids][]"')==1,'Core fields are rendered once across the grouped form')
  expect('<joomla-field-fancy-select' in editor and 'name="jform[teacher_ids][]"' in editor,'Course teacher assignment uses the native searchable multi-select')
  expect('id="jlms-course-programme-summary"' in editor and 'List UI module' in editor,'Editor Programme tab summarizes the saved outline')
+ expect(editor.count('task="course.programme"')==2 and 'task="course.programmeRules"' in editor,
+        'Authorized published-course editor sees the native toolbar and both Programme-tab actions')
  expect('COM_JLMS_COURSE_PROGRAMME_HELP' not in editor and 'COM_JLMS_COURSES_SEARCH' not in html,'New UI labels are translated')
  expect('Anteprima email di annuncio' in editor or 'Preview announcement email' in editor,'Announcement preview is translated on the published course editor')
  preview_links=[x for x in Page(editor).links if parse_qs(urlparse(x).query).get('view')==['courseannouncement']]
@@ -277,6 +279,9 @@ try:
  url,login_html=request('/administrator/index.php');page=Page(login_html);login=next(x for x in page.forms if 'username' in x['fields'] and 'passwd' in x['fields'])
  request(urljoin(urljoin(url,page.base or ''),login['action']),login['fields']|{'username':'cieditor','passwd':'Ci-only-Editor-Password-2026'})
  _,limited=request(path);expect('List UI Alpha' not in limited,'Restricted list never exposes the uneditable course')
+ _,own_draft=request('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(f['courses']['Bravo']))
+ expect(own_draft.count('task="course.programme"')==2 and 'task="course.programmeRules"' in own_draft,
+        'Delegated author retains save-and-open actions on an existing own draft')
  limited_form=next(x for x in Page(limited).forms if 'boxchecked' in x['fields']);limited_token=next(k for k in limited_form['fields'] if re.fullmatch('[a-f0-9]{32}',k))
  request(path,{'task':'courses.programme',limited_token:'1','cid[]':str(f['courses']['Alpha'])},expected=403)
  print(json.dumps({'courses_ui_http_checks':checks,'status':'passed'}))
