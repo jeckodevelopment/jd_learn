@@ -457,10 +457,26 @@ $frozen = $db->setQuery('SELECT * FROM #__jlms_course_versions WHERE id=' . $ver
 pubExpect($frozen->status === 'published' && strlen($frozen->structure_hash) === 64 && $frozen
     ->published_at !== null, 'publication freezes hash and timestamp');
 $writeFixture('#__jlms_courses', (object)['id' => $course,'content_access' => 1], 'id');
+$previousSiteRoot = \Joomla\CMS\Uri\Uri::root(true);
 try {
+    // In CLI Joomla derives the base from REQUEST_URI rather than the script directory.
+    // Model the HTTP administrator application's frontend root for the native site router.
+    \Joomla\CMS\Uri\Uri::root(true, '');
     $queuedMailBefore = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_mail_queue')->loadResult();
     $preview = $component->getCourseAnnouncementService()->preview($actor, $course);
     $previewBody = $preview['body_text'] . $preview['body_html'];
+    $previewCourseUrl = (string) ($preview['template_data']['COURSE_URL'] ?? '');
+    $previewCoursePath = (string) parse_url($previewCourseUrl, PHP_URL_PATH);
+    pubExpect(
+        $previewCoursePath !== ''
+        && !str_contains($previewCoursePath, '/administrator/')
+        && str_contains($preview['body_text'], $previewCourseUrl)
+        && str_contains(
+            $preview['body_html'],
+            htmlspecialchars($previewCourseUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+        ),
+        'announcement preview uses the same public course URL in text and HTML'
+    );
     pubExpect(
         $preview['eligible']
         && str_contains($preview['body_text'], 'Course presentation for the publication fixture.')
@@ -471,6 +487,7 @@ try {
         'announcement preview resolves public context and blanks unset recognized placeholders without notifying'
     );
 } finally {
+    \Joomla\CMS\Uri\Uri::root(true, $previousSiteRoot);
     $writeFixture('#__jlms_courses', (object)['id' => $course,'content_access' => 2], 'id');
 }
 $courseSnapshot = json_decode((string)$frozen->fields_snapshot_json, true, 32, JSON_THROW_ON_ERROR);

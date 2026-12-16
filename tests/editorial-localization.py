@@ -60,4 +60,25 @@ for loc, labels in {
     legacy = label(ini, "COM_JLMS_VIDEO_CLICK_LEGACY")
     assert ("blocked" if loc == "en-GB" else "bloccati") in legacy
 
+# Backend summary and module badge use Joomla plural rules.
+assert "Text::plural('COM_JLMS_PROGRAMME_LESSON_COUNT', count($lessons))" in publication
+for token, field in (("MODULE", "modules"), ("LESSON", "lessons")):
+    assert f"Text::plural('COM_JLMS_PROGRAMME_{token}_COUNT', count($this->outline['{field}']))" in publication
+
+for locale, module, modules, lesson, lessons in (
+    ("en-GB", "module", "modules", "lesson", "lessons"),
+    ("it-IT", "modulo", "moduli", "lezione", "lezioni"),
+):
+    catalog = read(f"component/administrator/language/{locale}/com_jlms.ini")
+    for token, one, many in (("MODULE", module, modules), ("LESSON", lesson, lessons)):
+        key = f"COM_JLMS_PROGRAMME_{token}_COUNT"
+        forms = {1: label(catalog, key + "_1")}
+        forms.update({count: label(catalog, key) for count in (0, 2)})
+        assert [forms[count] % count for count in (0, 1, 2)] == [f"0 {many}", f"1 {one}", f"2 {many}"]
+
+# The native mail-template name appears through both Joomla language catalogues.
+for suffix in (".ini", ".sys.ini"):
+    catalog = read(f"component/administrator/language/it-IT/com_jlms{suffix}")
+    assert label(catalog, "COM_JLMS_MAIL_COURSE_UPDATED_TITLE") == "Aggiornamento significativo del corso"
+
 print("Localized teacher actions, editorial states, native menu titles, category counts and video policy: OK")

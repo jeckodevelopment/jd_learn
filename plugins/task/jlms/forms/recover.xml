@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+ <fields name="params">
+  <fieldset name="task_params">
+   <field name="limit" type="number" label="PLG_TASK_JLMS_LIMIT" default="5" min="1" max="5" filter="integer" />
+  </fieldset>
+ </fields>
+</form>
