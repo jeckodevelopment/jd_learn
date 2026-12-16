@@ -28,6 +28,7 @@ assert "? 'COM_JLMS_CUSTOM_FIELDS' : $fieldset->label" in curriculum
 
 for key, view in (
     ("COM_JLMS_COURSE_MODULE_COUNT", "course"),
+    ("COM_JLMS_TEACHER_VISIBLE_COURSES", "teacher"),
     ("COM_JLMS_MY_CERTIFICATES_COUNT", "mycertificates"),
 ):
     assert f"Text::plural('{key}'," in read(f"component/site/tmpl/{view}/default.php")
@@ -55,5 +56,25 @@ for lang, label, legend, subject, module, cert in (
             rendered = site[key + suffix] % count
             assert rendered.startswith(f"{count} ")
             assert (rendered == f"{count} {singular}") == (count == 1)
+
+profile = read("component/site/tmpl/teacher/default.php")
+assert "$this->search !== '' ? 'COM_JLMS_TEACHER_NO_MATCHING_COURSES' : 'COM_JLMS_TEACHER_NO_COURSES'" in profile
+provider_form = read("component/administrator/src/Model/CurriculumModel.php")
+assert "$field->addAttribute('description', $description)" in provider_form
+assert "$field->addAttribute('disabled', 'true')" in provider_form
+assert "$option->addAttribute('value', $storedProvider)" in provider_form
+assert "$option->addAttribute('disabled', 'true')" in provider_form
+for lang, singular, plural in (
+    ("en-GB", "visible course", "visible courses"),
+    ("it-IT", "corso visibile", "corsi visibili"),
+):
+    site = catalog("site", lang)
+    admin = catalog("administrator", lang)
+    for count in (0, 1, 2):
+        key = "COM_JLMS_TEACHER_VISIBLE_COURSES" + ("_1" if count == 1 else "")
+        assert site[key] % count == f"{count} {singular if count == 1 else plural}"
+    assert site["COM_JLMS_TEACHER_NO_MATCHING_COURSES"] != site["COM_JLMS_TEACHER_NO_COURSES"]
+    assert admin["COM_JLMS_VIDEO_PROVIDER_STORED_UNAVAILABLE"] % "youtube"
+    assert admin["COM_JLMS_VIDEO_PROVIDER_NONE_DESC"] != admin["COM_JLMS_VIDEO_PROVIDER_STORED_UNAVAILABLE_DESC"]
 
 print("Teacher search, lesson fieldset, Course update, and frontend plural contracts OK")

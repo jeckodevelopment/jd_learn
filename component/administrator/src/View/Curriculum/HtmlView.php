@@ -540,6 +540,12 @@ final class HtmlView extends BaseHtmlView
             }
             $this->lessonForm->setField($posterField);
             $this->moduleForm->bind($moduleData);
+            if ($editLesson && $this->selectedItem?->kind === 'video') {
+                $this->getModel()->configureVideoProviderField(
+                    $this->lessonForm,
+                    (string) $this->selectedItem->provider_key
+                );
+            }
             $this->lessonForm->bind($lessonData);
             if ($this->teachingRules !== null) {
                 $this->lessonForm->setFieldAttribute(

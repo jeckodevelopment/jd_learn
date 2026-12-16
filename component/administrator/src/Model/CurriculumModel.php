@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Administrator\Model;
 
+use Joomla\CMS\Form\Form;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\FormModel;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
@@ -53,22 +55,40 @@ final class CurriculumModel extends FormModel
                 $form->removeField((string) $definition->name, 'com_fields');
             }
         }
-        $field = new \SimpleXMLElement(('<field name="provider_key" type="list" '
-            . 'label="COM_JLMS_VIDEO_PROVIDER" showon="kind:video" />'));
-        foreach (
-            Factory::getApplication()->bootComponent('com_jlms')->getCurriculumService()
-            ->providers() as $provider
-        ) {
-            $field->addChild(
-                'option',
-                htmlspecialchars($provider->labelKey, ENT_XML1)
-            )->addAttribute(
-                'value',
-                $provider->key
-            );
-        }
-        $form->setField($field);
+        $this->configureVideoProviderField($form);
         return $form;
+    }
+
+    public function configureVideoProviderField(Form $form, string $storedProvider = ''): void
+    {
+        $providers = Factory::getApplication()->bootComponent('com_jlms')->getCurriculumService()->providers();
+        $field = new \SimpleXMLElement('<field name="provider_key" type="list" '
+            . 'label="COM_JLMS_VIDEO_PROVIDER" showon="kind:video" />');
+        $description = 'COM_JLMS_DOC06_CURRICULUM_LESSON_PROVIDER_KEY';
+        $hasStoredProvider = false;
+        foreach ($providers as $provider) {
+            $field->addChild('option', htmlspecialchars($provider->labelKey, ENT_XML1))
+                ->addAttribute('value', $provider->key);
+            $hasStoredProvider = $hasStoredProvider || $provider->key === $storedProvider;
+        }
+        if ($storedProvider !== '' && !$hasStoredProvider) {
+            $description = 'COM_JLMS_VIDEO_PROVIDER_STORED_UNAVAILABLE_DESC';
+            $option = $field->addChild('option', htmlspecialchars(
+                Text::sprintf('COM_JLMS_VIDEO_PROVIDER_STORED_UNAVAILABLE', $storedProvider),
+                ENT_XML1 | ENT_QUOTES
+            ));
+            $option->addAttribute('value', $storedProvider);
+            $option->addAttribute('disabled', 'true');
+        }
+        if (!$providers) {
+            $field->addAttribute('disabled', 'true');
+            if ($storedProvider === '') {
+                $description = 'COM_JLMS_VIDEO_PROVIDER_NONE_DESC';
+                $field->addChild('option', 'COM_JLMS_VIDEO_PROVIDER_NONE')->addAttribute('value', '');
+            }
+        }
+        $field->addAttribute('description', $description);
+        $form->setField($field);
     }
 
     public function getOutline(): array
