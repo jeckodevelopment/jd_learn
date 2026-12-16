@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "description": "Registro delle verifiche manuali Joomla puntuali; un caso superato non implica accettazione dell'intero requisito.",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "cases": [
     {
       "id": "QA-CERT-EXISTING-PDF-001",
@@ -10715,6 +10715,96 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.67_2026-12-15_EVENING_FRONTEND_GUIDE.md",
       "evidence_note": "Archivio locale generato ed estratto: i tre riferimenti del contratto CSS sono risolti e verificati dal manifesto; integrate le prove Joomla su 17 viste, override, due CSS e moduli."
+    },
+    {
+      "id": "QA-UI-07469-PREF-DESKTOP-FIRST",
+      "requirement_ids": [
+        "UI-16"
+      ],
+      "title": "Preferenze con titolo H1, titolo browser separato e focus alla casella non selezionata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_FIRST_PASS.md",
+      "evidence_note": "A 1363 × 936: nessun overflow del documento, un solo form POST, consenso facoltativo inizialmente disattivato. Manca il percorso positivo e la verifica a viewport più stretti."
+    },
+    {
+      "id": "QA-UI-07469-TEACHER-SEARCH-RETEST",
+      "requirement_ids": [
+        "CORE-20"
+      ],
+      "title": "Ricerca docenti con etichetta e reset corretti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_FIRST_PASS.md",
+      "evidence_note": "Search teachers: 1 risultato corrispondente, 0 per ricerca senza corrispondenze e di nuovo 1 dopo Clear. Retest puntuale #1743."
+    },
+    {
+      "id": "QA-UI-07469-COURSE-PAGE-TITLE-RETEST",
+      "requirement_ids": [
+        "CAT-02"
+      ],
+      "title": "Voce Course details nativa con titolo browser e intestazione distinti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_FIRST_PASS.md",
+      "evidence_note": "URL SEF su Cassiopeia, H1 da menu, H2 con nome corso e descrizione visibile. Retest puntuale #1711."
+    },
+    {
+      "id": "QA-STU-07469-TEXT-COMPLETION-RETEST",
+      "requirement_ids": [
+        "STU-01"
+      ],
+      "title": "Iscrizione e completamento testuale dopo installazione pulita",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_FIRST_PASS.md",
+      "evidence_note": "Account sintetico Registered: Enroll and start porta all'aula. Mark lesson as completed porta da 0% a 100% e mantiene il risultato dopo ricarica. Nessun invio o accodamento."
+    },
+    {
+      "id": "QA-MAIL-07469-ANNOUNCEMENT-PREVIEW-CONTENT",
+      "requirement_ids": [
+        "MAIL-11"
+      ],
+      "title": "Anteprima annuncio senza duplicati e campi vuoti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_FIRST_PASS.md",
+      "evidence_note": "HTML e testo semplice: una descrizione e nessuna riga facoltativa vuota, zero destinatari confermati. Nessuna consegna; link frontend errato registrato in #1761 e non incluso tra le prove superate."
     }
   ]
 }
