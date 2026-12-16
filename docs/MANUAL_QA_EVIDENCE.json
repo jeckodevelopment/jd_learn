@@ -13983,6 +13983,25 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_ADMIN_RETENTION.md#qa-07469-evening-certificate-scheduler-form",
       "evidence_note": "Il nuovo form di recupero attestati passa da default 100, max 100 a default 5, intervallo 1–5. Il task di scadenza quiz mantiene 1–100 e default 100. Nessun task creato o eseguito per questa prova; non è una prova di carico."
+    },
+    {
+      "id": "QA-07469-EVENING-CLASSROOM-REVIEW",
+      "requirement_ids": [
+        "UI-11",
+        "SCR-06"
+      ],
+      "title": "Aula dopo la fine didattica, navigazione e feedback di salvataggio",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": null,
+        "pr": 1828,
+        "commit": "761eebb75c510f13636905a89c513865d43d2613"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CLASSROOM_REVIEW.md#qa-07469-evening-classroom-review",
+      "evidence_note": "Aula storica leggibile, 100% già acquisito, facoltativa ancora in corso, nessun nuovo credito; la sola fine promozionale non causa il blocco. Programma a 360/768/1280, Invio, sticky e fallback senza script. Errore persistente con trasporto bloccato nella sola fixture; ricarica normale recupera. Non attesta provider/CMP o rete fisica."
     }
   ]
 }

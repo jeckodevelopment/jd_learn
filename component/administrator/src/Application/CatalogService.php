@@ -275,7 +275,7 @@ final class CatalogService
     /** An enrolled learner may outlive promotional windows, not withdrawal/archive/trash or ACL. */
     public function enrolledCourse(User $actor, string $language, int $id): object
     {
-        $q = $this->courseQuery($actor, $language, 0, true)->where('c.id = :course')
+        $q = $this->courseQuery($actor, $language, 0, true)->select('c.params_json')->where('c.id = :course')
             ->bind(':course', $id, ParameterType::INTEGER);
         return $this->db->setQuery($q)
             ->loadObject() ?: throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);

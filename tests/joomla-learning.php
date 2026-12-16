@@ -966,7 +966,7 @@ $certScope = static fn(): array => [
 ];
 $certModule = $authoring->saveModule($actor, $certScope() + ["id" => 0, "title" => "Certificate chapter"]);
 $certLessons = [];
-for ($i = 1; $i <= 3; $i++) {
+for ($i = 1; $i <= 4; $i++) {
     $certLessons[] = $authoring->saveLesson(
         $actor,
         $certScope() + [
@@ -974,7 +974,7 @@ for ($i = 1; $i <= 3; $i++) {
             "module_id" => $certModule,
             "title" => "Certificate lesson " . $i,
             "kind" => "text",
-            "required" => $i === 3 ? "0" : "1",
+            "required" => $i >= 3 ? "0" : "1",
             "body" => "<p>Certificate text.</p>",
         ]
     );
@@ -1010,6 +1010,69 @@ learningExpect(
 );
 $certDone = $learning->classroom($student, "en-GB", $certEnrollment);
 learningExpect($certDone["percent"] === 100, "CERT-02: text course is actually completed");
+// #1786: a completed learner may read history, but the live teaching calendar gates new writes.
+$courseRecord = $db->setQuery(
+    'SELECT params_json, publish_down FROM #__jlms_courses WHERE id=' . $certCourse
+)->loadObject();
+$originalCourseParams = $courseRecord->params_json;
+$calendarParams = json_decode($originalCourseParams, true, 32, JSON_THROW_ON_ERROR);
+$calendarParams['calendar'] ??= ['_schema' => 1, 'timezone' => 'UTC'];
+$calendarParams['calendar']['ends_at'] = gmdate('Y-m-d H:i:s', time() - 60);
+$historicalLesson = $certLessons[3];
+$optionalProgress = static fn(): array => $db->setQuery(
+    'SELECT state, revision FROM #__jlms_lesson_progress WHERE enrollment_id=' . $certEnrollment
+        . ' AND lesson_id=' . $historicalLesson
+)->loadAssocList();
+try {
+    fixtureUpdate('jlms_courses', (object) [
+        'id' => $certCourse,
+        'params_json' => json_encode($calendarParams, JSON_THROW_ON_ERROR),
+    ]);
+    $historical = $learning->classroom($student, 'en-GB', $certEnrollment, $historicalLesson);
+    learningExpect(
+        !$historical['learning_window_open'] && $historical['percent'] === 100
+            && str_contains($historical['lesson']->body, 'Certificate text.'),
+        '#1786 review remains readable without reopening the teaching window'
+    );
+    learningDenied(
+        fn() => $learning->beginLesson(
+            $student,
+            'en-GB',
+            $certEnrollment,
+            $historicalLesson,
+            bin2hex(random_bytes(16))
+        ),
+        403,
+        '#1786 historical review cannot start optional progress'
+    );
+    learningDenied(
+        fn() => $learning->complete($student, 'en-GB', $certEnrollment, $historicalLesson, bin2hex(random_bytes(16))),
+        403,
+        '#1786 historical review cannot complete an optional lesson'
+    );
+    learningExpect(
+        $optionalProgress() === [] && $certRows() === $certSnapshot,
+        '#1786 historical writes changed nothing'
+    );
+    fixtureUpdate('jlms_courses', (object) [
+        'id' => $certCourse,
+        'params_json' => $originalCourseParams,
+        'publish_down' => gmdate('Y-m-d H:i:s', time() - 60),
+    ]);
+    $promotionalReview = $learning->classroom($student, 'en-GB', $certEnrollment, $historicalLesson);
+    learningExpect($promotionalReview['learning_window_open'], '#1786 promotion-only end does not close teaching');
+    $learning->complete($student, 'en-GB', $certEnrollment, $historicalLesson, bin2hex(random_bytes(16)));
+    learningExpect(
+        ($optionalProgress()[0]['state'] ?? null) === 'completed' && $certRows() === $certSnapshot,
+        '#1786 optional completion still works while teaching is open'
+    );
+} finally {
+    fixtureUpdate('jlms_courses', (object) [
+        'id' => $certCourse,
+        'params_json' => $originalCourseParams,
+        'publish_down' => $courseRecord->publish_down,
+    ], true);
+}
 $certKey = bin2hex(random_bytes(16));
 $learning->complete($student, "en-GB", $certEnrollment, $certLessons[1], $certKey);
 $learning->complete($student, "en-GB", $certEnrollment, $certLessons[1], $certKey);

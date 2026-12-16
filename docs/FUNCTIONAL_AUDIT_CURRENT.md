@@ -1368,7 +1368,7 @@ Il calcolo pesa allo stesso modo ogni requisito. I gate di accettazione conserva
   - [component/administrator/src/Application/CurriculumService.php#video_completion_rule](../component/administrator/src/Application/CurriculumService.php)
   - [component/administrator/src/Application/LearningService.php#'video_coverage', 'manual'](../component/administrator/src/Application/LearningService.php)
   - [component/administrator/src/Application/PublicationService.php#'video_coverage', 'manual'](../component/administrator/src/Application/PublicationService.php)
-  - [component/site/tmpl/classroom/default.php#$item['progress_applicable'] && $selected->completion_rule === 'manual'](../component/site/tmpl/classroom/default.php)
+  - [component/site/tmpl/classroom/default.php#$canMarkComplete && $selected->completion_rule === 'manual'](../component/site/tmpl/classroom/default.php)
   - [tests/joomla-video.php#SCR-06: explicit manual video rule is persisted in the draft](../tests/joomla-video.php)
   - [tests/joomla-video.php#SCR-06: unknown manual/video completion rule cannot be submitted](../tests/joomla-video.php)
   - [tests/joomla-video.php#SCR-06: authorised classroom receives only the frozen editorial manual rule](../tests/joomla-video.php)
