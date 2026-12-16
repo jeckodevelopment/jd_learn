@@ -52,6 +52,7 @@ require $root . "/administrator/includes/framework.php";
 
 require_once __DIR__ . '/helpers/joomla-categories.bootstrap-defines-02.php';
 
+use Joomla\CMS\Access\Access;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Session\Session;
@@ -84,6 +85,23 @@ $component = $app->bootComponent("com_jlms");
 $factory = $component->getMVCFactory();
 
 $checks = 0;
+
+// Joomla com_categories selects category.<extension suffix> for split taxonomies.
+$categoryAccessXml = JPATH_ADMINISTRATOR . '/components/com_jlms/access.xml';
+$categoryActions = static function (string $section) use ($categoryAccessXml): array {
+    $actions = Access::getActionsFromFile($categoryAccessXml, "/access/section[@name='" . $section . "']/");
+
+    return array_map(static fn (object $action): array => [$action->name, $action->title], $actions ?: []);
+};
+$genericCategoryActions = $categoryActions('category');
+catExpect(in_array(['core.edit', 'JACTION_EDIT'], $genericCategoryActions, true), 'generic category actions retained');
+foreach (['course', 'pathway', 'question', 'teacher'] as $suffix) {
+    catExpect(
+        $categoryActions('category.' . $suffix) === $genericCategoryActions,
+        "native category rules expose the existing actions for com_jlms." . $suffix,
+    );
+}
+
 
 
 // Real Joomla class loading, negative dispatch without constructor side effects:
