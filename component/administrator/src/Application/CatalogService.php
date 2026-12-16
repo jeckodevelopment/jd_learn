@@ -281,6 +281,25 @@ final class CatalogService
             ->loadObject() ?: throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
     }
 
+    /**
+     * Bounded eligibility projection for the private dashboard, after ownership is verified.
+     * This deliberately reuses the enrolled-course lookup, never the public catalogue.
+     *
+     * @param list<int> $courseIds Course IDs from verified owner enrollments only.
+     */
+    public function enrolledCourseEligibility(User $actor, string $language, array $courseIds): array
+    {
+        if (!$courseIds) {
+            return [];
+        }
+
+        $query = $this->courseQuery($actor, $language, 0, true)
+            ->clear('select')->select('c.id, c.content_access, c.delivery_enabled')
+            ->whereIn('c.id', array_values(array_unique($courseIds)));
+
+        return $this->db->setQuery($query)->loadObjectList('id');
+    }
+
     /** Native taxonomy only; never expose child counts or teaching records. */
     public function categoryQuery(User $actor, string $language)
     {

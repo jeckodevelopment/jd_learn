@@ -829,6 +829,37 @@ $setWindow('#__jlms_enrollments', $enrollment, 'ends_at', gmdate('Y-m-d H:i:s', 
 $untimedAttempt = $service->start($student, 'en-GB', $enrollment, $untimed, attemptKey());
 $untimedId = $untimedAttempt['attempt']['id'];
 attemptExpect($untimedAttempt['attempt']['deadline'] === null, 'STA-02 untimed quiz has no timer');
+$savedUntimed = $service->mutate(
+    $student,
+    'en-GB',
+    $enrollment,
+    $untimed,
+    $untimedId,
+    1,
+    attemptKey(),
+    attemptAnswers($untimedAttempt),
+    false
+);
+$untimedRevision = $savedUntimed['attempt']['revision'];
+$untimedBefore = $service->state($student, 'en-GB', $enrollment, $untimed);
+attemptExpect(
+    $untimedRevision === 2 && $untimedBefore['questions'][0]['selected'] !== [],
+    '#1824 fixture genuinely has a saved open untimed attempt'
+);
+$originalPromotionEnd = $db->setQuery('SELECT publish_down FROM #__jlms_courses WHERE id=' . $course)->loadResult();
+try {
+    $setWindow('#__jlms_courses', $course, 'publish_down', gmdate('Y-m-d H:i:s', $now - 60));
+    $learning->classroom($student, 'en-GB', $enrollment, $untimed);
+    $reopened = $service->state($student, 'en-GB', $enrollment, $untimed);
+    attemptExpect(
+        $reopened['attempt']['id'] === $untimedId && $reopened['attempt']['state'] === 'open'
+        && $reopened['attempt']['revision'] === $untimedRevision && $reopened['attempt']['deadline'] === null
+        && $reopened['questions'][0]['selected'] === $untimedBefore['questions'][0]['selected'],
+        '#1824 ended promotion preserves the exact saved untimed attempt and answer'
+    );
+} finally {
+    $setWindow('#__jlms_courses', $course, 'publish_down', $originalPromotionEnd);
+}
 try {
     $setWindow('#__jlms_enrollments', $enrollment, 'ends_at', gmdate('Y-m-d H:i:s', time() - 1));
     $assertCause(
@@ -842,7 +873,17 @@ try {
         'COM_JLMS_LEARNING_WINDOW'
     );
     $assertCause(
-        fn() => $service->mutate($student, 'en-GB', $enrollment, $untimed, $untimedId, 1, attemptKey(), '{}', false),
+        fn() => $service->mutate(
+            $student,
+            'en-GB',
+            $enrollment,
+            $untimed,
+            $untimedId,
+            $untimedRevision,
+            attemptKey(),
+            '{}',
+            false
+        ),
         403,
         'COM_JLMS_LEARNING_WINDOW'
     );
@@ -850,7 +891,7 @@ try {
     $setWindow('#__jlms_enrollments', $enrollment, 'ends_at', $previousEnd);
 }
 attemptExpect(
-    $service->state($student, 'en-GB', $enrollment, $untimed)['attempt']['revision'] === 1,
+    $service->state($student, 'en-GB', $enrollment, $untimed)['attempt']['revision'] === $untimedRevision,
     'STA-02 denied untimed mutation preserves revision'
 );
 $now = $originalUntimedEnd;
@@ -860,7 +901,17 @@ $assertCause(
     'COM_JLMS_LEARNING_WINDOW'
 );
 $assertCause(
-    fn() => $service->mutate($student, 'en-GB', $enrollment, $untimed, $untimedId, 1, attemptKey(), '{}', true),
+    fn() => $service->mutate(
+        $student,
+        'en-GB',
+        $enrollment,
+        $untimed,
+        $untimedId,
+        $untimedRevision,
+        attemptKey(),
+        '{}',
+        true
+    ),
     403,
     'COM_JLMS_LEARNING_WINDOW'
 );
