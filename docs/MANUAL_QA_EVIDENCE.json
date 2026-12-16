@@ -12789,6 +12789,87 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CACHE_MIGRATION_SCHEDULER.md",
       "evidence_note": "Issue #1800: il selettore cambia ma rimane confermabile l’anteprima precedente. Nessuna perdita dello storico; con Refresh preview il credito previsto passa correttamente."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-TEXT-PREREQUISITES-CYCLE",
+      "requirement_ids": [
+        "EDGE-03",
+        "EDGE-01",
+        "DAT-02",
+        "SCR-06"
+      ],
+      "title": "Prerequisito testuale verificato in V3 e rifiuto del ciclo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_PREREQUISITES_ADMISSIONS_CONTACT.md",
+      "evidence_note": "In V3 bozza ciclo respinto e prerequisito valido persistente. Nuovo iscritto 0% con seconda lezione non fruibile, 50% dopo prima e sblocco, 100% dopo seconda anche al reload; V2 0%/50% indipendente."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-DECLINED-REQUEST-STALE-TAB",
+      "requirement_ids": [
+        "SCR-03",
+        "SCR-14",
+        "SCR-15"
+      ],
+      "title": "Due schede e richiesta rifiutata: ritorno al corso senza pagina 409",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_PREREQUISITES_ADMISSIONS_CONTACT.md",
+      "evidence_note": "Richiesta sintetica ricevuta e rifiutata dal registro. Scheda precedente: avviso già deciso sulla pagina corso; scheda fresca: rifiuto senza accesso né motivazione interna. Account QA disabilitato dopo la prova."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-CERTIFICATE-DURING-ARCHIVE",
+      "requirement_ids": [
+        "CERT-04",
+        "LCM-02",
+        "LCM-05"
+      ],
+      "title": "PDF storico V1 disponibile durante l’archiviazione del corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_PREREQUISITES_ADMISSIONS_CONTACT.md",
+      "evidence_note": "Corso archiviato, percorso nasconde il corso e l’aggregato; proprietario scarica PDF V1 invariato. Ripristino del corso: versione e iscrizioni intatte, percentuale del percorso ricalcolata."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-NATIVE-CONTACT-PORTRAIT",
+      "requirement_ids": [
+        "CORE-13",
+        "SCR-03",
+        "UI-24"
+      ],
+      "title": "Foto dal contatto Joomla pubblico, senza recapiti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_PREREQUISITES_ADMISSIONS_CONTACT.md",
+      "evidence_note": "Foto nativa 225 px per ospite in corso e profilo con contatto pubblico; assente dopo ritiro del contatto, profilo e relativo link restano. Nessun indirizzo, contatto mailto o ruolo/posizione Contatti reso nel profilo."
     }
   ]
 }
