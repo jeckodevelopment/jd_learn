@@ -53,3 +53,17 @@ for lang in ("it-IT", "en-GB"):
                 "COM_JLMS_DOC06_TEACHER_IMAGE_ALT", "COM_JLMS_DOC06_TEACHER_IMAGE_DECORATIVE",
                 "COM_JLMS_TEACHER_WEBSITE", "COM_JLMS_DOC06_TEACHER_WEBSITE", "COM_JLMS_TEACHER_PROFILE_SAVED"):
         assert catalog.count(key + "=") == 1, (lang, key)
+
+# The backend must not render a mutating editor or release another user's checkout.
+admin_view = (root / "component/administrator/src/View/Teacher/HtmlView.php").read_text()
+admin_edit = (root / "component/administrator/tmpl/teacher/edit.php").read_text()
+locked_toolbar = admin_view.split("if ($this->readOnly) {", 1)[1].split("$this->form =", 1)[0]
+assert "->checked_out" in admin_view and "$checkedOut !== (int) $actor->id" in admin_view
+assert "ToolbarHelper::back('JTOOLBAR_CLOSE'" in locked_toolbar and "return;" in locked_toolbar
+assert not any(f"ToolbarHelper::{action}(" in locked_toolbar for action in ("versions", "apply", "save", "cancel"))
+locked_layout = admin_edit.split("if ($this->readOnly) {", 1)[1].split("return;", 1)[0]
+assert "COM_JLMS_TEACHER_CHECKED_OUT" in locked_layout and "$this->escape" in locked_layout
+assert "<form" not in locked_layout and admin_edit.index("return;") < admin_edit.index("<form")
+for lang in ("it-IT", "en-GB"):
+    admin_catalog = (root / f"component/administrator/language/{lang}/com_jlms.ini").read_text()
+    assert admin_catalog.count("COM_JLMS_TEACHER_CHECKED_OUT=") == 1, lang

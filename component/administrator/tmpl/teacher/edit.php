@@ -3,6 +3,15 @@
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
+if ($this->readOnly) {
+    ?>
+    <section id="jlms-teacher-editor" aria-labelledby="jlms-teacher-locked-title">
+        <h2 id="jlms-teacher-locked-title"><?= $this->escape((string) $this->item->title) ?></h2>
+        <p class="alert alert-warning"><?= Text::_('COM_JLMS_TEACHER_CHECKED_OUT') ?></p>
+    </section>
+    <?php
+    return;
+}
 HTMLHelper::_('behavior.formvalidator');
 ?>
 <form action="<?= Route::_('index.php?option=com_jlms&layout=edit&id=' . (int) $this->item

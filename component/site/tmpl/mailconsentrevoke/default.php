@@ -8,7 +8,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 ?>
-<main id="jlms-mail-consent-revoke" class="jlms-mail-consent-revoke">
+<div id="jlms-mail-consent-revoke" class="jlms-mail-consent-revoke">
  <section class="jlms-card jlms-mail-consent-revoke__panel" aria-labelledby="jlms-mail-consent-revoke-title">
   <h1 id="jlms-mail-consent-revoke-title"><?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_TITLE') ?></h1>
   <?php if ($this->completed) : ?>
@@ -42,4 +42,4 @@ use Joomla\CMS\Router\Route;
    </a>
   </div>
  </section>
-</main>
+</div>

@@ -12,6 +12,7 @@ final class HtmlView extends \Joomla\CMS\MVC\View\HtmlView
 {
     public $item;
     public $form;
+    public bool $readOnly = false;
     public function display($tpl = null)
     {
         $actor = new \Joomla\CMS\User\User((int) Factory::getApplication()->getIdentity()->id);
@@ -29,6 +30,15 @@ final class HtmlView extends \Joomla\CMS\MVC\View\HtmlView
         ) {
             throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
         }
+        $checkedOut = (int) ($this->item->checked_out ?? 0);
+        $this->readOnly = $id > 0 && $checkedOut > 0 && $checkedOut !== (int) $actor->id;
+        ToolbarHelper::title(Text::_('COM_JLMS_TEACHER'), 'user');
+        if ($this->readOnly) {
+            ToolbarHelper::back('JTOOLBAR_CLOSE', 'index.php?option=com_jlms&view=teachers');
+            ToolbarHelper::help('teacher', true);
+            parent::display($tpl);
+            return;
+        }
         $this->form = $this->get('Form');
         if (!$this->form) {
             throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
@@ -41,7 +51,6 @@ final class HtmlView extends \Joomla\CMS\MVC\View\HtmlView
                 $this->form->setFieldAttribute($field, 'disabled', 'true');
             }
         }
-        ToolbarHelper::title(Text::_('COM_JLMS_TEACHER'), 'user');
         if ($id) {
             ToolbarHelper::versions('com_jlms.teacher', $id);
         }

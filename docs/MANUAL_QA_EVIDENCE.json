@@ -13802,6 +13802,114 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CATEGORY_RETEST.md",
       "evidence_note": "Stesso corso: Delta vede 33%, Gamma vede il proprio 100% dopo cambio di sessione, l’ospite riceve 401 senza dati personali. Dashboard 401 mostra chiave non tradotta anche con cache OFF; My Courses mostra il testo inglese, #1821. Cache originale OFF ripristinata. Nessun proxy o CDN verificato."
+    },
+    {
+      "id": "QA-07469-EVENING-MYCOURSES-PROMOTION-END",
+      "requirement_ids": [
+        "UI-14"
+      ],
+      "title": "Avvia/Riprendi, seconda pagina e storico dopo la fine promozionale",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49871915022/artifacts/17034677230",
+        "pr": 1825,
+        "commit": "e8e5add37ba8b2e8e9096b7d7edf395c865fda02"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_PUBLICATION_AND_EDITORS.md#qa-07469-evening-mycourses-promotion-end",
+      "evidence_note": "Ripristino dell'accettazione dopo il ricollaudo di #1805. A sola pubblicazione terminata, corso assente dal catalogo ma CTA personali avviano/riprendono. Due pagine 5+1, stato vuoto, Completato 100% e storico con sospensione. Combinato con QA-UI-07438-UI14-FULL."
+    },
+    {
+      "id": "QA-07469-EVENING-UNTIMED-PROMOTION-END",
+      "requirement_ids": [
+        "STA-02"
+      ],
+      "title": "Un tentativo senza timer resta disponibile dopo la sola fine promozionale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49871915022/artifacts/17034677230",
+        "pr": 1825,
+        "commit": "e8e5add37ba8b2e8e9096b7d7edf395c865fda02"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_PUBLICATION_AND_EDITORS.md#qa-07469-evening-untimed-promotion-end",
+      "evidence_note": "La risposta salvata del medesimo tentativo resta dopo la sola fine promozionale; la fine didattica effettiva dà 403. Non ripetuti nuovo avvio con timer e matrice completa delle finestre."
+    },
+    {
+      "id": "QA-07469-EVENING-CONSENT-SINGLE-MAIN",
+      "requirement_ids": [
+        "UI-25"
+      ],
+      "title": "Accettazione pannello revoca senza landmark annidati",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": null,
+        "pr": 1826,
+        "commit": "a6188d284d3974fcaa3437eb094fea23116035b7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_PUBLICATION_AND_EDITORS.md#qa-07469-evening-consent-single-main",
+      "evidence_note": "Un solo main in Cassiopeia e tema indipendente, avviso e regione accessibile in IT/EN. La prova storica sui tre stati, idempotenza, tastiera e tre viewport completa i criteri; nessun invio nel retest."
+    },
+    {
+      "id": "QA-07469-EVENING-TEACHER-BIDIRECTIONAL-CHECKOUT",
+      "requirement_ids": [
+        "CORE-16"
+      ],
+      "title": "Check-out docente in entrambe le direzioni",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": null,
+        "pr": 1826,
+        "commit": "a6188d284d3974fcaa3437eb094fea23116035b7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_PUBLICATION_AND_EDITORS.md#qa-07469-evening-teacher-bidirectional-checkout",
+      "evidence_note": "Il backend non offre mutazioni durante il lock frontend; Close non libera. Il verso inverso è bloccato; dopo Cancel del titolare si riapre normalmente. Permessi ripristinati."
+    },
+    {
+      "id": "QA-07469-EVENING-TEACHER-RELATION-REINSTALL",
+      "requirement_ids": [
+        "CORE-16"
+      ],
+      "title": "Associazione e storico docente conservati fra due build di sviluppo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": null,
+        "pr": 1826,
+        "commit": "a6188d284d3974fcaa3437eb094fea23116035b7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_PUBLICATION_AND_EDITORS.md#qa-07469-evening-teacher-relation-reinstall",
+      "evidence_note": "Due V1 conservate, V2 con 20%, nuova V2 con 0%, gruppi invariati. Campo e revisioni preservati, restore A visibile, nome congelato su My courses. Non è una migrazione di schema."
+    },
+    {
+      "id": "QA-07469-EVENING-DASHBOARD-LOGIN-LOCALE",
+      "requirement_ids": [
+        "CFG-03"
+      ],
+      "title": "Dashboard personale: 401 localizzato dopo il logout",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49867871389/artifacts/17032969020",
+        "pr": 1823,
+        "commit": "85e692aac3c1ea5a4e2adb9141c4e8514c688c01"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_PUBLICATION_AND_EDITORS.md#qa-07469-evening-dashboard-login-locale",
+      "evidence_note": "Ospite e logout in en-GB/it-IT: errore 401 localizzato e nessun dato; accesso autenticato alla propria dashboard. CFG-03 non accettato integralmente."
     }
   ]
 }

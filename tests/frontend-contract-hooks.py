@@ -122,6 +122,9 @@ assert "($ok ? '&done=1' : '')" in revoke_link
 assert "set('com_jlms.mailconsent.revocation_completed', $ok)" in revoke_link
 assert "get('com_jlms.mailconsent.revocation_completed', false) === true" in view
 assert "remove('com_jlms.mailconsent.revocation_completed')" in view
+# Joomla templates already provide the page's main landmark. Keep one named region.
+assert '<main' not in revoke and 'role="main"' not in revoke
+assert 'aria-labelledby="jlms-mail-consent-revoke-title"' in revoke
 assert 'jlms-card jlms-mail-consent-revoke__panel' in revoke
 assert 'COM_JLMS_MAIL_CONSENT_LINK_SCOPE' in revoke
 assert 'COM_JLMS_MAIL_CONSENT_LINK_ALTERNATIVE' in revoke
