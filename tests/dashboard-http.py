@@ -101,6 +101,29 @@ try:
   'Denied learner Dashboard does not render private overview or enrollment data')
  request(guest,resume+str(f['active'])+'&lang=en',expected=401)
  student=client();login(student,'cidashboard')
+ # #1773: a learner with a valid viewing level but suspended enrolment sees
+ # one precise status, not a simultaneous authorisation message.
+ second_student=client();login(second_student,'cidashboardother')
+ sheet='/index.php?option=com_jlms&view=course&id='+str(f['course'])+'&lang=en'
+ access_granted='Your account is authorised to access this course.'
+ suspended_copy='Your enrolment is suspended. Contact the course manager to regain access to the classroom.'
+ _,active_sheet,_=request(second_student,sheet)
+ expect(access_granted in active_sheet and 'jlms-course-resume' in Page(active_sheet).ids
+  and suspended_copy not in active_sheet,'Active course presentation keeps the classroom action')
+ fixture('enrollment_suspended')
+ try:
+  _,suspended_sheet,_=request(second_student,sheet)
+  expect(suspended_copy in suspended_sheet and access_granted not in suspended_sheet
+   and 'jlms-course-existing-unavailable' in Page(suspended_sheet).ids,
+   'Suspended course presentation explains enrolment state without contradictory copy')
+  expect(not {'jlms-course-resume','jlms-start-form','jlms-enrollment-request-form'}.intersection(Page(suspended_sheet).ids),
+   'Suspended presentation offers no classroom or admission action')
+ finally:
+  fixture('enrollment_reactivated')
+ _,restored_sheet,_=request(second_student,sheet)
+ expect(access_granted in restored_sheet and 'jlms-course-resume' in Page(restored_sheet).ids
+  and suspended_copy not in restored_sheet,'Reactivated course presentation restores the classroom action')
+
  # CORE-21: two independent authenticated sessions + guest, exhaustive
  # task allowlist and private-view inventory derived from a fail-closed manifest.
  from urllib.request import Request, HTTPRedirectHandler
