@@ -145,4 +145,10 @@ La PR #1232 aggiunge il motore di job persistiti per recupero selettivo o rigene
 
 ## CORE-06 — etichette PDF e immutabilità
 
-Le sei etichette predefinite del PDF risiedono nei cataloghi amministrativi IT/EN (`COM_JLMS_CERT_PDF_DEFAULT_*`). L'emissione congela i valori risolti nella lingua dell'identità didattica in `template_snapshot_json.pdf_labels`, senza modificare il formato dei documenti già emessi. I vecchi snapshot senza etichette usano i valori predefiniti distribuiti, identici ai testi storici: non modificare queste chiavi legacy nelle future release; gli override locali agiscono soltanto su nuove emissioni. Le intestazioni e i piè di pagina configurati continuano ad avere precedenza.
+Le sei etichette predefinite del PDF risiedono nei cataloghi amministrativi IT/EN (`COM_JLMS_CERT_PDF_DEFAULT_*`). Per una nuova emissione si usa la lingua esplicita del corso; per un corso impostato su **Tutte** si usa
+la lingua predefinita del sito Joomla al momento dell'emissione (inglese se non impostata).
+La lingua risolta, usata anche per il formato della data, è salvata nello snapshot dell’identità;
+le etichette sono salvate in `template_snapshot_json.pdf_labels`. Il cambio della lingua del sito non
+modifica gli attestati già emessi.
+
+I vecchi snapshot senza etichette usano i valori predefiniti distribuiti, identici ai testi storici: non modificare queste chiavi legacy nelle future release; gli override locali agiscono soltanto su nuove emissioni. Le intestazioni e i piè di pagina configurati continuano ad avere precedenza.

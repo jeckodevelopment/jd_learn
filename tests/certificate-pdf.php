@@ -6,6 +6,7 @@ require_once __DIR__ . '/helpers/certificate-pdf.functions.php';
 
 
 require __DIR__ . '/bootstrap.php';
+use Jlms\Component\Jlms\Administrator\Application\CertificateIssuer;
 use Jlms\Component\Jlms\Administrator\Infrastructure\CertificatePdf;
 
 $identity = ['name' => 'Luca (Test)\\', 'course_title' => 'Rigoletto — Opera', 'serial' => 'ABC123',
@@ -35,6 +36,32 @@ certificatePdfExpect(
 );
 certificatePdfExpect(str_contains($english, 'Issued by JD Learn'), 'English footer fallback missing');
 certificatePdfExpect(str_contains($english, 'November 13, 2026'), 'English date missing');
+// #1815: the issuing boundary snapshots the resolved language, including date formatting.
+$resolveLanguage = new ReflectionMethod(CertificateIssuer::class, 'pdfLanguage');
+$localeCases = [
+    ['*', 'en-GB', 'en-GB', $english, 'XYZ'],
+    ['*', 'it-IT', 'it-IT', $italian, 'ITA123'],
+    ['en-GB', 'it-IT', 'en-GB', $english, 'XYZ'],
+    ['it-IT', 'en-GB', 'it-IT', $italian, 'ITA123'],
+    ['*', '', 'en-GB', $english, 'XYZ'],
+];
+foreach ($localeCases as [$courseLanguage, $siteLanguage, $expectedLanguage, $expectedPdf, $serial]) {
+    $resolved = $resolveLanguage->invoke(null, $courseLanguage, $siteLanguage);
+    certificatePdfExpect($resolved === $expectedLanguage, 'Wrong PDF locale resolved for certificate issuance');
+    $document = [
+        'name' => $resolved === 'it-IT' ? 'Studente' : 'Student',
+        'course_title' => $resolved === 'it-IT' ? 'Corso' : 'Course',
+        'serial' => $serial,
+        'completed_at' => '2026-11-13',
+        'language' => $resolved,
+    ];
+    $snapshot = ['pdf_labels' => CertificatePdf::packagedLabels($resolved)];
+    certificatePdfExpect(
+        CertificatePdf::render($document, $snapshot) === $expectedPdf,
+        'Frozen certificate locale must control both labels and date'
+    );
+}
+
 foreach (['', 'tomorrow', '2026-02-30', '2026-13-01', '2026-11-13 junk'] as $invalidDate) {
     try {
         CertificatePdf::render([
