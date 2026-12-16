@@ -468,6 +468,34 @@ try:
   _,restored_level_classroom,_=request(student,resume+str(f['active'])+'&lang=en')
   expect('id="jlms-classroom"' in restored_level_classroom and 'LEARNING_PRIVATE_BODY_2' in restored_level_classroom,
    'restoring viewing level immediately restores the owned classroom in the same session')
+  # #1805: the public publication calendar is not the owner's learning calendar.
+  fixture('promotional_end')
+  try:
+   _,owner_history,_=request(student,dashboard)
+   resume_id='jlms-my-course-resume-'+str(f['active'])
+   owner_link=next((a for a in Page(owner_history).links if a.get('id')==resume_id),None)
+   expect(owner_link is not None,'Ended publication leaves the current enrollment resume action')
+   _,owner_classroom,_=request(student,owner_link['href'])
+   expect('jlms-classroom' in Page(owner_classroom).ids and 'LEARNING_PRIVATE_BODY_2' in owner_classroom,
+    'Ordinary owner resume still reaches the authorised classroom')
+   for viewer in (guest,student):
+    _,public_catalog,_=request(viewer,'/index.php?option=com_jlms&view=courses&lang=en')
+    expect('jlms-course-card-'+str(f['course']) not in Page(public_catalog).ids,
+     'Ended publication still excludes the course from the public catalogue')
+    request(viewer,'/index.php?option=com_jlms&view=course&id='+str(f['course'])+'&lang=en',expected=404)
+   fixture('learning_end')
+   _,expired_history,_=request(student,dashboard)
+   expect(f['active'] in enrollments(expired_history) and resume_id not in Page(expired_history).ids,
+    'Actual learning-window expiration preserves history but suppresses resume')
+   request(student,resume+str(f['active'])+'&lang=en',expected=403)
+   fixture('learning_restore')
+   fixture('revoke')
+   _,private_history,_=request(student,dashboard)
+   blocked_card(private_history,f['active'],'Contact the site administrator to check your course access permissions.')
+   request(student,resume+str(f['active'])+'&lang=en',expected=403)
+   fixture('grant')
+  finally:
+   fixture('windows_restore')
   fixture('course_off')
   _,unpublished,_=request(student,dashboard)
   blocked_card(unpublished,f['active'],'Contact the site administrator to check the course publication and availability')

@@ -161,7 +161,7 @@ final class QuizAttemptService
         }return $rows;
     }
     /** Earliest UTC boundary that can close a quiz, across all active learning windows. */
-    private function quizClosingAt(object $enrollment, object $lesson): ?int
+    private function quizClosingAt(object $enrollment, object $lesson, bool $includePromotionEnd = true): ?int
     {
         $editionId = (int)$enrollment->edition_id;
         $courseId = (int)$enrollment->course_id;
@@ -179,7 +179,7 @@ final class QuizAttemptService
             $lesson->publish_down,
             $enrollment->ends_at,
             $editionEnd,
-            $schedule['publish_down'],
+            $includePromotionEnd ? $schedule['publish_down'] : null,
             $schedule['ends_at'],
         ];
         $limits = [];
@@ -192,9 +192,14 @@ final class QuizAttemptService
     }
 
     /** Do not consume an attempt when its full advertised timer cannot fit. */
-    private function assertQuizStartWindow(object $enrollment, object $lesson, int $now, int $duration): ?int
-    {
-        $end = $this->quizClosingAt($enrollment, $lesson);
+    private function assertQuizStartWindow(
+        object $enrollment,
+        object $lesson,
+        int $now,
+        int $duration,
+        bool $includePromotionEnd = true
+    ): ?int {
+        $end = $this->quizClosingAt($enrollment, $lesson, $includePromotionEnd);
         if ($end !== null && ($end <= $now || ($duration > 0 && $duration > $end - $now))) {
             throw new \RuntimeException('COM_JLMS_LEARNING_WINDOW', 403);
         }
@@ -212,7 +217,8 @@ final class QuizAttemptService
     ): void {
         if ($attempt->status === 'open' && $attempt->deadline_at === null) {
             $this->learning->quizContext($identity, $language, (int)$enrollment->id, (int)$lesson->id);
-            $this->assertQuizStartWindow($enrollment, $lesson, $now, 0);
+            // Promotion feeds new-attempt feasibility, but a later edit must not close an open attempt.
+            $this->assertQuizStartWindow($enrollment, $lesson, $now, 0, includePromotionEnd: false);
             $rules = json_decode($attempt->rules_snapshot_json, true, 16, JSON_THROW_ON_ERROR);
             $originalClose = $rules['window_close_at'] ?? null;
             if ($originalClose !== null && $originalClose <= $now) {

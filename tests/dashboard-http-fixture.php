@@ -183,6 +183,34 @@ if ($mode === 'enable') {
         $q = $db->prepare('UPDATE joomla_viewlevels SET rules=? WHERE id=?');
         $q->execute([$saved['rules'],$levelId]);
     }
+} elseif (in_array($mode, ['promotional_end', 'learning_end', 'learning_restore', 'windows_restore'], true)) {
+    $state = dirname($root) . '/dashboard-http-window-original.json';
+    if ($mode === 'promotional_end') {
+        $course = $db->prepare('SELECT publish_down FROM joomla_jlms_courses WHERE id=?');
+        $course->execute([$f['course']]);
+        $enrollment = $db->prepare('SELECT ends_at FROM joomla_jlms_enrollments WHERE id=? AND user_id=?');
+        $enrollment->execute([$f['active'], $f['owner']]);
+        $original = ['publish_down' => $course->fetchColumn(), 'ends_at' => $enrollment->fetchColumn()];
+        if (in_array(false, $original, true)) {
+            throw new \RuntimeException('Expected disposable dashboard window fixtures');
+        }
+        file_put_contents($state, json_encode($original, JSON_THROW_ON_ERROR));
+        $q = $db->prepare('UPDATE joomla_jlms_courses SET publish_down=? WHERE id=?');
+        $q->execute([gmdate('Y-m-d H:i:s', time() - 60), $f['course']]);
+    } else {
+        $original = json_decode(file_get_contents($state), true, 8, JSON_THROW_ON_ERROR);
+        $q = $db->prepare('UPDATE joomla_jlms_enrollments SET ends_at=? WHERE id=? AND user_id=?');
+        $q->execute([
+            $mode === 'learning_end' ? gmdate('Y-m-d H:i:s', time() - 60) : $original['ends_at'],
+            $f['active'],
+            $f['owner'],
+        ]);
+        if ($mode === 'windows_restore') {
+            $q = $db->prepare('UPDATE joomla_jlms_courses SET publish_down=? WHERE id=?');
+            $q->execute([$original['publish_down'], $f['course']]);
+            unlink($state);
+        }
+    }
 } elseif (in_array($mode, ['course_off','course_on'], true)) {
     $q = $db->prepare('UPDATE joomla_jlms_courses SET state=? WHERE id=?');
     $q->execute([$mode === 'course_off' ? 0 : 1,$f['course']]);

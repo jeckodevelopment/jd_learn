@@ -219,11 +219,10 @@ final class DashboardService
                 $groups[$tag][] = (int) $row->course_id;
             }
         }
-        $visible = [];
-        // One bounded lookup per language, never one classroom/body query per enrollment.
+        $eligible = [];
+        // One bounded lookup per language for verified owner enrollments only.
         foreach ($groups as $tag => $ids) {
-            $query = $this->catalog->query($actor, $tag)->whereIn('c.id', array_values(array_unique($ids)));
-            $visible[$tag] = $this->db->setQuery($query)->loadObjectList('id');
+            $eligible[$tag] = $this->catalog->enrolledCourseEligibility($actor, $tag, $ids);
         }
         $now = (new \DateTimeImmutable('now', new \DateTimeZone('UTC')))->format('Y-m-d H:i:s.u');
         $cards = [];
@@ -245,9 +244,9 @@ final class DashboardService
             }
             if (!isset($languages[$tag])) {
                 $reason = 'language';
-            } elseif (!isset($visible[$tag][(int) $row->course_id])) {
+            } elseif (!isset($eligible[$tag][(int) $row->course_id])) {
                 $reason = 'unavailable';
-            } elseif (!in_array((int) $visible[$tag][(int) $row->course_id]->content_access, $levels, true)) {
+            } elseif (!in_array((int) $eligible[$tag][(int) $row->course_id]->content_access, $levels, true)) {
                 $reason = 'access';
             } elseif (!in_array($row->status, ['active', 'completed'], true)) {
                 $reason = in_array($row->status, [
@@ -257,7 +256,7 @@ final class DashboardService
                 ], true) ? $row->status : 'pending';
             } elseif ($row->version_status !== 'published' || $row->edition_status !== 'open') {
                 $reason = 'unavailable';
-            } elseif (!(int) $visible[$tag][(int) $row->course_id]->delivery_enabled) {
+            } elseif (!(int) $eligible[$tag][(int) $row->course_id]->delivery_enabled) {
                 $reason = 'delivery_suspended';
             } else {
                 if ($rules === null) {
