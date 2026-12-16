@@ -13173,6 +13173,63 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_COURSE_BULK_AND_CATEGORY_ACL.md",
       "evidence_note": "Come amministratore, nelle categorie native JD Learn di corsi e percorsi la scheda Permissions mostra gruppi e intestazioni ma nessuna azione impostabile. Controllo nella categoria Articoli sulla stessa installazione: Create/Delete/Edit/Edit State/Edit Own presenti. #1809; CORE-01 torna Parziale sulla candidata corrente; conservati gli esiti della 0.74.67-dev. Nessuna deduzione di accesso non autorizzato."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-CONSULTATION-FIRST-PUBLISH-CONTROLS",
+      "requirement_ids": [
+        "AUT-02",
+        "AUT-03"
+      ],
+      "title": "Sola consultazione: tre controlli riusciti alla prima pubblicazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CONSULTATION_CONTROLS.md",
+      "evidence_note": "Passano sulla stessa build in una diversa istanza tre V1 indipendenti in Consultation only: una lezione Text · Optional, due lezioni Text · Optional, e due lezioni con prerequisito aggiunto e poi rimosso. Nell’ultima il preflight bloccava prima della rimozione; tornato verde, la pubblicazione è riuscita. #1763 non riprodotta su questo campione, non chiusa e nessuna modifica applicativa."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-CONSULTATION-PUBLISHED-UPDATE",
+      "requirement_ids": [
+        "AUT-02",
+        "AUT-04",
+        "EDGE-11"
+      ],
+      "title": "Aggiornamento da apprendimento a sola consultazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CONSULTATION_CONTROLS.md",
+      "evidence_note": "V1 pubblicata con un testo obbligatorio. Dalla V2, modalità Consultation only e testo facoltativo: Review programme update, conferma esplicita, Publish update riuscito. Riapertura: V2 Published conserva Consultation only e Text · Optional, V1 storica ancora leggibile con Text · Required. Nessun iscritto spostato."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-SUMMARY-PLURAL-IT",
+      "requirement_ids": [
+        "CORE-06"
+      ],
+      "title": "Singolare del riepilogo del programma riprodotto in italiano",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CONSULTATION_CONTROLS.md",
+      "evidence_note": "In it-IT, una sola lezione e un solo modulo: intestazione 1 lezioni e riepilogo 1 moduli · 1 lezioni. Estensione della riproduzione en-GB nella issue #1760; non attribuito al core. Ripristinata lingua backend originale."
     }
   ]
 }
