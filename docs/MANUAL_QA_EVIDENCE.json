@@ -12576,6 +12576,62 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_AUTHOR_AVAILABILITY.md",
       "evidence_note": "Conferma obbligatoria e cronologia; chiudi/apri nuove iscrizioni senza interrompere gli iscritti; sospendi/riprendi mantenendo stato, versione e campo. Nessun quiz in corso né notifiche."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-ESSENTIAL-CLASSROOM",
+      "requirement_ids": [
+        "JOO-02",
+        "UI-08"
+      ],
+      "title": "Opt-out grafico verificato con tema figlio Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_ESSENTIAL_LOCALE.md",
+      "evidence_note": "Aula con solo essential.css: curriculum apre/chiude da tastiera, focus solid 2px e progresso 0%; link al quiz, tentativo scaduto, ritorno in aula. Stile originale ripristinato."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-NATIVE-LANGUAGE-OVERRIDES",
+      "requirement_ids": [
+        "CORE-06"
+      ],
+      "title": "Override nativi en-GB e it-IT e fallback sulla stessa area personale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_ESSENTIAL_LOCALE.md",
+      "evidence_note": "Due valori distinti per la stessa costante sono resi ciascuno nella lingua attiva. Eliminati i soli override di prova e ripristinato en-GB."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-DIAGNOSTIC-KEYBOARD",
+      "requirement_ids": [
+        "DOC-07",
+        "CORE-19"
+      ],
+      "title": "Diagnostica Joomla da tastiera con gestione email disabilitata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_ESSENTIAL_LOCALE.md",
+      "evidence_note": "Tre pannelli inizialmente chiusi; aperti separatamente da tastiera due pannelli informativi e recupero massivo rimasto chiuso. Quiz task disabilitato con ultimo exit code 0; dispatch disabilitato e mai eseguito."
     }
   ]
 }
