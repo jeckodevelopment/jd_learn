@@ -12927,6 +12927,98 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_UI08_ACCEPTANCE.md",
       "evidence_note": "Con policy Blocked: nessun iframe, trascrizione da tastiera. Con consent policy di prova Show player: iframe Vimeo e script montati, larghezza 313 px a viewport 360, 0% invariato. Ripristinati Blocked e plugin Off. Nessuna attestazione di playback."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-PUBLICATION-END-CTA-DIVERGENCE",
+      "requirement_ids": [
+        "UI-14"
+      ],
+      "title": "Fine pubblicazione: l’area personale nasconde Riprendi con aula ancora aperta",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CALENDAR_PROVIDER_GUIDES.md",
+      "evidence_note": "Fallito. Due iscritti senza CTA al termine della sola pubblicazione; stesso corso accessibile dal collegamento aula già aperto. Ripetuto in UTC con finestre didattiche vuote e ripristino positivo. #1805; UI-14 torna Parziale."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-ROME-CALENDAR-VALIDATION",
+      "requirement_ids": [
+        "STA-01"
+      ],
+      "title": "Calendario: ordine, persistenza e fuso locale del corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CALENDAR_PROVIDER_GUIDES.md",
+      "evidence_note": "Finestra invertita respinta e valori conservati; corrette e salvate date Europe/Rome, quindi ripristinati Use global UTC e valori originali. Non conclude il comportamento completo della finestra didattica su versioni già assegnate."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-DELEGATED-HELP-IT-EN",
+      "requirement_ids": [
+        "DOC-02",
+        "DOC-08"
+      ],
+      "title": "Guide locali IT/EN con operatore senza opzioni globali",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CALENDAR_PROVIDER_GUIDES.md",
+      "evidence_note": "Dashboard, Corsi e Programma proprio mostrano Aiuto/Help, sei capitoli locali risolti con intestazioni della lingua; nessuna Opzione amministrativa disponibile. Ripristinati ACL e sessione di amministrazione."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-EMPTY-VIDEO-PROVIDER-HELP",
+      "requirement_ids": [
+        "DOC-06"
+      ],
+      "title": "Editor nuova lezione con selettore provider attivo ma vuoto",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CALENDAR_PROVIDER_GUIDES.md",
+      "evidence_note": "Fallito nel clone con tutti i provider disattivati: select senza opzioni e senza aria-describedby, label generica, stato non spiegato presso il campo. Preflight separato. #1804; nessuna nuova lezione salvata."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-CONTACT-SPECIAL-ACCESS",
+      "requirement_ids": [
+        "CORE-13",
+        "UI-24"
+      ],
+      "title": "Foto Contatti Special resa soltanto al profilo autorizzato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CALENDAR_PROVIDER_GUIDES.md",
+      "evidence_note": "Contatto pubblicato Special: ospite/Registered restano al segnaposto, Manager vede il ritratto, nessuna posizione o recapito reso sul docente. Il contatto QA torna non pubblicato e Public."
     }
   ]
 }
