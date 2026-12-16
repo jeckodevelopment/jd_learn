@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 174,
       "requirements_not_run": 60,
-      "requirements_partial": 66,
-      "requirements_passed": 108,
+      "requirements_partial": 65,
+      "requirements_passed": 109,
       "requirements_failed": 0,
       "coverage_percent": 74.36,
-      "fully_accepted_percent": 46.15
+      "fully_accepted_percent": 46.58
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1993,6 +1993,24 @@
         "artifact_url": null,
         "pr": 1703,
         "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
+      }
+    },
+    "DAT-08": {
+      "report": "docs/QA_EVIDENCE_0.74.69_2026-12-16_SAFE_SETUP.md",
+      "evidence_case": "QA-DAT-07469-SAFE-SETUP-FULL",
+      "tested_at": "2026-12-16",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
       }
     }
   },
