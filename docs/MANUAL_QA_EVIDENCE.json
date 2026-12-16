@@ -13445,6 +13445,83 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_QUIZ_VIDEO.md",
       "evidence_note": "Con SDK ufficiale e policy di prova Show player, demo ufficiale Google rileva 1344 s. In aula, dopo Play, resta 0:00, compare Retry video e progresso 0%; il ripristino di Blocked lascia zero iframe, 0%. SDK e plugin ripristinati disabilitati. Non attestata riproduzione, né attribuita l’indisponibilità al componente."
+    },
+    {
+      "id": "QA-07469-EVENING-CERTIFICATE-PENDING-READY",
+      "requirement_ids": [
+        "CERT-01",
+        "CERT-02",
+        "CERT-05"
+      ],
+      "title": "Abilitazione sul corso e generazione dall’area personale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CERTIFICATES_AND_AUDIT.md",
+      "evidence_note": "Con default globale No e override esplicito Yes sul corso sintetico, il completamento al 100% crea un attestato Pending. Il titolare usa Generate PDF e ottiene Download PDF; l’altro discente non vede attestati. Nessun invio."
+    },
+    {
+      "id": "QA-07469-EVENING-CERTIFICATE-REGENERATE-SNAPSHOTS",
+      "requirement_ids": [
+        "CERT-04",
+        "CERT-08"
+      ],
+      "title": "Rigenerazione conservativa con audit e PDF identico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CERTIFICATES_AND_AUDIT.md",
+      "evidence_note": "Dopo la prima emissione, cambiati temporaneamente nome corrente del corso e del discente. L’operatore ha confermato la sola rigenerazione, con motivazione e voce admin_regenerate. PDF precedente e rigenerato byte-identici (SHA-256 c2e1847563ac8efa53a22b5db5f4efaa0004676aa1e645906628e144beeafba5); nomi originali, data e codice preservati. Nomi correnti ripristinati."
+    },
+    {
+      "id": "QA-07469-EVENING-CERTIFICATE-LANGUAGE-ALL",
+      "requirement_ids": [
+        "CERT-03",
+        "CORE-06"
+      ],
+      "title": "PDF en-GB esplicito e fallback italiano per lingua Tutte",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CERTIFICATES_AND_AUDIT.md",
+      "evidence_note": "Con la stessa UI en-GB, lo stesso utente e il modello predefinito non personalizzato, il PDF del corso esplicitamente en-GB usa etichette inglesi, mentre quello del corso con Language All usa italiano. Il controllo esplicito è positivo; comportamento del fallback tracciato in #1815, senza assimilare All a un’attestazione in inglese."
+    },
+    {
+      "id": "QA-07469-EVENING-OUTBOX-AUDIT-GRANT",
+      "requirement_ids": [
+        "ACL-DET-04",
+        "MAIL-10"
+      ],
+      "title": "Coda notifiche: delega audit, filtro e mascheramento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CERTIFICATES_AND_AUDIT.md",
+      "evidence_note": "Manager sintetico con accesso al componente ma senza View audit: link assente e URL ordinario del report restituisce 403. Con View audit esplicito: report leggibile con due destinatari mascherati, Pending 2 / Sent 0, tentativi zero, nessuna azione su righe in attesa. Permessi del componente ripristinati a Inherited e operatore disabilitato. Solo questo sottoinsieme AC-61; nessun export, verifica SMTP o revisione indipendente di sicurezza."
     }
   ]
 }
