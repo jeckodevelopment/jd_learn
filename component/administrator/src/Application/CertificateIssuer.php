@@ -121,7 +121,11 @@ final class CertificateIssuer
             }
             return false;
         }
-        $templateSnapshot['pdf_labels'] = CertificatePdf::snapshotLabels((string) $row->language);
+        $pdfLanguage = self::pdfLanguage(
+            (string) $row->language,
+            (string) ComponentHelper::getParams('com_languages')->get('site', 'en-GB')
+        );
+        $templateSnapshot['pdf_labels'] = CertificatePdf::snapshotLabels($pdfLanguage);
         $templateSnapshotJson = json_encode($templateSnapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         $certificate = (object) ['enrollment_id' => $enrollmentId, 'course_version_id' => $courseVersionId,
             'template_id' => (int) $templateRow->id, 'current_document_id' => null, 'issued_at' => $completedAt
@@ -135,7 +139,7 @@ final class CertificateIssuer
             'identity_snapshot_json' => json_encode(['user_id' => (int) $row->user_id, 'name' => (string) $row->name,
                 'course_id' => (int) $row->course_id, 'course_title' => (string) ($row->title_snapshot ?: $row->title),
                 'course_version_id' => $courseVersionId, 'completed_at' => $completedAt, 'language' =>
-                     (string) $row->language], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
+                     $pdfLanguage], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
             'template_snapshot_json' => $templateSnapshotJson, 'status' => 'pending_render', 'pdf_asset_id' => null,
             'issued_at' => $completedAt, 'revoked_at' => null, 'revocation_reason' => null, 'revision' => 1];
         $this->db->insertObject('#__jlms_certificate_documents', $document, 'id');
@@ -167,5 +171,14 @@ final class CertificateIssuer
             Log::add('Could not enqueue a certificate availability email.', Log::WARNING, 'com_jlms');
         }
         return true;
+    }
+
+    private static function pdfLanguage(string $courseLanguage, string $defaultSiteLanguage): string
+    {
+        if ($courseLanguage !== '*') {
+            return $courseLanguage;
+        }
+
+        return $defaultSiteLanguage !== '' && $defaultSiteLanguage !== '*' ? $defaultSiteLanguage : 'en-GB';
     }
 }

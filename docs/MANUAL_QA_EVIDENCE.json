@@ -14002,6 +14002,25 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CLASSROOM_REVIEW.md#qa-07469-evening-classroom-review",
       "evidence_note": "Aula storica leggibile, 100% già acquisito, facoltativa ancora in corso, nessun nuovo credito; la sola fine promozionale non causa il blocco. Programma a 360/768/1280, Invio, sticky e fallback senza script. Errore persistente con trasporto bloccato nella sola fixture; ricarica normale recupera. Non attesta provider/CMP o rete fisica."
+    },
+    {
+      "id": "QA-07469-EVENING-CERTIFICATE-DEFAULT-LOCALE",
+      "requirement_ids": [
+        "CORE-06",
+        "CERT-08"
+      ],
+      "title": "Lingua del sito per i nuovi PDF di corsi multilingue",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": null,
+        "pr": 1829,
+        "commit": "59ba8202f46e2d0c43cc565118825d08e90497dd"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CERTIFICATE_LOCALE.md#qa-07469-evening-certificate-default-locale",
+      "evidence_note": "Corso All: due emissioni native distinte in EN/IT secondo il default Joomla del sito. Nuovo PDF italiano immutato al ripristino EN; PDF storico identico tra build. Nessun test SMTP."
     }
   ]
 }
