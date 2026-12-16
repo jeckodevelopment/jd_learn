@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 78.63,
+    "manual_acceptance_coverage_percent": 79.06,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 184,
-      "requirements_not_run": 50,
-      "requirements_partial": 73,
-      "requirements_passed": 111,
+      "requirements_with_recorded_result": 185,
+      "requirements_not_run": 49,
+      "requirements_partial": 75,
+      "requirements_passed": 110,
       "requirements_failed": 0,
-      "coverage_percent": 78.63,
-      "fully_accepted_percent": 47.44
+      "coverage_percent": 79.06,
+      "fully_accepted_percent": 47.01
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -1748,22 +1748,6 @@
         "download_acl",
         "preview_scope",
         "lesson_preconditions"
-      ],
-      "build": {
-        "version": "0.74.67-dev",
-        "artifact_url": null,
-        "pr": 1703,
-        "commit": "3aed6a3cfa9524e987c478e601bdd0c70b7bca10"
-      }
-    },
-    "CORE-01": {
-      "report": "docs/QA_EVIDENCE_0.74.67_2026-12-15_PM_NATIVE_MULTILINGUAL_CATEGORIES.md",
-      "evidence_case": "QA-CORE-07467-PM-NATIVE-CATEGORY-FULL",
-      "tested_at": "2026-12-15",
-      "scope": "1.0.0",
-      "criteria": [
-        "native_categories",
-        "all_hierarchy"
       ],
       "build": {
         "version": "0.74.67-dev",

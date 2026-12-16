@@ -43,8 +43,14 @@ class Reconciliation(unittest.TestCase):
     self.assertTrue(all(unit['status']=='implemented' and unit['evidence'] for unit in units))
     self.assertEqual(row['Stato implementazione'],'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-    expected_manual={'CORE-04':'Non eseguita','CORE-05':'Superata','CORE-06':'Parziale'}
+    expected_manual={'CORE-04':'Parziale','CORE-05':'Superata','CORE-06':'Parziale'}
     self.assertEqual(row['Accettazione Joomla'],expected_manual[requirement])
+    if requirement=='CORE-04':
+     cases=json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
+     case=next(c for c in cases if c['id']=='QA-07469-AFTERNOON-COURSE-BULK-ACL-ROLLBACK')
+     self.assertIn(requirement,case['requirement_ids'])
+     self.assertEqual((case['scope'],case['result']),('partial','passed'))
+     self.assertNotIn(requirement,self.evidence['full_requirement_acceptance'])
     if requirement=='CORE-05':
      self.assertTrue(any(c['result']=='passed' and c['scope']=='partial' and requirement in c['requirement_ids'] for c in json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']))
      acceptance=self.evidence['full_requirement_acceptance'][requirement]

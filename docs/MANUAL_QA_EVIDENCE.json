@@ -13135,6 +13135,44 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_GUIDES_AND_HTML5_PREREQUISITES.md",
       "evidence_note": "Due lezioni in bozza sintetica; Move up con Invio cambia l’ordine e lo mantiene al ricaricamento. Rimossa soltanto la seconda lezione sintetica tramite conferma nativa; originale preservato. Il trascinamento non ha prodotto un esito conclusivo nel browser remoto ed è escluso dal superamento."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-COURSE-BULK-ACL-ROLLBACK",
+      "requirement_ids": [
+        "CORE-04",
+        "ACL-DET-01"
+      ],
+      "title": "Cestino massivo: il diniego a un corso non cambia nessun record",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_COURSE_BULK_AND_CATEGORY_ACL.md",
+      "evidence_note": "Manager sintetico con accesso al componente: due corsi non pubblicati, Edit State Allowed sul primo e Denied/Not Allowed verificato alla riapertura sul secondo. Selezione mista con Trash: 403, entrambi ancora Unpublished. Solo il corso autorizzato: Trash e Restore riusciti, secondo invariato. Permessi temporanei dei corsi e del componente ripristinati. Non esteso alle operazioni massive di percorsi o docenti."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-CATEGORY-PERMISSIONS-EMPTY",
+      "requirement_ids": [
+        "CORE-01",
+        "CORE-04"
+      ],
+      "title": "Scheda Permessi senza azioni nelle categorie corsi e percorsi",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_COURSE_BULK_AND_CATEGORY_ACL.md",
+      "evidence_note": "Come amministratore, nelle categorie native JD Learn di corsi e percorsi la scheda Permissions mostra gruppi e intestazioni ma nessuna azione impostabile. Controllo nella categoria Articoli sulla stessa installazione: Create/Delete/Edit/Edit State/Edit Own presenti. #1809; CORE-01 torna Parziale sulla candidata corrente; conservati gli esiti della 0.74.67-dev. Nessuna deduzione di accesso non autorizzato."
     }
   ]
 }
