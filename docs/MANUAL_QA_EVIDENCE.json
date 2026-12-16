@@ -13077,6 +13077,64 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_SEF_METADATA_NEW_ADMISSIONS.md",
       "evidence_note": "Come ospite: contenuto Registered con noindex,nofollow e senza canonical/OG. Rendendo temporaneamente pubblico: titolo/descrizione SEO accentati esatti, canonical e og:url sul medesimo URL stabile, titolo visibile invariato. PNG locale con alt: presenza di og:image e passaggio da summary a summary_large_image. Su voce con SEF, Browser Page Title distinto dal titolo OG. Ripristinati livello e campi originari; verificato ritorno a noindex."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-IT-CONTEXTUAL-GUIDE-VIEWS",
+      "requirement_ids": [
+        "DOC-02",
+        "DOC-08"
+      ],
+      "title": "Venti punti di accesso italiani all’aiuto contestuale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_GUIDES_AND_HTML5_PREREQUISITES.md",
+      "evidence_note": "Verificati i pulsanti nativi Aiuto di venti viste Atum: diciannove file italiani distinti, inclusi editor e schede di corso/docente/percorso, programma, quiz, materiali, iscritti, attestato, anteprima, coda e variabili email. Destinazione aperta, titolo e lang della pagina controllati; lingua profilo ripristinata. Non risolve il percorso al quiz pubblicato (#1779)."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-HTML5-PRIVATE-UPLOAD-PREREQS",
+      "requirement_ids": [
+        "PVD-02",
+        "PVD-05"
+      ],
+      "title": "HTML5: caricamento protetto non disponibile senza prerequisiti dell’hosting",
+      "result": "blocked",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_GUIDES_AND_HTML5_PREREQUISITES.md",
+      "evidence_note": "Su bozza nuova: plugin HTML5 rilevato, soglia 90%, sottotitoli WebVTT e trascrizione salvati. L’editor segnala che l’upload MP4 richiede una directory esistente scrivibile fuori dalla web root e un ffprobe eseguibile configurato. La copia sintetica pubblica temporanea non è stata usata per aggirare il requisito ed è stata rimossa; plugin ripristinato. Riproduzione, Range, ripresa e credito non collaudati."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-KEYBOARD-ORDER-RELOAD",
+      "requirement_ids": [
+        "AUT-01",
+        "CORE-20",
+        "SCR-13"
+      ],
+      "title": "Alternativa nativa da tastiera al riordino per trascinamento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_GUIDES_AND_HTML5_PREREQUISITES.md",
+      "evidence_note": "Due lezioni in bozza sintetica; Move up con Invio cambia l’ordine e lo mantiene al ricaricamento. Rimossa soltanto la seconda lezione sintetica tramite conferma nativa; originale preservato. Il trascinamento non ha prodotto un esito conclusivo nel browser remoto ed è escluso dal superamento."
     }
   ]
 }
