@@ -37,16 +37,20 @@ try {
     MaterialFilePolicy::inspect($root . '/text', 'large.txt', 2);
     materialExpect(false, 'Effective size limit enforced');
 } catch (MaterialUploadLimitExceeded $error) {
-    materialExpect($error->getCode() === 413 && $error->getMessage() === 'COM_JLMS_FILE_SIZE',
-        'Only upper size violation has the recoverable type and keeps the size error code');
+    materialExpect(
+        $error->getCode() === 413 && $error->getMessage() === 'COM_JLMS_FILE_SIZE',
+        'Only upper size violation has the recoverable type and keeps the size error code'
+    );
 }
 file_put_contents($root . '/empty', '');
 try {
     MaterialFilePolicy::inspect($root . '/empty', 'empty.txt');
     materialExpect(false, 'Empty file rejected');
 } catch (\RuntimeException $error) {
-    materialExpect(!($error instanceof MaterialUploadLimitExceeded) && $error->getCode() === 413,
-        'Empty file is not a recoverable upper-limit violation');
+    materialExpect(
+        !($error instanceof MaterialUploadLimitExceeded) && $error->getCode() === 413,
+        'Empty file is not a recoverable upper-limit violation'
+    );
 }
 file_put_contents($root . '/pdf', "%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\n%%EOF\n");
 materialExpect(
