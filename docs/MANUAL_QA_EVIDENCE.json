@@ -11111,6 +11111,61 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LOCALIZATION_ACL.md",
       "evidence_note": "Versions → Restore conserva stato Published e account Joomla collegato; frontend mostra biografia ripristinata e relazione con il corso, roster V1 100%, V2 Migrated, V3 0%. Non include upgrade o checkout."
+    },
+    {
+      "id": "QA-ISC-07469-SAVED-QUIZ-ACCESS-RESTORED",
+      "requirement_ids": [
+        "ISC-07",
+        "EDGE-08"
+      ],
+      "title": "Risposta del quiz conservata dopo sospensione e revoca del livello Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_QUIZ_PATHWAY.md",
+      "evidence_note": "La stessa sessione viene rifiutata con 403 durante sospensione e con accesso Special. Dopo ciascun ripristino resta lo stesso tentativo 1/3 con la risposta salvata. Nessun messaggio in Outbox. Non copre uscita di rete, download o video."
+    },
+    {
+      "id": "QA-LCM-07469-PATHWAY-TRASH-RESTORE",
+      "requirement_ids": [
+        "LCM-05"
+      ],
+      "title": "Percorso archiviato, cestinato, ripristinato e pubblicato senza effetti sul corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_QUIZ_PATHWAY.md",
+      "evidence_note": "URL 404 dopo Archive e Trash. Restore conserva il corso e rende Unpublished; Clear esce dal filtro cestino; Publish ripristina la scheda con 0% invariato. Pubblicato nella sessione studente: noindex, nofollow."
+    },
+    {
+      "id": "QA-LCM-07469-PATHWAY-FINDER-COURSE-INDEPENDENCE",
+      "requirement_ids": [
+        "LCM-05"
+      ],
+      "title": "Indice Joomla del corso indipendente dall'archiviazione del percorso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_QUIZ_PATHWAY.md",
+      "evidence_note": "Il corso sintetico compare in Smart Search quando interamente pubblico, resta indicizzato quando si archivia il percorso e scompare dopo ritorno a Registered. Nessun risultato pathway, coerente con adapter che indicizza corsi."
     }
   ]
 }
