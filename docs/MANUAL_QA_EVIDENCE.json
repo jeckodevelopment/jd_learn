@@ -12234,6 +12234,89 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_DRAFT_MAIL.md",
       "evidence_note": "Accesso backend Joomla riuscito, Manage enrolments Allowed, Access Administration Interface Not Allowed (Inherited). #1790; nessun invio, nessuna accettazione."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-QUIZ-POOL-TWO-ATTEMPTS",
+      "requirement_ids": [
+        "AUT-03",
+        "QUI-02",
+        "PRO-01",
+        "UI-17",
+        "SCR-07"
+      ],
+      "title": "Quiz: convalida del pool, revisione fissata e due tentativi",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_QUIZ_VIDEO.md",
+      "evidence_note": "Pool insufficiente rifiutato; poi v1 resta selezionata mentre la banca passa a v2. Scelta salvata e ripresa, 0/1 senza feedback e poi 1/1 con spiegazione v1; nessuna prova di rete o timer."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-QUIZ-PUBLISHED-LINK",
+      "requirement_ids": [
+        "DOC-02",
+        "SCR-13"
+      ],
+      "title": "Il titolo quiz nel curriculum pubblicato non porta all’editor",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_QUIZ_VIDEO.md",
+      "evidence_note": "Titolo presente come testo, senza percorso all'editor dal programma pubblicato; ricollaudo #1779."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-QUIZ-SUSPEND-HISTORY",
+      "requirement_ids": [
+        "ISC-07",
+        "REP-02",
+        "SCR-16",
+        "UI-11"
+      ],
+      "title": "Sospensione con testi contrastanti e storico ripristinato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_QUIZ_VIDEO.md",
+      "evidence_note": "Accesso fisico all'aula negato, procedura e storico corretti, ma testi contraddittori nella scheda rimangono #1773. Il successo riguarda diniego e ripristino, non i testi."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-VIMEO-POLICY",
+      "requirement_ids": [
+        "VID-02",
+        "PRO-05",
+        "SCR-08",
+        "PRI-03"
+      ],
+      "title": "Vimeo ufficiale: blocco di pubblicazione, ripristino policy e nessun credito",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_QUIZ_VIDEO.md",
+      "evidence_note": "Policy bloccata rifiuta V3; con policy temporanea iframe inizializzato ma Play non riproduce. Trascrizione locale visibile. Dopo ripristino zero iframe, 0%; risultato positivo solo per policy, nessun credito e trascrizione."
     }
   ]
 }
