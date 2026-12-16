@@ -12070,6 +12070,85 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_HISTORICAL_CERTIFICATE.md",
       "evidence_note": "Vecchia sessione: aula negata e vecchio collegamento PDF restituisce la pagina Joomla 401. Dopo sblocco e nuovo login dello stesso discente, aula al 100% e stesso codice di certificato nella lista personale; stato Available invariato in admin."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-PUBLISH-REVIEW",
+      "requirement_ids": [
+        "AUT-01",
+        "CORE-20",
+        "AUT-03"
+      ],
+      "title": "Revisione bloccante, ritorno a bozza e pubblicazione di V1",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_FIRST_PASS.md",
+      "evidence_note": "Verificati Send for review, versione in sola lettura, Return to draft e Approve and publish, da amministratore su istanza pulita. Nessuna estensione della copertura ruoli."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-TWO-TEXTS",
+      "requirement_ids": [
+        "SCR-06",
+        "UI-11",
+        "STU-03"
+      ],
+      "title": "Iscrizione, navigazione e completamento di due lezioni testuali",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_FIRST_PASS.md",
+      "evidence_note": "Registrato 0→50→100%, con stato persistente dopo reload e coda vuota; test limitato a due testi obbligatori, singolo dispositivo."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-PREF-KEYBOARD",
+      "requirement_ids": [
+        "UI-16"
+      ],
+      "title": "Preferenze Registered con titolo dedicato e validazione da tastiera",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_FIRST_PASS.md",
+      "evidence_note": "Titolo browser distinto, un solo H1, unico checkbox facoltativo e required/focus verificati a 1363 CSS px; nessun consenso positivo o invio."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-TWO-ASSIGNED-VERSIONS",
+      "requirement_ids": [
+        "AUT-04",
+        "CFG-02",
+        "EDGE-11",
+        "EDGE-13"
+      ],
+      "title": "Pubblicazione V2 con nuova iscrizione separata e V1 integra",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_FIRST_PASS.md",
+      "evidence_note": "Rilevata una modifica al programma; V1 resta 100% e con il precedente contenuto, mentre il nuovo iscritto entra in V2 allo 0%. Nessuna migrazione o prova su altri tipi di attività."
     }
   ]
 }
