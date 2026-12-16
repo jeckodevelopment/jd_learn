@@ -128,6 +128,31 @@ try:
  managed_download='/administrator/index.php?option=com_jlms&task=material.download&format=raw&course_id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&id='+str(managed_file['id'])
  _,managed_body,_=request(admin,managed_download)
  expect(managed_body==b'MANAGED_HTTP_PRIVATE_PROBE_2026\n','Managed material is decrypted only on authorized delivery')
+ # #1832: the ordinary back-office list must honor the same delivery setting as the download.
+ _,enabled_editor,_=admin_page()
+ expect(any('task=material.download' in link for link in Page(enabled_editor.decode()).links),
+        'A ready attachment has a download link when PHP delivery is enabled')
+ configure(material_php_delivery=0)
+ try:
+  _,php_disabled_editor,_=admin_page()
+  disabled_edit_page=Page(php_disabled_editor.decode())
+  expect(b'id="jlms-material-delivery-disabled"' in php_disabled_editor
+         and b'Downloads are unavailable here and in public previews' in php_disabled_editor
+         and b'Managed private HTTP probe' in php_disabled_editor
+         and not any('task=material.download' in link for link in disabled_edit_page.links),
+         'Disabled PHP delivery explains the omission without hiding the file metadata')
+  expect(any('replace_id='+str(managed_file['id']) in link for link in disabled_edit_page.links)
+         and any(form['id']=='jlms-material-upload' for form in disabled_edit_page.forms)
+         and {'material.save','material.delete'} <= {
+             form['fields'].get('task') for form in disabled_edit_page.forms
+             if form['fields'].get('jform[id]')==str(managed_file['id'])},
+         'Disabling PHP delivery leaves upload, replace, metadata editing and unlinking available in a draft')
+ finally:
+  configure(material_php_delivery=1)
+ _,re_enabled_editor,_=admin_page()
+ expect(any('task=material.download' in link for link in Page(re_enabled_editor.decode()).links)
+        and b'id="jlms-material-delivery-disabled"' not in re_enabled_editor,
+        'Re-enabling PHP delivery restores the ready attachment link')
  # SECDEV-06: one changed byte must fail authenticated decryption, never release plaintext.
  try:
   managed_path.write_bytes(stored[:-1]+bytes([stored[-1]^1]))
