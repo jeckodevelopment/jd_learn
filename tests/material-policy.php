@@ -5,8 +5,10 @@ declare(strict_types=1);
 require_once __DIR__ . '/helpers/material-policy.functions.php';
 
 
+require dirname(__DIR__) . '/component/administrator/src/Infrastructure/MaterialUploadLimitExceeded.php';
 require dirname(__DIR__) . '/component/administrator/src/Infrastructure/MaterialFilePolicy.php';
 use Jlms\Component\Jlms\Administrator\Infrastructure\MaterialFilePolicy;
+use Jlms\Component\Jlms\Administrator\Infrastructure\MaterialUploadLimitExceeded;
 $root = dirname(__DIR__) . '/.runtime/material-policy';
 if (!is_dir($root)) {
     mkdir($root, 0700, true);
@@ -31,7 +33,25 @@ materialExpect(
     'Text accepted'
 );
 materialReject(fn () => MaterialFilePolicy::inspect($root . '/text', 'fake.pdf'), 'MIME mismatch rejected');
-materialReject(fn () => MaterialFilePolicy::inspect($root . '/text', 'large.txt', 2), 'Effective size limit enforced');
+try {
+    MaterialFilePolicy::inspect($root . '/text', 'large.txt', 2);
+    materialExpect(false, 'Effective size limit enforced');
+} catch (MaterialUploadLimitExceeded $error) {
+    materialExpect(
+        $error->getCode() === 413 && $error->getMessage() === 'COM_JLMS_FILE_SIZE',
+        'Only upper size violation has the recoverable type and keeps the size error code'
+    );
+}
+file_put_contents($root . '/empty', '');
+try {
+    MaterialFilePolicy::inspect($root . '/empty', 'empty.txt');
+    materialExpect(false, 'Empty file rejected');
+} catch (\RuntimeException $error) {
+    materialExpect(
+        !($error instanceof MaterialUploadLimitExceeded) && $error->getCode() === 413,
+        'Empty file is not a recoverable upper-limit violation'
+    );
+}
 file_put_contents($root . '/pdf', "%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\n%%EOF\n");
 materialExpect(
     MaterialFilePolicy::inspect($root . '/pdf', 'manuale.pdf')['mime_type'] === 'application/pdf',
