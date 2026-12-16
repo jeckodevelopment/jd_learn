@@ -11260,6 +11260,61 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_DRAFT_REORDER.md",
       "evidence_note": "Regole V2 in sola lettura; recupero V2 crea V5 Draft da tre lezioni senza sostituire V4 Draft da quattro lezioni né cambiare V3 Published o la V2 assegnata. Conferma da tastiera; nessuna pubblicazione o prova di upgrade."
+    },
+    {
+      "id": "QA-UI-07469-TEACHER-EDIT-SWITCHER-320",
+      "requirement_ids": [
+        "UI-27",
+        "JOO-02"
+      ],
+      "title": "Form profilo docente senza overflow a 320 px",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_TEACHER_RETEST.md",
+      "evidence_note": "Template indipendente con CSS ordinario, 305/305, switcher termina a x273; Tab da Title a Biography con focus solido. #1723 verificata nel campione; foglio WAM aggiuntivo non caricato nel form, zoom e assistive technology restano fuori."
+    },
+    {
+      "id": "QA-TEACHER-07469-COURSE-SEARCH-CLEAR",
+      "requirement_ids": [
+        "CORE-13"
+      ],
+      "title": "Ricerca corsi nel profilo e ripristino",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_TEACHER_RETEST.md",
+      "evidence_note": "La ricerca filtra la scheda e Clear da tastiera ripristina corso/stato/link; difetto di testo, estraneo alle regole di visibilità, in #1771."
+    },
+    {
+      "id": "QA-UI-07469-CLASSROOM-KEYBOARD-STATUS",
+      "requirement_ids": [
+        "UI-08"
+      ],
+      "title": "Stati aula, contrasto campione e tentativo quiz da tastiera",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_TEACHER_RETEST.md",
+      "evidence_note": "Progresso HTML etichettato, prerequisito con stato testuale, contrasto 7,59:1 sul collegamento misurato e focus solido. Tentativo già iniziato e risposta salvata osservati senza consegna; non è verifica dell’intera palette."
     }
   ]
 }
