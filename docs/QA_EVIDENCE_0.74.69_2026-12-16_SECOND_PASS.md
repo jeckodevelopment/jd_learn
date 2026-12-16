@@ -1,0 +1,11 @@
+# Collaudo Joomla — 16 dicembre 2026, seconda tranche
+
+Ambiente: stessa istanza Joomla 6.2.2, Atum e Cassiopeia en-GB, candidata `0.74.69-dev` [CI #1759](https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431). Solo dati sintetici, Send Mail No, nessuna email inviata. Non è stato eseguito alcun test SMTP.
+
+- **#1714, azione attestato con emissione disattivata:** la riga del discente completato in **Completed courses without a certificate** riporta il motivo e la nota `Certificate issuance disabled in global or course preferences.`; non offre il comando **Issue certificate**. Non provato il caso della form rimasta aperta.
+- **#1731, campo personalizzato lezione:** dal contesto Joomla Lessons, creato un campo testuale con etichetta. In V2 il gruppo ha nome accessibile **Custom fields**; il valore inserito si ritrova alla riapertura, ed è visibile all'iscritto V2. Verificato en-GB, non it-IT.
+- **#1736 / #1763, preflight consultazione:** il programma V2 segnala sia il prerequisito sia il quiz incompatibili; la conferma di aggiornamento blocca la pubblicazione, però con messaggio generico. Nel nuovo corso separato, il solo prerequisito genera l'avviso specifico nel preflight. Una volta rimosso, con due lezioni Text non vuote e facoltative e senza quiz, il preflight è verde ma la prima pubblicazione resta bloccata: #1763. Nessuna accettazione AUT-03 attribuita.
+- **Versionamento:** riportata la V2 del primo corso alla modalità con completamento, ripristinata la prima lezione obbligatoria e pubblicata la V2. Il discente preesistente continua a vedere la prima versione e il 100%; un secondo account sintetico vede il quiz, il campo lezione e i materiali della nuova versione a 0%. La modifica non migra lo storico.
+- **#1709, variante allegato di corso:** PDF privato Ready (1.378 byte) aggiunto alla V2. Come nuovo iscritto, aprendo **Course materials**, sono visibili titolo, tipo e motivazione dell'indisponibilità con la consegna PHP disattivata; nessun **Download file** in aula. Prova circoscritta al materiale di corso, non al PDF incorporato di una lezione documento. Consegna rimasta disattivata.
+
+Il corso di consultazione che riproduce #1763 rimane in bozza. I casi positivi sono riscontri puntuali e non aumentano le 108 accettazioni complete.
