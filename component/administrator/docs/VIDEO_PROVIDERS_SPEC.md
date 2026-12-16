@@ -2,6 +2,8 @@
 
 # LMS Joomla — Sviluppo sicuro e specifiche dei plugin video
 
+Nell’editor delle lezioni, il selettore dei provider è disabilitato se nessun provider è attivo. Un provider storico disattivato resta visibile come scelta indisponibile; l’anteprima non ne richiede i metadati. L’autore può scegliere esplicitamente un provider attivo o rivolgersi all’amministratore per riattivare quello salvato.
+
 ### Preferenza lingua delle tracce (implementazione STU-05)
 
 Gli adapter che implementano `textTracks()` e `setTextTrack(id)` espongono al componente le tracce `subtitles`/`captions` del contenuto. Il selettore appare solo con tracce interrogabili; Vimeo usa le API del player e HTML5 la `TextTrackList` nativa. La scelta viene memorizzata nel solo browser. YouTube e Cloudflare Stream non espongono qui un elenco interrogabile e non mostrano il selettore JD Learn; se esiste una preferenza valida, YouTube riceve `cc_lang_pref` e `cc_load_policy=1` all’avvio, mentre Cloudflare Stream riceve `defaultTextTrack` (codice BCP-47). I controlli nativi mantengono la selezione successiva nelle mani dello studente; un codice non disponibile è ignorato dal provider. Valori non validi e storage non accessibile vengono ignorati. Nessuna traccia o preferenza viene inviata al server.

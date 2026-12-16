@@ -8,6 +8,8 @@ Quando la policy del sito blocca la riproduzione esterna, l’aula e l’antepri
 
 # Lezioni video
 
+**Provider inattivo nell’editor.** Se non è attivo alcun provider, il campo Provider video abilitato è disabilitato e spiega come farne attivare uno. Per una lezione esistente il provider non più disponibile resta visibile come opzione disabilitata. Per aggiornare la sorgente scegliere esplicitamente un provider attivo oppure far riattivare quello già salvato; l’anteprima non richiede metadati per una scelta indisponibile.
+
 In aula il valore della barra e la percentuale visibile si aggiornano dopo la conferma del server. Al completamento confermato si aggiorna anche lo stato della lezione nell’indice; un evento del player da solo non assegna il credito.
 
 **Preparazione upload MP4.** Il programma della bozza mostra il pulsante **Carica MP4** dopo il controllo della cartella privata scrivibile (esterna alla directory pubblica) e dell’eseguibile `ffprobe` sul server. Quando manca un prerequisito, la lezione indica cosa configurare senza esporre percorsi locali. Se la configurazione cambia dopo l’apertura del modulo, l’upload nativo rifiutato riporta alla lezione; il video già salvato rimane invariato.
