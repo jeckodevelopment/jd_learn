@@ -12,6 +12,7 @@ use Jlms\Component\Jlms\Administrator\Domain\LessonTranscript;
 use Jlms\Component\Jlms\Administrator\Domain\LocalVideoCaptions;
 use Jlms\Component\Jlms\Administrator\Domain\DecimalId;
 use Jlms\Component\Jlms\Administrator\Domain\LessonAvailability;
+use Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness;
 use Jlms\Component\Jlms\Administrator\Domain\VideoDuration;
 use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
 use Jlms\Contracts\Video\SourceInput;
@@ -200,7 +201,36 @@ final class CurriculumService
         if (count($rows) === $limit) {
             throw new \DomainException('COM_JLMS_OUTLINE_LIMIT');
         }
+        if ($table === 'lessons' && $withDraftPublicationSources) {
+            $this->projectTextPublicationValidity($rows, $id);
+        }
         return $rows;
+    }
+
+    /** Inspect only draft text bodies in bounded batches; never return the bodies with the editor outline. */
+    private function projectTextPublicationValidity(array $rows, int $versionId): void
+    {
+        $textRows = [];
+        foreach ($rows as $row) {
+            if ($row->kind === 'text') {
+                $textRows[(int) $row->id] = $row;
+            }
+        }
+        foreach (array_chunk(array_keys($textRows), 16) as $ids) {
+            $query = $this->db->createQuery()
+                ->select('id, CASE WHEN OCTET_LENGTH(body) <= 1048576 THEN body ELSE NULL END AS body')
+                ->from('#__jlms_lessons')
+                ->where('course_version_id = :textVersion')
+                ->where("kind = 'text'")
+                ->whereIn('id', $ids)
+                ->bind(':textVersion', $versionId, ParameterType::INTEGER);
+            foreach ($this->db->setQuery($query)->loadObjectList() as $stored) {
+                $row = $textRows[(int) $stored->id];
+                $text = clone $row;
+                $text->body = $stored->body;
+                $row->publication_text_valid = PublicationReadiness::validTextLesson($text);
+            }
+        }
     }
 
     /** @return list<object> */

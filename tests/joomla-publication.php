@@ -343,6 +343,36 @@ $publicationBlockers = static function () use ($authoring, $actor, $course, $ver
         ['mode' => 'learning']
     )['blockers'];
 };
+// Simulate an existing draft text lesson with legacy empty markup.
+$invalidText = 'COM_JLMS_PUBLICATION_TEXT_INVALID';
+pubExpect(!in_array($invalidText, $publicationBlockers(), true), 'Preflight accepts valid text lessons');
+$invalidTextLesson = (object) ['id' => $optionalEntry, 'body' => '<p> </p>'];
+$writeFixture('#__jlms_lessons', $invalidTextLesson, 'id');
+try {
+    pubExpect(in_array($invalidText, $publicationBlockers(), true), 'Preflight flags invalid legacy text');
+    $outline = $authoring->outline($actor, $course, $version, true);
+    foreach ($outline['lessons'] as $outlineLesson) {
+        pubExpect(!property_exists($outlineLesson, 'body'), 'Draft outline does not return text bodies');
+    }
+    $textRejected = false;
+    try {
+        $publication->transition(
+            $actor,
+            $course,
+            $version,
+            pubRevision('courses', $course),
+            pubRevision('course_versions', $version),
+            (int) $publication->transitions($actor, $course)[0]->id
+        );
+    } catch (\DomainException $error) {
+        $textRejected = $error->getMessage() === $invalidText;
+    }
+    pubExpect($textRejected, 'Publication rejects the same invalid text lesson with the same diagnostic');
+} finally {
+    $restoredTextLesson = (object) ['id' => $optionalEntry, 'body' => '<p>Optional entry.</p>'];
+    $writeFixture('#__jlms_lessons', $restoredTextLesson, 'id');
+}
+pubExpect(!in_array($invalidText, $publicationBlockers(), true), 'Preflight clears the blocker after text is restored');
 pubExpect(
     in_array('COM_JLMS_REQUIRED_INITIAL_LESSON_REQUIRED', $publicationBlockers(), true),
     'draft preflight rejects a delayed required lesson even when an optional lesson opens on day zero'
