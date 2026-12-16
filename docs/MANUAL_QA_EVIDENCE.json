@@ -11230,7 +11230,7 @@
         "CORE-20",
         "SCR-13"
       ],
-      "title": "Riordino da tastiera e conferma nativa della bozza con aula V2 invariata",
+      "title": "Riordino da tastiera e conferma nativa della bozza con aula V3 invariata",
       "result": "passed",
       "scope": "partial",
       "tested_at": "2026-12-16",
@@ -11241,7 +11241,7 @@
         "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_DRAFT_REORDER.md",
-      "evidence_note": "Quiz e modulo riordinati da tastiera; conferma nativa e annullamento coerenti; ordine dell’aula V2 immutato mentre cambiava la bozza V4. Validazione modulo vuoto, rimozione con conferma e stato iniziale ripristinato. Trascinamento non attestato."
+      "evidence_note": "Quiz e modulo riordinati da tastiera; conferma nativa e annullamento coerenti; ordine dell’aula V3 immutato mentre cambiava la bozza V4. Validazione modulo vuoto, rimozione con conferma e stato iniziale ripristinato. Trascinamento non attestato."
     },
     {
       "id": "QA-EDITOR-07469-PROGRAMME-V2-RECOVERY",
@@ -11259,7 +11259,7 @@
         "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_DRAFT_REORDER.md",
-      "evidence_note": "Regole V2 in sola lettura; recupero V2 crea V5 Draft da tre lezioni senza sostituire V4 Draft da quattro lezioni né cambiare V3 Published o la V2 assegnata. Conferma da tastiera; nessuna pubblicazione o prova di upgrade."
+      "evidence_note": "Regole V2 in sola lettura; recupero V2 crea V5 Draft da tre lezioni senza sostituire V4 Draft da quattro lezioni né cambiare V3 Published o l’iscrizione V3 attiva; la V2 precedente è migrata. Conferma da tastiera; nessuna pubblicazione o prova di upgrade."
     },
     {
       "id": "QA-UI-07469-TEACHER-EDIT-SWITCHER-320",
@@ -11315,6 +11315,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_TEACHER_RETEST.md",
       "evidence_note": "Progresso HTML etichettato, prerequisito con stato testuale, contrasto 7,59:1 sul collegamento misurato e focus solido. Tentativo già iniziato e risposta salvata osservati senza consegna; non è verifica dell’intera palette."
+    },
+    {
+      "id": "QA-UI-07469-PROGRESS-QUIZ-OUTCOME",
+      "requirement_ids": [
+        "UI-08"
+      ],
+      "title": "Stati aula 0% e 100%, esiti positivo e negativo del quiz",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_STATUS_AND_REACTIVATION.md",
+      "evidence_note": "Aula V3 conferma 100% dopo ricarica; prova facoltativa 1/1 poi 0/1; stato testuale, icone decorative e contrasto campionato. Non completa la copertura di AC-135."
+    },
+    {
+      "id": "QA-ISC-07469-FINISHED-HISTORY-REACTIVATION",
+      "requirement_ids": [
+        "ISC-07"
+      ],
+      "title": "Sospensione e ripristino dello storico sintetico dopo completamento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_STATUS_AND_REACTIVATION.md",
+      "evidence_note": "Aula e quiz bloccati durante sospensione del solo discente; dopo riattivazione il registro e i due tentativi rimangono invariati. Messaggio visivo contraddittorio sulla scheda tracciato in #1773; nessun difetto di ACL riscontrato in questa prova."
     }
   ]
 }

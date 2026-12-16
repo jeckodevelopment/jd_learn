@@ -1,0 +1,11 @@
+# Collaudo Joomla — stati aula e cronologia dopo riattivazione
+
+16 dicembre 2026, 09:19–09:23 UTC. Joomla 6.2.2, Atum/Cassiopeia, Chromium, JD Learn 0.74.69-dev, head `ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3`; istanza, corso e discente sintetici. Verificati **tutti e 15** gli override delle notifiche del corso su **No** prima delle prove. Nessuna modifica applicativa, nessun invio o accodamento.
+
+- Chiarimento di tracciabilità: il nome sintetico del discente e il valore del campo proveniente dalla V2 non identificano la versione in erogazione. Il registro mostra #3 **V3** attiva e #2 **V2** migrata. I due verbali precedenti sono corretti dove si riferivano all'aula effettiva; il recupero editoriale del programma storico V2 in V5 resta invariato.
+- Nella V3 attiva, **Mark lesson as completed** azionato con Invio porta il progresso da 0% a **100%**. Dopo ricarica persistono 100%, **Completed**, messaggio di conferma e collegamento alla lezione prima bloccata. **Completed**, **In progress** e **Not started** sono testi con icone decorative, non solo colori.
+- Nel quiz facoltativo, il primo tentativo consegnato mostra **Passed: 1/1** (contrasto misurato 5,33:1); il secondo, dopo selezione con Spazio e conferma esplicita, **Not passed: 0/1** (7,45:1) con avvertenza sulla risposta corretta (6,46:1). Entrambi restano nello storico e il miglior risultato rimane 1/1.
+- Dalla normale anteprima **Suspension and reactivation**, sospendere solo l'iscrizione #3 dopo il completamento: l'anteprima conserva 1/1 e la data di completamento. La scheda resta visibile, dichiara che l'aula non è disponibile e non mostra il relativo pulsante; lo stesso link del quiz restituisce 403. [#1773](https://github.com/jeckodevelopment/jd_learn/issues/1773) traccia il messaggio positivo generico che compare accanto al blocco dell'aula, senza difetto di autorizzazione osservato.
+- Riattivare #3: l'anteprima mostra nuovamente **Active → Suspended** e progresso 1/1 conservato. Ricaricando il quiz ricompaiono entrambi i tentativi consegnati, il più recente 0/1 e miglior risultato 1/1. Nessuna bozza pubblicata. Verifiche puntuali a supporto di UI-08 e ISC-07; non rappresentano accettazione integrale.
+
+**Controllo finale:** Email outbox audit senza righe con entrambi i filtri su All; task/plugin disabilitato, Last execution: Never.
