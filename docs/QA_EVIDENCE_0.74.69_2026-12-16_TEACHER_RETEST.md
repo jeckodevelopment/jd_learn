@@ -21,7 +21,7 @@ Controllo finale **Email outbox audit**: entrambi i filtri su **All**, nessuna r
 
 ## QA-UI-07469-CLASSROOM-KEYBOARD-STATUS — esito puntuale positivo (UI-08)
 
-- In Cassiopeia, Resume apre l'aula V2 del discente già iscritto. Il progresso mostra 0% ed è un elemento HTML `progress` con `max=100`, associato esplicitamente alla sua etichetta tramite `for`.
+- In Cassiopeia, Resume apre l'aula dell'iscrizione V3 attiva. Il progresso mostra 0% ed è un elemento HTML `progress` con `max=100`, associato esplicitamente alla sua etichetta tramite `for`.
 - La lezione non disponibile indica in testo **Complete the required lessons before opening this lesson.** e offre il collegamento al prerequisito. Il contrasto misurato del link campione è 7,59:1 (RGB 34,79,170 su bianco). Tab porta alla lezione documento con contorno solido; lo stato **In progress** resta leggibile come testo.
 - Con Invio su **Next lesson** e **Open quiz** si raggiunge il tentativo già in corso. Visibili condizioni, stato **1 of 1 questions answered**, risposta sintetica già selezionata e feedback di salvataggio. Nessuna risposta modificata, nessuna consegna. È un campione di stati e solo del link misurato, non un audit completo.
 
