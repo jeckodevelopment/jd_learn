@@ -11430,6 +11430,96 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_YOUTUBE_FALLBACK.md",
       "evidence_note": "SDK Vimeo con video demo rileva 62 s e l’aula propone quattro lingue sottotitoli. Play non parte: aula con avviso e 0%, fonte diretta con Rights issue. Nessun playback attestato, nessun invio al provider, impostazioni ripristinate."
+    },
+    {
+      "id": "QA-CORE-07469-PATHWAY-LOCK-FIX",
+      "requirement_ids": [
+        "CORE-16"
+      ],
+      "title": "Manager legge soltanto il percorso in check-out e salva dopo il rilascio",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_CHECKOUT_AND_REVOCATION.md",
+      "evidence_note": "403 prima della delega specifica, poi record in sola lettura senza Save; Close del Manager non rilascia il lock altrui; Cancel del titolare lo rilascia e il Manager può salvare. Permessi e account ripristinati."
+    },
+    {
+      "id": "QA-CORE-07469-TEACHER-LOCK-FRONTEND",
+      "requirement_ids": [
+        "CORE-16"
+      ],
+      "title": "Il docente titolare torna alla scheda quando il backend trattiene il lock",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_CHECKOUT_AND_REVOCATION.md",
+      "evidence_note": "#1661: avviso funzionale senza form/Save, riapertura dopo Cancel del titolare. Nessuna modifica al profilo."
+    },
+    {
+      "id": "QA-CORE-07469-TEACHER-LOCK-BACKEND-UX",
+      "requirement_ids": [
+        "CORE-16"
+      ],
+      "title": "Editor backend docente ancora attivo dopo check-out negato",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_CHECKOUT_AND_REVOCATION.md",
+      "evidence_note": "#1776: verso inverso; backend mostra il diniego ma offre campo e salvataggio. Nessun POST tentato durante il lock."
+    },
+    {
+      "id": "QA-UI-07469-REVOCATION-VISUAL-MATRIX",
+      "requirement_ids": [
+        "UI-25"
+      ],
+      "title": "Pannelli IT/EN della revoca su due template in tre larghezze",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_CHECKOUT_AND_REVOCATION.md",
+      "evidence_note": "36 rese, nessun overflow, focus e alternative; link scaduto e riusato danno avviso, POST valido dà esito positivo senza token, done=1 senza sessione non lo mostra. Fixture rimossa, nessun invio o accodamento."
+    },
+    {
+      "id": "QA-UI-07469-REVOCATION-NESTED-LANDMARK",
+      "requirement_ids": [
+        "UI-25"
+      ],
+      "title": "Due landmark principali annidati nella pagina revoca",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_CHECKOUT_AND_REVOCATION.md",
+      "evidence_note": "#1777: main del componente annidato nel main del template; visibile nell’albero di accessibilità. Requisito parziale."
     }
   ]
 }
