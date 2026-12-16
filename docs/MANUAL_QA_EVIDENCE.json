@@ -14021,6 +14021,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CERTIFICATE_LOCALE.md#qa-07469-evening-certificate-default-locale",
       "evidence_note": "Corso All: due emissioni native distinte in EN/IT secondo il default Joomla del sito. Nuovo PDF italiano immutato al ripristino EN; PDF storico identico tra build. Nessun test SMTP."
+    },
+    {
+      "id": "QA-07469-EVENING-EDITORIAL-HISTORY-FULL",
+      "requirement_ids": [
+        "CORE-16"
+      ],
+      "title": "Storico editoriale, blocchi concorrenti e aggiornamento Joomla",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49880577027/artifacts/17038078434",
+        "pr": 1827,
+        "commit": "25f017ff391351ce543998a9775740fe1d512f20"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_EDITORIAL_UPGRADE.md#qa-07469-evening-editorial-history-full",
+      "evidence_note": "Confronto nativo docente, restore dei dati e dei campi, checkout tra due editor e recupero programma in bozza senza mutare V2/iscrizioni. Corso e percorso già verificati su Joomla. Clone 0.74.67→0.74.69: dati e hash identici, discente vecchio 100% e nuovo 0% dopo iscrizione esplicita, gruppi e coda invariati."
     }
   ]
 }

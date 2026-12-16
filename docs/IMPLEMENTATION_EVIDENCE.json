@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 191,
       "requirements_not_run": 43,
-      "requirements_partial": 76,
-      "requirements_passed": 115,
+      "requirements_partial": 75,
+      "requirements_passed": 116,
       "requirements_failed": 0,
       "coverage_percent": 81.62,
-      "fully_accepted_percent": 49.15
+      "fully_accepted_percent": 49.57
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2123,6 +2123,22 @@
         "artifact_url": null,
         "pr": 1826,
         "commit": "a6188d284d3974fcaa3437eb094fea23116035b7"
+      }
+    },
+    "CORE-16": {
+      "report": "docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_EDITORIAL_UPGRADE.md",
+      "evidence_case": "QA-07469-EVENING-EDITORIAL-HISTORY-FULL",
+      "tested_at": "2026-12-16",
+      "scope": "1.0.0",
+      "criteria": [
+        "history",
+        "all_entities"
+      ],
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49880577027/artifacts/17038078434",
+        "pr": 1827,
+        "commit": "25f017ff391351ce543998a9775740fe1d512f20"
       }
     }
   },
