@@ -12711,6 +12711,84 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_PATHWAY_COMPLETION_CI.md",
       "evidence_note": "Wrapper nativo stesso sito, larghezza interna verificata. Catalogo, area personale e aula; a 360 anche quiz e ritorno. Cassiopeia Extended su area personale/aula a 360. Nessun overflow stabile; non prova dispositivo, zoom o screen reader."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-CONSERVATIVE-CACHE",
+      "requirement_ids": [
+        "PERF-06",
+        "CORE-21"
+      ],
+      "title": "Cache conservativa Joomla: invalidazione dei metadati e identità separate",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CACHE_MIGRATION_SCHEDULER.md",
+      "evidence_note": "Catalogo ospite mostra subito titolo salvato e ripristinato. Due utenti nello stesso browser: 100% e 1 PDF per il titolare, 0% e nessun PDF per l’altra utenza. Cache originale OFF ripristinata; non provati proxy/CDN e cache di pagina."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-MATERIAL-CLEANUP-SCHEDULER",
+      "requirement_ids": [
+        "CORE-19",
+        "DOC-07"
+      ],
+      "title": "Task Joomla pulizia materiali eseguito una volta e disabilitato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CACHE_MIGRATION_SCHEDULER.md",
+      "evidence_note": "Task manuale ID 6 dalla lista nativa: Completed, Last Exit Code 0, Times Executed 1, nessuna successiva esecuzione. Restituito Disabled; non è una prova dello scanner o dei conteggi di file eliminati."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-MIGRATION-HISTORY-AND-PDF",
+      "requirement_ids": [
+        "AUT-04",
+        "LCM-05",
+        "EDGE-11",
+        "CERT-04"
+      ],
+      "title": "Pubblicazione V2, migrazione esplicita, crediti e attestato storico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CACHE_MIGRATION_SCHEDULER.md",
+      "evidence_note": "Prima della migrazione V1 attiva; dopo, V1 Migrated/100% e V2 0% senza equivalenze riepilogate o 50% con una equivalenza confermata. PDF originale invariato; corso non migrato nell’altro elemento del percorso."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-MIGRATION-STALE-PREVIEW",
+      "requirement_ids": [
+        "AUT-04",
+        "LCM-05"
+      ],
+      "title": "Anteprima migrazione da aggiornare dopo variazione di un’equivalenza",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CACHE_MIGRATION_SCHEDULER.md",
+      "evidence_note": "Issue #1800: il selettore cambia ma rimane confermabile l’anteprima precedente. Nessuna perdita dello storico; con Refresh preview il credito previsto passa correttamente."
     }
   ]
 }
