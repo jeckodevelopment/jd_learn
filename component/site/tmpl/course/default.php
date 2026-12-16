@@ -179,7 +179,7 @@ if ($teacherImage !== '') : ?>
  <?php if (!$isEnrollmentSuspended) : ?>
  <p><?= $accessText ?></p>
  <?php endif; ?>
- <?php if ($this->isGuest) : ?>
+                                                              <?php if ($this->isGuest) : ?>
   <a id="jlms-course-login" class="btn btn-primary" href="<?= Route::_('index.php?option=com_users&view=login&return=' .
     base64_encode('index.php?option=com_jlms&view=course&id=' .
     (int) $course->id)) ?>"><?= Text::_('COM_JLMS_LOGIN_TO_LEARN') ?></a>
