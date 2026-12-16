@@ -93,7 +93,12 @@ try:
  finally:
   fixture('pagecache_off')
  request(guest,dashboard,expected=401)
- request(guest,overview,expected=401)
+ _,guest_overview,_=request(guest,overview,expected=401)
+ expect('Sign in with your account to open the course.' in guest_overview
+  and 'COM_JLMS_LOGIN_REQUIRED' not in guest_overview,
+  'Guest learner Dashboard renders the translated 401 error')
+ expect('jlms-dashboard' not in Page(guest_overview).ids and not enrollments(guest_overview),
+  'Denied learner Dashboard does not render private overview or enrollment data')
  request(guest,resume+str(f['active'])+'&lang=en',expected=401)
  student=client();login(student,'cidashboard')
  # CORE-21: two independent authenticated sessions + guest, exhaustive
