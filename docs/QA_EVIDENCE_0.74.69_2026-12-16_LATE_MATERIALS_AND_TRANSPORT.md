@@ -82,3 +82,26 @@ Caso `QA-LATE-PATHWAY-LIFECYCLE-ACL`, evidenza parziale LCM-05 e CORE-04.
 ## Ricollaudo in italiano
 
 Caso `QA-LATE-ITALIAN-HELP-AND-MAIL`, evidenza parziale DOC-06, CORE-06 e MAIL-01. Language pack Joomla it-IT 6.2.2.1, lingua provata sul solo account backend. Ricontrollati aiuti del corso per formati/limite/alt della copertina, date inclusive/esclusive e differenza promozione/fruizione, materiali privati con messaggio contestuale di consegna disattivata e limite 20 MiB, Gestione tentativi quiz con riga Consegnato 1/1 e descrizione di annullamento senza email. Il modello nativo it-IT `com_jlms.course.updated` mostra **Aggiornamento significativo del corso - it-IT**, oggetto **Aggiornamento del corso: {COURSE_TITLE}** e corpo riferito al corso, ricollaudo di #1766. Nessun invio né modifica del modello. Lingua backend riportata a predefinita e pagina JD Learn inglese verificata. Non attesta tutti i campi, screen reader o trasporto SMTP.
+
+
+## Gruppi Joomla senza estensione commerciale
+
+Caso `QA-LATE-SUBSCRIPTION-BOUNDARY`. Assegnazione esplicita, fuori dal componente, di un gruppo sintetico figlio di Registered abilitato in un livello di visualizzazione Joomla dedicato. Con il corso ristretto a quel livello, lo stesso discente già iscritto a V5 riceve 403 prima dell’assegnazione. Aggiunto il gruppo dal normale gestore utenti, nella stessa sessione riapre V5, nota A e 50%. Tolto il gruppo: 403, senza profili, iscrizioni o sessioni parallele. Ripristinato il livello didattico originario e confermati ancora il 50% e la nota A. Simulata soltanto la decisione di accesso; nessuna estensione abbonamenti, vendita o addebito e nessun provider esterno.
+
+## Limiti e ripresa del caricamento
+
+Caso `QA-LATE-UPLOAD-WINDOW-RETRY`. Su V8 bozza, limite applicativo 1 MiB e TXT sintetico da 1.620.000 B: Joomla restituisce la pagina 413 con Return to Dashboard, il file non si registra (0 materiali), conferma [#1812](https://github.com/jeckodevelopment/jd_learn/issues/1812). Limite originale 20 MiB ripristinato. Poi, con TXT innocuo nei limiti e finestra invertita, il componente torna al form mantenendo titolo e dettagli; avviso che l’estremo finale deve seguire l’iniziale e il file va riselezionato. Nessun allegato prima della correzione. Corretto l’estremo e riselezionato il file: un solo allegato nella bozza. Consegna PHP ancora No.
+
+## Anteprima annuncio senza invio
+
+Caso `QA-LATE-ANNOUNCEMENT-PREVIEW`. Corso sintetico temporaneamente idoneo; **Preview announcement email** con 0 destinatari aventi consenso. L’anteprima HTML contiene il corso giusto, non contiene i segnaposto letterali della descrizione, durata, data e contatto; il collegamento Discover the course appartiene al frontend dello stesso sito, verificati #1659 e #1761 nella sola anteprima. Ripristinato il livello didattico originale. Outbox 0 e task mai eseguito; nessuna consegna reale, nessun invio o accodamento.
+
+
+## Ricollaudi delle correzioni in bozza
+
+Build Joomla locale non pubblicata marcata 1.0.0, runtime della #1833 più le patch sorgente precise delle bozze #1836 e #1837. SHA-256 ZIP `3c62a766094ba96457797b4912c768035f8bb8e1478b322e443603310cc3cc46`; non è l’artefatto CI di nessuna delle tre PR, né un’autorizzazione al merge. Scansione pacchetto: 635 membri, zero finding del controllo.
+
+- #1836 / #1835: nel form del secondo percorso sintetico cestinato, Published è rifiutato con **To restore this pathway from Trash, first set its status to Unpublished and save**. Ripetuto in italiano sullo stesso caso: **Per ripristinare il percorso dal cestino, imposta prima lo stato su Non pubblicato e salva.** Ripristino separato Unpublished → Published riuscito. Lingua dell’account ripristinata. Nessuna transizione illegittima ammessa.
+- #1837 / #1812: sullo stesso sito, al limite applicativo 1 MiB e con lo stesso TXT da 1.620.000 B, il form resta in Extra materials con avviso di riselezionare il file. Conserva titolo e descrizione e non aggiunge una riga (1 prima e 1 dopo). Dopo riselezione di un TXT di 53 B l’invio crea esattamente una nuova riga (totale 2) con quei metadati. Ripristinato il limite originale 20 MiB. Il caso non simula un 413 emesso dal web server a monte.
+
+Coda email verificata 0, task email disabilitato e mai avviato. Nessuna release, aggiornamento del feed pubblico o modifica al core Joomla. CI completa e merge delle PR restano distinti da questi esiti nativi.

@@ -14337,6 +14337,99 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#ricollaudo-in-italiano",
       "evidence_note": "Joomla language pack 6.2.2.1, corso/finestre/asset, materiali con consegna disattivata, gestione quiz 1/1 e Mail Templates titolo/soggetto coerenti. Preferenza admin ripristinata; nessun invio o accodamento."
+    },
+    {
+      "id": "QA-LATE-SUBSCRIPTION-BOUNDARY",
+      "requirement_ids": [
+        "REL-04",
+        "CORE-03",
+        "ISC-07"
+      ],
+      "title": "Gruppi Joomla: concessione, revoca e ritorno allo storico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 1833,
+        "commit": "b8fd70983f6c6ce5eaa4e332468436c2fc5a924a"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#gruppi-joomla-senza-estensione-commerciale",
+      "evidence_note": "Solo gruppo sintetico e livello Joomla. In sessione, senza gruppo 403, con gruppo storico 50% e nota A, rimuovendo gruppo 403; ripristinando livello iniziale storico invariato. Nessun sistema commerciale o token provider."
+    },
+    {
+      "id": "QA-LATE-UPLOAD-WINDOW-RETRY",
+      "requirement_ids": [
+        "MAT-02"
+      ],
+      "title": "Contesto e ripresa del caricamento dopo date invertite",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 1833,
+        "commit": "b8fd70983f6c6ce5eaa4e332468436c2fc5a924a"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#limiti-e-ripresa-del-caricamento",
+      "evidence_note": "TXT sopra il limite 1 MiB: nessun allegato, pagina generica 413 #1812. Limite ripristinato. Date invertite: form mantiene titolo, zero record; correzione e nuovo file persistono un solo allegato."
+    },
+    {
+      "id": "QA-LATE-ANNOUNCEMENT-PREVIEW",
+      "requirement_ids": [
+        "MAIL-11"
+      ],
+      "title": "Anteprima annuncio con link frontend e campi facoltativi",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 1833,
+        "commit": "b8fd70983f6c6ce5eaa4e332468436c2fc5a924a"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#anteprima-annuncio-senza-invio",
+      "evidence_note": "Corso sintetico, zero consensi confermati; non appaiono token letterali di descrizione, durata, data o contatto; Discover the course punta al frontend corretto. Ripristinato il livello originale. Nessun invio o accodamento."
+    },
+    {
+      "id": "QA-LATE-1836-PATHWAY-RETEST",
+      "requirement_ids": [
+        "LCM-05"
+      ],
+      "title": "Ricollaudo contestuale del ripristino dal cestino",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 1836,
+        "commit": "b9885e43c61b96f1b442c572dee1a3ba9ece0eea"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#ricollaudi-delle-correzioni-in-bozza",
+      "evidence_note": "IT/EN: tentativo Trashed→Published resta negato con consiglio Unpublished; percorso ripubblicato in due passaggi, progressi autonomi intatti. Build locale combinata, non artefatto CI."
+    },
+    {
+      "id": "QA-LATE-1837-MATERIAL-RETEST",
+      "requirement_ids": [
+        "MAT-02",
+        "MAT-03"
+      ],
+      "title": "Ricollaudo contestuale del limite applicativo di upload",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 1837,
+        "commit": "4d4b30312b68574cd3e4bc11995dadf63328572a"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#ricollaudi-delle-correzioni-in-bozza",
+      "evidence_note": "TXT 1.620.000 B sopra 1 MiB: nessun nuovo file, titolo e descrizione conservati, invito a riselezionare. TXT valido da 53 B: da una a due righe, un solo nuovo allegato. Non è verifica del rifiuto a monte dell’hosting."
     }
   ]
 }
