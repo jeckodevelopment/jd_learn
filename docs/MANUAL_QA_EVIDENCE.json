@@ -10949,6 +10949,78 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_SECOND_PASS.md",
       "evidence_note": "Allegato Ready da 1.378 byte in Course materials del discente V2, messaggio contestuale e nessun Download file. Retest parziale di #1709: non copre il PDF lezione."
+    },
+    {
+      "id": "QA-DAT-07469-SAFE-SETUP-FULL",
+      "requirement_ids": [
+        "DAT-08"
+      ],
+      "title": "Configurazione conservativa e ripristino esplicito dei riferimenti Joomla",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_SAFE_SETUP.md",
+      "evidence_note": "Quattro criteri 1.0.0: installazione sicura con provider disattivati e unico task JD Learn spento, diagnostica del livello orfano e riparazione esplicita, lingua/contatto/storage/task ricondotti ai riscontri nativi, corso senza quiz o attestato completato. Nessuna attestazione SMTP, cron, scanner o topologie di hosting."
+    },
+    {
+      "id": "QA-UI-07469-PRACTICE-END-TO-END",
+      "requirement_ids": [
+        "UI-11"
+      ],
+      "title": "Quiz Practice: persistenza, conferma e avanzamento indipendente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_SAFE_SETUP.md",
+      "evidence_note": "Dopo salvataggio e ricarica risposta confermata nello stesso tentativo. Conferma annullata senza perdita, poi esito 1/1 con storico; il corso resta 0%. Nessuna interruzione rete."
+    },
+    {
+      "id": "QA-AUT-07469-V3-EXPLICIT-MIGRATION",
+      "requirement_ids": [
+        "AUT-04"
+      ],
+      "title": "Migrazione esplicita V2→V3, con iscrizioni storiche distinte",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_SAFE_SETUP.md",
+      "evidence_note": "Il solo secondo discente migra in V3; V2 diventa Migrated e la sua aula risponde 403, primo discente V1 resta Active e 100%. Non collaudati attestati."
+    },
+    {
+      "id": "QA-MAT-07469-PRIVATE-PDF-LESSON-RETEST",
+      "requirement_ids": [
+        "MAT-08"
+      ],
+      "title": "PDF lezione: delivery no/sì/no e byte invariati",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_SAFE_SETUP.md",
+      "evidence_note": "#1709 riprodotta nelle condizioni originali e ricollaudata positivamente. Con No messaggio contestuale e nessun pulsante, con Yes PDF leggibile e byte identici, ripristinato No con esito verificato. Nessuno scanner o provider attestato."
     }
   ]
 }
