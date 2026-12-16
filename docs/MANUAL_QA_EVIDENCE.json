@@ -12457,6 +12457,66 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_MANUALS_UPDATE.md",
       "evidence_note": "Logout dall'aula torna alla scheda se pubblica e alla Home se Special; sessione frontend conclusa. Configurazione originale ripristinata."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-PATHWAY-FINDER",
+      "requirement_ids": [
+        "LCM-05",
+        "PRO-03",
+        "EDGE-04",
+        "SCR-03"
+      ],
+      "title": "Ciclo del percorso e indipendenza dell'indice del corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_PATHWAY_FIELDS_SCHEDULER.md",
+      "evidence_note": "Percorso 50%, ordine stabile dopo archive/trash/restore/publish; corso pubblico ancora indicizzato indipendentemente dal percorso, ritirato ripristinando Registered."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-NATIVE-FIELDS-THREE",
+      "requirement_ids": [
+        "CORE-10",
+        "EDGE-11"
+      ],
+      "title": "Tre contesti nativi distinti, valore della lezione solo nella V2",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_PATHWAY_FIELDS_SCHEDULER.md",
+      "evidence_note": "Campi pubblici sintetici persistenti in corso/docente e isolati tra contesti; campo lezione soltanto nella V2 della nuova iscrizione, V1 invariata. Nessuna deduzione su ACL o lingue complete."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-NATIVE-SCHEDULER-RETRY",
+      "requirement_ids": [
+        "CORE-19",
+        "STA-03",
+        "UI-17"
+      ],
+      "title": "Scheduler in esecuzione manuale dopo scadenza di esercitazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_PATHWAY_FIELDS_SCHEDULER.md",
+      "evidence_note": "Task di sola scadenza conclude due volte con codice 0; al rientro un tentativo Expired 1/1 e corso 0%, nessun invio/accodamento. Cron e task email esclusi."
     }
   ]
 }
