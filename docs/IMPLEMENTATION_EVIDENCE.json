@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 82.05,
+    "manual_acceptance_coverage_percent": 82.48,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 192,
-      "requirements_not_run": 42,
+      "requirements_with_recorded_result": 193,
+      "requirements_not_run": 41,
       "requirements_partial": 73,
-      "requirements_passed": 119,
+      "requirements_passed": 120,
       "requirements_failed": 0,
-      "coverage_percent": 82.05,
-      "fully_accepted_percent": 50.85
+      "coverage_percent": 82.48,
+      "fully_accepted_percent": 51.28
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2195,6 +2195,28 @@
       ],
       "build": {
         "version": "0.74.69-dev",
+        "artifact_url": null,
+        "pr": 1833,
+        "commit": "b8fd70983f6c6ce5eaa4e332468436c2fc5a924a"
+      }
+    },
+    "EDGE-01": {
+      "report": "docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md",
+      "evidence_case": "QA-LATE-EDGE01-ACCESS-CHAIN",
+      "tested_at": "2026-12-16",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05",
+        "criterion_06",
+        "criterion_07",
+        "criterion_08"
+      ],
+      "build": {
+        "version": "1.0.0",
         "artifact_url": null,
         "pr": 1833,
         "commit": "b8fd70983f6c6ce5eaa4e332468436c2fc5a924a"
