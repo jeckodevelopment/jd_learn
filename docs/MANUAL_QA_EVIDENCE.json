@@ -11222,6 +11222,44 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_MVC_AND_OVERRIDES.md",
       "evidence_note": "Manager sintetico con accesso backend e Manage enrolments solo sul corso A: registro A leggibile, B ritorna 403. Ripristinate configurazioni, account bloccato."
+    },
+    {
+      "id": "QA-EDITOR-07469-DRAFT-KEYBOARD-ORDER",
+      "requirement_ids": [
+        "AUT-01",
+        "CORE-20",
+        "SCR-13"
+      ],
+      "title": "Riordino da tastiera e conferma nativa della bozza con aula V2 invariata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_DRAFT_REORDER.md",
+      "evidence_note": "Quiz e modulo riordinati da tastiera; conferma nativa e annullamento coerenti; ordine dell’aula V2 immutato mentre cambiava la bozza V4. Validazione modulo vuoto, rimozione con conferma e stato iniziale ripristinato. Trascinamento non attestato."
+    },
+    {
+      "id": "QA-EDITOR-07469-PROGRAMME-V2-RECOVERY",
+      "requirement_ids": [
+        "CORE-16"
+      ],
+      "title": "Recupero nativo della V2 in bozza separata, preservando la V4 e il discente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_DRAFT_REORDER.md",
+      "evidence_note": "Regole V2 in sola lettura; recupero V2 crea V5 Draft da tre lezioni senza sostituire V4 Draft da quattro lezioni né cambiare V3 Published o la V2 assegnata. Conferma da tastiera; nessuna pubblicazione o prova di upgrade."
     }
   ]
 }
