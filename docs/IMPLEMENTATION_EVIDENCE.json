@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 179,
       "requirements_not_run": 55,
-      "requirements_partial": 69,
-      "requirements_passed": 110,
+      "requirements_partial": 68,
+      "requirements_passed": 111,
       "requirements_failed": 0,
       "coverage_percent": 76.5,
-      "fully_accepted_percent": 47.01
+      "fully_accepted_percent": 47.44
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2023,6 +2023,25 @@
         "criterion_02",
         "criterion_03",
         "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      }
+    },
+    "AUT-03": {
+      "report": "docs/QA_EVIDENCE_0.74.69_2026-12-16_AUT03_AND_ANCESTORS.md",
+      "evidence_case": "QA-AUT-07469-PREFLIGHT-AC86-FULL",
+      "tested_at": "2026-12-16",
+      "scope": "1.0.0",
+      "criteria": [
+        "required_lessons",
+        "quiz_prerequisites",
+        "material_duration",
+        "consultation",
+        "subtitle_provider"
       ],
       "build": {
         "version": "0.74.69-dev",
