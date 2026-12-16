@@ -11574,6 +11574,97 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_ADMIN_MANUAL.md",
       "evidence_note": "Da PDF pending a Available dopo Generate PDF. Scaricato un PDF 1.4 di una pagina, 1579 byte. Campione supplementare, senza prove di delivery da altri ruoli."
+    },
+    {
+      "id": "QA-CORE-07469-SCHEDULER-QUIZ-EXPIRY",
+      "requirement_ids": [
+        "CORE-19",
+        "JOO-04"
+      ],
+      "title": "Scadenza quiz da Scheduler nativo, prima del ritorno frontend",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_QUIZ_SCHEDULER.md",
+      "evidence_note": "Scheduled Tasks: task di sola scadenza, un’esecuzione, codice 0. Review mostra Expired 0/1 prima del rientro del discente. Task ripristinato a Disabled; niente cron del provider o email."
+    },
+    {
+      "id": "QA-UI-07469-KEYBOARD-QUIZ-RESUME",
+      "requirement_ids": [
+        "UI-17"
+      ],
+      "title": "Tastiera, salvataggio automatico e ripresa del quiz",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_QUIZ_SCHEDULER.md",
+      "evidence_note": "Secondo tentativo a 660 s dopo concessione individuale, risposta da tastiera, salvataggio e ripresa con deadline invariata; il ritiro riporta solo il futuro a 600 s. Campione Chromium."
+    },
+    {
+      "id": "QA-DOC-07469-INSTALLED-ITALIAN-HELP",
+      "requirement_ids": [
+        "DOC-02"
+      ],
+      "title": "Manuali IT/EN installati e apertura di sette guide IT",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_QUIZ_SCHEDULER.md",
+      "evidence_note": "Stessi 29 capitoli nei due indici senza ancore mancanti. Sette contesti verificati in IT; #1779 resta aperta, non copre tutte le viste e i ruoli."
+    },
+    {
+      "id": "QA-SECDEV-07469-NATIVE-COMPAT-RUNTIME",
+      "requirement_ids": [
+        "SECDEV-02"
+      ],
+      "title": "Runtime Joomla di prova con compat6 disabilitato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_QUIZ_SCHEDULER.md",
+      "evidence_note": "Joomla 6.2.2, PHP 8.4.28 e MariaDB 11.4.12. Verificate guide, Scheduler nativo e PDF; non verificati hash file core o matrice hosting."
+    },
+    {
+      "id": "QA-CERT-07469-REPEAT-OWNER-DOWNLOAD",
+      "requirement_ids": [
+        "CERT-05"
+      ],
+      "title": "Due download PDF del titolare identici",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_QUIZ_SCHEDULER.md",
+      "evidence_note": "PDF 1.4 di una pagina e 1579 byte identico al secondo download. Nessuna prova di rigenerazione o restore."
     }
   ]
 }
