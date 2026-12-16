@@ -13578,6 +13578,99 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_VIDEO_VERSION.md",
       "evidence_note": "Nell’aula V2, con policy Blocked e nessuna alternativa configurata, il video richiesto mostra l’avviso che il sito non permette provider esterni; non mostra credito né pulsante di completamento manuale. Beta resta a 0%. Il riscontro non equivale a verifica rete, CMP, recupero dal blocco o riproduzione YouTube."
+    },
+    {
+      "id": "QA-LES-07469-EVENING-MULTI-TYPE-VERSION-FULL",
+      "requirement_ids": [
+        "LES-01"
+      ],
+      "title": "Accettazione delle lezioni e dei materiali per versione",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_LESSONS_AND_SCHEDULER.md",
+      "evidence_note": "Joomla V3: testo, PDF e audio obbligatori; facoltativa a giorno 30. Contenuto, ambiti separati e prerequisiti osservati; download identici ai sorgenti, nessun credito per download o fine audio, completamento manuale 0/33/66/100% persistente. V2 già assegnata conserva il programma e il suo TXT; V3 copia il TXT con nuovo collegamento. Copertura integrata da playback tracciato e quiz su stessa candidata; non attesta provider/CMP, scanner o nuovi hosting."
+    },
+    {
+      "id": "QA-07469-EVENING-SCHEDULER-QUIZ-EXPIRED-SAVED",
+      "requirement_ids": [
+        "CORE-19"
+      ],
+      "title": "Scheduler: valuta solo dopo la scadenza, con salvataggio e ripetizione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_LESSONS_AND_SCHEDULER.md",
+      "evidence_note": "Esecuzione prima della scadenza non chiude il tentativo; risposta confermata 17:12:01 UTC, scadenza 17:12:52 UTC. Il client è sul catalogo, poi lo Scheduler chiude prima della riapertura del quiz: aula 20%, quiz 1/1 ed Expired, storico 2/2 (il primo era 0/1). La seconda esecuzione non duplica né modifica risultato/progresso. Task di prova poi disabilitato."
+    },
+    {
+      "id": "QA-07469-EVENING-SCHEDULER-CLEANUP-REPLAY",
+      "requirement_ids": [
+        "CORE-19",
+        "MAT-06"
+      ],
+      "title": "Pulizia ripetuta, asset collegato intatto e diagnosi duplicati",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_LESSONS_AND_SCHEDULER.md",
+      "evidence_note": "Due avvii del task manuale con exit 0. Il TXT privato ancora collegato si scarica con SHA-256 89a78fedf716347f03cb1412cc363408696ede19ffcfb683f0d200a58750267a, identico al precedente. Un secondo task disattivato compare come Duplicate tasks; cestinando solo il duplicato, l'avviso sparisce. Nessun orfano oltre un giorno nello scenario."
+    },
+    {
+      "id": "QA-07469-EVENING-SCHEDULER-CERTIFICATE-BULK",
+      "requirement_ids": [
+        "CORE-19",
+        "PERF-08",
+        "CERT-08"
+      ],
+      "title": "Recupero selettivo e rigenerazione completa di un attestato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_LESSONS_AND_SCHEDULER.md",
+      "evidence_note": "Anteprima e conferma limitate a ID 1. Scheduler manuale: job selettivo e completo entrambi Completed 1/1. PDF disponibile e identico byte per byte dopo la rigenerazione, SHA-256 c2e1847563ac8efa53a22b5db5f4efaa0004676aa1e645906628e144beeafba5; data e codice preservati. Task ripristinato Disabled. Default form 100 contro limite testuale 5 tracciato in #1818; non provati batch multipli, lease/guasti, SMTP o cron."
+    },
+    {
+      "id": "QA-SCR-07469-EVENING-CLASSROOM-RESUME-FULL",
+      "requirement_ids": [
+        "SCR-06"
+      ],
+      "title": "Accettazione aula: lezioni miste, prerequisiti e alternativa di ripresa",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_LESSONS_AND_SCHEDULER.md",
+      "evidence_note": "Nella stessa candidata su Joomla: indice, titolo, materiali, progresso, avanti/indietro e stato Salvataggio verificati. Consultazione non completa; testo/PDF/audio richiedono conferma, il video tracciato accredita soltanto alla soglia e la modalità manuale esplicita è documentata nel collaudo precedente. Il blocco mostra link alla propedeutica. Resume riapre la facoltativa mentre disponibile, poi dopo 17:22:48 UTC apre l’obbligatoria disponibile allo 0% senza rendere cliccabile la scaduta. Sospensione nasconde Resume; la riattivazione della stessa iscrizione ripristina il comando. CMP, traffico e provider restano requisiti distinti."
     }
   ]
 }
