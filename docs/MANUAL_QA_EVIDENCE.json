@@ -13019,6 +13019,64 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CALENDAR_PROVIDER_GUIDES.md",
       "evidence_note": "Contatto pubblicato Special: ospite/Registered restano al segnaposto, Manager vede il ritratto, nessuna posizione o recapito reso sul docente. Il contatto QA torna non pubblicato e Public."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-LEARNING-END-NEW-VS-ASSIGNED",
+      "requirement_ids": [
+        "STA-01",
+        "ISC-04",
+        "EDGE-11"
+      ],
+      "title": "Fine didattica per nuove iscrizioni e istanza del corso già assegnata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_SEF_METADATA_NEW_ADMISSIONS.md",
+      "evidence_note": "Corso pubblicato e senza iscrizione: Enroll and start con finestra aperta, assente dopo aver impostato soltanto la fine didattica nel passato UTC. Il corso resta nel catalogo. L’iscritto alla seconda versione mantiene Riprendi, aula e 28%; finestra ripristinata e account sintetico aggiuntivo disabilitato."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-SEF-COURSE-PAGE-TITLE",
+      "requirement_ids": [
+        "CORE-13",
+        "CAT-04"
+      ],
+      "title": "Voce Course details con SEF: titolo browser, intestazione e titolo del corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_SEF_METADATA_NEW_ADMISSIONS.md",
+      "evidence_note": "Voce nascosta pubblica con un URL SEF reale. Mostrando Page Heading: titolo browser configurato, un solo H1 configurato, titolo del corso H2; nascondendolo: titolo browser invariato, un solo H1 col titolo del corso. URL ordinario senza la voce dedicata: titolo del corso. Voce sintetica spubblicata."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-COURSE-SEO-SOCIAL-COVER",
+      "requirement_ids": [
+        "CAT-04",
+        "CORE-12"
+      ],
+      "title": "Metadati della scheda corso e copertina locale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_SEF_METADATA_NEW_ADMISSIONS.md",
+      "evidence_note": "Come ospite: contenuto Registered con noindex,nofollow e senza canonical/OG. Rendendo temporaneamente pubblico: titolo/descrizione SEO accentati esatti, canonical e og:url sul medesimo URL stabile, titolo visibile invariato. PNG locale con alt: presenza di og:image e passaggio da summary a summary_large_image. Su voce con SEF, Browser Page Title distinto dal titolo OG. Ripristinati livello e campi originari; verificato ritorno a noindex."
     }
   ]
 }
