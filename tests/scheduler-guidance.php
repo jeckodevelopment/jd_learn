@@ -102,3 +102,13 @@ if (SchedulerHealth::assess($task, true, false, $clock)['state'] !== 'waiting') 
     throw new RuntimeException('Valid never-run schedule must be waiting');
 }
 echo "Strict UTC scheduler date parsing and grace boundaries: OK\n";
+
+$root = __DIR__ . '/../plugins/task/jlms';
+$recovery = simplexml_load_file($root . '/forms/recover.xml')->fields->fieldset->field->attributes();
+$shared = simplexml_load_file($root . '/forms/expire.xml')->fields->fieldset->field->attributes();
+if (
+    (int) $recovery['default'] !== 5 || (int) $recovery['min'] !== 1 || (int) $recovery['max'] !== 5
+    || (int) $shared['default'] !== 100 || (int) $shared['max'] !== 100
+) {
+    throw new RuntimeException('Certificate recovery must offer 1–5 documents without changing other tasks');
+}

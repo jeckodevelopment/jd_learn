@@ -461,6 +461,18 @@ try {
     $queuedMailBefore = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_mail_queue')->loadResult();
     $preview = $component->getCourseAnnouncementService()->preview($actor, $course);
     $previewBody = $preview['body_text'] . $preview['body_html'];
+    $previewCourseUrl = (string) ($preview['template_data']['COURSE_URL'] ?? '');
+    $previewCoursePath = (string) parse_url($previewCourseUrl, PHP_URL_PATH);
+    pubExpect(
+        $previewCoursePath !== ''
+        && !str_contains($previewCoursePath, '/administrator/')
+        && str_contains($preview['body_text'], $previewCourseUrl)
+        && str_contains(
+            $preview['body_html'],
+            htmlspecialchars($previewCourseUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+        ),
+        'announcement preview uses the same public course URL in text and HTML'
+    );
     pubExpect(
         $preview['eligible']
         && str_contains($preview['body_text'], 'Course presentation for the publication fixture.')

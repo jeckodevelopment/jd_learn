@@ -140,8 +140,7 @@ $actions = function (string $kind, object $item, int $position, int $total) use 
       && (int) $this->moduleForm->getValue('id') === (int) $module->id)) ? ' open' : '' ?>>
    <summary><span class="jlms-module-title"><?=
         $this->escape($module->title) ?></span><span class="badge bg-secondary"><?=
-        count($lessons) ?> <?=
-        Text::_('COM_JLMS_PROGRAMME_LESSONS') ?></span></summary>
+        Text::plural('COM_JLMS_PROGRAMME_LESSON_COUNT', count($lessons)) ?></span></summary>
    <div class="jlms-module-content">
             <?php if ($this->editable) :
                 ?><div class="jlms-programme-buttons">
@@ -426,10 +425,8 @@ $actions = function (string $kind, object $item, int $position, int $total) use 
       (int) $version->version_no ?> · <?=
       Text::_($this->inReview && $version->status === 'draft' ? 'COM_JLMS_IN_REVIEW' : ($version->status
           === 'draft' ? 'COM_JLMS_DRAFT' : ($version->status === 'published' ? 'JPUBLISHED' : 'JARCHIVED'))) ?></p>
- <p><?= count($this->outline['modules']) ?> <?=
-      Text::_('COM_JLMS_PROGRAMME_MODULES') ?> · <?=
-      count($this->outline['lessons']) ?> <?=
-      Text::_('COM_JLMS_PROGRAMME_LESSONS') ?></p>
+ <p><?= Text::plural('COM_JLMS_PROGRAMME_MODULE_COUNT', count($this->outline['modules'])) ?> · <?=
+      Text::plural('COM_JLMS_PROGRAMME_LESSON_COUNT', count($this->outline['lessons'])) ?></p>
      <?php if ($version->status === 'draft') : ?>
  <section id="jlms-publication-readiness" aria-labelledby="jlms-publication-readiness-heading">
   <h3 id="jlms-publication-readiness-heading" class="h5"><?= Text::_('COM_JLMS_READINESS_HEADING') ?></h3>

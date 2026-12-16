@@ -24,7 +24,7 @@ final class Jlms extends CMSPlugin implements SubscriberInterface
             'method' => 'cleanupMaterials'],
         'jlms.mail.dispatch' => ['langConstPrefix' => 'PLG_TASK_JLMS_MAIL','form' => 'expire',
             'method' => 'dispatchMail'],
-        'jlms.certificates.recovery' => ['langConstPrefix' => 'PLG_TASK_JLMS_CERTIFICATES', 'form' => 'expire',
+        'jlms.certificates.recovery' => ['langConstPrefix' => 'PLG_TASK_JLMS_CERTIFICATES', 'form' => 'recover',
             'method' => 'recoverCertificates'],
     ];
     public static function getSubscribedEvents(): array

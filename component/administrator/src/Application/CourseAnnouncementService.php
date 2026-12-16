@@ -105,7 +105,7 @@ final class CourseAnnouncementService
         $titleHtml = htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
         $siteName = (string) Factory::getApplication()->get("sitename");
         $siteNameHtml = htmlspecialchars($siteName, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
-        $courseUrl = Route::_("index.php?option=com_jlms&view=course&id=" . $courseId, false, 0, true);
+        $courseUrl = Route::link("site", "index.php?option=com_jlms&view=course&id=" . $courseId, false, 0, true);
 
         $lessonsText = "";
         $lessonsHtml = "";
