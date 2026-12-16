@@ -13329,6 +13329,122 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_MATERIAL_LIFECYCLE.md",
       "evidence_note": "La pubblicazione V2 con conferma esplicita non migra Alpha: aula 1/lezione 5, allegato 1, TXT da 56 B identico (SHA-256 46077677589481dd117e95f8eff991bc8bd8e0a3f9ef3715ad62c61b5b725b06). Beta si iscrive dopo l’aggiornamento: aula 2/lezione 6, allegato 3, TXT da 53 B identico (SHA-256 89a78fedf716347f03cb1412cc363408696ede19ffcfb683f0d200a58750267a). Non confondere gli ID o le versioni."
+    },
+    {
+      "id": "QA-07469-EVENING-QUIZ-POOL-REVISIONS",
+      "requirement_ids": [
+        "DAT-02",
+        "UI-17"
+      ],
+      "title": "Pool, correzione di configurazione e revisione congelata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_QUIZ_VIDEO.md",
+      "evidence_note": "Con due domande selezionate, un’estrazione di tre è rifiutata sul form e titolo/valori restano. Salvata estrazione di una; la banca ha poi una v2 della prima domanda, mentre il quiz mantiene esplicitamente le due v1 e il tentativo mostra la v1."
+    },
+    {
+      "id": "QA-07469-EVENING-QUIZ-COOLDOWN-RESULT",
+      "requirement_ids": [
+        "UI-17",
+        "PRO-02"
+      ],
+      "title": "Conferma esplicita, ritardo, feedback e conteggio",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_QUIZ_VIDEO.md",
+      "evidence_note": "Quiz 100%, 2 tentativi, 60 secondi, attesa 60 secondi. Risposta errata salvata; annullare la conferma non la consegna. L’invio confermato produce 0/1, feedback nascosto, pulsante assente fino alla riapertura. Il secondo esito 1/1 mostra feedback e nessun nuovo tentativo; Alpha ha 20% su cinque attività, Beta 0% prima dell’esito."
+    },
+    {
+      "id": "QA-07469-EVENING-QUIZ-STALE-TAB",
+      "requirement_ids": [
+        "SCR-07",
+        "STU-03",
+        "EDGE-08"
+      ],
+      "title": "Revisione obsoleta respinta e risposta confermata conservata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_QUIZ_VIDEO.md",
+      "evidence_note": "Due schede dello stesso browser sul secondo tentativo. La prima salva la risposta corretta. La seconda, rimasta alla revisione precedente, riceve «The attempt changed in another tab. Reload before continuing» e non può consegnare. Alla ricarica della prima scheda la risposta corretta è ancora selezionata e produce 1/1. Nessuna prova di altro dispositivo, perdita di rete o video."
+    },
+    {
+      "id": "QA-07469-EVENING-QUIZ-DEADLINE-EMPTY",
+      "requirement_ids": [
+        "STA-01",
+        "STA-03",
+        "UI-17"
+      ],
+      "title": "Tentativo distinto scaduto senza risposte salvate",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_QUIZ_VIDEO.md",
+      "evidence_note": "Beta parte da 0/2 e avvia un tentativo con una domanda, senza rispondere. Dopo la scadenza UTC verifica alla ricarica «Time expired», stato Expired, 0/1; 1/2 consumato e nessun nuovo tentativo immediato."
+    },
+    {
+      "id": "QA-07469-EVENING-PUBLISHED-QUIZ-NAVIGATION",
+      "requirement_ids": [
+        "DOC-02"
+      ],
+      "title": "Nessun collegamento per revisione e proroga dal programma pubblicato",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_QUIZ_VIDEO.md",
+      "evidence_note": "Titolo quiz come testo semplice nella V2 pubblicata; anche la riga dell’iscritto in Course enrollments non propone azioni quiz. Conferma #1779 usando le viste ordinarie; non si afferma l’assenza del backend di gestione."
+    },
+    {
+      "id": "QA-07469-EVENING-YOUTUBE-RETRY-NO-CREDIT",
+      "requirement_ids": [
+        "PVD-02",
+        "PVD-05",
+        "PRO-05"
+      ],
+      "title": "Rilevamento YouTube e indisponibilità senza credito",
+      "result": "blocked",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_QUIZ_VIDEO.md",
+      "evidence_note": "Con SDK ufficiale e policy di prova Show player, demo ufficiale Google rileva 1344 s. In aula, dopo Play, resta 0:00, compare Retry video e progresso 0%; il ripristino di Blocked lascia zero iframe, 0%. SDK e plugin ripristinati disabilitati. Non attestata riproduzione, né attribuita l’indisponibilità al componente."
     }
   ]
 }
