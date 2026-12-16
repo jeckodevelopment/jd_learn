@@ -96,7 +96,7 @@ foreach ($item['outline'] as $entry) {
  <?php if (
      $item['progress_applicable'] && !$learningWindowOpen && !$selectedCompleted
      && in_array($selected->kind, ['text', 'document', 'audio'], true)
- ) : ?>
+) : ?>
  <p id="jlms-lesson-read-only" role="status"><?= Text::_('COM_JLMS_LESSON_READ_ONLY_WINDOW') ?></p>
  <?php endif; ?>
  <div id="jlms-classroom-layout" class="jlms-classroom-layout">
