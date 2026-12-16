@@ -12517,6 +12517,65 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_PATHWAY_FIELDS_SCHEDULER.md",
       "evidence_note": "Task di sola scadenza conclude due volte con codice 0; al rientro un tentativo Expired 1/1 e corso 0%, nessun invio/accodamento. Cron e task email esclusi."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-DELEGATED-PROVIDER-REFERENCE",
+      "requirement_ids": [
+        "ACL-DET-02",
+        "DOC-07"
+      ],
+      "title": "Autore delegato senza configurazione dei provider, con bozza e diagnostica",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_AUTHOR_AVAILABILITY.md",
+      "evidence_note": "Riferimento sintetico inesistente confinato alle opzioni autorizzate; autore crea sorgente Vimeo senza credenziali, diagnostica e preview non lo mostrano. Log nativo sintetico campionato; niente segreti reali, rotazione o cache."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-AUTHOR-PUBLISHED-DRAFT-SHORTCUT",
+      "requirement_ids": [
+        "AUT-01",
+        "CORE-20",
+        "SCR-13"
+      ],
+      "title": "Comando salvare e aprire programma non disponibile per l'autore di corso pubblicato",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_AUTHOR_AVAILABILITY.md",
+      "evidence_note": "#1796: bottone offerto nell'editor, salva il corso ma non prepara programma; nelle normali viste del programma non è offerto Modifica programma. La bozza nuova è modificabile."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-SEPARATE-AVAILABILITY",
+      "requirement_ids": [
+        "EDGE-09",
+        "SCR-15",
+        "SCR-16"
+      ],
+      "title": "Chiusura iscrizioni distinta da sospensione dell’erogazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_AUTHOR_AVAILABILITY.md",
+      "evidence_note": "Conferma obbligatoria e cronologia; chiudi/apri nuove iscrizioni senza interrompere gli iscritti; sospendi/riprendi mantenendo stato, versione e campo. Nessun quiz in corso né notifiche."
     }
   ]
 }
