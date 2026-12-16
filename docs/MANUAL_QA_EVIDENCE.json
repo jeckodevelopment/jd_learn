@@ -13230,6 +13230,105 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_CONSULTATION_CONTROLS.md",
       "evidence_note": "In it-IT, una sola lezione e un solo modulo: intestazione 1 lezioni e riepilogo 1 moduli · 1 lezioni. Estensione della riproduzione en-GB nella issue #1760; non attribuito al core. Ripristinata lingua backend originale."
+    },
+    {
+      "id": "QA-07469-EVENING-MAT-REPLACE-OWNER",
+      "requirement_ids": [
+        "MAT-02",
+        "MAT-05",
+        "MAT-08"
+      ],
+      "title": "Sostituzione dell’allegato protetto e download dell’iscritto",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_MATERIAL_LIFECYCLE.md",
+      "evidence_note": "Il TXT di 53 B è sostituito con uno di 56 B mantenendo relazione, titolo e lezione. Con consegna PHP temporaneamente attiva, Alpha iscritto scarica il file identico byte per byte; Beta non iscritto non vede il collegamento. Opzione poi ripristinata a No."
+    },
+    {
+      "id": "QA-07469-EVENING-MAT-COMPONENT-LIMIT",
+      "requirement_ids": [
+        "DAT-04",
+        "MAT-02",
+        "MAT-08"
+      ],
+      "title": "File ordinario sopra il limite del componente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_MATERIAL_LIFECYCLE.md",
+      "evidence_note": "Con limite temporaneo 1 MiB, un TXT sintetico di 1.620.000 B è rifiutato, nessun allegato nuovo e precedente invariato. Limite 20 MiB ripristinato."
+    },
+    {
+      "id": "QA-07469-EVENING-MAT-LIMIT-UX",
+      "requirement_ids": [
+        "MAT-02",
+        "MAT-08"
+      ],
+      "title": "Rifiuto sul limite riporta a una pagina 413 senza il modulo",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_MATERIAL_LIFECYCLE.md",
+      "evidence_note": "Il componente rifiuta il file correttamente ma Joomla mostra una pagina di errore 413 con Return to Dashboard, senza form contestuale. Tracciato in #1812; non contestato il limite."
+    },
+    {
+      "id": "QA-07469-EVENING-MAT-SCAN-BLOCK",
+      "requirement_ids": [
+        "MAT-03",
+        "SIC-02"
+      ],
+      "title": "Quarantena senza scanner configurato e blocco della pubblicazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_MATERIAL_LIFECYCLE.md",
+      "evidence_note": "Con scansione obbligatoria e nessuno scanner configurato, un TXT innocuo rimane in quarantena anche dopo Repeat antivirus check. La disattivazione dell’obbligo non lo promuove; preflight e transizione bloccano la pubblicazione. Scollegando solo il file QA in quarantena, la transizione riesce. Non attestato uno scanner operativo."
+    },
+    {
+      "id": "QA-07469-EVENING-MAT-V1-V2-BYTES",
+      "requirement_ids": [
+        "MAT-02",
+        "MAT-08",
+        "AUT-04",
+        "EDGE-11"
+      ],
+      "title": "Sostituzione nella V2 senza cambiare l’allegato assegnato alla V1",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_MATERIAL_LIFECYCLE.md",
+      "evidence_note": "La pubblicazione V2 con conferma esplicita non migra Alpha: aula 1/lezione 5, allegato 1, TXT da 56 B identico (SHA-256 46077677589481dd117e95f8eff991bc8bd8e0a3f9ef3715ad62c61b5b725b06). Beta si iscrive dopo l’aggiornamento: aula 2/lezione 6, allegato 3, TXT da 53 B identico (SHA-256 89a78fedf716347f03cb1412cc363408696ede19ffcfb683f0d200a58750267a). Non confondere gli ID o le versioni."
     }
   ]
 }
