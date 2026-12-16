@@ -965,6 +965,19 @@ $check(
     !$pathModel->save($pathwayBase + ['revision' => 6,'state' => 1]),
     'trashed pathway cannot be published directly without draft restoration'
 );
+$restoreErrorKey = 'COM_JLMS_PATHWAY_RESTORE_UNPUBLISHED_FIRST';
+// The disposable Joomla fixture appends the internal error key to the translated model error.
+$check(
+    str_ends_with((string) $pathModel->getError(), ': ' . $restoreErrorKey . ']'),
+    'the editor selects the unpublished-restoration message: ' . $pathModel->getError()
+);
+$restoreLanguageFile = JPATH_ADMINISTRATOR . '/components/com_jlms/language/en-GB/com_jlms.ini';
+$restoreStrings = parse_ini_file($restoreLanguageFile, false, INI_SCANNER_RAW);
+$check(
+    ($restoreStrings[$restoreErrorKey] ?? '') === 'To restore this pathway from Trash, first set its status to '
+        . 'Unpublished and save. You can then change its status separately.',
+    'the installed English message explains how to restore a trashed pathway'
+);
 $check(
     (int)$db->setQuery('SELECT state FROM #__jlms_pathways WHERE id=' . $pathwayId)->loadResult() === -2,
     'rejected direct publishing leaves trashed record intact'

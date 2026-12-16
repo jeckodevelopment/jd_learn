@@ -258,19 +258,19 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
                 throw new \DomainException('JERROR_ALERTNOAUTHOR');
             }
             if (
+                isset($data['state']) && (int) $data['state'] !== (int) ($record->state ?? 0)
+                && !$actor->authorise('core.edit.state', $id ? 'com_jlms.pathway.' . $id : 'com_jlms')
+            ) {
+                throw new \DomainException('JERROR_ALERTNOAUTHOR');
+            }
+            if (
                 $record &&
                 (int) $record->state === -2 &&
                 isset($data['state']) &&
                 (int) $data['state'] !== -2 &&
                 (int) $data['state'] !== 0
             ) {
-                throw new \InvalidArgumentException('COM_JLMS_PATHWAY_INVALID');
-            }
-            if (
-                isset($data['state']) && (int) $data['state'] !== (int) ($record->state ?? 0)
-                && !$actor->authorise('core.edit.state', $id ? 'com_jlms.pathway.' . $id : 'com_jlms')
-            ) {
-                throw new \DomainException('JERROR_ALERTNOAUTHOR');
+                throw new \InvalidArgumentException('COM_JLMS_PATHWAY_RESTORE_UNPUBLISHED_FIRST');
             }
 
             foreach (['title', 'alias', 'description', 'language'] as $key) {
@@ -480,6 +480,7 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
                 'JERROR_LAYOUT_PAGE_NOT_FOUND',
                 'COM_JLMS_REVISION_CONFLICT',
                 'COM_JLMS_PATHWAY_INVALID',
+                'COM_JLMS_PATHWAY_RESTORE_UNPUBLISHED_FIRST',
                 'COM_JLMS_INVALID_INPUT'
             ];
             $this->setError(Text::_(in_array(

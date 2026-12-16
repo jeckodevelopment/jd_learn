@@ -6,7 +6,9 @@
 - Resi coerenti oggetto di aggiornamento corso e anteprima dell’annuncio, senza invii durante il collaudo (#1724, #1706).
 - L’editor del plugin Stream spiega il riferimento non valido senza memorizzarlo. L’aula non offre il download di allegati protetti se la consegna PHP è disabilitata (#1746, #1709).
 
+- Il salvataggio di un percorso cestinato spiega che va ripristinato come non pubblicato prima di modificarne nuovamente lo stato (#1835).
 - Quando un allegato supera il limite del componente, il backend torna al modulo con i metadati inseriti e chiede di riselezionare il file; i rifiuti PHP/hosting restano invariati (#1812).
+- I materiali aggiuntivi nel backend non propongono il download se la consegna PHP è disattivata; le azioni editoriali rimangono disponibili nella bozza (#1832).
 
 ## 0.74.68-dev — Avanzamento del video nell’aula
 

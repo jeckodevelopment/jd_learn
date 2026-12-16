@@ -10,6 +10,7 @@ $item = $this->item;
 $course = $item['course'];
 $version = $item['version'];
 $editable = $version->status === 'draft';
+$phpDeliveryEnabled = !empty($item['php_delivery_enabled']);
 $link = static fn (string $url): string => Route::link('administrator', $url);
 $base = 'index.php?option=com_jlms&view=materials&id=' . (int) $course->id . '&version_id=' . (int) $version->id;
 $base .= '&material_scope=' . (int) $this->selectedScope;
@@ -30,9 +31,9 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
       Text::_('COM_JLMS_EFFECTIVE_LIMIT') ?>: <?=
       number_format($item['limit'] / 1048576, 2) ?> MiB.</p>
  <p><?= Text::_($item['scan_required'] ? 'COM_JLMS_SCAN_REQUIRED' : 'COM_JLMS_SCAN_NOT_CONFIGURED') ?></p>
- <?php if (empty($item['php_delivery_enabled'])) : ?>
+ <?php if (!$phpDeliveryEnabled) : ?>
  <p id="jlms-material-delivery-disabled" class="alert alert-warning"><?=
-     Text::_('COM_JLMS_PUBLIC_MATERIAL_DELIVERY_DISABLED_NOTICE') ?></p>
+     Text::_('COM_JLMS_ADMIN_MATERIAL_DELIVERY_DISABLED_NOTICE') ?></p>
  <?php endif; ?>
  <?php if ($editable) : ?>
  <p class="small text-muted"><?= Text::_('COM_JLMS_MATERIAL_SCHEDULE_ZONE') ?>: <?= $this->escape($this
@@ -97,7 +98,7 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
                (int) $file->id ?> · <?=
                $file->lesson_id ? Text::_('COM_JLMS_MODULE_LESSON') . ' ' . (int) $file->lesson_id
                    : Text::_('COM_JLMS_COURSE_MATERIALS') ?></p>
-        <?php if ($file->status === 'ready') :
+        <?php if ($phpDeliveryEnabled && $file->status === 'ready') :
             ?><a href="<?= $link('index.php?option=com_jlms&task=material.download&format=raw&course_id='
                 . (int) $course->id . '&version_id=' . (int) $version->id . '&id=' . (int) $file
                     ->id) ?>"><?= Text::_('COM_JLMS_DOWNLOAD') ?></a><?php
