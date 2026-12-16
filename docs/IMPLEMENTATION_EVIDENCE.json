@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 184,
       "requirements_not_run": 50,
-      "requirements_partial": 72,
-      "requirements_passed": 112,
+      "requirements_partial": 73,
+      "requirements_passed": 111,
       "requirements_failed": 0,
       "coverage_percent": 78.63,
-      "fully_accepted_percent": 47.86
+      "fully_accepted_percent": 47.44
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -596,23 +596,6 @@
         "visual_02",
         "visual_03",
         "visual_04"
-      ],
-      "build": {
-        "version": "0.74.38-dev",
-        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
-        "pr": 1475,
-        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
-      }
-    },
-    "UI-14": {
-      "report": "docs/QA_EVIDENCE_0.74.38_2026-12-12.md",
-      "evidence_case": "QA-UI-07438-UI14-FULL",
-      "tested_at": "2026-12-12",
-      "scope": "1.0.0",
-      "criteria": [
-        "visual_01",
-        "visual_02",
-        "visual_03"
       ],
       "build": {
         "version": "0.74.38-dev",
