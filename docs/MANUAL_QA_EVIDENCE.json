@@ -11520,6 +11520,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_CHECKOUT_AND_REVOCATION.md",
       "evidence_note": "#1777: main del componente annidato nel main del template; visibile nell’albero di accessibilità. Requisito parziale."
+    },
+    {
+      "id": "QA-DOC-07469-ADMIN-MANUAL-29-SCREENS",
+      "requirement_ids": [
+        "DOC-02"
+      ],
+      "title": "Confronto reale tra 29 schermate amministrative e guide installate",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_ADMIN_MANUAL.md",
+      "evidence_note": "Aperto il vero Help locale EN su tutte le 29 viste Joomla, confrontati scopo e controlli. #1779: percorso mancante per gestione dei tentativi dal Curriculum pubblicato. Copertura IT, ruoli e ambienti non estesa qui."
+    },
+    {
+      "id": "QA-STA-07469-TIMED-ATTEMPT-EXTENSION-SAMPLE",
+      "requirement_ids": [
+        "STA-02"
+      ],
+      "title": "Proroga esplicita di un minuto sul solo tentativo aperto",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_ADMIN_MANUAL.md",
+      "evidence_note": "Preview e conferma con ragione operativa. Registro e timer frontend avanzano di 60 secondi; il tentativo futuro resta a 600 secondi, senza tempo extra. Nessuna risposta modificata."
+    },
+    {
+      "id": "QA-CERT-07469-ONE-PAGE-OWNER-DOWNLOAD",
+      "requirement_ids": [
+        "CERT-05"
+      ],
+      "title": "Generazione effettiva del PDF dal titolare sintetico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_ADMIN_MANUAL.md",
+      "evidence_note": "Da PDF pending a Available dopo Generate PDF. Scaricato un PDF 1.4 di una pagina, 1579 byte. Campione supplementare, senza prove di delivery da altri ruoli."
     }
   ]
 }
