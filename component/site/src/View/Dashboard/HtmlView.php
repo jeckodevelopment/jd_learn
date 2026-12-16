@@ -22,9 +22,17 @@ final class HtmlView extends BaseHtmlView
         $component = $app->bootComponent('com_jlms');
 
         // Existing ACL-aware history projection and ownership checks.
-        $this->summary = $component->getDashboardService()
-            ->summary($app->getIdentity(), $app->getLanguage()->getTag());
-        $certificates = $component->getCertificateService()->listForStudent($app->getIdentity());
+        try {
+            $this->summary = $component->getDashboardService()
+                ->summary($app->getIdentity(), $app->getLanguage()->getTag());
+            $certificates = $component->getCertificateService()->listForStudent($app->getIdentity());
+        } catch (\RuntimeException $error) {
+            if ($error->getCode() === 401 && $error->getMessage() === 'COM_JLMS_LOGIN_REQUIRED') {
+                throw new \RuntimeException(Text::_('COM_JLMS_LOGIN_REQUIRED'), $error->getCode());
+            }
+
+            throw $error;
+        }
         $this->certificateCount = count($certificates);
         $this->recentCertificates = array_slice(array_values(array_filter(
             $certificates,
