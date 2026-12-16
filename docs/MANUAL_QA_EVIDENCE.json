@@ -14279,6 +14279,64 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#aggiornamento-locale-verso-candidata-100-non-pubblicata",
       "evidence_note": "Build ripetuta identica, 634 membri pacchetto senza finding dello scanner, 13 voci aggiornate. Storico, quiz, PDF e opzioni invariati su Joomla reale. Nessun feed pubblico, hosting di destinazione, backup/ripristino nuovo o release."
+    },
+    {
+      "id": "QA-LATE-MOBILE-VIEWPORT-REGRESSION",
+      "requirement_ids": [
+        "UI-16",
+        "UI-27"
+      ],
+      "title": "Cinque viste Joomla e preferenze da tastiera in contenitore stretto",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 1833,
+        "commit": "b8fd70983f6c6ce5eaa4e332468436c2fc5a924a"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#cinque-viste-responsive-e-preferenze",
+      "evidence_note": "15 misure a 320/390/768 px nominali, zero overflow/duplicati ID nel main campione. Preferenze a 320: etichetta nativa, Spazio e focus visibile, Tab sul comando; consenso non inviato. Niente screen reader/zoom completo."
+    },
+    {
+      "id": "QA-LATE-PATHWAY-LIFECYCLE-ACL",
+      "requirement_ids": [
+        "LCM-05",
+        "CORE-04"
+      ],
+      "title": "Percorso: lifecycle, conservazione dei risultati e cestino a permessi misti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 1833,
+        "commit": "b8fd70983f6c6ce5eaa4e332468436c2fc5a924a"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#percorso-stato-permessi-misti-e-pdf",
+      "evidence_note": "75% prima e dopo archivio/cestino/ripristino; 404 finché non pubblicato. I due record restano Published dopo un tentativo misto 403, mentre il solo permesso va in cestino e poi Unpublished. PDF preesistente identico; errore ambiguo #1835."
+    },
+    {
+      "id": "QA-LATE-ITALIAN-HELP-AND-MAIL",
+      "requirement_ids": [
+        "DOC-06",
+        "CORE-06",
+        "MAIL-01"
+      ],
+      "title": "Localizzazione italiana di cinque viste e del modello di aggiornamento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 1833,
+        "commit": "b8fd70983f6c6ce5eaa4e332468436c2fc5a924a"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#ricollaudo-in-italiano",
+      "evidence_note": "Joomla language pack 6.2.2.1, corso/finestre/asset, materiali con consegna disattivata, gestione quiz 1/1 e Mail Templates titolo/soggetto coerenti. Preferenza admin ripristinata; nessun invio o accodamento."
     }
   ]
 }
