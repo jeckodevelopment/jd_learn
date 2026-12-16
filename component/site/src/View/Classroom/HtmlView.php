@@ -88,7 +88,8 @@ final class HtmlView extends BaseHtmlView
         $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         $this->getDocument()->getWebAssetManager()->useScript('com_jlms.classroomOutline');
         if (
-            empty($this->item['lesson']->prerequisite_blocked) && empty($this->item['lesson']->schedule_blocked)
+            $this->item['learning_window_open']
+            && empty($this->item['lesson']->prerequisite_blocked) && empty($this->item['lesson']->schedule_blocked)
             && in_array($this->item['lesson']->kind, ['text', 'document', 'audio', 'video'], true)
         ) {
             $this->getDocument()->addScriptOptions('com_jlms.lessonProgress', [
@@ -105,8 +106,9 @@ final class HtmlView extends BaseHtmlView
             $this->getDocument()->getWebAssetManager()->useScript('com_jlms.lessonProgress');
         }
         if (
-            empty($this->item['lesson']->prerequisite_blocked) && empty($this->item['lesson']
-            ->schedule_blocked) && $this->item['lesson']->kind === 'audio'
+            $this->item['learning_window_open']
+            && empty($this->item['lesson']->prerequisite_blocked) && empty($this->item['lesson']->schedule_blocked)
+            && $this->item['lesson']->kind === 'audio'
         ) {
             $this->getDocument()->addScriptOptions('com_jlms.audio', [
                 'enrollment' => (int) $this->item['enrollment_id'],

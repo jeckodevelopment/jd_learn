@@ -18,6 +18,8 @@ $materialRegions = [
 $inlineMimeTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
 $orderedLessons = array_values($item['outline']);
 $availableLessons = [];
+$learningWindowOpen = ($item['learning_window_open'] ?? false) === true;
+$canMarkComplete = $item['progress_applicable'] && $learningWindowOpen;
 $selectedCompleted = false;
 foreach ($orderedLessons as $outlineEntry) {
     if ((int) $outlineEntry->id === (int) $selected->id) {
@@ -91,6 +93,12 @@ foreach ($item['outline'] as $entry) {
  <?php else :
         ?><p id="jlms-consultation-mode" role="status"><?= Text::_('COM_JLMS_CONSULTATION_MODE_NOTICE') ?></p><?php
  endif; ?>
+ <?php if (
+     $item['progress_applicable'] && !$learningWindowOpen && !$selectedCompleted
+     && in_array($selected->kind, ['text', 'document', 'audio'], true)
+) : ?>
+ <p id="jlms-lesson-read-only" role="status"><?= Text::_('COM_JLMS_LESSON_READ_ONLY_WINDOW') ?></p>
+ <?php endif; ?>
  <div id="jlms-classroom-layout" class="jlms-classroom-layout">
  <button id="jlms-classroom-outline-toggle"
    class="jlms-classroom-outline-toggle"
@@ -234,7 +242,7 @@ foreach ($item['outline'] as $entry) {
                   <div class="jlms-lesson-transcript__content"><?= $selected->video_transcript ?></div>
                   </details><?php
             endif; ?>
-            <?php if ($item['progress_applicable'] && $selected->completion_rule === 'manual') : ?>
+            <?php if ($canMarkComplete && $selected->completion_rule === 'manual') : ?>
    <form id="jlms-complete-form" method="post" action="<?= $completeAction ?>">
     <input type="hidden" name="task" value="lesson.complete">
     <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
@@ -279,7 +287,7 @@ foreach ($item['outline'] as $entry) {
                   <div class="jlms-audio-transcript__content"><?= $selected->audio_transcript ?></div>
                   </details><?php
           endif; ?>
-          <?php if ($item['progress_applicable']) :
+          <?php if ($canMarkComplete) :
                 ?><form id="jlms-complete-form" method="post" action="<?= $completeAction ?>">
     <input type="hidden" name="task" value="lesson.complete">
     <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
@@ -299,7 +307,7 @@ foreach ($item['outline'] as $entry) {
           <?php if ($item['progress_applicable'] && $selectedCompleted) : ?>
    <p class="jlms-lesson-already-completed" role="status" data-jlms-state-display="success"><?=
        Text::_('COM_JLMS_LESSON_COMPLETED') ?></p>
-          <?php elseif ($item['progress_applicable']) :
+          <?php elseif ($canMarkComplete) :
                 ?><form id="jlms-complete-form" method="post" action="<?= $completeAction ?>">
    <input type="hidden" name="task" value="lesson.complete">
    <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">

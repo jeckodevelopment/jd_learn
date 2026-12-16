@@ -64,6 +64,14 @@ final class LearningService
         }
     }
 
+    private static function assertCourseLearningWindow(object $course): void
+    {
+        $calendar = CourseSchedule::read($course);
+        if (!CourseSchedule::within($calendar['starts_at'], $calendar['ends_at'])) {
+            throw new \RuntimeException('COM_JLMS_LEARNING_WINDOW', 403);
+        }
+    }
+
     /** Reject an admission whose required lessons cannot all fit before the known closing windows. */
     public function assertEnrollmentScheduleReachable(
         int $courseId,
@@ -707,7 +715,9 @@ final class LearningService
             $blockers[(int) $blocker->lesson_id] ??= $blocker;
         }
         $rules = \Jlms\Component\Jlms\Administrator\Domain\TeachingRules::decode((string) $version->rules_json);
-        $timezone = CourseSchedule::read($course)['timezone'];
+        $calendar = CourseSchedule::read($course);
+        $timezone = $calendar['timezone'];
+        $learningWindowOpen = CourseSchedule::within($calendar['starts_at'], $calendar['ends_at']);
         if ($rules['sequence_mode'] === 'sequential') {
             $pendingRequired = [];
             foreach ($outline as $entry) {
@@ -863,6 +873,7 @@ final class LearningService
                 'custom_fields' => $customFields],
             'outline' => $outline, 'video_alternative' => $videoAlternative,
             'percent' => $percent, 'progress_applicable' => $progressApplicable,
+            'learning_window_open' => $learningWindowOpen,
             'consultation_mode' => $rules['mode'] === 'consultation', 'completed_at' => $enrollment->completed_at];
     }
 
@@ -950,7 +961,8 @@ final class LearningService
         self::key($key);
         $actor = $this->freshActor($identity);
         $this->transaction(function () use ($actor, $language, $enrollmentId, $lessonId, $key): void {
-            [, $version, , $enrollment] = $this->authorisedEnrollment($actor, $language, $enrollmentId, true);
+            [$course, $version, , $enrollment] = $this->authorisedEnrollment($actor, $language, $enrollmentId, true);
+            self::assertCourseLearningWindow($course);
             if (
                 \Jlms\Component\Jlms\Administrator\Domain\TeachingRules::decode((string) $version
                 ->rules_json)['mode'] === 'consultation'
@@ -1052,7 +1064,8 @@ final class LearningService
         self::key($key);
         $actor = $this->freshActor($identity);
         return $this->transaction(function () use ($actor, $language, $enrollmentId, $lessonId, $key): string {
-            [, $version, , $enrollment] = $this->authorisedEnrollment($actor, $language, $enrollmentId, true);
+            [$course, $version, , $enrollment] = $this->authorisedEnrollment($actor, $language, $enrollmentId, true);
+            self::assertCourseLearningWindow($course);
             $lesson = $this->lesson((int) $version->id, $lessonId);
             $this->assertLessonAvailable($lesson, $enrollment);
             $this->assertPrerequisitesComplete($enrollmentId, $lessonId, $version);
@@ -1105,7 +1118,8 @@ final class LearningService
         }
         $actor = $this->freshActor($identity);
         return $this->transaction(function () use ($actor, $language, $enrollmentId, $lessonId, $positionMs): int {
-            [, $version, , $enrollment] = $this->authorisedEnrollment($actor, $language, $enrollmentId, true);
+            [$course, $version, , $enrollment] = $this->authorisedEnrollment($actor, $language, $enrollmentId, true);
+            self::assertCourseLearningWindow($course);
             $lesson = $this->lesson((int) $version->id, $lessonId);
             $this->assertLessonAvailable($lesson, $enrollment);
             $this->assertPrerequisitesComplete($enrollmentId, $lessonId, $version);
