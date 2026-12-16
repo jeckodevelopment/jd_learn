@@ -11665,6 +11665,114 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_QUIZ_SCHEDULER.md",
       "evidence_note": "PDF 1.4 di una pagina e 1579 byte identico al secondo download. Nessuna prova di rigenerazione o restore."
+    },
+    {
+      "id": "QA-AUT-07469-CONSULTATION-PREREQ-RETEST",
+      "requirement_ids": [
+        "AUT-03"
+      ],
+      "title": "Preflight consultation-only con prerequisito",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EDITORIAL_RETEST.md",
+      "evidence_note": "Preflight e verifica finale sulla bozza Consultation only con due testi validi identificano il prerequisito incompatibile. Stato Unpublished / Draft conservato, dati di prova ripristinati e coda vuota."
+    },
+    {
+      "id": "QA-AUT-07469-PRACTICE-REQUIRED-RETEST",
+      "requirement_ids": [
+        "AUT-03"
+      ],
+      "title": "Recupero contestuale Practice marcato obbligatorio",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EDITORIAL_RETEST.md",
+      "evidence_note": "Lo stesso editor conserva dati e indica Required lesson → No; salvato quiz facoltativo e poi rimosso soltanto il record di prova."
+    },
+    {
+      "id": "QA-UI-07469-QUIZ-LIVE-WARNINGS",
+      "requirement_ids": [
+        "UI-17"
+      ],
+      "title": "Timer quiz con avvisi a cinque e un minuto",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EDITORIAL_RETEST.md",
+      "evidence_note": "Soglie effettive e regione live assertiva osservate in Chromium; non provato lettore di schermo. Alla scadenza, senza invio esplicito, la risposta salvata vale 1/1; il precedente tentativo scaduto senza risposte resta 0/1."
+    },
+    {
+      "id": "QA-PRI-07469-CERTIFICATE-ERASURE-PREVIEW",
+      "requirement_ids": [
+        "LIFE-09"
+      ],
+      "title": "Anteprime cancellazione distinte per documenti trattenuti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EDITORIAL_RETEST.md",
+      "evidence_note": "Diagnostica: discente sintetico con attestato bloccato; account sintetico senza storico, contatori a zero. Nessuna cancellazione eseguita."
+    },
+    {
+      "id": "QA-UI-07469-TEXT-REVIEW-NO-REPEAT-COMPLETION",
+      "requirement_ids": [
+        "UI-11"
+      ],
+      "title": "Lezione testuale già completata in Review",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EDITORIAL_RETEST.md",
+      "evidence_note": "#1656: stato Completed, comando di completamento assente, Next lesson disponibile, progresso corso 100%. Non copre gli altri tipi e configurazioni."
+    },
+    {
+      "id": "QA-DOC-07469-COURSE-FORM-DESCRIPTIONS",
+      "requirement_ids": [
+        "DOC-06"
+      ],
+      "title": "Descrizioni collegate in cinque schede del form corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EDITORIAL_RETEST.md",
+      "evidence_note": "Schede EN cambiate da tastiera, 32 relazioni aria-describedby non vuote. Non copre il form IT, le altre viste, tutte le condizioni o lettori di schermo."
     }
   ]
 }
