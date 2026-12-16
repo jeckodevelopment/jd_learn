@@ -2,17 +2,17 @@
   "audited_at": "2026-12-09",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 100,
-    "development_evidence_floor_percent": 100,
+    "percent": 100.0,
+    "development_evidence_floor_percent": 100.0,
     "manual_acceptance_coverage_percent": 81.2,
     "manual_acceptance": {
       "requirements_with_recorded_result": 190,
       "requirements_not_run": 44,
-      "requirements_partial": 77,
-      "requirements_passed": 113,
+      "requirements_partial": 75,
+      "requirements_passed": 115,
       "requirements_failed": 0,
       "coverage_percent": 81.2,
-      "fully_accepted_percent": 48.29
+      "fully_accepted_percent": 49.15
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2089,6 +2089,40 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49862012609/artifacts/17030183848",
         "pr": 1820,
         "commit": "7e2c078190123356c3d8c9c39efeb531d3c8f610"
+      }
+    },
+    "UI-14": {
+      "report": "docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_PUBLICATION_AND_EDITORS.md",
+      "evidence_case": "QA-07469-EVENING-MYCOURSES-PROMOTION-END",
+      "tested_at": "2026-12-16",
+      "scope": "1.0.0",
+      "criteria": [
+        "visual_01",
+        "visual_02",
+        "visual_03"
+      ],
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49871915022/artifacts/17034677230",
+        "pr": 1825,
+        "commit": "e8e5add37ba8b2e8e9096b7d7edf395c865fda02"
+      }
+    },
+    "UI-25": {
+      "report": "docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_PUBLICATION_AND_EDITORS.md",
+      "evidence_case": "QA-07469-EVENING-CONSENT-SINGLE-MAIN",
+      "tested_at": "2026-12-16",
+      "scope": "1.0.0",
+      "criteria": [
+        "visual_01",
+        "visual_02",
+        "visual_03"
+      ],
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": null,
+        "pr": 1826,
+        "commit": "a6188d284d3974fcaa3437eb094fea23116035b7"
       }
     }
   },
