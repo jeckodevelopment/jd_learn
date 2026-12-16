@@ -192,8 +192,11 @@ try:
  expect(len(preview_links)==1,'Published course editor exposes exactly one announcement preview link in native toolbar')
  expect('announcement-preview' in editor and 'view=courseannouncement' in editor,'Announcement preview uses Joomla native toolbar link button')
  expect(not re.search(r'<p><a[^>]*view=courseannouncement',editor,re.S),'Announcement preview is not repeated as a form-body button')
- _,draft_editor=request('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(f['courses']['Bravo']))
+ draft_url,draft_editor=request('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(f['courses']['Bravo']))
  expect(not [x for x in Page(draft_editor).links if parse_qs(urlparse(x).query).get('view')==['courseannouncement']],'Draft course cannot preview announcement')
+ # Close the administrator's editor before the delegated author opens the same course.
+ draft_form=next(x for x in Page(draft_editor).forms if 'jform[title]' in x['fields'])
+ request(urljoin(draft_url,draft_form['action']),draft_form['fields']|{'task':'course.cancel'})
 
  # One native save creates a course and opens its programme without losing the submitted description.
  new_url,new_html=request('/administrator/index.php?option=com_jlms&task=course.add')
@@ -280,6 +283,8 @@ try:
  request(urljoin(urljoin(url,page.base or ''),login['action']),login['fields']|{'username':'cieditor','passwd':'Ci-only-Editor-Password-2026'})
  _,limited=request(path);expect('List UI Alpha' not in limited,'Restricted list never exposes the uneditable course')
  _,own_draft=request('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(f['courses']['Bravo']))
+ expect(any(x['fields'].get('jform[title]')=='List UI Bravo' for x in Page(own_draft).forms),
+        'Delegated author opens the editor for their own draft')
  expect(own_draft.count('task="course.programme"')==2 and 'task="course.programmeRules"' in own_draft,
         'Delegated author retains save-and-open actions on an existing own draft')
  limited_form=next(x for x in Page(limited).forms if 'boxchecked' in x['fields']);limited_token=next(k for k in limited_form['fields'] if re.fullmatch('[a-f0-9]{32}',k))
