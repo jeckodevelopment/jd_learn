@@ -961,9 +961,15 @@ $check(
         ->loadResult() === $enrollmentsBeforeArchive,
     'trash does not alter course enrolments'
 );
+$app->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR, 'en-GB', true);
 $check(
     !$pathModel->save($pathwayBase + ['revision' => 6,'state' => 1]),
     'trashed pathway cannot be published directly without draft restoration'
+);
+$check(
+    str_starts_with((string) $pathModel->getError(), 'To restore this pathway from Trash, first set its status to '
+        . 'Unpublished and save.'),
+    'the editor explains the required unpublished restoration before republication'
 );
 $check(
     (int)$db->setQuery('SELECT state FROM #__jlms_pathways WHERE id=' . $pathwayId)->loadResult() === -2,

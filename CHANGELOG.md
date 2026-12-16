@@ -6,6 +6,8 @@
 - Resi coerenti oggetto di aggiornamento corso e anteprima dell’annuncio, senza invii durante il collaudo (#1724, #1706).
 - L’editor del plugin Stream spiega il riferimento non valido senza memorizzarlo. L’aula non offre il download di allegati protetti se la consegna PHP è disabilitata (#1746, #1709).
 
+- Il salvataggio di un percorso cestinato spiega che va ripristinato come non pubblicato prima di modificarne nuovamente lo stato (#1835).
+
 ## 0.74.68-dev — Avanzamento del video nell’aula
 
 - Dopo il salvataggio del video si aggiornano subito sia la percentuale del corso sia lo stato della lezione, senza ricaricare l’aula (#1754).
