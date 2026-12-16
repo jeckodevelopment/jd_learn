@@ -457,7 +457,11 @@ $frozen = $db->setQuery('SELECT * FROM #__jlms_course_versions WHERE id=' . $ver
 pubExpect($frozen->status === 'published' && strlen($frozen->structure_hash) === 64 && $frozen
     ->published_at !== null, 'publication freezes hash and timestamp');
 $writeFixture('#__jlms_courses', (object)['id' => $course,'content_access' => 1], 'id');
+$previousSiteRoot = \Joomla\CMS\Uri\Uri::root(true);
 try {
+    // In CLI Joomla derives the base from REQUEST_URI rather than the script directory.
+    // Model the HTTP administrator application's frontend root for the native site router.
+    \Joomla\CMS\Uri\Uri::root(true, '');
     $queuedMailBefore = (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_mail_queue')->loadResult();
     $preview = $component->getCourseAnnouncementService()->preview($actor, $course);
     $previewBody = $preview['body_text'] . $preview['body_html'];
@@ -483,6 +487,7 @@ try {
         'announcement preview resolves public context and blanks unset recognized placeholders without notifying'
     );
 } finally {
+    \Joomla\CMS\Uri\Uri::root(true, $previousSiteRoot);
     $writeFixture('#__jlms_courses', (object)['id' => $course,'content_access' => 2], 'id');
 }
 $courseSnapshot = json_decode((string)$frozen->fields_snapshot_json, true, 32, JSON_THROW_ON_ERROR);
