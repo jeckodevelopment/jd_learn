@@ -13671,6 +13671,137 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_LESSONS_AND_SCHEDULER.md",
       "evidence_note": "Nella stessa candidata su Joomla: indice, titolo, materiali, progresso, avanti/indietro e stato Salvataggio verificati. Consultazione non completa; testo/PDF/audio richiedono conferma, il video tracciato accredita soltanto alla soglia e la modalità manuale esplicita è documentata nel collaudo precedente. Il blocco mostra link alla propedeutica. Resume riapre la facoltativa mentre disponibile, poi dopo 17:22:48 UTC apre l’obbligatoria disponibile allo 0% senza rendere cliccabile la scaduta. Sospensione nasconde Resume; la riattivazione della stessa iscrizione ripristina il comando. CMP, traffico e provider restano requisiti distinti."
+    },
+    {
+      "id": "QA-CORE-07469-EVENING-NATIVE-CATEGORY-RETEST-FULL",
+      "requirement_ids": [
+        "CORE-01"
+      ],
+      "title": "Riaccettazione dopo il ripristino delle azioni native Joomla",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49862012609/artifacts/17030183848",
+        "pr": 1820,
+        "commit": "7e2c078190123356c3d8c9c39efeb531d3c8f610"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CATEGORY_RETEST.md",
+      "evidence_note": "Nella stessa istanza: tabella azioni vuota prima; dopo aggiornamento #1820 azioni presenti nei quattro contesti. Padre e figlio corsi/percorsi: Edit consentito e persistito, figlio ereditato consentito, Registered e altre azioni invariati. Etichette IT/EN; valori originali ripristinati. Gerarchie e ordinamento riconciliati con l’evidenza integrale storica QA-CORE-07467-PM-NATIVE-CATEGORY-FULL. CORE-04 resta parziale."
+    },
+    {
+      "id": "QA-07469-EVENING-CATEGORY-ACL-GROUP-BOUNDARY",
+      "requirement_ids": [
+        "CORE-04"
+      ],
+      "title": "Permesso della categoria confinato al gruppo e al ramo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49862012609/artifacts/17030183848",
+        "pr": 1820,
+        "commit": "7e2c078190123356c3d8c9c39efeb531d3c8f610"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CATEGORY_RETEST.md",
+      "evidence_note": "Un gruppo sintetico senza utenti riceve Edit sul padre; il figlio nello stesso ramo lo eredita. Prima della modifica al ramo percorsi, la concessione del ramo corsi non si propaga ai percorsi. Registered e Create restano ereditati non consentiti. Entrambe le regole sono state ripristinate. Non è prova di tutte le azioni delegate o di un audit di sicurezza."
+    },
+    {
+      "id": "QA-07469-EVENING-TWO-TAB-ENROLMENT-COMPLETION",
+      "requirement_ids": [
+        "HTTP-04"
+      ],
+      "title": "Iscrizione e completamento ripetuti in due schede",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CATEGORY_RETEST.md",
+      "evidence_note": "Stesso utente sintetico, due schede pronte con lo stesso corso: azioni normali quasi simultanee. Entrambe aprono la stessa iscrizione iniziale a 0%; il doppio completamento della prima di tre lezioni produce 33% in entrambe, una sola riga attiva V3 e niente email aggiuntive. Non verificati ritentativi in assenza di rete, indipendenza a livello DB o copertura completa degli endpoint."
+    },
+    {
+      "id": "QA-07469-EVENING-RETENTION-AND-ERASURE-PREVIEW",
+      "requirement_ids": [
+        "CORE-08",
+        "PRI-02",
+        "LIFE-09"
+      ],
+      "title": "Anteprima rimozione con dipendenze e soglia non distruttiva",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CATEGORY_RETEST.md",
+      "evidence_note": "Per il discente con due attestati e un record mail attivo la rimozione è bloccata. Per altro account senza dipendenze protette la sola anteprima mostra soggetti e iscrizioni da scollegare. Cinque soglie a 30 giorni verificano zero record vecchi e vengono riportate tutte a 0. Nessuna rimozione, esportazione, email o cancellazione per età."
+    },
+    {
+      "id": "QA-07469-EVENING-INVALID-MATERIAL-AND-MP4-PREFLIGHT",
+      "requirement_ids": [
+        "DAT-04",
+        "MAT-03"
+      ],
+      "title": "Validazioni materiali e MP4 nativo non configurato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CATEGORY_RETEST.md",
+      "evidence_note": "PDF di prova contenente solo testo e testo con suffisso non ammesso rifiutati, 4 record invariati, nessun pubblico aggiunto. Entrambi mostrano pagina d’errore Joomla invece di ritornare al form (#1812). Nel video HTML5 l’editor richiede radice privata e ffprobe; al controllo finale la V4 rimane bozza, V3 resta pubblicata. HTML5 nuovamente disattivato. Non è stato eseguito upload MP4 o scanner reale."
+    },
+    {
+      "id": "QA-07469-EVENING-CONSULTATION-FIRST-PUBLISH",
+      "requirement_ids": [
+        "AUT-03"
+      ],
+      "title": "Prima pubblicazione in consultazione ricollaudata in due casi",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CATEGORY_RETEST.md",
+      "evidence_note": "Corso nuovo con due testi facoltativi non vuoti e zero prerequisiti: V1 pubblicata; navigazione fra entrambi, nessun progresso o completamento. In seconda bozza il prerequisito effettivamente salvato è segnalato; rimosso e salvato, V1 pubblicata. #1763 non riprodotta in questi due riscontri, resta aperta, senza correzione di codice."
+    },
+    {
+      "id": "QA-07469-EVENING-CONSERVATIVE-CACHE-LOGOUT",
+      "requirement_ids": [
+        "PERF-06",
+        "CORE-21",
+        "CFG-03"
+      ],
+      "title": "Cache conservativa: isolamento dashboard e testo 401",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CATEGORY_RETEST.md",
+      "evidence_note": "Stesso corso: Delta vede 33%, Gamma vede il proprio 100% dopo cambio di sessione, l’ospite riceve 401 senza dati personali. Dashboard 401 mostra chiave non tradotta anche con cache OFF; My Courses mostra il testo inglese, #1821. Cache originale OFF ripristinata. Nessun proxy o CDN verificato."
     }
   ]
 }

@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 80.77,
+    "manual_acceptance_coverage_percent": 81.2,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 189,
-      "requirements_not_run": 45,
+      "requirements_with_recorded_result": 190,
+      "requirements_not_run": 44,
       "requirements_partial": 77,
-      "requirements_passed": 112,
+      "requirements_passed": 113,
       "requirements_failed": 0,
-      "coverage_percent": 80.77,
-      "fully_accepted_percent": 47.86
+      "coverage_percent": 81.2,
+      "fully_accepted_percent": 48.29
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2073,6 +2073,22 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
         "pr": 1759,
         "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      }
+    },
+    "CORE-01": {
+      "report": "docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CATEGORY_RETEST.md",
+      "evidence_case": "QA-CORE-07469-EVENING-NATIVE-CATEGORY-RETEST-FULL",
+      "tested_at": "2026-12-16",
+      "scope": "1.0.0",
+      "criteria": [
+        "native_categories",
+        "all_hierarchy"
+      ],
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49862012609/artifacts/17030183848",
+        "pr": 1820,
+        "commit": "7e2c078190123356c3d8c9c39efeb531d3c8f610"
       }
     }
   },
