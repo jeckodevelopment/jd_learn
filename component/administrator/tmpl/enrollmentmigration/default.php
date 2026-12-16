@@ -71,7 +71,7 @@ $this->getDocument()->getWebAssetManager()->useScript('com_jlms.enrollmentMigrat
       endforeach; ?>
       <?= HTMLHelper::_('form.token') ?><button type="submit"
           class="btn btn-primary" aria-describedby="jlms-migration-preview-stale"><?=
-          Text::_('COM_JLMS_MIGRATION_CONFIRM_BUTTON') ?></button>
+            Text::_('COM_JLMS_MIGRATION_CONFIRM_BUTTON') ?></button>
    </form>
   <?php endif; ?>
  </section>
