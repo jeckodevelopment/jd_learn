@@ -12870,6 +12870,63 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_PREREQUISITES_ADMISSIONS_CONTACT.md",
       "evidence_note": "Foto nativa 225 px per ospite in corso e profilo con contatto pubblico; assente dopo ritiro del contatto, profilo e relativo link restano. Nessun indirizzo, contatto mailto o ruolo/posizione Contatti reso nel profilo."
+    },
+    {
+      "id": "QA-UI-07469-AFTERNOON-UI08-AC135-FULL",
+      "requirement_ids": [
+        "UI-08"
+      ],
+      "title": "Accettazione UI-08: token, primitive, stati e override AC-135",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_UI08_ACCEPTANCE.md",
+      "evidence_note": "Cassiopeia e tema figlio con token a 360/768/1280; distinzione globale/per vista, focus, contrasto 14,45:1 e 11,12:1, controlli Joomla invariati. Verificati stati, filtri, ritratto, esito quiz, player montato, revoca accesso e aggiornamento server con essential.css. #1777 rimane distinto in UI-25."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-THEMED-QUIZ-AUTOSAVE",
+      "requirement_ids": [
+        "SCR-06",
+        "UI-11"
+      ],
+      "title": "Quiz: autosalvataggio reale, annullamento conferma e consegna singola",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_UI08_ACCEPTANCE.md",
+      "evidence_note": "Risposta da tastiera salvata senza premere Salva; ricaricando resta selezionata. Annullata prima conferma, poi effettuata consegna 1/1 con un tentativo. Revoca normale nega accesso, riattivazione rende visibile il risultato invariato."
+    },
+    {
+      "id": "QA-07469-AFTERNOON-THEMED-PLAYER-FALLBACK",
+      "requirement_ids": [
+        "JOO-02",
+        "UI-27",
+        "PVD-02"
+      ],
+      "title": "Player adattivo e stile essenziale preservati dalla personalizzazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_UI08_ACCEPTANCE.md",
+      "evidence_note": "Con policy Blocked: nessun iframe, trascrizione da tastiera. Con consent policy di prova Show player: iframe Vimeo e script montati, larghezza 313 px a viewport 360, 0% invariato. Ripristinati Blocked e plugin Off. Nessuna attestazione di playback."
     }
   ]
 }

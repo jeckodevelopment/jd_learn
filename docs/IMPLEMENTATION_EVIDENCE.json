@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 184,
       "requirements_not_run": 50,
-      "requirements_partial": 73,
-      "requirements_passed": 111,
+      "requirements_partial": 72,
+      "requirements_passed": 112,
       "requirements_failed": 0,
       "coverage_percent": 78.63,
-      "fully_accepted_percent": 47.44
+      "fully_accepted_percent": 47.86
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2042,6 +2042,25 @@
         "material_duration",
         "consultation",
         "subtitle_provider"
+      ],
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      }
+    },
+    "UI-08": {
+      "report": "docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_UI08_ACCEPTANCE.md",
+      "evidence_case": "QA-UI-07469-AFTERNOON-UI08-AC135-FULL",
+      "tested_at": "2026-12-16",
+      "scope": "1.0.0",
+      "criteria": [
+        "visual_01",
+        "visual_02",
+        "visual_03",
+        "visual_04",
+        "visual_05"
       ],
       "build": {
         "version": "0.74.69-dev",
