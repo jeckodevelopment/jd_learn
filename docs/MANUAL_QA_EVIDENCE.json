@@ -11974,6 +11974,63 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AUT03_AND_ANCESTORS.md",
       "evidence_note": "Docenti/Cerca docenti, categorie, Attestati e schede dell’editor corso. Solo lingua admin temporanea, poi EN ripristinato."
+    },
+    {
+      "id": "QA-CORE-07469-SMART-SEARCH-LEARNING-ACCESS",
+      "requirement_ids": [
+        "CORE-03",
+        "EDGE-01",
+        "CAT-04"
+      ],
+      "title": "Ritiro nell’indice quando la fruizione diventa riservata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_FINDER_AND_EXPIRATION.md",
+      "evidence_note": "Indice nativo: corso con accessi Public/Public presente; dopo modifica del solo accesso didattico a Registered non più trovato senza reindicizzazione. Scheda promozionale visibile al discente autorizzato."
+    },
+    {
+      "id": "QA-EDGE-07469-OPTIONAL-COMPLETION-AFTER-LEARNING-END",
+      "requirement_ids": [
+        "EDGE-01",
+        "UI-11"
+      ],
+      "title": "Stato della lezione facoltativa mutato dopo la fine didattica",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_FINDER_AND_EXPIRATION.md",
+      "evidence_note": "#1786: Review non offerto dalla scheda, ma nella vista storica il comando ordinario completa la lezione facoltativa e persiste a ricarica. Totale già al 100%; finestra ripristinata."
+    },
+    {
+      "id": "QA-STA-07469-NO-NEW-QUIZ-AFTER-WINDOW",
+      "requirement_ids": [
+        "STA-03"
+      ],
+      "title": "Nuovo tentativo quiz non offerto dopo la finestra",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_FINDER_AND_EXPIRATION.md",
+      "evidence_note": "Due tentativi su tre, avviso di finestra formativa scaduta, assenza del comando Start a new attempt. Dopo ripristino il comando ritorna ma resta 2/3. Non assimilare a #1786, distinto per la lezione testuale."
     }
   ]
 }
