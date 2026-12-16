@@ -11,6 +11,8 @@
 - I materiali aggiuntivi nel backend non propongono il download se la consegna PHP è disattivata; le azioni editoriali rimangono disponibili nella bozza (#1832).
 
 - La ricollocazione non è disponibile se la categoria non ha riferimenti diretti. Gli eventuali riferimenti nelle sottocategorie restano visibili nel riepilogo, senza indicare che la categoria si possa eliminare (#1838).
+- Il controllo preliminare segnala le lezioni testuali incomplete o incompatibili con la pubblicazione, senza modificare i requisiti della modalità Sola consultazione (collegato a #1763).
+- La scheda del corso spiega quando l’iscrizione è sospesa, senza mostrare contemporaneamente un messaggio di accesso autorizzato (#1773).
 
 ## 0.74.68-dev — Avanzamento del video nell’aula
 

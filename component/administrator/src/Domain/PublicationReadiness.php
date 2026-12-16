@@ -7,6 +7,14 @@ namespace Jlms\Component\Jlms\Administrator\Domain;
 /** Quick structural checks for the editor; publication remains authoritative. */
 final class PublicationReadiness
 {
+    public static function validTextLesson(object $lesson): bool
+    {
+        return $lesson->completion_rule === 'manual'
+            && $lesson->source_json === null
+            && $lesson->provider_key === null
+            && trim(html_entity_decode(strip_tags((string) $lesson->body), ENT_QUOTES | ENT_HTML5, 'UTF-8')) !== '';
+    }
+
     /**
      * @param list<object> $modules
      * @param list<object> $lessons
@@ -131,6 +139,10 @@ final class PublicationReadiness
                 ) {
                     $warnings[] = "COM_JLMS_READINESS_LOCAL_CAPTIONS_MISSING";
                 }
+            }
+
+            if (($lesson->kind ?? '') === 'text' && ($lesson->publication_text_valid ?? null) === false) {
+                $blockers[] = 'COM_JLMS_PUBLICATION_TEXT_INVALID';
             }
 
             if (($lesson->kind ?? "") === "document") {
