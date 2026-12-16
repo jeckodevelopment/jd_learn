@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 81.62,
+    "manual_acceptance_coverage_percent": 82.05,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 191,
-      "requirements_not_run": 43,
+      "requirements_with_recorded_result": 192,
+      "requirements_not_run": 42,
       "requirements_partial": 74,
-      "requirements_passed": 117,
+      "requirements_passed": 118,
       "requirements_failed": 0,
-      "coverage_percent": 81.62,
-      "fully_accepted_percent": 50.0
+      "coverage_percent": 82.05,
+      "fully_accepted_percent": 50.43
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2157,6 +2157,24 @@
         "artifact_url": null,
         "pr": 1831,
         "commit": "6d9cea03b493b34eade3002e0f8a87ec7eb34fca"
+      }
+    },
+    "MAT-08": {
+      "report": "docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md",
+      "evidence_case": "QA-07469-LATE-MAT08-FULL",
+      "tested_at": "2026-12-16",
+      "scope": "1.0.0",
+      "criteria": [
+        "editor",
+        "reorder_replace",
+        "frontend_override",
+        "lifecycle_hosting"
+      ],
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": null,
+        "pr": 1833,
+        "commit": "b8fd70983f6c6ce5eaa4e332468436c2fc5a924a"
       }
     }
   },

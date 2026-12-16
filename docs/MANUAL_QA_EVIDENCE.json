@@ -14075,6 +14075,79 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_PUBLISHED_QUIZ_NAVIGATION.md#qa-07469-evening-doc02-all-views",
       "evidence_note": "Aperti e confrontati dieci contesti di aiuto italiani residui pur senza eseguire azioni operative: 29/29 IT cumulativi e 29/29 EN. Verificati titolo, capitolo, percorso e condizioni; #1779 ricollaudato. Non è accettazione operativa di SMTP, backup o fornitori esterni."
+    },
+    {
+      "id": "QA-07469-LATE-MAT08-FULL",
+      "requirement_ids": [
+        "MAT-08"
+      ],
+      "title": "Materiali corso e lezione: operatività, permessi, override e aggiornamento",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": null,
+        "pr": 1833,
+        "commit": "b8fd70983f6c6ce5eaa4e332468436c2fc5a924a"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#mat-08-materiali-permessi-e-override",
+      "evidence_note": "2 generali + 1 in ciascuna di due lezioni; scope, ordine, sostituzione, stato, rimozione, permessi Manager, override nativo, storage protetto, versione e regressione download OFF/ON/OFF. Nessuna qualifica scanner o CDN."
+    },
+    {
+      "id": "QA-07469-LATE-HTTP02-MVC",
+      "requirement_ids": [
+        "HTTP-02"
+      ],
+      "title": "Trasporto Joomla MVC per iscrizione, quiz e consegna raw",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49891323894/artifacts/17042413690",
+        "pr": 1831,
+        "commit": "d4189d5b311d148957f37411de1abc596050ec02"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#trasporto-mvc-e-quiz-riscontro-parziale",
+      "evidence_note": "POST di iscrizione e testo, task JSON quiz con ripresa e voto 1/1, download raw e inventario Joomla. Non chiude AC-104."
+    },
+    {
+      "id": "QA-07469-LATE-CONSULTATION-FIRST-PUBLISH",
+      "requirement_ids": [
+        "AUT-01",
+        "LES-01"
+      ],
+      "title": "Prima pubblicazione di un programma di sola consultazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": null,
+        "pr": 1833,
+        "commit": "b8fd70983f6c6ce5eaa4e332468436c2fc5a924a"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#consultazione-senza-avanzamento",
+      "evidence_note": "Due testi facoltativi senza prerequisiti o quiz: prima pubblicazione e lettura riuscite, nessun pulsante di completamento. #1763 non riprodotta, non dichiarata risolta."
+    },
+    {
+      "id": "QA-07469-LATE-UI16-KEYBOARD",
+      "requirement_ids": [
+        "UI-16"
+      ],
+      "title": "Preferenze, titoli distinti e consenso facoltativo da tastiera",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49891323894/artifacts/17042413690",
+        "pr": 1831,
+        "commit": "d4189d5b311d148957f37411de1abc596050ec02"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#preferenze-e-stato-email",
+      "evidence_note": "Voce Registered, titolo tab distinto da H1, consenso non preselezionato e controlli da tastiera a 1363 px. Non confermato il consenso con invio."
     }
   ]
 }
