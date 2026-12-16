@@ -11828,6 +11828,98 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_QUESTION_AND_ACCESS_RETEST.md",
       "evidence_note": "L’editor mostra il livello mancante, senza fallback Public. L’aula non si apre nella sessione esistente finché si ripristina Registered; progresso recuperato 100%."
+    },
+    {
+      "id": "QA-MAT-07469-PHP-DISABLED-PRIVATE-DOCUMENT",
+      "requirement_ids": [
+        "UI-11",
+        "MAT-05"
+      ],
+      "title": "Controllo consegna PDF privato No–Yes–No",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_PDF_AND_MENU.md",
+      "evidence_note": "Con No messaggio contestuale e nessun link. Con Yes salvato, download titolare identico al campione 1378 byte. No ripristinato, progresso 100% invariato."
+    },
+    {
+      "id": "QA-UI-07469-COURSE-DETAIL-MENU-TITLES",
+      "requirement_ids": [
+        "CAT-02"
+      ],
+      "title": "Menu: titolo browser e H1 distinti nella scheda corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_PDF_AND_MENU.md",
+      "evidence_note": "Il titolo browser e il solo H1 rispecchiano i due valori Page Display salvati, con Show Page Heading attivo."
+    },
+    {
+      "id": "QA-UI-07469-PREFERENCES-KEYBOARD-OPTIN",
+      "requirement_ids": [
+        "UI-16"
+      ],
+      "title": "Preferenze: titoli menu e casella facoltativa da tastiera",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_PDF_AND_MENU.md",
+      "evidence_note": "Titolo e H1 distinti, descrizione operativa separata, checkbox da Spazio e validità osservata. Nessun invio, persistenza di un nuovo consenso non verificata."
+    },
+    {
+      "id": "QA-MAT-07469-REVERSED-DATE-UPLOAD-RETEST",
+      "requirement_ids": [
+        "MAT-02",
+        "MAT-08"
+      ],
+      "title": "Rifiuto contestuale delle date invertite nell’upload",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_PDF_AND_MENU.md",
+      "evidence_note": "File TXT sintetico: nessuna nuova riga con date invertite, titolo/descrizione/date conservati. Correggendo e riselezionando si crea una sola riga privata Ready, poi rimossa dalla bozza."
+    },
+    {
+      "id": "QA-EDGE-07469-MISSING-PROMOTIONAL-LEVEL-RETEST",
+      "requirement_ids": [
+        "EDGE-14"
+      ],
+      "title": "Livello promozionale mancante senza fallback Public",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_PDF_AND_MENU.md",
+      "evidence_note": "Il form spiega il riferimento assente. Scheda e aula indisponibili finché non si ripristina esplicitamente il valore originale Public; livello didattico Registered invariato."
     }
   ]
 }
