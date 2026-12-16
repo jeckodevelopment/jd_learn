@@ -42,6 +42,7 @@ final class HtmlView extends BaseHtmlView
     public bool $canUploadLocalVideo = false;
     public array $localVideoUploadMessages = [];
     public bool $canQuiz = false;
+    public bool $canManagePublishedQuizAttempts = false;
     public string $editorMode = '';
     public string $itemAction = '';
     public ?object $selectedItem = null;
@@ -141,7 +142,12 @@ final class HtmlView extends BaseHtmlView
         }
         $this->canMaterials = $actor->authorise('jlms.materials.manage', 'com_jlms.course.' . (int) $course->id);
         $this->canUploadLocalVideo = $this->canMaterials;
-        $this->canQuiz = $actor->authorise('jlms.quiz.manage', 'com_jlms.course.' . (int) $course->id);
+        $courseAsset = 'com_jlms.course.' . (int) $course->id;
+        $this->canQuiz = $actor->authorise('jlms.quiz.manage', $courseAsset);
+        $this->canManagePublishedQuizAttempts = $version && $version->status === 'published'
+            && $actor->authorise('core.manage', 'com_jlms')
+            && $actor->authorise('jlms.enrollments.manage', $courseAsset)
+            && $actor->authorise('jlms.assessment.correct', $courseAsset);
         $this->canManageFields = $actor->authorise('core.manage', 'com_fields');
         $this->getDocument()->getWebAssetManager()->getRegistry()->addExtensionRegistryFile('com_jlms');
         $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.curriculum');

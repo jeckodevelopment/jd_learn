@@ -23,15 +23,15 @@ La percentuale implementativa rigorosa è **100.00%**; collaudo e autorizzazione
 | Email e notifiche | 5.56% | 100.00% | 100.00% | 61.54% | 7.69% | 0 | 0 | 0 |
 | Joomla, ACL e configurazione | 16.24% | 100.00% | 100.00% | 94.74% | 47.37% | 0 | 0 | 0 |
 | Privacy, sicurezza e compatibilità | 21.79% | 100.00% | 100.00% | 49.02% | 21.57% | 0 | 0 | 0 |
-| Packaging, documentazione e reporting | 6.41% | 100.00% | 88.33% | 100.00% | 26.67% | 0 | 0 | 8 |
+| Packaging, documentazione e reporting | 6.41% | 100.00% | 88.33% | 100.00% | 33.33% | 0 | 0 | 8 |
 
 I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il delta per macroarea richiede una baseline storica calcolata con la stessa metodologia; le vecchie stime non sono confrontabili.
 
 ## Collaudo manuale Joomla
 
 **81.62%** — requisiti con almeno un esito registrato (191/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **75**
-- Superato integralmente: **116** (49.57% del perimetro)
+- Parziale / avviato: **74**
+- Superato integralmente: **117** (50.00% del perimetro)
 - Fallito: **0**
 - Non eseguito: **43**
 
