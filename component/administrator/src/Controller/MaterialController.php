@@ -10,6 +10,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Log\Log;
 use Jlms\Component\Jlms\Administrator\Application\CurriculumService;
 use Jlms\Component\Jlms\Administrator\Infrastructure\MaterialDownload;
+use Jlms\Component\Jlms\Administrator\Infrastructure\MaterialUploadLimitExceeded;
 
 final class MaterialController extends BaseController
 {
@@ -91,19 +92,21 @@ final class MaterialController extends BaseController
             $windowErrors = ['COM_JLMS_CALENDAR_INVALID', 'COM_JLMS_CALENDAR_RANGE', 'COM_JLMS_CALENDAR_DST'];
             if (
                 $operation === 'upload'
-                && $error instanceof \InvalidArgumentException
-                && in_array($error->getMessage(), $windowErrors, true)
+                && ($error instanceof MaterialUploadLimitExceeded || (
+                    $error instanceof \InvalidArgumentException
+                    && in_array($error->getMessage(), $windowErrors, true)
+                ))
             ) {
-                // Only recover input rejected by availability validation after course and draft checks.
-                $this->recoverUploadWindow($error, $data, $courseId, $versionId, $revision, $lessonId, $replaceId);
+                // Restore only metadata from availability or component-size rejection after draft checks.
+                $this->recoverUploadForm($error, $data, $courseId, $versionId, $revision, $lessonId, $replaceId);
                 return;
             }
             $this->failure($error);
         }
     }
 
-    private function recoverUploadWindow(
-        \InvalidArgumentException $error,
+    private function recoverUploadForm(
+        \Throwable $error,
         array $data,
         int $courseId,
         int $versionId,

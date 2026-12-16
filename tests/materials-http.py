@@ -153,8 +153,19 @@ try:
  for scope in (0,fixture['lesson_id']):
   before_files=files()
   before_blobs=set(private.iterdir())
-  upload('too-large.txt',b'x'*(1048576+1),lesson=scope,expected=413)
-  expect(files()==before_files and set(private.iterdir())==before_blobs,'Oversized upload changes neither attachments nor private storage')
+  size_url,size_page,_=upload('too-large.txt',b'x'*1048576+b'\n','Oversized handout',lesson=scope,
+                              publish_up='2099-01-01T00:00:00')
+  recovered_size=next(f for f in Page(size_page.decode()).forms if f['id']=='jlms-material-upload')
+  expect(parse_qs(urlparse(size_url).query).get('view')==['materials']
+         and recovered_size['fields'].get('jform[title]')=='Oversized handout'
+         and recovered_size['fields'].get('jform[publish_up]')=='2099-01-01T00:00:00'
+         and b'Extra facoltativo' in size_page and b'exceeds the effective upload limit' in size_page
+         and b'Choose the file again' in size_page,
+         'Component-size rejection returns to the editor with metadata and reselect guidance')
+  _,reset_size,_=admin_page()
+  expect(b'value="Oversized handout"' not in reset_size,'Component-size draft input is consumed on first render')
+  expect(files()==before_files and set(private.iterdir())==before_blobs,
+         'Oversized upload changes neither attachments nor private storage')
   upload('boundary.txt',b'x'*1048575+b'\n','Boundary size',lesson=scope)
   boundary_file=next(row for row in files() if row['title']=='Boundary size')
   expect((private/boundary_file['storage_key']).stat().st_size==1048576,'Exact configured limit is accepted in each scope')

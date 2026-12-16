@@ -6,6 +6,8 @@
 - Resi coerenti oggetto di aggiornamento corso e anteprima dell’annuncio, senza invii durante il collaudo (#1724, #1706).
 - L’editor del plugin Stream spiega il riferimento non valido senza memorizzarlo. L’aula non offre il download di allegati protetti se la consegna PHP è disabilitata (#1746, #1709).
 
+- Quando un allegato supera il limite del componente, il backend torna al modulo con i metadati inseriti e chiede di riselezionare il file; i rifiuti PHP/hosting restano invariati (#1812).
+
 ## 0.74.68-dev — Avanzamento del video nell’aula
 
 - Dopo il salvataggio del video si aggiornano subito sia la percentuale del corso sia lo stato della lezione, senza ricaricare l’aula (#1754).

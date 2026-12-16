@@ -31,8 +31,11 @@ final class MaterialFilePolicy
     {
         self::name($name);
         $size = filesize($path);
-        if ($size === false || $size < 1 || $size > min(self::MAX_BYTES, $limit)) {
+        if ($size === false || $size < 1) {
             throw new \RuntimeException("COM_JLMS_FILE_SIZE", 413);
+        }
+        if ($size > min(self::MAX_BYTES, $limit)) {
+            throw new MaterialUploadLimitExceeded();
         }
         $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
         $types = [
