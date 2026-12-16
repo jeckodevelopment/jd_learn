@@ -874,7 +874,15 @@ try {
     );
     $assertCause(
         fn() => $service->mutate(
-            $student, 'en-GB', $enrollment, $untimed, $untimedId, $untimedRevision, attemptKey(), '{}', false
+            $student,
+            'en-GB',
+            $enrollment,
+            $untimed,
+            $untimedId,
+            $untimedRevision,
+            attemptKey(),
+            '{}',
+            false
         ),
         403,
         'COM_JLMS_LEARNING_WINDOW'
@@ -894,7 +902,15 @@ $assertCause(
 );
 $assertCause(
     fn() => $service->mutate(
-        $student, 'en-GB', $enrollment, $untimed, $untimedId, $untimedRevision, attemptKey(), '{}', true
+        $student,
+        'en-GB',
+        $enrollment,
+        $untimed,
+        $untimedId,
+        $untimedRevision,
+        attemptKey(),
+        '{}',
+        true
     ),
     403,
     'COM_JLMS_LEARNING_WINDOW'
