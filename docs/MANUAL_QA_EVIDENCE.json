@@ -11166,6 +11166,62 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_QUIZ_PATHWAY.md",
       "evidence_note": "Il corso sintetico compare in Smart Search quando interamente pubblico, resta indicizzato quando si archivia il percorso e scompare dopo ritorno a Registered. Nessun risultato pathway, coerente con adapter che indicizza corsi."
+    },
+    {
+      "id": "QA-SECDEV-07469-MVC-NATIVE-OVERRIDES-FULL",
+      "requirement_ids": [
+        "SECDEV-01"
+      ],
+      "title": "Confini MVC del pacchetto verificati in Joomla con override e ruoli",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_MVC_AND_OVERRIDES.md",
+      "evidence_note": "Quattro criteri AC-110: revisione del candidato esatto con gate MVC CI e riscontro Joomla nativo, otto override attivi, registro A concesso tramite asset e B negato. Non è verifica di sicurezza indipendente o di temi terzi."
+    },
+    {
+      "id": "QA-UI-07469-NATIVE-OVERRIDES-VIEWPORT",
+      "requirement_ids": [
+        "JOO-02",
+        "UI-16",
+        "UI-27"
+      ],
+      "title": "Otto viste con override nativi, WAM e CSS essenziale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_MVC_AND_OVERRIDES.md",
+      "evidence_note": "80 render effettivi a 320/360/768/1280 nelle combinazioni dichiarate; nessun overflow o ID duplicato nel campione. Indice con tastiera, consenso non selezionato con focus, quiz persistente. Non provati zoom, lettori di schermo o salvataggio positivo delle preferenze."
+    },
+    {
+      "id": "QA-ACL-07469-COURSE-SCOPED-ROSTER",
+      "requirement_ids": [
+        "ACL-DET-01"
+      ],
+      "title": "Delega iscrizioni configurata sul solo asset di corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_MVC_AND_OVERRIDES.md",
+      "evidence_note": "Manager sintetico con accesso backend e Manage enrolments solo sul corso A: registro A leggibile, B ritorna 403. Ripristinate configurazioni, account bloccato."
     }
   ]
 }
