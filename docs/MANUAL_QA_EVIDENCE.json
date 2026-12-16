@@ -13522,6 +13522,62 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_CERTIFICATES_AND_AUDIT.md",
       "evidence_note": "Manager sintetico con accesso al componente ma senza View audit: link assente e URL ordinario del report restituisce 403. Con View audit esplicito: report leggibile con due destinatari mascherati, Pending 2 / Sent 0, tentativi zero, nessuna azione su righe in attesa. Permessi del componente ripristinati a Inherited e operatore disabilitato. Solo questo sottoinsieme AC-61; nessun export, verifica SMTP o revisione indipendente di sicurezza."
+    },
+    {
+      "id": "QA-07469-EVENING-PLAY-PAUSE-RESUME",
+      "requirement_ids": [
+        "VID-03",
+        "PRO-04"
+      ],
+      "title": "Video tracciato: pausa, ripresa, velocità e soglia",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_VIDEO_VERSION.md",
+      "evidence_note": "Il campione HTML5 sintetico in un plugin del gruppo jlmsvideo riproduce 25 s. Pausa a circa 4,958 s e ricarica riportano alla stessa posizione, in pausa. Velocità effettiva 1,5×. Il tasto End porta alla fine ma non accredita attività o percentuale. Riproduzione lineare dall’inizio: lezione completata e 50% senza ricarica, persistito dopo ricarica; seconda lezione obbligatoria ancora incompleta."
+    },
+    {
+      "id": "QA-07469-EVENING-VIDEO-REPLACEMENT",
+      "requirement_ids": [
+        "VID-08"
+      ],
+      "title": "Pubblicazione di una nuova sorgente senza credito ereditato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_VIDEO_VERSION.md",
+      "evidence_note": "Sul corso sintetico, V2 con una sola lezione video modificata e sorgente YouTube diversa; preflight inizialmente bloccato senza SDK. Dopo configurazione e conferma esplicita, V2 pubblicata senza migrazione; Alpha vede ancora il video originale completato e 50% sulla V1; Beta appena iscritto vede quello sostitutivo sulla V2 a 0%. Nessun risultato su sostituzione di MP4 nativo, due sessioni simultanee sullo stesso discente o migrazione esplicita."
+    },
+    {
+      "id": "QA-07469-EVENING-VIDEO-NO-ALTERNATIVE",
+      "requirement_ids": [
+        "PRO-05",
+        "SCR-08"
+      ],
+      "title": "Video esterno bloccato, nessuna alternativa configurata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-16",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
+        "pr": 1759,
+        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_EVENING_VIDEO_VERSION.md",
+      "evidence_note": "Nell’aula V2, con policy Blocked e nessuna alternativa configurata, il video richiesto mostra l’avviso che il sito non permette provider esterni; non mostra credito né pulsante di completamento manuale. Beta resta a 0%. Il riscontro non equivale a verifica rete, CMP, recupero dal blocco o riproduzione YouTube."
     }
   ]
 }
