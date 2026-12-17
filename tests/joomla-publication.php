@@ -980,5 +980,76 @@ $cfgItem = $cfgModel->getItem($cfgId);
 foreach ($cfgInherit as $field => $value) {
     pubExpect($cfgItem->$field === $value, 'CFG-01: inheritance restored: ' . $field);
 }
+// #1763: exercise first publication of a newly authored text-only consultation course.
+$consultationModel = $factory->createModel('Course', 'Administrator', ['ignore_request' => true]);
+$consultationData = $data;
+$consultationData['title'] = 'First publication consultation fixture';
+$consultationData['alias'] = 'first-publication-consultation-fixture';
+pubExpect($consultationModel->save($consultationData + $cfgOverrides), 'Fresh consultation course saves');
+$consultationCourse = (int) $consultationModel->getState('course.id');
+$consultationVersion = $authoring->createDraft(
+    $actor,
+    $consultationCourse,
+    pubRevision('courses', $consultationCourse)
+);
+$consultationScope = static fn (): array => [
+    'course_id' => $consultationCourse,
+    'version_id' => $consultationVersion,
+    'expected_version_revision' => pubRevision('course_versions', $consultationVersion),
+];
+$consultationModule = $authoring->saveModule(
+    $actor,
+    $consultationScope() + ['id' => 0, 'title' => 'Consultation chapter']
+);
+foreach (['First reference', 'Second reference'] as $title) {
+    $authoring->saveLesson($actor, $consultationScope() + [
+        'id' => 0, 'module_id' => $consultationModule, 'title' => $title, 'kind' => 'text',
+        'required' => '0', 'body' => '<p>Saved reference text: ' . $title . '.</p>',
+    ]);
+}
+$authoring->saveTeachingRules($actor, $consultationScope() + [
+    'mode' => 'consultation', 'sequence_mode' => 'free', 'video_threshold' => '90',
+]);
+$consultationOutline = $authoring->outline($actor, $consultationCourse, $consultationVersion, true);
+$consultationRules = $authoring->teachingRules($actor, $consultationCourse, $consultationVersion);
+pubExpect(
+    (int) $consultationOutline['version']->version_no === 1
+        && $consultationOutline['version']->status === 'draft'
+        && $consultationRules['mode'] === 'consultation'
+        && count($consultationOutline['modules']) === 1
+        && count($consultationOutline['lessons']) === 2,
+    'Fresh V1 stays a two-lesson consultation draft until approved'
+);
+$consultationReadiness = \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::inspect(
+    $consultationOutline['course'],
+    $consultationOutline['modules'],
+    $consultationOutline['lessons'],
+    $consultationOutline['attachments'],
+    false,
+    $consultationRules
+);
+pubExpect($consultationReadiness['blockers'] === [], 'Valid consultation V1 preflight has no blockers');
+$consultationChoices = $publication->transitions($actor, $consultationCourse, $consultationVersion);
+pubExpect((bool) $consultationChoices, 'Consultation V1 exposes its native publication transition');
+$publication->transition(
+    $actor,
+    $consultationCourse,
+    $consultationVersion,
+    pubRevision('courses', $consultationCourse),
+    pubRevision('course_versions', $consultationVersion),
+    (int) $consultationChoices[0]->id
+);
+$consultationPublished = $authoring->outline($actor, $consultationCourse, $consultationVersion);
+pubExpect(
+    $consultationPublished['version']->status === 'published'
+        && count($consultationPublished['lessons']) === 2
+        && array_reduce(
+            $consultationPublished['lessons'],
+            static fn (bool $valid, object $lesson): bool => $valid && $lesson->kind === 'text'
+                && (int) $lesson->required === 0,
+            true
+        ),
+    'First publication succeeds without converting optional text into required learning'
+);
 echo json_encode(['publication_checks' => $checks,'status' => 'passed','course_id'
     => $course], JSON_THROW_ON_ERROR) . PHP_EOL;
