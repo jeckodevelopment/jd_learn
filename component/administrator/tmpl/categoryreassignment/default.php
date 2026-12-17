@@ -9,6 +9,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
 $categoryId = $this->inspection ? (int) $this->inspection['category']->id : 0;
+$hasDirectReferences = $this->inspection && array_sum($this->inspection['references']) > 0;
 $childWarning = '';
 if ($this->inspection && (int) $this->inspection['descendant_categories'] > 0) {
     $childWarning = Text::sprintf(
@@ -34,14 +35,18 @@ if ($this->inspection && (int) $this->inspection['descendant_categories'] > 0) {
  </form>
  <?php if ($this->inspection) : ?>
   <h2><?= $this->escape($this->inspection['category']->title) ?></h2>
-  <p><?= Text::_('COM_JLMS_CATEGORY_REASSIGN_DELETE_NOTE') ?></p>
+  <p><?= Text::_($hasDirectReferences
+      ? 'COM_JLMS_CATEGORY_REASSIGN_DELETE_NOTE'
+      : 'COM_JLMS_CATEGORY_REASSIGN_NO_DIRECT') ?></p>
         <?php if ($childWarning !== '') : ?>
          <p id="jlms-category-reassign-subtree-warning" class="alert alert-warning"
             role="status"><?= $this->escape($childWarning) ?></p>
         <?php endif; ?>
+        <?php if ($hasDirectReferences) : ?>
   <form action="<?= Route::_('index.php?option=com_jlms&task=categoryreassignment.reassign', false) ?>" method="post">
    <input type="hidden" name="category_id" value="<?= $categoryId ?>">
    <input type="hidden" name="review_token" value="<?= $this->escape($this->inspection['review_token']) ?>">
+        <?php endif; ?>
    <table class="table table-striped">
     <thead><tr><th scope="col"><?= Text::_('COM_JLMS_CATEGORY_REASSIGN_REFERENCE') ?></th>
       <th scope="col"><?= Text::_('COM_JLMS_CATEGORY_REASSIGN_COUNT') ?></th>
@@ -67,8 +72,10 @@ if ($this->inspection && (int) $this->inspection['descendant_categories'] > 0) {
         <?php endforeach; ?>
     </tbody>
    </table>
+        <?php if ($hasDirectReferences) : ?>
    <button type="submit" class="btn btn-primary"><?= Text::_('COM_JLMS_CATEGORY_REASSIGN_SUBMIT') ?></button>
-        <?= HTMLHelper::_('form.token') ?>
+            <?= HTMLHelper::_('form.token') ?>
   </form>
+        <?php endif; ?>
  <?php endif; ?>
 </div>
