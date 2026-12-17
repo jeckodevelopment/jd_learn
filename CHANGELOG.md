@@ -1,5 +1,7 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- I gruppi di campi espongono il solo permesso nativo di modifica del valore, senza concessioni predefinite (#1862).
+
 - I permessi nativi dei campi JD Learn mostrano l’azione per modificare il valore, senza modificare le regole esistenti (#1849).
 
 - Dal quiz, il logout nativo senza destinazione esplicita torna alla scheda pubblica del corso o alla home. Il tentativo salvato non cambia (#1847).
