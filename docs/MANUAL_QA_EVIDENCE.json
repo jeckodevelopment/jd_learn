@@ -16852,6 +16852,190 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_PROGRESS_MATERIALS.md#dimensione-del-pdf-mostrata-allospite",
       "evidence_note": "L’anteprima del PDF da 1388 byte mostra 0.00 MiB; download e integrità non compromessi. Issue #1917 aperta."
+    },
+    {
+      "id": "QA-07469-9K-FORMAT",
+      "requirement_ids": [
+        "MAT-02",
+        "SIC-02"
+      ],
+      "title": "Rifiuto del formato e recupero",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_ACCESS_AND_VALIDATION.md#rifiuto-del-formato-e-recupero",
+      "evidence_note": "Rifiuto corretto del file innocuo incoerente e nessuna riga aggiunta; pagina errore separata e perdita del titolo, #1918."
+    },
+    {
+      "id": "QA-07469-9K-LIMIT",
+      "requirement_ids": [
+        "MAT-02",
+        "SIC-02"
+      ],
+      "title": "Limite e recupero nel modulo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_ACCESS_AND_VALIDATION.md#limite-e-recupero-nel-modulo",
+      "evidence_note": "TXT di 1.120.000 byte oltre 1,00 MiB: form conservato con titolo e richiesta di riselezione, nessuna riga aggiunta; #1812."
+    },
+    {
+      "id": "QA-07469-9K-QUARANTINE",
+      "requirement_ids": [
+        "MAT-02",
+        "SIC-02"
+      ],
+      "title": "Quarantena e pubblicazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_ACCESS_AND_VALIDATION.md#quarantena-e-pubblicazione",
+      "evidence_note": "Scanner obbligatorio senza socket: TXT #4 privato in quarantena senza download; preflight blocca V4, anche dopo aver ripristinato le opzioni e riprovato in italiano. Nessuna scansione riuscita."
+    },
+    {
+      "id": "QA-07469-9K-ACL",
+      "requirement_ids": [
+        "CORE-03"
+      ],
+      "title": "Gruppo, livello e rotte Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_ACCESS_AND_VALIDATION.md#gruppo-livello-e-rotte-joomla",
+      "evidence_note": "Grant/revoca separati a livello di appartenenza e composizione del livello; 403 su rotta SEF e non-SEF dopo revoca, scheda visibile, storico V3 al 50% conservato e Riprendi ripristinato."
+    },
+    {
+      "id": "QA-07469-9K-FINDER",
+      "requirement_ids": [
+        "CAT-04"
+      ],
+      "title": "Smart Search e visibilità formativa",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_ACCESS_AND_VALIDATION.md#smart-search-e-visibilità-formativa",
+      "evidence_note": "Indice nativo senza corso Registered; Public aggiunge una sola riga Course; Registered la rimuove automaticamente, scheda promozionale visibile."
+    },
+    {
+      "id": "QA-07469-9K-ITALIAN",
+      "requirement_ids": [
+        "AUT-05"
+      ],
+      "title": "Sessione italiana",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_ACCESS_AND_VALIDATION.md#sessione-italiana-e-preferenze",
+      "evidence_note": "Sessione frontend it-it, V3 e 50% invariati dopo nuovo accesso; lezione Completata e avviso italiano per il PDF privato senza download."
+    },
+    {
+      "id": "QA-07469-9K-PREFERENCES",
+      "requirement_ids": [
+        "UI-16"
+      ],
+      "title": "Preferenze da tastiera",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_ACCESS_AND_VALIDATION.md#sessione-italiana-e-preferenze",
+      "evidence_note": "Annuncio facoltativo distinto da operativo; due toggle da tastiera, casella lasciata vuota e nessun submit. Outbox 0; nessuna prova di conferma o revoca."
+    },
+    {
+      "id": "QA-07469-9K-ADMIN",
+      "requirement_ids": [
+        "CORE-03"
+      ],
+      "title": "Accesso amministrativo Registered",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_ACCESS_AND_VALIDATION.md#accesso-amministrativo-e-materiali-in-italiano",
+      "evidence_note": "Joomla nega accesso Administrator a Registered; login amministratore it-IT con selettore temporaneo, lingua globale invariata."
+    },
+    {
+      "id": "QA-07469-9K-STATUS",
+      "requirement_ids": [
+        "MAT-08"
+      ],
+      "title": "Stati dei materiali in italiano",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_ACCESS_AND_VALIDATION.md#accesso-amministrativo-e-materiali-in-italiano",
+      "evidence_note": "Controlli italiani con stati grezzi ready e quarantine; #1920."
+    },
+    {
+      "id": "QA-07469-9K-HELP",
+      "requirement_ids": [
+        "DOC-06",
+        "UI-02"
+      ],
+      "title": "Associazione delle istruzioni sui materiali",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_ACCESS_AND_VALIDATION.md#accesso-amministrativo-e-materiali-in-italiano",
+      "evidence_note": "Istruzioni visibili, ma campi file e anteprima senza associazione programmatica osservata; #1921. Nessuno screen reader reale certificato."
     }
   ]
 }
