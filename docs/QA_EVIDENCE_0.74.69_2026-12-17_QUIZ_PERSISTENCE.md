@@ -29,4 +29,11 @@ Finestra del supplemento: 10:14–10:18 CET, stessa build e stessa installazione
 | Confermare **Publish update**, quindi aprire il corso come discente già iscritto su V1. | V2 pubblicata; il discente su V1 resta al 100% e non vede il valore introdotto su V2. |
 | Iscrivere un secondo discente Registered distinto e aprire la stessa lezione. | Il nuovo discente su V2 vede etichetta e valore del campo, con progresso iniziale 0%. |
 
-**Esito:** QA-CORE-07469-LESSON-FIELD-V2-OLD-NEW supera il campione di pubblicazione e visualizzazione del campo nativo su due versioni. CORE-10 resta **Parziale**: non sono stati esercitati casi negativi di accesso, lingue o azioni da ruoli delegati.
+Completato entro le 10:21 CET anche il controllo dei campi testuali pubblici dei contesti corso e docente:
+
+| Contesto | Riscontro |
+|---|---|
+| Corso | Creato un campo testuale nativo **Public**. Valore salvato nella scheda **Custom fields**; la presentazione del corso mostra etichetta e valore sia a un discente Registered autenticato sia a un ospite dopo il logout. Il valore della lezione V2 non appare sulla presentazione pubblica del corso. |
+| Docente | Creato un campo testuale nativo **Public**. Un profilo docente sintetico, pubblicato e pubblico, include biografia e valore del campo. Come ospite, aperti l’elenco docenti e il profilo: biografia, etichetta e valore visibili. |
+
+**Esito:** QA-CORE-07469-LESSON-FIELD-V2-OLD-NEW supera il campione di pubblicazione e visualizzazione del campo nativo su due versioni. CORE-10 resta **Parziale**: non sono stati esercitati casi negativi di accesso, contrasti IT/EN, azioni da ruoli delegati o tutti i tipi di campo.
