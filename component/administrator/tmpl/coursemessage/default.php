@@ -37,20 +37,25 @@ $mutation = $preview['mutation_id'] ?? '';
     value="<?= $this->escape($template['subject']) ?>">
     <label class="form-label"
     for="jlms-template-htmlbody"><?= Text::_('COM_JLMS_COMMUNICATION_TEMPLATE_HTML') ?></label>
-    <?php
-    $editorName = (string) Factory::getApplication()->getIdentity()
-        ->getParam('editor', Factory::getApplication()->get('editor'));
-    echo Editor::getInstance($editorName)->display(
-        'jform[template][htmlbody]',
-        (string) $template['htmlbody'],
-        '100%',
-        '260',
-        '60',
-        '10',
-        false,
-        'jlms-template-htmlbody'
-    );
-    ?>
+    <?php if (Factory::getApplication()->isClient('administrator')) :
+      $editorName = (string) Factory::getApplication()->getIdentity()
+          ->getParam('editor', Factory::getApplication()->get('editor'));
+      echo Editor::getInstance($editorName)->display(
+          'jform[template][htmlbody]',
+          (string) $template['htmlbody'],
+          '100%',
+          '260',
+          '60',
+          '10',
+          false,
+          'jlms-template-htmlbody'
+      );
+    else : ?>
+    <textarea id="jlms-template-htmlbody"
+    name="jform[template][htmlbody]"
+    class="form-control mb-3"
+    rows="10"><?= $this->escape($template['htmlbody']) ?></textarea>
+    <?php endif; ?>
     <p class="small text-muted mt-2"><?= Text::_('COM_JLMS_COMMUNICATION_TEMPLATE_TAGS') ?> <code><?= $this
         ->escape(implode(
             ', ',
