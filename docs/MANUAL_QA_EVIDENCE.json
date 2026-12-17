@@ -14811,6 +14811,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_LEARNER_HISTORY_AND_LOGOUT.md#core-10-permesso-nativo-sul-singolo-campo-docente",
       "evidence_note": "Schede Permessi dei campi salvati di corso, lezione e docente con sola azione nativa Edit Custom Field Value. Con Edit Own il proprietario apre il profilo ma non modifica due campi; Allow solo sul campo URL abilita solo quello. Valore di prova visibile, originale ripristinato, campo fratello invariato. Revocati prima il permesso campo e poi Edit Own; link modifica assente nella stessa sessione. Nessuna scrittura di campi corso/lezione; gruppi campi #1862 distinti."
+    },
+    {
+      "id": "QA-CORE-07469-SNAPSHOT-PDF-AC65-AFTER-UPGRADE",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Snapshot del campo lezione e PDF storico dopo upgrade e nuova versione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50060571013/artifacts/17120067265",
+        "pr": 1864,
+        "commit": "c75c42296aa6a0e4da7ec1be143a3f4ad8fbad97"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_SNAPSHOT_PDF_AND_GROUPS.md#ac-65-snapshot-e-pdf-storico",
+      "evidence_note": "V2 al 100% con valore A e un PDF; upgrade nativo e pubblicazione V3 con solo valore B, assegnazioni V1/V2 conservate. V2 mantiene A e 100%, stesso attestato e PDF identico (1588 B); nuovo discente V3 vede B a 0%. Campione AC-65, non accettazione CORE-10 complessiva."
+    },
+    {
+      "id": "QA-CORE-07469-NATIVE-FIELD-GROUP-PERMISSIONS",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Gruppi campi nativi: azione di permesso per tre contesti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50060571013/artifacts/17120067265",
+        "pr": 1864,
+        "commit": "c75c42296aa6a0e4da7ec1be143a3f4ad8fbad97"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_SNAPSHOT_PDF_AND_GROUPS.md#gruppi-di-campi-nativi",
+      "evidence_note": "Creati gruppi di campi per docente, corso e lezione tramite Joomla. Dopo salvataggio, ciascuna scheda Permissions mostra come unica azione Edit Custom Field Value, Inherited e calcolato Not Allowed per Registered. Nessuna delega o scrittura con quel ruolo esercitata in questo passaggio."
     }
   ]
 }
