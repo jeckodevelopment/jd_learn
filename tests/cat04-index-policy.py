@@ -7,7 +7,7 @@ def read(path):
     return (root / path).read_text(encoding="utf-8")
 
 controller = read("Controller/DisplayController.php")
-private = ("dashboard", "mycourses", "mycertificates", "preferences", "lessonpreview", "teacheredit", "classroom", "quiz")
+private = ("dashboard", "mycourses", "mycertificates", "preferences", "lessonpreview", "teacheredit", "classroom", "quiz", "coursemessage")
 public = ("courses", "course", "categories", "category", "teachers", "teacher", "pathways", "pathway")
 before_robots_header = controller.split("setHeader('X-Robots-Tag'", 1)[0]
 if "$privateViews = [" in before_robots_header:
@@ -18,7 +18,7 @@ else:
 assert all("'" + name + "'" in private_routes for name in private)
 assert all("'" + name + "'" not in private_routes for name in public)
 assert "setHeader('Cache-Control', 'private, no-store', true)" in controller
-for view in ("Dashboard", "Mycourses", "Mycertificates", "Preferences", "Lessonpreview", "Teacheredit", "Classroom", "Quiz"):
+for view in ("Dashboard", "Mycourses", "Mycertificates", "Preferences", "Lessonpreview", "Teacheredit", "Classroom", "Quiz", "Coursemessage"):
     code = read(f"View/{view}/HtmlView.php")
     assert "noindex, nofollow" in code, view
 for view in ("Course", "Category", "Pathway"):

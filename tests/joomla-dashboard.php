@@ -760,6 +760,38 @@ try {
      $learningMenus[$view] = (int) $table->id;
  }
  require __DIR__ . '/dashboard-catalog-latest-regression.php';
+ // MAIL-07: independent linked teacher, no component administration rights.
+ $delegatedTeacher = $newUser('cidelegatedmailteacher');
+ $teacherModel = $factory->createModel('Teacher', 'Administrator', ['ignore_request' => true]);
+ dashExpect($teacherModel->save([
+     'id' => 0,
+     'title' => 'CI delegated mail teacher',
+     'alias' => 'ci-delegated-mail-teacher',
+     'bio' => '',
+     'user_id' => (int) $delegatedTeacher->id,
+     'state' => 1,
+     'access' => 1,
+     'language' => '*',
+ ]), 'MAIL-07 creates a published linked fixture teacher');
+ $teacherId = (int) $teacherModel->getState('teacher.id');
+ dashExpect($teacherId > 0, 'MAIL-07 fixture teacher created');
+ $assignment = (object) ['course_id' => (int) $f['course_id'], 'teacher_id' => $teacherId, 'ordering' => 99];
+ // Set up the synthetic relation without emitting course-assignment notifications.
+ $db->insertObject('#__jlms_course_teachers', $assignment);
+ $courseAsset = new \Joomla\CMS\Table\Asset($db);
+ dashExpect($courseAsset->loadByName('com_jlms.course.' . (int) $f['course_id']), 'MAIL-07 finds course asset');
+ $communicationRules = json_decode($courseAsset->rules, true, 32, JSON_THROW_ON_ERROR);
+ $communicationRules['jlms.enrollments.manage'][(string) $f['group_id']] = true;
+ $courseAsset->rules = json_encode($communicationRules, JSON_THROW_ON_ERROR);
+ dashExpect($courseAsset->store(), 'MAIL-07 grants the fixture group enrollment permission only on its course');
+ $delegatedTeacher = $learning->freshActor($delegatedTeacher);
+ dashExpect(
+     !$delegatedTeacher->authorise('core.manage', 'com_jlms') && $delegatedTeacher->authorise(
+         'jlms.enrollments.manage',
+         'com_jlms.course.' . (int) $f['course_id']
+     ),
+     'MAIL-07 starts with a course-only teacher, not a component administrator'
+ );
  $routeTarget = $learning->resumeTarget($owner, 'en-GB', $latestPage);
  dashExpect($routeTarget['lesson_id'] === $f['lessons'][0], 'latest catalog enrollment starts at first lesson');
  file_put_contents(
