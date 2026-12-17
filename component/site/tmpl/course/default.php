@@ -35,6 +35,7 @@ $accessLabel = $this->hasContentAccess
 // This sheet describes the current catalogue calendar, not older assigned editions.
 $editorialReviewClosed = !empty($this->enrollmentState['completed'])
     && !CourseSchedule::within(null, $this->item['calendar']['ends_at'] ?? null);
+$isEnrollmentSuspended = ($this->enrollmentState['access'] ?? null) === 'suspended';
 $hasResumeAccess = $this->enrollmentState !== null
     && $this->enrollmentState['access'] === 'available'
     && (int) $course->delivery_enabled === 1;
@@ -174,7 +175,11 @@ if ($teacherImage !== '') : ?>
  endif; ?>
  </div>
  <div id="jlms-course-sidebar" class="jlms-course-sidebar"><div class="jlms-course-sidebar__inner">
- <aside id="jlms-course-access" class="jlms-course-access"><p><?= $accessText ?></p><?php if ($this->isGuest) : ?>
+ <aside id="jlms-course-access" class="jlms-course-access">
+ <?php if (!$isEnrollmentSuspended) : ?>
+ <p><?= $accessText ?></p>
+ <?php endif; ?>
+                                                              <?php if ($this->isGuest) : ?>
   <a id="jlms-course-login" class="btn btn-primary" href="<?= Route::_('index.php?option=com_users&view=login&return=' .
     base64_encode('index.php?option=com_jlms&view=course&id=' .
     (int) $course->id)) ?>"><?= Text::_('COM_JLMS_LOGIN_TO_LEARN') ?></a>
@@ -185,7 +190,9 @@ if ($teacherImage !== '') : ?>
 <p id="jlms-course-window-closed"><?= Text::_('COM_JLMS_CALENDAR_CLOSED') ?></p>
                                                                   <?php else :
                                                                         ?>
-<p id="jlms-course-existing-unavailable"><?= Text::_('COM_JLMS_COURSE_EXISTING_UNAVAILABLE') ?></p><?php
+<p id="jlms-course-existing-unavailable"><?= Text::_($isEnrollmentSuspended
+    ? 'COM_JLMS_COURSE_ENROLLMENT_SUSPENDED'
+    : 'COM_JLMS_COURSE_EXISTING_UNAVAILABLE') ?></p><?php
                                                                   endif; ?>
                                                               <?php elseif ($this->pendingApproval) : ?>
   <p id="jlms-course-approval-pending"><?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
