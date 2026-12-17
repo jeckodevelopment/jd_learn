@@ -1,5 +1,7 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Nell’elenco docenti, il contatore accessibile usa il singolare per un solo corso assegnato (#1854).
+
 - Il programma segnala prerequisiti incompatibili con la sola consultazione già nel preflight. La banca domande conserva le risposte durante la correzione di una bozza; l’editor quiz segnala la configurazione incompatibile e Salva e chiudi riporta al programma della versione (#1736, #1749, #1737, #1707).
 - Corrette etichette di docenti e campi lezione, plurali e navigazione, titoli della scheda corso e larghezza del selettore immagine decorativa (#1743, #1731, #1717, #1711, #1723).
 - Un livello didattico mancante richiede una scelta esplicita, i percorsi bloccati non offrono Salva e l’emissione storica non offre azioni disabilitate (#1726, #1730, #1714).

@@ -56,10 +56,10 @@ $direction = $this->escape($this->state->get('list.direction', 'ASC'));
           ->course_count > 0 ? 'btn-success' : 'btn-secondary' ?>" href="<?=
                Route::_(('index.php?option=com_jlms&view=courses&' .
                    'filter[teacher_id]=') . (int) $item->id) ?>" aria-label="<?=
-               $this->escape(Text::sprintf(
+               $this->escape(Text::plural(
                    'COM_JLMS_TEACHER_COURSE_COUNT_FOR',
-                   $item->title,
-                   (int) $item->course_count
+                   (int) $item->course_count,
+                   $item->title
                )) ?>"><?=
                (int) $item->course_count ?></a></td>
       <td class="d-none d-lg-table-cell"><?= $item->modified_at ? HTMLHelper::_('date', $item
