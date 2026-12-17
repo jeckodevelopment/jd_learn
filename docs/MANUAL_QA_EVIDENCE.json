@@ -15479,6 +15479,101 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_BILINGUAL_FIELDS_AND_CURRICULUM.md#sostituzione-di-un-materiale-nella-bozza",
       "evidence_note": "TXT 54→56 byte, ID e descrizione invariati, una riga; V4 pubblicata invariata, nessuna consegna/scanner."
+    },
+    {
+      "id": "QA-07469-SCHEDULER-QUIZ-ABSENT-BROWSER",
+      "requirement_ids": [
+        "CORE-19",
+        "QUI-02"
+      ],
+      "title": "Chiusura manuale Scheduler con aula non aperta",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_SCHEDULER_MATERIALS_AND_PATHWAYS.md#scheduler-chiude-il-quiz-senza-aula-aperta",
+      "evidence_note": "Tentativo #3 presente Open prima della scadenza, Expired 1/1 dopo task manuale, seconda esecuzione idempotente; niente cron o mail."
+    },
+    {
+      "id": "QA-07469-LESSON-MATERIAL-PREVIEW-422",
+      "requirement_ids": [
+        "MAT-02"
+      ],
+      "title": "Upload TXT in lezione non pubblica: rifiuto anteprima e alternativa privata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_SCHEDULER_MATERIALS_AND_PATHWAYS.md#lallegato-privato-riesce-senza-anteprima",
+      "evidence_note": "L’anteprima non applicabile rifiuta con 422 e non crea duplicati; stessi dati, scelta privata, materiale ID 2 in bozza. #1883."
+    },
+    {
+      "id": "QA-07469-PATHWAY-ARCHIVE-AUTHOR-ATOMIC",
+      "requirement_ids": [
+        "LCM-05",
+        "CORE-04"
+      ],
+      "title": "Archiviazione di percorso con deleghe divergenti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_SCHEDULER_MATERIALS_AND_PATHWAYS.md#archiviazione-dei-percorsi-e-delega-di-categoria",
+      "evidence_note": "A modificabile, B negato; selezione mista respinta senza cambi; storico 50% preservato."
+    },
+    {
+      "id": "QA-07469-PATHWAY-ARCHIVE-MISLEADING-CONTROL",
+      "requirement_ids": [
+        "LCM-05",
+        "CORE-04"
+      ],
+      "title": "Azione Archive visibile anche quando negata",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_SCHEDULER_MATERIALS_AND_PATHWAYS.md#archiviazione-dei-percorsi-e-delega-di-categoria",
+      "evidence_note": "#1884: comando offerto per B e 403 a pagina intera; autorizzazione e atomicità salvaguardate nel campione."
+    },
+    {
+      "id": "QA-07469-FINDER-NATIVE-INDEX-LEARNING-LEVEL",
+      "requirement_ids": [
+        "CORE-14",
+        "CORE-03",
+        "LCM-05"
+      ],
+      "title": "Indice Joomla al cambio del livello didattico del corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_SCHEDULER_MATERIALS_AND_PATHWAYS.md#smart-search-segue-laccesso-didattico",
+      "evidence_note": "Aggiunta e rimozione immediata della sola riga del corso, percorso e 50% invariati. Nessuna query frontend o prova d’indice dei percorsi."
     }
   ]
 }
