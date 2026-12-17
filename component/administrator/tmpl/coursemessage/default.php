@@ -41,14 +41,14 @@ $mutation = $preview['mutation_id'] ?? '';
         $editorName = (string) Factory::getApplication()->getIdentity()
           ->getParam('editor', Factory::getApplication()->get('editor'));
         echo Editor::getInstance($editorName)->display(
-          'jform[template][htmlbody]',
-          (string) $template['htmlbody'],
-          '100%',
-          '260',
-          '60',
-          '10',
-          false,
-          'jlms-template-htmlbody'
+            'jform[template][htmlbody]',
+            (string) $template['htmlbody'],
+            '100%',
+            '260',
+            '60',
+            '10',
+            false,
+            'jlms-template-htmlbody'
         );
     else : ?>
     <textarea id="jlms-template-htmlbody"
