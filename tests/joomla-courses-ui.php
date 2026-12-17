@@ -291,6 +291,27 @@ $db->updateObject('#__jlms_course_versions', $finderVersionOriginal, 'id');
 
 $change = (object)['id' => $ids['Bravo'],'created_by' => $editor];
 $db->updateObject('#__jlms_courses', $change, 'id');
+// Setting created_by does not itself grant Edit Own on the course's asset.
+$editorFixture = json_decode(
+    file_get_contents(dirname($root) . '/editor-access-fixture.json'),
+    true,
+    32,
+    JSON_THROW_ON_ERROR
+);
+$bravoAssetName = 'com_jlms.course.' . $ids['Bravo'];
+$bravoAsset = new \Joomla\CMS\Table\Asset($db);
+listExpect($bravoAsset->loadByName($bravoAssetName), 'Native asset for the delegated draft fixture');
+$bravoRules = json_decode($bravoAsset->rules, true, 32, JSON_THROW_ON_ERROR);
+$bravoRules['core.edit.own'][(string) $editorFixture['group']] = true;
+$bravoAsset->rules = json_encode($bravoRules, JSON_THROW_ON_ERROR);
+listExpect($bravoAsset->store(), 'Grant Edit Own only on the synthetic Bravo draft');
+$bravoAuthor = new \Joomla\CMS\User\User($editor);
+$bravoAuthor->clearAccessRights();
+listExpect(
+    $bravoAuthor->authorise('core.edit.own', $bravoAssetName)
+        && !$bravoAuthor->authorise('core.edit', $bravoAssetName),
+    'Bravo fixture author edits only by ownership, not general course edit rights'
+);
 $change = (object)['id' => $ids['Zebra'],'checked_out' => $editor,'checked_out_time' => gmdate('Y-m-d H:i:s')];
 $db->updateObject('#__jlms_courses', $change, 'id');
 $list = $factory->createModel('Courses', 'Administrator', ['ignore_request' => true]);

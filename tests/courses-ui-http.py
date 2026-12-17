@@ -184,14 +184,14 @@ try:
  expect(all(editor.count('name="jform['+x+']"')==1 for x in ['title','content_access','catalog_access','enrollment_mode','presentation_description','presentation_image']) and editor.count('name="jform[teacher_ids][]"')==1,'Core fields are rendered once across the grouped form')
  expect('<joomla-field-fancy-select' in editor and 'name="jform[teacher_ids][]"' in editor,'Course teacher assignment uses the native searchable multi-select')
  expect('id="jlms-course-programme-summary"' in editor and 'List UI module' in editor,'Editor Programme tab summarizes the saved outline')
+ expect(editor.count('task="course.programme"')==2 and 'task="course.programmeRules"' in editor,
+        'Authorized published-course editor sees the native toolbar and both Programme-tab actions')
  expect('COM_JLMS_COURSE_PROGRAMME_HELP' not in editor and 'COM_JLMS_COURSES_SEARCH' not in html,'New UI labels are translated')
  expect('Anteprima email di annuncio' in editor or 'Preview announcement email' in editor,'Announcement preview is translated on the published course editor')
  preview_links=[x for x in Page(editor).links if parse_qs(urlparse(x).query).get('view')==['courseannouncement']]
  expect(len(preview_links)==1,'Published course editor exposes exactly one announcement preview link in native toolbar')
  expect('announcement-preview' in editor and 'view=courseannouncement' in editor,'Announcement preview uses Joomla native toolbar link button')
  expect(not re.search(r'<p><a[^>]*view=courseannouncement',editor,re.S),'Announcement preview is not repeated as a form-body button')
- _,draft_editor=request('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(f['courses']['Bravo']))
- expect(not [x for x in Page(draft_editor).links if parse_qs(urlparse(x).query).get('view')==['courseannouncement']],'Draft course cannot preview announcement')
 
  # One native save creates a course and opens its programme without losing the submitted description.
  new_url,new_html=request('/administrator/index.php?option=com_jlms&task=course.add')
@@ -202,6 +202,8 @@ try:
  new_id=int(parse_qs(urlparse(saved_url).query)['id'][0])
  _,reopened=request('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(new_id))
  expect('Preserved on opening programme' in reopened,'Save-and-open preserves submitted course content')
+ expect(not [x for x in Page(reopened).links if parse_qs(urlparse(x).query).get('view')==['courseannouncement']],
+        'Draft course cannot preview announcement')
  tag_edit='/administrator/index.php?option=com_jlms&task=course.edit&id='+str(new_id)
  def save_course_tags(editor_html, tags=None, expose=True):
   tag_form=next(x for x in Page(editor_html).forms if 'jform[title]' in x['fields'])
@@ -277,6 +279,20 @@ try:
  url,login_html=request('/administrator/index.php');page=Page(login_html);login=next(x for x in page.forms if 'username' in x['fields'] and 'passwd' in x['fields'])
  request(urljoin(urljoin(url,page.base or ''),login['action']),login['fields']|{'username':'cieditor','passwd':'Ci-only-Editor-Password-2026'})
  _,limited=request(path);expect('List UI Alpha' not in limited,'Restricted list never exposes the uneditable course')
+ _,own_draft=request('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(f['courses']['Bravo']))
+ expect(any(x['fields'].get('jform[title]')=='List UI Bravo' for x in Page(own_draft).forms),
+        'Delegated author opens the editor for their own draft')
+ # Use the Curriculum form controls, not the number of copies in Joomla's toolbar.
+ draft_form_html=re.search(r'<form\b[^>]*\bid="adminForm"[^>]*>(.*?)</form>',own_draft,re.S)
+ expect(draft_form_html is not None,'Delegated course editor renders the native form')
+ curriculum_form=draft_form_html.group(1)
+ programme_action='task="course.programme"' in curriculum_form
+ rules_action='task="course.programmeRules"' in curriculum_form
+ readonly='This editor is read-only' in own_draft
+ restricted_copy='You do not have permission to copy all contents' in curriculum_form
+ expect(programme_action and rules_action and not readonly and not restricted_copy,
+        f'Delegated author can open their existing draft from Curriculum: '
+        f'programme={programme_action}, rules={rules_action}, readonly={readonly}, restricted_copy={restricted_copy}')
  limited_form=next(x for x in Page(limited).forms if 'boxchecked' in x['fields']);limited_token=next(k for k in limited_form['fields'] if re.fullmatch('[a-f0-9]{32}',k))
  request(path,{'task':'courses.programme',limited_token:'1','cid[]':str(f['courses']['Alpha'])},expected=403)
  print(json.dumps({'courses_ui_http_checks':checks,'status':'passed'}))
