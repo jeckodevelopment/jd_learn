@@ -98,3 +98,8 @@ for lang, singular, plural in (
             assert rendered == f"{count} {singular if count == 1 else plural} A & B"
 
 print("Teacher search, lesson fieldset, Course update, and frontend plural contracts OK")
+
+access = ET.fromstring(read('component/administrator/access.xml'))
+field = access.find("section[@name='field']")
+assert field is not None
+assert [action.attrib for action in field] == [{'name': 'core.edit.value', 'title': 'JACTION_EDITVALUE'}]

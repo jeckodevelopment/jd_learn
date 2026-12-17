@@ -66,6 +66,16 @@ $factory = $component->getMVCFactory();
 
 
 $checks = 0;
+$actions = \Joomla\CMS\Access\Access::getActionsFromFile(
+    JPATH_ADMINISTRATOR . '/components/com_jlms/access.xml',
+    "/access/section[@name='field']/"
+);
+fieldsExpect(
+    is_array($actions) && array_column($actions, 'name') === ['core.edit.value']
+    && array_column($actions, 'title') === ['JACTION_EDITVALUE'],
+    'CORE-10: Joomla Rules resolves exactly the native field value action'
+);
+
 
 $actor = $app->getIdentity();
 $catid = (int)$db->setQuery(("SELECT id FROM #__categories WHERE extension='com_jlms.course' AND "
