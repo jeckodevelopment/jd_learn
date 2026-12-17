@@ -32,6 +32,10 @@ if ($mode === 'enable') {
     $q->execute([$f['owner']]);
     $q = $db->prepare('INSERT IGNORE INTO joomla_user_usergroup_map(user_id,group_id) VALUES(?,?)');
     $q->execute([$f['owner'],$f['group']]);
+} elseif (in_array($mode, ['enrollment_suspended', 'enrollment_reactivated'], true)) {
+    // Change only the disposable second learner fixture; its identity and progress stay the same.
+    $q = $db->prepare('UPDATE joomla_jlms_enrollments SET status=? WHERE id=? AND user_id=?');
+    $q->execute([$mode === 'enrollment_suspended' ? 'suspended' : 'active', $f['other_enrollment'], $f['other']]);
 } elseif (in_array($mode, ['pagecache_on', 'pagecache_off'], true)) {
     $state = dirname($root) . '/dashboard-http-pagecache.json';
     $where = " WHERE type='plugin' AND folder='system' AND element='cache'";

@@ -371,17 +371,8 @@ final class PublicationService
                         $lesson
                     );
                 } elseif ($lesson->kind === 'text') {
-                    if (
-                        $lesson->completion_rule !== 'manual'
-                            || $lesson->source_json !== null
-                            || $lesson->provider_key !== null
-                        || trim(html_entity_decode(
-                            strip_tags((string) $lesson->body),
-                            ENT_QUOTES | ENT_HTML5,
-                            'UTF-8'
-                        )) === ''
-                    ) {
-                        throw new \DomainException('COM_JLMS_PUBLICATION_EMPTY');
+                    if (!PublicationReadiness::validTextLesson($lesson)) {
+                        throw new \DomainException('COM_JLMS_PUBLICATION_TEXT_INVALID');
                     }
                 } elseif ($lesson->kind === 'document') {
                     if (

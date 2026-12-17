@@ -214,7 +214,7 @@ final class CategoryReassignmentService
         }
 
         if ($resolved === []) {
-            return $snapshot['references'];
+            throw new \RuntimeException('COM_JLMS_CATEGORY_REASSIGN_NO_DIRECT', 409);
         }
 
         // Refresh ACL after inspection: account groups or blocking can change mid-session.
