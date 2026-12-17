@@ -175,13 +175,15 @@ try:
    expect(f'<p>{message}</p>' in closed_html
           and 'id="jlms-quiz-start"' not in closed_html and 'Attempts: 0 / 3' in closed_html,
           'STA-02 closed '+target+' displays its own message and consumes no attempt')
- config=None
- for script in re.findall(r'<script[^>]*>(.*?)</script>',html,re.S):
-  try:
-   data=json.loads(script)
-   if isinstance(data,dict) and 'com_jlms.quiz' in data:config=data['com_jlms.quiz'];break
-  except json.JSONDecodeError:pass
- expect(config is not None,'Native script options are present')
+ def quiz_config(page_html):
+  for script in re.findall(r'<script[^>]*>(.*?)</script>',page_html,re.S):
+   try:
+    data=json.loads(script)
+    if isinstance(data,dict) and 'com_jlms.quiz' in data:
+     return data['com_jlms.quiz']
+   except json.JSONDecodeError:pass
+  raise RuntimeError('Native quiz script options are missing')
+ config=quiz_config(html)
  common={'enrollment_id':fixture['http_enrollment'],'lesson_id':fixture['lesson_id'],config['token']:1}
  endpoint=lambda task:'/index.php?option=com_jlms&task=quiz.'+task+'&format=json'
  start={**common,'mutation_id':str(uuid.uuid4())}
@@ -212,9 +214,7 @@ try:
  try:
   for mode in ('logout-default', 'logout-configured', 'logout-restricted'):
    settings = logout_fixture(mode)
-   probe = client()
-   login(probe, 'cilearnerhttp')
-   quiz_url, quiz_page = request(probe, path)
+   quiz_url, quiz_page = request(student, path)
    page = Page(quiz_page)
    module = next(form for form in page.forms if form['id'] == f"login-form-{settings['module']}")
    fields = module['fields']
@@ -224,22 +224,30 @@ try:
     expect(dest == f"index.php?Itemid={settings['home']}", 'An explicit Joomla quiz return stays configured')
    elif mode == 'logout-restricted':
     expect(dest == base + '/', 'A guest-hidden course uses the public Joomla root')
-   _, after_logout = request(probe, urljoin(urljoin(quiz_url, page.base or ''), module['action']), fields)
+   _, after_logout = request(student, urljoin(urljoin(quiz_url, page.base or ''), module['action']), fields)
    expect('id="jlms-quiz"' not in after_logout and 'PRIVATE_QUIZ_PROMPT_V1' not in after_logout,
           'Native quiz logout reaches a public page, never the protected quiz')
    if mode == 'logout-default':
     expect(re.search(r'<article id="jlms-course"[^>]*data-course-id="' + str(fixture['course_id']) + '"',
                      after_logout), 'Default quiz logout returns to the guest-visible sheet for this course')
-   request(probe, path, expected=401)
-   login(probe, 'cilearnerhttp')
+   request(student, path, expected=401)
+   login(student, 'cilearnerhttp')
    state_args = urlencode({'enrollment_id': fixture['http_enrollment'], 'lesson_id': fixture['lesson_id']})
-   _, remaining = request(probe, endpoint('state') + '&' + state_args)
+   _, remaining = request(student, endpoint('state') + '&' + state_args)
    persisted = json.loads(remaining)['data']
    expect(persisted['attempt'] == saved['attempt'] and 'course_id' not in persisted
           and {str(q['id']): q['selected'] for q in persisted['questions']} == json.loads(payload['answers_json']),
           'The same open attempt and saved answers survive logout without expanding the JSON shape')
  finally:
   logout_fixture('logout-cleanup')
+ # A native re-login can rotate the form token. Use the resumed view’s token
+ # for the same attempt, just as a browser rendering the quiz again would.
+ _, resumed_html = request(student, path)
+ previous_token = config['token']
+ config = quiz_config(resumed_html)
+ common.pop(previous_token)
+ payload.pop(previous_token)
+ common[config['token']] = payload[config['token']] = 1
  with closed_temporal_fixture('course'):
   _,ongoing_sheet=request(student,course_path)
   expect('id="jlms-course-resume"' in ongoing_sheet,
