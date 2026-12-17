@@ -290,6 +290,32 @@ try:
     time.sleep(.2)
   else:
    raise RuntimeError('HTTP fixture did not restart after changing SEF mode')
+  # MAIL-07: normal course entry and read-only communication preview in both router modes.
+  teacher = client()
+  login(teacher, 'cidelegatedmailteacher')
+  course_url = '/index.php?' + urlencode({
+   'option': 'com_jlms', 'view': 'course', 'id': f['course'], 'lang': 'en',
+   'Itemid': f['learning_menus']['course'],
+  })
+  course_page, rendered, _ = request(teacher, course_url)
+  message_link = next(a['href'] for a in Page(rendered).links if a.get('id') == 'jlms-course-message-learners')
+  compose_url, compose, headers = request(teacher, urljoin(course_page, message_link))
+  expect('jlms-course-communication' in Page(compose).ids
+         and 'no-store' in headers.get('Cache-Control', '')
+         and 'noindex' in headers.get('X-Robots-Tag', ''),
+         'MAIL-07: delegated site composer is private with SEF=' + str(sef))
+  expect('cidashboard@example.invalid' not in compose, 'MAIL-07: roster omits learner addresses')
+  form = next(x for x in Page(compose).forms if 'jform[course_id]' in x['fields'])
+  if sef == 0:
+   dry_fields = form['fields'] | {'jform[template][subject]': 'CI dry preview',
+                                 'jform[template][htmlbody]': '<p>Ordinary teacher preview.</p>',
+                                 'jform[enrollment_ids][]': str(f['active'])}
+   _, preview_message, _ = request(teacher, urljoin(compose_url, form['action']), dry_fields)
+   expect('jlms-message-preview' in Page(preview_message).ids and 'CI dry preview' in preview_message,
+          'MAIL-07: delegated draft renders one dry preview; no send or queue action invoked')
+  _, student_page, _ = request(student, course_url)
+  expect(not any(a.get('id') == 'jlms-course-message-learners' for a in Page(student_page).links),
+         'MAIL-07: ordinary course visitor is not shown a teacher action')
   # Public preview inherits catalog or single-course menu without changing access.
   preview=json.loads(fixture('preview_on'))
   try:
