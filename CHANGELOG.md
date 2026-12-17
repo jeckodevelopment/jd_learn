@@ -1,5 +1,7 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Un conflitto di salvataggio in due schede identifica il profilo docente, non un corso (#1869).
+
 - I gruppi di campi espongono il solo permesso nativo di modifica del valore, senza concessioni predefinite (#1862).
 
 - I permessi nativi dei campi JD Learn mostrano l’azione per modificare il valore, senza modificare le regole esistenti (#1849).

@@ -130,5 +130,15 @@ try:
  saved=next(f for f in Page(html).forms if 'jform[bio]' in f['fields'])
  expect(saved['fields']['jform[bio]'].strip()=='Profile edited from the public page\nSecond biography line.',
   'Reopened teacher editor retains newline but not the original markup')
+ stale_bio='Unsaved text from the second teacher profile tab.'
+ stale_fields=fields|{'jform[bio]':stale_bio}
+ _,stale_html=request(urljoin(url,form['action']),stale_fields)
+ stale_form=next(f for f in Page(stale_html).forms if 'jform[bio]' in f['fields'])
+ expect('Your changes were not saved because this teacher profile was updated elsewhere.' in stale_html
+  and 'The course was changed elsewhere.' not in stale_html, 'Stale teacher edit explains the profile conflict')
+ expect(stale_form['fields']['jform[bio]']==stale_bio, 'Stale teacher form retains the second tab biography')
+ _,public_html=request(path)
+ expect('Profile edited from the public page' in public_html and stale_bio not in public_html,
+  'The first accepted biography remains published after the conflicting save')
  print(json.dumps({'editorial_http_checks':checks,'status':'passed'}))
 finally:server.terminate();server.wait(timeout=5)

@@ -110,3 +110,12 @@ assert [action.attrib for action in fieldgroup] == [
     {'name': 'core.edit.value', 'title': 'JACTION_EDITVALUE'},
 ]
 assert access.find("section[@name='component']/action[@name='core.edit.value']") is None
+
+for scope in ("administrator", "site"):
+    for lang, teacher, course in (
+        ("en-GB", "teacher profile", "The course"),
+        ("it-IT", "profilo docente", "Il corso"),
+    ):
+        strings = catalog(scope, lang)
+        assert teacher in strings["COM_JLMS_TEACHER_REVISION_CONFLICT"]
+        assert strings["COM_JLMS_REVISION_CONFLICT"].startswith(course)
