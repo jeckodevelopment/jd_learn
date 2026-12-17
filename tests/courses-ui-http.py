@@ -192,11 +192,6 @@ try:
  expect(len(preview_links)==1,'Published course editor exposes exactly one announcement preview link in native toolbar')
  expect('announcement-preview' in editor and 'view=courseannouncement' in editor,'Announcement preview uses Joomla native toolbar link button')
  expect(not re.search(r'<p><a[^>]*view=courseannouncement',editor,re.S),'Announcement preview is not repeated as a form-body button')
- draft_url,draft_editor=request('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(f['courses']['Bravo']))
- expect(not [x for x in Page(draft_editor).links if parse_qs(urlparse(x).query).get('view')==['courseannouncement']],'Draft course cannot preview announcement')
- # Close the administrator's editor before the delegated author opens the same course.
- draft_form=next(x for x in Page(draft_editor).forms if 'jform[title]' in x['fields'])
- request(urljoin(draft_url,draft_form['action']),draft_form['fields']|{'task':'course.cancel'})
 
  # One native save creates a course and opens its programme without losing the submitted description.
  new_url,new_html=request('/administrator/index.php?option=com_jlms&task=course.add')
@@ -207,6 +202,8 @@ try:
  new_id=int(parse_qs(urlparse(saved_url).query)['id'][0])
  _,reopened=request('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(new_id))
  expect('Preserved on opening programme' in reopened,'Save-and-open preserves submitted course content')
+ expect(not [x for x in Page(reopened).links if parse_qs(urlparse(x).query).get('view')==['courseannouncement']],
+        'Draft course cannot preview announcement')
  tag_edit='/administrator/index.php?option=com_jlms&task=course.edit&id='+str(new_id)
  def save_course_tags(editor_html, tags=None, expose=True):
   tag_form=next(x for x in Page(editor_html).forms if 'jform[title]' in x['fields'])
@@ -285,8 +282,13 @@ try:
  _,own_draft=request('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(f['courses']['Bravo']))
  expect(any(x['fields'].get('jform[title]')=='List UI Bravo' for x in Page(own_draft).forms),
         'Delegated author opens the editor for their own draft')
- expect(own_draft.count('task="course.programme"')==2 and 'task="course.programmeRules"' in own_draft,
-        'Delegated author retains save-and-open actions on an existing own draft')
+ programme_actions=own_draft.count('task="course.programme"')
+ rules_action='task="course.programmeRules"' in own_draft
+ readonly='This editor is read-only' in own_draft
+ restricted_copy='You do not have permission to copy all contents' in own_draft
+ expect(programme_actions==2 and rules_action and not readonly,
+        f'Delegated author retains save-and-open actions on an existing own draft: '
+        f'programme={programme_actions}, rules={rules_action}, readonly={readonly}, restricted_copy={restricted_copy}')
  limited_form=next(x for x in Page(limited).forms if 'boxchecked' in x['fields']);limited_token=next(k for k in limited_form['fields'] if re.fullmatch('[a-f0-9]{32}',k))
  request(path,{'task':'courses.programme',limited_token:'1','cid[]':str(f['courses']['Alpha'])},expected=403)
  print(json.dumps({'courses_ui_http_checks':checks,'status':'passed'}))
