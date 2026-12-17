@@ -27,6 +27,7 @@ POST = {
         "lesson": "begin complete",
         "mailconsent": "request revoke revokelink",
         "teacher": "save apply cancel",
+        "coursemessage": "preview test queue",
     },
     "administrator": {
         "quiz": "save delete",
@@ -92,6 +93,7 @@ FAMILIES = {
         "lesson": "tests/learning-http.py",
         "mailconsent": "tests/dashboard-http.py",
         "teacher": "tests/joomla-editor-access.php",
+        "coursemessage": "tests/dashboard-http.py",
         "attachment": "tests/materials-http.py",
         "media": "tests/html5-http.py",
         "certificate": "tests/dashboard-http.py",

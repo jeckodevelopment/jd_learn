@@ -56,6 +56,13 @@ POLICIES = {
         "component/site/src/Controller/QuizController.php; component/administrator/src/Application/QuizAttemptService.php",
         "tests/joomla-quiz-attempts.php; tests/quiz-attempts-http.py",
     ),
+    ("site", "CoursemessageController.php"): policy(
+        "identità Joomla autenticata; docente pubblicato e assegnato; jlms.enrollments.manage sul corso",
+        "com_jlms.course.<id>; nessun grant backend o accesso alla coda globale",
+        "allowlist preview/test/queue; POST + token; identità, assegnazione e destinatari rivalidati dal servizio",
+        "component/site/src/Controller/CoursemessageController.php; component/site/src/Helper/TeacherCommunicationAccess.php; component/administrator/src/Application/EnrollmentRosterService.php; component/administrator/src/Application/CourseCommunicationService.php",
+        "tests/joomla-dashboard.php; tests/dashboard-http.py; tests/sec-p1-controller-gates.py",
+    ),
     ("site", "EnrollmentController.php"): policy(
         "identità Joomla e accesso contenuto corrente; nessun privilegio backend",
         "course_id risolto dal server; enrollment subject/edition univoci",
@@ -331,7 +338,7 @@ def expected_rows() -> list[dict[str, str]]:
     })
     for surface in ("site", "administrator"):
         details = policy(
-            "site: Joomla view-level + publication/language/ownership; administrator: core.manage + capability del modello",
+            "site: Joomla view-level + publication/language/ownership; coursemessage: docente assegnato e permesso sul corso; administrator: core.manage + capability del modello",
             "view/model specific; record parent e owner risolti dal DB",
             "allowlist chiusa; query/access check avvengono nel model/service e non nel solo template",
             f"component/{surface}/src/Controller/DisplayController.php",

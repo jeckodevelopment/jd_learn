@@ -175,6 +175,11 @@ if ($teacherImage !== '') : ?>
  endif; ?>
  </div>
  <div id="jlms-course-sidebar" class="jlms-course-sidebar"><div class="jlms-course-sidebar__inner">
+ <?php if ($this->canMessageLearners) : ?>
+  <p><a id="jlms-course-message-learners" class="btn btn-outline-primary" href="<?=
+        Route::_('index.php?option=com_jlms&view=coursemessage&id=' . (int) $course->id)
+    ?>"><?= Text::_('COM_JLMS_TEACHER_MESSAGE_LEARNERS') ?></a></p>
+ <?php endif; ?>
  <aside id="jlms-course-access" class="jlms-course-access">
  <?php if (!$isEnrollmentSuspended) : ?>
  <p><?= $accessText ?></p>

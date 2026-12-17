@@ -33,7 +33,8 @@ READ_SITE = {
     "MediaController.php", "CertificateController.php",
 }
 READ_ADMIN = {"DisplayController.php"}
-DELEGATE_SITE = {"TeacherController.php"}  # Joomla FormController + allowEdit
+# Native teacher edit follows FormController; course communication delegates to its reviewed POST handlers.
+DELEGATE_SITE = {"TeacherController.php", "CoursemessageController.php"}
 DELEGATE_ADMIN = {"ModuleController.php"}   # inherits CurriculumController.perform
 
 def check_surface(folder: Path, writable: set[str], readonly: set[str],
@@ -72,6 +73,7 @@ PUBLIC_METHODS = {
         "MediaController.php": {"execute", "stream"},
         "CertificateController.php": {"execute", "download"},
         "TeacherController.php": {"execute", "getModel"},
+        "CoursemessageController.php": {"execute"},
     },
     "administrator": {
         "QuizController.php": {"execute", "save", "delete"},
@@ -117,6 +119,7 @@ DISPATCH_TASKS = {
         "MediaController.php": {"stream"},
         "CertificateController.php": {"download"},
         "TeacherController.php": {"edit", "save", "apply", "cancel"},
+        "CoursemessageController.php": {"preview", "test", "queue"},
     },
     "administrator": {
         "QuizController.php": {"save", "delete"},
@@ -197,6 +200,12 @@ for name in ("CourseController.php", "TeacherController.php", "PathwayController
     assert history.index("getMethod()") < history.index("checkToken('get', false)")
     assert history.index("checkToken('get', false)") < history.index("allowEdit(")
     assert history.index("allowEdit(") < history.index("$model->loadHistory(")
+site_composer = (SITE / "CoursemessageController.php").read_text(encoding="utf-8")
+admin_composer = (ADMIN / "CoursemessageController.php").read_text(encoding="utf-8")
+assert "extends AdminCoursemessageController" in site_composer
+assert "assertRouteAccess($course)" in admin_composer
+assert admin_composer.index("checkToken('post', false)") < admin_composer.index("assertRouteAccess($course)")
+assert "TeacherCommunicationAccess::assert($this->app, $course)" in site_composer
 category_dispatch = (ADMIN / "CategoryreassignmentController.php").read_text(encoding="utf-8")
 assert "strtolower((string) $task) !== 'reassign'" in category_dispatch
 print("SEC-P1 fail-closed dispatch: public methods and task allowlists reviewed for all "

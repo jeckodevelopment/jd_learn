@@ -99,7 +99,7 @@ for state in ("success", "active", "warning", "error"):
 # alternate teacher layout, without requiring new wrappers in legacy overrides.
 contracts = json.loads((ROOT / "docs/FRONTEND_DOM_CONTRACTS_1.0.0.json").read_text())
 common = css.split("/* Visual-08: common page-heading", 1)[1]
-assert len(contracts["views"]) == 17
+assert len(contracts["views"]) == 18
 for name, entry in contracts["views"].items():
     layout = (ROOT / entry["layout"]).read_text()
     assert 'id="' + entry["root"] + '"' in layout, name
@@ -109,4 +109,4 @@ assert "margin-block-end: calc(2 * var(--jlms-space-unit))" in common
 assert "font-weight: var(--jlms-font-weight-strong)" in common
 assert "url(" not in common and "@import" not in common
 assert "require __DIR__ . '/default.php'" in (ROOT / "component/site/tmpl/teacher/courses.php").read_text()
-print("Visual-08 UI-26 native heading and token coverage: 17 views + alternate layout")
+print("Visual-08 UI-26 native heading and token coverage: 18 views + alternate layout")

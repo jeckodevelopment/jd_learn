@@ -107,6 +107,10 @@
         "CAT-01"
       ]
     },
+    "coursemessage": {
+      "root": "jlms-coursemessage",
+      "requirements": ["MAIL-07"]
+    },
     "course": {
       "root": "jlms-course",
       "requirements": [

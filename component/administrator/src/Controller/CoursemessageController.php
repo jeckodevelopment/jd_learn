@@ -10,7 +10,7 @@ use Joomla\CMS\Router\Route;
 use Jlms\Component\Jlms\Administrator\Application\CurriculumService;
 use Jlms\Component\Jlms\Administrator\Application\CourseMessageVariableException;
 
-final class CoursemessageController extends BaseController
+class CoursemessageController extends BaseController
 {
     public function execute($task)
     {
@@ -63,9 +63,15 @@ final class CoursemessageController extends BaseController
         if (!is_array($ids)) {
             throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
         }
-        return [$raw,CurriculumService::id($raw['course_id']),$ids];
+        $course = CurriculumService::id($raw['course_id']);
+        $this->assertRouteAccess($course);
+        return [$raw, $course, $ids];
     }
-    private function redirectTo(int $course): void
+
+    protected function assertRouteAccess(int $course): void
+    {
+    }
+    protected function redirectTo(int $course): void
     {
         $this->setRedirect(Route::link('administrator', 'index.php?option=com_jlms&view=coursemessage&id='
             . $course, false));

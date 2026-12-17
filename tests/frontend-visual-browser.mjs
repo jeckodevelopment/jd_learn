@@ -21,6 +21,11 @@ const fixtures = {
  courses: ['jlms-catalog', '<details class="jlms-catalog-disclosure"><summary>Filters</summary>' + form + '</details>' + grid],
  course: ['jlms-course', '<div id="jlms-course-cover" class="jlms-course-cover">' + layoutImage +
    '</div><div class="jlms-module"><details><summary>Programme</summary><p>' + long + '</p></details>' + action + '</div>'],
+ coursemessage: ['', '<section id="jlms-course-communication"><form>' +
+   '<label for="fixture-message-subject">Subject</label><input id="fixture-message-subject" type="text" required>' +
+   '<label for="fixture-message-body">Message</label><textarea id="fixture-message-body" required></textarea>' +
+   '<fieldset><legend>Recipients</legend><label><input type="checkbox" checked>Sample learner</label></fieldset>' +
+   '<button type="submit">Preview message</button></form></section>'],
  pathways: ['jlms-catalog jlms-pathways-catalog', '<div class="jlms-pathway-card__cover">' +
    layoutImage.replace('decoding=', 'loading="lazy" decoding=') + '</div>' + grid],
  pathway: ['jlms-course-page jlms-pathway-page', '<div class="jlms-pathway-timeline"><article class="jlms-card jlms-pathway-timeline__card"><h2 class="jlms-pathway-timeline__title">' + long + '</h2>' + state + action + '</article></div>'],

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "contract_version": "1.0.0",
-  "description": "Contratti DOM versionati di tutte le 17 viste frontend e dei cinque partial PHP distribuiti, con override, hook e dipendenze; nessuna attestazione di accettazione su template Joomla esterni.",
+  "description": "Contratti DOM versionati di tutte le 18 viste frontend e dei cinque partial PHP distribuiti, con override, hook e dipendenze; nessuna attestazione di accettazione su template Joomla esterni.",
   "views": {
     "courses": {
       "layout": "component/site/tmpl/courses/default.php",
@@ -72,6 +72,7 @@
         "jlms-course-login",
         "jlms-course-main",
         "jlms-course-materials",
+        "jlms-course-message-learners",
         "jlms-course-outline",
         "jlms-course-resume",
         "jlms-course-sidebar",
@@ -543,6 +544,15 @@
         "jlms-lesson__body",
         "jlms-public-preview-materials"
       ]
+    },
+    "coursemessage": {
+      "layout": "component/site/tmpl/coursemessage/default.php",
+      "override": "templates/NOME/html/com_jlms/coursemessage/default.php",
+      "root": "jlms-coursemessage",
+      "static_ids": [
+        "jlms-coursemessage"
+      ],
+      "static_classes": []
     },
     "mailconsentrevoke": {
       "layout": "component/site/tmpl/mailconsentrevoke/default.php",

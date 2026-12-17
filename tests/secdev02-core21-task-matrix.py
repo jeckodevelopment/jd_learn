@@ -15,6 +15,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = {
     "audio": {"save": "GET"},
+    "coursemessage": {"preview": "GET", "test": "GET", "queue": "GET"},
     "enrollment": {
         "start": "GET", "resume": "POST", "request": "GET",
     },
@@ -42,7 +43,7 @@ TASKS = {
 PRIVATE_VIEWS = (
     "dashboard", "mycourses", "mycertificates", "preferences",
     "lessonpreview", "teacheredit", "classroom", "quiz",
-    "mailconsentrevoke",
+    "mailconsentrevoke", "coursemessage",
 )
 ALLOWLIST_WORD = re.compile(r"'([a-z][a-z0-9]*)'")
 
