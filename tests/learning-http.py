@@ -351,7 +351,29 @@ try:
   ordinary_url, ordinary_body = request(logout_client, course)
   ordinary_form = next(form for form in Page(ordinary_body).forms if form['id'] == f"login-form-{settings['module']}")
   expect(b64decode(ordinary_form['fields']['return']).decode() == ordinary_url,
-         'Logout away from the classroom keeps the original module return')
+         'Logout on an ordinary public course keeps the original module return')
+  # #1877: exercise native logout from a successfully rendered learner overview.
+  for mode in ('logout-default', 'logout-configured'):
+   settings = approval_fixture(mode)
+   active_url, active_body = request(logout_client, '/index.php?option=com_jlms&view=dashboard')
+   page = Page(active_body)
+   expect('id="jlms-dashboard-summary"' in active_body, 'The learner opens the protected dashboard from My courses')
+   form = next(f for f in page.forms if f['id'] == f"login-form-{settings['module']}")
+   fields = form['fields']
+   expect(fields['task'] == 'user.logout', 'Dashboard leaves session closure to native Joomla logout')
+   if mode == 'logout-configured':
+    expect(b64decode(fields['return']).decode() == f"index.php?Itemid={settings['home']}",
+           'Dashboard preserves a configured Joomla logout destination')
+   _, final_body = request(logout_client, urljoin(urljoin(active_url, page.base or ''), form['action']), fields)
+   expect('id="jlms-dashboard"' not in final_body and 'LEARNING_PRIVATE_BODY_' not in final_body,
+          'Native dashboard logout returns without showing private content')
+   if mode == 'logout-default':
+    expect('id="jlms-courses"' in final_body, 'Default overview logout reaches the public JD Learn catalogue')
+   else:
+    expect(re.search(r'<body[^>]*\bitemid-' + str(settings['home']) + r'\b', final_body),
+           'Configured overview logout reaches the native Joomla home menu item')
+   request(logout_client, active_url, expected=401)
+   login(logout_client, 'cilearnerhttp')
  finally:
   approval_fixture('logout-cleanup')
  print(json.dumps({'learning_http_checks':checks,'status':'passed','group_revocation_same_session':'passed','ownership':'passed','csrf':'passed'}))
