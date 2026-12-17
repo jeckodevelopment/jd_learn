@@ -3,7 +3,7 @@
 - Finestra di prova: 10:03–10:14 CET.
 - Joomla 6.2.2, Atum (amministrazione) e Cassiopeia (sito).
 - JD Learn 0.74.69-dev, [artefatto CI](https://github.com/jeckodevelopment/jd_learn/actions/runs/50001132000/artifacts/17092011303) della #1845: checksum interno verificato.
-- Dati sintetici: discente Registered; edizione V1 pubblicata con lezione di testo e quiz obbligatori, una risposta singola. Nessun invio o accodamento di email.
+- Dati sintetici: discente Registered; edizione V1 pubblicata con lezione di testo e quiz obbligatori, una risposta singola. Invio Joomla disabilitato; nessun invio. Le azioni ordinarie hanno registrato automaticamente eventi in attesa per indirizzi esclusivamente sintetici; task di invio disabilitato, zero tentativi.
 
 ## STU-03: ripresa dopo nuova autenticazione
 
