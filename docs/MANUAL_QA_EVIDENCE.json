@@ -14666,6 +14666,43 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_ENROLMENT_MIGRATION.md#aut-04-anteprima-migrazione-e-ricalcolo",
       "evidence_note": "V2→V3 nessun completamento trasferibile. V1→V3 importo iniziale zero; una equivalenza offerta sul testo, nessuna sul quiz. Dopo variazione, avviso e conferma disabilitata; Refresh preview da tastiera aggiorna a uno, rimuoverla/ricalcolare riporta zero, conferma abilitata. Nessuna conferma o scrittura: le tre iscrizioni rimangono Active nelle versioni originali 100/0/0. Ricollaudo #1800/#1842, nessuna nuova accettazione."
+    },
+    {
+      "id": "QA-AUT-07469-SYNTHETIC-MIGRATION-HISTORY-AND-RESUME",
+      "requirement_ids": [
+        "AUT-04",
+        "LCM-05"
+      ],
+      "title": "Migrazione sintetica: storico V1, nuova iscrizione V3 e ripresa",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_MIGRATION_HISTORY_AND_PATHWAY_ACL.md#aut-04-migrazione-sintetica-e-ripresa",
+      "evidence_note": "Un solo testo obbligatorio mappato. V1 Migrated/Completed 100% con data originale; V3 Active 50% senza data di completamento. Le altre due iscrizioni 0% invariate; quiz V1 Submitted 1/1 conta. Nel percorso lo stesso discente vede primo passo Not enrolled e secondo In progress 50% con Resume; la ripresa apre l’aula V3 al quiz non iniziato. Nessun nuovo tentativo o attestato verificato; cinque eventi precedenti in attesa, nessun tentativo di invio."
+    },
+    {
+      "id": "QA-CORE-07469-PATHWAY-CATEGORY-ACL-INHERITANCE",
+      "requirement_ids": [
+        "CORE-04"
+      ],
+      "title": "ACL nativa: ereditarietà circoscritta a un percorso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_MIGRATION_HISTORY_AND_PATHWAY_ACL.md#core-04-ereditarieta-della-categoria-percorsi",
+      "evidence_note": "Debug Joomla: gruppo sintetico senza Manager/Super Users, Edit inizialmente Forbidden. Edit Allowed impostato solo sulla categoria percorsi, ereditato dal figlio; componente e record corso/docente invariati; Delete/Edit State Inherited. Ripristino Inherited riporta categoria e percorso a Forbidden. Nessuna delega backend o mutazione eseguita da operatore delegato."
     }
   ]
 }
