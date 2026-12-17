@@ -16,7 +16,7 @@ Campione AC-65 superato. CORE-10 resta parziale; nessuna variazione allo stato d
 
 ## Gruppi di campi nativi
 
-Dopo l’upgrade #1864 sono stati creati e salvati in Joomla gruppi di campi per i contesti docente, corso e lezione. Nei tre gruppi la scheda **Permissions** mostra la sola azione nativa **Edit Custom Field Value**; per **Registered**, scelta **Inherited** ed esito calcolato **Not Allowed**. In questo passaggio non sono stati concessi permessi di gruppo né effettuate scritture come discente. 
+Dopo l’upgrade #1864 sono stati creati e salvati in Joomla gruppi di campi per i contesti docente, corso e lezione. Nei tre gruppi la scheda **Permissions** mostra la sola azione nativa **Edit Custom Field Value**; per **Registered**, scelta **Inherited** ed esito calcolato **Not Allowed**. In questo passaggio non sono stati concessi permessi di gruppo né effettuate scritture come discente.
 ### Ereditarietà e revoca sul gruppo docente
 
 | Passo | Riscontro |
@@ -28,4 +28,3 @@ Dopo l’upgrade #1864 sono stati creati e salvati in Joomla gruppi di campi per
 | Ripristinare prima il permesso del gruppo su **Inherited**, poi **Edit Own** sul componente. | Prima della revoca sul componente, l’editor si apre con entrambi i campi disabilitati e il gruppo dà **Not Allowed**. Dopo la revoca, nella stessa sessione sparisce **Edit profile**; i due valori restano intatti e l’email privata non compare. |
 
 Solo controlli Joomla ordinari. Nessuna richiesta costruita a mano. Riscontro supplementare su CORE-10, ancora **Parziale**: questo esercizio riguarda il gruppo docente e due campi di prova, non tutte le combinazioni dei campi corso/lezione o degli altri ruoli.
-
