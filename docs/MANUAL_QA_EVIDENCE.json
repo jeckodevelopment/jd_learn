@@ -14575,6 +14575,61 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_PATHWAY_HELP.md#aiuto-contestuale-it-e-en",
       "evidence_note": "Help Joomla aperto via Invio nelle due viste in IT/EN, destinazioni e intestazioni pertinenti. I campi spiegano che aggiungere corsi non attribuisce iscrizioni/accesso e che precede l’ordine minore. Lingua di sessione ripristinata, moduli chiusi senza salvataggio. Nessuna prova mobile, assistiva, indipendente o di tutte le altre viste."
+    },
+    {
+      "id": "QA-CAT-07469-NATIVE-KEYBOARD-WALKTHROUGH",
+      "requirement_ids": [
+        "CAT-01",
+        "DOC-08"
+      ],
+      "title": "Catalogo nativo: ricerca da tastiera e passaggio a ospite",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_CATALOG_AND_FINDER.md#catalogo-nativo-e-ricerca-da-tastiera",
+      "evidence_note": "Discente V3 usa Invio su menu, filtri, Applica e risultato univoco. Scheda con intestazione, descrizione, testo e quiz obbligatori, Resume. Dopo logout verificato dall’amministratore, stesso URL pubblico con Sign in to start e senza Resume. Nessuna prova di anteprima/iscrizione ospite, IT, mobile o revisione indipendente. CAT-01 già accettato, DOC-08 invariato."
+    },
+    {
+      "id": "QA-LCM-07469-PATHWAY-GUEST-PUBLIC-DETAIL",
+      "requirement_ids": [
+        "LCM-05"
+      ],
+      "title": "Percorso pubblico: dettaglio ospite senza dati personali",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_CATALOG_AND_FINDER.md#dettaglio-pubblico-del-percorso-da-ospite",
+      "evidence_note": "Senza autenticazione, menu nativo Percorsi ed Explore aprono il dettaglio con primo passo in sola consultazione e secondo Fondamenti; niente Resume, riepilogo personale o identità. Supplemento, non prova del Finder per percorsi o accettazione integrale."
+    },
+    {
+      "id": "QA-CAT-07469-FINDER-UI-ACCESS-REINDEX",
+      "requirement_ids": [
+        "CAT-04"
+      ],
+      "title": "Smart Search e metadati seguono l’accesso didattico del corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_CATALOG_AND_FINDER.md#smart-search-e-metadati-del-corso",
+      "evidence_note": "Da admin: indice nativo iniziale tre categorie e zero corsi JD Learn. Solo il corso sintetico, Published e con promozione Public, passa a Learning content access Public e compare automaticamente come unica riga Course; l’altro Registered resta assente. Ospite: canonical e Open Graph, nessuna direttiva di esclusione, Sign in to start. Ripristinato Registered: riga rimossa, tre categorie, noindex,nofollow e canonical/OG assenti. Roster dopo il ripristino invariato: V1 attivo/completato 100%, V2 e V3 attivi allo 0%. Non provati crawler esterni, proxy o indicizzazione percorsi."
     }
   ]
 }
