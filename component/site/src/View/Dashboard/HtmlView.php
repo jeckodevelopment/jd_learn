@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Site\View\Dashboard;
 
+use Jlms\Component\Jlms\Site\Helper\ClassroomLogout;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -33,6 +34,7 @@ final class HtmlView extends BaseHtmlView
 
             throw $error;
         }
+        ClassroomLogout::register($app);
         $this->certificateCount = count($certificates);
         $this->recentCertificates = array_slice(array_values(array_filter(
             $certificates,

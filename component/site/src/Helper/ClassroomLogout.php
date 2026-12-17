@@ -12,8 +12,8 @@ use Joomla\CMS\User\User;
 
 final class ClassroomLogout
 {
-    /** Register only for a successfully opened classroom or quiz, not for direct guest requests. */
-    public static function register(SiteApplication $app, int $courseId): void
+    /** Register only for a successfully opened classroom, quiz or learner dashboard, not for direct guest requests. */
+    public static function register(SiteApplication $app, ?int $courseId = null): void
     {
         $currentReturn = base64_encode(Uri::getInstance()->toString());
         $returnInput = '~(<input\b(?=[^>]*\sname="return")(?=[^>]*\stype="hidden")[^>]*\svalue=")'
@@ -43,8 +43,14 @@ final class ClassroomLogout
         );
     }
 
-    private static function destination(SiteApplication $app, int $courseId): string
+    private static function destination(SiteApplication $app, ?int $courseId): string
     {
+        if ($courseId === null) {
+            // com_users routes and validates the return after logout. Pass an un-routed relative
+            // component target so the protected page's current menu never becomes the destination.
+            return 'index.php?option=com_jlms&view=courses';
+        }
+
         $catalog = $app->bootComponent('com_jlms')->getCatalogService();
         try {
             $catalog->course(new User(), $app->getLanguage()->getTag(), $courseId);
