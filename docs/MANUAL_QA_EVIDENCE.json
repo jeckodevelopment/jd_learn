@@ -18553,6 +18553,98 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_PROFILE_ASSETS_CACHE_QUIZ_POOL.md#validazione-del-pool-in-bozza",
       "evidence_note": "Il modulo rifiuta 2 da 1 preservando input, salva 1 e consente di ripristinare la modalità originaria con la stessa revisione, timer e tentativi."
+    },
+    {
+      "id": "QA-07469-9K-QUIZ-EXIT-WARN",
+      "requirement_ids": [
+        "SCR-07"
+      ],
+      "title": "Uscita dal quiz senza avviso",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_QUIZ_EXIT_TIMED_LESSON_REPLACEMENT.md#uscita-dal-quiz-prima-del-salvataggio",
+      "evidence_note": "Prima dell’autosalvataggio, Back to the lesson perde Tre senza avviso. Controllo con Save answers da tastiera: conferma e risposta conservata al ritorno; stesso tentativo e scadenza. #1945."
+    },
+    {
+      "id": "QA-07469-9K-LESSON-ABSOLUTE-WINDOW",
+      "requirement_ids": [
+        "STA-03",
+        "UI-11"
+      ],
+      "title": "Fasi di una lezione facoltativa con orari assoluti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_QUIZ_EXIT_TIMED_LESSON_REPLACEMENT.md#lezione-facoltativa-a-orario-assoluto",
+      "evidence_note": "Lettura assente prima, apribile entro finestra, non disponibile dopo sulla stessa V5. Solo la lezione obbligatoria porta #11 al 100%; due coorti storiche e PDF storico conservati."
+    },
+    {
+      "id": "QA-07469-9K-LESSON-WINDOW-ZONE",
+      "requirement_ids": [
+        "STA-01",
+        "UI-11"
+      ],
+      "title": "Fuso non esplicitato nel messaggio della lezione",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_QUIZ_EXIT_TIMED_LESSON_REPLACEMENT.md#fuso-assente-nel-messaggio-della-lezione",
+      "evidence_note": "Available from presenta data e ora senza UTC/offset nella zona della lezione; apertura e chiusura avvengono agli istanti impostati. #1947."
+    },
+    {
+      "id": "QA-07469-9K-DRAFT-TXT-REPLACE",
+      "requirement_ids": [
+        "MAT-02"
+      ],
+      "title": "Sostituzione TXT in bozza e rimozione del collegamento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_QUIZ_EXIT_TIMED_LESSON_REPLACEMENT.md#sostituzione-txt-in-bozza",
+      "evidence_note": "Stesso ID e metadati dopo Replace file; passa da 59 a 93 B. Rimosso il solo collegamento #13, restano 10 e 11, nessuna cancellazione fisica verificata."
+    },
+    {
+      "id": "QA-07469-9K-DIAG-KEYBOARD-FOCUS",
+      "requirement_ids": [
+        "UI-02"
+      ],
+      "title": "Apertura e chiusura della diagnostica da tastiera",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_QUIZ_EXIT_TIMED_LESSON_REPLACEMENT.md#dettagli-di-diagnostica-da-tastiera",
+      "evidence_note": "Configuration checks si apre e si richiude con Invio, focus visibile; mostrati stati distinti. Nessun task eseguito o richiesta remota."
     }
   ]
 }
