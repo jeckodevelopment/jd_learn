@@ -84,3 +84,11 @@ Upgrade nativo in-place riuscito da [artefatto CI #1868](https://github.com/jeck
 - Selezionato esplicitamente un solo secondo iscritto: nuova anteprima per esattamente un destinatario, nessun invio. Riattivata l’iscrizione iniziale e ripristinate le sole impostazioni e la delega temporanee a livello corso; azione docente assente e outbox a zero.
 
 MAIL-07 resta parziale: il ricollaudo non esegue invio, prova di invio, accodamento o dispatch e non attesta l’intera matrice autorizzativa.
+
+## CORE-02: profilo Joomla e storico
+
+Con il pacchetto #1870, per un discente sintetico autenticato e una voce Joomla **User Profile** temporanea a livello **Registered**, modificato il solo nome da **Edit Profile** (com_users). La modifica compare sia nel saluto nativo sia nel profilo Joomla. Il corso JD Learn resta al 100%; il nome del docente nella pagina pubblica non dipende dal nome visualizzato dell’account Joomla.
+
+In **My certificates** l’attestato proprietario conserva il codice originale e il download autorizzato restituisce il PDF storico byte-identico, SHA-256 `d1fba512509bee5685881af109feca75c40846cf6a02ec0af360e228bf161bc8`. Il nome originario viene salvato di nuovo e la voce di menu temporanea è rimossa dalla pubblicazione.
+
+Campione profilo/storico CORE-02, che resta parziale. Non verificati registrazione, recupero, MFA o invio email.

@@ -15068,6 +15068,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_EDITORIAL_RECOVERY_AND_VIDEO.md#mail-07-ripresa-dopo-il-cambio-dei-destinatari",
       "evidence_note": "Dopo upgrade #1868, sospeso l’iscritto selezionato mentre il modulo era aperto. Preview mostra un avviso e conserva oggetto e corpo, rimuove il destinatario sospeso, lascia gli altri non selezionati e toglie l’anteprima obsoleta e i comandi operativi. Nuova selezione esplicita e anteprima di un solo destinatario, senza invio. Riattivata l’iscrizione e ripristinate le sole opzioni temporanee, azione docente assente e coda a zero. Autorizzazione effettiva di invio non provata."
+    },
+    {
+      "id": "QA-CORE-07469-NATIVE-SELF-PROFILE-HISTORY",
+      "requirement_ids": [
+        "CORE-02"
+      ],
+      "title": "Modifica profilo Joomla con progresso, docente e PDF storico invariati",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50074231963/artifacts/17126876770",
+        "pr": 1870,
+        "commit": "f4bf360a0738afadc6f1bd62b9d7013e73e92af4"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_EDITORIAL_RECOVERY_AND_VIDEO.md#core-02-profilo-joomla-e-storico",
+      "evidence_note": "Modifica nativa del nome visualizzato dell’account sintetico: saluto/profilo Joomla aggiornati, corso JD Learn ancora al 100%, nome pubblico docente indipendente e attestato storico con lo stesso codice e PDF byte-identico. Ripristinati nome originale e voce menu temporanea. Nessuna prova di registrazione, recupero, MFA o invio."
     }
   ]
 }
