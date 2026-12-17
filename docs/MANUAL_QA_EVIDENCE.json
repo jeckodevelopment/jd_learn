@@ -15348,6 +15348,137 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_NATIVE_FIELDS_AND_PAGE_CACHE.md#revoca-nella-stessa-sessione-con-cache-di-pagina",
       "evidence_note": "Il discente resta autenticato ma perde aula (403) alla revoca Registered e recupera Resume con ripristino; il secondo discente non vede i dati altrui. Plugin poi disabilitato. Non provati lingue, proxy/CDN e altri flussi."
+    },
+    {
+      "id": "QA-07469-CURRICULUM-KEYBOARD-COPY-REORDER",
+      "requirement_ids": [
+        "AUT-01",
+        "CORE-20",
+        "SCR-13"
+      ],
+      "title": "Copia e riordino nativi del programma",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_BILINGUAL_FIELDS_AND_CURRICULUM.md#copia-e-riordino-del-programma",
+      "evidence_note": "Copia e duplicazione conservano identità distinte; Move up con Invio persiste; V1/V2 conservate e nuovo iscritto V3 a zero."
+    },
+    {
+      "id": "QA-07469-NATIVE-LEARNING-LEVEL-SEF",
+      "requirement_ids": [
+        "CORE-03"
+      ],
+      "title": "Revoca del livello didattico con SEF attivo e disattivo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_BILINGUAL_FIELDS_AND_CURRICULUM.md#livello-didattico-e-rotte-sef",
+      "evidence_note": "Stessa sessione: catalogo accessibile, storico al 100%, Review assente e aula 403 alla revoca; ripristinato Review senza nuovo login."
+    },
+    {
+      "id": "QA-07469-COURSE-LESSON-TEACHER-BILINGUAL-FIELDS",
+      "requirement_ids": [
+        "CORE-10",
+        "CORE-04"
+      ],
+      "title": "Filtri bilingui su campi nativi e permesso delegato docente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_BILINGUAL_FIELDS_AND_CURRICULUM.md#campi-bilingui-e-delega-docente",
+      "evidence_note": "Visibilità IT/EN, Public/Registered e stato verificati; snapshot V1 conservato e V3 mostra il campo secondo lingua. Segreteria modifica biografia e solo il valore espressamente abilitato; revoca verificata."
+    },
+    {
+      "id": "QA-07469-PREFERENCES-REGISTERED-TITLE-CONSENT",
+      "requirement_ids": [
+        "UI-16"
+      ],
+      "title": "Titolo e consenso iniziale nelle preferenze",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_BILINGUAL_FIELDS_AND_CURRICULUM.md#preferenze-titolo-e-consenso-iniziale",
+      "evidence_note": "Voce Registered con titolo scheda e H1 distinti e consenso facoltativo deselezionato. Nessuna richiesta o conferma email."
+    },
+    {
+      "id": "QA-07469-QUIZ-PREREQUISITE-DUPLICATE-LABEL",
+      "requirement_ids": [
+        "SCR-13"
+      ],
+      "title": "Etichette omonime nel selettore prerequisiti quiz",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_BILINGUAL_FIELDS_AND_CURRICULUM.md#opzioni-omonime-nel-prerequisito-del-quiz",
+      "evidence_note": "ID 7 e 8 in moduli diversi con stessa etichetta; #1881 traccia l’usabilità, senza dedurre errore di persistenza."
+    },
+    {
+      "id": "QA-07469-TIMED-QUIZ-60S-STALE-AND-BEST",
+      "requirement_ids": [
+        "QUI-02",
+        "EDGE-08",
+        "SCR-07"
+      ],
+      "title": "Scadenza naturale del quiz e conflitto tra due schede",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_BILINGUAL_FIELDS_AND_CURRICULUM.md#quiz-a-tempo-e-due-schede",
+      "evidence_note": "Scadenza 60 s conserva 1/1 dopo reload; seconda scheda obsoleta respinta, invio esplicito dalla revisione corrente registra 0/1 e conserva migliore 1/1."
+    },
+    {
+      "id": "QA-07469-DRAFT-SAME-ID-TXT-REPLACEMENT",
+      "requirement_ids": [
+        "MAT-02"
+      ],
+      "title": "Sostituzione TXT nella bozza senza duplicare il materiale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_BILINGUAL_FIELDS_AND_CURRICULUM.md#sostituzione-di-un-materiale-nella-bozza",
+      "evidence_note": "TXT 54→56 byte, ID e descrizione invariati, una riga; V4 pubblicata invariata, nessuna consegna/scanner."
     }
   ]
 }
