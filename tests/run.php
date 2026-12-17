@@ -22,13 +22,38 @@ use Jlms\Contracts\Video\AbstractFoundationProvider;
 
 $passed = 0;
 
+$classroomStub = new class () {
+    public static function _(string $value): string
+    {
+        return $value;
+    }
+};
+class_alias($classroomStub::class, \Joomla\CMS\Router\Route::class);
+class_alias($classroomStub::class, \Joomla\CMS\Language\Text::class);
 $renderLessonFields = static function (array $fields): string {
     $view = new class ($fields) {
         public array $item;
+        public array $materials;
+
 
         public function __construct(array $fields)
         {
-            $this->item = ['lesson' => (object) ['custom_fields' => $fields]];
+            $this->item = [
+                'lesson' => (object) [
+                    'id' => 1,
+                    'kind' => 'text',
+                    'title' => 'Fixture lesson',
+                    'body' => '<p>Fixture lesson body.</p>',
+                    'custom_fields' => $fields,
+                ],
+                'title' => 'Fixture course',
+                'course_id' => 1,
+                'enrollment_id' => 2,
+                'outline' => [],
+                'progress_applicable' => false,
+            ];
+            $emptyMaterials = ['items' => [], 'page' => 0, 'total' => 0];
+            $this->materials = ['course' => $emptyMaterials, 'lesson' => $emptyMaterials];
         }
 
         public function escape(string $value): string
@@ -39,14 +64,20 @@ $renderLessonFields = static function (array $fields): string {
         public function render(): string
         {
             ob_start();
-            require __DIR__ . '/../component/site/tmpl/classroom/default_fields.php';
+            require __DIR__ . '/../component/site/tmpl/classroom/default.php';
             return (string) ob_get_clean();
         }
     };
     return $view->render();
 };
 $blankLessonField = ['label' => 'Blank classroom field', 'type' => 'text', 'values' => ['', '  ', "\t"]];
-expect($renderLessonFields([$blankLessonField]) === '', 'all-empty classroom fields omit the description list');
+$blankLessonMarkup = $renderLessonFields([$blankLessonField]);
+expect(
+    str_contains($blankLessonMarkup, 'Fixture lesson body.')
+    && !str_contains($blankLessonMarkup, 'jlms-lesson-custom-fields')
+    && !str_contains($blankLessonMarkup, 'Blank classroom field'),
+    'all-empty classroom fields omit the description list, without suppressing the lesson'
+);
 $presentLessonFields = $renderLessonFields([
     $blankLessonField,
     ['label' => 'Numbers & text', 'type' => 'text', 'values' => ['', '0', ' ', 'Alpha & beta']],
