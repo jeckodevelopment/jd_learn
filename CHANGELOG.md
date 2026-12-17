@@ -12,6 +12,9 @@
 - Distinte ricerca senza risultati e assenza di corsi nella scheda docente, con contatore al singolare quando appropriato (#1771).
 - Il programma spiega quando non ci sono provider video attivi e mostra come non selezionabile il provider storico disattivato (#1804).
 
+- Il controllo preliminare segnala le lezioni testuali incomplete o incompatibili con la pubblicazione, senza modificare i requisiti della modalità Sola consultazione (collegato a #1763).
+- La scheda del corso spiega quando l’iscrizione è sospesa, senza mostrare contemporaneamente un messaggio di accesso autorizzato (#1773).
+
 ## 0.74.68-dev — Avanzamento del video nell’aula
 
 - Dopo il salvataggio del video si aggiornano subito sia la percentuale del corso sia lo stato della lezione, senza ricaricare l’aula (#1754).

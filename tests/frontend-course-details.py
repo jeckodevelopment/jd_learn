@@ -32,6 +32,15 @@ assert 'id="jlms-lesson-' in VIEW and 'jlms-lesson__title' in VIEW
 assert 'jlms-lesson__public-preview' in VIEW
 assert "CoursePresentation::fromSnapshot(" not in VIEW  # view model still supplies safe presentation
 
+# #1773: an explicit suspension notice replaces the positive access message
+# without removing the existing hook used by template overrides.
+assert "($this->enrollmentState['access'] ?? null) === 'suspended'" in VIEW
+assert 'if (!$isEnrollmentSuspended) :' in VIEW
+assert "Text::_($isEnrollmentSuspended" in VIEW
+for lang in ('it-IT', 'en-GB'):
+    ini = (ROOT / 'component/site/language' / lang / 'com_jlms.ini').read_text()
+    assert ini.count('COM_JLMS_COURSE_ENROLLMENT_SUSPENDED="') == 1, lang
+
 # Public server projection: only identifiers, titles and schedule metadata,
 # no lesson body, attachment URL, provider video details or private quiz.
 rows = SERVICE.split('private function outlineRows(', 1)[1].split('public function outline(', 1)[0]
