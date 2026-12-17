@@ -18,6 +18,9 @@ final class HtmlView extends BaseHtmlView
         $this->item = $this->get('Item');
         $this->form = $this->get('Form');
         $data = $this->item['data'];
+        $assets = $this->getDocument()->getWebAssetManager();
+        $assets->getRegistry()->addExtensionRegistryFile('com_jlms');
+        $assets->useScript('com_jlms.repeatableHelp');
         $actor = \Joomla\CMS\Factory::getApplication()->getIdentity();
         $asset = 'com_jlms.course.' . (int) $data['course_id'];
         $this->canManageQuizTime = $this->item['version']->status !== 'draft'
@@ -59,8 +62,6 @@ final class HtmlView extends BaseHtmlView
                 $previous = $proposals[$moduleId] ?? 0;
                 $this->item['data']['required_lesson_ids'] = $previous ? [$previous] : [];
                 $this->getDocument()->addScriptOptions('com_jlms.prerequisiteProposals', $proposals);
-                $assets = $this->getDocument()->getWebAssetManager();
-                $assets->getRegistry()->addExtensionRegistryFile('com_jlms');
                 $assets->useScript('com_jlms.curriculum');
             }
         }
