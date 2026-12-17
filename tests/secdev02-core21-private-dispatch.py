@@ -15,7 +15,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = (
     "Enrollment", "Teacher", "Quiz", "Video", "Audio", "Media", "Attachment",
-    "Certificate", "Mailconsent",
+    "Certificate", "Mailconsent", "Coursemessage",
 )
 CACHE = "$this->app->setHeader('Cache-Control', 'private, no-store', true);"
 
@@ -95,7 +95,7 @@ def check(root: Path) -> list[str]:
             if view_lookup < 0 or cache_setup > view_lookup:
                 faults.append("Frontend no-store must precede view parsing and rejection")
         for view in ("dashboard", "mycourses", "mycertificates", "preferences",
-                     "classroom", "quiz", "teacheredit", "mailconsentrevoke"):
+                     "classroom", "quiz", "teacheredit", "mailconsentrevoke", "coursemessage"):
             if f"'{view}'" not in source:
                 faults.append(f"Missing private view route: {view}")
     return faults
