@@ -22,6 +22,76 @@ use Jlms\Contracts\Video\AbstractFoundationProvider;
 
 $passed = 0;
 
+$classroomStub = new class () {
+    public static function _(string $value): string
+    {
+        return $value;
+    }
+};
+class_alias($classroomStub::class, \Joomla\CMS\Router\Route::class);
+class_alias($classroomStub::class, \Joomla\CMS\Language\Text::class);
+$renderLessonFields = static function (array $fields): string {
+    $view = new class ($fields) {
+        public array $item;
+        public array $materials;
+
+
+        public function __construct(array $fields)
+        {
+            $this->item = [
+                'lesson' => (object) [
+                    'id' => 1,
+                    'kind' => 'text',
+                    'title' => 'Fixture lesson',
+                    'body' => '<p>Fixture lesson body.</p>',
+                    'custom_fields' => $fields,
+                ],
+                'title' => 'Fixture course',
+                'course_id' => 1,
+                'enrollment_id' => 2,
+                'outline' => [],
+                'progress_applicable' => false,
+            ];
+            $emptyMaterials = ['items' => [], 'page' => 0, 'total' => 0];
+            $this->materials = ['course' => $emptyMaterials, 'lesson' => $emptyMaterials];
+        }
+
+        public function escape(string $value): string
+        {
+            return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+        }
+
+        public function render(): string
+        {
+            ob_start();
+            require __DIR__ . '/../component/site/tmpl/classroom/default.php';
+            return (string) ob_get_clean();
+        }
+    };
+    return $view->render();
+};
+$blankLessonField = ['label' => 'Blank classroom field', 'type' => 'text', 'values' => ['', '  ', "\t"]];
+$blankLessonMarkup = $renderLessonFields([$blankLessonField]);
+expect(
+    str_contains($blankLessonMarkup, 'Fixture lesson body.')
+    && !str_contains($blankLessonMarkup, 'jlms-lesson-custom-fields')
+    && !str_contains($blankLessonMarkup, 'Blank classroom field'),
+    'all-empty classroom fields omit the description list, without suppressing the lesson'
+);
+$presentLessonFields = $renderLessonFields([
+    $blankLessonField,
+    ['label' => 'Numbers & text', 'type' => 'text', 'values' => ['', '0', ' ', 'Alpha & beta']],
+    ['label' => 'Prepared editor', 'type' => 'editor', 'values' => ['', '<p><strong>Prepared</strong></p>', ' ']],
+]);
+expect(
+    !str_contains($presentLessonFields, 'Blank classroom field')
+    && substr_count($presentLessonFields, '<dt>') === 2
+    && str_contains($presentLessonFields, '<dt>Numbers &amp; text</dt>')
+    && str_contains($presentLessonFields, '<dd>0, Alpha &amp; beta</dd>')
+    && str_contains($presentLessonFields, '<dd><p><strong>Prepared</strong></p></dd>'),
+    'classroom display preserves zero, escaped multivalues and prepared editor markup, but omits blank values'
+);
+
 
 $links = \Jlms\Component\Jlms\Administrator\Application\EditorialLinkSafety::secure(
     '<p><a href="https://example.invalid/public" rel="opener">Public</a>'
