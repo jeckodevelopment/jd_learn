@@ -46,7 +46,7 @@ if ($this->inspection && (int) $this->inspection['descendant_categories'] > 0) {
   <form action="<?= Route::_('index.php?option=com_jlms&task=categoryreassignment.reassign', false) ?>" method="post">
    <input type="hidden" name="category_id" value="<?= $categoryId ?>">
    <input type="hidden" name="review_token" value="<?= $this->escape($this->inspection['review_token']) ?>">
-  <?php endif; ?>
+        <?php endif; ?>
    <table class="table table-striped">
     <thead><tr><th scope="col"><?= Text::_('COM_JLMS_CATEGORY_REASSIGN_REFERENCE') ?></th>
       <th scope="col"><?= Text::_('COM_JLMS_CATEGORY_REASSIGN_COUNT') ?></th>
@@ -76,6 +76,6 @@ if ($this->inspection && (int) $this->inspection['descendant_categories'] > 0) {
    <button type="submit" class="btn btn-primary"><?= Text::_('COM_JLMS_CATEGORY_REASSIGN_SUBMIT') ?></button>
             <?= HTMLHelper::_('form.token') ?>
   </form>
-  <?php endif; ?>
+        <?php endif; ?>
  <?php endif; ?>
 </div>

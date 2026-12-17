@@ -1134,10 +1134,7 @@ catExpect(
         ->loadResult() === $moveChild,
     "SCR-02: direct reassignment never silently relocates courses from nested categories",
 );
-$assertNoDirectReassignment = static function (int $categoryId, int $nestedCount) use (
-    $reassignment,
-    $actor
-): void {
+$assertNoDirectReassignment = static function (int $categoryId, int $nestedCount) use ($reassignment, $actor): void {
     $review = $reassignment->inspect($actor, $categoryId);
     catExpect(
         array_sum($review['references']) === 0
