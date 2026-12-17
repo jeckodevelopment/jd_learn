@@ -12,7 +12,7 @@ use Joomla\CMS\User\User;
 
 final class ClassroomLogout
 {
-    /** Register only for a successfully opened classroom, not for direct guest requests. */
+    /** Register only for a successfully opened classroom or quiz, not for direct guest requests. */
     public static function register(SiteApplication $app, int $courseId): void
     {
         $currentReturn = base64_encode(Uri::getInstance()->toString());
@@ -32,7 +32,7 @@ final class ClassroomLogout
                 }
 
                 // Native mod_login returns an explicit menu link for a configured logout destination.
-                // Only replace the default value, i.e. the exact current classroom URL.
+                // Only replace the default value, i.e. the exact current protected page URL.
                 $destination ??= self::destination($app, $courseId);
                 $module->content = preg_replace_callback(
                     $returnInput,

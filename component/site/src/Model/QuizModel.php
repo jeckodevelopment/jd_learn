@@ -22,6 +22,7 @@ final class QuizModel extends ItemModel
                     (int) ($pk ?? $app->getInput()->getInt("id", 0)),
                     $app->getInput()->getInt("lesson_id", 0),
                     $app->getInput()->getInt("attempt_id", 0),
+                    forPage: true,
                 );
         } catch (\Throwable $error) {
             throw \Jlms\Component\Jlms\Administrator\Application\PublicLearningError::asException(

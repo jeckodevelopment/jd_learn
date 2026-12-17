@@ -82,8 +82,9 @@ $factory = $component->getMVCFactory();
 $learning = $component->getLearningService();
 $logoutMode = $argv[2] ?? '';
 if (in_array($logoutMode, ['logout-default', 'logout-configured', 'logout-restricted', 'logout-cleanup'], true)) {
+    $fixtureName = ($argv[3] ?? '') === 'quiz' ? 'quiz-attempts-fixture.json' : 'learning-fixture.json';
     $fixture = json_decode(
-        file_get_contents(dirname($root) . '/learning-fixture.json'),
+        file_get_contents(dirname($root) . '/' . $fixtureName),
         true,
         flags: JSON_THROW_ON_ERROR
     );

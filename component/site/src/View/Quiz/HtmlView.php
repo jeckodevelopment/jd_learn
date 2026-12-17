@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Site\View\Quiz;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+use Jlms\Component\Jlms\Site\Helper\ClassroomLogout;
 
 final class HtmlView extends BaseHtmlView
 {
@@ -14,6 +16,7 @@ final class HtmlView extends BaseHtmlView
     public function display($tpl = null)
     {
         $this->item = $this->get('Item');
+        ClassroomLogout::register(Factory::getApplication(), $this->item['course_id']);
         $doc = $this->getDocument();
         $doc->setTitle($this->item['title']);
         $doc->setMetaData('robots', 'noindex, nofollow');

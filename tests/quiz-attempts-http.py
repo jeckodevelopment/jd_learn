@@ -1,5 +1,6 @@
 """Real Joomla frontend identity, CSRF, ownership and mid-session group revocation."""
 from pathlib import Path
+from base64 import b64decode
 import runpy
 from html.parser import HTMLParser
 from urllib.request import build_opener,HTTPCookieProcessor
@@ -203,6 +204,42 @@ try:
  _,saved=request(student,endpoint('save'),payload);saved=json.loads(saved)['data'];expect(saved['attempt']['revision']==2,'HTTP save increments revision')
  request(student,endpoint('save'),{**payload,'mutation_id':str(uuid.uuid4())},expected=409)
  course_path='/index.php?option=com_jlms&view=course&id='+str(fixture['course_id'])
+ # #1847: use the real native module/logout while an answered quiz is open.
+ def logout_fixture(mode):
+  return json.loads(subprocess.check_output(
+   ['php', str(Path(__file__).with_name('joomla-learning.php')), str(root), mode, 'quiz']
+  ))
+ try:
+  for mode in ('logout-default', 'logout-configured', 'logout-restricted'):
+   settings = logout_fixture(mode)
+   probe = client()
+   login(probe, 'cilearnerhttp')
+   quiz_url, quiz_page = request(probe, path)
+   page = Page(quiz_page)
+   module = next(form for form in page.forms if form['id'] == f"login-form-{settings['module']}")
+   fields = module['fields']
+   expect(fields['task'] == 'user.logout', 'Quiz leaves session closure to native Joomla logout')
+   dest = b64decode(fields['return']).decode()
+   if mode == 'logout-configured':
+    expect(dest == f"index.php?Itemid={settings['home']}", 'An explicit Joomla quiz return stays configured')
+   elif mode == 'logout-restricted':
+    expect(dest == base + '/', 'A guest-hidden course uses the public Joomla root')
+   _, after_logout = request(probe, urljoin(urljoin(quiz_url, page.base or ''), module['action']), fields)
+   expect('id="jlms-quiz"' not in after_logout and 'PRIVATE_QUIZ_PROMPT_V1' not in after_logout,
+          'Native quiz logout reaches a public page, never the protected quiz')
+   if mode == 'logout-default':
+    expect(re.search(r'<article id="jlms-course"[^>]*data-course-id="' + str(fixture['course_id']) + '"',
+                     after_logout), 'Default quiz logout returns to the guest-visible sheet for this course')
+   request(probe, path, expected=401)
+   login(probe, 'cilearnerhttp')
+   state_args = urlencode({'enrollment_id': fixture['http_enrollment'], 'lesson_id': fixture['lesson_id']})
+   _, remaining = request(probe, endpoint('state') + '&' + state_args)
+   persisted = json.loads(remaining)['data']
+   expect(persisted['attempt'] == saved['attempt'] and 'course_id' not in persisted
+          and {str(q['id']): q['selected'] for q in persisted['questions']} == json.loads(payload['answers_json']),
+          'The same open attempt and saved answers survive logout without expanding the JSON shape')
+ finally:
+  logout_fixture('logout-cleanup')
  with closed_temporal_fixture('course'):
   _,ongoing_sheet=request(student,course_path)
   expect('id="jlms-course-resume"' in ongoing_sheet,
