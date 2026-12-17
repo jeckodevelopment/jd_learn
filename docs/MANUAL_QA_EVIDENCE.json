@@ -15959,6 +15959,101 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_AUT01_CORE_ACCEPTANCE.md#modifiche-non-salvate-perse-nella-navigazione-e-nel-riordino",
       "evidence_note": "Con link a Video e Actions → Move down nessuna conferma; Cancel mantiene l’ordine persistito, ma il titolo non salvato è perso. #1896."
+    },
+    {
+      "id": "QA-07469-TEACHER-EXPLICIT-MAILTO-URL",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Recapito esplicito mailto e isolamento dell’identità del docente",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_TEACHER_CONTACT_BANK_ROSTER_AND_OPTIONS.md#recapito-esplicito-del-docente",
+      "evidence_note": "Testo visibile ma href assente per mailto; HTTPS valido. Restrizioni lingua/accesso osservate, account non esposto. #1895."
+    },
+    {
+      "id": "QA-07469-BANK-NATIVE-DUPLICATE-REVISION-FILTER",
+      "requirement_ids": [
+        "QUI-02",
+        "SCR-13",
+        "CORE-20"
+      ],
+      "title": "Banca nativa: copia, filtro e protezione dello storico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_TEACHER_CONTACT_BANK_ROSTER_AND_OPTIONS.md#banca-domande-copia-filtri-e-storico",
+      "evidence_note": "Nuovo ID/versione, Delete disabilitato mentre In use, ripristino ripubblicato e tentativi invariati; filtro combinato trova solo #3."
+    },
+    {
+      "id": "QA-07469-COURSE-SCOPED-ROSTER-TOOLS-DASHBOARD",
+      "requirement_ids": [
+        "CORE-20",
+        "ACL-DET-01"
+      ],
+      "title": "Iscritti e dashboard nel perimetro di un solo corso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_TEACHER_CONTACT_BANK_ROSTER_AND_OPTIONS.md#iscritti-e-dashboard-con-perimetro-di-corso",
+      "evidence_note": "Corso #1 soltanto per l’azione; sei iscritti unici e filtri coerenti, controlli dashboard coerenti nel ruolo provato."
+    },
+    {
+      "id": "QA-07469-CATALOG-OPTIONS-IT-EN-PERSISTENCE",
+      "requirement_ids": [
+        "SCR-13",
+        "CORE-20"
+      ],
+      "title": "Opzioni catalogo native e persistenza IT/EN",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_TEACHER_CONTACT_BANK_ROSTER_AND_OPTIONS.md#opzioni-catalogo-in-italiano-e-inglese",
+      "evidence_note": "12→6 persiste dopo riapertura e cambio lingua; aiuti e default corrispondenti, 12 ripristinato."
+    },
+    {
+      "id": "QA-07469-INDEPENDENT-ESSENTIAL-AND-SCOPED-CSS",
+      "requirement_ids": [
+        "JOO-02",
+        "UI-27"
+      ],
+      "title": "Template indipendente con CSS essenziale e personalizzazione circoscritta",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_TEACHER_CONTACT_BANK_ROSTER_AND_OPTIONS.md#template-indipendente-e-contratto-css",
+      "evidence_note": "Undici superfici conservano H1 e ID, senza overflow desktop; tastiera 0→33% e 33% dopo ripristino. Variabili CSS visibili nelle sole radici attese, niente zoom reale."
     }
   ]
 }
