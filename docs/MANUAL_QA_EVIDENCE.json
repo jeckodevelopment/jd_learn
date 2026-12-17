@@ -17036,6 +17036,155 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_ACCESS_AND_VALIDATION.md#accesso-amministrativo-e-materiali-in-italiano",
       "evidence_note": "Istruzioni visibili, ma campi file e anteprima senza associazione programmatica osservata; #1921. Nessuno screen reader reale certificato."
+    },
+    {
+      "id": "QA-07469-9K-BANK",
+      "requirement_ids": [
+        "QUI-02"
+      ],
+      "title": "Revisione pubblicata selezionabile",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_QUIZ_CERTIFICATE_TEMPLATE.md#banca-domande-e-conferma-di-pubblicazione",
+      "evidence_note": "v1 sospesa assente dal selettore; v2 pubblicata selezionabile e assegnata al quiz V4."
+    },
+    {
+      "id": "QA-07469-9K-BANK-LABEL",
+      "requirement_ids": [
+        "QUI-02"
+      ],
+      "title": "Tipo domanda non tradotto",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_QUIZ_CERTIFICATE_TEMPLATE.md#banca-domande-e-conferma-di-pubblicazione",
+      "evidence_note": "Nella lista IT il tipo è single · v2; #1924."
+    },
+    {
+      "id": "QA-07469-9K-PUBLISH-PLURAL",
+      "requirement_ids": [
+        "AUT-03"
+      ],
+      "title": "Avviso pubblicazione al singolare",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_QUIZ_CERTIFICATE_TEMPLATE.md#banca-domande-e-conferma-di-pubblicazione",
+      "evidence_note": "Pubblicazione V4 confermata con assegnazioni precedenti conservate; singolare errato in EN e IT, #1923."
+    },
+    {
+      "id": "QA-07469-9K-SCHED-QUIZ",
+      "requirement_ids": [
+        "CORE-19",
+        "QUI-05",
+        "QUI-07"
+      ],
+      "title": "Scadenza manuale del tentativo salvato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_QUIZ_CERTIFICATE_TEMPLATE.md#timer-e-scheduler-manuale",
+      "evidence_note": "Prima della scadenza Open; dopo la scadenza il task chiude Expired 1/1 dalla risposta già salvata, ripetizione invariata 1/3. Nessun cron o invio."
+    },
+    {
+      "id": "QA-07469-9K-VIDEO-ACL",
+      "requirement_ids": [
+        "ACL-DET-02"
+      ],
+      "title": "Editor video delegato senza Options",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_QUIZ_CERTIFICATE_TEMPLATE.md#editor-video-e-separazione-dei-permessi",
+      "evidence_note": "Editor e diagnostica limitata accessibili con provider disabilitati; Options assente e 403 sulla pagina nativa, permesso ripristinato."
+    },
+    {
+      "id": "QA-07469-9K-CERT-RENAME",
+      "requirement_ids": [
+        "CERT-01",
+        "CERT-08",
+        "EDGE-01"
+      ],
+      "title": "Attestato storico dopo rinomina",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_QUIZ_CERTIFICATE_TEMPLATE.md#attestato-storico-dopo-rinomina",
+      "evidence_note": "Titolo accentato, codice e PDF a una pagina invariati dopo rinomina e disabilitazione emissione; non provata nuova emissione."
+    },
+    {
+      "id": "QA-07469-9K-TEMPLATE",
+      "requirement_ids": [
+        "JOO-02",
+        "UI-27"
+      ],
+      "title": "30 combinazioni di vista e larghezza",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_QUIZ_CERTIFICATE_TEMPLATE.md#template-indipendente-e-tastiera",
+      "evidence_note": "Sei viste e cinque larghezze CSS senza overflow, un H1; programma aula da tastiera e Cassiopeia ripristinato. Nessuno zoom/dispositivo reale o lettore di schermo."
+    },
+    {
+      "id": "QA-07469-9K-PREF-KEYBOARD",
+      "requirement_ids": [
+        "UI-16"
+      ],
+      "title": "Preferenze senza invio da tastiera",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_QUIZ_CERTIFICATE_TEMPLATE.md#template-indipendente-e-tastiera",
+      "evidence_note": "Spazio alterna due volte la casella, lasciata vuota; nessun submit, conferma o revoca."
     }
   ]
 }
