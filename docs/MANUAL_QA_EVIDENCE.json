@@ -14448,6 +14448,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_QUIZ_PERSISTENCE.md#stu-03-ripresa-dopo-nuova-autenticazione",
       "evidence_note": "Discente sintetico, V1 con testo e quiz obbligatori: 0→50%; risposta confermata dal server, mantenuta dopo nuova autenticazione nello stesso browser. Esito 1/1, corso 100%. Logout da quiz termina la sessione ma torna al quiz con 401 (#1847); rientro manuale dalla home. Rete offline, retry e altro dispositivo non collaudati; STU-03 resta parziale."
+    },
+    {
+      "id": "QA-CORE-07469-LESSON-FIELD-V2-OLD-NEW",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Campo nativo di lezione visibile solo nel nuovo snapshot didattico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50001132000/artifacts/17092011303",
+        "pr": 1845,
+        "commit": "a0e1c54e4ab8b279a4637add3fa12a6d5f5a0e4e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_QUIZ_PERSISTENCE.md#core-10-campo-nativo-di-lezione-e-versioni",
+      "evidence_note": "Campo testuale Published, accesso Registered, contesto com_jlms.lesson. Pubblicazione V2 con una sola lezione modificata; discente iscritto su V1 conserva 100% e non vede il nuovo valore, nuovo discente su V2 lo vede al primo accesso (0%). Non provati lingue, deleghe o casi negativi di accesso; CORE-10 resta parziale."
     }
   ]
 }
