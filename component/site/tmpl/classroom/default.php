@@ -189,7 +189,28 @@ foreach ($item['outline'] as $entry) {
   </div>
   <?php else : ?>
   <div id="jlms-lesson-body"><?= $selected->body /* HTML cleaned by the server-side core InputFilter. */ ?></div>
-      <?= $this->loadTemplate('fields') ?>
+      <?php
+        $visibleFields = [];
+        foreach ($selected->custom_fields ?? [] as $field) {
+            $field['values'] = array_filter(
+                $field['values'],
+                static fn(string $value): bool => trim($value) !== ''
+            );
+            if ($field['values'] !== []) {
+                $visibleFields[] = $field;
+            }
+        }
+        ?>
+      <?php if ($visibleFields !== []) : ?>
+  <dl id="jlms-lesson-custom-fields" class="jlms-custom-fields">
+            <?php foreach ($visibleFields as $field) : ?>
+   <dt><?= $this->escape($field['label']) ?></dt>
+   <dd><?= ($field['type'] ?? '') === 'editor'
+       ? implode('', $field['values'])
+       : $this->escape(implode(', ', $field['values'])) ?></dd>
+            <?php endforeach; ?>
+  </dl>
+      <?php endif; ?>
       <?php if ($selected->kind === 'video') : ?>
   <section id="jlms-video-region" aria-labelledby="jlms-lesson-title">
             <?php if (!empty($item['video_alternative'])) : ?>
