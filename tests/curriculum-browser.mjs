@@ -3,6 +3,7 @@ import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {verifyFrontendVisual} from './frontend-visual-browser.mjs';
+import {verifyRepeatableHelp} from './repeatable-help-browser.mjs';
 import {verifyPrivacyBrowser} from './sec-p4-browser.mjs';
 const {chromium} = await import(process.env.JLMS_PLAYWRIGHT_MODULE || 'playwright');
 const script = await readFile(new URL('../component/media/js/curriculum.js', import.meta.url), 'utf8');
@@ -190,5 +191,6 @@ try {
  } finally {await captionsPage.close();}
  await verifyFrontendVisual(browser);
  await verifyPrivacyBrowser(browser);
+ await verifyRepeatableHelp(browser);
  console.log(JSON.stringify({curriculum_browser_checks:checks,status:'passed',scope:'controlled desktop/mobile viewport fixture; not Joomla visual acceptance'}));
 } finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}
