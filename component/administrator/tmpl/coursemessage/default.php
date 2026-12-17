@@ -18,7 +18,9 @@ $selected = $preview['enrollment_ids'] ?? array_map(static fn($row)=>(int)$row->
 $mutation = $preview['mutation_id'] ?? '';
 ?>
 <section id="jlms-course-communication">
- <h1><?= Text::_('COM_JLMS_COMMUNICATION_TITLE') ?>: <?= $this->escape($this->item['course']->title) ?></h1>
+ <?php if (Factory::getApplication()->isClient('administrator')) : ?>
+  <h1><?= Text::_('COM_JLMS_COMMUNICATION_TITLE') ?>: <?= $this->escape($this->item['course']->title) ?></h1>
+ <?php endif; ?>
  <p class="alert alert-info"><?= Text::_('COM_JLMS_COMMUNICATION_POLICY') ?></p>
  <form class="mb-3" method="post" action="<?= Route::_('index.php?option=com_jlms&task=coursemessage.preview') ?>">
   <input type="hidden" name="jform[course_id]" value="<?= (int)$this->item['course']->id ?>">
