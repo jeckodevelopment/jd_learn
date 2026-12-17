@@ -22,3 +22,15 @@ Riscontro supplementare sulla regressione; nessuna variazione al precedente stat
 - Outbox invariata: gli stessi cinque eventi precedenti per indirizzi sintetici, **Pending** con zero tentativi; task di invio disabilitato, ultima esecuzione **Never**. Nessun nuovo accodamento o invio nei due ricollaudi.
 
 Riscontro supplementare: STU-03 resta parziale; non provati rete offline, un altro dispositivo o altri flussi. Nessuna nuova accettazione.
+
+## CORE-10: permesso nativo sul singolo campo docente
+
+[Artefatto CI #1861](https://github.com/jeckodevelopment/jd_learn/actions/runs/50052798468/artifacts/17116905551), SHA-256 del pacchetto `c8c6d19c5c19b6d282c79a741c97e8f36c6c75d48feaa5fb2ae89c38ac7e2c8b`. Installazione nativa riuscita; ricollaudo [#1849](https://github.com/jeckodevelopment/jd_learn/issues/1849).
+
+- Nei tre campi già salvati (corso, lezione e URL del docente) la scheda **Permissions** espone solo l’azione nativa **Edit Custom Field Value**. Per il gruppo sintetico proprietario, **Inherited** e riscontro calcolato **Not Allowed**.
+- Con il solo **Edit Own** a livello di componente, il proprietario apre il modulo frontend del proprio profilo, ma il campo URL e il campo testuale accanto restano disabilitati.
+- Impostato **Allowed** soltanto sul campo URL: il proprietario può modificarlo, mentre il campo testuale rimane disabilitato. Salvato un URL sintetico di prova e vista la modifica pubblica; poi ripristinato il valore originale. L’altro campo non cambia.
+- Ripristinati prima **Edit Custom Field Value: Inherited** sul campo, poi **Edit Own: Inherited** sul componente. Nella stessa sessione non compare più **Edit profile**; valore originale e campo testuale preservati.
+- A fine prova gli utenti sintetici sono stati disabilitati. I cinque eventi storici in attesa restano a zero tentativi, nessuna consegna.
+
+CORE-10 resta **Parziale**: nessun valore di corso o lezione modificato e nessuna generalizzazione ad altri ruoli, tipi di campo o gruppi di campi (questi ultimi tracciati separatamente in [#1862](https://github.com/jeckodevelopment/jd_learn/issues/1862)).

@@ -14793,6 +14793,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_LEARNER_HISTORY_AND_LOGOUT.md#stu-03-logout-nativo-e-ripresa-del-quiz",
       "evidence_note": "Logout dal quiz con Login Form nativo senza destinazione: ritorno alla scheda pubblica con conferma, senza 401. Al successivo login il tentativo resta Open con risposta salvata e 1/3 usato, senza consegna. Destinazione esplicita sul percorso pubblico rispettata; configurazione riportata al valore vuoto originale. Nessuna prova offline o su altro dispositivo."
+    },
+    {
+      "id": "QA-CORE-07469-NATIVE-TEACHER-URL-PERMISSION-RETEST",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Permesso Joomla del singolo campo docente: delega e revoca",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50052798468/artifacts/17116905551",
+        "pr": 1861,
+        "commit": "5c4a09fb8991f7985a6eb7af474d1c268b4b6454"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_LEARNER_HISTORY_AND_LOGOUT.md#core-10-permesso-nativo-sul-singolo-campo-docente",
+      "evidence_note": "Schede Permessi dei campi salvati di corso, lezione e docente con sola azione nativa Edit Custom Field Value. Con Edit Own il proprietario apre il profilo ma non modifica due campi; Allow solo sul campo URL abilita solo quello. Valore di prova visibile, originale ripristinato, campo fratello invariato. Revocati prima il permesso campo e poi Edit Own; link modifica assente nella stessa sessione. Nessuna scrittura di campi corso/lezione; gruppi campi #1862 distinti."
     }
   ]
 }
