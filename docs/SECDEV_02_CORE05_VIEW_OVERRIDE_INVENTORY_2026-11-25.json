@@ -21,6 +21,10 @@
         "layout": "default.php"
       },
       {
+        "view": "coursemessage",
+        "layout": "default.php"
+      },
+      {
         "view": "courses",
         "layout": "default.php"
       },
