@@ -16054,6 +16054,65 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_TEACHER_CONTACT_BANK_ROSTER_AND_OPTIONS.md#template-indipendente-e-contratto-css",
       "evidence_note": "Undici superfici conservano H1 e ID, senza overflow desktop; tastiera 0→33% e 33% dopo ripristino. Variabili CSS visibili nelle sole radici attese, niente zoom reale."
+    },
+    {
+      "id": "QA-07469-VIMEO-OFFICIAL-SDK-UNAVAILABLE",
+      "requirement_ids": [
+        "VID-02",
+        "PVD-02",
+        "PVD-05"
+      ],
+      "title": "Vimeo riconosciuto dal SDK ma Play indisponibile",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_VIMEO_CONSULTATION_AND_TIMED_ACCESS.md#vimeo-riconosciuto-senza-riproduzione",
+      "evidence_note": "62 s, iframe e lingue disponibili; Play e retry falliscono, controllo umano sulla pagina diretta non risolto, causa non assegnata. #1898."
+    },
+    {
+      "id": "QA-07469-FRESH-CONSULTATION-FIRST-PUBLISH",
+      "requirement_ids": [
+        "AUT-01",
+        "LES-01"
+      ],
+      "title": "Prima pubblicazione in sola consultazione su corso nuovo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_VIMEO_CONSULTATION_AND_TIMED_ACCESS.md#nuova-prima-pubblicazione-in-sola-consultazione",
+      "evidence_note": "Due testi facoltativi senza prerequisiti, prima V1 pubblicata, accesso in sola lettura con iscrizione effettiva. #1763 non riprodotta, resta aperta."
+    },
+    {
+      "id": "QA-07469-TIMED-QUIZ-ACCESS-SUSPEND-REACTIVATE",
+      "requirement_ids": [
+        "QUI-02",
+        "STA-03",
+        "EDGE-08"
+      ],
+      "title": "Sospensione e ripristino prima della scadenza del quiz",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_VIMEO_CONSULTATION_AND_TIMED_ACCESS.md#sospensione-e-ripristino-durante-il-quiz-a-tempo",
+      "evidence_note": "Anteprima obsoleta respinta con messaggio generico (#1899); sospensione blocca scrittura. Ripristino conserva risposta/scadenza, una riga Expired 1/1 e 66%."
     }
   ]
 }
