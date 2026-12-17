@@ -36,6 +36,12 @@ if ($mode === 'enable') {
     // Change only the disposable historical record's status, never its completion or dates.
     $q = $db->prepare('UPDATE joomla_jlms_enrollments SET status=? WHERE id=? AND user_id=?');
     $q->execute([$mode === 'history_migrated' ? 'migrated' : 'active', $f['completed'], $f['owner']]);
+} elseif ($mode === 'communication_counts') {
+    echo json_encode([
+        'jobs' => (int) $db->query("SELECT COUNT(*) FROM joomla_jlms_jobs WHERE kind='course_communication'")
+            ->fetchColumn(),
+        'outbox' => (int) $db->query('SELECT COUNT(*) FROM joomla_jlms_mail_queue')->fetchColumn(),
+    ], JSON_THROW_ON_ERROR);
 } elseif (in_array($mode, ['enrollment_suspended', 'enrollment_reactivated'], true)) {
     // Change only the disposable second learner fixture; its identity and progress stay the same.
     $q = $db->prepare('UPDATE joomla_jlms_enrollments SET status=? WHERE id=? AND user_id=?');

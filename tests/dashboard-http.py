@@ -313,6 +313,37 @@ try:
    _, preview_message, _ = request(teacher, urljoin(compose_url, form['action']), dry_fields)
    expect('jlms-message-preview' in Page(preview_message).ids and 'CI dry preview' in preview_message,
           'MAIL-07: delegated draft renders one dry preview; no send or queue action invoked')
+   # Keep a real preview in the same session, then post a stale two-person selection.
+   # The refusal must clear automatic actions, not choose different recipients for the operator.
+   counts_before = json.loads(fixture('communication_counts'))
+   fixture('enrollment_suspended')
+   try:
+    stale_fields = list((dry_fields | {'jform[template][subject]': 'CI recover this draft',
+      'jform[template][htmlbody]': '<p>Draft content to preserve.</p>'}).items())
+    stale_fields.append(('jform[enrollment_ids][]', str(f['other_enrollment'])))
+    recovery_url, recovered, _ = request(teacher, urljoin(compose_url, form['action']), stale_fields)
+    recovery = Page(recovered)
+    expect('Select the recipients again and create a new preview' in recovered
+           and 'CI recover this draft' in recovered and 'Draft content to preserve.' in recovered,
+           'stale preview returns to the composer and preserves the sanitized draft')
+    expect('jlms-course-communication' in recovery.ids and 'jlms-message-preview' not in recovery.ids
+           and 'jlms-communication-confirm' not in recovery.ids,
+           'stale preview cannot be confirmed or sent')
+    checkboxes = re.findall(r'<input\b[^>]*name="jform\[enrollment_ids\]\[\]"[^>]*>', recovered, re.S)
+    values = {int(re.search(r'value="([0-9]+)"', checkbox)[1]) for checkbox in checkboxes}
+    expect(f['active'] in values and f['other_enrollment'] not in values
+           and all(not re.search(r'\bchecked\b', checkbox) for checkbox in checkboxes),
+           'composer refreshes its recipient list without silently selecting anyone')
+    compose_again = next(x for x in recovery.forms if 'jform[course_id]' in x['fields'])
+    retry = compose_again['fields'] | {'jform[template][subject]': 'CI recover this draft',
+      'jform[template][htmlbody]': '<p>Draft content to preserve.</p>', 'jform[enrollment_ids][]': str(f['active'])}
+    _, refreshed_preview, _ = request(teacher, urljoin(recovery_url, compose_again['action']), retry)
+    expect('jlms-message-preview' in Page(refreshed_preview).ids,
+           'an explicit new choice makes a preview, but does not confirm it')
+    expect(json.loads(fixture('communication_counts')) == counts_before,
+           'recovery and fresh preview both leave communication jobs and outbox unchanged')
+   finally:
+    fixture('enrollment_reactivated')
   _, student_page, _ = request(student, course_url)
   expect(not any(a.get('id') == 'jlms-course-message-learners' for a in Page(student_page).links),
          'MAIL-07: ordinary course visitor is not shown a teacher action')
