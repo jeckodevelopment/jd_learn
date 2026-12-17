@@ -140,6 +140,17 @@
       "dependencies": [
         "table.columns"
       ]
+    },
+    {
+      "name": "com_jlms.repeatableHelp",
+      "type": "script",
+      "uri": "com_jlms/repeatable-help.js",
+      "attributes": {
+        "type": "module"
+      },
+      "dependencies": [
+        "webcomponent.field-subform"
+      ]
     }
   ]
 }

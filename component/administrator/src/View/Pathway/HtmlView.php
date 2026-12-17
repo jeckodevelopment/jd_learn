@@ -36,6 +36,9 @@ final class HtmlView extends BaseHtmlView
         if (!$this->form) {
             throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
         }
+        $assets = $this->getDocument()->getWebAssetManager();
+        $assets->getRegistry()->addExtensionRegistryFile('com_jlms');
+        $assets->useScript('com_jlms.repeatableHelp');
         $checkedOut = (int) ($this->item->checked_out ?? 0);
         $this->readOnly = $id > 0 && $checkedOut > 0 && $checkedOut !== (int) $actor->id;
         if (!$actor->authorise('core.edit.state', $scope)) {

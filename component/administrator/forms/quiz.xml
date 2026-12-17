@@ -19,7 +19,7 @@
  <field name="shuffle_questions" description="COM_JLMS_DOC06_QUIZ_SHUFFLE_QUESTIONS" type="checkbox" label="COM_JLMS_QUIZ_SHUFFLE_QUESTIONS" default="0" value="1" filter="integer" />
  <field name="shuffle_options" description="COM_JLMS_DOC06_QUIZ_SHUFFLE_OPTIONS" type="checkbox" label="COM_JLMS_QUIZ_SHUFFLE_OPTIONS" default="0" value="1" filter="integer" />
  <field name="feedback_policy" description="COM_JLMS_DOC06_QUIZ_FEEDBACK_POLICY" type="list" label="COM_JLMS_QUIZ_FEEDBACK" default="pass_or_exhausted" filter="cmd"><option value="pass_or_exhausted">COM_JLMS_QUIZ_FEEDBACK_DEFAULT</option><option value="never">COM_JLMS_QUIZ_FEEDBACK_NEVER</option><option value="after_submit">COM_JLMS_QUIZ_FEEDBACK_PRACTICE</option></field>
- <field name="questions" type="subform" label="COM_JLMS_QUIZ_POOL" description="COM_JLMS_QUIZ_POOL_DESC" multiple="true" min="1" max="200" layout="joomla.form.field.subform.repeatable-table" filter="Subform" validate="Subform"><form addfieldprefix="Jlms\Component\Jlms\Administrator\Field">
+ <field name="questions" type="subform" class="jlms-repeatable-help" label="COM_JLMS_QUIZ_POOL" description="COM_JLMS_QUIZ_POOL_DESC" multiple="true" min="1" max="200" layout="joomla.form.field.subform.repeatable-table" filter="Subform" validate="Subform"><form addfieldprefix="Jlms\Component\Jlms\Administrator\Field">
   <field name="revision_id" description="COM_JLMS_DOC06_QUIZ_REVISION_ID" type="questionrevision" label="COM_JLMS_QUESTION_REVISION_ID" min="1" required="true" filter="string" />
   <field name="points" description="COM_JLMS_DOC06_QUIZ_POINTS" type="number" label="COM_JLMS_QUESTION_POINTS" min="1" max="10000" default="1" required="true" filter="string" />
  </form></field>
