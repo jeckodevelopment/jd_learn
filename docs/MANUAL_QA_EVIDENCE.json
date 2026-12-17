@@ -14466,6 +14466,79 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_QUIZ_PERSISTENCE.md#core-10-campo-nativo-di-lezione-e-versioni",
       "evidence_note": "Campo testuale Published, accesso Registered, contesto com_jlms.lesson. Pubblicazione V2 con una sola lezione modificata; discente iscritto su V1 conserva 100% e non vede il nuovo valore, nuovo discente su V2 lo vede al primo accesso (0%). Campo testuale pubblico di corso visibile a Registered e ospite senza esporre il valore della lezione V2; campo testuale pubblico e biografia visibili all’ospite nel profilo docente. Con lingue contenuto Joomla attive, campi All visibili in EN/IT e it-IT solo in IT per corso, docente e lezione V3; progressi invariati. Non provati azioni delegate, altri tipi o casi negativi di accesso; CORE-10 resta parziale."
+    },
+    {
+      "id": "QA-CORE-07469-TEACHER-OWNER-FIELD-ACL",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Campo docente: visibilità e permesso di modifica del proprietario",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50001132000/artifacts/17092011303",
+        "pr": 1845,
+        "commit": "a0e1c54e4ab8b279a4637add3fa12a6d5f5a0e4e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_EDITORIAL_FOLLOWUP.md#core-10-campi-docente-e-permessi",
+      "evidence_note": "AC-122: lingua, gruppo, profilo e visibilità dei campi verificati sul campione. AC-123: il proprietario salva la biografia ma il valore del campo nativo resta disabilitato; la revoca di Modifica elementi propri rimuove il collegamento. Scheda Permessi senza azioni nei tre contesti JD Learn, confronto con campo Joomla Articoli non salvato; #1849. Nessuna estensione dell’accettazione."
+    },
+    {
+      "id": "QA-MAIL-07469-DELEGATED-COURSE-PREVIEW",
+      "requirement_ids": [
+        "MAIL-07"
+      ],
+      "title": "Docente assegnato: anteprima senza invio",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_EDITORIAL_FOLLOWUP.md#mail-07-anteprima-comunicazione",
+      "evidence_note": "Docente con solo Gestione iscrizioni sul corso assegnato: tre iscritti attivi sintetici, anteprima di un destinatario, nessun invio o riga com_jlms.course.message. La revoca rimuove il collegamento dopo la ricarica. Lo stesso docente senza assegnazione non vede l’azione sul secondo corso anche con permesso; sospensione e ripubblicazione del profilo rimuovono e ripristinano l’azione sul corso assegnato. Ripristinati entrambi i permessi ereditati. Nessun invio o accodamento nella prova supplementare. Altri eventi sintetici precedenti in attesa con zero tentativi; SMTP, spedizione e matrice completa non esercitati."
+    },
+    {
+      "id": "QA-AUT-07469-V4-DRAFT-DRAG-COPY-MOVE",
+      "requirement_ids": [
+        "AUT-01",
+        "SCR-13"
+      ],
+      "title": "Riordino, copia e spostamento nella sola bozza V4",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_EDITORIAL_FOLLOWUP.md#aut-01-e-scr-13-ordinamento-e-copia-nella-bozza",
+      "evidence_note": "Riordino con trascinamento e ripristino da azioni native verificati; duplicazione e spostamento del solo testo sintetico mantengono origine e campo Registered. Discente V3 invariato a 0%; V4 non pubblicata. Nessuna prova senza JavaScript, matrice ruoli o accettazione aggiuntiva."
+    },
+    {
+      "id": "QA-AUT-07469-CONSULTATION-FIRST-PUBLISH-RETEST",
+      "requirement_ids": [
+        "AUT-03"
+      ],
+      "title": "Sola consultazione: preflight e prima pubblicazione V1",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_EDITORIAL_FOLLOWUP.md#aut-03-prima-pubblicazione-in-sola-consultazione",
+      "evidence_note": "Corso nuovo: due testi facoltativi salvati, prerequisito iniziale segnalato e rimosso; preflight verde, prima V1 pubblicata e lettura dei due testi senza comando di completamento o progresso. Nessuna nuova riga outbox dopo disattivazione delle opzioni operative. #1763 non riprodotta, resta aperta."
     }
   ]
 }
