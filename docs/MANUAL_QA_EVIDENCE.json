@@ -17295,6 +17295,120 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_PATHWAY_TEACHER_MAIL.md#template-email-italiano-e-reinstallazione",
       "evidence_note": "Oggetto, testo e HTML personalizzati identici dopo stesso ZIP. Valori originali ripristinati, Outbox a zero e consegna disattivata."
+    },
+    {
+      "id": "QA-07469-9K-LINKED-REPLACEMENT",
+      "requirement_ids": [
+        "MAT-02",
+        "MAT-06",
+        "AUT-03"
+      ],
+      "title": "Sostituzione indipendente del materiale collegato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_MATERIAL_REVIEW_PREVIEW.md#collegamento-e-sostituzione-indipendente",
+      "evidence_note": "V5: il TXT sostituisce il file del corso mantenendo ID #5; #7 mantiene PDF originale. Conferma conserva iscrizioni V1–V4, senza migrare."
+    },
+    {
+      "id": "QA-07469-9K-DUP-LINK-RECOVERY",
+      "requirement_ids": [
+        "MAT-02"
+      ],
+      "title": "Recupero ordinario da collegamento duplicato",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_MATERIAL_REVIEW_PREVIEW.md#collegamento-e-sostituzione-indipendente",
+      "evidence_note": "Duplicato rifiutato senza nuova riga; pagina separata 409, #1927."
+    },
+    {
+      "id": "QA-07469-9K-LINKED-PRIVATE-DOWNLOAD",
+      "requirement_ids": [
+        "MAT-04",
+        "MAT-05",
+        "MAT-07"
+      ],
+      "title": "Download distinti e revoca con lezione Documento facoltativa",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_MATERIAL_REVIEW_PREVIEW.md#collegamento-e-sostituzione-indipendente",
+      "evidence_note": "V5 download TXT del corso e PDF lezione con hash originali; progresso 0%. Blocco account sintetico: vecchio link PDF 401 senza file."
+    },
+    {
+      "id": "QA-07469-9K-STALE-PUBLICATION",
+      "requirement_ids": [
+        "AUT-03"
+      ],
+      "title": "Revisione di pubblicazione obsoleta",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_MATERIAL_REVIEW_PREVIEW.md#conferma-di-pubblicazione-obsoleta",
+      "evidence_note": "Dopo un salvataggio in altra scheda, il normale invio della revisione obsoleta non pubblica la V7, non sovrascrive il titolo e lascia invariati contenuto e progresso V6."
+    },
+    {
+      "id": "QA-07469-9K-PREVIEW-STALE-RECOVERY",
+      "requirement_ids": [
+        "MAIL-06",
+        "MAIL-07",
+        "MAIL-08"
+      ],
+      "title": "Anteprima con destinatari aggiornati",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_MATERIAL_REVIEW_PREVIEW.md#anteprima-e-selezione-obsoleta-dei-destinatari",
+      "evidence_note": "Due attivi, segnaposto espanso e nessun indirizzo; dopo sospensione avviso contestuale, bozza conservata, selezione vuota e una sola nuova selezione. Outbox 0, nessuna consegna."
+    },
+    {
+      "id": "QA-07469-9K-PREVIEW-SINGULAR",
+      "requirement_ids": [
+        "MAIL-07"
+      ],
+      "title": "Dicitura anteprima con un destinatario",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_MATERIAL_REVIEW_PREVIEW.md#anteprima-e-selezione-obsoleta-dei-destinatari",
+      "evidence_note": "Nuova selezione singola corretta nel conteggio, dicitura già documentata in #1909."
     }
   ]
 }
