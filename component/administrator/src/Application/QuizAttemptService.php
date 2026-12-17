@@ -628,7 +628,8 @@ final class QuizAttemptService
         int $lesson,
         int $attempt = 0,
         bool $compact = false,
-        bool $settle = false
+        bool $settle = false,
+        bool $forPage = false
     ): array {
         return $this->transaction(function () use (
             $identity,
@@ -637,7 +638,8 @@ final class QuizAttemptService
             $lesson,
             $attempt,
             $compact,
-            $settle
+            $settle,
+            $forPage
 ): array {
             [, $e,$l,$quiz] = $this->context($identity, $language, $enrollment, $lesson);
             $quizId = (int)$quiz->id;
@@ -663,7 +665,12 @@ final class QuizAttemptService
             if ($a) {
                 $this->assertOpenAttemptWindow($identity, $language, $a, $e, $l, ($this->clock)());
             }
-            return $this->dto($a, $e, $l, $quiz, $identity, $language, !$compact);
+            $state = $this->dto($a, $e, $l, $quiz, $identity, $language, !$compact);
+            if ($forPage) {
+                // The native quiz view uses the course of the authorised enrolment for its logout return.
+                $state['course_id'] = (int) $e->course_id;
+            }
+            return $state;
         });
     }
     private function dto(
