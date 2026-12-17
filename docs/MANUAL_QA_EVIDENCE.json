@@ -14501,7 +14501,7 @@
         "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_EDITORIAL_FOLLOWUP.md#mail-07-anteprima-comunicazione",
-      "evidence_note": "Docente con solo Gestione iscrizioni sul corso assegnato: tre iscritti attivi sintetici, anteprima di un destinatario, nessun invio o riga com_jlms.course.message. La revoca rimuove il collegamento dopo la ricarica. Altri eventi sintetici precedenti in attesa con zero tentativi; SMTP, spedizione e matrice completa non esercitati."
+      "evidence_note": "Docente con solo Gestione iscrizioni sul corso assegnato: tre iscritti attivi sintetici, anteprima di un destinatario, nessun invio o riga com_jlms.course.message. La revoca rimuove il collegamento dopo la ricarica. Lo stesso docente senza assegnazione non vede l’azione sul secondo corso anche con permesso; sospensione e ripubblicazione del profilo rimuovono e ripristinano l’azione sul corso assegnato. Ripristinati entrambi i permessi ereditati. Nessun invio o accodamento nella prova supplementare. Altri eventi sintetici precedenti in attesa con zero tentativi; SMTP, spedizione e matrice completa non esercitati."
     },
     {
       "id": "QA-AUT-07469-V4-DRAFT-DRAG-COPY-MOVE",
