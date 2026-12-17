@@ -15905,13 +15905,13 @@
       "evidence_note": "Flusso editoriale seguito fino a V1; attestato singolo pending, non ereditato dalla seconda copia. Nessun PDF pronto, anteprima recupero zero, nessun job."
     },
     {
-      "id": "QA-07469-AUT01-CORE-FULL",
+      "id": "QA-07469-AUT01-CORE-FOLLOWUP",
       "requirement_ids": [
         "AUT-01"
       ],
-      "title": "Accettazione editor e programma core AUT-01",
+      "title": "Riscontri supplementari sull’editor AUT-01",
       "result": "passed",
-      "scope": "full",
+      "scope": "partial",
       "tested_at": "2026-12-17",
       "build": {
         "version": "0.74.69-dev",
@@ -15919,7 +15919,7 @@
         "pr": 1878,
         "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
       },
-      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_AUT01_CORE_ACCEPTANCE.md#copertura-delle-sei-voci-aut-01",
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_AUT01_CORE_ACCEPTANCE.md#evidenze-per-le-sei-voci-aut-01",
       "evidence_note": "Coperti sei criteri con evidenza cumulativa: editor pubblicato, programma e versioni, tre modalità di riordino e conflitto, duplicazione senza ereditarietà, workflow nativi/ACL, errore recuperabile senza scrittura parziale."
     },
     {
@@ -15940,6 +15940,25 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_AUT01_CORE_ACCEPTANCE.md#elenchi-docenti-e-percorsi-senza-cambio-di-stato",
       "evidence_note": "Operatore crea il proprio docente Unpublished, filtra per autore, segue associazioni e modifica una presentazione senza cambiare stato o relazione."
+    },
+    {
+      "id": "QA-07469-CURRICULUM-DIRTY-NAVIGATION-LOST",
+      "requirement_ids": [
+        "AUT-01",
+        "SCR-13"
+      ],
+      "title": "Perdita dell’input non salvato nel cambio lezione e nel riordino",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_AUT01_CORE_ACCEPTANCE.md#modifiche-non-salvate-perse-nella-navigazione-e-nel-riordino",
+      "evidence_note": "Con link a Video e Actions → Move down nessuna conferma; Cancel mantiene l’ordine persistito, ma il titolo non salvato è perso. #1896."
     }
   ]
 }
