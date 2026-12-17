@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "description": "Registro delle verifiche manuali Joomla puntuali; un caso superato non implica accettazione dell'intero requisito.",
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-17",
   "cases": [
     {
       "id": "QA-CERT-EXISTING-PDF-001",
@@ -14430,6 +14430,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_LATE_MATERIALS_AND_TRANSPORT.md#ricollaudi-delle-correzioni-in-bozza",
       "evidence_note": "TXT 1.620.000 B sopra 1 MiB: nessun nuovo file, titolo e descrizione conservati, invito a riselezionare. TXT valido da 53 B: da una a due righe, un solo nuovo allegato. Non è verifica del rifiuto a monte dell’hosting."
+    },
+    {
+      "id": "QA-STU-07469-QUIZ-REAUTH-SAME-BROWSER",
+      "requirement_ids": [
+        "STU-03"
+      ],
+      "title": "Progressi e risposta quiz conservati dopo nuova autenticazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50001132000/artifacts/17092011303",
+        "pr": 1845,
+        "commit": "a0e1c54e4ab8b279a4637add3fa12a6d5f5a0e4e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_QUIZ_PERSISTENCE.md#stu-03-ripresa-dopo-nuova-autenticazione",
+      "evidence_note": "Discente sintetico, V1 con testo e quiz obbligatori: 0→50%; risposta confermata dal server, mantenuta dopo nuova autenticazione nello stesso browser. Esito 1/1, corso 100%. Logout da quiz termina la sessione ma torna al quiz con 401 (#1847); rientro manuale dalla home. Rete offline, retry e altro dispositivo non collaudati; STU-03 resta parziale."
     }
   ]
 }
