@@ -22,6 +22,45 @@ use Jlms\Contracts\Video\AbstractFoundationProvider;
 
 $passed = 0;
 
+$renderLessonFields = static function (array $fields): string {
+    $view = new class ($fields) {
+        public array $item;
+
+        public function __construct(array $fields)
+        {
+            $this->item = ['lesson' => (object) ['custom_fields' => $fields]];
+        }
+
+        public function escape(string $value): string
+        {
+            return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+        }
+
+        public function render(): string
+        {
+            ob_start();
+            require __DIR__ . '/../component/site/tmpl/classroom/default_fields.php';
+            return (string) ob_get_clean();
+        }
+    };
+    return $view->render();
+};
+$blankLessonField = ['label' => 'Blank classroom field', 'type' => 'text', 'values' => ['', '  ', "\t"]];
+expect($renderLessonFields([$blankLessonField]) === '', 'all-empty classroom fields omit the description list');
+$presentLessonFields = $renderLessonFields([
+    $blankLessonField,
+    ['label' => 'Numbers & text', 'type' => 'text', 'values' => ['', '0', ' ', 'Alpha & beta']],
+    ['label' => 'Prepared editor', 'type' => 'editor', 'values' => ['', '<p><strong>Prepared</strong></p>', ' ']],
+]);
+expect(
+    !str_contains($presentLessonFields, 'Blank classroom field')
+    && substr_count($presentLessonFields, '<dt>') === 2
+    && str_contains($presentLessonFields, '<dt>Numbers &amp; text</dt>')
+    && str_contains($presentLessonFields, '<dd>0, Alpha &amp; beta</dd>')
+    && str_contains($presentLessonFields, '<dd><p><strong>Prepared</strong></p></dd>'),
+    'classroom display preserves zero, escaped multivalues and prepared editor markup, but omits blank values'
+);
+
 
 $links = \Jlms\Component\Jlms\Administrator\Application\EditorialLinkSafety::secure(
     '<p><a href="https://example.invalid/public" rel="opener">Public</a>'
