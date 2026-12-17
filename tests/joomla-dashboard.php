@@ -189,6 +189,15 @@ dashExpect(
     && $byId[$future]['access'] === 'not_open' && $byId[$pending]['access'] === 'pending',
     'distinct classroom block reasons'
 );
+$migratedRow = clone array_column($rows, null, 'id')[$completed];
+$migratedRow->status = 'migrated';
+$migratedCard = $service->cards($owner, 'en-GB', [$migratedRow])[0];
+dashExpect(
+    $migratedCard['learning_state'] === 'completed' && $migratedCard['access'] === 'migrated'
+        && $migratedCard['next_action'] === 'COM_JLMS_DASHBOARD_NEXT_MIGRATED'
+        && $migratedCard['percent'] === 100 && !empty($migratedCard['completed_at']),
+    'migrated history preserves its completion, date and progress without classroom access'
+);
 dashExpect($byId[$active]['next_action'] === null, 'available course relies on its resume action');
 // PERF-04: same language and teacher union, but one versus twenty distinct snapshots.
 $teacherCategoryModel = $app->bootComponent('com_categories')->getMVCFactory()
@@ -283,6 +292,8 @@ $actionKeys = [
     'COM_JLMS_DASHBOARD_NEXT_EXPIRED',
     'COM_JLMS_DASHBOARD_NEXT_CANCELLED',
     'COM_JLMS_DASHBOARD_NEXT_PENDING',
+    'COM_JLMS_DASHBOARD_ACCESS_MIGRATED',
+    'COM_JLMS_DASHBOARD_NEXT_MIGRATED',
     'COM_JLMS_DASHBOARD_NEXT_NOT_OPEN',
 ];
 $languageTexts = [];
