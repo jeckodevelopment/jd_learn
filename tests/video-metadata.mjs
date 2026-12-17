@@ -28,7 +28,17 @@ for (const provider of ['youtube','vimeo','cloudflarestream']) {
 }
 delete host.JlmsConsent;
 controls.provider_key.value='youtube';
-config.policy='embed';await editor.probe(editor.generation);clearTimeout(editor.timer);clearInterval(editor.poller);
+config.policy='embed';
+for (const state of [{disabled:true}, {selectedOptions:[{disabled:true}]}]) {
+  Object.assign(controls.provider_key,state);
+  editor.schedule();
+  check(root.hidden,true);
+  await editor.probe(editor.generation);
+  check(calls,0);
+  check(imports,0);
+  for (const key of Object.keys(state)) delete controls.provider_key[key];
+}
+await editor.probe(editor.generation);clearTimeout(editor.timer);clearInterval(editor.poller);
 check(controls.duration_ticket.value,ticket);check(controls.sdk_duration_ms.value,'12000');check(imports,1);
 editor.clear();check(controls.duration_ticket.value,'');check(destroyed,1);
 let resolve;

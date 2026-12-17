@@ -29,9 +29,13 @@ export class VideoMetadataEditor {
       return this.host.JlmsConsent?.isAllowed?.(provider) === true;
     } catch { return false; }
   }
+  selectedProvider() {
+    const field = this.field('provider_key');
+    return field.disabled || field.selectedOptions?.[0]?.disabled ? '' : field.value;
+  }
   schedule() {
-    this.clear(); this.root.hidden = this.field('kind').value !== 'video'; if (this.root.hidden) return;
-    const provider = this.field('provider_key').value;
+    const provider = this.selectedProvider();
+    this.clear(); this.root.hidden = this.field('kind').value !== 'video' || !provider; if (this.root.hidden) return;
     if (provider === 'html5') {
       const duration = Math.round(Number(this.field('duration_seconds').value) * 1000);
       if (validDuration(duration)) this.status.textContent = this.config.labels.detected.replace('%s', String(duration / 1000));
@@ -45,7 +49,7 @@ export class VideoMetadataEditor {
     this.timer = setTimeout(() => this.probe(generation), 650);
   }
   async probe(generation) {
-    const provider = this.field('provider_key').value;
+    const provider = this.selectedProvider();
     if (!['youtube','vimeo','cloudflarestream'].includes(provider) || !this.allowed(provider)) return;
     this.abort = new AbortController();
     let stage = 'request';
