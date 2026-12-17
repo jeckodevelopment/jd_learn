@@ -15309,6 +15309,45 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_TIMED_QUIZ_AND_CONSERVATIVE_RESTORE.md#uscita-da-my-learning-con-destinazione-joomla-predefinita",
       "evidence_note": "Default nativo da My learning: prima 401 dalla dashboard privata per due discenti, dopo catalogo pubblico. Accesso ospite diretto alla dashboard resta 401 localizzato senza UI riservata; Home esplicita rispettata prima/dopo. Modulo originario vuoto ripristinato, utenti di prova bloccati, outbox vuota e task invio Disabled/Never. Non intera CFG-03."
+    },
+    {
+      "id": "QA-07469-NATIVE-COURSE-LESSON-FIELDS-AC129",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Gestore campi nativo e permessi sui valori di corso e lezione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_NATIVE_FIELDS_AND_PAGE_CACHE.md#campi-joomla-di-corso-e-lezione",
+      "evidence_note": "Contesti com_fields raggiunti da dashboard e programma; ambedue i valori salvati su permesso individuale del delegato, disabilitati dopo revoca. V1 rimane CAMPO-A/100%, V2 CAMPO-B/0%. Esito circoscritto AC-129, non intera CORE-10."
+    },
+    {
+      "id": "QA-07469-PAGE-CACHE-SAME-SESSION-REVOCATION",
+      "requirement_ids": [
+        "PERF-06",
+        "CORE-21",
+        "CORE-03",
+        "ISC-07"
+      ],
+      "title": "Cache nativa Joomla e revoca/ripristino nella stessa sessione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_NATIVE_FIELDS_AND_PAGE_CACHE.md#revoca-nella-stessa-sessione-con-cache-di-pagina",
+      "evidence_note": "Il discente resta autenticato ma perde aula (403) alla revoca Registered e recupera Resume con ripristino; il secondo discente non vede i dati altrui. Plugin poi disabilitato. Non provati lingue, proxy/CDN e altri flussi."
     }
   ]
 }
