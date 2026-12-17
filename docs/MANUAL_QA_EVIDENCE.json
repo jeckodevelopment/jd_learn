@@ -14703,6 +14703,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_MIGRATION_HISTORY_AND_PATHWAY_ACL.md#core-04-ereditarieta-della-categoria-percorsi",
       "evidence_note": "Debug Joomla: gruppo sintetico senza Manager/Super Users, Edit inizialmente Forbidden. Edit Allowed impostato solo sulla categoria percorsi, ereditato dal figlio; componente e record corso/docente invariati; Delete/Edit State Inherited. Ripristino Inherited riporta categoria e percorso a Forbidden. Nessuna delega backend o mutazione eseguita da operatore delegato."
+    },
+    {
+      "id": "QA-ACL-07469-SYNTHETIC-DELEGATED-SEPARATION",
+      "requirement_ids": [
+        "ACL-DET-01"
+      ],
+      "title": "Ruolo delegato: separazione di modifica, pubblicazione, valutazione ed eliminazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_DELEGATED_EDITOR.md#prova-ac-49",
+      "evidence_note": "Registered sintetico con accesso locale al backend: Edit consente di vedere la bozza, non pubblicarla né accedere ai risultati o alla gestione iscrizioni. In banca, Manage quizzes ed Edit categoria senza Delete non mostrano Delete/Restore sulla domanda nel cestino; l’amministratore pubblica la bozza e rimuove solo il duplicato inutilizzato, originale e tentativo invariati. Solo UI ordinaria; richieste dirette e matrice AC-49 complessiva non coperte."
     }
   ]
 }
