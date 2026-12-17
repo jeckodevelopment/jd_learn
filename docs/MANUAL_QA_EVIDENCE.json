@@ -14721,6 +14721,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_DELEGATED_EDITOR.md#prova-ac-49",
       "evidence_note": "Registered sintetico con accesso locale al backend: Edit consente di vedere la bozza, non pubblicarla né accedere ai risultati o alla gestione iscrizioni. In banca, Manage quizzes ed Edit categoria senza Delete non mostrano Delete/Restore sulla domanda nel cestino; l’amministratore pubblica la bozza e rimuove solo il duplicato inutilizzato, originale e tentativo invariati. Solo UI ordinaria; richieste dirette e matrice AC-49 complessiva non coperte."
+    },
+    {
+      "id": "QA-SCR-07469-TEACHER-COURSE-COUNTS-RUNTIME",
+      "requirement_ids": [
+        "SCR-13"
+      ],
+      "title": "Conteggi e filtri corsi nella lista docenti in inglese e italiano",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50041070570/artifacts/17109017578",
+        "pr": 1855,
+        "commit": "4c142cac79432b6c8c4866d9f5f0ef2605330d54"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_DELEGATED_EDITOR.md#conteggi-nella-lista-docenti",
+      "evidence_note": "Upgrade Joomla dal pacchetto della #1855. Conteggi 0/1/2 in inglese e italiano; zero restituisce lista vuota; due apre i soli due corsi assegnati. Rimossa l’assegnazione temporanea, verificato singolare IT e filtro via Invio verso il solo corso rimanente. Inglese ripristinato. Non è accettazione integrale SCR-13."
+    },
+    {
+      "id": "QA-MAIL-07469-ADMIN-PREVIEW-SUSPENDED-RECIPIENT",
+      "requirement_ids": [
+        "MAIL-07"
+      ],
+      "title": "Anteprima amministratore filtra un’iscrizione sospesa",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_DELEGATED_EDITOR.md#anteprima-amministratore-e-iscrizione-sospesa",
+      "evidence_note": "Iscrizione sintetica V2 attiva in selettore a tre; sospesa, sparisce. Anteprima di un solo iscritto attivo con soggetto risolto da segnaposto, senza indirizzi reali. Dopo riattivazione V2 torna nel selettore. Nessun comando di invio/accodamento. Outbox invariata anche dopo upgrade: cinque eventi precedenti Pending/0 tentativi, task/plugin disabilitati, Never. Dispatch non provato."
     }
   ]
 }

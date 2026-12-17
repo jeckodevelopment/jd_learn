@@ -22,3 +22,21 @@ Dopo il ripristino l’outbox mostra gli stessi cinque eventi precedenti, tutti 
 - [Cestino con selezione mista](https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-16_AFTERNOON_COURSE_BULK_AND_CATEGORY_ACL.md) (QA-07469-AFTERNOON-COURSE-BULK-ACL-ROLLBACK): rollback integrale per due corsi con autorizzazioni distinte, non esteso a percorsi, docenti o banca domande.
 
 **ACL-DET-01 resta Parziale.** Il campione conferma la separazione delle operazioni ordinarie nella UI. Rimane il criterio 1.0.0 sulla verifica lato server delle azioni dirette e il completamento della matrice ruoli/asset prevista da [AC-49](https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_TESTBOOK.md). Report avanzati, export e rettifiche amministrative non fanno parte del perimetro core 1.0.0. Nessuna nuova accettazione.
+
+## Conteggi nella lista docenti
+
+Upgrade con Joomla **Upload Package File** riuscito, usando [artefatto CI #1855](https://github.com/jeckodevelopment/jd_learn/actions/runs/50041070570/artifacts/17109017578); SHA-256 del pacchetto `ce34cf0c4135290ef1f6afe0f67cbb40eece3b2fe4098beb6c29cc5e4e825e03`.
+
+- Nella lista amministrativa docenti, confermati **0 courses assigned**, **1 course assigned**, **2 courses assigned** e, in italiano, **0 corsi assegnati**, **1 corso assegnato**, **2 corsi assegnati**.
+- Il docente senza corsi apre un elenco senza risultati. Per il docente con due assegnazioni, il collegamento apre i soli due corsi attesi, incluso il clone e non il corso di sola consultazione.
+- Rimossa l’assegnazione temporanea del clone; con lingua amministrativa italiana, verificato il singolare e aperto il collegamento con Invio: l’unico risultato è il corso ancora assegnato. Inglese ripristinato.
+
+Riscontro mirato SCR-13; nessuna accettazione integrale.
+
+## Anteprima amministratore e iscrizione sospesa
+
+- Sulla build #1846, prima dell’upgrade, aperto come amministratore il selettore destinatari: l’iscrizione sintetica V2 attiva compare tra i tre iscritti. Sospendendola con la procedura ordinaria, non compare più nel selettore.
+- Anteprima di un solo altro iscritto attivo: soggetto composto dal segnaposto, senza indirizzi reali mostrati. Riattivando V2 e riaprendo il selettore, l’iscrizione ricompare. Nessuna pressione dei comandi di invio o accodamento.
+- Anche dopo l’upgrade #1855, outbox con gli stessi cinque eventi precedenti per indirizzi sintetici, **Pending**, zero tentativi; task e plugin disabilitati, ultima esecuzione **Never**.
+
+Riscontro supplementare MAIL-07, ancora parziale: non provati dispatch o invii reali.
