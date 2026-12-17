@@ -8,10 +8,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
 $i = $this->item;
 $p = $i['impact'];
-$target = [];
-foreach ($p['target_lessons'] as $lesson) {
-    $target[(int)$lesson['id']] = $lesson;
-}
+$this->getDocument()->getWebAssetManager()->useScript('com_jlms.enrollmentMigration');
 ?>
 <section id="jlms-enrollment-migration">
  <h1><?= Text::_('COM_JLMS_MIGRATION_TITLE') ?></h1>
@@ -25,7 +22,7 @@ foreach ($p['target_lessons'] as $lesson) {
     value="<?= (int)$i['course_id'] ?>"><input type="hidden"
     name="enrollment_id"
     value="<?= (int)$p['source_enrollment_id'] ?>">
-  <fieldset><legend><?= Text::_('COM_JLMS_MIGRATION_MAP_TITLE') ?></legend>
+  <fieldset data-jlms-migration-map-fields disabled><legend><?= Text::_('COM_JLMS_MIGRATION_MAP_TITLE') ?></legend>
    <?php if (!$p['completed_source_lessons']) :
         ?><p><?= Text::_('COM_JLMS_MIGRATION_NO_COMPLETIONS') ?></p><?php
    endif; ?>
@@ -44,10 +41,13 @@ foreach ($p['target_lessons'] as $lesson) {
         endforeach; ?>
     </select>
    <?php endforeach; ?>
+   <button type="submit" class="btn btn-secondary"><?= Text::_('COM_JLMS_MIGRATION_PREVIEW') ?></button>
   </fieldset>
-  <button type="submit" class="btn btn-secondary"><?= Text::_('COM_JLMS_MIGRATION_PREVIEW') ?></button>
+  <noscript><p><?= Text::_('COM_JLMS_MIGRATION_MAP_REQUIRES_JS') ?></p></noscript>
  </form>
  <section id="jlms-migration-impact"><h2><?= Text::_('COM_JLMS_MIGRATION_IMPACT') ?></h2>
+  <p id="jlms-migration-preview-stale" class="alert alert-warning" role="status" hidden><?=
+      Text::_('COM_JLMS_MIGRATION_PREVIEW_STALE') ?></p>
   <p><?= Text::sprintf('COM_JLMS_MIGRATION_TRANSFER_COUNT', count($p['transfers'])) ?></p>
   <?php if ($p['transfers']) :
         ?><ul><?php foreach ($p['transfers'] as $row) :
@@ -70,7 +70,8 @@ foreach ($p['target_lessons'] as $lesson) {
             ?><input type="hidden" name="jform[mapping][<?= (int)$from ?>]" value="<?= (int)$to ?>"><?php
       endforeach; ?>
       <?= HTMLHelper::_('form.token') ?><button type="submit"
-          class="btn btn-primary"><?= Text::_('COM_JLMS_MIGRATION_CONFIRM_BUTTON') ?></button>
+          class="btn btn-primary" aria-describedby="jlms-migration-preview-stale"><?=
+            Text::_('COM_JLMS_MIGRATION_CONFIRM_BUTTON') ?></button>
    </form>
   <?php endif; ?>
  </section>

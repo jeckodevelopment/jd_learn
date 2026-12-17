@@ -12,6 +12,7 @@
 - Distinte ricerca senza risultati e assenza di corsi nella scheda docente, con contatore al singolare quando appropriato (#1771).
 - Il programma spiega quando non ci sono provider video attivi e mostra come non selezionabile il provider storico disattivato (#1804).
 
+- La migrazione delle iscrizioni richiede di aggiornare l’anteprima quando cambiano le equivalenze (#1800).
 - La ricollocazione non è disponibile se la categoria non ha riferimenti diretti. Gli eventuali riferimenti nelle sottocategorie restano visibili nel riepilogo, senza indicare che la categoria si possa eliminare (#1838).
 - Il controllo preliminare segnala le lezioni testuali incomplete o incompatibili con la pubblicazione, senza modificare i requisiti della modalità Sola consultazione (collegato a #1763).
 - La scheda del corso spiega quando l’iscrizione è sospesa, senza mostrare contemporaneamente un messaggio di accesso autorizzato (#1773).
