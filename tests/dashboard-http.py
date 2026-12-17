@@ -471,6 +471,18 @@ try:
    (f['pending'],'Wait for a decision on your request'),
    (f['future'],'Try again after the course access window opens')]:
    blocked_card(html,enrollment,message)
+  fixture('history_migrated')
+  try:
+   _,migrated_history,_=request(student,dashboard+'&limit=50&limitstart=0')
+   blocked_card(migrated_history,f['completed'],'This entry is kept for your records.')
+   migrated_markup=card(migrated_history,f['completed'])
+   expect('Enrollment migrated' in migrated_markup and 'value="100"' in migrated_markup
+    and 'Wait for a decision on your request' not in migrated_markup,
+    'migrated history renders 100% and the migrated notice, never the admissions message')
+   blocked_card(migrated_history,f['pending'],'Wait for a decision on your request')
+  finally:
+   fixture('history_restore')
+   request(student,dashboard+'&limit=20&limitstart=0')
   expect('jlms-my-course-resume-'+str(f['active']) in Page(html).ids,
    'available card keeps its resume action')
   target=next(a['href']for a in page.links if a.get('id')=='jlms-my-course-resume-'+str(f['active']))

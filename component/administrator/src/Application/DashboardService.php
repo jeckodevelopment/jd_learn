@@ -192,6 +192,7 @@ final class DashboardService
             'expired' => 'COM_JLMS_DASHBOARD_NEXT_EXPIRED',
             'cancelled' => 'COM_JLMS_DASHBOARD_NEXT_CANCELLED',
             'pending' => 'COM_JLMS_DASHBOARD_NEXT_PENDING',
+            'migrated' => 'COM_JLMS_DASHBOARD_NEXT_MIGRATED',
             'not_open' => 'COM_JLMS_DASHBOARD_NEXT_NOT_OPEN',
             default => 'COM_JLMS_DASHBOARD_NEXT_CONTACT_ADMIN',
         };
@@ -252,7 +253,8 @@ final class DashboardService
                 $reason = in_array($row->status, [
                     'suspended',
                     'expired',
-                    'cancelled'
+                    'cancelled',
+                    'migrated',
                 ], true) ? $row->status : 'pending';
             } elseif ($row->version_status !== 'published' || $row->edition_status !== 'open') {
                 $reason = 'unavailable';

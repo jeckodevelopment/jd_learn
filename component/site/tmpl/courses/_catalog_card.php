@@ -90,6 +90,7 @@ if ($teacherImage !== '') : ?>
                 'expired' => 'COM_JLMS_DASHBOARD_ACCESS_EXPIRED',
                 'cancelled' => 'COM_JLMS_DASHBOARD_ACCESS_CANCELLED',
                 'pending' => 'COM_JLMS_DASHBOARD_ACCESS_PENDING',
+                'migrated' => 'COM_JLMS_DASHBOARD_ACCESS_PENDING',
                 'not_open' => 'COM_JLMS_DASHBOARD_ACCESS_NOT_OPEN',
                 ][$enrollment['access']] ?? 'COM_JLMS_DASHBOARD_ACCESS_UNAVAILABLE';
                 $learningDisplayState = match ($enrollment['learning_state']) {
