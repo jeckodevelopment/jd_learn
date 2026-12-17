@@ -1134,6 +1134,23 @@ catExpect(
         ->loadResult() === $moveChild,
     "SCR-02: direct reassignment never silently relocates courses from nested categories",
 );
+$assertNoDirectReassignment = static function (int $categoryId, int $nestedCount) use ($reassignment, $actor): void {
+    $review = $reassignment->inspect($actor, $categoryId);
+    catExpect(
+        array_sum($review['references']) === 0
+        && array_sum($review['descendant_references']) === $nestedCount,
+        '#1838: inspection distinguishes empty and descendant-only categories'
+    );
+    try {
+        $reassignment->reassign($actor, $categoryId, [], $review['review_token']);
+        $rejected = false;
+    } catch (\RuntimeException $exception) {
+        $rejected = $exception->getCode() === 409
+            && $exception->getMessage() === 'COM_JLMS_CATEGORY_REASSIGN_NO_DIRECT';
+    }
+    catExpect($rejected, '#1838: no direct references cannot result in a successful reassignment');
+};
+$assertNoDirectReassignment($moveSource, 1);
 // Even when direct references have moved, nested references protect the source.
 $assertNativeDeletionDenied($moveSource);
 $db->setQuery('UPDATE #__jlms_courses SET catid=' . (int) $hidden
@@ -1143,6 +1160,7 @@ $db->setQuery('UPDATE #__jlms_courses SET catid=' . (int) $hidden
 // the following HTTP suite receives both the original category and ACL ancestry.
 $restoreReview = $reassignment->inspect($actor, $moveTarget);
 $reassignment->reassign($actor, $moveTarget, ['courses' => $child], $restoreReview['review_token']);
+$assertNoDirectReassignment($moveTarget, 0);
 $update($moveTarget, ['published' => -2]);
 $emptyCategoryAsset = (int) $db->setQuery(
     'SELECT asset_id FROM #__categories WHERE id=' . $moveTarget
