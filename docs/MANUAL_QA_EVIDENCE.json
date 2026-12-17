@@ -14539,6 +14539,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_EDITORIAL_FOLLOWUP.md#aut-03-prima-pubblicazione-in-sola-consultazione",
       "evidence_note": "Corso nuovo: due testi facoltativi salvati, prerequisito iniziale segnalato e rimosso; preflight verde, prima V1 pubblicata e lettura dei due testi senza comando di completamento o progresso. Nessuna nuova riga outbox dopo disattivazione delle opzioni operative. #1763 non riprodotta, resta aperta."
+    },
+    {
+      "id": "QA-LCM-07469-PATHWAY-MENU-ARCHIVE-ACCESS",
+      "requirement_ids": [
+        "LCM-05"
+      ],
+      "title": "Percorso: menu nativo, archiviazione e livello di accesso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_PATHWAY_HELP.md#percorso-visibile-dal-menu-nativo",
+      "evidence_note": "Menu Joomla per la categoria Public: una scheda e due corsi in ordine; valori 10/20 normalizzati a 0/1. Archiviazione rimuove la scheda; ripubblicazione ripristina i passi; Special nasconde il percorso allo stesso Registered, Public lo restituisce. Due Resume preesistenti e riepilogo 0% invariati; ospite, altri ruoli, progresso non zero e Finder non collaudati."
+    },
+    {
+      "id": "QA-DOC-07469-PATHWAY-HELP-EN-IT",
+      "requirement_ids": [
+        "DOC-06"
+      ],
+      "title": "Percorsi: guida contestuale e aiuti dei campi IT/EN",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_PATHWAY_HELP.md#aiuto-contestuale-it-e-en",
+      "evidence_note": "Help Joomla aperto via Invio nelle due viste in IT/EN, destinazioni e intestazioni pertinenti. I campi spiegano che aggiungere corsi non attribuisce iscrizioni/accesso e che precede l’ordine minore. Lingua di sessione ripristinata, moduli chiusi senza salvataggio. Nessuna prova mobile, assistiva, indipendente o di tutte le altre viste."
     }
   ]
 }
