@@ -14465,7 +14465,7 @@
         "commit": "a0e1c54e4ab8b279a4637add3fa12a6d5f5a0e4e"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_QUIZ_PERSISTENCE.md#core-10-campo-nativo-di-lezione-e-versioni",
-      "evidence_note": "Campo testuale Published, accesso Registered, contesto com_jlms.lesson. Pubblicazione V2 con una sola lezione modificata; discente iscritto su V1 conserva 100% e non vede il nuovo valore, nuovo discente su V2 lo vede al primo accesso (0%). Campo testuale pubblico di corso visibile a Registered e ospite senza esporre il valore della lezione V2; campo testuale pubblico e biografia visibili all’ospite nel profilo docente. Non provati lingue, deleghe, altri tipi o casi negativi di accesso; CORE-10 resta parziale."
+      "evidence_note": "Campo testuale Published, accesso Registered, contesto com_jlms.lesson. Pubblicazione V2 con una sola lezione modificata; discente iscritto su V1 conserva 100% e non vede il nuovo valore, nuovo discente su V2 lo vede al primo accesso (0%). Campo testuale pubblico di corso visibile a Registered e ospite senza esporre il valore della lezione V2; campo testuale pubblico e biografia visibili all’ospite nel profilo docente. Con lingue contenuto Joomla attive, campi All visibili in EN/IT e it-IT solo in IT per corso, docente e lezione V3; progressi invariati. Non provati azioni delegate, altri tipi o casi negativi di accesso; CORE-10 resta parziale."
     }
   ]
 }

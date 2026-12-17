@@ -36,4 +36,12 @@ Completato entro le 10:21 CET anche il controllo dei campi testuali pubblici dei
 | Corso | Creato un campo testuale nativo **Public**. Valore salvato nella scheda **Custom fields**; la presentazione del corso mostra etichetta e valore sia a un discente Registered autenticato sia a un ospite dopo il logout. Il valore della lezione V2 non appare sulla presentazione pubblica del corso. |
 | Docente | Creato un campo testuale nativo **Public**. Un profilo docente sintetico, pubblicato e pubblico, include biografia e valore del campo. Come ospite, aperti l’elenco docenti e il profilo: biografia, etichetta e valore visibili. |
 
-**Esito:** QA-CORE-07469-LESSON-FIELD-V2-OLD-NEW supera il campione di pubblicazione e visualizzazione del campo nativo su due versioni. CORE-10 resta **Parziale**: non sono stati esercitati casi negativi di accesso, contrasti IT/EN, azioni da ruoli delegati o tutti i tipi di campo.
+Supplemento multilingua (10:23–10:28 CET). Installato il pacchetto ufficiale it-IT sull’istanza di prova, pubblicata la lingua contenuto nativa e attivato il plugin Joomla **System - Language Filter**.
+
+| Contesto | Riscontro |
+|---|---|
+| Corso e docente, ospite | Aperte le stesse entità con lingua del documento `it-it` e `en-gb`. I campi testuali con lingua **All** sono visibili in entrambe; i campi **it-IT** solo in italiano. Il valore della lezione V2 resta assente dalla presentazione pubblica del corso. |
+| Lezione: preparazione V3 | Il form amministrativo V2 rimasto aperto dopo un aggiornamento editoriale concorrente chiede di ricaricare. Dopo la ricarica, copiato lo snapshot V2 in bozza V3 e valorizzato il campo testuale Registered it-IT. Pubblicata V3 mantenendo le assegnazioni di V1 e V2. |
+| Lezione: aula V3 | Un terzo discente sintetico Registered si iscrive a V3 allo 0%. Nella stessa aula, con lo stesso account, il campo Registered **All** è visibile sia in EN sia in IT; il valore it-IT compare solo nell’aula in italiano. Il progresso resta 0%. |
+
+**Esito:** QA-CORE-07469-LESSON-FIELD-V2-OLD-NEW supera il campione di pubblicazione e visualizzazione del campo nativo su due versioni. CORE-10 resta **Parziale**: non sono stati esercitati casi negativi di accesso, azioni da ruoli delegati o tutti i tipi di campo. I riscontri multilingua coprono il campione IT/EN descritto, non tutte le combinazioni.
