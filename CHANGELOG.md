@@ -9,6 +9,8 @@
 - Il salvataggio di un percorso cestinato spiega che va ripristinato come non pubblicato prima di modificarne nuovamente lo stato (#1835).
 - Quando un allegato supera il limite del componente, il backend torna al modulo con i metadati inseriti e chiede di riselezionare il file; i rifiuti PHP/hosting restano invariati (#1812).
 - I materiali aggiuntivi nel backend non propongono il download se la consegna PHP è disattivata; le azioni editoriali rimangono disponibili nella bozza (#1832).
+- Distinte ricerca senza risultati e assenza di corsi nella scheda docente, con contatore al singolare quando appropriato (#1771).
+- Il programma spiega quando non ci sono provider video attivi e mostra come non selezionabile il provider storico disattivato (#1804).
 
 - La ricollocazione non è disponibile se la categoria non ha riferimenti diretti. Gli eventuali riferimenti nelle sottocategorie restano visibili nel riepilogo, senza indicare che la categoria si possa eliminare (#1838).
 - Il controllo preliminare segnala le lezioni testuali incomplete o incompatibili con la pubblicazione, senza modificare i requisiti della modalità Sola consultazione (collegato a #1763).

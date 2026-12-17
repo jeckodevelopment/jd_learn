@@ -36,7 +36,7 @@ $profileUrl = Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $thi
   <div class="jlms-teacher-profile__heading">
    <h1><?= $this->escape($this->profile->title) ?></h1>
  <?php if ($this->showCounts) : ?>
-   <p><?= Text::sprintf('COM_JLMS_TEACHER_VISIBLE_COURSES', $this->courseCount) ?></p>
+   <p><?= Text::plural('COM_JLMS_TEACHER_VISIBLE_COURSES', $this->courseCount) ?></p>
  <?php endif; ?>
  <?php if ($this->canEditProfile) : ?>
    <a class="jlms-button jlms-button--secondary" href="<?= Route::_('index.php?option=com_jlms&task=teacher.edit&id='
@@ -93,7 +93,8 @@ $profileUrl = Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $thi
   </article>
  <?php endforeach; ?>
  <?php if (!$this->items) : ?>
-  <p id="jlms-teacher-courses-empty"><?= Text::_('COM_JLMS_TEACHER_NO_COURSES') ?></p>
+  <p id="jlms-teacher-courses-empty"><?=
+      Text::_($this->search !== '' ? 'COM_JLMS_TEACHER_NO_MATCHING_COURSES' : 'COM_JLMS_TEACHER_NO_COURSES') ?></p>
  <?php endif; ?>
  </div>
  <nav id="jlms-teacher-courses-pagination" aria-label="<?= Text::_('COM_JLMS_PAGINATION') ?>"><?=

@@ -32,6 +32,8 @@ Gli adapter normalizzano gli eventi ma non determinano il traffico di salvataggi
 
 ## Autore — configurazione delle lezioni
 
+Se il selettore dei provider è disabilitato perché non è attivo alcun provider, chiedere a chi amministra il sito di abilitarne uno in Joomla. Una sorgente già salvata con provider inattivo mostra l’opzione storica senza permettere di selezionarla di nuovo; non viene sostituita automaticamente e l’anteprima non contatta il provider.
+
 1. Usare il programma di una **bozza** del corso e la propria autorizzazione Joomla. Selezionare un provider disponibile e inserire solo la sorgente prevista: ID/URL ammessi per YouTube e Vimeo, identificativo Cloudflare Stream o risorsa MP4 locale caricata e verificata. Non digitare token in URL o descrizioni.
 2. Richiedere **Rileva automaticamente** per la durata. Se il provider non risponde, riprovare oppure utilizzare il ripiego manuale nei limiti documentati (da 1 secondo a 8 ore) con sorgente controllata. La durata manuale non risolve blocchi di embed, CSP o consenso.
 3. Verificare nell'anteprima i prerequisiti del sito, gli eventuali permessi, consenso e metadati. Un plugin registrato o localmente configurato non garantisce che il video sia incorporabile o accessibile. Il controllo editoriale non attribuisce crediti agli studenti.
