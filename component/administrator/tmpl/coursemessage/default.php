@@ -38,9 +38,9 @@ $mutation = $preview['mutation_id'] ?? '';
     <label class="form-label"
     for="jlms-template-htmlbody"><?= Text::_('COM_JLMS_COMMUNICATION_TEMPLATE_HTML') ?></label>
     <?php if (Factory::getApplication()->isClient('administrator')) :
-      $editorName = (string) Factory::getApplication()->getIdentity()
+        $editorName = (string) Factory::getApplication()->getIdentity()
           ->getParam('editor', Factory::getApplication()->get('editor'));
-      echo Editor::getInstance($editorName)->display(
+        echo Editor::getInstance($editorName)->display(
           'jform[template][htmlbody]',
           (string) $template['htmlbody'],
           '100%',
@@ -49,7 +49,7 @@ $mutation = $preview['mutation_id'] ?? '';
           '10',
           false,
           'jlms-template-htmlbody'
-      );
+        );
     else : ?>
     <textarea id="jlms-template-htmlbody"
     name="jform[template][htmlbody]"
