@@ -103,3 +103,10 @@ access = ET.fromstring(read('component/administrator/access.xml'))
 field = access.find("section[@name='field']")
 assert field is not None
 assert [action.attrib for action in field] == [{'name': 'core.edit.value', 'title': 'JACTION_EDITVALUE'}]
+
+fieldgroup = access.find("section[@name='fieldgroup']")
+assert fieldgroup is not None
+assert [action.attrib for action in fieldgroup] == [
+    {'name': 'core.edit.value', 'title': 'JACTION_EDITVALUE'},
+]
+assert access.find("section[@name='component']/action[@name='core.edit.value']") is None
