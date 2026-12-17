@@ -92,7 +92,9 @@ final class HtmlView extends BaseHtmlView
                     ? $approvalStatus : null;
             }
         }
-        if ($actor->id && !$actor->authorise('core.manage', 'com_jlms')
+        if (
+            $actor->id
+            && !$actor->authorise('core.manage', 'com_jlms')
             && $actor->authorise('jlms.enrollments.manage', 'com_jlms.course.' . (int) $this->item['course']->id)
         ) {
             try {
