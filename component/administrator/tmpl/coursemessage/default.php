@@ -12,8 +12,8 @@ $preview = $this->item['preview'] ?? null;
 $subject = $preview['subject'] ?? '';
 $body = $preview['body'] ?? '';
 $template = $this->item['template'];
-$selected = $preview['enrollment_ids'] ?? array_map(static fn($row)=>(int)$row->enrollment_id, $this
-    ->item['recipients']);
+$selected = $preview['enrollment_ids'] ?? (!empty($this->item['requires_reselection'])
+    ? [] : array_map(static fn ($row) => (int) $row->enrollment_id, $this->item['recipients']));
 // The idempotency key belongs to the saved preview, never the GET request.
 $mutation = $preview['mutation_id'] ?? '';
 ?>

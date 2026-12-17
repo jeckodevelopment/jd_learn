@@ -4,6 +4,8 @@
 
 - I permessi nativi dei campi JD Learn mostrano l’azione per modificare il valore, senza modificare le regole esistenti (#1849).
 
+- Se un destinatario non è più attivo, l’anteprima della comunicazione torna al modulo con la bozza conservata e richiede una nuova selezione (#1866).
+
 - Dal quiz, il logout nativo senza destinazione esplicita torna alla scheda pubblica del corso o alla home. Il tentativo salvato non cambia (#1847).
 - Nell’elenco docenti, il contatore accessibile usa il singolare per un solo corso assegnato (#1854).
 - In **I miei corsi**, lo storico di un’iscrizione migrata è distinto da una richiesta in attesa di approvazione (#1857).

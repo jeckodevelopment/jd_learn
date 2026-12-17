@@ -24,7 +24,10 @@ final class CoursemessageModel extends BaseDatabaseModel
             $data['template'] =
                 \Jlms\Component\Jlms\Administrator\Application\CourseMessageTemplate::forComposition((string)
                 $app->getLanguage()->getTag());
-            if (is_array($preview)) {
+            if (is_array($preview['draft_template'] ?? null)) {
+                $data['template'] = $preview['draft_template'];
+                $data['requires_reselection'] = true;
+            } elseif (is_array($preview)) {
                 // Preserve the same mutation across GET refreshes; migrate older
                 // sessions once, without creating a second test event on reload.
                 if (

@@ -81,15 +81,35 @@ class CoursemessageController extends BaseController
         try {
             [$raw,$course,$ids] = $this->read();
             $service = $this->app->bootComponent('com_jlms')->getCourseCommunicationService();
-            $plan = $service->preview(
-                $this->app->getIdentity(),
-                $course,
-                $raw['subject'],
-                $raw['body'],
-                $ids,
-                $raw['template'] ?? []
-            );
             $key = 'com_jlms.coursemessage.' . (int)$this->app->getIdentity()->id . '.' . $course;
+            try {
+                $plan = $service->preview(
+                    $this->app->getIdentity(),
+                    $course,
+                    $raw['subject'],
+                    $raw['body'],
+                    $ids,
+                    $raw['template'] ?? []
+                );
+            } catch (\RuntimeException $error) {
+                if ($error->getCode() !== 409 || $error->getMessage() !== 'COM_JLMS_COMMUNICATION_RECIPIENTS_CHANGED') {
+                    throw $error;
+                }
+                // Refuse the stale plan. Keep only a validated template, not IDs, a preview hash or a mutation.
+                $session = $this->app->getSession();
+                $session->clear($key);
+                $draft = $service->validatedDraft(
+                    $this->app->getIdentity(),
+                    $course,
+                    $raw['subject'],
+                    $raw['body'],
+                    $raw['template']
+                );
+                $session->set($key, ['draft_template' => $draft]);
+                $this->setMessage(Text::_('COM_JLMS_COMMUNICATION_RECIPIENTS_RESELECT'), 'warning');
+                $this->redirectTo($course);
+                return;
+            }
             $this->app->getSession()->set($key, ['subject' => $plan['subject'],'body'
                 => $plan['body'],'template' => $plan['template'],'enrollment_ids' => $plan['enrollment_ids'],
                 // An explicit new preview begins a new idempotency window. Reloads do not.
