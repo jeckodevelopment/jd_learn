@@ -77,12 +77,74 @@ fieldsExpect(
 );
 
 
+
+$accessPath = JPATH_ADMINISTRATOR . '/components/com_jlms/access.xml';
+$groupActions = \Joomla\CMS\Access\Access::getActionsFromFile($accessPath, "/access/section[@name='fieldgroup']/");
+fieldsExpect(
+    is_array($groupActions) && array_column($groupActions, 'name') === ['core.edit.value']
+    && array_column($groupActions, 'title') === ['JACTION_EDITVALUE'],
+    'CORE-10: Joomla Rules resolves exactly the native group value action'
+);
+$componentActions = \Joomla\CMS\Access\Access::getActionsFromFile($accessPath);
+fieldsExpect(
+    is_array($componentActions) && !in_array('core.edit.value', array_column($componentActions, 'name'), true),
+    'CORE-10: no new component-level default value action'
+);
+
 $actor = $app->getIdentity();
 $catid = (int)$db->setQuery(("SELECT id FROM #__categories WHERE extension='com_jlms.course' AND "
     . "alias='ci-courses'"))->loadResult();
 PluginHelper::importPlugin('system', 'fields');
 $fieldModel = $app->bootComponent('com_fields')->getMVCFactory()
     ->createModel('Field', 'Administrator', ['ignore_request' => true]);
+$groupModel = $app->bootComponent('com_fields')->getMVCFactory()
+    ->createModel('Group', 'Administrator', ['ignore_request' => true]);
+$fixtureGroup = [
+    'id' => 0, 'context' => 'com_jlms.course', 'title' => 'QA field value inheritance', 'description' => '',
+    'state' => 0, 'access' => 1, 'language' => '*', 'params' => [],
+];
+fieldsExpect($groupModel->save($fixtureGroup), 'CORE-10: native group fixture saved');
+$groupId = (int) $groupModel->getState('group.id');
+$fixtureGroup['id'] = $groupId;
+fieldsExpect($groupId > 0 && $fieldModel->save([
+    'id' => 0, 'context' => 'com_jlms.course', 'title' => 'QA grouped value inheritance',
+    'name' => 'qa-grouped-value-inheritance', 'description' => '', 'default_value' => '',
+    'type' => 'text', 'state' => 0, 'access' => 1,
+    'language' => '*', 'group_id' => $groupId, 'params' => [], 'fieldparams' => ['filter' => 'string'],
+]), 'CORE-10: native grouped field fixture saved');
+$groupAsset = new \Joomla\CMS\Table\Asset($db);
+$childAsset = new \Joomla\CMS\Table\Asset($db);
+$childName = 'com_jlms.field.' . (int) $fieldModel->getState('field.id');
+fieldsExpect(
+    $groupAsset->loadByName('com_jlms.fieldgroup.' . $groupId) && $childAsset->loadByName($childName)
+    && (int) $childAsset->parent_id === (int) $groupAsset->id,
+    'CORE-10: native field asset inherits from its group'
+);
+$editorFixture = json_decode(
+    file_get_contents(dirname($root) . '/editor-access-fixture.json'),
+    true,
+    32,
+    JSON_THROW_ON_ERROR
+);
+$mayEditChild = static function () use ($editorFixture, $childName): bool {
+    \Joomla\CMS\Access\Access::clearStatics();
+
+    return \Joomla\CMS\Access\Access::check((int) $editorFixture['user'], 'core.edit.value', $childName) === true;
+};
+fieldsExpect(!$mayEditChild(), 'CORE-10: no implicit child value grant');
+$originalGroupRules = json_decode((string) $groupAsset->rules, true, 32, JSON_THROW_ON_ERROR);
+try {
+    fieldsExpect($groupModel->save($fixtureGroup + [
+        'rules' => ['core.edit.value' => [(int) $editorFixture['group'] => true]],
+    ]), 'CORE-10: administrator explicitly grants group value editing');
+    fieldsExpect($mayEditChild(), 'CORE-10: child inherits the explicit group value grant');
+} finally {
+    fieldsExpect($groupModel->save($fixtureGroup + [
+        'rules' => $originalGroupRules,
+    ]), 'CORE-10: administrator restores original group value rules');
+}
+fieldsExpect(!$mayEditChild(), 'CORE-10: child value editing returns to its unchanged default');
+
 fieldsExpect($fieldModel->save(['id' => 0,'context' => 'com_jlms.course','title'
     => 'Course editorial reference','name' => 'course-editorial-reference','type' => 'text','state'
         => 1,'access' => 1,'language' => '*','group_id' => 0,'default_value' => '','description' => '','params'

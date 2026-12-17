@@ -106,6 +106,8 @@ In Joomla → Campi, scegliere il contesto Lezioni (`com_jlms.lesson`), creare/p
 
 Alla pubblicazione i valori e le etichette visibili all’autore vengono congelati nella lezione della versione didattica. L’aula mostra i valori della versione assegnata e ricontrolla il livello di accesso corrente; l’output è escapato come testo. Cambiare il valore corrente o la definizione non riscrive versioni già pubblicate.
 
+Nella scheda Permessi di un gruppo di campi di corsi, lezioni o docenti, un amministratore autorizzato può configurare esplicitamente **Modifica valore campo**. I campi appartenenti al gruppo ereditano le relative regole Joomla; le regole del singolo campo e i dinieghi ereditati continuano ad applicarsi secondo l’ACL nativa. Il componente non concede permessi predefiniti e l’azione non autorizza a gestire le definizioni dei campi o dei gruppi.
+
 **Collaudo dopo l’installazione:** creare un campo testo nel contesto Lezioni; assegnare un valore, salvare e riaprire la lezione; pubblicare la bozza e verificare il valore nell’aula; cambiare il valore nella nuova bozza e verificare che la versione già assegnata resti invariata; provare con un operatore senza `core.edit.value` e con uno studente privo del livello del campo.
 
 ## Campi nella scheda pubblica del corso (0.41)
