@@ -1,6 +1,7 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
 - I controlli delle righe ripetibili in Quiz e Percorsi puntano alla descrizione localizzata della loro colonna, anche dopo l’aggiunta di una riga (#1872).
+- In aula i campi didattici vuoti non mostrano più una riga senza valore (#1875).
 
 - Un conflitto di salvataggio in due schede identifica il profilo docente, non un corso (#1869).
 
