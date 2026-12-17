@@ -108,7 +108,8 @@ $groupId = (int) $groupModel->getState('group.id');
 $fixtureGroup['id'] = $groupId;
 fieldsExpect($groupId > 0 && $fieldModel->save([
     'id' => 0, 'context' => 'com_jlms.course', 'title' => 'QA grouped value inheritance',
-    'name' => 'qa-grouped-value-inheritance', 'description' => '', 'default_value' => '', 'type' => 'text', 'state' => 0, 'access' => 1,
+    'name' => 'qa-grouped-value-inheritance', 'description' => '', 'default_value' => '',
+    'type' => 'text', 'state' => 0, 'access' => 1,
     'language' => '*', 'group_id' => $groupId, 'params' => [], 'fieldparams' => ['filter' => 'string'],
 ]), 'CORE-10: native grouped field fixture saved');
 $groupAsset = new \Joomla\CMS\Table\Asset($db);
