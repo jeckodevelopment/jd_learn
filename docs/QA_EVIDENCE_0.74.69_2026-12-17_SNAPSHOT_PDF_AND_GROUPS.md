@@ -16,4 +16,16 @@ Campione AC-65 superato. CORE-10 resta parziale; nessuna variazione allo stato d
 
 ## Gruppi di campi nativi
 
-Dopo l’upgrade #1864 sono stati creati e salvati in Joomla gruppi di campi per i contesti docente, corso e lezione. Nei tre gruppi la scheda **Permissions** mostra la sola azione nativa **Edit Custom Field Value**; per **Registered**, scelta **Inherited** ed esito calcolato **Not Allowed**. In questo passaggio non sono stati concessi permessi di gruppo né effettuate scritture come discente. Riscontro supplementare su CORE-10, senza nuova accettazione.
+Dopo l’upgrade #1864 sono stati creati e salvati in Joomla gruppi di campi per i contesti docente, corso e lezione. Nei tre gruppi la scheda **Permissions** mostra la sola azione nativa **Edit Custom Field Value**; per **Registered**, scelta **Inherited** ed esito calcolato **Not Allowed**. In questo passaggio non sono stati concessi permessi di gruppo né effettuate scritture come discente. 
+### Ereditarietà e revoca sul gruppo docente
+
+| Passo | Riscontro |
+|---|---|
+| Profilo docente sintetico collegato al proprietario V3. Gruppo di prova figlio di Registered, senza accesso amministrativo né permessi generali. Concesso solo **Edit Own** sul componente. | Il proprietario apre l’editor frontend della biografia, ma l’URL nel gruppo **Riferimenti docente** e il campo di testo fuori dal gruppo restano disabilitati. L’email privata dell’account non compare sul profilo pubblico. |
+| Impostare **Edit Custom Field Value: Allowed** soltanto sul gruppo di campi docente, per il gruppo di prova. Il permesso individuale dell’URL resta **Inherited**. | Il calcolo del campo URL è **Allowed (Inherited)**. Nel profilo si può modificare solo l’URL; il campo testuale fuori gruppo rimane disabilitato. Il salvataggio normale rende visibile il nuovo URL sintetico nel profilo pubblico e lascia invariato il testo. |
+| Impostare **Denied** esplicito solo sul campo URL. | Il calcolo passa a **Not Allowed**; dopo ricarica l’URL è disabilitato, ma il valore salvato rimane. |
+| Ripristinare **Inherited** sul campo con il gruppo ancora autorizzato; salvare il valore URL originario. | URL originale e campo testuale ripristinati o invariati, rispettivamente. |
+| Ripristinare prima il permesso del gruppo su **Inherited**, poi **Edit Own** sul componente. | Prima della revoca sul componente, l’editor si apre con entrambi i campi disabilitati e il gruppo dà **Not Allowed**. Dopo la revoca, nella stessa sessione sparisce **Edit profile**; i due valori restano intatti e l’email privata non compare. |
+
+Solo controlli Joomla ordinari. Nessuna richiesta costruita a mano. Riscontro supplementare su CORE-10, ancora **Parziale**: questo esercizio riguarda il gruppo docente e due campi di prova, non tutte le combinazioni dei campi corso/lezione o degli altri ruoli.
+

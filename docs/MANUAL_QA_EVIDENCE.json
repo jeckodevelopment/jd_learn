@@ -14846,7 +14846,7 @@
         "commit": "c75c42296aa6a0e4da7ec1be143a3f4ad8fbad97"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_SNAPSHOT_PDF_AND_GROUPS.md#gruppi-di-campi-nativi",
-      "evidence_note": "Creati gruppi di campi per docente, corso e lezione tramite Joomla. Dopo salvataggio, ciascuna scheda Permissions mostra come unica azione Edit Custom Field Value, Inherited e calcolato Not Allowed per Registered. Nessuna delega o scrittura con quel ruolo esercitata in questo passaggio."
+      "evidence_note": "Creati gruppi di campi per docente, corso e lezione tramite Joomla. Dopo salvataggio, ciascuna scheda Permissions mostra come unica azione Edit Custom Field Value, Inherited e calcolato Not Allowed per Registered. Sul gruppo docente, il singolo permesso valore concesso al proprietario è ereditato dal solo URL nel gruppo; il campo fratello rimane disabilitato. Una negazione esplicita sul campo prevale. Dopo salvataggio e ripristino del valore URL, ripristinati tutti i permessi; campi originali e assenza di email privata confermati. Nessuna prova analoga di scrittura nei gruppi corso/lezione."
     }
   ]
 }
