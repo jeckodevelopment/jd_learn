@@ -282,13 +282,17 @@ try:
  _,own_draft=request('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(f['courses']['Bravo']))
  expect(any(x['fields'].get('jform[title]')=='List UI Bravo' for x in Page(own_draft).forms),
         'Delegated author opens the editor for their own draft')
- programme_actions=own_draft.count('task="course.programme"')
- rules_action='task="course.programmeRules"' in own_draft
+ # Use the Curriculum form controls, not the number of copies in Joomla's toolbar.
+ draft_form_html=re.search(r'<form\b[^>]*\bid="adminForm"[^>]*>(.*?)</form>',own_draft,re.S)
+ expect(draft_form_html is not None,'Delegated course editor renders the native form')
+ curriculum_form=draft_form_html.group(1)
+ programme_action='task="course.programme"' in curriculum_form
+ rules_action='task="course.programmeRules"' in curriculum_form
  readonly='This editor is read-only' in own_draft
- restricted_copy='You do not have permission to copy all contents' in own_draft
- expect(programme_actions==2 and rules_action and not readonly,
-        f'Delegated author retains save-and-open actions on an existing own draft: '
-        f'programme={programme_actions}, rules={rules_action}, readonly={readonly}, restricted_copy={restricted_copy}')
+ restricted_copy='You do not have permission to copy all contents' in curriculum_form
+ expect(programme_action and rules_action and not readonly and not restricted_copy,
+        f'Delegated author can open their existing draft from Curriculum: '
+        f'programme={programme_action}, rules={rules_action}, readonly={readonly}, restricted_copy={restricted_copy}')
  limited_form=next(x for x in Page(limited).forms if 'boxchecked' in x['fields']);limited_token=next(k for k in limited_form['fields'] if re.fullmatch('[a-f0-9]{32}',k))
  request(path,{'task':'courses.programme',limited_token:'1','cid[]':str(f['courses']['Alpha'])},expected=403)
  print(json.dumps({'courses_ui_http_checks':checks,'status':'passed'}))
