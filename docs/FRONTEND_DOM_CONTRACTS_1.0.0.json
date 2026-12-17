@@ -72,6 +72,7 @@
         "jlms-course-login",
         "jlms-course-main",
         "jlms-course-materials",
+        "jlms-course-message-learners",
         "jlms-course-outline",
         "jlms-course-resume",
         "jlms-course-sidebar",
