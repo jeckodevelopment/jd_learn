@@ -11,7 +11,9 @@ Joomla 6.2.2, Atum, dati sintetici su istanza isolata. Candidata 0.74.69-dev, [a
 | Aprire il quiz pubblicato V3 dell’altro corso come editor delegato e confrontare con l’amministratore. | Il quiz è visibile all’editor, senza collegamenti a revisione tentativi, tempo aggiuntivo o iscrizioni. Nell’accesso amministratore il tentativo sintetico resta **Submitted**, 1/1, **Counts: Yes**; non viene modificato. |
 | Come amministratore, mettere nel cestino soltanto il duplicato inutilizzato della domanda. Come delegato, aprire la banca con **Manage quizzes** e **Edit** della categoria di prova, con **Delete** ereditato. | La riga **Trashed** è visibile, ma senza **Delete** o **Restore**. Nella stessa riga l’amministratore usa **Delete**, conferma e Joomla mostra **Question deleted**. Il duplicato non compare più e la domanda originale resta **In use**. |
 
-I passi sono stati esercitati nella UI ordinaria, non tramite richieste dirette o costruite manualmente. Nessuna azione di invio o accodamento di email in questo flusso.
+I passi sono stati esercitati nella UI ordinaria, non tramite richieste dirette o costruite manualmente. Ripristinati **Edit: Inherited** sui due corsi (effettivo **Not Allowed**) e sulla categoria, **Manage quizzes** e accesso amministrativo al componente su **Inherited**, nonché il login amministrativo globale su **Inherited**. Il clone resta pubblicato nell’istanza di prova.
+
+Dopo il ripristino l’outbox mostra gli stessi cinque eventi precedenti, tutti in attesa con zero tentativi; task e plugin disabilitati, ultima esecuzione **Never**. Nessun invio o nuovo accodamento.
 
 ## Evidenze precedenti e limiti
 
