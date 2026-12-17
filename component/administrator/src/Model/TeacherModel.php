@@ -135,7 +135,7 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
                     throw new \DomainException('JERROR_ALERTNOAUTHOR');
                 }
                 if ((int) ($data['revision'] ?? 0) !== (int) $record->revision) {
-                    throw new \DomainException('COM_JLMS_REVISION_CONFLICT');
+                    throw new \DomainException('COM_JLMS_TEACHER_REVISION_CONFLICT');
                 }
             } else {
                 if (!$actor->authorise('jlms.teachers.manage', 'com_jlms')) {
@@ -292,7 +292,7 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
             $known = [
                 'JERROR_ALERTNOAUTHOR',
                 'JERROR_LAYOUT_PAGE_NOT_FOUND',
-                'COM_JLMS_REVISION_CONFLICT',
+                'COM_JLMS_TEACHER_REVISION_CONFLICT',
                 'COM_JLMS_TEACHER_INVALID',
                 'COM_JLMS_COURSE_IMAGE_INVALID',
                 'COM_JLMS_COURSE_IMAGE_ALT_REQUIRED',
