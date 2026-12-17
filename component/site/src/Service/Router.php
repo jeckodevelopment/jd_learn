@@ -48,6 +48,9 @@ final class Router extends RouterView
         $teacheredit = new RouterViewConfiguration('teacheredit');
         $teacheredit->setKey('id');
         $this->registerView($teacheredit);
+        $coursemessage = new RouterViewConfiguration('coursemessage');
+        $coursemessage->setKey('id');
+        $this->registerView($coursemessage);
         $pathways = new RouterViewConfiguration('pathways');
         $this->registerView($pathways);
         $pathway = new RouterViewConfiguration('pathway');
@@ -78,6 +81,7 @@ final class Router extends RouterView
         'preferences' => null,
         'teacher' => 'id',
         'teacheredit' => 'id',
+        'coursemessage' => 'id',
     ];
 
     /** Keep secondary views in the appropriate Joomla menu without treating enrollment IDs as course IDs. */
@@ -368,6 +372,16 @@ final class Router extends RouterView
             && in_array((int) $item->access, $this->app->getIdentity()->getAuthorisedViewLevels(), true)
             && ($language === '*' || $item->language === '*' || $item->language === $language
                 || !\Joomla\CMS\Language\Multilanguage::isEnabled());
+    }
+
+    public function getCoursemessageSegment($id, $query): array
+    {
+        return [(int) $id => (string) (int) $id];
+    }
+
+    public function getCoursemessageId($segment, $query): int
+    {
+        return $this->segmentId($segment);
     }
 
     public function getTeachereditSegment($id, $query): array

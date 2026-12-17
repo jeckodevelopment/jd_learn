@@ -18,6 +18,7 @@ final class HtmlView extends BaseHtmlView
     public bool $canStartWindow = false;
     public ?array $enrollmentState = null;
     public bool $pendingApproval = false;
+    public bool $canMessageLearners = false;
     public ?string $approvalStatus = null;
     public string $mutationKey;
     public string $pageHeading = '';
@@ -89,6 +90,21 @@ final class HtmlView extends BaseHtmlView
                 $this->pendingApproval = $approvalStatus === 'pending';
                 $this->approvalStatus = $this->pendingApproval || $this->item['course']->enrollment_mode === 'approval'
                     ? $approvalStatus : null;
+            }
+        }
+        if ($actor->id && !$actor->authorise('core.manage', 'com_jlms')
+            && $actor->authorise('jlms.enrollments.manage', 'com_jlms.course.' . (int) $this->item['course']->id)
+        ) {
+            try {
+                \Jlms\Component\Jlms\Site\Helper\TeacherCommunicationAccess::assert(
+                    Factory::getApplication(),
+                    (int) $this->item['course']->id
+                );
+                $this->canMessageLearners = true;
+            } catch (\RuntimeException $error) {
+                if (!in_array($error->getCode(), [401, 403, 404], true)) {
+                    throw $error;
+                }
             }
         }
         $presentation = $this->item['presentation'] ?? [];
