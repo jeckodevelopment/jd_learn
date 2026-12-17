@@ -77,4 +77,24 @@ for lang, singular, plural in (
     assert admin["COM_JLMS_VIDEO_PROVIDER_STORED_UNAVAILABLE"] % "youtube"
     assert admin["COM_JLMS_VIDEO_PROVIDER_NONE_DESC"] != admin["COM_JLMS_VIDEO_PROVIDER_STORED_UNAVAILABLE_DESC"]
 
+teachers = read("component/administrator/tmpl/teachers/default.php")
+assert re.search(
+    r"aria-label=.*?escape\(Text::plural\(\s*'COM_JLMS_TEACHER_COURSE_COUNT_FOR',"
+    r"\s*\(int\) \$item->course_count,\s*\$item->title\s*\)\)",
+    teachers,
+    re.S,
+)
+for lang, singular, plural in (
+    ("en-GB", "course assigned to", "courses assigned to"),
+    ("it-IT", "corso assegnato a", "corsi assegnati a"),
+):
+    admin = catalog("administrator", lang)
+    key = "COM_JLMS_TEACHER_COURSE_COUNT_FOR"
+    for count, suffixes in ((0, ("",)), (1, ("_1", "_ONE")), (2, ("",)), (25, ("",))):
+        for suffix in suffixes:
+            raw = admin[key + suffix]
+            assert raw.startswith("%1$d ") and raw.endswith(" %2$s")
+            rendered = raw.replace("%1$d", str(count)).replace("%2$s", "A & B")
+            assert rendered == f"{count} {singular if count == 1 else plural} A & B"
+
 print("Teacher search, lesson fieldset, Course update, and frontend plural contracts OK")
