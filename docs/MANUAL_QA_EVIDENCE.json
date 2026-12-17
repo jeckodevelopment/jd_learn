@@ -14630,6 +14630,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_CATALOG_AND_FINDER.md#smart-search-e-metadati-del-corso",
       "evidence_note": "Da admin: indice nativo iniziale tre categorie e zero corsi JD Learn. Solo il corso sintetico, Published e con promozione Public, passa a Learning content access Public e compare automaticamente come unica riga Course; l’altro Registered resta assente. Ospite: canonical e Open Graph, nessuna direttiva di esclusione, Sign in to start. Ripristinato Registered: riga rimossa, tre categorie, noindex,nofollow e canonical/OG assenti. Roster dopo il ripristino invariato: V1 attivo/completato 100%, V2 e V3 attivi allo 0%. Non provati crawler esterni, proxy o indicizzazione percorsi."
+    },
+    {
+      "id": "QA-REP-07469-NATIVE-ENROLMENT-FILTERS",
+      "requirement_ids": [
+        "REP-02"
+      ],
+      "title": "Iscrizioni del corso: filtri combinati da tastiera",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_ENROLMENT_MIGRATION.md#rep-02-filtri-delle-iscrizioni",
+      "evidence_note": "Tre record attivi V1 100%, V2 e V3 0%. Da tastiera Active + Completed seleziona solo V1; aggiungere V2 dà elenco vuoto e messaggio; V2 + Active + In progress seleziona solo V2. Rientro dal link nativo mostra di nuovo tutti e tre. Sola lettura, stato di accettazione invariato."
+    },
+    {
+      "id": "QA-AUT-07469-MIGRATION-STALE-PREVIEW-RETEST",
+      "requirement_ids": [
+        "AUT-04"
+      ],
+      "title": "Anteprima migrazione: equivalenza modificata invalida il riepilogo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50021369678/artifacts/17101685147",
+        "pr": 1846,
+        "commit": "b45d7d7684a033e74355cff8f9461858f1a86562"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_ENROLMENT_MIGRATION.md#aut-04-anteprima-migrazione-e-ricalcolo",
+      "evidence_note": "V2→V3 nessun completamento trasferibile. V1→V3 importo iniziale zero; una equivalenza offerta sul testo, nessuna sul quiz. Dopo variazione, avviso e conferma disabilitata; Refresh preview da tastiera aggiorna a uno, rimuoverla/ricalcolare riporta zero, conferma abilitata. Nessuna conferma o scrittura: le tre iscrizioni rimangono Active nelle versioni originali 100/0/0. Ricollaudo #1800/#1842, nessuna nuova accettazione."
     }
   ]
 }
