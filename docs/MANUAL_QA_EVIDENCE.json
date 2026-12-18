@@ -22856,6 +22856,86 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT15.md#coda-operativa-in-sola-lettura",
       "evidence_note": "Tre eventi distinti, destinatari mascherati, zero tentativi e task Never; SMTP non collaudato."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-POSTER-PREFLIGHT",
+      "requirement_ids": [
+        "VID-02",
+        "PVD-02",
+        "AUT-03"
+      ],
+      "title": "Blocco della policy non anticipato nel preflight",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT16.md#salvataggio-e-preflight-di-una-lezione-video",
+      "evidence_note": "Provider abilitato, Blocked: nessun blocco preliminare, rifiuto finale corretto; #2058. Con Site consent integration V2 pubblicata."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-POSTER-NO-CONSENT",
+      "requirement_ids": [
+        "VID-06",
+        "PVD-03",
+        "CORE-12"
+      ],
+      "title": "Locandina reale senza consenso o iframe",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT16.md#locandina-locale-nellaula",
+      "evidence_note": "PNG locale 48×48 consegnato a discente, messaggi distinti, zero iframe e zero avanzamento."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-POSTER-NO-DELIVERY",
+      "requirement_ids": [
+        "VID-02",
+        "CORE-12",
+        "UI-11"
+      ],
+      "title": "Locandina indisponibile lascia un riquadro visibile",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT16.md#locandina-locale-nellaula",
+      "evidence_note": "Con consegna disattivata PNG non consegnato, area visibile vuota circa 671×378, #2059."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-TEACHER-OWN-FIELD",
+      "requirement_ids": [
+        "CORE-04",
+        "CORE-10",
+        "UI-24"
+      ],
+      "title": "Titolare, ACL del valore e controllo su altro docente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT16.md#campo-docente-e-due-profili-distinti",
+      "evidence_note": "Valore disabilitato con eredità, modificabile con Allowed e persistente; altri dati e profili distinti; campo Registered assente all’ospite."
     }
   ]
 }
