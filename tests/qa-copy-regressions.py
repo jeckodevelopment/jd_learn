@@ -133,3 +133,15 @@ assert audio.index("$selectedCompleted") < audio.index("COM_JLMS_LESSON_COMPLETE
 pathway_list = (ROOT / "component/administrator/tmpl/pathways/default.php").read_text()
 assert "isset($this->stateSelectableIds[(int) $item->id])" in pathway_list
 assert "COM_JLMS_PATHWAY_STATE_UNAVAILABLE" in pathway_list
+
+# A rejected publication/archive request renders only static copy and a fixed list link.
+# No denied request is dispatched by this check.
+paths = (ROOT / "component/administrator/src/Controller/PathwayController.php").read_text()
+transition = paths.split("private function transition(", 1)[1].split("private function showStateDeniedNotice(", 1)[0]
+assert transition.index("checkToken('post', false)") < transition.index("changeStates($ids, $target)")
+assert transition.index("changeStates($ids, $target)") < transition.index("showStateDeniedNotice($target, $message)")
+notice = paths.split("private function showStateDeniedNotice(", 1)[1].split("public function trash(", 1)[0]
+assert "in_array($target, [1, 2], true)" in notice and "getType() !== 'html'" in notice
+assert notice.index("authorise('jlms.pathways.manage', 'com_jlms')") < notice.index("http_response_code(403)")
+assert "index.php?option=com_jlms&view=pathways" in notice and "$escape($list)" in notice
+assert "COM_JLMS_PATHWAY_STATE_DENIED_NOTICE" in notice and "COM_JLMS_PATHWAY_RETURN_TO_LIST" in notice
