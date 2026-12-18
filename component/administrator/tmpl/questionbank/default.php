@@ -85,8 +85,12 @@ $categoryOptionLabel = Text::_('JOPTION_SELECT_CATEGORY');
    <tr data-question-id="<?= $id ?>">
     <th scope="row"><a href="<?= Route::_('index.php?option=com_jlms&view=question&id=' . $id) ?>"><?= $this
         ->escape(\Joomla\String\StringHelper::substr(trim(strip_tags($row
-            ->prompt)), 0, 160)) ?></a><div class="small text-body-secondary"><?= $this->escape($row
-                ->kind) ?> · v<?= (int)$row->revision ?></div></th>
+            ->prompt)), 0, 160)) ?></a><div class="small text-body-secondary"><?= Text::_(match ($row->kind) {
+            'single' => 'COM_JLMS_QUESTION_SINGLE',
+            'true_false' => 'COM_JLMS_QUESTION_TRUE_FALSE',
+            'multiple' => 'COM_JLMS_QUESTION_MULTIPLE',
+            default => 'COM_JLMS_QUESTION_KIND_UNKNOWN',
+        }) ?> · v<?= (int)$row->revision ?></div></th>
     <td class="d-none d-md-table-cell"><?= $this->escape($row->category_title) ?></td>
     <td class="d-none d-sm-table-cell"><span class="badge <?= (int)$row
         ->state === 1 ? 'bg-success' : 'bg-secondary' ?>"><?= Text::_((int)$row

@@ -37,7 +37,7 @@ final class ConfigurationDiagnostics
                 'labelKey' => self::safeLabel($entry['label'] ?? null),
                 'severity' => $severity,
                 'guidanceKey' =>
-                     SchedulerHealth::guidanceKey($state, $duplicates),
+                     SchedulerHealth::guidanceKey($state, $duplicates, (string) ($entry['type'] ?? '')),
                 'stateKey' => self::schedulerStateKey($state),
             ];
         }
