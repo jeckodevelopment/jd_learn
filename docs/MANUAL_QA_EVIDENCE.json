@@ -22652,6 +22652,67 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT12.md#tag-nativi-e-filtro-ritirato",
       "evidence_note": "Ricarica normale dopo Unpublish: All tags e No published courses insieme; Clear filters fa tornare i risultati. #2050, nessuna modifica runtime."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-DELEGATED-VIMEO-REFERENCE-NO-CREDENTIAL",
+      "requirement_ids": [
+        "ACL-DET-02",
+        "CORE-04",
+        "VID-02",
+        "PVD-04"
+      ],
+      "title": "Redattore salva riferimento Vimeo senza configurazione dei provider",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT13.md#redattore-senza-credenziali-applicative",
+      "evidence_note": "Riferimento sintetico nel plugin Stream spento non appare in diagnostica; redattore con Edit di categoria salva e riapre ID Vimeo senza credenziali. Mancano log e servizi reali."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-DELEGATED-EDITORIAL-PREVIEW-DENIED",
+      "requirement_ids": [
+        "AUT-03",
+        "CORE-04",
+        "SCR-13"
+      ],
+      "title": "Anteprima offerta: due link negati al redattore delegato",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT13.md#redattore-senza-credenziali-applicative",
+      "evidence_note": "Sommario apre, testo e video fanno 403 con chiave; amministratore apre entrambi e vede il blocco video atteso. #2052."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-DELETE-ONLY-OUTGOING-PREREQUISITE",
+      "requirement_ids": [
+        "AUT-01",
+        "EDGE-03",
+        "SCR-13"
+      ],
+      "title": "Eliminazione bloccata dal solo prerequisito della lezione stessa",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT13.md#eliminazione-con-il-solo-prerequisito-in-uscita",
+      "evidence_note": "Riprodotto con Video e Text, rimozione possibile dopo deselezione del solo prerequisito in uscita; V1 intatta. #2053."
     }
   ]
 }
