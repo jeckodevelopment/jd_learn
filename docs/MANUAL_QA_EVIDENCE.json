@@ -20978,6 +20978,102 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_HELP_AND_QUIZ_WINDOWS.md#tag-docente-persi-dopo-aggiornamento-della-biografia",
       "evidence_note": "Controllo A/B/A su soli dati sintetici: due salvataggi biografia rimuovono tag del docente; tag corso conserva elenco e link. #2014."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-PRIVATE-AUDIO-RESUME-AND-COMPLETE",
+      "requirement_ids": [
+        "SCR-06",
+        "LES-03",
+        "UI-11"
+      ],
+      "title": "Audio privato con ripresa e credito manuale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_AUDIO_AND_TRANSCRIPT.md#audio-privato-e-completamento-manuale",
+      "evidence_note": "Ripresa a 18,319 s, ended senza credito, byte download identici, Mark da tastiera porta a 25%; nessun claim Range."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-AUDIO-TRANSCRIPT-TEXTAREA-A11Y",
+      "requirement_ids": [
+        "DOC-06",
+        "UI-27"
+      ],
+      "title": "Textarea visibile della trascrizione nascosta all’albero accessibile",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_AUDIO_AND_TRANSCRIPT.md#editor-accessibile-della-trascrizione",
+      "evidence_note": "Toggle Editor espone textarea con aria-hidden=true e nome assente; trascrizione frontend da tastiera funziona. #2016."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-REASSIGN-THEN-DELETE-EMPTY-CATEGORY",
+      "requirement_ids": [
+        "LIFE-02",
+        "CORE-20"
+      ],
+      "title": "Ricollocazione nativa e rimozione della sola categoria vuota",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_AUDIO_AND_TRANSCRIPT.md#ricollocazione-reale-prima-di-rimuovere-una-categoria-vuota",
+      "evidence_note": "Anteprima senza effetto, Reassign porta sorgente a zero, rimozione della sola sorgente vuota; stesso corso/versione/roster."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-PREVIEW-PUBLISH-AND-REVOKE",
+      "requirement_ids": [
+        "AUT-03",
+        "CORE-11",
+        "ISC-04"
+      ],
+      "title": "Blocco e revoca anteprima con regola e flag espliciti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_AUDIO_AND_TRANSCRIPT.md#regola-e-flag-di-anteprima-pubblica",
+      "evidence_note": "Flag Yes con regola No blocca publish, entrambi Yes abilita testo-only da ospite; V7 con off revoca preview senza alterare cinque iscrizioni."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-HISTORICAL-AUDIO-CLOSED-WINDOW",
+      "requirement_ids": [
+        "UI-11"
+      ],
+      "title": "Audio storico riproducibile senza accredito fuori finestra",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_AUDIO_AND_TRANSCRIPT.md#audio-nella-finestra-didattica-chiusa",
+      "evidence_note": "Playback audio reale fuori finestra, reload a zero e progresso 25% immutato; la riapertura restituisce Mark sulla lezione incompleta."
     }
   ]
 }
