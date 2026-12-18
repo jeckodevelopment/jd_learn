@@ -19814,6 +19814,156 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_CATEGORY_FINDER_AND_VIMEO_CAPTIONS.md#sottotitoli-vimeo",
       "evidence_note": "English attiva la traccia effettiva nella lezione facoltativa, persiste e ritorna dopo la lezione senza traccia; 0% invariato. Vimeo/Chrome soltanto."
+    },
+    {
+      "id": "QA-07469-DEC18-TEACHER-FIELD-ACCESS",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Visibilità impostata sul campo docente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_TEACHER_FIELDS_PROFILE_AND_INTERVALS.md#campo-del-profilo-docente",
+      "evidence_note": "Guest non vede il testo con Access Registered; Public lo rende visibile e Unpublish lo rimuove."
+    },
+    {
+      "id": "QA-07469-DEC18-TEACHER-FIELD-AUTOMATIC-DISPLAY",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Opzione di visualizzazione automatica del campo docente",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_TEACHER_FIELDS_PROFILE_AND_INTERVALS.md#campo-del-profilo-docente",
+      "evidence_note": "Do not automatically display persiste ma il profilo pubblico mostra ancora etichetta e valore del campo pubblico. #1995."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-SELF-PROFILE-HISTORY",
+      "requirement_ids": [
+        "CORE-02"
+      ],
+      "title": "Profilo Joomla del discente e conservazione dello storico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_TEACHER_FIELDS_PROFILE_AND_INTERVALS.md#profilo-joomla-del-discente",
+      "evidence_note": "Modifica del solo Name e ripristino; due corsi e progressi, un certificato e relativo collegamento rimangono."
+    },
+    {
+      "id": "QA-07469-DEC18-CATEGORY-ALIAS-CONFLICT-ROLLBACK",
+      "requirement_ids": [
+        "LCM-05",
+        "HTTP-04"
+      ],
+      "title": "Rollback di ricollocazione con alias in conflitto",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_TEACHER_FIELDS_PROFILE_AND_INTERVALS.md#ricollocazione-e-conflitto-di-alias",
+      "evidence_note": "Errore Joomla generico; dopo reload nessuno dei due corsi spostato e il corso già in destinazione invariato. #1993."
+    },
+    {
+      "id": "QA-07469-DEC18-VIMEO-TWO-DISJOINT-INTERVALS",
+      "requirement_ids": [
+        "PRO-04",
+        "PRO-06",
+        "EDGE-08",
+        "VID-08"
+      ],
+      "title": "Vimeo: unione di intervalli distinti nella stessa sessione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_TEACHER_FIELDS_PROFILE_AND_INTERVALS.md#vimeo-intervalli-distinti",
+      "evidence_note": "Due intervalli distinti in due schede Chrome dello stesso account: il seek solo non accredita, l’unione supera 5%; una sola iscrizione V3 Completed 100%."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-PRIVATE-LOGOUT-EXPLICIT-DESTINATION",
+      "requirement_ids": [
+        "CFG-03"
+      ],
+      "title": "Logout da tre viste riservate con destinazione Joomla esplicita",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_TEACHER_FIELDS_PROFILE_AND_INTERVALS.md#logout-con-destinazione-esplicita",
+      "evidence_note": "Logout Redirection Page verso il catalogo pubblico: tre logout distinti arrivano tutti al catalogo come ospite, senza 401. Workaround, non modifica predefinita. #1986."
+    },
+    {
+      "id": "QA-07469-DEC18-TEACHER-HELP-D1-LINKED-ACCOUNT",
+      "requirement_ids": [
+        "DOC-03"
+      ],
+      "title": "Guida docente D1 con account Joomla collegato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_TEACHER_FIELDS_PROFILE_AND_INTERVALS.md#guida-docente-d1",
+      "evidence_note": "Edit Own temporaneo; biografia salvata dal titolare, nessun link Edit profile per altro docente o ospite. Profilo ritirato, permessi ripristinati."
+    },
+    {
+      "id": "QA-07469-DEC18-LEGACY-VIDEO-POLICY-AND-DISABLED-PROVIDER",
+      "requirement_ids": [
+        "PVD-05",
+        "PRO-05",
+        "EDGE-14"
+      ],
+      "title": "Policy legacy bloccata e provider Vimeo disabilitato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_TEACHER_FIELDS_PROFILE_AND_INTERVALS.md#policy-video-legacy-e-provider-non-disponibile",
+      "evidence_note": "Blocked e Explicit load legacy: messaggio di blocco, nessun accredito; Show player con plugin disabilitato: messaggio indisponibile, nessun iframe o Mark e 0%."
     }
   ]
 }
