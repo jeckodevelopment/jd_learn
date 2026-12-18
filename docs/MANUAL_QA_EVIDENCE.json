@@ -23947,6 +23947,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT11.md#ordinamento-id",
       "evidence_note": "Test con titoli in ordine alfabetico inverso all’ID: #4 precede #2 anche dopo le attivazioni. Issue #2079."
+    },
+    {
+      "id": "QA-07469-KX-PERF06-FULL-AC38",
+      "requirement_ids": [
+        "PERF-06"
+      ],
+      "title": "AC-38: cache Joomla reale, due sessioni e livelli, ospite, lingua e revoca",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_KX_PERF06.md#ac-38",
+      "evidence_note": "Controllo positivo cache di pagina, IT/EN, corso/aula/quiz, isolamento tra due discenti a livelli distinti e ospite, revoca nella stessa sessione, aggiornamento a cache calda e ripristino. Nessuna cache reverse proxy/CDN aggiuntiva configurata."
     }
   ]
 }
