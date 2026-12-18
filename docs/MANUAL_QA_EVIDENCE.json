@@ -21797,6 +21797,46 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_SESSION_CLOSEOUT.md#chiusura-della-sessione-e-controllo-della-coda",
       "evidence_note": "Trenta eventi sintetici Pending/0, task mail Never; quattro corsi archiviati, storico preservato e sei account bloccati."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-TWO-TAB-COMPLETION",
+      "requirement_ids": [
+        "PRO-06",
+        "HTTP-04",
+        "MAIL-05"
+      ],
+      "title": "Completamento testuale simultaneo da due schede con un solo evento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT01.md#completamento-da-due-schede",
+      "evidence_note": "Due conferme ordinarie nella stessa sessione danno 100%; registro con una riga e coda con un solo completamento Pending/0, nessun invio."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-TWO-TEMPLATES",
+      "requirement_ids": [
+        "JOO-02",
+        "PERF-09",
+        "UI-27"
+      ],
+      "title": "Catalogo, scheda e aula su Cassiopeia e template indipendente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT01.md#frontend-con-due-template",
+      "evidence_note": "Tre viste con H1 e asset versionati; nel tema essenziale, ID di aula stabili, programma da tastiera, focus e progresso 100% conservati. Solo desktop."
     }
   ]
 }
