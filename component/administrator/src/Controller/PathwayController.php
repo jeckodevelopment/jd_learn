@@ -128,9 +128,41 @@ final class PathwayController extends FormController
         $model = $this->app->bootComponent('com_jlms')->getMVCFactory()
             ->createModel('Pathway', 'Administrator', ['ignore_request' => true]);
         if (!$model->changeStates($ids, $target)) {
-            throw new \RuntimeException((string) $model->getError(), 403);
+            $message = (string) $model->getError();
+            if ($this->showStateDeniedNotice($target, $message)) {
+                return;
+            }
+            throw new \RuntimeException($message, 403);
         }
         $this->redirectToList($filterAfter);
+    }
+
+    /** Explain a stale archive/publish selection without relaxing the original 403. */
+    private function showStateDeniedNotice(int $target, string $message): bool
+    {
+        if (
+            !in_array($target, [1, 2], true) || $message !== Text::_('JERROR_ALERTNOAUTHOR')
+            || $this->app->getDocument()->getType() !== 'html'
+        ) {
+            return false;
+        }
+        $actor = new User((int) $this->app->getIdentity()->id);
+        $actor->clearAccessRights();
+        if (
+            !$actor->id || $actor->block || !$actor->authorise('core.manage', 'com_jlms')
+            || !$actor->authorise('jlms.pathways.manage', 'com_jlms')
+        ) {
+            return false;
+        }
+        $list = \Joomla\CMS\Router\Route::link('administrator', 'index.php?option=com_jlms&view=pathways', false);
+        $escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $this->app->setHeader('status', '403 Forbidden', true);
+        http_response_code(403);
+        echo '<div class="alert alert-warning" role="alert"><p>'
+            . $escape(Text::_('COM_JLMS_PATHWAY_STATE_DENIED_NOTICE')) . '</p><p><a href="' . $escape($list) . '">'
+            . $escape(Text::_('COM_JLMS_PATHWAY_RETURN_TO_LIST')) . '</a></p></div>';
+
+        return true;
     }
 
     public function trash(): void
