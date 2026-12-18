@@ -21738,6 +21738,65 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_UPLOAD_AND_QUARANTINE.md#scadenze-osservate-al-tempo-reale",
       "evidence_note": "Catalogo ritira C3 a 16:10; E17 storica resta 33%, E19 corrente 100% con sola lettura dopo 16:13. Ripristino restituisce Mark senza usarlo."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-OPTIONAL-PRESERVES-COMPLETION",
+      "requirement_ids": [
+        "PRO-02",
+        "PRO-03",
+        "MAIL-05"
+      ],
+      "title": "Facoltativa dopo completamento senza secondo evento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_SESSION_CLOSEOUT.md#lezione-facoltativa-dopo-il-completamento",
+      "evidence_note": "C diventa completata ma E19 conserva 100% e data 15:19:20 UTC; lo stesso evento sintetico ID23 resta l’unico del corso."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-DECLINED-STALE-ENROLLMENT",
+      "requirement_ids": [
+        "ISC-01",
+        "HTTP-04",
+        "CFG-03"
+      ],
+      "title": "Ricollaudo #1388 su due schede ordinarie",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_SESSION_CLOSEOUT.md#richiesta-rifiutata-da-una-scheda-obsoleta",
+      "evidence_note": "Rifiutata richiesta #1; seconda scheda torna al corso senza pagina 409, motivazione assente e nessun record duplicato."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-CLOSEOUT-OUTBOX",
+      "requirement_ids": [
+        "MAIL-05",
+        "LCM-01"
+      ],
+      "title": "Coda finale disattivata e chiusura dati sintetici",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_SESSION_CLOSEOUT.md#chiusura-della-sessione-e-controllo-della-coda",
+      "evidence_note": "Trenta eventi sintetici Pending/0, task mail Never; quattro corsi archiviati, storico preservato e sei account bloccati."
     }
   ]
 }
