@@ -80,7 +80,7 @@ final class ManualEnrollmentService
             $hasAccess = in_array((int) $course->content_access, array_map('intval', $learner->
                 getAuthorisedViewLevels()), true);
             if (!$hasAccess) {
-                throw new \RuntimeException('COM_JLMS_LEARNING_DENIED', 403);
+                throw new ManualEnrollmentAccessRequired();
             }
         } else {
             $course = $this->assignmentCourse($courseId, $language);

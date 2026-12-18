@@ -47,6 +47,10 @@ $profileUrl = Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $thi
  <?php if (!$compact) : ?>
   <div id="jlms-teacher-presentation"><?=
       $this->profile->bio /* Filtered before and after native content preparation. */ ?></div>
+        <?php if ($this->profile->website !== '') : ?>
+  <p id="jlms-teacher-website"><a href="<?= $this->escape($this->profile->website) ?>" rel="noreferrer"><?=
+        Text::_('COM_JLMS_TEACHER_WEBSITE') ?></a></p>
+        <?php endif; ?>
   <dl id="jlms-teacher-fields">
         <?php foreach ($this->profile->fields as $field) : ?>
             <?php if ((string) $field->value === '') {
