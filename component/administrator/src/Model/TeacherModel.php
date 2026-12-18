@@ -208,7 +208,7 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
             }
             $website = TeacherProfiles::website($params['website'] ?? '');
             if ($website === null) {
-                throw new \InvalidArgumentException('COM_JLMS_TEACHER_INVALID');
+                throw new \InvalidArgumentException('COM_JLMS_TEACHER_WEBSITE_INVALID');
             }
             $params['website'] = $website;
             $data['params_json'] = json_encode($params, JSON_THROW_ON_ERROR);
@@ -287,6 +287,7 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
                 'JERROR_LAYOUT_PAGE_NOT_FOUND',
                 'COM_JLMS_TEACHER_REVISION_CONFLICT',
                 'COM_JLMS_TEACHER_INVALID',
+                'COM_JLMS_TEACHER_WEBSITE_INVALID',
                 'COM_JLMS_COURSE_IMAGE_INVALID',
                 'COM_JLMS_COURSE_IMAGE_ALT_REQUIRED',
                 'COM_JLMS_INVALID_INPUT'

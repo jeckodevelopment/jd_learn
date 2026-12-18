@@ -1,5 +1,8 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Nelle lezioni audio completate resta lo stato Completata al posto di un nuovo invito a completare; riproduzione e trascrizione restano disponibili (#1907).
+- I materiali aggiuntivi usano la pluralizzazione nativa e il salvataggio del profilo docente indica il campo Sito web quando l’indirizzo non è valido (#1889, #1886).
+- Nell’elenco dei percorsi attivi, le righe non modificabili spiegano perché non si possono selezionare per un cambio di stato (#1884).
 - L’anteprima della comunicazione conserva la bozza senza destinatari, traduce il nome di esempio e distingue singolare e plurale; l’anteprima annuncio spiega il requisito di accesso ai contenuti (#1913, #1909, #1888).
 - Se cambiano i dati dell’iscrizione, si ricalcola l’anteprima di sospensione o riattivazione e si richiede una nuova conferma (#1899).
 

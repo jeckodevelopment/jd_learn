@@ -234,7 +234,11 @@ try:
   expect(head==b'' and head_headers.get('Content-Length')=='2097152',
          'HEAD ignores Range and returns full length without content')
   act_material('delete',boundary_file['id'])
+ _,empty_scope,_=admin_page()
+ expect(b'0 materials in this scope' in empty_scope,'Empty material scope uses the plural')
  upload('notes.txt',b'OLD_PRIVATE_NOTES\n','Course handout')
+ _,single_scope,_=admin_page()
+ expect(b'1 material in this scope' in single_scope,'Single material scope uses the native singular')
  first=files()[0];old_key=first['storage_key'];old_hash=first['sha256']
  # MAT-08: edit real metadata, ordering and publication state without touching the blob.
  edit_material(first['id'],{'jform[state]':'0','jform[ordering]':'17',
@@ -299,6 +303,7 @@ try:
  _,course_scope,_=admin_page(scope=-1); course_html=course_scope.decode()
  expect('id="jlms-material-scope-filter"' in course_html and 'value="-1" selected' in course_html and 'data-attachment-id="'+str(lesson_file['id'])+'"' not in course_html,'Course scope filter excludes lesson-only attachments')
  _,lesson_scope,_=admin_page(scope=fixture['lesson_id']); lesson_html=lesson_scope.decode()
+ expect('2 materials in this scope' in lesson_html,'Two results in the lesson scope use the native plural')
  expect('value="'+str(fixture['lesson_id'])+'" selected' in lesson_html and 'data-attachment-id="'+str(lesson_file['id'])+'"' in lesson_html and 'data-attachment-id="'+str(reused['id'])+'"' not in lesson_html,'Lesson scope filter shows only attachments linked to that lesson')
  expect(command('denied')=='material ACL passed','Material authoring requires its specific permission')
  expect(json.loads(first['scan_json'])['result']=='not_configured','Absent scanner is explicit, never reported clean')

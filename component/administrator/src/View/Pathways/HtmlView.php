@@ -18,6 +18,7 @@ final class HtmlView extends BaseHtmlView
     public $filterForm;
     public $activeFilters;
     public string $stateFilter = 'active';
+    public array $stateSelectableIds = [];
 
     public function display($tpl = null)
     {
@@ -51,6 +52,17 @@ final class HtmlView extends BaseHtmlView
                     ToolbarHelper::deleteList('COM_JLMS_PATHWAY_PURGE_CONFIRM', 'pathway.purge');
                 }
             } else {
+                foreach ($this->items as $item) {
+                    $id = (int) $item->id;
+                    $asset = 'com_jlms.pathway.' . $id;
+                    $checkout = (int) $item->checked_out;
+                    if (
+                        $actor->authorise('core.edit', $asset) && $actor->authorise('core.edit.state', $asset)
+                        && ($checkout === 0 || $checkout === (int) $actor->id)
+                    ) {
+                        $this->stateSelectableIds[$id] = true;
+                    }
+                }
                 ToolbarHelper::publish('pathway.publish', 'JTOOLBAR_PUBLISH', true);
                 ToolbarHelper::unpublish('pathway.unpublish', 'JTOOLBAR_UNPUBLISH', true);
                 ToolbarHelper::archiveList('pathway.archive');

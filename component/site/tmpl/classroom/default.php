@@ -296,7 +296,10 @@ foreach ($item['outline'] as $entry) {
                   <div class="jlms-audio-transcript__content"><?= $selected->audio_transcript ?></div>
                   </details><?php
           endif; ?>
-          <?php if ($canMarkComplete) :
+          <?php if ($item['progress_applicable'] && $selectedCompleted) : ?>
+   <p class="jlms-lesson-already-completed" role="status" data-jlms-state-display="success"><?=
+       Text::_('COM_JLMS_LESSON_COMPLETED') ?></p>
+          <?php elseif ($canMarkComplete) :
                 ?><form id="jlms-complete-form" method="post" action="<?= $completeAction ?>">
     <input type="hidden" name="task" value="lesson.complete">
     <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
