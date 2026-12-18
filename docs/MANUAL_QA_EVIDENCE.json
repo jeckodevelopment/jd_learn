@@ -20134,6 +20134,62 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_WINDOWS_PDF_AND_VIDEO_RESUME.md#anteprima-ospite-del-solo-txt-selezionato",
       "evidence_note": "Con consegna protetta attiva il TXT preview 61 B è scaricato intatto dal link nativo; CSV privato non elencato. Disabilitando la consegna il link scompare."
+    },
+    {
+      "id": "QA-07469-DEC18-CLEAN-INSTALL-NATIVE-QUIZ",
+      "requirement_ids": [
+        "PRO-01",
+        "QUI-02"
+      ],
+      "title": "Installazione pulita e due esiti del quiz",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_CLEAN_BUILD_NATIVE_SCENARIOS.md#quiz-con-tentativi-attesa-e-completamento",
+      "evidence_note": "Joomla pulita; configurazione non valida respinta, 1/4 e 4/4 dopo ritardo, due esiti e corso 100%. Non attesta requisiti granulari di fase 2."
+    },
+    {
+      "id": "QA-07469-DEC18-CLEAN-REMOVED-VIEW-LEVEL-NO-FALLBACK",
+      "requirement_ids": [
+        "EDGE-14",
+        "CFG-03"
+      ],
+      "title": "Livello Joomla rimosso senza discendenza automatica",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_CLEAN_BUILD_NATIVE_SCENARIOS.md#livello-di-accesso-joomla-rimosso-e-ripristino-esplicito",
+      "evidence_note": "Livello nativo rimosso e aula respinta nella stessa sessione; amministrazione espone opzione non disponibile. Ripristino esplicito riapre aula 100% invariata."
+    },
+    {
+      "id": "QA-07469-DEC18-CLEAN-LEARNER-GUIDE-S1-S2",
+      "requirement_ids": [
+        "DOC-03"
+      ],
+      "title": "Guida discente su installazione pulita",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_CLEAN_BUILD_NATIVE_SCENARIOS.md#guida-discente-catalogo-aula-e-storico",
+      "evidence_note": "Catalogo, iscrizione e aula, quiz ricaricato, completamento; Review da tastiera e due esiti storici senza nuovo tentativo."
     }
   ]
 }
