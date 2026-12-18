@@ -23,6 +23,7 @@
 
 - Il salvataggio di un percorso cestinato spiega che va ripristinato come non pubblicato prima di modificarne nuovamente lo stato (#1835).
 - Quando un allegato supera il limite del componente, il backend torna al modulo con i metadati inseriti e chiede di riselezionare il file; i rifiuti PHP/hosting restano invariati (#1812).
+- La copertina e il testo alternativo del corso aggiornano contestualmente scheda e schede di catalogo all’atto del salvataggio, senza riscrivere le versioni pubblicate (#1940).
 - I materiali aggiuntivi nel backend non propongono il download se la consegna PHP è disattivata; le azioni editoriali rimangono disponibili nella bozza (#1832).
 - Il docente assegnato con il solo permesso sulle iscrizioni del corso può aprire la composizione dal frontend, senza accesso amministrativo generale (#1790).
 - Il form del corso non propone di preparare una bozza del programma se l’operatore non può copiarne tutti i contenuti; il tab Curriculum spiega perché (#1796).
