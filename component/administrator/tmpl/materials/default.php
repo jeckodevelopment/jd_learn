@@ -87,7 +87,7 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
    endforeach; ?>
   </select><button class="btn btn-secondary" type="submit"><?= Text::_('JSEARCH_FILTER_SUBMIT') ?></button>
  </form>
- <p><?= (int) $item['files']['total'] ?> <?= Text::_('COM_JLMS_MATERIALS_COUNT') ?></p>
+ <p><?= Text::plural('COM_JLMS_MATERIALS_COUNT', (int) $item['files']['total']) ?></p>
  <div id="jlms-admin-material-list">
  <?php foreach ($item['files']['items'] as $file) : ?>
  <section id="jlms-admin-material-<?= (int) $file->id ?>" class="jlms-admin-material"

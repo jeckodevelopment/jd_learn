@@ -100,8 +100,8 @@ final class PathwaysModel extends PaginatedListModel
         $db = $this->getDatabase();
         $query = $db->createQuery()
             ->select(
-                'p.id, p.title, p.alias, p.catid, p.state, p.access, p.language, p.revision, p.modified_at, '
-                . 'cat.title AS category_title, vl.title AS access_title'
+                'p.id, p.title, p.alias, p.catid, p.state, p.access, p.language, p.revision, '
+                . 'p.modified_at, p.checked_out, cat.title AS category_title, vl.title AS access_title'
             )
             ->from('#__jlms_pathways AS p')
             ->leftJoin("#__categories AS cat ON cat.id = p.catid AND cat.extension = 'com_jlms.pathway'")

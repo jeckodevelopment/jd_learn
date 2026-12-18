@@ -119,3 +119,17 @@ for scope in ("administrator", "site"):
         strings = catalog(scope, lang)
         assert teacher in strings["COM_JLMS_TEACHER_REVISION_CONFLICT"]
         assert strings["COM_JLMS_REVISION_CONFLICT"].startswith(course)
+
+# Completed audio retains native listening/transcript controls without a second completion prompt.
+audio = (ROOT / "component/site/tmpl/classroom/default.php").read_text().split(
+    "elseif ($selected->kind === 'audio')", 1
+)[1].split("elseif ($selected->kind === 'quiz')", 1)[0]
+assert '<audio id="jlms-audio-player" controls' in audio and 'id="jlms-audio-transcript"' in audio
+assert audio.index("$selectedCompleted") < audio.index("COM_JLMS_LESSON_COMPLETED") < audio.index(
+    "elseif ($canMarkComplete)"
+) < audio.index('id="jlms-complete-form"')
+
+# Pathway checkboxes follow record-level state-edit permissions on the active list.
+pathway_list = (ROOT / "component/administrator/tmpl/pathways/default.php").read_text()
+assert "isset($this->stateSelectableIds[(int) $item->id])" in pathway_list
+assert "COM_JLMS_PATHWAY_STATE_UNAVAILABLE" in pathway_list

@@ -37,7 +37,15 @@ $direction = $this->escape($this->state->get('list.direction', 'ASC'));
    <tbody>
    <?php foreach ($this->items as $i => $item) : ?>
     <tr>
-     <td class="text-center"><?= HTMLHelper::_('grid.id', $i, (int) $item->id) ?></td>
+     <td class="text-center">
+        <?php if ($this->stateFilter === 'trashed' || isset($this->stateSelectableIds[(int) $item->id])) : ?>
+            <?= HTMLHelper::_('grid.id', $i, (int) $item->id) ?>
+        <?php else : ?>
+        <span class="icon-lock" aria-hidden="true"
+          title="<?= $this->escape(Text::_('COM_JLMS_PATHWAY_STATE_UNAVAILABLE')) ?>"></span>
+        <span class="visually-hidden"><?= Text::_('COM_JLMS_PATHWAY_STATE_UNAVAILABLE') ?></span>
+        <?php endif; ?>
+     </td>
      <td>
       <a href="<?= Route::_('index.php?option=com_jlms&task=pathway.edit&id=' . (int) $item->id) ?>"><?=
         $this->escape($item->title) ?></a>

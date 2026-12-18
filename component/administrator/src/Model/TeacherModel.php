@@ -208,7 +208,7 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
             }
             $website = TeacherProfiles::website($params['website'] ?? '');
             if ($website === null) {
-                throw new \InvalidArgumentException('COM_JLMS_TEACHER_INVALID');
+                throw new \InvalidArgumentException('COM_JLMS_TEACHER_WEBSITE_INVALID');
             }
             $params['website'] = $website;
             $data['params_json'] = json_encode($params, JSON_THROW_ON_ERROR);
