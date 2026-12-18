@@ -63,7 +63,11 @@ final class QuestionbankController extends BaseController
                                 'prompt' => is_string($prompt) && strlen($prompt) <= 65536 ? $prompt : '',
                             ]);
                             $this->setRedirect(
-                                Route::link('administrator', 'index.php?option=com_jlms&view=question&id=' . $id, false),
+                                Route::link(
+                                    'administrator',
+                                    'index.php?option=com_jlms&view=question&id=' . $id,
+                                    false
+                                ),
                                 Text::_('COM_JLMS_QUESTION_REVISION_CONFLICT'),
                                 'warning'
                             );
