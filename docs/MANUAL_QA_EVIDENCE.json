@@ -22349,6 +22349,89 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT08.md#finestra-utc-di-unanteprima-pubblica",
       "evidence_note": "Ospite: non compare prima delle 18:24, compare e scarica il TXT esatto durante la finestra, assente alle 18:28:00.674; PHP No ripristinato dopo la verifica."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-PENDING-ADMISSIONS-RESUME",
+      "requirement_ids": [
+        "ISC-01",
+        "STA-03",
+        "CORE-15",
+        "REP-02"
+      ],
+      "title": "Richiesta pendente dopo chiusura e approvazione dopo riapertura",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT09.md#chiusura-delle-ammissioni-e-sospensione-della-didattica",
+      "evidence_note": "La stessa riga Pending riacquista Approve; una sola nuova E11 V3, poi interruzione e ripresa indipendenti, E10 ed E11 33%."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-CONSULTATION-UPDATE",
+      "requirement_ids": [
+        "EDGE-02",
+        "AUT-03",
+        "AUT-04",
+        "MAT-07"
+      ],
+      "title": "Revisione V3→V4 di sola consultazione preserva le assegnazioni",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT09.md#revisione-in-sola-consultazione",
+      "evidence_note": "Pubblicazione solo dopo tre Optional; E12 V4 legge e scarica il PDF byte-identico senza credito mentre E10 V1 ed E11 V3 conservano il 33%."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-PROMOTION-END-AULA-FINDER",
+      "requirement_ids": [
+        "CORE-14",
+        "CAT-04",
+        "STA-03",
+        "LCM-05"
+      ],
+      "title": "Termine promozione ritira il corso da catalogo e Finder, non dall’aula",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT09.md#termine-della-promozione-e-permanenza-dellaula",
+      "evidence_note": "Catalogo e Finder con positivi/negativi controllati; Resume di E12 resta disponibile senza termine didattico. Dopo prova ripristinati data finale vuota e Registered didattico."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-CONSULTATION-FIRST-AFTER-LESSONS",
+      "requirement_ids": [
+        "EDGE-02",
+        "AUT-03",
+        "CORE-15"
+      ],
+      "title": "Prima pubblicazione in consultazione dopo aver creato le lezioni",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT09.md#prima-pubblicazione-dopo-il-cambio-di-modalità",
+      "evidence_note": "Due testi facoltativi non vuoti, senza prerequisiti; impostazione successiva di Consultation only, V1 Published e due letture senza credito. #1763 resta aperta."
     }
   ]
 }
