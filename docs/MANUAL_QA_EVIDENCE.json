@@ -20001,6 +20001,43 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_CURRICULUM_POINTER_AND_DELEGATED_AUTHOR.md#guida-d2-autore-delegato-e-discente-v1",
       "evidence_note": "L’autore delegato crea/pubblica V1 e salva V2 solo come bozza. Altro discente iscritto realmente a V1 con lezione originale e 0%. In pubblicazione amministrativa V2 il catalogo cambia titolo ma l’unica iscrizione resta V1 Active 0%."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-CATALOG-LANGUAGE-OVERRIDE",
+      "requirement_ids": [
+        "CORE-06"
+      ],
+      "title": "Override nativo Joomla della CTA catalogo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_LANGUAGE_OVERRIDE.md#override-del-catalogo",
+      "evidence_note": "Override en-GB Site visibile su Grid e List con gli stessi href; nessuna voce it-IT, rimozione dell’override ripristina le due CTA originali."
+    },
+    {
+      "id": "QA-07469-DEC18-REPLACE-COURSE-CSV-PRESERVE-LESSON",
+      "requirement_ids": [
+        "MAT-02",
+        "MAT-03"
+      ],
+      "title": "Sostituzione materiale corso senza cambiare il collegamento lezione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_LANGUAGE_OVERRIDE.md#sostituzione-dellallegato-nel-corso",
+      "evidence_note": "CSV 55 B collegato alla lezione come #11; sostituito soltanto il corso #10 con TXT 61 B; #11 e gli allegati preesistenti invariati, link sintetici rimossi dalla bozza."
     }
   ]
 }
