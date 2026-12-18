@@ -19661,6 +19661,85 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_MIGRATION_LOGOUT_AND_CALENDAR.md#selettore-nativo-della-copertina",
       "evidence_note": "PNG 96×54 selezionato, riferimento trasferito, alt e percorso locale corretti. Ripulito mantenendo Published. Tastiera/seconda selezione non concluse."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-ADMIN-LABELS-IT-EN",
+      "requirement_ids": [
+        "CORE-06",
+        "DOC-06"
+      ],
+      "title": "Etichette native in italiano e inglese",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_LABELS_ACL_AND_VIDEO_TABS.md#etichette-amministrative",
+      "evidence_note": "14 viste italiane e nomi di dieci schede Options e sei Course controllati; quattro etichette ACL e filtro docente localizzati. Verifica campionaria, non lettore di schermo. #1435."
+    },
+    {
+      "id": "QA-07469-DEC18-QUESTION-BANK-DELEGATED-ROLE",
+      "requirement_ids": [
+        "CORE-04",
+        "ACL-DET-01",
+        "QUI-02"
+      ],
+      "title": "Banca domande: operatore delegato con Delete negato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_LABELS_ACL_AND_VIDEO_TABS.md#banca-domande-delegata",
+      "evidence_note": "Gruppo sintetico: gestione consentita, Delete negato. Copia isolata cestinata; Restore visibile, Delete assente. Super User vede entrambe; nessuna eliminazione definitiva. #1397."
+    },
+    {
+      "id": "QA-07469-DEC18-COURSES-MIXED-TRASH-ROLLBACK",
+      "requirement_ids": [
+        "CORE-04",
+        "ACL-DET-01"
+      ],
+      "title": "Corsi: batch misto con Edit State negato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_LABELS_ACL_AND_VIDEO_TABS.md#corsi-batch-misto",
+      "evidence_note": "Trash nativo A+B respinto e nessuna modifica; A solo cestinato e ripristinato. Due record sintetici non pubblicati, permessi ripristinati."
+    },
+    {
+      "id": "QA-07469-DEC18-VIMEO-TWO-TABS-SAME-SESSION",
+      "requirement_ids": [
+        "PRO-04",
+        "PRO-06",
+        "EDGE-08",
+        "VID-08"
+      ],
+      "title": "Vimeo: avanzamento da due schede nella stessa sessione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_LABELS_ACL_AND_VIDEO_TABS.md#vimeo-due-schede",
+      "evidence_note": "Due schede Chrome con lo stesso account, soglia 5%: entrambe 0% dopo intervalli solo iniziali sovrapposti; poi 100% raggiunto da una scheda e visibile anche nell’altra. Nessuna prova di ripresa posizione concorrente o di due dispositivi."
     }
   ]
 }
