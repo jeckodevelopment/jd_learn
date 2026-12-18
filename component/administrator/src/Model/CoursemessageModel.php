@@ -27,6 +27,7 @@ final class CoursemessageModel extends BaseDatabaseModel
             if (is_array($preview['draft_template'] ?? null)) {
                 $data['template'] = $preview['draft_template'];
                 $data['requires_reselection'] = true;
+                $data['recipient_selection_required'] = !empty($preview['recipient_selection_required']);
             } elseif (is_array($preview)) {
                 // Preserve the same mutation across GET refreshes; migrate older
                 // sessions once, without creating a second test event on reload.
@@ -46,7 +47,8 @@ final class CoursemessageModel extends BaseDatabaseModel
                         (string)$preview['subject'],
                         (string)$preview['body'],
                         $preview['enrollment_ids'],
-                        $preview['template'] ?? []
+                        $preview['template'] ?? [],
+                        Text::_('COM_JLMS_COMMUNICATION_SAMPLE_RECIPIENT')
                     );
                 $data['preview']['mutation_id'] = $preview['mutation_id'];
                 $data['template'] = $data['preview']['template'];

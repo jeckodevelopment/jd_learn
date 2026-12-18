@@ -308,11 +308,25 @@ try:
   form = next(x for x in Page(compose).forms if 'jform[course_id]' in x['fields'])
   if sef == 0:
    dry_fields = form['fields'] | {'jform[template][subject]': 'CI dry preview',
-                                 'jform[template][htmlbody]': '<p>Ordinary teacher preview.</p>',
+                                 'jform[template][htmlbody]': '<p>Hello {USER_FULLNAME_HTML}.</p>',
                                  'jform[enrollment_ids][]': str(f['active'])}
    _, preview_message, _ = request(teacher, urljoin(compose_url, form['action']), dry_fields)
    expect('jlms-message-preview' in Page(preview_message).ids and 'CI dry preview' in preview_message,
           'MAIL-07: delegated draft renders one dry preview; no send or queue action invoked')
+   expect('This message is addressed to 1 active learner.' in preview_message
+          and 'Sample recipient' in preview_message and 'Destinatario di esempio' not in preview_message,
+          'the single-recipient preview and example recipient use the interface locale')
+   before_empty = json.loads(fixture('communication_counts'))
+   empty_fields = {key: value for key, value in dry_fields.items() if key != 'jform[enrollment_ids][]'}
+   _, empty_draft, _ = request(teacher, urljoin(compose_url, form['action']), empty_fields)
+   expect('Select at least one active learner to preview this message.' in empty_draft
+          and 'CI dry preview' in empty_draft and 'Hello {USER_FULLNAME_HTML}.' in empty_draft
+          and 'jlms-message-preview' not in Page(empty_draft).ids
+          and 'jlms-communication-confirm' not in Page(empty_draft).ids,
+          'the empty preview preserves the composition without a confirmation step')
+   expect(json.loads(fixture('communication_counts')) == before_empty,
+          'preview without recipients makes no persistent communication or queue entry')
+   _, preview_message, _ = request(teacher, urljoin(compose_url, form['action']), dry_fields)
    # Keep a real preview in the same session, then post a stale two-person selection.
    # The refusal must clear automatic actions, not choose different recipients for the operator.
    counts_before = json.loads(fixture('communication_counts'))

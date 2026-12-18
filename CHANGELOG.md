@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- L’anteprima della comunicazione conserva la bozza senza destinatari, traduce il nome di esempio e distingue singolare e plurale; l’anteprima annuncio spiega il requisito di accesso ai contenuti (#1913, #1909, #1888).
 - Se cambiano i dati dell’iscrizione, si ricalcola l’anteprima di sospensione o riattivazione e si richiede una nuova conferma (#1899).
 
 - L’iscrizione manuale richiede una nuova anteprima se cambia la selezione; la motivazione inserita rimane visibile (#1905).
