@@ -48,6 +48,7 @@ final class CourseAnnouncementService
 
         $result = [
             "eligible" => false,
+            "restricted_content" => false,
             "course_id" => $courseId,
             "course_title" => (string) $course->title,
             "eligible_count" => 0,
@@ -87,6 +88,7 @@ final class CourseAnnouncementService
         if (
             !in_array((int) $publicCourse->content_access, array_map("intval", $guest->getAuthorisedViewLevels()), true)
         ) {
+            $result["restricted_content"] = true;
             return $result;
         }
 
