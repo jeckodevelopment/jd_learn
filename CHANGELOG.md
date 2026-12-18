@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Il calendario del corso valida l’ora locale digitata nel fuso selezionato, senza adattarla in silenzio al cambio dell’ora (#1906).
 - La copertina e il testo alternativo del corso aggiornano contestualmente scheda e schede di catalogo all’atto del salvataggio, senza riscrivere le versioni pubblicate (#1940).
 
 - I materiali di anteprima mostrano dimensioni leggibili anche sotto 1 MiB. Il rifiuto di un file non valido conserva i metadati inseriti e il riuso duplicato riporta al materiale sorgente (#1917, #1918, #1927).

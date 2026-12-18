@@ -64,11 +64,12 @@
   <field name="presentation_seo_description" type="textarea" label="COM_JLMS_COURSE_SEO_DESCRIPTION" rows="3" maxlength="500" filter="raw" description="COM_JLMS_DOC06_PRESENTATION_SEO_DESCRIPTION" />
  </fieldset>
  <fieldset name="calendar" label="COM_JLMS_CALENDAR">
+  <!-- Keep typed wall times verbatim for CourseSchedule. The native calendar widget normalizes them in the browser time zone. -->
   <field name="calendar_timezone" type="timezone" label="COM_JLMS_CALENDAR_ZONE" description="COM_JLMS_CALENDAR_HELP" default="" filter="raw"><option value="">COM_JLMS_CALENDAR_USE_GLOBAL</option></field>
-  <field name="calendar_publish_up" type="calendar" label="COM_JLMS_CALENDAR_PUBLISH_UP" format="%Y-%m-%d %H:%M:%S" translateformat="false" showtime="true" timeformat="24" filter="raw" description="COM_JLMS_DOC06_CALENDAR_PUBLISH_UP" />
-  <field name="calendar_publish_down" type="calendar" label="COM_JLMS_CALENDAR_PUBLISH_DOWN" format="%Y-%m-%d %H:%M:%S" translateformat="false" showtime="true" timeformat="24" filter="raw" description="COM_JLMS_DOC06_CALENDAR_PUBLISH_DOWN" />
-  <field name="calendar_starts_at" type="calendar" label="COM_JLMS_CALENDAR_START" format="%Y-%m-%d %H:%M:%S" translateformat="false" showtime="true" timeformat="24" filter="raw" description="COM_JLMS_DOC06_CALENDAR_STARTS_AT" />
-  <field name="calendar_ends_at" type="calendar" label="COM_JLMS_CALENDAR_END" format="%Y-%m-%d %H:%M:%S" translateformat="false" showtime="true" timeformat="24" filter="raw" description="COM_JLMS_DOC06_CALENDAR_ENDS_AT" />
+  <field name="calendar_publish_up" type="text" label="COM_JLMS_CALENDAR_PUBLISH_UP" maxlength="19" autocomplete="off" filter="raw" description="COM_JLMS_DOC06_CALENDAR_PUBLISH_UP" />
+  <field name="calendar_publish_down" type="text" label="COM_JLMS_CALENDAR_PUBLISH_DOWN" maxlength="19" autocomplete="off" filter="raw" description="COM_JLMS_DOC06_CALENDAR_PUBLISH_DOWN" />
+  <field name="calendar_starts_at" type="text" label="COM_JLMS_CALENDAR_START" maxlength="19" autocomplete="off" filter="raw" description="COM_JLMS_DOC06_CALENDAR_STARTS_AT" />
+  <field name="calendar_ends_at" type="text" label="COM_JLMS_CALENDAR_END" maxlength="19" autocomplete="off" filter="raw" description="COM_JLMS_DOC06_CALENDAR_ENDS_AT" />
  </fieldset>
  <fieldset name="publication" label="COM_JLMS_PUBLICATION_HEADING">
   <field name="state" type="list" label="JSTATUS" disabled="true" default="0"><option value="0">JUNPUBLISHED</option><option value="1">JPUBLISHED</option></field>
