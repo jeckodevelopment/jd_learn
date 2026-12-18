@@ -20469,6 +20469,63 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_VIMEO_SOURCE_VERSIONING.md#recupero-massivo-senza-documenti",
       "evidence_note": "Zero documenti, azione abilitata; nessun job creato, errore concorrente senza altre operazioni. #2007."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-ACCOUNT-BLOCK-DURING-QUIZ",
+      "requirement_ids": [
+        "ISC-07",
+        "CORE-02"
+      ],
+      "title": "Revoca e ripristino Joomla durante quiz",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_ACCOUNT_REVOCATION_AND_PDF_RECOVERY.md#blocco-joomla-durante-un-quiz",
+      "evidence_note": "Blocco nativo rifiuta il salvataggio, nuovo login recupera risposta/scadenza, 4/4 normale e V2 100/V3 0/V4 50 indipendenti."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-PDF-SINGLE-HISTORICAL-RECOVERY",
+      "requirement_ids": [
+        "PERF-08",
+        "CERT-04"
+      ],
+      "title": "Attestato storico e rigenerazione selettiva 1/1",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_ACCOUNT_REVOCATION_AND_PDF_RECOVERY.md#recupero-pdf-selettivo-su-un-attestato-già-disponibile",
+      "evidence_note": "Job 1/1, PDF del titolare identico prima/dopo, stesso ID/data, secondo PDF pending non alterato."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-PDF-MANUAL-MAX1-BATCH",
+      "requirement_ids": [
+        "PERF-08",
+        "CORE-19"
+      ],
+      "title": "Runner nativo massimo uno e due documenti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_ACCOUNT_REVOCATION_AND_PDF_RECOVERY.md#due-documenti-una-unità-per-esecuzione",
+      "evidence_note": "Job 0/2, 1/2, 2/2 e rerun invariato, secondo PDF identico prima/dopo; worker posta non eseguito."
     }
   ]
 }
