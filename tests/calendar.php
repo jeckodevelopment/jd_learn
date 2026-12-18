@@ -6,7 +6,9 @@ require_once __DIR__ . '/helpers/calendar.functions.php';
 
 
 require dirname(__DIR__) . '/component/administrator/src/Application/CourseSchedule.php';
+require dirname(__DIR__) . '/component/administrator/src/Domain/LessonAvailability.php';
 use Jlms\Component\Jlms\Administrator\Application\CourseSchedule as Schedule;
+use Jlms\Component\Jlms\Administrator\Domain\LessonAvailability;
 $checks = 0;
 
 
@@ -83,5 +85,15 @@ foreach (['Europe/Rome', 'America/New_York', 'UTC'] as $zone) {
         'STA-01 DST fallback cannot reopen a closed UTC window'
     );
 }
+calendarCheck(
+    LessonAvailability::displayEffectiveStart('2030-07-15 08:00:00', null, null, 'UTC')
+        === '2030-07-15 08:00:00 +00:00',
+    'Classroom absolute availability identifies UTC'
+);
+calendarCheck(
+    LessonAvailability::displayEffectiveStart('2030-07-15 08:00:00', 1, '2030-07-15 09:00:00', 'Europe/Rome')
+        === '2030-07-16 11:00:00 +02:00',
+    'Classroom enrollment-relative availability uses the course offset and later effective start'
+);
 calendarCheck(Schedule::fromSnapshot('{"_schema":1,"summary":"Legacy"}') === null, 'Old snapshots require no backfill');
 echo json_encode(['calendar_domain_checks' => $checks,'status' => 'passed']) . PHP_EOL;

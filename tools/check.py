@@ -46,7 +46,7 @@ assert (ROOT/'tests/dashboard-catalog-latest-regression.php').is_file()
 scheduler=(ROOT/'component/administrator/src/Infrastructure/SchedulerHealth.php').read_text()
 admin_dashboard=(ROOT/'component/administrator/tmpl/dashboard/diagnostics.php').read_text()
 admin_dashboard_view=(ROOT/'component/administrator/src/View/Dashboard/HtmlView.php').read_text()
-assert "public static function guidanceKey(string $state, bool $duplicates = false)" in scheduler
+assert "public static function guidanceKey(string $state, bool $duplicates = false, string $type = '')" in scheduler
 assert 'SchedulerHealth::guidanceKey(' in admin_dashboard
 assert "if ($this->canManageScheduler && $this->schedulerHealth)" in admin_dashboard_view
 assert "COM_JLMS_MAIL_SCHEDULER_CONFIGURE" in admin_dashboard_view
@@ -54,7 +54,10 @@ assert "COM_JLMS_MAIL_SCHEDULER_CONFIGURE" not in admin_dashboard
 assert "authorise('core.manage', 'com_scheduler')" in admin_dashboard_view
 for locale in ('it-IT', 'en-GB'):
     lang=(ROOT/f'component/administrator/language/{locale}/com_jlms.ini').read_text()
-    for suffix in ('MISSING','DISABLED','DUPLICATES','FAILED','OVERDUE','UNKNOWN','WAITING','OPERATIONAL'):
+    for suffix in (
+        'MISSING','DISABLED','DUPLICATES','FAILED','OVERDUE','UNKNOWN','WAITING','OPERATIONAL',
+        'MATERIALS_MISSING','CERTIFICATES_MISSING','MAIL_MISSING','MAIL_FAILED','MAIL_WAITING','MAIL_OPERATIONAL',
+    ):
         assert lang.count(f'COM_JLMS_SCHEDULER_GUIDANCE_{suffix}=') == 1, (locale,suffix)
     assert lang.count('COM_JLMS_SCHEDULER_HEALTH_GUIDANCE=') == 1, locale
 assert (ROOT/'tests/scheduler-guidance.php').is_file()

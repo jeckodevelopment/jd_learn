@@ -94,7 +94,12 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
     data-attachment-id="<?= (int) $file->id ?>">
   <h2><?= $this->escape($file->title) ?></h2>
   <p><?= $this->escape($file->original_name) ?> · <?= $this->escape($file->mime_type) ?> · <?= (int) $file
-      ->byte_size ?> B · <?= $this->escape($file->status) ?> · <?= Text::_((int) $file
+      ->byte_size ?> B · <?= Text::_(match ($file->status) {
+          'ready' => 'COM_JLMS_MATERIAL_FILE_READY',
+          'quarantine' => 'COM_JLMS_MATERIAL_FILE_QUARANTINE',
+          'rejected' => 'COM_JLMS_MATERIAL_FILE_REJECTED',
+          default => 'COM_JLMS_MATERIAL_FILE_UNKNOWN',
+      }) ?> · <?= Text::_((int) $file
           ->preview === 1 ? 'COM_JLMS_MATERIAL_PUBLIC_PREVIEW' : 'COM_JLMS_MATERIAL_PRIVATE') ?> · ID <?=
                (int) $file->id ?> · <?=
                $file->lesson_id ? Text::_('COM_JLMS_MODULE_LESSON') . ' ' . (int) $file->lesson_id

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {verifyFrontendVisual} from './frontend-visual-browser.mjs';
 import {verifyRepeatableHelp} from './repeatable-help-browser.mjs';
 import {verifyAuthoringAccessibility} from './authoring-accessibility-browser.mjs';
+import {verifySearchFilterLabels} from './search-filter-labels-browser.mjs';
 import {verifyPrivacyBrowser} from './sec-p4-browser.mjs';
 import {verifyQuizSaveBrowser} from './quiz-save-browser.mjs';
 const {chromium} = await import(process.env.JLMS_PLAYWRIGHT_MODULE || 'playwright');
@@ -196,5 +197,6 @@ try {
  await verifyRepeatableHelp(browser);
  await verifyAuthoringAccessibility(browser);
  await verifyQuizSaveBrowser(browser);
+ await verifySearchFilterLabels(browser);
  console.log(JSON.stringify({curriculum_browser_checks:checks,status:'passed',scope:'controlled desktop/mobile viewport fixture; not Joomla visual acceptance'}));
 } finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}

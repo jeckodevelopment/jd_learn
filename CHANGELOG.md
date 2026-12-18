@@ -8,6 +8,9 @@
 
 - In Materiali extra i controlli del file e dell’anteprima sono associati alle istruzioni visibili (#1921). Nei soli editor del corso e della lezione, il campo sorgente TinyMCE visibile dopo Toggle Editor torna accessibile senza esporre la copia nascosta (#1941).
 - Torna alla lezione chiede conferma se il quiz contiene risposte non confermate; ricaricare senza modifiche non altera l’ora del salvataggio (#1945, #1933).
+- Corrette le etichette IT/EN per stato dei file, tipo delle domande, conteggio delle iscrizioni per versione e annuncio di rimozione nei filtri ricercabili (#1920, #1924, #1923, #1936).
+- Titolo neutro per le nuove attività della coda email; in Diagnostica ogni attività non configurata mostra i suoi prerequisiti, senza riferimenti all’invio per le altre routine (#1915, #1930).
+- Ripristinato il contrasto del filtro attivo in I miei corsi; l’aula mostra l’offset dell’orario di apertura della lezione senza cambiare la disponibilità (#1943, #1947).
 
 - I controlli delle righe ripetibili in Quiz e Percorsi puntano alla descrizione localizzata della loro colonna, anche dopo l’aggiunta di una riga (#1872).
 - In aula i campi didattici vuoti non mostrano più una riga senza valore (#1875).

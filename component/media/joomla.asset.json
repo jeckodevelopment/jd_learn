@@ -112,6 +112,17 @@
       ]
     },
     {
+      "name": "com_jlms.searchFilterLabels",
+      "type": "script",
+      "uri": "com_jlms/search-filter-labels.js",
+      "attributes": {
+        "type": "module"
+      },
+      "dependencies": [
+        "webcomponent.field-fancy-select"
+      ]
+    },
+    {
       "name": "com_jlms.rosterFilters",
       "type": "script",
       "uri": "com_jlms/roster-filters.js",
