@@ -1,0 +1,15 @@
+# PERF-06 / AC-38 — Accettazione della cache nativa Joomla
+
+## Ambiente e perimetro
+
+Sessione del 19 dicembre 2026 in ora italiana, clone Joomla 6.2.2 Atum/Cassiopeia, JD Learn 0.74.69-dev, [candidata installata](https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218), commit runtime `e14f43728cd7559d01b430628f6b2d3cbd8c4d1e`. Profili, lezioni e risultati interamente sintetici; Send Mail No, nessun invio. Collaudo sull'hosting di prova del clone e sulla cache Joomla nativa. Nessuna cache reverse proxy/CDN aggiuntiva configurata per il collaudo; la ripetizione prevista da AC-38 resta condizionale per un ambiente che la configuri. Nessuna affermazione su cache, carichi o header di altri hosting.
+
+## AC-38
+
+1. **Controllo positivo:** cache di sistema da Off a On – Conservative caching (File, 15 minuti); System – Page Cache da Disabled a Enabled, browser caching No, nessuna esclusione manuale. All'inizio nessun gruppo `page` né `com_jlms_outline_v2`. Home Joomla da ospite e reload generano un file nel gruppo `page`, 12,19 kB.
+2. **Catalogo e scheda nelle due lingue:** aperti catalogo e dettaglio del medesimo corso con lingua frontend `en-gb` e `it-it`, controllati URL localizzati, lingua del documento e CTA ospite senza dati personali. Il gruppo `page` rimane a un file e 12,19 kB; compare il gruppo dei metadati `com_jlms_outline_v2`, due file e 1,43 kB. Non è stato letto il contenuto dei file cache.
+3. **Due sessioni e un ospite:** la sessione del discente H vede il proprio 66% e un tentativo Submitted al quiz (1/3, esito 0/1). Logout effettivo; il secondo discente I, dopo una nuova autenticazione, si iscrive allo stesso corso e vede 0% e 0/3 senza il risultato di H. Anche dopo aula, quiz e nuova autenticazione il gruppo `page` rimane al solo file del controllo positivo.
+4. **Livelli diversi e revoca immediata:** assegnato un livello di sola visibilità, limitato a un gruppo figlio di Registered senza permessi amministrativi e al solo H; I resta Registered. Con pagina promozionale Public, I vede il nuovo titolo e il messaggio di accesso non disponibile, mentre H accede dal medesimo URL pubblico, riprende al 66% e ritrova il solo tentativo originale. Alla rimozione dell'appartenenza di H, senza logout e a cache calda, ricaricare il proprio quiz restituisce 403 senza contenuto privato. Ripristinando Registered sul corso, la stessa sessione ritrova il medesimo esito 1/3, 0/1, senza aggiunte.
+5. **Aggiornamento editoriale a cache calda:** modifica temporanea del titolo visibile subito nella scheda italiana e inglese; il titolo originario ricompare dopo ripristino anche da ospite. La configurazione è stata riportata alle impostazioni iniziali: corso Registered e titolo originario, gruppo temporaneo vuoto, pubblicità invariata, due utenti bloccati, cache globale Off e plugin Disabled. Verificata l'assenza finale dei due gruppi di cache creati dalla prova.
+
+**Esito:** AC-38 superato per PERF-06 su Joomla. Nessuna modifica runtime, nessun rilascio, nessuna promozione di altri requisiti (anche CORE-21 e PERF-07 rimangono separati).
