@@ -105,6 +105,9 @@
     "manual_joomla_acceptance": "MAIL-11.3 revoca anonima via link: eseguire i casi documentati in docs/QA_TESTBOOK.md; CORE-18 e gli altri collaudi manuali restano pendenti."
   },
   "full_requirement_acceptance": {
+    "AUT-01": {"report":"docs/QA_EVIDENCE_0.74.69_2026-12-18_EDITOR_COVER_AND_MATERIALS.md","evidence_case":"QA-07469-DEC18-AUT01-CORE-FULL-ACCEPTANCE","tested_at":"2026-12-18","scope":"1.0.0","criteria":["full_joomla_acceptance"],"build":{"version":"0.74.69-dev","artifact_url":"https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218","pr":1975,"commit":"e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"}},
+    "AUT-03": {"report":"docs/QA_EVIDENCE_0.74.69_2026-12-16_AUT03_AND_ANCESTORS.md","evidence_case":"QA-AUT-07469-PREFLIGHT-AC86-FULL","tested_at":"2026-12-16","scope":"1.0.0","criteria":["full_joomla_acceptance"],"build":{"version":"0.74.69-dev","artifact_url":"https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431","pr":1759,"commit":"ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"}},
+    "EDGE-03": {"report":"docs/QA_EVIDENCE_0.74.38_2026-12-12.md","evidence_case":"QA-EDGE-07438-EDGE03-FULL","tested_at":"2026-12-12","scope":"1.0.0","criteria":["full_joomla_acceptance"],"build":{"version":"0.74.38-dev","artifact_url":"https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132","pr":1475,"commit":"95b9deefeee429e987a4a13cea68b99e077b06d7"}},
     "CAT-03": {
       "report": "docs/QA_EVIDENCE_0.74.18_2026-12-11.md",
       "evidence_case": "QA-PATH-07418-CAT03-FULL",
