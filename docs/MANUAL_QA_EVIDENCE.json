@@ -21930,6 +21930,66 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT02.md#ritiro-da-smart-search",
       "evidence_note": "Smart Search reale del clone: titolo escluso e riammesso dopo archiviazione/ripristino e sospensione/ripubblicazione categoria, escluso con accesso Registered."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-AUDIO-TRANSCRIPT",
+      "requirement_ids": [
+        "SCR-06",
+        "MAT-02",
+        "UI-11"
+      ],
+      "title": "Audio sintetico protetto e trascrizione con completamento manuale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT03.md#audio-e-trascrizione",
+      "evidence_note": "Preflight blocca audio senza file; riproduzione 4 s e trascrizione da tastiera; facoltativa segnata manualmente al 0% del corso, anche dopo ricarica."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-CERTIFICATE-SNAPSHOT",
+      "requirement_ids": [
+        "CERT-01",
+        "CERT-02",
+        "CERT-03",
+        "CERT-05"
+      ],
+      "title": "Attestato per edizione e PDF immutabile con nome accentato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT03.md#attestato-e-snapshot",
+      "evidence_note": "Yes persiste, E5 ha unico attestato a 100% e E1 storico resta senza. Tre download PDF identici prima e dopo rinomina dell’utente."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-WEIGHTED-QUIZ",
+      "requirement_ids": [
+        "QUI-02",
+        "SCR-06"
+      ],
+      "title": "Due tentativi di quiz ponderato con revisione pubblicata stabile",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT03.md#quiz-ponderato-e-revisione-fissata",
+      "evidence_note": "Due tentativi, 1/4 fallito senza soluzioni e 3/4 superato con soluzioni. La revisione v2 in banca non sostituisce v1 in aula; avanzamento 33%."
     }
   ]
 }
