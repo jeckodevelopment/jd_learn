@@ -20318,6 +20318,62 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_SCHEDULER_AND_TIMED_QUIZ.md#iscrizioni-per-edizione-e-schede-indistinguibili",
       "evidence_note": "Due schede uguali senza versione/edizione; entrambe le destinazioni verificate aprendo da tastiera e distinte. #2004."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-PAGE-CACHE-POSITIVE-CONTROL",
+      "requirement_ids": [
+        "PERF-06",
+        "CORE-21",
+        "CORE-03"
+      ],
+      "title": "Cache pagina nativa e controllo positivo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_CACHE_LANGUAGE_AND_FIELDS.md#cache-di-pagina-joomla",
+      "evidence_note": "Controllo Home genera un file; catalogo/aula/viste personali non lo incrementano. Due identità separate, revoca immediata e ripristino esatto; titolo editoriale fresco."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-EN-IT-OVERRIDE-QUIZ",
+      "requirement_ids": [
+        "CORE-06"
+      ],
+      "title": "Override EN/IT verificato nella stessa aula",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_CACHE_LANGUAGE_AND_FIELDS.md#override-e-lingua-per-utente",
+      "evidence_note": "Override EN/IT visualizzati nella lingua frontend del solo discente; rimozioni ripristinano originali e 0% invariato."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-COURSE-FIELD-LABEL-DISPLAY",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Campo corso: etichetta, display e accesso nativi",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_CACHE_LANGUAGE_AND_FIELDS.md#campo-joomla-nel-contesto-corso",
+      "evidence_note": "Controllo corso positivo: Label Hide, Do not automatically display e Registered applicati; differente dal contesto docente #1995."
     }
   ]
 }
