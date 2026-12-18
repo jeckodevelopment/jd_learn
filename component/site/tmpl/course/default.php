@@ -41,8 +41,10 @@ $hasResumeAccess = $this->enrollmentState !== null
     && (int) $course->delivery_enabled === 1;
 $canResume = $hasResumeAccess && !$editorialReviewClosed;
 $canAdmit = (int) $course->admissions_open === 1;
-$canAutoStart = $this->hasContentAccess && $this->canStartWindow && $canAdmit
+$autoStartEligible = $this->hasContentAccess && $this->canStartWindow && $canAdmit
     && $course->enrollment_mode === 'auto';
+$deliveryEnabled = (int) $course->delivery_enabled === 1;
+$canAutoStart = $autoStartEligible && $deliveryEnabled;
 $canRequestApproval = $this->hasContentAccess && $this->canStartWindow && $canAdmit
     && $course->enrollment_mode === 'approval' && $this->approvalStatus === null;
 $isWindowClosed = $this->hasContentAccess && !$this->canStartWindow;
@@ -226,6 +228,8 @@ if ($teacherImage !== '') : ?>
    <button type="submit" class="btn btn-primary"><?= Text::_('COM_JLMS_ENROLLMENT_REQUEST_SUBMIT') ?></button>
   </form>
   <p><?= Text::_('COM_JLMS_ENROLLMENT_REQUEST_EXPLANATION') ?></p>
+                                                              <?php elseif ($autoStartEligible && !$deliveryEnabled) : ?>
+  <p><?= Text::_('COM_JLMS_COURSE_DELIVERY_SUSPENDED') ?></p>
                                                               <?php elseif ($this->hasContentAccess && !$canAdmit) : ?>
   <p id="jlms-course-admissions-closed"><?= Text::_('COM_JLMS_COURSE_ADMISSIONS_CLOSED') ?></p>
                                                               <?php elseif ($isWindowClosed) :
