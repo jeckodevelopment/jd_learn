@@ -22713,6 +22713,88 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT13.md#eliminazione-con-il-solo-prerequisito-in-uscita",
       "evidence_note": "Riprodotto con Video e Text, rimozione possibile dopo deselezione del solo prerequisito in uscita; V1 intatta. #2053."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-NATIVE-LOG-PROVIDERS",
+      "requirement_ids": [
+        "CORE-06",
+        "CORE-17",
+        "ACL-DET-02"
+      ],
+      "title": "Log nativo Joomla: nomi dei plugin non tradotti",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT14.md#log-nativo-e-lingua",
+      "evidence_note": "Metadati operativi visibili, valore sintetico non visibile nelle righe osservate; chiavi plugin esposte in IT e EN, #2055."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-CATALOG-INTRO",
+      "requirement_ids": [
+        "CFG-01",
+        "CORE-09",
+        "UI-09",
+        "CAT-01"
+      ],
+      "title": "Introduzione per voce del catalogo e link editoriali",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT14.md#introduzione-del-catalogo-per-voce-di-menu",
+      "evidence_note": "Editor e markup semantico; link attivato con Enter e filtri indipendenti; controlli su due voci native."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-CACHE-POSITIVE",
+      "requirement_ids": [
+        "PERF-06",
+        "CORE-21",
+        "CERT-05",
+        "CAT-04"
+      ],
+      "title": "Cache Joomla con Home di controllo e attestati per utente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT14.md#cache-joomla-e-attestati",
+      "evidence_note": "Controllo positivo su Home, schede aggiornate subito e attestati distinti sullo stesso URL; nessuna prova CDN."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-CERT-LOGOUT",
+      "requirement_ids": [
+        "CORE-06",
+        "UI-13",
+        "CERT-05"
+      ],
+      "title": "Logout nativo da My certificates",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT14.md#uscita-da-my-certificates",
+      "evidence_note": "Sessione terminata senza dati personali, ma ritorno allo stesso URL con 401 e chiave non tradotta; supplemento #1986."
     }
   ]
 }
