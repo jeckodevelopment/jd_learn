@@ -281,7 +281,7 @@ class Reconciliation(unittest.TestCase):
       self.assertEqual((case['scope'], case['result']), (scope, 'passed'))
       self.assertIn(requirement, case['requirement_ids'])
     else:
-     self.assertEqual(row['Accettazione Joomla'], 'Parziale' if requirement == 'STU-03' else 'Non eseguita')
+     self.assertEqual(row['Accettazione Joomla'], 'Parziale')
      if requirement == 'STU-03':
       evidence_id = 'QA-STU-07441-MY-COURSES-FRESH-SESSION'
       self.assertIn(evidence_id, row['Evidenza accettazione Joomla'])
@@ -289,6 +289,16 @@ class Reconciliation(unittest.TestCase):
       case = next(item for item in register['cases'] if item['id'] == evidence_id)
       self.assertEqual(case['requirement_ids'], [requirement])
       self.assertEqual((case['scope'], case['result']), ('partial', 'passed'))
+      self.assertNotIn(requirement, self.evidence['full_requirement_acceptance'])
+     else:  # STU-05: named Joomla Vimeo observations are not full acceptance.
+      register = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())
+      for evidence_id in ('QA-07469-DEC18-VIMEO-PLAYBACK-RATE', 'QA-07469-DEC18-VIMEO-CAPTION-LANGUAGE'):
+       self.assertIn(evidence_id, row['Evidenza accettazione Joomla'])
+       case = next(item for item in register['cases'] if item['id'] == evidence_id)
+       self.assertIn(requirement, case['requirement_ids'])
+       self.assertEqual((case['scope'], case['result']), ('partial', 'passed'))
+      self.assertFalse(any(case['scope'] == 'full' and requirement in case['requirement_ids']
+                           for case in register['cases']))
       self.assertNotIn(requirement, self.evidence['full_requirement_acceptance'])
      self.assertEqual(row['Criteri completi superati'], 'No')
   self.check()
