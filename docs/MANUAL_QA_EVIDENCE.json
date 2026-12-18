@@ -23555,6 +23555,65 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT04.md#campo-docente-e-livello-di-accesso",
       "evidence_note": "Campo e valore presenti da ospite con Do not automatically display; passare a Registered nasconde entrambi senza togliere il profilo. Conferma #1995, non controllo accesso fallito."
+    },
+    {
+      "id": "QA-07469-DEC18-KX-QUIZ-LEVEL-REVOCATION",
+      "requirement_ids": [
+        "ISC-07",
+        "CORE-03"
+      ],
+      "title": "Revoca nativa Registered durante un quiz aperto",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT05.md#revoca-nel-mezzo-di-un-quiz",
+      "evidence_note": "Con sessione ancora autenticata, la scheda perde Resume e la riapertura dell'URL ordinario del quiz dà HTTP 403, senza mostrare domanda o controlli."
+    },
+    {
+      "id": "QA-07469-DEC18-KX-QUIZ-EXPIRE-AND-RESTORE",
+      "requirement_ids": [
+        "ISC-07",
+        "CORE-19",
+        "STA-02"
+      ],
+      "title": "Scadenza con risposta salvata e ripristino della stessa sessione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT05.md#chiusura-e-recupero-del-quiz",
+      "evidence_note": "Il task manuale non chiude prima della scadenza; dopo, Expired 0/1, una sola riga. Ripristino Registered: storico immutato e nuovo tentativo Submitted 1/1. Task disabilitato."
+    },
+    {
+      "id": "QA-07469-DEC18-KX-IMMUTABLE-PDF-LEVEL-RESTORE",
+      "requirement_ids": [
+        "ISC-07",
+        "CERT-05",
+        "CORE-03"
+      ],
+      "title": "Attestato preservato dopo revoca e ripristino del livello",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT05.md#attestato-preservato",
+      "evidence_note": "Il menu Registered scompare; l'attestato già emesso resta Available. Ripristino, stesso codice e URL; due PDF di 1.583 byte e digest identico. Nessuna navigazione diretta al PDF nel periodo di revoca."
     }
   ]
 }
