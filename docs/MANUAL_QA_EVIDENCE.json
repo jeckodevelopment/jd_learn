@@ -21355,6 +21355,97 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_REQUIRED_PASSWORD_RESET.md#finestra-conclusa-prima-del-rilascio-obbligatorio",
       "evidence_note": "V4: 33% prima di B, B apre all’orario senza nuovo credito; Mark B 66%, D 100% con C facoltativa non iniziata. V1/V2 invariate."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-CONSULTATION-FIRST-PUBLICATION",
+      "requirement_ids": [
+        "AUT-03"
+      ],
+      "title": "Prima pubblicazione Consultation only",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_FIRST_CONSULTATION.md#consultation-only-alla-prima-versione",
+      "evidence_note": "V1 realmente pubblicata con due testi facoltativi non vuoti e senza prerequisiti; consultazione senza accredito/attestato. #1763 non chiusa."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-CONSULTATION-IN-PROGRESS-LABEL",
+      "requirement_ids": [
+        "CORE-20"
+      ],
+      "title": "Etichetta In progress mischiata a stato non applicabile",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_FIRST_CONSULTATION.md#stato-in-progress-in-consultazione",
+      "evidence_note": "Solo presentazione UI: In progress accanto a Progress not applicable; nessuna percentuale o attestato nuovo. #2024."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-JOOMLA-MFA-COURSE-HISTORY",
+      "requirement_ids": [
+        "CORE-02"
+      ],
+      "title": "Secondo fattore Joomla e ripresa della propria edizione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_FIRST_CONSULTATION.md#secondo-fattore-joomla-e-iscrizione-storica",
+      "evidence_note": "My courses rimane su gate TOTP fino al codice valido; dopo, Resume apre E12 V5 25% senza modifica. Fattore rimosso."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-VIMEO-REVOKE-WHILE-CLASSROOM-OPEN",
+      "requirement_ids": [
+        "ISC-07",
+        "PVD-03"
+      ],
+      "title": "Sospensione con pagina Vimeo aperta",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_FIRST_CONSULTATION.md#revoca-di-iscrizione-con-vimeo-già-aperto",
+      "evidence_note": "Anteprima stale non muta; dopo conferma sospensione l’aggiornamento nativo rimuove player senza nuovo credito. Riattivazione conserva 40% ed E13."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-VIMEO-TWO-VERSIONS-SAME-ACCOUNT",
+      "requirement_ids": [
+        "VID-08"
+      ],
+      "title": "Due sorgenti e versioni in schede dello stesso account",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_FIRST_CONSULTATION.md#due-sorgenti-in-due-schede-dello-stesso-discente",
+      "evidence_note": "Una nuova V11 resta 0%, riprende a 9–10 s; V10 resta a circa 4 s/40%, attività distinte. Stessa sessione, non MP4."
     }
   ]
 }
