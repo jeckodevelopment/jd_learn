@@ -19,13 +19,19 @@ final class MaterialsModel extends FormModel
     {
         $app = Factory::getApplication();
         try {
-            return $app->bootComponent('com_jlms')->getMaterialService()->administration(
+            $item = $app->bootComponent('com_jlms')->getMaterialService()->administration(
                 $app->getIdentity(),
                 $app->getInput()->getInt('id', 0),
                 $app->getInput()->getInt('version_id', 0),
                 $app->getInput()->getInt('page', 0),
                 $app->getInput()->getInt('material_scope', 0)
             );
+            $key = 'com_jlms.material.save.' . (int) $item['course']->id . '.' . (int) $item['version']->id;
+            $recovery = $app->getUserState($key);
+            $app->setUserState($key, null);
+            // Show rejected text only beside the authorised, still editable material on this page.
+            $item['save_recovery'] = $item['version']->status === 'draft' && is_array($recovery) ? $recovery : null;
+            return $item;
         } catch (\RuntimeException $error) {
             $known = ['COM_JLMS_RESOURCE_NOT_FOUND', 'COM_JLMS_LOGIN_REQUIRED', 'COM_JLMS_LEARNING_DENIED'];
             if (in_array($error->getMessage(), $known, true)) {

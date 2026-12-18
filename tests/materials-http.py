@@ -245,6 +245,21 @@ try:
         and edited['description']=='Edited metadata' and edited['asset_id']==first['asset_id']
         and int(edited['revision'])==int(first['revision'])+1 and edited['publish_up'] is not None
         and edited['publish_down'] is not None,'MAT-08: native editor persists metadata and state without replacing asset')
+ stale_url,stale_page,_=admin_page(scope=-1)
+ stale_form=next(form for form in Page(stale_page.decode()).forms
+                 if form['fields'].get('task')=='material.save'
+                 and form['fields'].get('jform[id]')==str(first['id']))
+ edit_material(first['id'],{'jform[description]':'Second tab current description'})
+ before_stale_save=files()
+ recovered_url,recovered,_=request(admin,urljoin(stale_url,stale_form['action']),fields=stale_form['fields']|{
+  'jform[title]':'Course handout','jform[description]':'First tab unsaved description'})
+ expect(b'jlms-material-save-recovery' in recovered and b'First tab unsaved description' in recovered
+        and b'Second tab current description' in recovered and files()==before_stale_save,
+        'Stale save shows both descriptions without mutating the material or refreshing the stale submission')
+ expect(parse_qs(urlparse(recovered_url).query).get('material_scope')==['-1'],
+        'Ordinary stale save keeps the Course materials filter in its recovery URL')
+ _,reopened,_=admin_page(scope=-1)
+ expect(b'First tab unsaved description' not in reopened,'Rejected text is only shown on its one-use recovery page')
  edit_material(first['id'],{})
  cleared=files()[0]
  expect(cleared['publish_up'] is None and cleared['publish_down'] is None

@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Il salvataggio concorrente nei Materiali extra ripropone la descrizione da copiare senza sovrascrivere la versione corrente e conserva il filtro Materiali del corso (#1902).
 - Con erogazione sospesa, l’azione unica di iscrizione automatica e avvio non è proposta e un modulo già aperto torna alla scheda senza creare l’iscrizione (#1903).
 
 - Il programma chiede conferma prima di cambiare lezione o aprire il riordino con modifiche non salvate; un titolo non valido mostra un avviso riferito alla lezione (#1896, #1893).
