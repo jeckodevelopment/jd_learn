@@ -21621,6 +21621,123 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PDF_DUPLICATE_AND_ASSETS.md#regole-consultazione-e-video-senza-durata-verificata",
       "evidence_note": "Required/prerequisito bloccano publish, video facoltativo senza durata consente V2 e non accredita. Bozza Learning mostra il blocco, publish finale non provato."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-MATERIAL-UPLOAD-VALIDATION",
+      "requirement_ids": [
+        "MAT-02",
+        "MAT-03",
+        "DAT-04",
+        "SIC-02"
+      ],
+      "title": "Due rifiuti upload nativi e ricupero contestuale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_UPLOAD_AND_QUARANTINE.md#rifiuti-contestuali-in-bozza",
+      "evidence_note": "Dimensione e tipo incoerente respinti senza record, titolo conservato; TXT valido privato Ready."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-READY-ROW-QUARANTINE-DOWNLOAD",
+      "requirement_ids": [
+        "MAT-02",
+        "MAT-03"
+      ],
+      "title": "Azione Ready ancora mostrata con scansione obbligatoria",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_UPLOAD_AND_QUARANTINE.md#scanner-obbligatorio-indisponibile",
+      "evidence_note": "Nuovo allegato in quarantena senza link; vecchio Ready mostra link ma restituisce 503 senza byte. Dopo ripristino file esatto. #2029."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-CATALOG-BROWSER-TITLE-IGNORED",
+      "requirement_ids": [
+        "CAT-04",
+        "UI-09"
+      ],
+      "title": "Browser Page Title del Catalogo distinto ma non reso",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_UPLOAD_AND_QUARANTINE.md#titolo-browser-della-voce-catalogo",
+      "evidence_note": "Titolo browser persiste nel menu ma document.title riusa Page Heading, che funziona correttamente come H1. #2030."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-ARCHIVED-COURSE-HISTORICAL-CERTIFICATE",
+      "requirement_ids": [
+        "LCM-01",
+        "CERT-05",
+        "CERT-08"
+      ],
+      "title": "Corso archiviato, storico e attestato del titolare",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_UPLOAD_AND_QUARANTINE.md#corso-archiviato-storico-e-pdf-del-titolare",
+      "evidence_note": "C1 assente dal catalogo, storico 100% e 0% senza Resume; PDF proprio 1579 B identico."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-OUTBOX-FINAL-READONLY",
+      "requirement_ids": [
+        "MAIL-05"
+      ],
+      "title": "Controllo finale della coda senza consegna",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_UPLOAD_AND_QUARANTINE.md#corso-archiviato-storico-e-pdf-del-titolare",
+      "evidence_note": "Send Mail No, task Disabled/Never, 28 righe sintetiche Pending/zero tentativi; filtri Sent/course.message vuoti."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-WALLCLOCK-PUBLICATION-LEARNING-END",
+      "requirement_ids": [
+        "LCM-01",
+        "CORE-20",
+        "STU-04"
+      ],
+      "title": "Scadenze editoriali e didattiche al confine reale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_UPLOAD_AND_QUARANTINE.md#scadenze-osservate-al-tempo-reale",
+      "evidence_note": "Catalogo ritira C3 a 16:10; E17 storica resta 33%, E19 corrente 100% con sola lettura dopo 16:13. Ripristino restituisce Mark senza usarlo."
     }
   ]
 }
