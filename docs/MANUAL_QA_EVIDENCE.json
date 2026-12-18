@@ -22936,6 +22936,106 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT16.md#campo-docente-e-due-profili-distinti",
       "evidence_note": "Valore disabilitato con eredità, modificabile con Allowed e persistente; altri dati e profili distinti; campo Registered assente all’ospite."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-DATED-MATERIAL-WINDOW",
+      "requirement_ids": [
+        "MAT-02",
+        "DAT-04",
+        "CORE-12"
+      ],
+      "title": "Anteprima materiale entro la finestra effettiva",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT17.md#finestra-reale-di-due-allegati-di-controllo",
+      "evidence_note": "Controllo sempre visibile, file programmato disponibile solo nella finestra, SHA identica, link nativo precedente restituisce 404 dopo la fine."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-ERASURE-PENDING",
+      "requirement_ids": [
+        "CORE-08",
+        "LIFE-09",
+        "PRI-02"
+      ],
+      "title": "Anteprima Privacy distingue attestato e coda attiva",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT17.md#anteprima-di-rimozione-in-sola-lettura",
+      "evidence_note": "Blocco corretto con e senza attestato in presenza di coda; nessuna rimozione, richiesta, export o e-mail."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-CATEGORY-MOVE-ONE",
+      "requirement_ids": [
+        "CORE-20",
+        "LIFE-02",
+        "SCR-02"
+      ],
+      "title": "Ricollocazione esplicita di un singolo corso redazionale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT17.md#ricollocazione-valida",
+      "evidence_note": "Campo obbligatorio, singolo riferimento riassegnato, ID/alias/stato e assenza iscrizioni preservati."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-CATEGORY-MOVE-STALE",
+      "requirement_ids": [
+        "CORE-20",
+        "SCR-02"
+      ],
+      "title": "Anteprima di ricollocazione superata in due schede",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT17.md#anteprima-di-ricollocazione-superata",
+      "evidence_note": "Il conflitto protegge i dati correttamente, ma ritorna alla pagina 409 senza rientro nel flusso; #1990."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-MENU-TITLE-CAT-PATH",
+      "requirement_ids": [
+        "CORE-07",
+        "CFG-01",
+        "CAT-04",
+        "UI-18"
+      ],
+      "title": "Titoli indipendenti in Course categories e Learning pathways",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT17.md#titoli-separati-per-categorie-e-percorsi",
+      "evidence_note": "Browser Page Title ignorato nelle due viste; Hide non nasconde il Page Heading personalizzato nelle categorie; #2030."
     }
   ]
 }
