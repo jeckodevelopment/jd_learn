@@ -38,6 +38,11 @@ $editorialReviewClosed = !empty($this->enrollmentState['completed'])
     && !CourseSchedule::within(null, $this->item['calendar']['ends_at'] ?? null);
 $isEnrollmentSuspended = ($this->enrollmentState['access'] ?? null) === 'suspended';
 $isEnrollmentCancelled = ($this->enrollmentState['enrollment_status'] ?? null) === 'cancelled';
+$unavailableEnrollmentLabel = match (true) {
+    $isEnrollmentCancelled => 'COM_JLMS_COURSE_ENROLLMENT_CANCELLED',
+    $isEnrollmentSuspended => 'COM_JLMS_COURSE_ENROLLMENT_SUSPENDED',
+    default => 'COM_JLMS_COURSE_EXISTING_UNAVAILABLE',
+};
 $hasResumeAccess = $this->enrollmentState !== null
     && $this->enrollmentState['access'] === 'available'
     && (int) $course->delivery_enabled === 1;
@@ -197,11 +202,7 @@ if ($teacherImage !== '') : ?>
 <p id="jlms-course-window-closed"><?= Text::_('COM_JLMS_CALENDAR_CLOSED') ?></p>
                                                                   <?php else :
                                                                         ?>
-<p id="jlms-course-existing-unavailable"><?= Text::_(match (true) {
-    $isEnrollmentCancelled => 'COM_JLMS_COURSE_ENROLLMENT_CANCELLED',
-    $isEnrollmentSuspended => 'COM_JLMS_COURSE_ENROLLMENT_SUSPENDED',
-    default => 'COM_JLMS_COURSE_EXISTING_UNAVAILABLE',
-}) ?></p><?php
+<p id="jlms-course-existing-unavailable"><?= Text::_($unavailableEnrollmentLabel) ?></p><?php
                                                                   endif; ?>
                                                               <?php elseif ($this->pendingApproval) : ?>
   <p id="jlms-course-approval-pending"><?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
