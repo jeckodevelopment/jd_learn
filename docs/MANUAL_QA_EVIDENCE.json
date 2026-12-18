@@ -22111,6 +22111,64 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT05.md#rigenerazione-pdf-a-lotti",
       "evidence_note": "Due PDF sintetici; job 0/2 → 1/2 → 2/2, ripetizione neutra, diagnostica Verified per entrambi, byte/codici/date invariati."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-CONTACT-PORTRAIT",
+      "requirement_ids": [
+        "CORE-13",
+        "UI-23"
+      ],
+      "title": "Ritratto dal contatto Joomla con stato e livello distinti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT06.md#ritratto-dal-contatto-joomla",
+      "evidence_note": "Il fallback del ritratto segue stato e accesso del contatto; profilo e corso non spariscono, email dell’account non esposta."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-TEACHER-EDIT-OWN",
+      "requirement_ids": [
+        "CORE-04",
+        "UI-24"
+      ],
+      "title": "Salvataggio profilo da docente con la sola autorizzazione Edit Own",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT06.md#modifica-da-docente-collegato",
+      "evidence_note": "Collegamento non basta; con Edit Own il docente salva due righe; la revoca nasconde il comando senza perdere il testo. Nessuna estensione ad altri profili."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-HTTPS-CHANGELOG-NATIVE",
+      "requirement_ids": [
+        "CORE-22",
+        "JOO-01",
+        "REL-03"
+      ],
+      "title": "Changelog della versione proposta nel pannello Joomla prima dell’installazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT06.md#changelog-prima-dellinstallazione",
+      "evidence_note": "Feed HTTPS sintetico propone 0.74.70 da package 0.74.69; changelog mostra la nota senza upgrade. Ripristinati manifest e file; nessun asset di release."
     }
   ]
 }
