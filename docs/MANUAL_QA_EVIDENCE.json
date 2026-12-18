@@ -23873,6 +23873,43 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT09.md#pulsante-dopo-completamento",
       "evidence_note": "Due discenti, stessa V3; solo difetto UI osservato. Issue #2076."
+    },
+    {
+      "id": "KX-LCM05-DELEGATED-PATH-SELECT-ALL",
+      "requirement_ids": [
+        "LCM-05",
+        "CORE-04"
+      ],
+      "title": "Il revisore può aggiornare il solo percorso autorizzato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT10.md#selezione-delegata-di-percorsi",
+      "evidence_note": "Selezione nativa protegge la seconda riga; archive/pubblica solo la prima; liste localizzate e permessi ripristinati."
+    },
+    {
+      "id": "KX-VID08-WITHOUT-EQUIVALENCE-AND-NEW-ENROLLEE",
+      "requirement_ids": [
+        "VID-08"
+      ],
+      "title": "Nuova sorgente: nessun credito senza equivalenza o iscrizione preesistente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT10.md#nuova-sorgente-senza-equivalenza",
+      "evidence_note": "A conserva V3/100%; nuova V4 e nuovo discente 0%; C indipendente mantiene storico. Non attesta MP4 o playback."
     }
   ]
 }
