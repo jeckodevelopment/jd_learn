@@ -134,6 +134,14 @@
       ]
     },
     {
+      "name": "com_jlms.manualEnrollment",
+      "type": "script",
+      "uri": "com_jlms/manual-enrollment.js",
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
       "name": "com_jlms.enrollmentMigration",
       "type": "script",
       "uri": "com_jlms/enrollment-migration.js",

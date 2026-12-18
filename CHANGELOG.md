@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- L’iscrizione manuale richiede una nuova anteprima se cambia la selezione; la motivazione inserita rimane visibile (#1905).
 - Il salvataggio concorrente nei Materiali extra ripropone la descrizione da copiare senza sovrascrivere la versione corrente e conserva il filtro Materiali del corso (#1902).
 - Con erogazione sospesa, l’azione unica di iscrizione automatica e avvio non è proposta e un modulo già aperto torna alla scheda senza creare l’iscrizione (#1903).
 

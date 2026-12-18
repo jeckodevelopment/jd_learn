@@ -8,6 +8,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
 HTMLHelper::_('behavior.formvalidator');
 $i = $this->item;
+$this->getDocument()->getWebAssetManager()->useScript('com_jlms.manualEnrollment');
 ?>
 <section id="jlms-manual-enrollment">
  <h1><?= Text::_('COM_JLMS_MANUAL_TITLE') ?>: <?= $this->escape($i['course']->title) ?></h1>
@@ -59,6 +60,8 @@ $i = $this->item;
     method="post"
     class="form-validate"
     action="<?= Route::_('index.php?option=com_jlms') ?>">
+            <p id="jlms-manual-preview-stale" class="text-warning" role="status"
+                data-message="<?= $this->escape(Text::_('COM_JLMS_MANUAL_PREVIEW_REFRESH')) ?>"></p>
             <?= $this->form->renderFieldset('details') ?><input type="hidden"
                 name="task"
                 value="manualenrollment.apply"><?= HTMLHelper::_('form.token') ?><button type="submit"
