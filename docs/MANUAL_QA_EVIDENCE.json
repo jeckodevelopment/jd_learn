@@ -20208,6 +20208,116 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_CLEAN_BUILD_NATIVE_SCENARIOS.md#metadati-e-ordine-degli-allegati",
       "evidence_note": "Due TXT 51/60 B: rinomina, stato e ordine persistono; ID, nomi file, MIME e misure invariati. Ripristino verificato, V2 sempre bozza."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-SCHEDULER-QUIZ-EXPIRY",
+      "requirement_ids": [
+        "CORE-19",
+        "EDGE-08"
+      ],
+      "title": "Esecuzione manuale Scheduler con quiz a tempo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_SCHEDULER_AND_TIMED_QUIZ.md#scheduler-prima-e-dopo-la-scadenza",
+      "evidence_note": "Controllo prima della scadenza, scadenza ordinaria dopo il limite e terza invocazione idempotente; un solo tentativo con risposta salvata, stesso login in due schede."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-SCHEDULER-OUTBOX-READONLY",
+      "requirement_ids": [
+        "CORE-19",
+        "MAIL-05"
+      ],
+      "title": "Coda Joomla consultata senza invio",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_SCHEDULER_AND_TIMED_QUIZ.md#riscontro-in-sola-lettura-della-coda",
+      "evidence_note": "Task posta Disabled/Never, righe sintetiche Pending/zero tentativi e filtro con un evento; nessun invio o worker."
+    },
+    {
+      "id": "QA-07469-DEC18-MATERIAL-PUBLIC-FLAG-V1-V2-V3",
+      "requirement_ids": [
+        "MAT-02"
+      ],
+      "title": "Anteprima materiale pubblico attraverso tre versioni",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_SCHEDULER_AND_TIMED_QUIZ.md#anteprima-dei-materiali-nelle-tre-versioni",
+      "evidence_note": "Ospite vede solo B in V2 pubblicata, non in V1 o V3; allegato privato A del discente V2 resta identico mentre V3 è corrente."
+    },
+    {
+      "id": "QA-07469-DEC18-DEPENDENCY-PREVIEW-LABELED-SAVE",
+      "requirement_ids": [
+        "CORE-20"
+      ],
+      "title": "Anteprima dipendenze categoria etichettata Save",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_SCHEDULER_AND_TIMED_QUIZ.md#azione-di-anteprima-etichettata-save",
+      "evidence_note": "Pulsante Save porta soltanto ad anteprima nativa, con GET e nessun dato modificato; azione di ricollocazione distinta. #2003."
+    },
+    {
+      "id": "QA-07469-DEC18-ENROLLMENT-PER-EDITION-DEDUP",
+      "requirement_ids": [
+        "CFG-03"
+      ],
+      "title": "Iscrizione per edizione e ripetizione senza duplicati",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_SCHEDULER_AND_TIMED_QUIZ.md#iscrizioni-per-edizione-e-schede-indistinguibili",
+      "evidence_note": "Nuova E3 distinta confermata una volta, E2 invariata; il controllo ripetuto rileva già iscritto, senza Confirm o nuovo record."
+    },
+    {
+      "id": "QA-07469-DEC18-MY-COURSES-EDITION-CARDS-INDISTINGUISHABLE",
+      "requirement_ids": [
+        "CFG-03"
+      ],
+      "title": "Schede di edizioni diverse indistinguibili in My courses",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_SCHEDULER_AND_TIMED_QUIZ.md#iscrizioni-per-edizione-e-schede-indistinguibili",
+      "evidence_note": "Due schede uguali senza versione/edizione; entrambe le destinazioni verificate aprendo da tastiera e distinte. #2004."
     }
   ]
 }
