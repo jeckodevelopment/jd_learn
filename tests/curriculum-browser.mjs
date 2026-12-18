@@ -106,6 +106,21 @@ try {
   await page.evaluate(()=>{window.Joomla={editors:{instances:{body:{getType:()=> 'tinymce',getRawInstance:()=>({isDirty:()=>true})}}}};});
   await page.locator('a').click({noWaitAfter:true});await page.waitForTimeout(100);assert.equal(dialogs,1);checks++;
   await page.close({runBeforeUnload:false});
+  // Production structure with explicit confirmation for ordinary programme links.
+  const guarded=await browser.newPage({viewport});
+  await guarded.route(base+'/',route=>route.fulfill({contentType:'text/html',body:html.replace(
+   'data-editor-mode="lesson"','data-editor-mode="lesson" data-unsaved-warning="Discard changes?"').replace(
+   '<a href="/other">Leave</a>','<a id="lesson" href="/other">Other lesson</a><a id="order" href="/other?order=down">Move down</a>')}));
+  await guarded.goto(base);await guarded.locator('#title').fill('Retain this');
+  for (const link of ['#lesson','#order']) {
+   const pending=guarded.waitForEvent('dialog');
+   const click=guarded.locator(link).press('Enter');
+   const dialog=await pending;assert.equal(dialog.type(),'confirm');assert.equal(dialog.message(),'Discard changes?');
+   await dialog.dismiss();await click;assert.equal(await guarded.locator('#title').inputValue(),'Retain this');
+  }
+  const messages=[];guarded.on('dialog',async dialog=>{messages.push(dialog.type());await dialog.accept();});
+  await guarded.locator('#order').click();await guarded.waitForURL(base+'/other?order=down');
+  assert.deepEqual(messages,['confirm']);await guarded.close();checks++;
   for (const editor of ['lesson','quiz']) {
    const proposalPage=await browser.newPage({viewport});
    proposalPage.on('dialog',dialog=>dialog.accept());

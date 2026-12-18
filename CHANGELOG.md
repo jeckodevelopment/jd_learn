@@ -1,5 +1,7 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Il programma chiede conferma prima di cambiare lezione o aprire il riordino con modifiche non salvate; un titolo non valido mostra un avviso riferito alla lezione (#1896, #1893).
+
 - Il calendario del corso valida l’ora locale digitata nel fuso selezionato, senza adattarla in silenzio al cambio dell’ora (#1906).
 - La copertina e il testo alternativo del corso aggiornano contestualmente scheda e schede di catalogo all’atto del salvataggio, senza riscrivere le versioni pubblicate (#1940).
 

@@ -96,6 +96,7 @@ $actions = function (string $kind, object $item, int $position, int $total) use 
 };
 ?>
 <section id="jlms-admin-curriculum"
+    data-unsaved-warning="<?= $this->escape(Text::_('COM_JLMS_CURRICULUM_UNSAVED_WARNING')) ?>"
     data-editor-mode="<?= $this->escape($this->editorMode) ?>"
     data-revision="<?= $version ? (int) $version->revision : 0 ?>">
  <header class="jlms-programme-header">

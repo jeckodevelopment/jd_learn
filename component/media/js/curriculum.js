@@ -68,7 +68,7 @@ export function initUnsavedEditor(root, host = window, editors = () => globalThi
     // Textareas may be enhanced asynchronously; their original value is the baseline.
     const initial = controls.map(field => JSON.stringify(field.type === 'checkbox' || field.type === 'radio'
         ? field.checked : field.multiple ? Array.from(field.selectedOptions, option => option.value) : field.value));
-    let submission = null;
+    let submission = null, departure = null;
     const dirty = () => controls.some((field, index) => {
         try { return JSON.stringify(value(field)) !== initial[index]; }
         catch { return true; } // An unavailable editor must not silently discard input.
@@ -80,17 +80,35 @@ export function initUnsavedEditor(root, host = window, editors = () => globalThi
         // timer can expire before beforeunload. Consume this intent once there.
         // Any later interaction also clears an abandoned submission intent.
     });
+    // Native beforeunload is best-effort. Confirm ordinary programme navigation
+    // explicitly while the editor still exists, so cancelling retains its inputs.
+    if (root.dataset?.unsavedWarning) root.addEventListener('click', event => {
+        const link = event.target.closest('a[href]');
+        if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+            event.shiftKey || event.altKey || link.hasAttribute('download') ||
+            (link.target && link.target.toLowerCase() !== '_self')) return;
+        const next = new URL(link.href), current = new URL(host.location.href);
+        if (next.origin !== current.origin || (next.pathname === current.pathname && next.search === current.search &&
+            link.getAttribute('href').includes('#'))) return;
+        if (!dirty()) return;
+        if (!host.confirm(root.dataset.unsavedWarning)) {
+            event.preventDefault();
+            return;
+        }
+        departure = event;
+    });
     for (const type of ['pointerdown', 'keydown', 'input', 'change']) {
-        host.addEventListener(type, () => { submission = null; }, true);
+        host.addEventListener(type, () => { submission = null; departure = null; }, true);
     }
     host.addEventListener('beforeunload', event => {
         const saving = submission && !submission.defaultPrevented;
-        submission = null;
-        if (saving || !dirty()) return;
+        const leaving = departure && !departure.defaultPrevented;
+        submission = null; departure = null;
+        if (saving || leaving || !dirty()) return;
         event.preventDefault();
         event.returnValue = ''; // Browser supplies its own translated confirmation.
     });
-    host.addEventListener('pageshow', () => { submission = null; });
+    host.addEventListener('pageshow', () => { submission = null; departure = null; });
     return {dirty};
 }
 
