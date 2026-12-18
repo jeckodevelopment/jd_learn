@@ -56,6 +56,13 @@ try:
  manager=client();login(manager,'cirosterreader','Ci-only-Roster-Password-2026')
  _,selection,_,sf=preview(manager)
  expect('jlms-manual-selection'in Page(selection).ids and sf is None,'native selection form without global user directory')
+ _,denied_selection,_,denied_form=preview(manager,f['denied_user'])
+ denied_page=Page(denied_selection)
+ selected=next(form for form in denied_page.forms if form['id']=='jlms-manual-selection')
+ expect(denied_form is None and 'jlms-manual-learner-access-required' in denied_page.ids
+        and selected['fields']['filter[user_id]']==str(f['denied_user']),
+        'the ordinary preview retains the selected ineligible learner without a confirmation form')
+ expect(json.loads(fixture('snapshot'))==before,'blocked preview makes no admission or audit writes')
  url,html,headers,form=preview(manager,f['http_user']);p=Page(html)
  expect(form is not None and'jlms-manual-impact'in p.ids,'authorized preview with confirmation form')
  expect('filter[language]'in html and'en-GB'in html,'native installed site language selector')

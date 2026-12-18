@@ -32,14 +32,18 @@ assert 'id="jlms-lesson-' in VIEW and 'jlms-lesson__title' in VIEW
 assert 'jlms-lesson__public-preview' in VIEW
 assert "CoursePresentation::fromSnapshot(" not in VIEW  # view model still supplies safe presentation
 
-# #1773: an explicit suspension notice replaces the positive access message
-# without removing the existing hook used by template overrides.
+# #1773 / #1934: explicit terminal/suspended notices replace the generic
+# eligibility copy, retaining the existing unavailability hook for overrides.
 assert "($this->enrollmentState['access'] ?? null) === 'suspended'" in VIEW
-assert 'if (!$isEnrollmentSuspended) :' in VIEW
-assert "Text::_($isEnrollmentSuspended" in VIEW
+assert "($this->enrollmentState['enrollment_status'] ?? null) === 'cancelled'" in VIEW
+assert 'if (!$isEnrollmentSuspended && !$isEnrollmentCancelled) :' in VIEW
+assert "Text::_($unavailableEnrollmentLabel)" in VIEW
+assert "$isEnrollmentSuspended => 'COM_JLMS_COURSE_ENROLLMENT_SUSPENDED'" in VIEW
+assert "$isEnrollmentCancelled => 'COM_JLMS_COURSE_ENROLLMENT_CANCELLED'" in VIEW
 for lang in ('it-IT', 'en-GB'):
     ini = (ROOT / 'component/site/language' / lang / 'com_jlms.ini').read_text()
-    assert ini.count('COM_JLMS_COURSE_ENROLLMENT_SUSPENDED="') == 1, lang
+    for state in ('SUSPENDED', 'CANCELLED'):
+        assert ini.count(f'COM_JLMS_COURSE_ENROLLMENT_{state}="') == 1, (lang, state)
 
 # Public server projection: only identifiers, titles and schedule metadata,
 # no lesson body, attachment URL, provider video details or private quiz.

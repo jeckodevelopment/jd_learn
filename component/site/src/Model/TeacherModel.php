@@ -44,6 +44,9 @@ final class TeacherModel extends ListModel
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
         }
         $profile = $rows[$id];
+        $params = json_decode((string) ($profile->params_json ?? '{}'), true);
+        $website = $params['website'] ?? null;
+        $profile->website = is_string($website) ? (TeacherProfiles::website($website) ?? '') : '';
         // Keep both native viewing-level access and the profile's effective
         // language explicit after Joomla prepares the public field values.
         $activeLanguage = (string) $app->getLanguage()->getTag();

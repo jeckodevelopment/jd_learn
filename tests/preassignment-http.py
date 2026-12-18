@@ -60,7 +60,14 @@ try:
  _,selection,_=request(manager,path());field=next(x for x in Page(selection).inputs if x.get('name')=='filter[preassignment]')
  expect('checked'not in field,'preassignment is an explicit unchecked default')
  expect(field.get('value')=='1','Native checkbox submits explicit opt-in when the operator checks it')
- request(manager,path(f['http_user']),expected=403)
+ _,denied_html,_=request(manager,path(f['http_user']))
+ denied_page=Page(denied_html)
+ denied_selection=next(form for form in denied_page.forms if form['id']=='jlms-manual-selection')
+ expect('jlms-manual-learner-access-required' in denied_page.ids
+        and denied_selection['fields']['filter[user_id]']==str(f['http_user'])
+        and all(form['id']!='jlms-manual-form' for form in denied_page.forms),
+        'ordinary preview keeps the ineligible learner selected with no assignment confirmation')
+ expect(json.loads(fixture('snapshot'))==before,'ordinary ineligible preview creates no admission data')
  request(manager,path(f['http_user'],'true'),expected=400)
  url,html,headers,form=preview(manager,field['value'])
  p=Page(html)
