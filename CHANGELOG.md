@@ -1,5 +1,7 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- La copertina e il testo alternativo del corso aggiornano contestualmente scheda e schede di catalogo all’atto del salvataggio, senza riscrivere le versioni pubblicate (#1940).
+
 - I materiali di anteprima mostrano dimensioni leggibili anche sotto 1 MiB. Il rifiuto di un file non valido conserva i metadati inseriti e il riuso duplicato riporta al materiale sorgente (#1917, #1918, #1927).
 - Il profilo pubblico mostra il sito web del docente quando è presente un indirizzo valido, senza esporre eventuali dati dell’account Joomla associato (#1925).
 - La scheda distingue l’iscrizione annullata dall’iscrizione attiva; l’anteprima di iscrizione manuale segnala al gestore il livello di accesso mancante al discente selezionato senza perdere la selezione (#1934, #1952).

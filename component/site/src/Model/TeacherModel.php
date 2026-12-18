@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Site\Model;
 
 use Joomla\CMS\Factory;
+use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
 use Joomla\Database\DatabaseInterface;
@@ -87,7 +88,7 @@ final class TeacherModel extends ListModel
         $query = $app->bootComponent('com_jlms')->getCatalogService()->query($app->getIdentity(), $app
             ->getLanguage()->getTag());
         $id = (int) $profile->id;
-        $query->select('v.presentation_json AS catalog_presentation_json')
+        $query->select('v.presentation_json AS catalog_presentation_json')->select(CourseArtwork::CATALOG_SELECT)
             ->innerJoin('#__jlms_course_teachers AS teaching ON teaching.course_id=c.id')
             ->where('teaching.teacher_id=:teacher')->bind(':teacher', $id, ParameterType::INTEGER)
             ->order('c.title,c.id');
