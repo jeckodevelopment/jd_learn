@@ -92,7 +92,7 @@ try {
         || ($outboxBefore === [] && ($outboxAfter[0]['title'] !== 'JD Learn: Email'
             || (int) $outboxAfter[0]['state'] !== 0))
     ) {
-        throw new RuntimeException('The package must create a disabled neutral mail task and preserve existing titles.');
+        throw new RuntimeException('Default mail task or upgrade-preserved settings are incorrect.');
     }
     $privacyPlugin = $db->setQuery(("SELECT enabled FROM #__extensions WHERE type='plugin' AND "
         . "folder='privacy' AND element='jdlearn'"))->loadResult();

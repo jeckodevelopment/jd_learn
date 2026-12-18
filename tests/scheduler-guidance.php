@@ -28,11 +28,12 @@ foreach ($expected as $state => $suffix) {
 if (SchedulerHealth::guidanceKey('unrecognized') !== 'COM_JLMS_SCHEDULER_GUIDANCE_UNKNOWN') {
     throw new RuntimeException('Unknown scheduler state must fail closed to neutral guidance');
 }
-foreach ([
+$missingTypes = [
     'jlms.materials.cleanup' => 'MATERIALS',
     'jlms.certificates.recovery' => 'CERTIFICATES',
     'jlms.mail.dispatch' => 'MAIL',
-] as $type => $suffix) {
+];
+foreach ($missingTypes as $type => $suffix) {
     if (
         SchedulerHealth::guidanceKey('missing', false, $type) !== 'COM_JLMS_SCHEDULER_GUIDANCE_' . $suffix . '_MISSING'
         || SchedulerHealth::guidanceKey('missing', true, $type) !== 'COM_JLMS_SCHEDULER_GUIDANCE_DUPLICATES'
@@ -41,7 +42,8 @@ foreach ([
     }
 }
 foreach (['failed', 'waiting', 'operational'] as $state) {
-    if (SchedulerHealth::guidanceKey($state, false, 'jlms.mail.dispatch')
+    if (
+        SchedulerHealth::guidanceKey($state, false, 'jlms.mail.dispatch')
         !== 'COM_JLMS_SCHEDULER_GUIDANCE_MAIL_' . strtoupper($state)
     ) {
         throw new RuntimeException('Mail guidance must remain specific: ' . $state);

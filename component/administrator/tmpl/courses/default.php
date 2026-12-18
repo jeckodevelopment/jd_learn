@@ -15,7 +15,9 @@ $direction = $this->escape($this->state->get('list.direction', 'DESC'));
 ?>
 <form action="<?= Route::_('index.php?option=com_jlms&view=courses') ?>" method="post" id="adminForm" name="adminForm">
  <div id="j-main-container" class="j-main-container">
-  <section id="jlms-admin-courses" data-jlms-remove-filter="<?= $this->escape(Text::_('COM_JLMS_FILTER_REMOVE_ITEM')) ?>" aria-label="<?= Text::_('COM_JLMS_COURSES') ?>">
+  <section id="jlms-admin-courses"
+    data-jlms-remove-filter="<?= $this->escape(Text::_('COM_JLMS_FILTER_REMOVE_ITEM')) ?>"
+    aria-label="<?= Text::_('COM_JLMS_COURSES') ?>">
    <?= LayoutHelper::render('joomla.searchtools.default', ['view' => $this]) ?>
    <?php if (!$this->items) : ?>
     <p id="jlms-courses-empty" class="alert alert-info"><?= Text::_('JGLOBAL_NO_MATCHING_RESULTS') ?></p>
