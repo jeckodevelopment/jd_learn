@@ -23480,6 +23480,81 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT03.md#autore-senza-credenziali-del-provider",
       "evidence_note": "La configurazione del clone non fornisce un segreto server di prova: non verificati risposta con grant effettivo e rotazione. Non attribuita accettazione integrale."
+    },
+    {
+      "id": "QA-07469-DEC18-KX-VIDEO-PREFLIGHT-POSITIVE",
+      "requirement_ids": [
+        "PRO-05",
+        "VID-02"
+      ],
+      "title": "Preflight con provider inattivo e riproduzione tracciata con Vimeo attivo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT04.md#preflight-e-video-tracciato",
+      "evidence_note": "Provider inattivo impedisce pubblicazione. Provider ripristinato, Vimeo 776515940 reale completa al 5% (V1, iscrizione #4, 100%) senza pulsante manuale."
+    },
+    {
+      "id": "QA-07469-DEC18-KX-VIDEO-ERROR-NO-FALLBACK",
+      "requirement_ids": [
+        "PRO-05",
+        "VID-08"
+      ],
+      "title": "Errore Vimeo non converte la regola di visione in manuale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT04.md#errore-di-riproduzione-e-regola-manuale",
+      "evidence_note": "V2, sample 76979871: errore, nessun pulsante, 0%. V3 stesso campione ma regola manuale esplicita: 0 fino al clic, poi 100%. V1 e V2 invariati. #1898."
+    },
+    {
+      "id": "QA-07469-DEC18-KX-MP4-LAB-PREREQUISITES",
+      "requirement_ids": [
+        "PRO-05",
+        "VID-08"
+      ],
+      "title": "Collaudo MP4 privato bloccato dai prerequisiti del clone",
+      "result": "blocked",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT04.md#prerequisiti-mp4-privato",
+      "evidence_note": "Cartella privata e percorso ffprobe non configurati; consegna locale disabilitata. Nessun ripiego fuori scope."
+    },
+    {
+      "id": "QA-07469-DEC18-KX-TEACHER-AUTODISPLAY-RETEST",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Campo docente Public con visualizzazione disattivata appare comunque",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT04.md#campo-docente-e-livello-di-accesso",
+      "evidence_note": "Campo e valore presenti da ospite con Do not automatically display; passare a Registered nasconde entrambi senza togliere il profilo. Conferma #1995, non controllo accesso fallito."
     }
   ]
 }
