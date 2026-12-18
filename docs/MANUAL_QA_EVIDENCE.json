@@ -22169,6 +22169,47 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT06.md#changelog-prima-dellinstallazione",
       "evidence_note": "Feed HTTPS sintetico propone 0.74.70 da package 0.74.69; changelog mostra la nota senza upgrade. Ripristinati manifest e file; nessun asset di release."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-GROUP-REVOKE-QUIZ",
+      "requirement_ids": [
+        "ISC-07",
+        "CORE-03",
+        "REL-04",
+        "CORE-19"
+      ],
+      "title": "Revoca nativa durante quiz e scadenza con risposta salvata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT07.md#revoca-dellaccesso-durante-un-quiz",
+      "evidence_note": "E7 V7: revoca del gruppo prima della scadenza, niente Resume; task manuale, ultimo salvataggio contato una volta, miglior risultato e progressi preservati."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-EXPLICIT-MIGRATION-RESUME",
+      "requirement_ids": [
+        "AUT-04",
+        "SCR-15",
+        "LCM-05"
+      ],
+      "title": "Migrazione esplicita con ripresa e storia separata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT07.md#migrazione-con-mappa-esplicita",
+      "evidence_note": "E3 V3 Migrated 50%; E9 V8 Active 33%, ripresa da B; storico e nuovo avanzamento restano distinti."
     }
   ]
 }
