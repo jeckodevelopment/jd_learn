@@ -15,6 +15,21 @@ $checks = 0;
 $input = ['kind' => 'single','prompt' => '<p>A question?</p>','options' => [['option_id' => 'a','label'
     => 'First','correct' => '1'],['option_id' => 'b','label' => 'Second','correct' => '0']],'default_points'
         => '3','explanation' => '<p>Explanation</p>'];
+$labels = \Jlms\Component\Jlms\Administrator\Domain\LessonOptionLabels::forProgramme([
+    (object) ['id' => 4, 'module_id' => 1, 'title' => 'Optional'],
+    (object) ['id' => 8, 'module_id' => 2, 'title' => 'Optional'],
+    (object) ['id' => 9, 'module_id' => 2, 'title' => 'Optional'],
+    (object) ['id' => 10, 'module_id' => 3, 'title' => 'Optional'],
+    (object) ['id' => 11, 'module_id' => 1, 'title' => 'Introduction'],
+], [1 => 'Opening & examples', 2 => 'Practice']);
+qExpect($labels === [
+    4 => 'Optional · Opening & examples · #4',
+    8 => 'Optional · Practice · #8',
+    9 => 'Optional · Practice · #9',
+    10 => 'Optional · #10',
+    11 => 'Introduction',
+], 'lesson option labels preserve IDs and distinguish even identical module titles');
+
 $filter = static fn(string $html): string=>strip_tags($html, '<p>');
 $d = QuestionDefinition::normalise($input, $filter);
 qExpect($d['grading']['correct'] === ['a'] && $d['grading'][

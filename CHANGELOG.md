@@ -1,5 +1,7 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- I selettori di prerequisiti quiz e materiali distinguono le lezioni omonime con modulo e identificativo, senza cambiare i valori salvati (#1881).
+
 - I controlli delle righe ripetibili in Quiz e Percorsi puntano alla descrizione localizzata della loro colonna, anche dopo l’aggiunta di una riga (#1872).
 - In aula i campi didattici vuoti non mostrano più una riga senza valore (#1875).
 
