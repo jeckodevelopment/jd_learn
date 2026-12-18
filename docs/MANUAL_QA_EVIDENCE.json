@@ -22471,6 +22471,85 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT10.md#delega-per-categoria-dei-percorsi",
       "evidence_note": "In elenco State changes unavailable; nel form dello stesso ruolo Published → Unpublished → Published riesce. #2046; nessuna modifica applicativa."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-PDF-REPLACEMENT-BY-EDITION",
+      "requirement_ids": [
+        "MAT-02",
+        "MAT-06",
+        "AUT-04"
+      ],
+      "title": "Sostituzione PDF con byte storici e nuovi distinti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT11.md#sostituzione-del-pdf-per-assegnazione",
+      "evidence_note": "V4 conserva i 1.995 B originali, V5 consegna i 1.916 B nuovi; due SHA precisi e due assegnazioni distinte."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-PDF-REPLACEMENT-REVIEW-LABEL",
+      "requirement_ids": [
+        "AUT-04",
+        "MAT-02"
+      ],
+      "title": "Il confronto presenta lo stesso allegato come aggiunto e rimosso",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT11.md#sostituzione-del-pdf-per-assegnazione",
+      "evidence_note": "1 Added e 1 Removed con titolo identico dopo Replace file; tracciato in #2048 come problema di riepilogo, non perdita di dati."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-STALE-TEACHING-REVISION-REVIEW",
+      "requirement_ids": [
+        "AUT-03",
+        "AUT-04",
+        "CORE-15",
+        "CORE-16"
+      ],
+      "title": "Riepilogo obsoleto respinto e seconda modifica di bozza conservata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT11.md#riepilogo-di-pubblicazione-concorrente",
+      "evidence_note": "Due schede amministrative ordinarie: seconda modifica salvata dopo il confronto; conferma precedente respinta; V1 immutata e V2 Draft."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-WORKFLOW-REVIEW-ROUNDTRIP",
+      "requirement_ids": [
+        "CORE-15",
+        "AUT-04"
+      ],
+      "title": "Transizione In review e annullamento senza pubblicare",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT11.md#riepilogo-di-pubblicazione-concorrente",
+      "evidence_note": "V2 Draft → In review → Draft, l’aula resta su V1 senza cambiamenti al discente."
     }
   ]
 }
