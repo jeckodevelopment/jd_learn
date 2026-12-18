@@ -23783,6 +23783,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT07.md#reinstallazione-nativa-su-dati-popolati",
       "evidence_note": "Stessa build 0.74.69-dev, nessuna disinstallazione. Due percorsi, ordine, sette iscrizioni, righe storica/attiva e attestato Available invariati. Non sostituisce un nuovo upgrade multilingue."
+    },
+    {
+      "id": "KX-LCM05-BILINGUAL-REINSTALL",
+      "requirement_ids": [
+        "LCM-05"
+      ],
+      "title": "Percorsi bilingui e persistenza dopo reinstallazione identica",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT08.md#reinstallazione-con-dati-bilingui",
+      "evidence_note": "Stesso ZIP; confronto uguale dopo installazione in-place. Non è un upgrade tra versioni."
+    },
+    {
+      "id": "KX-LCM05-IT-PATH-COUNT",
+      "requirement_ids": [
+        "LCM-05"
+      ],
+      "title": "Singolare del conteggio nelle viste italiane dei percorsi",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT08.md#percorsi-inglese-e-italiano",
+      "evidence_note": "Un corso presentato con il plurale nelle due viste, issue #2074."
     }
   ]
 }
