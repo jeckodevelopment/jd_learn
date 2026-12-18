@@ -170,8 +170,12 @@ try:
  configure(material_storage_root=str(private))
  # No public fallback and no uploads with executable disguises.
  upload('notes.txt',b'CSRF must fail\n',expected=403,invalid_token=True)
- upload('evil.php.pdf',b'%PDF-1.4\n%%EOF\n',expected=422)
- upload('fake.pdf',b'not a PDF document',expected=422)
+ before_mismatch=files()
+ for filename, payload in [('evil.php.pdf',b'%PDF-1.4\n%%EOF\n'),('fake.pdf',b'not a PDF document')]:
+  _,rejected,_=upload(filename,payload,'Retained upload title')
+  expect(b'jlms-material-upload' in rejected and b'Retained upload title' in rejected
+         and b'Extra facoltativo' in rejected and files()==before_mismatch,
+         'Rejected upload keeps the editor and metadata without creating a material')
  configure(material_storage_root=str(root/'images'))
  upload('notes.txt',b'Course notes\n',expected=503)
  configure(material_storage_root=str(private),material_max_mib=1)
@@ -263,7 +267,11 @@ try:
  expect(reused['lesson_id'] is None and reused['asset_id']==lesson_file['asset_id'],'Reuse links the same private immutable asset into course scope')
  reuse_url,reuse_page,_=admin_page();reuse_form=next(f for f in Page(reuse_page.decode()).forms if f['fields'].get('task')=='material.reuse' and f['fields'].get('jform[id]')==str(lesson_file['id']))
  reuse_fields=dict(reuse_form['fields']);reuse_fields['jform[target_lesson_id]']='0'
- request(admin,urljoin(reuse_url,reuse_form['action']),fields=reuse_fields,expected=409)
+ before_duplicate=files()
+ returned_url,rejected,_=request(admin,urljoin(reuse_url,reuse_form['action']),fields=reuse_fields)
+ expect(('jlms-admin-material-'+str(lesson_file['id'])).encode() in rejected
+        and 'view=materials' in returned_url and b'already linked' in rejected and files()==before_duplicate,
+        'Duplicate reuse keeps the context and leaves the material list unchanged')
  objects=[b'<</Type/Catalog/Pages 2 0 R>>',b'<</Type/Pages/Kids[3 0 R]/Count 1>>',b'<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]/Contents 4 0 R>>',b'<</Length 0>>stream\n\nendstream']
  pdf=b'%PDF-1.4\n';offsets=[0]
  for i,obj in enumerate(objects,1):offsets.append(len(pdf));pdf+=str(i).encode()+b' 0 obj\n'+obj+b'\nendobj\n'
@@ -379,6 +387,8 @@ try:
  course_path='/index.php?option=com_jlms&view=course&id='+str(fixture['course_id'])
  _,public_page,_=request(guest,course_path)
  expect(b'id="jlms-course-materials"' in public_page and b'Public sample' in public_page and b'Course handout' not in public_page and b'Lesson handout' not in public_page and b'Future public sample' not in public_page,'Guest course page shows only explicitly public, currently available course material')
+ expect(str(len(b'PUBLIC_SAMPLE_CONTENT\n')).encode()+b' B</span>' in public_page
+        and b'0.00 MiB' not in public_page,'Guest course renders a useful size for its small public sample')
  _,last_public_material_page,_=request(guest,course_path+'&course_material_page=10000')
  expect(b'Public sample' in last_public_material_page,
         'Out-of-range public material page clamps to the last available page')

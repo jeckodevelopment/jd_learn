@@ -153,6 +153,14 @@
       ]
     },
     {
+      "name": "com_jlms.authoringAccessibility",
+      "type": "script",
+      "uri": "com_jlms/authoring-accessibility.js",
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
       "name": "com_jlms.repeatableHelp",
       "type": "script",
       "uri": "com_jlms/repeatable-help.js",

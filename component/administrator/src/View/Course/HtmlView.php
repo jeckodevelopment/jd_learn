@@ -50,7 +50,8 @@ final class HtmlView extends BaseHtmlView
             throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
         }
         $this->getDocument()->getWebAssetManager()->getRegistry()->addExtensionRegistryFile('com_jlms');
-        $this->getDocument()->getWebAssetManager()->useScript('com_jlms.courseAssociations');
+        $this->getDocument()->getWebAssetManager()->useScript('com_jlms.courseAssociations')
+            ->useScript('com_jlms.authoringAccessibility');
         ToolbarHelper::title(Text::_('COM_JLMS_COURSE'), 'graduation-cap');
         $this->checkedOutByOther = $id > 0 && $this->item->checked_out && (int)$this->item
             ->checked_out !== (int)$actor->id;
