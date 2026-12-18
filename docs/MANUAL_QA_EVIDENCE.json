@@ -20673,6 +20673,101 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_FIELDS_MIGRATION_AND_PUBLIC_PREVIEW.md#finder-e-visibilità-promozionale",
       "evidence_note": "Indice 3→4→3 senza reindex al passaggio Registered→Public→Registered; ricerca e apertura osservate, promozione resta visibile."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-KEYBOARD-PREREQUISITE",
+      "requirement_ids": [
+        "STU-04",
+        "SCR-06",
+        "ISC-04"
+      ],
+      "title": "Prerequisito esplicito e percorso da tastiera",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PREREQUISITES_AND_LEARNING_WINDOWS.md#percorso-tastiera-e-prerequisito",
+      "evidence_note": "Approfondimento bloccato a 0%; link al prerequisito, Mark con Invio 100%, Next apre opzionale."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-PROMOTIONAL-AND-LEARNING-WINDOWS",
+      "requirement_ids": [
+        "CORE-20",
+        "STU-04"
+      ],
+      "title": "Finestre promozionale e didattica indipendenti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PREREQUISITES_AND_LEARNING_WINDOWS.md#scadenza-promozionale-e-didattica",
+      "evidence_note": "Scadenza pubblica rimuove il catalogo ma conserva Review, scadenza didattica lascia lettura storica senza Mark e blocca CTA nuova iscrizione."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-VIEWING-LEVEL-EDIT-REVOKE",
+      "requirement_ids": [
+        "CORE-03",
+        "ISC-07"
+      ],
+      "title": "Revoca nella stessa sessione modificando il livello Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PREREQUISITES_AND_LEARNING_WINDOWS.md#revoca-tramite-modifica-del-livello-joomla",
+      "evidence_note": "Rimosso gruppo dal livello, non dall’account: Review assente e aula 403, H1 promozionale e storico 100% restano. Ripristino riapre senza login."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-COURSES-MIXED-ACL-PUBLISHED",
+      "requirement_ids": [
+        "CORE-04",
+        "ACL-DET-01"
+      ],
+      "title": "Batch misto corsi pubblicati con deny esplicito",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PREREQUISITES_AND_LEARNING_WINDOWS.md#batch-corsi-con-diniego-esplicito-di-categoria",
+      "evidence_note": "Nativo A+B respinto e entrambi Published; stesso operatore A solo riesce. Ripristino a stessa V6 e storico invariato."
+    },
+    {
+      "id": "QA-07469-DEC18-PUBLIC-LESSON-FIELD-DISPLAY-OPTIONS",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Resa del campo lezione esplicitamente Public",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PREREQUISITES_AND_LEARNING_WINDOWS.md#campo-lezione-esplicitamente-pubblico-e-opzioni-di-visualizzazione",
+      "evidence_note": "Campo esplicitamente Public in V2; Hide/no display persistono senza effetto sulla resa. Nessuna deduzione su ACL. #1995."
     }
   ]
 }
