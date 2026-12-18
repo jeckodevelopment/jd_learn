@@ -21225,6 +21225,136 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_COVER_AND_SOCIAL_METADATA.md#compositore-destinatari-e-nuova-anteprima-senza-invio",
       "evidence_note": "Docente con capacità e corso assegnato; revoca destinatario ricalcola e conserva bozza, niente queue/Send. Outbox 19 righe invariate e zero tentativi. #1866."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-REQUIRED-PASSWORD-RESET",
+      "requirement_ids": [
+        "CORE-02"
+      ],
+      "title": "Reset obbligatorio tramite com_users",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_REQUIRED_PASSWORD_RESET.md#reset-obbligatorio-e-conservazione-delle-iscrizioni",
+      "evidence_note": "Nessun Resume prima del reset; successivi login e area personale conservano 20%/0%. Nessuna mail, MFA o IdP."
+    },
+    {
+      "id": "QA-07469-DEC18-SEQUENTIAL-DAY0-BLOCKED-START-REGRESSION",
+      "requirement_ids": [
+        "AUT-03"
+      ],
+      "title": "Prima lezione giorno 0 nominale non fruibile all’avvio",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_REQUIRED_PASSWORD_RESET.md#avvio-sequenziale-e-guardia-di-pubblicazione",
+      "evidence_note": "V1 pubblicata con solo D a giorno 0 ma bloccata dalla sequenza; nuovo discente 0% senza Mark o lezione disponibile. #2020."
+    },
+    {
+      "id": "QA-07469-DEC18-SEQUENTIAL-NATIVE-PREREQ-AND-DENOMINATOR",
+      "requirement_ids": [
+        "EDGE-03",
+        "STU-04"
+      ],
+      "title": "Attività future nel denominatore e sequenza rispettata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_REQUIRED_PASSWORD_RESET.md#avvio-sequenziale-e-guardia-di-pubblicazione",
+      "evidence_note": "V2 con prima attività disponibile: Mark da tastiera porta a 33%; B futura, C/D vincolate. V1 precedente resta 0%."
+    },
+    {
+      "id": "QA-07469-DEC18-PUBLICATION-UNREACHABLE-REQUIRED-LESSON",
+      "requirement_ids": [
+        "EDGE-03"
+      ],
+      "title": "Guardia assente per lezione obbligatoria irraggiungibile",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_REQUIRED_PASSWORD_RESET.md#finestra-conclusa-prima-del-rilascio-obbligatorio",
+      "evidence_note": "V3 pubblicata nonostante B giorno 1 e fine assoluta antecedente; iscrizione normale rifiutata 409 e nessuna nuova assegnazione. #2021."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-MIGRATION-ONE-TEXT-COMPLETION",
+      "requirement_ids": [
+        "AUT-04",
+        "SCR-15"
+      ],
+      "title": "Migrazione deliberata di un completamento testuale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_REQUIRED_PASSWORD_RESET.md#migrazione-esplicita-di-un-completamento-testuale",
+      "evidence_note": "Una V10 Active 20% con solo testo mappato; V1 Migrated 100% e data originaria invariati, audio/Vimeo non accreditati."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-ISSUED-CERTIFICATE-NAME-SNAPSHOT",
+      "requirement_ids": [
+        "CORE-02",
+        "CERT-08"
+      ],
+      "title": "Nome Joomla attuale distinto dallo snapshot emesso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_REQUIRED_PASSWORD_RESET.md#nome-joomla-corrente-e-snapshot-attestato",
+      "evidence_note": "Attestato mantiene nome originario/codice/data, PDF byte-identico; lista dei corsi non attestati mostra nome corrente. Ripristinato il Name."
+    },
+    {
+      "id": "QA-07469-DEC18-SEQUENTIAL-ABSOLUTE-WINDOW-POSITIVE",
+      "requirement_ids": [
+        "EDGE-03",
+        "STU-04"
+      ],
+      "title": "Rilascio assoluto e avanzamento sequenziale positivo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_REQUIRED_PASSWORD_RESET.md#finestra-conclusa-prima-del-rilascio-obbligatorio",
+      "evidence_note": "V4: 33% prima di B, B apre all’orario senza nuovo credito; Mark B 66%, D 100% con C facoltativa non iniziata. V1/V2 invariate."
     }
   ]
 }

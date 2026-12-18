@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 194,
       "requirements_not_run": 40,
-      "requirements_partial": 73,
-      "requirements_passed": 121,
+      "requirements_partial": 75,
+      "requirements_passed": 119,
       "requirements_failed": 0,
       "coverage_percent": 82.91,
-      "fully_accepted_percent": 51.71
+      "fully_accepted_percent": 50.85
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -631,27 +631,6 @@
         "criterion_03",
         "criterion_04",
         "criterion_05"
-      ],
-      "build": {
-        "version": "0.74.38-dev",
-        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/48963050066/artifacts/16612760132",
-        "pr": 1475,
-        "commit": "95b9deefeee429e987a4a13cea68b99e077b06d7"
-      }
-    },
-    "EDGE-03": {
-      "report": "docs/QA_EVIDENCE_0.74.38_2026-12-12.md",
-      "evidence_case": "QA-EDGE-07438-EDGE03-FULL",
-      "tested_at": "2026-12-12",
-      "scope": "1.0.0",
-      "criteria": [
-        "criterion_01",
-        "criterion_02",
-        "criterion_03",
-        "criterion_04",
-        "criterion_05",
-        "criterion_06",
-        "criterion_07"
       ],
       "build": {
         "version": "0.74.38-dev",
@@ -1990,25 +1969,6 @@
         "criterion_02",
         "criterion_03",
         "criterion_04"
-      ],
-      "build": {
-        "version": "0.74.69-dev",
-        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/49662192830/artifacts/16936918431",
-        "pr": 1759,
-        "commit": "ffbd1b7acdd56e63debcb0d90d67f76b5a6fbad3"
-      }
-    },
-    "AUT-03": {
-      "report": "docs/QA_EVIDENCE_0.74.69_2026-12-16_AUT03_AND_ANCESTORS.md",
-      "evidence_case": "QA-AUT-07469-PREFLIGHT-AC86-FULL",
-      "tested_at": "2026-12-16",
-      "scope": "1.0.0",
-      "criteria": [
-        "required_lessons",
-        "quiz_prerequisites",
-        "material_duration",
-        "consultation",
-        "subtitle_provider"
       ],
       "build": {
         "version": "0.74.69-dev",
