@@ -7,6 +7,14 @@ HTMLHelper::_('behavior.formvalidator');
 ?>
 <div id="j-main-container" class="j-main-container">
  <p class="alert alert-info"><?= Text::_('COM_JLMS_QUIZ_AUTHORING_NOTICE') ?></p>
+ <?php if ($this->conflictPrompt !== '') : ?>
+  <div class="mb-3">
+   <label for="jlms-question-conflict-prompt" class="form-label"><?=
+        Text::_('COM_JLMS_QUESTION_RECOVERED_PROMPT') ?></label>
+   <textarea id="jlms-question-conflict-prompt" class="form-control" rows="4" readonly><?=
+        $this->escape($this->conflictPrompt) ?></textarea>
+  </div>
+ <?php endif; ?>
  <div id="jlms-question-form"><form id="adminForm"
     name="adminForm"
     method="post"

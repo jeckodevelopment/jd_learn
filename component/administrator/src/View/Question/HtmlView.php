@@ -13,6 +13,7 @@ final class HtmlView extends BaseHtmlView
 {
     public array $item;
     public $form;
+    public string $conflictPrompt = '';
 
     public function display($tpl = null)
     {
@@ -41,6 +42,16 @@ final class HtmlView extends BaseHtmlView
             ) {
                 $this->item = array_replace($this->item, $recovery['data']);
             }
+        }
+        // Do not overlay the recovered prompt onto the live revision or resubmit it.
+        $conflict = $app->getUserState('com_jlms.question.conflict_recovery');
+        if (
+            is_array($conflict)
+            && ($conflict['user'] ?? 0) === (int) $actor->id
+            && ($conflict['id'] ?? 0) === (int) $this->item['id']
+        ) {
+            $app->setUserState('com_jlms.question.conflict_recovery', null);
+            $this->conflictPrompt = is_string($conflict['prompt'] ?? null) ? $conflict['prompt'] : '';
         }
         $this->form->bind($this->item);
         ToolbarHelper::title(Text::_($this->item['id'] ? 'COM_JLMS_QUESTION_EDIT' : 'COM_JLMS_QUESTION_NEW'), 'help');

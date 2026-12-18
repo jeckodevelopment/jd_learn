@@ -1,5 +1,7 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Un conflitto nella banca domande riapre la revisione corrente con un avviso specifico e una copia in sola lettura del testo non salvato (#1910).
+
 - I controlli delle righe ripetibili in Quiz e Percorsi puntano alla descrizione localizzata della loro colonna, anche dopo l’aggiunta di una riga (#1872).
 - In aula i campi didattici vuoti non mostrano più una riga senza valore (#1875).
 
