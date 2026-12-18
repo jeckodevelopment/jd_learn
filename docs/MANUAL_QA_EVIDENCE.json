@@ -22432,6 +22432,45 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT09.md#prima-pubblicazione-dopo-il-cambio-di-modalità",
       "evidence_note": "Due testi facoltativi non vuoti, senza prerequisiti; impostazione successiva di Consultation only, V1 Published e due letture senza credito. #1763 resta aperta."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-PATHWAY-DELEGATED-SCOPE",
+      "requirement_ids": [
+        "CORE-04",
+        "CORE-20",
+        "ACL-DET-01"
+      ],
+      "title": "Operatore può intervenire sul percorso della sola categoria assegnata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT10.md#delega-per-categoria-dei-percorsi",
+      "evidence_note": "Percorso 1 salvato e ripubblicato dal ruolo; percorso 2 fuori categoria rifiuta l’editor e resta immutato. Revocate tutte le deleghe temporanee."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-PATHWAY-STATE-LIST-LOCK",
+      "requirement_ids": [
+        "CORE-20",
+        "CORE-04"
+      ],
+      "title": "Lucchetto incoerente con lo stato modificabile dal form",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT10.md#delega-per-categoria-dei-percorsi",
+      "evidence_note": "In elenco State changes unavailable; nel form dello stesso ruolo Published → Unpublished → Published riesce. #2046; nessuna modifica applicativa."
     }
   ]
 }
