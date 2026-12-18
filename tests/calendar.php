@@ -76,6 +76,16 @@ calendarCheck(
     !Schedule::within($start, $end, new DateTimeImmutable($end, new DateTimeZone('UTC'))),
     'End excluded at exact microsecond'
 );
+// Course wall-time inputs must reach PHP before a browser calendar can normalize the local hour.
+$courseForm = simplexml_load_file(dirname(__DIR__) . '/component/administrator/forms/course.xml');
+calendarCheck($courseForm !== false, 'Native course form is readable');
+foreach (array_slice(Schedule::FIELDS, 1) as $name) {
+    $fields = $courseForm->xpath('//fieldset[@name="calendar"]/field[@name="' . $name . '"]');
+    calendarCheck(
+        count($fields) === 1 && (string) $fields[0]['type'] === 'text' && (string) $fields[0]['filter'] === 'raw',
+        'Local date-time input stays verbatim: ' . $name
+    );
+}
 // STA-01: an exclusive UTC end remains closed across the repeated local DST hour.
 $dstEnd = '2027-10-31 00:30:00';
 $afterDst = new DateTimeImmutable('2027-10-31 01:15:00', new DateTimeZone('UTC'));
