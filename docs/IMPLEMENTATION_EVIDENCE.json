@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 194,
       "requirements_not_run": 40,
-      "requirements_partial": 75,
-      "requirements_passed": 119,
+      "requirements_partial": 76,
+      "requirements_passed": 118,
       "requirements_failed": 0,
       "coverage_percent": 82.91,
-      "fully_accepted_percent": 50.85
+      "fully_accepted_percent": 50.43
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2180,26 +2180,6 @@
         "artifact_url": null,
         "pr": 1833,
         "commit": "b8fd70983f6c6ce5eaa4e332468436c2fc5a924a"
-      }
-    },
-    "AUT-01": {
-      "report": "docs/QA_EVIDENCE_0.74.69_2026-12-18_EDITOR_COVER_AND_MATERIALS.md",
-      "evidence_case": "QA-07469-DEC18-AUT01-CORE-FULL-ACCEPTANCE",
-      "tested_at": "2026-12-18",
-      "scope": "1.0.0",
-      "criteria": [
-        "course_editor",
-        "curriculum",
-        "reordering",
-        "duplication",
-        "native_workflows",
-        "corner_cases"
-      ],
-      "build": {
-        "version": "0.74.69-dev",
-        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
-        "pr": 1975,
-        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
       }
     }
   },

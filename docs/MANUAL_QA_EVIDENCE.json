@@ -21521,6 +21521,106 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_LEARNER_FRONTEND_LOCALE.md#autore-delegato-senza-pubblicazione-o-configurazione",
       "evidence_note": "Editor normale senza credenziali; Options e plugin editor rifiutano l’utente ordinario. Nessuna deduzione su log o ciclo segreti."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-BULK-PDF-STALE-DOUBLE-CONFIRM",
+      "requirement_ids": [
+        "PERF-08",
+        "CORE-19",
+        "CERT-08",
+        "HTTP-04"
+      ],
+      "title": "Due conferme PDF concorrenti, un solo job",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PDF_DUPLICATE_AND_ASSETS.md#due-conferme-normali-un-solo-job",
+      "evidence_note": "A accoda, B già aperta rifiuta duplicato, batch max-1 0→1/2→2/2; entrambi i PDF già emessi restano identici."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-FRONTEND-LOCAL-ASSETS-12-SURFACES",
+      "requirement_ids": [
+        "PERF-09",
+        "CORE-21"
+      ],
+      "title": "Asset locali e versionati in dodici viste",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PDF_DUPLICATE_AND_ASSETS.md#asset-locali-nel-campione-cassiopeia",
+      "evidence_note": "Dodici viste DOM verificate, asset locali versionati, zero ID duplicati/iframe con Blocked; Joomla Home/Finder senza asset JD Learn."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-DRAFT-TOOLBAR-UNSAVED-LOSS",
+      "requirement_ids": [
+        "AUT-01",
+        "SCR-13",
+        "CORE-20"
+      ],
+      "title": "Back to course e Teaching rules perdono input non salvato",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PDF_DUPLICATE_AND_ASSETS.md#dati-non-salvati-persi-dai-comandi-della-toolbar",
+      "evidence_note": "Controllo A→B mostra conferma e conserva l’input annullando; Back to course da mouse/tastiera e Teaching rules escono senza avviso e perdono corpo/titolo. Nessuna scrittura persistita. #2027."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-PREASSIGNMENT-WITHOUT-LEARNING-ACCESS",
+      "requirement_ids": [
+        "ISC-01",
+        "ISC-06",
+        "CORE-03",
+        "ISC-07"
+      ],
+      "title": "Preiscrizione distinta dal livello di accesso Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PDF_DUPLICATE_AND_ASSETS.md#preiscrizione-senza-livello-di-accesso-e-ripristino-nativo",
+      "evidence_note": "Senza flag nessuna nuova assegnazione; flag crea una sola E22 chiusa fino al gruppo nativo, revoca 403 e ripristino della stessa E22."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-CONSULTATION-GUARDS-OPTIONAL-VIDEO",
+      "requirement_ids": [
+        "AUT-03",
+        "EDGE-02"
+      ],
+      "title": "Guardie nativa consultazione e video facoltativo senza credito",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PDF_DUPLICATE_AND_ASSETS.md#regole-consultazione-e-video-senza-durata-verificata",
+      "evidence_note": "Required/prerequisito bloccano publish, video facoltativo senza durata consente V2 e non accredita. Bozza Learning mostra il blocco, publish finale non provato."
     }
   ]
 }
