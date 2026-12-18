@@ -21990,6 +21990,64 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT03.md#quiz-ponderato-e-revisione-fissata",
       "evidence_note": "Due tentativi, 1/4 fallito senza soluzioni e 3/4 superato con soluzioni. La revisione v2 in banca non sostituisce v1 in aula; avanzamento 33%."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-ITALIAN-NATIVE-UI",
+      "requirement_ids": [
+        "CORE-06",
+        "UI-02"
+      ],
+      "title": "Cinque viste amministrative italiane e pannelli da tastiera",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT04.md#interfacce-in-italiano",
+      "evidence_note": "Filtri Corsi/Percorsi e ritorno Attestati leggibili, sezioni Diagnostica chiuse all’apertura e accessibili da tastiera. Nessuna traduzione SMTP attestata."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-REVIEW-QUIZ-LABEL",
+      "requirement_ids": [
+        "CORE-06",
+        "UI-11"
+      ],
+      "title": "L’etichetta italiana invita a iniziare un quiz già valutato",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT04.md#dicitura-quiz-già-concluso",
+      "evidence_note": "Con 2/2 tentativi esauriti, Inizia il quiz porta unicamente allo storico. Esito e progressi restano corretti. #2038."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-SCHEDULER-QUIZ-CLOSED",
+      "requirement_ids": [
+        "CORE-19",
+        "QUI-02",
+        "STA-02"
+      ],
+      "title": "Scadenza quiz da Scheduler prima/dopo il termine",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT04.md#scadenza-da-scheduler",
+      "evidence_note": "Il primo run preserva l’apertura; il secondo chiude lo stesso tentativo scaduto e valuta solo la risposta salvata 3/4; il terzo non duplica. Task disabilitato."
     }
   ]
 }
