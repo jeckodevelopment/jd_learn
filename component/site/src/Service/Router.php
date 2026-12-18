@@ -123,21 +123,28 @@ final class Router extends RouterView
             ? $this->menu->getItem((int) $query['Itemid'])
             : null;
 
-        // A teacher link prefers its exact dedicated menu regardless of where it was rendered.
+        // Start with a compatible explicit menu, or the current page as a fallback.
         if (!$this->isContextMenuForQuery($item, $language, $target, $contextQuery)) {
             unset($query['Itemid']);
             $item = $this->menu->getActive();
         }
         $origin = $this->isContextMenuForQuery($item, $language, $target, $contextQuery) ? $item : null;
-        $preferTeacherMenu = $target === 'teacher' && !$this->matchesMenuView($origin, $contextQuery);
-        if ($origin !== null && !$preferTeacherMenu) {
+        // Profile links prefer the matching teacher menu. My courses links from
+        // certificates and preferences also prefer their dedicated view, without
+        // changing how dashboard links retain their originating menu.
+        $preferDedicatedMenu = ($target === 'teacher'
+            || ($target === 'mycourses'
+                && in_array($origin->query['view'] ?? '', ['mycertificates', 'preferences'], true)))
+            && !$this->matchesMenuView($origin, $contextQuery);
+        if ($origin !== null && !$preferDedicatedMenu) {
             $query['Itemid'] = (int) $origin->id;
 
             return $query;
         }
 
         // Teacher profiles have two native menu layouts with the same resource ID.
-        if ($target === 'teacher' && $taskView === '') {
+        // Match the dedicated view before falling back to the originating menu.
+        if ($preferDedicatedMenu && $taskView === '') {
             $items = $this->menu->getItems(['component', 'language'], ['com_jlms', null]);
             foreach ([$language, '*'] as $candidateLanguage) {
                 foreach ($items as $item) {

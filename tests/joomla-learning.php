@@ -608,7 +608,7 @@ learningExpect(
     $scheduled["lesson"]->schedule_blocked &&
         $scheduled["lesson"]->schedule_state === "upcoming" &&
         $scheduled["lesson"]->body === "" &&
-        $scheduled["lesson"]->schedule_available_at !== "",
+        preg_match('/ [+-]\d{2}:\d{2}$/D', $scheduled["lesson"]->schedule_available_at) === 1,
     "future required lesson displays its release time without exposing content",
 );
 learningDenied(
@@ -641,7 +641,8 @@ fixtureUpdate(
 );
 $relative = $learning->classroom($student, "en-GB", $enrollment, $lessons[2]);
 learningExpect(
-    $relative["lesson"]->schedule_state === "upcoming" && $relative["lesson"]->schedule_available_at !== "",
+    $relative["lesson"]->schedule_state === "upcoming" &&
+        preg_match('/ [+-]\d{2}:\d{2}$/D', $relative["lesson"]->schedule_available_at) === 1,
     "relative lesson shows its course-local release time",
 );
 learningDenied(

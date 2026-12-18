@@ -63,21 +63,33 @@ final class SchedulerHealth
      * changes operator-managed scheduler settings. Duplicate tasks take
      * precedence because they may lead to repeated dispatch.
      */
-    public static function guidanceKey(string $state, bool $duplicates = false): string
+    public static function guidanceKey(string $state, bool $duplicates = false, string $type = ''): string
     {
         if ($duplicates || $state === 'duplicates') {
             return 'COM_JLMS_SCHEDULER_GUIDANCE_DUPLICATES';
         }
 
+        if ($state === 'missing') {
+            return match ($type) {
+                'jlms.mail.dispatch' => 'COM_JLMS_SCHEDULER_GUIDANCE_MAIL_MISSING',
+                'jlms.materials.cleanup' => 'COM_JLMS_SCHEDULER_GUIDANCE_MATERIALS_MISSING',
+                'jlms.certificates.recovery' => 'COM_JLMS_SCHEDULER_GUIDANCE_CERTIFICATES_MISSING',
+                default => 'COM_JLMS_SCHEDULER_GUIDANCE_MISSING',
+            };
+        }
+        $mail = $type === 'jlms.mail.dispatch';
+
         return match ($state) {
-            'missing' => 'COM_JLMS_SCHEDULER_GUIDANCE_MISSING',
             'invalid_rules' => 'COM_JLMS_SCHEDULER_GUIDANCE_INVALID_RULES',
             'disabled' => 'COM_JLMS_SCHEDULER_GUIDANCE_DISABLED',
-            'failed' => 'COM_JLMS_SCHEDULER_GUIDANCE_FAILED',
+            'failed' => $mail ? 'COM_JLMS_SCHEDULER_GUIDANCE_MAIL_FAILED'
+                : 'COM_JLMS_SCHEDULER_GUIDANCE_FAILED',
             'overdue' => 'COM_JLMS_SCHEDULER_GUIDANCE_OVERDUE',
             'manual' => 'COM_JLMS_SCHEDULER_GUIDANCE_MANUAL',
-            'waiting' => 'COM_JLMS_SCHEDULER_GUIDANCE_WAITING',
-            'operational' => 'COM_JLMS_SCHEDULER_GUIDANCE_OPERATIONAL',
+            'waiting' => $mail ? 'COM_JLMS_SCHEDULER_GUIDANCE_MAIL_WAITING'
+                : 'COM_JLMS_SCHEDULER_GUIDANCE_WAITING',
+            'operational' => $mail ? 'COM_JLMS_SCHEDULER_GUIDANCE_MAIL_OPERATIONAL'
+                : 'COM_JLMS_SCHEDULER_GUIDANCE_OPERATIONAL',
             default => 'COM_JLMS_SCHEDULER_GUIDANCE_UNKNOWN',
         };
     }

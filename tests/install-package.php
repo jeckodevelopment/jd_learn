@@ -62,6 +62,11 @@ if (!$userId) {
 }
 $app->loadIdentity($container->get(UserFactoryInterface::class)->loadUserById($userId));
 
+$readOutboxTask = static fn (): array => $db->setQuery(
+    "SELECT id, title, state, execution_rules FROM #__scheduler_tasks WHERE type = 'jlms.mail.dispatch'"
+)->loadAssocList();
+$outboxBefore = $readOutboxTask();
+
 // Same native Installer API used by Joomla's CLI command, with its diagnostic queue preserved.
 $packagePath = realpath($argv[2] ?? '');
 $expectDisabledPlugin = ($argv[3] ?? '') === 'disabled-upgrade';
@@ -80,6 +85,14 @@ try {
     if (!$ok) {
         throw new \RuntimeException('Native package installation failed: ' . json_encode($app
             ->getMessageQueue(), JSON_THROW_ON_ERROR));
+    }
+    $outboxAfter = $readOutboxTask();
+    if (
+        count($outboxAfter) !== 1 || ($outboxBefore !== [] && $outboxBefore !== $outboxAfter)
+        || ($outboxBefore === [] && ($outboxAfter[0]['title'] !== 'JD Learn: Email'
+            || (int) $outboxAfter[0]['state'] !== 0))
+    ) {
+        throw new RuntimeException('Default mail task or upgrade-preserved settings are incorrect.');
     }
     $privacyPlugin = $db->setQuery(("SELECT enabled FROM #__extensions WHERE type='plugin' AND "
         . "folder='privacy' AND element='jdlearn'"))->loadResult();

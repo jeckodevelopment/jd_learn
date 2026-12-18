@@ -491,7 +491,8 @@ final class HtmlView extends BaseHtmlView
                 if ($proposals) {
                     $this->getDocument()->addScriptOptions('com_jlms.prerequisiteProposals', $proposals);
                 }
-                $this->getDocument()->getWebAssetManager()->useScript('com_jlms.videoMetadata');
+                $this->getDocument()->getWebAssetManager()->useScript('com_jlms.videoMetadata')
+                    ->useScript('com_jlms.authoringAccessibility');
                 $this->getDocument()->addScriptOptions('com_jlms.videoMetadata', [
                     'url' => \Joomla\CMS\Router\Route::link('administrator', ('index.php?option=' .
                         'com_jlms&task=lesson.metadata&format=json'), false),

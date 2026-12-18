@@ -62,7 +62,8 @@ $changeLabels = ['added' => 'COM_JLMS_PUBLICATION_REVIEW_ADDED', 'changed'
  <?php if ($item['enrollments']) :
         ?><ul><?php foreach ($item['enrollments'] as $row) :
     ?><li><?= Text::sprintf(
-        'COM_JLMS_PUBLICATION_REVIEW_ASSIGNED',
+        (int) $row['total'] === 1
+            ? 'COM_JLMS_PUBLICATION_REVIEW_ASSIGNED_SINGLE' : 'COM_JLMS_PUBLICATION_REVIEW_ASSIGNED',
         (int)$row['version_no'],
         (int)$row['total']
     ) ?></li><?php

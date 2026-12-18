@@ -15,6 +15,10 @@ $i = $this->item;
  <?php if ($i['uses_approval']) : ?>
   <p class="alert alert-info"><?= Text::_('COM_JLMS_MANUAL_MODE_PENDING') ?></p>
  <?php else : ?>
+        <?php if ($i['learner_access_required']) : ?>
+ <p id="jlms-manual-learner-access-required" class="alert alert-warning" role="status"><?=
+        Text::_('COM_JLMS_MANUAL_LEARNER_ACCESS_REQUIRED') ?></p>
+        <?php endif; ?>
  <form id="jlms-manual-selection" method="get" action="<?= Route::_('index.php') ?>">
      <?= $this->selectionForm->renderFieldset('selection') ?><input type="hidden"
       name="option"

@@ -90,10 +90,16 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
  <p><?= (int) $item['files']['total'] ?> <?= Text::_('COM_JLMS_MATERIALS_COUNT') ?></p>
  <div id="jlms-admin-material-list">
  <?php foreach ($item['files']['items'] as $file) : ?>
- <section class="jlms-admin-material" data-attachment-id="<?= (int) $file->id ?>">
+ <section id="jlms-admin-material-<?= (int) $file->id ?>" class="jlms-admin-material"
+    data-attachment-id="<?= (int) $file->id ?>">
   <h2><?= $this->escape($file->title) ?></h2>
   <p><?= $this->escape($file->original_name) ?> · <?= $this->escape($file->mime_type) ?> · <?= (int) $file
-      ->byte_size ?> B · <?= $this->escape($file->status) ?> · <?= Text::_((int) $file
+      ->byte_size ?> B · <?= Text::_(match ($file->status) {
+          'ready' => 'COM_JLMS_MATERIAL_FILE_READY',
+          'quarantine' => 'COM_JLMS_MATERIAL_FILE_QUARANTINE',
+          'rejected' => 'COM_JLMS_MATERIAL_FILE_REJECTED',
+          default => 'COM_JLMS_MATERIAL_FILE_UNKNOWN',
+      }) ?> · <?= Text::_((int) $file
           ->preview === 1 ? 'COM_JLMS_MATERIAL_PUBLIC_PREVIEW' : 'COM_JLMS_MATERIAL_PRIVATE') ?> · ID <?=
                (int) $file->id ?> · <?=
                $file->lesson_id ? Text::_('COM_JLMS_MODULE_LESSON') . ' ' . (int) $file->lesson_id
@@ -145,6 +151,8 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
                 => (int) $lesson->id !== (int) $file->lesson_id)); ?>
             <?php if ($file->lesson_id || $reuseTargets) : ?>
   <form method="post" class="jlms-material-reuse" action="<?= $link('index.php?option=com_jlms') ?>">
+   <input type="hidden" name="material_scope" value="<?= (int) $this->selectedScope ?>">
+   <input type="hidden" name="page" value="<?= (int) $item['files']['page'] ?>">
                 <?php $hidden($scope + ['id' => $file->id]); ?><input type="hidden" name="task" value="material.reuse">
    <label><?= Text::_('COM_JLMS_MATERIAL_REUSE_TARGET') ?><select name="jform[target_lesson_id]" required>
                 <?php if ($file->lesson_id) :

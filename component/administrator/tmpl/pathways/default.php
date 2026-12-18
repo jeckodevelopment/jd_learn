@@ -9,11 +9,13 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 
+$this->getDocument()->getWebAssetManager()->useScript('com_jlms.searchFilterLabels');
 $order = $this->escape($this->state->get('list.ordering', 'p.title'));
 $direction = $this->escape($this->state->get('list.direction', 'ASC'));
 ?>
 <form action="<?= Route::_('index.php?option=com_jlms&view=pathways') ?>" method="post" id="adminForm" name="adminForm">
- <section id="jlms-admin-pathways">
+ <section id="jlms-admin-pathways"
+    data-jlms-remove-filter="<?= $this->escape(Text::_('COM_JLMS_FILTER_REMOVE_ITEM')) ?>">
   <?= LayoutHelper::render('joomla.searchtools.default', ['view' => $this]) ?>
   <table class="table">
    <caption class="visually-hidden"><?= Text::_('COM_JLMS_PATHWAYS') ?></caption>

@@ -166,7 +166,11 @@ $certificateBulkStatusKeys = [
                         Text::_($schedulerHealthKeys[$task['state']] ?? 'COM_JLMS_SCHEDULER_HEALTH_UNKNOWN')
                     );
                     $taskGuidance = $this->escape(Text::_(
-                        SchedulerHealth::guidanceKey((string) $task['state'], (bool) $task['duplicates'])
+                        SchedulerHealth::guidanceKey(
+                            (string) $task['state'],
+                            (bool) $task['duplicates'],
+                            (string) $task['type']
+                        )
                     ));
                     ?>
                     <tr data-jlms-scheduler="<?= $this->escape($task['type']) ?>">
