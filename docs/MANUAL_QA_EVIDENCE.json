@@ -18758,6 +18758,81 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CONTACTS_FINDER_RESTORE.md#finder-su-archiviazione-e-ripristino-del-corso",
       "evidence_note": "Dato corso pubblico, indice ritirato all’archiviazione e ripristinato automaticamente; tornando a Registered sparisce. Stessi tre ID di iscrizione, didattica e ammissioni riaperte a parte."
+    },
+    {
+      "id": "QA-07469-9K-CATALOG-MENU-ORDER-SUMMARY",
+      "requirement_ids": [
+        "CFG-01",
+        "UI-09"
+      ],
+      "title": "Precedenza delle opzioni di ordinamento e riassunti del catalogo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CATALOG_LESSON_FILTERS.md#precedenza-delle-opzioni-catalogo",
+      "evidence_note": "La voce locale adotta titolo e zero riassunti; Most recent prevale fino a Clear filters; ripristinati entrambi Use Global."
+    },
+    {
+      "id": "QA-07469-9K-DRAFT-LESSON-TYPE-ROUNDTRIP",
+      "requirement_ids": [
+        "SCR-13",
+        "DOC-06"
+      ],
+      "title": "Valori non salvati nel passaggio fra tipi lezione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CATALOG_LESSON_FILTERS.md#titolo-e-testo-non-salvati-nei-tipi-di-lezione",
+      "evidence_note": "Titolo e testo conservati nei tipi testo/documento/audio/video; guida contestuale; Cancel non aggiunge una lezione."
+    },
+    {
+      "id": "QA-07469-9K-PERSONAL-LEARNING-STATUS-FILTERS",
+      "requirement_ids": [
+        "SCR-05"
+      ],
+      "title": "Filtri dello stato di apprendimento nella lista personale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CATALOG_LESSON_FILTERS.md#filtri-dello-stato-di-apprendimento",
+      "evidence_note": "Tastiera e aria-current per tre stati; completati A/B, consultazione C in corso, vuoto per Non iniziati, ritorno a tutti."
+    },
+    {
+      "id": "QA-07469-9K-FINDER-CATEGORY-PUBLISH",
+      "requirement_ids": [
+        "CAT-04",
+        "CORE-01"
+      ],
+      "title": "Indice Finder e pubblicazione della categoria",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CATALOG_LESSON_FILTERS.md#indice-finder-e-pubblicazione-della-categoria",
+      "evidence_note": "Unpublish Item ritira la riga Finder e tutte e tre le schede, Publish Item le ripristina senza Index; Registered ripristinato, tre iscrizioni invariate."
     }
   ]
 }
