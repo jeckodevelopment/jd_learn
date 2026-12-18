@@ -22048,6 +22048,69 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT04.md#scadenza-da-scheduler",
       "evidence_note": "Il primo run preserva l’apertura; il secondo chiude lo stesso tentativo scaduto e valuta solo la risposta salvata 3/4; il terzo non duplica. Task disabilitato."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-VIMEO-PUBLIC-PLAYBACK",
+      "requirement_ids": [
+        "PVD-02",
+        "PVD-03",
+        "PVD-05",
+        "VID-03",
+        "STU-05",
+        "PRO-04"
+      ],
+      "title": "Riproduzione e soglia reale su un campione pubblico Vimeo alternativo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT05.md#campione-pubblico-vimeo-riprodotto",
+      "evidence_note": "162 s rilevati; riproduzione reale e lezione completata, selezione English e completamento conservati. Il salto senza riproduzione non accredita."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-YOUTUBE-AT-ZERO",
+      "requirement_ids": [
+        "PVD-02",
+        "PVD-05",
+        "VID-03"
+      ],
+      "title": "Campione YouTube a zero in anteprima e nel sito del provider",
+      "result": "blocked",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT05.md#campione-youtube-a-zero-secondi",
+      "evidence_note": "Durata rilevata 1344 s; stesso campione non avanza in entrambi i player nello stesso browser, causa non accertata. Bozza non pubblicata."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-PDF-RECOVERY-BATCH",
+      "requirement_ids": [
+        "PERF-08",
+        "CORE-19",
+        "CERT-04"
+      ],
+      "title": "Rigenerazione limitata a un PDF per esecuzione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT05.md#rigenerazione-pdf-a-lotti",
+      "evidence_note": "Due PDF sintetici; job 0/2 → 1/2 → 2/2, ripetizione neutra, diagnostica Verified per entrambi, byte/codici/date invariati."
     }
   ]
 }
