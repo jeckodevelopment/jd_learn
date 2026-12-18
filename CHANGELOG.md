@@ -1,5 +1,7 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Da **I miei attestati** e **Preferenze**, il collegamento a **I miei corsi** usa la voce Joomla dedicata quando disponibile, senza cambiare la navigazione dalla dashboard (#1937).
+
 - In Materiali extra i controlli del file e dell’anteprima sono associati alle istruzioni visibili (#1921). Nei soli editor del corso e della lezione, il campo sorgente TinyMCE visibile dopo Toggle Editor torna accessibile senza esporre la copia nascosta (#1941).
 - I controlli delle righe ripetibili in Quiz e Percorsi puntano alla descrizione localizzata della loro colonna, anche dopo l’aggiunta di una riga (#1872).
 - In aula i campi didattici vuoti non mostrano più una riga senza valore (#1875).
