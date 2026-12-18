@@ -16,4 +16,6 @@ Archiviati i quattro corsi sintetici e il percorso di prova, con iscrizioni e at
 
 Controllo finale in sola lettura: Send Mail disattivato, task di invio #4 disabilitato e mai eseguito; task manuali #5/#6 ripristinati disabilitati. Trenta eventi sintetici pendenti a zero tentativi, nessun messaggio manuale di corso, nessuna consegna. Nessuna inferenza su SMTP reale o sull'esito di un invio.
 
+L’archiviazione non ha modificato le tre assegnazioni di C3: E16 V1 resta 0%, E17 V2 resta 33% ed E19 V4 conserva il 100% e la data di completamento originaria.
+
 Dashboard invariata: 118/234 accettazioni complete, 194/234 requisiti con esito, 811/811 criteri implementativi. Voci aperte da valutare separatamente; nessun difetto è stato corretto o chiuso da questa sessione.
