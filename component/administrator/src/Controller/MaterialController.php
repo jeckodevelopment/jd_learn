@@ -96,10 +96,12 @@ final class MaterialController extends BaseController
                 $operation === 'upload'
                 && ($error instanceof MaterialUploadLimitExceeded
                     || ($error instanceof \RuntimeException && $error->getCode() === 422
-                        && $error->getMessage() === 'COM_JLMS_FILE_INVALID') || (
-                    $error instanceof \InvalidArgumentException
-                    && in_array($error->getMessage(), $windowErrors, true)
-                ))
+                        && in_array($error->getMessage(), [
+                            'COM_JLMS_FILE_INVALID',
+                            'COM_JLMS_PREVIEW_LESSON_SCOPE_REQUIRED',
+                        ], true))
+                    || ($error instanceof \InvalidArgumentException
+                        && in_array($error->getMessage(), $windowErrors, true)))
             ) {
                 // Restore only metadata after a draft upload validation failure.
                 $this->recoverUploadForm($error, $data, $courseId, $versionId, $revision, $lessonId, $replaceId);

@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Quando una lezione non può esporre un allegato in anteprima pubblica, il rifiuto conserva i metadati inseriti e indica come correggere il caricamento (#1883).
 - I campi Joomla URL dei docenti rendono cliccabile l’indirizzo inserito nel campo quando è abilitato espressamente MAILTO (#1895).
 - Un conflitto nella banca domande riapre la revisione corrente con un avviso specifico e una copia in sola lettura del testo non salvato (#1910).
 - I selettori di prerequisiti quiz e materiali distinguono le lezioni omonime con modulo e identificativo, senza cambiare i valori salvati (#1881).
