@@ -19740,6 +19740,80 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_LABELS_ACL_AND_VIDEO_TABS.md#vimeo-due-schede",
       "evidence_note": "Due schede Chrome con lo stesso account, soglia 5%: entrambe 0% dopo intervalli solo iniziali sovrapposti; poi 100% raggiunto da una scheda e visibile anche nell’altra. Nessuna prova di ripresa posizione concorrente o di due dispositivi."
+    },
+    {
+      "id": "QA-07469-DEC18-CATEGORY-STALE-REASSIGNMENT",
+      "requirement_ids": [
+        "LCM-05",
+        "HTTP-04"
+      ],
+      "title": "Ricollocazione categorie con revisione non più attuale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_CATEGORY_FINDER_AND_VIMEO_CAPTIONS.md#ricollocazione-con-riepilogo-superato",
+      "evidence_note": "Modifica del conteggio e sostituzione a conteggio invariato causano 409 senza scritture; anteprima fresca consente ricollocazione."
+    },
+    {
+      "id": "QA-07469-DEC18-CATEGORY-STALE-RECOVERY-UX",
+      "requirement_ids": [
+        "HTTP-04"
+      ],
+      "title": "Recupero contestuale assente dopo il conflitto di ricollocazione",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_CATEGORY_FINDER_AND_VIMEO_CAPTIONS.md#ricollocazione-con-riepilogo-superato",
+      "evidence_note": "Dopo il 409 è disponibile solo Return to Dashboard, non un ritorno contestuale alla verifica. #1990."
+    },
+    {
+      "id": "QA-07469-DEC18-FINDER-DISABLED-LIFECYCLE",
+      "requirement_ids": [
+        "LCM-05"
+      ],
+      "title": "Ciclo del corso con integrazione Finder disabilitata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_CATEGORY_FINDER_AND_VIMEO_CAPTIONS.md#ciclo-del-corso-senza-il-plugin-finder",
+      "evidence_note": "Archive e Restore persistono e aggiornano il catalogo; con plugin disabilitato il ripristino non indicizza. Riattivazione e Index nativi ripristinano l’indice."
+    },
+    {
+      "id": "QA-07469-DEC18-VIMEO-CAPTION-LANGUAGE",
+      "requirement_ids": [
+        "STU-05",
+        "VID-02"
+      ],
+      "title": "Sottotitoli Vimeo effettivi e preferenza locale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_CATEGORY_FINDER_AND_VIMEO_CAPTIONS.md#sottotitoli-vimeo",
+      "evidence_note": "English attiva la traccia effettiva nella lezione facoltativa, persiste e ritorna dopo la lezione senza traccia; 0% invariato. Vimeo/Chrome soltanto."
     }
   ]
 }
