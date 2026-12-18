@@ -22795,6 +22795,67 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT14.md#uscita-da-my-certificates",
       "evidence_note": "Sessione terminata senza dati personali, ma ritorno allo stesso URL con 401 e chiave non tradotta; supplemento #1986."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-HISTORIC-ISSUE",
+      "requirement_ids": [
+        "CERT-01",
+        "CERT-04",
+        "CERT-06",
+        "CERT-08"
+      ],
+      "title": "Emissione storica con conferma esplicita e PDF stabile",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT15.md#emissione-eccezionale-di-un-attestato-storico",
+      "evidence_note": "Conferma obbligatoria; un solo nuovo documento #3 su V1, due PDF identici e storico inalterato."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-QUIZ-EXPIRES-SUSPENDED",
+      "requirement_ids": [
+        "ISC-07",
+        "QUI-02",
+        "STA-02",
+        "SCR-07"
+      ],
+      "title": "Risposta salvata e naturale scadenza durante la sospensione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT15.md#sospensione-durante-un-quiz-con-timer",
+      "evidence_note": "Anteprima stale non muta lo stato; sospensione con un quiz aperto, riattivazione oltre scadenza, Expired 1/4 e risposta salvata."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-MAIL-QUIZ-HIST",
+      "requirement_ids": [
+        "MAIL-02",
+        "CERT-07"
+      ],
+      "title": "Eventi sintetici senza dispatch",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT15.md#coda-operativa-in-sola-lettura",
+      "evidence_note": "Tre eventi distinti, destinatari mascherati, zero tentativi e task Never; SMTP non collaudato."
     }
   ]
 }
