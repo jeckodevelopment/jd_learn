@@ -53,6 +53,38 @@ assert.equal((await streamPlayer.sample()).duration_ms,10000);
 streamPlayer.destroy();
 
 
+// Simulate both SDK error channels with no request to Vimeo.
+const vimeoEvents = [];
+let instance;
+class FakeVimeoPlayer {
+  constructor() { this.handlers = new Map(); instance = this; }
+  ready() { return Promise.resolve(); }
+  on(name, fn) { this.handlers.set(name,fn); }
+  off(name) { this.handlers.delete(name); }
+  event(name, data) { this.handlers.get(name)?.(data); }
+  async setPlaybackRate() {
+    this.event('error', {method:'setPlaybackRate',name:'RangeError'});
+    throw new RangeError('rate unavailable');
+  }
+  async destroy() {}
+}
+globalThis.Vimeo = {Player:FakeVimeoPlayer};
+globalThis.document = {createElement(){return {remove(){}};}};
+const vimeoPlayer = await vimeo.create({dataset:{title:'Synthetic Vimeo'},append(){}},
+  {options:{reference:'1234'}},(...args)=>vimeoEvents.push(args));
+assert.deepEqual(await vimeoPlayer.playbackRates(), [1], 'the probe falls back to normal speed');
+assert.deepEqual(vimeoEvents, [], 'refused optional rate does not make playback unavailable');
+await assert.rejects(vimeoPlayer.setPlaybackRate(1.5), RangeError);
+assert.deepEqual(vimeoEvents, [], 'explicit refused rate stays an ordinary method rejection');
+instance.event('error',{method:'play',name:'PrivacyError'});
+instance.event('error',{method:'setPlaybackRate',name:'EmbedSettingsError'});
+instance.event('error',{name:'Error'});
+instance.event('play');
+assert.deepEqual(vimeoEvents,[['error','vimeo_restricted'],['error','vimeo_restricted'],
+  ['error','vimeo_playback'],['play']]);
+await vimeoPlayer.destroy();
+delete globalThis.Vimeo;
+
 globalThis.window = {addEventListener(){}, removeEventListener(){}};
 globalThis.document = {addEventListener(){}, removeEventListener(){}, hidden:false, getElementById(){return null;}};
 const source = (await readFile(new URL('../component/media/js/video.js', import.meta.url), 'utf8'))

@@ -40,3 +40,5 @@ Per aggiornamento/disattivazione: salvare configurazione e riferimenti didattici
 ## Prestazioni, errori e matrice di accettazione
 
 Le impostazioni di cache e timeout sono limiti configurativi, non SLA o misure di latenza. Valutare tempo di caricamento, fallback quando SDK/servizio non risponde, concorrenza, navigazione mobile e stato del player con rete intermittente, senza loggare token o URL firmati. Testare con almeno un utente autorizzato, un utente non autorizzato, un amministratore e un browser senza consenso esterno; conservare risultato, build, data e configurazione redatta nel QA Testbook. Nessun esito manuale viene dichiarato da questa guida.
+
+L’evento `error` dell’[SDK Vimeo](https://github.com/vimeo/player.js/#error) distingue il metodo che ha causato un rifiuto. Un rifiuto di `setPlaybackRate` è gestito dalla relativa Promise; se avviene durante la rilevazione delle velocità si torna a 1×. Gli errori di riproduzione e accesso restano visibili. La fixture non verifica la riproduzione di uno specifico video su Vimeo.
