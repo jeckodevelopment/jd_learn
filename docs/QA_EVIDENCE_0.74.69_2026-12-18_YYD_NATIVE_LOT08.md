@@ -1,0 +1,22 @@
+## Lezione documento e anteprima pubblica
+- Corso sintetico 3 V1, lezione documento obbligatoria 33. Senza PDF pronto il controllo preliminare richiede almeno un documento Ready. Dopo l’upload, allegato privato ID 6, 1.995 byte. Applicata la transizione nativa solo sul clone.
+- Sul discente V1, con consegna PHP temporaneamente attiva, `Download file` via Enter scarica il PDF byte-identico (SHA-256 `759462d4de34c7876ab758616ae1c82f621f90bc66159d58beb1ddcf7c259a00`), senza dare credito (0%). Solo `Mark lesson as completed` avanza a 33%; dopo reload la lezione resta Completed e il corso non è completato. Sul corso pubblico la lezione è elencata, il suo file riservato no.
+- V2: separato file sintetico a livello corso ID 8, `Available as a public preview` esplicito. In bozza assente per l’ospite; dopo pubblicazione con conservazione delle iscrizioni V1 appare solo il file pubblico a **1.95 KiB** (1.995 byte) e si scarica via Enter con lo stesso SHA. Retest puntuale positivo di #1917, già chiusa, nessuna modifica al ticket.
+- Scope: un PDF sintetico e i normali controlli Joomla; nessuna attestazione di scanner, CDN o hosting esterno.
+
+## Filtri del registro
+- Corso sintetico 1: 9 iscrizioni senza filtro. `Search versions` e `Search enrolled learners` riducono le opzioni a V3 e utente 614. Combinazione V3 + utente 614 + Migrated + In progress → esattamente la riga 3 al 50%. Modifica di solo Migrated in Active → zero con messaggio contestuale. Da V3 a V8 mantenendo gli altri filtri → solo riga 9 Active al 33%; stesso esito dopo ricarica. Nessuna mutazione di iscrizioni né verifica dell’esportazione.
+
+## Immagine informativa e decorativa
+- Corso sintetico 2: aperto da tastiera `Course cover → Select` nel Media Manager Joomla e selezionato un PNG locale 48×48 sintetico. Salvare come informativa senza descrizione restituisce `Provide alternative text or explicitly mark the image as decorative` e mantiene il valore selezionato nel form. Con descrizione “Mosaico test blu e avorio”, salvataggio riuscito e testo identico in catalogo e scheda per ospite; immagine caricata (naturalWidth 48).
+- Salvata come decorativa con testo vuoto: nel DOM pubblico la stessa immagine ha `alt=""`. Ripristinate copertina e descrizione vuote e Decorative No. Non si prova un media provider remoto o la compatibilità con lettore di schermo reale.
+
+## Richiesta rifiutata e scheda rimasta aperta
+- Corso 3 con `Request with approval`, scheda Public, contenuto Registered, 15 opzioni email del corso impostate a No; Joomla Send Mail No, task email ID 4 non abilitato e senza ultima esecuzione. Discente sintetico 618 non iscritto: aperte due schede normali, dalla prima inviata una richiesta; messaggio di ricezione e stato in attesa, una sola riga Pending nel registro.
+- Rifiuto via `Reject request` con motivo sintetico privato. Invio dalla seconda scheda rimasta aperta: ritorno alla stessa scheda, avviso contestuale `A decision has already been made on this request.` e stato rifiutato, nessuna pagina Joomla 409, nessun motivo interno, nessun duplicato, resta una sola iscrizione (il diverso discente V1). Le 15 righe preesistenti di outbox restano Pending con zero tentativi; nessuna nuova riga.
+- Anomalia distinta aperta in #2043: con richiesta rifiutata, il pannello mostra insieme `Your account is authorised to access this course.` e `Your enrollment request for this course was declined.`. È microcopy: non è stato concesso l’accesso e non è stata modificata la decisione. Retest funzionale di #1388 positivo limitatamente al precedente errore 409.
+
+## Finestra UTC di un’anteprima pubblica
+- V3 del corso sintetico 3, allegato TXT livello corso ID 11, 200.000 byte; pubblicabilità esplicita, `Publication starts (included)` 18:24 UTC e `Publication ends (excluded)` 18:28 UTC, 18/12/2026. Orari salvati come tali nell'editor con fuso UTC.
+- Con consegna PHP temporaneamente attiva, nella scheda da ospite alle 18:23:58 si vede il PDF sempre pubblico ma nessun TXT. Alle 18:24:05 compare il TXT (195.31 KiB): scaricato da link nativo con SHA-256 `8dded01ee01f8c4aa6d11729515d06e891d0325eb4d1735cdf58d413d738e21a`, identico al file caricato. Alle 18:27:56 è ancora visibile; alle 18:28:00.674 non appare più, mentre il PDF rimane.
+- Poi riportata consegna PHP su No, conferma nativa di salvataggio; scompare anche il PDF dalla scheda. Non si deduce l'esito di altri fusi, cache CDN o scanner.

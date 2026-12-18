@@ -22210,6 +22210,145 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT07.md#migrazione-con-mappa-esplicita",
       "evidence_note": "E3 V3 Migrated 50%; E9 V8 Active 33%, ripresa da B; storico e nuovo avanzamento restano distinti."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-DOCUMENT-PRIVATE-AND-MANUAL-CREDIT",
+      "requirement_ids": [
+        "MAT-07",
+        "MAT-04",
+        "MAT-05",
+        "AUT-03",
+        "UI-11"
+      ],
+      "title": "Documento obbligatorio: download non accredita, azione manuale sì",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT08.md#lezione-documento-e-anteprima-pubblica",
+      "evidence_note": "Preflight chiede documento Ready; il PDF privato di 1.995 byte è identico; 0% dopo il solo download, 33% persistente dopo azione manuale."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-SMALL-PUBLIC-PDF",
+      "requirement_ids": [
+        "MAT-02",
+        "MAT-04",
+        "MAT-05"
+      ],
+      "title": "PDF pubblico piccolo solo dopo pubblicazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT08.md#lezione-documento-e-anteprima-pubblica",
+      "evidence_note": "Retest #1917: 1.95 KiB per il file da 1.995 byte; nessuna anteprima in bozza o del PDF privato; download dalla scheda con SHA identico."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-ROSTER-INTERSECTION",
+      "requirement_ids": [
+        "REP-02",
+        "AUT-04"
+      ],
+      "title": "Filtri combinati, righe storiche e attive distinte",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT08.md#filtri-del-registro",
+      "evidence_note": "9 righe iniziali; V3+Migrated utente #614 → E3 50%; cambiando Active → 0; V8+Active → E9 33%, stabile al reload."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-MEDIA-COVER-ALT",
+      "requirement_ids": [
+        "CORE-12",
+        "UI-10",
+        "DOC-06"
+      ],
+      "title": "Media Manager con alt informativo e decorativo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT08.md#immagine-informativa-e-decorativa",
+      "evidence_note": "PNG locale: alt richiesto se informativo, errore conserva l'immagine; alt valido in catalogo e corso, oppure alt vuoto esplicito decorativo. Ripristinata la configurazione originale."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-STALE-ADMISSION-DECISION",
+      "requirement_ids": [
+        "ISC-01",
+        "CAT-02",
+        "MAIL-02"
+      ],
+      "title": "Richiesta rifiutata, secondo invio da scheda obsoleta senza 409",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT08.md#richiesta-rifiutata-e-scheda-rimasta-aperta",
+      "evidence_note": "Unica richiesta, motivo nascosto, ritorno alla scheda con avviso, nessuna seconda iscrizione o nuova riga outbox; esclusi SMTP e approvazione da questo riscontro."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-DECLINED-CONFLICTING-MESSAGE",
+      "requirement_ids": [
+        "CAT-02",
+        "UI-10"
+      ],
+      "title": "Messaggio di accesso incompatibile con stato rifiutato",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT08.md#richiesta-rifiutata-e-scheda-rimasta-aperta",
+      "evidence_note": "La scheda dichiara che l'account può accedere e immediatamente dice richiesta rifiutata, senza ingresso o iscrizione. Tracciato in #2043, nessuna modifica runtime."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-PUBLIC-ASSET-WINDOW",
+      "requirement_ids": [
+        "MAT-02",
+        "MAT-04"
+      ],
+      "title": "Anteprima pubblica con finestra UTC inclusiva/esclusiva",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT08.md#finestra-utc-di-unanteprima-pubblica",
+      "evidence_note": "Ospite: non compare prima delle 18:24, compare e scarica il TXT esatto durante la finestra, assente alle 18:28:00.674; PHP No ripristinato dopo la verifica."
     }
   ]
 }
