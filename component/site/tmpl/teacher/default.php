@@ -7,7 +7,6 @@ declare(strict_types=1);
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
-use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
 use Jlms\Component\Jlms\Site\Helper\CatalogCard;
 use Jlms\Component\Jlms\Site\Helper\TeacherDisplay;
 
@@ -56,7 +55,7 @@ $profileUrl = Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $thi
             <?php if ((string) $field->value === '') {
                 continue;
             } ?>
-   <dt><?= $this->escape($field->label) ?></dt><dd><?= CoursePresentation::html((string) $field->value) ?></dd>
+   <dt><?= $this->escape($field->label) ?></dt><dd><?= TeacherDisplay::fieldHtml($field) ?></dd>
         <?php endforeach; ?>
   </dl>
  <?php endif; ?>

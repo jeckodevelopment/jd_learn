@@ -1311,6 +1311,24 @@ teacherExpect($teacherModel->save(array_replace($teacherBase, [
     'id' => $public, 'revision' => $publicRevision, 'title' => 'Updated public teacher', 'tags' => [],
 ])), 'CORE-16: fixture teacher tags can be removed after history restore');
 
+$contactField = (object) [
+    'type' => 'url', 'rawvalue' => 'mailto:teacher+test@example.invalid',
+    'value' => '<a href="mailto:teacher+test@example.invalid">teacher+test@example.invalid</a>',
+    'fieldparams' => new \Joomla\Registry\Registry(['schemes' => ['https', 'mailto']]),
+];
+teacherExpect(
+    str_contains(
+        \Jlms\Component\Jlms\Site\Helper\TeacherDisplay::fieldHtml($contactField),
+        'href="mailto:teacher+test@example.invalid"'
+    ),
+    'A Joomla teacher URL field explicitly allowing mailto produces a usable contact link'
+);
+$contactField->fieldparams = new \Joomla\Registry\Registry(['schemes' => ['https']]);
+teacherExpect(
+    !str_contains(\Jlms\Component\Jlms\Site\Helper\TeacherDisplay::fieldHtml($contactField), 'href="mailto:'),
+    'Teacher field link policy still respects the field configuration'
+);
+
 file_put_contents($fixture, json_encode(['course' => $course,'version' => $version,'ids'
     => [$public,$private],'public' => $public,'private' => $private,'teacher_category'
         => $teacherCategory,'snapshot' => $snapshot], JSON_THROW_ON_ERROR));
