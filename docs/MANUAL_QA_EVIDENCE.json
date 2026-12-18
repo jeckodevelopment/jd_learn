@@ -23213,6 +23213,47 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT19.md#preassegnazione-senza-autorizzazione-implicita",
       "evidence_note": "Nessun record senza consenso di preassegnazione; poi E21 senza Start, con gruppo si apre, dopo revoca si richiude, progresso invariato."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-MAIL-TEMPLATE-PRESERVE-REINSTALL",
+      "requirement_ids": [
+        "MAIL-01",
+        "MAIL-11",
+        "CORE-18",
+        "EDGE-14"
+      ],
+      "title": "Oggetti Mail Templates IT/EN conservati dopo reinstallazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT20.md#modelli-joomla-preservati-e-ripristinati",
+      "evidence_note": "Oggetti personalizzati distinti persistenti; Reset To Default Subject e salvataggio ripristinano entrambi; SMTP non collaudato."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-ARCHIVE-COURSE-HISTORY-STATES",
+      "requirement_ids": [
+        "LIFE-01",
+        "LIFE-03",
+        "SCR-05"
+      ],
+      "title": "Archivio con storico per iscrizioni a 0 e 100 per cento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT20.md#archivio-corso-e-storico-di-due-stati-diversi",
+      "evidence_note": "Catalogo non mostra il corso; E19/E20 100% ed E21 0% conservate; accesso aula non disponibile, controllo altro corso valido."
     }
   ]
 }
