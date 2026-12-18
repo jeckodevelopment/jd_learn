@@ -20768,6 +20768,84 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PREREQUISITES_AND_LEARNING_WINDOWS.md#campo-lezione-esplicitamente-pubblico-e-opzioni-di-visualizzazione",
       "evidence_note": "Campo esplicitamente Public in V2; Hide/no display persistono senza effetto sulla resa. Nessuna deduzione su ACL. #1995."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-DELIVERY-MANUAL-AFTER-RESTORE",
+      "requirement_ids": [
+        "LCM-05",
+        "CORE-20"
+      ],
+      "title": "Pubblicazione distinta da erogazione e ammissioni",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PATHWAY_AND_DELIVERY_RESTORE.md#pubblicazione-distinta-da-erogazione-e-ammissioni",
+      "evidence_note": "Restore e pubblicazione riportano V6, poi due azioni esplicite; Resume V5 50% senza nuova iscrizione."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-PATHWAY-LIFECYCLE-TWO-EDITIONS",
+      "requirement_ids": [
+        "LCM-05",
+        "EDGE-04"
+      ],
+      "title": "Percorso: lifecycle e due Resume verso edizioni distinte",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PATHWAY_AND_DELIVERY_RESTORE.md#percorso-con-due-edizioni-già-assegnate",
+      "evidence_note": "Aggregato 25% con 0%/50%, due Resume da tastiera; archivio e cestino 404, ripubblicazione ripristina tappe e storico."
+    },
+    {
+      "id": "QA-07469-DEC18-VIMEO-REACTIVATE-PRESERVES-50",
+      "requirement_ids": [
+        "PVD-05",
+        "EDGE-14"
+      ],
+      "title": "Vimeo disabilitato e riattivato senza alterare progresso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PATHWAY_AND_DELIVERY_RESTORE.md#plugin-vimeo-disabilitato-dopo-un-completamento",
+      "evidence_note": "Play osservato prima/dopo, zero iframe e nessun pulsante implicito mentre disabilitato, Completed/50% invariati."
+    },
+    {
+      "id": "QA-07469-DEC18-YOUTUBE-METADATA-ONLY-TEXT-FALLBACK",
+      "requirement_ids": [
+        "PVD-02",
+        "PVD-03",
+        "PVD-05",
+        "SCR-08"
+      ],
+      "title": "YouTube: metadati e alternativa, playback non verificato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_PATHWAY_AND_DELIVERY_RESTORE.md#youtube-metadati-reali-e-alternativa-senza-credito-video",
+      "evidence_note": "1.344 s persistiti; sia iframe sia pagina pubblica non avanzano nel browser. Alternativa testuale porta il corso al 50%, senza completare il video."
     }
   ]
 }
