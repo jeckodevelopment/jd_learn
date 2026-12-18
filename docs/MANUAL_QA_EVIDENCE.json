@@ -18758,6 +18758,190 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CONTACTS_FINDER_RESTORE.md#finder-su-archiviazione-e-ripristino-del-corso",
       "evidence_note": "Dato corso pubblico, indice ritirato all’archiviazione e ripristinato automaticamente; tornando a Registered sparisce. Stessi tre ID di iscrizione, didattica e ammissioni riaperte a parte."
+    },
+    {
+      "id": "QA-07469-9K-CATALOG-MENU-ORDER-SUMMARY",
+      "requirement_ids": [
+        "CFG-01",
+        "UI-09"
+      ],
+      "title": "Precedenza delle opzioni di ordinamento e riassunti del catalogo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CATALOG_LESSON_FILTERS.md#precedenza-delle-opzioni-catalogo",
+      "evidence_note": "La voce locale adotta titolo e zero riassunti; Most recent prevale fino a Clear filters; ripristinati entrambi Use Global."
+    },
+    {
+      "id": "QA-07469-9K-DRAFT-LESSON-TYPE-ROUNDTRIP",
+      "requirement_ids": [
+        "SCR-13",
+        "DOC-06"
+      ],
+      "title": "Valori non salvati nel passaggio fra tipi lezione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CATALOG_LESSON_FILTERS.md#titolo-e-testo-non-salvati-nei-tipi-di-lezione",
+      "evidence_note": "Titolo e testo conservati nei tipi testo/documento/audio/video; guida contestuale; Cancel non aggiunge una lezione."
+    },
+    {
+      "id": "QA-07469-9K-PERSONAL-LEARNING-STATUS-FILTERS",
+      "requirement_ids": [
+        "SCR-05"
+      ],
+      "title": "Filtri dello stato di apprendimento nella lista personale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CATALOG_LESSON_FILTERS.md#filtri-dello-stato-di-apprendimento",
+      "evidence_note": "Tastiera e aria-current per tre stati; completati A/B, consultazione C in corso, vuoto per Non iniziati, ritorno a tutti."
+    },
+    {
+      "id": "QA-07469-9K-FINDER-CATEGORY-PUBLISH",
+      "requirement_ids": [
+        "CAT-04",
+        "CORE-01"
+      ],
+      "title": "Indice Finder e pubblicazione della categoria",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CATALOG_LESSON_FILTERS.md#indice-finder-e-pubblicazione-della-categoria",
+      "evidence_note": "Unpublish Item ritira la riga Finder e tutte e tre le schede, Publish Item le ripristina senza Index; Registered ripristinato, tre iscrizioni invariate."
+    },
+    {
+      "id": "QA-07469-9K-CONTENT-HISTORY",
+      "requirement_ids": [
+        "CORE-16"
+      ],
+      "title": "Confronto e ripristino nativo della descrizione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CONTENT_HISTORY_PLUGINS_CATALOG.md#confronto-e-ripristino-della-descrizione",
+      "evidence_note": "Due revisioni differiscono solo per Short description e metadati tecnici; Restore rimette il valore originale senza mutare V5 o le tre iscrizioni di consultazione."
+    },
+    {
+      "id": "QA-07469-9K-PLUGINS-PAGING",
+      "requirement_ids": [
+        "CORE-20"
+      ],
+      "title": "Paginazione e ricerca nativa Plugins",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CONTENT_HISTORY_PLUGINS_CATALOG.md#paginazione-e-ricerca-dei-plugin",
+      "evidence_note": "Dieci risultati in due pagine distinte da cinque; ricerca più stretta dalla seconda pagina restituisce un solo plugin ancora disabilitato. Limite e filtro ripristinati."
+    },
+    {
+      "id": "QA-07469-9K-CAT-INTRO-STRONG",
+      "requirement_ids": [
+        "CAT-01"
+      ],
+      "title": "Testo introduttivo formattato nel catalogo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CONTENT_HISTORY_PLUGINS_CATALOG.md#introduzione-formattata-del-catalogo",
+      "evidence_note": "Da ospite compare un solo strong semantico e tre schede; introduzione svuotata e voce sintetica non pubblicata al ripristino."
+    },
+    {
+      "id": "QA-07469-9K-PLUGINS-LOCALE",
+      "requirement_ids": [
+        "CORE-06"
+      ],
+      "title": "Inventario e descrizioni plugin IT/EN",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CONTENT_HISTORY_PLUGINS_CATALOG.md#inventario-plugin-in-inglese-e-italiano",
+      "evidence_note": "Dieci plugin in entrambe le sessioni; azioni e stati italiani, due descrizioni tradotte, rientro en-gb senza cambiare lingua globale, impostazioni plugin o posta."
+    },
+    {
+      "id": "QA-07469-9K-NATIVE-FORM-HELP",
+      "requirement_ids": [
+        "DOC-06",
+        "UI-02"
+      ],
+      "title": "Aiuti contestuali e Help locale da tastiera",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CONTENT_HISTORY_PLUGINS_CATALOG.md#aiuti-contestuali-e-manuali-da-tastiera",
+      "evidence_note": "Quattro campi quiz e quattro corso con aiuti associati; Help da tastiera apre due pagine inglesi locali, senza salvataggi o lettore di schermo reale."
+    },
+    {
+      "id": "QA-07469-9K-CONTACT-PHOTO-VISIBILITY",
+      "requirement_ids": [
+        "CORE-13"
+      ],
+      "title": "Immagine contatto e fallback nel link docente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CONTENT_HISTORY_PLUGINS_CATALOG.md#immagine-del-contatto-nel-catalogo",
+      "evidence_note": "Ospite vede iniziali e Registered il PNG decorativo atteso; stessa destinazione docente. Contatto/Public Unpublished, menu non pubblicato e account nuovamente bloccato."
     }
   ]
 }
