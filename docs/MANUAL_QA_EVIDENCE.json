@@ -23136,6 +23136,83 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT18.md#area-personale-con-due-stati-allo-zero-per-cento",
       "evidence_note": "3/1→4/0 allo 0%; suggerimento filtra il sospeso, torna dopo riattivazione; logout al catalogo, nessun invio."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-MULTI-EXACT-SCORES",
+      "requirement_ids": [
+        "SCR-07",
+        "ISC-07"
+      ],
+      "title": "Scelta multipla: punteggio esatto e migliore esito stabile",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT19.md#valutazione-della-scelta-multipla",
+      "evidence_note": "Quattro esiti 0/3, 0/3, 3/3, 0/3; limite rispettato, best 3/3, corso resta 100%."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-MULTI-QUESTION-REVISIONS",
+      "requirement_ids": [
+        "AUT-04",
+        "QUI-02"
+      ],
+      "title": "Revisione del quesito fissata per le coorti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT19.md#revisione-del-quesito-e-due-coorti",
+      "evidence_note": "Quiz storico V1 immutato; scelta esplicita v2 e coorte E20 vede nuove opzioni e 3/3 distinto."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-SUCCESS-INVALIDATE-REFUND",
+      "requirement_ids": [
+        "SCR-15",
+        "ISC-07"
+      ],
+      "title": "Annullamento dell’unico risultato valido e ripetizione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT19.md#annullamento-e-ripetizione-del-singolo-tentativo",
+      "evidence_note": "V2 100→0→100%, originale 3/3 invalidato ma conservato, slot restituito, V1 invariata."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-PREASSIGN-DISTINCT-ACL",
+      "requirement_ids": [
+        "CORE-03",
+        "ISC-07",
+        "REL-04"
+      ],
+      "title": "Preassegnazione senza gruppo e assegnazione Joomla distinta",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT19.md#preassegnazione-senza-autorizzazione-implicita",
+      "evidence_note": "Nessun record senza consenso di preassegnazione; poi E21 senza Start, con gruppo si apre, dopo revoca si richiude, progresso invariato."
     }
   ]
 }
