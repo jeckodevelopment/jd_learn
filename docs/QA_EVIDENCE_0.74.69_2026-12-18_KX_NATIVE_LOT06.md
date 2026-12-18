@@ -1,0 +1,19 @@
+# Collaudo Joomla: revoca sul download e rigenerazione con snapshot
+
+18 dicembre 2026, 21:38–21:43 UTC. Clone Joomla 6.2.2, Atum/Cassiopeia, JD Learn 0.74.69-dev, e14f437, [build candidata](https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218). Solo identità e contenuti fittizi, Send Mail No.
+
+## Materiale privato e perdita del livello
+
+Corso #1 V7, TXT di 76 byte, materiale ID 1, lezione #16, Ready, Private e senza anteprima pubblica. Abilitata temporaneamente la consegna PHP. Il nuovo discente F non vede il file prima di iscriversi; dopo l'iscrizione V7 il collegamento Download file scarica il TXT corretto. Revocato Registered a favore di Public senza logout: la scheda del corso non offre le azioni didattiche e lo stesso collegamento ordinario già ottenuto restituisce HTTP 403. Ripristinato Registered nella stessa sessione, il link riappare e consegna lo stesso file. Originale, download iniziale e download finale hanno SHA-256 `e16ae1c2f9f10c432bacecf42a05ac0ed4227cb29b64c5bc7d7f60f323c77237`. Ripristinata l'opzione PHP delivery disabilitata. Non si verifica un proxy, un token di un provider esterno o un browser indipendente.
+
+## Rigenerazione del PDF dopo modifica della testata
+
+Per l'attestato sintetico #1 già emesso in V6, modificata temporaneamente l'intestazione predefinita nelle opzioni Certificates. Il PDF esistente scaricato dal titolare ha lo stesso hash precedente. Nel dettaglio amministrativo, Regenerate certificate PDF con conferma e motivo ricostruisce il PDF dallo snapshot; Joomla conferma “Certificate PDF regenerated; action recorded.” Anche il PDF scaricato dopo l'operazione ha SHA-256 `18bd178e2e9898bc315a860a892ef3c080461abbaeeb8e2947542351a28b68a2`, uguale all'originale. Ripristinata l'intestazione vuota originale. Prova individuale: non è una verifica di cancellazione del modello, recupero massivo, carico o altri ambienti.
+
+## Iscrizione concorrente da amministrazione e sito
+
+Sul corso #2 V3, edizione #7, il registro prima del test ha quattro righe e non contiene il discente D. In due schede si confermano in parallelo l'anteprima Manual enrollment dal backend (discente e motivazione verificati, senza concedere gruppi) e Enroll and start dal frontend (consenso e-mail non selezionato). Il discente entra in aula allo 0%; il registro contiene una sola nuova riga #11 per D, edizione #7. Il backend risponde HTTP 409, ma la pagina separata non offre il ritorno al roster o all'anteprima. Tracciato [#2071](https://github.com/jeckodevelopment/jd_learn/issues/2071), distinto dall'esito positivo di deduplicazione. Controllo con altro discente, senza iscrizione concorrente: “Manual enrollment recorded.” e una sola riga #12. Nessuna prova di retry di rete, degli altri flussi core o di contesa su hosting separato.
+
+## Edit Own e delega del valore al docente
+
+Docente sintetico #1 collegato al discente C, gruppo temporaneo dedicato figlio di Registered, senza accesso amministrativo né modifica di stato. Con Edit Own ed Edit Custom Field Value non concesso, Edit profile compare sul profilo collegato, la biografia si salva e il campo Text disabilitato conserva il valore. Nessun campo di pubblicazione, livello o collegamento account nell'editor del docente. Concesso il permesso soltanto sul campo, lo stesso utente, senza un nuovo login, modifica il valore e lo rilegge sul profilo. Revoca sul campo: rimane il valore salvato e il controllo torna disabilitato nella stessa sessione. Ripristinati biografia e valore dall'amministrazione, verificati account collegato e stato non cambiati. Revocato Edit Own: anche nella sessione già aperta scompare Edit profile, profilo pubblico ancora presente. Rimossa l'assegnazione temporanea, Registered conservato. Il difetto distinto sulla configurazione di visualizzazione del campo resta tracciato in #1995; nessuna promozione integrale.
