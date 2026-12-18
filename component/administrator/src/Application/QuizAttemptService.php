@@ -305,7 +305,7 @@ final class QuizAttemptService
     }
     private function questions(int $attempt): array
     {
-        $q = $this->db->createQuery()->select('q.*, a.answer_json')->from('#__jlms_attempt_questions AS q')
+        $q = $this->db->createQuery()->select('q.*, a.answer_json, a.saved_at')->from('#__jlms_attempt_questions AS q')
             ->leftJoin('#__jlms_attempt_answers AS a ON a.attempt_question_id=q.id')
                 ->where('q.attempt_id = :attempt')
                 ->bind(':attempt', $attempt, ParameterType::INTEGER)->order('q.display_order');
@@ -427,6 +427,12 @@ final class QuizAttemptService
                 $this->expireIfDue($a, $e, $l, $now);
                 $dto = $this->dto($a, $e, $l, $quiz, $identity, $language, $submit || $a->status !== 'open');
                 $dto['replay'] = true;
+                if (
+                    $a->status === 'open' && $patch !== []
+                    && (int) $mutation->result_revision === (int) $a->revision
+                ) {
+                    $dto['answers_saved_at'] = self::timestamp($mutation->created_at);
+                }
                 return $dto;
             }
             $q = $this->db->createQuery()
@@ -484,6 +490,9 @@ final class QuizAttemptService
             $this->db->insertObject('#__jlms_quiz_mutations', $mutation);
             $dto = $this->dto($a, $e, $l, $quiz, $identity, $language, $submit || $a->status !== 'open');
             $dto['replay'] = false;
+            if ($a->status === 'open' && $patch !== []) {
+                $dto['answers_saved_at'] = $now;
+            }
             return $dto;
         });
     }
@@ -749,7 +758,8 @@ final class QuizAttemptService
             'start_window_insufficient' => $insufficientWindow,'start_window_closed' => $windowClosed,
             'start_lesson_closed' => $lessonClosed,
             'can_start' => !$active && $eligible && ($remaining === null || $remaining > 0) && $next <= $now,
-            'active_attempt_id' => $active ? (int)$active->id : null,'attempt' => null,'questions' => []
+            'active_attempt_id' => $active ? (int)$active->id : null,'attempt' => null,'questions' => [],
+                'answers_saved_at' => null
                 ,'feedback_available' => false,
             'course_completed' => $e->completed_at !== null,'course_percent' => (int)$e->required_total ? min($e
                 ->completed_at ? 100 : 99, (int)floor(100 * (int)$e->completed_total / (int)$e->required_total)) : 0];
@@ -786,6 +796,12 @@ final class QuizAttemptService
                     $public['correct'] = $grading['correct'];
                     $public['explanation'] = $grading['explanation'];
                     $public['awarded_points'] = (int)$row->awarded_points;
+                }
+                if (!$closed && $row->saved_at !== null) {
+                    $dto['answers_saved_at'] = max(
+                        $dto['answers_saved_at'] ?? 0,
+                        self::timestamp($row->saved_at)
+                    );
                 }
                 $dto['questions'][] = $public;
             }
