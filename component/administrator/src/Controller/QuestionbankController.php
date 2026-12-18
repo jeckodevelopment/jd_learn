@@ -53,6 +53,27 @@ final class QuestionbankController extends BaseController
                 try {
                     $id = $service->save($actor, $data);
                 } catch (\RuntimeException $error) {
+                    if ($error->getCode() === 409 && $error->getMessage() === 'COM_JLMS_REVISION_CONFLICT') {
+                        $id = CurriculumService::id($data['id'] ?? 0, true);
+                        if ($id > 0) {
+                            $prompt = $data['prompt'] ?? '';
+                            $this->app->setUserState('com_jlms.question.conflict_recovery', [
+                                'user' => (int) $actor->id,
+                                'id' => $id,
+                                'prompt' => is_string($prompt) && strlen($prompt) <= 65536 ? $prompt : '',
+                            ]);
+                            $this->setRedirect(
+                                Route::link(
+                                    'administrator',
+                                    'index.php?option=com_jlms&view=question&id=' . $id,
+                                    false
+                                ),
+                                Text::_('COM_JLMS_QUESTION_REVISION_CONFLICT'),
+                                'warning'
+                            );
+                            return;
+                        }
+                    }
                     if ($error->getCode() !== 422 || $error->getMessage() !== 'COM_JLMS_QUESTION_INVALID_CORRECT') {
                         throw $error;
                     }

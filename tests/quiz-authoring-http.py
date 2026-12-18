@@ -106,6 +106,19 @@ try:
  expect('view=questionbank' in result and b'HTTP_PRIVATE_QUESTION_UPDATED' in b,
         'Save & Close updates the question and returns to the list')
  _,edit_form=form_page(new_question+'&id='+str(question_id),'adminForm')
+ # Ordinary two-tab save: keep the latest editable revision separate from the old prompt.
+ result, recovered, _ = request(admin, urljoin(edit_url, edit_form['action']),
+                                 fields=updated_fields|{'jform[prompt]':'<p>HTTP_OLD_TAB_PROMPT</p>'})
+ expect('view=question&id=' in result and b'The question changed or is locked.' in recovered,
+        'a stale question save returns to its current editor with a question-specific warning')
+ readonly = re.search(rb'<textarea[^>]+id="jlms-question-conflict-prompt"[^>]*>(.*?)</textarea>',
+                      recovered, re.S)
+ expect(readonly is not None and b'HTTP_OLD_TAB_PROMPT' in readonly[1]
+        and b'HTTP_PRIVATE_QUESTION_UPDATED' in recovered and b'&lt;p&gt;' in readonly[1],
+        'unsaved markup is an escaped read-only copy, and the current question is still the newer revision')
+ _, after, _ = request(admin, edit_url)
+ expect(b'HTTP_OLD_TAB_PROMPT' not in after and b'HTTP_PRIVATE_QUESTION_UPDATED' in after,
+        'recovery was shown once; a fresh edit does not include the old prompt')
  # SEC-P1 / SECDEV-04: test protected bank state transitions over real HTTP.
  # Use the unreferenced question created by this test: preserve fixture questions
  # and their pinned revisions for the subsequent quiz-authoring/upgrade checks.

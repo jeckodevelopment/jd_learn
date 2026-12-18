@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Un conflitto nella banca domande riapre la revisione corrente con un avviso specifico e una copia in sola lettura del testo non salvato (#1910).
 - I selettori di prerequisiti quiz e materiali distinguono le lezioni omonime con modulo e identificativo, senza cambiare i valori salvati (#1881).
 - Nelle lezioni audio completate resta lo stato Completata al posto di un nuovo invito a completare; riproduzione e trascrizione restano disponibili (#1907).
 - I materiali aggiuntivi usano la pluralizzazione nativa e il salvataggio del profilo docente indica il campo Sito web quando l’indirizzo non è valido (#1889, #1886).
