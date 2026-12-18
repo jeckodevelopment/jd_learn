@@ -23910,6 +23910,43 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT10.md#nuova-sorgente-senza-equivalenza",
       "evidence_note": "A conserva V3/100%; nuova V4 e nuovo discente 0%; C indipendente mantiene storico. Non attesta MP4 o playback."
+    },
+    {
+      "id": "KX-QBANK-FILTER-DUPLICATE-TRASH-RESTORE",
+      "requirement_ids": [
+        "CORE-20",
+        "SCR-13"
+      ],
+      "title": "Banca domande: filtri combinati, ricerca ID e ciclo di una copia",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT11.md#ricerca-filtri-e-copie-indipendenti",
+      "evidence_note": "Due risultati IT, ricerca id:3 vincolante, Clear, bozza indipendente #4 e ciclo Trash/Restore; domanda in uso #1 invariata."
+    },
+    {
+      "id": "KX-QBANK-ID-SORT",
+      "requirement_ids": [
+        "CORE-20"
+      ],
+      "title": "Banca domande: ID non cambia ordinamento da mouse e tastiera",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT11.md#ordinamento-id",
+      "evidence_note": "Test con titoli in ordine alfabetico inverso all’ID: #4 precede #2 anche dopo le attivazioni. Issue #2079."
     }
   ]
 }
