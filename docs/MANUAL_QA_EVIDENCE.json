@@ -22550,6 +22550,108 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT11.md#riepilogo-di-pubblicazione-concorrente",
       "evidence_note": "V2 Draft → In review → Draft, l’aula resta su V1 senza cambiamenti al discente."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-LESSON-CYCLE-INPUT",
+      "requirement_ids": [
+        "EDGE-03",
+        "AUT-03",
+        "SCR-13"
+      ],
+      "title": "Il ciclo A→B→A è rifiutato e non persistito",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT12.md#ciclo-e-finestra-vuota-respinti",
+      "evidence_note": "Il form mantiene il tentativo; alla riapertura A conserva zero prerequisiti. V2 Draft e V1 stabile."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-LESSON-EQUAL-TIMESTAMPS",
+      "requirement_ids": [
+        "EDGE-03",
+        "STA-01",
+        "AUT-03"
+      ],
+      "title": "Finestra lezione con inizio uguale a fine non salvata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT12.md#ciclo-e-finestra-vuota-respinti",
+      "evidence_note": "Errore nel form, entrambi i valori ancora presenti; alla riapertura fine vuota e inizio originale. Scenario assoluto, non #2021."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-SEQUENTIAL-PUBLICATION-BOTH-GATES",
+      "requirement_ids": [
+        "EDGE-03",
+        "STA-01",
+        "AUT-03",
+        "STU-03"
+      ],
+      "title": "Orario e prerequisito distinti, attività opzionale esclusa dal denominatore",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT12.md#rilascio-progressivo-e-prerequisito",
+      "evidence_note": "Prima della soglia date gate, dopo la soglia permane prerequisito A. B diventa disponibile al 50% senza Glossario; B porta il controllo al 100%, altra iscrizione stabile 50%."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-NATIVE-TAG-ROLE-AND-CANONICAL",
+      "requirement_ids": [
+        "CAT-01",
+        "CAT-04",
+        "CORE-14",
+        "SCR-01"
+      ],
+      "title": "Tag nativo e catalogo: risultati per ruolo e riferimento canonico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT12.md#tag-nativi-e-filtro-ritirato",
+      "evidence_note": "Guest: solo il corso promozionalmente pubblico; Registered: due corsi nel catalogo e in Tagged Items; contesto del corso e canonical pubblico coerenti."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-STALE-TAG-FILTER-MESSAGE",
+      "requirement_ids": [
+        "CAT-01",
+        "SCR-01",
+        "UI-09"
+      ],
+      "title": "Il filtro Tag ritirato mostra un motivo di zero risultati fuorviante",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT12.md#tag-nativi-e-filtro-ritirato",
+      "evidence_note": "Ricarica normale dopo Unpublish: All tags e No published courses insieme; Clear filters fa tornare i risultati. #2050, nessuna modifica runtime."
     }
   ]
 }
