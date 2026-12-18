@@ -1,6 +1,28 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
 - Se cambiano i dati dell’iscrizione, si ricalcola l’anteprima di sospensione o riattivazione e si richiede una nuova conferma (#1899).
+
+- L’iscrizione manuale richiede una nuova anteprima se cambia la selezione; la motivazione inserita rimane visibile (#1905).
+- Il salvataggio concorrente nei Materiali extra ripropone la descrizione da copiare senza sovrascrivere la versione corrente e conserva il filtro Materiali del corso (#1902).
+- Con erogazione sospesa, l’azione unica di iscrizione automatica e avvio non è proposta e un modulo già aperto torna alla scheda senza creare l’iscrizione (#1903).
+
+- Il programma chiede conferma prima di cambiare lezione o aprire il riordino con modifiche non salvate; un titolo non valido mostra un avviso riferito alla lezione (#1896, #1893).
+
+- Il calendario del corso valida l’ora locale digitata nel fuso selezionato, senza adattarla in silenzio al cambio dell’ora (#1906).
+- La copertina e il testo alternativo del corso aggiornano contestualmente scheda e schede di catalogo all’atto del salvataggio, senza riscrivere le versioni pubblicate (#1940).
+
+- I materiali di anteprima mostrano dimensioni leggibili anche sotto 1 MiB. Il rifiuto di un file non valido conserva i metadati inseriti e il riuso duplicato riporta al materiale sorgente (#1917, #1918, #1927).
+- Il profilo pubblico mostra il sito web del docente quando è presente un indirizzo valido, senza esporre eventuali dati dell’account Joomla associato (#1925).
+- La scheda distingue l’iscrizione annullata dall’iscrizione attiva; l’anteprima di iscrizione manuale segnala al gestore il livello di accesso mancante al discente selezionato senza perdere la selezione (#1934, #1952).
+
+- Da **I miei attestati** e **Preferenze**, il collegamento a **I miei corsi** usa la voce Joomla dedicata quando disponibile, senza cambiare la navigazione dalla dashboard (#1937).
+
+- In Materiali extra i controlli del file e dell’anteprima sono associati alle istruzioni visibili (#1921). Nei soli editor del corso e della lezione, il campo sorgente TinyMCE visibile dopo Toggle Editor torna accessibile senza esporre la copia nascosta (#1941).
+- Torna alla lezione chiede conferma se il quiz contiene risposte non confermate; ricaricare senza modifiche non altera l’ora del salvataggio (#1945, #1933).
+- Corrette le etichette IT/EN per stato dei file, tipo delle domande, conteggio delle iscrizioni per versione e annuncio di rimozione nei filtri ricercabili (#1920, #1924, #1923, #1936).
+- Titolo neutro per le nuove attività della coda email; in Diagnostica ogni attività non configurata mostra i suoi prerequisiti, senza riferimenti all’invio per le altre routine (#1915, #1930).
+- Ripristinato il contrasto del filtro attivo in I miei corsi; l’aula mostra l’offset dell’orario di apertura della lezione senza cambiare la disponibilità (#1943, #1947).
+
 - I controlli delle righe ripetibili in Quiz e Percorsi puntano alla descrizione localizzata della loro colonna, anche dopo l’aggiunta di una riga (#1872).
 - In aula i campi didattici vuoti non mostrano più una riga senza valore (#1875).
 

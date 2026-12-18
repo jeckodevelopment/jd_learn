@@ -173,7 +173,7 @@ final class DashboardService
         foreach ($cards as $index => $card) {
             $id = (int) $rows[$index]->course_id;
             if (!isset($states[$id])) {
-                $states[$id] = $card;
+                $states[$id] = $card + ['enrollment_status' => (string) $rows[$index]->status];
             }
         }
         return $states;

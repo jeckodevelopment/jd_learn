@@ -62,7 +62,8 @@ export function initialiseQuiz(options, document = globalThis.document, location
     const uuid = () => globalThis.crypto.randomUUID();
     let attempt = options.attempt, busy = false, halted = false, pending = null, submitted = false, submitQueued = false, navigatingInternally = false;
     let flushQueuedSubmit = () => {};
-    let baseline = '', clockStart = performance.now(), serverAnchor = options.server_now, savedAt = new Date(options.server_now * 1000);
+    let baseline = '', clockStart = performance.now(), serverAnchor = options.server_now;
+    let savedAt = Number.isFinite(options.answers_saved_at) ? options.answers_saved_at : null;
     let pollBusy = false, pollAfter = 0, pollBackoff = 1, previousLeft = Infinity;
     const labels = options.labels, clockNow = () => serverAnchor + (performance.now() - clockStart) / 1000;
     const read = () => {
@@ -89,8 +90,10 @@ export function initialiseQuiz(options, document = globalThis.document, location
         return formatCount(labels.answer_summary, answered, total);
     };
     const message = key => {
-        status.textContent = labels[key] + (key === 'saved' ? ' ' + savedAt.toLocaleTimeString() : '');
-        status.setAttribute?.('data-jlms-state-display', key === 'saved' ? 'success' : key === 'saving' || key === 'dirty' ? 'warning' : 'error');
+        if (key === 'saved' && savedAt === null) key = 'unchanged';
+        status.textContent = key === 'saved' ? labels.saved + ' ' + new Date(savedAt * 1000).toLocaleTimeString() : labels[key] ?? '';
+        if (key === 'unchanged') status.removeAttribute?.('data-jlms-state-display');
+        else status.setAttribute?.('data-jlms-state-display', key === 'saved' ? 'success' : key === 'saving' || key === 'dirty' ? 'warning' : 'error');
     };
     const changed = () => {
         refreshSummary();
@@ -118,7 +121,11 @@ export function initialiseQuiz(options, document = globalThis.document, location
             COM_JLMS_COURSE_DELIVERY_SUSPENDED: 'delivery_suspended'})[error.code] : null;
         message(reason && labels[reason] ? reason : error.status === 404 && labels.unavailable ? 'unavailable' : [401,403,404].includes(error.status) ? 'access' : error.status === 409 ? 'conflict' : 'error');
     };
-    const reload = () => { navigatingInternally = true; const url = new URL(location.href); url.searchParams.delete('attempt_id'); location.assign(url.href); };
+    const navigate = url => {
+        navigatingInternally = true;
+        try { location.assign(url); } catch (error) { navigatingInternally = false; throw error; }
+    };
+    const reload = () => { const url = new URL(location.href); url.searchParams.delete('attempt_id'); navigate(url.href); };
     const applyTiming = data => {
         const next = data.attempt;
         if (attempt?.deadline !== null && next.deadline !== null && next.deadline > attempt.deadline) {
@@ -154,10 +161,20 @@ export function initialiseQuiz(options, document = globalThis.document, location
         } catch (error) { fail(error); pollBackoff = Math.min(30, pollBackoff * 2); return false; }
         finally { pollAfter = clockNow() + pollBackoff; pollBusy = false; flushQueuedSubmit(); }
     };
-    // Warn only about answers not acknowledged by the server or a pending request.
+    const hasExitRisk = () => quizExitRisk(attempt?.state, read(), baseline, busy, pending);
+    const lessonLink = document.getElementById('jlms-quiz-back');
+    lessonLink?.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+            || (lessonLink.target && lessonLink.target !== '_self') || !hasExitRisk()) return;
+        event.preventDefault();
+        // An ordinary classroom link must not depend on optional browser unload dialogs.
+        if (globalThis.confirm(labels.exit_unsaved)) navigate(lessonLink.href);
+    });
+    globalThis.addEventListener('pageshow', () => { navigatingInternally = false; });
+    // Best-effort browser prompt for reload, tab close and other navigation.
     // No unreliable automatic save is attempted while the page is unloading.
     globalThis.addEventListener('beforeunload', event => {
-        if (navigatingInternally || !quizExitRisk(attempt?.state, read(), baseline, busy, pending)) return;
+        if (navigatingInternally || !hasExitRisk()) return;
         event.preventDefault();
         event.returnValue = '';
     });
@@ -167,14 +184,16 @@ export function initialiseQuiz(options, document = globalThis.document, location
         try {
             if (pending) {
                 const data = await transport.send(pending.operation, pending.payload); baseline = pending.payload.answers_json; pending = null;
-                applyTiming(data); savedAt = new Date(data.server_now * 1000);
+                applyTiming(data);
+                if (Number.isFinite(data.answers_saved_at)) savedAt = data.answers_saved_at;
                 if (attempt.state !== 'open') { reload(); return true; }
             }
             const answers = read();
             if (!submit && answers === baseline) { if (await sync()) message('saved'); return !halted; }
             const payload = {attempt_id: attempt.id, revision: attempt.revision, mutation_id: uuid(), answers_json: answers};
             pending = {operation: submit ? 'submit' : 'save', payload};
-            const data = await transport.send(pending.operation, pending.payload); pending = null; baseline = answers; applyTiming(data); savedAt = new Date(data.server_now * 1000);
+            const data = await transport.send(pending.operation, pending.payload); pending = null; baseline = answers; applyTiming(data);
+            if (Number.isFinite(data.answers_saved_at)) savedAt = data.answers_saved_at;
             message(!submit && labels.dirty && read() !== baseline ? 'dirty' : 'saved');
             if (submit || attempt.state !== 'open') reload();
             return true;

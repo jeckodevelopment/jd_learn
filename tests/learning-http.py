@@ -195,8 +195,19 @@ try:
         and 'LEARNING_PRIVATE_BODY_1' in review_lesson,
         'Review retains the completed text lesson without offering a redundant action')
  fixture_script = str(Path(__file__).with_name('joomla-learning.php'))
+ auto_course = '/index.php?option=com_jlms&view=course&id=' + str(fixture['course_id'])
+ auto_url,open_auto = request(other,auto_course)
+ auto_form = next(form for form in Page(open_auto).forms if form['id'] == 'jlms-start-form')
  subprocess.run(['php', fixture_script, str(root), 'suspend-delivery'], check=True)
  try:
+  _,paused_auto = request(other,auto_course)
+  expect('jlms-start-form' not in paused_auto and 'Learning delivery is suspended' in paused_auto,
+         'Open admissions do not offer automatic start while delivery is paused')
+  _,stale_paused = request(other,urljoin(auto_url,auto_form['action']),auto_form['fields'])
+  course_marker = r'<article\b[^>]*\bid="jlms-course"[^>]*\bdata-course-id="' + str(fixture['course_id']) + '"'
+  expect(re.search(course_marker,stale_paused) and 'Learning delivery is suspended' in stale_paused
+         and 'jlms-start-form' not in stale_paused and 'jlms-classroom' not in stale_paused,
+         'The same browser’s stale automatic form returns to the course without starting')
   _,suspended = request(student, dashboard)
   card = suspended.split(card_id, 1)[-1].split('</article>', 1)[0]
   expect(card_id in suspended and 'Course delivery suspended' in card and 'value="100"' in card
@@ -204,6 +215,10 @@ try:
   request(student, direct, expected=403)
  finally:
   subprocess.run(['php', fixture_script, str(root), 'restore-delivery'], check=True)
+ _,resumed_auto = request(other,auto_course)
+ expect(any(form['id']=='jlms-start-form' for form in Page(resumed_auto).forms)
+        and 'jlms-course-resume' not in resumed_auto,
+        'the unassigned visitor can start normally after delivery is restored; no enrollment was created')
  _,restored = request(student, dashboard)
  expect(review_id in restored and 'value="100"' in restored, 'Resumed delivery restores Review without losing progress')
  approval = '/index.php?option=com_jlms&view=course&id=' + str(fixture['approval_course_id'])

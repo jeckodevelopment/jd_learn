@@ -55,6 +55,28 @@ export async function verifyFrontendVisual(browser) {
  let checks = 0;
  const page = await browser.newPage({viewport:{width:1280,height:850}});
  try {
+  // Reported Cassiopeia colors, with no custom on-primary token.
+  await page.setContent('<style>:root{--cassiopeia-color-primary:#112855;--body-color:#22262a}'
+   + 'body{color:var(--body-color)} a:hover{color:var(--body-color)}' + site + '</style>'
+   + '<section class="jlms-my-courses-view"><nav data-jlms-progress-tabs>'
+   + '<a href="#all" aria-current="page">All courses</a><a href="#progress">In progress</a></nav></section>');
+  const activeColors = async active => active.evaluate(el => {
+   const style = getComputedStyle(el);
+   return [style.color, style.backgroundColor];
+  });
+  await page.keyboard.press('Tab');
+  const current = page.locator('[aria-current="page"]');
+  assert.deepEqual(await activeColors(current), ['rgb(255, 255, 255)', 'rgb(17, 40, 85)']);
+  assert.ok(await current.evaluate(el => el.matches(':focus-visible') && parseFloat(getComputedStyle(el).outlineWidth) >= 2));
+  await current.hover();
+  assert.deepEqual(await activeColors(current), ['rgb(255, 255, 255)', 'rgb(17, 40, 85)']);
+  await page.locator('[data-jlms-progress-tabs]').evaluate(nav => {
+   nav.firstElementChild.removeAttribute('aria-current');
+   nav.lastElementChild.setAttribute('aria-current', 'page');
+  });
+  assert.equal(await current.textContent(), 'In progress');
+  assert.deepEqual(await activeColors(current), ['rgb(255, 255, 255)', 'rgb(17, 40, 85)']);
+
   for (const [view, [classes, content]] of entries) {
    const contract = registry.views[view.split('/')[0]];
    const source = await readFile(new URL('../' + contract.layout, import.meta.url), 'utf8');

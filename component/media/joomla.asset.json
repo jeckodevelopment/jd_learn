@@ -112,6 +112,17 @@
       ]
     },
     {
+      "name": "com_jlms.searchFilterLabels",
+      "type": "script",
+      "uri": "com_jlms/search-filter-labels.js",
+      "attributes": {
+        "type": "module"
+      },
+      "dependencies": [
+        "webcomponent.field-fancy-select"
+      ]
+    },
+    {
       "name": "com_jlms.rosterFilters",
       "type": "script",
       "uri": "com_jlms/roster-filters.js",
@@ -121,6 +132,14 @@
       "dependencies": [
         "core"
       ]
+    },
+    {
+      "name": "com_jlms.manualEnrollment",
+      "type": "script",
+      "uri": "com_jlms/manual-enrollment.js",
+      "attributes": {
+        "type": "module"
+      }
     },
     {
       "name": "com_jlms.enrollmentMigration",
@@ -140,6 +159,14 @@
       "dependencies": [
         "table.columns"
       ]
+    },
+    {
+      "name": "com_jlms.authoringAccessibility",
+      "type": "script",
+      "uri": "com_jlms/authoring-accessibility.js",
+      "attributes": {
+        "type": "module"
+      }
     },
     {
       "name": "com_jlms.repeatableHelp",

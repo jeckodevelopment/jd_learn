@@ -556,6 +556,7 @@ presentationExpect(
             "revision" => (int) $model->getItem($course)->revision,
             "presentation_objectives" => "Published editorial correction",
             "presentation_estimated_minutes" => "90",
+            "presentation_image_alt" => "Current public course cover",
         ]),
     ),
     "Published editorial metadata can be updated through the normal editor",
@@ -601,6 +602,16 @@ presentationExpect(
     'The duration bucket uses the 45-minute snapshot displayed on the course card'
 );
 presentationExpect($durationMatches('61-120') === [], 'The draft 90-minute duration does not affect the public filter');
+$currentArtwork = \Jlms\Component\Jlms\Administrator\Application\CourseArtwork::fromCatalog(
+    $publishedDuration[0]['catalog_artwork_json']
+);
+presentationExpect(
+    $currentArtwork === ['image' => $coverPath, 'alt' => 'Current public course cover']
+        && $cachedCatalog->outline($guest, 'en-GB', $course)['presentation']['image_alt'] === $currentArtwork['alt']
+        && CoursePresentation::fromSnapshot($publishedDuration[0]['catalog_presentation_json'])['image_alt']
+            === $input['presentation_image_alt'],
+    '#1940: current cover and alt agree on card and detail while the historical artwork is unchanged'
+);
 foreach ([0, 1] as $expectedState) {
     $choices = $publication->transitions($actor, $course);
     $publication->transition(

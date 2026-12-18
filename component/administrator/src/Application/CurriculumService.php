@@ -119,10 +119,10 @@ final class CurriculumService
         return DecimalId::parse((string) $input);
     }
 
-    private static function title(mixed $value): string
+    private static function title(mixed $value, string $errorKey = 'COM_JLMS_INVALID_COURSE'): string
     {
         if (!is_string($value) || preg_match('/\A[^\r\n]{1,255}\z/u', trim($value)) !== 1) {
-            throw new \InvalidArgumentException('COM_JLMS_INVALID_COURSE');
+            throw new \InvalidArgumentException($errorKey);
         }
         return trim($value);
     }
@@ -702,7 +702,7 @@ final class CurriculumService
         $versionRevision = self::id($input['expected_version_revision'] ?? null);
         $moduleId = self::id($input['module_id'] ?? null);
         $id = self::id($input['id'] ?? 0, true);
-        $title = self::title($input['title'] ?? null);
+        $title = self::title($input['title'] ?? null, 'COM_JLMS_LESSON_TITLE_INVALID');
         $kind = $input['kind'] ?? null;
         if (
             !in_array($kind, ['text', 'document', 'audio', 'video'], true) || !is_string($input['body'] ?? '')

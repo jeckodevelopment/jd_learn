@@ -162,6 +162,7 @@ jobs:
           python3 tests/frontend-teachers-directory.py
           node tests/frontend-progress-feedback.mjs
           node tests/enrollment-migration-preview.mjs
+          node tests/manual-enrollment-preview.mjs
           python3 tests/database-byref-safety.py
           python3 tests/release-workflow.py
           python3 tests/ftps-publish.py

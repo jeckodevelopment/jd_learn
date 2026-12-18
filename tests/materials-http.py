@@ -170,8 +170,12 @@ try:
  configure(material_storage_root=str(private))
  # No public fallback and no uploads with executable disguises.
  upload('notes.txt',b'CSRF must fail\n',expected=403,invalid_token=True)
- upload('evil.php.pdf',b'%PDF-1.4\n%%EOF\n',expected=422)
- upload('fake.pdf',b'not a PDF document',expected=422)
+ before_mismatch=files()
+ for filename, payload in [('evil.php.pdf',b'%PDF-1.4\n%%EOF\n'),('fake.pdf',b'not a PDF document')]:
+  _,rejected,_=upload(filename,payload,'Retained upload title')
+  expect(b'jlms-material-upload' in rejected and b'Retained upload title' in rejected
+         and b'Extra facoltativo' in rejected and files()==before_mismatch,
+         'Rejected upload keeps the editor and metadata without creating a material')
  configure(material_storage_root=str(root/'images'))
  upload('notes.txt',b'Course notes\n',expected=503)
  configure(material_storage_root=str(private),material_max_mib=1)
@@ -241,6 +245,21 @@ try:
         and edited['description']=='Edited metadata' and edited['asset_id']==first['asset_id']
         and int(edited['revision'])==int(first['revision'])+1 and edited['publish_up'] is not None
         and edited['publish_down'] is not None,'MAT-08: native editor persists metadata and state without replacing asset')
+ stale_url,stale_page,_=admin_page(scope=-1)
+ stale_form=next(form for form in Page(stale_page.decode()).forms
+                 if form['fields'].get('task')=='material.save'
+                 and form['fields'].get('jform[id]')==str(first['id']))
+ edit_material(first['id'],{'jform[description]':'Second tab current description'})
+ before_stale_save=files()
+ recovered_url,recovered,_=request(admin,urljoin(stale_url,stale_form['action']),fields=stale_form['fields']|{
+  'jform[title]':'Course handout','jform[description]':'First tab unsaved description'})
+ expect(b'jlms-material-save-recovery' in recovered and b'First tab unsaved description' in recovered
+        and b'Second tab current description' in recovered and files()==before_stale_save,
+        'Stale save shows both descriptions without mutating the material or refreshing the stale submission')
+ expect(parse_qs(urlparse(recovered_url).query).get('material_scope')==['-1'],
+        'Ordinary stale save keeps the Course materials filter in its recovery URL')
+ _,reopened,_=admin_page(scope=-1)
+ expect(b'First tab unsaved description' not in reopened,'Rejected text is only shown on its one-use recovery page')
  edit_material(first['id'],{})
  cleared=files()[0]
  expect(cleared['publish_up'] is None and cleared['publish_down'] is None
@@ -263,7 +282,11 @@ try:
  expect(reused['lesson_id'] is None and reused['asset_id']==lesson_file['asset_id'],'Reuse links the same private immutable asset into course scope')
  reuse_url,reuse_page,_=admin_page();reuse_form=next(f for f in Page(reuse_page.decode()).forms if f['fields'].get('task')=='material.reuse' and f['fields'].get('jform[id]')==str(lesson_file['id']))
  reuse_fields=dict(reuse_form['fields']);reuse_fields['jform[target_lesson_id]']='0'
- request(admin,urljoin(reuse_url,reuse_form['action']),fields=reuse_fields,expected=409)
+ before_duplicate=files()
+ returned_url,rejected,_=request(admin,urljoin(reuse_url,reuse_form['action']),fields=reuse_fields)
+ expect(('jlms-admin-material-'+str(lesson_file['id'])).encode() in rejected
+        and 'view=materials' in returned_url and b'already linked' in rejected and files()==before_duplicate,
+        'Duplicate reuse keeps the context and leaves the material list unchanged')
  objects=[b'<</Type/Catalog/Pages 2 0 R>>',b'<</Type/Pages/Kids[3 0 R]/Count 1>>',b'<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]/Contents 4 0 R>>',b'<</Length 0>>stream\n\nendstream']
  pdf=b'%PDF-1.4\n';offsets=[0]
  for i,obj in enumerate(objects,1):offsets.append(len(pdf));pdf+=str(i).encode()+b' 0 obj\n'+obj+b'\nendobj\n'
@@ -379,6 +402,8 @@ try:
  course_path='/index.php?option=com_jlms&view=course&id='+str(fixture['course_id'])
  _,public_page,_=request(guest,course_path)
  expect(b'id="jlms-course-materials"' in public_page and b'Public sample' in public_page and b'Course handout' not in public_page and b'Lesson handout' not in public_page and b'Future public sample' not in public_page,'Guest course page shows only explicitly public, currently available course material')
+ expect(str(len(b'PUBLIC_SAMPLE_CONTENT\n')).encode()+b' B</span>' in public_page
+        and b'0.00 MiB' not in public_page,'Guest course renders a useful size for its small public sample')
  _,last_public_material_page,_=request(guest,course_path+'&course_material_page=10000')
  expect(b'Public sample' in last_public_material_page,
         'Out-of-range public material page clamps to the last available page')

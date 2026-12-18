@@ -46,12 +46,13 @@ final class MaterialController extends BaseController
             $revision = CurriculumService::id($data['expected_version_revision'] ?? null);
             $service = $this->app->bootComponent('com_jlms')->getMaterialService();
             if ($operation === 'reuse') {
+                $sourceId = CurriculumService::id($data['id'] ?? null);
                 $service->reuse(
                     $this->app->getIdentity(),
                     $courseId,
                     $versionId,
                     $revision,
-                    CurriculumService::id($data['id'] ?? null),
+                    $sourceId,
                     CurriculumService::id($data['target_lesson_id'] ?? 0, true)
                 );
             } elseif ($operation === 'upload') {
@@ -76,11 +77,12 @@ final class MaterialController extends BaseController
                     $data['preview'] ?? 0
                 );
             } else {
+                $attachmentId = CurriculumService::id($data['id'] ?? null);
                 $service->mutate(
                     $this->app->getIdentity(),
                     $courseId,
                     $versionId,
-                    CurriculumService::id($data['id'] ?? null),
+                    $attachmentId,
                     $revision,
                     $operation,
                     $data
@@ -92,17 +94,51 @@ final class MaterialController extends BaseController
             $windowErrors = ['COM_JLMS_CALENDAR_INVALID', 'COM_JLMS_CALENDAR_RANGE', 'COM_JLMS_CALENDAR_DST'];
             if (
                 $operation === 'upload'
-                && ($error instanceof MaterialUploadLimitExceeded || (
+                && ($error instanceof MaterialUploadLimitExceeded
+                    || ($error instanceof \RuntimeException && $error->getCode() === 422
+                        && $error->getMessage() === 'COM_JLMS_FILE_INVALID') || (
                     $error instanceof \InvalidArgumentException
                     && in_array($error->getMessage(), $windowErrors, true)
                 ))
             ) {
-                // Restore only metadata from availability or component-size rejection after draft checks.
+                // Restore only metadata after a draft upload validation failure.
                 $this->recoverUploadForm($error, $data, $courseId, $versionId, $revision, $lessonId, $replaceId);
+                return;
+            }
+            if (
+                $operation === 'reuse' && isset($sourceId) && $error instanceof \RuntimeException
+                && $error->getCode() === 409 && $error->getMessage() === 'COM_JLMS_MATERIAL_ALREADY_LINKED'
+            ) {
+                $this->setMessage(Text::_($error->getMessage()), 'warning');
+                $this->setRedirect(Route::link(
+                    'administrator',
+                    $this->editorUrl($courseId, $versionId),
+                    false
+                ) . '#jlms-admin-material-' . $sourceId);
+                return;
+            }
+            if (
+                $operation === 'save' && isset($attachmentId) && is_string($data['description'] ?? null)
+                && $error instanceof \RuntimeException && $error->getCode() === 409
+                && $error->getMessage() === 'COM_JLMS_REVISION_CONFLICT'
+            ) {
+                $this->app->setUserState("com_jlms.material.save.$courseId.$versionId", [
+                    'id' => $attachmentId, 'description' => mb_strcut($data['description'], 0, 4096),
+                ]);
+                $url = $this->editorUrl($courseId, $versionId);
+                $this->setMessage(Text::_('COM_JLMS_MATERIAL_SAVE_CONFLICT'), 'warning');
+                $this->setRedirect(Route::link('administrator', $url, false) . '#jlms-material-save-recovery');
                 return;
             }
             $this->failure($error);
         }
+    }
+
+    private function editorUrl(int $courseId, int $versionId): string
+    {
+        return 'index.php?option=com_jlms&view=materials&id=' . $courseId . '&version_id=' . $versionId
+            . '&material_scope=' . max(-1, $this->input->post->getInt('material_scope', 0))
+            . '&page=' . max(0, $this->input->post->getInt('page', 0));
     }
 
     private function recoverUploadForm(
@@ -127,9 +163,7 @@ final class MaterialController extends BaseController
         }
         // Scope the one-use draft input to this course, version and upload or replacement form.
         $this->app->setUserState("com_jlms.material.upload.$courseId.$versionId.$replaceId", $editorValues);
-        $url = 'index.php?option=com_jlms&view=materials&id=' . $courseId . '&version_id=' . $versionId
-            . '&material_scope=' . $this->input->post->getInt('material_scope', 0)
-            . '&page=' . max(0, $this->input->post->getInt('page', 0))
+        $url = $this->editorUrl($courseId, $versionId)
             . ($replaceId > 0 ? '&replace_id=' . $replaceId : '');
         $this->setRedirect(Route::link('administrator', $url, false) . '#jlms-material-upload');
         $this->app->enqueueMessage(Text::_($error->getMessage()) . ' '

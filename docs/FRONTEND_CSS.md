@@ -394,6 +394,8 @@ Il programma è collocato a destra al desktop e sopra il contenuto sui contenito
 Il titolo della lezione bloccata resta visibile ma non è un link; lo stato didattico Da iniziare e il carattere obbligatorio/facoltativo sono distinti. I materiali del corso usano un disclosure nativo, con pagina successiva aperta; i materiali della lezione mantengono le azioni e gli hook autorizzati. L'anteprima mostra la durata solo se realmente presente e usa le stesse regole tipografiche della lezione, senza caricare asset di tracciamento.
 ## Visual-04 — area personale
 
+Il filtro attivo di I miei corsi mantiene `aria-current="page"` e usa `--jlms-color-on-primary` (bianco come fallback) su `--jlms-color-primary`. Il focus da tastiera è evidenziato anche sul filtro attivo; verificare il contrasto se il template personalizza i token.
+
 Le radici `.jlms-learner-overview`, `.jlms-my-courses-view`, `.jlms-my-certificates-view` e `.jlms-preferences-view` usano il contenitore `jlms-learner` e i token condivisi. Il riepilogo usa `data-jlms-summary-count`, `data-jlms-resume-card`, `data-jlms-upcoming` e `data-jlms-recent-certificates`; le righe corso usano `data-jlms-progress-tabs`, `data-jlms-course-thumbnail`, `data-jlms-cover-placeholder`, `data-jlms-course-details` e `data-jlms-course-actions`. Restano disponibili ID, partial e override preesistenti. Attestati: illustrazione SVG neutra, griglia adattiva e azioni dal servizio proprietario. Preferenze: `data-jlms-consent-checkbox`, form e stato semantico; nessuna nuova operazione. CSS opzionale, markup e controlli nativi utilizzabili senza asset decorativi.
 
 ## Quiz — navigazione e revisione

@@ -102,8 +102,9 @@ try:
  expect(form(materials_html,'material.upload')['fields']['jform[lesson_id]']==str(f['l1']),'Materials form selects the clicked lesson')
  lesson_before=state()
  unsaved_field='Uncommitted native lesson value'
- _,failed=request(edit['action'],edit['fields']|{'jform[title]':'','jform[body]':'<p>UNSAVED_BUILDER_BODY</p>',field:unsaved_field})
- expect('UNSAVED_BUILDER_BODY' in failed and form(failed,'lesson.save')['fields']['jform[title]']=='','Validation failure preserves editor input')
+ _,failed=request(edit['action'],edit['fields']|{'jform[title]':'   ','jform[body]':'<p>UNSAVED_BUILDER_BODY</p>',field:unsaved_field})
+ expect('Enter a lesson title of 1 to 255 characters on one line.' in failed, 'Lesson validation names the lesson title, not course settings')
+ expect('UNSAVED_BUILDER_BODY' in failed and not form(failed,'lesson.save')['fields']['jform[title]'].strip(),'Validation failure preserves editor input')
  expect(form(failed,'lesson.save')['fields'].get(field)==unsaved_field,
         'Rejected lesson save retains its native Joomla custom field value')
  expect(state()==lesson_before,'Rejected lesson save leaves the original lesson and programme unchanged')

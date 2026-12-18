@@ -6,7 +6,9 @@ require_once __DIR__ . '/helpers/calendar.functions.php';
 
 
 require dirname(__DIR__) . '/component/administrator/src/Application/CourseSchedule.php';
+require dirname(__DIR__) . '/component/administrator/src/Domain/LessonAvailability.php';
 use Jlms\Component\Jlms\Administrator\Application\CourseSchedule as Schedule;
+use Jlms\Component\Jlms\Administrator\Domain\LessonAvailability;
 $checks = 0;
 
 
@@ -74,6 +76,16 @@ calendarCheck(
     !Schedule::within($start, $end, new DateTimeImmutable($end, new DateTimeZone('UTC'))),
     'End excluded at exact microsecond'
 );
+// Course wall-time inputs must reach PHP before a browser calendar can normalize the local hour.
+$courseForm = simplexml_load_file(dirname(__DIR__) . '/component/administrator/forms/course.xml');
+calendarCheck($courseForm !== false, 'Native course form is readable');
+foreach (array_slice(Schedule::FIELDS, 1) as $name) {
+    $fields = $courseForm->xpath('//fieldset[@name="calendar"]/field[@name="' . $name . '"]');
+    calendarCheck(
+        count($fields) === 1 && (string) $fields[0]['type'] === 'text' && (string) $fields[0]['filter'] === 'raw',
+        'Local date-time input stays verbatim: ' . $name
+    );
+}
 // STA-01: an exclusive UTC end remains closed across the repeated local DST hour.
 $dstEnd = '2027-10-31 00:30:00';
 $afterDst = new DateTimeImmutable('2027-10-31 01:15:00', new DateTimeZone('UTC'));
@@ -83,5 +95,15 @@ foreach (['Europe/Rome', 'America/New_York', 'UTC'] as $zone) {
         'STA-01 DST fallback cannot reopen a closed UTC window'
     );
 }
+calendarCheck(
+    LessonAvailability::displayEffectiveStart('2030-07-15 08:00:00', null, null, 'UTC')
+        === '2030-07-15 08:00:00 +00:00',
+    'Classroom absolute availability identifies UTC'
+);
+calendarCheck(
+    LessonAvailability::displayEffectiveStart('2030-07-15 08:00:00', 1, '2030-07-15 09:00:00', 'Europe/Rome')
+        === '2030-07-16 11:00:00 +02:00',
+    'Classroom enrollment-relative availability uses the course offset and later effective start'
+);
 calendarCheck(Schedule::fromSnapshot('{"_schema":1,"summary":"Legacy"}') === null, 'Old snapshots require no backfill');
 echo json_encode(['calendar_domain_checks' => $checks,'status' => 'passed']) . PHP_EOL;

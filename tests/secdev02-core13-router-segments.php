@@ -343,6 +343,53 @@ namespace {
         throw new \RuntimeException('A dedicated menu displaced an unrelated teacher route');
     }
 
+    // #1937: personal-area cross-links prefer the dedicated My courses menu.
+    $myCoursesAll = (object) [
+        'id' => 35, 'component' => 'com_jlms', 'access' => 2, 'language' => '*',
+        'query' => ['view' => 'mycourses'],
+    ];
+    $myCoursesEnglish = (object) [
+        'id' => 36, 'component' => 'com_jlms', 'access' => 2, 'language' => 'en-GB',
+        'query' => ['view' => 'mycourses'],
+    ];
+    $myCoursesQuery = ['option' => 'com_jlms', 'view' => 'mycourses', 'lang' => 'en'];
+    foreach (['mycertificates', 'preferences', 'dashboard'] as $originView) {
+        $origin = (object) [
+            'id' => 37, 'component' => 'com_jlms', 'access' => 2, 'language' => 'en-GB',
+            'query' => ['view' => $originView],
+        ];
+        $router->menu->active = $origin;
+        $router->menu->available = [35 => $myCoursesAll, 36 => $myCoursesEnglish, 37 => $origin];
+        $router->nativeItemid = 37;
+        if ($originView === 'dashboard') {
+            if (($router->preprocess($myCoursesQuery)['Itemid'] ?? null) !== 37) {
+                throw new \RuntimeException('Dashboard must keep the original menu context');
+            }
+            continue;
+        }
+        foreach ([$myCoursesQuery, $myCoursesQuery + ['Itemid' => 37]] as $input) {
+            $routed = $router->preprocess($input);
+            if (($routed['Itemid'] ?? null) !== 36 || $router->build($routed) !== ['native-build']) {
+                throw new \RuntimeException('Missing dedicated My courses route from ' . $originView);
+            }
+        }
+        if (($router->preprocess($myCoursesQuery + ['Itemid' => 35])['Itemid'] ?? null) !== 35) {
+            throw new \RuntimeException('Explicit My courses menu must be respected');
+        }
+        $myCoursesEnglish->access = 9;
+        if (($router->preprocess($myCoursesQuery)['Itemid'] ?? null) !== 35) {
+            throw new \RuntimeException('Missing accessible all-language fallback from ' . $originView);
+        }
+        $myCoursesEnglish->access = 2;
+        $myCoursesEnglish->language = 'it-IT';
+        unset($router->menu->available[35]);
+        $routed = $router->preprocess($myCoursesQuery);
+        if (($routed['Itemid'] ?? null) !== 37 || $router->build($routed) !== ['mycourses']) {
+            throw new \RuntimeException('Missing origin fallback from ' . $originView);
+        }
+        $myCoursesEnglish->language = 'en-GB';
+    }
+
     // A homepage or external menu must not win when an eligible JD Learn menu exists.
     $router->menu->active = (object) [
         'id' => 1, 'component' => 'com_content', 'access' => 1,
