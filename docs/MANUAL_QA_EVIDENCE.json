@@ -23254,6 +23254,62 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT20.md#archivio-corso-e-storico-di-due-stati-diversi",
       "evidence_note": "Catalogo non mostra il corso; E19/E20 100% ed E21 0% conservate; accesso aula non disponibile, controllo altro corso valido."
+    },
+    {
+      "id": "QA-07469-DEC18-KX-CLEAN-INSTALL",
+      "requirement_ids": [
+        "CORE-22",
+        "JOO-01"
+      ],
+      "title": "Installazione ZIP pulita e accesso dal menu Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT01.md#installazione-pulita",
+      "evidence_note": "Installazione Joomla riuscita; dashboard aperta, categoria sintetica selezionata e corso salvato. Nessun feed o aggiornamento."
+    },
+    {
+      "id": "QA-07469-DEC18-KX-REVIEW-RESTORE",
+      "requirement_ids": [
+        "AUT-02",
+        "CORE-15"
+      ],
+      "title": "Giro completo revisione, pubblicazione, archiviazione e ripristino",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT01.md#revisione-e-pubblicazione",
+      "evidence_note": "Draft → In review con programma bloccato → Draft → Published → Archived → Published. Stessa V1 e lezione; solo ruolo amministratore."
+    },
+    {
+      "id": "QA-07469-DEC18-KX-TRANSITION-LOG",
+      "requirement_ids": [
+        "CORE-17"
+      ],
+      "title": "Cinque azioni del ciclo editoriale nel registro Joomla",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT01.md#registro-azioni",
+      "evidence_note": "Una riga per ciascuna azione review/return/publish/archive/restore, attore amministratore, corso #1 e versione 1."
     }
   ]
 }
