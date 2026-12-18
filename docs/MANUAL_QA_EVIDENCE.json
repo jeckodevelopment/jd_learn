@@ -23819,6 +23819,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT08.md#percorsi-inglese-e-italiano",
       "evidence_note": "Un corso presentato con il plurale nelle due viste, issue #2074."
+    },
+    {
+      "id": "KX-LCM05-BILINGUAL-047-069-UPGRADE",
+      "requirement_ids": [
+        "LCM-05"
+      ],
+      "title": "Upgrade Joomla nativo 0.74.47→0.74.69 con percorsi bilingui e storico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT09.md#aggiornamento-reale-su-copia-locale",
+      "evidence_note": "Laboratorio Joomla locale separato: snapshot IT/EN, ordine, iscrizione, 100% e 12+12 registri identici; non confronto dei byte PDF."
+    },
+    {
+      "id": "KX-VID08-MIGRATE-ONLY-COMPLETION",
+      "requirement_ids": [
+        "VID-08"
+      ],
+      "title": "Migrazione esplicita senza copertura del video precedente",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT09.md#migrazione-esplicita-del-video",
+      "evidence_note": "Anteprima predefinita zero, equivalenza esplicita dopo refresh, esito registro/frontend coerente e storico invariato."
+    },
+    {
+      "id": "KX-UI11-MANUAL-VIDEO-AFTER-COMPLETION",
+      "requirement_ids": [
+        "UI-11"
+      ],
+      "title": "Comando manuale riproposto sul video completato",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT09.md#pulsante-dopo-completamento",
+      "evidence_note": "Due discenti, stessa V3; solo difetto UI osservato. Issue #2076."
     }
   ]
 }
