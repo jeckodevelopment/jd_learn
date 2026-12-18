@@ -21837,6 +21837,99 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT01.md#frontend-con-due-template",
       "evidence_note": "Tre viste con H1 e asset versionati; nel tema essenziale, ID di aula stabili, programma da tastiera, focus e progresso 100% conservati. Solo desktop."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-LESSON-FIELD-SNAPSHOTS",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Campo lezione Joomla in tre snapshot e due livelli",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT02.md#campo-lezione-e-snapshot",
+      "evidence_note": "V1 non acquisisce il campo, V2 rimane visibile al proprio iscritto, V3 con livello Special resta leggibile ma non mostra quel campo al Registered."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-TEXT-SAVE-ENTITY",
+      "requirement_ids": [
+        "CORE-10",
+        "CORE-20"
+      ],
+      "title": "Entità HTML mostrate nel testo riaperto in una bozza",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT02.md#testo-nelleditor",
+      "evidence_note": "Salvataggio riuscito, ma il campo Text nella bozza V4 riapre con entità letterali invece dei caratteri. #2034."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-PATHWAY-REORDER",
+      "requirement_ids": [
+        "LCM-05",
+        "CORE-20"
+      ],
+      "title": "Riordino percorso senza alterare progresso o iscrizioni",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT02.md#percorso-e-validazione",
+      "evidence_note": "Il percorso mostra 50% e Not enrolled sulle rispettive tappe; il riordino conserva gli stati. Il duplicato viene rifiutato mantenendo input e pubblicato."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-PATHWAY-DUPLICATE-MESSAGE",
+      "requirement_ids": [
+        "CORE-20"
+      ],
+      "title": "Il messaggio del percorso non identifica la selezione duplicata",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT02.md#percorso-e-validazione",
+      "evidence_note": "Scelta duplicata respinta senza mutazioni; l’errore non indica il corso duplicato. #2035."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-FINDER-ARCHIVE",
+      "requirement_ids": [
+        "CORE-14",
+        "LCM-05"
+      ],
+      "title": "Ritiro e ripristino in Smart Search con accessi e categoria",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT02.md#ritiro-da-smart-search",
+      "evidence_note": "Smart Search reale del clone: titolo escluso e riammesso dopo archiviazione/ripristino e sospensione/ripubblicazione categoria, escluso con accesso Registered."
     }
   ]
 }
