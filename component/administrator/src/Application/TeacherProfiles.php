@@ -12,6 +12,25 @@ use Joomla\Database\ParameterType;
 /** Public profile projection. Linked native accounts never confer rights or expose email. */
 final class TeacherProfiles
 {
+    /** Return a public HTTP(S) URL, or null when the editor must reject it. */
+    public static function website(string $website): ?string
+    {
+        $website = trim($website);
+        if ($website === '') {
+            return '';
+        }
+        if (
+            strlen($website) > 2048 || filter_var($website, FILTER_VALIDATE_URL) === false
+            || !in_array(strtolower((string) parse_url($website, PHP_URL_SCHEME)), ['http', 'https'], true)
+            || parse_url($website, PHP_URL_USER) !== null || parse_url($website, PHP_URL_PASS) !== null
+            || EditorialLinkSafety::containsSensitiveParameters($website)
+            || preg_match('/[\x00-\x20\x7f]/', $website)
+        ) {
+            return null;
+        }
+        return $website;
+    }
+
     public static function canEdit(User $actor, object $profile): bool
     {
         // A Joomla session identity can outlive account blocking or group changes.

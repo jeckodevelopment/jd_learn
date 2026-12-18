@@ -75,7 +75,7 @@ final class LessonAvailability
         string $timezone,
     ): string {
         $start = self::effectiveStart($publishUp, $releaseAfterDays, $startedAt);
-        return $start ? CourseSchedule::display($start->format("Y-m-d H:i:s"), $timezone) : "";
+        return $start ? CourseSchedule::display($start->format("Y-m-d H:i:s"), $timezone, true) : "";
     }
 
     public static function validReleaseDays(mixed $days): bool
