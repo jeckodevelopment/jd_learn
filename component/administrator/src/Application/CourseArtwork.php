@@ -9,6 +9,40 @@ use Joomla\CMS\Helper\MediaHelper;
 /** Public promotional images only; never accepts protected storage or remote URLs. */
 final class CourseArtwork
 {
+    /** Project only the artwork fields, never the full course settings, into public card queries. */
+    public const CATALOG_SELECT = "CASE WHEN JSON_VALID(c.params_json) THEN JSON_OBJECT("
+        . "'schema', JSON_EXTRACT(c.params_json, '$.presentation._schema'), "
+        . "'image', JSON_EXTRACT(c.params_json, '$.presentation.image'), "
+        . "'alt', JSON_EXTRACT(c.params_json, '$.presentation.image_alt'), "
+        . "'decorative', JSON_EXTRACT(c.params_json, '$.presentation.image_decorative')) "
+        . "ELSE NULL END AS catalog_artwork_json";
+
+    /** @return array{image:string,alt:string} */
+    public static function fromCatalog(?string $json): array
+    {
+        $data = json_decode($json ?? '', true);
+        $empty = ['image' => '', 'alt' => ''];
+        if (
+            ($data['schema'] ?? null) !== 1 || !is_string($data['image'] ?? null)
+            || !is_string($data['alt'] ?? null) || !is_bool($data['decorative'] ?? null)
+        ) {
+            return $empty;
+        }
+        try {
+            $image = self::path($data['image']);
+        } catch (\InvalidArgumentException $error) {
+            return $empty;
+        }
+        $alt = $data['decorative'] ? '' : trim($data['alt']);
+        if (
+            $image === '' || (!$data['decorative'] && $alt === '') || mb_strlen($alt, 'UTF-8') > 500
+            || preg_match('/[\x00-\x1f\x7f]/', $alt)
+        ) {
+            return $empty;
+        }
+        return ['image' => $image, 'alt' => $alt];
+    }
+
     public static function path(string $value): string
     {
         if ($value === '') {

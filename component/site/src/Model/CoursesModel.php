@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Site\Model;
 
 use Joomla\CMS\Factory;
+use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 use Joomla\CMS\MVC\Model\ListModel;
 use Jlms\Component\Jlms\Site\Helper\CatalogOptions;
 use Jlms\Component\Jlms\Site\Helper\CatalogSearch;
@@ -80,6 +81,8 @@ class CoursesModel extends ListModel
         );
         // Only public presentation fields from the published course version.
         $query->select('v.presentation_json AS catalog_presentation_json');
+        // Artwork is current editorial data, independent of the frozen duration and teachers.
+        $query->select(CourseArtwork::CATALOG_SELECT);
         $categoryChoice = (int) $this->getState('filter.category_choice');
         if ($categoryChoice > 0) {
             if (!isset($this->getCategories()[$categoryChoice])) {

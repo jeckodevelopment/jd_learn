@@ -507,6 +507,20 @@ learningDenied(
     403,
     "suspended course delivery blocks an existing enrollment",
 );
+$admissionCounts = static function () use ($db): array {
+    return array_map(
+        static fn (string $table): int => (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_' . $table)->loadResult(),
+        ['subjects', 'enrollments', 'mail_queue']
+    );
+};
+$beforePausedStart = $admissionCounts();
+learningDenied(
+    fn() => $learning->start($other, "en-GB", $course, bin2hex(random_bytes(16))),
+    403,
+    "automatic enrollment cannot start when delivery is suspended despite open admissions",
+);
+learningExpect($admissionCounts() === $beforePausedStart, "suspended start has no subject, enrollment or outbox write");
+
 fixtureUpdate("jlms_courses", (object) ["id" => $course, "delivery_enabled" => 1]);
 learningExpect(
     $learning->classroom($student, "en-GB", $enrollment)["percent"] === 0,
@@ -594,7 +608,7 @@ learningExpect(
     $scheduled["lesson"]->schedule_blocked &&
         $scheduled["lesson"]->schedule_state === "upcoming" &&
         $scheduled["lesson"]->body === "" &&
-        $scheduled["lesson"]->schedule_available_at !== "",
+        preg_match('/ [+-]\d{2}:\d{2}$/D', $scheduled["lesson"]->schedule_available_at) === 1,
     "future required lesson displays its release time without exposing content",
 );
 learningDenied(
@@ -627,7 +641,8 @@ fixtureUpdate(
 );
 $relative = $learning->classroom($student, "en-GB", $enrollment, $lessons[2]);
 learningExpect(
-    $relative["lesson"]->schedule_state === "upcoming" && $relative["lesson"]->schedule_available_at !== "",
+    $relative["lesson"]->schedule_state === "upcoming" &&
+        preg_match('/ [+-]\d{2}:\d{2}$/D', $relative["lesson"]->schedule_available_at) === 1,
     "relative lesson shows its course-local release time",
 );
 learningDenied(

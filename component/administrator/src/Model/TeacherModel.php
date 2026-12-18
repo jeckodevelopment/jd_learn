@@ -10,6 +10,7 @@ use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\User\User;
 use Joomla\Database\ParameterType;
 use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
+use Jlms\Component\Jlms\Administrator\Application\TeacherProfiles;
 
 class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\VersionableModelInterface
 {
@@ -205,17 +206,9 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
             if ($params['image_decorative']) {
                 $params['image_alt'] = '';
             }
-            $website = trim($params['website'] ?? '');
-            if (
-                strlen($website) > 2048 || ($website !== '' && (!filter_var($website, FILTER_VALIDATE_URL)
-                || !in_array(strtolower((string) parse_url($website, PHP_URL_SCHEME)), ['http', 'https'], true)
-                || parse_url($website, PHP_URL_USER) !== null || parse_url($website, PHP_URL_PASS) !== null
-                || \Jlms\Component\Jlms\Administrator\Application\EditorialLinkSafety::containsSensitiveParameters(
-                    $website
-                )
-                || preg_match('/[\x00-\x20\x7f]/', $website)))
-            ) {
-                throw new \InvalidArgumentException('COM_JLMS_TEACHER_INVALID');
+            $website = TeacherProfiles::website($params['website'] ?? '');
+            if ($website === null) {
+                throw new \InvalidArgumentException('COM_JLMS_TEACHER_WEBSITE_INVALID');
             }
             $params['website'] = $website;
             $data['params_json'] = json_encode($params, JSON_THROW_ON_ERROR);
@@ -294,6 +287,7 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
                 'JERROR_LAYOUT_PAGE_NOT_FOUND',
                 'COM_JLMS_TEACHER_REVISION_CONFLICT',
                 'COM_JLMS_TEACHER_INVALID',
+                'COM_JLMS_TEACHER_WEBSITE_INVALID',
                 'COM_JLMS_COURSE_IMAGE_INVALID',
                 'COM_JLMS_COURSE_IMAGE_ALT_REQUIRED',
                 'COM_JLMS_INVALID_INPUT'

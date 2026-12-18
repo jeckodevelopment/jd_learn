@@ -103,6 +103,11 @@ final class HtmlView extends BaseHtmlView
         $this->scheduleTimezone = $this->item['schedule_timezone'];
         $this->dateValues = ['publish_up' => $data['publish_up'], 'publish_down' => $data['publish_down']];
         $this->form->bind($data);
+        if ($this->item['version']->status === 'draft') {
+            $assets = $this->getDocument()->getWebAssetManager();
+            $assets->getRegistry()->addExtensionRegistryFile('com_jlms');
+            $assets->useScript('com_jlms.authoringAccessibility');
+        }
         ToolbarHelper::title(Text::_('COM_JLMS_MATERIALS'), 'file');
         ToolbarHelper::help('materials', true);
         parent::display($tpl);

@@ -467,7 +467,8 @@
         "jlms-teacher-courses-search",
         "jlms-teacher-fields",
         "jlms-teacher-presentation",
-        "jlms-teacher-profile"
+        "jlms-teacher-profile",
+        "jlms-teacher-website"
       ],
       "static_classes": [
         "jlms-button",

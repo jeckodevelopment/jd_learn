@@ -56,7 +56,8 @@ final class CourseCommunicationService
         string $subject,
         string $body,
         array $enrollmentIds,
-        array $template = []
+        array $template = [],
+        string $sampleName = 'Destinatario di esempio'
     ): array {
         $this->authorized($identity, $courseId);
         $subject = trim($subject);
@@ -84,7 +85,7 @@ final class CourseCommunicationService
         }
         sort($ids);
         $course = $this->editor($identity, $courseId)['course'];
-        [$snapshot, $rendered] = $this->renderDraft((string) $course->title, $subject, $body, $template);
+        [$snapshot, $rendered] = $this->renderDraft((string) $course->title, $subject, $body, $template, $sampleName);
         $hash = hash('sha256', json_encode([
             $courseId,
             $subject,
@@ -108,9 +109,14 @@ final class CourseCommunicationService
         return $this->renderDraft((string) $course->title, trim($subject), trim($body), $template)[0];
     }
 
-    private function renderDraft(string $courseTitle, string $subject, string $body, array $template): array
-    {
-        $data = $this->templateData('Destinatario di esempio', $courseTitle, $subject, $body);
+    private function renderDraft(
+        string $courseTitle,
+        string $subject,
+        string $body,
+        array $template,
+        string $sampleName = 'Destinatario di esempio'
+    ): array {
+        $data = $this->templateData($sampleName, $courseTitle, $subject, $body);
         $snapshot = CourseMessageTemplate::validate(
             $template !== [] ? $template : CourseMessageTemplate::forComposition('*'),
             $data

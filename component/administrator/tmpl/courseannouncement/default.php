@@ -15,7 +15,9 @@ $courseId = (int) $this->preview['course_id'];
      ->preview['course_title'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></h1>
  <?php if (empty($this->preview['eligible'])) : ?>
   <div class="alert alert-warning"
-    role="status"><?= Text::_('COM_JLMS_COURSE_ANNOUNCEMENT_PREVIEW_NOT_ELIGIBLE') ?></div>
+    role="status"><?= Text::_(!empty($this->preview['restricted_content'])
+        ? 'COM_JLMS_COURSE_ANNOUNCEMENT_PREVIEW_RESTRICTED_CONTENT'
+        : 'COM_JLMS_COURSE_ANNOUNCEMENT_PREVIEW_NOT_ELIGIBLE') ?></div>
  <?php else : ?>
   <p><?= Text::_('COM_JLMS_COURSE_ANNOUNCEMENT_PREVIEW_HELP') ?></p>
   <div class="alert alert-info" role="status"><?=

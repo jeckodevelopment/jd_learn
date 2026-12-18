@@ -10,6 +10,7 @@ use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\CourseSchedule;
 use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
+use Jlms\Component\Jlms\Site\Helper\MaterialSize;
 $course = $this->item['course'];
 $presentation = $this->item['presentation'] ?? [];
 $fieldOutput = [];
@@ -36,13 +37,22 @@ $accessLabel = $this->hasContentAccess
 $editorialReviewClosed = !empty($this->enrollmentState['completed'])
     && !CourseSchedule::within(null, $this->item['calendar']['ends_at'] ?? null);
 $isEnrollmentSuspended = ($this->enrollmentState['access'] ?? null) === 'suspended';
+$isEnrollmentCancelled = ($this->enrollmentState['enrollment_status'] ?? null) === 'cancelled';
+$unavailableEnrollmentLabel = match (true) {
+    $isEnrollmentCancelled => 'COM_JLMS_COURSE_ENROLLMENT_CANCELLED',
+    $isEnrollmentSuspended => 'COM_JLMS_COURSE_ENROLLMENT_SUSPENDED',
+    default => 'COM_JLMS_COURSE_EXISTING_UNAVAILABLE',
+};
 $hasResumeAccess = $this->enrollmentState !== null
     && $this->enrollmentState['access'] === 'available'
     && (int) $course->delivery_enabled === 1;
 $canResume = $hasResumeAccess && !$editorialReviewClosed;
 $canAdmit = (int) $course->admissions_open === 1;
-$canAutoStart = $this->hasContentAccess && $this->canStartWindow && $canAdmit
+$autoStartEligible = $this->hasContentAccess && $this->canStartWindow && $canAdmit
     && $course->enrollment_mode === 'auto';
+$deliveryEnabled = (int) $course->delivery_enabled === 1;
+$canAutoStart = $autoStartEligible && $deliveryEnabled;
+$autoStartPaused = $autoStartEligible && !$deliveryEnabled;
 $canRequestApproval = $this->hasContentAccess && $this->canStartWindow && $canAdmit
     && $course->enrollment_mode === 'approval' && $this->approvalStatus === null;
 $isWindowClosed = $this->hasContentAccess && !$this->canStartWindow;
@@ -181,7 +191,7 @@ if ($teacherImage !== '') : ?>
     ?>"><?= Text::_('COM_JLMS_TEACHER_MESSAGE_LEARNERS') ?></a></p>
  <?php endif; ?>
  <aside id="jlms-course-access" class="jlms-course-access">
- <?php if (!$isEnrollmentSuspended) : ?>
+ <?php if (!$isEnrollmentSuspended && !$isEnrollmentCancelled) : ?>
  <p><?= $accessText ?></p>
  <?php endif; ?>
                                                               <?php if ($this->isGuest) : ?>
@@ -195,9 +205,7 @@ if ($teacherImage !== '') : ?>
 <p id="jlms-course-window-closed"><?= Text::_('COM_JLMS_CALENDAR_CLOSED') ?></p>
                                                                   <?php else :
                                                                         ?>
-<p id="jlms-course-existing-unavailable"><?= Text::_($isEnrollmentSuspended
-    ? 'COM_JLMS_COURSE_ENROLLMENT_SUSPENDED'
-    : 'COM_JLMS_COURSE_EXISTING_UNAVAILABLE') ?></p><?php
+<p id="jlms-course-existing-unavailable"><?= Text::_($unavailableEnrollmentLabel) ?></p><?php
                                                                   endif; ?>
                                                               <?php elseif ($this->pendingApproval) : ?>
   <p id="jlms-course-approval-pending"><?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
@@ -226,6 +234,8 @@ if ($teacherImage !== '') : ?>
    <button type="submit" class="btn btn-primary"><?= Text::_('COM_JLMS_ENROLLMENT_REQUEST_SUBMIT') ?></button>
   </form>
   <p><?= Text::_('COM_JLMS_ENROLLMENT_REQUEST_EXPLANATION') ?></p>
+                                                              <?php elseif ($autoStartPaused) : ?>
+  <p><?= Text::_('COM_JLMS_COURSE_DELIVERY_SUSPENDED') ?></p>
                                                               <?php elseif ($this->hasContentAccess && !$canAdmit) : ?>
   <p id="jlms-course-admissions-closed"><?= Text::_('COM_JLMS_COURSE_ADMISSIONS_CLOSED') ?></p>
                                                               <?php elseif ($isWindowClosed) :
@@ -330,7 +340,7 @@ if ($teacherImage !== '') : ?>
   <span class="jlms-material__meta"><?=
       $this->escape($material->original_name) ?> · <?=
       $this->escape($material->mime_type) ?> · <?=
-      number_format((int) $material->byte_size / 1048576, 2) ?> MiB</span>
+      $this->escape(MaterialSize::format((int) $material->byte_size)) ?></span>
   <a class="jlms-material__action" href="<?= $materialPreviewUrl ?>"><?= $materialActionLabel ?></a>
  </li>
                                 <?php endforeach; ?></ul>

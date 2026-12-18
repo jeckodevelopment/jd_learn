@@ -58,7 +58,7 @@ final class MailSchedulerSetup
         $model = $component->getMVCFactory()->createModel('Task', 'Administrator', ['ignore_request' => true]);
         if (
             !$model->save([
-            'title' => 'JD Learn: invia email in coda',
+            'title' => 'JD Learn: Email',
             'type' => self::TASK_TYPE,
             'state' => 0,
             'execution_rules' => [
