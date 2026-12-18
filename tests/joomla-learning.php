@@ -507,6 +507,20 @@ learningDenied(
     403,
     "suspended course delivery blocks an existing enrollment",
 );
+$admissionCounts = static function () use ($db): array {
+    return array_map(
+        static fn (string $table): int => (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_' . $table)->loadResult(),
+        ['subjects', 'enrollments', 'mail_queue']
+    );
+};
+$beforePausedStart = $admissionCounts();
+learningDenied(
+    fn() => $learning->start($other, "en-GB", $course, bin2hex(random_bytes(16))),
+    403,
+    "automatic enrollment cannot start when delivery is suspended despite open admissions",
+);
+learningExpect($admissionCounts() === $beforePausedStart, "suspended start has no subject, enrollment or outbox write");
+
 fixtureUpdate("jlms_courses", (object) ["id" => $course, "delivery_enabled" => 1]);
 learningExpect(
     $learning->classroom($student, "en-GB", $enrollment)["percent"] === 0,

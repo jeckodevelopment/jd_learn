@@ -1,5 +1,7 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Con erogazione sospesa, l’azione unica di iscrizione automatica e avvio non è proposta e un modulo già aperto torna alla scheda senza creare l’iscrizione (#1903).
+
 - Il programma chiede conferma prima di cambiare lezione o aprire il riordino con modifiche non salvate; un titolo non valido mostra un avviso riferito alla lezione (#1896, #1893).
 
 - Il calendario del corso valida l’ora locale digitata nel fuso selezionato, senza adattarla in silenzio al cambio dell’ora (#1906).
