@@ -15,3 +15,7 @@ Solo su corso sintetico, assegnato un livello di visualizzazione temporaneo cont
 ## Guida discente: catalogo, aula e storico
 
 Sul candidato appena installato, link della categoria dal catalogo con il solo corso visibile, iscrizione e avvio nativi, salvataggio e reload della prova con risposte e scadenza identiche. Terminata V1, la voce nativa Registered My courses mostrava Completed e 100%. Review da tastiera con Invio riapriva il corso, e Open quiz mostrava entrambi gli esiti senza un nuovo tentativo. Riscontro supplementare S1/S2, non la procedura DOC-P5 con utenti indipendenti, italiano o cattura completa.
+
+## Metadati e ordine degli allegati
+
+Sulla sola V2 in bozza, due allegati sintetici TXT nel contesto corso, 51 e 60 B, text/plain, Ready, Private, entrambi Published in ordine 0/1. Rinominato il secondo, impostato Unpublished e ordine 0, e spostato il primo a ordine 5. Una ricarica indipendente ha mostrato il secondo prima, ordine 0 Unpublished, e il primo dopo, ordine 5 Published; nomi file, MIME, misure e ID immutati. Ripristinati e verificati i titoli, ordine 0/1 e Published per entrambi, con gli stessi metadati. V2 è rimasta in bozza e il discente V1 non è stato modificato. Consegna PHP disabilitata; nessuna inferenza su scanner o consegna.
