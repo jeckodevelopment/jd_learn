@@ -19964,6 +19964,43 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_TEACHER_FIELDS_PROFILE_AND_INTERVALS.md#policy-video-legacy-e-provider-non-disponibile",
       "evidence_note": "Blocked e Explicit load legacy: messaggio di blocco, nessun accredito; Show player con plugin disabilitato: messaggio indisponibile, nessun iframe o Mark e 0%."
+    },
+    {
+      "id": "QA-07469-DEC18-CURRICULUM-POINTER-WITH-CLEAN-AND-DIRTY-DRAFT",
+      "requirement_ids": [
+        "CORE-20",
+        "SCR-13"
+      ],
+      "title": "Riordino con puntatore e protezione della bozza in modifica",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_CURRICULUM_POINTER_AND_DELEGATED_AUTHOR.md#riordino-con-puntatore",
+      "evidence_note": "B/A persistito dopo reload, poi A/B ripristinato. In edit i grip non appaiono e l’input resta; Cancel confermato ripristina i grip senza modifiche persistenti."
+    },
+    {
+      "id": "QA-07469-DEC18-TEACHER-HELP-D2-DELEGATED-AUTHOR",
+      "requirement_ids": [
+        "DOC-03"
+      ],
+      "title": "Guida docente D2: autore delegato e discente V1",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_CURRICULUM_POINTER_AND_DELEGATED_AUTHOR.md#guida-d2-autore-delegato-e-discente-v1",
+      "evidence_note": "L’autore delegato crea/pubblica V1 e salva V2 solo come bozza. Altro discente iscritto realmente a V1 con lezione originale e 0%. In pubblicazione amministrativa V2 il catalogo cambia titolo ma l’unica iscrizione resta V1 Active 0%."
     }
   ]
 }
