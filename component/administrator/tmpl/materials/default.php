@@ -112,7 +112,15 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
         <?php if ($editable) : ?>
   <a class="btn btn-secondary" href="<?= $link($base . '&page=' . (int) $item['files']['page'] . '&replace_id='
       . (int) $file->id) ?>#jlms-material-upload"><?= Text::_('COM_JLMS_REPLACE_MATERIAL') ?></a>
+            <?php if (($item['save_recovery']['id'] ?? 0) === (int) $file->id) : ?>
+  <div id="jlms-material-save-recovery" class="alert alert-warning">
+   <label><?= Text::_('COM_JLMS_MATERIAL_RECOVER_DESCRIPTION') ?><textarea readonly rows="4"><?=
+        $this->escape($item['save_recovery']['description']) ?></textarea></label>
+  </div>
+            <?php endif; ?>
   <form method="post" class="jlms-material-edit" action="<?= $link('index.php?option=com_jlms') ?>">
+   <input type="hidden" name="material_scope" value="<?= (int) $this->selectedScope ?>">
+   <input type="hidden" name="page" value="<?= (int) $item['files']['page'] ?>">
             <?php $hidden($scope + ['id' => $file->id]); ?><input type="hidden" name="task" value="material.save">
    <label><?= Text::_('JGLOBAL_TITLE') ?><input type="text" name="jform[title]" value="<?= $this->escape($file
        ->title) ?>" maxlength="255" required></label>
