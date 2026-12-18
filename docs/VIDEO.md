@@ -203,3 +203,5 @@ PVD-04/05/06 — PR #1336: riconciliazione degli 11 criteri software, incluse au
 ## SECDEV-05 — confine API Stream
 
 Il componente normalizza gli URL Cloudflare Stream riconosciuti durante l'authoring. La richiesta API autenticata accetta esclusivamente l'identificativo video canonico di 32 caratteri esadecimali minuscoli; riferimenti runtime non canonici vengono rifiutati prima della risoluzione delle credenziali e del trasporto. Nessun URL remoto arbitrario o ripiego pubblico. I test negativi in `tests/cloudflare.php` verificano il confine senza contattare servizi reali; il collaudo operativo resta separato.
+
+Il provider Vimeo ricade sulla velocità normale se il tentativo di rilevare le velocità disponibili viene rifiutato. Il rifiuto della velocità non sostituisce gli errori effettivi di riproduzione o privacy. Riscontro simulato, non una conclusione sull’ambiente del #1898.

@@ -42,7 +42,15 @@ export async function create(container, descriptor, emit, signal) {
   for (const event of ['play', 'pause', 'ended', 'seeking', 'seeked', 'bufferstart', 'bufferend', 'playbackratechange', 'error']) {
     const handler = data => {
       if (event === 'playbackratechange' && probingRate) return;
-      if (event === 'error') { emit('error', mapVimeoError(data)); return; }
+      if (event === 'error') {
+        const detail = data?.data ?? data;
+        const reason = mapVimeoError(data);
+        // The SDK also reports method rejections on the global event channel.
+        // The optional rate probe/selection already handles its rejected promise.
+        if (detail?.method === 'setPlaybackRate' && reason === 'vimeo_playback') return;
+        emit('error', reason);
+        return;
+      }
       emit(({bufferstart: 'buffering', bufferend: 'position', playbackratechange: 'ratechange'})[event] || event);
     };
     handlers.set(event, handler); player.on(event, handler);
