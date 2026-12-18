@@ -21446,6 +21446,81 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_FIRST_CONSULTATION.md#due-sorgenti-in-due-schede-dello-stesso-discente",
       "evidence_note": "Una nuova V11 resta 0%, riprende a 9–10 s; V10 resta a circa 4 s/40%, attività distinte. Stessa sessione, non MP4."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-LEARNER-FRONTEND-LOCALE-IT-EN",
+      "requirement_ids": [
+        "CORE-06",
+        "CORE-02",
+        "AUT-05"
+      ],
+      "title": "Preferenza Joomla frontend IT e ritorno EN",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_LEARNER_FRONTEND_LOCALE.md#italiano-e-inglese-nello-stesso-account",
+      "evidence_note": "Lingua account IT e poi default EN verificata con nuovo login, quattro aree senza chiavi raw e progressi preservati. Non traduzione dei corsi."
+    },
+    {
+      "id": "QA-07469-DEC18-IT-CONSULTATION-IN-PROGRESS-LABEL",
+      "requirement_ids": [
+        "CORE-20"
+      ],
+      "title": "Ricollaudo italiano dello stato di consultazione",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_LEARNER_FRONTEND_LOCALE.md#etichette-della-consultazione-in-italiano",
+      "evidence_note": "In corso, Progresso non previsto e Riprendi coesistono senza barra o nuovo credito. #2024."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-DELEGATED-AUTHOR-EDIT-NO-PUBLISH",
+      "requirement_ids": [
+        "CORE-04",
+        "ACL-DET-01"
+      ],
+      "title": "Autore delegato salva solo la bozza, senza pubblicare",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_LEARNER_FRONTEND_LOCALE.md#autore-delegato-senza-pubblicazione-o-configurazione",
+      "evidence_note": "Edit consentito, stato e transizione negati; V2 salva e ripristina testo lasciando V1 pubblicata, no azioni Publish."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-DELEGATED-AUTHOR-OPTIONS-DENIED",
+      "requirement_ids": [
+        "ACL-DET-02"
+      ],
+      "title": "Autore delegato senza opzioni componente o provider",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_LEARNER_FRONTEND_LOCALE.md#autore-delegato-senza-pubblicazione-o-configurazione",
+      "evidence_note": "Editor normale senza credenziali; Options e plugin editor rifiutano l’utente ordinario. Nessuna deduzione su log o ciclo segreti."
     }
   ]
 }
