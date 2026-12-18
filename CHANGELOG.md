@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Se cambiano i dati dell’iscrizione, si ricalcola l’anteprima di sospensione o riattivazione e si richiede una nuova conferma (#1899).
 - I controlli delle righe ripetibili in Quiz e Percorsi puntano alla descrizione localizzata della loro colonna, anche dopo l’aggiunta di una riga (#1872).
 - In aula i campi didattici vuoti non mostrano più una riga senza valore (#1875).
 
