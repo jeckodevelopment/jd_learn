@@ -23036,6 +23036,106 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT17.md#titoli-separati-per-categorie-e-percorsi",
       "evidence_note": "Browser Page Title ignorato nelle due viste; Hide non nasconde il Page Heading personalizzato nelle categorie; #2030."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-EDITOR-TRANSCRIPTS",
+      "requirement_ids": [
+        "DOC-06",
+        "ACC-01",
+        "UI-27"
+      ],
+      "title": "Editor semplice delle trascrizioni audio e video",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT18.md#trascrizioni-nelleditor-amministrativo",
+      "evidence_note": "Textarea visibile ma aria-hidden e senza nome nello snapshot; area contenuto positiva; #2016."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-CERT-REBUILD-NEW-TEMPLATE",
+      "requirement_ids": [
+        "CERT-03",
+        "CERT-08",
+        "EDGE-14"
+      ],
+      "title": "Modello globale modificato, PDF storico rigenerato identico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT18.md#modello-nuovo-senza-cambiare-un-attestato-storico",
+      "evidence_note": "Una sola rigenerazione esplicita, job 3 1/1, stessa data, codice e SHA, configurazione ripristinata."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-PATH-ARCHIVE-HISTORY",
+      "requirement_ids": [
+        "LCM-05",
+        "CAT-04",
+        "CERT-05"
+      ],
+      "title": "Archiviazione e ripubblicazione percorso preservano storico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT18.md#percorso-archiviato-con-storico-indipendente",
+      "evidence_note": "404 pubblico e registrato finché archiviato; attestato conservato, ordine e 100% dopo ripristino."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-REINSTALL-POPULATED",
+      "requirement_ids": [
+        "SECDEV-08",
+        "REL-02",
+        "DOC-04"
+      ],
+      "title": "Reinstallazione in-place con corsi, quiz, materiali e attestati",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT18.md#reinstallazione-sulla-base-popolata",
+      "evidence_note": "Stesso candidato: corsi e attestati invariati, quiz scaduto, PDF e percorsi identici; nessun upgrade reale."
+    },
+    {
+      "id": "QA-07469-DEC18-YYD-MY-LEARNING-START-SUSPENSION",
+      "requirement_ids": [
+        "UI-13",
+        "SCR-05",
+        "ISC-07"
+      ],
+      "title": "My learning distingue avvio, percentuale e disponibilità",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT18.md#area-personale-con-due-stati-allo-zero-per-cento",
+      "evidence_note": "3/1→4/0 allo 0%; suggerimento filtra il sospeso, torna dopo riattivazione; logout al catalogo, nessun invio."
     }
   ]
 }
