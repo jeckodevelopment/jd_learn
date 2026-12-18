@@ -19110,6 +19110,119 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_VIMEO_AND_CONSULTATION.md#prima-pubblicazione-in-sola-consultazione",
       "evidence_note": "V1 pubblicata con un modulo e due testi facoltativi senza prerequisiti; Registered legge entrambi senza progresso né comando di completamento. #1763 non riprodotta."
+    },
+    {
+      "id": "QA-07469-DEC18-PUBLIC-VIMEO-REPLACEMENT",
+      "requirement_ids": [
+        "VID-02",
+        "PVD-02"
+      ],
+      "title": "Vimeo pubblico: pausa, ripresa e completamento",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_PUBLIC_VIMEO_AUDIO_AND_RESTORE.md#secondo-campione-pubblico-vimeo",
+      "evidence_note": "Big Buck Bunny: durata automatica 597 s, pausa 21,38 s, ripresa dopo reload, Completed e 100% persistente."
+    },
+    {
+      "id": "QA-07469-DEC18-VIMEO-ORIGINAL-FULL-REFERENCE",
+      "requirement_ids": [
+        "VID-02",
+        "PVD-02",
+        "PVD-05"
+      ],
+      "title": "Vimeo originale: prova con riferimento pubblico completo",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_PUBLIC_VIMEO_AUDIO_AND_RESTORE.md#secondo-campione-pubblico-vimeo",
+      "evidence_note": "Nella sola anteprima, riferimento pubblico completo ancora indisponibile; clip pubblica alternativa funzionante. #1898 resta aperta."
+    },
+    {
+      "id": "QA-07469-DEC18-REQUIRED-AUDIO-MANUAL-COMPLETION",
+      "requirement_ids": [
+        "LES-03",
+        "UI-11"
+      ],
+      "title": "Audio privato obbligatorio e completamento manuale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_PUBLIC_VIMEO_AUDIO_AND_RESTORE.md#audio-privato-e-completamento-manuale",
+      "evidence_note": "Audio fino a ended; resta 0% prima del click manuale. Un click produce 50% e Completed persistenti, senza ripetere comando."
+    },
+    {
+      "id": "QA-07469-DEC18-CONSULTATION-V1-LEARNING-V2",
+      "requirement_ids": [
+        "AUT-04",
+        "CFG-02"
+      ],
+      "title": "V1 consultazione preservata dopo pubblicazione V2",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_PUBLIC_VIMEO_AUDIO_AND_RESTORE.md#iscrizioni-v1-e-v2-preservate",
+      "evidence_note": "Iscrizioni native su V1/V2 distinte; Resume dopo login riapre V1 testo B senza audio o progresso, V2 con altro Registered resta 50%."
+    },
+    {
+      "id": "QA-07469-DEC18-PRACTICE-QUIZ-OPTIONAL-FEEDBACK",
+      "requirement_ids": [
+        "EDGE-07"
+      ],
+      "title": "Quiz di esercitazione facoltativo e feedback dopo invio",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_PUBLIC_VIMEO_AUDIO_AND_RESTORE.md#quiz-di-esercitazione-e-feedback",
+      "evidence_note": "Practice con obbligatorietà ancora attiva rifiuta il salvataggio e conserva input; dopo No, Quiz · Optional si pubblica. Tentativo 1/1, feedback dopo invio e progresso 0%; attestati non provati."
+    },
+    {
+      "id": "QA-07469-DEC18-ARCHIVE-RESTORE-SUSPENDED-DELIVERY",
+      "requirement_ids": [
+        "ISC-01"
+      ],
+      "title": "Ripristino da archivio: nessuna iscrizione anticipata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_PUBLIC_VIMEO_AUDIO_AND_RESTORE.md#ripristino-da-archivio-con-erogazione-sospesa",
+      "evidence_note": "V1 archiviata e ripristinata; sole ammissioni riaperte senza Resume non abilita Enroll and start, nessun 403 e conteggio invariato. Resume ripristina CTA."
     }
   ]
 }
