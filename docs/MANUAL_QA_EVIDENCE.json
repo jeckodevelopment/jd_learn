@@ -18702,6 +18702,62 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_PRIVATE_MATERIALS_AND_PREFERENCES.md#ritorno-da-preferenze-alla-voce-corsi",
       "evidence_note": "Il normale collegamento My courses nelle Preferenze sceglie /preferences/mycourses invece della voce Joomla configurata e mostra H1 e titolo browser generici. La voce dedicata dal menu principale apre alias e titolo personalizzati attesi. Riscontro aggiunto a #1937, senza cambio di stato o nuova issue."
+    },
+    {
+      "id": "QA-07469-9K-CONTACT-AVATAR-FALLBACK",
+      "requirement_ids": [
+        "CAT-01",
+        "CORE-13"
+      ],
+      "title": "Immagine da Contatti Joomla e fallback alle iniziali",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CONTACTS_FINDER_RESTORE.md#immagine-da-contatti-e-ripristino-delle-iniziali",
+      "evidence_note": "Il contatto sintetico pubblico collegato allo stesso account fornisce il PNG a catalogo e scheda; togliendo la pubblicazione tornano le iniziali e il collegamento docente non cambia."
+    },
+    {
+      "id": "QA-07469-9K-CONTACT-PUBLISH-WINDOW",
+      "requirement_ids": [
+        "CAT-01"
+      ],
+      "title": "Immagine del contatto nella finestra di pubblicazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CONTACTS_FINDER_RESTORE.md#finestra-di-pubblicazione-del-contatto",
+      "evidence_note": "Foto assente alle 23:28:09 UTC, presente alle 23:30:44, assente alle 23:32:24; contatto nuovamente non pubblicato e date svuotate."
+    },
+    {
+      "id": "QA-07469-9K-FINDER-ARCHIVE-RESTORE",
+      "requirement_ids": [
+        "CAT-04",
+        "LCM-05"
+      ],
+      "title": "Finder su archiviazione e ripristino del corso C",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-17",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50090966816/artifacts/17134401775",
+        "pr": 1878,
+        "commit": "345c1d0f4a9a4fe480061612c70f8fbaeae7ebc0"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-17_9K_CONTACTS_FINDER_RESTORE.md#finder-su-archiviazione-e-ripristino-del-corso",
+      "evidence_note": "Dato corso pubblico, indice ritirato all’archiviazione e ripristinato automaticamente; tornando a Registered sparisce. Stessi tre ID di iscrizione, didattica e ammissioni riaperte a parte."
     }
   ]
 }
