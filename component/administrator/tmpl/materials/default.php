@@ -83,7 +83,7 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
         Text::_('COM_JLMS_COURSE_MATERIALS') ?></option>
    <?php foreach ($item['lessons'] as $lesson) :
         ?><option value="<?= (int) $lesson->id ?>"<?= $this->selectedScope === (int) $lesson
-            ->id ? ' selected' : '' ?>><?= $this->escape($lesson->title) ?></option><?php
+            ->id ? ' selected' : '' ?>><?= $this->escape($this->lessonLabels[(int) $lesson->id]) ?></option><?php
    endforeach; ?>
   </select><button class="btn btn-secondary" type="submit"><?= Text::_('JSEARCH_FILTER_SUBMIT') ?></button>
  </form>
@@ -167,7 +167,8 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
                     ?><option value="0"><?= Text::_('COM_JLMS_COURSE_MATERIALS') ?></option><?php
                 endif; ?>
                 <?php foreach ($reuseTargets as $lesson) :
-                    ?><option value="<?= (int) $lesson->id ?>"><?= $this->escape($lesson->title) ?></option><?php
+                    ?><option value="<?= (int) $lesson->id ?>"><?=
+                         $this->escape($this->lessonLabels[(int) $lesson->id]) ?></option><?php
                 endforeach; ?>
    </select></label>
                 <?= HTMLHelper::_('form.token') ?><button type="submit"

@@ -133,10 +133,11 @@ final class MaterialService
     {
         [, $course, $version] = $this->author($actor, $courseId, $versionId);
         $q = $this->db->createQuery()
-            ->select('id, title')
-            ->from('#__jlms_lessons')
-            ->where('course_version_id = :version')
-            ->bind(':version', $versionId, ParameterType::INTEGER)->order('module_id, ordering, id');
+            ->select('l.id, l.title, l.module_id, m.title AS module_title')
+            ->from('#__jlms_lessons AS l')
+            ->leftJoin('#__jlms_modules AS m ON m.id = l.module_id AND m.course_version_id = l.course_version_id')
+            ->where('l.course_version_id = :version')
+            ->bind(':version', $versionId, ParameterType::INTEGER)->order('l.module_id, l.ordering, l.id');
         $lessons = $this->db->setQuery($q, 0, 5000)->loadObjectList();
         $lessonIds = array_map(static fn ($lesson): int => (int) $lesson->id, $lessons);
         if ($scope < -1 || ($scope > 0 && !in_array($scope, $lessonIds, true))) {

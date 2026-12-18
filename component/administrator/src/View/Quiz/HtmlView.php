@@ -7,6 +7,7 @@ namespace Jlms\Component\Jlms\Administrator\View\Quiz;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
+use Jlms\Component\Jlms\Administrator\Domain\LessonOptionLabels;
 
 final class HtmlView extends BaseHtmlView
 {
@@ -44,11 +45,13 @@ final class HtmlView extends BaseHtmlView
         }
         $prerequisites = new \SimpleXMLElement('<field name="required_lesson_ids" type="list" '
             . 'label="COM_JLMS_LESSON_PREREQUISITES" multiple="true" size="6" filter="array" />');
+        $moduleTitles = array_column($this->item['modules'], 'title', 'id');
+        $lessonLabels = LessonOptionLabels::forProgramme($this->item['lessons'], $moduleTitles);
         foreach ($this->item['lessons'] as $candidate) {
             if ((int) $candidate->id === (int) $this->item['data']['lesson_id']) {
                 continue;
             }
-            $prerequisites->addChild('option', htmlspecialchars($candidate->title, ENT_XML1))
+            $prerequisites->addChild('option', htmlspecialchars($lessonLabels[(int) $candidate->id], ENT_XML1))
                 ->addAttribute('value', (string) $candidate->id);
         }
         if (empty($this->item['data']['lesson_id'])) {

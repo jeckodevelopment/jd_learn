@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- I selettori di prerequisiti quiz e materiali distinguono le lezioni omonime con modulo e identificativo, senza cambiare i valori salvati (#1881).
 - Nelle lezioni audio completate resta lo stato Completata al posto di un nuovo invito a completare; riproduzione e trascrizione restano disponibili (#1907).
 - I materiali aggiuntivi usano la pluralizzazione nativa e il salvataggio del profilo docente indica il campo Sito web quando l’indirizzo non è valido (#1889, #1886).
 - Nell’elenco dei percorsi attivi, le righe non modificabili spiegano perché non si possono selezionare per un cambio di stato (#1884).
