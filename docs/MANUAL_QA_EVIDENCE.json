@@ -21150,6 +21150,81 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_AUDIO_VERSION_REPLACEMENT.md#vimeo-salto-al-termine-replay-lineare-e-programma-da-tastiera",
       "evidence_note": "Durante la chiusura del corso Show riproduce senza cambiare 20%; Blocked rimuove iframe e mostra avviso, stesso stato."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-COVER-LOCAL-ALT-AND-METADATA",
+      "requirement_ids": [
+        "CORE-12",
+        "CAT-04"
+      ],
+      "title": "Copertina reale, alt e metadati social",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_COVER_AND_SOCIAL_METADATA.md#copertina-locale-testo-alternativo-e-metadati",
+      "evidence_note": "Percorso locale, alt necessario o vuoto decorativo; social/canonical solo con contenuto Public, Registered mantiene promozione noindex. Selettore inconclusivo in Joomla nativo e JD Learn."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-QUIZ-QUESTION-VERSION-ISOLATION",
+      "requirement_ids": [
+        "QUI-02"
+      ],
+      "title": "Domanda versionata e due tentativi su edizioni distinte",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_COVER_AND_SOCIAL_METADATA.md#versione-della-domanda-già-assegnata-e-scelta-esplicita",
+      "evidence_note": "V1 rimane per V9, V2 esplicita solo in V10; estrazione 3/2 respinta, correzione salva. Due tentativi veri 1/2 e 2/2 nelle rispettive versioni."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-QUESTION-EDITOR-A11Y-RETEST",
+      "requirement_ids": [
+        "DOC-06",
+        "UI-27"
+      ],
+      "title": "Toggle Editor del testo domanda e albero accessibile",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_COVER_AND_SOCIAL_METADATA.md#versione-della-domanda-già-assegnata-e-scelta-esplicita",
+      "evidence_note": "Question text visibile con aria-hidden e nome assente; controlli delle opzioni ordinari no, salvataggio riuscito. #2016."
+    },
+    {
+      "id": "QA-07469-DEC18-NATIVE-STALE-TEACHER-RECIPIENTS-PREVIEW",
+      "requirement_ids": [
+        "MAIL-06",
+        "MAIL-07"
+      ],
+      "title": "Nuova anteprima docente con destinatario non più attivo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-18",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50233518042/artifacts/17199595218",
+        "pr": 1975,
+        "commit": "e14f43728cd7559d01b430628f6b2d3cbd8c4d1e"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_COVER_AND_SOCIAL_METADATA.md#compositore-destinatari-e-nuova-anteprima-senza-invio",
+      "evidence_note": "Docente con capacità e corso assegnato; revoca destinatario ricalcola e conserva bozza, niente queue/Send. Outbox 19 righe invariate e zero tentativi. #1866."
     }
   ]
 }
