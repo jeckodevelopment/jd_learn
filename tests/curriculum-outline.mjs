@@ -55,9 +55,12 @@ console.log(JSON.stringify({curriculum_outline_checks:checks,status:'passed'}));
  const required = {name:'jform[required]', id:'required', type:'checkbox', checked:true};
  const hidden = {name:'token', id:'token', type:'hidden', value:'one'};
  const form = {elements:[title,body,required,hidden],addEventListener:(name,fn)=>{events[name]=fn;}};
- const host = {addEventListener:(name,fn)=>{listeners[name]=fn;}};
+ let confirmCount=0, allow=false;
+ const host = {addEventListener:(name,fn)=>{listeners[name]=fn;},location:{href:'https://test.invalid/editor'},
+  confirm(message){equal(message,'Discard edits?');confirmCount++;return allow;}};
  let registry = {};
- const guard = initUnsavedEditor({querySelector:()=>form},host,()=>registry);
+ const guard = initUnsavedEditor({querySelector:()=>form,dataset:{unsavedWarning:'Discard edits?'},
+  addEventListener:(name,fn)=>{events[name]=fn;}},host,()=>registry);
  const unload = () => {let warned=false; const event={preventDefault(){warned=true;}};listeners.beforeunload(event);return warned;};
  equal(guard.dirty(),false); equal(unload(),false);
  title.value='Changed'; equal(unload(),true);
@@ -84,5 +87,18 @@ console.log(JSON.stringify({curriculum_outline_checks:checks,status:'passed'}));
  let registered=false;
  equal(initUnsavedEditor({querySelector:()=>null},{addEventListener(){registered=true;}}),undefined);
  equal(registered,false);
- console.log(JSON.stringify({unsaved_editor_checks:20,status:'passed'}));
+ const click = function (href, target='', other={}) {
+  const link={href:'https://test.invalid'+href,target,hasAttribute:()=>false,getAttribute:()=>href};
+  const event={button:0,target:{closest:()=>link},defaultPrevented:false,
+   preventDefault(){this.defaultPrevented=true;},...other};
+  events.click(event);return event.defaultPrevented;
+ };
+ registry={}; title.value='Dirty';
+ equal(click('/lesson/2'),true);equal(title.value,'Dirty');equal(confirmCount,1);equal(unload(),true);
+ equal(click('/lesson/2','_blank'),false);equal(click('/lesson/2','',{ctrlKey:true}),false);
+ equal(click('/editor#heading'),false);equal(confirmCount,1);
+ allow=true;equal(click('/editor?order=down'),false);equal(confirmCount,2);
+ equal(unload(),false);equal(unload(),true);
+ equal(click('/lesson/2'),false);listeners.pointerdown();equal(unload(),true);
+ console.log(JSON.stringify({unsaved_editor_checks:35,status:'passed'}));
 }
