@@ -73,6 +73,23 @@ final class EnrollmentstateController extends BaseController
                 $code = 400;
             }
             if (
+                $code === 409
+                && $key === 'COM_JLMS_ENROLLMENT_STATE_CONFLICT'
+                && isset($course, $enrollment)
+            ) {
+                // Use the ordinary authorised read model to rebuild the preview, not the submitted snapshot.
+                $this->input->set('view', 'enrollmentstate');
+                $this->input->set('layout', 'default');
+                $this->input->set('id', $course);
+                $this->input->set('enrollment_id', $enrollment);
+                $this->input->set('target_status', $raw['target_status']);
+                $this->app->enqueueMessage(Text::_('COM_JLMS_ENROLLMENT_STATE_PREVIEW_REFRESHED'), 'warning');
+                $this->app->setHeader('status', '409 Conflict', true);
+                parent::display(false);
+
+                return;
+            }
+            if (
                 in_array($code, [400,401,403,404,409,413,422,503], true) && in_array(
                     $key,
                     ['COM_JLMS_INVALID_INPUT','COM_JLMS_LOGIN_REQUIRED','COM_JLMS_LEARNING_DENIED'

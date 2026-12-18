@@ -10,6 +10,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\FormModel;
 use Joomla\CMS\Component\ComponentHelper;
 use Jlms\Component\Jlms\Administrator\Application\CurriculumService;
+use Jlms\Component\Jlms\Administrator\Application\ManualEnrollmentAccessRequired;
 
 final class ManualenrollmentModel extends FormModel
 {
@@ -46,10 +47,13 @@ final class ManualenrollmentModel extends FormModel
             $preassignment = (string) $preassignment === "1";
             $usesApproval = $course->enrollment_mode === 'approval';
             $preview = null;
+            $accessRequired = false;
             if ($user && !$usesApproval) {
                 try {
                     $preview = $app->bootComponent("com_jlms")->getManualEnrollmentService()
                         ->editor($app->getIdentity(), $id, $user, $language, $preassignment);
+                } catch (ManualEnrollmentAccessRequired) {
+                    $accessRequired = true;
                 } catch (\RuntimeException $error) {
                     if ($error->getCode() !== 409 || $error->getMessage() !== 'COM_JLMS_MANUAL_MODE_PENDING') {
                         throw $error;
@@ -61,6 +65,7 @@ final class ManualenrollmentModel extends FormModel
                 "course" => $course,
                 "selection" => ["user_id" => $user, "language" => $language, "preassignment" => (int) $preassignment],
                 "preview" => $preview,
+                "learner_access_required" => $accessRequired,
                 "uses_approval" => $usesApproval,
             ];
         } catch (\Throwable $error) {

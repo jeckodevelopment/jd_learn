@@ -82,6 +82,20 @@ class CoursemessageController extends BaseController
             [$raw,$course,$ids] = $this->read();
             $service = $this->app->bootComponent('com_jlms')->getCourseCommunicationService();
             $key = 'com_jlms.coursemessage.' . (int)$this->app->getIdentity()->id . '.' . $course;
+            if ($ids === []) {
+                $session = $this->app->getSession();
+                $session->clear($key);
+                $draft = $service->validatedDraft(
+                    $this->app->getIdentity(),
+                    $course,
+                    $raw['subject'],
+                    $raw['body'],
+                    $raw['template']
+                );
+                $session->set($key, ['draft_template' => $draft, 'recipient_selection_required' => true]);
+                $this->redirectTo($course);
+                return;
+            }
             try {
                 $plan = $service->preview(
                     $this->app->getIdentity(),
@@ -89,7 +103,8 @@ class CoursemessageController extends BaseController
                     $raw['subject'],
                     $raw['body'],
                     $ids,
-                    $raw['template'] ?? []
+                    $raw['template'] ?? [],
+                    Text::_('COM_JLMS_COMMUNICATION_SAMPLE_RECIPIENT')
                 );
             } catch (\RuntimeException $error) {
                 if ($error->getCode() !== 409 || $error->getMessage() !== 'COM_JLMS_COMMUNICATION_RECIPIENTS_CHANGED') {
@@ -114,7 +129,7 @@ class CoursemessageController extends BaseController
                 => $plan['body'],'template' => $plan['template'],'enrollment_ids' => $plan['enrollment_ids'],
                 // An explicit new preview begins a new idempotency window. Reloads do not.
                 'mutation_id' => \Jlms\Component\Jlms\Administrator\Application\CourseMessageMutation::create()]);
-            $this->setMessage(Text::sprintf('COM_JLMS_COMMUNICATION_PREVIEW_COUNT', $plan['count']));
+            $this->setMessage(Text::plural('COM_JLMS_COMMUNICATION_PREVIEW_COUNT', $plan['count']));
             $this->redirectTo($course);
         } catch (\Throwable $error) {
             $this->fail($error);

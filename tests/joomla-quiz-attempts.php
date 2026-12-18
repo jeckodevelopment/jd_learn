@@ -470,6 +470,7 @@ attemptExpect(
     $service->state($student, 'en-GB', $enrollment, $lesson)['questions'] === $a['questions'],
     'draw and order stable on resume'
 );
+attemptExpect($a['answers_saved_at'] === null, 'no answer acknowledgement on a fresh attempt');
 $mut = attemptKey();
 $answers = attemptAnswers($a);
 $save = $service->mutate($student, 'en-GB', $enrollment, $lesson, $aid, 1, $mut, $answers, false);
@@ -482,10 +483,23 @@ attemptExpect(
     )['questions'][0]['selected'] !== [],
     'answers saved with CAS revision'
 );
-attemptExpect(
-    $service->mutate($student, 'en-GB', $enrollment, $lesson, $aid, 1, $mut, $answers, false)['replay'],
-    'identical save replay'
-);
+attemptExpect($save['answers_saved_at'] === $now, 'save returns the answer timestamp');
+$answerSaveTime = $now;
+try {
+    $now++;
+    $resumed = $service->state($student, 'en-GB', $enrollment, $lesson);
+    attemptExpect(
+        $resumed['answers_saved_at'] === $answerSaveTime && $resumed['server_now'] === $now,
+        'resume reports the persisted answer timestamp separately from current server time'
+    );
+    $replayed = $service->mutate($student, 'en-GB', $enrollment, $lesson, $aid, 1, $mut, $answers, false);
+    attemptExpect(
+        $replayed['replay'] && $replayed['answers_saved_at'] === $answerSaveTime,
+        'identical save replay preserves acknowledgement time'
+    );
+} finally {
+    $now = $answerSaveTime;
+}
 attemptReject(
     fn()=>$service->mutate($student, 'en-GB', $enrollment, $lesson, $aid, 1, $mut, '{}', false),
     409,

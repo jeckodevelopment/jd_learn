@@ -17,7 +17,10 @@ try {
 } catch (\InvalidArgumentException | \JsonException $exception) {
     // An invalid historical snapshot cannot break the whole catalogue.
 }
-$cover = (string) ($presentation['image'] ?? '');
+$artwork = property_exists($item, 'catalog_artwork_json')
+    ? CourseArtwork::fromCatalog($item->catalog_artwork_json)
+    : ['image' => (string) ($presentation['image'] ?? ''), 'alt' => (string) ($presentation['image_alt'] ?? '')];
+$cover = $artwork['image'];
 $duration = (int) ($presentation['estimated_minutes'] ?? 0);
 $difficulty = (string) ($presentation['difficulty'] ?? '');
 $difficultyKey = [
@@ -31,7 +34,7 @@ $difficultyKey = [
     <div class="jlms-course-card__cover">
                 <?php if ($cover !== '') : ?>
       <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $cover)))) ?>"
-    alt="<?= $this->escape((string) ($presentation['image_alt'] ?? '')) ?>"
+    alt="<?= $this->escape($artwork['alt']) ?>"
     loading="lazy"
     width="640" height="360" decoding="async">
                 <?php else :

@@ -66,7 +66,10 @@ def check() -> None:
     teacher_model = source("component/administrator/src/Model/TeacherModel.php")
     links = source("component/administrator/src/Application/EditorialLinkSafety.php")
     teacher_tests = source("tests/joomla-teachers.php")
-    assert re.search(r"EditorialLinkSafety::containsSensitiveParameters\(\s*\$website\s*\)", teacher_model)
+    profile_urls = source("component/administrator/src/Application/TeacherProfiles.php")
+    public_teacher_model = source("component/site/src/Model/TeacherModel.php")
+    assert "TeacherProfiles::website(" in teacher_model and "TeacherProfiles::website(" in public_teacher_model
+    assert re.search(r"EditorialLinkSafety::containsSensitiveParameters\(\s*\$website\s*\)", profile_urls)
     assert "public static function containsSensitiveParameters(string $url)" in links
     for payload in ("accessToken=TEST_CREDENTIAL", "clientSecret=TEST_CREDENTIAL",
                     "api_key=TEST_CREDENTIAL"):

@@ -115,6 +115,13 @@ try:
  url,html=request(urljoin(url,form['action']),fields)
  form=next(f for f in Page(html).forms if 'jform[bio]' in f['fields'])
  expect(form['fields']['jform[bio]']=='Pending profile correction','Rejected profile changes preserve the input for correction')
+ website='ftp://example.invalid/profilo'
+ url,html=request(urljoin(url,form['action']),form['fields']|{'task':'teacher.save','jform[website]':website})
+ form=next(f for f in Page(html).forms if 'jform[bio]' in f['fields'])
+ expect('Website: enter a valid HTTP or HTTPS address, or leave this field empty.' in html
+  and form['fields']['jform[website]']==website
+  and form['fields']['jform[bio]']=='Pending profile correction',
+  'Unsupported scheme identifies the Website field and preserves both edits')
  fields=dict(form['fields'])
  fields.update({
   'task':'teacher.save',

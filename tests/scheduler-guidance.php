@@ -28,6 +28,27 @@ foreach ($expected as $state => $suffix) {
 if (SchedulerHealth::guidanceKey('unrecognized') !== 'COM_JLMS_SCHEDULER_GUIDANCE_UNKNOWN') {
     throw new RuntimeException('Unknown scheduler state must fail closed to neutral guidance');
 }
+$missingTypes = [
+    'jlms.materials.cleanup' => 'MATERIALS',
+    'jlms.certificates.recovery' => 'CERTIFICATES',
+    'jlms.mail.dispatch' => 'MAIL',
+];
+foreach ($missingTypes as $type => $suffix) {
+    if (
+        SchedulerHealth::guidanceKey('missing', false, $type) !== 'COM_JLMS_SCHEDULER_GUIDANCE_' . $suffix . '_MISSING'
+        || SchedulerHealth::guidanceKey('missing', true, $type) !== 'COM_JLMS_SCHEDULER_GUIDANCE_DUPLICATES'
+    ) {
+        throw new RuntimeException('Wrong task-specific advice: ' . $type);
+    }
+}
+foreach (['failed', 'waiting', 'operational'] as $state) {
+    if (
+        SchedulerHealth::guidanceKey($state, false, 'jlms.mail.dispatch')
+        !== 'COM_JLMS_SCHEDULER_GUIDANCE_MAIL_' . strtoupper($state)
+    ) {
+        throw new RuntimeException('Mail guidance must remain specific: ' . $state);
+    }
+}
 echo "Scheduler guidance states and duplicate precedence: OK\n";
 
 foreach (['', '{', 'null', '[]', '{}', '{"rule-type":42}', '{"interval-minutes":5}'] as $broken) {

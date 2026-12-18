@@ -64,6 +64,9 @@ $mutation = $preview['mutation_id'] ?? '';
    </div>
   </div>
   <fieldset class="mt-3 mb-3"><legend><?= Text::_('COM_JLMS_COMMUNICATION_RECIPIENTS') ?></legend>
+  <?php if (!empty($this->item['recipient_selection_required'])) : ?>
+   <p class="alert alert-warning" role="alert"><?= Text::_('COM_JLMS_COMMUNICATION_SELECT_RECIPIENT') ?></p>
+  <?php endif; ?>
   <?php if (!$this->item['recipients']) :
         ?><p><?= Text::_('COM_JLMS_COMMUNICATION_NO_RECIPIENTS') ?></p><?php
   endif; ?>
@@ -95,7 +98,7 @@ $mutation = $preview['mutation_id'] ?? '';
     <p><?= nl2br($this->escape($preview['rendered']['body'])) ?></p>
         <?php endif; ?>
    <p class="small text-muted"><?= Text::_('COM_JLMS_COMMUNICATION_PREVIEW_SAMPLE') ?></p>
-   <p><?= Text::sprintf('COM_JLMS_COMMUNICATION_PREVIEW_COUNT', $preview['count']) ?></p>
+   <p><?= Text::plural('COM_JLMS_COMMUNICATION_PREVIEW_COUNT', $preview['count']) ?></p>
    <form class="mb-3" method="post" action="<?= Route::_('index.php?option=com_jlms&task=coursemessage.test') ?>">
     <input type="hidden" name="jform[course_id]" value="<?= (int)$this->item['course']
         ->id ?>"><input type="hidden" name="jform[mutation_id]" value="<?= $this

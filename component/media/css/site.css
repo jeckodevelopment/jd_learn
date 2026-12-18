@@ -604,7 +604,10 @@
   border: var(--jlms-border-width) solid var(--jlms-color-border); border-radius: var(--jlms-radius);
 }
 :where(.jlms-my-courses-view) [data-jlms-progress-tabs] > a[aria-current="page"] {
-  background: var(--jlms-color-primary); color: var(--jlms-color-on-primary); text-decoration: underline;
+  background: var(--jlms-color-primary); color: var(--jlms-color-on-primary, #fff); text-decoration: underline;
+}
+:where(.jlms-my-courses-view) [data-jlms-progress-tabs] > a:focus-visible {
+  outline: 3px solid var(--jlms-color-primary); outline-offset: 3px;
 }
 :where(.jlms-learner-overview) [data-jlms-upcoming] ul,
 :where(.jlms-learner-overview) [data-jlms-recent-certificates] ul { list-style: none; padding: 0; }

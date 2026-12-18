@@ -8,11 +8,13 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Language\Text;
+use Jlms\Component\Jlms\Administrator\Domain\LessonOptionLabels;
 
 final class HtmlView extends BaseHtmlView
 {
     public array $item;
     public $form;
+    public array $lessonLabels = [];
     public int $replacement = 0;
     public int $replacementLesson = 0;
     public int $selectedScope = 0;
@@ -27,8 +29,12 @@ final class HtmlView extends BaseHtmlView
         $field = new \SimpleXMLElement(('<field name="lesson_id" type="list" '
             . 'label="COM_JLMS_MATERIAL_SCOPE" filter="integer" />'));
         $field->addChild('option', Text::_('COM_JLMS_COURSE_MATERIALS'))->addAttribute('value', '0');
+        $this->lessonLabels = LessonOptionLabels::forProgramme(
+            $this->item['lessons'],
+            array_column($this->item['lessons'], 'module_title', 'module_id')
+        );
         foreach ($this->item['lessons'] as $lesson) {
-            $field->addChild('option', htmlspecialchars($lesson->title, ENT_XML1))
+            $field->addChild('option', htmlspecialchars($this->lessonLabels[(int) $lesson->id], ENT_XML1))
                 ->addAttribute('value', (string) $lesson->id);
         }
         $this->form->setField($field);
@@ -97,6 +103,11 @@ final class HtmlView extends BaseHtmlView
         $this->scheduleTimezone = $this->item['schedule_timezone'];
         $this->dateValues = ['publish_up' => $data['publish_up'], 'publish_down' => $data['publish_down']];
         $this->form->bind($data);
+        if ($this->item['version']->status === 'draft') {
+            $assets = $this->getDocument()->getWebAssetManager();
+            $assets->getRegistry()->addExtensionRegistryFile('com_jlms');
+            $assets->useScript('com_jlms.authoringAccessibility');
+        }
         ToolbarHelper::title(Text::_('COM_JLMS_MATERIALS'), 'file');
         ToolbarHelper::help('materials', true);
         parent::display($tpl);

@@ -370,9 +370,15 @@ try {
     ob_start();
     try {
         $teacherView->display();
+        $teacherHtml = (string) ob_get_contents();
     } finally {
         ob_end_clean();
     }
+    teacherExpect(
+        str_contains($teacherHtml, 'id="jlms-teacher-website"')
+        && str_contains($teacherHtml, 'href="https://example.invalid/teacher"'),
+        '#1925: Website is rendered as a link on the public profile'
+    );
     teacherExpect(
         $teacherViewEvents === [['com_jlms.teacher', $public]]
         && str_contains($teacherView->profile->bio, '<strong>PUBLIC_TEACHER_VIEW_PLUGIN</strong>')

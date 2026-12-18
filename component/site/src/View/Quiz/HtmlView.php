@@ -34,6 +34,8 @@ final class HtmlView extends BaseHtmlView
         $labels['answer_summary'] = Text::_('COM_JLMS_QUIZ_ANSWER_SUMMARY');
         $labels['unanswered_summary'] = Text::_('COM_JLMS_QUIZ_UNANSWERED_SUMMARY');
         $labels['dirty'] = Text::_('COM_JLMS_QUIZ_DIRTY');
+        $labels['unchanged'] = Text::_('COM_JLMS_QUIZ_UNCHANGED');
+        $labels['exit_unsaved'] = Text::_('COM_JLMS_QUIZ_EXIT_UNSAVED');
         $labels['has_answer'] = Text::_('COM_JLMS_QUIZ_HAS_ANSWER');
         $labels['no_answer'] = Text::_('COM_JLMS_QUIZ_NO_ANSWER');
         $labels['extended'] = Text::_('COM_JLMS_QUIZ_EXTEND_UPDATED');
@@ -46,6 +48,7 @@ final class HtmlView extends BaseHtmlView
         $doc->addScriptOptions('com_jlms.quiz', ['enrollment' => $this->item['enrollment_id'],
             'lesson' => $this->item['lesson_id'],
             'attempt' => $this->item['attempt'],'server_now' => $this->item['server_now'],
+                'answers_saved_at' => $this->item['answers_saved_at'],
                 'token' => \Joomla\CMS\Session\Session::getFormToken(),'urls' => $urls,'labels' => $labels]);
         $doc->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site')
             ->useScript('com_jlms.quiz');
