@@ -45,3 +45,5 @@ Ogni guida apre con un link relativo locale `manual.html#<vista>` un capitolo de
 3. **Accessibilità:** ordine del focus, attivazione da tastiera, apertura/chiusura e lettore di schermo; viewport mobile.
 4. **Contenuto:** i 58 link sono controllati staticamente; resta da verificare in Joomla reale che i 29 capitoli IT/EN aprano nella finestra di aiuto, senza 404 o indicazioni obsolete.
 5. **Gate DOC-05:** riconciliare i tre criteri tecnici nel registro canonico distinguendo chiaramente **implementazione verificata automaticamente** e **accettazione manuale Joomla ancora non eseguita**.
+
+I controlli nativi di caricamento e anteprima di **Materiali extra** rimandano con `aria-describedby` alle descrizioni localizzate già visualizzate da Joomla, senza sostituire etichette o riferimenti esistenti. In **Corso** (descrizione estesa) e **Lezione** (corpo), il passaggio alla sorgente TinyMCE espone il textarea visibile; la copia nascosta non viene annunciata. Il comportamento degli editor Joomla fuori da JD Learn non è modificato.
