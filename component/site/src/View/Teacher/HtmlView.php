@@ -20,6 +20,7 @@ final class HtmlView extends \Joomla\CMS\MVC\View\HtmlView
     public bool $showCover = true;
     public bool $showSummary = true;
     public string $search = '';
+    public string $pageHeading = '';
     public int $courseCount = 0;
     public array $cardTeachers = [];
     public array $cardEnrollmentStates = [];
@@ -88,7 +89,24 @@ final class HtmlView extends \Joomla\CMS\MVC\View\HtmlView
         $this->cardEnrollmentStates = $catalog->getCardEnrollmentStates($this->items);
         $this->cardPendingApprovals = $catalog->getCardPendingApprovals($this->items, $this->cardEnrollmentStates);
         $app->setHeader('Cache-Control', 'private, no-store', true);
-        $this->getDocument()->setTitle($this->profile->title);
+        $title = (string) $this->profile->title;
+        $menu = $app->getMenu()->getActive();
+        if (
+            $this->getLayout() === 'courses' && $menu
+            && ($menu->query['option'] ?? '') === 'com_jlms'
+            && ($menu->query['view'] ?? '') === 'teacher'
+            && ($menu->query['layout'] ?? '') === 'courses'
+            && (int) ($menu->query['id'] ?? 0) === (int) $this->profile->id
+        ) {
+            $params = $menu->getParams();
+            $browserTitle = trim((string) $params->get('page_title', ''));
+            $title = $browserTitle !== '' ? $browserTitle : $title;
+            if ($params->get('show_page_heading', $app->getParams()->get('show_page_heading', 0))) {
+                $heading = trim((string) $params->get('page_heading', ''));
+                $this->pageHeading = $heading !== '' ? $heading : (string) $menu->title;
+            }
+        }
+        $this->getDocument()->setTitle($title);
         PublicBreadcrumbHelper::addDetail('teacher', (int) $this->profile->id, (string) $this->profile->title);
         $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         return parent::display($tpl);
