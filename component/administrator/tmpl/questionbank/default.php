@@ -10,6 +10,16 @@ $this->getDocument()->getWebAssetManager()->useScript('table.columns')->useScrip
 $publishedFilter = (string) $this->state->get('filter.published', '');
 $languageFilter = (string) $this->state->get('filter.language', '');
 $categoryOptionLabel = Text::_('JOPTION_SELECT_CATEGORY');
+$order = (string) $this->state->get('list.ordering', 'r.prompt');
+$direction = (string) $this->state->get('list.direction', 'ASC');
+$sort = function (string $label, string $column) use ($order, $direction): string {
+    $next = $column === $order && $direction === 'ASC' ? 'DESC' : 'ASC';
+    $indicator = $column === $order ? ($direction === 'ASC' ? ' ↑' : ' ↓') : '';
+
+    return '<button class="btn btn-link p-0" type="submit" form="adminForm" name="list[fullordering]" value="'
+        . $this->escape($column . ' ' . $next) . '">'
+        . $this->escape(Text::_($label)) . $indicator . '</button>';
+};
 ?>
 <div id="j-main-container" class="j-main-container">
  <p class="alert alert-info"><?= Text::_('COM_JLMS_QUIZ_AUTHORING_NOTICE') ?></p>
@@ -62,20 +72,15 @@ $categoryOptionLabel = Text::_('JOPTION_SELECT_CATEGORY');
  <table class="table itemList" id="jlms-question-list">
   <caption class="visually-hidden"><?= Text::_('COM_JLMS_QUESTION_BANK') ?></caption>
   <thead><tr>
-   <th scope="col"><?= HTMLHelper::_('searchtools.sort', 'COM_JLMS_QUESTION_PROMPT', 'r.prompt', $this->state
-       ->get('list.direction', 'ASC'), $this->state->get('list.ordering', 'r.prompt')) ?></th>
+   <th scope="col"><?= $sort('COM_JLMS_QUESTION_PROMPT', 'r.prompt') ?></th>
    <th scope="col" class="d-none d-md-table-cell"><?=
-    HTMLHelper::_('searchtools.sort', 'JCATEGORY', 'category_title', $this->state
-    ->get('list.direction', 'ASC'), $this->state->get('list.ordering', 'r.prompt')) ?></th>
+    $sort('JCATEGORY', 'category_title') ?></th>
    <th scope="col" class="d-none d-sm-table-cell"><?=
-    HTMLHelper::_('searchtools.sort', 'JSTATUS', 'q.state', $this->state
-    ->get('list.direction', 'ASC'), $this->state->get('list.ordering', 'r.prompt')) ?></th>
+    $sort('JSTATUS', 'q.state') ?></th>
    <th scope="col" class="d-none d-lg-table-cell"><?=
-    HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_LANGUAGE', 'q.language', $this
-    ->state->get('list.direction', 'ASC'), $this->state->get('list.ordering', 'r.prompt')) ?></th>
+    $sort('JGRID_HEADING_LANGUAGE', 'q.language') ?></th>
    <th scope="col" class="d-none d-lg-table-cell"><?=
-    HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_ID', 'q.id', $this->state
-    ->get('list.direction', 'ASC'), $this->state->get('list.ordering', 'r.prompt')) ?></th>
+    $sort('JGRID_HEADING_ID', 'q.id') ?></th>
    <th scope="col" class="text-end"><?= Text::_('COM_JLMS_QUESTION_ACTIONS') ?></th>
   </tr></thead>
   <tbody>
