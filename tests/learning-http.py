@@ -238,7 +238,8 @@ try:
         'closed admissions do not create a request or enrollment')
  _, pending_course = request(student, urljoin(approval_url, stale_form['action']), stale_form['fields'])
  expect('id="jlms-course-approval-pending"' in pending_course
-        and 'id="jlms-enrollment-request-form"' not in pending_course,
+        and 'id="jlms-enrollment-request-form"' not in pending_course
+        and 'Your account is authorised to access this course.' not in pending_course,
         'first approval request is accepted as pending without offering a second request')
  fixture_script = str(Path(__file__).with_name('joomla-learning.php'))
  def approval_fixture(mode, *args):
@@ -310,7 +311,8 @@ try:
  _, rejected_course = request(student, approval)
  expect('data-jlms-approval-state="rejected"' in rejected_course
         and 'id="jlms-enrollment-request-form"' not in rejected_course
-        and 'PRIVATE_APPROVAL_REASON_FOR_CI' not in rejected_course,
+        and 'PRIVATE_APPROVAL_REASON_FOR_CI' not in rejected_course
+        and 'Your account is authorised to access this course.' not in rejected_course,
         'declined course shows the private decision state without exposing the internal reason')
  _, stale_course = request(student, urljoin(approval_url, stale_form['action']), stale_form['fields'])
  expect('A decision has already been made on this request.' in stale_course

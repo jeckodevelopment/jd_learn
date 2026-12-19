@@ -145,3 +145,13 @@ assert "in_array($target, [1, 2], true)" in notice and "getType() !== 'html'" in
 assert notice.index("authorise('jlms.pathways.manage', 'com_jlms')") < notice.index("http_response_code(403)")
 assert "index.php?option=com_jlms&view=pathways" in notice and "$escape($list)" in notice
 assert "COM_JLMS_PATHWAY_STATE_DENIED_NOTICE" in notice and "COM_JLMS_PATHWAY_RETURN_TO_LIST" in notice
+
+# Delegated curriculum editors retain the outline, not dead lesson links.
+preview_model = (ROOT / "component/administrator/src/Model/CoursepreviewModel.php").read_text()
+preview_layout = (ROOT / "component/administrator/tmpl/coursepreview/default.php").read_text()
+assert "authorise('jlms.materials.manage', 'com_jlms.course.' . $courseId)" in preview_model
+assert preview_model.index("if ($lessonId && !$canPreviewLesson)") < preview_model.index("->previewLists(")
+assert "COM_JLMS_COURSE_PREVIEW_LESSON_PERMISSION" in preview_model
+assert "COM_JLMS_COURSE_PREVIEW_LESSON_PERMISSION" in preview_layout
+assert preview_layout.index("if ($this->preview['lesson_preview_available'])") < preview_layout.index(
+    "'&lesson_id=' . (int) $entry->id")

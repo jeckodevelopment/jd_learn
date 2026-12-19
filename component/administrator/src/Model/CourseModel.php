@@ -43,7 +43,9 @@ final class CourseModel extends AdminModel implements \Joomla\CMS\Versioning\Ver
 
     protected function loadFormData()
     {
-        return Factory::getApplication()->getUserState('com_jlms.edit.course.data', []) ?: $this->getItem();
+        $recovered = Factory::getApplication()->getUserState('com_jlms.edit.course.data', []);
+        $this->setState('course.form_recovered', (bool) $recovered);
+        return $recovered ?: $this->getItem();
     }
 
     public function getItem($pk = null)

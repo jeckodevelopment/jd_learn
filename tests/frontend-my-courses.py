@@ -51,3 +51,7 @@ assert "data-jlms-progress-tabs" in LAYOUT and 'aria-current="page"' in LAYOUT
 assert "setAdditionalUrlParam('filter', ['progress' => $this->progressFilter])" in VIEW
 assert "data-jlms-course-thumbnail" in SHARED and "data-jlms-cover-placeholder" in SHARED
 assert "readyCertificates" in VIEW and "certificate.download" in SHARED
+
+assert 'COM_JLMS_DASHBOARD_EDITION_NUMBER' in SHARED
+assert 'COM_JLMS_DASHBOARD_EDITION_ACTION' in SHARED
+assert 'COM_JLMS_DASHBOARD_CONSULTATION_STARTED' in SHARED

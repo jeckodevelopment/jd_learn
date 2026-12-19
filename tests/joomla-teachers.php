@@ -240,6 +240,10 @@ $app->loadLanguage(
 );
 $teacherFieldModel = $app->bootComponent('com_fields')->getMVCFactory()
     ->createModel('Field', 'Administrator', ['ignore_request' => true]);
+$fixtureFields[] = (object) [
+    'name' => 'teacher-field-manual', 'language' => '*', 'access' => 1,
+    'params' => new \Joomla\Registry\Registry(['display' => 0]),
+];
 foreach (['en-GB' => 'teacher-field-en', 'it-IT' => 'teacher-field-it'] as $tag => $name) {
     teacherExpect($teacherFieldModel->save([
         'id' => 0, 'context' => 'com_jlms.teacher', 'title' => $name, 'name' => $name,
@@ -314,7 +318,8 @@ $guestFields = \Jlms\Component\Jlms\Site\Model\TeacherModel::filterPublicFields(
 $guestNames = array_map(static fn (object $field): string => (string) $field->name, $guestFields);
 teacherExpect(
     in_array('teacher-field-en', $guestNames, true)
-    && !in_array('teacher-field-registered', $guestNames, true),
+    && !in_array('teacher-field-registered', $guestNames, true)
+    && !in_array('teacher-field-manual', $guestNames, true),
     'Teacher field policy removes registered-only values from public output'
 );
 $app->getInput()->set('id', 0);
@@ -1168,8 +1173,14 @@ teacherExpect(
     && $taggedRecord->tags->getTagIds($taggedId, 'com_jlms.teacher') === (string) $tagId,
     'CORE-09: editing teacher reloads the saved Joomla tag'
 );
+$ordinaryEdit = $taggedTeacher;
+unset($ordinaryEdit['tags']);
+teacherExpect($teacherModel->save(array_replace($ordinaryEdit, [
+    'id' => $taggedId, 'revision' => $taggedBefore, 'bio' => 'Non-tag edit',
+])), 'CORE-09: teacher save without a tags field succeeds');
+teacherExpect($tagAssociations() === [$tagId], 'CORE-09: omitted tags preserve native associations');
 teacherExpect($teacherModel->save(array_replace($taggedTeacher, [
-    'id' => $taggedId, 'revision' => 1, 'tags' => [],
+    'id' => $taggedId, 'revision' => $taggedBefore + 1, 'tags' => [],
 ])), 'CORE-09: native teacher tag can be removed');
 teacherExpect($tagAssociations() === [], 'CORE-09: removed tag association leaves no stale Joomla mapping');
 
