@@ -8,6 +8,8 @@ Quando la policy del sito blocca la riproduzione esterna, l’aula e l’antepri
 
 # Lezioni video
 
+**Registro azioni Joomla.** Se il registro nativo monitora i Plugin, i nuovi salvataggi riportano il nome leggibile del provider. Gli eventi già registrati conservano il nome archiviato, anche quando si tratta della chiave di lingua. Le impostazioni del provider non vengono incluse nel messaggio.
+
 **Provider inattivo nell’editor.** Se non è attivo alcun provider, il campo Provider video abilitato è disabilitato e spiega come farne attivare uno. Per una lezione esistente il provider non più disponibile resta visibile come opzione disabilitata. Per aggiornare la sorgente scegliere esplicitamente un provider attivo oppure far riattivare quello già salvato; l’anteprima non richiede metadati per una scelta indisponibile.
 
 In aula il valore della barra e la percentuale visibile si aggiornano dopo la conferma del server. Al completamento confermato si aggiorna anche lo stato della lezione nell’indice; un evento del player da solo non assegna il credito.

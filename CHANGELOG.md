@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Le nuove voci del registro azioni nativo Joomla mostrano i nomi leggibili dei plugin video JD Learn; lo storico resta intatto (#2055).
 - Un nuovo quiz Practice propone No per la lezione obbligatoria se l’autore non ha già scelto un valore. Il messaggio sulle date invertite cita soltanto la disponibilità del quiz (#1978, #2012).
 - Distingue i valori del corso recuperati dopo un salvataggio fallito da quelli effettivamente salvati (#1999).
 
