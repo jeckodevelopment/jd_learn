@@ -685,8 +685,11 @@ try:
  _,reload_other=get(editor_url)
  expect('id="jlms-course-recovered"' in reload_other,
         'A refresh of another editor form marks the recovered values too')
- _,_=submit(editor_url,recovered,{'task':'course.cancel'})
- u,h=get(editor_url)
+ _,list_html=submit(editor_url,recovered,{'task':'course.cancel'})
+ edit_link=next(link for link in Page(list_html).links
+                if parse_qs(urlparse(link).query).get('task')==['course.edit']
+                and parse_qs(urlparse(link).query).get('id')==[str(course_id)])
+ u,h=get(edit_link)
  form=next(f for f in Page(h).forms if 'jform[summary]' in f['fields'])
  expect('id="jlms-course-recovered"' not in h
         and form['fields']['jform[summary]']=='QA persisted course summary',
