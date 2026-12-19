@@ -65,7 +65,7 @@
  </fieldset>
  <fieldset name="calendar" label="COM_JLMS_CALENDAR">
   <!-- Keep typed wall times verbatim for CourseSchedule. The native calendar widget normalizes them in the browser time zone. -->
-  <field name="calendar_timezone" type="timezone" label="COM_JLMS_CALENDAR_ZONE" description="COM_JLMS_CALENDAR_HELP" default="" filter="raw"><option value="">COM_JLMS_CALENDAR_USE_GLOBAL</option></field>
+  <field name="calendar_timezone" type="timezone" label="COM_JLMS_CALENDAR_ZONE" description="COM_JLMS_CALENDAR_HELP" default="" filter="raw"><option value="">COM_JLMS_CALENDAR_USE_GLOBAL</option><option value="UTC">UTC</option></field>
   <field name="calendar_publish_up" type="text" label="COM_JLMS_CALENDAR_PUBLISH_UP" maxlength="19" autocomplete="off" filter="raw" description="COM_JLMS_DOC06_CALENDAR_PUBLISH_UP" />
   <field name="calendar_publish_down" type="text" label="COM_JLMS_CALENDAR_PUBLISH_DOWN" maxlength="19" autocomplete="off" filter="raw" description="COM_JLMS_DOC06_CALENDAR_PUBLISH_DOWN" />
   <field name="calendar_starts_at" type="text" label="COM_JLMS_CALENDAR_START" maxlength="19" autocomplete="off" filter="raw" description="COM_JLMS_DOC06_CALENDAR_STARTS_AT" />

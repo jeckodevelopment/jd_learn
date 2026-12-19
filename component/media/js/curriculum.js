@@ -82,8 +82,8 @@ export function initUnsavedEditor(root, host = window, editors = () => globalThi
     });
     // Native beforeunload is best-effort. Confirm ordinary programme navigation
     // explicitly while the editor still exists, so cancelling retains its inputs.
-    if (root.dataset?.unsavedWarning) root.addEventListener('click', event => {
-        const link = event.target.closest('a[href]');
+    const confirmNavigation = event => {
+        const link = event.target.closest?.('a[href]');
         if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
             event.shiftKey || event.altKey || link.hasAttribute('download') ||
             (link.target && link.target.toLowerCase() !== '_self')) return;
@@ -96,7 +96,14 @@ export function initUnsavedEditor(root, host = window, editors = () => globalThi
             return;
         }
         departure = event;
-    });
+    };
+    if (root.dataset?.unsavedWarning) {
+        root.addEventListener('click', confirmNavigation);
+        // Joomla renders the native toolbar outside the curriculum container.
+        host.addEventListener('click', event => {
+            if (event.target.closest?.('#toolbar-back-to-course')) confirmNavigation(event);
+        });
+    }
     for (const type of ['pointerdown', 'keydown', 'input', 'change']) {
         host.addEventListener(type, () => { submission = null; departure = null; }, true);
     }

@@ -634,9 +634,8 @@ try:
         'normal preview submission returns to diagnostics with an explicit zero count for an empty range')
  confirm_form=next((form for form in Page(preview_html).forms
                     if parse_qs(urlsplit(form['action']).query).get('task')==['certificate.queuebulk']),None)
- expect(confirm_form is not None and confirm_form['fields'].get('confirmation')=='1'
-        and bool(confirm_form['fields'].get('preview_token')),
-        'queue confirmation has a valid action and remains a separate, explicit submission')
+ expect(confirm_form is None and 'No certificates to recover in the selected range.' in preview_html,
+        'an empty range keeps the count and does not offer a queue action')
  _,html,_=request(admin,'/administrator/index.php?option=com_menus&task=item.edit&id='+str(f['menus']['en-GB']))
  expect('My learning' in html,'native menu manager recognizes dashboard layout metadata')
  _,chooser,_=request(admin,'/administrator/index.php?option=com_menus&view=menutypes&tmpl=component&client_id=0')
