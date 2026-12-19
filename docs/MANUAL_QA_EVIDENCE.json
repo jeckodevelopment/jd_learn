@@ -24702,6 +24702,118 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_IDENTITY_VIMEO_FIELDS.md#vimeo-reale-dalla-durata-rilevata-allattestato",
       "evidence_note": "Rilevati 5 s; video reale completato senza azione manuale, progresso 50% dopo ricarica. Con la lettura: 100% e PDF scaricato. V1 precedente resta 100%."
+    },
+    {
+      "id": "QA-SUZ-20261219-DOC06-CONDITIONAL-BILINGUAL",
+      "requirement_ids": [
+        "DOC-06"
+      ],
+      "title": "Aiuti condizionali di lezione, quiz e materiali IT/EN",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LOCAL_CANDIDATE.md#aiuti-e-campi-condizionali-it-ed-en",
+      "evidence_note": "Form IT/EN senza salvataggio: soglia e poster condizionali, finestre preservate, aiuti di quiz e materiali campionati. Lettore di schermo, mobile e profili delegati non collaudati."
+    },
+    {
+      "id": "QA-SUZ-20261219-HTTP04-ENROLMENT-CONVERGENCE",
+      "requirement_ids": [
+        "HTTP-04"
+      ],
+      "title": "Convergenza dell'iscrizione tra due ruoli",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LOCAL_CANDIDATE.md#convergenza-tra-amministrazione-e-discente",
+      "evidence_note": "Azioni UI in parallelo e una sola nuova iscrizione; anteprima admin successiva identifica la stessa. La prima risposta admin resta sul form, non è confermata una seconda scrittura."
+    },
+    {
+      "id": "QA-SUZ-20261219-PDF-TWO-DOCUMENT-JOB",
+      "requirement_ids": [
+        "PERF-08",
+        "CORE-19"
+      ],
+      "title": "Recupero manuale PDF di due documenti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LOCAL_CANDIDATE.md#recupero-pdf-di-due-documenti",
+      "evidence_note": "Con batch massimo 1, due esecuzioni portano lo stesso job da Queued 0/2 a Completed 2/2; 1/2 non letto separatamente. PDF storici byte-identici e task ripristinato."
+    },
+    {
+      "id": "QA-SUZ-20261219-LOCAL-100-INPLACE-UPGRADE",
+      "requirement_ids": [
+        "LCM-03",
+        "DOC-10",
+        "REL-03"
+      ],
+      "title": "Aggiornamento locale 1.0.0 con storico invariato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LOCAL_CANDIDATE.md#aggiornamento-con-candidata-locale-100",
+      "evidence_note": "Candidata locale non approvata SHA-256 d382b4d38dc2b24a9a58a74e540f4978ddef1f3f1fb41e9373aad05c492f04bf. 13 voci installate, V1/V2 al 100%, due PDF identici. Nessun dry run GitHub, distribuzione o update remoto."
+    },
+    {
+      "id": "QA-SUZ-20261219-LOCAL-100-FLAT-CHECKSUM",
+      "requirement_ids": [
+        "DOC-10",
+        "REL-03"
+      ],
+      "title": "Checksum di distribuzione verificato accanto al pacchetto",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LOCAL_CANDIDATE.md#checksum-accanto-allo-zip",
+      "evidence_note": "Il manifesto elenca dist/pkg_jlms-1.0.0.zip, non trovato da sha256sum -c accanto allo ZIP; hash diretto corretto. Issue #2118."
+    },
+    {
+      "id": "QA-SUZ-20261219-LOCAL-100-INSTALLED-LABELS",
+      "requirement_ids": [
+        "DOC-10"
+      ],
+      "title": "Descrizioni EN della candidata installata",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LOCAL_CANDIDATE.md#descrizioni-della-candidata-installata",
+      "evidence_note": "Descrizione componente/installer ancora di sviluppo e descrizione libreria non tradotta. Issue #2119; non invalidata l'installazione delle 13 voci."
     }
   ]
 }
