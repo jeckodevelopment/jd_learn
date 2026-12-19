@@ -673,6 +673,20 @@ try:
  form=next(f for f in Page(h).forms if 'jform[title]' in f['fields'])
  course_id=int(form['fields']['jform[id]'])
  expect(course_id>0 and 'id="jlms-course-programme-link"' not in h and 'task="course.programme"' in h,'Saved draft keeps the curriculum action without a duplicate link')
+ # Exercise the same native Save & Close flow as the manual ambiguous-time collaudo.
+ invalid_url,invalid_html=submit(u,form,{'task':'course.save','jform[calendar_timezone]':'Europe/Rome',
+                                         'jform[calendar_starts_at]':'2027-10-31 02:30:00'})
+ invalid_form=next(f for f in Page(invalid_html).forms if 'jform[calendar_starts_at]' in f['fields'])
+ message=('This local time does not exist or occurs twice at a daylight-saving transition. '
+          'Choose a different, unambiguous date and time in the selected time zone.')
+ expect(message in invalid_html and invalid_form['fields']['jform[calendar_starts_at]']=='2027-10-31 02:30:00'
+        and invalid_form['fields']['jform[revision]']==form['fields']['jform[revision]'],
+        'Save & Close rejects an ambiguous Rome time and renders instructions in the same editor')
+ submit(invalid_url,invalid_form,{'task':'course.cancel'})
+ u,h=get('/administrator/index.php?option=com_jlms&task=course.edit&id='+str(course_id))
+ form=next(f for f in Page(h).forms if 'jform[calendar_starts_at]' in f['fields'])
+ expect(form['fields']['jform[calendar_starts_at]']=='',
+        'Cancel then reopening shows that the rejected teaching time was not persisted')
  # Two course forms share a Joomla session; the stale draft must remain visibly unsaved.
  editor_url=u
  _,after_other=submit(u,form,{'task':'course.apply','jform[summary]':'QA persisted course summary'})

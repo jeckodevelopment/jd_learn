@@ -735,6 +735,29 @@ $capabilityCheck = static fn(array $checks, array $rules = []): array =>
         $rules,
         [317 => $checks]
     );
+foreach (['blocked' => true, 'legacy' => true, 'site_consent' => false, 'embed' => false] as $policy => $blocked) {
+    $policyCheck = \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::inspect(
+        $trackedCourse,
+        $trackedModules,
+        $trackedLesson,
+        providerChecks: [317 => ['configured' => true, 'trackable' => true]],
+        externalVideoPolicy: $policy,
+    );
+    expect(
+        in_array('COM_JLMS_VIDEO_EDITOR_POLICY_BLOCKED', $policyCheck['blockers'], true) === $blocked,
+        'preflight policy matches the authoritative external video policy: ' . $policy
+    );
+}
+$localPolicyCheck = \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::inspect(
+    $trackedCourse,
+    $trackedModules,
+    [(object) array_replace((array) $trackedLesson[0], ['provider_key' => 'html5'])],
+    externalVideoPolicy: 'blocked',
+);
+expect(
+    !in_array('COM_JLMS_VIDEO_EDITOR_POLICY_BLOCKED', $localPolicyCheck['blockers'], true),
+    'blocked external video policy does not block local MP4'
+);
 $unconfigured = $capabilityCheck(['configured' => false, 'trackable' => false]);
 expect(
     in_array('COM_JLMS_VIDEO_EDITOR_CONFIG_REQUIRED', $unconfigured['blockers'], true),
