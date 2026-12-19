@@ -50,7 +50,10 @@ class EnrollmentController extends BaseController
                     $id = $service->start($this->app->getIdentity(), $language, $courseId, $key);
                 } catch (\RuntimeException $error) {
                     $closed = $error->getCode() === 409
-                        && $error->getMessage() === 'COM_JLMS_COURSE_ADMISSIONS_CLOSED';
+                        && in_array($error->getMessage(), [
+                            'COM_JLMS_COURSE_ADMISSIONS_CLOSED',
+                            'COM_JLMS_LESSON_UNREACHABLE',
+                        ], true);
                     $paused = $error->getCode() === 403
                         && $error->getMessage() === 'COM_JLMS_COURSE_DELIVERY_SUSPENDED';
                     if (!$closed && !$paused) {

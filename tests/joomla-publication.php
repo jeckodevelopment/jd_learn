@@ -340,7 +340,9 @@ $publicationBlockers = static function () use ($authoring, $actor, $course, $ver
         $outline['lessons'],
         $outline['attachments'],
         false,
-        ['mode' => 'learning']
+        $authoring->teachingRules($actor, $course, $version),
+        [],
+        $outline['prerequisites']
     )['blockers'];
 };
 // Simulate an existing draft text lesson with legacy empty markup.
@@ -396,6 +398,46 @@ pubExpect(
     !in_array('COM_JLMS_REQUIRED_INITIAL_LESSON_REQUIRED', $publicationBlockers(), true),
     'draft preflight clears the day-zero blocker when the required lesson delay is removed'
 );
+$laterRequired = $authoring->saveLesson($actor, pubScope() + [
+    'id' => 0, 'module_id' => $module, 'title' => 'Later required lesson', 'kind' => 'text',
+    'required' => '1', 'body' => '<p>Later required lesson.</p>',
+]);
+$sequence = ['mode' => 'learning', 'sequence_mode' => 'sequential', 'public_previews' => '1'];
+$authoring->saveTeachingRules($actor, pubScope() + $sequence);
+$writeFixture('#__jlms_lessons', (object) ['id' => $lesson, 'release_after_days' => 1], 'id');
+$sequenceBlocker = 'COM_JLMS_SEQUENTIAL_INITIAL_LESSON_REQUIRED';
+pubExpect(in_array($sequenceBlocker, $publicationBlockers(), true), 'Preflight checks the actual sequential entry');
+$expectScheduleBlocker = static function (string $expected): void {
+    try {
+        pubTransition();
+    } catch (\DomainException $error) {
+        pubExpect($error->getMessage() === $expected, 'Publication returns the same schedule blocker as preflight');
+        return;
+    }
+    pubExpect(false, 'An unusable programme must remain a draft');
+};
+$expectScheduleBlocker($sequenceBlocker);
+$writeFixture('#__jlms_lessons', (object) ['id' => $lesson, 'release_after_days' => null], 'id', true);
+$delayed = (object) ['id' => $laterRequired, 'release_after_days' => 1,
+    'publish_down' => gmdate('Y-m-d H:i:s', time() + 7200)];
+$writeFixture('#__jlms_lessons', $delayed, 'id');
+$windowBlocker = 'COM_JLMS_LESSON_UNREACHABLE';
+pubExpect(in_array($windowBlocker, $publicationBlockers(), true), 'Required drip beyond the cutoff is blocked');
+$expectScheduleBlocker($windowBlocker);
+pubExpect(
+    $db->setQuery('SELECT status FROM #__jlms_course_versions WHERE id=' . $version)->loadResult() === 'draft',
+    'Failed schedule checks leave the draft editable'
+);
+$delayed->publish_down = gmdate('Y-m-d H:i:s', time() + 172800);
+$writeFixture('#__jlms_lessons', $delayed, 'id');
+pubExpect(
+    !array_intersect([$windowBlocker, $sequenceBlocker], $publicationBlockers()),
+    'A delayed later step still fits once the closing time is moved'
+);
+$authoring->saveTeachingRules($actor, pubScope() + array_replace($sequence, ['sequence_mode' => 'free']));
+$authoring->deleteItem($actor, 'lesson', pubScope() + [
+    'id' => $laterRequired, 'revision' => 1, 'confirmation' => '1',
+]);
 $authoring->deleteItem($actor, 'lesson', pubScope() + ['id' => $optionalEntry,'revision' => 1,'confirmation' => '1']);
 $writeFixture('#__jlms_lessons', (object)['id' => $lesson,'kind' => 'document'], 'id');
 $missingDocumentReported = false;
@@ -876,6 +918,41 @@ try {
         is_array($nextImpact) && isset($nextImpact['fingerprint']),
         'new version publication impact can be reviewed'
     );
+    $nextRequired = (int) $db->setQuery(
+        'SELECT id FROM #__jlms_lessons WHERE course_version_id=' . (int) $nextVersion . ' AND required=1',
+        0,
+        1
+    )->loadResult();
+    $unreachable = (object) [
+        'id' => $nextRequired,
+        'release_after_days' => 1,
+        'publish_down' => gmdate('Y-m-d H:i:s', time() + 7200),
+    ];
+    $writeFixture('#__jlms_lessons', $unreachable, 'id');
+    $badImpact = $publication->updateImpact($actor, $course, $nextVersion, (int) $publishChoice->id);
+    $updateRejected = false;
+    try {
+        $publication->transition(
+            $actor,
+            $course,
+            $nextVersion,
+            pubRevision('courses', $course),
+            pubRevision('course_versions', $nextVersion),
+            (int) $publishChoice->id,
+            (string) $badImpact['fingerprint']
+        );
+    } catch (\DomainException $error) {
+        $updateRejected = $error->getMessage() === $windowBlocker;
+    }
+    pubExpect($updateRejected, 'Publish update rejects a new required release after the cutoff');
+    pubExpect(
+        $editionHistory() === $previousEditions && $enrollmentHistory() === $previousEnrollments,
+        'Impossible update preserves all historical editions and enrollments'
+    );
+    $unreachable->release_after_days = null;
+    $unreachable->publish_down = null;
+    $writeFixture('#__jlms_lessons', $unreachable, 'id', true);
+    $nextImpact = $publication->updateImpact($actor, $course, $nextVersion, (int) $publishChoice->id);
     $publication->transition(
         $actor,
         $course,
