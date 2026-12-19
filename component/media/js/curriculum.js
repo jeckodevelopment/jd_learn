@@ -44,6 +44,18 @@ export function initLessonFields(root) {
         }
     };
     form.addEventListener('change', refresh);
+    form.addEventListener('click', event => {
+        const toggle = event.target.closest?.('.js-tiny-toggler-button');
+        const textarea = toggle?.closest('.js-editor-tinymce')?.querySelector(
+            'textarea[name="jform[audio_transcript]"], textarea[name="jform[video_transcript]"]');
+        if (!textarea) return;
+        // Joomla toggles TinyMCE before this bubbling handler. The visible native
+        // textarea must not retain the editor's stale accessibility attribute.
+        requestAnimationFrame(() => {
+            if (!textarea.closest('[hidden], [inert]') && textarea.getClientRects().length &&
+                getComputedStyle(textarea).visibility === 'visible') textarea.removeAttribute('aria-hidden');
+        });
+    });
     refresh();
 }
 
