@@ -1,5 +1,7 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- La revisione del programma raggruppa le sostituzioni riconoscibili di file senza toccare i materiali delle versioni storiche (#2048).
+
 - Aggiornare l’anteprima di migrazione non perde più la motivazione e non la invia prima della conferma (#2022).
 - Il programma sequenziale richiede che la prima lezione obbligatoria sia rilasciata al giorno 0. Una chiusura prima del primo sblocco possibile blocca la pubblicazione; le versioni già pubblicate mostrano un avviso sulla scheda in caso di iscrizione impossibile (#2020, #2021).
 
