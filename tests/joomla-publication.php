@@ -105,6 +105,29 @@ $writeFixture = static function (
 
 
 
+
+$materialChanges = new \ReflectionMethod(
+    \Jlms\Component\Jlms\Administrator\Application\PublicationImpact::class,
+    'materialChanges'
+);
+$original = ['title' => 'Handout', 'ordering' => 3, 'asset_id' => 10, 'sha256' => 'before', 'status' => 'ready'];
+$replacement = array_replace($original, ['asset_id' => 11, 'sha256' => 'after']);
+$diff = $materialChanges->invoke(null, ['lesson-a:10:1' => $original], ['lesson-a:11:1' => $replacement]);
+pubExpect(
+    $diff['changed'] === 1 && $diff['added'] === 0 && $diff['removed'] === 0
+    && $diff['details'][0]['previous_file'] === 10 && $diff['details'][0]['current_file'] === 11,
+    'material replacement reports one change and the two immutable file identifiers'
+);
+$diff = $materialChanges->invoke(null, ['lesson-a:10:1' => $original], ['lesson-b:11:1' => $replacement]);
+pubExpect($diff['changed'] === 0 && $diff['added'] === 1 && $diff['removed'] === 1, 'different material scopes stay separate');
+$second = array_replace($original, ['asset_id' => 12]);
+$diff = $materialChanges->invoke(
+    null,
+    ['lesson-a:10:1' => $original, 'lesson-a:12:1' => $second],
+    ['lesson-a:11:1' => $replacement]
+);
+pubExpect($diff['changed'] === 0 && $diff['added'] === 1 && $diff['removed'] === 2, 'ambiguous material matches stay separate');
+
 $guest = new \Joomla\CMS\User\User();
 pubExpect(
     $catalog->publicTags($guest, 'en-GB', $catid) === [],
