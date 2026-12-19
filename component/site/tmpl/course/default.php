@@ -58,6 +58,8 @@ $canRequestApproval = $this->hasContentAccess && $this->canStartWindow && $canAd
 $isWindowClosed = $this->hasContentAccess && !$this->canStartWindow;
 $pendingLabel = Text::_('COM_JLMS_ENROLLMENT_MODE_PENDING');
 $accessText = Text::_($accessLabel);
+$showAccessText = !$isEnrollmentSuspended && !$isEnrollmentCancelled
+    && !$this->pendingApproval && $this->approvalStatus !== 'rejected';
 $previewActionLabel = Text::_('COM_JLMS_OPEN_PUBLIC_PREVIEW');
 $materialActionLabel = Text::_('COM_JLMS_MATERIAL_PREVIEW_DOWNLOAD');
 $materialPaging = $this->item['public_materials'] ?? [];
@@ -191,7 +193,7 @@ if ($teacherImage !== '') : ?>
     ?>"><?= Text::_('COM_JLMS_TEACHER_MESSAGE_LEARNERS') ?></a></p>
  <?php endif; ?>
  <aside id="jlms-course-access" class="jlms-course-access">
- <?php if (!$isEnrollmentSuspended && !$isEnrollmentCancelled) : ?>
+ <?php if ($showAccessText) : ?>
  <p><?= $accessText ?></p>
  <?php endif; ?>
                                                               <?php if ($this->isGuest) : ?>
