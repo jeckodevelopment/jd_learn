@@ -90,15 +90,15 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
  <p><?= Text::plural('COM_JLMS_MATERIALS_COUNT', (int) $item['files']['total']) ?></p>
  <div id="jlms-admin-material-list">
  <?php foreach ($item['files']['items'] as $file) :
-     $fileStatus = match ($file->status) {
-         'ready' => 'COM_JLMS_MATERIAL_FILE_READY',
-         'quarantine' => 'COM_JLMS_MATERIAL_FILE_QUARANTINE',
-         'rejected' => 'COM_JLMS_MATERIAL_FILE_REJECTED',
-         default => 'COM_JLMS_MATERIAL_FILE_UNKNOWN',
-     };
-     $scanMissing = $file->mandatory_scan_missing ?? false;
-     $visibilityKey = (int) $file->preview === 1 ? 'COM_JLMS_MATERIAL_PUBLIC_PREVIEW' : 'COM_JLMS_MATERIAL_PRIVATE';
-     ?>
+        $fileStatus = match ($file->status) {
+            'ready' => 'COM_JLMS_MATERIAL_FILE_READY',
+            'quarantine' => 'COM_JLMS_MATERIAL_FILE_QUARANTINE',
+            'rejected' => 'COM_JLMS_MATERIAL_FILE_REJECTED',
+            default => 'COM_JLMS_MATERIAL_FILE_UNKNOWN',
+        };
+        $scanMissing = $file->mandatory_scan_missing ?? false;
+        $visibilityKey = (int) $file->preview === 1 ? 'COM_JLMS_MATERIAL_PUBLIC_PREVIEW' : 'COM_JLMS_MATERIAL_PRIVATE';
+    ?>
  <section id="jlms-admin-material-<?= (int) $file->id ?>" class="jlms-admin-material"
     data-attachment-id="<?= (int) $file->id ?>">
   <h2><?= $this->escape($file->title) ?></h2>
