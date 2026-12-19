@@ -16,6 +16,7 @@ final class HtmlView extends BaseHtmlView
     public $item;
     public ?array $programme = null;
     public bool $readOnly = false;
+    public bool $formRecovered = false;
     public bool $checkedOutByOther = false;
     public array $editorRights = [];
     public bool $canConfigure = false;
@@ -46,6 +47,7 @@ final class HtmlView extends BaseHtmlView
                 ->outline($actor, $id);
         }
         $this->form = $this->get('Form');
+        $this->formRecovered = (bool) $this->getModel()->getState('course.form_recovered', false);
         if (!$this->form) {
             throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
         }

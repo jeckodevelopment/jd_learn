@@ -44,6 +44,18 @@ export function initLessonFields(root) {
         }
     };
     form.addEventListener('change', refresh);
+    form.addEventListener('click', event => {
+        const toggle = event.target.closest?.('.js-tiny-toggler-button');
+        const textarea = toggle?.closest('.js-editor-tinymce')?.querySelector(
+            'textarea[name="jform[audio_transcript]"], textarea[name="jform[video_transcript]"]');
+        if (!textarea) return;
+        // Joomla toggles TinyMCE before this bubbling handler. The visible native
+        // textarea must not retain the editor's stale accessibility attribute.
+        requestAnimationFrame(() => {
+            if (!textarea.closest('[hidden], [inert]') && textarea.getClientRects().length &&
+                getComputedStyle(textarea).visibility === 'visible') textarea.removeAttribute('aria-hidden');
+        });
+    });
     refresh();
 }
 
@@ -82,8 +94,8 @@ export function initUnsavedEditor(root, host = window, editors = () => globalThi
     });
     // Native beforeunload is best-effort. Confirm ordinary programme navigation
     // explicitly while the editor still exists, so cancelling retains its inputs.
-    if (root.dataset?.unsavedWarning) root.addEventListener('click', event => {
-        const link = event.target.closest('a[href]');
+    const confirmNavigation = event => {
+        const link = event.target.closest?.('a[href]');
         if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
             event.shiftKey || event.altKey || link.hasAttribute('download') ||
             (link.target && link.target.toLowerCase() !== '_self')) return;
@@ -96,7 +108,14 @@ export function initUnsavedEditor(root, host = window, editors = () => globalThi
             return;
         }
         departure = event;
-    });
+    };
+    if (root.dataset?.unsavedWarning) {
+        root.addEventListener('click', confirmNavigation);
+        // Joomla renders the native toolbar outside the curriculum container.
+        host.addEventListener('click', event => {
+            if (event.target.closest?.('#toolbar-back-to-course')) confirmNavigation(event);
+        });
+    }
     for (const type of ['pointerdown', 'keydown', 'input', 'change']) {
         host.addEventListener(type, () => { submission = null; departure = null; }, true);
     }
@@ -217,9 +236,23 @@ export function initPrerequisiteProposal(root, proposals = globalThis.Joomla?.ge
     });
 }
 
+/** Choose a sensible default only for a new quiz whose Required field is untouched. */
+export function initNewQuizRequired(form) {
+    if (!form || form.elements.namedItem('jform[lesson_id]')?.value !== '0') return;
+    const assessment = form.elements.namedItem('jform[assessment]');
+    const required = form.elements.namedItem('jform[required]');
+    if (!assessment || !required) return;
+    const initial = required.value;
+    let changed = false;
+    for (const option of required) option.addEventListener('change', () => { changed = true; });
+    assessment.addEventListener('change', () => {
+        if (!changed) required.value = assessment.value === 'practice' ? '0' : initial;
+    });
+}
+
 if (typeof document !== 'undefined') {
     const root = document.getElementById('jlms-admin-curriculum');
     if (root) { initLessonFields(root); initUnsavedEditor(root); initOutline(root); initPrerequisiteProposal(root); }
     const quiz = document.getElementById('jlms-quiz-editor');
-    if (quiz) initPrerequisiteProposal(quiz);
+    if (quiz) { initPrerequisiteProposal(quiz); initNewQuizRequired(quiz.querySelector('#jlms-quiz-form')); }
 }

@@ -27,7 +27,7 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
    <div class="jlms-pathway-description content"><?= $pathway->description ?></div>
   <?php endif; ?>
   <p id="jlms-pathway-course-count"><?=
-       Text::sprintf('COM_JLMS_PATHWAY_COURSE_COUNT', (int) $this->item['required_courses']) ?></p>
+       Text::plural('COM_JLMS_PATHWAY_COURSE_COUNT', (int) $this->item['required_courses']) ?></p>
   <?php if (!$this->isGuest && $this->item['progress'] !== null) : ?>
    <label for="jlms-pathway-progress"><?=
         Text::_('COM_JLMS_PATHWAY_PROGRESS') ?>: <?=
@@ -78,7 +78,7 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
              <p><?= Text::sprintf('COM_JLMS_COURSE_DURATION_VALUE', (int) $course['estimated_minutes']) ?></p>
             <?php endif; ?>
             <?php if (!empty($course['lesson_count'])) : ?>
-             <p><?= Text::sprintf('COM_JLMS_PATHWAY_LESSON_COUNT', (int) $course['lesson_count']) ?></p>
+             <p><?= Text::plural('COM_JLMS_PATHWAY_LESSON_COUNT', (int) $course['lesson_count']) ?></p>
             <?php endif; ?>
             <?php if (!$this->isGuest && !empty($course['enrollment_id']) && $course['access'] === 'available') : ?>
              <a class="jlms-pathway-timeline__action" href="<?=

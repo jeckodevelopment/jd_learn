@@ -210,6 +210,12 @@ final class CertificateController extends BaseController
             if (!is_array($preview) || (int) ($preview['created'] ?? 0) < time() - 900) {
                 throw new \RuntimeException('COM_JLMS_CERTIFICATE_REVISION_CONFLICT', 409);
             }
+            if ((int) ($preview['count'] ?? 0) === 0) {
+                $this->setMessage(Text::_('COM_JLMS_CERT_BULK_EMPTY'), 'warning');
+                $this->redirectToDiagnostics();
+
+                return;
+            }
             $service = $this->app->bootComponent('com_jlms')->getCertificateService();
             $jobId = $service->adminBulkQueue(
                 $this->app->getIdentity(),

@@ -32,6 +32,7 @@ final class PublicationReadiness
         array $rules = [],
         array $providerChecks = [],
         array $prerequisites = [],
+        ?string $externalVideoPolicy = null,
     ): array {
         $blockers = [];
         $warnings = [];
@@ -59,6 +60,13 @@ final class PublicationReadiness
 
         $required = 0;
         $initialRequired = 0;
+        $firstRequired = null;
+        $moduleOrdering = [];
+        foreach ($modules as $module) {
+            $moduleOrdering[(int) $module->id] = (int) ($module->ordering ?? 0);
+        }
+        $courseWindow = \Jlms\Component\Jlms\Administrator\Application\CourseSchedule::read($course);
+        $earliestStart = LessonAvailability::earliestEnrollmentStart($courseWindow);
         $publicPreviewLessonIds = [];
         $consultation =
             ($rules["mode"] ?? "learning") === "consultation" && ($rules["completion_policy"] ?? "") === "none";
@@ -77,8 +85,15 @@ final class PublicationReadiness
                 $previewRuleLessons[] = (string) ($lesson->title ?? '');
             }
             $required += (int) $lesson->required;
-            if ((int) $lesson->required === 1 && (int) ($lesson->release_after_days ?? 0) === 0) {
-                $initialRequired++;
+            if ((int) $lesson->required === 1) {
+                if ((int) ($lesson->release_after_days ?? 0) === 0) {
+                    $initialRequired++;
+                }
+                $order = [$moduleOrdering[$moduleId], $moduleId, (int) ($lesson->ordering ?? 0)
+                    , (int) ($lesson->id ?? 0)];
+                if ($firstRequired === null || $order < $firstRequired[0]) {
+                    $firstRequired = [$order, (int) ($lesson->release_after_days ?? 0)];
+                }
             }
 
             if (
@@ -94,14 +109,16 @@ final class PublicationReadiness
             }
             if (
                 (int) ($lesson->required ?? 0) === 1 &&
-                LessonAvailability::validStored($lesson->publish_up ?? null, $lesson->publish_down ?? null)
+                LessonAvailability::validStored($lesson->publish_up ?? null, $lesson->publish_down ?? null) &&
+                LessonAvailability::validReleaseDays($lesson->release_after_days ?? null)
             ) {
-                $courseWindow = \Jlms\Component\Jlms\Administrator\Application\CourseSchedule::read($course);
                 if (
-                    !LessonAvailability::reachable(
+                    !LessonAvailability::reachableForNewEnrollment(
                         $lesson->publish_up ?? null,
                         $lesson->publish_down ?? null,
+                        $lesson->release_after_days ?? null,
                         $courseWindow,
+                        $earliestStart
                     )
                 ) {
                     $blockers[] = "COM_JLMS_LESSON_UNREACHABLE";
@@ -179,6 +196,12 @@ final class PublicationReadiness
                     $blockers[] = "COM_JLMS_AUDIO_MATERIAL_REQUIRED";
                 }
             } elseif (($lesson->kind ?? "") === "video") {
+                if (
+                    $externalVideoPolicy !== null && ($lesson->provider_key ?? '') !== 'html5'
+                    && !in_array($externalVideoPolicy, ['embed', 'site_consent'], true)
+                ) {
+                    $blockers[] = 'COM_JLMS_VIDEO_EDITOR_POLICY_BLOCKED';
+                }
                 // The administrator preflight uses the same local capability
                 // contract as publication. Missing provider details are not
                 // guessed: authoritative publication still validates the source.
@@ -229,7 +252,9 @@ final class PublicationReadiness
             }
         }
 
-        if ($required > 0 && $initialRequired === 0) {
+        if (($rules['sequence_mode'] ?? 'free') === 'sequential' && ($firstRequired[1] ?? 0) > 0) {
+            $blockers[] = 'COM_JLMS_SEQUENTIAL_INITIAL_LESSON_REQUIRED';
+        } elseif ($required > 0 && $initialRequired === 0) {
             $blockers[] = "COM_JLMS_REQUIRED_INITIAL_LESSON_REQUIRED";
         }
 

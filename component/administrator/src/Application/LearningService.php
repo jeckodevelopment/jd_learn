@@ -855,8 +855,27 @@ final class LearningService
                 }
             }
         }
+        // The authorised classroom only needs a read-only indication, not the quiz DTO or attempt lock.
+        $quizResultsOnly = false;
+        if ($lesson->kind === 'quiz' && !$blocker && !$scheduleBlocked) {
+            $quota = $this->db->createQuery()
+                ->select('q.max_attempts, SUM(a.counted_for_limit) AS used, MAX(active.attempt_id) AS active_id')
+                ->from('#__jlms_quizzes AS q')
+                ->innerJoin('#__jlms_attempts AS a ON a.quiz_id = q.id AND a.enrollment_id = :quizEnrollment')
+                ->leftJoin('#__jlms_active_attempts AS active ON active.quiz_id = q.id '
+                    . 'AND active.enrollment_id = a.enrollment_id')
+                ->where('q.lesson_id = :quizLesson AND q.course_version_id = :quizVersion AND q.max_attempts > 0')
+                ->bind(':quizEnrollment', $enrollmentId, ParameterType::INTEGER)
+                ->bind(':quizLesson', $lessonId, ParameterType::INTEGER)
+                ->bind(':quizVersion', $versionId, ParameterType::INTEGER)
+                ->group('q.id, q.max_attempts');
+            $quizQuota = $this->db->setQuery($quota)->loadObject();
+            $quizResultsOnly = $quizQuota && (int) $quizQuota->active_id === 0
+                && (int) $quizQuota->used >= (int) $quizQuota->max_attempts;
+        }
         $publicTeachers = TeacherProfiles::current($this->db, $actor, $language, (int) $course->id);
         return ['enrollment_id' => $enrollmentId, 'course_id' => (int) $course->id, 'title' => $version->title_snapshot,
+            'quiz_results_only' => $quizResultsOnly,
             'teachers' => $publicTeachers,
             'lesson' => (object) ['id' => (int) $lesson->id, 'title' => $lesson->title, 'kind' => $lesson->kind,
                 'prerequisite_blocked' => $blocker !== null, 'schedule_blocked' => $scheduleBlocked,

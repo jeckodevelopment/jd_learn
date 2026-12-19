@@ -45,9 +45,11 @@ $this->getDocument()->getWebAssetManager()->useScript('com_jlms.enrollmentMigrat
   </fieldset>
   <noscript><p><?= Text::_('COM_JLMS_MIGRATION_MAP_REQUIRES_JS') ?></p></noscript>
  </form>
- <section id="jlms-migration-impact"><h2><?= Text::_('COM_JLMS_MIGRATION_IMPACT') ?></h2>
+ <section id="jlms-migration-impact"><h2 tabindex="-1"><?= Text::_('COM_JLMS_MIGRATION_IMPACT') ?></h2>
   <p id="jlms-migration-preview-stale" class="alert alert-warning" role="status" hidden><?=
       Text::_('COM_JLMS_MIGRATION_PREVIEW_STALE') ?></p>
+  <p id="jlms-migration-preview-error" class="alert alert-warning" role="status" hidden><?=
+      Text::_('COM_JLMS_MIGRATION_PREVIEW_REQUEST_FAILED') ?></p>
   <p><?= Text::sprintf('COM_JLMS_MIGRATION_TRANSFER_COUNT', count($p['transfers'])) ?></p>
   <?php if ($p['transfers']) :
         ?><ul><?php foreach ($p['transfers'] as $row) :

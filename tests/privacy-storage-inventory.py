@@ -46,6 +46,10 @@ EXPECTED_NETWORK = {
     'component/media/js/audio-progress.js': {
         "const response = await fetch(config.url, { method: 'POST', body, credentials: 'same-origin', cache: 'no-store',",
     },
+    # Native first-party migration preview for the mapping form only.
+    'component/media/js/enrollment-migration.js': {
+        "const response = await fetch(url, { credentials: 'same-origin', redirect: 'error' });",
+    },
     'component/media/js/lesson-progress.js': {
         "response = await fetch(config.url, { method: 'POST', body, credentials: 'same-origin', cache: 'no-store',",
     },

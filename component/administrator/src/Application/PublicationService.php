@@ -10,6 +10,7 @@ use Joomla\CMS\Workflow\Workflow;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Registry\Registry;
+use Jlms\Component\Jlms\Administrator\Domain\LessonAvailability;
 use Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness;
 use Jlms\Contracts\Event\CourseTransitionEvent;
 
@@ -310,6 +311,8 @@ final class PublicationService
         $publicPreviewLessonIds = [];
         $required = 0;
         $initialRequired = 0;
+        $calendar = CourseSchedule::read($course);
+        $earliestStart = LessonAvailability::earliestEnrollmentStart($calendar);
         $lastId = 0;
         do {
             $q = $this->db->createQuery()->select('*')->from('#__jlms_lessons')
@@ -345,10 +348,12 @@ final class PublicationService
                 }
                 if (
                     (int) $lesson->required === 1
-                        && !\Jlms\Component\Jlms\Administrator\Domain\LessonAvailability::reachable(
+                        && !LessonAvailability::reachableForNewEnrollment(
                             $lesson->publish_up,
                             $lesson->publish_down,
-                            CourseSchedule::read($course),
+                            $lesson->release_after_days,
+                            $calendar,
+                            $earliestStart
                         )
                 ) {
                     throw new \DomainException('COM_JLMS_LESSON_UNREACHABLE');
@@ -543,9 +548,6 @@ final class PublicationService
         if ($rules['mode'] === 'consultation' && $required > 0) {
             throw new \DomainException('COM_JLMS_CONSULTATION_COURSE_HAS_REQUIRED_LESSONS');
         }
-        if ($rules['mode'] === 'learning' && $initialRequired === 0) {
-            throw new \DomainException('COM_JLMS_REQUIRED_INITIAL_LESSON_REQUIRED');
-        }
         $prerequisiteMap = [];
         $lessonIds = array_fill_keys(array_map(static fn(array $row): int => (int) $row['id'], $lessons), true);
         $edgeQuery = $this->db->createQuery()->select('lesson_id, required_lesson_id')->from('#__jlms_prerequisites')
@@ -569,7 +571,7 @@ final class PublicationService
             $prerequisiteMap[(int) $edge->lesson_id][] = (int) $edge->required_lesson_id;
         }
         if ($rules['sequence_mode'] === 'sequential') {
-            $sequenceQuery = $this->db->createQuery()->select('l.id, l.required')
+            $sequenceQuery = $this->db->createQuery()->select('l.id, l.required, l.release_after_days')
                 ->from('#__jlms_lessons AS l')->innerJoin(('#__jlms_modules AS m ON m.id = l.module_id AND '
                     . 'm.course_version_id = l.course_version_id'))
                 ->where('l.course_version_id = :sequenceVersion')
@@ -582,9 +584,15 @@ final class PublicationService
                     $prerequisiteMap[$lessonId][] = $previousRequired;
                 }
                 if ((int) $lesson->required === 1) {
+                    if ($previousRequired === 0 && (int) $lesson->release_after_days > 0) {
+                        throw new \DomainException('COM_JLMS_SEQUENTIAL_INITIAL_LESSON_REQUIRED');
+                    }
                     $previousRequired = $lessonId;
                 }
             }
+        }
+        if ($rules['mode'] === 'learning' && $initialRequired === 0) {
+            throw new \DomainException('COM_JLMS_REQUIRED_INITIAL_LESSON_REQUIRED');
         }
         $graphState = [];
         $visitPrerequisite = function (int $node) use (&$visitPrerequisite, &$graphState, $prerequisiteMap): void {
