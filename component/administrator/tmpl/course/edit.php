@@ -16,6 +16,11 @@ $id = (int) $this->item->id;
         ?><p class="alert alert-info"><?= Text::_('COM_JLMS_PUBLICATION_SAVE_FIRST') ?></p><?php
   endif; ?>
  </section>
+ <?php if ($this->formRecovered) : ?>
+  <p id="jlms-course-recovered" class="alert alert-warning" role="status"><?=
+    Text::_('COM_JLMS_COURSE_FORM_RECOVERED')
+  ?></p>
+ <?php endif; ?>
  <?php if ($this->readOnly) :
         ?><p class="alert alert-warning"><?= Text::_('COM_JLMS_COURSE_CHECKED_OUT') ?></p><?php
  endif; ?>
