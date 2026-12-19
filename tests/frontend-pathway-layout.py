@@ -72,3 +72,16 @@ assert "aspect-ratio: auto" in css
 
 assert "task=enrollment.resume&id=" in detail and "enrollment_id" in detail
 assert "'enrollment_id' => $access === 'available'" in service
+
+from pathlib import Path as _Path
+_qa_root = _Path(__file__).resolve().parents[1]
+for _qa_layout, _qa_keys in {
+    'pathways': ('VISIBLE_COURSE',), 'pathway': ('COURSE', 'LESSON'),
+}.items():
+    _qa_template = (_qa_root / 'component/site/tmpl' / _qa_layout / 'default.php').read_text()
+    for _qa_key in _qa_keys:
+        _qa_prefix = 'COM_JLMS_PATHWAY_' + _qa_key + '_COUNT'
+        assert "Text::plural('" + _qa_prefix + "'" in _qa_template
+        for _qa_locale in ('en-GB', 'it-IT'):
+            _qa_ini = (_qa_root / 'component/site/language' / _qa_locale / 'com_jlms.ini').read_text()
+            assert '\n' + _qa_prefix + '_1="' in _qa_ini
