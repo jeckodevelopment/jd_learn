@@ -314,7 +314,7 @@ foreach ($item['outline'] as $entry) {
   <a id="jlms-lesson-quiz" class="btn btn-primary"
     href="<?= Route::_('index.php?option=com_jlms&view=quiz&id=' . (int)$item['enrollment_id'] .
     '&lesson_id=' . (int)$selected->id) ?>"><?=
-         Text::_('COM_JLMS_QUIZ_OPEN') ?></a>
+         Text::_(!empty($item['quiz_results_only']) ? 'COM_JLMS_QUIZ_VIEW_RESULTS' : 'COM_JLMS_QUIZ_OPEN') ?></a>
       <?php else : ?>
           <?php if ($item['progress_applicable'] && $selectedCompleted) : ?>
    <p class="jlms-lesson-already-completed" role="status" data-jlms-state-display="success"><?=
