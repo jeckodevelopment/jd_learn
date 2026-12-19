@@ -100,5 +100,16 @@ console.log(JSON.stringify({curriculum_outline_checks:checks,status:'passed'}));
  allow=true;equal(click('/editor?order=down'),false);equal(confirmCount,2);
  equal(unload(),false);equal(unload(),true);
  equal(click('/lesson/2'),false);listeners.pointerdown();equal(unload(),true);
- console.log(JSON.stringify({unsaved_editor_checks:35,status:'passed'}));
+ // The native toolbar sits outside root. Mouse and keyboard clicks use the same guard.
+ const toolbar = (scope) => {
+  const href='/administrator/index.php?option=com_jlms&task=course.edit&id=5';
+  const link={href:'https://test.invalid'+href,target:'',hasAttribute:()=>false,getAttribute:()=>href};
+  const event={button:0,target:{closest:x=>x==='#toolbar-back-to-course'?scope:link},
+   defaultPrevented:false,preventDefault(){this.defaultPrevented=true;}};
+  listeners.click(event);return event.defaultPrevented;
+ };
+ allow=false; equal(toolbar(false),false);
+ equal(toolbar(true),true); equal(title.value,'Dirty');
+ allow=true; equal(toolbar(true),false); equal(unload(),false);
+ console.log(JSON.stringify({unsaved_editor_checks:40,status:'passed'}));
 }
