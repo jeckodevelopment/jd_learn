@@ -609,7 +609,7 @@ migrationExpect(
 );
 
 migrationExpect(
-    $targetRow->status === "completed" &&
+    $targetRow->status === "active" && $targetRow->completed_at !== null &&
         (int) $targetRow->completed_total === 1 &&
         (int) $targetRow->required_total === 1,
     "target enrollment completion is recalculated from transferred required completions",
