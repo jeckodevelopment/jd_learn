@@ -23,3 +23,14 @@
 
 - **Superata la prova puntuale.** L’amministratore vedeva le due iscrizioni sintetiche. Con normale navigazione, un editor con permesso di modifica sul corso ma senza gestione iscrizioni non vedeva il relativo collegamento e all’apertura dell’URL nativo dell’elenco riceveva 403, senza contenuto dell’elenco. Restavano disponibili gli strumenti editoriali autorizzati.
 - Questa è una verifica funzionale di ruoli tramite Joomla, non un collaudo di sicurezza. **ACL-DET-01 non è dichiarato accettato.**
+
+## CORE-03: revoca e ripristino nella stessa sessione
+
+- **Superata la prova puntuale sui gruppi Joomla.** Per il discente sintetico #727, rimossi i gruppi Registered e QA BQN Editorial lasciando Public, senza logout. My courses continuava a mostrare i progressi del 33% e 100% senza Resume o Review. La scheda pubblica mostrava ancora titolo e presentazione; l’aula e il link Resume già acquisito restituivano 403. Ripristinati i gruppi, la stessa sessione riapriva l’aula con il 33% invariato.
+- **Superata la prova puntuale sul livello di accesso Joomla.** Mantenendo i gruppi del discente, rimosso Registered dal livello omonimo (Manager e Super Users invariati). Nella stessa sessione, My courses mostrava 33% e 100%, la scheda pubblica restava visibile e l’aula e il link Resume restituivano 403. Ripristinato il livello originale, sono tornati Resume e Review e i progressi erano ancora 33% e 100%.
+- **Non coperto:** proxy, provider esterni e altri flussi. Non è un’accettazione integrale di CORE-03.
+
+## DOC-06: descrizioni nei form del corso in inglese
+
+- **Superata la verifica puntuale in backend.** Rilevate 32 descrizioni native associate nelle cinque schede del corso: 7 in Course, 7 in Access and publication, 1 in Certificates, 15 in Email notifications, 2 in Options. Le descrizioni distinguono finestre, unità e limiti e spiegano le condizioni di override; nessuna notifica è stata inviata.
+- **Non coperto:** altri form, altre lingue e lettore di schermo. Non è un’accettazione integrale di DOC-06.
