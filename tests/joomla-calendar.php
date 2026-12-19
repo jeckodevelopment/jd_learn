@@ -77,6 +77,7 @@ use Jlms\Component\Jlms\Administrator\Application\CourseSchedule as Schedule;
 $app->loadLanguage(
     $container->get(\Joomla\CMS\Language\LanguageFactoryInterface::class)->createLanguage('en-GB', false)
 );
+$app->getLanguage()->load('com_jlms', JPATH_ADMINISTRATOR, 'en-GB');
 $app->getConfig()->set('mailonline', false);
 $checks = 0;
 
@@ -152,6 +153,13 @@ foreach (
         !$model->save(array_replace($edit, $values, ['revision' => 2], $invalid)),
         'Invalid calendar rejected'
     );
+    if (($invalid['calendar_starts_at'] ?? '') === '2027-10-31 02:30:00') {
+        scheduleExpect(
+            $model->getError() === 'This local time does not exist or occurs twice at a daylight-saving transition. '
+                . 'Choose a different, unambiguous date and time in the selected time zone.',
+            'Ambiguous Rome wall time returns actionable guidance from the installed Joomla language file'
+        );
+    }
     $after = $model->getItem($course);
     scheduleExpect((int)$after->revision === 2 && $after->params_json === $before->params_json && $after
         ->publish_up === $before->publish_up, 'Invalid calendar preserves revision and stored values');
