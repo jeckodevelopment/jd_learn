@@ -36,7 +36,9 @@ assert "CoursePresentation::fromSnapshot(" not in VIEW  # view model still suppl
 # eligibility copy, retaining the existing unavailability hook for overrides.
 assert "($this->enrollmentState['access'] ?? null) === 'suspended'" in VIEW
 assert "($this->enrollmentState['enrollment_status'] ?? null) === 'cancelled'" in VIEW
-assert 'if (!$isEnrollmentSuspended && !$isEnrollmentCancelled) :' in VIEW
+assert re.search(r'\$showAccessText\s*=\s*!\$isEnrollmentSuspended\s*&&\s*!\$isEnrollmentCancelled'
+                 r"\s*&&\s*!\$this->pendingApproval\s*&&\s*\$this->approvalStatus !== 'rejected';", VIEW)
+assert 'if ($showAccessText) :' in VIEW
 assert "Text::_($unavailableEnrollmentLabel)" in VIEW
 assert "$isEnrollmentSuspended => 'COM_JLMS_COURSE_ENROLLMENT_SUSPENDED'" in VIEW
 assert "$isEnrollmentCancelled => 'COM_JLMS_COURSE_ENROLLMENT_CANCELLED'" in VIEW

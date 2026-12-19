@@ -238,7 +238,8 @@ try:
         'closed admissions do not create a request or enrollment')
  _, pending_course = request(student, urljoin(approval_url, stale_form['action']), stale_form['fields'])
  expect('id="jlms-course-approval-pending"' in pending_course
-        and 'id="jlms-enrollment-request-form"' not in pending_course,
+        and 'id="jlms-enrollment-request-form"' not in pending_course
+        and 'Your account is authorised to access this course.' not in pending_course,
         'first approval request is accepted as pending without offering a second request')
  fixture_script = str(Path(__file__).with_name('joomla-learning.php'))
  def approval_fixture(mode, *args):
@@ -310,7 +311,8 @@ try:
  _, rejected_course = request(student, approval)
  expect('data-jlms-approval-state="rejected"' in rejected_course
         and 'id="jlms-enrollment-request-form"' not in rejected_course
-        and 'PRIVATE_APPROVAL_REASON_FOR_CI' not in rejected_course,
+        and 'PRIVATE_APPROVAL_REASON_FOR_CI' not in rejected_course
+        and 'Your account is authorised to access this course.' not in rejected_course,
         'declined course shows the private decision state without exposing the internal reason')
  _, stale_course = request(student, urljoin(approval_url, stale_form['action']), stale_form['fields'])
  expect('A decision has already been made on this request.' in stale_course
@@ -387,6 +389,27 @@ try:
    else:
     expect(re.search(r'<body[^>]*\bitemid-' + str(settings['home']) + r'\b', final_body),
            'Configured overview logout reaches the native Joomla home menu item')
+   request(logout_client, active_url, expected=401)
+   login(logout_client, 'cilearnerhttp')
+  # #1986: My courses is a different authenticated view from the overview.
+  for mode in ('logout-default', 'logout-configured'):
+   settings = approval_fixture(mode)
+   active_url, active_body = request(logout_client, '/index.php?option=com_jlms&view=mycourses')
+   page = Page(active_body)
+   expect('jlms-my-courses-view' in active_body, 'The learner opens the dedicated My courses view')
+   form = next(f for f in page.forms if f['id'] == f"login-form-{settings['module']}")
+   fields = form['fields']
+   expect(fields['task'] == 'user.logout', 'My courses leaves logout to Joomla')
+   if mode == 'logout-configured':
+    expect(b64decode(fields['return']).decode() == f"index.php?Itemid={settings['home']}",
+           'My courses preserves the explicit Joomla logout destination')
+   _, final_body = request(logout_client, urljoin(urljoin(active_url, page.base or ''), form['action']), fields)
+   if mode == 'logout-default':
+    expect('id="jlms-courses"' in final_body and 'jlms-my-courses-view' not in final_body,
+           'Default My courses logout opens the public catalogue')
+   else:
+    expect(re.search(r'<body[^>]*\bitemid-' + str(settings['home']) + r'\b', final_body),
+           'Configured My courses logout opens the Joomla home menu item')
    request(logout_client, active_url, expected=401)
    login(logout_client, 'cilearnerhttp')
  finally:

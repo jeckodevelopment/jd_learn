@@ -60,6 +60,8 @@ $multiple = $input;
 $multiple['options'][1]['correct'] = '1';
 qReject(fn()=>QuestionDefinition::normalise($multiple, $filter), 'single choice cannot have two correct options');
 $multiple['kind'] = 'multiple';
+qReason(fn()=>QuestionDefinition::normalise($multiple, $filter), 'COM_JLMS_QUESTION_INVALID_CORRECT');
+$multiple['options'][] = ['option_id' => 'c', 'label' => 'Distractor', 'correct' => '0'];
 $m = QuestionDefinition::normalise($multiple, $filter);
 qExpect(QuizScorer::score(['b','a'], $m['grading']['correct'], 3) === 3
     && QuizScorer::score(['a'], $m['grading']['correct'], 3) === 0, 'multiple choice exact set without partial credit');

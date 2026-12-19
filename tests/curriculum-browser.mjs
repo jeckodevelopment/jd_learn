@@ -115,16 +115,17 @@ try {
   const guarded=await browser.newPage({viewport});
   await guarded.route(base+'/',route=>route.fulfill({contentType:'text/html',body:html.replace(
    'data-editor-mode="lesson"','data-editor-mode="lesson" data-unsaved-warning="Discard changes?"').replace(
+   '<body><section','<body><joomla-toolbar-button><a id="toolbar-back-to-course" href="/other?back=course"><span>Back to course</span></a></joomla-toolbar-button><section').replace(
    '<a href="/other">Leave</a>','<a id="lesson" href="/other">Other lesson</a><a id="order" href="/other?order=down">Move down</a>')}));
   await guarded.goto(base);await guarded.locator('#title').fill('Retain this');
-  for (const link of ['#lesson','#order']) {
+  for (const link of ['#lesson','#order','#toolbar-back-to-course']) {
    const pending=guarded.waitForEvent('dialog');
    const click=guarded.locator(link).press('Enter');
    const dialog=await pending;assert.equal(dialog.type(),'confirm');assert.equal(dialog.message(),'Discard changes?');
    await dialog.dismiss();await click;assert.equal(await guarded.locator('#title').inputValue(),'Retain this');
   }
   const messages=[];guarded.on('dialog',async dialog=>{messages.push(dialog.type());await dialog.accept();});
-  await guarded.locator('#order').click();await guarded.waitForURL(base+'/other?order=down');
+  await guarded.locator('#toolbar-back-to-course span').click();await guarded.waitForURL(base+'/other?back=course');
   assert.deepEqual(messages,['confirm']);await guarded.close();checks++;
   for (const editor of ['lesson','quiz']) {
    const proposalPage=await browser.newPage({viewport});

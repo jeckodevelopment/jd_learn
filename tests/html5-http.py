@@ -205,6 +205,15 @@ try:
  _,poster_body,poster_headers=request(student,poster_url)
  expect(poster_body==poster_bytes and poster_headers['Content-Type'].startswith('image/png'),'protected poster returns original image bytes')
  request(guest,poster_url,expected=401)
+ # A private poster is optional even when the separate local video delivery stays active.
+ command('configure',json.dumps({'material_php_delivery':0}))
+ try:
+  _,poster_disabled,_=request(student,classroom)
+  disabled_html=poster_disabled.decode()
+  expect('id="jlms-video-poster"' not in disabled_html and 'id="jlms-player-status"' in disabled_html
+         and 'id="jlms-player"' in disabled_html,'Disabled material delivery does not render a broken private poster')
+ finally:
+  command('configure',json.dumps({'material_php_delivery':1}))
  expect('id="jlms-video-region"'in html and new_key not in html and 'task=media.stream'not in html,'classroom contains no physical key or media URL before explicit load')
  config=None
  for block in re.findall(r'<script[^>]*>(.*?)</script>',html,re.S):

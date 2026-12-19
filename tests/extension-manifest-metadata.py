@@ -11,10 +11,10 @@ ROOT=Path(__file__).resolve().parents[1]
 NAMES={
     'lib_jlms':'JD Learn - Contracts',
     'com_jlms':'COM_JLMS',
-    'plg_jlmsvideo_youtube':'PLG_JLMSVIDEO_YOUTUBE',
-    'plg_jlmsvideo_vimeo':'PLG_JLMSVIDEO_VIMEO',
-    'plg_jlmsvideo_cloudflarestream':'PLG_JLMSVIDEO_CLOUDFLARESTREAM',
-    'plg_jlmsvideo_html5':'PLG_JLMSVIDEO_HTML5',
+    'plg_jlmsvideo_youtube':'JD Learn - YouTube',
+    'plg_jlmsvideo_vimeo':'JD Learn - Vimeo',
+    'plg_jlmsvideo_cloudflarestream':'JD Learn - Cloudflare Stream',
+    'plg_jlmsvideo_html5':'JD Learn - HTML5',
     'plg_task_jlms':'PLG_TASK_JLMS',
     'plg_privacy_jdlearn':'PLG_PRIVACY_JDLEARN',
     'plg_system_jlmsmenu':'PLG_SYSTEM_JLMSMENU',
@@ -69,11 +69,17 @@ with zipfile.ZipFile(args.zip) as package:
             assert root.findtext('name')==NAMES[key],(key,'name',root.findtext('name'))
             if key.startswith('plg_'):
                 assert root.get('type')=='plugin'
-                assert root.get('group')==key.split('_')[1]
+                group, element=key.split('_')[1:]
+                assert root.get('group')==child.get('group')==group
+                assert child.get('id')==element
+                assert any(entry.get('plugin')==element for entry in root.findall('./files/*'))
+                # Preserve the shipped translation keys for older data even when the
+                # native manifest stores a readable provider brand for new log rows.
+                display_key=key.upper() if group=='jlmsvideo' else NAMES[key]
                 for lang in ('it-IT','en-GB'):
                     sys_path=f'language/{lang}/{key}.sys.ini'
                     sys_data=inner.read(sys_path).decode('utf-8')
-                    assert f'{NAMES[key]}="{DISPLAY[key]}"' in sys_data.splitlines(),(key,lang,'display translation')
+                    assert f'{display_key}="{DISPLAY[key]}"' in sys_data.splitlines(),(key,lang,'display translation')
             elif key=='com_jlms':
                 assert root.get('type')=='component'
             elif key=='lib_jlms':

@@ -223,7 +223,7 @@ foreach ($item['outline'] as $entry) {
    </aside>
             <?php endif; ?>
    <p id="jlms-player-status" role="status" aria-live="polite"></p>
-            <?php if (!empty($selected->video_poster_attachment_id)) : ?>
+            <?php if ($this->materialDeliveryEnabled && !empty($selected->video_poster_attachment_id)) : ?>
    <img id="jlms-video-poster" class="img-fluid" alt=""
       width="640" height="360" decoding="async"
       src="<?= Route::_('index.php?option=com_jlms&task=attachment.inline&format=raw&id=' .
@@ -251,7 +251,11 @@ foreach ($item['outline'] as $entry) {
                   <div class="jlms-lesson-transcript__content"><?= $selected->video_transcript ?></div>
                   </details><?php
             endif; ?>
-            <?php if ($canMarkComplete && $selected->completion_rule === 'manual') : ?>
+            <?php $manualVideo = $selected->completion_rule === 'manual'; ?>
+            <?php if ($item['progress_applicable'] && $selectedCompleted && $manualVideo) : ?>
+   <p class="jlms-lesson-already-completed" role="status" data-jlms-state-display="success"><?=
+       Text::_('COM_JLMS_LESSON_COMPLETED') ?></p>
+            <?php elseif ($canMarkComplete && $selected->completion_rule === 'manual') : ?>
    <form id="jlms-complete-form" method="post" action="<?= $completeAction ?>">
     <input type="hidden" name="task" value="lesson.complete">
     <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
@@ -314,7 +318,7 @@ foreach ($item['outline'] as $entry) {
   <a id="jlms-lesson-quiz" class="btn btn-primary"
     href="<?= Route::_('index.php?option=com_jlms&view=quiz&id=' . (int)$item['enrollment_id'] .
     '&lesson_id=' . (int)$selected->id) ?>"><?=
-         Text::_('COM_JLMS_QUIZ_OPEN') ?></a>
+         Text::_(!empty($item['quiz_results_only']) ? 'COM_JLMS_QUIZ_VIEW_RESULTS' : 'COM_JLMS_QUIZ_OPEN') ?></a>
       <?php else : ?>
           <?php if ($item['progress_applicable'] && $selectedCompleted) : ?>
    <p class="jlms-lesson-already-completed" role="status" data-jlms-state-display="success"><?=

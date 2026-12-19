@@ -100,8 +100,6 @@ try:
         and manual_fields.get('jform[lesson_id]')==str(fixture['manual_lesson_id'])
         and manual_fields.get(options['token'])=='1','Manual video form has the exact lesson, enrollment and token')
  manual_action=urljoin(urljoin(manual_url,manual_page.base or ''),manual_form['action'])
- _,manual_done=request(student,manual_action,manual_fields)
- expect('id="jlms-video-region"' in manual_done,'Manual confirmation returns the student to the classroom')
  request(student,manual_action,manual_fields|{'jform[lesson_id]':str(fixture['lesson_id'])},expected=403)
  # CORE-13 / SCR-06: use the same direct course menu and SEF classroom entry
  # as a student. Check the real form destination AND the post/redirect/get.
@@ -135,8 +133,14 @@ try:
   expect(urlsplit(final).path==route.path and parse_qs(urlsplit(final).query).get('lesson_id')==[lesson_id]
          and 'id="jlms-video-region"' in rendered,
          'Manual confirmation lands on the same lesson in the same Joomla menu')
+  expect('jlms-lesson-already-completed' in rendered and 'id="jlms-complete-form"' not in rendered,
+         'Completed manual video shows the recorded status without a redundant action in SEF')
  finally:
   config.write_bytes(original)
+ _,manual_review=request(student,manual_path)
+ expect('id="jlms-video-region"' in manual_review and 'jlms-lesson-already-completed' in manual_review
+        and 'id="jlms-complete-form"' not in manual_review,
+        'Reopening the completed manual video in the original session preserves status without a second action')
  # CFG-03: shared public error contract, including correlation and redaction.
  error_requests=set()
  def video_error(body,code):
