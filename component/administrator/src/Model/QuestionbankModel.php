@@ -58,6 +58,11 @@ final class QuestionbankModel extends ListModel
         $start = (int) ($result['start'] ?? $start);
         $this->setState('list.start', $start);
         $result['pagination'] = new \Joomla\CMS\Pagination\Pagination($result['total'], $start, $limit);
+        foreach ($filters as $key => $value) {
+            $result['pagination']->setAdditionalUrlParam('filter[' . $key . ']', (string) $value);
+        }
+        $result['pagination']->setAdditionalUrlParam('list[fullordering]', $ordering . ' ' . strtoupper($direction));
+        $result['pagination']->setAdditionalUrlParam('list[limit]', $limit);
         return $result;
     }
 }

@@ -466,20 +466,24 @@ $certificateBulkStatusKeys = [
                 )) ?></p>
                 <p><strong><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_REASON')) ?>:</strong>
                     <?= $this->escape((string) $preview['reason']) ?></p>
-                <?php
-                $queueUrl = \Joomla\CMS\Router\Route::_(
-                    'index.php?option=com_jlms&task=certificate.queuebulk',
-                    false
-                );
-                ?>
-                <form method="post" action="<?= $this->escape($queueUrl) ?>">
-                    <input type="hidden" name="preview_token" value="<?= $this->escape($preview['token']) ?>">
-                    <input type="hidden" name="confirmation" value="1">
-                    <button type="submit" class="btn btn-danger">
-                        <?= $this->escape(Text::_('COM_JLMS_CERT_BULK_CONFIRM')) ?>
-                    </button>
-                    <?= \Joomla\CMS\HTML\HTMLHelper::_('form.token') ?>
-                </form>
+                <?php if ((int) $preview['count'] === 0) : ?>
+                    <p class="alert alert-info"><?= $this->escape(Text::_('COM_JLMS_CERT_BULK_EMPTY')) ?></p>
+                <?php else : ?>
+                    <?php
+                    $queueUrl = \Joomla\CMS\Router\Route::_(
+                        'index.php?option=com_jlms&task=certificate.queuebulk',
+                        false
+                    );
+                    ?>
+                    <form method="post" action="<?= $this->escape($queueUrl) ?>">
+                        <input type="hidden" name="preview_token" value="<?= $this->escape($preview['token']) ?>">
+                        <input type="hidden" name="confirmation" value="1">
+                        <button type="submit" class="btn btn-danger">
+                            <?= $this->escape(Text::_('COM_JLMS_CERT_BULK_CONFIRM')) ?>
+                        </button>
+                        <?= \Joomla\CMS\HTML\HTMLHelper::_('form.token') ?>
+                    </form>
+                <?php endif; ?>
             <?php else : ?>
                 <?php
                 $previewUrl = \Joomla\CMS\Router\Route::_(

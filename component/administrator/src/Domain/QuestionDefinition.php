@@ -99,7 +99,10 @@ final class QuestionDefinition
                 $correct[] = $id;
             }
         }
-        if (!$correct || ($kind !== 'multiple' && count($correct) !== 1)) {
+        if (
+            !$correct || ($kind !== 'multiple' && count($correct) !== 1)
+            || ($kind === 'multiple' && count($correct) === count($options))
+        ) {
             throw new \RuntimeException('COM_JLMS_QUESTION_INVALID_CORRECT', 422);
         }
         $points = self::integer($input['default_points'] ?? 1, 1, 10000);
