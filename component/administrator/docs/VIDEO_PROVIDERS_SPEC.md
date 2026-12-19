@@ -1,5 +1,7 @@
 > Stato implementazione0.8: YouTube/Vimeo, Cloudflare API e HTML5 dispongono di percorsi opt-in. Configurazione e limiti effettivi sono documentati in CLOUDFLARE_STREAM.md e HTML5_VIDEO.md inclusi in questa cartella. Firma locale Cloudflare, funzioni avanzate e criteri completi restano da implementare/collaudare. Le sezioni seguenti sono la specifica completa del prodotto, non una certificazione di completezza.
 
+I nomi leggibili dei quattro provider base compaiono sulle nuove voci di configurazione del registro azioni nativo Joomla quando attivo. Gli eventi precedenti rimangono invariati.
+
 # LMS Joomla — Sviluppo sicuro e specifiche dei plugin video
 
 Nell’editor delle lezioni, il selettore dei provider è disabilitato se nessun provider è attivo. Un provider storico disattivato resta visibile come scelta indisponibile; l’anteprima non ne richiede i metadati. L’autore può scegliere esplicitamente un provider attivo o rivolgersi all’amministratore per riattivare quello salvato.

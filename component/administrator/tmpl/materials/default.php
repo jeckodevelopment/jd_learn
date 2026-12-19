@@ -89,22 +89,26 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
  </form>
  <p><?= Text::plural('COM_JLMS_MATERIALS_COUNT', (int) $item['files']['total']) ?></p>
  <div id="jlms-admin-material-list">
- <?php foreach ($item['files']['items'] as $file) : ?>
+ <?php foreach ($item['files']['items'] as $file) :
+        $fileStatus = match ($file->status) {
+            'ready' => 'COM_JLMS_MATERIAL_FILE_READY',
+            'quarantine' => 'COM_JLMS_MATERIAL_FILE_QUARANTINE',
+            'rejected' => 'COM_JLMS_MATERIAL_FILE_REJECTED',
+            default => 'COM_JLMS_MATERIAL_FILE_UNKNOWN',
+        };
+        $scanMissing = $file->mandatory_scan_missing ?? false;
+        $visibilityKey = (int) $file->preview === 1 ? 'COM_JLMS_MATERIAL_PUBLIC_PREVIEW' : 'COM_JLMS_MATERIAL_PRIVATE';
+    ?>
  <section id="jlms-admin-material-<?= (int) $file->id ?>" class="jlms-admin-material"
     data-attachment-id="<?= (int) $file->id ?>">
   <h2><?= $this->escape($file->title) ?></h2>
   <p><?= $this->escape($file->original_name) ?> · <?= $this->escape($file->mime_type) ?> · <?= (int) $file
-      ->byte_size ?> B · <?= Text::_(match ($file->status) {
-          'ready' => 'COM_JLMS_MATERIAL_FILE_READY',
-          'quarantine' => 'COM_JLMS_MATERIAL_FILE_QUARANTINE',
-          'rejected' => 'COM_JLMS_MATERIAL_FILE_REJECTED',
-          default => 'COM_JLMS_MATERIAL_FILE_UNKNOWN',
-      }) ?> · <?= Text::_((int) $file
-          ->preview === 1 ? 'COM_JLMS_MATERIAL_PUBLIC_PREVIEW' : 'COM_JLMS_MATERIAL_PRIVATE') ?> · ID <?=
+      ->byte_size ?> B · <?= Text::_($scanMissing ? 'COM_JLMS_MATERIAL_SCAN_MISSING' : $fileStatus) ?> · <?=
+      Text::_($visibilityKey) ?> · ID <?=
                (int) $file->id ?> · <?=
                $file->lesson_id ? Text::_('COM_JLMS_MODULE_LESSON') . ' ' . (int) $file->lesson_id
                    : Text::_('COM_JLMS_COURSE_MATERIALS') ?></p>
-        <?php if ($phpDeliveryEnabled && $file->status === 'ready') :
+        <?php if ($phpDeliveryEnabled && $file->status === 'ready' && !$scanMissing) :
             ?><a href="<?= $link('index.php?option=com_jlms&task=material.download&format=raw&course_id='
                 . (int) $course->id . '&version_id=' . (int) $version->id . '&id=' . (int) $file
                     ->id) ?>"><?= Text::_('COM_JLMS_DOWNLOAD') ?></a><?php
