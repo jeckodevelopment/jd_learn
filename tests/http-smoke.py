@@ -393,6 +393,7 @@ try:
   invalid_html=response.read().decode('utf-8')
  invalid=next(f for f in Page(invalid_html).forms if 'jform[summary]' in f['fields'])
  if ('The short description must contain no more than 500 characters.' not in invalid_html
+     or 'id="jlms-course-recovered"' not in invalid_html
      or invalid['fields']['jform[summary]']!='è'*501
      or invalid['fields']['jform[revision]']!=edit['fields']['jform[revision]']):
   raise RuntimeError('The editor must reject an overlong description and preserve the unsaved input')
@@ -686,6 +687,27 @@ try:
  form=next(f for f in Page(h).forms if 'jform[calendar_starts_at]' in f['fields'])
  expect(form['fields']['jform[calendar_starts_at]']=='',
         'Cancel then reopening shows that the rejected teaching time was not persisted')
+ # Two course forms share a Joomla session; the stale draft must remain visibly unsaved.
+ editor_url=u
+ _,after_other=submit(u,form,{'task':'course.apply','jform[summary]':'QA persisted course summary'})
+ expect('id="jlms-course-recovered"' not in after_other,'Saved form is not marked as recovered')
+ _,after_stale=submit(editor_url,form,{'task':'course.apply','jform[summary]':'QA competing unsaved summary'})
+ recovered=next(f for f in Page(after_stale).forms if 'jform[summary]' in f['fields'])
+ expect('id="jlms-course-recovered"' in after_stale
+        and recovered['fields']['jform[summary]']=='QA competing unsaved summary',
+        'Stale save preserves unsaved input and labels it as recovered')
+ _,reload_other=get(editor_url)
+ expect('id="jlms-course-recovered"' in reload_other,
+        'A refresh of another editor form marks the recovered values too')
+ _,list_html=submit(editor_url,recovered,{'task':'course.cancel'})
+ edit_link=next(link for link in Page(list_html).links
+                if parse_qs(urlparse(link).query).get('task')==['course.edit']
+                and parse_qs(urlparse(link).query).get('id')==[str(course_id)])
+ u,h=get(edit_link)
+ form=next(f for f in Page(h).forms if 'jform[summary]' in f['fields'])
+ expect('id="jlms-course-recovered"' not in h
+        and form['fields']['jform[summary]']=='QA persisted course summary',
+        'Cancel then reopen retrieves the persisted summary, not the failed draft')
  certificate_field='jform[certificate_enabled]'
  expect(h.count('name="jform[certificate_enabled]"')==1 and form['fields'].get(certificate_field)=='inherit',
         'The course has a single certificate selector and starts by inheriting the global setting')

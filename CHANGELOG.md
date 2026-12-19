@@ -1,5 +1,7 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Distingue i valori del corso recuperati dopo un salvataggio fallito da quelli effettivamente salvati (#1999).
+
 - Il salvataggio del profilo docente conserva i tag non modificati; la scheda pubblica rispetta la visualizzazione automatica dei campi Joomla (#2014, #1995).
 - La lista dei percorsi distingue tra cambio di stato in blocco e permessi sull’editor individuale (#2046).
 
