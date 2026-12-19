@@ -723,6 +723,10 @@ attemptExpect(
     $expired['feedback_available'] && $expired['remaining_attempts'] === 0,
     'feedback after finite exhaustion'
 );
+attemptExpect(
+    $learning->classroom($student, 'en-GB', $enrollment, $lesson)['quiz_results_only'] === true,
+    'classroom offers results after exhausting finite attempts with no attempt to resume'
+);
 attemptReject(
     fn()=>$service->start($student, 'en-GB', $enrollment, $lesson, attemptKey()),
     409,

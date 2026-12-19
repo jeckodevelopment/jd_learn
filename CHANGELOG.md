@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Con tutti i tentativi quiz esauriti e nessun tentativo aperto, l’aula invita a vedere i risultati e mantiene il collegamento allo storico (#2038).
 - L’anteprima editoriale chiarisce quando le lezioni non sono apribili senza il permesso di gestire i materiali (#2052).
 - L’aula mostra lo stato Completata per i video a conferma manuale già completati; non offre più una seconda conferma (#2076).
 - Quando la consegna PHP dei materiali è disattivata, il player non mostra un riquadro vuoto per la locandina privata (#2059).
