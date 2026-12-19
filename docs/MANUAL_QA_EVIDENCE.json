@@ -25559,6 +25559,78 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LAB_MAINTENANCE_AND_ALTERNATIVE.md#vid08-provider-control",
       "evidence_note": "Nel controllo con Watch on YouTube, anche il player nativo del provider resta 0:00, readyState=0, durata 1.344 s; riproduzione non confermata, nessuna causa specifica attribuita a JD Learn. Un Registered indipendente senza storico, iscritto direttamente alla V2 mediante UI nativa, appare Active, Not started 0% e senza orari di attività; le quattro righe storiche o migrate non cambiano. Il controllo riguarda assegnazione e confronto, non successo della riproduzione. Ripristinati entrambe le integrazioni Disabled/SDK No e policy Blocked."
+    },
+    {
+      "id": "QA-SUZ-20261219-SCR08-REAL-AVAILABILITY-WINDOW",
+      "requirement_ids": [
+        "SCR-08"
+      ],
+      "title": "Alternativa interna con soglie temporali reali e versioni separate",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.1",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LAB_WINDOWS_AND_RETENTION.md#scr08-real-availability-window",
+      "evidence_note": "V4 con testo disponibile 21:36:00–21:39:00 UTC e video richiesto con alternativa al testo. Date salvate e rilette nativamente; preservate due iscrizioni V1, tre V2 e due V3. Con policy Blocked e zero iframe, prima delle 21:36 V4 allo 0% mostra la data futura ma non il link alternativo; nello stesso momento la V3 dello stesso discente lo offre. Senza nuove azioni admin o simulazioni dell’orologio, dopo le 21:36 il link compare, aprire il testo non dà credito e completarlo alle 21:36:21 porta V4 al 50%, senza completare il video. Alle 21:39 il link sparisce, l’outline dice «This lesson is no longer available» e il collegamento già acquisito mostra sola indisponibilità senza testo o controllo completamento. V4 resta al 50% In progress, V3 con alternativa accessibile e avanzamento indipendente 0%. SDK No e provider Disabled ripristinati. Non CMP reale, traccia di rete o copertura integrale provider."
+    },
+    {
+      "id": "QA-SUZ-20261219-VERSION-NOOP-ALTERNATIVE-CONTROL",
+      "requirement_ids": [
+        "AUT-04"
+      ],
+      "title": "Falso positivo del confronto versione e controllo senza alternativa",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.1",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LAB_WINDOWS_AND_RETENTION.md#version-noop-alternative-control",
+      "evidence_note": "#2135: V3→V4 con sole date del testo modificate mostra due lezioni modificate, inclusa quella video con alternativa. Dopo la pubblicazione V4 per la prova della finestra, V4→V5 senza alcuna modifica mostra una lezione modificata: solo quella video collegata all’alternativa. Regole didattiche immutate, conferma non spuntata, V5 non pubblicata. Controllo sullo stesso clone: altro corso con documento e audio, privo dell’alternativa, V3→V4 senza modifiche mostra lezioni e materiali 0/0/0 e regole immutate, senza pubblicare. Nessuna causa dedotta dal browser."
+    },
+    {
+      "id": "QA-SUZ-20261219-PRIVACY-RETENTION-TRANSITION",
+      "requirement_ids": [
+        "CORE-08"
+      ],
+      "title": "Cambio del blocco di conservazione alla comparsa di un attestato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.1",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LAB_WINDOWS_AND_RETENTION.md#privacy-retention-transition",
+      "evidence_note": "Solo Diagnostics → Preview retention → Preview account erasure. Due utenti sintetici con storico mostrano il blocco per attestati preesistenti. Nuovo Registered sintetico senza altre appartenenze: tutte le classi a zero e nessun blocco; dopo iscrizione una iscrizione e un soggetto, senza blocco e stato Active/Not started 0%. Aggiunta seconda iscrizione, prima del completamento due iscrizioni e nessun attestato o blocco, zero mail/consensi. Dopo completamento autorizzato al 100%, My Certificates offre Generate PDF. Prima di generarlo, stessa anteprima admin mostra ora blocco e un documento, due iscrizioni e zero mail; dopo Generate PDF il blocco resta. Nessuna richiesta Privacy inviata/creata, esportazione, cancellazione o verifica backup. Non intero AC-63."
+    },
+    {
+      "id": "QA-SUZ-20261219-TEACHER-EDITOWN-CHECKOUT",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Checkout nativo tra amministratore e docente con Edit Own",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.1",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LAB_WINDOWS_AND_RETENTION.md#teacher-editown-checkout",
+      "evidence_note": "Docente sintetico pubblicato, collegato al solo proprietario Registered con un gruppo temporaneo Edit Own e accesso amministrativo Inherited. L’admin apre e blocca; dal normale Edit profile il proprietario riceve avviso e torna al dettaglio, nessuna form e biografia invariata. Admin Cancel libera; proprietario apre col contenuto originale. Mentre è aperto il form docente, il checkout dell’admin viene rifiutato, nessun Save & Close. Il proprietario salva biografia sintetica e l’admin la legge dopo riapertura con stato Published/accesso Registered invariati. In una seconda apertura, testo distinto lasciato non salvato, rimosso solo gruppo temporaneo; il proprietario usa Cancel, e ricaricando nella stessa sessione vede la biografia salvata ma non l’azione Edit profile o testo scartato. Permesso ripristinato Inherited. Nessun tentativo di scrittura revocata o prova di tutti i campi/ruoli."
     }
   ]
 }
