@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Jlms\Component\Jlms\Site\View\Mycourses;
 
+use Jlms\Component\Jlms\Site\Helper\ClassroomLogout;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -39,7 +40,8 @@ final class HtmlView extends BaseHtmlView
         if ($this->get('Errors')) {
             throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
         }
-        $menu = Factory::getApplication()->getMenu()->getActive();
+        ClassroomLogout::register($app);
+        $menu = $app->getMenu()->getActive();
         $this->pageHeading = Text::_('COM_JLMS_MY_COURSES');
         if (
             $menu && ($menu->query['option'] ?? '') === 'com_jlms'

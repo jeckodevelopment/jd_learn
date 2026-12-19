@@ -12,7 +12,7 @@ use Joomla\CMS\User\User;
 
 final class ClassroomLogout
 {
-    /** Register only for a successfully opened classroom, quiz or learner dashboard, not for direct guest requests. */
+    /** Register only for a successfully opened classroom, quiz or personal learner page, not for direct guest requests. */
     public static function register(SiteApplication $app, ?int $courseId = null): void
     {
         $currentReturn = base64_encode(Uri::getInstance()->toString());
