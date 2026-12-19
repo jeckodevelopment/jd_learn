@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- L’elenco Materiali extra segnala la scansione obbligatoria mancante e non propone un download che la policy corrente rifiuterebbe; normativa di consegna e stato del file restano invariati (#2029).
 - Si può eliminare una lezione di bozza con prerequisiti propri se nessun’altra risorsa la richiama (#2053).
 - Le nuove voci del registro azioni nativo Joomla mostrano i nomi leggibili dei plugin video JD Learn; lo storico resta intatto (#2055).
 - Un nuovo quiz Practice propone No per la lezione obbligatoria se l’autore non ha già scelto un valore. Il messaggio sulle date invertite cita soltanto la disponibilità del quiz (#1978, #2012).
