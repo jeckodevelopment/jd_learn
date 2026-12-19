@@ -1,5 +1,8 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Il registro delle iscrizioni riceve l’avviso quando il discente risulta già iscritto (#2071); lo stato di accesso di una nuova iscrizione migrata resta distinto dal completamento (#1985).
+- In Diagnostica l’anteprima del recupero senza attestati spiega che non ci sono documenti e non propone la conferma (#2007).
+- Dipendenze categorie distingue la verifica dalla ricollocazione e riapre il conteggio corrente dopo un conflitto (#2003, #1990).
 - Se non si può più archiviare o pubblicare una selezione di percorsi, il rifiuto 403 indica che nessuno è stato modificato e offre il ritorno alla lista (#1884).
 - Il rifiuto della velocità opzionale Vimeo non segnala più il video come non disponibile; le restrizioni di accesso restano visibili (riscontro in fixture, correlato a #1898).
 - Quando una lezione non può esporre un allegato in anteprima pubblica, il rifiuto conserva i metadati inseriti e indica come correggere il caricamento (#1883).
