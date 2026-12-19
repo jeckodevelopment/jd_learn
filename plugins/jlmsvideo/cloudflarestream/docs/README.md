@@ -4,6 +4,8 @@ Un riferimento non valido mostra un errore localizzato e riapre l’editor Jooml
 
 Plugin `plg_jlmsvideo_cloudflarestream`, gruppo `jlmsvideo`, contratto provider v1, compreso nel package. Il manifest nello ZIP viene versionato dal builder.
 
+Le nuove voci del registro azioni Joomla mostrano **JD Learn - Cloudflare Stream** quando è attivo il monitoraggio dei Plugin. L’identificatore del plugin e le voci storiche non cambiano.
+
 ## Configurazione e sorgente
 Il manifest definisce `playback_enabled` (default 0), `site_host`, `remote_timeout` (1–10 secondi, default 5), `account_id`, `playback_domain`, `api_token_ref`, `token_ttl_seconds` (60–3600, default 900) e `renew_before_seconds` (minimo 1, default 120, inferiore al TTL). Le opzioni storiche di lingua, autoplay e cache sono state tolte dal form perché non avevano effetto runtime. I metadati e le impostazioni di protezione remote vengono sempre riletti prima del token, senza cache. Il riferimento segreto resta sul server: non inserire un token nelle lezioni. Il salvataggio nativo del plugin accetta soltanto un riferimento `env:JLMS_SECRET_NOME` oppure vuoto; valori letterali, nomi arbitrari e input non scalari vengono respinti prima del salvataggio, con errore generico. Se una versione precedente ha memorizzato per errore un valore reale, sostituirlo con il riferimento, ruotarlo e valutare copie/backup e log; non è promessa una bonifica retroattiva. Usare account ID esadecimale valido, dominio customer Cloudflare esatto e origine del sito consentita; niente wildcard. La dashboard controlla soltanto formati e intervalli locali, senza leggere il segreto né contattare Cloudflare; la protezione remota resta da verificare sull'account.
 

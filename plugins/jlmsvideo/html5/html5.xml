@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="plugin" group="jlmsvideo" method="upgrade">
- <name>PLG_JLMSVIDEO_HTML5</name><author>Jecko Development</author><version>0.8.0</version>
+ <name>JD Learn - HTML5</name><author>Jecko Development</author><version>0.8.0</version>
  <description>PLG_JLMSVIDEO_HTML5_DESCRIPTION</description><namespace path="src">Jlms\Plugin\Jlmsvideo\Html5</namespace>
  <files><folder plugin="html5">services</folder><folder>src</folder><folder>language</folder><folder>docs</folder></files>
  <media destination="plg_jlmsvideo_html5" folder="media"><folder>js</folder></media>

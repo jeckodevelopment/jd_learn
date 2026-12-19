@@ -2,6 +2,8 @@
 
 Plugin `plg_jlmsvideo_vimeo` nel gruppo `jlmsvideo`, contratto provider v1. Incluso nel package base. Il builder uniforma la versione dei manifest nello ZIP: non usare le versioni storiche di questo README come versione del rilascio.
 
+Le nuove voci del registro azioni Joomla mostrano **JD Learn - Vimeo** quando è attivo il monitoraggio dei Plugin. L’identificatore del plugin e le voci storiche non cambiano.
+
 ## Configurazione e sorgente
 Abilitare plugin e `playback_enabled` (default 0). Campi manifest: `playback_enabled`, `language_mode`, `autoplay`, `metadata_cache_ttl`, `remote_timeout`. Usare riferimenti Vimeo validati e il player SDK ufficiale, senza iframe forniti dall'autore. La policy del componente governa consenso `blocked/embed/site_consent`, autorizzazione, grant e progressi. Il player resta senza autoplay automatico.
 
