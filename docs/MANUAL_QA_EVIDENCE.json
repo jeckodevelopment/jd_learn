@@ -24037,6 +24037,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_NATIVE_SEQUENTIAL_PUBLICATION.md#aut-01--navigazione-con-modifiche-non-salvate",
       "evidence_note": "Click con titolo modificato e Invio con corpo TinyMCE modificato entrano nelle regole senza conferma; riaprendo appaiono solo i valori salvati. Issue #2105."
+    },
+    {
+      "id": "QA-07469-BQN-CORE04-ACL-FULL",
+      "requirement_ids": [
+        "CORE-04"
+      ],
+      "title": "Accettazione Joomla dei permessi editoriali CORE-04",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_BQN_CORE04.md#esito-integrale-core-04",
+      "evidence_note": "Collaudo nativo cumulativo CORE-04: permessi editoriali e salvataggio su corso e percorso; selezione mista respinta senza mutazioni per corsi, percorsi e docenti; modifica del profilo proprio limitata ai campi consentiti, permesso revocato e campi autorizzati verificati. Il verbale distingue le candidate e le relative verifiche; nessuna attestazione di penetration test."
     }
   ]
 }

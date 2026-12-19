@@ -43,14 +43,21 @@ class Reconciliation(unittest.TestCase):
     self.assertTrue(all(unit['status']=='implemented' and unit['evidence'] for unit in units))
     self.assertEqual(row['Stato implementazione'],'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-    expected_manual={'CORE-04':'Parziale','CORE-05':'Superata','CORE-06':'Parziale'}
+    expected_manual={'CORE-04':'Superata','CORE-05':'Superata','CORE-06':'Parziale'}
     self.assertEqual(row['Accettazione Joomla'],expected_manual[requirement])
     if requirement=='CORE-04':
      cases=json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
      case=next(c for c in cases if c['id']=='QA-07469-AFTERNOON-COURSE-BULK-ACL-ROLLBACK')
      self.assertIn(requirement,case['requirement_ids'])
      self.assertEqual((case['scope'],case['result']),('partial','passed'))
-     self.assertNotIn(requirement,self.evidence['full_requirement_acceptance'])
+     acceptance=self.evidence['full_requirement_acceptance'][requirement]
+     self.assertEqual(acceptance['criteria'],['edit_acl','record_acl','teacher_edit'])
+     self.assertEqual(acceptance['evidence_case'],'QA-07469-BQN-CORE04-ACL-FULL')
+     self.assertIn(acceptance['evidence_case'],row['Evidenza accettazione Joomla'])
+     full=next(c for c in cases if c['id']==acceptance['evidence_case'])
+     self.assertEqual((full['requirement_ids'],full['result'],full['scope']),(['CORE-04'],'passed','full'))
+     self.assertEqual(full['build'],acceptance['build'])
+     self.assertTrue((ROOT/acceptance['report']).is_file())
     if requirement=='CORE-05':
      self.assertTrue(any(c['result']=='passed' and c['scope']=='partial' and requirement in c['requirement_ids'] for c in json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']))
      acceptance=self.evidence['full_requirement_acceptance'][requirement]
@@ -65,7 +72,7 @@ class Reconciliation(unittest.TestCase):
      case=next(c for c in json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases'] if c['id']=='QA-CORE-07438-BILINGUAL-JOOMLA-OVERRIDES')
      self.assertEqual((case['requirement_ids'],case['result'],case['scope']),(['CORE-06'],'passed','partial'))
      self.assertNotIn(requirement,self.evidence['full_requirement_acceptance'])
-    self.assertEqual(row['Criteri completi superati'],'Sì' if requirement=='CORE-05' else 'No')
+    self.assertEqual(row['Criteri completi superati'],'Sì' if requirement in {'CORE-04','CORE-05'} else 'No')
   self.check()
  def test_les01_stu04_core_implementation_preserves_manual_results(self):
   inventory=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
