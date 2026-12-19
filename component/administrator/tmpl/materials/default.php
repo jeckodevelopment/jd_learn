@@ -97,13 +97,14 @@ $scope = ['course_id' => $course->id, 'version_id' => $version->id, 'expected_ve
          default => 'COM_JLMS_MATERIAL_FILE_UNKNOWN',
      };
      $scanMissing = $file->mandatory_scan_missing ?? false;
+     $visibilityKey = (int) $file->preview === 1 ? 'COM_JLMS_MATERIAL_PUBLIC_PREVIEW' : 'COM_JLMS_MATERIAL_PRIVATE';
      ?>
  <section id="jlms-admin-material-<?= (int) $file->id ?>" class="jlms-admin-material"
     data-attachment-id="<?= (int) $file->id ?>">
   <h2><?= $this->escape($file->title) ?></h2>
   <p><?= $this->escape($file->original_name) ?> · <?= $this->escape($file->mime_type) ?> · <?= (int) $file
-      ->byte_size ?> B · <?= Text::_($scanMissing ? 'COM_JLMS_MATERIAL_SCAN_MISSING' : $fileStatus) ?> · <?= Text::_((int) $file
-          ->preview === 1 ? 'COM_JLMS_MATERIAL_PUBLIC_PREVIEW' : 'COM_JLMS_MATERIAL_PRIVATE') ?> · ID <?=
+      ->byte_size ?> B · <?= Text::_($scanMissing ? 'COM_JLMS_MATERIAL_SCAN_MISSING' : $fileStatus) ?> · <?=
+      Text::_($visibilityKey) ?> · ID <?=
                (int) $file->id ?> · <?=
                $file->lesson_id ? Text::_('COM_JLMS_MODULE_LESSON') . ' ' . (int) $file->lesson_id
                    : Text::_('COM_JLMS_COURSE_MATERIALS') ?></p>
