@@ -386,15 +386,15 @@ final class EnrollmentMigrationService
                 ->bind(':version', $plan['target_version_id'], ParameterType::INTEGER);
             $required = (int)$this->db->setQuery($q)->loadResult();
             $completedRequired = count(array_filter($plan['transfers'], static fn(array $row): bool=>$row['required']));
-            $targetStatus = $source->status === 'suspended' ? 'suspended' : ($required > 0 &&
-                 $completedRequired >= $required ? 'completed' : 'active');
+            $targetStatus = $source->status === 'suspended' ? 'suspended' : 'active';
+            $targetCompleted = $targetStatus === 'active' && $required > 0 && $completedRequired >= $required;
             $target = (object)['user_id' => (int)$source->user_id,'subject_key' => $source->subject_key
                 ,'course_id' => $course,
                 'course_version_id' => $plan['target_version_id'],'edition_id' => $editionId,'status' =>
                      $targetStatus,'origin' => 'migration',
                 'required_total' => $required,'completed_total' => $completedRequired,'started_at' => $source
                     ->started_at ?: $now,
-                'completed_at' => $targetStatus === 'completed' ? $now : null,'last_activity_at' => $now
+                'completed_at' => $targetCompleted ? $now : null,'last_activity_at' => $now
                     ,'last_lesson_id' => null,
                 'starts_at' => $source->starts_at,'ends_at' => $source->ends_at,'revision' => 1,'created_by'
                     => (int)$actor->id,

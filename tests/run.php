@@ -735,6 +735,29 @@ $capabilityCheck = static fn(array $checks, array $rules = []): array =>
         $rules,
         [317 => $checks]
     );
+foreach (['blocked' => true, 'legacy' => true, 'site_consent' => false, 'embed' => false] as $policy => $blocked) {
+    $policyCheck = \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::inspect(
+        $trackedCourse,
+        $trackedModules,
+        $trackedLesson,
+        providerChecks: [317 => ['configured' => true, 'trackable' => true]],
+        externalVideoPolicy: $policy,
+    );
+    expect(
+        in_array('COM_JLMS_VIDEO_EDITOR_POLICY_BLOCKED', $policyCheck['blockers'], true) === $blocked,
+        'preflight policy matches the authoritative external video policy: ' . $policy
+    );
+}
+$localPolicyCheck = \Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness::inspect(
+    $trackedCourse,
+    $trackedModules,
+    [(object) array_replace((array) $trackedLesson[0], ['provider_key' => 'html5'])],
+    externalVideoPolicy: 'blocked',
+);
+expect(
+    !in_array('COM_JLMS_VIDEO_EDITOR_POLICY_BLOCKED', $localPolicyCheck['blockers'], true),
+    'blocked external video policy does not block local MP4'
+);
 $unconfigured = $capabilityCheck(['configured' => false, 'trackable' => false]);
 expect(
     in_array('COM_JLMS_VIDEO_EDITOR_CONFIG_REQUIRED', $unconfigured['blockers'], true),
@@ -1015,6 +1038,25 @@ expect(LessonAvailability::reachable('2026-01-02 00:00:00', null, ['publish_down
     => '2026-01-03 00:00:00']), 'required lesson can open within the course window');
 expect(!LessonAvailability::reachable('2026-01-04 00:00:00', null, ['publish_down'
     => '2026-01-03 00:00:00']), 'required lesson outside course window is unreachable');
+$fixedEnrollment = new DateTimeImmutable('2026-01-01 10:00:00', new DateTimeZone('UTC'));
+expect(
+    !LessonAvailability::reachableForNewEnrollment(null, '2026-01-02 10:00:00', 1, [], $fixedEnrollment),
+    'required relative release exactly at the exclusive ending is unreachable'
+);
+expect(
+    LessonAvailability::reachableForNewEnrollment(null, '2026-01-02 10:00:01', 1, [], $fixedEnrollment),
+    'required relative release before the exclusive ending is reachable'
+);
+expect(
+    !LessonAvailability::reachableForNewEnrollment(
+        null,
+        null,
+        2,
+        ['ends_at' => '2026-01-03 10:00:00'],
+        $fixedEnrollment
+    ),
+    'course end limits new-enrollment reachability even without a lesson end'
+);
 rejects(
     static fn () => LessonAvailability::normalize('2026-02-02T12:00:00', '2026-02-02T10:00:00', 'UTC'),
     'lesson end must be later than its start'

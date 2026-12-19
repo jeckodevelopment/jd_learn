@@ -137,6 +137,10 @@ final class HtmlView extends BaseHtmlView
                     $this->teachingRules ?? [],
                     $providerChecks,
                     $this->outline['prerequisites'],
+                    (string) \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')->get(
+                        'video_external_policy',
+                        'blocked'
+                    ),
                 );
             }
         }
@@ -326,7 +330,8 @@ final class HtmlView extends BaseHtmlView
                     $this->selectedItem = $lesson;
                     $this->selectedModule = (int) $lesson->module_id;
                     $customFields = [];
-                    foreach (FieldsHelper::getFields('com_jlms.lesson', $lesson, true) as $customField) {
+                    // Bind the stored input, not the plugin's prepared display HTML.
+                    foreach (FieldsHelper::getFields('com_jlms.lesson', $lesson, false) as $customField) {
                         $customFields[$customField->name] = $customField->value;
                     }
                     $source = $lesson->source_json ? json_decode(
@@ -399,7 +404,7 @@ final class HtmlView extends BaseHtmlView
                     \Joomla\Component\Fields\Administrator\Helper\FieldsHelper::getFields(
                         'com_jlms.lesson',
                         $fieldSubject,
-                        true
+                        false
                     ) as $field
                 ) {
                     $lessonData['com_fields'][$field->name] = $field->value;

@@ -50,6 +50,13 @@ final class CategoryreassignmentController extends BaseController
         } catch (\Throwable $error) {
             $key = $error->getMessage();
             $code = (int) $error->getCode();
+            if ($code === 409 && $key === 'COM_JLMS_CATEGORY_REASSIGN_STALE') {
+                $this->setMessage(Text::_($key), 'warning');
+                $this->setRedirect(Route::_('index.php?option=com_jlms&view=categoryreassignment&category_id='
+                    . $id, false));
+
+                return;
+            }
             if ($error instanceof \InvalidArgumentException) {
                 $code = 422;
             }

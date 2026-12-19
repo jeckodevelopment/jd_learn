@@ -125,6 +125,36 @@ final class LessonAvailability
         return $latestStart < $earliestEnd;
     }
 
+    /** Earliest beginning for a new enrollment in the edition about to be published. */
+    public static function earliestEnrollmentStart(array $courseWindow): \DateTimeImmutable
+    {
+        $now = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
+
+        return max(
+            $now,
+            self::date($courseWindow['publish_up'] ?? null) ?? $now,
+            self::date($courseWindow['starts_at'] ?? null) ?? $now
+        );
+    }
+
+    public static function reachableForNewEnrollment(
+        mixed $publishUp,
+        mixed $publishDown,
+        mixed $days,
+        array $window,
+        \DateTimeImmutable $earliest
+    ): bool {
+        $start = max($earliest, self::effectiveStart($publishUp, $days, $earliest->format('Y-m-d H:i:s')) ?? $earliest);
+        foreach ([$publishDown, $window['publish_down'] ?? null, $window['ends_at'] ?? null] as $limit) {
+            $end = self::date($limit);
+            if ($end !== null && $end <= $start) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public static function display(?string $value, string $timezone): string
     {
         return $value === null || $value === "" ? "" : CourseSchedule::display(self::dateValue($value), $timezone);

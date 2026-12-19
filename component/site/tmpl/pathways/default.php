@@ -34,7 +34,7 @@ use Jlms\Component\Jlms\Administrator\Application\PathwayArtwork;
         $this->escape(\Joomla\String\StringHelper::substr(trim(strip_tags((string) $item->description)), 0, 300)) ?></p>
         <?php endif; ?>
     <p class="jlms-pathway-card__meta"><?=
-        Text::sprintf('COM_JLMS_PATHWAY_VISIBLE_COURSE_COUNT', $this->courseCounts[(int) $item->id] ?? 0)
+        Text::plural('COM_JLMS_PATHWAY_VISIBLE_COURSE_COUNT', $this->courseCounts[(int) $item->id] ?? 0)
     ?></p>
     <a class="jlms-pathway-card__action" href="<?= Route::_('index.php?option=com_jlms&view=pathway&id='
         . (int) $item->id) ?>"><?= Text::_('COM_JLMS_CATALOG_VIEW_PATHWAY') ?></a>

@@ -50,7 +50,15 @@ $changeLabels = ['added' => 'COM_JLMS_PUBLICATION_REVIEW_ADDED', 'changed'
         } ?>
  <details><summary><?= Text::_($label) ?> — <?= Text::_('COM_JLMS_PUBLICATION_REVIEW_DETAILS') ?></summary>
   <ul><?php foreach ($item['changes'][$kind]['details'] as $entry) :
-        ?><li><?= Text::_($changeLabels[$entry['kind']]) ?>: <?= $this->escape($entry['title']) ?></li><?php
+        ?><li><?= Text::_($changeLabels[$entry['kind']]) ?>: <?= $this->escape($entry['title']) ?>
+        <?php if (isset($entry['previous_file'])) :
+             $fileChange = Text::sprintf(
+                 'COM_JLMS_PUBLICATION_REVIEW_REPLACED_FILE',
+                 (int) $entry['previous_file'],
+                 (int) $entry['current_file']
+             );
+            ?> · <?= $fileChange ?><?php
+        endif; ?></li><?php
       endforeach; ?></ul>
         <?php if (array_sum(array_intersect_key($item['changes'][$kind], $changeLabels)) > 100) :
             ?><p><?= Text::_('COM_JLMS_PUBLICATION_REVIEW_LIMIT') ?></p><?php

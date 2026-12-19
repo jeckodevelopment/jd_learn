@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="plugin" group="jlmsvideo" method="upgrade">
- <name>PLG_JLMSVIDEO_CLOUDFLARESTREAM</name><author>Jecko Development</author><version>0.7.1</version>
+ <name>JD Learn - Cloudflare Stream</name><author>Jecko Development</author><version>0.7.1</version>
  <description>PLG_JLMSVIDEO_CLOUDFLARESTREAM_DESCRIPTION</description><namespace path="src">Jlms\Plugin\Jlmsvideo\Cloudflarestream</namespace>
  <files><folder plugin="cloudflarestream">services</folder><folder>src</folder><folder>language</folder><folder>docs</folder></files>
  <media destination="plg_jlmsvideo_cloudflarestream" folder="media"><folder>js</folder></media>

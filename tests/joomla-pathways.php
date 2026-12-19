@@ -724,7 +724,13 @@ $rejected = ['id' => 0,'revision' => 1,'title' => 'Rejected pathway','alias'
     => 'rejected-ci-pathway','description' => '','catid' => $categoryId,
     'access' => 1,'language' => '*','state' => 1,'courses' => [['course_id' => $courseId,'ordering'
         => 0],['course_id' => $courseId,'ordering' => 1]]];
-$check(!$pathModel->save($rejected), 'duplicate course association is rejected');
+$check(
+    !$pathModel->save($rejected)
+        && str_contains((string) $pathModel->getError(), \Joomla\CMS\Language\Text::_(
+            'COM_JLMS_PATHWAY_DUPLICATE_COURSE'
+        )),
+    'duplicate course association is rejected with a specific message'
+);
 $check(
     !(int)$db->setQuery("SELECT COUNT(*) FROM #__assets WHERE name LIKE 'com_jlms.pathway.tmp.%'")->loadResult(),
     'failed pathway save removes its prepared Joomla asset'

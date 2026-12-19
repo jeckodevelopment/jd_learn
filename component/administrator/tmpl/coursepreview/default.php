@@ -59,13 +59,21 @@ foreach ($this->preview['lessons'] as $entry) {
     </section>
     <p><a href="<?= Route::_('index.php?option=com_jlms&view=curriculum' . $scope) ?>"><?=
          Text::_('COM_JLMS_CURRICULUM') ?></a></p>
+    <?php if (!$this->preview['lesson_preview_available']) : ?>
+    <p class="alert alert-info"><?= Text::_('COM_JLMS_COURSE_PREVIEW_LESSON_PERMISSION') ?></p>
+    <?php endif; ?>
     <nav aria-label="<?= Text::_('COM_JLMS_CURRICULUM') ?>">
     <?php foreach ($this->preview['modules'] as $module) : ?>
         <h2><?= $this->escape($module->title) ?></h2>
         <ol>
         <?php foreach ($lessonsByModule[(int) $module->id] ?? [] as $entry) : ?>
-            <li><a href="<?= Route::_($base . '&lesson_id=' . (int) $entry->id) ?>"<?= $lesson && $lesson->id
+            <li>
+            <?php if ($this->preview['lesson_preview_available']) : ?>
+                <a href="<?= Route::_($base . '&lesson_id=' . (int) $entry->id) ?>"<?= $lesson && $lesson->id
                 === (int) $entry->id ? ' aria-current="page"' : '' ?>><?= $this->escape($entry->title) ?></a>
+            <?php else : ?>
+                <?= $this->escape($entry->title) ?>
+            <?php endif; ?>
                 · <?= Text::_($entry->required ? 'COM_JLMS_REQUIRED' : 'COM_JLMS_OPTIONAL') ?></li>
         <?php endforeach; ?>
         </ol>
@@ -206,7 +214,7 @@ foreach ($this->preview['lessons'] as $entry) {
                 <p><?= Text::_('COM_JLMS_COURSE_PREVIEW_ACTIVITY') ?></p>
             <?php endif; ?>
         </article>
-    <?php else : ?>
+    <?php elseif ($this->preview['lesson_preview_available']) : ?>
         <p><?= Text::_($this->preview['lessons'] ? 'COM_JLMS_COURSE_PREVIEW_SELECT'
             : 'COM_JLMS_COURSE_PREVIEW_EMPTY') ?></p>
     <?php endif; ?>

@@ -38,7 +38,7 @@ const lessonFieldsHtml = `<!doctype html><section id="jlms-admin-curriculum" dat
 <div class="jlms-focused-editor"><form id="jlms-lesson-form">
 <select name="jform[kind]"><option value="text">Text</option><option value="video" selected>Video</option><option value="audio">Audio</option></select>
 <div class="control-group" data-showon='${kindCondition(['video'])}'><label for="video-url">Video URL</label><input id="video-url" name="jform[source_reference]" value="https://video.invalid/123" required></div>
-<div class="control-group" data-showon='${kindCondition(['audio'])}'><textarea id="audio-transcript" name="jform[audio_transcript]"></textarea></div>
+<div class="control-group" data-showon='${kindCondition(['audio'])}'><div class="js-editor-tinymce"><label for="audio-transcript">Audio transcript</label><textarea id="audio-transcript" name="jform[audio_transcript]" aria-hidden="true" style="display:none"></textarea><button type="button" class="js-tiny-toggler-button">Toggle Editor</button></div><script>document.querySelector('.js-editor-tinymce').addEventListener('click', event => { if (!event.target.closest('.js-tiny-toggler-button')) return; const field=document.querySelector('#audio-transcript'); field.style.display=field.style.display==='none'?'block':'none'; });</script></div>
 <div class="control-group"><input id="available-from" name="jform[publish_up]"></div>
 </form></div><script type="module" src="/curriculum.js"></script></section>`;
 const server = createServer((req,res) => {
@@ -71,7 +71,12 @@ try {
  assert.equal(await posted('jform[source_reference]'), false);
  assert.ok(await enabled('#available-from'));
  await kind.selectOption('audio');
+ await editor.getByRole('button',{name:'Toggle Editor'}).press('Enter');
+ await editor.getByRole('textbox',{name:'Audio transcript'}).waitFor({state:'visible'});
  assert.ok(await enabled('#audio-transcript'));
+ assert.equal(await editor.locator('#audio-transcript').getAttribute('aria-hidden'), null);
+ await editor.getByRole('button',{name:'Toggle Editor'}).press('Enter');
+ assert.equal(await editor.getByRole('textbox',{name:'Audio transcript'}).count(),0);
  assert.equal(await video.isEnabled(), false);
  await kind.selectOption('video');
  assert.ok(await enabled('#video-url'));
@@ -110,16 +115,17 @@ try {
   const guarded=await browser.newPage({viewport});
   await guarded.route(base+'/',route=>route.fulfill({contentType:'text/html',body:html.replace(
    'data-editor-mode="lesson"','data-editor-mode="lesson" data-unsaved-warning="Discard changes?"').replace(
+   '<body><section','<body><joomla-toolbar-button><a id="toolbar-back-to-course" href="/other?back=course"><span>Back to course</span></a></joomla-toolbar-button><section').replace(
    '<a href="/other">Leave</a>','<a id="lesson" href="/other">Other lesson</a><a id="order" href="/other?order=down">Move down</a>')}));
   await guarded.goto(base);await guarded.locator('#title').fill('Retain this');
-  for (const link of ['#lesson','#order']) {
+  for (const link of ['#lesson','#order','#toolbar-back-to-course']) {
    const pending=guarded.waitForEvent('dialog');
    const click=guarded.locator(link).press('Enter');
    const dialog=await pending;assert.equal(dialog.type(),'confirm');assert.equal(dialog.message(),'Discard changes?');
    await dialog.dismiss();await click;assert.equal(await guarded.locator('#title').inputValue(),'Retain this');
   }
   const messages=[];guarded.on('dialog',async dialog=>{messages.push(dialog.type());await dialog.accept();});
-  await guarded.locator('#order').click();await guarded.waitForURL(base+'/other?order=down');
+  await guarded.locator('#toolbar-back-to-course span').click();await guarded.waitForURL(base+'/other?back=course');
   assert.deepEqual(messages,['confirm']);await guarded.close();checks++;
   for (const editor of ['lesson','quiz']) {
    const proposalPage=await browser.newPage({viewport});

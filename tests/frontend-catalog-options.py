@@ -317,3 +317,6 @@ assert "'&Itemid=' . $this->catalogMenuId" in layout
 assert '$filterMenuId = $this->catalogMenuId' in layout
 assert 'name="Itemid" value="<?= $filterMenuId ?>"' in layout
 assert 'href="<?= $filterAction ?>"' in layout.split('id="jlms-catalog-clear-filters"', 1)[1]
+
+assert "$menuParams->get('page_title', '')" in view
+assert "setTitle($browserTitle !== '' ? $browserTitle : $this->pageHeading)" in view
