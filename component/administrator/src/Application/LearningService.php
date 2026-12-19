@@ -874,7 +874,8 @@ final class LearningService
                 && (int) $quizQuota->used >= (int) $quizQuota->max_attempts;
         }
         $publicTeachers = TeacherProfiles::current($this->db, $actor, $language, (int) $course->id);
-        return ['quiz_results_only' => $quizResultsOnly, 'enrollment_id' => $enrollmentId, 'course_id' => (int) $course->id, 'title' => $version->title_snapshot,
+        return ['enrollment_id' => $enrollmentId, 'course_id' => (int) $course->id, 'title' => $version->title_snapshot,
+            'quiz_results_only' => $quizResultsOnly,
             'teachers' => $publicTeachers,
             'lesson' => (object) ['id' => (int) $lesson->id, 'title' => $lesson->title, 'kind' => $lesson->kind,
                 'prerequisite_blocked' => $blocker !== null, 'schedule_blocked' => $scheduleBlocked,
