@@ -245,6 +245,24 @@ curriculumDenied(fn () => $service->saveModule($actor, scopeInput() + ['id' => $
         $module
     ),'title' => 'Change published history']), 'published teaching history immutable');
 $db->setQuery("UPDATE #__jlms_course_versions SET status='draft' WHERE id=" . $version)->execute();
+$dependent = $service->saveLesson($actor, scopeInput() + [
+    'id' => 0, 'module_id' => $module, 'title' => 'Draft dependent',
+    'kind' => 'text', 'required' => '0', 'body' => '<p>Draft only.</p>',
+    'required_lesson_ids' => [$firstLesson],
+]);
+curriculumExpect((int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_prerequisites WHERE lesson_id=' .
+    $dependent . ' AND required_lesson_id=' . $firstLesson)->loadResult() === 1,
+    'draft prerequisite is present before deletion');
+curriculumDenied(fn () => $service->deleteItem($actor, 'lesson', scopeInput() + [
+    'id' => $firstLesson, 'revision' => recordRevision('lessons', $firstLesson), 'confirmation' => '1',
+]), 'a prerequisite referenced by another draft lesson cannot be removed');
+$service->deleteItem($actor, 'lesson', scopeInput() + [
+    'id' => $dependent, 'revision' => recordRevision('lessons', $dependent), 'confirmation' => '1',
+]);
+curriculumExpect(!(int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_prerequisites WHERE lesson_id=' .
+    $dependent)->loadResult(), 'deleting a draft lesson removes its outgoing prerequisite only');
+curriculumExpect((int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_lessons WHERE id=' .
+    $firstLesson)->loadResult() === 1, 'the prerequisite lesson itself remains after deleting the dependent');
 $service->deleteItem($actor, 'lesson', scopeInput() + ['id' => $firstLesson,'revision'
     => recordRevision('lessons', $firstLesson),'confirmation' => '1']);
 curriculumExpect(!(int)$db->setQuery('SELECT COUNT(*) FROM #__jlms_lessons WHERE id=' . $firstLesson)
