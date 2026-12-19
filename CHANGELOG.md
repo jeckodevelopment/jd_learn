@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- La banca domande conserva i dati nell’editor se Vero/Falso ha un numero errato di opzioni e richiede almeno una risposta errata nella Scelta multipla (#1979, #1980).
 - Il salvataggio del calendario, se un’ora locale non esiste o ricorre due volte, invita a scegliere una data e un orario non ambigui nel fuso selezionato (#1987).
 
 - La toolbar del programma chiede conferma prima di tornare al corso da una lezione con modifiche non salvate (#2027).
