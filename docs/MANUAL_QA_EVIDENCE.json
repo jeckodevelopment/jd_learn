@@ -24814,6 +24814,115 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LOCAL_CANDIDATE.md#descrizioni-della-candidata-installata",
       "evidence_note": "Descrizione componente/installer ancora di sviluppo e descrizione libreria non tradotta. Issue #2119; non invalidata l'installazione delle 13 voci."
+    },
+    {
+      "id": "QA-SUZ-20261219-DOC03-S1",
+      "requirement_ids": [
+        "DOC-03"
+      ],
+      "title": "S1 richiesta con approvazione, ripresa e rifiuto",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LOCAL_ROLE_SCENARIOS.md#s1-approvazione-ripresa-e-rifiuto",
+      "evidence_note": "Anteprima guest, richiesta, una iscrizione approvata, Resume e completamento. Altro discente rifiutato, prova da scheda stale senza 409 o doppia iscrizione, messaggio IT verificato."
+    },
+    {
+      "id": "QA-SUZ-20261219-DOC03-D1",
+      "requirement_ids": [
+        "DOC-03"
+      ],
+      "title": "D1 docente collegato con Edit Own",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LOCAL_ROLE_SCENARIOS.md#d1-modifica-del-proprio-profilo-docente",
+      "evidence_note": "La sola associazione non dà Edit profile; grant minimo Edit Own consente di salvare la biografia senza mutare campo protetto, stato o identità. Non proprietario senza CTA."
+    },
+    {
+      "id": "QA-SUZ-20261219-DOC03-D2",
+      "requirement_ids": [
+        "DOC-03"
+      ],
+      "title": "D2 redazione Manager e separazione delle versioni",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LOCAL_ROLE_SCENARIOS.md#d2-corso-redatto-dal-manager-e-due-versioni",
+      "evidence_note": "Manager ha pubblicato V1 e V2 dal normale flusso. Il primo discente resta V1 e il secondo entra in V2; entrambi Registered. Non verificata esclusività della categoria."
+    },
+    {
+      "id": "QA-SUZ-20261219-DOC03-S2",
+      "requirement_ids": [
+        "DOC-03"
+      ],
+      "title": "S2 completamento V3 e attestato isolato per proprietario",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LOCAL_ROLE_SCENARIOS.md#s2-attestato-della-v3-e-confronto-fra-due-discenti",
+      "evidence_note": "Nuovo discente V3 100%, PDF identico su due download SHA-256 f7edabdea883cda86d9177f2ef134cad26ebb9ab97618452fa7f88dff2cf4f48; l’altro discente vede solo il proprio storico."
+    },
+    {
+      "id": "QA-SUZ-20261219-TIMED-ALLOWANCE-SCHEDULER",
+      "requirement_ids": [
+        "CORE-19",
+        "UI-11"
+      ],
+      "title": "Scadenza tramite Scheduler dopo revoca della maggiorazione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LOCAL_ROLE_SCENARIOS.md#scadenza-programmata-dopo-modifica-della-maggiorazione",
+      "evidence_note": "Terzo tentativo mantiene risposta e 120 s dopo revoca; Scheduler Completed/exit 0 dopo la scadenza mentre il discente è disconnesso, backend Expired 1/1 e due precedenti invariati."
+    },
+    {
+      "id": "QA-SUZ-20261219-DOC03-GUIDE-DRIFT",
+      "requirement_ids": [
+        "DOC-03"
+      ],
+      "title": "Divergenze tra guide e UI della candidata",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LOCAL_ROLE_SCENARIOS.md#riscontro-sulle-guide-e-limiti-di-doc-03",
+      "evidence_note": "Teachers è nel tab Course, Request with approval è disponibile oggi. Issue #2121, nessuna correzione; collaudo con utenti indipendenti e mobile/tecnologia assistiva non dimostrato."
     }
   ]
 }
