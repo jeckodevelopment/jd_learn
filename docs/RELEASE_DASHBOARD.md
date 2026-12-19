@@ -20,7 +20,7 @@ La percentuale implementativa rigorosa è **100.00%**; collaudo e autorizzazione
 | Iscrizioni, lezioni e progressi | 8.12% | 100.00% | 92.11% | 89.47% | 68.42% | 0 | 0 | 4 |
 | Provider e fruizione video | 7.69% | 100.00% | 86.11% | 66.67% | 27.78% | 0 | 0 | 9 |
 | Materiali, quiz e attestati | 7.26% | 100.00% | 97.06% | 94.12% | 82.35% | 0 | 0 | 1 |
-| Email e notifiche | 5.56% | 100.00% | 100.00% | 61.54% | 7.69% | 0 | 0 | 0 |
+| Email e notifiche | 5.56% | 100.00% | 100.00% | 61.54% | 15.38% | 0 | 0 | 0 |
 | Joomla, ACL e configurazione | 16.24% | 100.00% | 100.00% | 94.74% | 50.00% | 0 | 0 | 0 |
 | Privacy, sicurezza e compatibilità | 21.79% | 100.00% | 100.00% | 52.94% | 27.45% | 0 | 0 | 0 |
 | Packaging, documentazione e reporting | 6.41% | 100.00% | 88.33% | 100.00% | 33.33% | 0 | 0 | 8 |
@@ -30,8 +30,8 @@ I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il del
 ## Collaudo manuale Joomla
 
 **82.91%** — requisiti con almeno un esito registrato (194/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **72**
-- Superato integralmente: **122** (52.14% del perimetro)
+- Parziale / avviato: **71**
+- Superato integralmente: **123** (52.56% del perimetro)
 - Fallito: **0**
 - Non eseguito: **40**
 
