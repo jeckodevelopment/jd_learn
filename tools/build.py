@@ -38,13 +38,14 @@ except ValueError:
 
 # Display names do not change plugin element/group or component/library IDs;
 # Joomla upgrades the same installed extensions rather than creating new ones.
+# Keep video brands readable where Joomla records the stored name verbatim (User Actions Log).
 CHILD_NAMES={
     'lib_jlms':'JD Learn - Contracts',
     'com_jlms':'COM_JLMS',
-    'plg_jlmsvideo_youtube':'PLG_JLMSVIDEO_YOUTUBE',
-    'plg_jlmsvideo_vimeo':'PLG_JLMSVIDEO_VIMEO',
-    'plg_jlmsvideo_cloudflarestream':'PLG_JLMSVIDEO_CLOUDFLARESTREAM',
-    'plg_jlmsvideo_html5':'PLG_JLMSVIDEO_HTML5',
+    'plg_jlmsvideo_youtube':'JD Learn - YouTube',
+    'plg_jlmsvideo_vimeo':'JD Learn - Vimeo',
+    'plg_jlmsvideo_cloudflarestream':'JD Learn - Cloudflare Stream',
+    'plg_jlmsvideo_html5':'JD Learn - HTML5',
     'plg_task_jlms':'PLG_TASK_JLMS',
     'plg_privacy_jdlearn':'PLG_PRIVACY_JDLEARN',
     'plg_system_jlmsmenu':'PLG_SYSTEM_JLMSMENU',

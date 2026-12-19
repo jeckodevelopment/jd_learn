@@ -113,6 +113,10 @@ scheduleExpect(
     preg_match('/<option(?=[^>]*\\bvalue="")(?=[^>]*\\bselected(?:="selected")?)[^>]*>/i', $timezoneInput) === 1,
     'Global timezone option is rendered and selected by the native Joomla field'
 );
+scheduleExpect(
+    preg_match('/<option[^>]*\bvalue="UTC"/i', $timezoneInput) === 1,
+    'An explicit UTC option is available even when the site uses another zone'
+);
 $base = ['id' => 0,'revision' => 1,'title' => 'Calendar course fixture','alias' =>
      'calendar-course-fixture','catid' => $catid,'language' => '*','catalog_access' => 1,
     'content_access' => 2,'enrollment_mode' => 'auto','presentation_description' =>

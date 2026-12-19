@@ -117,12 +117,22 @@ final class MaterialService
         $count = clone $q;
         $total = (int) $this->db->setQuery($count->select('COUNT(*)'))->loadResult();
         $page = min($page, max(0, (int) ceil($total / 20) - 1));
-        $q->select(('a.id, a.title, a.description, a.lesson_id, a.ordering, a.state, '
+        $q->select('a.id, a.title, a.description, a.lesson_id, a.ordering, a.state, '
             . 'a.preview, a.publish_up, a.publish_down, a.revision, '
-            . 'f.original_name, f.mime_type, f.byte_size, f.status'))
+            . 'f.original_name, f.mime_type, f.byte_size, f.status' . ($admin ? ', f.scan_json' : ''))
             ->order('a.ordering, a.id');
+        $items = $this->db->setQuery($q, $page * 20, 20)->loadObjectList();
+        if ($admin) {
+            $scanRequired = (bool) $this->storage->config()->get('material_scan_required', false);
+            foreach ($items as $file) {
+                $file->mandatory_scan_missing = $file->status === 'ready'
+                    && $scanRequired && !self::hasCleanScan($file->scan_json ?? null);
+                unset($file->scan_json);
+            }
+        }
+
         return [
-            'items' => $this->db->setQuery($q, $page * 20, 20)->loadObjectList(),
+            'items' => $items,
             'total' => $total,
             'page' => $page,
             'limit' => 20
@@ -724,6 +734,13 @@ final class MaterialService
         return ['deleted' => $deleted, 'failed' => $failed, 'has_more' => count($assets) === $limit];
     }
 
+    private static function hasCleanScan(?string $scanJson): bool
+    {
+        $scan = json_decode($scanJson ?? '{}', true);
+
+        return ($scan['engine'] ?? '') === 'clamd' && ($scan['result'] ?? '') === 'clean';
+    }
+
     private function open(int $assetId): array
     {
         if (!$this->isPhpDeliveryEnabled()) {
@@ -733,11 +750,11 @@ final class MaterialService
         if ($asset->status !== 'ready') {
             throw new \RuntimeException('COM_JLMS_RESOURCE_NOT_FOUND', 404);
         }
-        if ((bool) $this->storage->config()->get('material_scan_required', false)) {
-            $scan = json_decode($asset->scan_json ?? '{}', true);
-            if (($scan['engine'] ?? '') !== 'clamd' || ($scan['result'] ?? '') !== 'clean') {
-                throw new \RuntimeException('COM_JLMS_MATERIAL_NOT_READY', 503);
-            }
+        if (
+            (bool) $this->storage->config()->get('material_scan_required', false)
+            && !self::hasCleanScan($asset->scan_json ?? null)
+        ) {
+            throw new \RuntimeException('COM_JLMS_MATERIAL_NOT_READY', 503);
         }
         return ['handle' => $this->storage->open($asset), 'size' => (int) $asset->byte_size,
             'name' => $asset->original_name, 'mime' => $asset->mime_type, 'etag' => '"' . $asset->sha256 . '"'];
