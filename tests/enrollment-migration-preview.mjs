@@ -71,4 +71,58 @@ blocked.select.value = '8';
 blocked.editor.fire('change');
 assert.equal(blocked.notice.hidden, false);
 
-console.log('Enrollment migration preview: 5 scenarios passed');
+
+async function refreshFixture(success) {
+    const location = new URL('https://test.invalid/administrator/index.php');
+    const beforeReason={value:'riservato & non in URL'};
+    const nextReason={value:''};
+    let params, captured, mapping, impact, displayed, confirmButton;
+    const window=eventNode({location,history:{state:null,replaceState(_a,_b,url){captured=url.href;}},removeEventListener(){}});
+    const make = reason => {
+        const choices=[{value:'8',options:[{value:'8',defaultSelected:true}]}];
+        const fields={disabled:false,querySelectorAll:()=>choices};
+        const editor=eventNode({action:location.href,querySelector:()=>fields,
+            elements:{namedItem:n=>({value:n==='id'?'9':'16'})},
+            replaceWith(node){mapping=node;}});
+        const button={disabled:false};
+        return {editor, fields, button, error:{hidden:true}, stale:{hidden:true}, confirm:eventNode({
+            querySelector(selector){return selector.startsWith('[name=')?reason:button;}
+        })};
+    };
+    const before=make(beforeReason),after=make(nextReason);
+    const original={replaceWith(node){impact=node; displayed=after;}};
+    displayed=before;mapping=before.editor;impact=original;
+    const nextImpact={querySelector:n=>n==='#jlms-migration-preview-stale'?after.stale:null};
+    const document={querySelector:n=>({
+        '#jlms-migration-map':mapping,'#jlms-migration-impact':impact,
+        '#jlms-migration-preview-stale':displayed.stale,'#jlms-migration-preview-error':displayed.error,
+        '#jlms-migration-confirm':displayed.confirm,'#jlms-migration-impact h2':{focus(){}}
+    })[n]};
+    class FormData {constructor(form){assert.equal(form,before.editor);return [['id','9'],['enrollment_id','16'],['map[2]','8']];}}
+    class DOMParser {parseFromString(){return {querySelector:n=>n==='#jlms-migration-map'?after.editor:nextImpact};}}
+    runInNewContext(source,{URL,URLSearchParams,FormData,DOMParser,window,document,fetch:async url=>{
+        params=url.searchParams;
+        assert.equal(before.button.disabled,true);
+        return {ok:success,text:async()=>''};
+    }});
+    // eventNode.fire is fire-and-forget; settle all promise microtasks before checking.
+    before.editor.fire('submit',{preventDefault(){}});
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(params.get('map[2]'),'8');
+    assert.equal(params.has('reason'),false);
+    assert.ok(!params.toString().includes('riservato'));
+    assert.equal(beforeReason.value,'riservato & non in URL');
+    if(success){
+        assert.equal(nextReason.value,beforeReason.value);
+        assert.equal(after.button.disabled,false);
+        assert.equal(new URL(captured).searchParams.get('map[2]'),'8');
+    }else{
+        assert.equal(nextReason.value,'');
+        assert.equal(captured,undefined);
+        assert.equal(before.error.hidden,false);
+        assert.equal(before.fields.disabled,false);
+    }
+}
+await refreshFixture(true);
+await refreshFixture(false);
+console.log('Enrollment migration preview: 7 scenarios passed');
