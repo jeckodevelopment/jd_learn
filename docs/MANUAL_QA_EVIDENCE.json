@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "description": "Registro delle verifiche manuali Joomla puntuali; un caso superato non implica accettazione dell'intero requisito.",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "cases": [
     {
       "id": "QA-CERT-EXISTING-PDF-001",
@@ -24055,6 +24055,114 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_BQN_CORE04.md#esito-integrale-core-04",
       "evidence_note": "Collaudo nativo cumulativo CORE-04: permessi editoriali e salvataggio su corso e percorso; selezione mista respinta senza mutazioni per corsi, percorsi e docenti; modifica del profilo proprio limitata ai campi consentiti, permesso revocato e campi autorizzati verificati. Il verbale distingue le candidate e le relative verifiche; nessuna attestazione di penetration test."
+    },
+    {
+      "id": "QA-07469-BQN-EDGE14-CATEGORY-WITHDRAW-RESTORE",
+      "requirement_ids": [
+        "EDGE-14"
+      ],
+      "title": "Ritiro e ripristino della categoria con conservazione del progresso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_BQN_DEPENDENCIES.md#edge-14-categoria-e-storico",
+      "evidence_note": "Ritiro della categoria Joomla: il corso sparisce dal catalogo e l’aula dell’iscritto restituisce 404. Ripubblicazione: stessa V1 e avanzamento del 33%. La categoria ritirata non equivale a una categoria fisicamente assente."
+    },
+    {
+      "id": "QA-07469-BQN-EDGE14-CATEGORY-REASSIGNMENT",
+      "requirement_ids": [
+        "EDGE-14"
+      ],
+      "title": "Riassegnazione nativa dei corsi e conservazione dello storico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_BQN_DEPENDENCIES.md#edge-14-categoria-e-storico",
+      "evidence_note": "La diagnostica conta due riferimenti, nessuno da categorie discendenti. La riassegnazione nativa sposta entrambi i corsi e azzera i riferimenti di partenza; progresso del 33% e attestato invariati. Riassegnazione inversa completata a fine prova."
+    },
+    {
+      "id": "QA-07469-BQN-EDGE14-CERTIFICATE-REBUILD",
+      "requirement_ids": [
+        "EDGE-14"
+      ],
+      "title": "Rigenerazione dell'attestato storico dopo modifica del modello",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_BQN_DEPENDENCIES.md#edge-14-rigenerazione-dellattestato",
+      "evidence_note": "Corso testuale completato al 100%, attestato emesso. Modifica globale di intestazione e piè di pagina non alterava il PDF esistente. Rigenerazione manuale limitata a quel documento: 1/1; PDF identico (SHA-256 c8d4559173cfd43241f2fcff5c05298e7ca220a2d18ee7014f63438a5f28c0d6), codice e data invariati. Impostazioni ripristinate e task disabilitato; nessun invio."
+    },
+    {
+      "id": "QA-07469-BQN-CORE10-TEACHER-FIELD-VISIBILITY",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Visibilità del campo docente tra visualizzazione automatica e accesso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_BQN_DEPENDENCIES.md#core-10-comportamento-delletichetta-del-campo-docente",
+      "evidence_note": "Nel profilo pubblico, Do not automatically display nasconde interamente il campo sintetico pubblico. Con visualizzazione automatica attiva e Access Registered, l’ospite non vede né etichetta né valore."
+    },
+    {
+      "id": "QA-07469-BQN-CORE10-TEACHER-FIELD-LABEL-HIDE",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Label Hide non nasconde l’etichetta del campo docente",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_BQN_DEPENDENCIES.md#core-10-comportamento-delletichetta-del-campo-docente",
+      "evidence_note": "Con campo pubblico e visualizzazione automatica, etichetta e valore rimangono visibili con Label Hide. Il valore dovrebbe restare, l’etichetta no; Hide persiste al riaprire Options. Difetto #2108, non corretto in questo verbale."
+    },
+    {
+      "id": "QA-07469-BQN-ACLDET01-COURSE-ENROLMENT-LIST",
+      "requirement_ids": [
+        "ACL-DET-01"
+      ],
+      "title": "Elenco iscritti non disponibile all’editor senza delega iscrizioni",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_BQN_DEPENDENCIES.md#acl-det-01-elenco-iscritti",
+      "evidence_note": "L’amministratore vede due iscrizioni; l’editor autorizzato a modificare il corso, senza gestione iscrizioni, non vede il collegamento e all’ordinaria apertura dell’URL nativo riceve 403, senza contenuto dell’elenco. Gli strumenti editoriali autorizzati restano disponibili; è una prova funzionale, non un collaudo di sicurezza."
     }
   ]
 }
