@@ -12,4 +12,4 @@ Candidata installata: [0.74.69-dev, run 50447932387, artefatto 17293922123](http
 ## AUT-01 — navigazione con modifiche non salvate
 **Esito: parziale con una regressione confermata.** Back to course da una lezione con titolo modificato ha chiesto conferma; annullando, il titolo modificato è rimasto nel form. Teaching rules ha invece navigato senza conferma con un titolo modificato (mouse) e con un corpo TinyMCE modificato (Invio). Alla riapertura erano presenti solo i valori precedentemente salvati. Tracciato separatamente nella [#2105](https://github.com/jeckodevelopment/jd_learn/issues/2105), senza correzioni in questo lotto.
 
-Queste verifiche non aggiungono accettazioni: AUT-03 ed EDGE-03 erano già conteggiati. Il riscontro negativo AUT-01 richiede riconciliazione con la matrice prima di considerare corrente l’accettazione precedente.
+Queste verifiche non aggiungono accettazioni: AUT-03 ed EDGE-03 erano già conteggiati. AUT-01 torna Parziale nella matrice; la prova precedente resta nel registro come storico.
