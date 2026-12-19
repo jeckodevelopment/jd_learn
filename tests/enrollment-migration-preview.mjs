@@ -126,4 +126,3 @@ async function refreshFixture(success) {
 await refreshFixture(true);
 await refreshFixture(false);
 console.log('Enrollment migration preview: 7 scenarios passed');
-
