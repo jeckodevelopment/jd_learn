@@ -1086,10 +1086,11 @@ try {
     $collisionRejected = false;
     try {
         $reassignment->reassign($actor, $moveSource, ['courses' => $moveTarget], $inspection['review_token']);
-    } catch (\RuntimeException) {
-        $collisionRejected = true;
+    } catch (\RuntimeException $error) {
+        $collisionRejected = $error->getCode() === 409
+            && $error->getMessage() === 'COM_JLMS_CATEGORY_REASSIGN_ALIAS_CONFLICT';
     }
-    catExpect($collisionRejected, 'LIFE-02: duplicate destination alias rejects relocation');
+    catExpect($collisionRejected, 'LIFE-02: duplicate destination alias rejects relocation with a localized error key');
     catExpect(
         $courseRecord() === $courseBefore && $assetTree() === $treeBefore,
         'LIFE-09: failed category relocation rolls back the complete ACL tree and record'
