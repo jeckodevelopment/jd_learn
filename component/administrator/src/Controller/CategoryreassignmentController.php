@@ -49,15 +49,16 @@ final class CategoryreassignmentController extends BaseController
                 . $id, false));
         } catch (\Throwable $error) {
             $key = $error->getMessage();
-            if ((int) $error->getCode() === 409 && $key === 'COM_JLMS_CATEGORY_REASSIGN_ALIAS_CONFLICT') {
-                $this->setMessage(Text::_($key), 'warning');
-                $this->setRedirect(Route::_('index.php?option=com_jlms&view=categoryreassignment&category_id='
-                    . $id, false));
-                return;
-            }
             $code = (int) $error->getCode();
             if ($error instanceof \InvalidArgumentException) {
                 $code = 422;
+            }
+            if ($code === 409 && $key === 'COM_JLMS_CATEGORY_REASSIGN_ALIAS_CONFLICT') {
+                $this->setMessage(Text::_($key), 'warning');
+                $this->setRedirect(Route::_('index.php?option=com_jlms&view=categoryreassignment&category_id='
+                    . $id, false));
+
+                return;
             }
             if (preg_match('/\ACOM_JLMS_[A-Z_]+\z/D', $key)) {
                 throw new \RuntimeException(Text::_($key), in_array($code, [
