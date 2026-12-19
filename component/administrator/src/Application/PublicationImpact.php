@@ -163,8 +163,10 @@ final class PublicationImpact
                 $diff[$kind]++;
                 if (count($diff['details']) < 100) {
                     $detail = ['kind' => $kind, 'title' => $item['title']];
-                    if ($kind === 'changed' && isset($before[$key]['asset_id'], $item['asset_id']) &&
-                        (int) $before[$key]['asset_id'] !== (int) $item['asset_id']) {
+                    if (
+                        $kind === 'changed' && isset($before[$key]['asset_id'], $item['asset_id'])
+                        && (int) $before[$key]['asset_id'] !== (int) $item['asset_id']
+                    ) {
                         $detail['previous_file'] = (int) $before[$key]['asset_id'];
                         $detail['current_file'] = (int) $item['asset_id'];
                     }
