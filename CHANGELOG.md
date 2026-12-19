@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- L’editor lezione rilegge il valore nativo dei campi, senza mostrare le entità HTML della resa pubblica (#2034).
 - La textarea delle trascrizioni resta accessibile quando si disattiva l’editor visuale (#2016).
 
 - Da **I miei corsi**, il logout nativo torna al catalogo pubblico se il modulo Joomla non imposta una destinazione; un ritorno configurato è rispettato (#1986).
