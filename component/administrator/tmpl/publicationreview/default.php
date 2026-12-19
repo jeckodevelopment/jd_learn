@@ -57,8 +57,8 @@ $changeLabels = ['added' => 'COM_JLMS_PUBLICATION_REVIEW_ADDED', 'changed'
                  (int) $entry['previous_file'],
                  (int) $entry['current_file']
              );
-             ?> · <?= $fileChange ?><?php
-         endif; ?></li><?php
+            ?> · <?= $fileChange ?><?php
+        endif; ?></li><?php
       endforeach; ?></ul>
         <?php if (array_sum(array_intersect_key($item['changes'][$kind], $changeLabels)) > 100) :
             ?><p><?= Text::_('COM_JLMS_PUBLICATION_REVIEW_LIMIT') ?></p><?php
