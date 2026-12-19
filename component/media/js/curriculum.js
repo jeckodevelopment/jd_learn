@@ -217,9 +217,23 @@ export function initPrerequisiteProposal(root, proposals = globalThis.Joomla?.ge
     });
 }
 
+/** Choose a sensible default only for a new quiz whose Required field is untouched. */
+export function initNewQuizRequired(form) {
+    if (!form || form.elements.namedItem('jform[lesson_id]')?.value !== '0') return;
+    const assessment = form.elements.namedItem('jform[assessment]');
+    const required = form.elements.namedItem('jform[required]');
+    if (!assessment || !required) return;
+    const initial = required.value;
+    let changed = false;
+    for (const option of required) option.addEventListener('change', () => { changed = true; });
+    assessment.addEventListener('change', () => {
+        if (!changed) required.value = assessment.value === 'practice' ? '0' : initial;
+    });
+}
+
 if (typeof document !== 'undefined') {
     const root = document.getElementById('jlms-admin-curriculum');
     if (root) { initLessonFields(root); initUnsavedEditor(root); initOutline(root); initPrerequisiteProposal(root); }
     const quiz = document.getElementById('jlms-quiz-editor');
-    if (quiz) initPrerequisiteProposal(quiz);
+    if (quiz) { initPrerequisiteProposal(quiz); initNewQuizRequired(quiz.querySelector('#jlms-quiz-form')); }
 }
