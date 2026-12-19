@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Un nuovo quiz Practice propone No per la lezione obbligatoria se l’autore non ha già scelto un valore. Il messaggio sulle date invertite cita soltanto la disponibilità del quiz (#1978, #2012).
 - Distingue i valori del corso recuperati dopo un salvataggio fallito da quelli effettivamente salvati (#1999).
 
 - Il salvataggio del profilo docente conserva i tag non modificati; la scheda pubblica rispetta la visualizzazione automatica dei campi Joomla (#2014, #1995).
