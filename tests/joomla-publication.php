@@ -918,6 +918,41 @@ try {
         is_array($nextImpact) && isset($nextImpact['fingerprint']),
         'new version publication impact can be reviewed'
     );
+    $nextRequired = (int) $db->setQuery(
+        'SELECT id FROM #__jlms_lessons WHERE course_version_id=' . (int) $nextVersion . ' AND required=1',
+        0,
+        1
+    )->loadResult();
+    $unreachable = (object) [
+        'id' => $nextRequired,
+        'release_after_days' => 1,
+        'publish_down' => gmdate('Y-m-d H:i:s', time() + 7200),
+    ];
+    $writeFixture('#__jlms_lessons', $unreachable, 'id');
+    $badImpact = $publication->updateImpact($actor, $course, $nextVersion, (int) $publishChoice->id);
+    $updateRejected = false;
+    try {
+        $publication->transition(
+            $actor,
+            $course,
+            $nextVersion,
+            pubRevision('courses', $course),
+            pubRevision('course_versions', $nextVersion),
+            (int) $publishChoice->id,
+            (string) $badImpact['fingerprint']
+        );
+    } catch (\DomainException $error) {
+        $updateRejected = $error->getMessage() === $windowBlocker;
+    }
+    pubExpect($updateRejected, 'Publish update rejects a new required release after the cutoff');
+    pubExpect(
+        $editionHistory() === $previousEditions && $enrollmentHistory() === $previousEnrollments,
+        'Impossible update preserves all historical editions and enrollments'
+    );
+    $unreachable->release_after_days = null;
+    $unreachable->publish_down = null;
+    $writeFixture('#__jlms_lessons', $unreachable, 'id', true);
+    $nextImpact = $publication->updateImpact($actor, $course, $nextVersion, (int) $publishChoice->id);
     $publication->transition(
         $actor,
         $course,
