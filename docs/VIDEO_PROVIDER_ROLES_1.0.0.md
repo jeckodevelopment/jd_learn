@@ -21,6 +21,8 @@ Gli adapter normalizzano gli eventi ma non determinano il traffico di salvataggi
 
 ## Amministratore — installazione, policy, sicurezza e ripristino
 
+I quattro provider base usano nel manifest i rispettivi nomi di prodotto, uguali in IT ed EN, per rendere leggibili i nuovi eventi di configurazione nel registro Joomla. L’identità Joomla dei plugin deriva da gruppo ed elemento, non dall’etichetta: l’aggiornamento non duplica i plugin e non riscrive il registro storico.
+
 1. Installare/aggiornare **l'intero pacchetto JD Learn** con il gestore estensioni Joomla; verificare la versione comune del pacchetto e le quattro estensioni nel gruppo `jlmsvideo`. Non sovrascrivere i plugin a mano. Usare un sito di prova e un backup verificabile prima di un upgrade.
 2. Aprire JD Learn → Dashboard → Stato dei provider e Gestione plugin Joomla (solo con autorizzazione `core.manage` per `com_plugins`). Un plugin installato non è necessariamente abilitato: attivare l'estensione solo dopo avere verificato l'impostazione `playback_enabled` e la policy di consenso del componente. I nuovi plugin non avviano da soli il video.
 3. Per video esterni scegliere nelle opzioni JD Learn `blocked`, `embed` oppure `site_consent`. In modalità `site_consent` il sito deve fornire l'integrazione descritta in `docs/VIDEO.md` (`window.JlmsConsent.isAllowed(providerKey)` e evento `jlms:consent-changed`). Definire CSP compatibile con gli SDK effettivamente usati e verificare la privacy policy: non disabilitare CSP o consenso per aggirare un errore.

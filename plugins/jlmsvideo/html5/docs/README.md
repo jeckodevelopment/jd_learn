@@ -4,6 +4,8 @@
 
 Plugin `plg_jlmsvideo_html5`, gruppo `jlmsvideo`, contratto provider v1, incluso nel pacchetto. La versione dei manifest ZIP viene normalizzata dal builder.
 
+Le nuove voci del registro azioni Joomla mostrano **JD Learn - HTML5** quando è attivo il monitoraggio dei Plugin. L’identificatore del plugin e le voci storiche non cambiano.
+
 ## Configurazione e sorgente
 Abilitare il plugin e `playback_enabled` (default 0); predisporre FFprobe e lo storage protetto del componente. Campi manifest: `playback_enabled`, `language_mode`, `autoplay`, `metadata_cache_ttl`, `remote_timeout`, `storage_profile_id`, `delivery_mode` (`webserver`, `storage`, `php_bounded`), `video_upload_max_bytes`, `preload` (`none` o `metadata`). Le modalità dichiarate nel form non garantiscono che ogni infrastruttura sia pronta: verificare configurazione e delivery attiva. La sorgente della lezione non è un URL arbitrario pubblico.
 

@@ -2,6 +2,8 @@
 
 Plugin Joomla `plg_jlmsvideo_youtube` (gruppo `jlmsvideo`, contratto provider v1). Incluso nel package JD Learn; la versione nei manifest del pacchetto è uniformata dal builder. Questa guida descrive il comportamento disponibile nel codice della serie 0.64.1-dev, **non** una prova di accettazione su browser reali.
 
+Le nuove voci del registro azioni Joomla mostrano **JD Learn - YouTube** quando è attivo il monitoraggio dei Plugin. L’identificatore del plugin e le voci storiche non cambiano.
+
 ## Configurazione e sorgente
 Abilitare il plugin in Joomla e `playback_enabled` nelle opzioni; il valore iniziale è 0. I campi del manifest sono `playback_enabled`, `language_mode`, `autoplay`, `metadata_cache_ttl`, `remote_timeout`, `embed_privacy_mode`. La riproduzione JD Learn non avvia automaticamente il video (`autoplay=0` nel player), anche quando l'iframe dichiara il permesso `autoplay`. Usare solo ID/URL YouTube normalizzati: nessun HTML embed arbitrario.
 
