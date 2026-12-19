@@ -253,9 +253,12 @@ $dependent = $service->saveLesson($actor, scopeInput() + [
 curriculumExpect((int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_prerequisites WHERE lesson_id=' .
     $dependent . ' AND required_lesson_id=' . $firstLesson)->loadResult() === 1,
     'draft prerequisite is present before deletion');
-curriculumDenied(fn () => $service->deleteItem($actor, 'lesson', scopeInput() + [
-    'id' => $firstLesson, 'revision' => recordRevision('lessons', $firstLesson), 'confirmation' => '1',
-]), 'a prerequisite referenced by another draft lesson cannot be removed');
+curriculumDenied(
+    fn () => $service->deleteItem($actor, 'lesson', scopeInput() + [
+        'id' => $firstLesson, 'revision' => recordRevision('lessons', $firstLesson), 'confirmation' => '1',
+    ]),
+    'a prerequisite referenced by another draft lesson cannot be removed'
+);
 $service->deleteItem($actor, 'lesson', scopeInput() + [
     'id' => $dependent, 'revision' => recordRevision('lessons', $dependent), 'confirmation' => '1',
 ]);
