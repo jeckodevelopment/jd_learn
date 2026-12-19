@@ -24628,6 +24628,80 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_SCHEDULER.md#esecuzione-nativa-su-visita",
       "evidence_note": "Task #6 eseguito per visita ospite dopo scadenza, non premuto Run. Tentativo non risposto 0/1, miglior punteggio storico 1/1 e completamento invariati. Non cron esterno."
+    },
+    {
+      "id": "QA-07469-SUZ-CORE02-NATIVE-TOTP",
+      "requirement_ids": [
+        "CORE-02"
+      ],
+      "title": "Accesso Joomla con secondo fattore nativo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_IDENTITY_VIMEO_FIELDS.md#accesso-joomla-con-secondo-fattore",
+      "evidence_note": "Richiesta e verifica nativa dopo nuovo login; nessuna iscrizione o PDF ereditati. Nessun recupero password o IdP."
+    },
+    {
+      "id": "QA-07469-SUZ-CORE10-TEACHER-FIELD-ACCESS",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Persistenza e visibilità del campo docente nativo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_IDENTITY_VIMEO_FIELDS.md#contesto-e-visibilità-dei-campi-docente",
+      "evidence_note": "Gestore Joomla nel contesto Lessons, selettore Teachers/Courses. Valore docente persistente; Registered nasconde agli ospiti e Automatic Display disattivato elimina la resa."
+    },
+    {
+      "id": "QA-07469-SUZ-CORE10-TEACHER-FIELD-LABEL-HIDE",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Opzione Label: Hide ignorata sulla scheda docente",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_IDENTITY_VIMEO_FIELDS.md#etichetta-nativa-ignorata-sulla-scheda-docente",
+      "evidence_note": "Il campo pubblico mantiene l’etichetta per l’ospite dopo salvataggio con Label: Hide. Issue #2108, diversa da #1995."
+    },
+    {
+      "id": "QA-07469-SUZ-VIMEO-LIVE-COMPLETION",
+      "requirement_ids": [
+        "VID-02",
+        "VID-03",
+        "PVD-02"
+      ],
+      "title": "Riproduzione Vimeo e attestato nella seconda versione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_IDENTITY_VIMEO_FIELDS.md#vimeo-reale-dalla-durata-rilevata-allattestato",
+      "evidence_note": "Rilevati 5 s; video reale completato senza azione manuale, progresso 50% dopo ricarica. Con la lettura: 100% e PDF scaricato. V1 precedente resta 100%."
     }
   ]
 }
