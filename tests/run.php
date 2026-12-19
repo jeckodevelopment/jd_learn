@@ -1025,8 +1025,13 @@ expect(
     'required relative release before the exclusive ending is reachable'
 );
 expect(
-    !LessonAvailability::reachableForNewEnrollment(null, null, 2, ['ends_at' => '2026-01-03 10:00:00'],
-        $fixedEnrollment),
+    !LessonAvailability::reachableForNewEnrollment(
+        null,
+        null,
+        2,
+        ['ends_at' => '2026-01-03 10:00:00'],
+        $fixedEnrollment
+    ),
     'course end limits new-enrollment reachability even without a lesson end'
 );
 rejects(
