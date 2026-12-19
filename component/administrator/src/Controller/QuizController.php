@@ -71,7 +71,8 @@ final class QuizController extends BaseController
                         . '&version_id=' . (int) $data['version_id'] . '&lesson_id=' . (int) ($data['lesson_id'] ?? 0);
                     $this->setRedirect(
                         Route::link('administrator', $target, false),
-                        Text::_($error->getMessage()),
+                        Text::_($error->getMessage() === 'COM_JLMS_CALENDAR_RANGE'
+                            ? 'COM_JLMS_QUIZ_WINDOW_RANGE' : $error->getMessage()),
                         'error'
                     );
                     return;

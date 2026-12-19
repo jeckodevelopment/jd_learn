@@ -300,6 +300,9 @@ final class ManualEnrollmentService
                 $this->db->transactionCommit();
                 return (int) $receipt->enrollment_id;
             }
+            if ($p['blocked'] === 'COM_JLMS_MANUAL_EXISTS') {
+                throw new \RuntimeException('COM_JLMS_MANUAL_EXISTS', 409);
+            }
             if (
                 !hash_equals($receipt->claim_token, $nonce) || $p['blocked'] !== null ||
                  !hash_equals($p['hash'], $impact)

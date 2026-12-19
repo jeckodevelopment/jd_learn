@@ -1,6 +1,23 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
 - Le nuove voci del registro azioni nativo Joomla mostrano i nomi leggibili dei plugin video JD Learn; lo storico resta intatto (#2055).
+- Un nuovo quiz Practice propone No per la lezione obbligatoria se l’autore non ha già scelto un valore. Il messaggio sulle date invertite cita soltanto la disponibilità del quiz (#1978, #2012).
+- Distingue i valori del corso recuperati dopo un salvataggio fallito da quelli effettivamente salvati (#1999).
+
+- Il salvataggio del profilo docente conserva i tag non modificati; la scheda pubblica rispetta la visualizzazione automatica dei campi Joomla (#2014, #1995).
+- La lista dei percorsi distingue tra cambio di stato in blocco e permessi sull’editor individuale (#2046).
+
+- La banca domande conserva i dati nell’editor se Vero/Falso ha un numero errato di opzioni e richiede almeno una risposta errata nella Scelta multipla (#1979, #1980).
+- Il salvataggio del calendario, se un’ora locale non esiste o ricorre due volte, invita a scegliere una data e un orario non ambigui nel fuso selezionato (#1987).
+
+- La toolbar del programma chiede conferma prima di tornare al corso da una lezione con modifiche non salvate (#2027).
+
+- Mostra nel controllo preliminare il blocco dei video esterni; non modifica le regole di pubblicazione (#2058).
+- Separa lo stato della richiesta d’iscrizione dall’accesso al corso, chiarisce la selezione duplicata nei percorsi e rende selezionabile UTC nel calendario (#2043, #2035, #1987).
+
+- Il registro delle iscrizioni riceve l’avviso quando il discente risulta già iscritto (#2071); lo stato di accesso di una nuova iscrizione migrata resta distinto dal completamento (#1985).
+- In Diagnostica l’anteprima del recupero senza attestati spiega che non ci sono documenti e non propone la conferma (#2007).
+- Dipendenze categorie distingue la verifica dalla ricollocazione e riapre il conteggio corrente dopo un conflitto (#2003, #1990).
 - Se non si può più archiviare o pubblicare una selezione di percorsi, il rifiuto 403 indica che nessuno è stato modificato e offre il ritorno alla lista (#1884).
 - Il rifiuto della velocità opzionale Vimeo non segnala più il video come non disponibile; le restrizioni di accesso restano visibili (riscontro in fixture, correlato a #1898).
 - Quando una lezione non può esporre un allegato in anteprima pubblica, il rifiuto conserva i metadati inseriti e indica come correggere il caricamento (#1883).
