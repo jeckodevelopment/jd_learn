@@ -2,17 +2,17 @@
   "audited_at": "2026-12-09",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 100.0,
-    "development_evidence_floor_percent": 100.0,
+    "percent": 100,
+    "development_evidence_floor_percent": 100,
     "manual_acceptance_coverage_percent": 82.91,
     "manual_acceptance": {
       "requirements_with_recorded_result": 194,
       "requirements_not_run": 40,
-      "requirements_partial": 72,
-      "requirements_passed": 122,
+      "requirements_partial": 71,
+      "requirements_passed": 123,
       "requirements_failed": 0,
       "coverage_percent": 82.91,
-      "fully_accepted_percent": 52.14
+      "fully_accepted_percent": 52.56
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2242,6 +2242,22 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
         "pr": 2102,
         "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      }
+    },
+    "MAIL-01": {
+      "report": "docs/QA_EVIDENCE_2026-12-19_U87_MAIL01.md",
+      "evidence_case": "QA-U87-20261219-MAIL01-NATIVE-FULL",
+      "tested_at": "2026-12-19",
+      "scope": "1.0.0",
+      "criteria": [
+        "native_templates",
+        "custom_upgrade"
+      ],
+      "build": {
+        "version": "1.0.1",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
       }
     }
   },

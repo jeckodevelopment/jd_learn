@@ -25856,6 +25856,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_SUZ_LAB_FINAL_CONTROLS.md#edge14-pathway-category-control",
       "evidence_note": "#2114 estesa ai Percorsi. Una sola categoria sintetica cestinata; nella riapertura di un percorso pubblicato con un solo corso il form preseleziona un’altra categoria. Salvando soltanto la descrizione cambia anche categoria e revisione 1→2, non la quantità dei corsi. Ripristinati esplicitamente categoria originale, descrizione e collegamento, revisione 3. Controllo indipendente: cestinando di nuovo la categoria senza risalvare il percorso, la Directory ospite toglie solo quel percorso e il dettaglio risponde 404 senza corpo; il corso sottostante resta pubblico. Ripristino categoria Published senza alterare percorso riporta risultato e dettaglio col corso originale. Confine runtime corretto, distinto dalla riassegnazione implicita non richiesta. Nessuna correzione né nuova issue."
+    },
+    {
+      "id": "QA-U87-20261219-MAIL01-NATIVE-FULL",
+      "requirement_ids": [
+        "MAIL-01"
+      ],
+      "title": "Accettazione dei modelli email Joomla in IT e EN",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.1",
+        "artifact_url": null,
+        "pr": 2116,
+        "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_U87_MAIL01.md#esito-integrale-mail-01",
+      "evidence_note": "Cumulativo Joomla IT/EN: 17 modelli, 34 azioni; nativa course.updated con oggetto, testo, HTML e opzioni indipendenti. Upgrade in-place 0.74.69-dev→1.0.1 test-only e ripetizione: solo sei sostituzioni legacy, altri token/contenuto e layout distinti invariati; confronto stretto. #2130 verifica ulteriori default e personalizzazioni. SMTP separato MAIL-02/CORE-18, nessun invio."
     }
   ]
 }
