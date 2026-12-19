@@ -1015,6 +1015,20 @@ expect(LessonAvailability::reachable('2026-01-02 00:00:00', null, ['publish_down
     => '2026-01-03 00:00:00']), 'required lesson can open within the course window');
 expect(!LessonAvailability::reachable('2026-01-04 00:00:00', null, ['publish_down'
     => '2026-01-03 00:00:00']), 'required lesson outside course window is unreachable');
+$fixedEnrollment = new DateTimeImmutable('2026-01-01 10:00:00', new DateTimeZone('UTC'));
+expect(
+    !LessonAvailability::reachableForNewEnrollment(null, '2026-01-02 10:00:00', 1, [], $fixedEnrollment),
+    'required relative release exactly at the exclusive ending is unreachable'
+);
+expect(
+    LessonAvailability::reachableForNewEnrollment(null, '2026-01-02 10:00:01', 1, [], $fixedEnrollment),
+    'required relative release before the exclusive ending is reachable'
+);
+expect(
+    !LessonAvailability::reachableForNewEnrollment(null, null, 2, ['ends_at' => '2026-01-03 10:00:00'],
+        $fixedEnrollment),
+    'course end limits new-enrollment reachability even without a lesson end'
+);
 rejects(
     static fn () => LessonAvailability::normalize('2026-02-02T12:00:00', '2026-02-02T10:00:00', 'UTC'),
     'lesson end must be later than its start'
