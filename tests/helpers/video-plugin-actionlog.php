@@ -18,10 +18,13 @@ $videoPluginNames = $db->setQuery(
         ->where($db->quoteName('type') . ' = ' . $db->quote('plugin'))
         ->where($db->quoteName('folder') . ' = ' . $db->quote('jlmsvideo'))
 )->loadAssocList('element', 'name');
-foreach (
-    ['cloudflarestream' => 'Cloudflare Stream', 'html5' => 'HTML5', 'vimeo' => 'Vimeo', 'youtube' => 'YouTube']
-    as $element => $label
-) {
+$videoProviderLabels = [
+    'cloudflarestream' => 'Cloudflare Stream',
+    'html5' => 'HTML5',
+    'vimeo' => 'Vimeo',
+    'youtube' => 'YouTube',
+];
+foreach ($videoProviderLabels as $element => $label) {
     if (($videoPluginNames[$element] ?? '') !== 'JD Learn - ' . $label) {
         throw new RuntimeException('The installed video plugin audit title is not readable: ' . $element);
     }
