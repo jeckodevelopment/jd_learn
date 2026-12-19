@@ -24574,6 +24574,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_FIRST_LOT.md#provider-indisponibili-e-bozza-non-pubblicata",
       "evidence_note": "Quattro stati Disabled→Playback not yet available→Disabled. Preflight V2 HTML5 senza storage/ffprobe respinto; aula V1 al 100%. Nessuna riproduzione attestata."
+    },
+    {
+      "id": "QA-07469-SUZ-CORE19-QUIZ-EXPIRE-OFFLINE",
+      "requirement_ids": [
+        "CORE-19"
+      ],
+      "title": "Scadenza del quiz con discente disconnesso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_SCHEDULER.md#scadenza-del-quiz-senza-sessione-del-discente",
+      "evidence_note": "Attività scaduta tramite task #6 e roster già al 100% prima del rientro del discente; risposta confermata valutata 1/1; rilancio non modifica l’esito originale."
+    },
+    {
+      "id": "QA-07469-SUZ-CORE19-RECOVERY-STORAGE-RETRY",
+      "requirement_ids": [
+        "CORE-19"
+      ],
+      "title": "Recupero PDF ripreso dopo indisponibilità dello storage",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_SCHEDULER.md#anteprima-e-ripresa-del-recupero-pdf",
+      "evidence_note": "Selezione vuota non accoda; storage temporaneamente indisponibile fa fallire task #5 e conserva job. Ripristino e stessa coda portano a 1/1, senza differenza byte o duplicati."
+    },
+    {
+      "id": "QA-07469-SUZ-CORE19-LAZY-SCHEDULER",
+      "requirement_ids": [
+        "CORE-19"
+      ],
+      "title": "Scadenza in seguito a visita anonima tramite Lazy Scheduler",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_SCHEDULER.md#esecuzione-nativa-su-visita",
+      "evidence_note": "Task #6 eseguito per visita ospite dopo scadenza, non premuto Run. Tentativo non risposto 0/1, miglior punteggio storico 1/1 e completamento invariati. Non cron esterno."
     }
   ]
 }
