@@ -1,5 +1,8 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- L’aula mostra lo stato Completata per i video a conferma manuale già completati; non offre più una seconda conferma (#2076).
+- Quando la consegna PHP dei materiali è disattivata, il player non mostra un riquadro vuoto per la locandina privata (#2059).
+
 - L’elenco Materiali extra segnala la scansione obbligatoria mancante e non propone un download che la policy corrente rifiuterebbe; normativa di consegna e stato del file restano invariati (#2029).
 - Si può eliminare una lezione di bozza con prerequisiti propri se nessun’altra risorsa la richiama (#2053).
 - Le nuove voci del registro azioni nativo Joomla mostrano i nomi leggibili dei plugin video JD Learn; lo storico resta intatto (#2055).
