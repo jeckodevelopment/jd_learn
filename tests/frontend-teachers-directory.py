@@ -67,3 +67,6 @@ assert "<form" not in locked_layout and admin_edit.index("return;") < admin_edit
 for lang in ("it-IT", "en-GB"):
     admin_catalog = (root / f"component/administrator/language/{lang}/com_jlms.ini").read_text()
     assert admin_catalog.count("COM_JLMS_TEACHER_CHECKED_OUT=") == 1, lang
+
+assert "$params->get('page_title', '')" in (root / "component/site/src/View/Teacher/HtmlView.php").read_text()
+assert '$this->escape($this->pageHeading)' in profile

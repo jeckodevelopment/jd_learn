@@ -22,7 +22,8 @@ final class DashboardService
     {
         $actor = $this->learning->freshActor($identity);
         $id = (int) $actor->id;
-        $q = $this->db->createQuery()->select(('e.id, e.user_id, e.course_id, e.course_version_id, e.status, '
+        $q = $this->db->createQuery()->select(('e.id, e.user_id, e.course_id, e.course_version_id, e.edition_id, '
+            . 'e.status, '
             . 'e.required_total, e.completed_total, e.started_at, e.completed_at, '
             . 'e.last_activity_at, e.starts_at, e.ends_at, v.title_snapshot, v.presentation_json, '
             . 'v.status AS version_status, v.rules_json, ed.status AS '
@@ -299,8 +300,11 @@ final class DashboardService
                 $presentation = $presentations[$tag][$version];
                 $presentationKeys[count($cards)] = [$tag, $version];
             }
-            $cards[] = $presentation + ['id' => (int) $row->id, 'title' => (string) ($row->title_snapshot ?? '')
-                , 'learning_state' => $state,
+            $cards[] = $presentation + [
+                'id' => (int) $row->id,
+                'edition_id' => (int) $row->edition_id,
+                'title' => (string) ($row->title_snapshot ?? ''),
+                'learning_state' => $state,
                 'access' => $reason, 'next_action' => self::nextAction($reason), 'percent' => $percent,
                 'progress_applicable' => !$consultation, 'completed' => $row->completed_at !== null,
                 'completed_at' => $row->completed_at];
