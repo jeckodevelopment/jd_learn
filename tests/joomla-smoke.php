@@ -1787,6 +1787,22 @@ $consentField = $registrationForm->getField('course_announcements', 'jdlearn');
 if (!$consentField || (string) $consentField->getAttribute('default') !== '0') {
     throw new \RuntimeException('Native registration form is missing the unchecked course announcement consent field.');
 }
+// The native Joomla Plugins save logger copies the installed extension name directly into its audit title.
+$videoPluginNames = $db->setQuery(
+    $db->createQuery()
+        ->select($db->quoteName(['element', 'name']))
+        ->from($db->quoteName('#__extensions'))
+        ->where($db->quoteName('type') . ' = ' . $db->quote('plugin'))
+        ->where($db->quoteName('folder') . ' = ' . $db->quote('jlmsvideo'))
+)->loadAssocList('element', 'name');
+foreach (
+    ['cloudflarestream' => 'Cloudflare Stream', 'html5' => 'HTML5', 'vimeo' => 'Vimeo', 'youtube' => 'YouTube']
+    as $element => $label
+) {
+    if (($videoPluginNames[$element] ?? '') !== 'JD Learn - ' . $label) {
+        throw new RuntimeException('The installed video plugin audit title is not readable: ' . $element);
+    }
+}
 // Enable providers only inside the disposable fixture to exercise Joomla's real plugin boot/dispatcher.
 PluginHelper::importPlugin('jlmsvideo');
 $registry = new VideoProviderRegistry();
