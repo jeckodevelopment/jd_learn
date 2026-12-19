@@ -109,10 +109,11 @@ try:
         'Rejected lesson save retains its native Joomla custom field value')
  expect(state()==lesson_before,'Rejected lesson save leaves the original lesson and programme unchanged')
  saved=form(failed,'lesson.save')
- _,html=request(saved['action'],saved['fields']|{'jform[title]':'Builder lesson updated via HTTP','jform[body]':'<p>Saved programme content</p>',field:'Saved lesson custom value'})
+ saved_field='Caffè e già: l’opera — prova & esempio'
+ _,html=request(saved['action'],saved['fields']|{'jform[title]':'Builder lesson updated via HTTP','jform[body]':'<p>Saved programme content</p>',field:saved_field})
  _,lesson_reopened=request(link(html,'edit_lesson',f['l1']))
- expect(form(lesson_reopened,'lesson.save')['fields'].get(field)=='Saved lesson custom value',
-        'Native field correction persists after retrying rejected lesson save')
+ expect(form(lesson_reopened,'lesson.save')['fields'].get(field)==saved_field,
+        'Native field correction reopens as the original Unicode text, not display entities')
  # A rejected first save of a new lesson must also retain authorized native
  # field input, not just the fields of a previously persisted lesson.
  _,new_lesson=request(path+'&new_lesson=1&module_id='+str(f['m2']))
