@@ -315,6 +315,11 @@ try:
  expect(json.loads(first['scan_json'])['result']=='not_configured','Absent scanner is explicit, never reported clean')
  # Mandatory scanner unavailable: quarantine, admin download blocked and publication refused.
  configure(material_scan_required=1,material_clamd_socket=str(root.parent/'missing-clamd.sock'))
+ _,scan_required_page,_=admin_page()
+ prior_row=scan_required_page.decode().split('id="jlms-admin-material-'+str(first['id'])+'"',1)[1].split('</section>',1)[0]
+ expect('Required scan missing' in prior_row and 'task=material.download' not in prior_row,
+        'A stored-ready asset without a clean scan offers no download when scanning becomes mandatory')
+ expect(next(row for row in files() if row['id']==first['id'])['status']=='ready','Changing the required scan policy does not mutate the stored asset status')
  upload('pending.txt',b'PENDING_PRIVATE_NOTES\n','Pending handout')
  pending=files()[-1];expect(pending['status']=='quarantine','Mandatory unavailable scanner keeps quarantine')
  raw='/administrator/index.php?option=com_jlms&task=material.download&format=raw&course_id='+str(fixture['course_id'])+'&version_id='+str(fixture['version_id'])+'&id='+str(pending['id'])

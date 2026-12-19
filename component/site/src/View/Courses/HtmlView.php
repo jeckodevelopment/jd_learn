@@ -110,12 +110,14 @@ final class HtmlView extends BaseHtmlView
         }
         $menu = Factory::getApplication()->getMenu()->getActive();
         $this->pageHeading = Text::_('COM_JLMS_COURSES');
+        $browserTitle = '';
         if (
             $menu && ($menu->query['option'] ?? '') === 'com_jlms'
             && ($menu->query['view'] ?? '') === 'courses'
         ) {
             $this->catalogMenuId = (int) $menu->id;
             $menuParams = $menu->getParams();
+            $browserTitle = trim((string) $menuParams->get('page_title', ''));
             $intro = $menuParams->get('catalog_intro', '');
             if (is_string($intro) && $intro !== '' && strlen($intro) <= 65535) {
                 $safeIntro = CoursePresentation::html($intro);
@@ -133,7 +135,7 @@ final class HtmlView extends BaseHtmlView
             || $this->teacherId > 0 || $this->pathwayId > 0 || $this->layout !== 'grid'
             || ($this->showOrder && $this->order !== CatalogOptions::get('catalog_default_order'))
         );
-        $this->getDocument()->setTitle($this->pageHeading);
+        $this->getDocument()->setTitle($browserTitle !== '' ? $browserTitle : $this->pageHeading);
         $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.essential')->useStyle('com_jlms.site');
         parent::display($tpl);
     }

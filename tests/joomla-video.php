@@ -294,6 +294,23 @@ videoExpect(
         $manualVideo)->loadResult() === "manual",
     "SCR-06: explicit manual video rule is persisted in the draft"
 );
+// Keep the HTTP manual lesson untouched until the browser submits its authenticated form.
+$httpManualVideo = $authoring->saveLesson(
+    $actor,
+    $scope() + [
+        "id" => 0,
+        "module_id" => $module,
+        "title" => "HTTP manual video lesson",
+        "kind" => "video",
+        "required" => "0",
+        "video_completion_rule" => "manual",
+        "provider_key" => "youtube",
+        "source_reference" => "dQw4w9WgXcQ",
+        "duration_seconds" => "10",
+        "duration_confirmed" => "1",
+        "body" => "<p>Explicit manual lesson for the HTTP fixture.</p>",
+    ],
+);
 $manualCourseSaved = $model->save([
     "id" => 0,
     "revision" => 1,
@@ -1083,7 +1100,7 @@ file_put_contents(
             "course_id" => $course,
             "enrollment_id" => $enrollment,
             "lesson_id" => $lesson,
-            "manual_lesson_id" => $manualVideo,
+            "manual_lesson_id" => $httpManualVideo,
             "course_menu_id" => (int) $courseMenu->id,
             "user_id" => (int) $student->id,
         ],

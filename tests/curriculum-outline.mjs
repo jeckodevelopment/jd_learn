@@ -1,7 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const source = await readFile(new URL('../component/media/js/curriculum.js', import.meta.url), 'utf8');
-const {dropOrder, persistOrder, initOutline, initUnsavedEditor} = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const {dropOrder, persistOrder, initOutline, initUnsavedEditor, initNewQuizRequired} = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 let checks = 0;
 const equal = (a,b) => {assert.deepEqual(a,b);checks++;};
 equal(dropOrder(['1','2','3'], '3', '1'), ['3','1','2']);
@@ -9,6 +9,21 @@ equal(dropOrder(['1','2','3'], '1', '3', true), ['2','3','1']);
 equal(dropOrder(['1','2','3'], '9', '1'), ['1','2','3']);
 equal(dropOrder(['1','2','3'], '1', '1'), ['1','2','3']);
 const ids=['1','2','3'];dropOrder(ids,'1','3');equal(ids,['1','2','3']);
+// Native quiz defaults apply only to new quizzes with untouched Required choices.
+function quizFixture(id) {
+    const assessment = new EventTarget(); assessment.value = 'graded';
+    const required = [new EventTarget(), new EventTarget()]; required.value = '1';
+    const fields = {'jform[lesson_id]': {value:id}, 'jform[assessment]': assessment, 'jform[required]': required};
+    initNewQuizRequired({elements:{namedItem: name => fields[name]}});
+    return {required, choose(value) {assessment.value = value; assessment.dispatchEvent(new Event('change'));}};
+}
+const newQuiz = quizFixture('0');
+newQuiz.choose('practice'); equal(newQuiz.required.value,'0');
+newQuiz.choose('graded'); equal(newQuiz.required.value,'1');
+newQuiz.required[1].dispatchEvent(new Event('change'));
+newQuiz.choose('practice'); equal(newQuiz.required.value,'1');
+const existingQuiz = quizFixture('42');
+existingQuiz.choose('practice'); equal(existingQuiz.required.value,'1');
 // Exercise serialized token/CAS and transport success, conflict, malformed and network failures.
 globalThis.FormData = class {constructor() {this.values=[['task','module.reorder'],['jform[course_id]','8'],['jform[version_id]','9'],['jform[expected_version_revision]','4'],['nativeToken','1']];} [Symbol.iterator]() {return this.values[Symbol.iterator]();}};
 const form={action:'/administrator/index.php'};
@@ -100,5 +115,16 @@ console.log(JSON.stringify({curriculum_outline_checks:checks,status:'passed'}));
  allow=true;equal(click('/editor?order=down'),false);equal(confirmCount,2);
  equal(unload(),false);equal(unload(),true);
  equal(click('/lesson/2'),false);listeners.pointerdown();equal(unload(),true);
- console.log(JSON.stringify({unsaved_editor_checks:35,status:'passed'}));
+ // The native toolbar sits outside root. Mouse and keyboard clicks use the same guard.
+ const toolbar = (scope) => {
+  const href='/administrator/index.php?option=com_jlms&task=course.edit&id=5';
+  const link={href:'https://test.invalid'+href,target:'',hasAttribute:()=>false,getAttribute:()=>href};
+  const event={button:0,target:{closest:x=>x==='#toolbar-back-to-course'?scope:link},
+   defaultPrevented:false,preventDefault(){this.defaultPrevented=true;}};
+  listeners.click(event);return event.defaultPrevented;
+ };
+ allow=false; equal(toolbar(false),false);
+ equal(toolbar(true),true); equal(title.value,'Dirty');
+ allow=true; equal(toolbar(true),false); equal(unload(),false);
+ console.log(JSON.stringify({unsaved_editor_checks:40,status:'passed'}));
 }

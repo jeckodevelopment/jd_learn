@@ -69,7 +69,10 @@ final class ManualenrollmentController extends BaseController
         } catch (\Throwable $error) {
             $key = $error->getMessage();
             $code = (int) $error->getCode();
-            if ($code === 409 && $key === 'COM_JLMS_MANUAL_MODE_PENDING' && isset($course)) {
+            if (
+                $code === 409 && isset($course)
+                && in_array($key, ['COM_JLMS_MANUAL_MODE_PENDING', 'COM_JLMS_MANUAL_EXISTS'], true)
+            ) {
                 $this->setMessage(Text::_($key), 'warning');
                 $this->setRedirect(Route::link('administrator', 'index.php?option=com_jlms&view=enrollments&id='
                     . $course, false));
