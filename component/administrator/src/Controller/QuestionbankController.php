@@ -74,7 +74,12 @@ final class QuestionbankController extends BaseController
                             return;
                         }
                     }
-                    if ($error->getCode() !== 422 || $error->getMessage() !== 'COM_JLMS_QUESTION_INVALID_CORRECT') {
+                    if (
+                        $error->getCode() !== 422
+                        || !in_array($error->getMessage(), [
+                            'COM_JLMS_QUESTION_INVALID_CORRECT', 'COM_JLMS_QUESTION_INVALID_OPTIONS',
+                        ], true)
+                    ) {
                         throw $error;
                     }
                     // Store only filtered form values, scoped to this actor and question revision.

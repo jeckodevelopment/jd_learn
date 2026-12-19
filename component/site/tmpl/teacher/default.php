@@ -33,7 +33,12 @@ $profileUrl = Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $thi
   </div>
  <?php endif; ?>
   <div class="jlms-teacher-profile__heading">
+ <?php if ($this->pageHeading !== '' && $this->pageHeading !== (string) $this->profile->title) : ?>
+   <h1><?= $this->escape($this->pageHeading) ?></h1>
+   <p><?= $this->escape($this->profile->title) ?></p>
+ <?php else : ?>
    <h1><?= $this->escape($this->profile->title) ?></h1>
+ <?php endif; ?>
  <?php if ($this->showCounts) : ?>
    <p><?= Text::plural('COM_JLMS_TEACHER_VISIBLE_COURSES', $this->courseCount) ?></p>
  <?php endif; ?>
