@@ -127,6 +127,32 @@ final class PublicationImpact
         return $result;
     }
 
+    /** Pair unambiguous replacements for review only; the immutable assets and fingerprint stay unchanged. */
+    private static function materialChanges(array $before, array $after): array
+    {
+        $byPlacement = static function (array $candidates): array {
+            $groups = [];
+            foreach ($candidates as $key => $item) {
+                // A material key is scope:asset:occurrence. Match only unchanged
+                // placement and editorial metadata; ambiguous groups stay separate.
+                $parts = explode(':', $key);
+                $scope = implode(':', array_slice($parts, 0, -2));
+                unset($item['asset_id'], $item['sha256'], $item['status']);
+                $groups[self::hash([$scope, $item])][] = $key;
+            }
+            return $groups;
+        };
+        $removed = $byPlacement(array_diff_key($before, $after));
+        foreach ($byPlacement(array_diff_key($after, $before)) as $placement => $added) {
+            $old = $removed[$placement] ?? [];
+            if (count($old) === 1 && count($added) === 1) {
+                $after[$old[0]] = $after[$added[0]];
+                unset($after[$added[0]]);
+            }
+        }
+        return self::changes($before, $after);
+    }
+
     private static function changes(array $before, array $after): array
     {
         $diff = ['added' => 0, 'changed' => 0, 'removed' => 0, 'details' => []];
@@ -136,7 +162,13 @@ final class PublicationImpact
             if ($kind !== '') {
                 $diff[$kind]++;
                 if (count($diff['details']) < 100) {
-                    $diff['details'][] = ['kind' => $kind, 'title' => $item['title']];
+                    $detail = ['kind' => $kind, 'title' => $item['title']];
+                    if ($kind === 'changed' && isset($before[$key]['asset_id'], $item['asset_id']) &&
+                        (int) $before[$key]['asset_id'] !== (int) $item['asset_id']) {
+                        $detail['previous_file'] = (int) $before[$key]['asset_id'];
+                        $detail['current_file'] = (int) $item['asset_id'];
+                    }
+                    $diff['details'][] = $detail;
                 }
             }
         }
@@ -205,7 +237,8 @@ final class PublicationImpact
         $after = $this->structure((int) $draft->id);
         $diff = [];
         foreach ($before as $kind => $items) {
-            $diff[$kind] = self::changes($items, $after[$kind]);
+            $diff[$kind] = $kind === 'materials' ? self::materialChanges($items, $after[$kind])
+                : self::changes($items, $after[$kind]);
         }
         $rulesBefore = self::canonical(json_decode($source->rules_json, true, 32, JSON_THROW_ON_ERROR));
         $rulesAfter = self::canonical(json_decode($draft->rules_json, true, 32, JSON_THROW_ON_ERROR));
