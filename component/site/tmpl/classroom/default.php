@@ -251,10 +251,11 @@ foreach ($item['outline'] as $entry) {
                   <div class="jlms-lesson-transcript__content"><?= $selected->video_transcript ?></div>
                   </details><?php
             endif; ?>
-            <?php if ($item['progress_applicable'] && $selected->completion_rule === 'manual' && $selectedCompleted) : ?>
+            <?php $manualVideo = $selected->completion_rule === 'manual'; ?>
+            <?php if ($item['progress_applicable'] && $selectedCompleted && $manualVideo) : ?>
    <p class="jlms-lesson-already-completed" role="status" data-jlms-state-display="success"><?=
        Text::_('COM_JLMS_LESSON_COMPLETED') ?></p>
-            <?php elseif ($canMarkComplete && $selected->completion_rule === 'manual') : ?>
+            <?php elseif ($canMarkComplete && $manualVideo) : ?>
    <form id="jlms-complete-form" method="post" action="<?= $completeAction ?>">
     <input type="hidden" name="task" value="lesson.complete">
     <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
