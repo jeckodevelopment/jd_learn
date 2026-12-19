@@ -94,7 +94,7 @@ $tagUnavailable = $this->showFilters && $this->tagId > 0
   <label for="jlms-catalog-tag"><?= Text::_('COM_JLMS_CATALOG_TAG') ?></label>
   <select id="jlms-catalog-tag" name="filter[tag_id]"><option value="0"><?=
        Text::_('COM_JLMS_CATALOG_ALL_TAGS') ?></option><?php if ($tagUnavailable) :
-        ?><option value="" selected disabled><?= Text::_('COM_JLMS_CATALOG_TAG_UNAVAILABLE') ?></option><?php
+    ?><option value="" selected disabled><?= Text::_('COM_JLMS_CATALOG_TAG_UNAVAILABLE') ?></option><?php
        endif; ?><?php foreach ($this->tags as $tag) :
     ?><option value="<?= (int) $tag->id ?>"<?= $this->tagId === (int) $tag->id ? ' selected' : '' ?>><?= $this
             ->escape($tag->title) ?></option><?php
@@ -169,7 +169,8 @@ $tagUnavailable = $this->showFilters && $this->tagId > 0
   </article>
      <?php endforeach; ?>
      <?php if (!$this->items) : ?>
-  <p id="jlms-catalog-empty"><?= Text::_($tagUnavailable ? 'COM_JLMS_CATALOG_TAG_UNAVAILABLE' : 'COM_JLMS_NO_PUBLISHED_COURSES') ?></p>
+  <p id="jlms-catalog-empty"><?=
+    Text::_($tagUnavailable ? 'COM_JLMS_CATALOG_TAG_UNAVAILABLE' : 'COM_JLMS_NO_PUBLISHED_COURSES') ?></p>
      <?php endif; ?>
  </div>
  <nav id="jlms-catalog-pagination"
