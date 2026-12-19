@@ -24502,6 +24502,78 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_BQN_LATE_REGRESSIONS.md#diritto-di-accesso-con-la-lezione-video-aperta",
       "evidence_note": "Dopo la rimozione del gruppo Registered il player già aperto segnala accesso non disponibile, nessun progresso; nuova apertura nega l’accesso. Ripristinare il gruppo riporta alla stessa iscrizione allo 0%."
+    },
+    {
+      "id": "QA-07469-SUZ-EDGE14-CATEGORY-IMPLICIT-REPLACE",
+      "requirement_ids": [
+        "EDGE-14"
+      ],
+      "title": "Salvataggio descrittivo sostituisce la categoria cestinata",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_FIRST_LOT.md#categoria-cestinata-e-salvataggio-della-descrizione",
+      "evidence_note": "Riprodotto #2114 su Joomla: protezione da cancellazione valida ma la selezione implicita in editor riassegna al salvataggio di un altro campo. Nessun cambio stato."
+    },
+    {
+      "id": "QA-07469-SUZ-LCM05-PATH-ISOLATION-HISTORICAL-PDF",
+      "requirement_ids": [
+        "LCM-05"
+      ],
+      "title": "Ciclo del percorso senza effetti su corso condiviso o attestato",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_FIRST_LOT.md#percorso-ritirato-e-corso-condiviso",
+      "evidence_note": "404 durante archiviazione e cestino; restore in due passaggi dal cestino, altro percorso e indice del corso invariati, PDF byte-identico. Eliminazione consentita solo dopo rimozione dell’associazione."
+    },
+    {
+      "id": "QA-07469-SUZ-LCM05-DELEGATED-STALE-UI",
+      "requirement_ids": [
+        "LCM-05"
+      ],
+      "title": "Ruolo delegato e scheda rimasta aperta dopo logout",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_FIRST_LOT.md#percorsi-delegati-e-normale-uscita-dalla-sessione",
+      "evidence_note": "Check All e azioni native cambiano solo il percorso consentito; richiesta dalla normale scheda rimasta aperta dopo logout ritorna al login, nessun cambio. Non matrice CSRF esaustiva."
+    },
+    {
+      "id": "QA-07469-SUZ-PVD05-NOT-READY-SOURCE-FROZEN",
+      "requirement_ids": [
+        "PVD-05"
+      ],
+      "title": "Provider disattivati o privi di prerequisiti non pubblicano il video locale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_SUZ_FIRST_LOT.md#provider-indisponibili-e-bozza-non-pubblicata",
+      "evidence_note": "Quattro stati Disabled→Playback not yet available→Disabled. Preflight V2 HTML5 senza storage/ffprobe respinto; aula V1 al 100%. Nessuna riproduzione attestata."
     }
   ]
 }
