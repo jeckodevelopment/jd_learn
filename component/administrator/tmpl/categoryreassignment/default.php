@@ -31,7 +31,7 @@ if ($this->inspection && (int) $this->inspection['descendant_categories'] > 0) {
             ->extension . ')' . ((int) $category->published === -2 ? ' — ' . Text::_('JTRASHED') : '')) ?></option>
    <?php endforeach; ?>
   </select>
-  <button type="submit" class="btn btn-primary mt-2"><?= Text::_('JAPPLY') ?></button>
+  <button type="submit" class="btn btn-primary mt-2"><?= Text::_('COM_JLMS_CATEGORY_REASSIGN_REVIEW_DEPENDENCIES') ?></button>
  </form>
  <?php if ($this->inspection) : ?>
   <h2><?= $this->escape($this->inspection['category']->title) ?></h2>
