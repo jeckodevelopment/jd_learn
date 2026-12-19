@@ -24163,6 +24163,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_BQN_DEPENDENCIES.md#acl-det-01-elenco-iscritti",
       "evidence_note": "L’amministratore vede due iscrizioni; l’editor autorizzato a modificare il corso, senza gestione iscrizioni, non vede il collegamento e all’ordinaria apertura dell’URL nativo riceve 403, senza contenuto dell’elenco. Gli strumenti editoriali autorizzati restano disponibili; è una prova funzionale, non un collaudo di sicurezza."
+    },
+    {
+      "id": "QA-07469-BQN-CORE03-LIVE-GROUP-LEVEL-REVOCATION",
+      "requirement_ids": [
+        "CORE-03"
+      ],
+      "title": "Revoca di gruppi e livello con ripristino nella stessa sessione",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_BQN_DEPENDENCIES.md#core-03-revoca-e-ripristino-nella-stessa-sessione",
+      "evidence_note": "Sul discente sintetico #727 si rimuovono Registered e QA BQN Editorial senza logout, poi separatamente si rimuove Registered dal livello omonimo mantenendo i gruppi dell’utente. In entrambi i casi My courses conserva 33% e 100% senza Resume/Review, la scheda pubblica resta visibile e aula e link Resume già acquisito restituiscono 403. Ripristinati gruppi e livello originali: nella stessa sessione tornano Resume/Review e i progressi sono invariati. Proxy, provider e altri flussi non collaudati."
+    },
+    {
+      "id": "QA-07469-BQN-DOC06-EN-COURSE-FIELD-HELP",
+      "requirement_ids": [
+        "DOC-06"
+      ],
+      "title": "Descrizioni native nei form del corso in inglese",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-19_BQN_DEPENDENCIES.md#doc-06-descrizioni-nei-form-del-corso-in-inglese",
+      "evidence_note": "Verificate nel backend inglese 32 descrizioni native associate in cinque schede: Course 7, Access and publication 7, Certificates 1, Email notifications 15, Options 2. Sono distinte finestre, unità e limiti e sono indicate le condizioni di override. Nessun invio; altri form, lingue e lettore di schermo non collaudati."
     }
   ]
 }
