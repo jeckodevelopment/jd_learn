@@ -1,5 +1,8 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Mostra nel controllo preliminare il blocco dei video esterni; non modifica le regole di pubblicazione (#2058).
+- Separa lo stato della richiesta d’iscrizione dall’accesso al corso, chiarisce la selezione duplicata nei percorsi e rende selezionabile UTC nel calendario (#2043, #2035, #1987).
+
 - Il registro delle iscrizioni riceve l’avviso quando il discente risulta già iscritto (#2071); lo stato di accesso di una nuova iscrizione migrata resta distinto dal completamento (#1985).
 - In Diagnostica l’anteprima del recupero senza attestati spiega che non ci sono documenti e non propone la conferma (#2007).
 - Dipendenze categorie distingue la verifica dalla ricollocazione e riapre il conteggio corrente dopo un conflitto (#2003, #1990).
