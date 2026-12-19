@@ -10,6 +10,7 @@ use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
+use Joomla\Registry\Registry;
 use Jlms\Component\Jlms\Administrator\Application\TeacherProfiles;
 use Jlms\Component\Jlms\Site\Helper\TeacherDisplay;
 use Jlms\Component\Jlms\Site\Helper\CatalogSearch;
@@ -78,6 +79,7 @@ final class TeacherModel extends ListModel
                 ['*', $itemLanguage],
                 true
             ) && in_array((int) ($field->access ?? 1), $viewLevels, true)
+            && (int) (($field->params ?? null) instanceof Registry ? $field->params->get('display', 2) : 2) !== 0
         ));
     }
 

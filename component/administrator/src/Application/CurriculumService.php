@@ -1120,7 +1120,6 @@ final class CurriculumService
                 : [
                     ['attachments', 'lesson_id'],
                     ['quizzes', 'lesson_id'],
-                    ['prerequisites', 'lesson_id'],
                     ['prerequisites', 'required_lesson_id']
                 ];
             foreach ($dependencies as [$related, $column]) {
@@ -1129,6 +1128,13 @@ final class CurriculumService
                 if ((int) $this->db->setQuery($q)->loadResult()) {
                     throw new \DomainException('COM_JLMS_ITEM_HAS_DEPENDENCIES');
                 }
+            }
+            if ($kind === 'lesson') {
+                // Outgoing edges belong to this draft lesson. Incoming edges remain protected.
+                $q = $this->db->createQuery()->delete($this->db->quoteName('#__jlms_prerequisites'))
+                    ->where('lesson_id = :lesson_id')->bind(':lesson_id', $id, ParameterType::INTEGER)
+                    ->where('course_version_id = :version_id')->bind(':version_id', $versionId, ParameterType::INTEGER);
+                $this->db->setQuery($q)->execute();
             }
             $q = $this->db->createQuery()->delete($this->db->quoteName('#__jlms_' . $table))
                 ->where('id = :id')->bind(':id', $id, ParameterType::INTEGER);

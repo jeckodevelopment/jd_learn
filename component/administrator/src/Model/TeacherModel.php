@@ -251,6 +251,13 @@ class TeacherModel extends AdminModel implements \Joomla\CMS\Versioning\Versiona
                         $data['com_fields']
                     );
             }
+            // Joomla's tag subscriber expects the complete association list on save.
+            // If this form did not submit tags, carry forward only the stored IDs.
+            if ($record && !array_key_exists('tags', $data)) {
+                $tags = new \Joomla\CMS\Helper\TagsHelper();
+                $current = (string) $tags->getTagIds($id, $this->typeAlias);
+                $data['tags'] = $current === '' ? [] : array_map('intval', explode(',', $current));
+            }
             unset($data['revision']);
             if (!parent::save($data)) {
                 throw new \RuntimeException('COM_JLMS_SAVE_FAILED');

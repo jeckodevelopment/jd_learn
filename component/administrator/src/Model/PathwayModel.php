@@ -480,6 +480,7 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
                 'JERROR_LAYOUT_PAGE_NOT_FOUND',
                 'COM_JLMS_REVISION_CONFLICT',
                 'COM_JLMS_PATHWAY_INVALID',
+                'COM_JLMS_PATHWAY_DUPLICATE_COURSE',
                 'COM_JLMS_PATHWAY_RESTORE_UNPUBLISHED_FIRST',
                 'COM_JLMS_INVALID_INPUT'
             ];
@@ -515,7 +516,7 @@ final class PathwayModel extends AdminModel implements VersionableModelInterface
             }
             $courseId = (int) $row['course_id'];
             if (isset($normalized[$courseId])) {
-                throw new \InvalidArgumentException('COM_JLMS_PATHWAY_INVALID');
+                throw new \InvalidArgumentException('COM_JLMS_PATHWAY_DUPLICATE_COURSE');
             }
             $normalized[$courseId] = (int) ($row['ordering'] ?? $index);
         }

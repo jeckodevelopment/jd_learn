@@ -137,6 +137,10 @@ final class HtmlView extends BaseHtmlView
                     $this->teachingRules ?? [],
                     $providerChecks,
                     $this->outline['prerequisites'],
+                    (string) \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')->get(
+                        'video_external_policy',
+                        'blocked'
+                    ),
                 );
             }
         }

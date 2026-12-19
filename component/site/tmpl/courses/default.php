@@ -10,6 +10,8 @@ use Jlms\Component\Jlms\Site\Helper\CatalogCard;
 $catalogBase = 'index.php?option=com_jlms&view=courses'
     . ($this->catalogMenuId > 0 ? '&Itemid=' . $this->catalogMenuId : '');
 $filterAction = Route::_($catalogBase . ($this->categoryId ? '&catid=' . (int) $this->categoryId : ''));
+$tagUnavailable = $this->showFilters && $this->tagId > 0
+    && !in_array($this->tagId, array_map(static fn ($tag): int => (int) $tag->id, $this->tags), true);
 ?>
 <section id="jlms-courses" class="jlms-catalog">
  <header id="jlms-catalog-header">
@@ -91,7 +93,9 @@ $filterAction = Route::_($catalogBase . ($this->categoryId ? '&catid=' . (int) $
             <?php endif; ?>
   <label for="jlms-catalog-tag"><?= Text::_('COM_JLMS_CATALOG_TAG') ?></label>
   <select id="jlms-catalog-tag" name="filter[tag_id]"><option value="0"><?=
-       Text::_('COM_JLMS_CATALOG_ALL_TAGS') ?></option><?php foreach ($this->tags as $tag) :
+       Text::_('COM_JLMS_CATALOG_ALL_TAGS') ?></option><?php if ($tagUnavailable) :
+    ?><option value="" selected disabled><?= Text::_('COM_JLMS_CATALOG_TAG_UNAVAILABLE') ?></option><?php
+       endif; ?><?php foreach ($this->tags as $tag) :
     ?><option value="<?= (int) $tag->id ?>"<?= $this->tagId === (int) $tag->id ? ' selected' : '' ?>><?= $this
             ->escape($tag->title) ?></option><?php
        endforeach; ?></select>
@@ -165,7 +169,8 @@ $filterAction = Route::_($catalogBase . ($this->categoryId ? '&catid=' . (int) $
   </article>
      <?php endforeach; ?>
      <?php if (!$this->items) : ?>
-  <p id="jlms-catalog-empty"><?= Text::_('COM_JLMS_NO_PUBLISHED_COURSES') ?></p>
+  <p id="jlms-catalog-empty"><?=
+    Text::_($tagUnavailable ? 'COM_JLMS_CATALOG_TAG_UNAVAILABLE' : 'COM_JLMS_NO_PUBLISHED_COURSES') ?></p>
      <?php endif; ?>
  </div>
  <nav id="jlms-catalog-pagination"

@@ -353,6 +353,12 @@ $multiple["id"] = 0;
 $multiple["revision"] = 1;
 $multiple["kind"] = "multiple";
 $multiple["options"][1]["correct"] = "1";
+quizReject(
+    fn() => $bank->save($actor, $multiple),
+    422,
+    "multiple choice must have at least one distractor",
+);
+$multiple["options"][] = ["option_id" => "third", "label" => "Distractor", "correct" => "0"];
 $otherQuestion = $bank->save($actor, $multiple);
 $otherRevision = (int) $db
     ->setQuery("SELECT current_revision_id FROM #__jlms_questions WHERE id=" . $otherQuestion)

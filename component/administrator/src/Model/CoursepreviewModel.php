@@ -74,6 +74,9 @@ final class CoursepreviewModel extends BaseModel
             throw new \RuntimeException(Text::_('COM_JLMS_RESOURCE_NOT_FOUND'), 404);
         }
 
+        $canPreviewLesson = $actor->authorise('core.manage', 'com_jlms')
+            && $actor->authorise('jlms.materials.manage', 'com_jlms.course.' . $courseId);
+
         try {
             $outline = $service->outline($actor, $courseId, $versionId);
             $accessPreview = $app->bootComponent('com_jlms')->getCatalogService()->accessPreview(
@@ -83,6 +86,9 @@ final class CoursepreviewModel extends BaseModel
                 $requestedLevels,
             );
             $lesson = null;
+            if ($lessonId && !$canPreviewLesson) {
+                throw new \RuntimeException(Text::_('COM_JLMS_COURSE_PREVIEW_LESSON_PERMISSION'), 403);
+            }
             if ($lessonId) {
                 $record = $service->lessonForEdit($actor, $courseId, $versionId, $lessonId);
                 // The administrator may have authored HTML with permissive filters.
@@ -117,6 +123,7 @@ final class CoursepreviewModel extends BaseModel
             );
         }
 
+        $outline['lesson_preview_available'] = $canPreviewLesson;
         $outline['selected'] = $lesson;
         $outline['access_preview'] = $accessPreview;
 
