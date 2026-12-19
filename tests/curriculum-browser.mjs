@@ -38,7 +38,7 @@ const lessonFieldsHtml = `<!doctype html><section id="jlms-admin-curriculum" dat
 <div class="jlms-focused-editor"><form id="jlms-lesson-form">
 <select name="jform[kind]"><option value="text">Text</option><option value="video" selected>Video</option><option value="audio">Audio</option></select>
 <div class="control-group" data-showon='${kindCondition(['video'])}'><label for="video-url">Video URL</label><input id="video-url" name="jform[source_reference]" value="https://video.invalid/123" required></div>
-<div class="control-group" data-showon='${kindCondition(['audio'])}'><textarea id="audio-transcript" name="jform[audio_transcript]"></textarea></div>
+<div class="control-group" data-showon='${kindCondition(['audio'])}'><div class="js-editor-tinymce"><label for="audio-transcript">Audio transcript</label><textarea id="audio-transcript" name="jform[audio_transcript]" aria-hidden="true" style="display:none"></textarea><button type="button" class="js-tiny-toggler-button">Toggle Editor</button></div><script>document.querySelector('.js-editor-tinymce').addEventListener('click', event => { if (!event.target.closest('.js-tiny-toggler-button')) return; const field=document.querySelector('#audio-transcript'); field.style.display=field.style.display==='none'?'block':'none'; });</script></div>
 <div class="control-group"><input id="available-from" name="jform[publish_up]"></div>
 </form></div><script type="module" src="/curriculum.js"></script></section>`;
 const server = createServer((req,res) => {
@@ -71,7 +71,12 @@ try {
  assert.equal(await posted('jform[source_reference]'), false);
  assert.ok(await enabled('#available-from'));
  await kind.selectOption('audio');
+ await editor.getByRole('button',{name:'Toggle Editor'}).press('Enter');
+ await editor.getByRole('textbox',{name:'Audio transcript'}).waitFor({state:'visible'});
  assert.ok(await enabled('#audio-transcript'));
+ assert.equal(await editor.locator('#audio-transcript').getAttribute('aria-hidden'), null);
+ await editor.getByRole('button',{name:'Toggle Editor'}).press('Enter');
+ assert.equal(await editor.getByRole('textbox',{name:'Audio transcript'}).count(),0);
  assert.equal(await video.isEnabled(), false);
  await kind.selectOption('video');
  assert.ok(await enabled('#video-url'));
