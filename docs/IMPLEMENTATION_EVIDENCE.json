@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 194,
       "requirements_not_run": 40,
-      "requirements_partial": 73,
-      "requirements_passed": 121,
+      "requirements_partial": 72,
+      "requirements_passed": 122,
       "requirements_failed": 0,
       "coverage_percent": 82.91,
-      "fully_accepted_percent": 51.71
+      "fully_accepted_percent": 52.14
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2225,6 +2225,23 @@
         "artifact_url": null,
         "pr": 1833,
         "commit": "b8fd70983f6c6ce5eaa4e332468436c2fc5a924a"
+      }
+    },
+    "CORE-04": {
+      "report": "docs/QA_EVIDENCE_0.74.69_2026-12-19_BQN_CORE04.md",
+      "evidence_case": "QA-07469-BQN-CORE04-ACL-FULL",
+      "tested_at": "2026-12-19",
+      "scope": "1.0.0",
+      "criteria": [
+        "edit_acl",
+        "record_acl",
+        "teacher_edit"
+      ],
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50447932387/artifacts/17293922123",
+        "pr": 2102,
+        "commit": "51f54cc91ad4bcac7fd4c82066601876fb5285b6"
       }
     }
   },
