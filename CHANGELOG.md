@@ -2,6 +2,8 @@
 
 - Il salvataggio del calendario, se un’ora locale non esiste o ricorre due volte, invita a scegliere una data e un orario non ambigui nel fuso selezionato (#1987).
 
+- La toolbar del programma chiede conferma prima di tornare al corso da una lezione con modifiche non salvate (#2027).
+
 - Mostra nel controllo preliminare il blocco dei video esterni; non modifica le regole di pubblicazione (#2058).
 - Separa lo stato della richiesta d’iscrizione dall’accesso al corso, chiarisce la selezione duplicata nei percorsi e rende selezionabile UTC nel calendario (#2043, #2035, #1987).
 
