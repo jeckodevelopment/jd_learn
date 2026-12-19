@@ -32,6 +32,7 @@ final class PublicationReadiness
         array $rules = [],
         array $providerChecks = [],
         array $prerequisites = [],
+        ?string $externalVideoPolicy = null,
     ): array {
         $blockers = [];
         $warnings = [];
@@ -179,6 +180,12 @@ final class PublicationReadiness
                     $blockers[] = "COM_JLMS_AUDIO_MATERIAL_REQUIRED";
                 }
             } elseif (($lesson->kind ?? "") === "video") {
+                if (
+                    $externalVideoPolicy !== null && ($lesson->provider_key ?? '') !== 'html5'
+                    && !in_array($externalVideoPolicy, ['embed', 'site_consent'], true)
+                ) {
+                    $blockers[] = 'COM_JLMS_VIDEO_EDITOR_POLICY_BLOCKED';
+                }
                 // The administrator preflight uses the same local capability
                 // contract as publication. Missing provider details are not
                 // guessed: authoritative publication still validates the source.

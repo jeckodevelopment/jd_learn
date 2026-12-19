@@ -1,5 +1,8 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Mostra nel controllo preliminare il blocco dei video esterni; non modifica le regole di pubblicazione (#2058).
+- Separa lo stato della richiesta d’iscrizione dall’accesso al corso, chiarisce la selezione duplicata nei percorsi e rende selezionabile UTC nel calendario (#2043, #2035, #1987).
+
 - Se non si può più archiviare o pubblicare una selezione di percorsi, il rifiuto 403 indica che nessuno è stato modificato e offre il ritorno alla lista (#1884).
 - Il rifiuto della velocità opzionale Vimeo non segnala più il video come non disponibile; le restrizioni di accesso restano visibili (riscontro in fixture, correlato a #1898).
 - Quando una lezione non può esporre un allegato in anteprima pubblica, il rifiuto conserva i metadati inseriti e indica come correggere il caricamento (#1883).

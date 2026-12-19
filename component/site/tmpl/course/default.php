@@ -191,7 +191,10 @@ if ($teacherImage !== '') : ?>
     ?>"><?= Text::_('COM_JLMS_TEACHER_MESSAGE_LEARNERS') ?></a></p>
  <?php endif; ?>
  <aside id="jlms-course-access" class="jlms-course-access">
- <?php if (!$isEnrollmentSuspended && !$isEnrollmentCancelled) : ?>
+ <?php if (
+     !$isEnrollmentSuspended && !$isEnrollmentCancelled
+     && !$this->pendingApproval && $this->approvalStatus !== 'rejected'
+ ) : ?>
  <p><?= $accessText ?></p>
  <?php endif; ?>
                                                               <?php if ($this->isGuest) : ?>
