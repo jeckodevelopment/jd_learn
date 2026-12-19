@@ -274,6 +274,9 @@ final class CategoryReassignmentService
                         throw new \RuntimeException('JERROR_ALERTNOAUTHOR', 403);
                     }
                 }
+                if ($key !== 'questions' && $this->hasAliasConflict($item['table'], $categoryId, $item['target'])) {
+                    throw new \RuntimeException('COM_JLMS_CATEGORY_REASSIGN_ALIAS_CONFLICT', 409);
+                }
                 foreach ($rows as $row) {
                     CategoryAssetRelocation::move(
                         $this->db,
@@ -320,6 +323,25 @@ final class CategoryReassignmentService
         }
 
         return $snapshot['references'];
+    }
+
+    /** Match the category, locale and alias uniqueness rule using the database's native collation. */
+    private function hasAliasConflict(string $table, int $source, int $target): bool
+    {
+        $tableName = $this->db->quoteName($table);
+        $alias = $this->db->quoteName('alias');
+        $language = $this->db->quoteName('language');
+        $query = $this->db->createQuery()
+            ->select('moving.id')
+            ->from($tableName . ' AS moving')
+            ->innerJoin($tableName . ' AS destination ON destination.' . $alias . ' = moving.' . $alias
+                . ' AND destination.' . $language . ' = moving.' . $language)
+            ->where('moving.catid = :source')
+            ->where('destination.catid = :target')
+            ->bind(':source', $source, ParameterType::INTEGER)
+            ->bind(':target', $target, ParameterType::INTEGER);
+
+        return (bool) $this->db->setQuery($query, 0, 1)->loadResult();
     }
 
     /** @return list<int> */

@@ -1,5 +1,6 @@
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+- Il trasferimento dei riferimenti di categoria spiega come risolvere un alias duplicato nella stessa lingua e torna alla verifica senza spostare alcun elemento (#1993).
 - La revisione del programma raggruppa le sostituzioni riconoscibili di file senza toccare i materiali delle versioni storiche (#2048).
 
 - Aggiornare l’anteprima di migrazione non perde più la motivazione e non la invia prima della conferma (#2022).
