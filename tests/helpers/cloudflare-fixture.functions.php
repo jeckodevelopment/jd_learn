@@ -33,6 +33,20 @@ function cloudflareFixture(): array
             $header = ['alg' => $state->tokenMode === 'none' ? 'none' : 'RS256', 'kid' => 'fixture'];
             $claims = ['sub' => $state->tokenMode === 'foreign' ? str_repeat('c', 32) : $uid,
                 'exp' => $request['exp'] + ($state->tokenMode === 'long' ? 100 : 0)];
+            switch ($state->tokenMode) {
+                case 'expiry-decimal':
+                    $claims['exp'] = (string) $request['exp'];
+                    break;
+                case 'expiry-decimal-late':
+                    $claims['exp'] = (string) ($request['exp'] + 1);
+                    break;
+                case 'expiry-overflow':
+                    $claims['exp'] = str_repeat('9', 28);
+                    break;
+                case 'expiry-noncanonical':
+                    $claims['exp'] = '0' . $request['exp'];
+                    break;
+            }
             if ($state->tokenMode === 'download') {
                 $claims['downloadable'] = true;
             } elseif ($state->tokenMode === 'null-download') {

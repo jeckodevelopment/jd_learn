@@ -207,7 +207,17 @@ cfExpect($request['url'] === 'https://api.cloudflare.com/client/v4/accounts/' . 
     32
 ) . '/token', 'fixed API account/video path');
 cfExpect(json_decode($request['body'], true)['downloadable'] === false, 'downloads disabled');
-foreach (['none','foreign','long','download','null-download'] as $mode) {
+$state->tokenMode = 'expiry-decimal';
+$decimalGrant = $p->createPlaybackDescriptor($source, $context);
+cfExpect(
+    $decimalGrant->expiresAt == $grant->expiresAt
+        && $decimalGrant->playerOptions['renew_after_seconds'] === $grant->playerOptions['renew_after_seconds'],
+    'decimal epoch from the provider preserves the exact expiry and renewal limits'
+);
+foreach (
+    ['none', 'foreign', 'long', 'download', 'null-download', 'expiry-decimal-late', 'expiry-overflow',
+        'expiry-noncanonical'] as $mode
+) {
     $state->tokenMode = $mode;
     cfDenied(fn()=>$p->createPlaybackDescriptor($source, $context), 'COM_JLMS_VIDEO_PROVIDER_UNAVAILABLE');
 }
