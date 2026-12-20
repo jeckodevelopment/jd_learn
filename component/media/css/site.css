@@ -810,6 +810,9 @@
 }
 :where(#jlms-teacher-profile) .jlms-teacher-profile__heading { min-width: 0; overflow-wrap: anywhere; }
 :where(#jlms-teacher-profile) [id="jlms-teacher-presentation"] { margin-block: 1.5rem; overflow-wrap: anywhere; }
+:where(#jlms-teacher-profile) [id="jlms-teacher-fields"] { margin-block-end: 1rem; }
+:where(#jlms-teacher-profile) [id="jlms-teacher-fields"] > dl { margin-block: 0; }
+:where(#jlms-teacher-profile) [id="jlms-teacher-fields"] > div { margin-block-end: .5rem; }
 :where(#jlms-teacher-profile) .jlms-course-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 :where(#jlms-teachers, #jlms-teacher-profile) .jlms-teacher-search {
   display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-block: 1rem;
