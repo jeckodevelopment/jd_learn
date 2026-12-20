@@ -81,7 +81,9 @@ export function initUnsavedEditor(root, host = window, editors = () => globalThi
     const initial = controls.map(field => JSON.stringify(field.type === 'checkbox' || field.type === 'radio'
         ? field.checked : field.multiple ? Array.from(field.selectedOptions, option => option.value) : field.value));
     let submission = null, departure = null;
-    const dirty = () => controls.some((field, index) => {
+    // The server can render recovered values after rejecting a save. Even when
+    // the user has not edited this render, those values are not persisted.
+    const dirty = () => root.dataset?.recoveredInput === '1' || controls.some((field, index) => {
         try { return JSON.stringify(value(field)) !== initial[index]; }
         catch { return true; } // An unavailable editor must not silently discard input.
     });
@@ -113,7 +115,7 @@ export function initUnsavedEditor(root, host = window, editors = () => globalThi
         root.addEventListener('click', confirmNavigation);
         // Joomla renders the native toolbar outside the curriculum container.
         host.addEventListener('click', event => {
-            if (event.target.closest?.('#toolbar-back-to-course')) confirmNavigation(event);
+            if (event.target.closest?.('#toolbar a[href]')) confirmNavigation(event);
         });
     }
     for (const type of ['pointerdown', 'keydown', 'input', 'change']) {

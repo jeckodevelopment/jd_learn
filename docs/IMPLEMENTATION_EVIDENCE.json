@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 194,
       "requirements_not_run": 40,
-      "requirements_partial": 70,
-      "requirements_passed": 124,
+      "requirements_partial": 69,
+      "requirements_passed": 125,
       "requirements_failed": 0,
       "coverage_percent": 82.91,
-      "fully_accepted_percent": 52.99
+      "fully_accepted_percent": 53.42
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2276,6 +2276,26 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50555115460/artifacts/17337115419",
         "pr": null,
         "commit": "32bca6227d0c870356b93b813672a91bdf8501e7"
+      }
+    },
+    "AUT-01": {
+      "report": "docs/QA_EVIDENCE_2026-12-20_AUT01_TOOLBAR_ACCEPTANCE.md",
+      "evidence_case": "QA-20261220-AUT01-TOOLBAR-RECOVERY-FULL",
+      "tested_at": "2026-12-20",
+      "scope": "1.0.0",
+      "criteria": [
+        "course_editor",
+        "curriculum",
+        "reordering",
+        "duplication",
+        "native_workflows",
+        "corner_cases"
+      ],
+      "build": {
+        "version": "1.0.5",
+        "artifact_url": null,
+        "pr": 2151,
+        "commit": "d84959ebb8046d7fbe50f9c18638daec39a391a6"
       }
     }
   },

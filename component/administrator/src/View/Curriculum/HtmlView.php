@@ -44,6 +44,7 @@ final class HtmlView extends BaseHtmlView
     public bool $canQuiz = false;
     public bool $canManagePublishedQuizAttempts = false;
     public string $editorMode = '';
+    public bool $hasRecoveredEditorInput = false;
     public string $itemAction = '';
     public ?object $selectedItem = null;
     public int $selectedModule = 0;
@@ -417,6 +418,7 @@ final class HtmlView extends BaseHtmlView
                 $expectedId = $this->editorMode === 'module' ? (int) ($moduleData['id'] ?? 0)
                 : (int) ($lessonData['id'] ?? 0);
                 if (is_array($saved) && (int) ($saved['id'] ?? -1) === $expectedId) {
+                    $this->hasRecoveredEditorInput = true;
                     // Preserve native Joomla field edits after a failed lesson
                     // submission. Only fields already resolved for this lesson
                     // are accepted; unknown/oversized user-state payloads are
@@ -477,6 +479,7 @@ final class HtmlView extends BaseHtmlView
                 $saved = $app->getUserState($key, []);
                 $app->setUserState($key, null);
                 if (is_array($saved)) {
+                    $this->hasRecoveredEditorInput = $saved !== [];
                     if (is_string($saved['video_threshold'] ?? null) || is_int($saved['video_threshold'] ?? null)) {
                         $data['video_threshold'] = $saved['video_threshold'];
                     }
@@ -598,9 +601,12 @@ final class HtmlView extends BaseHtmlView
                 'fields&context=com_jlms.lesson')), 'COM_JLMS_LESSON_FIELDS_MANAGE', 'list');
         }
         if ($version) {
-            ToolbarHelper::link(Route::link('administrator', 'index.php?option=com_jlms&view=curriculum&id=' .
-                     (int) $course->id . '&version_id=' . (int) $version->id .
-                     '&edit_rules=1#jlms-teaching-rules'), 'COM_JLMS_TEACHING_RULES', 'sliders-h');
+            $this->getDocument()->getToolbar()
+                ->linkButton('teaching-rules', 'COM_JLMS_TEACHING_RULES')
+                ->icon('icon-sliders-h')
+                ->url(Route::link('administrator', 'index.php?option=com_jlms&view=curriculum&id=' .
+                    (int) $course->id . '&version_id=' . (int) $version->id .
+                    '&edit_rules=1#jlms-teaching-rules'));
             ToolbarHelper::link(
                 Route::link('administrator', ('index.php?option=com_jlms&view=' .
                 'coursepreview&id=') . (int) $course->id . '&version_id=' . (int) $version->id),

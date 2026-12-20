@@ -88,6 +88,7 @@ try:
  retry_module=form(module_rejected,'module.save')
  expect(retry_module['fields'].get('jform[title]')=='',
         'Required module title rejection retains the submitted empty value')
+ expect('data-recovered-input="1"' in module_rejected, 'Recovered module starts with unsaved input')
  for key in ['jform[course_id]','jform[version_id]']:
   expect(retry_module['fields'].get(key)==module_form['fields'].get(key),
          'Rejected module retains its course/version context: '+key)
@@ -105,6 +106,7 @@ try:
  _,failed=request(edit['action'],edit['fields']|{'jform[title]':'   ','jform[body]':'<p>UNSAVED_BUILDER_BODY</p>',field:unsaved_field})
  expect('Enter a lesson title of 1 to 255 characters on one line.' in failed, 'Lesson validation names the lesson title, not course settings')
  expect('UNSAVED_BUILDER_BODY' in failed and not form(failed,'lesson.save')['fields']['jform[title]'].strip(),'Validation failure preserves editor input')
+ expect('data-recovered-input="1"' in failed, 'Recovered lesson starts with unsaved input')
  expect(form(failed,'lesson.save')['fields'].get(field)==unsaved_field,
         'Rejected lesson save retains its native Joomla custom field value')
  expect(state()==lesson_before,'Rejected lesson save leaves the original lesson and programme unchanged')
@@ -112,6 +114,7 @@ try:
  saved_field='Caffè e già: l’opera — prova & esempio'
  _,html=request(saved['action'],saved['fields']|{'jform[title]':'Builder lesson updated via HTTP','jform[body]':'<p>Saved programme content</p>',field:saved_field})
  _,lesson_reopened=request(link(html,'edit_lesson',f['l1']))
+ expect('data-recovered-input="0"' in lesson_reopened, 'A saved lesson does not retain the recovery flag')
  expect(form(lesson_reopened,'lesson.save')['fields'].get(field)==saved_field,
         'Native field correction reopens as the original Unicode text, not display entities')
  # A rejected first save of a new lesson must also retain authorized native
