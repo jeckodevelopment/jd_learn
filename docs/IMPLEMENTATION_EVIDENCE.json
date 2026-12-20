@@ -2,17 +2,17 @@
   "audited_at": "2026-12-09",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 100,
-    "development_evidence_floor_percent": 100,
+    "percent": 100.0,
+    "development_evidence_floor_percent": 100.0,
     "manual_acceptance_coverage_percent": 82.91,
     "manual_acceptance": {
       "requirements_with_recorded_result": 194,
       "requirements_not_run": 40,
-      "requirements_partial": 71,
-      "requirements_passed": 123,
+      "requirements_partial": 70,
+      "requirements_passed": 124,
       "requirements_failed": 0,
       "coverage_percent": 82.91,
-      "fully_accepted_percent": 52.56
+      "fully_accepted_percent": 52.99
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2258,6 +2258,24 @@
         "artifact_url": null,
         "pr": 2116,
         "commit": "553d02783be78bf9f222384cdddabb910e321bf8"
+      }
+    },
+    "DOC-10": {
+      "report": "docs/QA_EVIDENCE_2026-12-19_DOC10_HOSTED_CANDIDATE.md",
+      "evidence_case": "QA-20261219-DOC10-HOSTED-CANDIDATE-NATIVE-FULL",
+      "tested_at": "2026-12-19",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
+      ],
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50555115460/artifacts/17337115419",
+        "pr": null,
+        "commit": "32bca6227d0c870356b93b813672a91bdf8501e7"
       }
     }
   },

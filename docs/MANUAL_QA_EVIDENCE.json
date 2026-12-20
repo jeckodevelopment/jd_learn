@@ -25946,6 +25946,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_U87_PDF_AND_LOCAL_PREPARE.md#doc10-local-prepare",
       "evidence_note": "Comandi locali isolati della fase prepare di .github/workflows/release.yml sul commit 08106e830d81a8d82ac35d8082c4e3960527e91e. Generati pacchetto 1.0.0 con 12 componenti, manifest validati, XML feed e changelog, bundle documentale e dossier immutabile; note coerenti con sezione changelog. ZIP SHA-256 d382b4d38dc2b24a9a58a74e540f4978ddef1f3f1fb41e9373aad05c492f04bf. Stato candidate_not_approved, nessuna attestazione manual_joomla_acceptance. Non è un dispatch/dry run GitHub Actions, non esercita credenziali pubblicazione, nessun feed, tag o release. La vista del workflow mostrava soltanto esecuzione storica Nov12, non per il main attuale."
+    },
+    {
+      "id": "QA-20261219-DOC10-HOSTED-CANDIDATE-NATIVE-FULL",
+      "requirement_ids": [
+        "DOC-10"
+      ],
+      "title": "Candidata GitHub 1.0.0 e verifica su Joomla",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-19",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50555115460/artifacts/17337115419",
+        "pr": null,
+        "commit": "32bca6227d0c870356b93b813672a91bdf8501e7"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_DOC10_HOSTED_CANDIDATE.md#esito-integrale-doc-10",
+      "evidence_note": "Quattro criteri documentali verificati sullo stesso artefatto del dry run senza pubblicazione e installazione pulita dello ZIP esatto su Joomla 6.2.2; package + 12 componenti 1.0.0 e dashboard accessibile. Nessuna approvazione o pubblicazione della stabile."
     }
   ]
 }
