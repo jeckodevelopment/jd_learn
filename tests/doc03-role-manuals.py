@@ -56,6 +56,15 @@ def main():
             for key in UI_KEYS[role]:
                 label = re.search(rf'^{key}="([^"]+)"$', labels, flags=re.M)
                 assert label and f"**{label[1]}**" in guide, (path, key)
+            if role == "teacher":
+                labels = read(ROOT / f"component/administrator/language/{locale}/com_jlms.ini")
+                course = re.search(r'^COM_JLMS_COURSE="([^"]+)"$', labels, flags=re.M)
+                teachers = re.search(r'^COM_JLMS_TEACHERS="([^"]+)"$', labels, flags=re.M)
+                assert course and teachers
+                assert f"**{course[1]}**" in sections[4], path
+                assert f"**{teachers[1]}**" in sections[4], path
+                wrong_tab = f"**{teachers[1]}** tab" if language == "en" else f"scheda **{teachers[1]}**"
+                assert wrong_tab not in sections[4], path
     walkthrough = read(DOCS / TRAINING).split("## " + WALKTHROUGH_TITLE + "\n", 1)[1]
     walkthrough = walkthrough.split("\n## ", 1)[0]
     assert "In attesa" in walkthrough and "DOC-P5" in walkthrough

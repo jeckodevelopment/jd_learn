@@ -127,6 +127,26 @@ def main():
                         if number.isdigit():
                             assert re.search(rf"(?<!\w){number}(?!\w)", value), (key, attribute)
     assert seen == set(it) == set(en), (seen ^ set(it), seen ^ set(en))
+    question = ET.parse(ADMIN / "forms/question.xml").getroot()
+    options = question.find(".//field[@name='options']")
+    assert options is not None
+    correct = options.find(".//field[@name='correct']")
+    assert correct is not None
+    config = ET.parse(ADMIN / "config.xml").getroot()
+    logo = config.find(".//field[@name='certificate_logo']")
+    assert logo is not None
+    for locale, invalid_answer in (("it-IT", "errata"), ("en-GB", "incorrect")):
+        localized = (ADMIN / "language" / locale / "com_jlms.ini").read_text(
+            encoding="utf-8"
+        ).splitlines()
+        for field in (options, correct):
+            key = field.get("description")
+            values = [line for line in localized if line.startswith(f'{key}="')]
+            assert len(values) == 1 and invalid_answer in values[0], (locale, key)
+        logo_key = logo.get("description")
+        values = [line for line in localized if line.startswith(f'{logo_key}="')]
+        assert len(values) == 1, (locale, logo_key)
+        assert all(term in values[0] for term in ("JPEG", "PNG", "GIF", "WebP", "AVIF", "GD", "SVG"))
     print(f"DOC-06: {len(seen)} native field descriptions validated in it-IT and en-GB")
 
 

@@ -12,7 +12,7 @@
 
 ## 2. Preparare corso e programma
 
-1. Se hai le autorizzazioni per il backend, apri **JD Learn → Corsi**, scegli il corso che puoi gestire o usa **Nuovo** con il permesso di creazione. Imposta titolo, categoria, lingua e accessi; nella scheda **Docenti** controlla le associazioni. Distingui accesso alla scheda di catalogo e accesso ai contenuti.
+1. Se hai le autorizzazioni per il backend, apri **JD Learn → Corsi**, scegli il corso che puoi gestire o usa **Nuovo** con il permesso di creazione. Imposta titolo, categoria, lingua e accessi; nella scheda **Corso**, vai alla sezione **Docenti** per controllare o modificare le associazioni. Se il corso è nuovo, salvalo prima di assegnare i docenti. Distingui accesso alla scheda di catalogo e accesso ai contenuti.
 2. Usa **Salva e apri programma**. Nella bozza crea un modulo e una lezione di testo obbligatoria. Salva e riapri il Programma: la lezione deve comparire nel modulo e nell'ordine previsto.
 3. Aggiungi, se necessari, materiali o un quiz. Un allegato facoltativo non conta come attività completata. Un quiz obbligatorio ha bisogno delle proprie domande e regole; per un video scegli un provider abilitato e verificato dal responsabile del sito. Prima di pubblicare controlla ordine, prerequisiti e finestre: lo studente deve avere almeno un'attività obbligatoria accessibile all'avvio.
 4. Se non hai accesso amministrativo o manca un comando, chiedi a chi ha i permessi di proseguire: il ruolo del profilo non sostituisce le autorizzazioni Joomla.
