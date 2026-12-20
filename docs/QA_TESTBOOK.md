@@ -879,7 +879,7 @@ Verificare accessibilità con tastiera, ruolo autorizzato a vedere la dashboard 
 
 ## SCR-07 — uscita con risposte quiz non salvate (19/11/2026)
 
-**Collaudo manuale browser/Joomla pendente:**
+**Collaudo browser/Joomla superato per SCR-07.** [Verbale e limiti](QA_EVIDENCE_2026-12-20_SCR07_SAVE_RECOVERY.md). Casi di ripetizione:
 1. Aprire quiz con tentativo in corso e nessuna modifica: lasciare la pagina; non deve apparire l'avviso di perdita delle risposte.
 2. Cambiare almeno una risposta e navigare verso un'altra pagina, chiudere o ricaricare la scheda: il browser compatibile mostra l'avviso di uscita; scegliendo Resta, risposte e stato del quiz restano immutati.
 3. Premere Salva e attendere la conferma server: l'avviso non deve comparire alla successiva navigazione senza nuove modifiche.
