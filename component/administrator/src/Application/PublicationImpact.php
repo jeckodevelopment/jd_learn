@@ -58,11 +58,21 @@ final class PublicationImpact
             rows(("SELECT id,logical_key,module_id,title,ordering,kind,required,preview,completion_rule," .
                 "duration_ms,provider_key,media_asset_id,publish_up,publish_down,release_after_days," .
                 "SHA2(COALESCE(body,''),256) AS body_hash,SHA2(COALESCE(source_json,''),256) AS source_hash," .
-                "SHA2(params_json,256) AS settings,SHA2(fields_snapshot_json,256) AS fields_hash FROM #__" .
+                "CASE WHEN kind='video' THEN JSON_UNQUOTE(JSON_EXTRACT(params_json, " .
+                "'$.video_alternative_lesson_id')) END AS alternative_id," .
+                "SHA2(CASE WHEN kind='video' THEN JSON_REMOVE(params_json, '$.video_alternative_lesson_id') " .
+                "ELSE params_json END,256) AS settings,SHA2(fields_snapshot_json,256) AS fields_hash FROM #__" .
                 "jlms_lessons WHERE course_version_id=:version ORDER BY ordering,id"), $version, 5000);
-        $lessonKeys = [];
+        $lessonKeys = array_column($lessons, 'logical_key', 'id');
         foreach ($lessons as $row) {
-            $lessonKeys[$row['id']] = $row['logical_key'];
+            // Working copies remap physical IDs. Compare the curriculum identity,
+            // while retaining a distinct value if an older reference is missing.
+            if ($row['alternative_id'] !== null) {
+                $id = $row['alternative_id'];
+                $row['alternative'] = isset($lessonKeys[$id])
+                    ? ['lesson' => $lessonKeys[$id]] : ['missing_id' => $id];
+            }
+            unset($row['alternative_id']);
             $row['module_id'] = $moduleKeys[$row['module_id']] ?? throw new \DomainException('COM_JLMS_INVALID_INPUT');
             unset($row['id']);
             $result['lessons'][$row['logical_key']] = $row;

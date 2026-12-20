@@ -93,6 +93,30 @@ $copyRecord = $model->getItem($course);
 impactExpect($model->save(['id' => $course,'revision' => $copyRecord->revision,'catalog_access'
     => 1,'content_access' => 1,'enrollment_mode' => 'auto']), 'Independent impact fixture has explicit learner access');
 $version = (int)$authoring->outline($actor, $course)['version']->id;
+// The fixture is isolated in this PHP process: allow the configured remote test provider.
+\Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')->set('video_external_policy', 'embed');
+$versionScope = static fn(): array => [
+    'course_id' => $course,
+    'version_id' => $version,
+    'expected_version_revision' => impactRow('course_versions', $version)->revision,
+];
+$videoModule = $authoring->saveModule($actor, $versionScope() + ['id' => 0, 'title' => 'Video alternative fixture']);
+$videoInput = [
+    'title' => 'Video with an alternative', 'kind' => 'video', 'required' => '0',
+    'provider_key' => 'youtube', 'source_reference' => 'dQw4w9WgXcQ', 'privacy_hash' => '',
+    'duration_mode' => 'manual', 'duration_seconds' => '15', 'body' => '',
+];
+$originalAlternative = $authoring->saveLesson($actor, $versionScope() + [
+    'id' => 0, 'module_id' => $videoModule, 'title' => 'First video alternative',
+    'kind' => 'text', 'required' => '0', 'body' => '<p>First alternative</p>',
+]);
+$secondAlternative = $authoring->saveLesson($actor, $versionScope() + [
+    'id' => 0, 'module_id' => $videoModule, 'title' => 'Second video alternative',
+    'kind' => 'text', 'required' => '0', 'body' => '<p>Second alternative</p>',
+]);
+$originalVideo = $authoring->saveLesson($actor, $versionScope() + $videoInput + [
+    'id' => 0, 'module_id' => $videoModule, 'video_alternative_lesson_id' => $originalAlternative,
+]);
 $transition = (int)$service->transitions($actor, $course, $version)[0]->id;
 impactExpect(
     $service->updateImpact($actor, $course, $version, $transition) === null,
@@ -139,6 +163,25 @@ $service->transition($actor, $course, $draft, (int)impactRow('courses', $course)
     ->revision, (int)impactRow('course_versions', $draft)->revision, (int)$return->id);
 $scope = static fn(): array => ['course_id' => $course,'version_id' => $draft,'expected_version_revision'
     => impactRow('course_versions', $draft)->revision];
+$copiedLesson = static function (int $edition, string $key) use ($db): object {
+    $lesson = $db->setQuery('SELECT id, revision, module_id, logical_key FROM #__jlms_lessons'
+        . ' WHERE course_version_id=' . $edition . ' AND logical_key=' . $db->quote($key))->loadObject();
+    if (!$lesson) {
+        throw new RuntimeException('Copied fixture lesson not found');
+    }
+    return $lesson;
+};
+$draftVideo = $copiedLesson($draft, impactRow('lessons', $originalVideo)->logical_key);
+$draftAlternative = $copiedLesson($draft, impactRow('lessons', $secondAlternative)->logical_key);
+impactExpect(
+    (int) $draftVideo->id !== $originalVideo
+    && (int) $draftAlternative->id !== $secondAlternative,
+    'Working copy has different physical lesson IDs'
+);
+$authoring->saveLesson($actor, $scope() + $videoInput + [
+    'id' => $draftVideo->id, 'revision' => $draftVideo->revision, 'module_id' => $draftVideo->module_id,
+    'video_alternative_lesson_id' => $draftAlternative->id,
+]);
 $module = $authoring->saveModule($actor, $scope() + ['id' => 0,'title' => 'New impact module']);
 $lesson = $authoring->saveLesson($actor, $scope() + ['id' => 0,'module_id' => $module,'title'
     => 'New impact lesson','kind' => 'text','required' => '0','body' => '<p>Publication review content</p>']);
@@ -160,6 +203,12 @@ impactExpect($updated['changes']['modules']['changed'] === 1 && $updated['change
 
 impactExpect($updated['changes']['modules']['added'] === 1 && $updated['changes']['lessons'][
     'added'] === 1, 'New module and lesson classified as additions');
+$changedVideo = ['kind' => 'changed', 'title' => 'Video with an alternative'];
+impactExpect(
+    $updated['changes']['lessons']['changed'] === 1
+    && in_array($changedVideo, $updated['changes']['lessons']['details'], true),
+    'Changing to a different logical alternative is a genuine video change'
+);
 impactDenied(fn()=>$service->transition($actor, $course, $draft, (int)impactRow('courses', $course)
     ->revision, (int)impactRow('course_versions', $draft)->revision, $transition, $initial[
         'fingerprint']), 'COM_JLMS_PUBLICATION_REVIEW_STALE');
@@ -190,6 +239,17 @@ impactExpect(
 impactExpect(impactLearning() === $before && (int)impactRow('enrollments', $enrollment)
     ->course_version_id === $old, 'Existing assignments, attempts and progress remain byte-for-byte unchanged');
 $version = $authoring->createDraft($actor, $course, (int)impactRow('courses', $course)->revision);
+$outline = $authoring->outline($actor, $course, $version);
+// Keep the later HTTP fixture independent of this process-local provider configuration.
+$httpVideo = $copiedLesson($version, $draftVideo->logical_key);
+$authoring->deleteItem($actor, 'lesson', [
+    'course_id' => $course,
+    'version_id' => $version,
+    'expected_version_revision' => $outline['version']->revision,
+    'id' => $httpVideo->id,
+    'revision' => $httpVideo->revision,
+    'confirmation' => '1',
+]);
 $outline = $authoring->outline($actor, $course, $version);
 $module = (int)$outline['modules'][0]->id;
 $lesson = $authoring->saveLesson($actor, ['course_id' => $course,'version_id'
