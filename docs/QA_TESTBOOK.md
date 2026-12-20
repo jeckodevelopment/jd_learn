@@ -3868,3 +3868,7 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 ## ISC-07 — revoca e recupero con Stream (20/12/2026)
 
 [Verbale AC-25/59](QA_EVIDENCE_2026-12-20_ISC07_ACCESS_RENEWAL.md). Per replicare: aprire il video protetto come discente con accesso; verificare rinnovo e ripresa; togliere il livello didattico nella stessa sessione e verificare sul servizio Joomla il diniego prima del contatto con Stream. Ripristinare il livello e controllare storico, quiz e allegati. Non attribuire una revoca retroattiva al token già emesso.
+
+## VID-08 — sostituzione MP4 e storico (20/12/2026)
+
+[Verbale AC-31](QA_EVIDENCE_2026-12-20_VID08_VERSIONED_LOCAL_VIDEO.md). Verificare che gli iscritti storici fruiscano della sorgente V1, i nuovi di V2, e che solo una migrazione con equivalenza selezionata e confermata trasferisca il relativo completamento.

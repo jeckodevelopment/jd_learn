@@ -26306,6 +26306,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_ISC07_ACCESS_RENEWAL.md",
       "evidence_note": "MP4 25 s fino a 100%, rinnovo reale a 18,505 s. Nessuna prova completa sul traffico previo al consenso o cache proxy."
+    },
+    {
+      "id": "QA-20261220-VID08-VERSIONED-LOCAL-FULL",
+      "requirement_ids": [
+        "VID-08"
+      ],
+      "title": "VID-08: sorgente video versionata ed equivalenze esplicite",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2176,
+        "commit": "261e728ba2abfc3913c791e36c86d2efd6ed1e3a",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50676777807/artifacts/17386811876"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_VID08_VERSIONED_LOCAL_VIDEO.md",
+      "evidence_note": "Prove cumulative: sorgente MP4 storica 110 s ancora servita a V1 e nuova 75 s a V2, intervalli HTTP identici ai rispettivi file; due sessioni senza raddoppiare copertura; Vimeo reale e migrazione nativa senza trasferimento implicito, con trasferimento dello stato solo dopo equivalenza confermata."
     }
   ]
 }
