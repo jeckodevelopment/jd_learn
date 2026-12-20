@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 195,
       "requirements_not_run": 39,
-      "requirements_partial": 64,
-      "requirements_passed": 131,
+      "requirements_partial": 63,
+      "requirements_passed": 132,
       "requirements_failed": 0,
       "coverage_percent": 83.33,
-      "fully_accepted_percent": 55.98
+      "fully_accepted_percent": 56.41
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2391,6 +2391,22 @@
         "criterion_02",
         "criterion_03",
         "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.70-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50673309169/artifacts/17385710236",
+        "pr": 2178,
+        "commit": "066823e13d3b20aee0f63423e7418a2fbb3ab4dc"
+      }
+    },
+    "CORE-08": {
+      "report": "docs/QA_EVIDENCE_2026-12-20_CORE08_PRIVACY_ACCEPTANCE.md",
+      "evidence_case": "QA-20261220-CORE08-NATIVE-PRIVACY-FULL",
+      "tested_at": "2026-12-20",
+      "scope": "1.0.0",
+      "criteria": [
+        "privacy_plugin",
+        "scope"
       ],
       "build": {
         "version": "0.74.70-dev",
