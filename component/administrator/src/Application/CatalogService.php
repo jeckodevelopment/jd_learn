@@ -265,11 +265,22 @@ final class CatalogService
         return $q;
     }
 
-    public function course(User $actor, string $language, int $id): object
+    private function promotionalCourse(User $actor, string $language, int $id): ?object
     {
         $q = $this->query($actor, $language)->where('c.id = :course')->bind(':course', $id, ParameterType::INTEGER);
-        return $this->db->setQuery($q)
-            ->loadObject() ?: throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
+        return $this->db->setQuery($q)->loadObject() ?: null;
+    }
+
+    public function course(User $actor, string $language, int $id): object
+    {
+        return $this->promotionalCourse($actor, $language, $id)
+            ?? throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
+    }
+
+    /** The classroom can outlive the promotional sheet; this check does not change learner access. */
+    public function presentationAvailable(User $actor, string $language, int $id): bool
+    {
+        return $this->promotionalCourse($actor, $language, $id) !== null;
     }
 
     /** An enrolled learner may outlive promotional windows, not withdrawal/archive/trash or ACL. */

@@ -20,6 +20,7 @@ $orderedLessons = array_values($item['outline']);
 $availableLessons = [];
 $learningWindowOpen = ($item['learning_window_open'] ?? false) === true;
 $canMarkComplete = $item['progress_applicable'] && $learningWindowOpen;
+$consultationMode = $item['consultation_mode'];
 $selectedCompleted = false;
 foreach ($orderedLessons as $outlineEntry) {
     if ((int) $outlineEntry->id === (int) $selected->id) {
@@ -110,16 +111,20 @@ foreach ($item['outline'] as $entry) {
         Text::_('COM_JLMS_SHOW_CURRICULUM') ?></button>
  <nav id="jlms-classroom-outline" aria-label="<?= Text::_('COM_JLMS_CURRICULUM') ?>">
  <?php foreach ($item['outline'] as $entry) :
-        $entryProgressKey = $entry->state === 'completed'
-        ? 'COM_JLMS_LESSON_COMPLETED'
-        : ($entry->state === 'started'
-            ? 'COM_JLMS_LESSON_IN_PROGRESS'
-            : 'COM_JLMS_LESSON_NOT_STARTED');
+        $entryVisited = in_array($entry->state, ['started', 'completed'], true);
+        $entryProgressKey = $consultationMode
+            ? ($entryVisited ? 'COM_JLMS_LESSON_VISITED' : 'COM_JLMS_LESSON_NOT_VISITED')
+            : match ($entry->state) {
+                'completed' => 'COM_JLMS_LESSON_COMPLETED',
+                'started' => 'COM_JLMS_LESSON_IN_PROGRESS',
+                default => 'COM_JLMS_LESSON_NOT_STARTED',
+            };
         $entryDisplayState = match (true) {
             $entry->schedule_state === 'upcoming',
             $entry->schedule_state === 'awaiting_start',
             $entry->schedule_state === 'closed',
             !empty($entry->prerequisite_blocked) => 'warning',
+            $consultationMode && $entryVisited => 'active',
             $entry->state === 'completed' => 'success',
             $entry->state === 'started' => 'active',
             default => 'neutral',
@@ -427,7 +432,9 @@ foreach ($item['outline'] as $entry) {
    <?php endforeach; ?>
   </nav>
  </article></div>
+ <?php if ($item['presentation_available']) : ?>
  <a id="jlms-classroom-back"
    href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $item['course_id']) ?>"><?=
         Text::_('COM_JLMS_COURSE_PRESENTATION') ?></a>
+ <?php endif; ?>
 </section>

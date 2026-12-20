@@ -876,6 +876,7 @@ final class LearningService
         $publicTeachers = TeacherProfiles::current($this->db, $actor, $language, (int) $course->id);
         return ['enrollment_id' => $enrollmentId, 'course_id' => (int) $course->id, 'title' => $version->title_snapshot,
             'quiz_results_only' => $quizResultsOnly,
+            'presentation_available' => $this->catalog->presentationAvailable($actor, $language, (int) $course->id),
             'teachers' => $publicTeachers,
             'lesson' => (object) ['id' => (int) $lesson->id, 'title' => $lesson->title, 'kind' => $lesson->kind,
                 'prerequisite_blocked' => $blocker !== null, 'schedule_blocked' => $scheduleBlocked,

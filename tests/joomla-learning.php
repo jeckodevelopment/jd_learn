@@ -1073,10 +1073,20 @@ try {
     fixtureUpdate('jlms_courses', (object) [
         'id' => $certCourse,
         'params_json' => $originalCourseParams,
+        'publish_down' => null,
+    ], true);
+    $activePresentation = $learning->classroom($student, 'en-GB', $certEnrollment, $historicalLesson);
+    learningExpect($activePresentation['presentation_available'] === true, '#2138 available presentation is linked');
+    fixtureUpdate('jlms_courses', (object) [
+        'id' => $certCourse,
         'publish_down' => gmdate('Y-m-d H:i:s', time() - 60),
     ]);
     $promotionalReview = $learning->classroom($student, 'en-GB', $certEnrollment, $historicalLesson);
     learningExpect($promotionalReview['learning_window_open'], '#1786 promotion-only end does not close teaching');
+    learningExpect(
+        $promotionalReview['presentation_available'] === false && $promotionalReview['percent'] === 100,
+        '#2138 unavailable presentation is hidden without changing historical progress'
+    );
     $learning->complete($student, 'en-GB', $certEnrollment, $historicalLesson, bin2hex(random_bytes(16)));
     learningExpect(
         ($optionalProgress()[0]['state'] ?? null) === 'completed' && $certRows() === $certSnapshot,
