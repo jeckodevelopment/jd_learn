@@ -48,6 +48,19 @@ assert "COM_JLMS_VIDEO_ALTERNATIVE_NO_CREDIT" in alt_section
 assert 'task=video.playback' not in alt_section
 assert 'video_alternative' in service
 assert "in_array($entry->kind, ['text', 'document', 'audio'], true)" in service
+# #2138: availability of the promotional sheet is independent of classroom access.
+assert re.search(r"if \(\$item\['presentation_available'\]\)\s*:\s*\?>\s*<a id=\"jlms-classroom-back\"", view)
+assert "'presentation_available' => $this->catalog->presentationAvailable(" in service
+# #2125: consultative readings use visit labels for both the server rendering and the JS receipt.
+classroom_view = (ROOT / "component/site/src/View/Classroom/HtmlView.php").read_text()
+assert "'COM_JLMS_LESSON_VISITED' : 'COM_JLMS_LESSON_NOT_VISITED'" in view
+assert "$consultationMode && $entryVisited => 'active'" in view
+assert "$consultationMode ? 'COM_JLMS_LESSON_VISITED' : 'COM_JLMS_LESSON_IN_PROGRESS'" in classroom_view
+assert "useScript('com_jlms.lessonProgress')" in classroom_view
+for locale in ("en-GB", "it-IT"):
+    strings = (ROOT / f"component/site/language/{locale}/com_jlms.ini").read_text()
+    for key in ("COM_JLMS_LESSON_VISITED", "COM_JLMS_LESSON_NOT_VISITED"):
+        assert strings.count(f"{key}=") == 1, (locale, key)
 print('FE-03 classroom responsive outline and compatibility: OK')
 
 # Visual-03: both layouts preserve explicit collapse and public preview separation.

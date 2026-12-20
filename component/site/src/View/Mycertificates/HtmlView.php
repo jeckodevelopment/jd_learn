@@ -8,6 +8,8 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Pagination\Pagination;
+use Jlms\Component\Jlms\Administrator\Application\PublicLearningError;
+use Jlms\Component\Jlms\Site\Helper\ClassroomLogout;
 
 final class HtmlView extends BaseHtmlView
 {
@@ -19,12 +21,18 @@ final class HtmlView extends BaseHtmlView
 
     public function display($tpl = null)
     {
-        $this->items = $this->get('Items');
-        $this->pagination = $this->get('Pagination');
+        $app = Factory::getApplication();
+        try {
+            $this->items = $this->get('Items');
+            $this->pagination = $this->get('Pagination');
+        } catch (\Throwable $error) {
+            throw PublicLearningError::asException($error, 'My certificates view failed', $app);
+        }
         if ($this->get('Errors')) {
             throw new \RuntimeException(Text::_('COM_JLMS_SAVE_FAILED'), 500);
         }
-        $menu = Factory::getApplication()->getMenu()->getActive();
+        ClassroomLogout::register($app);
+        $menu = $app->getMenu()->getActive();
         $this->pageHeading = Text::_('COM_JLMS_MY_CERTIFICATES');
         if (
             $menu && ($menu->query['option'] ?? '') === 'com_jlms'

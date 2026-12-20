@@ -412,6 +412,29 @@ try:
            'Configured My courses logout opens the Joomla home menu item')
    request(logout_client, active_url, expected=401)
    login(logout_client, 'cilearnerhttp')
+  # #2110: reuse Joomla's native logout handling from My certificates as well.
+  for mode in ('logout-default', 'logout-configured'):
+   settings = approval_fixture(mode)
+   active_url, active_body = request(logout_client, '/index.php?option=com_jlms&view=mycertificates')
+   page = Page(active_body)
+   expect('id="jlms-my-certificates-view"' in active_body, 'The learner opens the dedicated My certificates view')
+   form = next(f for f in page.forms if f['id'] == f"login-form-{settings['module']}")
+   fields = form['fields']
+   expect(fields['task'] == 'user.logout', 'My certificates leaves session closure to native Joomla logout')
+   if mode == 'logout-configured':
+    expect(b64decode(fields['return']).decode() == f"index.php?Itemid={settings['home']}",
+           'My certificates preserves the configured Joomla logout destination')
+   _, final_body = request(logout_client, urljoin(urljoin(active_url, page.base or ''), form['action']), fields)
+   expect('id="jlms-my-certificates-view"' not in final_body, 'Logout never returns to the private certificate view')
+   if mode == 'logout-default':
+    expect('id="jlms-courses"' in final_body, 'Default My certificates logout opens the public catalogue')
+   else:
+    expect(re.search(r'<body[^>]*\bitemid-' + str(settings['home']) + r'\b', final_body),
+           'Configured My certificates logout opens the Joomla home menu item')
+   _, guest_error = request(logout_client, active_url, expected=401)
+   expect('COM_JLMS_LOGIN_REQUIRED' not in guest_error and 'Sign in with your account to open the course.' in guest_error,
+          'Direct guest request remains protected and explains the login requirement')
+   login(logout_client, 'cilearnerhttp')
  finally:
   approval_fixture('logout-cleanup')
  print(json.dumps({'learning_http_checks':checks,'status':'passed','group_revocation_same_session':'passed','ownership':'passed','csrf':'passed'}))
