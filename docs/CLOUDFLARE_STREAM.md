@@ -1,5 +1,7 @@
 # Cloudflare Stream
 
+> Per la 1.0.0 il plugin resta distribuito e disattivato per default. Il supporto operativo e il collaudo sul servizio reale sono rinviati: vedi la [decisione del 20 dicembre 2026](CLOUDFLARE_STREAM_RELEASE_DEFERRAL_1.0.0.md). Le istruzioni sotto descrivono il codice disponibile e la preparazione del collaudo futuro, non una certificazione per la 1.0.0.
+
 Un riferimento non valido mostra un errore localizzato e riapre l’editor Joomla senza sostituire le impostazioni salvate.
 
 Il plugin base `plg_jlmsvideo_cloudflarestream` supporta video on demand e token temporanei esclusivamente tramite API. È disabilitato inizialmente e richiede `playback_enabled=1` e la policy di consenso del componente. La firma locale non è implementata: il form Joomla non espone più questa modalità né i campi chiave. Eventuali `signing_mode`, `signing_key_ref` o `signing_key_id` salvati da versioni precedenti sono ignorati; la migrazione al plugin 0.7.1 non richiede modifiche ai video o ai segreti API. Il provider HTML5 per i video MP4 locali è documentato separatamente in `HTML5_VIDEO.md`.

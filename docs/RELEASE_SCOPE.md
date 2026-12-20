@@ -6,7 +6,7 @@
 
 - **Gestione corsi semplice e completa:** creare, modificare e aggiornare corsi pubblicati con un flusso familiare a Joomla; aggiornare programma, lezioni e materiali; presentare e pubblicare una nuova revisione didattica preservando storico, versioni assegnate e progressi degli studenti.
 - **Programma didattico utilizzabile:** organizzare moduli e lezioni, modificarne ordine e contenuti, gestire testo e video e pubblicare aggiornamenti senza procedure macchinose.
-- **Video e materiali funzionanti:** supportare e collaudare i provider video previsti dal progetto — YouTube, Vimeo e Cloudflare Stream — oltre ai media locali previsti; mostrare il player direttamente nella lezione secondo la politica di consenso del sito; gestire i materiali didattici essenziali.
+- **Video e materiali funzionanti:** supportare e collaudare i provider video previsti dal progetto — YouTube e Vimeo — oltre ai media locali HTML5; mostrare il player direttamente nella lezione secondo la politica di consenso del sito; gestire i materiali didattici essenziali.
 - **Pubblicazione e fruizione:** catalogo e scheda corso, iscrizione/accesso essenziali, aula studente, ripresa del percorso e salvataggio affidabile dei progressi.
 - **Gestione essenziale degli iscritti:** elenco per corso con stato dell’iscrizione e informazioni operative di base; operazioni singole necessarie per ammettere, sospendere o riattivare l’accesso, nel rispetto dei permessi e dello storico. Questo elenco resta nella prima versione stabile.
 - **Amministrazione intuitiva:** schermate di corsi, programma e docenti conformi ai pattern standard backend Joomla; accesso alle viste native dei campi corso/lezione; lista e form banca domande separati con creazione, duplicazione ed eliminazione delle domande esistenti come eccezione limitata esplicitamente approvata. Navigazione e voci principali di JD Learn nella sidebar Joomla.
@@ -26,7 +26,7 @@ Il redesign visuale delle 17 viste e del layout alternativo docente rientra espl
 
 La sospensione è una scelta di priorità, non una rimozione delle funzioni già sviluppate o dei dati. Le attività di manutenzione correttiva, sicurezza, privacy e conservazione dello storico rimangono applicabili anche alle funzioni congelate.
 
-**Decisione dell’8 novembre 2026:** la prova end-to-end con un quinto plugin video e lo sviluppo di ulteriori plugin di streaming passano alla fase 2. Per la prima stabile si verifica il funzionamento dei quattro adapter già distribuiti (YouTube, Vimeo, Cloudflare Stream e HTML5), inclusi installazione/configurazione, consenso, autorizzazioni e progressi.
+**Decisione dell’8 novembre 2026:** la prova end-to-end con un quinto plugin video e lo sviluppo di ulteriori plugin di streaming passano alla fase 2. La prima stabile mantiene quattro adapter nello ZIP, ma il collaudo operativo è richiesto per YouTube, Vimeo e HTML5. Il collaudo reale Cloudflare Stream e il supporto operativo sono rinviati oltre la 1.0.0; il plugin resta disattivato per impostazione predefinita e coperto dalla CI. Vedi la [decisione del 20 dicembre 2026](CLOUDFLARE_STREAM_RELEASE_DEFERRAL_1.0.0.md).
 
 ## Ordine operativo
 
