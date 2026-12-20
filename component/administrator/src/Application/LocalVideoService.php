@@ -216,16 +216,8 @@ final class LocalVideoService
         $asset = $this->assertReady($l);
         $delivery = $this->storage->delivery($asset);
         if ($delivery['mode'] === 'php_bounded') {
-            $handle = @fopen($delivery['path'], 'rb');
-            $stat = $handle ? fstat($handle) : false;
-            if (!$stat || $stat['size'] !== (int) $asset->byte_size || ($stat['mode'] & 0170000) !== 0100000) {
-                if (is_resource($handle)) {
-                    fclose($handle);
-                } throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
-            }
-            $delivery['handle'] = $handle;
+            $delivery['handle'] = $this->storage->open($asset);
         }
-        unset($delivery['path']);
         return $delivery + [
             'size' => (int) $asset->byte_size,
             'name' => 'video.mp4',
@@ -265,17 +257,8 @@ final class LocalVideoService
         $asset = $this->assertReady($lesson);
         $delivery = $this->storage->delivery($asset);
         if ($delivery['mode'] === 'php_bounded') {
-            $handle = @fopen($delivery['path'], 'rb');
-            $stat = $handle ? fstat($handle) : false;
-            if (!$stat || $stat['size'] !== (int) $asset->byte_size || ($stat['mode'] & 0170000) !== 0100000) {
-                if (is_resource($handle)) {
-                    fclose($handle);
-                }
-                throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
-            }
-            $delivery['handle'] = $handle;
+            $delivery['handle'] = $this->storage->open($asset);
         }
-        unset($delivery['path']);
         return $delivery + ['size' => (int) $asset->byte_size, 'name' => 'video.mp4', 'mime' => 'video/mp4',
             'etag' => '"' . $asset->sha256 . '"', 'inline' => true];
     }

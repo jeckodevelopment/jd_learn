@@ -39,10 +39,12 @@
       "severity": "high",
       "surface": "first_party_runtime",
       "status": "mitigated",
-      "summary": "Current runtime refuses absent or public-root local video storage configuration.",
+      "summary": "Managed video storage uses authenticated encryption; configured external roots must remain outside public roots.",
       "evidence": [
         "component/administrator/src/Infrastructure/ProtectedVideoStorage.php",
+        "component/administrator/src/Infrastructure/ManagedVideoStream.php",
         "tests/joomla-video.php",
+        "tests/local-video-managed.php",
         "docs/SEC_P1_THREAT_MODEL_1.0.0.md"
       ],
       "checks": [
@@ -50,15 +52,32 @@
           "path": "component/administrator/src/Infrastructure/ProtectedVideoStorage.php",
           "contains": [
             "video_storage_root",
-            "$this->files->root()"
+            "$this->files->root()",
+            "ManagedVideoStream::encrypt",
+            "Plain files are supported only in explicitly configured external storage"
+          ]
+        },
+        {
+          "path": "component/administrator/src/Infrastructure/ManagedVideoStream.php",
+          "contains": [
+            "aes-256-gcm",
+            "openssl_decrypt",
+            "self::unavailable()"
           ]
         },
         {
           "path": "tests/joomla-video.php",
           "contains": [
-            "unset local video root fails closed",
+            "default managed video storage is available",
             "webroot local video storage is refused",
             "configured off-webroot video root remains supported"
+          ]
+        },
+        {
+          "path": "tests/local-video-managed.php",
+          "contains": [
+            "reject tampered encrypted video chunk",
+            "encrypted range crossing a chunk boundary"
           ]
         }
       ],

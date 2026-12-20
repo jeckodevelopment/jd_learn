@@ -38,7 +38,6 @@ final class DashboardProviderStatus
             $enabled = (string) ($params['playback_enabled'] ?? '0') === '1';
             if ($key === 'html5') {
                 $enabled = $enabled
-                    && (string) ($componentSettings['video_storage_root'] ?? '') !== ''
                     && in_array(
                         (string) ($componentSettings['video_delivery_mode'] ?? 'disabled'),
                         ['php_bounded', 'x_accel'],

@@ -4,7 +4,7 @@ Il salvataggio del plugin Cloudflare Stream con un riferimento non valido torna 
 
 Agli studenti e agli operatori in anteprima viene spiegato se il sito blocca i video esterni o se manca il consenso; il messaggio non modifica i controlli configurati né autorizza il player a caricare risorse esterne.
 
-**LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Le radici MP4 mancanti o pubbliche e gli upload oltre limite devono fallire senza sostituire la sorgente corrente. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
+**LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Gli upload oltre limite e le directory esterne non valide devono fallire senza sostituire la sorgente corrente. Lo storage gestito nel sito contiene video cifrati. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
 
 # Provider video — guida per amministratore, autore e sviluppatore (1.0.0)
 
@@ -27,7 +27,7 @@ I quattro provider base usano nel manifest i rispettivi nomi di prodotto, uguali
 2. Aprire JD Learn → Dashboard → Stato dei provider e Gestione plugin Joomla (solo con autorizzazione `core.manage` per `com_plugins`). Un plugin installato non è necessariamente abilitato: attivare l'estensione solo dopo avere verificato l'impostazione `playback_enabled` e la policy di consenso del componente. I nuovi plugin non avviano da soli il video.
 3. Per video esterni scegliere nelle opzioni JD Learn `blocked`, `embed` oppure `site_consent`. In modalità `site_consent` il sito deve fornire l'integrazione descritta in `docs/VIDEO.md` (`window.JlmsConsent.isAllowed(providerKey)` e evento `jlms:consent-changed`). Definire CSP compatibile con gli SDK effettivamente usati e verificare la privacy policy: non disabilitare CSP o consenso per aggirare un errore.
 4. Per **Cloudflare Stream** leggere la guida dedicata prima di impostare le credenziali API **solo server-side**, da JD Learn → Diagnostica come super utente, oppure mediante riferimento ambiente facoltativo. Il player riceve solo un token temporaneo con scadenza. Non inserire token o segreti nel riferimento del video, negli screenshot o nella documentazione.
-5. Per **HTML5** configurare una directory privata fuori dalla web root, consentire la modalità di consegna implementata e verificare upload, scansione, autorizzazioni, Range e cancellazione secondo `docs/HTML5_VIDEO.md`. Non rendere accessibili i file mediante URL pubblici.
+5. Per **HTML5** usare lo storage gestito cifrato o configurare una directory privata esterna, consentire la modalità di consegna implementata e verificare upload, scansione, autorizzazioni, Range e cancellazione secondo `docs/HTML5_VIDEO.md`. Non rendere accessibili i file mediante URL pubblici.
 6. In caso di plugin non installato, disabilitato, non registrato o non configurato leggere la diagnostica in Dashboard: le istruzioni sono **in sola lettura**. Lo stato `ready` indica solo prerequisiti locali, **non** prova di riproduzione sul servizio remoto.
 7. **Backup e ripristino:** prima delle modifiche salvare DB, directory privata dei materiali e configurazione Joomla, più una copia sicura dei segreti fuori dalla document root. Su istanza disposable eseguire un ripristino e verificare ruoli, riferimenti video, progressi già presenti, credenziali server-side e task. Ripristinare un plugin non equivale a riemettere attestati, ricreare completamenti o cancellare code. Evitare disinstallazione di componenti con iscritti attivi; per disattivare un provider controllare prima lezioni pubblicate e riproduzioni.
 8. Dopo ogni aggiornamento provare almeno una lezione autorizzata per ogni provider utilizzato, entrambe le lingue e un utente senza diritto di visualizzazione. La CI non sostituisce questi test Joomla.
@@ -117,3 +117,4 @@ Il componente normalizza gli URL Cloudflare Stream riconosciuti durante l'author
 L’apertura di una lezione video non mostra conferme di avvio quando la richiesta riesce. Gli errori rimangono visibili; la regola di completamento della lezione non cambia.
 
 Con Vimeo il rifiuto della funzione opzionale di velocità, identificato dal metodo `setPlaybackRate` nell’evento SDK, non è un errore di riproduzione. Restano distinti gli errori del player e le restrizioni di accesso. Verifica su fixture; non equivale a collaudo con Vimeo reale.
+

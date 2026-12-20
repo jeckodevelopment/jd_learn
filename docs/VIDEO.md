@@ -4,7 +4,7 @@ Nel gestore plugin Joomla un riferimento Cloudflare non valido riporta all’edi
 
 Quando la policy del sito blocca la riproduzione esterna, l’aula e l’anteprima indicano che il sito non consente il caricamento. In modalità consenso del sito, il mancato consenso conserva un messaggio distinto. In entrambi i casi il player non avvia il provider; il poster locale e l’alternativa restano disponibili.
 
-**LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Le radici MP4 mancanti o pubbliche e gli upload oltre limite devono fallire senza sostituire la sorgente corrente. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
+**LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Gli upload oltre limite e le directory esterne non valide devono fallire senza sostituire la sorgente corrente. Lo storage gestito nel sito contiene video cifrati. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
 
 # Lezioni video
 
@@ -14,7 +14,7 @@ Quando la policy del sito blocca la riproduzione esterna, l’aula e l’antepri
 
 In aula il valore della barra e la percentuale visibile si aggiornano dopo la conferma del server. Al completamento confermato si aggiorna anche lo stato della lezione nell’indice; un evento del player da solo non assegna il credito.
 
-**Preparazione upload MP4.** Il programma della bozza mostra il pulsante **Carica MP4** dopo il controllo della cartella privata scrivibile (esterna alla directory pubblica) e dell’eseguibile `ffprobe` sul server. Quando manca un prerequisito, la lezione indica cosa configurare senza esporre percorsi locali. Se la configurazione cambia dopo l’apertura del modulo, l’upload nativo rifiutato riporta alla lezione; il video già salvato rimane invariato.
+**Preparazione upload MP4.** Il programma della bozza mostra **Carica MP4** quando lo storage gestito o la directory esterna sono disponibili. ffprobe è facoltativo e il lettore PHP ricava la durata dal contenitore MP4. Quando manca un prerequisito, la lezione indica cosa configurare senza esporre percorsi locali. Se la configurazione cambia dopo l’apertura del modulo, l’upload nativo rifiutato riporta alla lezione; il video già salvato rimane invariato.
 
 **Locandina locale (VID-02).** Dopo aver salvato una lezione video, caricare un JPEG, PNG o WebP come materiale privato della stessa lezione, quindi selezionarlo nel campo Locandina locale. Sono ammessi soltanto asset pronti e collegati alla lezione/versione corrente, mai URL esterni. In aula l'immagine usa la consegna inline autenticata dei materiali, senza contatti con il provider; viene mostrata mentre il player non è disponibile e nascosta quando il player è pronto. Per HTML5 è anche la locandina del player nativo. Il campo segue la copia della lezione con i suoi materiali: l'identità dell'asset resta immutabile, il collegamento è ricercato nel programma corrente. Una locandina cancellata o sostituita deve essere riselezionata o rimossa prima della pubblicazione. Le finestre dei materiali e le autorizzazioni correnti restano applicate.
 
@@ -207,3 +207,4 @@ PVD-04/05/06 — PR #1336: riconciliazione degli 11 criteri software, incluse au
 Il componente normalizza gli URL Cloudflare Stream riconosciuti durante l'authoring. La richiesta API autenticata accetta esclusivamente l'identificativo video canonico di 32 caratteri esadecimali minuscoli; riferimenti runtime non canonici vengono rifiutati prima della risoluzione delle credenziali e del trasporto. Nessun URL remoto arbitrario o ripiego pubblico. I test negativi in `tests/cloudflare.php` verificano il confine senza contattare servizi reali; il collaudo operativo resta separato.
 
 Il provider Vimeo ricade sulla velocità normale se il tentativo di rilevare le velocità disponibili viene rifiutato. Il rifiuto della velocità non sostituisce gli errori effettivi di riproduzione o privacy. Riscontro simulato, non una conclusione sull’ambiente del #1898.
+

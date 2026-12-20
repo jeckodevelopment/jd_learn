@@ -449,32 +449,38 @@ final class ConfigurationDiagnostics
         $storage = $rootValid
             ? self::storage($root, $siteRoot, $publicRoot, $documentRoot)
             : ['severity' => 'error'];
-        $readyStorage = $storage['severity'] === 'ok';
+        $managed = $root === '' && function_exists('openssl_encrypt') && function_exists('openssl_decrypt');
+        $readyStorage = $managed || $storage['severity'] === 'ok';
         // VideoFilePolicy requires a Unix absolute executable and proc_open.
         // No execution, remote call or details of the binary path are exposed.
         $probeValid = $probe !== '' && str_starts_with($probe, '/')
             && is_file($probe) && !is_link($probe) && is_executable($probe)
             && function_exists('proc_open');
+        $storageState = $readyStorage
+            ? 'COM_JLMS_CONFIG_VIDEO_ROOT_READY' : 'COM_JLMS_CONFIG_VIDEO_ROOT_UNAVAILABLE';
+        $storageGuidance = $readyStorage
+            ? 'COM_JLMS_CONFIG_VIDEO_ROOT_GUIDANCE_READY' : 'COM_JLMS_CONFIG_VIDEO_ROOT_GUIDANCE_UNAVAILABLE';
+        $probeState = $probe === ''
+            ? 'COM_JLMS_CONFIG_VIDEO_PROBE_BUILTIN' : 'COM_JLMS_CONFIG_VIDEO_PROBE_UNAVAILABLE';
+        if ($probeValid) {
+            $probeState = 'COM_JLMS_CONFIG_VIDEO_PROBE_UNVERIFIED';
+        }
         return [
             [
                 'kind' => 'video_storage',
                 'labelKey' => 'COM_JLMS_CONFIG_VIDEO_ROOT_LABEL',
-                'severity' => $readyStorage ? 'ok' : 'error',
-                'stateKey' =>
-                     $readyStorage ? 'COM_JLMS_CONFIG_VIDEO_ROOT_READY' : 'COM_JLMS_CONFIG_VIDEO_ROOT_UNAVAILABLE',
-                'guidanceKey' =>
-                     $readyStorage ? 'COM_JLMS_CONFIG_VIDEO_ROOT_GUIDANCE_READY' :
-                          'COM_JLMS_CONFIG_VIDEO_ROOT_GUIDANCE_UNAVAILABLE',
+                'severity' => $managed ? 'warning' : ($readyStorage ? 'ok' : 'error'),
+                'stateKey' => $managed ? 'COM_JLMS_CONFIG_STORAGE_MANAGED' : $storageState,
+                'guidanceKey' => $managed ? 'COM_JLMS_CONFIG_STORAGE_GUIDANCE_MANAGED' : $storageGuidance,
             ],
             [
                 'kind' => 'video_probe',
                 'labelKey' => 'COM_JLMS_CONFIG_VIDEO_PROBE_LABEL',
-                'severity' => $probeValid ? 'warning' : 'error',
-                'stateKey' =>
-                     $probeValid ? 'COM_JLMS_CONFIG_VIDEO_PROBE_UNVERIFIED' : 'COM_JLMS_CONFIG_VIDEO_PROBE_UNAVAILABLE',
+                'severity' => $probe !== '' ? 'warning' : 'ok',
+                'stateKey' => $probeState,
                 'guidanceKey' =>
                      $probeValid ? 'COM_JLMS_CONFIG_VIDEO_PROBE_GUIDANCE_UNVERIFIED' :
-                          'COM_JLMS_CONFIG_VIDEO_PROBE_GUIDANCE_UNAVAILABLE',
+                          'COM_JLMS_CONFIG_VIDEO_PROBE_GUIDANCE_OPTIONAL',
             ],
         ];
     }
@@ -643,3 +649,4 @@ final class ConfigurationDiagnostics
         };
     }
 }
+
