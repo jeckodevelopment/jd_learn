@@ -16,7 +16,6 @@ La prima versione stabile punta a fornire amministrazione di corsi e lezioni, ed
 
 - Prima della 1.0.0 le versioni `0.x` sono di sviluppo; la compatibilità pubblica delle API non è dichiarata stabile. In caso di upgrade usare backup coerente di file e database e seguire la procedura di ripristino, senza assumere rollback automatici.
 - Il programma didattico e le notifiche hanno dipendenze operative da configurazione Joomla, permessi, Mail Templates e Scheduler. La sola installazione del pacchetto non prova che email e task vengano eseguiti nel sito.
-- L’uso operativo di Cloudflare Stream è rinviato oltre la 1.0.0. L’adapter rimane nel pacchetto, disattivato per impostazione predefinita; non è un provider collaudato per questa release.
 - Il player video dipende anche da autorizzazioni di embedding e requisiti dei provider; la CI non sostituisce la verifica di riproduzione e completamento nell'ambiente Joomla di destinazione.
 - L'emissione attestati PDF è soggetta alle regole della versione didattica e alle impostazioni di rilascio. Non assumere che ogni completamento produca automaticamente un attestato.
 - Quiz avanzati, reportistica KPI avanzata, import/export massivi, quinto provider video, newsletter generaliste e Open Badges restano **fuori** dal perimetro 1.0.0.
