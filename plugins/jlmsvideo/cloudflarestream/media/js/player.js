@@ -33,7 +33,12 @@ export async function create(container, descriptor, emit, signal) {
   if (!/^customer-[a-z0-9]{1,80}\.cloudflarestream\.com$/.test(domain)
     || typeof token !== 'string' || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) throw new Error('descriptor');
   const frame = document.createElement('iframe');
-  frame.title = container.dataset.title; frame.referrerPolicy = 'no-referrer'; frame.allow = 'fullscreen; picture-in-picture'; frame.allowFullscreen = true;
+  frame.title = container.dataset.title;
+  // Stream needs the embedding site's origin for its exact allowed-origin check.
+  // Never send the Joomla lesson path or query, or a referrer on downgrade.
+  frame.referrerPolicy = 'strict-origin';
+  frame.allow = 'fullscreen; picture-in-picture';
+  frame.allowFullscreen = true;
   const playerUrl = new URL('https://' + domain + '/' + token + '/iframe');
   playerUrl.searchParams.set('autoplay', 'false');
   playerUrl.searchParams.set('controls', 'true');
