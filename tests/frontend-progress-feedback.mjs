@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const source = await readFile(new URL('../component/media/js/lesson-progress.js', import.meta.url), 'utf8');
 const flush = async () => { for (let i = 0; i < 5; i++) await new Promise(resolve => setImmediate(resolve)); };
 
-async function scenario(result, hasCompleteForm = false, legacy = false) {
+async function scenario(result, hasCompleteForm = false, legacy = false, restoration = null) {
   const classes = new Set();
   const status = {
     dataset: { state: 'idle' }, attributes: {}, textContent: '',
@@ -27,14 +27,19 @@ async function scenario(result, hasCompleteForm = false, legacy = false) {
   const delays = new Map();
   let nextTimer = 1;
   let requestCount = 0;
+  let reloadCount = 0;
+  const history = { state: restoration?.state || {}, replaceState(value) { this.state = value; } };
   const config = {
     enrollment: 7, lesson: 12, idempotencyKey: 'same-key', token: 'csrf',
     url: '/index.php?option=com_jlms',
+    completionRecorded: restoration?.recorded === true,
     labels: { pending: 'Saving', completed: 'Completed',
-      inProgress: 'In progress', error: 'Not saved' }
+      inProgress: 'In progress', error: 'Not saved',
+      completionRecorded: 'Completion recorded', completionNotRecorded: 'Completion not recorded' }
   };
   const context = {
     Joomla: { getOptions: () => config },
+    history, location: { reload() { reloadCount++; } },
     document: { querySelector(selector) { return selector === '#jlms-lesson-progress-status' ? status :
       selector === (legacy ? '#jlms-classroom-lesson-12 > span' : '[data-jlms-lesson-state="12"]') ? row :
       selector === '#jlms-complete-form' && hasCompleteForm ? completeForm : null; } },
@@ -58,11 +63,14 @@ async function scenario(result, hasCompleteForm = false, legacy = false) {
   };
   context.globalThis = context;
   vm.runInNewContext(source, context);
-  assert.equal(status.dataset.state, 'idle', 'automatic start is silent while pending');
-  assert.equal(status.textContent, '');
+  if (restoration?.state?.jlmsPendingCompletion !== '7:12') {
+    assert.equal(status.dataset.state, 'idle', 'automatic start is silent while pending');
+    assert.equal(status.textContent, '');
+  }
   await context.__jlmsLessonBegin.settled;
   await flush();
-  return { classes, status, row, display, delays, requestCount, completionHandlers, completionButton, globalHandlers };
+  return { classes, status, row, display, delays, requestCount, completionHandlers, completionButton, globalHandlers, history,
+    get reloadCount() { return reloadCount; } };
 }
 
 const success = await scenario('success');
@@ -101,10 +109,22 @@ assert.equal(completion.status.textContent, 'Saving');
 assert.equal(completion.completionButton.disabled, true);
 completion.completionHandlers.submit({ preventDefault() { prevented++; } });
 assert.equal(prevented, 1, 'Duplicate native completion submission must be blocked');
-completion.globalHandlers.pageshow();
-assert.equal(completion.completionButton.disabled, false, 'BFCache return restores manual completion');
-assert.equal(completion.status.dataset.state, 'idle', 'BFCache restoration never claims a completed save');
-completion.completionHandlers.submit({ preventDefault() { prevented++; } });
-assert.equal(prevented, 1, 'Native completion can be retried after returning');
+const markerState = completion.history.state;
+assert.equal(markerState.jlmsPendingCompletion, '7:12');
+completion.globalHandlers.pageshow({ persisted: true });
+assert.equal(completion.reloadCount, 1, 'BFCache return must read the authoritative classroom GET');
+assert.equal(completion.completionButton.disabled, true, 'Never enable a fresh POST from a stale document');
+assert.equal(completion.requestCount, 1, 'No blind completion replay');
+const restoredSaved = await scenario('completed', false, false, { state: markerState, recorded: true });
+assert.equal(restoredSaved.status.textContent, 'Completion recorded');
+assert.equal(restoredSaved.status.dataset.state, 'saved');
+assert.equal(restoredSaved.history.state.jlmsPendingCompletion, undefined);
+const restoredNotSaved = await scenario('failure', true, false, { state: markerState, recorded: false });
+assert.equal(restoredNotSaved.status.textContent, 'Completion not recorded', 'Use server state, not the begin receipt');
+assert.equal(restoredNotSaved.status.dataset.state, 'error');
+assert.equal(restoredNotSaved.completionButton.disabled, false, 'Retry is available only after reading server state');
+assert.equal(restoredNotSaved.history.state.jlmsPendingCompletion, undefined);
+const unrelated = await scenario('success', true, false, { state: { jlmsPendingCompletion: '7:99' }, recorded: false });
+assert.equal(unrelated.status.textContent, '', 'A different lesson must not consume the receipt marker');
 
 console.log('FE-04 lesson progress save feedback: silent automatic start, errors and native manual completion behavior OK');

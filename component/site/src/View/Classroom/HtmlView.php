@@ -93,7 +93,15 @@ final class HtmlView extends BaseHtmlView
             && in_array($this->item['lesson']->kind, ['text', 'document', 'audio', 'video'], true)
         ) {
             $consultationMode = $this->item['consultation_mode'];
+            $completionRecorded = false;
+            foreach ($this->item['outline'] as $entry) {
+                if ((int) $entry->id === (int) $lesson->id) {
+                    $completionRecorded = $entry->state === 'completed';
+                    break;
+                }
+            }
             $this->getDocument()->addScriptOptions('com_jlms.lessonProgress', [
+                'completionRecorded' => $completionRecorded,
                 'enrollment' => (int) $this->item['enrollment_id'],
                 'lesson' => (int) $this->item['lesson']->id,
                 'idempotencyKey' => bin2hex(random_bytes(16)),
@@ -101,6 +109,8 @@ final class HtmlView extends BaseHtmlView
                 'url' => \Joomla\CMS\Router\Route::_('index.php?option=com_jlms&task=lesson.begin&format=json', false),
                 'labels' => ['pending' => \Joomla\CMS\Language\Text::_('COM_JLMS_LESSON_START_PENDING'),
                     'error' => \Joomla\CMS\Language\Text::_('COM_JLMS_LESSON_START_ERROR'),
+                    'completionRecorded' => \Joomla\CMS\Language\Text::_('COM_JLMS_LESSON_COMPLETION_RECORDED'),
+                    'completionNotRecorded' => \Joomla\CMS\Language\Text::_('COM_JLMS_LESSON_COMPLETION_NOT_RECORDED'),
                     'inProgress' => \Joomla\CMS\Language\Text::_(
                         $consultationMode ? 'COM_JLMS_LESSON_VISITED' : 'COM_JLMS_LESSON_IN_PROGRESS'
                     ),
