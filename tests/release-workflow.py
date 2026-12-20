@@ -62,7 +62,28 @@ with tempfile.TemporaryDirectory() as tmp:
     call('tools/build.py','--release-version','bad-version',expected=1)
     # DOC-10: bind release notes, source commit and feed to exactly one archive.
     sums=Path(tmp)/'SHA256SUMS.txt'
-    sums.write_text(f"{hashlib.sha256(archive.read_bytes()).hexdigest()}  {archive.name}\n")
+    checksum = f"{hashlib.sha256(archive.read_bytes()).hexdigest()}  {archive.name}\n"
+    sums.write_text(checksum)
+    # Run the real workflow steps in a local candidate layout, then verify the two
+    # distributed files in a clean download directory.
+    workflow = (root / '.github/workflows/release.yml').read_text(encoding='utf-8')
+    generate = next(line.strip() for line in workflow.splitlines()
+                    if 'sha256sum ' in line and '> dist/RELEASE_SHA256SUMS.txt' in line)
+    verify = next(line.strip() for line in workflow.splitlines() if 'sha256sum --strict -c' in line)
+    candidate_root = Path(tmp) / 'candidate'
+    dist = candidate_root / 'dist'
+    dist.mkdir(parents=True)
+    (dist / archive.name).write_bytes(archive.read_bytes())
+    subprocess.run(['bash', '-ec', generate, 'workflow'], cwd=candidate_root,
+                   env={'VERSION': '1.0.0', 'PATH': '/usr/bin:/bin'}, check=True)
+    subprocess.run(['bash', '-ec', verify, 'workflow'], cwd=candidate_root, check=True)
+    downloaded = Path(tmp) / 'downloads'
+    downloaded.mkdir()
+    (downloaded / archive.name).write_bytes((dist / archive.name).read_bytes())
+    received_sums = downloaded / 'RELEASE_SHA256SUMS.txt'
+    received_sums.write_bytes((dist / received_sums.name).read_bytes())
+    assert received_sums.read_text() == checksum
+    subprocess.run(['sha256sum', '-c', received_sums.name], cwd=downloaded, check=True)
     evidence=Path(tmp)/'evidence.json'
     note=root/'docs/RELEASE_NOTES_CANDIDATE_1.0.0.md'
     changelog=Path(tmp)/'CHANGELOG.md'
@@ -109,6 +130,9 @@ with tempfile.TemporaryDirectory() as tmp:
     args+=['--delivery',docs_zip]
     call('tools/release_candidate_evidence.py',*args)
     call('tools/release_candidate_evidence.py',*args,'--verify')
+    sums.write_text(checksum.replace(f"  {archive.name}", f"  dist/{archive.name}"))
+    call('tools/release_candidate_evidence.py',*args,'--verify',expected=1)
+    sums.write_text(checksum)
     signed=json.loads(evidence.read_text())
     assert signed['documentation_sha256']==hashlib.sha256(delivery_bytes).hexdigest()
     docs_zip.write_bytes(delivery_bytes+b'changed')

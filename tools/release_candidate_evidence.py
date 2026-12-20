@@ -34,7 +34,9 @@ def verify(args):
     entries = [line.split() for line in sums.read_text().splitlines() if line.strip()]
     assert len(entries) == 1 and len(entries[0]) == 2, "Exactly one checksum required"
     assert entries[0][0] == digest, "Checksum file differs from package bytes"
-    assert Path(entries[0][1].lstrip("*")).name == package.name, "Checksum refers to a different package"
+    assert entries[0][1].removeprefix("*") == package.name, (
+        "Checksum must name the downloadable package without a directory"
+    )
     with zipfile.ZipFile(package) as z:
         assert z.testzip() is None, "Corrupt Joomla ZIP"
         manifest = ET.fromstring(z.read("pkg_jlms.xml"))
