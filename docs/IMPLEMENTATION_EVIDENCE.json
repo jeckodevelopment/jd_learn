@@ -2292,10 +2292,10 @@
         "corner_cases"
       ],
       "build": {
-        "version": "1.0.4",
+        "version": "1.0.5",
         "artifact_url": null,
         "pr": 2151,
-        "commit": "2005e7653e46e6d10703952b3fa32e2ed9e7ff13"
+        "commit": "d84959ebb8046d7fbe50f9c18638daec39a391a6"
       }
     }
   },
