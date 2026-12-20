@@ -43,7 +43,7 @@ class Reconciliation(unittest.TestCase):
     self.assertTrue(all(unit['status']=='implemented' and unit['evidence'] for unit in units))
     self.assertEqual(row['Stato implementazione'],'Completata')
     self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-    expected_manual={'CORE-04':'Superata','CORE-05':'Superata','CORE-06':'Parziale'}
+    expected_manual={'CORE-04':'Superata','CORE-05':'Superata','CORE-06':'Superata'}
     self.assertEqual(row['Accettazione Joomla'],expected_manual[requirement])
     if requirement=='CORE-04':
      cases=json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
@@ -71,8 +71,15 @@ class Reconciliation(unittest.TestCase):
     if requirement=='CORE-06':
      case=next(c for c in json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases'] if c['id']=='QA-CORE-07438-BILINGUAL-JOOMLA-OVERRIDES')
      self.assertEqual((case['requirement_ids'],case['result'],case['scope']),(['CORE-06'],'passed','partial'))
-     self.assertNotIn(requirement,self.evidence['full_requirement_acceptance'])
-    self.assertEqual(row['Criteri completi superati'],'Sì' if requirement in {'CORE-04','CORE-05'} else 'No')
+     acceptance=self.evidence['full_requirement_acceptance'][requirement]
+     self.assertEqual(acceptance['criteria'],[unit['id'] for unit in units])
+     self.assertEqual(acceptance['evidence_case'],'QA-20261220-CORE06-LOCALIZATION-FULL')
+     self.assertIn(acceptance['evidence_case'],row['Evidenza accettazione Joomla'])
+     full=next(c for c in json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases'] if c['id']==acceptance['evidence_case'])
+     self.assertEqual((full['requirement_ids'],full['result'],full['scope']),(['CORE-06'],'passed','full'))
+     self.assertEqual(full['build'],acceptance['build'])
+     self.assertTrue((ROOT/acceptance['report']).is_file())
+    self.assertEqual(row['Criteri completi superati'],'Sì')
   self.check()
  def test_les01_stu04_core_implementation_preserves_manual_results(self):
   inventory=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']

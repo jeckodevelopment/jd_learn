@@ -15,9 +15,9 @@
       "Fase 2": 35
     },
     "Accettazione Joomla": {
-      "Superata": 125,
+      "Superata": 126,
       "Non eseguita": 71,
-      "Parziale": 73
+      "Parziale": 72
     },
     "Verifica automatica": {
       "Superata": 200,
@@ -31,11 +31,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 194,
       "requirements_not_run": 40,
-      "requirements_partial": 69,
-      "requirements_passed": 125,
+      "requirements_partial": 68,
+      "requirements_passed": 126,
       "requirements_failed": 0,
       "coverage_percent": 82.91,
-      "fully_accepted_percent": 53.42
+      "fully_accepted_percent": 53.85
     },
     "macroareas": [
       {
