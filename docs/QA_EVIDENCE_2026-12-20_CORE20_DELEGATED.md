@@ -13,3 +13,19 @@ Su clone Joomla 6.2.2 Atum/Chromium, dati sintetici e Send Mail No. Amministrato
 **Reset filtri in Banca domande · Negativo**
 
 Ricerca Foxtrot e filtri Categoria/Unpublished mostrano solo la domanda attesa; il controllo ID conserva i filtri. Clear torna all’URL senza filtri e mostra le sei righe, ma testo Foxtrot, categoria e stato restano selezionati anche dopo reload; Foxtrot è anche il valore iniziale dell’input. Tracciato #2164. CORE-20 resta Parziale.
+
+## Prove successive sullo stesso clone
+
+### QA-20261220-CORE20-ADMIN-KEYBOARD
+
+**Programma e salvataggio da tastiera · Positivo, parziale**
+
+Amministratore, Atum/Chromium, 1348 px: Space chiude il modulo, Invio lo riapre e il focus resta sul controllo. Invio apre la lezione in un solo editor, senza overflow orizzontale. Save and open curriculum salva il titolo prima di tornare al programma; versione e lezione persistono. Un riferimento video non supportato è respinto con valori conservati; nessuna lezione aggiunta. Da Actions, Tab/Invio aprono Duplicate lesson e si conferma la copia; Move up sposta la copia prima dell’originale.
+
+### QA-20261220-CORE20-COURSES-TRASH-RESTORE
+
+**Reset filtri in Corsi e ripristino multiplo · Positivo, parziale**
+
+Amministratore, Atum/Chromium: Foxtrot + Unpublished produce una riga; Clear via Invio ripristina le sei righe e azzera testo e stato, diversamente dalla Banca domande (#2164). Con Space selezionate le sole bozze Echo e Foxtrot (ID 5 e 6), quindi Trash via Invio. Il filtro Trashed mostra le due bozze; Restore su entrambe le rimuove dal cestino e restituisce gli stessi ID alla lista ordinaria con stato Unpublished. Nessuna eliminazione definitiva o pubblicazione.
+
+CORE-20 resta Parziale. Non sono state eseguite prove a viewport stretto o senza JavaScript in questo lotto; #2164 rimane aperta. Nessuna modifica al prodotto.

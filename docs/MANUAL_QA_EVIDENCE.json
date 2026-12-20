@@ -26072,6 +26072,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_CORE20_DELEGATED.md#qa-20261220-core20-question-clear",
       "evidence_note": "Ricerca Foxtrot e filtri Categoria/Unpublished mostrano solo la domanda attesa; il controllo ID conserva i filtri. Clear torna all’URL senza filtri e mostra le sei righe, ma testo Foxtrot, categoria e stato restano selezionati anche dopo reload; Foxtrot è anche il valore iniziale dell’input. Tracciato #2164. CORE-20 resta Parziale."
+    },
+    {
+      "id": "QA-20261220-CORE20-ADMIN-KEYBOARD",
+      "requirement_ids": [
+        "CORE-20"
+      ],
+      "title": "Programma e salvataggio da tastiera",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50578548114/artifacts/17347410208",
+        "pr": 2163,
+        "commit": "a2fac7e8e2d80409c2db10fd7dd3a272d06fe45d"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_CORE20_DELEGATED.md#qa-20261220-core20-admin-keyboard",
+      "evidence_note": "Amministratore, Atum/Chromium, 1348 px: Space chiude il modulo, Invio lo riapre e il focus resta sul controllo. Invio apre la lezione in un solo editor, senza overflow orizzontale. Save and open curriculum salva il titolo prima di tornare al programma; versione e lezione persistono. Un riferimento video non supportato è respinto con valori conservati; nessuna lezione aggiunta. Da Actions, Tab/Invio aprono Duplicate lesson e si conferma la copia; Move up sposta la copia prima dell’originale."
+    },
+    {
+      "id": "QA-20261220-CORE20-COURSES-TRASH-RESTORE",
+      "requirement_ids": [
+        "CORE-20"
+      ],
+      "title": "Reset filtri in Corsi e ripristino multiplo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50578548114/artifacts/17347410208",
+        "pr": 2163,
+        "commit": "a2fac7e8e2d80409c2db10fd7dd3a272d06fe45d"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_CORE20_DELEGATED.md#qa-20261220-core20-courses-trash-restore",
+      "evidence_note": "Amministratore, Atum/Chromium: Foxtrot + Unpublished produce una riga; Clear via Invio ripristina le sei righe e azzera testo e stato, diversamente dalla Banca domande (#2164). Con Space selezionate le sole bozze Echo e Foxtrot (ID 5 e 6), quindi Trash via Invio. Il filtro Trashed mostra le due bozze; Restore su entrambe le rimuove dal cestino e restituisce gli stessi ID alla lista ordinaria con stato Unpublished. Nessuna eliminazione definitiva o pubblicazione."
     }
   ]
 }
