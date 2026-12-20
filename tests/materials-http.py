@@ -101,6 +101,18 @@ try:
    time.sleep(.2)
  page=Page(body.decode());form=next(f for f in page.forms if 'username' in f['fields'] and 'passwd' in f['fields']);fields=dict(form['fields']);fields.update(username='cioperator',passwd='Ci-only-Long-Password-2026')
  request(admin,urljoin(urljoin(url,page.base or ''),form['action']),fields=fields)
+ # The browser picker and the existing server policy must agree on audio types.
+ _,materials_html,_=admin_page()
+ class MaterialPicker(HTMLParser):
+  accept = None
+  def handle_starttag(self,tag,attrs):
+   a=dict(attrs)
+   if tag=='input' and a.get('name')=='jform[upload]' and a.get('type')=='file':
+    self.accept=a.get('accept','')
+ picker=MaterialPicker()
+ picker.feed(materials_html.decode())
+ expect(picker.accept is not None and {'.mp3','.ogg'} <= set(picker.accept.split(',')),
+        'Native Extra materials file selector offers both permitted audio extensions')
  # LES-03: the Joomla-managed private folder is inside the document root,
  # but its immutable .php blob must not be disclosed over direct HTTP.
  configure(material_storage_root='')
