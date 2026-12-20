@@ -113,7 +113,7 @@ export function initUnsavedEditor(root, host = window, editors = () => globalThi
         root.addEventListener('click', confirmNavigation);
         // Joomla renders the native toolbar outside the curriculum container.
         host.addEventListener('click', event => {
-            if (event.target.closest?.('#toolbar-back-to-course')) confirmNavigation(event);
+            if (event.target.closest?.('#toolbar a[href]')) confirmNavigation(event);
         });
     }
     for (const type of ['pointerdown', 'keydown', 'input', 'change']) {

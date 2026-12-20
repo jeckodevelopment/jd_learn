@@ -26018,6 +26018,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_NATIVE_TEACHER_TOOLBAR.md#docenti-ricerca-stato-e-versioni",
       "evidence_note": "Su Joomla: Search teachers EN via Invio per nome e id, Clear; Publish/Unpublish multipli da selezione tastiera, ID decrescente, 5+1 senza duplicati tra pagine, filtro Trashed e Restore ritornano al medesimo profilo Unpublished; nativo Versions ripristina la biografia. Ruolo amministratore e viewport desktop, non le altre liste."
+    },
+    {
+      "id": "QA-20261220-AUT01-TOOLBAR-RECOVERY-FULL",
+      "requirement_ids": [
+        "AUT-01"
+      ],
+      "title": "AUT-01: accettazione cumulativa e ricollaudo della toolbar",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "1.0.4",
+        "artifact_url": null,
+        "pr": 2151,
+        "commit": "2005e7653e46e6d10703952b3fa32e2ed9e7ff13"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_AUT01_TOOLBAR_ACCEPTANCE.md#esito-integrale-aut-01",
+      "evidence_note": "Riconcilia prova integrale precedente e ricollaudo #2105 su Joomla 6.2.2, Atum, build di prova 1.0.4. Clic con solo titolo modificato, Invio con solo corpo TinyMCE, annullamento preserva input, conferma apre regole e lascia la coppia persistita originaria; editor pulito senza dialogo. Torna al corso, Aggiungi modulo e Anteprima confermano con input modificato. Accettazione core AUT-01 soltanto."
     }
   ]
 }

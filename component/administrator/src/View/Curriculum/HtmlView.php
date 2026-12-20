@@ -598,9 +598,12 @@ final class HtmlView extends BaseHtmlView
                 'fields&context=com_jlms.lesson')), 'COM_JLMS_LESSON_FIELDS_MANAGE', 'list');
         }
         if ($version) {
-            ToolbarHelper::link(Route::link('administrator', 'index.php?option=com_jlms&view=curriculum&id=' .
-                     (int) $course->id . '&version_id=' . (int) $version->id .
-                     '&edit_rules=1#jlms-teaching-rules'), 'COM_JLMS_TEACHING_RULES', 'sliders-h');
+            $this->getDocument()->getToolbar()
+                ->linkButton('teaching-rules', 'COM_JLMS_TEACHING_RULES')
+                ->icon('icon-sliders-h')
+                ->url(Route::link('administrator', 'index.php?option=com_jlms&view=curriculum&id=' .
+                    (int) $course->id . '&version_id=' . (int) $version->id .
+                    '&edit_rules=1#jlms-teaching-rules'));
             ToolbarHelper::link(
                 Route::link('administrator', ('index.php?option=com_jlms&view=' .
                 'coursepreview&id=') . (int) $course->id . '&version_id=' . (int) $version->id),

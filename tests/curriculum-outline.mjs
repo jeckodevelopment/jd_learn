@@ -116,15 +116,18 @@ console.log(JSON.stringify({curriculum_outline_checks:checks,status:'passed'}));
  equal(unload(),false);equal(unload(),true);
  equal(click('/lesson/2'),false);listeners.pointerdown();equal(unload(),true);
  // The native toolbar sits outside root. Mouse and keyboard clicks use the same guard.
- const toolbar = (scope) => {
-  const href='/administrator/index.php?option=com_jlms&task=course.edit&id=5';
+ const toolbar = (inToolbar, href) => {
   const link={href:'https://test.invalid'+href,target:'',hasAttribute:()=>false,getAttribute:()=>href};
-  const event={button:0,target:{closest:x=>x==='#toolbar-back-to-course'?scope:link},
+  const event={button:0,target:{closest:x=>x==='a[href]'||(x==='#toolbar a[href]'&&inToolbar)?link:null},
    defaultPrevented:false,preventDefault(){this.defaultPrevented=true;}};
   listeners.click(event);return event.defaultPrevented;
  };
- allow=false; equal(toolbar(false),false);
- equal(toolbar(true),true); equal(title.value,'Dirty');
- allow=true; equal(toolbar(true),false); equal(unload(),false);
- console.log(JSON.stringify({unsaved_editor_checks:40,status:'passed'}));
+ const exit='/administrator/index.php?option=com_jlms&task=course.edit&id=5';
+ const rules='/administrator/index.php?option=com_jlms&view=curriculum&id=5&edit_rules=1#jlms-teaching-rules';
+ allow=false; equal(toolbar(false,exit),false);
+ equal(toolbar(true,exit),true); equal(title.value,'Dirty');
+ equal(toolbar(true,rules),true); equal(title.value,'Dirty');
+ allow=true; equal(toolbar(true,rules),false); equal(unload(),false);
+ title.value='Original';allow=false;equal(toolbar(true,rules),false);
+ console.log(JSON.stringify({unsaved_editor_checks:43,status:'passed'}));
 }
