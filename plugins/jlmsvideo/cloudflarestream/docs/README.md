@@ -55,3 +55,7 @@ I grant sono verificati rispetto al provider richiesto e alla revisione della so
 ## Confine API SECDEV-05
 
 Il confine API accetta soltanto l'identificativo video canonico di 32 caratteri esadecimali minuscoli. Gli URL riconosciuti in authoring vengono normalizzati prima del salvataggio; un riferimento non canonico in un oggetto runtime viene rifiutato prima di risolvere credenziali o effettuare richieste. Nessun ripiego pubblico.
+
+### Compatibilità Cloudflare Stream su hosting
+
+Cloudflare Stream: JD Learn accetta la scadenza restituita come stringa decimale canonica solo se la conversione in secondi è esatta e il valore rispetta la finestra autorizzata. L’iframe invia solo l’origine HTTPS del sito, non il percorso o la query della lezione, così la lista di origini Cloudflare resta applicabile. URL firmati, vincoli didattici e download disabilitato restano invariati.

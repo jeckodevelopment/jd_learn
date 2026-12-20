@@ -353,6 +353,28 @@ streamDenied(
     "COM_JLMS_VIDEO_CONFLICT",
 );
 $now += 41000;
+// Verify normal server-side renewal denial after a native Joomla entitlement is removed.
+$remoteCallsBeforeRevocationCheck = count($remote->calls);
+\Joomla\CMS\User\UserHelper::removeUserFromGroup((int) $student->id, $group);
+try {
+    $service->renew($student, "en-GB", $enrollment, $lesson, $session, $revision, true);
+    throw new \LogicException("Expected access denial following native Joomla group removal");
+} catch (\RuntimeException $denied) {
+    streamExpect(
+        $denied->getCode() === 403 && $denied->getMessage() === "COM_JLMS_LEARNING_DENIED",
+        "ISC-07: denied by native entitlement after revocation",
+    );
+}
+streamExpect(
+    count($remote->calls) === $remoteCallsBeforeRevocationCheck,
+    "ISC-07: no provider request or new grant after revocation",
+);
+\Joomla\CMS\User\UserHelper::addUserToGroup((int) $student->id, $group);
+$restoredCoverage = (int) $db->setQuery(
+    "SELECT covered_ms FROM #__jlms_lesson_progress WHERE enrollment_id=" . $enrollment . " AND lesson_id=" . $lesson,
+)->loadResult();
+streamExpect($restoredCoverage === 4000, "ISC-07: progress retained after native Joomla group restore");
+echo json_encode(["ISC-07" => "renewal denied 403 before remote, checkpoint preserved 4000 ms"]) . PHP_EOL;
 $remote->callback = static function (string $method) use ($student, $group): void {
     if ($method === "POST") {
         \Joomla\CMS\User\UserHelper::removeUserFromGroup((int) $student->id, $group);

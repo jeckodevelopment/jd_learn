@@ -215,16 +215,25 @@ final class Provider extends AbstractFoundationProvider
         }
         $header = self::decode($parts[1]);
         $claims = self::decode($parts[2]);
+        $tokenExpiry = $claims['exp'] ?? null;
+        // The fixed Cloudflare API can serialize epoch seconds as a decimal string.
+        // Accept only an exact, positive integer representation without overflow.
+        if (is_string($tokenExpiry) && preg_match('/\A[1-9][0-9]*\z/D', $tokenExpiry)) {
+            $parsed = (int) $tokenExpiry;
+            if ((string) $parsed === $tokenExpiry) {
+                $tokenExpiry = $parsed;
+            }
+        }
         if (
             ($header['alg'] ?? '') !== 'RS256' || ($claims['sub'] ?? '') !== $source->
-                reference || !is_int($claims['exp'] ?? null)
-            || $claims['exp'] > $expiry || $claims['exp'] <= $now + 5 || (array_key_exists('downloadable', $claims)
+                reference || !is_int($tokenExpiry)
+            || $tokenExpiry > $expiry || $tokenExpiry <= $now + 5 || (array_key_exists('downloadable', $claims)
                     && $claims['downloadable'] !== false)
         ) {
             throw new \RuntimeException('COM_JLMS_VIDEO_PROVIDER_UNAVAILABLE', 503);
         }
         // Tokens are trusted only as responses from the fixed, TLS-verified Cloudflare API, never client JWT input.
-        $expiry = $claims['exp'];
+        $expiry = $tokenExpiry;
         $options = ['domain' => $c['playback_domain'], 'token' => $token, 'autoplay' => false,
             'renew_after_seconds' => max(1, $expiry - $now - min($c['renew'], intdiv($expiry - $now, 2)))];
         return new PlaybackDescriptor(

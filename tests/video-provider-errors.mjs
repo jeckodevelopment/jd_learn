@@ -49,6 +49,7 @@ await assert.rejects(cloudflare.create(container,descriptor,()=>{},new AbortCont
   error => error.message === 'cloudflare_sdk');
 const streamPlayer = await cloudflare.create(container,descriptor,()=>{},new AbortController().signal);
 assert.equal(scriptAttempts,2,'a second attempt loads a fresh SDK script');
+assert.equal(streamFrame.referrerPolicy, 'strict-origin', 'Stream sees the embedding origin but not the lesson URL');
 assert.equal((await streamPlayer.sample()).duration_ms,10000);
 streamPlayer.destroy();
 
