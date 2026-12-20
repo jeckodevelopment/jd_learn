@@ -1,3 +1,5 @@
+**HTML5 locale.** Il componente ricava la durata dai metadati MP4 in PHP. Lo storage gestito cifra i blocchi e li consegna tramite il controller autorizzato. Le radici esterne già configurate restano supportate.
+
 **SECDEV-06:** il campo nativo Stream accetta solo il riferimento `env:JLMS_SECRET_NOME` o vuoto; rifiuta input letterali e nomi arbitrari prima della persistenza. La credenziale è risolta a ogni richiesta, senza cache; eventuali token erroneamente salvati in passato richiedono sostituzione, rotazione e riesame di copie/log. Il token playback temporaneo resta distinto dalla credenziale amministrativa.
 
 Il salvataggio del plugin Cloudflare Stream con un riferimento non valido torna all’editor nativo e mantiene le impostazioni precedenti, senza memorizzare il valore rifiutato.
