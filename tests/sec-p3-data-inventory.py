@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "component/administrator/sql/install.mysql.utf8mb4.sql"
 INVENTORY = ROOT / "docs/SEC_P3_DATA_INVENTORY_1.0.0.json"
 FIELDS = ("processing", "disposition", "retention", "accountable", "privacy_export")
-GROUPS = {"editorial", "learner", "certificate", "asynchronous", "email"}
+GROUPS = {"editorial", "learner", "certificate", "asynchronous", "email", "configuration"}
 
 
 def validate(ddl: str, inventory: dict) -> None:

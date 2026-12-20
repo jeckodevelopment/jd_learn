@@ -856,3 +856,10 @@ CREATE TABLE IF NOT EXISTS `#__jlms_mail_unsubscribe_tokens` (
 ALTER TABLE `#__jlms_certificate_audit` ADD CONSTRAINT `#__jlms_fk_certificate_audit_certificate` FOREIGN KEY (`certificate_id`) REFERENCES `#__jlms_certificates` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
 ALTER TABLE `#__jlms_certificate_audit` ADD CONSTRAINT `#__jlms_fk_certificate_audit_document` FOREIGN KEY (`document_id`) REFERENCES `#__jlms_certificate_documents` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
 ALTER TABLE `#__jlms_mail_unsubscribe_tokens` ADD CONSTRAINT `#__jlms_fk_mail_unsubscribe_consent` FOREIGN KEY (`user_id`) REFERENCES `#__jlms_mail_consents` (`user_id`) ON DELETE CASCADE ON UPDATE RESTRICT;
+
+CREATE TABLE IF NOT EXISTS `#__jlms_cloudflare_credential` (
+  `id` tinyint unsigned NOT NULL,
+  `account_id` char(32) NOT NULL,
+  `payload` text NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;

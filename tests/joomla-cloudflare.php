@@ -529,3 +529,37 @@ foreach (['ci-disposable-literal-value', 'env:PATH', ['env:PATH']] as $invalid) 
     }
 }
 echo "SECDEV-06 native Joomla configuration form rejects literal secrets before persistence\n";
+
+$account = $config['account_id'];
+// This fixture verifies the installed library/database, not the live Cloudflare service.
+$siteSecret = (string) Factory::getConfig()->get('secret', '');
+$credentialStore = new \Jlms\Contracts\Security\CloudflareCredentialStore($db, $siteSecret);
+$first = 'ci-disposable-stream-synthetic-first';
+$second = 'ci-disposable-stream-synthetic-second';
+streamExpect($credentialStore->available(), 'Stream backend uses standard OpenSSL without custom PHP settings');
+try {
+    $credentialStore->replace($account, $first);
+    $payload = $db->setQuery('SELECT payload FROM #__jlms_cloudflare_credential WHERE id = 1')->loadResult();
+    streamExpect(
+        is_string($payload) && !str_contains($payload, $first) && $credentialStore->has($account),
+        'Stored credential is not plaintext and can be detected without resolving'
+    );
+    streamExpect($credentialStore->resolve($account) === $first, 'Installed store resolves without getenv');
+    streamDenied(fn () => $credentialStore->resolve(str_repeat('f', 32)), 'COM_JLMS_VIDEO_CONFIGURATION');
+    $migrated = new \Jlms\Contracts\Security\CloudflareCredentialStore($db, str_repeat('z', 32));
+    streamDenied(fn () => $migrated->resolve($account), 'COM_JLMS_VIDEO_CONFIGURATION');
+    $credentialStore->replace($account, $second);
+    streamExpect($credentialStore->resolve($account) === $second, 'Rotation replaces the installed credential');
+    try {
+        $credentialStore->replace($account, 'bad token');
+        throw new \LogicException('Invalid token reached persistence');
+    } catch (\InvalidArgumentException $error) {
+        streamExpect($error->getMessage() === 'COM_JLMS_CF_CREDENTIAL_INVALID', 'Invalid token rejected');
+    }
+    streamExpect($credentialStore->resolve($account) === $second, 'Invalid replacement preserves old token');
+} finally {
+    $credentialStore->remove();
+}
+streamExpect(!$credentialStore->has($account), 'Removal clears local credential');
+streamDenied(fn () => $credentialStore->resolve($account), 'COM_JLMS_VIDEO_CONFIGURATION');
+echo "Stream backend credential storage and rotation passed on installed Joomla\n";

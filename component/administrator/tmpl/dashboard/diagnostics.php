@@ -3,8 +3,12 @@
 declare(strict_types=1);
 
 \defined('_JEXEC') or die;
+use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
 use Jlms\Component\Jlms\Administrator\Infrastructure\SchedulerHealth;
+
+$replaceStreamCredentialUrl = Route::_('index.php?option=com_jlms&task=cloudflarecredential.replace');
 $retentionBlockKeys = [
     'PLG_PRIVACY_JDLEARN_BLOCK_DOCUMENTS' => 'COM_JLMS_RETENTION_BLOCK_DOCUMENTS',
     'PLG_PRIVACY_JDLEARN_BLOCK_JOBS' => 'COM_JLMS_RETENTION_BLOCK_JOBS',
@@ -127,6 +131,46 @@ $certificateBulkStatusKeys = [
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
+        </div>
+    </section>
+    <?php endif; ?>
+
+    <?php if ($this->canManageCloudflareCredential) : ?>
+    <section class="card mb-3" aria-labelledby="jlms-cf-credentials">
+        <h2 class="card-header h5 mb-0" id="jlms-cf-credentials">
+            <?= $this->escape(Text::_('COM_JLMS_CF_CREDENTIAL_TITLE')) ?>
+        </h2>
+        <div class="card-body">
+            <p><?= $this->escape(Text::_('COM_JLMS_CF_CREDENTIAL_HELP')) ?></p>
+            <?php if ($this->cloudflareCredentialUsesEnvironment) : ?>
+                <p><?= $this->escape(Text::_('COM_JLMS_CF_CREDENTIAL_ENV_ACTIVE')) ?></p>
+            <?php endif; ?>
+            <?php if (!$this->cloudflareCredentialAvailable) : ?>
+                <p><?= $this->escape(Text::_('COM_JLMS_CF_CREDENTIAL_UNAVAILABLE')) ?></p>
+            <?php elseif (!$this->cloudflareCredentialHasAccount) : ?>
+                <p><?= $this->escape(Text::_('COM_JLMS_CF_CREDENTIAL_ACCOUNT_REQUIRED')) ?></p>
+            <?php else : ?>
+                <?php if ($this->cloudflareCredentialStored) : ?>
+                    <p><?= $this->escape(Text::_('COM_JLMS_CF_CREDENTIAL_STORED_UNVERIFIED')) ?></p>
+                <?php endif; ?>
+                <form method="post" class="mb-3" action="<?= $replaceStreamCredentialUrl ?>">
+                    <label class="form-label" for="jlms-cf-api-token">
+                        <?= $this->escape(Text::_('COM_JLMS_CF_CREDENTIAL_TOKEN')) ?>
+                    </label>
+                    <input class="form-control mb-2" id="jlms-cf-api-token" name="cloudflare_api_token"
+                        type="password" autocomplete="new-password" spellcheck="false" maxlength="4096" required>
+                    <button class="btn btn-primary" type="submit">
+                        <?= $this->escape(Text::_('COM_JLMS_CF_CREDENTIAL_SAVE')) ?>
+                    </button>
+                    <?= HTMLHelper::_('form.token') ?>
+                </form>
+            <?php endif; ?>
+            <form method="post" action="<?= Route::_('index.php?option=com_jlms&task=cloudflarecredential.remove') ?>">
+                <button class="btn btn-outline-danger" type="submit">
+                    <?= $this->escape(Text::_('COM_JLMS_CF_CREDENTIAL_REMOVE')) ?>
+                </button>
+                <?= HTMLHelper::_('form.token') ?>
+            </form>
         </div>
     </section>
     <?php endif; ?>

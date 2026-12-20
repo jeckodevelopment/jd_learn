@@ -54,6 +54,7 @@ POST = {
         "courseannouncement": "notify",
         "enrollmentmigration": "apply",
         "categoryreassignment": "reassign",
+        "cloudflarecredential": "replace remove",
         "module": "save delete reorder duplicate",
     },
 }
@@ -123,6 +124,7 @@ FAMILIES = {
         "courseannouncement": "tests/joomla-smoke.php",
         "enrollmentmigration": "tests/joomla-enrollment-migration.php",
         "categoryreassignment": "tests/joomla-categories.php",
+        "cloudflarecredential": "tests/joomla-cloudflare.php",
         "module": "tests/curriculum-builder-http.py",
     },
 }

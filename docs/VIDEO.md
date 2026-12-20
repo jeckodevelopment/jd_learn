@@ -1,4 +1,4 @@
-**SECDEV-06:** il campo nativo Stream accetta solo il riferimento `env:JLMS_SECRET_NOME` o vuoto; rifiuta input letterali e nomi arbitrari prima della persistenza. La credenziale è risolta a ogni richiesta, senza cache; eventuali token erroneamente salvati in passato richiedono sostituzione, rotazione e riesame di copie/log. Il token playback temporaneo resta distinto dalla credenziale amministrativa.
+**SECDEV-06:** su hosting condiviso il super utente salva, sostituisce e rimuove il token Cloudflare da JD Learn → Diagnostica. Il valore resta cifrato nel database e non viene mostrato o incluso negli export di JD Learn. Il riferimento server `env:JLMS_SECRET_NOME` è facoltativo e ha precedenza se impostato; il campo nativo del plugin non accetta token letterali. Il token playback temporaneo resta distinto dalla credenziale amministrativa. Vedere [Cloudflare Stream](CLOUDFLARE_STREAM.md) per rotazione e protezione dei backup.
 
 Nel gestore plugin Joomla un riferimento Cloudflare non valido riporta all’editor con un messaggio tradotto; resta attiva la configurazione precedente.
 

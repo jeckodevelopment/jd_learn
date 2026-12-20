@@ -1,4 +1,6 @@
-**Versione sorgente corrente: 0.74.69-dev.**
+**Versione sorgente corrente: 0.74.70-dev.**
+
+**Cloudflare Stream:** configurazione backend del token per hosting condivisi senza modifiche PHP; conservato il riferimento ambiente facoltativo. Il collaudo con account e video privato reali resta separato.
 
 **ISC-01/02 — Iscrizioni singole:** la scheda conserva lo stato della richiesta pendente in tutte le modalità; il pannello delle iscrizioni annullate mostra stato e storico in sola lettura. Regole di ammissione, transizioni e accettazione Joomla invariate.
 
@@ -952,7 +954,7 @@ Seguire l’ordine e i confini già approvati in [NEXT_STEPS.md](NEXT_STEPS.md),
 
 La specifica funzionale **1.5** conserva la propria baseline storica di 210 requisiti. Il registro operativo **canonico** è [REQUIREMENTS_STATUS.csv](REQUIREMENTS_STATUS.csv): contiene **244 righe** dopo l'inclusione degli addenda approvati CERT-01–08, MAIL-01–11, DOC-01–10 e SEC-P1–SEC-P5. La fotografia di riconciliazione del 14 novembre 2026 registra 197 requisiti parziali, 17 completati a livello implementativo e 30 non iniziati; 242 senza accettazione Joomla e 2 parziali, **nessuna accettazione integrale**. Il [riepilogo verificabile](REQUIREMENTS_RECONCILIATION.json) e la [guida al registro](REQUIREMENTS_STATUS_GUIDE.md) prevalgono sulle fotografie storiche nel resto della documentazione. La stima pesata per macroaree rimane **78,67% (~79%)**: l'aggiunta di righe alla matrice non attribuisce automaticamente nuova copertura, CI o accettazione.
 
-Schema attuale: **47 tabelle / 66 FK**; la configurazione dei costituenti e la versione effettiva sono verificabili nel manifest del package e nel registro evidenze. Questi conteggi descrivono l'architettura, non l'avanzamento.
+Schema attuale: **48 tabelle / 66 FK**; la configurazione dei costituenti e la versione effettiva sono verificabili nel manifest del package e nel registro evidenze. Questi conteggi descrivono l'architettura, non l'avanzamento.
 
 Questo documento è il riepilogo corrente. [Roadmap](ROADMAP_TO_STABLE.md), [problemi specifici](IMPLEMENTATION_GAPS.md) e [guide](../README.md#usare-e-configurare-jd-learn) approfondiscono i rispettivi temi; [cronologia](IMPLEMENTATION_HISTORY.md) e [changelog](../CHANGELOG.md) conservano gli incrementi passati.
 

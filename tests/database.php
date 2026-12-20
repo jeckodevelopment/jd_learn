@@ -29,8 +29,12 @@ foreach (explode(';', $sql) as $query) {
 }
 $tables = $db->query(("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() "
         . "AND TABLE_NAME LIKE 'ci_jlms_%'"))->fetchColumn();
-if ((int) $tables !== 47) {
+if ((int) $tables !== 48) {
     throw new \RuntimeException('Schema table count mismatch');
+}
+$credentialFields = $db->query('SHOW COLUMNS FROM `ci_jlms_cloudflare_credential`')->fetchAll(\PDO::FETCH_COLUMN);
+if ($credentialFields !== ['id', 'account_id', 'payload']) {
+    throw new \RuntimeException('Cloudflare credential store schema mismatch');
 }
 $mailKeys = $db->query("SHOW INDEX FROM `ci_jlms_mail_queue` WHERE Key_name='uq_event_key'")->fetchAll();
 if (count($mailKeys) !== 1 || (int) $mailKeys[0]['Non_unique'] !== 0) {

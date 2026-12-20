@@ -116,8 +116,11 @@ final class ConfigurationDiagnostics
      * @return list<array{kind:string,labelKey:string,severity:string,stateKey:string,guidanceKey:string,
      *     tokenLifetimeSeconds?:int,renewBeforeSeconds?:int}>
      */
-    public static function cloudflareStream(array $params, bool $pluginEnabled = true): array
-    {
+    public static function cloudflareStream(
+        array $params,
+        bool $pluginEnabled = true,
+        bool $storedCredential = false
+    ): array {
         $checks = [];
         $add = static function (
             string $label,
@@ -160,13 +163,14 @@ final class ConfigurationDiagnostics
 
         $reference = is_string($params['api_token_ref'] ?? null) ? $params['api_token_ref'] : '';
         $referenceValid = preg_match('/\\Aenv:JLMS_SECRET_[A-Z0-9_]{1,80}\\z/D', $reference) === 1;
+        $storedActive = ($params['api_token_ref'] ?? '') === '' && $storedCredential;
         $add(
             'COM_JLMS_CF_SECRET_LABEL',
-            $referenceValid ? 'COM_JLMS_CF_SECRET_UNVERIFIED' : 'COM_JLMS_CF_SETTINGS_INVALID',
-            $referenceValid ? 'warning' : 'error',
-            $referenceValid
-                ? 'COM_JLMS_CF_SECRET_GUIDANCE_UNVERIFIED'
-                : 'COM_JLMS_CF_SECRET_GUIDANCE_INVALID'
+            $storedActive ? 'COM_JLMS_CF_CREDENTIAL_STORED_UNVERIFIED'
+                : ($referenceValid ? 'COM_JLMS_CF_SECRET_UNVERIFIED' : 'COM_JLMS_CF_SETTINGS_INVALID'),
+            $storedActive || $referenceValid ? 'warning' : 'error',
+            $storedActive ? 'COM_JLMS_CF_CREDENTIAL_STORED_GUIDANCE'
+                : ($referenceValid ? 'COM_JLMS_CF_SECRET_GUIDANCE_UNVERIFIED' : 'COM_JLMS_CF_SECRET_GUIDANCE_INVALID')
         );
 
         $ttl = filter_var($params['token_ttl_seconds'] ?? 900, FILTER_VALIDATE_INT);

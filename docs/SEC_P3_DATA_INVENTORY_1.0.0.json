@@ -426,6 +426,15 @@
       "retention": "Distinguere consenso attivo, code pendenti, log terminali e backup",
       "accountable": "Titolare del sito; amministratore comunicazioni",
       "privacy_export": "Subject token lifecycle timestamps only; token hash never exported"
+    },
+    {
+      "table": "#__jlms_cloudflare_credential",
+      "group": "configuration",
+      "processing": "Una credenziale di integrazione a livello sito associata all’account Cloudflare; valore cifrato, nessuna attribuzione a soggetti didattici.",
+      "disposition": "Rimozione esplicita da Diagnostica e revoca in Cloudflare quando il token non serve più. Proteggere le copie coerenti di dati e configurazione Joomla.",
+      "retention": "Solo per la durata della configurazione operativa; eliminare prima di disinstallare o dismettere il provider.",
+      "accountable": "Super utente Joomla e titolare del sito.",
+      "privacy_export": "Credenziale tecnica esclusa dall’esportazione personale e dagli export JD Learn; considerare separatamente i backup completi."
     }
   ]
 }

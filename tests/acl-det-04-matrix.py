@@ -98,6 +98,13 @@ POLICIES = {
         "component/site/src/Controller/CertificateController.php; component/administrator/src/Application/CertificateService.php",
         "tests/joomla-smoke.php; tests/joomla-dashboard.php",
     ),
+    ("administrator", "CloudflarecredentialController.php"): policy(
+        "core.manage sul componente + core.admin globale",
+        "unica credenziale del sito; account Stream configurato nel plugin",
+        "identità rivalidata; task allowlist; POST + token Joomla; nessuna lettura della credenziale a schermo",
+        "component/administrator/src/Controller/CloudflarecredentialController.php; libraries/jlms/src/Security/CloudflareCredentialStore.php",
+        "tests/joomla-cloudflare.php; tests/http-smoke.py",
+    ),
     ("administrator", "QuizController.php"): policy(
         "core.manage + jlms.quiz.manage + core.edit/core.delete secondo operazione",
         "com_jlms.course.<id> e com_jlms.question.<id>",

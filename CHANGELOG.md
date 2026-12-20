@@ -1,3 +1,7 @@
+## 0.74.70-dev — Cloudflare Stream su hosting condiviso
+
+- Credenziale Stream configurabile, sostituibile e rimovibile da JD Learn → Diagnostica anche senza configurare PHP. Il riferimento server resta facoltativo.
+
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
 - Il trasferimento dei riferimenti di categoria spiega come risolvere un alias duplicato nella stessa lingua e torna alla verifica senza spostare alcun elemento (#1993).
