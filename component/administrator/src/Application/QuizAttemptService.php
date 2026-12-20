@@ -206,6 +206,16 @@ final class QuizAttemptService
         return $end;
     }
 
+    /** Project the frozen boundary separately from the grade and timer lifecycle. */
+    public static function untimedWindowCloseAt(object $attempt): ?int
+    {
+        if ($attempt->status !== 'open' || $attempt->deadline_at !== null) {
+            return null;
+        }
+        $rules = json_decode($attempt->rules_snapshot_json, true, 16, JSON_THROW_ON_ERROR);
+        return isset($rules['window_close_at']) ? (int) $rules['window_close_at'] : null;
+    }
+
     /** An untimed attempt has no frozen deadline that can justify temporal grace. */
     private function assertOpenAttemptWindow(
         User $identity,
@@ -213,16 +223,16 @@ final class QuizAttemptService
         object $attempt,
         object $enrollment,
         object $lesson,
-        int $now
+        int $now,
+        bool $readOnly = false
     ): void {
         if ($attempt->status === 'open' && $attempt->deadline_at === null) {
             $this->learning->quizContext($identity, $language, (int)$enrollment->id, (int)$lesson->id);
             // Promotion feeds new-attempt feasibility, but a later edit must not close an open attempt.
             $this->assertQuizStartWindow($enrollment, $lesson, $now, 0, includePromotionEnd: false);
-            $rules = json_decode($attempt->rules_snapshot_json, true, 16, JSON_THROW_ON_ERROR);
-            $originalClose = $rules['window_close_at'] ?? null;
-            if ($originalClose !== null && $originalClose <= $now) {
-                throw new \RuntimeException('COM_JLMS_LEARNING_WINDOW', 403);
+            $originalClose = self::untimedWindowCloseAt($attempt);
+            if (!$readOnly && $originalClose !== null && $originalClose <= $now) {
+                throw new \RuntimeException('COM_JLMS_QUIZ_CLOSED', 409);
             }
         }
     }
@@ -672,7 +682,7 @@ final class QuizAttemptService
                 $a = $id ? $this->attempt($id, $enrollment, $quizId) : null;
             }
             if ($a) {
-                $this->assertOpenAttemptWindow($identity, $language, $a, $e, $l, ($this->clock)());
+                $this->assertOpenAttemptWindow($identity, $language, $a, $e, $l, ($this->clock)(), readOnly: true);
             }
             $state = $this->dto($a, $e, $l, $quiz, $identity, $language, !$compact);
             if ($forPage) {
@@ -764,7 +774,9 @@ final class QuizAttemptService
             'course_completed' => $e->completed_at !== null,'course_percent' => (int)$e->required_total ? min($e
                 ->completed_at ? 100 : 99, (int)floor(100 * (int)$e->completed_total / (int)$e->required_total)) : 0];
         if ($a) {
-            $closed = $a->status !== 'open';
+            $untimedClose = self::untimedWindowCloseAt($a);
+            $windowBlocked = $untimedClose !== null && $untimedClose <= $now;
+            $closed = $a->status !== 'open' || $windowBlocked;
             $graded = in_array($a->status, ['submitted','expired'], true);
             $feedback = $graded && !$active && ($rules['feedback'] === 'after_submit' ||
                  ($rules['feedback'] === 'pass_or_exhausted' && ($history['passed'] || ($remaining !==
@@ -773,7 +785,8 @@ final class QuizAttemptService
             $dto['attempt'] = [
                 'id' => (int)$a->id,
                 'number' => (int)$a->attempt_no,
-                'state' => $a->status,
+                'state' => $windowBlocked ? 'window_closed' : $a->status,
+                'window_close_at' => $untimedClose,
                 'revision' => (int)$a->revision,
                 'deadline' => self::timestamp($a->deadline_at),'started_at' => self::timestamp($a->started_at)
                     ,'submitted_at' => self::timestamp($a->submitted_at),
@@ -781,7 +794,7 @@ final class QuizAttemptService
                     counted_for_limit ?? 1),'score_points' => $a->score_points === null ? null :
                      (int)$a->score_points,'max_points' => (int)$a->max_points,'passed' => $a->passed ===
                      null ? null : (bool)$a->passed];
-            foreach (($includeQuestions ? $this->questions((int)$a->id) : []) as $row) {
+            foreach (($includeQuestions && !$windowBlocked ? $this->questions((int)$a->id) : []) as $row) {
                 $public = json_decode($row->public_snapshot_json, true, 16, JSON_THROW_ON_ERROR);
                 $public['id'] = (int)$row->id;
                 $public['max_points'] = (int)$row->max_points;
@@ -813,6 +826,15 @@ final class QuizAttemptService
             ->bind(':enrollment', $enrollment, ParameterType::INTEGER)
                 ->bind(':quiz', $quizId, ParameterType::INTEGER)->order('attempt_no DESC');
         $dto['history'] = $this->db->setQuery($q, 0, 20)->loadAssocList();
+        $activeClose = $active ? self::untimedWindowCloseAt($active) : null;
+        if ($activeClose !== null && $activeClose <= $now) {
+            foreach ($dto['history'] as &$entry) {
+                if ((int) $entry['id'] === (int) $active->id) {
+                    $entry['status'] = 'window_closed';
+                }
+            }
+            unset($entry);
+        }
         $q = $this->db->createQuery()
             ->select('coverage_json')
             ->from('#__jlms_lesson_progress')

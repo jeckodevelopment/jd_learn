@@ -9,6 +9,7 @@ use Joomla\CMS\Uri\Uri;
 $i = $this->item;
 $attempt = $i['attempt'];
 $open = $attempt && $attempt['state'] === 'open';
+$windowBlocked = $attempt && $attempt['state'] === 'window_closed';
 $feedback = !$open && $i['feedback_available'];
 $answered = 0;
 foreach ($i['questions'] as $question) {
@@ -46,13 +47,17 @@ $deadlineSummary = $attempt && $attempt['deadline'] !== null
     ? Text::_('COM_JLMS_QUIZ_EXTEND_DEADLINE') . ': '
         . $this->escape(gmdate('Y-m-d H:i:s', (int)$attempt['deadline'])) . ' UTC'
     : '';
+$attemptWindowSummary = $attempt && ($attempt['window_close_at'] ?? null) !== null
+    ? Text::_('COM_JLMS_QUIZ_SAVED_WINDOW_END') . ': '
+        . $this->escape(gmdate('Y-m-d H:i:s', (int) $attempt['window_close_at'])) . ' UTC'
+    : '';
 $windowEndSummary = '';
 if (!$open && $i['start_window_close_at'] !== null) {
     $windowEndSummary = Text::_('COM_JLMS_QUIZ_WINDOW_END') . ': '
         . $this->escape(gmdate('Y-m-d H:i:s', (int) $i['start_window_close_at'])) . ' UTC';
 }
 $attemptResultSummary = '';
-if ($attempt && !$open) {
+if ($attempt && !$open && !$windowBlocked) {
     $attemptResultKey = $attempt['state'] === 'invalidated'
         ? 'COM_JLMS_QUIZ_CANCELLED'
         : ($attempt['passed'] ? 'COM_JLMS_QUIZ_PASSED' : 'COM_JLMS_QUIZ_FAILED');
@@ -96,8 +101,11 @@ $bestScoreSummary = $i['best']
  <p id="jlms-quiz-warning" role="alert" aria-live="assertive"></p>
  <p id="jlms-quiz-status" role="status" aria-live="polite"></p>
  <p id="jlms-quiz-timer" role="timer" aria-live="off"><?= $deadlineSummary ?></p>
+ <?php if ($attemptWindowSummary !== '') :
+        ?><p><?= $attemptWindowSummary ?></p><?php
+ endif; ?>
  <noscript><p><?= Text::_('COM_JLMS_QUIZ_JS_REQUIRED') ?></p></noscript>
- <?php if ($attempt && !$open) : ?>
+ <?php if ($attempt && !$open && !$windowBlocked) : ?>
  <section id="jlms-quiz-result" class="jlms-card jlms-quiz-result"><h2><?= Text::_('COM_JLMS_QUIZ_RESULT') ?></h2>
 <p data-jlms-state-display="<?= $attempt['state'] === 'invalidated'
     ? 'warning' : ($attempt['passed'] ? 'success' : 'error') ?>">
@@ -205,6 +213,8 @@ echo $this->escape(implode(', ', $correctLabels)); ?></p><?= $q['explanation'] /
         ?><button id="jlms-quiz-start"
     class="btn btn-primary"
     type="button"><?= Text::_('COM_JLMS_QUIZ_START') ?></button>
+ <?php elseif ($windowBlocked) : ?>
+ <p role="status"><?= Text::_('COM_JLMS_QUIZ_ATTEMPT_WINDOW_NOTICE') ?></p>
  <?php elseif (!empty($i['start_window_insufficient'])) : ?>
  <p id="jlms-quiz-window-insufficient"
  role="status"><?= $insufficientWindowSummary ?></p>
@@ -230,6 +240,7 @@ echo $this->escape(implode(', ', $correctLabels)); ?></p><?= $q['explanation'] /
         $entryStatusKey = match ($entry['status']) {
             'open' => 'COM_JLMS_QUIZ_STATUS_OPEN',
             'expired' => 'COM_JLMS_QUIZ_STATUS_EXPIRED',
+            'window_closed' => 'COM_JLMS_QUIZ_STATUS_WINDOW_CLOSED',
             'invalidated' => 'COM_JLMS_QUIZ_CANCELLED',
             default => 'COM_JLMS_QUIZ_STATUS_SUBMITTED',
         };

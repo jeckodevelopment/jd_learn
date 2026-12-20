@@ -180,7 +180,8 @@ final class QuizReviewService
         $quiz = (int)$base['quiz']->id;
         $q = $this->db->createQuery()
             ->select(('id,attempt_no,status,score_points,max_points,passed,counted_for_limit,' .
-                'revision,invalidation_reason,invalidated_by,invalidated_at'))->from('#__jlms_attempts')
+                'revision,invalidation_reason,invalidated_by,invalidated_at,deadline_at,rules_snapshot_json'))
+            ->from('#__jlms_attempts')
             ->where('enrollment_id = :enrollment')
                 ->where('quiz_id = :quiz')
                 ->bind(':enrollment', $enrollment, ParameterType::INTEGER)
@@ -190,9 +191,17 @@ final class QuizReviewService
         }
         $rows = $this->db->setQuery($q, 0, 21)->loadObjectList();
         $base['more_attempts'] = count($rows) > 20;
+        $now = time();
         $base['attempts'] = array_slice($rows, 0, 20);
+        foreach ($base['attempts'] as $row) {
+            $close = QuizAttemptService::untimedWindowCloseAt($row);
+            $row->window_closed = $close !== null && $close <= $now;
+            unset($row->rules_snapshot_json);
+        }
         if ($attempt) {
             $a = $this->attempt($attempt, $enrollment, $quiz);
+            $close = QuizAttemptService::untimedWindowCloseAt($a);
+            $a->window_closed = $close !== null && $close <= $now;
             $base['selected'] = $a;
             if ($a->status !== 'invalidated') {
                 [$base['impact']] = $this->plan($base['enrollment'], $base['quiz'], $a, $refund);
