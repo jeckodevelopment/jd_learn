@@ -117,4 +117,3 @@ Il componente normalizza gli URL Cloudflare Stream riconosciuti durante l'author
 L’apertura di una lezione video non mostra conferme di avvio quando la richiesta riesce. Gli errori rimangono visibili; la regola di completamento della lezione non cambia.
 
 Con Vimeo il rifiuto della funzione opzionale di velocità, identificato dal metodo `setPlaybackRate` nell’evento SDK, non è un errore di riproduzione. Restano distinti gli errori del player e le restrizioni di accesso. Verifica su fixture; non equivale a collaudo con Vimeo reale.
-

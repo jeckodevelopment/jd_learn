@@ -649,4 +649,3 @@ final class ConfigurationDiagnostics
         };
     }
 }
-
