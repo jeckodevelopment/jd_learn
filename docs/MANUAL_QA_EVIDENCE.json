@@ -26180,6 +26180,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_NOT01_OPERATIONAL_DELIVERY.md#collaudo-parziale-not-01",
       "evidence_note": "Conferma iscrizione precedente, sospensione e riattivazione, promemoria da edizione in scadenza senza duplicato, completamento da testo, ricezione richiesta, approvazione, rifiuto, completamento da quiz e attestato disponibile verificati in Roundcube. Il rifiuto non contiene il marcatore privato. Pianificazione lasciata disabilitata; nessuna prova SMTP negativa o di fallback di lingua. PDF di attestato scaricato con il discente autenticato."
+    },
+    {
+      "id": "QA-20261220-PRI02-EXPORT-RESTORE-FULL",
+      "requirement_ids": [
+        "PRI-02"
+      ],
+      "title": "PRI-02: esportazione Joomla Privacy e ripristino isolato",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50633110120/artifacts/17369365996",
+        "pr": 2166,
+        "commit": "0f96d9a9572369438bb675917d0b0476182b16ce"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_PRI02_EXPORT_RESTORE.md",
+      "evidence_note": "Su Joomla 6.2.2 la richiesta Export è stata creata da backend, confermata dal discente con il token ricevuto via email e scaricata come XML; verificati domini JD Learn e assenza dell’identità dell’altro account. Evidenza nativa precedente a due soggetti per export e rimozione. In laboratorio backup a freddo, ripristino isolato e riapplicazione della richiesta confermata hanno dissociato identità e risposta, senza alterare risultato, altro discente o attestato; ripetizione idempotente."
     }
   ]
 }
