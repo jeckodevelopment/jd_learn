@@ -29,9 +29,10 @@ $base = 'index.php?option=com_jlms&view=quizreview&id=' . (int)$i['course_id'] .
            </tr></thead><tbody>
         <?php foreach ($i['attempts'] as $a) :
             ?><tr><td><a href="<?= Route::_($enr . '&attempt_id=' . (int)$a->id) ?>">#<?= (int)$a
-                ->attempt_no ?></a></td><td><?= Text::_(match ($a->status) {
+                ->attempt_no ?></a></td><td><?= Text::_(match ($a->window_closed ? 'window_closed' : $a->status) {
             'open'=>'COM_JLMS_QUIZ_STATUS_OPEN','submitted'=>'COM_JLMS_QUIZ_STATUS_SUBMITTED',
-                'expired'=>'COM_JLMS_QUIZ_STATUS_EXPIRED',default=>'COM_JLMS_QUIZ_CANCELLED'
+                'expired'=>'COM_JLMS_QUIZ_STATUS_EXPIRED',
+                'window_closed'=>'COM_JLMS_QUIZ_STATUS_WINDOW_CLOSED',default=>'COM_JLMS_QUIZ_CANCELLED'
                 }) ?></td>
               <td><?= $a->score_points === null ? '—' : (int)$a->score_points ?>/<?= (int)$a->max_points ?></td>
               <td><?= Text::_((int)$a->counted_for_limit ? 'JYES' : 'JNO') ?></td></tr><?php
@@ -42,7 +43,7 @@ $base = 'index.php?option=com_jlms&view=quizreview&id=' . (int)$i['course_id'] .
         endif; ?>
         <?php if ($i['selected']) :
             $a = $i['selected']; ?>
-            <?php if ($a->status === 'open') :
+            <?php if ($a->status === 'open' && empty($a->window_closed)) :
                 ?><p><a id="jlms-quiz-extend-link"
                     href="<?= Route::_('index.php?option=com_jlms&view=quizextend&id=' . (int)$i['course_id']
                         . '&lesson_id=' . (int)$i['lesson_id'] . '&enrollment_id=' . (int)$i['enrollment']->id

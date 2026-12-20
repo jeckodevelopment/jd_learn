@@ -116,6 +116,9 @@ export function initialiseQuiz(options, document = globalThis.document, location
             halted = true; pending = null; submitQueued = false;
             for (const control of form.querySelectorAll('input, button, select, textarea')) control.disabled = true;
         }
+        const frozenClosed = error.status === 409 && error.code === 'COM_JLMS_QUIZ_CLOSED'
+            && Number.isFinite(attempt?.window_close_at) && clockNow() >= attempt.window_close_at;
+        if (frozenClosed) { message('window_closed'); return; }
         const reason = error.status === 403 ? ({COM_JLMS_LEARNING_WINDOW: 'window',
             COM_JLMS_LESSON_CLOSED: 'lesson_closed', COM_JLMS_LESSON_NOT_YET_AVAILABLE: 'lesson_not_yet',
             COM_JLMS_COURSE_DELIVERY_SUSPENDED: 'delivery_suspended'})[error.code] : null;
@@ -154,7 +157,10 @@ export function initialiseQuiz(options, document = globalThis.document, location
             }
             const data = await quizResponse(response);
             const next = data.attempt;
-            if (next.state !== 'open') { reload(); return true; }
+            if (next.state !== 'open') {
+                halted = true; pending = null; submitQueued = false;
+                reload(); return true;
+            }
             if (next.id !== attempt.id || next.revision !== attempt.revision) { const error = new Error('Quiz changed'); error.status = 409; throw error; }
             // No answer values or baseline are replaced by a read. Dirty selections remain in the form.
             applyTiming(data); pollBackoff = 1; return true;
@@ -243,12 +249,19 @@ export function initialiseQuiz(options, document = globalThis.document, location
         if (left !== null) previousLeft = left;
         const deadline = attempt.deadline === null ? '' : new Date(attempt.deadline * 1000).toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
         document.getElementById('jlms-quiz-timer').textContent = left === null ? '' : `${Math.floor(left / 60)}:${String(left % 60).padStart(2,'0')} · ${labels.deadline ?? ''}: ${deadline}`;
-        if (left === 0 && !busy && !pollBusy && clockNow() >= pollAfter) {
+        const frozenClosed = Number.isFinite(attempt.window_close_at) && clockNow() >= attempt.window_close_at;
+        if (frozenClosed) {
+            for (const control of form.querySelectorAll('input, button, select, textarea')) control.disabled = true;
+        }
+        if ((left === 0 || frozenClosed) && !busy && !pollBusy && clockNow() >= pollAfter) {
             // Read the authoritative deadline, sending no new answers at local expiry.
             await sync();
         }
     }, 1000);
-    const autosave = globalThis.setInterval(() => { if (attempt?.state === 'open' && (attempt.deadline === null || clockNow() < attempt.deadline)) save(); }, quizSaveDelay());
+    const autosave = globalThis.setInterval(() => {
+        if (attempt?.state === 'open' && (attempt.deadline === null || clockNow() < attempt.deadline)
+            && (!Number.isFinite(attempt.window_close_at) || clockNow() < attempt.window_close_at)) save();
+    }, quizSaveDelay());
     globalThis.addEventListener('pagehide', () => { clearInterval(tick); clearInterval(autosave); });
 }
 if (globalThis.document && globalThis.Joomla) initialiseQuiz(Joomla.getOptions('com_jlms.quiz'));

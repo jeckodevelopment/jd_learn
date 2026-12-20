@@ -913,10 +913,17 @@ attemptExpect(
     'STA-02 denied untimed mutation preserves revision'
 );
 $now = $originalUntimedEnd;
-$assertCause(
-    fn() => $service->state($student, 'en-GB', $enrollment, $untimed),
-    403,
-    'COM_JLMS_LEARNING_WINDOW'
+$closedUntimed = $service->state($student, 'en-GB', $enrollment, $untimed);
+attemptExpect(
+    $closedUntimed['attempt']['id'] === $untimedId
+    && $closedUntimed['attempt']['state'] === 'window_closed'
+    && $closedUntimed['attempt']['window_close_at'] === $originalUntimedEnd
+    && $closedUntimed['attempt']['revision'] === $untimedRevision
+    && $closedUntimed['attempt']['score_points'] === null
+    && $closedUntimed['attempt']['submitted_at'] === null
+    && $closedUntimed['questions'] === [] && !$closedUntimed['can_start']
+    && $closedUntimed['history'][0]['status'] === 'window_closed',
+    '#2140 frozen boundary is readable without reopening or grading'
 );
 $assertCause(
     fn() => $service->mutate(
@@ -930,8 +937,8 @@ $assertCause(
         '{}',
         true
     ),
-    403,
-    'COM_JLMS_LEARNING_WINDOW'
+    409,
+    'COM_JLMS_QUIZ_CLOSED'
 );
 // STA-02 the original untimed boundary is not extended by subsequent calendar edits.
 // Separate user for timer grace and native scheduler execution; no test mutates a customer's site.
