@@ -15,6 +15,27 @@ if (config && Number.isInteger(Number(config.enrollment)) && Number.isInteger(Nu
   // Manual completion is a native HTML POST followed by a server redirect.
   // Show only "saving" until that navigation confirms the result; a receipt
   // from the separate lesson.begin POST must not falsely report it as saved.
+  const marker = `${config.enrollment}:${config.lesson}`;
+  const history = globalThis.history;
+  const hasPendingCompletion = () => history?.state?.jlmsPendingCompletion === marker;
+  const markPendingCompletion = pending => {
+    try {
+      if (!history) return;
+      const state = { ...history.state };
+      if (pending) state.jlmsPendingCompletion = marker;
+      else delete state.jlmsPendingCompletion;
+      history.replaceState(state, '');
+    } catch { /* Optional browser history enhancement; retain the native form. */ }
+  };
+  // On a fresh classroom render the controller has loaded authoritative progress.
+  // Never use the earlier lesson.begin receipt as proof of the completion POST.
+  const reconciledCompletion = hasPendingCompletion();
+  if (reconciledCompletion) {
+    markPendingCompletion(false);
+    feedback(config.completionRecorded === true
+      ? (config.labels?.completionRecorded || '')
+      : (config.labels?.completionNotRecorded || ''), config.completionRecorded === true ? 'saved' : 'error');
+  }
   let completing = false;
   const form = document.querySelector('#jlms-complete-form');
   if (form) {
@@ -27,10 +48,16 @@ if (config && Number.isInteger(Number(config.enrollment)) && Number.isInteger(Nu
       }
       submitted = true;
       completing = true;
+      markPendingCompletion(true);
       feedback(config.labels?.pending || '', 'saving');
       if (submitButton) submitButton.disabled = true;
-      // On BFCache restoration, re-enable the native form for a fresh submit.
-      globalThis.addEventListener?.('pageshow', () => {
+      // A back/forward-cache restore displays stale HTML. Reload only the
+      // classroom GET before enabling another POST; never retry the mutation.
+      globalThis.addEventListener?.('pageshow', event => {
+        if (event?.persisted && hasPendingCompletion()) {
+          globalThis.location.reload();
+          return;
+        }
         submitted = false;
         completing = false;
         if (submitButton) submitButton.disabled = false;
@@ -87,7 +114,7 @@ if (config && Number.isInteger(Number(config.enrollment)) && Number.isInteger(Nu
       }
     }
   }).catch(() => {
-    if (!completing) feedback(config.labels?.error || '', 'error');
+    if (!completing && !reconciledCompletion) feedback(config.labels?.error || '', 'error');
   });
   globalThis.__jlmsLessonBegin = {
     enrollment: Number(config.enrollment), lesson: Number(config.lesson), settled: beginReceipt
