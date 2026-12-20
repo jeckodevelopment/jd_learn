@@ -26144,6 +26144,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-20_SMTP_DELIVERY.md#accettazione-integrale-mail-06",
       "evidence_note": "Selezione parziale e sospensione già verificate su Joomla il 17/18 dicembre. Su istanza permanente: sospensione e riattivazione escludono/ripristinano l’unico corsista; il corso B non offre il corsista iscritto solo ad A. Anteprima con un destinatario e tag espanso, conferma esplicita e doppio clic: un job, una riga Sent con un tentativo, un recapito verificato in Roundcube."
+    },
+    {
+      "id": "QA-20261220-STU03-CROSS-DEVICE-RETRY-FULL",
+      "requirement_ids": [
+        "STU-03"
+      ],
+      "title": "STU-03: ripresa tra dispositivi e recupero dopo la perdita di rete",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50633110120/artifacts/17369365996",
+        "pr": 2166,
+        "commit": "0f96d9a9572369438bb675917d0b0476182b16ce"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_STU03_CROSS_DEVICE_RETRY.md#accettazione-integrale-stu-03",
+      "evidence_note": "Su Joomla 6.2.2, stesso account sintetico: Safari Mac in pausa a 0:20 e Safari iPhone riparte da 0:20. Prima disconnessione: avviso esplicito, alla riapertura resta 0:20. Nella ripetizione isolata, dopo disconnessione e pausa a 1:28, riconnessione senza ricaricare il Mac; Safari iPhone e Chrome Android riprendono da 1:28. Evidenze precedenti su progressi e conflitti del quiz; idempotenza del batch verificata dalla regressione automatica."
     }
   ]
 }
