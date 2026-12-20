@@ -391,12 +391,11 @@ try {
     );
     $relative = ConfigurationDiagnostics::localVideoPrerequisites('php_bounded', 'relative', $probe, ...$base);
     if (
-        $inactive !== [] || count($missingVideo) !== 2 || $missingVideo[0]['severity'] !== 'error'
+        $inactive !== [] || count($missingVideo) !== 1 || $missingVideo[0]['severity'] !== 'ok'
         || $publicVideo[0]['severity'] !== 'error' || $privateVideo[0]['severity'] !== 'ok'
-        || $privateVideo[1]['severity'] !== 'warning' || $noProbe[1]['severity'] !== 'error'
-        || $relative[0]['severity'] !== 'error'
+        || $noProbe !== $privateVideo || $relative[0]['severity'] !== 'error'
     ) {
-        throw new RuntimeException('SCR-16 local video root/probe readiness incorrectly classified');
+        throw new RuntimeException('Local video storage readiness incorrectly classified');
     }
     foreach ([$missingVideo, $publicVideo, $privateVideo, $noProbe, $relative] as $group) {
         foreach ($group as $check) {

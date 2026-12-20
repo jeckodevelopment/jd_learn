@@ -508,7 +508,7 @@ final class ProtectedMaterialStorage
         return !file_exists($path) || (is_file($path) && @unlink($path));
     }
 
-    public function scan(object $asset): array
+    public function scan(object $asset, ?\Closure $open = null): array
     {
         $config = $this->config();
         if (!(bool) $config->get('material_scan_required', false)) {
@@ -525,7 +525,7 @@ final class ProtectedMaterialStorage
         if (!$stream) {
             return ['status' => 'quarantine', 'scan_json' => '{"engine":"clamd","result":"unavailable"}'];
         }
-        $input = $this->open($asset);
+        $input = $open ? $open() : $this->open($asset);
         stream_set_timeout($stream, 3);
         $deadline = microtime(true) + 8;
         $write = static function ($handle, string $data) use ($deadline): void {

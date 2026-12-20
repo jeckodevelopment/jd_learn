@@ -102,7 +102,7 @@ try:
  upload('unsupported.mp4',unsupported.read_bytes(),expected=422)
  expect(json.loads(command('deny-student-upload'))['student_upload']=='denied','specific author permission is required before binary processing')
  upload('lesson.mp4',source.read_bytes());first=state();asset=first['asset'];old_key=asset['storage_key']
- expect(first['lesson']['duration_ms']==10000 and asset['mime_type']=='video/mp4','real ffprobe detected the duration and media type')
+ expect(first['lesson']['duration_ms']==10000 and asset['mime_type']=='video/mp4','MP4 metadata reader detected the duration and media type')
  expect(asset['status']=='ready' and json.loads(asset['scan_json'])['result']=='not_configured','scanner absence is explicit')
  expect(asset['sha256']==hashlib.sha256(source.read_bytes()).hexdigest(),'stored video hash verified')
  initial_params=json.loads(first['lesson']['params_json'])
@@ -132,30 +132,21 @@ try:
  form_id='jlms-video-upload-'+str(fixture['lesson_id'])
  command('configure',json.dumps({'video_storage_root':'','video_ffprobe_path':''}))
  _,missing,_=admin_page()
- expect(b'existing writable directory outside the public web root' in missing,'private storage prerequisite appears')
- expect(b'Configure an executable ffprobe on the server' in missing,'ffprobe prerequisite appears')
- expect(not any(f['id']==form_id for f in Page(missing.decode()).forms),'missing setup hides the upload form')
- back_url,back,_=upload('blocked.mp4',replacement.read_bytes(),page=ready_page)
- expect('edit_lesson='+str(fixture['lesson_id']) in back_url,'a stale editor returns to the same lesson')
- expect(b'existing writable directory outside the public web root' in back,'setup help is kept after the redirect')
- command('configure',json.dumps({'video_storage_root':fixture['video_root']}))
- _,probe_missing,_=admin_page()
- expect(b'Configure an executable ffprobe on the server' in probe_missing,'probe is checked independently of storage')
- expect(b'existing writable directory outside the public web root' not in probe_missing,'good storage needs no warning')
+ expect(any(f['id']==form_id for f in Page(missing.decode()).forms),'managed storage allows upload without ffprobe')
+ command('configure',json.dumps({'video_storage_root':str(root/'images')}))
  upload('blocked.mp4',replacement.read_bytes(),expected=503,page=ready_page,lesson_context=False)
- expect(state()['lesson']==edited['lesson'],'the failed setup checks do not change the stored video')
- command('configure',json.dumps({'video_ffprobe_path':'/usr/bin/ffprobe'}))
+ expect(state()['lesson']==edited['lesson'],'Invalid MP4 storage never replaces the existing source')
+ command('configure',json.dumps({'video_storage_root':fixture['video_root']}))
  # LES-03/04: bad roots and over-limit replacements leave the existing source intact.
- for bad_root in ['',str(root/'images')]:
-  command('configure',json.dumps({'video_storage_root':bad_root}))
-  upload('blocked.mp4',replacement.read_bytes(),expected=503,page=ready_page,lesson_context=False)
-  expect(state()['lesson']==edited['lesson'],'Invalid MP4 storage never replaces the existing source')
  command('configure',json.dumps({'video_storage_root':fixture['video_root'],'video_max_mib':1}))
  upload('oversized.mp4',b'x'*(1048576+1),expected=413)
  expect(state()['lesson']==edited['lesson'],'MP4 size policy rejects oversized replacements without data loss')
- command('configure',json.dumps({'video_max_mib':250}))
+ command('configure',json.dumps({'video_max_mib':250,'video_storage_root':'','video_ffprobe_path':''}))
  upload('lesson-v2.mp4',replacement.read_bytes());current=state();new_key=current['asset']['storage_key'];movie=replacement.read_bytes()
  expect(new_key!=old_key and (Path(fixture['video_root'])/old_key).read_bytes()==source.read_bytes(),'replacement retains the original immutable blob')
+ managed=root/'media'/'com_jlms'/'private'/'videos'/new_key
+ expect(new_key.endswith('.php') and managed.is_file() and managed.read_bytes()!=movie
+  and managed.read_bytes().startswith(b'<?php'),'managed video is encrypted under the guarded webroot')
  expect(current['lesson']['source_revision']>first['lesson']['source_revision'],'replacement increments the source revision')
  current_params=json.loads(current['lesson']['params_json'])
  expect(current_params['video_threshold_basis_points']==9000 and 'Edited transcript' in current_params['video_transcript'],'replacement preserves edited threshold and transcript')
@@ -276,7 +267,7 @@ try:
  payload|={'sequence':2,'events_json':json.dumps([{'id':2,'type':'play','position_ms':0,'client_ms':1,'rate_milli':1000,'playing':True},{'id':3,'type':'position','position_ms':9000,'client_ms':9001,'rate_milli':1000,'playing':True}])}
  _,body,_=request(student,config['urls']['save'],fields=payload);done=json.loads(body)['data'];expect(done['lesson_completed']and done['course_percent']==100,'HTML5 uses the same server-validated 90 percent completion rule')
  expect(state()['version']['structure_hash']==stamp,'playback never changes frozen teaching content')
- print(json.dumps({'html5_http_checks':checks,'status':'passed','protected_php_streaming':'passed','probe':'real ffprobe','browser_playback':'not exercised'}))
+ print(json.dumps({'html5_http_checks':checks,'status':'passed','protected_php_streaming':'passed','probe':'PHP MP4 metadata','browser_playback':'not exercised'}))
 except Exception:
  log.flush();log.seek(0);print(log.read()[-8000:],file=sys.stderr);raise
 finally:

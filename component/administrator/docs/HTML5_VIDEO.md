@@ -1,6 +1,6 @@
-**LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Le radici MP4 mancanti o pubbliche e gli upload oltre limite devono fallire senza sostituire la sorgente corrente. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
+**LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Le radici MP4 esplicite non valide o pubbliche e gli upload oltre limite devono fallire senza sostituire la sorgente corrente. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
 
-# Video HTML5 locali — incremento 0.8
+# Video HTML5 locali
 
 Il caricamento/sostituzione dell'MP4 mantiene trascrizione, soglia per lezione, alternativa e locandina locale già configurate. La locandina è un'immagine privata dei materiali della stessa lezione, servita mediante il controller inline protetto; viene usata anche dal player HTML5 nativo.
 
@@ -9,18 +9,18 @@ Il provider `plg_jlmsvideo_html5` è incluso nel pacchetto base. Supporta MP4/H.
 ## Configurazione
 
 1. Installare il pacchetto completo; abilitare il plugin HTML5 nel gestore Joomla e attivare `playback_enabled`.
-2. Sul server Linux predisporre una directory video fuori da tutte le directory pubbliche. Impostare `video_storage_root` nelle opzioni del componente. La directory non può coincidere con il webroot né esserne una sottodirectory; symlink e percorsi relativi non sono accettati. **Il valore è obbligatorio:** se è vuoto, upload/scan/streaming HTML5 sono rifiutati (503), senza fallback alla directory managed pubblica. Verificare e migrare separatamente eventuali .blob legacy in posizioni pubbliche prima del rilascio. Non pubblicarla come cartella Media Joomla.
-3. Installare una versione mantenuta di FFmpeg/ffprobe e configurare il percorso assoluto del vero eseguibile in `video_ffprobe_path`, es. `/usr/bin/ffprobe`. PHP deve consentire `proc_open`. Non sono inclusi eseguibili nel pacchetto. La validazione usa un array di argomenti senza shell, solo protocollo file, riferimenti esterni MOV disabilitati, timeout10secondi e output limitato. Aggiornamenti e limiti OS del processo restano responsabilità del gestore.
+2. Lasciare vuoto `video_storage_root` per usare `media/com_jlms/private/videos`. JD Learn crea le protezioni della directory condivisa e salva i video cifrati con AES-256-GCM a blocchi. La chiave deriva dal secret Joomla, che va conservato nei backup. Il processo PHP deve poter scrivere nella directory del sito. Una radice esterna assoluta rimane supportata per installazioni esistenti, con file in chiaro e permessi privati. Il cambio di radice non migra i file.
+3. Non servono ffprobe, FFmpeg o `proc_open`. Il lettore PHP dei metadati MP4 ricava la durata dal contenitore e verifica tracce e dimensioni. Il campo storico ffprobe non viene utilizzato. Il browser deve supportare il codec del file.
 4. Configurare `video_max_mib` (1–250MiB), comunque ridotto dai limiti PHP `upload_max_filesize` e `post_max_size`, con margine per il multipart. Questo limite è distinto dai20MiB degli allegati.
 5. Abilitare la consegna `php_bounded` nelle opzioni del componente. Il server trasmette il file con PHP a blocchi e supporta Apache/LiteSpeed senza location, moduli o regole web server aggiuntive. Il default resta `disabled`; nessun URL pubblico del file.
 
-Le opzioni autorevoli di storage/consegna/upload sono quelle del componente. I campi storici del manifest plugin (`storage_profile_id`, `delivery_mode`, `video_upload_max_bytes`, `preload`, ecc.) non attivano profili alternativi in questo incremento; il player usa `preload=metadata`. La gestione di più profili è da completare. Il primo percorso di verifica/consegna è Linux; altri sistemi operativi non sono stati collaudati.
+Le opzioni autorevoli di storage/consegna/upload sono quelle del componente. I campi storici del manifest plugin (`storage_profile_id`, `delivery_mode`, `video_upload_max_bytes`, `preload`, ecc.) non attivano profili alternativi nel flusso attuale; il player usa `preload=metadata`. La gestione di più profili è da completare. Il primo percorso di verifica/consegna è Linux; altri sistemi operativi non sono stati collaudati.
 
 ## Upload e versioni
 
 Creare una lezione video scegliendo HTML5, salvare la bozza e usare il form MP4 accanto alla lezione nel programma. Durata, asset e revisione vengono assegnati dal server; l'autore non può associare un ID asset arbitrario né impostare una durata manuale per il video locale. Sono necessari `core.manage`, `core.edit` e `jlms.materials.manage` per il corso. POST e token nativi Joomla, parent corso/versione/lezione e revisione aggregata sono verificati prima e dopo l'analisi/scansione.
 
-Il server controlla nome, dimensione, MIME, intestazione MP4 e metadati reali ffprobe. Durata ammessa1secondo–8ore, dimensioni16–8192pixel per lato, codec sopra indicati. Non è una validazione integrale di ogni frame né una garanzia della compatibilità con ogni decoder/browser. Il file è copiato con nome casuale immutabile e hash verificato prima del collegamento. Non si eseguono analisi o scansioni mentre sono detenuti lock di authoring.
+Il server controlla nome, dimensione, MIME, intestazione MP4 e metadati del contenitore MP4 letti in PHP. Durata ammessa1secondo–8ore, dimensioni16–8192pixel per lato, codec sopra indicati. Non è una validazione integrale di ogni frame né una garanzia della compatibilità con ogni decoder/browser. Il file è copiato con nome casuale immutabile e hash verificato prima del collegamento. La lettura non decodifica i frame e non verifica il formato dei pixel effettivamente decodificato. Non si eseguono analisi o scansioni mentre sono detenuti lock di authoring.
 
 Una sostituzione in bozza crea un nuovo blob e asset e incrementa la revisione della sorgente, della lezione e della versione. Il vecchio blob non viene sovrascritto. Le modifiche al titolo/testo conservano metadati e sorgente server. Non sono implementati riuso di asset tra lezioni, upload riprendibili/multipart storage, rimozione fisica e cleanup dei blob orfani. Un conflitto dopo lo staging può lasciare un blob privato non referenziato.
 
@@ -51,14 +51,9 @@ Il player normalizza eventi HTMLMediaElement nel protocollo video comune. Copert
 
 ## Collaudo e limiti
 
-La pipeline usa MP4 generati localmente, ffprobe reale, login/upload/range HTTP, quarantena/disponibilità e streaming PHP protetto nel server fixture. I test JavaScript usano un doppio dell'elemento video: non provano decoder, controlli nativi e buffering nei browser reali. Test desktop/mobile, accessibilità completa, scanner antivirus reale, audit dipendenze, patch Joomla corrente e carico300/500studenti rimangono da eseguire. Non sono inclusi file di utenti o video reali nel repository.
+La pipeline usa MP4 generati localmente, lettura PHP dei metadati, login/upload/range HTTP, quarantena/disponibilità e streaming PHP protetto nel server fixture. I test JavaScript usano un doppio dell'elemento video: non provano decoder, controlli nativi e buffering nei browser reali. Test desktop/mobile, accessibilità completa, scanner antivirus reale, audit dipendenze, patch Joomla corrente e carico300/500studenti rimangono da eseguire. Non sono inclusi file di utenti o video reali nel repository.
 
 Fonti primarie: [ffprobe](https://ffmpeg.org/ffprobe-all.html), [protocolli FFmpeg](https://ffmpeg.org/ffmpeg-protocols.html).
-
-
-### Preview editoriale read-only
-
-L’anteprima amministrativa può riprodurre una lezione HTML5 senza enrollment: il descrittore contiene un URL same-origin con corso/versione/lezione/revisione, e ogni richiesta media rivalida ACL di modifica corso e gestione materiali, relazione tra record, stato asset e hash. Questo percorso non apre sessioni di progresso né accredita completamenti. Non confondere la capability di preview con autorizzazione all’accesso aula.
 
 ## ACC-01 — sottotitoli locali e verifica dell’accessibilità
 

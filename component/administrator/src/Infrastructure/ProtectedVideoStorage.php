@@ -23,37 +23,55 @@ final class ProtectedVideoStorage
     {
         return ($this->configuration)();
     }
-    public function root(): string
+    private function managed(): bool
     {
-        // Local MP4 blobs are stored as plaintext for bounded PHP streaming.
-        // Unlike encrypted material/PDF assets, they must NEVER fall back to
-        // the webroot-managed material directory when video_storage_root is
-        // unset. Apache .htaccess is not a protection on Nginx/static aliases.
-        // The configured root is validated as non-public by the shared storage
-        // policy before any upload, scan, or delivery.
-        if (trim((string) $this->config()->get('video_storage_root', '')) === '') {
-            throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
-        }
-        return $this->files->root();
+        return trim((string) $this->config()->get('video_storage_root', '')) === '';
     }
 
-    /** Non-mutating editor preflight. The upload independently checks the file and runs the inspector. */
+    public function root(bool $create = true): string
+    {
+        if (!$this->managed()) {
+            return $this->files->root($create);
+        }
+        // Reuse the material storage guards even when materials use an external root.
+        $managed = new ProtectedMaterialStorage(function (): Registry {
+            $config = clone $this->config();
+            $config->set('material_storage_root', '');
+            return $config;
+        });
+        $base = $managed->root($create);
+        $path = $base . DIRECTORY_SEPARATOR . 'videos';
+        if (is_link($path) || ($create && !is_dir($path) && !@mkdir($path, 0700) && !is_dir($path))
+            || !is_dir($path) || realpath($path) !== $path || !is_writable($path)) {
+            throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
+        }
+        return $path;
+    }
+
     public function uploadSetupMessages(): array
     {
-        $messages = [];
         try {
-            // Video requires an explicit external directory; root() validates it without creating files.
-            $this->root();
-        } catch (\RuntimeException $error) {
-            if ($error->getMessage() !== 'COM_JLMS_STORAGE_UNAVAILABLE') {
-                throw $error;
+            $this->root(false);
+        } catch (\RuntimeException) {
+            // A managed directory may not exist until the first upload.
+            if (!$this->managed()) {
+                return ['COM_JLMS_VIDEO_PRIVATE_DIRECTORY_REQUIRED'];
             }
-            $messages[] = 'COM_JLMS_VIDEO_PRIVATE_DIRECTORY_REQUIRED';
+            try {
+                (new ProtectedMaterialStorage(function (): Registry {
+                    $config = clone $this->config();
+                    $config->set('material_storage_root', '');
+                    return $config;
+                }))->root(false);
+            } catch (\RuntimeException) {
+                // Initialization is checked on upload.
+            }
+            if ((string) \Joomla\CMS\Factory::getConfig()->get('secret', '') === ''
+                || !function_exists('openssl_encrypt')) {
+                return ['COM_JLMS_STORAGE_UNAVAILABLE'];
+            }
         }
-        if (!VideoFilePolicy::probeConfigured((string) $this->config()->get('video_ffprobe_path', ''))) {
-            $messages[] = 'COM_JLMS_VIDEO_FFPROBE_REQUIRED';
-        }
-        return $messages;
+        return [];
     }
 
     public function limit(): int
@@ -79,44 +97,76 @@ final class ProtectedVideoStorage
             throw new \RuntimeException('COM_JLMS_VIDEO_FILE_INVALID', 422);
         }
         $root = $this->root();
-        $meta = VideoFilePolicy::inspect($source, $name, $this->limit(), (string) $this->config()
-            ->get('video_ffprobe_path', ''));
-        $key = bin2hex(random_bytes(32)) . '.blob';
+        $meta = VideoFilePolicy::inspect($source, $name, $this->limit());
+        $managed = $this->managed();
+        $key = bin2hex(random_bytes(32)) . ($managed ? '.php' : '.blob');
         $path = $root . DIRECTORY_SEPARATOR . $key;
         $input = @fopen($source, 'rb');
         $output = @fopen($path, 'xb');
         if (!$input || !$output) {
             if (is_resource($input)) {
                 fclose($input);
-            } if (is_resource($output)) {
+            }
+            if (is_resource($output)) {
                 fclose($output);
+                @unlink($path);
             }
             throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
         }
         try {
-            if (
-                !chmod($path, 0640) ||
-                stream_copy_to_stream($input, $output, $meta['byte_size'] + 1) !== $meta['byte_size']
-            ) {
+            if (!@chmod($path, 0600)) {
+                throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
+            }
+            if ($managed) {
+                ManagedVideoCipher::encrypt($input, $output, $meta['byte_size']);
+            } elseif (stream_copy_to_stream($input, $output, $meta['byte_size'] + 1) !== $meta['byte_size']) {
                 throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
             }
         } catch (\Throwable $error) {
             fclose($input);
             fclose($output);
-            unlink($path);
+            @unlink($path);
             throw $error;
         }
         fclose($input);
         fclose($output);
-        if (!hash_equals($meta['sha256'], hash_file('sha256', $path))) {
-            unlink($path);
+        if (!$managed && !hash_equals($meta['sha256'], (string) hash_file('sha256', $path))) {
+            @unlink($path);
             throw new \RuntimeException('COM_JLMS_VIDEO_FILE_INVALID', 422);
+        }
+        if ($managed) {
+            $file = @fopen($path, 'rb');
+            if (!$file) {
+                @unlink($path);
+                throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
+            }
+            try {
+                ManagedVideoCipher::verifyHeader($file, $meta['byte_size']);
+                $hash = hash_init('sha256');
+                for ($offset = 0; $offset < $meta['byte_size']; $offset += 65536) {
+                    hash_update($hash, ManagedVideoCipher::readAt($file, $meta['byte_size'], $offset,
+                        min(65536, $meta['byte_size'] - $offset)));
+                }
+                if (!hash_equals($meta['sha256'], hash_final($hash))) {
+                    throw new \RuntimeException('COM_JLMS_VIDEO_FILE_INVALID', 422);
+                }
+            } catch (\Throwable $error) {
+                @unlink($path);
+                throw $error;
+            } finally {
+                fclose($file);
+            }
         }
         return $meta + ['storage' => 'local_video', 'storage_key' => $key];
     }
 
     public function scan(object $asset): array
     {
+        $path = $this->inspect($asset);
+        if (str_ends_with($asset->storage_key, '.php')) {
+            return $this->files->scan($asset, static fn() =>
+                ManagedVideoCipher::openPlain($path, (int) $asset->byte_size));
+        }
         $copy = clone $asset;
         $copy->storage = 'local';
         return $this->files->scan($copy);
@@ -124,15 +174,47 @@ final class ProtectedVideoStorage
 
     public function inspect(object $asset): string
     {
-        if ($asset->storage !== 'local_video' || !preg_match('/\A[a-f0-9]{64}\.blob\z/D', $asset->storage_key)) {
+        $key = (string) ($asset->storage_key ?? '');
+        if (($asset->storage ?? '') !== 'local_video'
+            || !preg_match('/\A[a-f0-9]{64}\.(?:blob|php)\z/D', $key)
+            || str_ends_with($key, '.php') !== $this->managed()) {
             throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
         }
-        $path = $this->root() . DIRECTORY_SEPARATOR . $asset->storage_key;
+        $path = $this->root(false) . DIRECTORY_SEPARATOR . $key;
         $stat = is_link($path) ? false : @stat($path);
-        if (!$stat || ($stat['mode'] & 0170000) !== 0100000 || $stat['size'] !== (int) $asset->byte_size) {
+        if (!$stat || ($stat['mode'] & 0170000) !== 0100000) {
+            throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
+        }
+        if ($this->managed()) {
+            $file = @fopen($path, 'rb');
+            if (!$file) {
+                throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
+            }
+            try {
+                ManagedVideoCipher::verifyHeader($file, (int) $asset->byte_size);
+            } finally {
+                fclose($file);
+            }
+        } elseif ($stat['size'] !== (int) $asset->byte_size) {
             throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
         }
         return $path;
+    }
+
+    public function openDelivery(object $asset): array
+    {
+        $delivery = $this->delivery($asset);
+        $handle = @fopen($delivery['path'], 'rb');
+        if (!$handle) {
+            throw new \RuntimeException('COM_JLMS_STORAGE_UNAVAILABLE', 503);
+        }
+        $result = ['handle' => $handle];
+        if (str_ends_with($asset->storage_key, '.php')) {
+            $size = (int) $asset->byte_size;
+            $result['read_at'] = static fn(int $offset, int $length): string =>
+                ManagedVideoCipher::readAt($handle, $size, $offset, $length);
+        }
+        return $result;
     }
 
     public function delivery(object $asset): array

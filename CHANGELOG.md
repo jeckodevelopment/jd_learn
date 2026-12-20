@@ -1,3 +1,7 @@
+## 0.74.70-dev — Video locali su hosting condiviso
+
+Durata MP4 letta in PHP senza ffprobe. Storage gestito cifrato nel webroot con consegna autorizzata per intervalli. Le radici esterne esistenti restano supportate.
+
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
 - Il trasferimento dei riferimenti di categoria spiega come risolvere un alias duplicato nella stessa lingua e torna alla verifica senza spostare alcun elemento (#1993).

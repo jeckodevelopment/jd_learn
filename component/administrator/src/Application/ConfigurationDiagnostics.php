@@ -437,42 +437,19 @@ final class ConfigurationDiagnostics
         if ($mode !== 'php_bounded') {
             return [];
         }
-        $isAbsolute = static fn (string $value): bool =>
-            str_starts_with($value, '/') ||
-            (strlen($value) > 2 && ctype_alpha($value[0]) && $value[1] === ':'
-                && ($value[2] === '/' || $value[2] === chr(92)));
-        $rootValid = $root !== '' && $isAbsolute($root);
-        $storage = $rootValid
-            ? self::storage($root, $siteRoot, $publicRoot, $documentRoot)
-            : ['severity' => 'error'];
-        $readyStorage = $storage['severity'] === 'ok';
-        // VideoFilePolicy requires a Unix absolute executable and proc_open.
-        // No execution, remote call or details of the binary path are exposed.
-        $probeValid = $probe !== '' && str_starts_with($probe, '/')
-            && is_file($probe) && !is_link($probe) && is_executable($probe)
-            && function_exists('proc_open');
-        return [
-            [
-                'kind' => 'video_storage',
-                'labelKey' => 'COM_JLMS_CONFIG_VIDEO_ROOT_LABEL',
-                'severity' => $readyStorage ? 'ok' : 'error',
-                'stateKey' =>
-                     $readyStorage ? 'COM_JLMS_CONFIG_VIDEO_ROOT_READY' : 'COM_JLMS_CONFIG_VIDEO_ROOT_UNAVAILABLE',
-                'guidanceKey' =>
-                     $readyStorage ? 'COM_JLMS_CONFIG_VIDEO_ROOT_GUIDANCE_READY' :
-                          'COM_JLMS_CONFIG_VIDEO_ROOT_GUIDANCE_UNAVAILABLE',
-            ],
-            [
-                'kind' => 'video_probe',
-                'labelKey' => 'COM_JLMS_CONFIG_VIDEO_PROBE_LABEL',
-                'severity' => $probeValid ? 'warning' : 'error',
-                'stateKey' =>
-                     $probeValid ? 'COM_JLMS_CONFIG_VIDEO_PROBE_UNVERIFIED' : 'COM_JLMS_CONFIG_VIDEO_PROBE_UNAVAILABLE',
-                'guidanceKey' =>
-                     $probeValid ? 'COM_JLMS_CONFIG_VIDEO_PROBE_GUIDANCE_UNVERIFIED' :
-                          'COM_JLMS_CONFIG_VIDEO_PROBE_GUIDANCE_UNAVAILABLE',
-            ],
-        ];
+        if ($root === '') {
+            $ready = is_dir($siteRoot) && is_writable($siteRoot) && function_exists('openssl_encrypt');
+        } else {
+            $ready = self::storage($root, $siteRoot, $publicRoot, $documentRoot)['severity'] === 'ok';
+        }
+        return [[
+            'kind' => 'video_storage',
+            'labelKey' => 'COM_JLMS_CONFIG_VIDEO_ROOT_LABEL',
+            'severity' => $ready ? 'ok' : 'error',
+            'stateKey' => $ready ? 'COM_JLMS_CONFIG_VIDEO_ROOT_READY' : 'COM_JLMS_CONFIG_VIDEO_ROOT_UNAVAILABLE',
+            'guidanceKey' => $ready ? 'COM_JLMS_CONFIG_VIDEO_ROOT_GUIDANCE_READY'
+                : 'COM_JLMS_CONFIG_VIDEO_ROOT_GUIDANCE_UNAVAILABLE',
+        ]];
     }
 
     /**

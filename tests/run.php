@@ -1422,4 +1422,5 @@ foreach ([[$enabled, $source], [$vimeo, $vimeoSource]] as [$adapter, $videoSourc
         new \Jlms\Contracts\Video\PlaybackContext(1, 2, 3, 'it-IT', 0, '', new \DateTimeImmutable())
     ), 'PVD-04 embed refuses a missing authorisation grant');
 }
+require __DIR__ . '/video-mp4-metadata.php';
 echo json_encode(['unit_assertions' => $passed, 'status' => 'passed'], JSON_THROW_ON_ERROR) . PHP_EOL;

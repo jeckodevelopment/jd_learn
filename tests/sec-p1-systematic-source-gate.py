@@ -27,16 +27,9 @@ for path in paths:
         process_paths.add(relative)
     if remote.search(source):
         network_paths.add(relative)
-assert process_paths == {"component/administrator/src/Infrastructure/VideoFilePolicy.php"}, (
-    "New child-process surface requires explicit review", sorted(process_paths)
-)
+assert not process_paths, ("Unreviewed child-process execution", sorted(process_paths))
 assert network_paths == {"plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php"}, (
     "New remote HTTP sink requires explicit review", sorted(network_paths)
-)
-video_process = (ROOT / next(iter(process_paths))).read_text(encoding="utf-8")
-assert re.search(r"proc_open\s*\(\s*\[\s*\$binary\s*,", video_process) and "'-protocol_whitelist', 'file'" in video_process
-assert "is_link($binary)" in video_process and "'bypass_shell' => true" in video_process, (
-    "Video probing must remain array-argument, local-only, non-shell execution"
 )
 transport = (ROOT / next(iter(network_paths))).read_text(encoding="utf-8")
 assert "'follow_location' => false" in transport and "max(1, min(10," in transport
@@ -45,9 +38,10 @@ assert "'https://api.cloudflare.com/client/v4/accounts/'" in cloudflare
 assert "preg_match('/\\A[a-f0-9]{32}\\z/D'" in cloudflare
 assert "normaliseSource(new SourceInput($uid))" in cloudflare
 storage = (ROOT / "component/administrator/src/Infrastructure/ProtectedVideoStorage.php").read_text(encoding="utf-8")
-assert "trim((string) $this->config()->get('video_storage_root', '')) === ''" in storage
-assert "return $this->files->root();" in storage and "COM_JLMS_STORAGE_UNAVAILABLE" in storage
+assert "ManagedVideoCipher::encrypt" in storage and "COM_JLMS_STORAGE_UNAVAILABLE" in storage
+cipher = (ROOT / "component/administrator/src/Infrastructure/ManagedVideoCipher.php").read_text(encoding="utf-8")
+assert "aes-256-gcm" in cipher and "__halt_compiler()" in cipher and "openssl_decrypt" in cipher
 material = (ROOT / "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php").read_text(encoding="utf-8")
 assert "str_starts_with($root . DIRECTORY_SEPARATOR, $base . DIRECTORY_SEPARATOR)" in material
 assert "aes-256-gcm" in material and "GUARDED_HEADER" in material
-print(f"SEC-P1 source gate: scanned {len(paths)} PHP runtime files; 1 reviewed child-process sink; 1 reviewed HTTP transport; private-root boundaries enforced")
+print(f"SEC-P1 source gate: scanned {len(paths)} PHP runtime files; no child-process sinks; 1 reviewed HTTP transport; private-root boundaries enforced")

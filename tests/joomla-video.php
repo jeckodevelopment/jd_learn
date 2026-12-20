@@ -168,17 +168,15 @@ if (
 $checks = 0;
 
 
-// SEC-P1/STORAGE-BOUNDARY: local MP4 is plaintext by design and is safe
-// only when its configured physical root resolves outside every webroot.
-// A missing value may not fall back to managed public material storage.
-$badVideoRoot = new \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedVideoStorage(
+// Managed video storage initializes under the guarded Joomla media directory.
+$managedVideoRoot = new \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedVideoStorage(
     static fn(): \Joomla\Registry\Registry => new \Joomla\Registry\Registry(["video_storage_root" => ""]),
 );
-videoDenied(fn() => $badVideoRoot->root(), 503, "unset local video root fails closed");
+videoExpect($managedVideoRoot->uploadSetupMessages() === [], "managed video setup needs no external root or ffprobe");
 $publicVideoRoot = new \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedVideoStorage(
     static fn(): \Joomla\Registry\Registry => new \Joomla\Registry\Registry(["video_storage_root" => $root]),
 );
-videoDenied(fn() => $publicVideoRoot->root(), 503, "webroot local video storage is refused");
+videoDenied(fn() => $publicVideoRoot->root(), 503, "explicit plaintext webroot storage is refused");
 $goodVideoPath = dirname($root) . "/private-video-sec-p1";
 if (!is_dir($goodVideoPath) && !mkdir($goodVideoPath, 0700)) {
     throw new \RuntimeException("SEC-P1 private-video fixture cannot create root");

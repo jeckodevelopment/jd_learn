@@ -49,7 +49,7 @@ final class MaterialDownload
             }
             MaterialFilePolicy::name($file["name"]);
             // Fail before sending a success status if an open stream cannot supply the requested offset.
-            if ($method === "GET" && fseek($handle, $start) !== 0) {
+            if ($method === "GET" && !isset($file["read_at"]) && fseek($handle, $start) !== 0) {
                 throw new \RuntimeException("COM_JLMS_STORAGE_UNAVAILABLE", 503);
             }
             $ascii =
@@ -85,13 +85,16 @@ final class MaterialDownload
             $app->sendHeaders();
             if ($method !== "HEAD") {
                 $remaining = $end - $start + 1;
+                $offset = $start;
                 while ($remaining > 0 && !connection_aborted()) {
-                    $chunk = fread($handle, min(65536, $remaining));
+                    $length = min(65536, $remaining);
+                    $chunk = isset($file["read_at"]) ? $file["read_at"]($offset, $length) : fread($handle, $length);
                     if ($chunk === false || $chunk === "") {
                         break;
                     }
                     echo $chunk;
                     $remaining -= strlen($chunk);
+                    $offset += strlen($chunk);
                     if ($remaining > 0) {
                         flush();
                     }

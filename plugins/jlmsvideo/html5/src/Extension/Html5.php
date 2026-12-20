@@ -24,7 +24,6 @@ final class Html5 extends CMSPlugin implements SubscriberInterface
         $settings = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
         $mode = $settings->get('video_delivery_mode', 'disabled');
         $enabled = (int) $this->params->get('playback_enabled', 0) === 1
-            && (string) $settings->get('video_storage_root', '') !== ''
             && in_array($mode, ['php_bounded', 'x_accel'], true);
         $descriptor = new ProviderDescriptor('html5', 'PLG_JLMSVIDEO_HTML5', 1, $enabled);
         $event->getRegistry()->register($descriptor, static fn (): Provider => new Provider($enabled));
