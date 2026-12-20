@@ -26108,6 +26108,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_CORE20_DELEGATED.md#qa-20261220-core20-courses-trash-restore",
       "evidence_note": "Amministratore, Atum/Chromium: Foxtrot + Unpublished produce una riga; Clear via Invio ripristina le sei righe e azzera testo e stato, diversamente dalla Banca domande (#2164). Con Space selezionate le sole bozze Echo e Foxtrot (ID 5 e 6), quindi Trash via Invio. Il filtro Trashed mostra le due bozze; Restore su entrambe le rimuove dal cestino e restituisce gli stessi ID alla lista ordinaria con stato Unpublished. Nessuna eliminazione definitiva o pubblicazione."
+    },
+    {
+      "id": "QA-20261220-CORE06-LOCALIZATION-FULL",
+      "requirement_ids": [
+        "CORE-06"
+      ],
+      "title": "CORE-06: localizzazione Joomla 1.0.0 IT/EN, accettazione cumulativa",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50578548114/artifacts/17347410208",
+        "pr": 2163,
+        "commit": "a2fac7e8e2d80409c2db10fd7dd3a272d06fe45d"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_CORE06_LOCALIZATION_ACCEPTANCE.md#esito-integrale-core-06",
+      "evidence_note": "Riconcilia AC-20/62: quattro override Joomla Site/Administrator IT/EN e fallback dopo upgrade, frontend e associazioni native, conservazione dei modelli email personalizzati, lingua del PDF congelata e storico invariato. Oggi verificati tredici stati di vista/forma in ciascuna lingua e errore video localizzato senza nuova lezione; #2119 corretto e ricollaudato separatamente. Nessun recapito SMTP, che appartiene a CORE-18."
     }
   ]
 }
