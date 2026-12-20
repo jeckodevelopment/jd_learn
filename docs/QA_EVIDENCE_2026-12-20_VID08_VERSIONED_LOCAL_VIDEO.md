@@ -1,0 +1,13 @@
+# VID-08 — identità del video, sostituzione ed equivalenza
+
+**Esito: superato nel perimetro 1.0.0, AC-31 / AUT-04.** Collaudo cumulativo, utenti e video sintetici, nessuna modifica in produzione.
+
+| Criterio | Evidenza |
+| --- | --- |
+| `resource_identity` | [Sostituzione Vimeo reale](QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_VIMEO_SOURCE_VERSIONING.md) e [due schede dello stesso discente](QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_LABELS_ACL_AND_VIDEO_TABS.md). Con MP4 su Joomla installato, due sessioni simultanee sullo stesso sorgente hanno accreditato circa 40,001 s distinti, non la somma di circa 40 s per scheda, e hanno segnalato il conflitto sul checkpoint senza completamento spurio ([misura SCR-07](QA_EVIDENCE_2026-12-20_SCR07_SAVE_RECOVERY.md)). |
+| `new_video` | Sul nuovo provider HTML5 locale della #2176, caricato e pubblicato un video AVC da 110 s senza ffprobe configurato e senza directory esterna. Creata V2 tramite il flusso di bozza, sostituito il file con un video da 75 s, verificato l'impatto e pubblicata V2. Il discente storico, rimasto su V1, continua a vedere il filmato da 110 s; un nuovo iscritto parte su V2 e riceve quello da 75 s. Le due consegne PHP rispondono 206 con intervalli corrispondenti byte per byte ai rispettivi file originali. Nel flusso editoriale separato, un upload troncato è stato rifiutato senza sostituire l'asset valido o modificare la revisione salvata. |
+| `equivalence` | [Migrazione nativa SUZ](QA_EVIDENCE_2026-12-19_SUZ_LAB_VERSIONING_AND_LOGOUT.md#vid08-explicit-migration): senza equivalenza l'anteprima indica zero eredità; dopo conferma V2 allo 0% e storico V1 al 100%. Una conferma non aggiornata dopo attività parallela risponde 409 senza mutare l'iscrizione. Su distinta iscrizione, solo la mappatura esplicitamente selezionata e confermata porta V2 al 100%; l'altra destinazione resta allo 0%. [Verbale KX](QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT09.md) distingue lo stato di completamento trasferito, non i byte del video, la posizione o gli intervalli del sorgente vecchio. |
+
+### Build e limiti
+
+Il lotto HTML5 è stato eseguito su Joomla 6.2.1 / MariaDB 11.8.9, Chromium, candidato 0.74.70-dev [#2176](https://github.com/jeckodevelopment/jd_learn/actions/runs/50676777807/artifacts/17386811876) (commit `261e728ba2abfc3913c791e36c86d2efd6ed1e3a`, ZIP interno SHA-256 `33f45d023c9d4c57a0d2dbded1516a48b2211d2feabc3ab39ffab5e155d63136`). I verbali Vimeo/migrazione sono prove precedenti esplicitamente collegate. Non si promuovono LES-03, PERF-05 né la matrice di playback di tutti i provider; non si deduce un riuso lecito del vecchio playhead da uno stato Completed migrato.
