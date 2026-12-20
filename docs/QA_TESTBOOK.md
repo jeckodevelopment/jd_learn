@@ -1,7 +1,5 @@
 ## PERF-11 — diagnostica operativa (AC-36/73)
 
-> **Perimetro 1.0.0 aggiornato:** collaudo operativo YouTube, Vimeo e HTML5. I passi che richiedono un account/API/video Cloudflare Stream reali (inclusi rinnovo e scadenza del token) si conservano come collaudo post-1.0.0, non come prove superate. Test automatici, casi comuni e prove applicabili agli altri provider restano obbligatori. Vedi la [decisione del 20 dicembre 2026](CLOUDFLARE_STREAM_RELEASE_DEFERRAL_1.0.0.md).
-
 **Stato: In attesa.** Su un clone verificare stati della coda e dello storage, ID e ora dello Scheduler, SMTP incerto e ripresa lease PDF. Con un editor delegato controllare che le code riservate non siano visibili. Usare [la procedura](PERF11_OPERATIONS_HEALTH_1.0.0.md); capacità e ripresa reali non si deducono dalla CI.
 
 ## PERF-09/10 — payload e prove ambientali (AC-75/36)
