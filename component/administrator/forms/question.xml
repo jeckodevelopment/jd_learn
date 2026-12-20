@@ -7,8 +7,10 @@
  <field name="kind" description="COM_JLMS_DOC06_QUESTION_KIND" type="list" label="COM_JLMS_QUESTION_KIND" default="single" filter="cmd"><option value="single">COM_JLMS_QUESTION_SINGLE</option><option value="true_false">COM_JLMS_QUESTION_TRUE_FALSE</option><option value="multiple">COM_JLMS_QUESTION_MULTIPLE</option></field>
  <field name="prompt" type="editor" label="COM_JLMS_QUESTION_PROMPT" required="true" filter="\Joomla\CMS\Component\ComponentHelper::filterText" />
  <field name="default_points" description="COM_JLMS_DOC06_QUESTION_DEFAULT_POINTS" type="number" label="COM_JLMS_QUESTION_POINTS" default="1" min="1" max="10000" filter="string" />
+</fieldset><fieldset name="answer_options">
  <field name="options" type="subform" label="COM_JLMS_QUESTION_OPTIONS" description="COM_JLMS_QUESTION_OPTIONS_DESC" multiple="true" min="2" max="20" layout="joomla.form.field.subform.repeatable-table" filter="Subform" validate="Subform">
   <form><field name="option_id" type="hidden" default="" filter="string" /><field name="label" type="textarea" label="COM_JLMS_OPTION_LABEL" required="true" maxlength="4096" rows="2" filter="string" /><field name="correct" description="COM_JLMS_DOC06_QUESTION_CORRECT" type="checkbox" label="COM_JLMS_OPTION_CORRECT" value="1" filter="integer" /></form>
  </field>
+</fieldset><fieldset name="feedback">
  <field name="explanation" description="COM_JLMS_DOC06_QUESTION_EXPLANATION" type="editor" label="COM_JLMS_QUESTION_EXPLANATION" filter="\Joomla\CMS\Component\ComponentHelper::filterText" />
 </fieldset></form>

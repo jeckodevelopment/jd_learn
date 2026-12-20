@@ -305,7 +305,22 @@ try:
  finally:
   approval_fixture('set-approval-course-mode', 'approval')
 
- rejected_state = json.loads(subprocess.check_output(['php', fixture_script, str(root), 'reject-approval']))
+ # Open two copies of the legitimate roster form and decide the request in only one.
+ fresh_url, fresh_registry = request(admin, registry)
+ first_decision = next(x for x in Page(fresh_registry).forms if x['fields'].get('jform[decision]') == 'rejected')
+ stale_url, stale_registry = request(admin, registry)
+ stale_decision = next(x for x in Page(stale_registry).forms if x['fields'].get('jform[decision]') == 'approved')
+ rejection_fields = dict(first_decision['fields'], **{'jform[reason]': 'PRIVATE_APPROVAL_REASON_FOR_CI'})
+ _, decision_roster = request(admin, urljoin(fresh_url, first_decision['action']), rejection_fields)
+ expect('Enrollment request decision saved.' in decision_roster, 'Native rejection is applied once')
+ rejected_state = approval_fixture('inspect-approval')
+ recovered_url, recovered_roster = request(admin, urljoin(stale_url, stale_decision['action']), stale_decision['fields'])
+ expect('view=enrollments' in recovered_url
+        and ('id=' + str(fixture['approval_course_id'])) in recovered_url
+        and 'The roster has been refreshed; no decision was applied.' in recovered_roster
+        and not any(x['fields'].get('jform[decision]') for x in Page(recovered_roster).forms)
+        and approval_fixture('inspect-approval') == rejected_state,
+        'A stale administrative decision returns to its current roster, with no change or duplicate')
  _,after_decision=request(student,my_courses_path)
  expect('data-jlms-pending-admissions' not in after_decision,'The resolved decision leaves the pending section')
  _, rejected_course = request(student, approval)

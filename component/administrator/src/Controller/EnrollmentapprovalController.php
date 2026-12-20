@@ -60,8 +60,13 @@ final class EnrollmentapprovalController extends BaseController
         } catch (\Throwable $error) {
             $key = $error->getMessage();
             $code = (int) $error->getCode();
-            if ($code === 409 && $key === 'COM_JLMS_COURSE_ADMISSIONS_CLOSED' && isset($courseId)) {
-                $this->setMessage(Text::_($key), 'warning');
+            if (
+                $code === 409 && isset($courseId)
+                && in_array($key, ['COM_JLMS_COURSE_ADMISSIONS_CLOSED', 'COM_JLMS_ENROLLMENT_APPROVAL_CONFLICT'], true)
+            ) {
+                $message = $key === 'COM_JLMS_ENROLLMENT_APPROVAL_CONFLICT'
+                    ? 'COM_JLMS_ENROLLMENT_APPROVAL_REFRESHED' : $key;
+                $this->setMessage(Text::_($message), 'warning');
                 $this->setRedirect(Route::link('administrator', 'index.php?option=com_jlms&view=enrollments&id='
                     . $courseId, false));
                 return;

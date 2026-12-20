@@ -74,7 +74,15 @@ try:
          'Native category counter preserves the selected state: '+state)
  request(admin,'/administrator/index.php?option=com_jlms&task=questionbank.save',expected=405)
  new_question='/administrator/index.php?option=com_jlms&view=question'
- u,form=form_page(new_question,'adminForm');fields={k:v for k,v in form['fields'].items()if'options'not in k}
+ u, question_response, _ = request(admin, new_question)
+ question_html = question_response.decode()
+ group = re.search(r'<fieldset id="jlms-question-answer-options"[^>]*>\s*'
+                   r'<legend>Answer options</legend>(.*?)</fieldset>', question_html, re.S)
+ expect(group is not None and 'jlms-question-answer-options-help' in group[1]
+        and '<joomla-field-subform' in group[1] and 'for="jform_options"' not in question_html,
+        'The native repeatable answers have a contextual fieldset and help, with no orphan label')
+ form = next(x for x in Page(question_html).forms if x['id'] == 'adminForm')
+ fields = {k:v for k,v in form['fields'].items() if 'options' not in k}
  request(admin,'/administrator/index.php?option=com_jlms&task=questionbank.duplicate',expected=405)
  request(admin,'/administrator/index.php?option=com_jlms&task=questionbank.delete',expected=405)
  row_keys=sorted({m.group(1)for key in form['fields']if(m:=re.fullmatch(r'jform\[options\]\[([^\]]+)\]\[option_id\]',key))and not m.group(1).endswith('X')})

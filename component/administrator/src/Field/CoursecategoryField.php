@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Jlms\Component\Jlms\Administrator\Field;
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Jlms\Component\Jlms\Administrator\Application\CourseEditorAccess;
@@ -27,8 +29,19 @@ final class CoursecategoryField extends \Joomla\CMS\Form\Field\CategoryField
                 $current = (int)$course->catid;
             }
         }
-        return array_values(array_filter(parent::getOptions(), static fn($option): bool => (int)$option
+        $options = array_values(array_filter(parent::getOptions(), static fn($option): bool => (int)$option
             ->value === $current || $actor->authorise('core.create', 'com_jlms.course.category.' . (int)$option
                 ->value)));
+        $values = array_map(static fn($option): int => (int) $option->value, $options);
+        if ($current > 0 && !in_array($current, $values, true)) {
+            // Keep the bound value selected rather than silently selecting the next valid category.
+            // The course table still rejects an unavailable category on save.
+            array_unshift($options, HTMLHelper::_(
+                'select.option',
+                $current,
+                Text::_('COM_JLMS_COURSE_CURRENT_CATEGORY_UNAVAILABLE')
+            ));
+        }
+        return $options;
     }
 }

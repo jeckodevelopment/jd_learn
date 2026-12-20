@@ -632,6 +632,72 @@ foreach ($invalidEditorialCases as $invalidEditorial) {
         'DAT-01: invalid editorial input does not mutate the course or its revision'
     );
 }
+// #2114: the normal editor must not preselect a replacement for a stored trashed category.
+editorExpect($categoryModel->save([
+    'id' => 0, 'parent_id' => 1, 'extension' => 'com_jlms.course',
+    'title' => 'Category recovery fixture', 'alias' => 'category-recovery-fixture',
+    'published' => 1, 'language' => '*', 'access' => 1,
+]), 'Recovery category initially available');
+$recoveryCategory = (int) $categoryModel->getState('category.id');
+$recoveryData = array_replace($base, [
+    'title' => 'Course needing category recovery', 'alias' => 'course-category-recovery', 'catid' => $recoveryCategory,
+]);
+$model->setCurrentUser($actor);
+editorExpect($model->save($recoveryData), 'Course saved before its category was trashed');
+$recoveryData['id'] = (int) $model->getState('course.id');
+$categorySelection = [$recoveryCategory];
+$categoryInput = $app->getInput();
+$previousExtension = $categoryInput->get('extension');
+$categoryInput->set('extension', 'com_jlms.course');
+try {
+    editorExpect(
+        $categoryModel->publish($categorySelection, -2),
+        'Native category trash succeeds for referenced fixture'
+    );
+} finally {
+    $categoryInput->set('extension', $previousExtension);
+}
+$recoveryRow = $model->getItem($recoveryData['id']);
+$recoveryForm = $model->getForm([], false);
+$recoveryForm->bind((array) $recoveryRow);
+$categoryDom = new \DOMDocument();
+$categoryDom->loadHTML($recoveryForm->getInput('catid'), LIBXML_NOERROR | LIBXML_NOWARNING);
+$categoryXPath = new \DOMXPath($categoryDom);
+$selected = $categoryXPath->query('//select[@name="jform[catid]"]/option[@selected]');
+$replacement = $categoryXPath->query('//select[@name="jform[catid]"]/option[@value="'
+    . (int) $categories['other'] . '"]');
+editorExpect(
+    $selected->length === 1
+    && (int) $selected->item(0)->getAttribute('value') === $recoveryCategory
+    && trim($selected->item(0)->textContent) === \Joomla\CMS\Language\Text::_(
+        'COM_JLMS_COURSE_CURRENT_CATEGORY_UNAVAILABLE'
+    )
+    && $replacement->length === 1,
+    'Unavailable category stays selected and named; a valid replacement is available but not preselected'
+);
+$recoveryData['summary'] = 'Unrelated editorial edit';
+editorExpect(!$model->save($recoveryData), 'Unrelated edit with invalid category is rejected');
+$persistedRecovery = $model->getItem($recoveryData['id']);
+editorExpect(
+    (int) $persistedRecovery->catid === $recoveryCategory
+    && (int) $persistedRecovery->revision === (int) $recoveryRow->revision,
+    'Rejected edit leaves category and revision unchanged'
+);
+$recoveryData['catid'] = (int) $categories['other'];
+editorExpect(
+    $model->save($recoveryData)
+    && (int) $model->getItem($recoveryData['id'])->catid === (int) $categories['other'],
+    'An explicit valid replacement still saves'
+);
+// Keep this regression's draft out of the shared HTTP fixtures.
+$recoveryId = (int) $recoveryData['id'];
+editorExpect($model->changeStates([$recoveryId], -2), 'Recovery fixture can be trashed after the regression');
+$trashedRecovery = $model->getItem($recoveryId);
+editorExpect(
+    $model->purgeEmpty($recoveryId, (int) $trashedRecovery->revision),
+    'Recovery fixture leaves no extra course in the shared HTTP suite'
+);
+
 // Preserve one record grant after the category is no longer a creation destination.
 $asset->loadByName('com_jlms.course.' . $courses['own']);
 $rules = json_decode($asset->rules, true);

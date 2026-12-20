@@ -21,6 +21,12 @@ HTMLHelper::_('behavior.formvalidator');
     action="<?= Route::_('index.php?option=com_jlms') ?>"
     class="form-validate">
   <?= $this->form->renderFieldset('details') ?>
+  <fieldset id="jlms-question-answer-options" aria-describedby="jlms-question-answer-options-help">
+   <legend><?= Text::_('COM_JLMS_QUESTION_OPTIONS') ?></legend>
+   <p class="form-text" id="jlms-question-answer-options-help"><?= Text::_('COM_JLMS_QUESTION_OPTIONS_DESC') ?></p>
+   <?= $this->form->getInput('options') ?>
+  </fieldset>
+  <?= $this->form->renderFieldset('feedback') ?>
   <input type="hidden" name="task" value="questionbank.save">
   <?= HTMLHelper::_('form.token') ?>
  </form></div>
