@@ -26284,7 +26284,7 @@
         "version": "0.74.70-dev",
         "pr": 2184,
         "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
-        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/pull/2184"
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_ISC07_ACCESS_RENEWAL.md",
       "evidence_note": "Prove cumulative AC-25/59: Joomla e Stream reali per rinnovo autorizzato e sospensione/recupero a 100%, clone Joomla installato per diniego nativo 403 dopo revoca del gruppo senza chiamata remota e copertura invariata, verbali precedenti per quiz/download/PDF e cache. Non attesta durata residua di un token già consegnato."
@@ -26302,7 +26302,7 @@
         "version": "0.74.70-dev",
         "pr": 2184,
         "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
-        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/pull/2184"
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_ISC07_ACCESS_RENEWAL.md",
       "evidence_note": "MP4 25 s fino a 100%, rinnovo reale a 18,505 s. Nessuna prova completa sul traffico previo al consenso o cache proxy."
@@ -26338,7 +26338,7 @@
         "version": "0.74.70-dev",
         "pr": 2184,
         "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
-        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/pull/2184"
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAIL07_DELEGATED_DISPATCH.md",
       "evidence_note": "Clone Joomla 6.2.2 isolato: docente limitato al corso, un recapito SMTP loopback con oggetto e corpo attesi, stessa conferma deduplicata e job revocato prima dell’invio senza altri messaggi; integra le prove UI precedenti."
@@ -26356,7 +26356,7 @@
         "version": "0.74.70-dev",
         "pr": 2184,
         "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
-        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/pull/2184"
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_VID05_STREAM_EXPIRY.md",
       "evidence_note": "Sulla stessa autorizzazione firmata, Cloudflare HLS valido con 200 a −7 s e rifiutato con 401 a +3 s dalla scadenza; rinnovo Joomla dopo la sospensione negato con 403 COM_JLMS_LEARNING_DENIED; 77 s residui nominali alla revoca, storico conservato."
