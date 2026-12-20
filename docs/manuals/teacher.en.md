@@ -12,7 +12,7 @@
 
 ## 2. Prepare a course and its curriculum
 
-1. If your account has back-end access, open **JD Learn → Courses** and select a course you can manage, or choose **New** if you can create courses. Set the title, category, language and access. Check the assignments in the **Teachers** tab. Catalogue visibility and access to learning content are separate.
+1. If your account has back-end access, open **JD Learn → Courses** and select a course you can manage, or choose **New** if you can create courses. Set the title, category, language and access. In the **Course** tab, go to the **Teachers** section to check or change assignments. If the course is new, save it before assigning teachers. Catalogue visibility and access to learning content are separate.
 2. Save and open the curriculum. In the draft, create a module and one required text lesson. Save and reopen the curriculum: the lesson should be in the correct module and order.
 3. Add materials or a quiz if needed. An optional attachment does not count as a completed activity. A required quiz needs questions and its own rules; for video, use an enabled provider checked by the site administrator. Before publishing, check lesson order, prerequisites and availability: the student needs at least one required activity available at the start.
 4. If you lack back-end access or an action is missing, ask someone with the required permissions to continue. Your teacher profile does not replace Joomla permissions.
