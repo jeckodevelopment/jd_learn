@@ -11,3 +11,13 @@ Data: 20 dicembre 2026. Joomla 6.2.2, JD Learn 0.74.69-dev, istanza di prova ded
 ## Limiti
 
 Il recapito reale distingue lo stato Sent dalla sola registrazione in coda. La riesecuzione del task su righe già inviate **non** prova l'idempotenza della doppia conferma nel compositore. Non sono stati provocati rifiuti SMTP, crash, backoff o esaurimento dei tentativi. Il verbale documenta evidenza di supporto per CORE-18 e MAIL-02/06/09, non promuove alcun requisito e non modifica il conteggio delle accettazioni.
+
+## Accettazione integrale MAIL-06
+
+Caso QA-20261220-MAIL06-FULL. Criteri 1.0.0: `selection` e `queue`.
+
+- **Selezione parziale:** nel [verbale del 17 dicembre](QA_EVIDENCE_0.74.69_2026-12-17_QUIZ_RETENTION_PREVIEW_AND_QUESTION.md#anteprima-selettiva-con-ruolo-delegato), due iscritti attivi eleggibili, selezione di uno, conteggio 1 e contenuto espanso; sospensione e riattivazione aggiornano la lista. Il [verbale del 18 dicembre](QA_EVIDENCE_0.74.69_2026-12-18_NATIVE_COVER_AND_SOCIAL_METADATA.md#compositore-destinatari-e-nuova-anteprima-senza-invio) documenta anche l'anteprima divenuta obsoleta senza nuovi accodamenti.
+- **Esclusioni sul sito di prova:** corso A #1, unico corsista attivo #248. Dopo la sospensione dell'iscrizione #1 il compositore mostrava “There are no active learners to contact”; riattivata l'iscrizione, lo stesso corsista è tornato selezionabile. Corso B #2, pubblicato e senza iscrizioni: conteggio 0, nessun destinatario offerto, nessun pulsante di accodamento; il corsista iscritto soltanto ad A non compariva.
+- **Conferma e consegna:** su A, anteprima con esattamente un destinatario e `COURSE_TITLE_HTML` espanso. Conferma esplicita, doppio clic su Queue message per la **medesima** anteprima: un solo job (#2). Task Joomla #4 avviato manualmente alle 15:25 UTC: una sola nuova riga outbox (#3), Sent con un tentativo. In Roundcube un solo recapito per l'oggetto univoco della prova B e corpo con il titolo del corso correttamente espanso. Nessun altro indirizzo coinvolto; configurazione SMTP e pianificazione automatica invariate.
+
+**Esito:** MAIL-06 superato integralmente nel perimetro 1.0.0. Non estendere questo esito a MAIL-07/08/09, al rifiuto SMTP o alla riconciliazione degli esiti incerti. La discrepanza dell'aiuto sull'iscrizione manuale resta tracciata nella #2168.

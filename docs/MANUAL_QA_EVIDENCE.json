@@ -26126,6 +26126,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_CORE06_LOCALIZATION_ACCEPTANCE.md#esito-integrale-core-06",
       "evidence_note": "Riconcilia AC-20/62: quattro override Joomla Site/Administrator IT/EN e fallback dopo upgrade, frontend e associazioni native, conservazione dei modelli email personalizzati, lingua del PDF congelata e storico invariato. Oggi verificati tredici stati di vista/forma in ciascuna lingua e errore video localizzato senza nuova lezione; #2119 corretto e ricollaudato separatamente. Nessun recapito SMTP, che appartiene a CORE-18."
+    },
+    {
+      "id": "QA-20261220-MAIL06-FULL",
+      "requirement_ids": [
+        "MAIL-06"
+      ],
+      "title": "MAIL-06: comunicazione operativa selettiva e consegna SMTP unica",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50633110120/artifacts/17369365996",
+        "pr": 2166,
+        "commit": "0f96d9a9572369438bb675917d0b0476182b16ce"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_0.74.69_2026-12-20_SMTP_DELIVERY.md#accettazione-integrale-mail-06",
+      "evidence_note": "Selezione parziale e sospensione già verificate su Joomla il 17/18 dicembre. Su istanza permanente: sospensione e riattivazione escludono/ripristinano l’unico corsista; il corso B non offre il corsista iscritto solo ad A. Anteprima con un destinatario e tag espanso, conferma esplicita e doppio clic: un job, una riga Sent con un tentativo, un recapito verificato in Roundcube."
     }
   ]
 }
