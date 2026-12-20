@@ -15,7 +15,7 @@ La percentuale implementativa rigorosa è **100.00%**; collaudo e autorizzazione
 
 | Macroarea | Peso | Sviluppo software | Audit storico | Collaudo avviato | Accettati | Lacune software | Software non verificabile/non esaminato | Gate pendenti |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Catalogo, frontend e navigazione | 18.38% | 100.00% | 100.00% | 100.00% | 86.05% | 0 | 0 | 0 |
+| Catalogo, frontend e navigazione | 18.38% | 100.00% | 100.00% | 100.00% | 88.37% | 0 | 0 | 0 |
 | Corsi, versioni e pubblicazione | 8.55% | 100.00% | 100.00% | 100.00% | 75.00% | 0 | 0 | 0 |
 | Iscrizioni, lezioni e progressi | 8.12% | 100.00% | 92.11% | 89.47% | 73.68% | 0 | 0 | 4 |
 | Provider e fruizione video | 7.69% | 100.00% | 86.11% | 66.67% | 27.78% | 0 | 0 | 9 |
@@ -30,8 +30,8 @@ I pesi derivano dal numero di requisiti in scope, senza doppio conteggio. Il del
 ## Collaudo manuale Joomla
 
 **83.33%** — requisiti con almeno un esito registrato (195/234). È copertura per requisito, non percentuale di casi di test superati.
-- Parziale / avviato: **66**
-- Superato integralmente: **129** (55.13% del perimetro)
+- Parziale / avviato: **65**
+- Superato integralmente: **130** (55.56% del perimetro)
 - Fallito: **0**
 - Non eseguito: **39**
 

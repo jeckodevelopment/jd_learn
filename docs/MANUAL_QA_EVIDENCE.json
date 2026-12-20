@@ -26198,6 +26198,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_PRI02_EXPORT_RESTORE.md",
       "evidence_note": "Su Joomla 6.2.2 la richiesta Export è stata creata da backend, confermata dal discente con il token ricevuto via email e scaricata come XML; verificati domini JD Learn e assenza dell’identità dell’altro account. Evidenza nativa precedente a due soggetti per export e rimozione. In laboratorio backup a freddo, ripristino isolato e riapplicazione della richiesta confermata hanno dissociato identità e risposta, senza alterare risultato, altro discente o attestato; ripetizione idempotente."
+    },
+    {
+      "id": "QA-20261220-UI16-CONSENT-FULL",
+      "requirement_ids": [
+        "UI-16"
+      ],
+      "title": "UI-16: preferenze, conferma e revoca senza alterare gli avvisi di corso",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "0.74.69-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50633110120/artifacts/17369365996",
+        "pr": 2166,
+        "commit": "0f96d9a9572369438bb675917d0b0476182b16ce"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_UI16_CONSENT.md",
+      "evidence_note": "Scenario AC-143 su Joomla reale: da tastiera la casella vuota non invia; adesione esplicita, stato pendente, conferma via link ricevuto, persistenza dopo reload e revoca. Registro con tre timestamp; due comunicazioni operative dopo la revoca recapitate via SMTP una sola volta ciascuna. Titoli Joomla distinti, colonna e viewport già verbalizzati."
     }
   ]
 }
