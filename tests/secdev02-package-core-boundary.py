@@ -41,6 +41,10 @@ COMPONENT_SUBROOTS = {
     "media": {"css", "js", "joomla.asset.json"},
 }
 LIBRARY_ROOTS = {"src", "jlms.xml", "bootstrap.php"}
+LIBRARY_SYSTEM_CATALOGS = {
+    "language/en-GB/lib_jlms.sys.ini",
+    "language/it-IT/lib_jlms.sys.ini",
+}
 PLUGIN_ROOTS = {
     "src", "services", "language", "media", "docs", "forms",
     "installer.php", "script.php",
@@ -133,6 +137,8 @@ def scan(payload: bytes) -> tuple[list[str], dict]:
                         allow = PLUGIN_ROOTS | {manifest_name}
                     for path in names:
                         root = path.split("/", 1)[0]
+                        if kind == "library" and path in LIBRARY_SYSTEM_CATALOGS:
+                            continue
                         if root not in allow:
                             errors.append(
                                 f"{filename}: unapproved installation root {path}"
@@ -150,7 +156,8 @@ def scan(payload: bytes) -> tuple[list[str], dict]:
 
 
 def fixture_package(extra_member: str | None = None,
-                    rogue_inner: str | None = None) -> bytes:
+                    rogue_inner: str | None = None,
+                    library_entry: str | None = None) -> bytes:
     def write_zip(items: dict[str, bytes]) -> bytes:
         output = BytesIO()
         with ZipFile(output, "w", compression=ZIP_DEFLATED) as z:
@@ -175,6 +182,8 @@ def fixture_package(extra_member: str | None = None,
             metadata += "<libraryname>jlms</libraryname>"
         metadata += "</extension>"
         items = {inner_name: metadata.encode()}
+        if kind == "library" and library_entry:
+            items[library_entry] = b'JLMS_CONTRACTS_DESCRIPTION="Fixture"\n'
         if kind == "component" and rogue_inner:
             items[rogue_inner] = b"unsafe"
         top["constituents/" + filename] = write_zip(items)
@@ -192,6 +201,11 @@ def fixture_package(extra_member: str | None = None,
 def self_test() -> None:
     errors, report = scan(fixture_package())
     assert not errors and report["constituents"] == 12, errors
+    for catalog in LIBRARY_SYSTEM_CATALOGS:
+        errors, _ = scan(fixture_package(library_entry=catalog))
+        assert not errors, errors
+    errors, _ = scan(fixture_package(library_entry="language/en-GB/other.sys.ini"))
+    assert any("unapproved installation root" in item for item in errors), errors
     for unsafe in ("../administrator/index.php", "/tmp/core.php", "unlisted.php"):
         errors, _ = scan(fixture_package(extra_member=unsafe))
         assert errors, unsafe
