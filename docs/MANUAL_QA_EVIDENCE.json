@@ -26168,7 +26168,7 @@
       "requirement_ids": [
         "NOT-01"
       ],
-      "title": "NOT-01: recapito effettivo di sette notifiche operative",
+      "title": "NOT-01: recapito effettivo di otto notifiche operative",
       "result": "passed",
       "scope": "partial",
       "tested_at": "2026-12-20",
@@ -26179,7 +26179,7 @@
         "commit": "0f96d9a9572369438bb675917d0b0476182b16ce"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_NOT01_OPERATIONAL_DELIVERY.md#collaudo-parziale-not-01",
-      "evidence_note": "Conferma iscrizione precedente, sospensione e riattivazione, promemoria da edizione in scadenza senza duplicato, completamento da testo, ricezione richiesta e rifiuto verificati in Roundcube. Il rifiuto non contiene il marcatore privato. Pianificazione lasciata disabilitata; nessuna prova SMTP negativa, approvazione o attestato."
+      "evidence_note": "Conferma iscrizione precedente, sospensione e riattivazione, promemoria da edizione in scadenza senza duplicato, completamento da testo, ricezione richiesta, approvazione e rifiuto verificati in Roundcube. Il rifiuto non contiene il marcatore privato. Pianificazione lasciata disabilitata; nessuna prova SMTP negativa, o attestato."
     }
   ]
 }
