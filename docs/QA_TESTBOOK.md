@@ -3876,3 +3876,7 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 ## MAIL-07 — invio del docente e revoca prima della consegna (21/12/2026)
 
 [Verbale](QA_EVIDENCE_2026-12-21_MAIL07_DELEGATED_DISPATCH.md). Sul clone isolato usare un solo destinatario sintetico, verificare un unico recapito SMTP e nessun nuovo messaggio quando il profilo docente è ritirato dopo la conferma.
+
+## VID-05 — revoca e scadenza Cloudflare Stream (21/12/2026)
+
+[Verbale AC-25/29](QA_EVIDENCE_2026-12-21_VID05_STREAM_EXPIRY.md). Distinguere il rifiuto delle nuove autorizzazioni dalla scadenza del grant già emesso e dal buffer già ricevuto.

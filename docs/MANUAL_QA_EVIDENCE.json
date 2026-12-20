@@ -26342,6 +26342,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAIL07_DELEGATED_DISPATCH.md",
       "evidence_note": "Clone Joomla 6.2.2 isolato: docente limitato al corso, un recapito SMTP loopback con oggetto e corpo attesi, stessa conferma deduplicata e job revocato prima dell’invio senza altri messaggi; integra le prove UI precedenti."
+    },
+    {
+      "id": "QA-20261221-VID05-STREAM-EXPIRY-FULL",
+      "requirement_ids": [
+        "VID-05"
+      ],
+      "title": "VID-05: revoca Joomla e scadenza reale del token Cloudflare",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/pull/2184"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_VID05_STREAM_EXPIRY.md",
+      "evidence_note": "Sulla stessa autorizzazione firmata, Cloudflare HLS valido con 200 a −7 s e rifiutato con 401 a +3 s dalla scadenza; rinnovo Joomla dopo la sospensione negato con 403 COM_JLMS_LEARNING_DENIED; 77 s residui nominali alla revoca, storico conservato."
     }
   ]
 }
