@@ -26270,6 +26270,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_SCR07_SAVE_RECOVERY.md#esito-integrale-scr-07",
       "evidence_note": "Quiz offline su Joomla, quattro tentativi stesso identificativo, avviso di uscita, retry con una sola revisione, conferma su seconda scheda e chiusura forzata senza salvataggio implicito. Niente storage browser. MP4 locale su due sessioni: cadenza predefinita misurata, sovrapposizione accreditata una volta, conflitto di ripresa segnalato, retry con identico corpo e ripresa server. Auto-save quiz raggruppa due modifiche, non riscrive dati immutati. Prove Vimeo complementari su dispositivi fisici. PERF-05 separato."
+    },
+    {
+      "id": "QA-20261220-ISC07-ACCESS-RENEWAL-FULL",
+      "requirement_ids": [
+        "ISC-07"
+      ],
+      "title": "ISC-07: revoca e recupero con rinnovo Stream",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/pull/2184"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_ISC07_ACCESS_RENEWAL.md",
+      "evidence_note": "Prove cumulative AC-25/59: Joomla e Stream reali per rinnovo autorizzato e sospensione/recupero a 100%, clone Joomla installato per diniego nativo 403 dopo revoca del gruppo senza chiamata remota e copertura invariata, verbali precedenti per quiz/download/PDF e cache. Non attesta durata residua di un token già consegnato."
+    },
+    {
+      "id": "QA-20261220-VID04-STREAM-PLAYBACK-RENEWAL",
+      "requirement_ids": [
+        "VID-04"
+      ],
+      "title": "Stream reale: emissione, visione e rinnovo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/pull/2184"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_ISC07_ACCESS_RENEWAL.md",
+      "evidence_note": "MP4 25 s fino a 100%, rinnovo reale a 18,505 s. Nessuna prova completa sul traffico previo al consenso o cache proxy."
     }
   ]
 }
