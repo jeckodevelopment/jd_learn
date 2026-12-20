@@ -90,6 +90,28 @@ try:
  final=state();row=next(l for l in final['lessons'] if int(l['id'])==f['lesson'])
  expect(int(row['duration_ms'])==14500 and json.loads(row['params_json'])['video_duration_origin']=='declared','Explicit manual fallback works without the removed confirmation step')
  expect(final['enrollments']==before['enrollments'] and final['progress']==before['progress'],'Fallback also preserves learning history')
+ _,command=editor()
+ fields=command['fields']
+ expect(fields['jform[duration_mode]']=='manual' and float(fields['jform[duration_seconds]'])==14.5,
+        'Reopening a manually timed lesson selects Manual fallback and restores the confirmed value')
+ request(command['action'],fields|{'jform[title]':'Manual fallback title edit'})
+ renamed=state()
+ row=next(lesson for lesson in renamed['lessons'] if int(lesson['id'])==f['lesson'])
+ expect(row['title']=='Manual fallback title edit' and int(row['duration_ms'])==14500
+        and json.loads(row['params_json'])['video_duration_origin']=='declared',
+        'A title-only save preserves manual timing and its provenance')
+ _,command=editor()
+ fields=command['fields']
+ current_proof=metadata(fields)['data']
+ request(command['action'],fields|{'jform[duration_mode]':'auto','jform[duration_ticket]':current_proof['ticket'],
+                                  'jform[sdk_duration_ms]':'15000'})
+ measured=state()
+ row=next(lesson for lesson in measured['lessons'] if int(lesson['id'])==f['lesson'])
+ expect(int(row['duration_ms'])==15000 and json.loads(row['params_json'])['video_duration_origin']=='author_sdk',
+        'Explicitly switching to automatic detection can replace manual timing')
+ _,command=editor()
+ fields=command['fields']
+ request(command['action'],fields|{'jform[duration_mode]':'manual','jform[duration_seconds]':'14.5'})
  # The native Plugin editor must reject bad references before caching or saving them.
  plugin_id = str(f['stream_plugin'])
  _, plugin_html = request('/administrator/index.php?option=com_plugins&task=plugin.edit&extension_id=' + plugin_id)

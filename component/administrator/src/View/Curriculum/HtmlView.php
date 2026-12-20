@@ -349,6 +349,12 @@ final class HtmlView extends BaseHtmlView
                         ? $lessonParams['audio_transcript'] : '';
                     $videoTranscript = is_array($lessonParams) && is_string($lessonParams['video_transcript'] ?? null)
                         ? $lessonParams['video_transcript'] : '';
+                    // The form defaults to automatic for new/unmeasured sources.
+                    // On edit, do not silently replace a confirmed manual duration.
+                    $durationConfirmed = ($lessonParams['video_duration_confirmed'] ?? false) === true;
+                    $durationMode = $lesson->kind === 'video' && $lesson->provider_key !== 'html5'
+                        && (int) $lesson->duration_ms > 0 && $durationConfirmed
+                        && ($lessonParams['video_duration_origin'] ?? '') === 'declared' ? 'manual' : 'auto';
                     $lessonData = array_replace($common, ['id' => $lesson->id, 'revision' => $lesson->revision,
                         'title' => $lesson->title, 'module_id' => $lesson->module_id, 'body' => $lesson->body,
                         'audio_transcript' => $audioTranscript, 'video_transcript' => $videoTranscript,
@@ -364,12 +370,9 @@ final class HtmlView extends BaseHtmlView
                         ->provider_key,
                         'source_reference' => $lesson->provider_key === 'html5' ? '' :
                              ($source['reference'] ?? ''), 'privacy_hash' => $source['options']['privacy_hash'] ?? '',
-                        'video_threshold_percent' => $lessonThreshold, 'duration_mode' => 'auto'
-                            , 'duration_seconds' => $lesson->duration_ms ? (string) ($lesson->duration_ms / 1000) : '',
-                        'duration_confirmed' => (json_decode(
-                            $lesson->params_json,
-                            true
-                        )['video_duration_confirmed'] ?? false) ? '1' : '0',
+                        'video_threshold_percent' => $lessonThreshold, 'duration_mode' => $durationMode,
+                        'duration_seconds' => $lesson->duration_ms ? (string) ($lesson->duration_ms / 1000) : '',
+                        'duration_confirmed' => $durationConfirmed ? '1' : '0',
                         'required_lesson_ids' => $this->outline['prerequisites'][(int) $lesson->id] ?? [],
                         'publish_up' => LessonAvailability::editor(
                             $lesson->publish_up,
