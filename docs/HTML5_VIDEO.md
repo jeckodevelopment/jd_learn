@@ -1,4 +1,4 @@
-**LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Le radici MP4 mancanti o pubbliche e gli upload oltre limite devono fallire senza sostituire la sorgente corrente. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
+**LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Gli upload oltre limite o con storage non disponibile devono fallire senza sostituire la sorgente corrente. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
 
 # Video HTML5 locali
 
@@ -9,8 +9,8 @@ Il provider `plg_jlmsvideo_html5` è incluso nel pacchetto base. Supporta MP4/H.
 ## Configurazione
 
 1. Installare il pacchetto completo; abilitare il plugin HTML5 nel gestore Joomla e attivare `playback_enabled`.
-2. Sul server Linux predisporre una directory video fuori da tutte le directory pubbliche. Impostare `video_storage_root` nelle opzioni del componente. La directory non può coincidere con il webroot né esserne una sottodirectory; symlink e percorsi relativi non sono accettati. **Il valore è obbligatorio:** se è vuoto, l'upload/scan/streaming HTML5 rifiuta la richiesta (503) invece di archiviare MP4 in chiaro nella directory managed esposta al webserver. Verificare anche l'assenza di eventuali file .blob legacy lasciati in directory pubbliche da versioni precedenti; non eliminarli senza un backup/migrazione sicura. Non pubblicarla come cartella Media Joomla.
-3. Installare una versione mantenuta di FFmpeg/ffprobe e configurare il percorso assoluto del vero eseguibile in `video_ffprobe_path`, es. `/usr/bin/ffprobe`. PHP deve consentire `proc_open`. Non sono inclusi eseguibili nel pacchetto. La validazione usa un array di argomenti senza shell, solo protocollo file, riferimenti esterni MOV disabilitati, timeout10secondi e output limitato. Aggiornamenti e limiti OS del processo restano responsabilità del gestore.
+2. Lasciare vuoto `video_storage_root` per usare lo storage gestito cifrato in `media/com_jlms/private/videos`. In alternativa configurare una directory assoluta esterna alle radici pubbliche. Il cambio di percorso non sposta i file esistenti.
+3. Il percorso `video_ffprobe_path` è facoltativo. Quando ffprobe è eseguibile e proc_open è disponibile, viene usato per la verifica avanzata dei nuovi file. In caso contrario il lettore PHP ricava la durata dai metadati MP4. Vedere [requisiti](../../docs/LOCAL_VIDEO_REQUIREMENTS_1.0.0.md) nel repository.
 4. Configurare `video_max_mib` (1–250MiB), comunque ridotto dai limiti PHP `upload_max_filesize` e `post_max_size`, con margine per il multipart. Questo limite è distinto dai20MiB degli allegati.
 5. Abilitare la consegna `php_bounded` nelle opzioni del componente. Il server trasmette il file con PHP a blocchi e supporta Apache/LiteSpeed senza location, moduli o regole web server aggiuntive. Il default resta `disabled`; nessun URL pubblico del file.
 
@@ -20,7 +20,7 @@ Le opzioni autorevoli di storage/consegna/upload sono quelle del componente. I c
 
 Creare una lezione video scegliendo HTML5, salvare la bozza e usare il form MP4 accanto alla lezione nel programma. Durata, asset e revisione vengono assegnati dal server; l'autore non può associare un ID asset arbitrario né impostare una durata manuale per il video locale. Sono necessari `core.manage`, `core.edit` e `jlms.materials.manage` per il corso. POST e token nativi Joomla, parent corso/versione/lezione e revisione aggregata sono verificati prima e dopo l'analisi/scansione.
 
-Il server controlla nome, dimensione, MIME, intestazione MP4 e metadati reali ffprobe. Durata ammessa1secondo–8ore, dimensioni16–8192pixel per lato, codec sopra indicati. Non è una validazione integrale di ogni frame né una garanzia della compatibilità con ogni decoder/browser. Il file è copiato con nome casuale immutabile e hash verificato prima del collegamento. Non si eseguono analisi o scansioni mentre sono detenuti lock di authoring.
+Il server controlla nome, dimensione, MIME, struttura MP4 e metadati delle tracce. Il lettore interno supporta MP4 non frammentati con traccia AVC e audio MP4A facoltativo. La durata ammessa è 1 secondo–8 ore. Senza ffprobe i codec sono dedotti dalle descrizioni delle tracce. La compatibilità del decoder va verificata nel browser. Il file viene salvato con nome casuale immutabile e hash verificato. Non si eseguono analisi o scansioni mentre sono detenuti lock di authoring.
 
 Una sostituzione in bozza crea un nuovo blob e asset e incrementa la revisione della sorgente, della lezione e della versione. Il vecchio blob non viene sovrascritto. Le modifiche al titolo/testo conservano metadati e sorgente server. Non sono implementati riuso di asset tra lezioni, upload riprendibili/multipart storage, rimozione fisica e cleanup dei blob orfani. Un conflitto dopo lo staging può lasciare un blob privato non referenziato.
 
@@ -28,7 +28,7 @@ La policy antivirus è condivisa con i materiali: `material_scan_required` e `ma
 
 ## Consegna compatibile con hosting Joomla standard
 
-La consegna usa l'endpoint Joomla autenticato e autorizzato. PHP apre il file nella directory privata e trasmette i byte a blocchi da64KiB; supporta GET/HEAD, Range singolo, ETag, Content-Range e cache privata. La sessione Joomla viene chiusa prima dell'invio del corpo. Questa modalità non richiede configurazioni specifiche del server e funziona con Apache o LiteSpeed secondo la normale esecuzione PHP del sito.
+La consegna usa l'endpoint Joomla autenticato e autorizzato. PHP legge lo storage e decifra i blocchi gestiti da 64 KiB durante la consegna; supporta GET/HEAD, Range singolo, ETag, Content-Range e cache privata. La sessione Joomla viene chiusa prima dell'invio del corpo. Questa modalità non richiede configurazioni specifiche del server e funziona con Apache o LiteSpeed secondo la normale esecuzione PHP del sito.
 
 Le installazioni aggiornate che avevano salvato il valore legacy `x_accel` vengono servite tramite lo stesso flusso PHP protetto; salvando le opzioni, selezionare `php_bounded` per rendere persistente il valore corrente. Il pannello non presenta più impostazioni Nginx e non emette header `X-Accel-Redirect`.
 

@@ -1,4 +1,4 @@
-**LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Le radici MP4 mancanti o pubbliche e gli upload oltre limite devono fallire senza sostituire la sorgente corrente. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
+**LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Gli upload oltre limite e le directory esterne non valide devono fallire senza sostituire la sorgente corrente. Lo storage gestito nel sito contiene video cifrati. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
 
 # JD Learn — HTML5 privato (plugin base)
 
@@ -7,13 +7,13 @@ Plugin `plg_jlmsvideo_html5`, gruppo `jlmsvideo`, contratto provider v1, incluso
 Le nuove voci del registro azioni Joomla mostrano **JD Learn - HTML5** quando è attivo il monitoraggio dei Plugin. L’identificatore del plugin e le voci storiche non cambiano.
 
 ## Configurazione e sorgente
-Abilitare il plugin e `playback_enabled` (default 0); predisporre FFprobe e lo storage protetto del componente. Campi manifest: `playback_enabled`, `language_mode`, `autoplay`, `metadata_cache_ttl`, `remote_timeout`, `storage_profile_id`, `delivery_mode` (`webserver`, `storage`, `php_bounded`), `video_upload_max_bytes`, `preload` (`none` o `metadata`). Le modalità dichiarate nel form non garantiscono che ogni infrastruttura sia pronta: verificare configurazione e delivery attiva. La sorgente della lezione non è un URL arbitrario pubblico.
+Abilitare il plugin e `playback_enabled` (default 0); abilitare la consegna protetta del componente. Lo storage gestito cifrato è predefinito e ffprobe è facoltativo. Campi manifest: `playback_enabled`, `language_mode`, `autoplay`, `metadata_cache_ttl`, `remote_timeout`, `storage_profile_id`, `delivery_mode` (`webserver`, `storage`, `php_bounded`), `video_upload_max_bytes`, `preload` (`none` o `metadata`). Le modalità dichiarate nel form non garantiscono che ogni infrastruttura sia pronta: verificare configurazione e delivery attiva. La sorgente della lezione non è un URL arbitrario pubblico.
 
 ## Capacità e limiti
 Video locale MP4/H.264, AAC facoltativo, durata verificata sul server, player HTML5, avanzamento/seek/velocità quando supportati dal browser; TextTrack native quando presenti. Per gli stream protetti il descriptor usa `media.stream` con grant dell'iscrizione o anteprima editoriale autorizzata. GET/HEAD/Range e storage richiedono i controlli previsti dal componente. Nessuna garanzia di sottotitoli generati, codec alternativi o download indiscriminato. L'evento di fine player non equivale a completamento.
 
 ## Errori, manutenzione e collaudo
-Verificare ffprobe, dimensione/MIME del file, protezione fuori dalla radice pubblica, limitazioni del PHP streaming, upload interrotto, autorizzazione dell'anteprima, revoca accesso, range/HEAD, replay e compatibilità decoder. Disabilitazione e upgrade non devono cancellare lezioni, storage o risultati. Eseguire prove reali su Apache/LiteSpeed con account distinti; non dedurre il collaudo infrastrutturale dalla CI.
+Verificare il lettore MP4 interno o ffprobe opzionale, dimensione/MIME del file, protezione dello storage gestito o esterno, limitazioni del PHP streaming, upload interrotto, autorizzazione dell'anteprima, revoca accesso, range/HEAD, replay e compatibilità decoder. Disabilitazione e upgrade non devono cancellare lezioni, storage o risultati. Eseguire prove reali su Apache/LiteSpeed con account distinti; non dedurre il collaudo infrastrutturale dalla CI.
 
 Riferimenti: `docs/HTML5_VIDEO.md`, `docs/VIDEO.md`, `component/administrator/docs/VIDEO_PROVIDERS_SPEC.md`, `plugins/jlmsvideo/html5/src/Provider/Provider.php`, `plugins/jlmsvideo/html5/html5.xml`.
 

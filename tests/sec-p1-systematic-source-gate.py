@@ -46,7 +46,12 @@ assert "preg_match('/\\A[a-f0-9]{32}\\z/D'" in cloudflare
 assert "normaliseSource(new SourceInput($uid))" in cloudflare
 storage = (ROOT / "component/administrator/src/Infrastructure/ProtectedVideoStorage.php").read_text(encoding="utf-8")
 assert "trim((string) $this->config()->get('video_storage_root', '')) === ''" in storage
-assert "return $this->files->root();" in storage and "COM_JLMS_STORAGE_UNAVAILABLE" in storage
+assert "$root = $this->files->root();" in storage and "COM_JLMS_STORAGE_UNAVAILABLE" in storage
+assert "ManagedVideoStream::encrypt" in storage and "ManagedVideoStream::open" in storage
+assert "if ($this->managed())" in storage and "if ($this->managed()) {" in storage
+assert "Plain files are supported only in explicitly configured external storage" in storage
+managed = (ROOT / "component/administrator/src/Infrastructure/ManagedVideoStream.php").read_text(encoding="utf-8")
+assert "aes-256-gcm" in managed and "openssl_decrypt" in managed and "self::unavailable()" in managed
 material = (ROOT / "component/administrator/src/Infrastructure/ProtectedMaterialStorage.php").read_text(encoding="utf-8")
 assert "str_starts_with($root . DIRECTORY_SEPARATOR, $base . DIRECTORY_SEPARATOR)" in material
 assert "aes-256-gcm" in material and "GUARDED_HEADER" in material
