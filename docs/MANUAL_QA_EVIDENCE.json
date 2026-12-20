@@ -26216,6 +26216,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_UI16_CONSENT.md",
       "evidence_note": "Scenario AC-143 su Joomla reale: da tastiera la casella vuota non invia; adesione esplicita, stato pendente, conferma via link ricevuto, persistenza dopo reload e revoca. Registro con tre timestamp; due comunicazioni operative dopo la revoca recapitate via SMTP una sola volta ciascuna. Titoli Joomla distinti, colonna e viewport già verbalizzati."
+    },
+    {
+      "id": "QA-20261220-DOC04-TECHNICAL-REFERENCE-FULL",
+      "requirement_ids": [
+        "DOC-04"
+      ],
+      "title": "DOC-04: riferimento tecnico, installazione, upgrade e ripristino",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "0.74.70-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50673309169/artifacts/17385710236",
+        "pr": 2178,
+        "commit": "066823e13d3b20aee0f63423e7418a2fbb3ab4dc"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_DOC04_TECHNICAL_REFERENCE.md#esito-integrale-doc-04",
+      "evidence_note": "Adozione cumulativa: installazione pulita 1.0.0 con checksum, upgrade nativo della build esatta .70 con dati preservati, menu e ACL Joomla, Smart Search reale, Privacy ed SMTP reali, Vimeo, Scheduler disabilitato e ripristino a freddo di DB, allegati e attestati su cloni separati. Nessuna pubblicazione o verifica Cloudflare inferita."
     }
   ]
 }

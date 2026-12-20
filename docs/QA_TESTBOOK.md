@@ -498,7 +498,7 @@ Verificare nella CI `tests/sec-p2-history-scan.py` (fixture con segreto poi elim
 
 Il [riferimento tecnico DOC-04](TECHNICAL_REFERENCE_1.0.0.md) mappa i dodici ZIP del manifest, i 23 servizi Joomla e i contratti plugin/database. Il gate statico confronta i dati con le sorgenti; non registra l'accettazione Joomla.
 
-**Stato: In attesa.** Usare un sito Joomla di prova con dati fittizi, backup consistente di file/database e account amministrativo autorizzato.
+**Stato: Superato.** [Verbale cumulativo con versioni, ambienti ed evidenze](QA_EVIDENCE_2026-12-20_DOC04_TECHNICAL_REFERENCE.md). Per ripetere la procedura: Usare un sito Joomla di prova con dati fittizi, backup consistente di file/database e account amministrativo autorizzato.
 
 - Verificare lo SHA-256 dello ZIP Joomla interno; installare il package intero su un sito pulito e aggiornare una copia con iscrizioni e progressi. Atteso: inventario coerente col manifest e dati di prova conservati.
 - Verificare nell'installazione scelta i flussi nativi configurati (menu, ACL, Smart Search, Privacy, email e Scheduler) e un provider disponibile. Atteso: il componente rispetta stato, configurazione e permessi Joomla; i task disabilitati non sono eseguiti.
