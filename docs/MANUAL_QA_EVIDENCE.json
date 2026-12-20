@@ -26234,6 +26234,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_DOC04_TECHNICAL_REFERENCE.md#esito-integrale-doc-04",
       "evidence_note": "Adozione cumulativa: installazione pulita 1.0.0 con checksum, upgrade nativo della build esatta .70 con dati preservati, menu e ACL Joomla, Smart Search reale, Privacy ed SMTP reali, Vimeo, Scheduler disabilitato e ripristino a freddo di DB, allegati e attestati su cloni separati. Nessuna pubblicazione o verifica Cloudflare inferita."
+    },
+    {
+      "id": "QA-20261220-CORE08-NATIVE-PRIVACY-FULL",
+      "requirement_ids": [
+        "CORE-08"
+      ],
+      "title": "CORE-08: capacità bilingui, export nativo e rimozione con conservazione",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "0.74.70-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50673309169/artifacts/17385710236",
+        "pr": 2178,
+        "commit": "066823e13d3b20aee0f63423e7418a2fbb3ab4dc"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_CORE08_PRIVACY_ACCEPTANCE.md#esito-integrale-core-08",
+      "evidence_note": "Su Joomla nativo 0.74.70-dev: sei classi IT/EN, anteprima in sola lettura con cinque finestre, export rifiutato se pendente e dieci domini sulla richiesta confermata; richiesta e consenso propri presenti, soggetto estraneo e segreto esclusi. Rimozione rifiutata con attestato conservato e se pendente, dissociazione idempotente senza alterare lo storico. Conferma email, risposte e ripristino già registrati in PRI-02."
     }
   ]
 }

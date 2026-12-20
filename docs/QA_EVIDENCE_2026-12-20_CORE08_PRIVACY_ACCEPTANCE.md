@@ -1,0 +1,19 @@
+# CORE-08 — integrazione nativa Joomla Privacy
+
+20 dicembre 2026. Evidenza cumulativa da siti Joomla di prova con dati esclusivamente sintetici. Nessun XML, identificativo, indirizzo o token personale allegato. Nessuna modifica alla produzione o alla posta di un sito reale.
+
+## Esito integrale CORE-08
+
+| Criterio | Evidenza |
+| --- | --- |
+| CORE-08/privacy_plugin | Il [verbale di Joomla 6.2.2](QA_EVIDENCE_0.74.52_2026-12-14_EVENING_ACCESS_CALENDAR_PRIVACY.md) verifica installazione e attivazione del plugin in Privacy → Capabilities. Dopo [upgrade nativo a 0.74.70-dev](QA_EVIDENCE_2026-12-20_DOC04_TECHNICAL_REFERENCE.md) ripetuto l'evento di raccolta in Joomla 6.2.1 / MariaDB 11.8.9: sei classi JD Learn, etichette tradotte in IT e EN. Verificati modello Joomla di export, modello Joomla di rimozione e confine tra richiesta pendente, confermata e bloccata. |
+| CORE-08/scope | [PRI-02 su Joomla 6.2.2](QA_EVIDENCE_2026-12-20_PRI02_EXPORT_RESTORE.md) copre conferma email nativa e XML per iscrizioni, progressi, tentativi e risposte, attestati, recapiti, storico e metadati. L'export nativo su clone 0.74.70-dev completa le classi non popolate in quella prova: richiesta d'iscrizione e consenso agli annunci. [Anteprima conservazione e rimozione](QA_EVIDENCE_0.74.52_2026-12-14_PRIVACY_RETENTION_AND_ASSOCIATIONS.md) documentano le cinque finestre indipendenti e il blocco se è conservato un attestato. Ripetuto su 0.74.70-dev il blocco nativo in IT/EN e il test di rimozione con due soggetti; il [ripristino e la riapplicazione](QA_EVIDENCE_2026-12-20_PRI02_EXPORT_RESTORE.md) sono già dimostrati su un clone distinto a .52. Gli appunti non sono distribuiti nella 1.0.0: nessuna esportazione è dichiarata per quella funzione. |
+
+### Osservazioni sulla candidata 0.74.70-dev
+
+- Joomla 6.2.1 / MariaDB 11.8.9, [pacchetto JD Learn 0.74.70-dev](https://github.com/jeckodevelopment/jd_learn/actions/runs/50673309169/artifacts/17385710236), commit main `066823e13d3b20aee0f63423e7418a2fbb3ab4dc`. Per installazione e checksum vedere DOC-04. Prove con il modello nativo installato e richieste pendenti/confermate predisposte nella fixture; su questo clone invio email disattivato.
+- **Export:** la richiesta in attesa è rifiutata. Quella confermata espone i dieci domini JD Learn nel risultato nativo. Il campione ha due iscrizioni, una richiesta, sette progressi, un attestato, un consenso, cinque consegne e cinque metadati; tentativi, risposte e storico sono vuoti in questo campione e popolati nel verbale PRI-02. Il marcatore dell’altro soggetto e il valore tecnico del consenso non compaiono.
+- **Conservazione, senza effetti collaterali:** anteprima in sola lettura con valori di prova distinti 10/20/30/40/50 giorni per progresso, tentativi, attestati, audit e notifiche. Le quantità campionate di iscrizioni e coda non cambiano. Rilevato il blocco per documento del titolare utilizzando l’evento nativo; il blocco è leggibile nelle due lingue.
+- **Rimozione:** la richiesta confermata del soggetto con attestato conservato è rifiutata e non cambia le iscrizioni dei due soggetti. La richiesta non confermata dell’altro soggetto è rifiutata. Dopo conferma del secondo, Joomla dissocia l'unica iscrizione campionata lasciando invariati soggetto pseudonimo, versione e contatori storici; ripetere la rimozione non cambia l’esito e il primo soggetto rimane invariato. La fixture di sola conferma sul clone non sostituisce la precedente conferma reale verificata nella casella QA.
+
+Questo esito verifica il comportamento di CORE-08 (AC-15, AC-58 e AC-63 per il solo perimetro Privacy Joomla). I valori di prova non sono una prescrizione di retention: policy, obblighi del titolare, log e archivi esterni non sono approvati o modificati da questo verbale. Nessuna accettazione indipendente attribuita a LIFE-09 o a requisiti di sicurezza.
