@@ -25964,6 +25964,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-19_DOC10_HOSTED_CANDIDATE.md#esito-integrale-doc-10",
       "evidence_note": "Quattro criteri documentali verificati sullo stesso artefatto del dry run senza pubblicazione e installazione pulita dello ZIP esatto su Joomla 6.2.2; package + 12 componenti 1.0.0 e dashboard accessibile. Nessuna approvazione o pubblicazione della stabile."
+    },
+    {
+      "id": "QA-20261220-EDGE14-NATIVE-UPGRADES",
+      "requirement_ids": [
+        "EDGE-14"
+      ],
+      "title": "Upgrade nativi con personalizzazioni, attestato storico e categoria in uso",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "1.0.2",
+        "artifact_url": null,
+        "pr": null,
+        "commit": "c7a3b9baea64daf2f7eb56bf9b38a6229ef82eaa"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_EDGE14_NATIVE_UPGRADES.md#verifiche-native",
+      "evidence_note": "Su due cloni Joomla 6.2.2: 0.74.69-dev→1.0.0 conserva oggetto mail, ACL e override identico; 1.0.1→1.0.2 solo di prova conserva ID, codice e PDF byte-identico; il Delete standard non rimuove la categoria ID 9 con tre dipendenze, ripubblicata. Nessuna categoria assente o rimozione diretta di modello referenziato."
     }
   ]
 }
