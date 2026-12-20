@@ -11,3 +11,12 @@
 ## Limiti dell’esito
 
 I riscontri sopra chiudono la prova di preservazione delle personalizzazioni e degli identificatori durante aggiornamenti nativi su clone (criterion_06). Non attestano un corso con categoria già assente (criterion_02/03) né il tentativo di cancellare un modello di attestato già referenziato (criterion_05): la scheda corso offre le opzioni di emissione, non la cancellazione del modello. Queste condizioni restano distinte dalle fixture automatiche; EDGE-14 rimane Parziale.
+
+## Aula e catalogo: provider e categoria
+
+20 dicembre 2026, 00:32–00:37 UTC, clone con build di prova 1.0.2 sopra documentata. Nuovo discente sintetico ID 342, Joomla Registered + Author, iscritto tramite comando amministrativo senza notifica (iscrizione 5, corso 2, versione 2). Iscrizione storica 2 già al 100%, separata.
+
+- **Provider (criterion_04).** Con politica di prova Show player when the lesson opens, il solo stato Enabled del plugin non è sufficiente con Enable official SDK playback = No: la diagnostica indica prerequisito mancante. Attivati entrambi, l'aula con lezione Vimeo obbligatoria ha un iframe `player.vimeo.com` e progresso 0%. Disabilitato il plugin e ricaricata la stessa aula autenticata: il titolo della lezione resta, compare il messaggio di video indisponibile, nessun iframe e nessun pulsante di completamento manuale. Riattivato il plugin: l'iframe torna (uno) e il totale resta a 0%. L'iscrizione storica resta al 100% nel registro. Ripristinati plugin Disabled, SDK No e consenso Blocked.
+- **Categoria non pubblicata (criterion_02/03, supplemento).** Cestinata la categoria associata ID 9, la stessa aula del discente già iscritto restituisce 404 e il corso è assente dal catalogo. Ripubblicazione dal comando del gestore categorie: il corso torna nel catalogo e la stessa aula riapre a 0% senza nuova iscrizione. Il video resta coerentemente bloccato dalla politica ripristinata. Cestinare non equivale a rendere assente la riga della categoria.
+
+Non è stata esercitata la riproduzione effettiva nella prova di reversibilità del provider, né la cancellazione diretta del modello di attestato o una categoria realmente assente. Esito integrale EDGE-14 invariato.
