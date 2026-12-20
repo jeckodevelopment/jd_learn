@@ -26252,6 +26252,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_CORE08_PRIVACY_ACCEPTANCE.md#esito-integrale-core-08",
       "evidence_note": "Su Joomla nativo 0.74.70-dev: sei classi IT/EN, anteprima in sola lettura con cinque finestre, export rifiutato se pendente e dieci domini sulla richiesta confermata; richiesta e consenso propri presenti, soggetto estraneo e segreto esclusi. Rimozione rifiutata con attestato conservato e se pendente, dissociazione idempotente senza alterare lo storico. Conferma email, risposte e ripristino già registrati in PRI-02."
+    },
+    {
+      "id": "QA-20261220-SCR07-SAVE-RECOVERY-FULL",
+      "requirement_ids": [
+        "SCR-07"
+      ],
+      "title": "SCR-07: risposte, progresso e recupero dopo la disconnessione",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "0.74.70-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50676777807/artifacts/17386811876",
+        "pr": 2176,
+        "commit": "261e728ba2abfc3913c791e36c86d2efd6ed1e3a"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_SCR07_SAVE_RECOVERY.md#esito-integrale-scr-07",
+      "evidence_note": "Quiz offline su Joomla, quattro tentativi stesso identificativo, avviso di uscita, retry con una sola revisione, conferma su seconda scheda e chiusura forzata senza salvataggio implicito. Niente storage browser. MP4 locale su due sessioni: cadenza predefinita misurata, sovrapposizione accreditata una volta, conflitto di ripresa segnalato, retry con identico corpo e ripresa server. Auto-save quiz raggruppa due modifiche, non riscrive dati immutati. Prove Vimeo complementari su dispositivi fisici. PERF-05 separato."
     }
   ]
 }
