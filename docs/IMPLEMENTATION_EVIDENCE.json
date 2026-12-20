@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 196,
       "requirements_not_run": 38,
-      "requirements_partial": 61,
-      "requirements_passed": 135,
+      "requirements_partial": 60,
+      "requirements_passed": 136,
       "requirements_failed": 0,
       "coverage_percent": 83.76,
-      "fully_accepted_percent": 57.69
+      "fully_accepted_percent": 58.12
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2467,6 +2467,22 @@
         "pr": 2176,
         "commit": "261e728ba2abfc3913c791e36c86d2efd6ed1e3a",
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50676777807/artifacts/17386811876"
+      }
+    },
+    "MAIL-07": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_MAIL07_DELEGATED_DISPATCH.md",
+      "evidence_case": "QA-20261221-MAIL07-DELEGATED-DISPATCH-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "send_authorization",
+        "teacher_acl"
+      ],
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/pull/2184"
       }
     }
   },

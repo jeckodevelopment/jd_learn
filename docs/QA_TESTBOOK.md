@@ -3872,3 +3872,7 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 ## VID-08 — sostituzione MP4 e storico (20/12/2026)
 
 [Verbale AC-31](QA_EVIDENCE_2026-12-20_VID08_VERSIONED_LOCAL_VIDEO.md). Verificare che gli iscritti storici fruiscano della sorgente V1, i nuovi di V2, e che solo una migrazione con equivalenza selezionata e confermata trasferisca il relativo completamento.
+
+## MAIL-07 — invio del docente e revoca prima della consegna (21/12/2026)
+
+[Verbale](QA_EVIDENCE_2026-12-21_MAIL07_DELEGATED_DISPATCH.md). Sul clone isolato usare un solo destinatario sintetico, verificare un unico recapito SMTP e nessun nuovo messaggio quando il profilo docente è ritirato dopo la conferma.

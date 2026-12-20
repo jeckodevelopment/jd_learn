@@ -26324,6 +26324,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_VID08_VERSIONED_LOCAL_VIDEO.md",
       "evidence_note": "Prove cumulative: sorgente MP4 storica 110 s ancora servita a V1 e nuova 75 s a V2, intervalli HTTP identici ai rispettivi file; due sessioni senza raddoppiare copertura; Vimeo reale e migrazione nativa senza trasferimento implicito, con trasferimento dello stato solo dopo equivalenza confermata."
+    },
+    {
+      "id": "QA-20261221-MAIL07-DELEGATED-DISPATCH-FULL",
+      "requirement_ids": [
+        "MAIL-07"
+      ],
+      "title": "MAIL-07: autorizzazione docente, revoca e consegna delegata",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/pull/2184"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAIL07_DELEGATED_DISPATCH.md",
+      "evidence_note": "Clone Joomla 6.2.2 isolato: docente limitato al corso, un recapito SMTP loopback con oggetto e corpo attesi, stessa conferma deduplicata e job revocato prima dell’invio senza altri messaggi; integra le prove UI precedenti."
     }
   ]
 }
