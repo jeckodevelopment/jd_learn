@@ -48,6 +48,7 @@ with zipfile.ZipFile(args.zip) as package:
     assert main.findtext('version')==args.version
     assert main.findtext('creationDate')==args.date
     assert main.findtext('name')=='JD Learn'
+    assert main.findtext('description')=='JD Learn Learning Management System for Joomla'
     children=main.findall('./files/file')
     assert len(children)==len(NAMES),(len(children),len(NAMES))
     expected_members={'pkg_jlms.xml'} | {'constituents/'+(child.text or '') for child in children}
@@ -82,7 +83,22 @@ with zipfile.ZipFile(args.zip) as package:
                     assert f'{display_key}="{DISPLAY[key]}"' in sys_data.splitlines(),(key,lang,'display translation')
             elif key=='com_jlms':
                 assert root.get('type')=='component'
+                assert root.findtext('description')=='COM_JLMS_XML_DESCRIPTION'
+                for lang, phrase in (('en-GB','Learning Management System for Joomla:'),
+                                     ('it-IT','Learning Management System per Joomla:')):
+                    for client in ('administrator', 'site'):
+                        for suffix in ('.ini', '.sys.ini'):
+                            data=inner.read(f'{client}/language/{lang}/com_jlms{suffix}').decode('utf-8')
+                            assert any(line.startswith(f'COM_JLMS_XML_DESCRIPTION="{phrase}')
+                                       for line in data.splitlines()),(client,lang,suffix)
             elif key=='lib_jlms':
                 assert root.get('type')=='library'
+                assert root.findtext('description')=='JLMS_CONTRACTS_DESCRIPTION'
+                assert 'language' in [item.text for item in root.findall('./files/folder')]
+                for lang, phrase in (('en-GB','Shared contracts for JD Learn'),
+                                     ('it-IT','Contratti condivisi per le estensioni')):
+                    data=inner.read(f'language/{lang}/lib_jlms.sys.ini').decode('utf-8')
+                    assert any(line.startswith(f'JLMS_CONTRACTS_DESCRIPTION="{phrase}')
+                               for line in data.splitlines()),(key,lang,'description translation')
 assert seen==set(NAMES)
 print(f'Metadata aligned across JD Learn package and {len(seen)} constituents: {args.version} / {args.date}')
