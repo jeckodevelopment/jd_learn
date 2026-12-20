@@ -49,14 +49,16 @@
       "severity": "high",
       "surface": "first_party_runtime",
       "status": "mitigated",
-      "risk_statement": "Current runtime refuses absent or public-root local video storage configuration.",
+      "risk_statement": "Managed video storage uses authenticated encryption; configured external roots must remain outside public roots.",
       "review_result": "shipped_scope_mitigation_confirmed_by_existing_source_and_test_evidence",
       "mitigation_evidence": [
         "component/administrator/src/Infrastructure/ProtectedVideoStorage.php",
+        "component/administrator/src/Infrastructure/ManagedVideoStream.php",
         "tests/joomla-video.php",
+        "tests/local-video-managed.php",
         "docs/SEC_P1_THREAT_MODEL_1.0.0.md"
       ],
-      "remaining_action": "La root deve rimanere privata e fallire chiusa; verificare anche la configurazione del webserver."
+      "remaining_action": "Verificare il blocco HTTP dello storage gestito, la chiave Joomla e le directory esterne sul server effettivo."
     },
     {
       "id": "VIDEO-LEGACY-STORAGE",

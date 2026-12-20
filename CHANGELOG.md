@@ -4,6 +4,8 @@
 
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
+**Video locali — PR #2176:** ffprobe e directory esterna diventano facoltativi. Lettura MP4 in PHP, storage gestito cifrato a blocchi, consegna Range e requisiti LV-01–LV-07. Collaudo hosting e browser da completare.
+
 - Il trasferimento dei riferimenti di categoria spiega come risolvere un alias duplicato nella stessa lingua e torna alla verifica senza spostare alcun elemento (#1993).
 - La revisione del programma raggruppa le sostituzioni riconoscibili di file senza toccare i materiali delle versioni storiche (#2048).
 
@@ -1904,4 +1906,3 @@ Registro delle modifiche delle build di sviluppo JD Learn, in ordine di versione
 - Aggiunte regole dominio iniziali, traduzioni, WAM, prime regioni CSS pubbliche e guida agli override.
 - Predisposte build riproducibile e CI PHP8.3/8.4, MySQL8.4/MariaDB10.6, installazione/aggiornamento Joomla, test MVC e rendering HTTP.
 - Pubblicazione, fruizione, quiz persistenti, attestati e integrazioni rimanenti restano nello stato documentato in IMPLEMENTATION_STATUS.md.
-

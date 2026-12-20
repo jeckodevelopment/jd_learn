@@ -30,7 +30,9 @@ final class VideoFilePolicy
             throw new \RuntimeException('COM_JLMS_VIDEO_FILE_INVALID', 422);
         }
         if (!self::probeConfigured($binary)) {
-            throw new \RuntimeException('COM_JLMS_VIDEO_PROBE_UNAVAILABLE', 503);
+            $metadata = Mp4Metadata::inspect($path);
+            return ['original_name' => $name, 'mime_type' => 'video/mp4', 'byte_size' => $size,
+                'sha256' => hash_file('sha256', $path)] + $metadata;
         }
         $pipes = [];
         $process = @proc_open(

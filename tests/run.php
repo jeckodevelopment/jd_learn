@@ -1212,7 +1212,7 @@ $localNoStorage = \Jlms\Component\Jlms\Administrator\Application\DashboardProvid
 ], ['video_storage_root' => '', 'video_delivery_mode' => 'disabled']);
 expect(
     (array_column($localNoStorage, 'stateKey', 'key')['html5'] ?? '') === 'COM_JLMS_NOT_CONFIGURED',
-    'local HTML5 readiness requires private storage and supported mode'
+    'local HTML5 readiness requires supported delivery mode'
 );
 $registry = new VideoProviderRegistry();
 $providerStatuses = \Jlms\Component\Jlms\Administrator\Application\DashboardProviderStatus::summarize([
@@ -1422,4 +1422,6 @@ foreach ([[$enabled, $source], [$vimeo, $vimeoSource]] as [$adapter, $videoSourc
         new \Jlms\Contracts\Video\PlaybackContext(1, 2, 3, 'it-IT', 0, '', new \DateTimeImmutable())
     ), 'PVD-04 embed refuses a missing authorisation grant');
 }
+require __DIR__ . '/local-video-managed.php';
+
 echo json_encode(['unit_assertions' => $passed, 'status' => 'passed'], JSON_THROW_ON_ERROR) . PHP_EOL;

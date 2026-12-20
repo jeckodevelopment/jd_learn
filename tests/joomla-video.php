@@ -168,13 +168,14 @@ if (
 $checks = 0;
 
 
-// SEC-P1/STORAGE-BOUNDARY: local MP4 is plaintext by design and is safe
-// only when its configured physical root resolves outside every webroot.
-// A missing value may not fall back to managed public material storage.
-$badVideoRoot = new \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedVideoStorage(
+// Managed storage is encrypted; explicit external roots must still be private.
+$managedVideoRoot = new \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedVideoStorage(
     static fn(): \Joomla\Registry\Registry => new \Joomla\Registry\Registry(["video_storage_root" => ""]),
 );
-videoDenied(fn() => $badVideoRoot->root(), 503, "unset local video root fails closed");
+videoExpect(
+    $managedVideoRoot->root() === realpath($root . "/media/com_jlms/private/videos"),
+    "default managed video storage is available",
+);
 $publicVideoRoot = new \Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedVideoStorage(
     static fn(): \Joomla\Registry\Registry => new \Joomla\Registry\Registry(["video_storage_root" => $root]),
 );
