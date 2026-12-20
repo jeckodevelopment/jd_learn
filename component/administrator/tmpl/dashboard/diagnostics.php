@@ -7,6 +7,8 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Jlms\Component\Jlms\Administrator\Infrastructure\SchedulerHealth;
+
+$replaceStreamCredentialUrl = Route::_('index.php?option=com_jlms&task=cloudflarecredential.replace');
 $retentionBlockKeys = [
     'PLG_PRIVACY_JDLEARN_BLOCK_DOCUMENTS' => 'COM_JLMS_RETENTION_BLOCK_DOCUMENTS',
     'PLG_PRIVACY_JDLEARN_BLOCK_JOBS' => 'COM_JLMS_RETENTION_BLOCK_JOBS',
@@ -151,9 +153,7 @@ $certificateBulkStatusKeys = [
                 <?php if ($this->cloudflareCredentialStored) : ?>
                     <p><?= $this->escape(Text::_('COM_JLMS_CF_CREDENTIAL_STORED_UNVERIFIED')) ?></p>
                 <?php endif; ?>
-                <form method="post" class="mb-3" action="<?= Route::_(
-                    'index.php?option=com_jlms&task=cloudflarecredential.replace'
-                ) ?>">
+                <form method="post" class="mb-3" action="<?= $replaceStreamCredentialUrl ?>">
                     <label class="form-label" for="jlms-cf-api-token">
                         <?= $this->escape(Text::_('COM_JLMS_CF_CREDENTIAL_TOKEN')) ?>
                     </label>
