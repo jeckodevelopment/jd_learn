@@ -70,3 +70,9 @@ for lang in ("it-IT", "en-GB"):
 
 assert "$params->get('page_title', '')" in (root / "component/site/src/View/Teacher/HtmlView.php").read_text()
 assert '$this->escape($this->pageHeading)' in profile
+
+# CORE-10: Joomla Hide skips the term without dropping or orphaning the value.
+field_output = profile.split('id="jlms-teacher-fields"', 1)[1].split('COM_JLMS_TEACHER_COURSES', 1)[0]
+shown, hidden = field_output.split('if (TeacherDisplay::fieldShowsLabel($field))', 1)[1].split('else :', 1)
+assert '<dt>' in shown and '<dd>' in shown and 'TeacherDisplay::fieldHtml($field)' in shown
+assert '<dt>' not in hidden and '<dd>' not in hidden and 'TeacherDisplay::fieldHtml($field)' in hidden

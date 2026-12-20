@@ -252,6 +252,13 @@ foreach (['en-GB' => 'teacher-field-en', 'it-IT' => 'teacher-field-it'] as $tag 
         'params' => [], 'fieldparams' => ['filter' => 'string'],
     ]), 'Native Joomla teacher custom-field language fixture saved');
 }
+$hiddenLabelFieldName = 'teacher-field-hidden-label';
+teacherExpect($teacherFieldModel->save([
+    'id' => 0, 'context' => 'com_jlms.teacher', 'title' => 'Hidden teacher label', 'name' => $hiddenLabelFieldName,
+    'type' => 'text', 'state' => 1, 'access' => 1, 'language' => '*',
+    'group_id' => 0, 'default_value' => 'Public teacher value', 'description' => '',
+    'params' => ['display' => 2, 'showlabel' => 0], 'fieldparams' => ['filter' => 'string'],
+]), 'Native Joomla teacher custom field saved with the label hidden');
 $registeredFieldName = 'teacher-field-registered';
 teacherExpect($teacherFieldModel->save([
     'id' => 0, 'context' => 'com_jlms.teacher', 'title' => $registeredFieldName,
@@ -281,6 +288,17 @@ teacherExpect(
     in_array('teacher-field-en', $guestFieldNames, true)
     && !in_array($registeredFieldName, $guestFieldNames, true),
     'Guest teacher profile omits fields above its authorised viewing levels'
+);
+$guestFieldsByName = array_column($guestProfile->fields, null, 'name');
+teacherExpect(
+    isset($guestFieldsByName[$hiddenLabelFieldName], $guestFieldsByName['teacher-field-en'])
+    && !\Jlms\Component\Jlms\Site\Helper\TeacherDisplay::fieldShowsLabel($guestFieldsByName[$hiddenLabelFieldName])
+    && \Jlms\Component\Jlms\Site\Helper\TeacherDisplay::fieldShowsLabel($guestFieldsByName['teacher-field-en'])
+    && str_contains(
+        \Jlms\Component\Jlms\Site\Helper\TeacherDisplay::fieldHtml($guestFieldsByName[$hiddenLabelFieldName]),
+        'Public teacher value'
+    ),
+    'Guest profile keeps the native field value when Hide suppresses its label, and default labels still show'
 );
 $app->loadIdentity($operator);
 $app->getSession()->set('user', $operator);

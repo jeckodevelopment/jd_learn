@@ -38,6 +38,13 @@ final class TeacherDisplay
         return is_string($search) ? trim(mb_substr($search, 0, 100)) : '';
     }
 
+    public static function fieldShowsLabel(object $field): bool
+    {
+        $params = $field->params ?? null;
+
+        return !($params instanceof Registry) || (int) $params->get('showlabel', 1) === 1;
+    }
+
     /** Preserve a typed public contact link without changing the general editorial URL policy. */
     public static function fieldHtml(object $field): string
     {

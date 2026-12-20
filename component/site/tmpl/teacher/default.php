@@ -55,14 +55,20 @@ $profileUrl = Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $thi
   <p id="jlms-teacher-website"><a href="<?= $this->escape($this->profile->website) ?>" rel="noreferrer"><?=
         Text::_('COM_JLMS_TEACHER_WEBSITE') ?></a></p>
         <?php endif; ?>
-  <dl id="jlms-teacher-fields">
+  <div id="jlms-teacher-fields">
         <?php foreach ($this->profile->fields as $field) : ?>
             <?php if ((string) $field->value === '') {
                 continue;
             } ?>
-   <dt><?= $this->escape($field->label) ?></dt><dd><?= TeacherDisplay::fieldHtml($field) ?></dd>
+            <?php if (TeacherDisplay::fieldShowsLabel($field)) : ?>
+   <dl>
+    <dt><?= $this->escape($field->label) ?></dt><dd><?= TeacherDisplay::fieldHtml($field) ?></dd>
+   </dl>
+            <?php else : ?>
+   <div><?= TeacherDisplay::fieldHtml($field) ?></div>
+            <?php endif; ?>
         <?php endforeach; ?>
-  </dl>
+  </div>
  <?php endif; ?>
  <h2><?= Text::_('COM_JLMS_TEACHER_COURSES') ?></h2>
  <?php if ($this->showSearch) :
