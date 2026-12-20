@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 195,
       "requirements_not_run": 39,
-      "requirements_partial": 65,
-      "requirements_passed": 130,
+      "requirements_partial": 64,
+      "requirements_passed": 131,
       "requirements_failed": 0,
       "coverage_percent": 83.33,
-      "fully_accepted_percent": 55.56
+      "fully_accepted_percent": 55.98
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2379,6 +2379,24 @@
         "artifact_url": null,
         "pr": 2151,
         "commit": "d84959ebb8046d7fbe50f9c18638daec39a391a6"
+      }
+    },
+    "DOC-04": {
+      "report": "docs/QA_EVIDENCE_2026-12-20_DOC04_TECHNICAL_REFERENCE.md",
+      "evidence_case": "QA-20261220-DOC04-TECHNICAL-REFERENCE-FULL",
+      "tested_at": "2026-12-20",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.70-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50673309169/artifacts/17385710236",
+        "pr": 2178,
+        "commit": "066823e13d3b20aee0f63423e7418a2fbb3ab4dc"
       }
     }
   },
