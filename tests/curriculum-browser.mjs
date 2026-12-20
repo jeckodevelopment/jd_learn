@@ -132,6 +132,18 @@ try {
   await guarded.locator('#toolbar-teaching-rules span').click();
   await guarded.waitForURL(base+'/other?edit_rules=1#jlms-teaching-rules');
   assert.deepEqual(messages,['confirm']);await guarded.close();checks+=2;
+  const recovered=await browser.newPage({viewport});
+  await recovered.route(base+'/',route=>route.fulfill({contentType:'text/html',body:html.replace(
+   'data-editor-mode="lesson"','data-editor-mode="lesson" data-recovered-input="1" data-unsaved-warning="Discard changes?"').replace(
+   '<body><section','<body><div id="toolbar"><a id="rules" href="/other?edit_rules=1">Teaching rules</a></div><section').replace(
+   'Original text','Recovered body')}));
+  await recovered.goto(base);
+  const recoveryDialog=recovered.waitForEvent('dialog');
+  const recoveryClick=recovered.locator('#rules').press('Enter');
+  const recoveryConfirm=await recoveryDialog;assert.equal(recoveryConfirm.type(),'confirm');
+  await recoveryConfirm.dismiss();await recoveryClick;
+  assert.equal(await recovered.locator('#body').inputValue(),'Recovered body');
+  await recovered.close({runBeforeUnload:false});checks++;
   for (const editor of ['lesson','quiz']) {
    const proposalPage=await browser.newPage({viewport});
    proposalPage.on('dialog',dialog=>dialog.accept());

@@ -129,5 +129,11 @@ console.log(JSON.stringify({curriculum_outline_checks:checks,status:'passed'}));
  equal(toolbar(true,rules),true); equal(title.value,'Dirty');
  allow=true; equal(toolbar(true,rules),false); equal(unload(),false);
  title.value='Original';allow=false;equal(toolbar(true,rules),false);
- console.log(JSON.stringify({unsaved_editor_checks:43,status:'passed'}));
+ const recovered = initUnsavedEditor({
+  querySelector:()=>form,dataset:{unsavedWarning:'Discard edits?',recoveredInput:'1'},
+  addEventListener:(name,fn)=>{events[name]=fn;}
+ },host,()=>registry);
+ equal(recovered.dirty(),true);equal(toolbar(true,rules),true);equal(title.value,'Original');
+ allow=true;equal(toolbar(true,rules),false);equal(unload(),false);
+ console.log(JSON.stringify({unsaved_editor_checks:48,status:'passed'}));
 }
