@@ -117,3 +117,7 @@ Il componente normalizza gli URL Cloudflare Stream riconosciuti durante l'author
 L’apertura di una lezione video non mostra conferme di avvio quando la richiesta riesce. Gli errori rimangono visibili; la regola di completamento della lezione non cambia.
 
 Con Vimeo il rifiuto della funzione opzionale di velocità, identificato dal metodo `setPlaybackRate` nell’evento SDK, non è un errore di riproduzione. Restano distinti gli errori del player e le restrizioni di accesso. Verifica su fixture; non equivale a collaudo con Vimeo reale.
+
+### Compatibilità Cloudflare Stream su hosting
+
+Cloudflare Stream: JD Learn accetta la scadenza restituita come stringa decimale canonica solo se la conversione in secondi è esatta e il valore rispetta la finestra autorizzata. L’iframe invia solo l’origine HTTPS del sito, non il percorso o la query della lezione, così la lista di origini Cloudflare resta applicabile. URL firmati, vincoli didattici e download disabilitato restano invariati.

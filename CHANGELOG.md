@@ -1,6 +1,7 @@
 ## 0.74.70-dev — Cloudflare Stream su hosting condiviso
 
 - Credenziale Stream configurabile, sostituibile e rimovibile da JD Learn → Diagnostica anche senza configurare PHP. Il riferimento server resta facoltativo.
+- Ripristina la riproduzione Stream con scadenza decimale e origine HTTPS consentita senza inviare l’URL della lezione (#2184).
 
 ## 0.74.69-dev — Correzioni dei collaudi Joomla
 
