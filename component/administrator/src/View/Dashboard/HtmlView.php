@@ -15,6 +15,7 @@ use Jlms\Component\Jlms\Administrator\Application\CourseEditorAccess;
 use Jlms\Component\Jlms\Administrator\Application\ConfigurationDiagnostics;
 use Jlms\Component\Jlms\Administrator\Application\CourseReferenceDiagnostics;
 use Joomla\Database\DatabaseInterface;
+use Jlms\Contracts\Security\CloudflareCredentialStore;
 use Jlms\Component\Jlms\Administrator\Infrastructure\OperationsHealth;
 use Jlms\Component\Jlms\Administrator\Infrastructure\ProtectedMaterialStorage;
 
@@ -22,6 +23,11 @@ final class HtmlView extends BaseHtmlView
 {
     public array $providers = [];
     public bool $canViewProviders = false;
+    public bool $canManageCloudflareCredential = false;
+    public bool $cloudflareCredentialAvailable = false;
+    public bool $cloudflareCredentialUsesEnvironment = false;
+    public bool $cloudflareCredentialHasAccount = false;
+    public bool $cloudflareCredentialStored = false;
     public array $mailScheduler = [];
     public array $schedulerHealth = [];
     /** Permission-scoped aggregate counts only, never raw queue rows. */
@@ -267,11 +273,23 @@ final class HtmlView extends BaseHtmlView
                 $streamParams = is_string($rawStreamParams) ? json_decode($rawStreamParams, true, 32) : null;
                 $streamParams = is_array($streamParams) && ($streamParams === [] || !array_is_list($streamParams))
                     ? $streamParams : [];
+                $account = is_string($streamParams['account_id'] ?? null) ? $streamParams['account_id'] : '';
+                $store = new CloudflareCredentialStore($db, (string) Factory::getConfig()->get('secret', ''));
+                $this->canManageCloudflareCredential = $isDiagnostics && $actor->authorise('core.admin');
+                $this->cloudflareCredentialAvailable = $store->available();
+                $this->cloudflareCredentialHasAccount = CloudflareCredentialStore::validAccount($account);
+                $this->cloudflareCredentialUsesEnvironment = ($streamParams['api_token_ref'] ?? '') !== '';
+                try {
+                    $this->cloudflareCredentialStored = $store->has($account);
+                } catch (\Throwable) {
+                    $this->cloudflareCredentialAvailable = false;
+                }
                 array_push(
                     $this->configurationDiagnostics,
                     ...ConfigurationDiagnostics::cloudflareStream(
                         $streamParams,
-                        (int) ($extensionMap['cloudflarestream']->enabled ?? 0) === 1
+                        (int) ($extensionMap['cloudflarestream']->enabled ?? 0) === 1,
+                        $this->cloudflareCredentialAvailable && $this->cloudflareCredentialStored
                     )
                 );
             }

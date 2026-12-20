@@ -54,7 +54,7 @@ def verify(check_root: Path = ROOT) -> dict[str, int]:
     controllers = [p for folder in CONTROLLER_FOLDERS
                    for p in (check_root / folder.relative_to(ROOT)).glob("*Controller.php")]
     plugins = list((check_root / "plugins").glob("*/*/src/Extension/*.php"))
-    if len(controllers) != 38 or len(plugins) != 10:
+    if len(controllers) != 39 or len(plugins) != 10:
         raise AssertionError("SECDEV-03: a controller or plugin was added/removed without review")
     preflight = (check_root / "tools/check.py").read_text(encoding="utf-8")
     workflow = (check_root / ".github/workflows/ci.yml").read_text(encoding="utf-8")

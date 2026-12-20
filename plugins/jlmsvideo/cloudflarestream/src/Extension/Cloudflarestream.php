@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace Jlms\Plugin\Jlmsvideo\Cloudflarestream\Extension;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\CMSPlugin;
+use Joomla\Database\DatabaseInterface;
+use Jlms\Contracts\Security\CloudflareCredentialStore;
+use Jlms\Contracts\Security\EnvironmentSecretProvider;
 use Joomla\Event\SubscriberInterface;
 use Jlms\Contracts\Event\RegisterVideoProvidersEvent;
 use Jlms\Contracts\Video\ProviderDescriptor;
@@ -22,8 +26,16 @@ final class Cloudflarestream extends CMSPlugin implements SubscriberInterface
     public function registerProviders(RegisterVideoProvidersEvent $event): void
     {
         $config = $this->params->toArray();
-        $secrets = new \Jlms\Contracts\Security\EnvironmentSecretProvider();
-        $resolve = static fn (string $reference): string => $secrets->resolve($reference);
+        $account = (string) ($config['account_id'] ?? '');
+        $resolve = static function (string $reference) use ($account): string {
+            if ($reference !== '') {
+                return (new EnvironmentSecretProvider())->resolve($reference);
+            }
+            return (new CloudflareCredentialStore(
+                Factory::getContainer()->get(DatabaseInterface::class),
+                (string) Factory::getConfig()->get('secret', '')
+            ))->resolve($account);
+        };
         $timeout = max(1, min(10, (int) ($config['remote_timeout'] ?? 5)));
         $transport = static function (
             string $method,

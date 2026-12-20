@@ -1,7 +1,5 @@
 # Cloudflare Stream
 
-> Per la 1.0.0 il plugin resta distribuito e disattivato per default. Il supporto operativo e il collaudo sul servizio reale sono rinviati: vedi la [decisione del 20 dicembre 2026](CLOUDFLARE_STREAM_RELEASE_DEFERRAL_1.0.0.md). Le istruzioni sotto descrivono il codice disponibile e la preparazione del collaudo futuro, non una certificazione per la 1.0.0.
-
 Un riferimento non valido mostra un errore localizzato e riapre l’editor Joomla senza sostituire le impostazioni salvate.
 
 Il plugin base `plg_jlmsvideo_cloudflarestream` supporta video on demand e token temporanei esclusivamente tramite API. È disabilitato inizialmente e richiede `playback_enabled=1` e la policy di consenso del componente. La firma locale non è implementata: il form Joomla non espone più questa modalità né i campi chiave. Eventuali `signing_mode`, `signing_key_ref` o `signing_key_id` salvati da versioni precedenti sono ignorati; la migrazione al plugin 0.7.1 non richiede modifiche ai video o ai segreti API. Il provider HTML5 per i video MP4 locali è documentato separatamente in `HTML5_VIDEO.md`.
@@ -13,18 +11,25 @@ Il plugin base `plg_jlmsvideo_cloudflarestream` supporta video on demand e token
 | `account_id` | Account Cloudflare, 32 caratteri esadecimali minuscoli |
 | `playback_domain` | Host esatto `customer-CODICE.cloudflarestream.com`, senza schema/path/porta |
 | `site_host` | Host del sito, es. `learning.example.org`; deve essere autorizzato esattamente nel video |
-| `api_token_ref` | Solo un riferimento `env:JLMS_SECRET_NOME`, mai il token API |
+| `api_token_ref` | Facoltativo. Lasciare vuoto per usare la credenziale salvata nel backend. Per l’opzione ambiente, solo `env:JLMS_SECRET_NOME`, mai il valore |
 | `token_ttl_seconds` | 60–3600, default900; ulteriormente ridotto dalle scadenze didattiche note |
 | `renew_before_seconds` | Positivo e inferiore al TTL, default120 |
 | `remote_timeout` | 1–10 secondi per richiesta, default5 |
 
-La dashboard amministrativa esegue controlli locali read-only: formato di account ID, dominio, hostname, riferimento al segreto (solo formato), limiti TTL/rinnovo e timeout. I valori TTL e anticipo di rinnovo validati sono dichiarati nella diagnostica; non rappresentano la durata residua di un token individuale. Non legge valori segreti, non prova la presenza della variabile ambiente e non contatta Cloudflare. Lo stato delle protezioni remote resta **non verificato**: sull'account occorre controllare `requireSignedURLs=true` e `allowedOrigins` con l'hostname esatto.
+### Hosting condiviso (nessuna configurazione PHP da modificare)
 
-I metadati remoti non vengono memorizzati in cache: durata, protezione signed URL e origini vengono riletti dal provider prima del rilascio del token, così modifiche o revoche remote non sono nascoste da una cache locale. Il parametro storico `metadata_cache_ttl` è stato rimosso dal form perché non aveva effetto.
+1. Salvare nel plugin Account ID, dominio di riproduzione e host del sito. Lasciare vuoto `api_token_ref`.
+2. Come super utente Joomla aprire **JD Learn → Diagnostica**. Nella sezione **Cloudflare Stream: credenziale API** inserire un token dedicato e salvare. Il valore non viene riproposto nel form; il pannello indica solo la presenza, non la validità remota. I permessi delegati al componente non danno accesso alla gestione della credenziale.
+3. Per ruotarlo, salvare il nuovo token e poi revocare quello precedente in Cloudflare. **Rimuovi il token salvato** lo elimina dal sito, non dall’account Cloudflare; revocarlo anche lì quando non serve più. La credenziale è associata all’Account ID e non viene usata per un account diverso.
+4. Abilitare il provider e verificare una lezione di test con un video privato, senza esporre token o URL di riproduzione firmati nelle evidenze.
 
-Il gestore dell'hosting deve iniettare la variabile nell'ambiente **del processo PHP del sito**, senza pubblicarla in file accessibili dal web. `EnvironmentSecretProvider` accetta solo nomi con prefisso `JLMS_SECRET_` e valori ASCII stampabili, 10–4096 caratteri senza spazi/CR/LF. I parametri Joomla salvano soltanto il nome. Il salvataggio nativo del plugin accetta soltanto un riferimento `env:JLMS_SECRET_NOME` oppure vuoto; valori letterali, nomi arbitrari e input non scalari vengono respinti prima del salvataggio, con errore generico. Se una versione precedente ha memorizzato per errore un valore reale, sostituirlo con il riferimento, ruotarlo e valutare copie/backup e log; non è promessa una bonifica retroattiva. Nessun segreto reale viene creato, inserito negli esempi o salvato nelle lezioni. Rotazione: aggiornare il valore server; risoluzione a ogni nuova richiesta, senza cache persistente del segreto. Non vengono modificati `configuration.php`, gruppi Joomla o impostazioni remote del provider.
+La credenziale è cifrata e autenticata con OpenSSL usando una chiave derivata dal segreto già presente in Joomla, senza scrivere `configuration.php` e senza richiedere modifiche a PHP-FPM, php.ini o ai file della web root. Non è salvata nei parametri del plugin né inclusa negli export JD Learn. Un backup completo con database e configurazione del sito può recuperarla e deve essere protetto. In caso di clone o rotazione del segreto Joomla, impostare un nuovo token dedicato; revocare quello precedente. Prima della disinstallazione, rimuovere il token e revocarlo anche in Cloudflare.
 
-La credenziale deve poter leggere i dettagli del video ed emettere token Stream per l'account configurato. Assegnare soltanto i permessi effettivamente richiesti dagli endpoint utilizzati: verificare nella configurazione Cloudflare i permessi dell'account, senza usare una Global API Key. La dashboard include una diagnostica locale read-only; i connettori per vault esterni e il test di connessione autonomo restano da completare.
+### Ambiente server (facoltativo)
+
+Un riferimento valido `env:JLMS_SECRET_NOME` ha la precedenza; se il segreto non è disponibile o non è valido, il plugin non usa implicitamente il token salvato nel backend. Per passare al backend, svuotare il riferimento. L’hosting deve rendere la variabile disponibile al processo PHP solo se si sceglie questa modalità. I parametri Joomla accettano il riferimento o un campo vuoto, non il valore letterale.
+
+In entrambi i casi, limitare la credenziale al solo account di prova e ai permessi necessari per leggere i dettagli e richiedere i token Stream; non usare una Global API Key. La diagnosi locale non contatta Cloudflare, non legge il valore e non certifica la configurazione remota. Disattivare la registrazione dei corpi delle richieste amministrative nel proxy o nel sistema di debug, se configurata. Verificare a parte le origini e il requisito degli URL firmati.
 
 Sul video Cloudflare impostare `requireSignedURLs=true` e `allowedOrigins` contenente l'hostname esatto del sito. Liste vuote, host assente, voci non testuali, hostname DNS malformati e qualsiasi wildcard (anche di sottodominio accanto all’host esatto) sono rifiutati prima della richiesta di firma, sia in apertura sia in rinnovo. Il plugin non abilita automaticamente queste protezioni. Il server verifica UID/account, video pronto, durata e hostname HLS associato alla configurazione. L’URL HLS deve corrispondere al manifest HTTPS atteso, senza credenziali, porta esplicita, query o frammento. Il dominio non è scelto dall'autore e nessun endpoint arbitrario viene richiesto.
 

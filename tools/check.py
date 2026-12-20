@@ -81,7 +81,8 @@ for base in ['component','libraries','plugins','packages']:
 for p in ROOT.rglob('*.json'):
  if 'dist' not in p.parts:json.loads(p.read_text())
 sql=(ROOT/'component/administrator/sql/install.mysql.utf8mb4.sql').read_text()
-assert len(re.findall(r'^CREATE TABLE',sql,re.M))==47
+assert len(re.findall(r'^CREATE TABLE',sql,re.M))==48
+assert "CREATE TABLE IF NOT EXISTS `#__jlms_cloudflare_credential`" in sql
 assert len(re.findall(r'ADD CONSTRAINT',sql))==66
 mail_queue=(ROOT/'component/administrator/sql/install.mysql.utf8mb4.sql').read_text()
 assert re.search(r'CREATE TABLE IF NOT EXISTS `#__jlms_mail_queue`',mail_queue)
@@ -398,7 +399,7 @@ assert (ROOT/'component/administrator/tmpl/courseannouncement/default.php').is_f
 
 # Keep implementation claims separate from planned acceptance and verify their source references.
 runpy.run_path(str(ROOT/'tools/check_status.py'),run_name='__main__')
-print(json.dumps({'xml_files':count,'defined_language_keys':len(keys),'schema_tables':46,'foreign_keys':66,'structural_checks':'passed'}))
+print(json.dumps({'xml_files':count,'defined_language_keys':len(keys),'schema_tables':len(re.findall(r'^CREATE TABLE',sql,re.M)),'foreign_keys':66,'structural_checks':'passed'}))
 
 # MAIL-11.1 registers the opt-in new-course template without enabling sends.
 mail_templates=(ROOT/'component/administrator/src/Infrastructure/MailTemplateInstaller.php').read_text()
@@ -559,7 +560,7 @@ assert (ROOT/'component/administrator/tmpl/courseannouncement/default.php').is_f
 # Keep implementation claims separate from planned acceptance and verify their source references.
 import runpy
 runpy.run_path(str(ROOT/'tools/check_status.py'),run_name='__main__')
-print(json.dumps({'xml_files':count,'defined_language_keys':len(keys),'schema_tables':46,'foreign_keys':66,'structural_checks':'passed'}))
+print(json.dumps({'xml_files':count,'defined_language_keys':len(keys),'schema_tables':len(re.findall(r'^CREATE TABLE',sql,re.M)),'foreign_keys':66,'structural_checks':'passed'}))
 
 # MAIL-11.1 registers the opt-in new-course template without enabling sends.
 mail_templates=(ROOT/'component/administrator/src/Infrastructure/MailTemplateInstaller.php').read_text()
@@ -820,7 +821,7 @@ assert (ROOT/'component/administrator/tmpl/courseannouncement/default.php').is_f
 # Keep implementation claims separate from planned acceptance and verify their source references.
 import runpy
 runpy.run_path(str(ROOT/'tools/check_status.py'),run_name='__main__')
-print(json.dumps({'xml_files':count,'defined_language_keys':len(keys),'schema_tables':46,'foreign_keys':66,'structural_checks':'passed'}))
+print(json.dumps({'xml_files':count,'defined_language_keys':len(keys),'schema_tables':len(re.findall(r'^CREATE TABLE',sql,re.M)),'foreign_keys':66,'structural_checks':'passed'}))
 
 # MAIL-11.1 registers the opt-in new-course template without enabling sends.
 mail_templates=(ROOT/'component/administrator/src/Infrastructure/MailTemplateInstaller.php').read_text()
@@ -969,7 +970,7 @@ assert (ROOT/'component/administrator/tmpl/courseannouncement/default.php').is_f
 # Keep implementation claims separate from planned acceptance and verify their source references.
 import runpy
 runpy.run_path(str(ROOT/'tools/check_status.py'),run_name='__main__')
-print(json.dumps({'xml_files':count,'defined_language_keys':len(keys),'schema_tables':46,'foreign_keys':66,'structural_checks':'passed'}))
+print(json.dumps({'xml_files':count,'defined_language_keys':len(keys),'schema_tables':len(re.findall(r'^CREATE TABLE',sql,re.M)),'foreign_keys':66,'structural_checks':'passed'}))
 
 # MAIL-11.1 registers the opt-in new-course template without enabling sends.
 mail_templates=(ROOT/'component/administrator/src/Infrastructure/MailTemplateInstaller.php').read_text()
