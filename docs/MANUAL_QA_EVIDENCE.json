@@ -26000,6 +26000,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_EDGE14_NATIVE_UPGRADES.md#aula-e-catalogo-provider-e-categoria",
       "evidence_note": "Nuovo discente sintetico su Joomla 6.2.2: iframe Vimeo 1→0→1, 0% e nessuna azione manuale durante l’indisponibilità, iscrizione storica invariata al 100%; con categoria cestinata catalogo senza corso e aula 404, dopo ripubblicazione riapre a 0% senza nuova iscrizione. Impostazioni ripristinate. Nessuna prova di categoria fisicamente assente o modello referenziato."
+    },
+    {
+      "id": "QA-20261220-CORE20-TEACHERS-TOOLBAR-AND-HISTORY",
+      "requirement_ids": [
+        "CORE-20"
+      ],
+      "title": "Toolbar, paginazione e versioni native docenti",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-20",
+      "build": {
+        "version": "1.0.2",
+        "artifact_url": null,
+        "pr": null,
+        "commit": "c7a3b9baea64daf2f7eb56bf9b38a6229ef82eaa"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-20_NATIVE_TEACHER_TOOLBAR.md#docenti-ricerca-stato-e-versioni",
+      "evidence_note": "Su Joomla: Search teachers EN via Invio per nome e id, Clear; Publish/Unpublish multipli da selezione tastiera, ID decrescente, 5+1 senza duplicati tra pagine, filtro Trashed e Restore ritornano al medesimo profilo Unpublished; nativo Versions ripristina la biografia. Ruolo amministratore e viewport desktop, non le altre liste."
     }
   ]
 }
