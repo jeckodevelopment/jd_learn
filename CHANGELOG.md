@@ -1,3 +1,7 @@
+## 0.74.71-dev — Notifiche di lezioni e aggiornamenti del corso
+
+- Corregge il controllo destinatario di Joomla prima dello SMTP: le notifiche valide per una lezione disponibile o una migrazione didattica non vengono più scartate. I controlli di accesso e destinatario restano invariati (MAIL-03).
+
 ## 0.74.70-dev — Cloudflare Stream su hosting condiviso
 
 - Credenziale Stream configurabile, sostituibile e rimovibile da JD Learn → Diagnostica anche senza configurare PHP. Il riferimento server resta facoltativo.
