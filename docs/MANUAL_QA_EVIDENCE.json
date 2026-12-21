@@ -26756,6 +26756,78 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CORE21_PRIVATE_WAM_CACHE.md",
       "evidence_note": "AC-38/75: WAM su 19 layout, asset pubblico realmente in HIT, 24 richieste alternate con sessioni isolate, modulo nativo di revoca (8/8 no-store), POST AJAX senza reload e PDF del titolare con policy privata sul proxy reale."
+    },
+    {
+      "id": "QA-20261221-HTTP02-NATIVE-TRANSPORT-FULL",
+      "requirement_ids": [
+        "HTTP-02"
+      ],
+      "title": "Trasporto MVC e pacchetto Joomla",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_HTTP02_NATIVE_TRANSPORT.md",
+      "evidence_note": "Form MVC amministrativi, azioni ordinarie JSON e PDF raw autentico; inventario nativo dei 12 costituenti e Scheduler Joomla senza API Web Services, account, gateway o cron paralleli."
+    },
+    {
+      "id": "QA-20261221-REL04-SERVICE-BOUNDARIES-FULL",
+      "requirement_ids": [
+        "REL-04"
+      ],
+      "title": "Confini di responsabilità, revoca e storico",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_REL04_SERVICE_BOUNDARIES.md",
+      "evidence_note": "AC-25/30/63: 403→200→403→200 nella stessa sessione con gruppo Joomla, storico invariato. Cumulati servizi reali e guasti controllati (Stream, SMTP, ripristino e consenso) senza dati didattici falsi."
+    },
+    {
+      "id": "QA-20261221-PRO05-TRACKED-VIDEO-RECOVERY-FULL",
+      "requirement_ids": [
+        "PRO-05"
+      ],
+      "title": "Regole video e recupero senza credito spurio",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_PRO05_TRACKED_VIDEO_RECOVERY.md",
+      "evidence_note": "AC-05/30: la normale pubblicazione rifiuta l'adapter installato privo di capacità richieste finché l'autore non sceglie una regola supportata. Trasporto HTML5 interrotto e ripristinato, nessun credito o fallback manuale implicito; riscontri negativi PVD-05 cumulati sui quattro provider."
+    },
+    {
+      "id": "QA-20261221-CFG03-NATIVE-ERROR-TAXONOMY-FULL",
+      "requirement_ids": [
+        "CFG-03"
+      ],
+      "title": "Tassonomia degli errori e iscrizione nativa",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CFG03_NATIVE_ERROR_TAXONOMY.md",
+      "evidence_note": "24 verifiche sulle ammissioni native, incluse convalida, conflitto e iscrizione unica. Stati applicativi distinti, recupero byte-identico dopo storage indisponibile e correlazione Joomla di tre errori server senza payload."
     }
   ]
 }
