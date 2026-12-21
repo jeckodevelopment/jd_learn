@@ -1,0 +1,9 @@
+# MAIL-03 — avvisi operativi di rilascio lezioni e migrazioni
+
+**Esito: superato nel perimetro 1.0.0 (`lesson_notice`, `no_editorial_noise`, `bulk_performance`).** Clone Joomla 6.2.1 / JD Learn 0.74.71-dev, MariaDB e ricevitore SMTP reale solo loopback. Account, corso, versioni e destinatari interamente sintetici; nessuna produzione o posta esterna.
+
+- Il [ricollaudo candidato](QA_EVIDENCE_2026-12-21_MAIL03_DELIVERY_RECHECK.md) documenta il guasto prima di SMTP sulla 0.74.70 e le prove dopo la correzione [#2192](https://github.com/jeckodevelopment/jd_learn/pull/2192). L'artefatto CI del commit esatto [41a8c73](https://github.com/jeckodevelopment/jd_learn/commit/41a8c73d1f89d631452bbcc35c538d48bdb7099e) contiene `pkg_jlms-0.74.71-dev.zip`, SHA-256 `bbfe1f4a04162fe79717e03fd6f33b64c83bb505131eb11560b5c9e88dedb929`, identico allo ZIP installato sul clone. [Artefatto Actions](https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110) e [log di build](https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/job/156460504853).
+- **Rilascio:** 24 avvisi a data assoluta e uno relativo, IT/EN, ciascuno con collegamento alla lezione. Batch nativi di 4, 5, 5, 5, 5 e 1 recapiti su limite cinque. Discente iscritto dopo il rilascio e regola relativa senza data d'inizio esclusi; perdita dell'accesso dopo accodamento: avviso saltato e dati personali redatti. Replay senza consegne aggiuntive.
+- **Aggiornamenti:** salvataggio editoriale nativo e migrazione confermata senza effetti didattici non generano email. La migrazione a contenuti didattici modificati consegna una notifica IT, una sola volta. L'override esplicito OFF prevale sul globale ON e l'override ON funziona con il globale OFF.
+
+Il collaudo del limite verifica il comportamento dei batch sul clone e non misura la capacità di un hosting di produzione. La rilevazione delle versioni e i controlli del recapito rimangono invariati.
