@@ -10,6 +10,24 @@ use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 
 $this->getDocument()->getWebAssetManager()->useScript('com_jlms.searchFilterLabels');
+$this->getDocument()->getWebAssetManager()->addInlineStyle(<<<'CSS'
+#jlms-admin-pathways tbody td:nth-child(2) {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+    body.com_jlms.view-pathways #header .header-title,
+    body.com_jlms.view-pathways #header .container-title {
+        min-inline-size: 0;
+    }
+
+    body.com_jlms.view-pathways #header .page-title {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+CSS);
+
 $order = $this->escape($this->state->get('list.ordering', 'p.title'));
 $direction = $this->escape($this->state->get('list.direction', 'ASC'));
 ?>
@@ -23,14 +41,15 @@ $direction = $this->escape($this->state->get('list.direction', 'ASC'));
     <tr>
      <th scope="col" class="w-1 text-center"><?= HTMLHelper::_('grid.checkall') ?></th>
      <th scope="col"><?= HTMLHelper::_('searchtools.sort', 'JGLOBAL_TITLE', 'p.title', $direction, $order) ?></th>
-     <th scope="col"><?= HTMLHelper::_('searchtools.sort', 'JCATEGORY', 'category_title', $direction, $order) ?></th>
+     <th scope="col" class="d-none d-md-table-cell"><?=
+        HTMLHelper::_('searchtools.sort', 'JCATEGORY', 'category_title', $direction, $order) ?></th>
      <th scope="col" class="w-10"><?=
         HTMLHelper::_('searchtools.sort', 'JSTATUS', 'p.state', $direction, $order) ?></th>
-     <th scope="col"><?=
+     <th scope="col" class="d-none d-md-table-cell"><?=
         HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_ACCESS', 'access_title', $direction, $order) ?></th>
-     <th scope="col"><?=
+     <th scope="col" class="d-none d-md-table-cell"><?=
         HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_LANGUAGE', 'p.language', $direction, $order) ?></th>
-     <th scope="col"><?=
+     <th scope="col" class="d-none d-md-table-cell"><?=
         HTMLHelper::_('searchtools.sort', 'COM_JLMS_REVISION', 'p.revision', $direction, $order) ?></th>
     </tr>
    </thead>
@@ -51,7 +70,7 @@ $direction = $this->escape($this->state->get('list.direction', 'ASC'));
         $this->escape($item->title) ?></a>
       <div class="small text-muted">#<?= (int) $item->id ?></div>
      </td>
-     <td><?= $this->escape((string) ($item->category_title ?? '')) ?></td>
+     <td class="d-none d-md-table-cell"><?= $this->escape((string) ($item->category_title ?? '')) ?></td>
      <td>
         <?= Text::_(match ((int) $item->state) {
             1 => 'JPUBLISHED',
@@ -60,9 +79,9 @@ $direction = $this->escape($this->state->get('list.direction', 'ASC'));
             default => 'JUNPUBLISHED',
         }) ?>
      </td>
-     <td><?= $this->escape((string) ($item->access_title ?? '')) ?></td>
-     <td><?= $this->escape((string) $item->language) ?></td>
-     <td><?= (int) $item->revision ?></td>
+     <td class="d-none d-md-table-cell"><?= $this->escape((string) ($item->access_title ?? '')) ?></td>
+     <td class="d-none d-md-table-cell"><?= $this->escape((string) $item->language) ?></td>
+     <td class="d-none d-md-table-cell"><?= (int) $item->revision ?></td>
     </tr>
    <?php endforeach; ?>
    </tbody>
