@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 84.62,
+    "manual_acceptance_coverage_percent": 85.04,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 198,
-      "requirements_not_run": 36,
-      "requirements_partial": 60,
-      "requirements_passed": 138,
+      "requirements_with_recorded_result": 199,
+      "requirements_not_run": 35,
+      "requirements_partial": 59,
+      "requirements_passed": 140,
       "requirements_failed": 0,
-      "coverage_percent": 84.62,
-      "fully_accepted_percent": 58.97
+      "coverage_percent": 85.04,
+      "fully_accepted_percent": 59.83
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2510,6 +2510,39 @@
       "criteria": [
         "reminder",
         "threshold"
+      ],
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
+      }
+    },
+    "MAIL-09": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_MAIL09_SMTP_RECOVERY.md",
+      "evidence_case": "QA-20261221-MAIL09-SMTP-RECOVERY-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "outbox_scheduler",
+        "audit",
+        "delivery_conflict"
+      ],
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
+      }
+    },
+    "MAIL-10": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_MAIL10_AUDIT_RETENTION.md",
+      "evidence_case": "QA-20261221-MAIL10-AUDIT-RETENTION-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "audit_view",
+        "retention"
       ],
       "build": {
         "version": "0.74.70-dev",

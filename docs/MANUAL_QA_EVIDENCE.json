@@ -26378,6 +26378,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAIL04_EXPIRY_REMINDERS.md",
       "evidence_note": "Clone Joomla 6.2.1: promemoria facoltativo, soglie 1/3/30 giorni, precedenza scadenza individuale su edizione, override, batch e deduplica. Proroga, sospensione e completamento dopo accodamento: zero invii e dati rimossi. Recapito IT/EN via Scheduler e SMTP loopback; riscontro supplementare su tst/Roundcube."
+    },
+    {
+      "id": "QA-20261221-MAIL09-SMTP-RECOVERY-FULL",
+      "requirement_ids": [
+        "MAIL-09"
+      ],
+      "title": "MAIL-09: cron Joomla, rifiuto SMTP e riconciliazione verificata",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAIL09_SMTP_RECOVERY.md",
+      "evidence_note": "Clone Joomla 6.2.1: scheduler avviato da cron reale, SMTP loopback 451 prima di DATA, backoff e recupero singolo, esaurimento a cinque, claim trattenuto dopo ricezione e fault sul salvataggio finale; riconciliazione con ricevuta/assenza verificate, ACL/conferma e nessun duplicato."
+    },
+    {
+      "id": "QA-20261221-MAIL10-AUDIT-RETENTION-FULL",
+      "requirement_ids": [
+        "MAIL-10"
+      ],
+      "title": "MAIL-10: registro Joomla, minimizzazione Scheduler e ripristino",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAIL10_AUDIT_RETENTION.md",
+      "evidence_note": "Clone Joomla 6.2.1: filtri/ACL e mascheramento nella vista nativa; retention 7 giorni con batch unitario e replay, terminali redatti e attivi/recenti preservati, export/rimozione Privacy Joomla, conferma su ripristino a freddo. Trasporto reale sul medesimo runtime documentato in MAIL-09."
     }
   ]
 }
