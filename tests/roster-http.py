@@ -46,6 +46,12 @@ def login(http,name,password):
  request(http,urljoin(url,form['action']),fields)
 def enrollments(html):return set(map(int,re.findall(r'data-enrollment-id="([1-9][0-9]*)"',html)))
 def enrollment_order(html):return list(map(int,re.findall(r'data-enrollment-id="([1-9][0-9]*)"',html)))
+def learner_options(html):
+ match = re.search(r'<select\b[^>]*\bid="filter_user"[^>]*>(.*?)</select>', html, re.DOTALL)
+ if match is None:
+  raise AssertionError('missing native user selector')
+ return {int(i) for i in re.findall(r'<option\b[^>]*\bvalue="([0-9]+)"', match[1])}
+
 roster='/administrator/index.php?option=com_jlms&view=enrollments&id='+str(f['course'])
 try:
  before=json.loads(fixture('snapshot'))
@@ -69,8 +75,9 @@ try:
   'native pagination submits its own offset field and preserves course context')
  expect('name="filter[search]"'in html,'native learner search control rendered')
  expect('data-roster-option-search="filter_version"'in html and 'id="filter_version"' in html,'course version filter has a linked searchable control')
- expect('data-roster-option-search="filter_user"'in html and 'id="filter_user"' in html,'enrolled user filter has a linked searchable control')
- expect('name="filter[version]"' in html and 'name="filter[user]"' in html and str(f['owner']) in html,'authorized filter choices are native selects populated from this course')
+ expect('id="filter_user"' in html and 'name="filter[search]"' in html,'native exact learner selector and server-side name search are both present')
+ expect(0 in learner_options(html) and len(learner_options(html)) <= 21,'no more than one choice per visible enrollment plus All')
+ expect('name="filter[version]"' in html and 'name="filter[user]"' in html,'authorized filter choices remain native selects')
  expect('no-store'in headers.get('Cache-Control',''),'private no-store administrative response')
  expect(len(enrollments(html))==20 and f['foreign_enrollment']not in enrollments(html),'bounded course-only first page')
  expect(all('data-roster-sort="' + key + '"' in html for key in ['learner','version','status','progress','activity']),
@@ -89,6 +96,7 @@ try:
  expect(len(owned)==len(set(owned)),'unique JD Learn roster and filter IDs')
  _,second,_=request(admin,roster+'&limit=20&limitstart=20')
  expect(len(enrollments(second))==f['total']-20,'native second page')
+ expect(len(learner_options(second)) <= len(enrollments(second)) + 1,'second page is also bounded by its visible rows')
  _,small,_=request(admin,roster+'&limit=1&limitstart=0')
  small_form=next(form for form in Page(small).forms if form['id']=='adminForm')
  expect(small_form['fields'].get('limit')=='1' and len(enrollments(small))==1,
@@ -98,6 +106,7 @@ try:
  _,empty_beyond,_=request(admin,roster+'&limitstart=100&'+urlencode({'filter[user]':'2147483647'}))
  expect('jlms-roster-empty'in Page(empty_beyond).ids and not enrollments(empty_beyond),'out-of-range empty roster remains empty')
  _,owner,_=request(admin,roster+'&limitstart=0&'+urlencode({'filter[user]':f['owner']}))
+ expect(learner_options(owner)=={0,f['owner']},'selected learner remains while the page is filtered')
  expect('&lt;img src=x onerror=ROSTER_XSS&gt;'in owner and'<img src=x onerror=ROSTER_XSS>'not in owner,'native account label is escaped')
  for private in ['LEARNING_PRIVATE_BODY','grading_json','rules_json','subject_key','Ci-only-']:
   expect(private not in owner,'private data omitted: '+private)

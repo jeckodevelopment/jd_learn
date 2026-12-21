@@ -1,3 +1,7 @@
+## 0.74.76-dev — Registro iscritti
+
+- Limita le opzioni del filtro discente agli iscritti della pagina e alla selezione corrente. La ricerca per nome o nome utente continua su tutto il corso. (#2219)
+
 ## 0.74.75-dev — Completamenti simultanei
 
 - Riprova il completamento manuale quando il database annulla la transazione per deadlock, mantenendo la chiave di idempotenza e ricontrollando l’accesso. (#2196)

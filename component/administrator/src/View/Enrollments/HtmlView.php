@@ -26,7 +26,7 @@ final class HtmlView extends BaseHtmlView
         $this->course = $this->get('Course');
         $this->items = $this->get('Items');
         $this->pagination = $this->get('Pagination');
-        $this->rosterForm = $this->get('RosterForm');
+        $this->rosterForm = $this->getModel()->getRosterForm($this->items);
         $this->rosterFilters = $this->getModel()->getState('filter.roster', []);
         $this->rosterOrdering = (string) ($this->rosterFilters['ordering'] ?? 'id');
         $this->rosterDirection = strtoupper((string) ($this->rosterFilters['direction'] ?? 'DESC'));

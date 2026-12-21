@@ -43,8 +43,8 @@ final class EnrollmentRosterService
         return $course;
     }
 
-    /** Searchable filter choices are restricted to versions and learners of this authorized course. */
-    public function filterOptions(User $identity, int $courseId): array
+    /** Versions and an explicitly selected learner are scoped to this authorized course. */
+    public function filterOptions(User $identity, int $courseId, mixed $selectedLearner = 0): array
     {
         $this->course($identity, $courseId);
         $versions = $this->db->setQuery($this->db->createQuery()
@@ -52,11 +52,19 @@ final class EnrollmentRosterService
             ->from('#__jlms_course_versions')->where('course_id = :course')
             ->bind(':course', $courseId, ParameterType::INTEGER)->order('version_no DESC, id DESC'))
             ->loadObjectList();
-        $users = $this->db->setQuery($this->db->createQuery()
-            ->select('DISTINCT u.id, u.name, u.username')
-            ->from('#__jlms_enrollments AS e')->innerJoin('#__users AS u ON u.id = e.user_id')
-            ->where('e.course_id = :course')->bind(':course', $courseId, ParameterType::INTEGER)
-            ->order('u.name, u.username, u.id'))->loadObjectList();
+        $learnerId = $this->optionalId($selectedLearner);
+        $users = [];
+        if ($learnerId > 0) {
+            $learner = $this->db->setQuery($this->db->createQuery()
+                ->select('u.id, u.name, u.username')->from('#__users AS u')
+                ->where('u.id = :learner')->bind(':learner', $learnerId, ParameterType::INTEGER)
+                ->where('EXISTS (SELECT 1 FROM #__jlms_enrollments AS e '
+                    . 'WHERE e.course_id = :selectedCourse AND e.user_id = u.id)')
+                ->bind(':selectedCourse', $courseId, ParameterType::INTEGER))->loadObject();
+            if ($learner) {
+                $users[] = $learner;
+            }
+        }
         return ['versions' => $versions, 'users' => $users];
     }
 
@@ -112,7 +120,7 @@ final class EnrollmentRosterService
         }
         $q = $this->db->createQuery()->select(('e.id, e.course_version_id, e.edition_id, e.status, '
             . 'e.required_total, e.completed_total, e.started_at, e.completed_at, '
-            . 'e.last_activity_at, e.starts_at, e.ends_at, u.name AS '
+            . 'e.last_activity_at, e.starts_at, e.ends_at, u.id AS learner_id, u.name AS '
             . 'learner_name, u.username, u.block AS account_blocked, '
             . 'v.version_no, v.title_snapshot, c.current_version_id'))
             ->from('#__jlms_enrollments AS e')
