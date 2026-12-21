@@ -11,7 +11,7 @@ $_SERVER = array_replace($_SERVER, [
     'SCRIPT_FILENAME' => $root . '/administrator/index.php',
 ]);
 define('_JEXEC', 1);
-define('JPATH_BASE', $root . '/administrator');
+define('JPATH_BASE', $root . DIRECTORY_SEPARATOR . 'administrator');
 require $root . '/administrator/includes/defines.php';
 require $root . '/administrator/includes/framework.php';
 use Joomla\CMS\Factory;
