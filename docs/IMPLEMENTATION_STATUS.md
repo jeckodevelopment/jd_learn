@@ -1,4 +1,4 @@
-**Versione sorgente corrente: 0.74.79-dev.**
+**Versione sorgente corrente: 0.74.80-dev.**
 
 **EDGE-14 / AC-84 — 0.74.79-dev:** il controllo preliminare del pacchetto intercetta in sola lettura le categorie fisicamente mancanti prima dell’installazione delle estensioni figlie. La correzione è distinta dal collaudo del comportamento dell’aula e non cambia lo stato di accettazione.
 
