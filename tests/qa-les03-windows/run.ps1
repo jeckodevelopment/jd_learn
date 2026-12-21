@@ -80,13 +80,13 @@ try {
     Start-Sleep -Milliseconds 500
   }
   if (-not $ready) { throw 'MySQL loopback startup failed.' }
-  & $mysql --no-defaults -h127.0.0.1 -P18094 -uroot -e "CREATE DATABASE jlms_test CHARACTER SET utf8mb4; CREATE USER 'qa_jlms'@'localhost' IDENTIFIED BY 'QaWindowsInternal2026Only!'; CREATE USER 'qa_jlms'@'127.0.0.1' IDENTIFIED BY 'QaWindowsInternal2026Only!'; GRANT ALL ON jlms_test.* TO 'qa_jlms'@'localhost'; GRANT ALL ON jlms_test.* TO 'qa_jlms'@'127.0.0.1';"
+  & $mysql --no-defaults '--host=127.0.0.1' '--port=18094' '--user=root' '--protocol=TCP' -e "CREATE DATABASE jlms_test CHARACTER SET utf8mb4; CREATE USER 'qa_jlms'@'localhost' IDENTIFIED BY 'QaWindowsInternal2026Only!'; CREATE USER 'qa_jlms'@'127.0.0.1' IDENTIFIED BY 'QaWindowsInternal2026Only!'; GRANT ALL ON jlms_test.* TO 'qa_jlms'@'localhost'; GRANT ALL ON jlms_test.* TO 'qa_jlms'@'127.0.0.1';"
   Check-Exit
   $env:JLMS_TEST_DISPOSABLE='1'
   $env:JLMS_TEST_DSN='mysql:host=127.0.0.1;port=18094;dbname=jlms_test;charset=utf8mb4'
   $env:JLMS_TEST_USER='qa_jlms'
   $env:JLMS_TEST_PASSWORD='QaWindowsInternal2026Only!'
-  & $env:P "$site/installation/joomla.php" install --site-name='Windows isolated QA' --admin-user='QA Operator' --admin-username=cioperator --admin-password='Ci-only-Long-Password-2026' --admin-email=ci@example.invalid --db-type=mysqli --db-host=127.0.0.1:18094 --db-user=qa_jlms --db-pass='QaWindowsInternal2026Only!' --db-name=jlms_test --db-prefix=joomla_ --db-encryption=0 --public-folder="" --no-interaction
+  & $env:P "$site/installation/joomla.php" install --site-name='Windows isolated QA' --admin-user='QA Operator' --admin-username=cioperator --admin-password='Ci-only-Long-Password-2026' --admin-email=ci@example.invalid --db-type=mysqli '--db-host=127.0.0.1:18094' --db-user=qa_jlms --db-pass='QaWindowsInternal2026Only!' --db-name=jlms_test --db-prefix=joomla_ --db-encryption=0 --public-folder="" --no-interaction
   Check-Exit
   $cfg = Join-Path $site 'configuration.php'
   $data = Get-Content $cfg -Raw
@@ -134,7 +134,7 @@ PidFile "$ws/apache.pid"
     if (-not $ready) { throw 'Native Windows Apache Joomla readiness did not pass.' }
     & $httpd -v
     & $env:P -v
-    & $mysql --no-defaults -h127.0.0.1 -P18094 -uroot -N -e 'SELECT VERSION();'
+    & $mysql --no-defaults '--host=127.0.0.1' '--port=18094' '--user=root' '--protocol=TCP' -N -e 'SELECT VERSION();'
     Check-Exit
     Write-Output 'qa_product=0.74.79-dev qa_artifact=17471682169 qa_os=Windows qa_joomla=6.2.1 qa_http=Apache-mod_php'
     python "$repo/tests/qa-les03-windows/verify.py"
