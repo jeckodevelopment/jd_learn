@@ -15,9 +15,9 @@
       "Fase 2": 35
     },
     "Accettazione Joomla": {
-      "Superata": 163,
+      "Superata": 168,
       "Non eseguita": 63,
-      "Parziale": 43
+      "Parziale": 38
     },
     "Verifica automatica": {
       "Superata": 200,
@@ -31,11 +31,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 202,
       "requirements_not_run": 32,
-      "requirements_partial": 39,
-      "requirements_passed": 163,
+      "requirements_partial": 34,
+      "requirements_passed": 168,
       "requirements_failed": 0,
       "coverage_percent": 86.32,
-      "fully_accepted_percent": 69.66
+      "fully_accepted_percent": 71.79
     },
     "macroareas": [
       {
@@ -49,7 +49,7 @@
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 0,
         "manual_acceptance_coverage_percent": 100.0,
-        "manual_fully_accepted_percent": 90.7,
+        "manual_fully_accepted_percent": 95.35,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
         "unassessed_criteria": 0
@@ -113,7 +113,7 @@
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 1,
         "manual_acceptance_coverage_percent": 100.0,
-        "manual_fully_accepted_percent": 88.24,
+        "manual_fully_accepted_percent": 94.12,
         "missing_criteria": 0,
         "unverifiable_criteria": 1,
         "unassessed_criteria": 0
@@ -129,7 +129,7 @@
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 0,
         "manual_acceptance_coverage_percent": 100.0,
-        "manual_fully_accepted_percent": 92.31,
+        "manual_fully_accepted_percent": 100.0,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
         "unassessed_criteria": 0
@@ -161,7 +161,7 @@
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 0,
         "manual_acceptance_coverage_percent": 52.94,
-        "manual_fully_accepted_percent": 39.22,
+        "manual_fully_accepted_percent": 41.18,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
         "unassessed_criteria": 0

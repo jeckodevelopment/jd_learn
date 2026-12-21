@@ -460,11 +460,19 @@ class Reconciliation(unittest.TestCase):
   self.assertEqual(row['Criteri completi superati'],'No')
   self.assertIn('tests/secdev03-implementation-coverage.py',row['Fonti test parziali'])
   self.check()
- def test_mail11_template_is_partial_not_fully_implemented(self):
+ def test_mail11_native_acceptance_covers_every_criterion(self):
   row=next(r for r in self.rows if r['Requisito']=='MAIL-11')
   self.assertEqual(row['Stato implementazione'],'Completata')
   self.assertIn('MailTemplateInstaller.php',row['Fonti implementazione'])
-  self.assertNotEqual(row['Criteri completi superati'],'Sì')
+  self.assertEqual((row['Criteri completi superati'],row['Accettazione Joomla']),('Sì','Superata'))
+  acceptance=self.evidence['full_requirement_acceptance']['MAIL-11']
+  inventory=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']['MAIL-11']
+  self.assertCountEqual(acceptance['criteria'],[unit['id'] for unit in inventory])
+  self.assertEqual(acceptance['build']['version'],'0.74.73-dev')
+  cases=json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
+  case=next(x for x in cases if x['id']==acceptance['evidence_case'])
+  self.assertEqual((case['requirement_ids'],case['result'],case['scope']),(['MAIL-11'],'passed','full'))
+  self.assertTrue((ROOT/acceptance['report']).is_file())
   self.check()
  def test_green_ci_does_not_grant_acceptance(self):
   row=next(r for r in self.rows if r['Verifica automatica']=='Superata'
