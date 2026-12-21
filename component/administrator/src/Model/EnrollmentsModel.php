@@ -106,17 +106,34 @@ final class EnrollmentsModel extends PaginatedListModel
         throw new \RuntimeException(Text::_("COM_JLMS_SAVE_FAILED"), 500);
     }
 
-    public function getRosterForm(): Form
+    public function getRosterForm(array $pageItems = []): Form
     {
         $form = Form::getInstance(
             "com_jlms.enrollments.filters",
             JPATH_ADMINISTRATOR . "/components/com_jlms/forms/enrollments.xml",
             ["control" => "filter"],
         );
+        $filters = $this->getState("filter.roster", []);
         $options = $this->service()->filterOptions(
             Factory::getApplication()->getIdentity(),
             (int) $this->getState("filter.course"),
+            $filters["user"] ?? 0,
         );
+        // Reuse learners already read by Joomla pagination instead of enumerating all course accounts.
+        $users = [];
+        foreach ($pageItems as $item) {
+            $learnerId = (int) ($item->learner_id ?? 0);
+            if ($learnerId > 0) {
+                $users[$learnerId] = (object) [
+                    "id" => $learnerId,
+                    "name" => $item->learner_name,
+                    "username" => $item->username,
+                ];
+            }
+        }
+        foreach ($options["users"] as $user) {
+            $users[(int) $user->id] = $user;
+        }
         $versionField = new \SimpleXMLElement(
             '<field name="version" type="list" ' .
                 'label="COM_JLMS_ROSTER_VERSION_FILTER" description="COM_JLMS_ROSTER_ID_HINT"/>',
@@ -137,10 +154,10 @@ final class EnrollmentsModel extends PaginatedListModel
         }
         $userField = new \SimpleXMLElement(
             '<field name="user" type="list" label="COM_JLMS_ROSTER_USER_FILTER" ' .
-                'description="COM_JLMS_ROSTER_ID_HINT"/>',
+                'description="COM_JLMS_ROSTER_USER_OPTION_HINT"/>',
         );
         $userField->addChild("option", "JALL")->addAttribute("value", "0");
-        foreach ($options["users"] as $user) {
+        foreach ($users as $user) {
             $label = (string) $user->name . " (" . (string) $user->username . ") · #" . (int) $user->id;
             $userField
                 ->addChild("option", htmlspecialchars($label, ENT_XML1))
@@ -148,7 +165,7 @@ final class EnrollmentsModel extends PaginatedListModel
         }
         $form->setField($versionField, null, true, "filters");
         $form->setField($userField, null, true, "filters");
-        $form->bind($this->getState("filter.roster", []));
+        $form->bind($filters);
         return $form;
     }
 }

@@ -91,12 +91,6 @@ $sortAria = function (string $field): string {
     <?= $this->rosterForm->renderField('version') ?>
    </div>
    <div class="col-md-6">
-    <label for="jlms-roster-user-search"><?= Text::_('COM_JLMS_ROSTER_USER_OPTIONS_SEARCH') ?></label>
-    <input id="jlms-roster-user-search"
-    type="search"
-    class="form-control"
-    data-roster-option-search="filter_user"
-    autocomplete="off">
     <?= $this->rosterForm->renderField('user') ?>
    </div>
   </div>
