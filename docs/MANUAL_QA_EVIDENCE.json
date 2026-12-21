@@ -26450,6 +26450,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAIL02_ENROLLMENT_TRANSITIONS.md",
       "evidence_note": "Joomla 6.2.1: otto recapiti SMTP effettivi su richieste, decisioni, iscrizione manuale, sospensione, riattivazione e annullamento senza duplicati al replay. Il verbale NOT-02 copre il recapito idempotente per completamenti tramite quiz e lezione."
+    },
+    {
+      "id": "QA-20261221-MAIL08-PREVIEW-IDEMPOTENCY-FULL",
+      "requirement_ids": [
+        "MAIL-08"
+      ],
+      "title": "MAIL-08: anteprima, conferma e test SMTP deduplicati",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAIL08_PREVIEW_IDEMPOTENCY.md",
+      "evidence_note": "Clone Joomla 6.2.1: conteggio e resa HTML senza invio; refresh e tre POST deduplicati per il solo operatore, nuova anteprima indipendente, conferma obbligatoria e due consegne finali selettive. Quattro recapiti reali loopback e nessun duplicato."
+    },
+    {
+      "id": "QA-20261221-CERT07-SMTP-CERTIFICATE-FULL",
+      "requirement_ids": [
+        "CERT-07"
+      ],
+      "title": "CERT-07: notifica attestato, preferenze, guasto e recupero SMTP",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CERT07_SMTP_CERTIFICATE.md",
+      "evidence_note": "Clone Joomla 6.2.1: template inglese personalizzato preservato in upgrade, lingua e preferenze IT/EN, PDF scaricabili a SMTP indisponibile; tre recapiti dopo retry senza duplicati e quarto claim incerto riconciliato dopo ricevuta verificata."
     }
   ]
 }

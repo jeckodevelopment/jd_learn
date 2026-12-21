@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 85.9,
+    "manual_acceptance_coverage_percent": 86.32,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 201,
-      "requirements_not_run": 33,
-      "requirements_partial": 59,
-      "requirements_passed": 142,
+      "requirements_with_recorded_result": 202,
+      "requirements_not_run": 32,
+      "requirements_partial": 58,
+      "requirements_passed": 144,
       "requirements_failed": 0,
-      "coverage_percent": 85.9,
-      "fully_accepted_percent": 60.68
+      "coverage_percent": 86.32,
+      "fully_accepted_percent": 61.54
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2577,6 +2577,38 @@
       "criteria": [
         "outbox_events",
         "event_matrix"
+      ],
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
+      }
+    },
+    "MAIL-08": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_MAIL08_PREVIEW_IDEMPOTENCY.md",
+      "evidence_case": "QA-20261221-MAIL08-PREVIEW-IDEMPOTENCY-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "preview",
+        "double_submit"
+      ],
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
+      }
+    },
+    "CERT-07": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_CERT07_SMTP_CERTIFICATE.md",
+      "evidence_case": "QA-20261221-CERT07-SMTP-CERTIFICATE-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "notice",
+        "failure_replay"
       ],
       "build": {
         "version": "0.74.70-dev",
