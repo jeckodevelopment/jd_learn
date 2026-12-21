@@ -58,6 +58,8 @@ Stato: In attesa. AC-61/80: con ACL distinte, variare globali e override email/a
 
 Collaudo manuale non eseguito. Docente con permesso sul corso ma senza gestione generale: provare assegnazione, profilo non pubblicato, corso estraneo e revoca; nessun indirizzo nel selettore. Amministratore autorizzato: filtrare tutti i modelli, simulare rifiuto SMTP prima dell'accettazione, verificare backoff, limite cinque tentativi, recupero di sending incerto solo dopo riscontro esterno. Configurare conservazione 1–365 giorni secondo policy; preparare record terminali vecchi e recenti e record attivi/incerti, avviare Scheduler e verificare minimizzazione limitata/idempotente, chiavi evento preservate e nessun retry su payload redatto. SMTP e backup reali separati.
 
+**MAIL-09 superato**: [verbale su cron, backoff SMTP e riconciliazione](QA_EVIDENCE_2026-12-21_MAIL09_SMTP_RECOVERY.md). **MAIL-10 superato**: [registro, minimizzazione e ripristino sul clone](QA_EVIDENCE_2026-12-21_MAIL10_AUDIT_RETENTION.md).
+
 ## MAIL-04/05/06 — chiusura implementativa candidata
 
 Collaudo manuale non eseguito. Su Joomla predisporre iscritti attivi, completati e sospesi, scadenze di corso/edizione, override ON/OFF e soglie 1/3/30 giorni. Eseguire il task mail più volte, prorogare una scadenza prima del dispatch e verificare assenza di doppioni e avvisi obsoleti; provare selezione manuale di soli iscritti autorizzati e invio SMTP reale.
