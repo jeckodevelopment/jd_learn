@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 202,
       "requirements_not_run": 32,
-      "requirements_partial": 56,
-      "requirements_passed": 146,
+      "requirements_partial": 55,
+      "requirements_passed": 147,
       "requirements_failed": 0,
       "coverage_percent": 86.32,
-      "fully_accepted_percent": 62.39
+      "fully_accepted_percent": 62.82
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2648,6 +2648,24 @@
         "pr": 2184,
         "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
+      }
+    },
+    "NOT-01": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_NOT01_CORE_OPERATIONAL_DELIVERY.md",
+      "evidence_case": "QA-20261221-NOT01-CORE-OPERATIONAL-DELIVERY-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "template_events",
+        "queue_producers",
+        "coverage",
+        "delivery"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
       }
     }
   },

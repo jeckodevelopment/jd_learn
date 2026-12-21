@@ -26522,6 +26522,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CORE19_NATIVE_SCHEDULER.md",
       "evidence_note": "Due esecuzioni CLI sovrapposte sul clone Joomla 6.2.1; secondo task escluso mentre il primo attende SMTP, un solo recapito e replay neutro. Diagnostica per ruoli, fallback senza Scheduler, cleanup conservativo e ripristino PDF verificati nelle prove cumulative AC-18/73."
+    },
+    {
+      "id": "QA-20261221-NOT01-CORE-OPERATIONAL-DELIVERY-FULL",
+      "requirement_ids": [
+        "NOT-01"
+      ],
+      "title": "NOT-01: consegna localizzata delle notifiche operative",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_NOT01_CORE_OPERATIONAL_DELIVERY.md",
+      "evidence_note": "Joomla 6.2.1: sei ricevute SMTP reali, IT/EN e fallback, precedenza globale/corso, retry autorizzato del modello non valido, nessun duplicato né invio promozionale implicito. Evidenza cumulativa AC-57/92 e MAIL-04."
     }
   ]
 }
