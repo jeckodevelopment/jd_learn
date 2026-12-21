@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 202,
       "requirements_not_run": 32,
-      "requirements_partial": 39,
-      "requirements_passed": 163,
+      "requirements_partial": 34,
+      "requirements_passed": 168,
       "requirements_failed": 0,
       "coverage_percent": 86.32,
-      "fully_accepted_percent": 69.66
+      "fully_accepted_percent": 71.79
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2945,6 +2945,92 @@
         "pr": 2192,
         "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "DAT-04": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_DAT04_MAT03_NATIVE_VALIDATION.md",
+      "evidence_case": "QA-20261221-DAT04-NATIVE-RESOURCE-VALIDATION-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "MAT-03": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_DAT04_MAT03_NATIVE_VALIDATION.md",
+      "evidence_case": "QA-20261221-MAT03-NATIVE-MATERIAL-POLICY-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "allowlist",
+        "mime_validation",
+        "scanner",
+        "hosting_limits"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "UI-11": {
+      "report": "docs/QA_EVIDENCE_UI11_CLASSROOM_LAYOUT_OFFLINE.md",
+      "evidence_case": "QA-20261221-UI11-CLASSROOM-LAYOUT-OFFLINE-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "visual_01",
+        "visual_02",
+        "visual_03",
+        "visual_04",
+        "visual_05"
+      ],
+      "build": {
+        "version": "0.74.72-dev",
+        "pr": 2210,
+        "commit": "55324bfe0cd5af69023a80358644ad26c8197177"
+      }
+    },
+    "MAIL-11": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_MAIL11_NOMINAL_CAMPAIGN.md",
+      "evidence_case": "QA-20261221-MAIL11-NATIVE-CAMPAIGN-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "opt_in",
+        "campaign"
+      ],
+      "build": {
+        "version": "0.74.73-dev",
+        "pr": 2213,
+        "commit": "23a96dac19f042aea23b01ceaf9f19a422006dca"
+      }
+    },
+    "SCR-08": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_SCR08_KLARO_PLACEHOLDER.md",
+      "evidence_case": "QA-20261221-SCR08-KLARO-PLACEHOLDER-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05"
+      ],
+      "build": {
+        "version": "0.74.73-dev",
+        "pr": 2213,
+        "commit": "23a96dac19f042aea23b01ceaf9f19a422006dca"
       }
     }
   },

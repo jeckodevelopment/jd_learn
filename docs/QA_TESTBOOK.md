@@ -3914,3 +3914,8 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 - **REL-04 superato**: [Confini di responsabilità, revoca e storico](QA_EVIDENCE_2026-12-21_REL04_SERVICE_BOUNDARIES.md).
 - **PRO-05 superato**: [Regole video e recupero senza credito spurio](QA_EVIDENCE_2026-12-21_PRO05_TRACKED_VIDEO_RECOVERY.md).
 - **CFG-03 superato**: [Tassonomia degli errori e iscrizione nativa](QA_EVIDENCE_2026-12-21_CFG03_NATIVE_ERROR_TAXONOMY.md).
+- **DAT-04 superato**: [Convalida sorgenti, upload e consegna](QA_EVIDENCE_2026-12-21_DAT04_MAT03_NATIVE_VALIDATION.md).
+- **MAT-03 superato**: [Formati, scanner e limiti effettivi](QA_EVIDENCE_2026-12-21_DAT04_MAT03_NATIVE_VALIDATION.md).
+- **UI-11 superato**: [Aula Cassiopeia, tastiera e feedback offline](QA_EVIDENCE_UI11_CLASSROOM_LAYOUT_OFFLINE.md).
+- **MAIL-11 superato**: [Consenso facoltativo e campagna nativa con SMTP](QA_EVIDENCE_2026-12-21_MAIL11_NOMINAL_CAMPAIGN.md).
+- **SCR-08 superato**: [Segnaposto video, consenso Klaro e alternativa locale](QA_EVIDENCE_2026-12-21_SCR08_KLARO_PLACEHOLDER.md).

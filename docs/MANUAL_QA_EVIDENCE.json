@@ -26828,6 +26828,93 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CFG03_NATIVE_ERROR_TAXONOMY.md",
       "evidence_note": "24 verifiche sulle ammissioni native, incluse convalida, conflitto e iscrizione unica. Stati applicativi distinti, recupero byte-identico dopo storage indisponibile e correlazione Joomla di tre errori server senza payload."
+    },
+    {
+      "id": "QA-20261221-DAT04-NATIVE-RESOURCE-VALIDATION-FULL",
+      "requirement_ids": [
+        "DAT-04"
+      ],
+      "title": "Convalida sorgenti, upload e consegna",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_DAT04_MAT03_NATIVE_VALIDATION.md",
+      "evidence_note": "Sorgente non supportata e MP4 troncato rifiutati, contenuto previgente conservato. Upload nativo con limiti server distinti, tipo/contenuto non ammesso, storage fuori radice, scanner reale in CI e nessun ripiego pubblico dei quattro adapter."
+    },
+    {
+      "id": "QA-20261221-MAT03-NATIVE-MATERIAL-POLICY-FULL",
+      "requirement_ids": [
+        "MAT-03"
+      ],
+      "title": "Formati, scanner e limiti effettivi",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_DAT04_MAT03_NATIVE_VALIDATION.md",
+      "evidence_note": "Tredici tipi e limite 20 MiB su Joomla ospitato; .71 nativa con 1/2 MiB effettivi: gli stessi 1.126.400 B rispettivamente rifiutati e accettati. Scanner obbligatorio indisponibile resta chiuso; ClamAV operativo nei due job nativi CI."
+    },
+    {
+      "id": "QA-20261221-UI11-CLASSROOM-LAYOUT-OFFLINE-FULL",
+      "requirement_ids": [
+        "UI-11"
+      ],
+      "title": "Aula Cassiopeia, tastiera e feedback offline",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.72-dev",
+        "pr": 2210,
+        "commit": "55324bfe0cd5af69023a80358644ad26c8197177"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_UI11_CLASSROOM_LAYOUT_OFFLINE.md",
+      "evidence_note": "AC-138: 14 configurazioni IT/EN native, quattro prove senza JS, programma desktop sticky e mobile statico, tastiera, materiali, quiz e risposta reale di ripristino offline. Fix #2203 ricollaudato sul pacchetto congiunto."
+    },
+    {
+      "id": "QA-20261221-MAIL11-NATIVE-CAMPAIGN-FULL",
+      "requirement_ids": [
+        "MAIL-11"
+      ],
+      "title": "Consenso facoltativo e campagna nativa con SMTP",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.73-dev",
+        "pr": 2213,
+        "commit": "23a96dac19f042aea23b01ceaf9f19a422006dca"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAIL11_NOMINAL_CAMPAIGN.md",
+      "evidence_note": "Origini registrazione/iscrizione/dashboard, scelta esplicita, link conferma/revoca, migrazione storica IT/EN preservata, conferma unica e recapiti multipart IT/EN con SMTP reale; tre destinatari non più idonei saltati, retry senza doppioni, redazione finale."
+    },
+    {
+      "id": "QA-20261221-SCR08-KLARO-PLACEHOLDER-FULL",
+      "requirement_ids": [
+        "SCR-08"
+      ],
+      "title": "Segnaposto video, consenso Klaro e alternativa locale",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.73-dev",
+        "pr": 2213,
+        "commit": "23a96dac19f042aea23b01ceaf9f19a422006dca"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_SCR08_KLARO_PLACEHOLDER.md",
+      "evidence_note": "AC-30: 23 prove EN e 3 IT con Klaro reale; tre provider, rifiuto/revoca, nome/motivo/azione, retry locale, assenza di fallback esterno, alternativa esplicita con solo progresso proprio. Provider remoti interrotti a fini di prova."
     }
   ]
 }
