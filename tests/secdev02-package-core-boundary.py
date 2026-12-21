@@ -79,7 +79,7 @@ def scan(payload: bytes) -> tuple[list[str], dict]:
         with ZipFile(BytesIO(payload)) as package:
             top, findings = members(package, "package")
             errors.extend(findings)
-            expected = {"pkg_jlms.xml"} | {"constituents/" + key for key in PARTS}
+            expected = {"pkg_jlms.xml", "pkg_jlms_preflight.php"} | {"constituents/" + key for key in PARTS}
             if set(top) != expected:
                 errors.append(
                     "package: unapproved or missing constituents "
@@ -88,6 +88,8 @@ def scan(payload: bytes) -> tuple[list[str], dict]:
             manifest = ET.fromstring(package.read("pkg_jlms.xml"))
             if manifest.tag != "extension" or manifest.get("type") != "package":
                 errors.append("package: invalid Joomla package manifest")
+            if manifest.findtext("scriptfile") != "pkg_jlms_preflight.php":
+                errors.append("package: unexpected preflight script")
             version = manifest.findtext("version", "")
             report["manifest_version"] = version
             declared = {}
@@ -157,7 +159,8 @@ def scan(payload: bytes) -> tuple[list[str], dict]:
 
 def fixture_package(extra_member: str | None = None,
                     rogue_inner: str | None = None,
-                    library_entry: str | None = None) -> bytes:
+                    library_entry: str | None = None,
+                    preflight: str | None = "pkg_jlms_preflight.php") -> bytes:
     def write_zip(items: dict[str, bytes]) -> bytes:
         output = BytesIO()
         with ZipFile(output, "w", compression=ZIP_DEFLATED) as z:
@@ -189,10 +192,14 @@ def fixture_package(extra_member: str | None = None,
         top["constituents/" + filename] = write_zip(items)
     pkg = (
         '<extension type="package"><version>' + version +
-        '</version><files folder="constituents">' +
+        '</version>' +
+        (f'<scriptfile>{preflight}</scriptfile>' if preflight else '') +
+        '<files folder="constituents">' +
         "".join(manifest_rows) + "</files></extension>"
     )
     top["pkg_jlms.xml"] = pkg.encode()
+    if preflight:
+        top[preflight] = b"<?php // Synthetic first-party package hook fixture.\n"
     if extra_member:
         top[extra_member] = b"unsafe"
     return write_zip(top)
@@ -201,6 +208,9 @@ def fixture_package(extra_member: str | None = None,
 def self_test() -> None:
     errors, report = scan(fixture_package())
     assert not errors and report["constituents"] == 12, errors
+    for invalid_preflight in (None, "unexpected-preflight.php"):
+        errors, _ = scan(fixture_package(preflight=invalid_preflight))
+        assert any("unexpected preflight script" in item for item in errors), errors
     for catalog in LIBRARY_SYSTEM_CATALOGS:
         errors, _ = scan(fixture_package(library_entry=catalog))
         assert not errors, errors

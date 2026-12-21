@@ -41,6 +41,8 @@ Guida per amministratori Joomla. La baseline è la 1.0.0; fino all'approvazione 
 3. Verificare versione, corsi e versioni pubblicate, iscrizioni, progressi, quiz, attestati, ACL, override, provider, coda e task prima di riattivare il servizio. Non considerare sufficiente il solo messaggio di installazione riuscita.
 4. Se l'upgrade fallisce, conservare diagnostica redatta e mantenere il sito in manutenzione. Ripristinare insieme database, filesystem, configurazione e storage dello stesso punto di backup, non eseguire downgrade SQL selettivo. Controllare documenti protetti, accessi e code, riconciliare invii incerti prima di riattivare i worker. La disinstallazione conserva le tabelle didattiche ma non è un backup; ripristinare il feed non ripristina i siti già aggiornati. Seguire [procedura di recupero](JOO_INSTALL_RECOVERY_PERFORMANCE.md).
 
+Se il controllo preliminare del pacchetto segnala un riferimento a una categoria Joomla mancante, non sostituisce la categoria. Su una copia di prova ottenuta da un backup verificato, correggere esplicitamente le assegnazioni nella versione precedente funzionante; riprovare l’aggiornamento solo dopo le verifiche di storico e accesso.
+
 ## 6. Evidenza DOC-01 — collaudo da registrare
 
 La CI esegue installazione pulita, default sicuri, upgrade con dati/configurazioni esistenti e restore su ambiente disposable. Sul sito di collaudo ripetere i passi 1–5 con entrambi i manuali IT/EN. Registrare versione Joomla/PHP/DB, commit, SHA-256 del package, data, ruolo, passaggi, esito osservato e riferimenti redatti nel testbook. Stato accettazione manuale: **Non eseguita**. Non pubblicare la stabile prima del gate IMP-10.

@@ -54,13 +54,15 @@ def inspect(package: bytes) -> tuple[int, int, int]:
         with zipfile.ZipFile(io.BytesIO(package)) as archive:
             names = [entry.filename for entry in archive.infolist() if not entry.is_dir()]
             actual = set(names)
-            expected = {"pkg_jlms.xml"} | {"constituents/" + name for name in PACKAGE_FILES}
+            expected = {"pkg_jlms.xml", "pkg_jlms_preflight.php"} | {"constituents/" + name for name in PACKAGE_FILES}
             if len(names) != len(expected) or actual != expected:
                 raise ValueError("Unexpected Joomla package composition")
             root = ET.fromstring(archive.read("pkg_jlms.xml"))
-            if root.get("type") != "package" or root.findtext("packagename") != "jlms":
+            if (root.get("type") != "package" or root.findtext("packagename") != "jlms"
+                    or root.findtext("scriptfile") != "pkg_jlms_preflight.php"):
                 raise ValueError("Unexpected Joomla package manifest")
-            count = violations = 0
+            count = 1  # Reviewed first-party package preflight named by the manifest.
+            violations = 0
             for name in sorted(PACKAGE_FILES):
                 inspected, found = unsafe_members(archive.read("constituents/" + name))
                 count += inspected

@@ -25,11 +25,12 @@ def candidate(child_entries=None, extra=()):
         ]
         children.append(("constituents/" + name, zip_bytes(files)))
     return zip_bytes([
-        ("pkg_jlms.xml", '<extension type="package"><packagename>jlms</packagename></extension>'),
+        ("pkg_jlms.xml", '<extension type="package"><packagename>jlms</packagename><scriptfile>pkg_jlms_preflight.php</scriptfile></extension>'),
+        ("pkg_jlms_preflight.php", "<?php /* synthetic first-party hook */"),
         *children, *extra,
     ])
 
-assert inspect(candidate()) == (12, 12, 0)
+assert inspect(candidate()) == (12, 13, 0)
 for bad in (
     "vendor/lib.php", "node_modules/example/index.js",
     "src/composer.lock", "src/package-lock.json",

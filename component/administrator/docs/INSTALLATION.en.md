@@ -41,6 +41,8 @@ Guide for Joomla administrators. The baseline is 1.0.0; until final approval, on
 3. Verify version, courses and published versions, enrollments, progress, quizzes, certificates, ACL, overrides, providers, queue and tasks before resuming service. A successful installation message alone is insufficient.
 4. If the upgrade fails, retain redacted diagnostics and keep the site in maintenance mode. Restore the database, filesystem, configuration and storage from the same backup point together; do not perform a selective SQL downgrade. Check protected documents, access and queues, reconcile uncertain deliveries before restarting workers. Uninstallation preserves learning tables but is not a backup; reverting the feed does not restore upgraded sites. See the [recovery procedure](JOO_INSTALL_RECOVERY_PERFORMANCE.md) (Italian).
 
+If the package preflight reports a missing Joomla category reference, it does not replace the category. On a test copy restored from a verified backup, explicitly repair the category assignments in the previously working version; retry the upgrade only after checking learning history and access.
+
 ## 6. DOC-01 evidence — acceptance to record
 
 CI performs clean installation, safe defaults, upgrade with existing data/settings and restore in a disposable environment. On a test site repeat steps 1–5 using both IT/EN guides. Record Joomla/PHP/DB versions, commit, package SHA-256, date, role, steps, observed outcome and redacted references in the QA testbook. Manual acceptance status: **Not run**. Do not publish the stable release before IMP-10.

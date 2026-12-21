@@ -1,4 +1,6 @@
-**Versione sorgente corrente: 0.74.78-dev.**
+**Versione sorgente corrente: 0.74.79-dev.**
+
+**EDGE-14 / AC-84 — 0.74.79-dev:** il controllo preliminare del pacchetto intercetta in sola lettura le categorie fisicamente mancanti prima dell’installazione delle estensioni figlie. La correzione è distinta dal collaudo del comportamento dell’aula e non cambia lo stato di accettazione.
 
 **VID-02 / PRO-06 — 0.74.78-dev:** anteprima MP4 nella sessione amministrativa e retry limitato al conflitto di snapshot MariaDB durante il salvataggio video. Nessuna promozione del collaudo dalla sola correzione.
 
