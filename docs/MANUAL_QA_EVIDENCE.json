@@ -26486,6 +26486,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CERT07_SMTP_CERTIFICATE.md",
       "evidence_note": "Clone Joomla 6.2.1: template inglese personalizzato preservato in upgrade, lingua e preferenze IT/EN, PDF scaricabili a SMTP indisponibile; tre recapiti dopo retry senza duplicati e quarto claim incerto riconciliato dopo ricevuta verificata."
+    },
+    {
+      "id": "QA-20261221-MAIL03-LESSON-MIGRATION-DELIVERY-FULL",
+      "requirement_ids": [
+        "MAIL-03"
+      ],
+      "title": "MAIL-03: rilascio lezioni e aggiornamenti didattici via SMTP",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAIL03_LESSON_AND_MIGRATION_SMTP.md",
+      "evidence_note": "Joomla 6.2.1: 25 recapiti per rilascio assoluto/relativo IT/EN in batch limitati; revoca verificata prima dell’invio. Salvataggio nativo e migrazione cosmetica silenziosi; una notifica reale dopo migrazione significativa, override e replay verificati. SHA-256 del pacchetto installato identico al build CI."
+    },
+    {
+      "id": "QA-20261221-CORE19-NATIVE-SCHEDULER-FULL",
+      "requirement_ids": [
+        "CORE-19"
+      ],
+      "title": "CORE-19: Scheduler nativo, accesso per ruolo e recupero idempotente",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CORE19_NATIVE_SCHEDULER.md",
+      "evidence_note": "Due esecuzioni CLI sovrapposte sul clone Joomla 6.2.1; secondo task escluso mentre il primo attende SMTP, un solo recapito e replay neutro. Diagnostica per ruoli, fallback senza Scheduler, cleanup conservativo e ripristino PDF verificati nelle prove cumulative AC-18/73."
     }
   ]
 }
