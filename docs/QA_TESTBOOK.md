@@ -60,6 +60,8 @@ Collaudo manuale non eseguito. Docente con permesso sul corso ma senza gestione 
 
 **MAIL-09 superato**: [verbale su cron, backoff SMTP e riconciliazione](QA_EVIDENCE_2026-12-21_MAIL09_SMTP_RECOVERY.md). **MAIL-10 superato**: [registro, minimizzazione e ripristino sul clone](QA_EVIDENCE_2026-12-21_MAIL10_AUDIT_RETENTION.md).
 
+**NOT-02 e MAIL-02 superati**: [continuità didattica durante indisponibilità SMTP](QA_EVIDENCE_2026-12-21_NOT02_TRANSPORT_OUTAGE.md) e [recapito delle transizioni d’iscrizione e completamento](QA_EVIDENCE_2026-12-21_MAIL02_ENROLLMENT_TRANSITIONS.md).
+
 ## MAIL-04/05/06 — chiusura implementativa candidata
 
 Collaudo manuale non eseguito. Su Joomla predisporre iscritti attivi, completati e sospesi, scadenze di corso/edizione, override ON/OFF e soglie 1/3/30 giorni. Eseguire il task mail più volte, prorogare una scadenza prima del dispatch e verificare assenza di doppioni e avvisi obsoleti; provare selezione manuale di soli iscritti autorizzati e invio SMTP reale.

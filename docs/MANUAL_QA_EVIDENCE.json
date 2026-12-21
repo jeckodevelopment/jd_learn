@@ -26414,6 +26414,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAIL10_AUDIT_RETENTION.md",
       "evidence_note": "Clone Joomla 6.2.1: filtri/ACL e mascheramento nella vista nativa; retention 7 giorni con batch unitario e replay, terminali redatti e attivi/recenti preservati, export/rimozione Privacy Joomla, conferma su ripristino a freddo. Trasporto reale sul medesimo runtime documentato in MAIL-09."
+    },
+    {
+      "id": "QA-20261221-NOT02-SMTP-OUTAGE-FULL",
+      "requirement_ids": [
+        "NOT-02"
+      ],
+      "title": "NOT-02: quiz, completamento e attestati con SMTP indisponibile",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_NOT02_TRANSPORT_OUTAGE.md",
+      "evidence_note": "Joomla 6.2.1: SMTP di prova irraggiungibile, due completamenti nativi e due PDF scaricati nell’area personale; 4 retry e 4 recapiti effettivi dopo ripristino senza duplicati. Backoff, riconciliazione verificata, ACL e retention coperti dai verbali MAIL-09/10 sul medesimo runtime."
+    },
+    {
+      "id": "QA-20261221-MAIL02-ENROLLMENT-TRANSITIONS-FULL",
+      "requirement_ids": [
+        "MAIL-02"
+      ],
+      "title": "MAIL-02: notifiche SMTP delle transizioni d’iscrizione e di completamento",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.70-dev",
+        "pr": 2184,
+        "commit": "002ff8c5cda53b01db40ebca18eef40085754799",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50686604050/artifacts/17390358401"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAIL02_ENROLLMENT_TRANSITIONS.md",
+      "evidence_note": "Joomla 6.2.1: otto recapiti SMTP effettivi su richieste, decisioni, iscrizione manuale, sospensione, riattivazione e annullamento senza duplicati al replay. Il verbale NOT-02 copre il recapito idempotente per completamenti tramite quiz e lezione."
     }
   ]
 }
