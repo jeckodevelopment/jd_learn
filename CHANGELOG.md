@@ -1,3 +1,7 @@
+## 0.74.80-dev — Lista Percorsi su schermi stretti
+
+- Evita lo scorrimento orizzontale globale in Atum nella vista Percorsi. I titoli lunghi vanno a capo; a schermo stretto restano le colonne essenziali, a desktop si mantengono tutte le colonne. (#2226)
+
 ## 0.74.79-dev — Controllo categorie prima dell’aggiornamento
 
 - Blocca l’installazione o l’aggiornamento del pacchetto se dati JD Learn già presenti fanno riferimento a una categoria Joomla mancante. Il controllo è in sola lettura e precede la modifica delle estensioni figlie. Non sceglie una categoria sostitutiva e non modifica gli accessi. (#2152)
