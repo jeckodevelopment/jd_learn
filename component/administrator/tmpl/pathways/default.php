@@ -41,7 +41,8 @@ $direction = $this->escape($this->state->get('list.direction', 'ASC'));
     <tr>
      <th scope="col" class="w-1 text-center"><?= HTMLHelper::_('grid.checkall') ?></th>
      <th scope="col"><?= HTMLHelper::_('searchtools.sort', 'JGLOBAL_TITLE', 'p.title', $direction, $order) ?></th>
-     <th scope="col" class="d-none d-md-table-cell"><?= HTMLHelper::_('searchtools.sort', 'JCATEGORY', 'category_title', $direction, $order) ?></th>
+     <th scope="col" class="d-none d-md-table-cell"><?=
+        HTMLHelper::_('searchtools.sort', 'JCATEGORY', 'category_title', $direction, $order) ?></th>
      <th scope="col" class="w-10"><?=
         HTMLHelper::_('searchtools.sort', 'JSTATUS', 'p.state', $direction, $order) ?></th>
      <th scope="col" class="d-none d-md-table-cell"><?=
