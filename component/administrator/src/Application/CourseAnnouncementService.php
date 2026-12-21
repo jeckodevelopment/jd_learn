@@ -325,7 +325,7 @@ final class CourseAnnouncementService
         return array_values(
             array_filter(
                 $rows,
-                static fn(object $row): bool => filter_var((string) $row->email, FILTER_VALIDATE_EMAIL),
+                static fn(object $row): bool => filter_var((string) $row->email, FILTER_VALIDATE_EMAIL) !== false,
             ),
         );
     }

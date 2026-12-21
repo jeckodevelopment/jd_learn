@@ -77,6 +77,18 @@ export async function verifyFrontendVisual(browser) {
   assert.equal(await current.textContent(), 'In progress');
   assert.deepEqual(await activeColors(current), ['rgb(255, 255, 255)', 'rgb(17, 40, 85)']);
 
+  // Stock Cassiopeia loads this navigation rule after component CSS.
+  // #2203: keep the desktop outline sticky and preserve both compact resets.
+  await page.setContent('<style>' + site + '.container-component nav{position:relative}</style>'
+   + '<main class="container-component"><section id="jlms-classroom" class="jlms-classroom">'
+   + '<div id="jlms-classroom-layout"><nav id="jlms-classroom-outline">Programme</nav>'
+   + '<article id="jlms-lesson-content">Lesson</article></div></section></main>');
+  const outlinePosition = () => page.locator('#jlms-classroom-outline').evaluate(el => getComputedStyle(el).position);
+  assert.equal(await outlinePosition(), 'sticky', 'Cassiopeia desktop syllabus stays sticky');
+  await page.setViewportSize({width:1280,height:550});
+  assert.equal(await outlinePosition(), 'static', 'short viewport switches off sticky');
+  await page.setViewportSize({width:360,height:850});
+  assert.equal(await outlinePosition(), 'static', 'narrow viewport switches off sticky');
   for (const [view, [classes, content]] of entries) {
    const contract = registry.views[view.split('/')[0]];
    const source = await readFile(new URL('../' + contract.layout, import.meta.url), 'utf8');

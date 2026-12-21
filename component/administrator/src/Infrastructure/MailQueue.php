@@ -734,15 +734,17 @@ final class MailQueue
     {
         $userId = (int) ($row->recipient_user_id ?? 0);
         $courseId = (int) ($row->course_id ?? 0);
-        if ($userId < 1 || $courseId < 1 || empty($row->recipient_consent_at)) {
+        $confirmedAt = (string) ($row->recipient_consent_at ?? '');
+        $email = (string) ($row->recipient_email ?? '');
+        if ($userId < 1 || $courseId < 1 || $confirmedAt === '') {
             return false;
         }
         $q = $this->db->createQuery()->select('u.id')->from('#__jlms_mail_consents AS consent')
             ->innerJoin('#__users AS u ON u.id = consent.user_id')->where('consent.user_id = :user')
             ->where("consent.state = 'confirmed'")->where('consent.confirmed_at = :confirmed')
             ->where('u.block = 0')->where('LOWER(u.email) = LOWER(:email)')
-            ->bind(':user', $userId, ParameterType::INTEGER)->bind(':confirmed', (string) $row->recipient_consent_at)
-            ->bind(':email', (string) $row->recipient_email);
+            ->bind(':user', $userId, ParameterType::INTEGER)->bind(':confirmed', $confirmedAt)
+            ->bind(':email', $email);
         if (!(int) $this->db->setQuery($q)->loadResult()) {
             return false;
         }
