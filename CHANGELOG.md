@@ -1,3 +1,7 @@
+## 0.74.75-dev — Completamenti simultanei
+
+- Riprova il completamento manuale quando il database annulla la transazione per deadlock, mantenendo la chiave di idempotenza e ricontrollando l’accesso. (#2196)
+
 ## 0.74.74-dev — Programma didattico, banca domande e notifiche
 
 - Mantiene aperto il Programma didattico in presenza di un plugin video incompatibile o duplicato, isolando la chiave contestata e mostrando una diagnostica. Per Stream un errore temporaneo dei metadati non attribuisce il problema a YouTube. (#2199)

@@ -3925,3 +3925,10 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 - **MAT-02 superato**: [Materiali versionati, campioni e quarantena](QA_EVIDENCE_2026-12-21_MAT02_NATIVE_VERSIONED_MATERIALS.md).
 - **SIC-02 superato**: [Caricamento e consegna protetta sullo storage gestito](QA_EVIDENCE_2026-12-21_SIC02_NATIVE_UPLOAD_DELIVERY.md).
 - **PERF-02 superato**: [Modello di carico e picchi di ingresso e consegna quiz](QA_EVIDENCE_2026-12-21_PERF02_NATIVE_BURSTS.md).
+
+## Accettazioni integrali Joomla del 21 dicembre 2026: verifica end-to-end
+
+- **CORE-10 superato**: [Campi Joomla: contesti, gruppi e navigazione delegata](QA_EVIDENCE_2026-12-21_CORE10_NATIVE_FIELD_CONTEXTS.md).
+- **CORE-18 superato**: [Notifiche native e consegna SMTP per docenti e responsabili](QA_EVIDENCE_2026-12-21_CORE18_MANAGER_TEACHER_RETTEST.md).
+- **PVD-02 superato**: [Contratto Joomla dei provider video e isolamento degli errori](QA_EVIDENCE_2026-12-21_PVD02_PROVIDER_REGISTRATION.md).
+- **PERF-08 superato**: [Outbox, lotti PDF oltre limite e sessione attiva](QA_EVIDENCE_2026-12-21_PERF08_PARALLEL_CERTIFICATES_RETEST.md).
