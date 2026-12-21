@@ -26738,6 +26738,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_PERF09_WAM_PAYLOAD.md",
       "evidence_note": "AC-75: 152 caricamenti reali in IT/EN desktop/mobile su 19 layout; dimensioni e budget WAM misurati, lazy loading dopo scroll, paginazione senza duplicati, proxy con HIT sugli asset pubblici, player isolato in aula e ACK senza ricaricamento."
+    },
+    {
+      "id": "QA-20261221-CORE21-PRIVATE-WAM-CACHE-FULL",
+      "requirement_ids": [
+        "CORE-21"
+      ],
+      "title": "Asset Joomla e cache privata con proxy",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CORE21_PRIVATE_WAM_CACHE.md",
+      "evidence_note": "AC-38/75: WAM su 19 layout, asset pubblico realmente in HIT, 24 richieste alternate con sessioni isolate, modulo nativo di revoca (8/8 no-store), POST AJAX senza reload e PDF del titolare con policy privata sul proxy reale."
     }
   ]
 }

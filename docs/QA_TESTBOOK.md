@@ -3906,3 +3906,7 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 - **LCM-05 superato**: [Ciclo dei percorsi, accessi, Finder e storico](QA_EVIDENCE_2026-12-21_LCM05_NATIVE_PATHWAY_LIFECYCLE.md).
 - **PVD-05 superato**: [Indisponibilità controllata dei quattro provider](QA_EVIDENCE_2026-12-21_PVD05_PROVIDER_FAILURES.md).
 - **PERF-09 superato**: [Asset WAM, lazy loading, budget e paginazione](QA_EVIDENCE_2026-12-21_PERF09_WAM_PAYLOAD.md).
+
+## Accettazioni integrali Joomla del 21 dicembre 2026: verifica end-to-end
+
+- **CORE-21 superato**: [Asset Joomla e cache privata con proxy](QA_EVIDENCE_2026-12-21_CORE21_PRIVATE_WAM_CACHE.md).
