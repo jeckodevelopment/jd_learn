@@ -1,3 +1,8 @@
+## 0.74.72-dev — Annunci corso e programma dell’aula
+
+- Corregge il blocco all’accodamento dopo conferma esplicita: la convalida dell’indirizzo dei destinatari restituisce un booleano. Il controllo di account attivo, consenso e indirizzo valido resta invariato. Corregge anche il passaggio per riferimento di data del consenso e indirizzo nel controllo immediatamente precedente all’invio. (#2208)
+- Mantiene il programma dell’aula fisso su desktop in Cassiopeia; il comportamento compatto e le finestre basse restano invariati. (#2203)
+
 ## 0.74.71-dev — Notifiche di lezioni e aggiornamenti del corso
 
 - Corregge il controllo destinatario di Joomla prima dello SMTP: le notifiche valide per una lezione disponibile o una migrazione didattica non vengono più scartate. I controlli di accesso e destinatario restano invariati (MAIL-03).

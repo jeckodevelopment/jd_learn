@@ -587,6 +587,80 @@ try {
         && (int) $db->setQuery('SELECT COUNT(*) FROM #__jlms_mail_queue')->loadResult() === $queuedMailBefore,
         'announcement preview resolves public context and blanks unset recognized placeholders without notifying'
     );
+    // MAIL-11: exercise the controller's actual service after an operator confirms the preview.
+    $announcementFixtureUser = new \Joomla\CMS\User\User();
+    $announcementUserData = [
+        'name' => 'CI Announcement Recipient',
+        'username' => 'ciannouncementrecipient',
+        'email' => 'ciannouncementrecipient@example.invalid',
+        'groups' => [2],
+        'password' => 'Ci-only-Announcement-Password-2026',
+        'password2' => 'Ci-only-Announcement-Password-2026',
+    ];
+    if (!$announcementFixtureUser->bind($announcementUserData) || !$announcementFixtureUser->save()) {
+        throw new \RuntimeException('MAIL-11 could not create the synthetic announcement recipient.');
+    }
+    $announcementUserId = (int) $announcementFixtureUser->id;
+    $announcementService = $component->getCourseAnnouncementService();
+    $announcementQueueScope = "template_id='com_jlms.course.published' AND course_id=" . (int) $course;
+    $announcementConsentScope = 'user_id=' . $announcementUserId;
+    try {
+        $db->setQuery(
+            "INSERT INTO #__jlms_mail_consents (user_id,state,origin,policy_version,requested_at,confirmed_at)"
+            . " VALUES (" . $announcementUserId . ",'confirmed','dashboard','ci-test',UTC_TIMESTAMP(),UTC_TIMESTAMP())"
+        )->execute();
+        $announcementBaseline = $announcementService->preview($actor, $course);
+        $announcementCount = $announcementService->notify($actor, $course);
+        $announcementRows = $db->setQuery(
+            'SELECT recipient_user_id,state FROM #__jlms_mail_queue WHERE ' . $announcementQueueScope
+        )->loadAssocList();
+        pubExpect(
+            $announcementCount === (int) $announcementBaseline['eligible_count']
+                && count($announcementRows) === $announcementCount
+                && count(array_filter(
+                    $announcementRows,
+                    static fn (array $row): bool =>
+                        (int) $row['recipient_user_id'] === $announcementUserId && $row['state'] === 'pending'
+                )) === 1,
+            'MAIL-11 confirmation queues the valid active consent recipient exactly once'
+        );
+        try {
+            $announcementService->notify($actor, $course);
+            throw new \LogicException('MAIL-11 duplicate announcement should not be queued.');
+        } catch (\RuntimeException $error) {
+            pubExpect(
+                $error->getMessage() === 'COM_JLMS_COURSE_ANNOUNCEMENT_ALREADY_QUEUED'
+                    && (int) $db->setQuery(
+                        'SELECT COUNT(*) FROM #__jlms_mail_queue WHERE ' . $announcementQueueScope
+                    )->loadResult() === $announcementCount,
+                'MAIL-11 replay preserves the one campaign and its queued rows'
+            );
+        }
+        // Probe the same pre-SMTP predicate without invoking the CI environment's mail transport.
+        $announcementQueuedRecipient = $db->setQuery(
+            'SELECT * FROM #__jlms_mail_queue WHERE ' . $announcementQueueScope
+            . ' AND recipient_user_id=' . $announcementUserId
+        )->loadObject();
+        $announcementMailQueue = new \Jlms\Component\Jlms\Administrator\Infrastructure\MailQueue($db);
+        $announcementEligibility = new \ReflectionMethod($announcementMailQueue, 'announcementEligible');
+        pubExpect(
+            $announcementEligibility->invoke($announcementMailQueue, $announcementQueuedRecipient) === true,
+            'MAIL-11 confirmed recipient remains eligible immediately before SMTP'
+        );
+        $db->setQuery(
+            "UPDATE #__jlms_mail_consents SET state='revoked' WHERE " . $announcementConsentScope
+        )->execute();
+        pubExpect(
+            $announcementEligibility->invoke($announcementMailQueue, $announcementQueuedRecipient) === false,
+            'MAIL-11 consent revocation invalidates the queued recipient before SMTP'
+        );
+    } finally {
+        $db->setQuery('DELETE FROM #__jlms_mail_queue WHERE ' . $announcementQueueScope)->execute();
+        $db->setQuery('DELETE FROM #__jlms_course_announcement_campaigns WHERE course_id=' . (int) $course)->execute();
+        $db->setQuery('DELETE FROM #__jlms_mail_unsubscribe_tokens WHERE ' . $announcementConsentScope)->execute();
+        $db->setQuery('DELETE FROM #__jlms_mail_consents WHERE ' . $announcementConsentScope)->execute();
+        $announcementFixtureUser->delete();
+    }
 } finally {
     \Joomla\CMS\Uri\Uri::root(true, $previousSiteRoot);
     $writeFixture('#__jlms_courses', (object)['id' => $course,'content_access' => 2], 'id');

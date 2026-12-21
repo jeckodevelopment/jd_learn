@@ -131,7 +131,9 @@
 /* FE-03 classroom: syllabus adapts to the component's own width, not the page viewport. */
 [id="jlms-classroom"] { container: jlms-classroom / inline-size; min-width: 0; }
 [id="jlms-classroom-layout"] { grid-template-columns: minmax(13rem, 1fr) minmax(0, 3fr); align-items: start; }
-[id="jlms-classroom-outline"] { min-width: 0; max-height: none; position: sticky;
+[id="jlms-classroom-outline"] { min-width: 0; max-height: none; }
+/* Keep the syllabus position stronger than Cassiopeia’s .container-component nav rule. */
+.jlms-classroom [id="jlms-classroom-outline"] { position: sticky;
   top: var(--jlms-classroom-sticky-offset, 1.5rem); }
 [id="jlms-classroom-module"] { min-width: 0; }
 :where(#jlms-classroom) .jlms-classroom-module { margin-block: .3rem 1rem; }
@@ -146,15 +148,15 @@
 :where(#jlms-classroom) :where(#jlms-lesson-body) table { display: block; overflow-x: auto; }
 @container jlms-classroom (max-width: 48rem) {
   [id="jlms-classroom-layout"] { grid-template-columns: minmax(0, 1fr); }
-  [id="jlms-classroom-outline"] { position: static; }
+  .jlms-classroom [id="jlms-classroom-outline"] { position: static; }
 }
 @media (max-height: 38rem) {
-  [id="jlms-classroom-outline"] { position: static; }
+  .jlms-classroom [id="jlms-classroom-outline"] { position: static; }
 }
 @supports not (container-type: inline-size) {
   @media (max-width: 60rem) {
     [id="jlms-classroom-layout"] { grid-template-columns: minmax(0, 1fr); }
-    [id="jlms-classroom-outline"] { position: static; }
+    .jlms-classroom [id="jlms-classroom-outline"] { position: static; }
   }
 }
 
@@ -553,13 +555,13 @@
 @container jlms-classroom (max-width: 48rem) {
   [id="jlms-classroom-layout"] { grid-template-columns: minmax(0, 1fr); }
   [id="jlms-classroom-outline"], [id="jlms-lesson-content"] { grid-column: 1; grid-row: auto; }
-  [id="jlms-classroom-outline"] { position: static; }
+  .jlms-classroom [id="jlms-classroom-outline"] { position: static; }
 }
 @supports not (container-type: inline-size) {
   @media (max-width: 48rem) {
     [id="jlms-classroom-layout"] { grid-template-columns: minmax(0, 1fr); }
     [id="jlms-classroom-outline"], [id="jlms-lesson-content"] { grid-column: 1; grid-row: auto; }
-    [id="jlms-classroom-outline"] { position: static; }
+    .jlms-classroom [id="jlms-classroom-outline"] { position: static; }
   }
 }
 
