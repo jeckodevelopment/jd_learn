@@ -169,7 +169,7 @@ final class CourseAnnouncementConsent
         $this->db->setQuery($insert)->execute();
 
         $path = 'index.php?option=com_jlms&view=mailconsentrevoke&token=' . rawurlencode($token);
-        return \Joomla\CMS\Router\Route::link('site', $path, false);
+        return \Joomla\CMS\Router\Route::link('site', $path, false, 0, true);
     }
 
     /** Revoke only the consent revision and one-use token that produced the link. */

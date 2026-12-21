@@ -1011,12 +1011,12 @@ parse_str((string) parse_url((string) $linkTwo, PHP_URL_QUERY), $linkQueryTwo);
 $tokenOne = (string) ($linkQueryOne['token'] ?? '');
 $tokenTwo = (string) ($linkQueryTwo['token'] ?? '');
 if (
-    !$linkOne || !$linkTwo || $tokenOne === '' || $tokenTwo === '' || array_key_exists(
-        'user_id',
-        $linkQueryOne
-    ) || array_key_exists('email', $linkQueryOne)
+    !$linkOne || !$linkTwo || $tokenOne === '' || $tokenTwo === ''
+    || !in_array(parse_url($linkOne, PHP_URL_SCHEME), ['http', 'https'], true)
+    || parse_url($linkOne, PHP_URL_HOST) !== \Joomla\CMS\Uri\Uri::getInstance()->getHost()
+    || array_key_exists('user_id', $linkQueryOne) || array_key_exists('email', $linkQueryOne)
 ) {
-    throw new \RuntimeException('Unsubscribe link did not contain an opaque token or exposed the user id.');
+    throw new \RuntimeException('Unsubscribe link was not an absolute same-site URL with an opaque token.');
 }
 $db->setQuery($db->getQuery(true)->update('#__jlms_mail_unsubscribe_tokens')
     ->set('expires_at = DATE_SUB(UTC_TIMESTAMP(), ' .
@@ -1784,8 +1784,13 @@ $app->getDispatcher()->dispatch('onContentPrepareForm', new PrepareFormEvent('on
     'data' => [],
 ]));
 $consentField = $registrationForm->getField('course_announcements', 'jdlearn');
-if (!$consentField || (string) $consentField->getAttribute('default') !== '0') {
-    throw new \RuntimeException('Native registration form is missing the unchecked course announcement consent field.');
+$consentMarkup = $consentField ? $consentField->input : '';
+if (
+    !$consentField
+    || !preg_match('/<input\b[^>]*type="checkbox"[^>]*value="1"[^>]*>/s', $consentMarkup, $consentInput)
+    || preg_match('/\schecked(?:[\s=>]|$)/', $consentInput[0])
+) {
+    throw new \RuntimeException('Native registration consent must be unchecked and submit 1 only when selected.');
 }
 require __DIR__ . '/helpers/video-plugin-actionlog.php';
 // Enable providers only inside the disposable fixture to exercise Joomla's real plugin boot/dispatcher.

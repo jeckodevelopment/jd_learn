@@ -42,8 +42,13 @@ final class Jdlearnconsent extends CMSPlugin implements SubscriberInterface
             return;
         }
 
-        $input = $this->getApplication()->getInput();
-        if ($input->getCmd('option') !== 'com_users' || $input->getCmd('task') !== 'registration.register') {
+        $app = $this->getApplication();
+        $input = $app->getInput();
+        // Joomla's ComponentDispatcher separates controller.task before invoking the controller.
+        if (
+            !$app->isClient('site') || $input->getCmd('option') !== 'com_users'
+            || $input->getCmd('controller') !== 'registration' || $input->getCmd('task') !== 'register'
+        ) {
             return;
         }
 
