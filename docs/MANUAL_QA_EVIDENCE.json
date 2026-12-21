@@ -26918,6 +26918,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_SCR08_KLARO_PLACEHOLDER.md",
       "evidence_note": "AC-30: 23 prove EN e 3 IT con Klaro reale; tre provider, rifiuto/revoca, nome/motivo/azione, retry locale, assenza di fallback esterno, alternativa esplicita con solo progresso proprio. Provider remoti interrotti a fini di prova."
+    },
+    {
+      "id": "QA-20261221-MAT02-NATIVE-VERSIONED-MATERIALS-FULL",
+      "requirement_ids": [
+        "MAT-02"
+      ],
+      "title": "Materiali versionati, campioni e quarantena",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.73-dev",
+        "pr": 2213,
+        "commit": "ad44950b4534620e40b104bb2be8781d636beb98",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50814883918/artifacts/17443269271"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAT02_NATIVE_VERSIONED_MATERIALS.md",
+      "evidence_note": "AC-100/103: 23 + 28 verifiche su Joomla standard e override nativo, con metadati e autore effettivo, upload e sostituzione, campioni pubblici isolati per versione e nuovi/storici iscritti con byte distinti. ClamAV reale in due job nativi; scanner indisponibile resta in quarantena."
     }
   ]
 }

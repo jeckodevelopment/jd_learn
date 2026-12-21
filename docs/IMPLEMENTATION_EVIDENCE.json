@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 202,
       "requirements_not_run": 32,
-      "requirements_partial": 34,
-      "requirements_passed": 168,
+      "requirements_partial": 33,
+      "requirements_passed": 169,
       "requirements_failed": 0,
       "coverage_percent": 86.32,
-      "fully_accepted_percent": 71.79
+      "fully_accepted_percent": 72.22
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3028,6 +3028,24 @@
         "criterion_03",
         "criterion_04",
         "criterion_05"
+      ],
+      "build": {
+        "version": "0.74.73-dev",
+        "pr": 2213,
+        "commit": "ad44950b4534620e40b104bb2be8781d636beb98",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50814883918/artifacts/17443269271"
+      }
+    },
+    "MAT-02": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_MAT02_NATIVE_VERSIONED_MATERIALS.md",
+      "evidence_case": "QA-20261221-MAT02-NATIVE-VERSIONED-MATERIALS-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "metadata",
+        "server_ownership",
+        "staging_visibility",
+        "public_preview_flags"
       ],
       "build": {
         "version": "0.74.73-dev",
