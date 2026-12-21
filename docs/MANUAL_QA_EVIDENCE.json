@@ -26684,6 +26684,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_LIFE09_PRIVACY_LIFECYCLE.md",
       "evidence_note": "AC-63: richiesta e conferma native con SMTP; dipendenze in conservazione bloccate senza modifiche parziali. Rimozione autorizzata, dissociazione e minimizzazione persistenti; ripetizione idempotente, storico estraneo invariato, ripristino allineato e riapplicazione."
+    },
+    {
+      "id": "QA-20261221-LCM05-NATIVE-PATHWAY-LIFECYCLE-FULL",
+      "requirement_ids": [
+        "LCM-05"
+      ],
+      "title": "Ciclo dei percorsi, accessi, Finder e storico",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_LCM05_NATIVE_PATHWAY_LIFECYCLE.md",
+      "evidence_note": "Toolbar Joomla con Archive/Trash, Restore conservativo e pubblicazione esplicita; rifiuto dei dettagli e zero mutazioni al corso condiviso e alle iscrizioni. Indice Finder verificato; prove native precedenti ACL, storico, PDF e upgrade, più matrice HTTP di CI distinta."
+    },
+    {
+      "id": "QA-20261221-PVD05-PROVIDER-FAILURES-FULL",
+      "requirement_ids": [
+        "PVD-05"
+      ],
+      "title": "Indisponibilità controllata dei quattro provider",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_PVD05_PROVIDER_FAILURES.md",
+      "evidence_note": "AC-98: quattro plugin disattivati separatamente; guasti controllati al trasporto degli SDK YouTube/Vimeo, Stream non configurato e configurato con interruzione locale del trasporto, file HTML5 assente e ripristinato. Progresso e storico invariati; compatibilità della distribuzione verificata in quattro job CI nativi."
     }
   ]
 }

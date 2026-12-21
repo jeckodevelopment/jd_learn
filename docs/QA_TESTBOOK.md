@@ -3900,3 +3900,8 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 - **PRO-04 superato**: [Copertura video senza accredito doppio](QA_EVIDENCE_2026-12-21_PRO04_VIDEO_COVERAGE.md).
 - **HTTP-04 superato**: [Iscrizioni, completamenti e quiz concorrenti](QA_EVIDENCE_2026-12-21_HTTP04_CONCURRENT_MVC.md).
 - **LIFE-09 superato**: [Rimozione privacy Joomla, conservazione e ripristino](QA_EVIDENCE_2026-12-21_LIFE09_PRIVACY_LIFECYCLE.md).
+
+## Accettazioni integrali Joomla del 21 dicembre 2026: percorsi e disponibilità video
+
+- **LCM-05 superato**: [Ciclo dei percorsi, accessi, Finder e storico](QA_EVIDENCE_2026-12-21_LCM05_NATIVE_PATHWAY_LIFECYCLE.md).
+- **PVD-05 superato**: [Indisponibilità controllata dei quattro provider](QA_EVIDENCE_2026-12-21_PVD05_PROVIDER_FAILURES.md).
