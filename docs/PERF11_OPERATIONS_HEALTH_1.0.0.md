@@ -59,6 +59,4 @@ esecuzioni. Su più nodi servono sessioni, cache, storage e lock condivisi e un
 collaudo dedicato; la capacità di un piano condiviso non è garantita.
 
 AC-36 richiede il rapporto effettivo della [campagna concordata](PERF09_10_FRONTEND_BENCHMARK_1.0.0.md).
-AC-73 richiede interruzione, ripresa e verifica delle tempistiche su hosting reale.
-Entrambi in attesa. Nessuna prova di carico in CI o nella pipeline formale di
-rilascio; nessuna distribuzione multi-nodo o relativa accettazione implicita.
+Il [verbale PERF-11](QA_EVIDENCE_2026-12-21_PERF11_OPERATIONAL_DIAGNOSTICS.md) registra la diagnostica Joomla e i riscontri AC-73 osservati su installazioni di prova, con cron e servizi reali isolati. AC-36, dimensionamento sul target e deployment multi-nodo non sono attestati da questo verbale.
