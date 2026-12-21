@@ -26810,6 +26810,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_PRO05_TRACKED_VIDEO_RECOVERY.md",
       "evidence_note": "AC-05/30: la normale pubblicazione rifiuta l'adapter installato privo di capacità richieste finché l'autore non sceglie una regola supportata. Trasporto HTML5 interrotto e ripristinato, nessun credito o fallback manuale implicito; riscontri negativi PVD-05 cumulati sui quattro provider."
+    },
+    {
+      "id": "QA-20261221-CFG03-NATIVE-ERROR-TAXONOMY-FULL",
+      "requirement_ids": [
+        "CFG-03"
+      ],
+      "title": "Tassonomia degli errori e iscrizione nativa",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CFG03_NATIVE_ERROR_TAXONOMY.md",
+      "evidence_note": "24 verifiche sulle ammissioni native, incluse convalida, conflitto e iscrizione unica. Stati applicativi distinti, recupero byte-identico dopo storage indisponibile e correlazione Joomla di tre errori server senza payload."
     }
   ]
 }

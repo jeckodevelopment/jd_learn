@@ -3913,3 +3913,4 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 - **HTTP-02 superato**: [Trasporto MVC e pacchetto Joomla](QA_EVIDENCE_2026-12-21_HTTP02_NATIVE_TRANSPORT.md).
 - **REL-04 superato**: [Confini di responsabilità, revoca e storico](QA_EVIDENCE_2026-12-21_REL04_SERVICE_BOUNDARIES.md).
 - **PRO-05 superato**: [Regole video e recupero senza credito spurio](QA_EVIDENCE_2026-12-21_PRO05_TRACKED_VIDEO_RECOVERY.md).
+- **CFG-03 superato**: [Tassonomia degli errori e iscrizione nativa](QA_EVIDENCE_2026-12-21_CFG03_NATIVE_ERROR_TAXONOMY.md).

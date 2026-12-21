@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 202,
       "requirements_not_run": 32,
-      "requirements_partial": 40,
-      "requirements_passed": 162,
+      "requirements_partial": 39,
+      "requirements_passed": 163,
       "requirements_failed": 0,
       "coverage_percent": 86.32,
-      "fully_accepted_percent": 69.23
+      "fully_accepted_percent": 69.66
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2923,6 +2923,22 @@
       "criteria": [
         "publish_guard",
         "provider_fallbacks"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "CFG-03": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_CFG03_NATIVE_ERROR_TAXONOMY.md",
+      "evidence_case": "QA-20261221-CFG03-NATIVE-ERROR-TAXONOMY-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "http_messages",
+        "error_taxonomy"
       ],
       "build": {
         "version": "0.74.71-dev",
