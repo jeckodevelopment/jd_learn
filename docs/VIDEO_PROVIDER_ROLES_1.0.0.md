@@ -2,7 +2,7 @@
 
 Il salvataggio del plugin Cloudflare Stream con un riferimento non valido torna all’editor nativo e mantiene le impostazioni precedenti, senza memorizzare il valore rifiutato.
 
-Agli studenti e agli operatori in anteprima viene spiegato se il sito blocca i video esterni o se manca il consenso; il messaggio non modifica i controlli configurati né autorizza il player a caricare risorse esterne.
+Agli studenti e agli operatori in anteprima viene spiegato se il sito blocca i video esterni o se manca il consenso; il messaggio non modifica i controlli configurati né autorizza il player a caricare risorse esterne. In aula il segnaposto nomina il provider. Se il sito implementa anche il comando opzionale `window.JlmsConsent.openPreferences(providerKey)`, lo studente può aprire il pannello della CMP; aprirlo non concede consenso. Senza questo comando rimane l’indicazione di assistenza. Un errore di avvio offre la riprova sulla stessa lezione. Non aggiungere collegamenti esterni per aggirare rifiuto o revoca.
 
 **LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Gli upload oltre limite e le directory esterne non valide devono fallire senza sostituire la sorgente corrente. Lo storage gestito nel sito contiene video cifrati. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
 
