@@ -40,6 +40,8 @@ Il frontend adapter deve esporre inizializzazione, distruzione, lettura posizion
 
 Contratto versione 1 con campi opzionali additivi; modifiche incompatibili richiedono nuova major e migrazione documentata. Disabilitare/rimuovere un plugin non cancella i riferimenti alle lezioni: editor e diagnostica mostrano i corsi interessati, la fruizione di quei video fallisce in modo controllato. Le altre lezioni funzionano; nessun fallback a provider pubblico o completamento manuale.
 
+Una registrazione con chiave duplicata o major incompatibile rende indisponibile la sola chiave interessata e non interrompe la registrazione delle altre. Il Programma didattico segnala il motivo in **Configurazione video**, mantiene visibili i riferimenti già salvati e non sceglie automaticamente un adapter in conflitto. I plugin non devono fare richieste remote durante la registrazione.
+
 I plugin sono codice installato con privilegi applicativi e vanno amministrati come estensioni Joomla attendibili: l'interfaccia non costituisce sandbox. Le autorizzazioni sono verificate dal LMS prima di invocarli; un risultato del plugin non può concedere livelli Joomla, scrivere voti o emettere attestati.
 
 ## 2. Materiali extra di corso e lezione

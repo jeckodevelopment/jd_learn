@@ -81,7 +81,7 @@ return new class implements ServiceProviderInterface {
                 static fn(string $body): string => ComponentHelper::filterText($body),
                 static function () use (&$registry): VideoProviderRegistry {
                     if ($registry === null) {
-                        $registry = new VideoProviderRegistry();
+                        $registry = new VideoProviderRegistry(isolateRegistrationErrors: true);
                         $dispatcher = Factory::getApplication()->getDispatcher();
                         PluginHelper::importPlugin("jlmsvideo", null, true, $dispatcher);
                         $dispatcher->dispatch(

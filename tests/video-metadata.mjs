@@ -62,6 +62,17 @@ editor.transport=async()=>({ok:true,json:async()=>({success:true,data:{provider:
 editor.importer=async()=>({create:async()=>{throw Error('player timeout');}});
 await editor.probe(editor.generation);
 check(status.textContent,'YouTube timeout');
+for (const provider of ['vimeo', 'cloudflarestream']) {
+  controls.provider_key.value=provider;
+  editor.transport=async()=>({ok:true,status:200,json:async()=>({success:true,data:{provider,duration_ms:null,ticket,adapter_url:`/media/plg_jlmsvideo_${provider}/js/player.js`}})});
+  await editor.probe(editor.generation);
+  check(status.textContent,'Player startup failed');
+  editor.transport=async()=>({ok:false,status:503,json:async()=>({success:false,message:'opaque provider trace'})});
+  await editor.probe(editor.generation);
+  check(status.textContent,'Server unavailable');
+  check(controls.duration_ticket.value,'');
+}
+controls.provider_key.value='youtube';
 editor.transport=async()=>{throw Error('connection refused');};
 await editor.probe(editor.generation);
 check(status.textContent,'Network failure');
@@ -109,6 +120,11 @@ check(controls.sdk_duration_ms.value, '14000');
 nativeEditor.clear();
 globalThis.fetch = originalFetch;
 globalThis.FormData=original;
+for (const lang of ['en-GB','it-IT']) {
+  const language = await readFile(new URL(`../component/administrator/language/${lang}/com_jlms.ini`,import.meta.url),'utf8');
+  const message = language.split('\n').find(line=>line.startsWith('COM_JLMS_VIDEO_METADATA_SERVER_UNAVAILABLE='));
+  check(!!message,true);check(message.includes('YouTube'),false);
+}
 // A temporary Vimeo SDK error must not poison the next preview attempt.
 const vmSource=await readFile(new URL('../plugins/jlmsvideo/vimeo/media/js/player.js',import.meta.url),'utf8');
 const vm=await import('data:text/javascript;base64,'+Buffer.from(vmSource).toString('base64'));

@@ -213,3 +213,5 @@ Il provider Vimeo ricade sulla velocità normale se il tentativo di rilevare le 
 ### Compatibilità Cloudflare Stream su hosting
 
 Cloudflare Stream: JD Learn accetta la scadenza restituita come stringa decimale canonica solo se la conversione in secondi è esatta e il valore rispetta la finestra autorizzata. L’iframe invia solo l’origine HTTPS del sito, non il percorso o la query della lezione, così la lista di origini Cloudflare resta applicabile. URL firmati, vincoli didattici e download disabilitato restano invariati.
+
+Nella scelta provider del Programma didattico, un plugin incompatibile o una chiave duplicata non blocca l’elenco. Joomla registra il motivo in diagnostica; la chiave in conflitto non è disponibile fino al ripristino. Le lezioni conservano i riferimenti precedenti, senza conversioni automatiche o fallback pubblici. Un errore temporaneo nel caricamento metadati presenta un messaggio neutro; la diagnostica distingue il provider effettivo.

@@ -466,10 +466,19 @@ $teacherNoticeCount = static function () use ($db, $course): int {
 };
 teacherExpect($teacherNoticeCount() === 1, ('A newly assigned linked Joomla account receives exactly one '
     . 'teacher notice; unlinked profile receives none'));
-$teacherNotice = $db->setQuery(("SELECT recipient_user_id,recipient_email,template_data FROM "
+$teacherNotice = $db->setQuery(("SELECT course_id,recipient_user_id,recipient_email,template_data FROM "
     . "#__jlms_mail_queue WHERE course_id=")
     . $course . " AND template_id='com_jlms.teacher.assigned'")->loadObject();
 $teacherMailData = json_decode((string) $teacherNotice->template_data, true);
+$teacherPreflight = new \ReflectionMethod(
+    \Jlms\Component\Jlms\Administrator\Infrastructure\MailQueue::class,
+    'teacherAssignmentEligible'
+);
+teacherExpect($teacherPreflight->invoke(
+    new \Jlms\Component\Jlms\Administrator\Infrastructure\MailQueue($db),
+    $teacherNotice
+) === true, 'CORE-18: assigned teacher remains eligible when preparing the queued mail');
+
 teacherExpect(
     (int) $teacherNotice->recipient_user_id === (int) $actor->id
     && (string) $teacherNotice->recipient_email === (string) $actor->email
