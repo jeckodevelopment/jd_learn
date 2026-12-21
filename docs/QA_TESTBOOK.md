@@ -2660,7 +2660,7 @@ Le date mostrate nell’audit sono in UTC e identificano la transizione registra
 5. Accodare un promemoria, completare o sospendere l'iscrizione prima dell'invio SMTP e rilanciare il task: l'elemento non deve essere inviato e i dati personali della riga saltata devono essere rimossi. Ripristinare mailer SMTP di prova e controllare le traduzioni IT/EN del template.
 6. Provare date senza scadenza, scadenza già trascorsa, corso completato, utente bloccato e soglie 1/30 giorni; nessuno deve ricevere un promemoria fuori dai criteri.
 
-L'esecuzione del task usa solo il mailer globale Joomla; nessun SMTP autonomo è aggiunto. La verifica manuale SMTP resta da registrare.
+L'esecuzione del task usa solo il mailer globale Joomla; nessun SMTP autonomo è aggiunto. **MAIL-04 superato**: [verbale Joomla/Scheduler/SMTP del 21 dicembre](QA_EVIDENCE_2026-12-21_MAIL04_EXPIRY_REMINDERS.md).
 
 
 ## PR #346 — Dashboard raggruppata e template email Joomla (CORE-20 / UI-02)
