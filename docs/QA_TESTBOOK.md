@@ -3678,7 +3678,7 @@ Stato: in attesa di collaudo Joomla. In Docenti, provare ricerca `id:` con opera
 
 ## DOC-09 — troubleshooting e FAQ
 
-**Stato: IN ATTESA di esecuzione sul sito Joomla candidato.** Questa matrice collega le quattro parti del requisito alle guide e agli esiti attesi. Test strutturali o CI documentali non attestano la correttezza dei runbook su SMTP, provider, storage e ACL reali.
+**Stato: SUPERATA.** [Verbale cumulativo con esito delle quattro procedure](QA_EVIDENCE_2026-12-21_DOC09_TROUBLESHOOTING.md). La tabella sottostante è il modello da riutilizzare da zero su una nuova candidata, non lo stato della candidata già collaudata. Collega le quattro parti del requisito alle guide e agli esiti attesi. Test strutturali o CI documentali non attestano la correttezza dei runbook su SMTP, provider, storage e ACL reali.
 
 | Criterio | Scenario sul sito candidato | Risultato atteso | Stato |
 |---|---|---|---|
@@ -3890,3 +3890,7 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 ## VID-05 — revoca e scadenza Cloudflare Stream (21/12/2026)
 
 [Verbale AC-25/29](QA_EVIDENCE_2026-12-21_VID05_STREAM_EXPIRY.md). Distinguere il rifiuto delle nuove autorizzazioni dalla scadenza del grant già emesso e dal buffer già ricevuto.
+
+### CORE-03 — livelli Joomla, revoca e cache attiva
+
+**Superata** per CORE-03 1.0.0, scenari AC-22/25/38: [verbale cumulativo con Joomla e proxy Nginx](QA_EVIDENCE_2026-12-21_CORE03_VIEW_LEVEL_CACHE.md). La topologia di produzione, l’audit esaustivo delle cache e i token già rilasciati restano distinti.

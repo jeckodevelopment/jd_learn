@@ -26558,6 +26558,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CORE02_NATIVE_IDENTITY.md",
       "evidence_note": "Registrazione e recupero com_users con due recapiti su SMTP isolato; attivazione, cambio password, profilo e I miei corsi verificati. Due login via OpenLDAP reale, una sola identità Joomla Registered. Consolidati MFA nativo, blocco, integrità storica e revoca AC-22/25; nessun IdP non configurato attestato."
+    },
+    {
+      "id": "QA-20261221-CORE03-VIEW-LEVEL-PROXY-FULL",
+      "requirement_ids": [
+        "CORE-03"
+      ],
+      "title": "CORE-03: livelli Joomla, revoca e isolamento con cache attiva",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CORE03_VIEW_LEVEL_CACHE.md",
+      "evidence_note": "Cache Joomla e proxy Nginx: HIT su asset pubblico, isolamento tra due iscritti e 401 per l’ospite. Revoca del livello dal form Users e ripristino nella stessa sessione, senza modifiche a iscrizione o storico. Evidenze cumulative di aula, quiz, materiali, storico e rinnovo AC-22/25/38."
+    },
+    {
+      "id": "QA-20261221-PERF11-OPERATIONAL-DIAGNOSTICS-FULL",
+      "requirement_ids": [
+        "PERF-11"
+      ],
+      "title": "PERF-11: diagnostica reale di code, Scheduler e storage",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_PERF11_OPERATIONAL_DIAGNOSTICS.md",
+      "evidence_note": "Su Joomla: cinque stati per coda distinti, storage disponibile/indisponibile/ripristinato, diagnostica senza dati privati o mutazioni. Consolidati cron reale, SMTP incerto, permessi, sovrapposizione e recupero lease/storage (AC-73), senza promozione del benchmark."
+    },
+    {
+      "id": "QA-20261221-DOC09-FOUR-RUNBOOKS-FULL",
+      "requirement_ids": [
+        "DOC-09"
+      ],
+      "title": "DOC-09: quattro procedure di troubleshooting esercitate",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_DOC09_TROUBLESHOOTING.md",
+      "evidence_note": "SMTP con trasporto e modello guasti, invio incerto e riconciliazione; video reale con ended e riscontro server assente, provider e consenso; quarantena, consegna privata e revoca; run CI distinti e log di installazione effettivo con esito di recupero."
     }
   ]
 }

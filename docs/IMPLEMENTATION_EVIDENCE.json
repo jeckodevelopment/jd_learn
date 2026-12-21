@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 202,
       "requirements_not_run": 32,
-      "requirements_partial": 54,
-      "requirements_passed": 148,
+      "requirements_partial": 51,
+      "requirements_passed": 151,
       "requirements_failed": 0,
       "coverage_percent": 86.32,
-      "fully_accepted_percent": 63.25
+      "fully_accepted_percent": 64.53
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2676,6 +2676,56 @@
       "criteria": [
         "native_users",
         "auth_variants"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "CORE-03": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_CORE03_VIEW_LEVEL_CACHE.md",
+      "evidence_case": "QA-20261221-CORE03-VIEW-LEVEL-PROXY-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "native_levels",
+        "cross_context"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "PERF-11": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_PERF11_OPERATIONAL_DIAGNOSTICS.md",
+      "evidence_case": "QA-20261221-PERF11-OPERATIONAL-DIAGNOSTICS-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "configuration",
+        "health_views"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "DOC-09": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_DOC09_TROUBLESHOOTING.md",
+      "evidence_case": "QA-20261221-DOC09-FOUR-RUNBOOKS-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
       ],
       "build": {
         "version": "0.74.71-dev",
