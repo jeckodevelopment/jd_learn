@@ -17,6 +17,7 @@ use Joomla\CMS\Table\Category;
 use Jlms\Component\Jlms\Administrator\Application\CategoryReassignmentService;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Tree\NodeInterface;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Event\SubscriberInterface;
 
@@ -176,6 +177,12 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
 
             if ($allowed) {
                 $filtered[] = $item;
+            } elseif ($item instanceof NodeInterface) {
+                // Atum renders the same tree; filtering the event array is not sufficient.
+                $parent = $item->getParent();
+                if ($parent instanceof NodeInterface) {
+                    $parent->removeChild($item);
+                }
             }
         }
 
