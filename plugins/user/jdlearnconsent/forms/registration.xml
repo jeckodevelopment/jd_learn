@@ -2,7 +2,7 @@
 <form>
  <fields name="jdlearn">
   <fieldset name="jdlearn_consent" label="PLG_USER_JDLEARNCONSENT_FIELDSET">
-   <field name="course_announcements" type="checkbox" value="1" default="0"
+   <field name="course_announcements" type="checkbox" value="1"
     label="PLG_USER_JDLEARNCONSENT_OPT_IN"
     description="PLG_USER_JDLEARNCONSENT_OPT_IN_DESC"
     filter="integer" />

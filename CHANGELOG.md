@@ -1,3 +1,8 @@
+## 0.74.73-dev — Consenso annunci e segnaposto video
+
+- La scelta volontaria degli annunci resta deselezionata; se selezionata, Joomla invia il valore corretto e JD Learn apre una richiesta di conferma durante la registrazione nativa. Nessuna conferma automatica. Chi conferma senza una sessione attiva arriva al login nativo senza un errore 401. I messaggi di annuncio includono un link di revoca assoluto al sito. (#2212)
+- Indica il provider nel segnaposto video, con preferenze CMP se disponibili, riprova o assistenza locale. Non cambia la scelta di consenso. (#2211)
+
 ## 0.74.72-dev — Annunci corso e programma dell’aula
 
 - Corregge il blocco all’accodamento dopo conferma esplicita: la convalida dell’indirizzo dei destinatari restituisce un booleano. Il controllo di account attivo, consenso e indirizzo valido resta invariato. Corregge anche il passaggio per riferimento di data del consenso e indirizzo nel controllo immediatamente precedente all’invio. (#2208)
