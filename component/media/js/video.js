@@ -24,6 +24,20 @@ export class VideoLesson {
     this.chain = Promise.resolve(); this.generation = 0;
     this.retryCount = 0; this.retryAt = 0; this.lastSaveAt = -Infinity; this.extraSave = false;
     this.status = root.querySelector('#jlms-player-status');
+    this.externalHelp = root.querySelector('#jlms-video-external-help');
+    this.preferences = root.querySelector('#jlms-video-consent-preferences');
+    this.startupRetry = root.querySelector('#jlms-video-startup-retry');
+    this.assistance = root.querySelector('#jlms-video-external-assistance');
+    this.openPreferences = async () => {
+      try {
+        await window.JlmsConsent.openPreferences(this.config.provider);
+      } catch {
+        if (this.assistance && this.externalHelp && !this.externalHelp.hidden) this.assistance.hidden = false;
+      }
+    };
+    this.retryStartup = () => window.location.reload();
+    this.preferences?.addEventListener('click', this.openPreferences);
+    this.startupRetry?.addEventListener('click', this.retryStartup);
     this.poster = root.querySelector('#jlms-video-poster');
     this.youtubeFinish = root.querySelector('#jlms-youtube-finish');
     this.youtubeEnded = false;
@@ -111,6 +125,16 @@ export class VideoLesson {
   }
   message(key) {
     if (!this.status) return;
+    if (this.externalHelp) {
+      const consent = key === 'consent';
+      const startupFailure = ['startup_request', 'startup_module', 'startup_provider'].includes(key);
+      let hasPreferences = false;
+      try { hasPreferences = consent && typeof window.JlmsConsent?.openPreferences === 'function'; } catch { /* Optional site hook. */ }
+      this.externalHelp.hidden = !(consent || startupFailure || key === 'policy');
+      if (this.preferences) this.preferences.hidden = !hasPreferences;
+      if (this.startupRetry) this.startupRetry.hidden = !startupFailure;
+      if (this.assistance) this.assistance.hidden = hasPreferences || startupFailure || this.externalHelp.hidden;
+    }
     // Routine playback and successful autosaves must not announce technical state.
     if (['ready', 'saved', 'saving'].includes(key)) {
       if (this.youtubeBufferWarning || this.durationMismatch) return;
@@ -459,6 +483,8 @@ export class VideoLesson {
   async destroy() {
     await this.stop(true);
     this.rateSelect?.removeEventListener('change', this.onRateChange);
+    this.preferences?.removeEventListener('click', this.openPreferences);
+    this.startupRetry?.removeEventListener('click', this.retryStartup);
     this.languageSelect?.removeEventListener('change', this.onLanguageChange);
     window.removeEventListener('jlms:consent-changed', this.onConsent);
     window.removeEventListener('pagehide', this.onPageHide);
