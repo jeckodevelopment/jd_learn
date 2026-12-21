@@ -3940,3 +3940,7 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 ## Accettazioni integrali Joomla del 21 dicembre 2026: verifica end-to-end
 
 - **CORE-12 superato**: [Media Manager delegato, provider effettivi e consegna privata dietro proxy](QA_EVIDENCE_2026-12-21_CORE12_MEDIA_PROVIDER_BOUNDARY.md).
+
+## LES-03 — Prova Windows e Unix del 21 dicembre 2026
+
+[Verbale](\u005bPLACEHOLDER\u005d): passati upload, consegna protetta e rifiuto della root pubblica su Windows nativo; Range provato anche su Unix. LES-03 resta Parziale: accesso diretto al blob locale tramite alias/CDN del sito di destinazione ancora da verificare.
