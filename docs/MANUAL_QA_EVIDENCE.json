@@ -26720,6 +26720,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_PVD05_PROVIDER_FAILURES.md",
       "evidence_note": "AC-98: quattro plugin disattivati separatamente; guasti controllati al trasporto degli SDK YouTube/Vimeo, Stream non configurato e configurato con interruzione locale del trasporto, file HTML5 assente e ripristinato. Progresso e storico invariati; compatibilità della distribuzione verificata in quattro job CI nativi."
+    },
+    {
+      "id": "QA-20261221-PERF09-WAM-PAYLOAD-FULL",
+      "requirement_ids": [
+        "PERF-09"
+      ],
+      "title": "Asset WAM, lazy loading, budget e paginazione",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_PERF09_WAM_PAYLOAD.md",
+      "evidence_note": "AC-75: 152 caricamenti reali in IT/EN desktop/mobile su 19 layout; dimensioni e budget WAM misurati, lazy loading dopo scroll, paginazione senza duplicati, proxy con HIT sugli asset pubblici, player isolato in aula e ACK senza ricaricamento."
     }
   ]
 }
