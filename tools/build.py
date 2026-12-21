@@ -124,6 +124,7 @@ parts.append(('constituents/plg_user_jdlearnconsent.zip',child_archive(ROOT/'plu
 parts.append(('constituents/plg_actionlog_jdlearn.zip',child_archive(ROOT/'plugins/actionlog/jdlearn','plg_actionlog_jdlearn')))
 manifest=stamp_manifest((ROOT/'packages/pkg_jlms.xml').read_bytes(),'JD Learn')
 parts.append(('pkg_jlms.xml',manifest))
+parts.append(('pkg_jlms_preflight.php',(ROOT/'packages/pkg_jlms_preflight.php').read_bytes()))
 data=archive(parts)
 # Enforce SEC-P2 on both development and stable builds before writing the artifact.
 # This is a builder invariant, not merely a CI test.

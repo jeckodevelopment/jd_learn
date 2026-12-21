@@ -1,3 +1,7 @@
+## 0.74.79-dev — Controllo categorie prima dell’aggiornamento
+
+- Blocca l’installazione o l’aggiornamento del pacchetto se dati JD Learn già presenti fanno riferimento a una categoria Joomla mancante. Il controllo è in sola lettura e precede la modifica delle estensioni figlie. Non sceglie una categoria sostitutiva e non modifica gli accessi. (#2152)
+
 ## 0.74.78-dev — Anteprima video e salvataggi simultanei
 
 - Riproduce gli MP4 protetti dell’anteprima dalla stessa sessione amministrativa Joomla. La fruizione del discente continua a usare l’aula; l’anteprima non registra progressi.

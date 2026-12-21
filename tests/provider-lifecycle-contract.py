@@ -25,7 +25,10 @@ for provider in ("youtube", "vimeo", "cloudflarestream", "html5"):
     manifest = ET.parse(ROOT / "plugins/jlmsvideo" / provider / (provider + ".xml")).getroot()
     assert manifest.find("scriptfile") is None and manifest.find("uninstall") is None, provider
 package = ET.parse(ROOT / "packages/pkg_jlms.xml").getroot()
-assert package.find("scriptfile") is None and package.find("uninstall") is None
+assert package.findtext("scriptfile") == "pkg_jlms_preflight.php" and package.find("uninstall") is None
+package_script = (ROOT / "packages/pkg_jlms_preflight.php").read_text(encoding="utf-8")
+assert "in_array($type, ['install', 'update'], true)" in package_script
+assert "public function uninstall(InstallerAdapter $adapter): bool\n    {\n        return true;\n    }" in package_script
 component = ET.parse(ROOT / "component/jlms.xml").getroot()
 assert component.find("uninstall") is None
 script = (ROOT / "component/script.php").read_text(encoding="utf-8")

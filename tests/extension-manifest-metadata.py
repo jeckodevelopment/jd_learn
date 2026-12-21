@@ -51,7 +51,8 @@ with zipfile.ZipFile(args.zip) as package:
     assert main.findtext('description')=='JD Learn Learning Management System for Joomla'
     children=main.findall('./files/file')
     assert len(children)==len(NAMES),(len(children),len(NAMES))
-    expected_members={'pkg_jlms.xml'} | {'constituents/'+(child.text or '') for child in children}
+    assert main.findtext('scriptfile')=='pkg_jlms_preflight.php'
+    expected_members={'pkg_jlms.xml','pkg_jlms_preflight.php'} | {'constituents/'+(child.text or '') for child in children}
     assert set(members)==expected_members and len(members)==len(expected_members), 'Package ZIP and Joomla manifest entries differ'
     seen=set()
     for child in children:

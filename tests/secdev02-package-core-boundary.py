@@ -79,7 +79,7 @@ def scan(payload: bytes) -> tuple[list[str], dict]:
         with ZipFile(BytesIO(payload)) as package:
             top, findings = members(package, "package")
             errors.extend(findings)
-            expected = {"pkg_jlms.xml"} | {"constituents/" + key for key in PARTS}
+            expected = {"pkg_jlms.xml", "pkg_jlms_preflight.php"} | {"constituents/" + key for key in PARTS}
             if set(top) != expected:
                 errors.append(
                     "package: unapproved or missing constituents "
@@ -88,6 +88,8 @@ def scan(payload: bytes) -> tuple[list[str], dict]:
             manifest = ET.fromstring(package.read("pkg_jlms.xml"))
             if manifest.tag != "extension" or manifest.get("type") != "package":
                 errors.append("package: invalid Joomla package manifest")
+            if manifest.findtext("scriptfile") != "pkg_jlms_preflight.php":
+                errors.append("package: unexpected preflight script")
             version = manifest.findtext("version", "")
             report["manifest_version"] = version
             declared = {}
