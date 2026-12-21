@@ -178,13 +178,21 @@ class Reconciliation(unittest.TestCase):
       'PRO-05': 'QA-VIDEO-07444-TRACKED-BLOCKED-NO-MANUAL-CREDIT',
       'PRO-06': 'QA-PRO-07452-TWO-TABS',
     }.get(requirement)
-    self.assertEqual(row['Accettazione Joomla'], 'Parziale' if scenario else 'Non eseguita')
+    if requirement == 'PRO-04':
+     acceptance = self.evidence['full_requirement_acceptance'][requirement]
+     self.assertCountEqual(acceptance['criteria'], [unit['id'] for unit in units])
+     manual = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
+     observed = next(case for case in manual if case['id'] == acceptance['evidence_case'])
+     self.assertIn(requirement, observed['requirement_ids'])
+     self.assertEqual((observed['result'], observed['scope']), ('passed', 'full'))
+     self.assertTrue((ROOT / acceptance['report']).is_file())
+    self.assertEqual(row['Accettazione Joomla'], 'Superata' if requirement == 'PRO-04' else 'Parziale')
     if scenario:
      manual = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
      partial = next(case for case in manual if case['id'] == scenario)
      self.assertIn(requirement, partial['requirement_ids'])
      self.assertEqual((partial['result'], partial['scope']), ('passed', 'partial'))
-    self.assertEqual(row['Criteri completi superati'], 'No')
+    self.assertEqual(row['Criteri completi superati'], 'Sì' if requirement == 'PRO-04' else 'No')
   self.check()
  def test_scr01_02_03_software_closure_preserves_manual_results(self):
   inventory = json.loads((ROOT / 'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']

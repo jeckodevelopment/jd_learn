@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 202,
       "requirements_not_run": 32,
-      "requirements_partial": 50,
-      "requirements_passed": 152,
+      "requirements_partial": 47,
+      "requirements_passed": 155,
       "requirements_failed": 0,
       "coverage_percent": 86.32,
-      "fully_accepted_percent": 64.96
+      "fully_accepted_percent": 66.24
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2748,6 +2748,57 @@
         "criterion_06",
         "criterion_07",
         "criterion_08"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "PRO-04": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_PRO04_VIDEO_COVERAGE.md",
+      "evidence_case": "QA-20261221-PRO04-VIDEO-COVERAGE-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "unique_intervals",
+        "threshold",
+        "overlap_devices"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "HTTP-04": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_HTTP04_CONCURRENT_MVC.md",
+      "evidence_case": "QA-20261221-HTTP04-CONCURRENT-MVC-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "LIFE-09": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_LIFE09_PRIVACY_LIFECYCLE.md",
+      "evidence_case": "QA-20261221-LIFE09-PRIVACY-LIFECYCLE-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03"
       ],
       "build": {
         "version": "0.74.71-dev",
