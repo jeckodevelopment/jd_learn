@@ -3910,3 +3910,6 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 ## Accettazioni integrali Joomla del 21 dicembre 2026: verifica end-to-end
 
 - **CORE-21 superato**: [Asset Joomla e cache privata con proxy](QA_EVIDENCE_2026-12-21_CORE21_PRIVATE_WAM_CACHE.md).
+- **HTTP-02 superato**: [Trasporto MVC e pacchetto Joomla](QA_EVIDENCE_2026-12-21_HTTP02_NATIVE_TRANSPORT.md).
+- **REL-04 superato**: [Confini di responsabilità, revoca e storico](QA_EVIDENCE_2026-12-21_REL04_SERVICE_BOUNDARIES.md).
+- **PRO-05 superato**: [Regole video e recupero senza credito spurio](QA_EVIDENCE_2026-12-21_PRO05_TRACKED_VIDEO_RECOVERY.md).

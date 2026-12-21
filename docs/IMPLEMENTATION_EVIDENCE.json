@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 202,
       "requirements_not_run": 32,
-      "requirements_partial": 43,
-      "requirements_passed": 159,
+      "requirements_partial": 40,
+      "requirements_passed": 162,
       "requirements_failed": 0,
       "coverage_percent": 86.32,
-      "fully_accepted_percent": 67.95
+      "fully_accepted_percent": 69.23
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2869,6 +2869,60 @@
       "criteria": [
         "assets",
         "private_cache"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "HTTP-02": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_HTTP02_NATIVE_TRANSPORT.md",
+      "evidence_case": "QA-20261221-HTTP02-NATIVE-TRANSPORT-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "REL-04": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_REL04_SERVICE_BOUNDARIES.md",
+      "evidence_case": "QA-20261221-REL04-SERVICE-BOUNDARIES-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05",
+        "criterion_06"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "PRO-05": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_PRO05_TRACKED_VIDEO_RECOVERY.md",
+      "evidence_case": "QA-20261221-PRO05-TRACKED-VIDEO-RECOVERY-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "publish_guard",
+        "provider_fallbacks"
       ],
       "build": {
         "version": "0.74.71-dev",
