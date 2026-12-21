@@ -3932,3 +3932,7 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 - **CORE-18 superato**: [Notifiche native e consegna SMTP per docenti e responsabili](QA_EVIDENCE_2026-12-21_CORE18_MANAGER_TEACHER_RETTEST.md).
 - **PVD-02 superato**: [Contratto Joomla dei provider video e isolamento degli errori](QA_EVIDENCE_2026-12-21_PVD02_PROVIDER_REGISTRATION.md).
 - **PERF-08 superato**: [Outbox, lotti PDF oltre limite e sessione attiva](QA_EVIDENCE_2026-12-21_PERF08_PARALLEL_CERTIFICATES_RETEST.md).
+
+## Accettazioni integrali Joomla del 21 dicembre 2026: verifica end-to-end
+
+- **HTTP-05 superato**: [Output del job Scheduler: consegna, titolarità e revoca](QA_EVIDENCE_2026-12-21_HTTP05_NATIVE_JOB_OUTPUT.md).

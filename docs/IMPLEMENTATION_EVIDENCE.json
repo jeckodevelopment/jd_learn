@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 86.75,
+    "manual_acceptance_coverage_percent": 87.18,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 203,
-      "requirements_not_run": 31,
+      "requirements_with_recorded_result": 204,
+      "requirements_not_run": 30,
       "requirements_partial": 28,
-      "requirements_passed": 175,
+      "requirements_passed": 176,
       "requirements_failed": 0,
-      "coverage_percent": 86.75,
-      "fully_accepted_percent": 74.79
+      "coverage_percent": 87.18,
+      "fully_accepted_percent": 75.21
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3158,6 +3158,23 @@
         "version": "0.74.75-dev",
         "sha256": "74e6b644a3f39d4d26c47dfa324a090c39efe50b7a88505363abfd6450b10504",
         "pr": 2218
+      }
+    },
+    "HTTP-05": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_HTTP05_NATIVE_JOB_OUTPUT.md",
+      "evidence_case": "QA-20261221-HTTP05-NATIVE-JOB-OUTPUT-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03"
+      ],
+      "build": {
+        "version": "0.74.79-dev",
+        "pr": 2224,
+        "commit": "a87f1bb1e9bfa326dc04784b8669ecb55bd8ea31",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50877465503/artifacts/17471682169"
       }
     }
   },
