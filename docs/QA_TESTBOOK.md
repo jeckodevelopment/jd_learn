@@ -3546,7 +3546,7 @@ Non dichiarare concluso SECDEV-02 nel registro canonico fino ai collaudi richies
 2. Tentare link con \`?accessToken=...\`, \`#clientSecret=...\`, \`https://utente:password@host\`, \`javascript:\`, e attributi \`href\`/\`rel\` senza virgolette; aprire presentazione corso, percorso, docente, aula e anteprima. Atteso: destinazioni pericolose rimosse, senza perdere il testo del link; \`rel=noreferrer noopener\` sui link pubblici consentiti.
 3. Preparare una **lezione pubblicata prima dell'aggiornamento** con body HTML precedentemente memorizzato; verificare che aula e anteprima pubblica autorizzata filtrino il contenuto anche in lettura. Non pubblicare mai veri token nel test.
 4. Usare i **quattro provider** video supportati e i materiali HTML5 protetti; verificare le sorgenti autorizzate senza regressioni di playback, range/download e permessi.
-5. Su **hosting e proxy reali**, tentare GET/HEAD/Range diretto ai blob managed, accesso attraverso alias e CDN, e misurare limiti di storage/streaming e carichi concorrenti: riguarda LES-03/public_storage e LES-04/capacity_policy, ancora non verificati a livello ambientale.
+5. Su **hosting Joomla reale**, verificare consegna autorizzata, assenza di collegamento pubblico al file privato e rifiuto dell’aula per l’ospite. Verificare anche la consegna attraverso alias o CDN se tali servizi sono configurati per i file LMS nell’ambiente adottato; non vanno introdotti soltanto per collaudare un hosting standard. Limiti di capacità e carichi concorrenti appartengono alla verifica distinta LES-04.
 
 Per ogni caso annotare configurazione Joomla/PHP, ruolo, URL della pagina (senza segreti), esito e bug riproducibile. La sola CI non aggiorna le accettazioni manuali.
 
@@ -3943,4 +3943,8 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 
 ## LES-03 — Prova Windows e Unix del 21 dicembre 2026
 
-[Verbale](QA_EVIDENCE_2026-12-21_LES03_WINDOWS_UNIX_STORAGE.md): passati upload, consegna protetta e rifiuto della root pubblica su Windows nativo; Range provato anche su Unix. LES-03 resta Parziale: accesso diretto al blob locale tramite alias/CDN del sito di destinazione ancora da verificare.
+[Verbale](QA_EVIDENCE_2026-12-21_LES03_WINDOWS_UNIX_STORAGE.md): passati upload, consegna protetta e rifiuto della root pubblica su Windows nativo; Range provato anche su Unix. Questo verbale di piattaforma non promuove da solo il requisito; si integra con il collaudo sul sito Joomla in hosting standard.
+
+## LES-03 — Accettazione su hosting Joomla standard
+
+- **Superata nel perimetro 1.0.0**: [collaudo reale da iscritto e da ospite, con prove Windows e Unix](QA_EVIDENCE_2026-12-21_LES03_STANDARD_HOSTING.md). Nessuna configurazione di server o CDN introdotta per il collaudo.

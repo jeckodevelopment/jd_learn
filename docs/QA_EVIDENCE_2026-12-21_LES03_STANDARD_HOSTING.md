@@ -1,0 +1,17 @@
+# LES-03 — Materiali riservati su hosting Joomla standard
+
+**Esito: Superata per `protected_delivery`, `protected_mp4` e `public_storage` nella 1.0.0, AC-02/67.** Collaudo cumulativo del 21 dicembre 2026 con account e file sintetici; nessuna modifica in produzione.
+
+## Verifica su Joomla di prova su hosting pubblico HTTPS
+
+Joomla 6.2.2, JD Learn 0.74.78-dev da [#2223](https://github.com/jeckodevelopment/jd_learn/pull/2223), SHA-256 ZIP `e45f44c67fb692570b86b0e6be9d856001c4e57e52ca0dc23d11319b73c99467`, Chromium. Le stesse verifiche di storage/consegna lato applicazione sono ricollaudate sul binario successivo 0.74.79-dev nel [verbale nativo Windows e Unix](QA_EVIDENCE_2026-12-21_LES03_WINDOWS_UNIX_STORAGE.md); #2224 non modifica la consegna media.
+
+- **Discente iscritto:** dalla normale scheda del corso sintetico di storage HTML5, **Enroll and start** apre l’aula. Il video MP4 protetto della lezione **Protected local MP4** riproduce 25 secondi con larghezza effettiva 480 px. La stessa iscrizione passa da 0% a 100% senza ricaricare: **Video lesson completed**. Anche l’anteprima editoriale autenticata riproduce il video e non attribuisce progresso.
+- **Ospite, stesso corso e lezione:** dal catalogo la scheda pubblica riporta **An authorised access level is required to access this content** e **Sign in to start**. Il programma mostra il titolo della lezione come testo, senza link all’aula o al file. Nel contenuto della scheda non sono presenti player, sorgenti, iframe o collegamenti MP4. L’URL di aula della medesima iscrizione, aperto nella sessione ospite, risponde con **401**, «Sign in with your account to open the course.»; nessun player o file.
+- **Opzioni effettive di Joomla, lette senza salvare:** **External video directory (optional)** è vuoto, quindi percorso gestito da JD Learn; **Local video delivery mode** è `php_bounded`. È il normale flusso di consegna protetta documentato nella [guida HTML5](HTML5_VIDEO.md). Nessuna root pubblica configurata come alternativa e nessun ripiego pubblico osservato. L’opzione di consegna PHP dei materiali generici è spenta su questa istanza; non le si attribuisce un download riuscito. Non sono state modificate impostazioni del server, di storage o di Joomla.
+
+## Prove complementari sulla candidata ufficiale 0.74.79-dev
+
+[Verbale Windows/Unix](QA_EVIDENCE_2026-12-21_LES03_WINDOWS_UNIX_STORAGE.md): su Joomla nativo Windows l’upload nella root privata è riuscito, la root pubblica impostata intenzionalmente ha dato 503 senza nuovi file o record e il ripristino ha consentito la consegna. A utente autorizzato: GET/HEAD 200, Range 206 con intervallo byte per byte; a ospite 401 e altro discente 404. Nei due modi Unix supportati (gestito ed esterno), MP4 H.264 effettivamente decodificato, consegna autorizzata 200/200/206 e ospite 401; nessun HIT per il percorso protetto dietro proxy. L’alias pubblico configurato nel campione serviva solo il video pubblico distinto, non il file privato. [Precedente prova su hosting pubblico con allegati e revoca/ripristino](QA_EVIDENCE_0.74.69_2026-12-18_KX_NATIVE_LOT06.md).
+
+**Limiti:** verifica dell’hosting Joomla standard e dei profili di storage supportati nella 1.0.0, non certificazione di alias/CDN di installazioni non configurate per il prodotto né prova fisica di inesistenza di copie create fuori da JD Learn. Un MP4 messo deliberatamente in area pubblica resta pubblico. La protezione non impedisce la registrazione o copia da parte di un utente autorizzato.
