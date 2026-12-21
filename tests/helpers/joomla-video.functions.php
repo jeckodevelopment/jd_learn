@@ -38,6 +38,20 @@ function videoFixtureUpdate(string $table, object $record, bool $nulls = false):
     $db->updateObject("#__" . $table, $record, "id", $nulls);
 }
 
+/** Wait for the sibling's normal transaction to reach a named fixture checkpoint. */
+function videoWaitForFixtureSignal(string $path): void
+{
+    $deadline = hrtime(true) + 10_000_000_000;
+    while (hrtime(true) < $deadline) {
+        clearstatcache(true, $path);
+        if (is_file($path)) {
+            return;
+        }
+        usleep(1000);
+    }
+    throw new \RuntimeException("PRO-06 snapshot fixture checkpoint timed out");
+}
+
 /** Start independent Joomla CLI workers and release them at a shared barrier. */
 function videoRaceWorkers(string $root, array $payloads): void
 {

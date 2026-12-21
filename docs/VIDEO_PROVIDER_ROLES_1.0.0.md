@@ -1,5 +1,7 @@
 **SECDEV-06:** su hosting condiviso, il super utente gestisce il token da JD Learn → Diagnostica, senza modifiche PHP. Il valore è cifrato, associato all’Account ID e non rileggibile. Il campo nativo del plugin accetta solo `env:JLMS_SECRET_NOME` o vuoto; il riferimento ha precedenza se presente. Per rotazione, rimozione locale, revoca in Cloudflare e backup vedere [la guida Stream](CLOUDFLARE_STREAM.md).
 
+Per HTML5, l’anteprima editoriale del backend usa la stessa sessione amministrativa per leggere il file protetto. L’operatore deve essere autorizzato nel corso e alla gestione dei materiali. Il percorso dell’aula resta separato; nessun provider attribuisce progresso durante l’anteprima.
+
 Il salvataggio del plugin Cloudflare Stream con un riferimento non valido torna all’editor nativo e mantiene le impostazioni precedenti, senza memorizzare il valore rifiutato.
 
 Agli studenti e agli operatori in anteprima viene spiegato se il sito blocca i video esterni o se manca il consenso; il messaggio non modifica i controlli configurati né autorizza il player a caricare risorse esterne. In aula il segnaposto nomina il provider. Se il sito implementa anche il comando opzionale `window.JlmsConsent.openPreferences(providerKey)`, lo studente può aprire il pannello della CMP; aprirlo non concede consenso. Senza questo comando rimane l’indicazione di assistenza. Un errore di avvio offre la riprova sulla stessa lezione. Non aggiungere collegamenti esterni per aggirare rifiuto o revoca.

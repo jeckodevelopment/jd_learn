@@ -218,11 +218,11 @@ POLICIES = {
         "tests/joomla-roster.php; tests/course-message-idempotency.php",
     ),
     ("administrator", "CoursepreviewController.php"): policy(
-        "core.manage + core.edit/core.edit.own sul corso; preview session esplicita",
-        "course/version/lesson risolti dal server; asset preview distinto dal learner progress",
-        "sola lettura; nessun tentativo, progresso o attestato; materiali richiedono ACL corso",
-        "component/administrator/src/Model/CoursepreviewModel.php; component/administrator/src/Application/CourseEditorAccess.php",
-        "tests/joomla-course-presentation.php; tests/http-smoke.py; tests/materials-http.py",
+        "core.manage + core.edit/core.edit.own sul corso; stream HTML5 con jlms.materials.manage e sessione amministrativa",
+        "course/version/lesson e revisione video risolti dal server; asset preview distinto dal learner progress",
+        "sola lettura; stream GET/HEAD con ACL correnti, nessun tentativo, progresso o attestato",
+        "component/administrator/src/Model/CoursepreviewModel.php; component/administrator/src/Application/CourseEditorAccess.php; component/administrator/src/Application/LocalVideoService.php",
+        "tests/joomla-course-presentation.php; tests/http-smoke.py; tests/materials-http.py; tests/html5-http.py",
     ),
     ("administrator", "EnrollmentstateController.php"): policy(
         "core.manage + jlms.enrollments.manage sul corso",

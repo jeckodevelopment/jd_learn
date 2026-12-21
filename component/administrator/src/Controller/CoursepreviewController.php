@@ -8,16 +8,49 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Response\JsonResponse;
+use Jlms\Component\Jlms\Administrator\Application\CurriculumService;
+use Jlms\Component\Jlms\Administrator\Application\PublicLearningError;
+use Jlms\Component\Jlms\Administrator\Infrastructure\MaterialDownload;
 
 final class CoursepreviewController extends BaseController
 {
     public function execute($task)
     {
         $this->app->setHeader('Cache-Control', 'private, no-store', true);
-        if (strtolower($task) !== 'playback') {
+        if (!in_array(strtolower($task), ['playback', 'stream'], true)) {
             throw new \RuntimeException('JERROR_LAYOUT_PAGE_NOT_FOUND', 404);
         }
         return parent::execute($task);
+    }
+
+    public function stream(): void
+    {
+        try {
+            if (!in_array(strtoupper($this->input->getMethod()), ['GET', 'HEAD'], true)) {
+                throw new \RuntimeException('COM_JLMS_METHOD_NOT_ALLOWED', 405);
+            }
+            $ids = [];
+            foreach (['course_id', 'version_id', 'lesson_id', 'source_revision'] as $key) {
+                try {
+                    $ids[] = CurriculumService::id($this->input->get($key, null, 'RAW'));
+                } catch (\InvalidArgumentException $error) {
+                    throw new \RuntimeException('COM_JLMS_INVALID_INPUT', 400);
+                }
+            }
+            $file = $this->app->bootComponent('com_jlms')->getLocalVideoService()->previewDelivery(
+                $this->app->getIdentity(),
+                ...$ids
+            );
+            if ($file['mode'] !== 'php_bounded') {
+                throw new \RuntimeException('COM_JLMS_DELIVERY_DISABLED', 503);
+            }
+            MaterialDownload::send($this->app, $file);
+        } catch (\Throwable $error) {
+            if ((int) $error->getCode() === 403 && $error->getMessage() === 'JERROR_ALERTNOAUTHOR') {
+                $error = new \RuntimeException('COM_JLMS_LEARNING_DENIED', 403);
+            }
+            throw PublicLearningError::asException($error, 'Local video editorial preview failed', $this->app);
+        }
     }
 
     public function playback(): void

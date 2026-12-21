@@ -93,7 +93,7 @@ PUBLIC_METHODS = {
         "CertificateController.php": {"execute", "recoverHistorical", "recoverMissing", "previewBulk", "queueBulk", "regenerate", "download"},
         "QuestionbankController.php": {"execute", "save", "checkout", "checkin", "duplicate", "delete", "trash", "restore"},
         "CoursemessageController.php": {"execute", "preview", "test", "queue"},
-        "CoursepreviewController.php": {"execute", "playback"},
+        "CoursepreviewController.php": {"execute", "playback", "stream"},
         "EnrollmentstateController.php": {"execute", "apply"},
         "CourseoperationsController.php": {"execute", "apply"},
         "ManualenrollmentController.php": {"execute", "apply"},
@@ -140,7 +140,7 @@ DISPATCH_TASKS = {
         "CertificateController.php": {"download", "regenerate", "recoverhistorical", "recovermissing", "previewbulk", "queuebulk"},
         "QuestionbankController.php": {"save", "checkout", "checkin", "duplicate", "delete", "trash", "restore"},
         "CoursemessageController.php": {"preview", "test", "queue"},
-        "CoursepreviewController.php": {"playback"},
+        "CoursepreviewController.php": {"playback", "stream"},
         "EnrollmentstateController.php": {"apply"},
         "CourseoperationsController.php": {"apply"},
         "ManualenrollmentController.php": {"apply"},
@@ -228,6 +228,13 @@ assert "return false;" in teacher, "frontend teacher creation must remain disabl
 for name in ("AttachmentController.php", "MediaController.php", "CertificateController.php"):
     code = (SITE / name).read_text(encoding="utf-8")
     assert "GET" in code and "HEAD" in code and "getMethod()" in code, name
+
+editor_preview_stream = (ADMIN / "CoursepreviewController.php").read_text(encoding="utf-8").split(
+    "public function stream(): void", 1
+)[1].split("public function playback(): void", 1)[0]
+assert "['GET', 'HEAD']" in editor_preview_stream
+assert editor_preview_stream.index("getMethod()") < editor_preview_stream.index("->previewDelivery(")
+assert editor_preview_stream.index("->getIdentity()") < editor_preview_stream.index("MaterialDownload::send(")
 
 # Confirm that the token-bearing double-opt-in redirect retains privacy headers.
 consent = (SITE / "MailconsentController.php").read_text(encoding="utf-8")

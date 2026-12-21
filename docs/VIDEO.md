@@ -1,5 +1,7 @@
 **SECDEV-06:** su hosting condiviso il super utente salva, sostituisce e rimuove il token Cloudflare da JD Learn → Diagnostica. Il valore resta cifrato nel database e non viene mostrato o incluso negli export di JD Learn. Il riferimento server `env:JLMS_SECRET_NOME` è facoltativo e ha precedenza se impostato; il campo nativo del plugin non accetta token letterali. Il token playback temporaneo resta distinto dalla credenziale amministrativa. Vedere [Cloudflare Stream](CLOUDFLARE_STREAM.md) per rotazione e protezione dei backup.
 
+**Anteprima amministrativa HTML5.** L’anteprima del programma carica un MP4 protetto tramite la sessione amministrativa Joomla già autorizzata; non richiede di accedere anche al frontend. Non usa l’iscrizione di un discente e non registra progressi. Il player dell’aula conserva il percorso di fruizione protetta con l’iscrizione.
+
 Nel gestore plugin Joomla un riferimento Cloudflare non valido riporta all’editor con un messaggio tradotto; resta attiva la configurazione precedente.
 
 Quando la policy del sito blocca la riproduzione esterna, l’aula e l’anteprima indicano che il sito non consente il caricamento. In modalità consenso del sito, il mancato consenso conserva un messaggio distinto. In entrambi i casi il player non avvia il provider; il poster locale e l’alternativa restano disponibili.
