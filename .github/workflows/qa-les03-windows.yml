@@ -1,0 +1,25 @@
+name: Isolated Windows LES-03 QA
+on:
+  push:
+    branches:
+      - qa/les03-windows-20261221
+    paths:
+      - ".github/workflows/qa-les03-windows.yml"
+      - "tests/qa-les03-windows/**"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  storage-acceptance:
+    if: github.ref == 'refs/heads/qa/les03-windows-20261221'
+    runs-on: windows-2025
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native Joomla on isolated Windows Apache
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./tests/qa-les03-windows/run.ps1
