@@ -543,6 +543,59 @@ for (const provider of ['youtube', 'vimeo', 'cloudflarestream', 'html5']) {
 }
 console.log(JSON.stringify({provider_failure_checks:12,status:'passed',environment:'common player lifecycle with SDK doubles'}));
 
+// SCR-08: local help follows the decision without requesting access itself.
+{
+  const cmpElements={...elements};
+  const help=cmpElements['#jlms-video-external-help']={hidden:true};
+  const assistance=cmpElements['#jlms-video-external-assistance']={hidden:true};
+  const retry=cmpElements['#jlms-video-startup-retry']={hidden:true};
+  const preferences=cmpElements['#jlms-video-consent-preferences']={hidden:true};
+  const uiEvents=new Map();
+  for (const [label,control] of [['preferences',preferences],['retry',retry]]) {
+    control.addEventListener=(name,action)=>uiEvents.set(label+':'+name,action);
+    control.removeEventListener=name=>uiEvents.delete(label+':'+name);
+  }
+  let loads=0, opened=[];
+  const old=window.JlmsConsent;
+  const candidate=new VideoLesson({...config,provider:'vimeo',policy:'site_consent'}, {querySelector:k=>cmpElements[k]},
+    async()=>{loads++;throw Error('consent not granted');},
+    async()=>{loads++;throw Error('adapter not requested');});
+  try {
+    window.JlmsConsent={isAllowed:()=>false,openPreferences:key=>opened.push(key)};
+    await candidate.start();
+    assert.equal(help.hidden,false);
+    assert.equal(preferences.hidden,false);
+    assert.equal(retry.hidden,true);
+    assert.equal(assistance.hidden,true);
+    await uiEvents.get('preferences:click')();
+    assert.deepEqual(opened,['vimeo']);
+    assert.equal(candidate.allowed(),false);
+    assert.equal(loads,0);
+
+    window.JlmsConsent.openPreferences=()=>{throw Error('CMP not available');};
+    await uiEvents.get('preferences:click')();
+    assert.equal(assistance.hidden,false);
+    window.JlmsConsent={isAllowed:()=>false,get openPreferences(){throw Error('CMP getter');}};
+    candidate.message('consent');
+    assert.equal(preferences.hidden,true);
+    assert.equal(assistance.hidden,false);
+    candidate.message('startup_provider');
+    assert.equal(retry.hidden,false);
+    assert.equal(assistance.hidden,true);
+    candidate.message('policy');
+    assert.equal(retry.hidden,true);
+    assert.equal(assistance.hidden,false);
+    candidate.message('ready');
+    assert.equal(help.hidden,true);
+    assert.equal(loads,0);
+  } finally {
+    await candidate.destroy();
+    window.JlmsConsent=old;
+  }
+  assert.equal(uiEvents.size,0);
+}
+console.log(JSON.stringify({scr08_local_help:'passed'}));
+
 // PERF-05: deterministic timers, the production adapter callback path, and one immutable in-flight batch.
 assert.deepEqual([15,20,30,undefined].map(seconds=>[videoSaveDelay(seconds,0), videoSaveDelay(seconds,1)]),
   [[15000,17000],[18000,22000],[28000,30000],[18000,22000]]);

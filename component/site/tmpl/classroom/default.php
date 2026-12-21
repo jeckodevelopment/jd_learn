@@ -228,6 +228,24 @@ foreach ($item['outline'] as $entry) {
    </aside>
             <?php endif; ?>
    <p id="jlms-player-status" role="status" aria-live="polite"></p>
+            <?php if ($selected->provider_key !== 'html5') :
+                $providerNameKey = match ($selected->provider_key) {
+                    'youtube' => 'COM_JLMS_VIDEO_SERVICE_YOUTUBE',
+                    'vimeo' => 'COM_JLMS_VIDEO_SERVICE_VIMEO',
+                    'cloudflarestream' => 'COM_JLMS_VIDEO_SERVICE_CLOUDFLARE',
+                    default => 'COM_JLMS_VIDEO_SERVICE_EXTERNAL',
+                }; ?>
+   <div id="jlms-video-external-help" hidden>
+    <p><?= $this->escape(Text::sprintf('COM_JLMS_VIDEO_EXTERNAL_SERVICE_NAME', Text::_($providerNameKey))) ?></p>
+    <button id="jlms-video-consent-preferences" class="btn btn-outline-primary" type="button" hidden>
+      <?= Text::_('COM_JLMS_VIDEO_CONSENT_PREFERENCES') ?>
+    </button>
+    <button id="jlms-video-startup-retry" class="btn btn-outline-primary" type="button" hidden>
+      <?= Text::_('COM_JLMS_VIDEO_STARTUP_RETRY') ?>
+    </button>
+    <p id="jlms-video-external-assistance" hidden><?= Text::_('COM_JLMS_VIDEO_EXTERNAL_ASSISTANCE') ?></p>
+   </div>
+            <?php endif; ?>
             <?php if ($this->materialDeliveryEnabled && !empty($selected->video_poster_attachment_id)) : ?>
    <img id="jlms-video-poster" class="img-fluid" alt=""
       width="640" height="360" decoding="async"
