@@ -26972,6 +26972,80 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_PERF02_NATIVE_BURSTS.md",
       "evidence_note": "AC-36: campagna mista precedente 60/20/15/5 su sessioni attive distinte, più nuovo laboratorio .73 a 10.000 utenti, 500 corsi e 100.000 iscrizioni: due coorti distinte da 20 richieste simultanee, 20/20 per ingresso e quiz, ripetute e riconciliate senza duplicati."
+    },
+    {
+      "id": "QA-20261221-CORE10-NATIVE-FIELD-CONTEXTS-FULL",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Campi Joomla: contesti, gruppi e navigazione delegata",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.74-dev",
+        "pr": 2216,
+        "commit": "3177d9ed20c1c43cecae4a8f25a9ed0bf6a02b76",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50820634030/artifacts/17445753171",
+        "sha256": "07ce09e68f7a5cbec3ccf30a8c75d9ae30f92c4727c23d4c2175667be597267b"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CORE10_NATIVE_FIELD_CONTEXTS.md",
+      "evidence_note": "Dopo la correzione #2202, navigazione autorizzata nei due contesti nativi in due larghezze e diniego dopo revoca. Le prove cumulative coprono gruppi, IT/EN, ACL, snapshot storici e profilo docente."
+    },
+    {
+      "id": "QA-20261221-CORE18-NATIVE-MANAGER-TEACHER-RETEST-FULL",
+      "requirement_ids": [
+        "CORE-18"
+      ],
+      "title": "Notifiche native e consegna SMTP per docenti e responsabili",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.74-dev",
+        "pr": 2216,
+        "commit": "3177d9ed20c1c43cecae4a8f25a9ed0bf6a02b76",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50820634030/artifacts/17445753171",
+        "sha256": "07ce09e68f7a5cbec3ccf30a8c75d9ae30f92c4727c23d4c2175667be597267b"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CORE18_MANAGER_TEACHER_RETTEST.md",
+      "evidence_note": "Nove ricevute sintetiche distinte da SMTP reale su clone, filtro preferenze e revoche, replay senza duplicati. I verbali cumulativi coprono modelli, migrazione, eventi didattici, recupero e Scheduler."
+    },
+    {
+      "id": "QA-20261221-PVD02-NATIVE-PROVIDER-REGISTRATION-FULL",
+      "requirement_ids": [
+        "PVD-02"
+      ],
+      "title": "Contratto Joomla dei provider video e isolamento degli errori",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.74-dev",
+        "pr": 2216,
+        "commit": "3177d9ed20c1c43cecae4a8f25a9ed0bf6a02b76",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50820634030/artifacts/17445753171",
+        "sha256": "07ce09e68f7a5cbec3ccf30a8c75d9ae30f92c4727c23d4c2175667be597267b"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_PVD02_PROVIDER_REGISTRATION.md",
+      "evidence_note": "AC-97/98: quattro plugin distribuiti già verificati. La candidata conserva HTTP 200, fonte e revisione con major incompatibile o chiave duplicata; disattivando il campione torna la configurazione originale."
+    },
+    {
+      "id": "QA-20261221-PERF08-NATIVE-LONG-OPERATIONS-FULL",
+      "requirement_ids": [
+        "PERF-08"
+      ],
+      "title": "Outbox, lotti PDF oltre limite e sessione attiva",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.75-dev",
+        "sha256": "74e6b644a3f39d4d26c47dfa324a090c39efe50b7a88505363abfd6450b10504",
+        "pr": 2218
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_PERF08_PARALLEL_CERTIFICATES_RETEST.md",
+      "evidence_note": "AC-39/73: 36 completamenti simultanei senza errore o duplicati, PDF e replay identici, tre deadlock rilevati nel secondo lotto. Scheduler 5+1, 299,93 s di lease, retry storage 30/60 s, SMTP reale e normale aula/quiz durante il rendering della stessa sessione."
     }
   ]
 }

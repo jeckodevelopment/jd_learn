@@ -985,6 +985,23 @@ final class LearningService
     public function complete(User $identity, string $language, int $enrollmentId, int $lessonId, string $key): void
     {
         self::key($key);
+        // Retry only a deadlock that the database has rolled back. Restart the
+        // whole mutation with the original idempotency key and fresh access.
+        for ($attempt = 0; $attempt <= 3; ++$attempt) {
+            try {
+                $this->completeOnce($identity, $language, $enrollmentId, $lessonId, $key);
+                return;
+            } catch (\Joomla\Database\Exception\ExecutionFailureException $error) {
+                if ($attempt >= 3 || !in_array((string) $error->getCode(), ['1213', '40001'], true)) {
+                    throw $error;
+                }
+                usleep(random_int(12000, 30000) * (1 << $attempt));
+            }
+        }
+    }
+
+    private function completeOnce(User $identity, string $language, int $enrollmentId, int $lessonId, string $key): void
+    {
         $actor = $this->freshActor($identity);
         $this->transaction(function () use ($actor, $language, $enrollmentId, $lessonId, $key): void {
             [$course, $version, , $enrollment] = $this->authorisedEnrollment($actor, $language, $enrollmentId, true);

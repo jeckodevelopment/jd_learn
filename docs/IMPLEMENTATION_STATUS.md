@@ -1,4 +1,4 @@
-**Versione sorgente corrente: 0.74.74-dev.**
+**Versione sorgente corrente: 0.74.75-dev.**
 
 **Cloudflare Stream:** configurazione backend del token per hosting condivisi senza modifiche PHP; conservato il riferimento ambiente facoltativo. Il collaudo con account e video privato reali resta separato.
 
