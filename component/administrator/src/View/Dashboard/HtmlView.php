@@ -157,10 +157,8 @@ final class HtmlView extends BaseHtmlView
                 'index.php?option=com_jlms&view=mailvariables'
             );
         }
-        if (
-            $actor->authorise('core.manage', 'com_fields')
-            && $actor->authorise('core.manage', 'com_jlms')
-        ) {
+        // com_fields authorises access against the component from the native field context.
+        if ($actor->authorise('core.manage', 'com_jlms')) {
             $addShortcut(
                 'COM_JLMS_DASHBOARD_GROUP_CONFIGURATION',
                 'COM_JLMS_CUSTOM_FIELDS',

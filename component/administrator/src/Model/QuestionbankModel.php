@@ -18,6 +18,12 @@ final class QuestionbankModel extends ListModel
         );
     }
 
+    protected function populateState($ordering = null, $direction = null)
+    {
+        // getBank() derives both the results and displayed controls from the current URL.
+        // ListModel session defaults would restore the previous filters after Clear.
+    }
+
     public function getBank(): array
     {
         $app = Factory::getApplication();

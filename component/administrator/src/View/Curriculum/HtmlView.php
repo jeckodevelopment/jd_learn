@@ -153,7 +153,8 @@ final class HtmlView extends BaseHtmlView
             && $actor->authorise('core.manage', 'com_jlms')
             && $actor->authorise('jlms.enrollments.manage', $courseAsset)
             && $actor->authorise('jlms.assessment.correct', $courseAsset);
-        $this->canManageFields = $actor->authorise('core.manage', 'com_fields');
+        // Mirror the native component-context gate used by the lesson field list.
+        $this->canManageFields = $actor->authorise('core.manage', 'com_jlms');
         $this->getDocument()->getWebAssetManager()->getRegistry()->addExtensionRegistryFile('com_jlms');
         $this->getDocument()->getWebAssetManager()->useStyle('com_jlms.curriculum');
         if ($this->editable) {
@@ -182,12 +183,19 @@ final class HtmlView extends BaseHtmlView
                 'blocked'
             );
             $providers = [];
-            foreach ($app->bootComponent('com_jlms')->getCurriculumService()->providers() as $provider) {
+            $curriculum = $app->bootComponent('com_jlms')->getCurriculumService();
+            foreach ($curriculum->providers() as $provider) {
                 $providers[$provider->key] = $provider;
             }
             $coreProviders = ['youtube' => 'YouTube', 'vimeo' => 'Vimeo',
                 'cloudflarestream' => 'Cloudflare Stream', 'html5' => 'MP4'];
             $rows = $coreProviders;
+            $registrationErrors = $curriculum->providerRegistrationErrors();
+            foreach ($registrationErrors as $key => $_reason) {
+                if (!isset($rows[$key])) {
+                    $rows[$key] = $key !== '' ? $key : Text::_('COM_JLMS_CONFIG_DIAGNOSTICS_UNKNOWN_LABEL');
+                }
+            }
             foreach ($providers as $key => $provider) {
                 if (!isset($coreProviders[$key])) {
                     $rows[$key] = \Joomla\CMS\Language\Text::_($provider->labelKey);
@@ -197,7 +205,11 @@ final class HtmlView extends BaseHtmlView
                 $provider = $providers[$key] ?? null;
                 $label = $provider && !isset($coreProviders[$key])
                     ? \Joomla\CMS\Language\Text::_($provider->labelKey) : $fallbackLabel;
-                if (!$provider) {
+                if (isset($registrationErrors[$key])) {
+                    $status = $registrationErrors[$key] === 'DUPLICATE_PROVIDER_KEY'
+                        ? 'COM_JLMS_VIDEO_EDITOR_PLUGIN_DUPLICATE'
+                        : 'COM_JLMS_VIDEO_EDITOR_PLUGIN_INCOMPATIBLE';
+                } elseif (!$provider) {
                     $status = 'COM_JLMS_VIDEO_EDITOR_PLUGIN_MISSING';
                 } elseif (!$provider->configured) {
                     $status = 'COM_JLMS_VIDEO_EDITOR_CONFIG_REQUIRED';

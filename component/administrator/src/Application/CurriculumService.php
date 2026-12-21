@@ -16,7 +16,7 @@ use Jlms\Component\Jlms\Administrator\Domain\PublicationReadiness;
 use Jlms\Component\Jlms\Administrator\Domain\VideoDuration;
 use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
 use Jlms\Contracts\Video\SourceInput;
-use Jlms\Contracts\Video\VideoProviderRegistryInterface;
+use Jlms\Contracts\Video\VideoProviderRegistry;
 
 /** Authoring transactions lock course, then teaching version. Published versions never change here. */
 final class CurriculumService
@@ -576,6 +576,14 @@ final class CurriculumService
     public function providers(): array
     {
         return ($this->registryFactory)()->descriptors();
+    }
+
+    /** @return array<string, string> Registration diagnostics for authoring only. */
+    public function providerRegistrationErrors(): array
+    {
+        $registry = ($this->registryFactory)();
+
+        return $registry instanceof VideoProviderRegistry ? $registry->registrationErrors() : [];
     }
 
     public function videoProvider(string $key): \Jlms\Contracts\Video\VideoProviderInterface
