@@ -62,8 +62,9 @@ $l = $curriculum->saveLesson($actor, ['course_id' => $c, 'version_id' => $v, 'ex
 foreach (['qa-win-learner', 'qa-win-other'] as $name) {
     $user = new User();
     $pw = 'Ephemeral-Win-QA-2026-Only!';
-    if (!$user->bind(['name' => $name, 'username' => $name, 'email' => $name . '@example.invalid',
-        'password' => $pw, 'password2' => $pw, 'block' => 0, 'groups' => [2], 'sendEmail' => 0]) || !$user->save()) {
+    $userData = ['name' => $name, 'username' => $name, 'email' => $name . '@example.invalid',
+        'password' => $pw, 'password2' => $pw, 'block' => 0, 'groups' => [2], 'sendEmail' => 0];
+    if (!$user->bind($userData) || !$user->save()) {
         throw new RuntimeException('Cannot create synthetic learner: ' . $user->getError());
     }
 }
