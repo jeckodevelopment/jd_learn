@@ -2,10 +2,13 @@ $ErrorActionPreference = 'Stop'
 if ($env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_REF -ne 'refs/heads/qa/les03-windows-20261221') {throw 'Expected isolated Windows QA branch.'}
 function Check-Exit { if ($LASTEXITCODE -ne 0) { throw "External command failed: $LASTEXITCODE" } }
 function Hash-MustMatch([string]$Path,[string]$Hash) { if ((Get-FileHash $Path -Algorithm SHA256).Hash -ne $Hash) { throw "Checksum mismatch for $(Split-Path $Path -Leaf)" } }
-function Get-Package([string]$Url,[string]$Path,[string]$Hash) {
-  curl.exe --fail --location --retry 3 --max-time 150 --silent --show-error --output $Path $Url
-  Check-Exit
-  Hash-MustMatch $Path $Hash
+function Get-Package([string[]]$Urls,[string]$Path,[string]$Hash) {
+  foreach ($Url in $Urls) {
+    Write-Output "Fetching official dependency: $Url"
+    curl.exe --fail --location --retry 2 --max-time 150 --silent --show-error --output $Path $Url
+    if ($LASTEXITCODE -eq 0) { Hash-MustMatch $Path $Hash; return }
+  }
+  throw "No official URL served $(Split-Path $Path -Leaf)"
 }
 $repo = (Get-Location).Path
 $work = Join-Path $env:RUNNER_TEMP ('jdles03-' + [guid]::NewGuid().ToString('N').Substring(0,8))
@@ -16,8 +19,8 @@ $phpDir = Join-Path $work 'php'
 $site = Join-Path $work 'site'
 $joomlaZip = Join-Path $work 'joomla.zip'
 $wrapper = Join-Path $work 'candidate.zip'
-Get-Package 'https://downloads.php.net/~windows/releases/archives/php-8.4.29-Win32-vs17-x64.zip' $phpZip 'd330ec78316846eb34635bd4f84f0faac78245127e07fab78448478a7ee2b1d6'
-Get-Package 'https://github.com/joomla/joomla-cms/releases/download/6.2.1/Joomla_6-2-1-Stable-Full_Package.zip' $joomlaZip '1587c4ec74131ac4cbcf44bce20af22f364486c4169d5c569fb53cf8029c169c'
+Get-Package @('https://downloads.php.net/~windows/releases/php-8.4.29-Win32-vs17-x64.zip','https://downloads.php.net/~windows/releases/archives/php-8.4.29-Win32-vs17-x64.zip') $phpZip 'd330ec78316846eb34635bd4f84f0faac78245127e07fab78448478a7ee2b1d6'
+Get-Package 'https://github.com/joomla/joomla-cms/releases/download/6.2.1/Joomla_6.2.1-Stable-Full_Package.zip' $joomlaZip '1587c4ec74131ac4cbcf44bce20af22f364486c4169d5c569fb53cf8029c169c'
 $meta = gh api "repos/$env:GITHUB_REPOSITORY/actions/artifacts/17471682169" | ConvertFrom-Json
 Check-Exit
 if ($meta.expired -or $meta.workflow_run.id -ne 50877465503 -or $meta.workflow_run.head_sha -ne 'a87f1bb1e9bfa326dc04784b8669ecb55bd8ea31') { throw 'Incorrect candidate provenance.' }
@@ -101,6 +104,7 @@ ServerRoot "C:/tools/Apache24"
 Listen 127.0.0.1:18092
 ServerName 127.0.0.1:18092
 LoadModule authz_core_module modules/mod_authz_core.so
+LoadModule authz_host_module modules/mod_authz_host.so
 LoadModule dir_module modules/mod_dir.so
 LoadModule mime_module modules/mod_mime.so
 LoadModule php_module "$phpSlash/php8apache2_4.dll"
