@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 202,
       "requirements_not_run": 32,
-      "requirements_partial": 51,
-      "requirements_passed": 151,
+      "requirements_partial": 50,
+      "requirements_passed": 152,
       "requirements_failed": 0,
       "coverage_percent": 86.32,
-      "fully_accepted_percent": 64.53
+      "fully_accepted_percent": 64.96
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2726,6 +2726,28 @@
         "criterion_02",
         "criterion_03",
         "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "EDGE-08": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_EDGE08_CONCURRENT_OFFLINE.md",
+      "evidence_case": "QA-20261221-EDGE08-CONCURRENT-OFFLINE-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05",
+        "criterion_06",
+        "criterion_07",
+        "criterion_08"
       ],
       "build": {
         "version": "0.74.71-dev",
