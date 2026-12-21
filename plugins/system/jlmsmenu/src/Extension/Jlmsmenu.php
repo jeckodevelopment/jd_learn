@@ -17,6 +17,7 @@ use Joomla\CMS\Table\Category;
 use Jlms\Component\Jlms\Administrator\Application\CategoryReassignmentService;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Tree\NodeInterface;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Event\SubscriberInterface;
 
@@ -153,15 +154,6 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
         $items = $event->getItems();
         $filtered = [];
 
-        $exclude = static function (object $item): void {
-            if ($item instanceof \Joomla\CMS\Tree\NodeInterface) {
-                $parent = $item->getParent();
-                if ($parent instanceof \Joomla\CMS\Tree\NodeInterface) {
-                    $parent->removeChild($item);
-                }
-            }
-        };
-
         foreach ($items as $item) {
             $link = (string) ($item->link ?? '');
             $query = [];
@@ -169,7 +161,6 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
 
             if (($query['option'] ?? '') !== 'com_jlms') {
                 if (!$this->canManageNativeDestination($user, $query)) {
-                    $exclude($item);
                     continue;
                 }
                 $filtered[] = $item;
@@ -186,8 +177,12 @@ final class Jlmsmenu extends CMSPlugin implements SubscriberInterface
 
             if ($allowed) {
                 $filtered[] = $item;
-            } else {
-                $exclude($item);
+            } elseif ($item instanceof NodeInterface) {
+                // Atum renders the same tree; filtering the event array is not sufficient.
+                $parent = $item->getParent();
+                if ($parent instanceof NodeInterface) {
+                    $parent->removeChild($item);
+                }
             }
         }
 

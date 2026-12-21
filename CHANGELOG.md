@@ -1,3 +1,7 @@
+## 0.74.77-dev — Menu amministrativo
+
+- Il menu laterale di Joomla non mostra più Percorsi e Banca domande ai ruoli per cui sono già escluse. Le autorizzazioni non cambiano. (#2217)
+
 ## 0.74.76-dev — Registro iscritti
 
 - Limita le opzioni del filtro discente agli iscritti della pagina e alla selezione corrente. La ricerca per nome o nome utente continua su tutto il corso. (#2219)
