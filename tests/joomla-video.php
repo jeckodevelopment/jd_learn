@@ -94,7 +94,11 @@ if (in_array($argv[2] ?? "", ["manual-worker", "video-worker"], true)) {
     if (trim((string) fgets(STDIN)) !== "go") {
         throw new \RuntimeException("PRO-06 worker barrier failed");
     }
+    $snapshotGate = $payload["snapshot_gate"] ?? null;
     if ($argv[2] === "manual-worker") {
+        if ($snapshotGate !== null) {
+            videoWaitForFixtureSignal($snapshotGate . ".read");
+        }
         $workerLearning->complete(
             $workerStudent,
             "en-GB",
@@ -102,7 +106,42 @@ if (in_array($argv[2] ?? "", ["manual-worker", "video-worker"], true)) {
             $payload["lesson"],
             $payload["key"]
         );
+        if ($snapshotGate !== null) {
+            file_put_contents($snapshotGate . ".commit", "committed");
+        }
     } else {
+        $monitor = null;
+        if ($snapshotGate !== null) {
+            $db->setQuery("SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ")->execute();
+            $db->setQuery("SET SESSION innodb_snapshot_isolation = ON")->execute();
+            $monitor = new class ($snapshotGate) implements \Joomla\Database\QueryMonitorInterface {
+                public int $enrollmentReads = 0;
+
+                public function __construct(private readonly string $gate)
+                {
+                }
+
+                public function startQuery(string $sql, ?array $boundParams = null): void
+                {
+                    if (
+                        str_starts_with(ltrim(strtoupper($sql)), 'SELECT *')
+                        && str_contains($sql, 'jlms_enrollments')
+                        && str_ends_with(trim(strtoupper($sql)), 'FOR UPDATE')
+                        && ++$this->enrollmentReads === 1
+                    ) {
+                        // Only the test controls timing. The manual worker commits
+                        // after the video read view exists and before the locking read.
+                        file_put_contents($this->gate . ".read", "ready");
+                        videoWaitForFixtureSignal($this->gate . ".commit");
+                    }
+                }
+
+                public function stopQuery(): void
+                {
+                }
+            };
+            $db->setMonitor($monitor);
+        }
         $workerVideo = new \Jlms\Component\Jlms\Administrator\Application\VideoProgressService(
             $db,
             $workerLearning,
@@ -120,6 +159,9 @@ if (in_array($argv[2] ?? "", ["manual-worker", "video-worker"], true)) {
             10000,
             $payload["events"]
         );
+        if ($monitor !== null && $monitor->enrollmentReads !== 2) {
+            throw new \RuntimeException("PRO-06 snapshot-conflict case did not repeat the enrollment lock once");
+        }
     }
     echo "worker passed\n";
     exit(0);
@@ -1029,7 +1071,30 @@ $racePayloads = [
         "clock" => $raceClock,
     ],
 ];
-videoRaceWorkers($root, $racePayloads);
+// MariaDB exposes snapshot isolation on newer versions. MySQL and older
+// MariaDB run the ordinary two-worker scenario without test-specific timing.
+$snapshotSupported = $db->setQuery("SHOW SESSION VARIABLES LIKE 'innodb_snapshot_isolation'")->loadAssoc();
+if ($snapshotSupported) {
+    $snapshotGate = tempnam(sys_get_temp_dir(), "jlms-pro06-");
+    if ($snapshotGate === false) {
+        throw new \RuntimeException("PRO-06 snapshot fixture could not allocate a signal path");
+    }
+    try {
+        foreach ($racePayloads as &$racePayload) {
+            $racePayload["snapshot_gate"] = $snapshotGate;
+        }
+        unset($racePayload);
+        videoRaceWorkers($root, $racePayloads);
+    } finally {
+        foreach ([$snapshotGate, $snapshotGate . ".read", $snapshotGate . ".commit"] as $signal) {
+            if (is_file($signal)) {
+                unlink($signal);
+            }
+        }
+    }
+} else {
+    videoRaceWorkers($root, $racePayloads);
+}
 $raceSnapshot = static fn(): array => $db->setQuery(
     "SELECT d.* FROM #__jlms_certificate_documents AS d JOIN #__jlms_certificates AS c"
     . " ON c.id=d.certificate_id WHERE c.enrollment_id=" . $raceEnrollment . " ORDER BY d.id"

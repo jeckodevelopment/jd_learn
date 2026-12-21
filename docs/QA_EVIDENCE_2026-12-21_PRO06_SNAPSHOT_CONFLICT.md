@@ -1,0 +1,19 @@
+# PRO-06 / #2207 — conflitto MariaDB durante il salvataggio video
+
+21 dicembre 2026. Joomla 6.2.1 / PHP 8.4.28 con worker HTTP separati / MariaDB 11.8.9, snapshot isolation abilitato, clone isolato su loopback, solo fixture sintetiche, SMTP spento. Nessuna modifica remota. Sorgente base `248393e68f76d03ecd459cd50aafdd2465b15184`, pacchetto ufficiale riprodotto bit per bit `0.74.76-dev` SHA-256 `d0eefe9cfc9c26b0e74e50cedceead3dc2e9323d6f30734c30738d56d67ea9be`. Pacchetto modificato del solo laboratorio SHA-256 `912a1012d59c5d6facbe766a0ad188c10f46b24f5de92dd0f7afb33a2e4b94f5`. Non è il pacchetto di una PR o di un rilascio.
+
+## Origine verificata
+
+Sulla build di base due processi Chromium indipendenti, desktop e profilo mobile emulato, completano normalmente il testo e mettono in pausa un MP4 protetto dopo oltre l'85%. Una barriera rilascia le due richieste originali senza modificarne dati o token. Su sei corsi sintetici, il primo salvataggio video ha dato due 500 (`COM_JLMS_SAVE_FAILED`), a 316 e 141 ms di sovrapposizione HTTP. Il retry già presente sul browser ha portato a 200, `replay=false`. Ogni corso ha comunque raggiunto 2/2 e conservato un attestato e una riga di notifica di completamento.
+
+Il log InnoDB riporta il codice interno 123. Nello stesso passaggio `performance_schema` riporta il codice applicativo **1020/HY000 (ER_CHECKREAD)** e l'eccezione Joomla è `ExecutionFailureException` dal lock di lettura dell'iscrizione. Non è il deadlock 1213/40001 già trattato da #2196. [MariaDB documenta il comportamento dello snapshot a isolamento attivo](https://jira.mariadb.org/browse/MDEV-35124).
+
+## Correzione e regressione
+
+Solo `VideoProgressService::save`: fino a due nuovi tentativi, esclusivamente su `ExecutionFailureException` 1020 e dopo il rollback completo dell'operazione fallita. Nuova transazione e nuova verifica dei diritti, stesso identificatore di sessione, sequenza e payload; regole di idempotenza e contatori invariati. Nessun fallback sugli errori generici, timeout, deadlock o sugli altri endpoint; nessuna modifica a snapshot isolation, vincoli SQL o diritti.
+
+La regressione Joomla, quando MariaDB espone la variabile di snapshot isolation, sincronizza due worker affinché la conferma testuale normale sia già stata committata prima della lettura con lock nella transazione video, dopo che quest'ultima ha aperto lo snapshot. Senza modifica: errore 1020 su build base. Con modifica: il database registra **lo stesso 1020** sul primo tentativo, il secondo lock riesce; `tests/joomla-video.php` passa 95 verifiche, incluse due lezioni obbligatorie completate, un documento attestato, una notifica di completamento e replay senza cambi di stato. Su DB senza la variabile il test mantiene la normale barriera tra i due worker.
+
+Ricollaudo browser sul pacchetto modificato del laboratorio: 10 corsi freschi, 87–309 ms di sovrapposizione HTTP. Il **primo** invio ha restituito 303 per il testo e 200 per il video in 10/10; nessun retry del client e nessun doppio accredito. InnoDB ha registrato tre volte il codice interno 123 nella coorte; le catture a fine esecuzione conservano due ER_CHECKREAD 1020/HY000. Tutti i corsi a 2/2, due righe di progresso completate, un certificato e una riga di notifica `course.completed` ciascuno. Nessuna prova del recapito SMTP o della resa del PDF in questa specifica coorte. L'ultima revisione della patch cambia soltanto lo spazio del ciclo di retry per PSR-12; la build di laboratorio corrispondente ha SHA-256 `4e37d8f3e6122be4e8399047bd65d721d6b046e9d68621c1f4b4ae261eec62db`.
+
+**Perimetro:** corregge il 500 ER_CHECKREAD emerso durante questo caso; non completa il requisito PRO-06. Restano dispositivi fisici, provider effettivi e combinazioni richieste AC-07/37/81. Non costituisce prova di compatibilità con tutte le versioni DB o collaudo di carico.

@@ -1,3 +1,8 @@
+## 0.74.78-dev — Anteprima video e salvataggi simultanei
+
+- Riproduce gli MP4 protetti dell’anteprima dalla stessa sessione amministrativa Joomla. La fruizione del discente continua a usare l’aula; l’anteprima non registra progressi.
+- Se MariaDB annulla il salvataggio video con il conflitto di snapshot 1020 durante un completamento simultaneo, ripete la transazione dopo il rollback, mantenendo batch e sequenza e ricontrollando i permessi. (#2207)
+
 ## 0.74.77-dev — Menu amministrativo
 
 - Il menu laterale di Joomla non mostra più Percorsi e Banca domande ai ruoli per cui sono già escluse. Le autorizzazioni non cambiano. (#2217)

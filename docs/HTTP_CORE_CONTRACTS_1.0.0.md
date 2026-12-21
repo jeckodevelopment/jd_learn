@@ -2,7 +2,7 @@
 
 ## Inventario effettivo e confine
 
-Il catalogo proposto nella specifica non è un'API distribuita. Il registro eseguibile `tests/http-core-contracts.py` classifica tutti i 121 task delle allowlist dei 37 controller (30 site, 91 administrator), compresi quelli delle funzionalità opzionali già distribuite; le due viste Display mantengono allowlist separate. La classificazione coincide esattamente con il gate SEC-P1. Non è introdotto alcun nuovo endpoint REST, account, gateway pagamento o cron pubblico. Gli utenti, sessioni, menu, campi, categorie, tag, privacy, modelli email e Scheduler rimangono nel core Joomla. I servizi applicativi registrati dal provider DI sono classi in-process, non microservizi.
+Il catalogo proposto nella specifica non è un'API distribuita. Il registro eseguibile `tests/http-core-contracts.py` classifica tutti i 122 task delle allowlist dei 37 controller (30 site, 92 administrator), compresi quelli delle funzionalità opzionali già distribuite; le due viste Display mantengono allowlist separate. La classificazione coincide esattamente con il gate SEC-P1. Non è introdotto alcun nuovo endpoint REST, account, gateway pagamento o cron pubblico. Gli utenti, sessioni, menu, campi, categorie, tag, privacy, modelli email e Scheduler rimangono nel core Joomla. I servizi applicativi registrati dal provider DI sono classi in-process, non microservizi.
 
 | Famiglia | Metodo e autorizzazione | Prova |
 | --- | --- | --- |

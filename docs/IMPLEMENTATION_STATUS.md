@@ -1,4 +1,6 @@
-**Versione sorgente corrente: 0.74.77-dev.**
+**Versione sorgente corrente: 0.74.78-dev.**
+
+**VID-02 / PRO-06 — 0.74.78-dev:** anteprima MP4 nella sessione amministrativa e retry limitato al conflitto di snapshot MariaDB durante il salvataggio video. Nessuna promozione del collaudo dalla sola correzione.
 
 **Cloudflare Stream:** configurazione backend del token per hosting condivisi senza modifiche PHP; conservato il riferimento ambiente facoltativo. Il collaudo con account e video privato reali resta separato.
 

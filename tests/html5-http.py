@@ -5,7 +5,7 @@ from html import unescape
 from base64 import b64decode
 from urllib.request import build_opener,HTTPCookieProcessor,Request
 from urllib.error import HTTPError
-from urllib.parse import urljoin,urlencode
+from urllib.parse import urljoin,urlencode,urlsplit,parse_qs
 from http.cookiejar import CookieJar
 import json,subprocess,sys,os,time,re,uuid,hashlib
 root=Path(sys.argv[1]).resolve()
@@ -166,7 +166,17 @@ try:
  preview_token=next(k for form in preview_page.forms for k in form['fields'] if re.fullmatch('[a-f0-9]{32}',k))
  preview_fields={preview_token:'1','course_id':fixture['course_id'],'version_id':fixture['version_id'],'lesson_id':fixture['lesson_id']}
  _,preview_body,preview_headers=request(admin,'/administrator/index.php?option=com_jlms&task=coursepreview.playback&format=raw',fields=preview_fields)
- preview_track=json.loads(json.loads(preview_body)['data']['options']['local_captions'])
+ preview_options=json.loads(preview_body)['data']['options']
+ preview_track=json.loads(preview_options['local_captions'])
+ preview_stream_url=urljoin(base+'/administrator/index.php',preview_options['url'])
+ preview_stream_path=urlsplit(preview_stream_url)
+ expect(preview_stream_path.path.endswith('/administrator/index.php') and
+  parse_qs(preview_stream_path.query).get('task')==['coursepreview.stream'],
+  'editorial HTML5 preview stays within its authorized administrator session')
+ _,preview_bytes,preview_stream_headers=request(admin,preview_stream_url,
+  headers={'Range':'bytes=0-63'},expected=206)
+ expect(preview_bytes==movie[:64] and 'no-store' in preview_stream_headers['Cache-Control'],
+  'administrator-only editorial video preview streams protected bytes without a frontend login')
  expect(preview_track['cues'][0]['text']=='Edited caption' and 'no-store' in preview_headers['Cache-Control'],'authorized editorial preview delivers private caption cues')
 
  # Mandatory unavailable scanning must block publication; a later clean scan can promote the same immutable file.

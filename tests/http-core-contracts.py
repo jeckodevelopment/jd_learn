@@ -69,6 +69,7 @@ READ = {
     "administrator": {
         "material": "download preview",
         "certificate": "download",
+        "coursepreview": "stream",
     },
 }
 DUAL = {"site": {"quiz": "state"}, "administrator": {}}

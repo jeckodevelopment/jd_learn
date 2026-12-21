@@ -340,7 +340,7 @@ final class VideoProgressService
         if (!is_array($events)) {
             throw new \RuntimeException('COM_JLMS_VIDEO_EVENTS_INVALID', 400);
         }
-        return $this->transaction(function () use (
+        $work = function () use (
             $identity,
             $language,
             $enrollmentId,
@@ -504,7 +504,22 @@ final class VideoProgressService
                      'expires_at' => self::date($now + 7200000)];
             $this->db->updateObject('#__jlms_progress_sessions', $sessionUpdate, 'id');
             return self::result($progress, $enrollment, $sequence + 1, false, $resumeConflict);
-        });
+        };
+
+        // MariaDB snapshot isolation can report ER_CHECKREAD (1020) after a
+        // concurrent lesson completion changes the enrollment. Start again
+        // only after transaction() has rolled back; recheck current rights
+        // and keep the original receipt sequence and event batch.
+        for ($attempt = 0;; ++$attempt) {
+            try {
+                return $this->transaction($work);
+            } catch (\Joomla\Database\Exception\ExecutionFailureException $error) {
+                if ($attempt >= 2 || (int) $error->getCode() !== 1020) {
+                    throw $error;
+                }
+                usleep(random_int(12000, 30000) * (1 << $attempt));
+            }
+        }
     }
 
     public function renew(
