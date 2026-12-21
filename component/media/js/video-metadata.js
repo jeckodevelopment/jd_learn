@@ -91,7 +91,7 @@ export class VideoMetadataEditor {
       stage = 'player';
       const player = await adapter.create(this.container, data, (event, reason) => {
         if (generation !== this.generation) return;
-        if (event === 'error') { this.clear(); this.message(providerFailures.has(reason) ? reason : 'failed'); }
+        if (event === 'error') { this.clear(); this.message(provider === 'youtube' && providerFailures.has(reason) ? reason : 'failed'); }
         else sample().catch(() => { if (generation === this.generation && this.poller !== null) this.message('failed'); });
       }, this.abort.signal);
       if (generation !== this.generation || !this.allowed(provider)) { await player.destroy(); return; }
@@ -112,8 +112,8 @@ export class VideoMetadataEditor {
       if (generation === this.generation && error.name !== 'AbortError') {
         this.clear();
         if (error.safeMessage) this.status.textContent = error.safeMessage;
-        else this.message(providerFailures.has(error.message) ? error.message
-          : error.message === 'player timeout' ? 'youtube_timeout'
+        else this.message(provider === 'youtube' && providerFailures.has(error.message) ? error.message
+          : provider === 'youtube' && stage === 'player' && error.message === 'player timeout' ? 'youtube_timeout'
           : error.safeKey || (stage === 'request' ? 'network_error'
             : stage === 'response' ? 'response_error'
             : stage === 'adapter' ? 'adapter_error'

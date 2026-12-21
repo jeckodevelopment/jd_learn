@@ -62,6 +62,18 @@ try:
  filtered=bank+'&'+urlencode({'filter[search]':'id:'+str(f['question_id']),'filter[published]':'1','filter[catid]':str(f['category_id']),'filter[language]':'*'})
  _,filtered_html,_=request(admin,filtered)
  expect('PRIVATE_QUIZ_PROMPT_V2' in filtered_html.decode() and 'PRIVATE_QUIZ_PROMPT_V1' not in filtered_html.decode(),'question bank applies combined search, state, category and language filters')
+ filtered_form = next(form for form in Page(filtered_html.decode()).forms if form['id']=='adminForm')
+ expect(filtered_form['fields']['filter[search]']=='id:'+str(f['question_id']),
+        'the active search is shown in the controller response')
+ for _ in range(2):
+  _,cleared_html,_=request(admin,bank)
+  cleared=cleared_html.decode()
+  empty_form=next(form for form in Page(cleared).forms if form['id']=='adminForm')
+  expect(empty_form['fields']['filter[search]']=='','Clear and reload do not restore the previous search')
+  for key in ('catid','published','language'):
+   select=re.search(r'<select[^>]*id="filter_'+key+r'"[^>]*>(.*?)</select>',cleared,re.S)
+   expect(select is not None and not re.search(r'<option[^>]*\bselected\b',select[1]),
+          'Clear and reload do not restore previous '+key)
  legacy=bank.replace('view=questionbank','view=questions')+'&'+urlencode({'filter[category_id]':f['category_id'],'filter[published]':'1','filter[level]':'1'})
  _,native_counts,_=request(admin,legacy)
  expect(b'id="jlms-question-list"' in native_counts and b'PRIVATE_QUIZ_PROMPT_V2' in native_counts,

@@ -121,3 +121,7 @@ Con Vimeo il rifiuto della funzione opzionale di velocità, identificato dal met
 ### Compatibilità Cloudflare Stream su hosting
 
 Cloudflare Stream: JD Learn accetta la scadenza restituita come stringa decimale canonica solo se la conversione in secondi è esatta e il valore rispetta la finestra autorizzata. L’iframe invia solo l’origine HTTPS del sito, non il percorso o la query della lezione, così la lista di origini Cloudflare resta applicabile. URL firmati, vincoli didattici e download disabilitato restano invariati.
+
+### Registrazione Joomla e incompatibilità
+
+All’avvio editoriale una registrazione con versione di contratto sconosciuta o chiave duplicata resta esclusa e può essere diagnosticata, senza interrompere la raccolta dei provider indipendenti. La chiave duplicata non viene risolta scegliendo arbitrariamente un vincitore. I riferimenti già salvati restano invariati e non danno luogo a fallback. Ricollaudare su Joomla pulito e su upgrade: plugin sano visibile, plugin incompatibile diagnosticato, ripristino della configurazione, biblioteche native e separazione della prova di riproduzione effettiva.

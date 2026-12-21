@@ -1,3 +1,10 @@
+## 0.74.74-dev — Programma didattico, banca domande e notifiche
+
+- Mantiene aperto il Programma didattico in presenza di un plugin video incompatibile o duplicato, isolando la chiave contestata e mostrando una diagnostica. Per Stream un errore temporaneo dei metadati non attribuisce il problema a YouTube. (#2199)
+- Mostra i collegamenti ai campi Joomla agli operatori che possono già aprire le relative schermate, senza concedere nuovi permessi. (#2202)
+- Azzera davvero campi e filtri della banca domande quando si usa il pulsante Clear, anche dopo ricarica. (#2164)
+- Ripristina l’invio delle notifiche ai docenti e ai responsabili già idonei, preservando il controllo su assegnazioni, email e preferenze. (#2195)
+
 ## 0.74.73-dev — Consenso annunci e segnaposto video
 
 - La scelta volontaria degli annunci resta deselezionata; se selezionata, Joomla invia il valore corretto e JD Learn apre una richiesta di conferma durante la registrazione nativa. Nessuna conferma automatica. Chi conferma senza una sessione attiva arriva al login nativo senza un errore 401. I messaggi di annuncio includono un link di revoca assoluto al sito. (#2212)

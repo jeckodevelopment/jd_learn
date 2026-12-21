@@ -1281,6 +1281,30 @@ rejects(fn () => $registry->register(new ProviderDescriptor('newprovider', 'NEW'
     => null), 'contract major mismatch rejected');
 rejects(fn () => $registry->get('missing'), 'missing provider never falls back to public source');
 
+// Joomla's shared provider event must continue after a registration fault.
+// The direct public registry remains strict by default.
+$isolated = new VideoProviderRegistry(isolateRegistrationErrors: true);
+$isolated->register(new ProviderDescriptor('incompatible', 'NEW', 2, true), fn () => null);
+$isolated->register($descriptor, fn () => $registry->get('example'));
+$isolated->register($descriptor, fn () => null);
+$isolated->register($descriptor, fn () => $registry->get('example'));
+$isolated->register(new ProviderDescriptor('unrelated', 'OTHER', 1, true), static function () {
+    return new class () extends AbstractFoundationProvider {
+        protected function key(): string
+        {
+            return 'unrelated';
+        }
+    };
+});
+expect($isolated->registrationErrors() === [
+    'incompatible' => 'PROVIDER_CONTRACT_MISMATCH',
+    'example' => 'DUPLICATE_PROVIDER_KEY',
+], 'faulty providers reported by stable safe reason');
+expect(array_column($isolated->descriptors(), 'key') === ['unrelated'], 'only the unrelated provider remains');
+expect($isolated->get('unrelated')->getDescriptor()->key === 'unrelated', 'later providers initialise normally');
+rejects(fn () => $isolated->get('incompatible'), 'incompatible provider stays unavailable');
+rejects(fn () => $isolated->get('example'), 'duplicate id cannot fall back to the first adapter');
+
 $state = ['issued_ms' => 100000, 'spent_wall_ms' => 0, 'last_event_id' => 0, 'playing' => false];
 $event = static fn (int $id, string $type, int $position, int $time, bool $playing = true, int $rate = 1000): array =>
     ['id' => $id, 'type' => $type, 'position_ms' => $position, 'client_ms' => $time, 'playing'

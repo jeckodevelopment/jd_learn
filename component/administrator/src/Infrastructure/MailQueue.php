@@ -476,6 +476,7 @@ final class MailQueue
     {
         $userId = (int) ($row->recipient_user_id ?? 0);
         $courseId = (int) ($row->course_id ?? 0);
+        $email = (string) $row->recipient_email;
         if ($userId < 1 || $courseId < 1) {
             return false;
         }
@@ -499,7 +500,7 @@ final class MailQueue
                 ->bind(':manager', $userId, ParameterType::INTEGER)
                 ->bind(':course', $courseId, ParameterType::INTEGER)
                 ->bind(':request', $requestId, ParameterType::INTEGER)
-                ->bind(':email', (string) $row->recipient_email);
+                ->bind(':email', $email);
             $current = $this->db->setQuery($query)->loadObject();
             if (
                 !$current || (int) $current->applicant_id === $userId
@@ -715,6 +716,7 @@ final class MailQueue
     {
         $userId = (int) ($row->recipient_user_id ?? 0);
         $courseId = (int) ($row->course_id ?? 0);
+        $email = (string) $row->recipient_email;
         if ($userId < 1 || $courseId < 1) {
             return false;
         }
@@ -725,7 +727,7 @@ final class MailQueue
             ->where('u.block = 0')->where('LOWER(u.email) = LOWER(:email)')
             ->bind(':course', $courseId, ParameterType::INTEGER)
             ->bind(':recipient', $userId, ParameterType::INTEGER)
-            ->bind(':email', (string) $row->recipient_email);
+            ->bind(':email', $email);
         return (bool) $this->db->setQuery($q)->loadResult();
     }
 
