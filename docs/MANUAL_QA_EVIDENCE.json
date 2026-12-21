@@ -26895,7 +26895,8 @@
       "build": {
         "version": "0.74.73-dev",
         "pr": 2213,
-        "commit": "ad44950b4534620e40b104bb2be8781d636beb98"
+        "commit": "ad44950b4534620e40b104bb2be8781d636beb98",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50814883918/artifacts/17443269271"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAIL11_NOMINAL_CAMPAIGN.md",
       "evidence_note": "Origini registrazione/iscrizione/dashboard, scelta esplicita, link conferma/revoca, migrazione storica IT/EN preservata, conferma unica e recapiti multipart IT/EN con SMTP reale; tre destinatari non più idonei saltati, retry senza doppioni, redazione finale."
@@ -26912,7 +26913,8 @@
       "build": {
         "version": "0.74.73-dev",
         "pr": 2213,
-        "commit": "ad44950b4534620e40b104bb2be8781d636beb98"
+        "commit": "ad44950b4534620e40b104bb2be8781d636beb98",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50814883918/artifacts/17443269271"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_SCR08_KLARO_PLACEHOLDER.md",
       "evidence_note": "AC-30: 23 prove EN e 3 IT con Klaro reale; tre provider, rifiuto/revoca, nome/motivo/azione, retry locale, assenza di fallback esterno, alternativa esplicita con solo progresso proprio. Provider remoti interrotti a fini di prova."

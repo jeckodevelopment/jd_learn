@@ -26,3 +26,5 @@ Riferimenti: #2208 (il filtro e il bind bloccavano l’accodamento/invio) e #221
 ## Verifica di parità del pacchetto pubblicato
 
 La ricostruzione finale 0.74.73-dev ha SHA-256 `b3c20add69376dd4fa824f7db33855c2d0a875d30fdac74fd48b7fb77ef10650`. Il confronto ricorsivo dei 12 costituenti rispetto allo ZIP ricollaudato sopra trova solo l'indentazione di due righe HTML/PHP in `site/tmpl/classroom/default.php`, fuori dal flusso MAIL-11. Tutti i file di registrazione, consenso, conferma, revoca, campagna, Scheduler e posta sono byte-identici. Il ricollaudo nativo completo resta quello identificato dal suo SHA, non un nuovo invio SMTP dedotto dal confronto.
+
+[Pacchetto CI 0.74.73-dev, ZIP interno con lo SHA finale verificato](https://github.com/jeckodevelopment/jd_learn/actions/runs/50814883918/artifacts/17443269271).

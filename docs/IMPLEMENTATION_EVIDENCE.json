@@ -3013,7 +3013,8 @@
       "build": {
         "version": "0.74.73-dev",
         "pr": 2213,
-        "commit": "ad44950b4534620e40b104bb2be8781d636beb98"
+        "commit": "ad44950b4534620e40b104bb2be8781d636beb98",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50814883918/artifacts/17443269271"
       }
     },
     "SCR-08": {
@@ -3031,7 +3032,8 @@
       "build": {
         "version": "0.74.73-dev",
         "pr": 2213,
-        "commit": "ad44950b4534620e40b104bb2be8781d636beb98"
+        "commit": "ad44950b4534620e40b104bb2be8781d636beb98",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50814883918/artifacts/17443269271"
       }
     }
   },

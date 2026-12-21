@@ -27,3 +27,5 @@ Secondo clone, italiano: ripetute con esito positivo le tre prove Cloudflare (ri
 ## Ricollaudo dopo la sola formattazione PSR-12
 
 ZIP .74.73 reinstallato via gestore nativo Joomla, SHA-256 `b3c20add69376dd4fa824f7db33855c2d0a875d30fdac74fd48b7fb77ef10650`. Confronto ricorsivo con `4b3606a1…`: cambiano soltanto gli spazi di indentazione prima dei due tag PHP che stampano le etichette dei pulsanti delle preferenze e della riprova. Ripetizione completa su clone pulito: 23 prove funzionali in inglese, tre in italiano, più compatibilità CSS dell'override senza classe; tutte superate (uscita 0). Restano invariati i limiti di questa prova di trasporto Cloudflare: 503 Joomla controllato senza cURL nel secondo laboratorio; il CONNECT rifiutato appartiene all'archivio `167e12d2…`. Traccia `pvd-scr08-psr12/results.json`.
+
+[Pacchetto CI 0.74.73-dev, ZIP interno con lo SHA finale verificato](https://github.com/jeckodevelopment/jd_learn/actions/runs/50814883918/artifacts/17443269271).
