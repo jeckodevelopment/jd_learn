@@ -26612,6 +26612,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_DOC09_TROUBLESHOOTING.md",
       "evidence_note": "SMTP con trasporto e modello guasti, invio incerto e riconciliazione; video reale con ended e riscontro server assente, provider e consenso; quarantena, consegna privata e revoca; run CI distinti e log di installazione effettivo con esito di recupero."
+    },
+    {
+      "id": "QA-20261221-EDGE08-CONCURRENT-OFFLINE-FULL",
+      "requirement_ids": [
+        "EDGE-08"
+      ],
+      "title": "EDGE-08: sessioni concorrenti e recupero dopo disconnessione",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_EDGE08_CONCURRENT_OFFLINE.md",
+      "evidence_note": "AC-81: due browser e sessioni Joomla indipendenti; un tentativo quiz, salvataggio obsoleto respinto e ripristino rete durante salvataggio/consegna. Video HTML5: intervalli uniti, nessun credito al salto, ripresa dall’ultima posizione e batch ripetuto dopo risposta persa senza doppio accredito."
     }
   ]
 }
