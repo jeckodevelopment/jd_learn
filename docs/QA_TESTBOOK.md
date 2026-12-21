@@ -3894,3 +3894,9 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 ### CORE-03 — livelli Joomla, revoca e cache attiva
 
 **Superata** per CORE-03 1.0.0, scenari AC-22/25/38: [verbale cumulativo con Joomla e proxy Nginx](QA_EVIDENCE_2026-12-21_CORE03_VIEW_LEVEL_CACHE.md). La topologia di produzione, l’audit esaustivo delle cache e i token già rilasciati restano distinti.
+
+## Accettazioni integrali Joomla del 21 dicembre 2026: prova della concorrenza
+
+- **PRO-04 superato**: [Copertura video senza accredito doppio](QA_EVIDENCE_2026-12-21_PRO04_VIDEO_COVERAGE.md).
+- **HTTP-04 superato**: [Iscrizioni, completamenti e quiz concorrenti](QA_EVIDENCE_2026-12-21_HTTP04_CONCURRENT_MVC.md).
+- **LIFE-09 superato**: [Rimozione privacy Joomla, conservazione e ripristino](QA_EVIDENCE_2026-12-21_LIFE09_PRIVACY_LIFECYCLE.md).

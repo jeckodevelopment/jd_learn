@@ -26630,6 +26630,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_EDGE08_CONCURRENT_OFFLINE.md",
       "evidence_note": "AC-81: due browser e sessioni Joomla indipendenti; un tentativo quiz, salvataggio obsoleto respinto e ripristino rete durante salvataggio/consegna. Video HTML5: intervalli uniti, nessun credito al salto, ripresa dall’ultima posizione e batch ripetuto dopo risposta persa senza doppio accredito."
+    },
+    {
+      "id": "QA-20261221-PRO04-VIDEO-COVERAGE-FULL",
+      "requirement_ids": [
+        "PRO-04"
+      ],
+      "title": "Copertura video senza accredito doppio",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_PRO04_VIDEO_COVERAGE.md",
+      "evidence_note": "AC-44: player HTML5 su due sessioni Chromium, sovrapposizioni e seek senza credito indebito; ripresa, salvataggi concorrenti, velocità e soglia configurabile con passaggio a completato solo oltre la soglia. Evidenze Vimeo precedenti separate."
+    },
+    {
+      "id": "QA-20261221-HTTP04-CONCURRENT-MVC-FULL",
+      "requirement_ids": [
+        "HTTP-04"
+      ],
+      "title": "Iscrizioni, completamenti e quiz concorrenti",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_HTTP04_CONCURRENT_MVC.md",
+      "evidence_note": "AC-105/106: una sola iscrizione e un completamento per lezione su richieste concorrenti e retry; comando confliggente respinto senza accredito; revoca efficace anche sul replay. Due browser: consegna quiz solo dopo la conferma di salvataggio, tentativo singolo e persistito."
+    },
+    {
+      "id": "QA-20261221-LIFE09-PRIVACY-LIFECYCLE-FULL",
+      "requirement_ids": [
+        "LIFE-09"
+      ],
+      "title": "Rimozione privacy Joomla, conservazione e ripristino",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_LIFE09_PRIVACY_LIFECYCLE.md",
+      "evidence_note": "AC-63: richiesta e conferma native con SMTP; dipendenze in conservazione bloccate senza modifiche parziali. Rimozione autorizzata, dissociazione e minimizzazione persistenti; ripetizione idempotente, storico estraneo invariato, ripristino allineato e riapplicazione."
     }
   ]
 }
