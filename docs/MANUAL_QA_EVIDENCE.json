@@ -26918,6 +26918,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_SCR08_KLARO_PLACEHOLDER.md",
       "evidence_note": "AC-30: 23 prove EN e 3 IT con Klaro reale; tre provider, rifiuto/revoca, nome/motivo/azione, retry locale, assenza di fallback esterno, alternativa esplicita con solo progresso proprio. Provider remoti interrotti a fini di prova."
+    },
+    {
+      "id": "QA-20261221-MAT02-NATIVE-VERSIONED-MATERIALS-FULL",
+      "requirement_ids": [
+        "MAT-02"
+      ],
+      "title": "Materiali versionati, campioni e quarantena",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.73-dev",
+        "pr": 2213,
+        "commit": "ad44950b4534620e40b104bb2be8781d636beb98",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50814883918/artifacts/17443269271"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_MAT02_NATIVE_VERSIONED_MATERIALS.md",
+      "evidence_note": "AC-100/103: 23 + 28 verifiche su Joomla standard e override nativo, con metadati e autore effettivo, upload e sostituzione, campioni pubblici isolati per versione e nuovi/storici iscritti con byte distinti. ClamAV reale in due job nativi; scanner indisponibile resta in quarantena."
+    },
+    {
+      "id": "QA-20261221-SIC02-NATIVE-UPLOAD-DELIVERY-FULL",
+      "requirement_ids": [
+        "SIC-02"
+      ],
+      "title": "Caricamento e consegna protetta sullo storage gestito",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.73-dev",
+        "pr": 2213,
+        "commit": "ad44950b4534620e40b104bb2be8781d636beb98",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50814883918/artifacts/17443269271"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_SIC02_NATIVE_UPLOAD_DELIVERY.md",
+      "evidence_note": "28 verifiche native .73 con storage gestito, ruoli e due versioni, quarantena senza scanner. Cumulati percorso privato esterno, limiti differenziati e 13 formati su hosting e ClamAV reale in due job nativi della candidata."
+    },
+    {
+      "id": "QA-20261221-PERF02-NATIVE-BURSTS-FULL",
+      "requirement_ids": [
+        "PERF-02"
+      ],
+      "title": "Modello di carico e picchi di ingresso e consegna quiz",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.73-dev",
+        "pr": 2213,
+        "commit": "ad44950b4534620e40b104bb2be8781d636beb98",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50814883918/artifacts/17443269271"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_PERF02_NATIVE_BURSTS.md",
+      "evidence_note": "AC-36: campagna mista precedente 60/20/15/5 su sessioni attive distinte, più nuovo laboratorio .73 a 10.000 utenti, 500 corsi e 100.000 iscrizioni: due coorti distinte da 20 richieste simultanee, 20/20 per ingresso e quiz, ripetute e riconciliate senza duplicati."
     }
   ]
 }

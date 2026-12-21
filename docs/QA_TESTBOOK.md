@@ -3919,3 +3919,9 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 - **UI-11 superato**: [Aula Cassiopeia, tastiera e feedback offline](QA_EVIDENCE_UI11_CLASSROOM_LAYOUT_OFFLINE.md).
 - **MAIL-11 superato**: [Consenso facoltativo e campagna nativa con SMTP](QA_EVIDENCE_2026-12-21_MAIL11_NOMINAL_CAMPAIGN.md).
 - **SCR-08 superato**: [Segnaposto video, consenso Klaro e alternativa locale](QA_EVIDENCE_2026-12-21_SCR08_KLARO_PLACEHOLDER.md).
+
+## Accettazioni integrali Joomla del 21 dicembre 2026: materiali e picchi di carico
+
+- **MAT-02 superato**: [Materiali versionati, campioni e quarantena](QA_EVIDENCE_2026-12-21_MAT02_NATIVE_VERSIONED_MATERIALS.md).
+- **SIC-02 superato**: [Caricamento e consegna protetta sullo storage gestito](QA_EVIDENCE_2026-12-21_SIC02_NATIVE_UPLOAD_DELIVERY.md).
+- **PERF-02 superato**: [Modello di carico e picchi di ingresso e consegna quiz](QA_EVIDENCE_2026-12-21_PERF02_NATIVE_BURSTS.md).
