@@ -530,6 +530,8 @@ final class MailQueue
             return false;
         }
         try {
+            $courseId = (int) $row->course_id;
+            $recipientEmail = (string) $row->recipient_email;
             $payload = json_decode((string) $row->template_data, true, 16, JSON_THROW_ON_ERROR);
             $migrationId = (int) ($payload['MIGRATION_ID'] ?? 0);
             $targetId = (int) ($payload['TARGET_ENROLLMENT_ID'] ?? 0);
@@ -562,9 +564,9 @@ final class MailQueue
                 ->where('(ed.ends_at IS NULL OR ed.ends_at > UTC_TIMESTAMP(6))')
                 ->bind(':migration', $migrationId, ParameterType::INTEGER)
                 ->bind(':target', $targetId, ParameterType::INTEGER)
-                ->bind(':course', (int) $row->course_id, ParameterType::INTEGER)
+                ->bind(':course', $courseId, ParameterType::INTEGER)
                 ->bind(':user', $userId, ParameterType::INTEGER)
-                ->bind(':email', (string) $row->recipient_email);
+                ->bind(':email', $recipientEmail);
             $record = $this->db->setQuery($query)->loadObject();
             if (
                 !$record || !\Jlms\Component\Jlms\Administrator\Application\MailPreferences::enabled(
@@ -600,6 +602,8 @@ final class MailQueue
             return false;
         }
         try {
+            $courseId = (int) $row->course_id;
+            $recipientEmail = (string) $row->recipient_email;
             $data = json_decode((string) $row->template_data, true, 16, JSON_THROW_ON_ERROR);
             $enrollmentId = (int) ($data['ENROLLMENT_ID'] ?? 0);
             $lessonId = (int) ($data['LESSON_ID'] ?? 0);
@@ -629,8 +633,8 @@ final class MailQueue
                 ->bind(':enrollment', $enrollmentId, ParameterType::INTEGER)
                 ->bind(':lesson', $lessonId, ParameterType::INTEGER)
                 ->bind(':user', $userId, ParameterType::INTEGER)
-                ->bind(':course', (int) $row->course_id, ParameterType::INTEGER)
-                ->bind(':email', (string) $row->recipient_email);
+                ->bind(':course', $courseId, ParameterType::INTEGER)
+                ->bind(':email', $recipientEmail);
             $record = $this->db->setQuery($query)->loadObject();
             if (
                 !$record || !\Jlms\Component\Jlms\Administrator\Application\MailPreferences::enabled(

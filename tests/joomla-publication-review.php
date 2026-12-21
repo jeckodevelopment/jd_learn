@@ -570,6 +570,50 @@ $expect(
 $updateNotice->enqueueDue(10);
 $expect($noticeCount() === 1, 'course-update notice is idempotent across scheduler retries');
 
+// MAIL-03: exercise both current-recipient guards on the installed Joomla database driver.
+$noticeQueue = new \Jlms\Component\Jlms\Administrator\Infrastructure\MailQueue($db);
+$courseGuard = new \ReflectionMethod($noticeQueue, 'courseUpdateEligible');
+$courseNotice = $db->setQuery('SELECT * FROM #__jlms_mail_queue WHERE event_key = '
+    . $db->quote($expectedNoticeKey))->loadObject();
+$expect($courseGuard->invoke($noticeQueue, $courseNotice), 'MAIL-03 current version notice passes the pre-SMTP guard');
+$staleCourseNotice = clone $courseNotice;
+$staleCourseNotice->recipient_email = 'stale-mail03-course@example.invalid';
+$expect(!$courseGuard->invoke($noticeQueue, $staleCourseNotice), 'MAIL-03 stale version notice address is rejected');
+
+$lessonId = (int)$db->setQuery('SELECT id FROM #__jlms_lessons WHERE course_version_id = ' . (int)$draft
+    . ' ORDER BY id', 0, 1)->loadResult();
+$expect($lessonId > 0, 'MAIL-03 fixture contains a lesson in the assigned version');
+$db->transactionStart();
+try {
+    $lessonNoticeParams = $noticeParams;
+    $lessonNoticeParams['mail_preferences']['lesson_release'] = 'enabled';
+    $db->setQuery('UPDATE #__jlms_courses SET params_json = '
+        . $db->quote(json_encode($lessonNoticeParams, JSON_THROW_ON_ERROR))
+        . ' WHERE id = ' . (int)$course)->execute();
+    $db->setQuery('UPDATE #__jlms_course_versions SET published_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 2 DAY)'
+        . ' WHERE id = ' . (int)$draft)->execute();
+    $db->setQuery('UPDATE #__jlms_enrollments SET created_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 2 DAY)'
+        . ' WHERE id = ' . $targetEnrollment)->execute();
+    $db->setQuery('UPDATE #__jlms_lessons SET publish_up = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 HOUR),'
+        . ' publish_down = NULL, release_after_days = 0 WHERE id = ' . $lessonId)->execute();
+    $lessonNotice = (object) [
+        'course_id' => $course,
+        'recipient_user_id' => $actorId,
+        'recipient_email' => $actor->email,
+        'language' => 'en-GB',
+        'template_data' => json_encode(
+            ['ENROLLMENT_ID' => $targetEnrollment, 'LESSON_ID' => $lessonId],
+            JSON_THROW_ON_ERROR
+        ),
+    ];
+    $lessonGuard = new \ReflectionMethod($noticeQueue, 'lessonReleaseEligible');
+    $expect($lessonGuard->invoke($noticeQueue, $lessonNotice), 'MAIL-03 current lesson passes the pre-SMTP guard');
+    $lessonNotice->recipient_email = 'stale-mail03-lesson@example.invalid';
+    $expect(!$lessonGuard->invoke($noticeQueue, $lessonNotice), 'MAIL-03 stale lesson notice address is rejected');
+} finally {
+    $db->transactionRollback();
+}
+
 // MAIL-04: exercise the real reminder producer, bounded discovery and pre-SMTP guard.
 $expiry = new \Jlms\Component\Jlms\Administrator\Application\CourseExpiryReminderService($db);
 $expiryParams = $noticeParams;
