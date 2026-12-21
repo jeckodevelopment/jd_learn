@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 202,
       "requirements_not_run": 32,
-      "requirements_partial": 55,
-      "requirements_passed": 147,
+      "requirements_partial": 54,
+      "requirements_passed": 148,
       "requirements_failed": 0,
       "coverage_percent": 86.32,
-      "fully_accepted_percent": 62.82
+      "fully_accepted_percent": 63.25
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -2660,6 +2660,22 @@
         "queue_producers",
         "coverage",
         "delivery"
+      ],
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      }
+    },
+    "CORE-02": {
+      "report": "docs/QA_EVIDENCE_2026-12-21_CORE02_NATIVE_IDENTITY.md",
+      "evidence_case": "QA-20261221-CORE02-NATIVE-IDENTITY-FULL",
+      "tested_at": "2026-12-21",
+      "scope": "1.0.0",
+      "criteria": [
+        "native_users",
+        "auth_variants"
       ],
       "build": {
         "version": "0.74.71-dev",

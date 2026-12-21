@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "description": "Registro delle verifiche manuali Joomla puntuali; un caso superato non implica accettazione dell'intero requisito.",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "cases": [
     {
       "id": "QA-CERT-EXISTING-PDF-001",
@@ -26540,6 +26540,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_NOT01_CORE_OPERATIONAL_DELIVERY.md",
       "evidence_note": "Joomla 6.2.1: sei ricevute SMTP reali, IT/EN e fallback, precedenza globale/corso, retry autorizzato del modello non valido, nessun duplicato né invio promozionale implicito. Evidenza cumulativa AC-57/92 e MAIL-04."
+    },
+    {
+      "id": "QA-20261221-CORE02-NATIVE-IDENTITY-FULL",
+      "requirement_ids": [
+        "CORE-02"
+      ],
+      "title": "CORE-02: identità, recupero credenziali e autenticazione LDAP nativi Joomla",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-21",
+      "build": {
+        "version": "0.74.71-dev",
+        "pr": 2192,
+        "commit": "41a8c73d1f89d631452bbcc35c538d48bdb7099e",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50704394331/artifacts/17398017110"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_CORE02_NATIVE_IDENTITY.md",
+      "evidence_note": "Registrazione e recupero com_users con due recapiti su SMTP isolato; attivazione, cambio password, profilo e I miei corsi verificati. Due login via OpenLDAP reale, una sola identità Joomla Registered. Consolidati MFA nativo, blocco, integrità storica e revoca AC-22/25; nessun IdP non configurato attestato."
     }
   ]
 }

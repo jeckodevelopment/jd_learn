@@ -3488,7 +3488,7 @@ Le **17 attività tecniche** classificate `developer_work_pending` non sono coll
 
 **Sei prove ambientali da registrare separatamente:**
 
-1. **CORE-02:** autenticazione Joomla con MFA, recupero account, sospensione e provider configurato; ruoli/permessi effettivi senza account paralleli.
+1. **CORE-02:** autenticazione Joomla con MFA, recupero account, sospensione e provider configurato; ruoli/permessi effettivi senza account paralleli. **Superata** per CORE-02 1.0.0: [verbale cumulativo con SMTP e OpenLDAP reali sul clone](QA_EVIDENCE_2026-12-21_CORE02_NATIVE_IDENTITY.md).
 2. **CORE-08:** esportazione, rimozione e retention per tutte le categorie di dati secondo policy del titolare; anonimizzare le prove.
 3. **CORE-12:** sorgenti video/provider supportati, file media pubblici e consegna protetta risorse private; nessuna esposizione a utenti non autorizzati.
 4. **CORE-18:** SMTP con template IT/EN, opt-in corso a globale OFF, opt-out corso a globale ON, retry e deduplicazione e-mail; nessun doppio invio.
