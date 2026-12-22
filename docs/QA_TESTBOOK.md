@@ -3981,3 +3981,7 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## Collaudo editoriale e validazione degli input su Joomla ospitata, 22 dicembre 2026
 
 **LES-02, SECDEV-03: Superate** nel perimetro 1.0.0. [Verbale AC-66/95/112](QA_EVIDENCE_2026-12-22_LES02_SECDEV03_JINSTANT.md): form nativi Manager, link fittizi, resa scheda/lezione/quiz/percorsi reali, validazione website docente, estensione PHP inerte respinta, SQL-like in ricerca catalogo e backend, tre JSON 400, cinque campi di sistema non sovrascritti. PVD-03, PRI-03, SEC-P5 e funzioni CSV di fase 2 non promosse.
+
+## SIC-01 — collaudo funzionale cumulativo 22 dicembre 2026
+
+**Superata** nel perimetro 1.0.0. [Verbale AC-02/49/95](QA_EVIDENCE_2026-12-22_SIC01_CROSS_PARENT.md): 12 richieste reali a oggetti di due corsi dello stesso discente, corretti byte-identici e parent errato rifiutato, stato didattico invariato; cumulativo con ACL-DET-01–04, HTTP-01/03, SECDEV-03/04, LES-02 e SIC-02. Assessment indipendente/penetration test e SEC-P5 non promossi.
