@@ -27205,6 +27205,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_SCR13_FULL.md",
       "evidence_note": "AC-53/86/119–121/126–127/129–134 cumulativi. Atum 6.2.2: salvataggio, validazione, conflitto, navigazione con conferma, copia, spostamento, ordine e storia; precedenti prove native docenti, banca, campi, traduzioni e sidebar. Anteprima delegata consentita e negata verificata su Joomla isolato in CI #2240, run 51159647789."
+    },
+    {
+      "id": "QA-20261222-EDGE14-FULL",
+      "requirement_ids": [
+        "EDGE-14"
+      ],
+      "title": "Rimozione configurazioni e conservazione storica",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2243,
+        "commit": "4c2e8afe5766236cd3088027926f722fc5b976d8",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51169387596/artifacts/17596001088"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_EDGE14_FULL.md",
+      "evidence_note": "AC-84 cumulativo. Riferimenti fisicamente mancanti in Joomla isolato, nessun accesso a catalogo o aula, diagnostica e ripristino. Prove pregresse su provider, attestati e upgrade."
+    },
+    {
+      "id": "QA-20261222-ACLDET02-FULL",
+      "requirement_ids": [
+        "ACL-DET-02"
+      ],
+      "title": "Autore delegato e protezione credenziali provider",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2243,
+        "commit": "4c2e8afe5766236cd3088027926f722fc5b976d8",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51169387596/artifacts/17596001088"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_ACLDET02_FULL.md",
+      "evidence_note": "AC-53 cumulativo. Autore con sessione Joomla e token valido riceve 403 su GET/POST di sostituzione e rimozione. Form e cifratura verificati su Joomla isolato, consultazioni e log nei verbali manuali pregressi."
     }
   ]
 }
