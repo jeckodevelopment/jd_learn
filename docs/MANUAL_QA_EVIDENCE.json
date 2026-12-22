@@ -27172,6 +27172,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_LES04_UPLOAD_LIMIT.md",
       "evidence_note": "Limite 6 MiB, stesso file 5840792 byte, HTTP 200; asset 3, revisione sorgente 3, SHA-256 memorizzato identico all'originale."
+    },
+    {
+      "id": "QA-20261222-ACLDET01-DIRECT-SCOPE-FULL",
+      "requirement_ids": [
+        "ACL-DET-01"
+      ],
+      "title": "ACL-DET-01: separazione capacità, docente e dinieghi diretti su corso escluso",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "ebd26bada0b6928cf32f39e24765a329707c5041",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51150100391/artifacts/17584599655"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_ACLDET01_DIRECT_SCOPE.md",
+      "evidence_note": "AC-49 cumulativo: 18 prove manuali pregresse per capacità, docente Registered, perimetro roster e rollback misto; Joomla 6.2.1 .81 MySQL/MariaDB con 77 controlli ACL e due sessioni native: corso A consentito, B GET editor/POST programma/cestino 403, salvataggio 200 dopo diniego esplicito Save not permitted; snapshot identici dopo ogni richiesta. Paginazione e owner/straniero documentati; report/export/rettifiche avanzate fuori perimetro. ACL-DET-04 separato."
     }
   ]
 }
