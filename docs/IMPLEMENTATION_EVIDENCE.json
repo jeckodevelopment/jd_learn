@@ -2,10 +2,18 @@
   "audited_at": "2026-12-09",
   "product": "JD Learn",
   "current_implementation_estimate": {
-    "percent": 100.0,
-    "development_evidence_floor_percent": 100.0,
-    "manual_acceptance_coverage_percent": 87.61,
-    "manual_acceptance": {"requirements_with_recorded_result":205,"requirements_not_run":29,"requirements_partial":21,"requirements_passed":184,"requirements_failed":0,"coverage_percent":87.61,"fully_accepted_percent":78.63},
+    "percent": 100,
+    "development_evidence_floor_percent": 100,
+    "manual_acceptance_coverage_percent": 89.74,
+    "manual_acceptance": {
+      "requirements_with_recorded_result": 210,
+      "requirements_not_run": 24,
+      "requirements_partial": 21,
+      "requirements_passed": 189,
+      "requirements_failed": 0,
+      "coverage_percent": 89.74,
+      "fully_accepted_percent": 80.77
+    },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
     "software_implemented_criteria": 811,
@@ -3299,6 +3307,97 @@
       "criteria": [
         "course_ui",
         "native_completeness"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      }
+    },
+    "HTTP-01": {
+      "report": "docs/QA_EVIDENCE_2026-12-22_HTTP_AC104_JINSTANT.md",
+      "evidence_case": "QA-20261222-HTTP01-JINSTANT-FULL",
+      "tested_at": "2026-12-22",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      }
+    },
+    "HTTP-03": {
+      "report": "docs/QA_EVIDENCE_2026-12-22_HTTP_AC104_JINSTANT.md",
+      "evidence_case": "QA-20261222-HTTP03-JINSTANT-FULL",
+      "tested_at": "2026-12-22",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05",
+        "criterion_06"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      }
+    },
+    "SECDEV-04": {
+      "report": "docs/QA_EVIDENCE_2026-12-22_HTTP_AC104_JINSTANT.md",
+      "evidence_case": "QA-20261222-SECDEV04-JINSTANT-FULL",
+      "tested_at": "2026-12-22",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      }
+    },
+    "LES-02": {
+      "report": "docs/QA_EVIDENCE_2026-12-22_LES02_SECDEV03_JINSTANT.md",
+      "evidence_case": "QA-20261222-LES02-JINSTANT-FULL",
+      "tested_at": "2026-12-22",
+      "scope": "1.0.0",
+      "criteria": [
+        "provider_allowlist",
+        "arbitrary_embeds",
+        "external_credentials"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      }
+    },
+    "SECDEV-03": {
+      "report": "docs/QA_EVIDENCE_2026-12-22_LES02_SECDEV03_JINSTANT.md",
+      "evidence_case": "QA-20261222-SECDEV03-JINSTANT-FULL",
+      "tested_at": "2026-12-22",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
       ],
       "build": {
         "version": "0.74.81-dev",

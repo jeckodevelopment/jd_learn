@@ -2190,7 +2190,7 @@ Il calcolo pesa allo stesso modo ogni requisito. I gate di accettazione conserva
   - [tests/http-core-contracts.py#assert status == expected](../tests/http-core-contracts.py)
   - [tests/http-core-contracts.py#HTTP rejected requests changed persisted JD Learn state](../tests/http-core-contracts.py)
 - `HTTP-03/criterion_02` — GET per letture, POST per azioni/mutazioni nel trasporto MVC, sessione Joomla, permessi backend e CSRF su POST. 96 azioni POST, 13 letture/link, un task a doppio metodo e 10 azioni native Joomla; rifiuti di metodo e CSRF verificati sul dispatch reale. Eccezioni editoriali e consenso monouso documentate; nessuna mutazione didattica GET. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.
-  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#| 96 task di azione |](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
+  - [docs/HTTP_CORE_CONTRACTS_1.0.0.md#| 101 task di azione |](../docs/HTTP_CORE_CONTRACTS_1.0.0.md)
   - [tests/http-core-contracts.py#check_probe(client, task, "POST", 403)](../tests/http-core-contracts.py)
   - [tests/http-core-contracts.py#check_probe(client, task, "GET", 405)](../tests/http-core-contracts.py)
   - [tests/sec-p1-controller-gates.py#missing explicit CSRF guard](../tests/sec-p1-controller-gates.py)

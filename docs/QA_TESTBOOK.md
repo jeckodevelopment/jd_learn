@@ -3847,7 +3847,7 @@ Stato: In attesa. AC-97/98/99/107: installare il pacchetto su Joomla supportato,
 
 ## SECDEV-04/05 — PR #1339 (0.74.1-dev)
 
-Stato: In attesa. AC-113: provare ruoli/oggetti distinti, token senza ACL, revoca e replay; verificare assenza di mutazioni dopo diniego. AC-114: verificare MIME/limiti, scanner reale, root privata, GET/HEAD/Range, provider reale con errore e ripresa autorizzata senza fallback pubblico. Nessun esito manuale anticipato.
+**SECDEV-04 / AC-113: Superata** con prove reali cumulativamente documentate nel [verbale del 22 dicembre](QA_EVIDENCE_2026-12-22_HTTP_AC104_JINSTANT.md). SECDEV-05 / AC-114: In attesa; verificare MIME/limiti, scanner reale, root privata, GET/HEAD/Range, provider reale con errore e ripresa autorizzata senza fallback pubblico. Gate indipendenti separati.
 
 ### SEC-P4 — evidenze automatiche e collaudo ambientale
 
@@ -3973,3 +3973,11 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## JOO-02 — Matrice del 22 dicembre 2026
 
 [30 combinazioni Chromium superate](QA_EVIDENCE_2026-12-22_JOO02_MATRIX.md). Accettazione ancora parziale per i gate manuali FE-12.
+
+## Collaudo dei contratti HTTP su Joomla ospitata, 22 dicembre 2026
+
+**HTTP-01, HTTP-03, SECDEV-04: Superate** nel perimetro 1.0.0. [Verbale AC-104 / AC-113](QA_EVIDENCE_2026-12-22_HTTP_AC104_JINSTANT.md): inventario 127 task, 255/255 metodo/CSRF/dispatch, 6/6 History, 94/94 ACL backend revocata, dinieghi frontend con identità distinte e quiz reale a scadenza (GET non muta, POST chiude). Prove cumulative job e revoca in MAIL-07/HTTP-04/05. HTTP-06/AC-93 e SEC-P5 indipendenti restano non accettati. Nessuna modifica CI.
+
+## Collaudo editoriale e validazione degli input su Joomla ospitata, 22 dicembre 2026
+
+**LES-02, SECDEV-03: Superate** nel perimetro 1.0.0. [Verbale AC-66/95/112](QA_EVIDENCE_2026-12-22_LES02_SECDEV03_JINSTANT.md): form nativi Manager, link fittizi, resa scheda/lezione/quiz/percorsi reali, validazione website docente, estensione PHP inerte respinta, SQL-like in ricerca catalogo e backend, tre JSON 400, cinque campi di sistema non sovrascritti. PVD-03, PRI-03, SEC-P5 e funzioni CSV di fase 2 non promosse.

@@ -46,3 +46,7 @@ Individuato un inserimento in `#__jlms_pathway_courses` che concatenava tre inte
 ## URL pubbliche dei docenti: parametri riservati (23/11/2026)
 
 Il form Docente già rifiutava scheme non HTTP(S) e userinfo nell'URL `website`, ma non bloccava token o segreti trasmessi tramite query o fragment. Il modello adesso riutilizza il rilevatore di parametri sensibili di `EditorialLinkSafety`, già applicato ai collegamenti HTML editoriali. I test di integrazione `tests/joomla-teachers.php` tentano URL con `accessToken`, `clientSecret` e `api_key`, verificando il rifiuto e l'immutabilità della revisione; un URL pubblico innocuo resta valido. Questo è un intervento puntuale sulla superficie Docenti, non un audit generale di tutte le uscite HTML o delle fonti esterne.
+
+## Collaudo reale del 22 dicembre 2026
+
+[Verbale AC-112 su clone Joomla ospitato](QA_EVIDENCE_2026-12-22_LES02_SECDEV03_JINSTANT.md): prova positiva e negativa della ricerca, input ID SQL-like rifiutati in JSON, contenuto attivo inerte sanificato e cinque campi di sistema fuori allowlist non sovrascritti. SECDEV-03 accettato nel perimetro 1.0.0; export CSV applicativo, override terzi, revisione indipendente e SEC-P5 rimangono separati.
