@@ -10615,7 +10615,7 @@
         "review": {
           "reason": "96 azioni POST, 13 letture/link, un task a doppio metodo e 10 azioni native Joomla; rifiuti di metodo e CSRF verificati sul dispatch reale. Eccezioni editoriali e consenso monouso documentate; nessuna mutazione didattica GET. CI PR #1256, run 47456759168: 4/4 job superati, 242/242 probe per ciascun DB, suite Joomla installato 6.2.1 e Chromium eseguite. Perimetro software 1.0.0; accettazione sul sito reale, combinazioni di ruolo/oggetto/hosting non esaustive e verifiche ambientali restano distinte.",
           "references": [
-            "docs/HTTP_CORE_CONTRACTS_1.0.0.md#| 96 task di azione |",
+            "docs/HTTP_CORE_CONTRACTS_1.0.0.md#| 101 task di azione |",
             "tests/http-core-contracts.py#check_probe(client, task, \"POST\", 403)",
             "tests/http-core-contracts.py#check_probe(client, task, \"GET\", 405)",
             "tests/sec-p1-controller-gates.py#missing explicit CSRF guard"

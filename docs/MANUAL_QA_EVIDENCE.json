@@ -27313,6 +27313,96 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_JOO02_MATRIX.md",
       "evidence_note": "30 combinazioni Chromium su cinque viste, due template e tre viewport. Restano le prove manuali FE-12 di zoom reale e lettore di schermo."
+    },
+    {
+      "id": "QA-20261222-HTTP01-JINSTANT-FULL",
+      "requirement_ids": [
+        "HTTP-01"
+      ],
+      "title": "HTTP-01: inventario dei task MVC e accesso diretto reale",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_HTTP_AC104_JINSTANT.md",
+      "evidence_note": "AC-104: inventario verificato del package .81 (127 task, 37 famiglie); 255/255 richieste native errate su Joomla 6.2.2 ospitata, 6/6 guardie History, 94/94 ACL Manager negato. Conferma di trasporto, sessioni e oggetti con HTTP-02/04/05, ACL-DET-04 e nuove prove quiz/docente. Nessuna API o fase 2."
+    },
+    {
+      "id": "QA-20261222-HTTP03-JINSTANT-FULL",
+      "requirement_ids": [
+        "HTTP-03"
+      ],
+      "title": "HTTP-03: metodi, CSRF, proprietà e stato quiz senza mutazioni GET",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_HTTP_AC104_JINSTANT.md",
+      "evidence_note": "AC-104: 255/255 metodo/CSRF/task, 26 correlazioni distinte, 94/94 dinieghi backend con token valido, route site guest/estraneo e profilo docente. Stato iniziale invariato. Quiz reale: GET senza tentativo, altro token 403, guest 401/estraneo 404; dopo scadenza due GET revisione 1, solo POST revisione 2 e backend Expired 0/1. No-store, cumulativo CFG-03, HTTP-05 e ACL-DET-04."
+    },
+    {
+      "id": "QA-20261222-SECDEV04-JINSTANT-FULL",
+      "requirement_ids": [
+        "SECDEV-04"
+      ],
+      "title": "SECDEV-04: identità, token senza ACL, oggetti e job dopo revoca",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_HTTP_AC104_JINSTANT.md",
+      "evidence_note": "AC-113: 94/94 task backend negati a Manager autenticato con token valido e ACL revocata, ripristino 200; guest/estraneo, ownership e docente su JInstant, no mutazioni; HTTP-04 concorrenza/replay/revoca e MAIL-07 job già accodato negato dal worker dopo revoca docente, senza nuova outbox/SMTP. Job e output Scheduler in HTTP-05; revisione indipendente/SEC-P5 non attestata."
+    },
+    {
+      "id": "QA-20261222-LES02-JINSTANT-FULL",
+      "requirement_ids": [
+        "LES-02"
+      ],
+      "title": "LES-02: editor nativi, link e contenuti protetti su Joomla ospitata",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_LES02_SECDEV03_JINSTANT.md",
+      "evidence_note": "AC-66/95: JInstant .81, Manager crea/riapre presentazione, lezione testo, trascrizioni video/audio e rimuove attributi attivi e scheme javascript; tre link con credenziale sintetica privi di href, normale link noreferrer/noopener. Browser reali su scheda/anteprima/aula, intro, domanda e spiegazione quiz, percorso; zero script/iframe del fixture nelle rese, anche per dati Super User. Docente collegato rifiuta website con token, bio plain; 4 provider nel selettore, URL arbitrario non persiste, .php inerte respinto con zero materiali. Cumulativo CORE-11, SIC-02, PVD-01 e ricollaudo Manager domanda .81; nessuna riproduzione/provider/pen-test dichiarata."
+    },
+    {
+      "id": "QA-20261222-SECDEV03-JINSTANT-FULL",
+      "requirement_ids": [
+        "SECDEV-03"
+      ],
+      "title": "SECDEV-03: input, ricerca, HTML e campi di sistema su Joomla ospitata",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_LES02_SECDEV03_JINSTANT.md",
+      "evidence_note": "AC-112: ricerca frontend 3→1→0→0→3 con apici/SQL-like e wildcard letterali, amministrazione 4→1→0→4; 3 endpoint JSON reali SQL-like con token valido o GET rifiutati 400, una iscrizione 50% e unico quiz 1/1 invariati. Markup HTML attivo inerte rimosso e link protetti in più contesti reali. Docente collegato invia cinque campi di sistema extra: alias/account/lingua/accesso/stato invariati al backend. Gate esistente di sorgente/SQL/HTML/CSV cumulativo; export CSV applicativo fuori 1.0.0, nessun audit assoluto/indipendente."
     }
   ]
 }

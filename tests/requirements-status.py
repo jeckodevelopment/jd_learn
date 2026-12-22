@@ -459,15 +459,23 @@ class Reconciliation(unittest.TestCase):
   self.assertIn(case['id'],row['Evidenza accettazione Joomla'])
   self.assertIn('tests/secdev01-mvc-boundary.py',row['Fonti test parziali'])
   self.check()
- def test_secdev03_software_completed_without_joomla_acceptance(self):
+ def test_secdev03_software_and_joomla_acceptance(self):
   row=next(r for r in self.rows if r['Requisito']=='SECDEV-03')
   units=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']['SECDEV-03']
   self.assertEqual(len(units),4)
   self.assertTrue(all(unit['status']=='implemented' and unit['evidence'] for unit in units))
   self.assertEqual(row['Stato implementazione'],'Completata')
   self.assertTrue(row['Residui implementativi 1.0.0'].startswith('Nessuno'))
-  self.assertEqual(row['Accettazione Joomla'],'Non eseguita')
-  self.assertEqual(row['Criteri completi superati'],'No')
+  self.assertEqual((row['Accettazione Joomla'],row['Criteri completi superati']),('Superata','Sì'))
+  acceptance=self.evidence['full_requirement_acceptance']['SECDEV-03']
+  self.assertEqual(acceptance['scope'],'1.0.0')
+  self.assertEqual(set(acceptance['criteria']),{unit['id'] for unit in units})
+  self.assertTrue((ROOT/acceptance['report']).is_file())
+  cases=json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
+  case=next(c for c in cases if c['id']==acceptance['evidence_case'])
+  self.assertEqual((case['requirement_ids'],case['result'],case['scope']),(['SECDEV-03'],'passed','full'))
+  self.assertEqual(case['build'],acceptance['build'])
+  self.assertIn(case['id'],row['Evidenza accettazione Joomla'])
   self.assertIn('tests/secdev03-implementation-coverage.py',row['Fonti test parziali'])
   self.check()
  def test_mail11_native_acceptance_covers_every_criterion(self):
