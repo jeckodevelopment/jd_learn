@@ -3227,6 +3227,21 @@
         "commit": "ebd26bada0b6928cf32f39e24765a329707c5041",
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51150100391/artifacts/17584599655"
       }
+    },
+    "SCR-13": {
+      "report": "docs/QA_EVIDENCE_2026-12-22_SCR13_FULL.md",
+      "evidence_case": "QA-20261222-SCR13-FULL",
+      "tested_at": "2026-12-22",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.78-dev"
+      }
     }
   },
   "known_gaps": "docs/IMPLEMENTATION_GAPS.md",
