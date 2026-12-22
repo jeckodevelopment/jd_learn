@@ -100,7 +100,11 @@ final class QuestionBankService
         } elseif (!$actor->authorise('core.create', 'com_jlms.question.category.' . $category)) {
             throw new \RuntimeException('COM_JLMS_LEARNING_DENIED', 403);
         }
-        $definition = QuestionDefinition::normalise($input, $this->filter);
+        // Preserve Joomla's editorial HTML filter, then apply the same outgoing-link policy as course content.
+        $definition = QuestionDefinition::normalise(
+            $input,
+            fn (string $html): string => EditorialLinkSafety::secure(($this->filter)($html))
+        );
         return $this->transaction(function () use (
             $identity,
             $id,
