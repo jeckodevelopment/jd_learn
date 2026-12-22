@@ -3952,3 +3952,7 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 ## ACL-DET-01 — Accettazione cumulativa (22 dicembre 2026)
 
 - **Superata nel perimetro 1.0.0**: [verbale AC-49 con prove manuali pregresse e dinieghi diretti su Joomla installata](QA_EVIDENCE_2026-12-22_ACLDET01_DIRECT_SCOPE.md). Non promuove ACL-DET-04 né le funzioni avanzate fuori perimetro.
+
+## SCR-13 — accettazione cumulativa del 22 dicembre 2026
+
+- **Superata nel perimetro 1.0.0**. [Verbale completo](QA_EVIDENCE_2026-12-22_SCR13_FULL.md), prove su Joomla e CI con autorizzazione delegata. Configurazione attestati e nuovi flussi didattici quiz restano in fase 2.
