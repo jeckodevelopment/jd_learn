@@ -521,7 +521,8 @@ foreach (['catid' => $child, 'catalog_access' => 1, 'content_access' => 1] as $f
             'EDGE-14: diagnostics detects the missing ' . $field . ' reference'
         );
     } finally {
-        $db->setQuery('UPDATE #__jlms_courses SET ' . $field . '=' . (int) $original . ' WHERE id=' . $course)->execute();
+        $db->setQuery('UPDATE #__jlms_courses SET ' . $field . '=' . (int) $original
+            . ' WHERE id=' . $course)->execute();
     }
     catExpect(
         $directCategoryCourse(false) && $directCategoryCourse(true) && $categoryChoiceAvailable(),
