@@ -3956,3 +3956,8 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 ## SCR-13 — accettazione cumulativa del 22 dicembre 2026
 
 - **Superata nel perimetro 1.0.0**. [Verbale completo](QA_EVIDENCE_2026-12-22_SCR13_FULL.md), prove su Joomla e CI con autorizzazione delegata. Configurazione attestati e nuovi flussi didattici quiz restano in fase 2.
+
+## EDGE-14 e ACL-DET-02 — accettazione del 22 dicembre 2026
+
+- **EDGE-14 Superata**. [Verbale](QA_EVIDENCE_2026-12-22_EDGE14_FULL.md), riferimenti mancanti e ripristino su Joomla isolato, prove pregresse su provider, attestati e upgrade.
+- **ACL-DET-02 Superata**. [Verbale](QA_EVIDENCE_2026-12-22_ACLDET02_FULL.md), dinieghi diretti all'autore delegato, cifratura e consultazioni. Nessun segreto reale usato.
