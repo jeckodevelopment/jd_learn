@@ -27403,6 +27403,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_LES02_SECDEV03_JINSTANT.md",
       "evidence_note": "AC-112: ricerca frontend 3→1→0→0→3 con apici/SQL-like e wildcard letterali, amministrazione 4→1→0→4; 3 endpoint JSON reali SQL-like con token valido o GET rifiutati 400, una iscrizione 50% e unico quiz 1/1 invariati. Markup HTML attivo inerte rimosso e link protetti in più contesti reali. Docente collegato invia cinque campi di sistema extra: alias/account/lingua/accesso/stato invariati al backend. Gate esistente di sorgente/SQL/HTML/CSV cumulativo; export CSV applicativo fuori 1.0.0, nessun audit assoluto/indipendente."
+    },
+    {
+      "id": "QA-20261222-SIC01-JINSTANT-CROSS-PARENT-FULL",
+      "requirement_ids": [
+        "SIC-01"
+      ],
+      "title": "SIC-01: relazioni corso/iscrizione/asset e controlli funzionali",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_SIC01_CROSS_PARENT.md",
+      "evidence_note": "AC-02: 12/12 richieste su JInstant .81, stessa identità con due iscrizioni; GET/HEAD PDF e MP4 corretti byte-esatti, parent sbagliato 404, GET quiz reale 200 con proprio tentativo, parent errato GET/state POST start/save 404 anche con CSRF del titolare. No-store, nessun asset/risposta protetta nei dinieghi, registri 0%/50%, unico Submitted 1/1 invariati. AC-49 cumulativo ACL-DET-01–04, HTTP-01/03/SECDEV-04; AC-95 LES-02/SECDEV-03 e SIC-02. Pen test, assessment indipendente, SEC-P5 distinti."
     }
   ]
 }

@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 89.74,
+    "manual_acceptance_coverage_percent": 90.17,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 210,
-      "requirements_not_run": 24,
+      "requirements_with_recorded_result": 211,
+      "requirements_not_run": 23,
       "requirements_partial": 21,
-      "requirements_passed": 189,
+      "requirements_passed": 190,
       "requirements_failed": 0,
-      "coverage_percent": 89.74,
-      "fully_accepted_percent": 80.77
+      "coverage_percent": 90.17,
+      "fully_accepted_percent": 81.2
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3398,6 +3398,24 @@
         "criterion_02",
         "criterion_03",
         "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      }
+    },
+    "SIC-01": {
+      "report": "docs/QA_EVIDENCE_2026-12-22_SIC01_CROSS_PARENT.md",
+      "evidence_case": "QA-20261222-SIC01-JINSTANT-CROSS-PARENT-FULL",
+      "tested_at": "2026-12-22",
+      "scope": "1.0.0",
+      "criteria": [
+        "joomla_auth",
+        "request_guards",
+        "object_acl",
+        "all_input_paths"
       ],
       "build": {
         "version": "0.74.81-dev",
