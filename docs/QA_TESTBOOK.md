@@ -3985,3 +3985,7 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## SIC-01 — collaudo funzionale cumulativo 22 dicembre 2026
 
 **Superata** nel perimetro 1.0.0. [Verbale AC-02/49/95](QA_EVIDENCE_2026-12-22_SIC01_CROSS_PARENT.md): 12 richieste reali a oggetti di due corsi dello stesso discente, corretti byte-identici e parent errato rifiutato, stato didattico invariato; cumulativo con ACL-DET-01–04, HTTP-01/03, SECDEV-03/04, LES-02 e SIC-02. Assessment indipendente/penetration test e SEC-P5 non promossi.
+
+## SEC-P1 — riesame e accettazione 23 dicembre 2026
+
+**Superata** per threat model e finding tracciati, cumulativamente. [Verbale su package .81 e Joomla ospitata](QA_EVIDENCE_2026-12-23_SEC_P1_JINSTANT.md): inventario corrente, riscontri diretti su credenziale Stream sintetica write-only/rimozione, roster, consenso, replay, video transport senza credito e banca domande. I gate SEC-P2–SEC-P5, SECDEV-05/06/07 e assessment indipendente non sono promossi. Nessuna modifica runtime o CI.
