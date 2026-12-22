@@ -295,6 +295,16 @@ try:
         f'programme={programme_action}, rules={rules_action}, readonly={readonly}, restricted_copy={restricted_copy}')
  limited_form=next(x for x in Page(limited).forms if 'boxchecked' in x['fields']);limited_token=next(k for k in limited_form['fields'] if re.fullmatch('[a-f0-9]{32}',k))
  request(path,{'task':'courses.programme',limited_token:'1','cid[]':str(f['courses']['Alpha'])},expected=403)
+ # ACL-DET-02: even a valid session token cannot let an author
+ # replace or remove the provider credential. No real token is used.
+ credential_path='/administrator/index.php?option=com_jlms&task=cloudflarecredential.'
+ for task in ('replace','remove'):
+  _,denied=request(credential_path+task,expected=403)
+  expect('CI_SYNTHETIC_TOKEN' not in denied,'Credential GET never exposes submitted data')
+  _,denied=request('/administrator/index.php?option=com_jlms',
+                   {'task':'cloudflarecredential.'+task,limited_token:'1',
+                    'cloudflare_api_token':'CI_SYNTHETIC_TOKEN'},expected=403)
+  expect('CI_SYNTHETIC_TOKEN' not in denied,'Delegated credential mutation is denied without disclosure')
  # SCR-13 / #2052: delegated preview must follow actual native lesson links.
  # The fixture grants materials.manage only on Bravo, never on Alpha.
  bravo_preview='/administrator/index.php?'+urlencode({
