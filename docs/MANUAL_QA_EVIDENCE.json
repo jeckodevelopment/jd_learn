@@ -27295,6 +27295,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_CORE20_JINSTANT_ADMIN_TOOLS.md",
       "evidence_note": "CORE-20 cumulativo AC-53/74/126/127/132: JInstant 6.2.2 .81, due corsi e programma con testo/MP4/materiale reali, pubblicazione amministratore, Manager credenziali/Options esclusi. POST transizione nativa modificata via CSRF Manager negato, corso immutato; export Joomla selettivo/integrale 403. Question bank: Clear combinato ricerca/categoria/stato/lingua ripristina i campi e risultati, id:1 e Clear via tastiera, sort ID 1-2-3/3-2-1, Duplicate/Trash/Restore copia #3 lascia #1/#2 v1 invariati; ricollaudi #2164/#2079. Evidenza cumulativa con SCR-13, prove native lista/toolbar/pagine/deleghe, senza JS e batch scope; fase 2 esclusa."
+    },
+    {
+      "id": "QA-20261222-JOO02-MATRIX",
+      "requirement_ids": [
+        "JOO-02"
+      ],
+      "title": "Template Joomla e matrice responsive Chromium",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2246,
+        "commit": "f0305ebf575d4bf4c8605b21d43d016549d90427",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51181706410/artifacts/17598823050"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_JOO02_MATRIX.md",
+      "evidence_note": "30 combinazioni Chromium su cinque viste, due template e tre viewport. Restano le prove manuali FE-12 di zoom reale e lettore di schermo."
     }
   ]
 }
