@@ -3969,3 +3969,7 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 - **CORE-20 superata la porzione 1.0.0**: [verbale Joomla reale AC-53/74/126/127/132](QA_EVIDENCE_2026-12-22_CORE20_JINSTANT_ADMIN_TOOLS.md), ricerca e Clear, ordinamento ID, copia/cestino/ripristino della banca domande e dinieghi server-side.
 
 La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a sicurezza indipendente o fase 2.
+
+## JOO-02 — Matrice del 22 dicembre 2026
+
+[30 combinazioni Chromium superate](QA_EVIDENCE_2026-12-22_JOO02_MATRIX.md). Accettazione ancora parziale per i gate manuali FE-12.
