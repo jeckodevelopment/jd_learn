@@ -717,6 +717,16 @@ $historyFixture = json_decode(
     64,
     JSON_THROW_ON_ERROR
 );
+// Grant preview only on the synthetic Bravo asset, after the other ACL checks.
+$bravoRules['jlms.materials.manage'][(string) $editorFixture['group']] = true;
+$bravoAsset->rules = json_encode($bravoRules, JSON_THROW_ON_ERROR);
+listExpect($bravoAsset->store(), 'Grant preview only on the synthetic Bravo course');
+$bravoAuthor->clearAccessRights();
+listExpect(
+    $bravoAuthor->authorise('jlms.materials.manage', $bravoAssetName)
+        && !$bravoAuthor->authorise('jlms.materials.manage', 'com_jlms.course.' . $ids['Alpha']),
+    'Delegated preview permission is scoped to Bravo'
+);
 $rows = $db->setQuery('SELECT id,state,current_version_id,revision FROM #__jlms_courses WHERE id IN ('
     . implode(',', $ids) . ') ORDER BY id')->loadAssocList();
 file_put_contents(dirname($root) . '/courses-ui-fixture.json', json_encode(['courses' => $ids,'versions'
