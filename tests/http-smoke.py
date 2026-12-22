@@ -617,7 +617,8 @@ try:
   # to the list with its explicit denial; direct custom controllers return 403.
   if status!=403:
    plain=unescape(re.sub(r'<[^>]+>',' ',body))
-   if label!='save' or not re.search(r'edit\s+is\s+not\s+permitted|not\s+authori[sz]ed\s+to\s+edit|not\s+permitted\s+to\s+edit',plain,re.I):
+   # Joomla 6.2.1 FormController::save uses JLIB_APPLICATION_ERROR_SAVE_NOT_PERMITTED.
+   if label!='save' or not re.search(r'\bSave not permitted\.',plain,re.I):
     raise RuntimeError('AC-49: expected authorization denial for '+label+', HTTP '+str(status))
   if acl49_snapshot()!=before_acl49:
    raise RuntimeError('AC-49: denied '+label+' changed course or version state')
@@ -630,7 +631,10 @@ try:
      {active_token:'1','cid[]':str(denied_id)})
  target_fields={k:v for k,v in target_form['fields'].items() if not re.fullmatch(r'[a-f0-9]{32}',k)}
  target_fields.update({'task':'course.apply','jform[id]':str(denied_id),'jform[title]':'ACL-DET-01 denied write fixture',active_token:'1'})
- acl49_statuses['direct_save']=denied_http('save',urljoin(admin_target_url,target_form['action']),target_fields)
+ target_save_url=urljoin(admin_target_url,target_form['action'])
+ if parse_qs(urlparse(target_save_url).query).get('id')!=[str(denied_id)]:
+  raise RuntimeError('AC-49: native target form does not address the denied course')
+ acl49_statuses['direct_save']=denied_http('save',target_save_url,target_fields)
  print(json.dumps({'qa_case':'AC-49-cross-course-direct-actions','status':'passed','http_statuses':acl49_statuses,
    'allowed_course':allowed_id,'denied_course':denied_id,'snapshot_sha256_before':before_acl49,
    'snapshot_sha256_after':acl49_snapshot(),'scope':'native disposable Joomla HTTP; no automatic acceptance'}))
