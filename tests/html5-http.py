@@ -177,6 +177,11 @@ try:
   headers={'Range':'bytes=0-63'},expected=206)
  expect(preview_bytes==movie[:64] and 'no-store' in preview_stream_headers['Cache-Control'],
   'administrator-only editorial video preview streams protected bytes without a frontend login')
+ _,preview_head,preview_head_headers=request(admin,preview_stream_url,method='HEAD')
+ expect(preview_head==b'' and int(preview_head_headers['Content-Length'])==len(movie)
+  and 'no-store' in preview_head_headers.get('Cache-Control',''),'AC-61 authorized admin preview HEAD is bodyless and private')
+ _,preview_full,preview_get_headers=request(admin,preview_stream_url)
+ expect(preview_full==movie and 'no-store' in preview_get_headers.get('Cache-Control',''),'AC-61 authorized admin preview GET is exact and private')
  expect(preview_track['cues'][0]['text']=='Edited caption' and 'no-store' in preview_headers['Cache-Control'],'authorized editorial preview delivers private caption cues')
 
  # Mandatory unavailable scanning must block publication; a later clean scan can promote the same immutable file.
@@ -245,6 +250,11 @@ try:
  login(other,'cilearnerother')
  request(other,media,expected=404)
  request(other,poster_url,expected=404)
+ for actor,http_client,expected_status in [('guest',guest,401),('foreign learner',other,404)]:
+  for method,extra in [('HEAD',{}),('GET',{'Range':'bytes=0-31'})]:
+   _,denied,deny_headers=request(http_client,media,method=method,headers=extra,expected=expected_status)
+   expect((denied==b'' if method=='HEAD' else denied!=movie[:32]) and
+    deny_headers.get('Content-Range') is None,'AC-61 '+actor+' private video HEAD/Range fails closed')
  _,body,headers=request(student,media,headers={'Range':'bytes=0-31'},expected=206)
  expect(body==movie[:32] and headers['Content-Range']=='bytes 0-31/'+str(len(movie)),'bounded PHP delivery supports exact single ranges')
  expect(headers['Content-Type']=='video/mp4'and headers['Content-Disposition'].startswith('inline')and 'no-store'in headers['Cache-Control'],'protected inline headers')
@@ -273,8 +283,16 @@ try:
  subprocess.run(['php',str(Path(__file__).with_name('joomla-learning.php')),str(root),'revoke',str(fixture['http_user_id']),str(fixture['group_id'])],check=True,capture_output=True)
  request(student,protected,headers={'Range':'bytes=64-95'},expected=403)
  request(student,poster_url,expected=403)
+ for method in ('GET','HEAD'):
+  _,denied,deny_headers=request(student,protected,method=method,expected=403)
+  expect((denied==b'' if method=='HEAD' else denied!=movie) and
+    deny_headers.get('Content-Range') is None,'AC-61 revoked owner loses GET and HEAD')
  subprocess.run(['php',str(Path(__file__).with_name('joomla-learning.php')),str(root),'grant',str(fixture['http_user_id']),str(fixture['group_id'])],check=True,capture_output=True)
  _,body,_=request(student,protected,headers={'Range':'bytes=64-95'},expected=206);expect(body==movie[64:96],'restored entitlement resumes with the same browser session')
+ print(json.dumps({'qa_case':'AC-61-video-role-matrix','status':'passed',
+      'roles':['administrator preview','owner','foreign learner','guest','revoked owner'],
+      'methods':['GET','HEAD','Range'],'asset_sha256':hashlib.sha256(movie).hexdigest(),
+      'scope':'native disposable Joomla protected MP4 endpoints; no automatic acceptance'}))
  # Loading and ranges do not award progress. Ordered, wall-time-bounded samples still govern completion.
  payload=fields|{'session_id':grant['session_id'],'source_revision':grant['source_revision'],'sequence':1,'duration_ms':10000,
  'events_json':json.dumps([{'id':1,'type':'ended','position_ms':10000,'client_ms':0,'rate_milli':1000,'playing':False}])}
