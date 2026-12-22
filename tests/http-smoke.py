@@ -696,10 +696,12 @@ try:
  def acl53_form(html,task):
   return next(f for f in Page(html).forms if 'cloudflarecredential.'+task in unescape(f['action']))
  def acl53_submit(client,page_url,form,extra):
-  fields=dict(form['fields']);fields.update(extra)
+  fields=dict(form['fields'])
+  fields.update(extra)
   with client.open(urljoin(page_url,unescape(form['action'])),data=urlencode(fields).encode(),timeout=20) as response:
    body=response.read().decode('utf-8')
-   acl53_no_secret(body);acl53_no_secret(response.geturl())
+   acl53_no_secret(body)
+   acl53_no_secret(response.geturl())
    if 'no-store' not in response.headers.get('Cache-Control','').lower():
     raise RuntimeError('AC-53: credential operation lacks no-store')
    return response.geturl(),body
@@ -725,7 +727,8 @@ try:
   acl53_checks.append('author can consult normal editor but not credential forms')
   for action in ('replace','remove'):
    params={active_token:'1'}
-   if action=='replace':params['cloudflare_api_token']=fixture_tokens[2]
+   if action=='replace':
+    params['cloudflare_api_token']=fixture_tokens[2]
    req=Request(urljoin(base,'/administrator/index.php?option=com_jlms&task=cloudflarecredential.'+action),
        data=urlencode(params).encode())
    try:
@@ -733,9 +736,11 @@ try:
      acl53_no_secret(response.read().decode('utf-8',errors='replace'))
     raise RuntimeError('AC-53: restricted author credential action did not return 403')
    except HTTPError as error:
-    if error.code!=403:raise
+    if error.code!=403:
+     raise
     acl53_no_secret(error.read().decode('utf-8',errors='replace'))
-   if acl53_db('snapshot')!=first:raise RuntimeError('AC-53: author changed credential')
+   if acl53_db('snapshot')!=first:
+    raise RuntimeError('AC-53: author changed credential')
    acl53_checks.append('delegated credential '+action+' denied 403 with unchanged state')
   replace_form=acl53_form(admin_diag_html,'replace')
   admin_diag_url,admin_diag_html=acl53_submit(http,admin_diag_url,replace_form,{'cloudflare_api_token':'invalid token'})
