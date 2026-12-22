@@ -5,15 +5,7 @@
     "percent": 100.0,
     "development_evidence_floor_percent": 100.0,
     "manual_acceptance_coverage_percent": 87.61,
-    "manual_acceptance": {
-      "requirements_with_recorded_result": 205,
-      "requirements_not_run": 29,
-      "requirements_partial": 25,
-      "requirements_passed": 180,
-      "requirements_failed": 0,
-      "coverage_percent": 87.61,
-      "fully_accepted_percent": 76.92
-    },
+    "manual_acceptance": {"requirements_with_recorded_result":205,"requirements_not_run":29,"requirements_partial":23,"requirements_passed":182,"requirements_failed":0,"coverage_percent":87.61,"fully_accepted_percent":77.78},
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
     "software_implemented_criteria": 811,
@@ -3241,6 +3233,44 @@
       ],
       "build": {
         "version": "0.74.78-dev"
+      }
+    },
+    "EDGE-14": {
+      "report": "docs/QA_EVIDENCE_2026-12-22_EDGE14_FULL.md",
+      "evidence_case": "QA-20261222-EDGE14-FULL",
+      "tested_at": "2026-12-22",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05",
+        "criterion_06"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51169387596/artifacts/17596001088",
+        "pr": 2243,
+        "commit": "4c2e8afe5766236cd3088027926f722fc5b976d8"
+      }
+    },
+    "ACL-DET-02": {
+      "report": "docs/QA_EVIDENCE_2026-12-22_ACLDET02_FULL.md",
+      "evidence_case": "QA-20261222-ACLDET02-FULL",
+      "tested_at": "2026-12-22",
+      "scope": "1.0.0",
+      "criteria": [
+        "admin_gate",
+        "provider_credentials",
+        "masked_secrets",
+        "secret_lifecycle"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51169387596/artifacts/17596001088",
+        "pr": 2243,
+        "commit": "4c2e8afe5766236cd3088027926f722fc5b976d8"
       }
     }
   },
