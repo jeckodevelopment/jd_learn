@@ -240,6 +240,55 @@ def browser_probe(root, url):
         print(json.dumps({"joo02_browser_viewport": width, "status": "passed"}))
 
 
+
+def browser_route_matrix(root, url, root_id, template):
+    """Measure the installed layout in actual browsing contexts at three widths."""
+    browser = shutil.which("chromium")
+    if not browser:
+        raise RuntimeError("JOO-02 browser requested but Chromium unavailable")
+    frames = "".join(
+        '<iframe style="border:0" width="' + str(width) + '" height="850" '
+        'data-width="' + str(width) + '" data-root="' + escape(root_id, quote=True) +
+        '" onload="check(this)" src="' + escape(url, quote=True) + '"></iframe>'
+        for width in (320, 768, 1280)
+    )
+    script = """<script>
+    function check(frame) {
+        try {
+            const doc = frame.contentDocument;
+            const view = doc.getElementById(frame.dataset.root);
+            const width = Number(frame.dataset.width);
+            const ok = frame.contentWindow.innerWidth === width && view
+                && view.getBoundingClientRect().width > 0
+                && view.scrollWidth <= view.clientWidth + 2
+                && doc.documentElement.scrollWidth <= doc.documentElement.clientWidth + 2;
+            frame.dataset.result = ok ? 'pass' : 'fail';
+        } catch (error) {
+            frame.dataset.result = 'error';
+        }
+    }
+    </script>"""
+    with tempfile.TemporaryDirectory() as profile:
+        with tempfile.NamedTemporaryFile(
+            dir=root, suffix=".html", prefix="joo02-matrix-", mode="w", encoding="utf-8"
+        ) as wrapper:
+            wrapper.write('<!doctype html><meta charset="utf-8">' + script + frames)
+            wrapper.flush()
+            wrapper_url = urljoin(url, "/" + Path(wrapper.name).name)
+            result = subprocess.run(
+                [browser, "--headless", "--no-sandbox", "--disable-dev-shm-usage",
+                 "--disable-background-networking", "--no-first-run",
+                 "--user-data-dir=" + profile, "--virtual-time-budget=6000",
+                 "--dump-dom", wrapper_url],
+                check=True, capture_output=True, text=True, timeout=60,
+            )
+    passed = result.stdout.count('data-result="pass"')
+    if passed != 3:
+        raise RuntimeError(f"JOO-02 {template}/{root_id}: {passed}/3 responsive viewports passed")
+    print(json.dumps({"joo02_template": template, "view": root_id,
+                      "viewports": [320, 768, 1280], "status": "passed"}))
+
+
 def run(root, get, course_url):
     if os.environ.get("JLMS_TEST_DISPOSABLE") != "1":
         raise RuntimeError("Disposable Joomla site required")
@@ -257,8 +306,11 @@ def run(root, get, course_url):
                 if alternate:
                     style("select")
                 for path, root_id in routes:
-                    _, html = get(path)
+                    page_url, html = get(path)
                     verify(html, root_id, alternate)
+                    if os.environ.get("JLMS_JOO02_BROWSER") == "1":
+                        browser_route_matrix(root, page_url, root_id,
+                                             TEMPLATE if alternate else "cassiopeia")
                     checks += 1
                 template = TEMPLATE if alternate else "cassiopeia"
                 if os.environ.get("JLMS_JOO02_BROWSER") == "1":
