@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 205,
       "requirements_not_run": 29,
-      "requirements_partial": 23,
-      "requirements_passed": 182,
+      "requirements_partial": 22,
+      "requirements_passed": 183,
       "requirements_failed": 0,
       "coverage_percent": 87.61,
-      "fully_accepted_percent": 77.78
+      "fully_accepted_percent": 78.21
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3271,6 +3271,22 @@
         "direct_url",
         "query_resources",
         "cross_role"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      }
+    },
+    "CORE-20": {
+      "report": "docs/QA_EVIDENCE_2026-12-22_CORE20_JINSTANT_ADMIN_TOOLS.md",
+      "evidence_case": "QA-20261222-CORE20-JINSTANT-ADMIN-TOOLS-FULL",
+      "tested_at": "2026-12-22",
+      "scope": "1.0.0",
+      "criteria": [
+        "course_ui",
+        "native_completeness"
       ],
       "build": {
         "version": "0.74.81-dev",

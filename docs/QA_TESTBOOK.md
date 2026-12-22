@@ -3964,3 +3964,7 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 ## ACL-DET-04 — Accettazione cumulativa su Joomla JInstant (22 dicembre 2026)
 
 - **Superata nel perimetro 1.0.0**: [verbale AC-49/61 con matrice positiva e negativa per GET, HEAD, Range, revoca e ripristino](QA_EVIDENCE_2026-12-22_ACLDET04_JINSTANT_RESOURCES.md). Riconcilia i riscontri storici sui permessi, query ed export; non attribuisce accettazione a sicurezza indipendente o fase 2.
+
+## CORE-20 — Accettazione cumulativa degli strumenti amministrativi (22 dicembre 2026)
+
+- **Superata la porzione 1.0.0**: [verbale Joomla reale AC-53/74/126/127/132](QA_EVIDENCE_2026-12-22_CORE20_JINSTANT_ADMIN_TOOLS.md), ricerca e Clear, ordinamento ID, copia/cestino/ripristino della banca domande, dinieghi server-side, con riscontri pregressi e SCR-13. Le funzionalità differite restano fuori perimetro.

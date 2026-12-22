@@ -27241,6 +27241,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_ACLDET04_JINSTANT_RESOURCES.md",
       "evidence_note": "AC-49/61 cumulativi: clone JInstant 6.2.2 .81, 48 richieste native GET/HEAD/Range sui PDF/MP4 privati. Titolare 200/200/206 byte-esatto; altro Registered 404, guest 401, sospeso 403 e riattivato 200/200/206 nella stessa sessione; Super User backend 200/200/206, Manager senza Manage materials 403. No-store, nessun range/byte privato nei dinieghi, iscrizione e 0/2 invariati. Riconciliazione con ACL-DET-01/02, REP-02, audit grant, export selettivo, CORE-08/PRI-02, CERT-05/06 ed ereditarietà Edit Own; nessun nuovo test CI."
+    },
+    {
+      "id": "QA-20261222-CORE20-JINSTANT-ADMIN-TOOLS-FULL",
+      "requirement_ids": [
+        "CORE-20"
+      ],
+      "title": "CORE-20: interfaccia amministrativa, Search Tools e autorizzazione server-side",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_CORE20_JINSTANT_ADMIN_TOOLS.md",
+      "evidence_note": "CORE-20 cumulativo AC-53/74/126/127/132: JInstant 6.2.2 .81, due corsi e programma con testo/MP4/materiale reali, pubblicazione amministratore, Manager credenziali/Options esclusi. POST transizione nativa modificata via CSRF Manager negato, corso immutato; export Joomla selettivo/integrale 403. Question bank: Clear combinato ricerca/categoria/stato/lingua ripristina i campi e risultati, id:1 e Clear via tastiera, sort ID 1-2-3/3-2-1, Duplicate/Trash/Restore copia #3 lascia #1/#2 v1 invariati; ricollaudi #2164/#2079. Evidenza cumulativa con SCR-13, prove native lista/toolbar/pagine/deleghe, senza JS e batch scope; fase 2 esclusa."
     }
   ]
 }
