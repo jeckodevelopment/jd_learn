@@ -43,3 +43,7 @@ La lettura GET di `quiz.state` non modifica voti, progressi o attestati. Alla sc
 ## Collaudo reale del 22 dicembre 2026
 
 [Verbale AC-104 / AC-113](QA_EVIDENCE_2026-12-22_HTTP_AC104_JINSTANT.md): i 127 task della .81 sono stati verificati sul clone Joomla ospitato con 255/255 dinieghi metodo/CSRF/dispatch, 6/6 guardie History, 94/94 ACL backend revocata con token valido; confermate protezione degli oggetti, risposte no-store e lettura quiz senza mutazioni. HTTP-01 e HTTP-03 accettati cumulativamente, insieme a SECDEV-04; HTTP-06/AC-93 e gate indipendenti restano separati. Nessun incremento CI.
+
+## Accettazione HTTP-06 del 23 dicembre 2026
+
+**Superata** nel perimetro 1.0.0: [verbale dei 29 casi](QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md) e [registro HTTP06](HTTP_06_EDGE_ACCEPTANCE_1.0.0.json) aggiornato con esiti e riferimenti manuali cumulativi. Il clone Joomla .81 conferma inoltre replay, rifiuto limiti, scadenza reale edizione e riattivazione senza proroga, filtri/ruoli e 22 guide installate. Nessuna estensione al gate di rilascio AC-93 generale, a SEC-P5 e ai casi Phase 2 differiti.
