@@ -27205,6 +27205,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_SCR13_FULL.md",
       "evidence_note": "AC-53/86/119–121/126–127/129–134 cumulativi. Atum 6.2.2: salvataggio, validazione, conflitto, navigazione con conferma, copia, spostamento, ordine e storia; precedenti prove native docenti, banca, campi, traduzioni e sidebar. Anteprima delegata consentita e negata verificata su Joomla isolato in CI #2240, run 51159647789."
+    },
+    {
+      "id": "QA-20261222-ACLDET02-JINSTANT-CREDENTIALS-FULL",
+      "requirement_ids": [
+        "ACL-DET-02"
+      ],
+      "title": "ACL-DET-02: credenziale Stream write-only e separazione dell’autore su Joomla reale",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_ACLDET02_JINSTANT_CREDENTIALS.md",
+      "evidence_note": "AC-53, clone JInstant Joomla 6.2.2: installazione ZIP verificato; Super User crea, rifiuta input non valido, sostituisce e rimuove token sintetici. Manager autorizzato al backend ma non a configurazione/ACL salva e riapre lezione Stream senza credenziali; Options HTTP 403, form credenziale assente. Due POST diretti replace/remove con CSRF della sessione Manager HTTP 403 e no-store; stato stored conservato, valori assenti nelle risposte HTML, anteprima/diagnostica e righe del registro azioni. GET Super User 405 e POST senza CSRF 403. Credenziale di prova rimossa. Evidenze pregresse completano revoca accesso e riferimenti ambientali; nessuna riproduzione o credenziale reale attestata."
+    },
+    {
+      "id": "QA-20261222-ACLDET04-JINSTANT-RESOURCE-MATRIX-FULL",
+      "requirement_ids": [
+        "ACL-DET-04"
+      ],
+      "title": "ACL-DET-04: matrice risorse private, ruoli e revoca su Joomla reale",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_ACLDET04_JINSTANT_RESOURCES.md",
+      "evidence_note": "AC-49/61 cumulativi: clone JInstant 6.2.2 .81, 48 richieste native GET/HEAD/Range sui PDF/MP4 privati. Titolare 200/200/206 byte-esatto; altro Registered 404, guest 401, sospeso 403 e riattivato 200/200/206 nella stessa sessione; Super User backend 200/200/206, Manager senza Manage materials 403. No-store, nessun range/byte privato nei dinieghi, iscrizione e 0/2 invariati. Riconciliazione con ACL-DET-01/02, REP-02, audit grant, export selettivo, CORE-08/PRI-02, CERT-05/06 ed ereditarietà Edit Own; nessun nuovo test CI."
     }
   ]
 }

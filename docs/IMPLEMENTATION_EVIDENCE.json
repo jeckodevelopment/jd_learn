@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 205,
       "requirements_not_run": 29,
-      "requirements_partial": 25,
-      "requirements_passed": 180,
+      "requirements_partial": 23,
+      "requirements_passed": 182,
       "requirements_failed": 0,
       "coverage_percent": 87.61,
-      "fully_accepted_percent": 76.92
+      "fully_accepted_percent": 77.78
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3241,6 +3241,42 @@
       ],
       "build": {
         "version": "0.74.78-dev"
+      }
+    },
+    "ACL-DET-02": {
+      "report": "docs/QA_EVIDENCE_2026-12-22_ACLDET02_JINSTANT_CREDENTIALS.md",
+      "evidence_case": "QA-20261222-ACLDET02-JINSTANT-CREDENTIALS-FULL",
+      "tested_at": "2026-12-22",
+      "scope": "1.0.0",
+      "criteria": [
+        "admin_gate",
+        "provider_credentials",
+        "masked_secrets",
+        "secret_lifecycle"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      }
+    },
+    "ACL-DET-04": {
+      "report": "docs/QA_EVIDENCE_2026-12-22_ACLDET04_JINSTANT_RESOURCES.md",
+      "evidence_case": "QA-20261222-ACLDET04-JINSTANT-RESOURCE-MATRIX-FULL",
+      "tested_at": "2026-12-22",
+      "scope": "1.0.0",
+      "criteria": [
+        "permission_matrix",
+        "direct_url",
+        "query_resources",
+        "cross_role"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
       }
     }
   },

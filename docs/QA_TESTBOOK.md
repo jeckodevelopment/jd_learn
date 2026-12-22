@@ -3956,3 +3956,11 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 ## SCR-13 — accettazione cumulativa del 22 dicembre 2026
 
 - **Superata nel perimetro 1.0.0**. [Verbale completo](QA_EVIDENCE_2026-12-22_SCR13_FULL.md), prove su Joomla e CI con autorizzazione delegata. Configurazione attestati e nuovi flussi didattici quiz restano in fase 2.
+
+## ACL-DET-02 — Accettazione su Joomla JInstant (22 dicembre 2026)
+
+- **Superata nel perimetro 1.0.0**: [verbale AC-53 sui ruoli, ciclo reale del token sintetico e dinieghi server-side](QA_EVIDENCE_2026-12-22_ACLDET02_JINSTANT_CREDENTIALS.md). Non promuove gli altri requisiti di AC-53 o il playback Cloudflare.
+
+## ACL-DET-04 — Accettazione cumulativa su Joomla JInstant (22 dicembre 2026)
+
+- **Superata nel perimetro 1.0.0**: [verbale AC-49/61 con matrice positiva e negativa per GET, HEAD, Range, revoca e ripristino](QA_EVIDENCE_2026-12-22_ACLDET04_JINSTANT_RESOURCES.md). Riconcilia i riscontri storici sui permessi, query ed export; non attribuisce accettazione a sicurezza indipendente o fase 2.
