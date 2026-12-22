@@ -484,6 +484,21 @@ class Reconciliation(unittest.TestCase):
   self.assertEqual((case['requirement_ids'],case['result'],case['scope']),(['MAIL-11'],'passed','full'))
   self.assertTrue((ROOT/acceptance['report']).is_file())
   self.check()
+ def test_edge14_acl_det02_full_evidence(self):
+  inventory=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']
+  register=json.loads((ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']
+  for requirement,case_id in [('EDGE-14','QA-20261222-EDGE14-FULL'),
+                              ('ACL-DET-02','QA-20261222-ACLDET02-FULL')]:
+   with self.subTest(requirement=requirement):
+    row=next(r for r in self.rows if r['Requisito']==requirement)
+    acceptance=self.evidence['full_requirement_acceptance'][requirement]
+    case=next(c for c in register if c['id']==case_id)
+    self.assertEqual((row['Criteri completi superati'],row['Accettazione Joomla']),('Sì','Superata'))
+    self.assertIn(case_id,row['Evidenza accettazione Joomla'])
+    self.assertEqual(acceptance['evidence_case'],case_id)
+    self.assertEqual(set(acceptance['criteria']),{u['id'] for u in inventory[requirement]})
+    self.assertEqual((case['requirement_ids'],case['scope'],case['result']),([requirement],'full','passed'))
+    self.assertTrue((ROOT/acceptance['report']).is_file())
  def test_green_ci_does_not_grant_acceptance(self):
   row=next(r for r in self.rows if r['Verifica automatica']=='Superata'
            and r['Accettazione Joomla']=='Parziale'
