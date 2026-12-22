@@ -295,6 +295,27 @@ try:
         f'programme={programme_action}, rules={rules_action}, readonly={readonly}, restricted_copy={restricted_copy}')
  limited_form=next(x for x in Page(limited).forms if 'boxchecked' in x['fields']);limited_token=next(k for k in limited_form['fields'] if re.fullmatch('[a-f0-9]{32}',k))
  request(path,{'task':'courses.programme',limited_token:'1','cid[]':str(f['courses']['Alpha'])},expected=403)
+ # SCR-13 / #2052: delegated preview must follow actual native lesson links.
+ # The fixture grants materials.manage only on Bravo, never on Alpha.
+ bravo_preview='/administrator/index.php?'+urlencode({
+     'option':'com_jlms','view':'coursepreview','id':f['courses']['Bravo'],
+     'version_id':f['versions']['Bravo']})
+ preview_url,preview_html=request(bravo_preview)
+ expect('id="jlms-course-preview"' in preview_html and 'List UI module' in preview_html,
+        'Delegated editor opens the authorized programme preview')
+ lesson_link=next((x for x in Page(preview_html).links
+                   if 'lesson_id' in parse_qs(urlparse(x).query)),None)
+ expect(lesson_link is not None,'Delegated editor receives an authorized lesson preview link')
+ _,lesson_html=request(urljoin(preview_url,lesson_link))
+ expect('id="jlms-course-preview-lesson"' in lesson_html
+        and 'LIST_UI_PRIVATE_LESSON_BODY' in lesson_html,
+        'Delegated lesson preview renders the scoped text without a 403')
+ alpha_preview='/administrator/index.php?'+urlencode({
+     'option':'com_jlms','view':'coursepreview','id':f['courses']['Alpha'],
+     'version_id':f['versions']['Alpha']})
+ _,denied_html=request(alpha_preview,expected=403)
+ expect('LIST_UI_PRIVATE_LESSON_BODY' not in denied_html,
+        'Delegated editor cannot preview the other course')
  print(json.dumps({'courses_ui_http_checks':checks,'status':'passed'}))
 except Exception:
  log.flush();log.seek(0);print(log.read()[-8000:],file=sys.stderr);raise
