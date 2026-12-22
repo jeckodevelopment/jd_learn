@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 90.17,
+    "manual_acceptance_coverage_percent": 90.6,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 211,
-      "requirements_not_run": 23,
+      "requirements_with_recorded_result": 212,
+      "requirements_not_run": 22,
       "requirements_partial": 21,
-      "requirements_passed": 190,
+      "requirements_passed": 191,
       "requirements_failed": 0,
-      "coverage_percent": 90.17,
-      "fully_accepted_percent": 81.2
+      "coverage_percent": 90.6,
+      "fully_accepted_percent": 81.62
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3416,6 +3416,22 @@
         "request_guards",
         "object_acl",
         "all_input_paths"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      }
+    },
+    "SEC-P1": {
+      "report": "docs/QA_EVIDENCE_2026-12-23_SEC_P1_JINSTANT.md",
+      "evidence_case": "QA-20261223-SEC-P1-JINSTANT-REVIEW-FULL",
+      "tested_at": "2026-12-23",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02"
       ],
       "build": {
         "version": "0.74.81-dev",
