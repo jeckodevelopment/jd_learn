@@ -456,7 +456,7 @@ jobs:
           JLMS_PLAYWRIGHT_MODULE: ${{ github.workspace }}/.runtime/core20-browser/node_modules/playwright/index.mjs
         run: |
           apt-get install -y --no-install-recommends npm
-          npm install --prefix .runtime/core20-browser --no-save playwright@1.64.1
+          npm install --prefix .runtime/core20-browser --no-save playwright@1.55.1
           node tests/core20-browser.mjs .runtime/joomla
       - name: Native custom course fields in model and administrator editor
         run: |
