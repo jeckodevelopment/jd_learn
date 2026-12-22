@@ -80,7 +80,18 @@ $checks = 0;
 $fixturePath = dirname($root) . '/courses-ui-fixture.json';
 if (($argv[2] ?? '') === 'retained') {
     $f = json_decode(file_get_contents($fixturePath), true, 32, JSON_THROW_ON_ERROR);
-    $rows = $db->setQuery('SELECT id,state,current_version_id,revision FROM #__jlms_courses WHERE id IN ('
+    // A delegated preview requires the explicit materials permission on this course.
+// Keep the grant confined to the synthetic Bravo asset, after the other ACL checks.
+$bravoRules['jlms.materials.manage'][(string) $editorFixture['group']] = true;
+$bravoAsset->rules = json_encode($bravoRules, JSON_THROW_ON_ERROR);
+listExpect($bravoAsset->store(), 'Grant preview only on the synthetic Bravo course');
+$bravoAuthor->clearAccessRights();
+listExpect(
+    $bravoAuthor->authorise('jlms.materials.manage', $bravoAssetName)
+        && !$bravoAuthor->authorise('jlms.materials.manage', 'com_jlms.course.' . $ids['Alpha']),
+    'Delegated preview permission is scoped to Bravo'
+);
+$rows = $db->setQuery('SELECT id,state,current_version_id,revision FROM #__jlms_courses WHERE id IN ('
         . implode(',', array_map('intval', $f['courses'])) . ') ORDER BY id')->loadAssocList();
     listExpect($rows === $f['rows'], ('List and editor navigation preserve course state, version and '
         . 'revision after upgrade'));
