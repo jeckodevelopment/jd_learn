@@ -21,7 +21,12 @@
         "enrollment.start",
         "405"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Verbale HTTP-01/03 .81: 255/255, inclusi start/request/lesson.complete/begin, video playback/save/renew/close e task non riconosciuti."
+      }
     },
     {
       "id": "HTTP06-02",
@@ -40,7 +45,12 @@
         "enrollment.request",
         "405"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Verbale HTTP-01/03 .81: 255/255, inclusi start/request/lesson.complete/begin, video playback/save/renew/close e task non riconosciuti."
+      }
     },
     {
       "id": "HTTP06-03",
@@ -59,7 +69,12 @@
         "lesson.complete",
         "405"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Verbale HTTP-01/03 .81: 255/255, inclusi start/request/lesson.complete/begin, video playback/save/renew/close e task non riconosciuti."
+      }
     },
     {
       "id": "HTTP06-04",
@@ -78,7 +93,12 @@
         "lesson.begin",
         "405"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Verbale HTTP-01/03 .81: 255/255, inclusi start/request/lesson.complete/begin, video playback/save/renew/close e task non riconosciuti."
+      }
     },
     {
       "id": "HTTP06-05",
@@ -98,7 +118,12 @@
         "lesson.complete",
         "403"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Verbale HTTP-01/03 .81: 255/255, inclusi start/request/lesson.complete/begin, video playback/save/renew/close e task non riconosciuti."
+      }
     },
     {
       "id": "HTTP06-06",
@@ -117,7 +142,12 @@
         "lesson.begin",
         "403"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Verbale HTTP-01/03 .81: 255/255, inclusi start/request/lesson.complete/begin, video playback/save/renew/close e task non riconosciuti."
+      }
     },
     {
       "id": "HTTP06-07",
@@ -134,7 +164,12 @@
       "assertions": [
         "404"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Verbale HTTP-01/03 .81: 255/255, inclusi start/request/lesson.complete/begin, video playback/save/renew/close e task non riconosciuti."
+      }
     },
     {
       "id": "HTTP06-08",
@@ -153,7 +188,12 @@
         "no media/provider secrets in rejected video response",
         "405"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Verbale HTTP-01/03 .81: 255/255, inclusi start/request/lesson.complete/begin, video playback/save/renew/close e task non riconosciuti."
+      }
     },
     {
       "id": "HTTP06-09",
@@ -173,7 +213,12 @@
         "expected=403",
         "HTTP-06 CSRF failure is JSON for video "
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Verbale HTTP-01/03 .81: 255/255, inclusi start/request/lesson.complete/begin, video playback/save/renew/close e task non riconosciuti."
+      }
     },
     {
       "id": "HTTP06-10",
@@ -190,7 +235,12 @@
       "assertions": [
         "404"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Verbale HTTP-01/03 .81: 255/255, inclusi start/request/lesson.complete/begin, video playback/save/renew/close e task non riconosciuti."
+      }
     },
     {
       "id": "HTTP06-11",
@@ -209,7 +259,12 @@
         "group revocation",
         "ownership"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Nuova prova .81: stesso form nativo e chiave, due HTTP 303 verso aula #4, unica nuova iscrizione al 0% nel roster #4; [HTTP-04](QA_EVIDENCE_2026-12-21_HTTP04_CONCURRENT_MVC.md) e [CORE-03](QA_EVIDENCE_2026-12-21_CORE03_VIEW_LEVEL_CACHE.md) per sessioni concorrenti/revoca del gruppo, accessi e replay negati."
+      }
     },
     {
       "id": "HTTP06-12",
@@ -228,7 +283,12 @@
         "409",
         "413"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Nuovo grant HTML5 .81, pausa sintetica a 0 senza alcuna riproduzione, 200/replay 200, sequenza futura/revisione errata 409, close 200 e write dopo close 409; payload troppo grande 413. Playback reale precedente [PRO-04](QA_EVIDENCE_2026-12-21_PRO04_VIDEO_COVERAGE.md), [EDGE-08](QA_EVIDENCE_2026-12-21_EDGE08_CONCURRENT_OFFLINE.md) e [CFG-03](QA_EVIDENCE_2026-12-21_CFG03_NATIVE_ERROR_TAXONOMY.md)."
+      }
     },
     {
       "id": "HTTP06-13",
@@ -247,7 +307,12 @@
         "enrollment.resume",
         "405"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Verbale HTTP-01/03 .81: POST su enrollment.resume 405."
+      }
     },
     {
       "id": "HTTP06-14",
@@ -265,7 +330,12 @@
         "lesson.begin",
         "413"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Nuovo .81: body lesson.begin >4096 B e video.save >75000 B, 413 con code/request_id e no-store."
+      }
     },
     {
       "id": "HTTP06-15",
@@ -283,7 +353,12 @@
         "413",
         "no media/provider secrets in rejected video response"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Nuovo .81: body lesson.begin >4096 B e video.save >75000 B, 413 con code/request_id e no-store."
+      }
     },
     {
       "id": "HTTP06-16",
@@ -303,7 +378,12 @@
         "scr01_http_catalog_filter_roundtrip",
         "fe12_real_joomla_public_views"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "[CAT-01](QA_EVIDENCE_0.74.38_2026-12-12.md#catalogo-accettazione-integrale-cat-01), [CAT-02](QA_EVIDENCE_0.74.41_2026-12-13.md#accettazione-cat-02-scheda-accesso-e-soglia-video), [CAT-04 nel verbale 13/12](QA_EVIDENCE_0.74.41_2026-12-13.md), ricerche letterali e filtri .81 [SECDEV-03](QA_EVIDENCE_2026-12-22_LES02_SECDEV03_JINSTANT.md)."
+      }
     },
     {
       "id": "HTTP06-17",
@@ -323,7 +403,12 @@
         "category_http_checks",
         "404"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "[CORE-07](QA_EVIDENCE_0.74.52_2026-12-14_MULTILINGUAL_ACCEPTANCE.md), [matrice menu bilingue](QA_EVIDENCE_0.74.52_2026-12-14_MENU_MATRIX.md) e [CORE-13](QA_EVIDENCE_0.74.41_2026-12-13.md#accettazione-core-13-menu-joomla-e-rotte-dei-docenti), pubblicazione/livelli/lingua e ritorni nativi."
+      }
     },
     {
       "id": "HTTP06-18",
@@ -342,7 +427,12 @@
         "native_multilingual_http_checks",
         "sef_modes"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "[CORE-07](QA_EVIDENCE_0.74.52_2026-12-14_MULTILINGUAL_ACCEPTANCE.md), [matrice menu bilingue](QA_EVIDENCE_0.74.52_2026-12-14_MENU_MATRIX.md) e [CORE-13](QA_EVIDENCE_0.74.41_2026-12-13.md#accettazione-core-13-menu-joomla-e-rotte-dei-docenti), pubblicazione/livelli/lingua e ritorni nativi."
+      }
     },
     {
       "id": "HTTP06-19",
@@ -362,7 +452,12 @@
         "core21_private_http_cases",
         "dashboard_http_checks"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "[CORE-21](QA_EVIDENCE_2026-12-21_CORE21_PRIVATE_WAM_CACHE.md), [CORE-03](QA_EVIDENCE_2026-12-21_CORE03_VIEW_LEVEL_CACHE.md), [LIFE-01](QA_EVIDENCE_0.74.52_2026-12-14_RETENTION_TIMERS_ACCEPTANCE.md): no-store, prova proxy effettiva, ritiro e storia, accesso revocato."
+      }
     },
     {
       "id": "HTTP06-20",
@@ -383,7 +478,12 @@
         "CSRF must fail",
         "IDOR regression"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "[ACL-DET-04](QA_EVIDENCE_2026-12-22_ACLDET04_JINSTANT_RESOURCES.md), [MAT-02](QA_EVIDENCE_2026-12-21_MAT02_NATIVE_VERSIONED_MATERIALS.md), [SIC-02](QA_EVIDENCE_2026-12-21_SIC02_NATIVE_UPLOAD_DELIVERY.md), dinieghi guest/estraneo, CSRF, quarantena e Range autorizzato."
+      }
     },
     {
       "id": "HTTP06-21",
@@ -405,7 +505,12 @@
         "416",
         "405"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "[ACL-DET-04](QA_EVIDENCE_2026-12-22_ACLDET04_JINSTANT_RESOURCES.md), [CFG-03](QA_EVIDENCE_2026-12-21_CFG03_NATIVE_ERROR_TAXONOMY.md), Range 206 e 416, metodi/ACL, nuovo 409 source revision su video .81."
+      }
     },
     {
       "id": "HTTP06-22",
@@ -426,7 +531,12 @@
         "403",
         "400"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Nuovo .81: Super User ordine learner ASC 200, campo ordering/direction/status/progress errato 4/4 400, Manager non delegato 403, no-store e nessuna riga nei dinieghi. [REP-02](QA_EVIDENCE_0.74.41_2026-12-13.md#accettazione-rep-02-registro-iscritti-per-corso)."
+      }
     },
     {
       "id": "HTTP06-23",
@@ -448,7 +558,12 @@
         "405",
         "409"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Nuovo .81: corso #5, V5 v1, edizione #4 con termine UTC 23:28:02, iscrizione #5 al 0%. Sospesa 23:24:01 (aula 403), riattivata tramite form nativo alle 23:28:12 dopo scadenza reale; registro Active, aula e POST begin/complete 403, codice COM_JLMS_LEARNING_WINDOW per begin. Secondo discente, normale form catturato prima della scadenza e inviato dopo: 403 no-store, unica iscrizione. Calendar end invariato; data individuale non impostata nel roster (finestra di edizione). [ISC-02](QA_EVIDENCE_0.74.18_2026-12-11.md#accettazione-isc-02-nel-perimetro-100) e [CFG-03](QA_EVIDENCE_2026-12-21_CFG03_NATIVE_ERROR_TAXONOMY.md) per conflitto, convalida, CSRF e POST."
+      }
     },
     {
       "id": "HTTP06-24",
@@ -469,7 +584,12 @@
         "405",
         "409"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "[ISC-01](QA_EVIDENCE_0.74.52_2026-12-14_ADMISSION_CAPACITY_ACCEPTANCE.md) capienza condivisa e idoneità; [CFG-03](QA_EVIDENCE_2026-12-21_CFG03_NATIVE_ERROR_TAXONOMY.md), HTTP-01/03 prova metodi/token e ruoli."
+      }
     },
     {
       "id": "HTTP06-25",
@@ -491,7 +611,12 @@
         "405",
         "409"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "[AUT-04](QA_EVIDENCE_0.74.41_2026-12-13.md#accettazione-aut-04-cronologia-editoriale-e-versioni-didattiche), [LIFE-03](QA_EVIDENCE_0.74.52_2026-12-14_LIFECYCLE_PRIVACY_ACCEPTANCE.md), [pubblicazione obsoleta](QA_EVIDENCE_0.74.69_2026-12-17_9K_MATERIAL_REVIEW_PREVIEW.md#conferma-di-pubblicazione-obsoleta), [CERT-03](QA_EVIDENCE_0.74.52_2026-12-14_CERT03_ACCEPTED.md) 206/416 su attestato reale, storia e byte preservati."
+      }
     },
     {
       "id": "HTTP06-26",
@@ -512,7 +637,12 @@
         "403",
         "405"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "[CORE-16](QA_EVIDENCE_0.74.69_2026-12-16_EVENING_EDITORIAL_UPGRADE.md), [due ruoli](QA_EVIDENCE_0.74.52_2026-12-14_RECOVERY_CHECKOUT.md#checkout-e-rilascio-del-blocco-con-due-ruoli), HTTP-01/03 per method/ACL restore."
+      }
     },
     {
       "id": "HTTP06-27",
@@ -532,7 +662,12 @@
         "quiz_authoring_http_checks",
         "editor form includes a Joomla CSRF token"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Nuovo .81: duplicata #4 nella copia indipendente #5, delete fuori cestino 409, Trash 303 e Delete 303 solo della copia; sorgente conservata. [QUI-02](QA_EVIDENCE_0.74.38_2026-12-12.md#accettazione-qui-02-nel-perimetro-100), HTTP-01/03 per task/CSRF e ruolo non autorizzato."
+      }
     },
     {
       "id": "HTTP06-28",
@@ -553,7 +688,12 @@
         "revocation",
         "ownership"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "[HTTP-04](QA_EVIDENCE_2026-12-21_HTTP04_CONCURRENT_MVC.md), [EDGE-08](QA_EVIDENCE_2026-12-21_EDGE08_CONCURRENT_OFFLINE.md), [revoca del gruppo durante quiz](QA_EVIDENCE_0.74.69_2026-12-18_YYD_NATIVE_LOT07.md), [SIC-01](QA_EVIDENCE_2026-12-22_SIC01_CROSS_PARENT.md) cross-parent e HTTP-01/03 token reale/errato."
+      }
     },
     {
       "id": "HTTP06-29",
@@ -576,7 +716,12 @@
         "http_core_contract_probes",
         "run_probes"
       ],
-      "manual_acceptance": "pending"
+      "manual_acceptance": "passed",
+      "manual_evidence": {
+        "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+        "scope": "1.0.0",
+        "observed": "Verbale [AC-104](QA_EVIDENCE_2026-12-22_HTTP_AC104_JINSTANT.md): 127 task, 255/255, 6 History e 94 ACL (la vecchia fixture CI da 242 probe/120 task rimane storica). Riscontri prima/dopo su corsi, domande, iscrizioni, outbox, e caso quiz GET immutabile/POST mutante."
+      }
     }
   ],
   "deferred_phase2": [

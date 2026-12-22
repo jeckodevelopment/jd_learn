@@ -3989,3 +3989,9 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## SEC-P1 — riesame e accettazione 23 dicembre 2026
 
 **Superata** per threat model e finding tracciati, cumulativamente. [Verbale su package .81 e Joomla ospitata](QA_EVIDENCE_2026-12-23_SEC_P1_JINSTANT.md): inventario corrente, riscontri diretti su credenziale Stream sintetica write-only/rimozione, roster, consenso, replay, video transport senza credito e banca domande. I gate SEC-P2–SEC-P5, SECDEV-05/06/07 e assessment indipendente non sono promossi. Nessuna modifica runtime o CI.
+
+## HTTP-06 e SECDEV-02 — collaudi reali del 23 dicembre 2026
+
+**HTTP-06 superata:** [verbale 29 casi](QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md) e matrice dedicata. AC-104 cumulativo e nuove prove .81: replay, 413/409, filtri invalidi, banca domande, scadenza reale edizione e riattivazione senza estensione, 22 guide native byte-identiche e 20 ancore. Per AC-93 solo il catalogo/contratto HTTP. Fase 2 e gate indipendenti separati.
+
+**SECDEV-02 superata:** [verbale AC-111](QA_EVIDENCE_2026-12-23_SECDEV02_JINSTANT.md) cumulativo. Joomla 6.2.2 con compat6 disabilitato, reinstallazione nativa .81, 13 righe (package e 12 costituenti), 12 hash asset core invariati, 4 registri, 7 opzioni, coda; PDF/MP4 byte-esatti, quiz storico e accesso scaduto conservati. La sola riga interna della libreria nativa è stata riallocata dall'installer; nessun cambio core o CI. CORE-22, REL e assessment indipendente non promossi.

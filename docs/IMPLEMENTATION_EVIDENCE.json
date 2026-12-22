@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 90.6,
+    "manual_acceptance_coverage_percent": 91.03,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 212,
-      "requirements_not_run": 22,
-      "requirements_partial": 21,
-      "requirements_passed": 191,
+      "requirements_with_recorded_result": 213,
+      "requirements_not_run": 21,
+      "requirements_partial": 20,
+      "requirements_passed": 193,
       "requirements_failed": 0,
-      "coverage_percent": 90.6,
-      "fully_accepted_percent": 81.62
+      "coverage_percent": 91.03,
+      "fully_accepted_percent": 82.48
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3432,6 +3432,41 @@
       "criteria": [
         "criterion_01",
         "criterion_02"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      }
+    },
+    "HTTP-06": {
+      "report": "docs/QA_EVIDENCE_2026-12-23_HTTP06_JINSTANT.md",
+      "evidence_case": "QA-20261223-HTTP06-JINSTANT-EDGE-FULL",
+      "tested_at": "2026-12-23",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      }
+    },
+    "SECDEV-02": {
+      "report": "docs/QA_EVIDENCE_2026-12-23_SECDEV02_JINSTANT.md",
+      "evidence_case": "QA-20261223-SECDEV02-JINSTANT-COMPAT-CORE-FULL",
+      "tested_at": "2026-12-23",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
       ],
       "build": {
         "version": "0.74.81-dev",
