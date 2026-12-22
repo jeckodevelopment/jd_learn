@@ -511,7 +511,14 @@ foreach ($ancestorRevocations as [$name, $deny, $allow]) {
 $referenceDiagnostics = \Jlms\Component\Jlms\Administrator\Application\CourseReferenceDiagnostics::class;
 $initialReferenceDiagnostic = $referenceDiagnostics::hasInvalid($db);
 foreach (['catid' => $child, 'catalog_access' => 1, 'content_access' => 1] as $field => $original) {
-    $db->setQuery('UPDATE #__jlms_courses SET ' . $field . '=2147483647 WHERE id=' . $course)->execute();
+    // Simulate an orphan from a damaged installation on this disposable connection.
+    // Normal writes are protected by the course/category foreign key.
+    $db->setQuery('SET FOREIGN_KEY_CHECKS=0')->execute();
+    try {
+        $db->setQuery('UPDATE #__jlms_courses SET ' . $field . '=2147483647 WHERE id=' . $course)->execute();
+    } finally {
+        $db->setQuery('SET FOREIGN_KEY_CHECKS=1')->execute();
+    }
     try {
         catExpect(
             !$directCategoryCourse(false) && !$directCategoryCourse(true) && !$categoryChoiceAvailable(),
