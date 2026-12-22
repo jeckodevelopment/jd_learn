@@ -638,6 +638,135 @@ try:
  print(json.dumps({'qa_case':'AC-49-cross-course-direct-actions','status':'passed','http_statuses':acl49_statuses,
    'allowed_course':allowed_id,'denied_course':denied_id,'snapshot_sha256_before':before_acl49,
    'snapshot_sha256_after':acl49_snapshot(),'scope':'native disposable Joomla HTTP; no automatic acceptance'}))
+ # ACL-DET-02 / AC-53: exercise the installed write-only credential form
+ # with a synthetic account and tokens, with playback disabled. Never invoke
+ # an external Cloudflare API; the privilege boundary is native Joomla.
+ acl53_code=r'''
+ if (getenv('JLMS_TEST_DISPOSABLE') !== '1') { throw new RuntimeException('Disposable site required'); }
+ $db = new PDO(getenv('JLMS_TEST_DSN'), getenv('JLMS_TEST_USER'), getenv('JLMS_TEST_PASSWORD'),
+     [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+ $fixtureAccount = str_repeat('a',32);
+ $plugin = $db->query("SELECT extension_id,params FROM joomla_extensions WHERE type='plugin' AND folder='jlmsvideo' AND element='cloudflarestream' AND client_id=0")->fetch(PDO::FETCH_ASSOC);
+ if (!$plugin) { throw new RuntimeException('AC-53: missing Stream plugin fixture'); }
+ $rows = $db->query('SELECT account_id,payload FROM joomla_jlms_cloudflare_credential ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+ $mode = $argv[1];
+ if ($mode === 'setup') {
+     if ($rows !== []) { throw new RuntimeException('AC-53: credential table must be empty in disposable fixture'); }
+     $params = json_decode($plugin['params'] ?: '{}',true,32,JSON_THROW_ON_ERROR);
+     $params['account_id']=$fixtureAccount; $params['playback_enabled']=0; $params['api_token_ref']='';
+     $q=$db->prepare('UPDATE joomla_extensions SET params=? WHERE extension_id=?');
+     $q->execute([json_encode($params,JSON_THROW_ON_ERROR),$plugin['extension_id']]);
+     echo json_encode(['original_params'=>$plugin['params']],JSON_THROW_ON_ERROR);
+ } elseif ($mode === 'snapshot') {
+     $out=[];
+     foreach ($rows as $row) {
+         $raw=base64_decode($row['payload'],true);
+         $out[]=['account'=>$row['account_id'],'hash'=>hash('sha256',$row['payload']),
+             'encoded'=>$raw!==false,
+             'plaintext'=>str_contains($row['payload'],'acl53-disposable-token-') ||
+                 ($raw!==false && str_contains($raw,'acl53-disposable-token-'))];
+     }
+     echo json_encode($out,JSON_THROW_ON_ERROR);
+ } elseif ($mode === 'restore') {
+     foreach ($rows as $row) {
+         if ($row['account_id']!==$fixtureAccount) { throw new RuntimeException('AC-53: unexpected credential account; refusing cleanup'); }
+     }
+     $q=$db->prepare('DELETE FROM joomla_jlms_cloudflare_credential WHERE account_id=?'); $q->execute([$fixtureAccount]);
+     $q=$db->prepare('UPDATE joomla_extensions SET params=? WHERE extension_id=?'); $q->execute([$argv[2],$plugin['extension_id']]);
+     echo '{}';
+ } else { throw new RuntimeException('AC-53: invalid fixture operation'); }
+ '''
+ def acl53_db(mode,*args):
+  return json.loads(subprocess.check_output(['php','-r',acl53_code,'--',mode,*args],text=True))
+ fixture_account='a'*32
+ fixture_tokens=('acl53-disposable-token-first','acl53-disposable-token-second','acl53-disposable-token-forbidden')
+ diagnostic_path='/administrator/index.php?option=com_jlms&view=dashboard&layout=diagnostics'
+ original_stream=acl53_db('setup')
+ acl53_checks=[]
+ def acl53_no_secret(body):
+  if any(t in body for t in fixture_tokens):
+   raise RuntimeError('AC-53: synthetic credential exposed in consultation or log')
+ def acl53_diag(client):
+  with client.open(urljoin(base,diagnostic_path),timeout=20) as response:
+   html=response.read().decode('utf-8')
+   if 'no-store' not in response.headers.get('Cache-Control','').lower():
+    raise RuntimeError('AC-53: diagnostics lacks no-store')
+   acl53_no_secret(html)
+   return response.geturl(),html
+ def acl53_form(html,task):
+  return next(f for f in Page(html).forms if 'cloudflarecredential.'+task in unescape(f['action']))
+ def acl53_submit(client,page_url,form,extra):
+  fields=dict(form['fields']);fields.update(extra)
+  with client.open(urljoin(page_url,unescape(form['action'])),data=urlencode(fields).encode(),timeout=20) as response:
+   body=response.read().decode('utf-8')
+   acl53_no_secret(body);acl53_no_secret(response.geturl())
+   if 'no-store' not in response.headers.get('Cache-Control','').lower():
+    raise RuntimeError('AC-53: credential operation lacks no-store')
+   return response.geturl(),body
+ try:
+  admin_diag_url,admin_diag_html=acl53_diag(http)
+  replace_form=acl53_form(admin_diag_html,'replace')
+  password=re.search(r'<input\b[^>]*id="jlms-cf-api-token"[^>]*>',admin_diag_html,re.S)
+  if not password or 'type="password"' not in password.group(0) or 'value=' in password.group(0):
+   raise RuntimeError('AC-53: credential input is not write-only')
+  admin_diag_url,admin_diag_html=acl53_submit(http,admin_diag_url,replace_form,{'cloudflare_api_token':fixture_tokens[0]})
+  first=acl53_db('snapshot')
+  if len(first)!=1 or first[0]['account']!=fixture_account or not first[0]['encoded'] or first[0]['plaintext']:
+   raise RuntimeError('AC-53: native save did not persist one encrypted synthetic credential')
+  if 'Backend credential stored; remote verification pending' not in admin_diag_html:
+   raise RuntimeError('AC-53: native credential status not shown after saving')
+  acl53_checks.append('administrator stores write-only encrypted credential')
+  _,author_diag=acl53_diag(delegated_http)
+  _,author_form=delegated_get(allowed_path)
+  for html in (author_diag,author_form):
+   acl53_no_secret(html)
+   if 'name="cloudflare_api_token"' in html or 'cloudflarecredential.replace' in html or 'cloudflarecredential.remove' in html:
+    raise RuntimeError('AC-53: delegated author received credential operation controls')
+  acl53_checks.append('author can consult normal editor but not credential forms')
+  for action in ('replace','remove'):
+   params={active_token:'1'}
+   if action=='replace':params['cloudflare_api_token']=fixture_tokens[2]
+   req=Request(urljoin(base,'/administrator/index.php?option=com_jlms&task=cloudflarecredential.'+action),
+       data=urlencode(params).encode())
+   try:
+    with delegated_http.open(req,timeout=20) as response:
+     acl53_no_secret(response.read().decode('utf-8',errors='replace'))
+    raise RuntimeError('AC-53: restricted author credential action did not return 403')
+   except HTTPError as error:
+    if error.code!=403:raise
+    acl53_no_secret(error.read().decode('utf-8',errors='replace'))
+   if acl53_db('snapshot')!=first:raise RuntimeError('AC-53: author changed credential')
+   acl53_checks.append('delegated credential '+action+' denied 403 with unchanged state')
+  replace_form=acl53_form(admin_diag_html,'replace')
+  admin_diag_url,admin_diag_html=acl53_submit(http,admin_diag_url,replace_form,{'cloudflare_api_token':'invalid token'})
+  if acl53_db('snapshot')!=first or 'Check the account and paste a valid token without whitespace.' not in admin_diag_html:
+   raise RuntimeError('AC-53: invalid replacement failed to preserve stored credential')
+  acl53_checks.append('administrator invalid replacement leaves encrypted row unchanged')
+  admin_diag_url,admin_diag_html=acl53_submit(http,admin_diag_url,acl53_form(admin_diag_html,'replace'),
+       {'cloudflare_api_token':fixture_tokens[1]})
+  second=acl53_db('snapshot')
+  if len(second)!=1 or second[0]['account']!=fixture_account or second[0]['hash']==first[0]['hash'] or second[0]['plaintext']:
+   raise RuntimeError('AC-53: credential rotation did not replace encrypted row')
+  _,author_diag=acl53_diag(delegated_http)
+  acl53_no_secret(author_diag)
+  acl53_checks.append('native administrator rotation; author consultation remains redacted')
+  admin_diag_url,admin_diag_html=acl53_submit(http,admin_diag_url,acl53_form(admin_diag_html,'remove'),{})
+  if acl53_db('snapshot') or 'Backend credential stored; remote verification pending' in admin_diag_html:
+   raise RuntimeError('AC-53: credential removal failed')
+  acl53_checks.append('native administrator removal clears credential')
+  log.flush()
+  acl53_no_secret((root.parent/'http-smoke.log').read_text(errors='replace'))
+  for folder in (root/'administrator/logs',root/'logs'):
+   if folder.is_dir():
+    for logged in folder.glob('*'):
+     if logged.is_file() and logged.suffix in ('.php','.log','.txt'):
+      acl53_no_secret(logged.read_text(errors='replace'))
+  acl53_checks.append('no token in HTTP and Joomla application logs')
+  print(json.dumps({'qa_case':'AC-53-write-only-credential-native','status':'passed','checks':acl53_checks,
+      'initial_payload_sha256':first[0]['hash'],'rotated_payload_sha256':second[0]['hash'],
+      'scope':'synthetic backend credential; native Joomla roles and form; no external provider request'}))
+ finally:
+  acl53_db('restore',original_stream['original_params'])
  du,dh=delegated_get('/administrator/index.php?option=com_jlms&task=course.add')
  delegate_form=next(f for f in Page(dh).forms if 'jform[title]' in f['fields'])
  selector=re.search(r'<select[^>]*name="jform\[catid\]"[^>]*>(.*?)</select>',dh,re.S).group(1)
