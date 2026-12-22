@@ -27190,6 +27190,21 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_ACLDET01_DIRECT_SCOPE.md",
       "evidence_note": "AC-49 cumulativo: 18 prove manuali pregresse per capacità, docente Registered, perimetro roster e rollback misto; Joomla 6.2.1 .81 MySQL/MariaDB con 77 controlli ACL e due sessioni native: corso A consentito, B GET editor/POST programma/cestino 403, salvataggio 200 dopo diniego esplicito Save not permitted; snapshot identici dopo ogni richiesta. Paginazione e owner/straniero documentati; report/export/rettifiche avanzate fuori perimetro. ACL-DET-04 separato."
+    },
+    {
+      "id": "QA-20261222-SCR13-FULL",
+      "requirement_ids": [
+        "SCR-13"
+      ],
+      "title": "Editor corso e programma Joomla, accettazione cumulativa",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.78-dev"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_SCR13_FULL.md",
+      "evidence_note": "AC-53/86/119–121/126–127/129–134 cumulativi. Atum 6.2.2: salvataggio, validazione, conflitto, navigazione con conferma, copia, spostamento, ordine e storia; precedenti prove native docenti, banca, campi, traduzioni e sidebar. Anteprima delegata consentita e negata verificata su Joomla isolato in CI #2240, run 51159647789."
     }
   ]
 }
