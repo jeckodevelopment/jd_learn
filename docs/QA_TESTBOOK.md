@@ -3948,3 +3948,7 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 ## LES-03 — Accettazione su hosting Joomla standard
 
 - **Superata nel perimetro 1.0.0**: [collaudo reale da iscritto e da ospite, con prove Windows e Unix](QA_EVIDENCE_2026-12-21_LES03_STANDARD_HOSTING.md). Nessuna configurazione di server o CDN introdotta per il collaudo.
+
+## ACL-DET-01 — Accettazione cumulativa (22 dicembre 2026)
+
+- **Superata nel perimetro 1.0.0**: [verbale AC-49 con prove manuali pregresse e dinieghi diretti su Joomla installata](QA_EVIDENCE_2026-12-22_ACLDET01_DIRECT_SCOPE.md). Non promuove ACL-DET-04 né le funzioni avanzate fuori perimetro.
