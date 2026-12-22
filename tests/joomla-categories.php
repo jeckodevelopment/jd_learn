@@ -506,6 +506,53 @@ foreach ($ancestorRevocations as [$name, $deny, $allow]) {
     );
 }
 
+// EDGE-14: a physically missing reference must fail closed even for an
+// already published course, including the direct enrolled projection.
+$referenceDiagnostics = \Jlms\Component\Jlms\Administrator\Application\CourseReferenceDiagnostics::class;
+$initialReferenceDiagnostic = $referenceDiagnostics::hasInvalid($db);
+foreach (['catid' => $child, 'catalog_access' => 1, 'content_access' => 1] as $field => $original) {
+    // Simulate an orphan from a damaged installation on this disposable connection.
+    // Normal writes are protected by the course/category foreign key.
+    $db->setQuery('SET FOREIGN_KEY_CHECKS=0')->execute();
+    try {
+        $db->setQuery('UPDATE #__jlms_courses SET ' . $field . '=2147483647 WHERE id=' . $course)->execute();
+    } finally {
+        $db->setQuery('SET FOREIGN_KEY_CHECKS=1')->execute();
+    }
+    try {
+        catExpect(
+            !$directCategoryCourse(false) && !$directCategoryCourse(true) && !$categoryChoiceAvailable(),
+            'EDGE-14: missing ' . $field . ' hides catalogue, enrolled delivery and category choices'
+        );
+        catExpect(
+            $referenceDiagnostics::hasInvalid($db),
+            'EDGE-14: diagnostics detects the missing ' . $field . ' reference'
+        );
+    } finally {
+        $db->setQuery('UPDATE #__jlms_courses SET ' . $field . '=' . (int) $original
+            . ' WHERE id=' . $course)->execute();
+    }
+    catExpect(
+        $directCategoryCourse(false) && $directCategoryCourse(true) && $categoryChoiceAvailable(),
+        'EDGE-14: restoring ' . $field . ' restores the original published course'
+    );
+}
+$update($child, ['access' => 2147483647]);
+try {
+    catExpect(
+        !$directCategoryCourse(false) && !$directCategoryCourse(true) && !$categoryChoiceAvailable()
+        && $referenceDiagnostics::hasInvalid($db),
+        'EDGE-14: a missing native category access level hides the course and is diagnosed'
+    );
+} finally {
+    $update($child, ['access' => 1]);
+}
+catExpect($directCategoryCourse(false) && $directCategoryCourse(true), 'EDGE-14: restored category level works');
+catExpect(
+    $referenceDiagnostics::hasInvalid($db) === $initialReferenceDiagnostic,
+    'EDGE-14: restoring references returns diagnostics to the original state'
+);
+
 $finderFixture = $db->setQuery(
     'SELECT c.id, c.state, c.catalog_access, c.content_access, c.publish_up, c.publish_down,'
     . ' c.language, c.current_version_id, v.status AS version_status,'
