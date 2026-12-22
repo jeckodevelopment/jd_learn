@@ -575,6 +575,15 @@ try:
   expect(b'NEW_PRIVATE_NOTES' not in denied,'Foreign enrollment is denied for every read variant')
  request(guest,download,expected=401)
  request(guest,'/private-materials/'+first['storage_key'],expected=404)
+ # ACL-DET-04 / AC-61: same issued private links, all read variants
+ # for guest and authenticated foreign learner; never use another environment.
+ for actor,http_client,expected_status in [('guest',guest,401),('foreign learner',other,404)]:
+  for path,marker in [(download,b'NEW_PRIVATE_NOTES'),(inline_pdf,b'%PDF-')]:
+   for method,extra in [('GET',{}),('HEAD',{}),('GET',{'Range':'bytes=0-2'})]:
+    _,denied,deny_headers=request(http_client,path,method=method,headers=extra,expected=expected_status)
+    expect((denied==b'' if method=='HEAD' else marker not in denied)
+        and deny_headers.get('Content-Range') is None,
+        'AC-61 '+actor+' private material denial emits no protected bytes or range metadata')
  # Revoke the dedicated entitlement outside the web process, preserving the same session.
  learning_script=Path(__file__).with_name('joomla-learning.php')
  subprocess.run(['php',str(learning_script),str(root),'revoke',str(fixture['http_user_id']),str(fixture['group_id'])],check=True,capture_output=True)
@@ -588,6 +597,12 @@ try:
  subprocess.run(['php',str(learning_script),str(root),'grant',str(fixture['http_user_id']),str(fixture['group_id'])],check=True,capture_output=True)
  _,restored_content,_=request(student,download)
  expect(restored_content==binary,'Restored entitlement recovers protected download without data loss')
+ expect(command('learner-material-snapshot',enrollment)==learner_snapshot,
+        'AC-61 authorization checks and restored access preserve learning state')
+ print(json.dumps({'qa_case':'AC-61-material-role-matrix','status':'passed',
+      'roles':['administrator','owner','foreign learner','guest','revoked owner'],
+      'methods':['GET','HEAD','Range'],'owner_content_sha256':hashlib.sha256(binary).hexdigest(),
+      'scope':'native disposable Joomla material endpoints; no automatic acceptance'}))
  _,unchanged,_=request(student,classroom);expect(b'value="0"' in unchanged,'Downloading optional files gives no completion credit')
  # Same-size corruption is detected before returning bytes.
  key=first['storage_key'];original=(private/key).read_bytes();(private/key).write_bytes(b'X'*len(original))
