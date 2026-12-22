@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "description": "Registro delle verifiche manuali Joomla puntuali; un caso superato non implica accettazione dell'intero requisito.",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "cases": [
     {
       "id": "QA-CERT-EXISTING-PDF-001",
@@ -27118,6 +27118,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_LES03_STANDARD_HOSTING.md",
       "evidence_note": "Hosting Joomla HTTPS .78: gestione locale predefinita e PHP protetto; discente iscritto 25 s e 100%, ospite zero link media/player e aula della stessa iscrizione 401. .79 Windows e Unix: upload privato, rifiuto della radice pubblica, Range privato esatto e nessuna consegna all’ospite. Alias/CDN personalizzati non attestati."
+    },
+    {
+      "id": "QA-LES04-20261222-A",
+      "requirement_ids": [
+        "LES-04"
+      ],
+      "title": "Upload MP4 sotto il limite JD Learn",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2233,
+        "commit": "2845bbc8670adc2bd88a1cc1ea22e3b04b4c2ac0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51024335590/artifacts/17533057530"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_LES04_UPLOAD_LIMIT.md",
+      "evidence_note": "Limite 1 MiB, file 113815 byte, HTTP 200, asset 2, revisione sorgente 2."
+    },
+    {
+      "id": "QA-LES04-20261222-B",
+      "requirement_ids": [
+        "LES-04"
+      ],
+      "title": "Rifiuto MP4 oltre il limite JD Learn",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2233,
+        "commit": "2845bbc8670adc2bd88a1cc1ea22e3b04b4c2ac0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51024335590/artifacts/17533057530"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_LES04_UPLOAD_LIMIT.md",
+      "evidence_note": "Limite 1 MiB, file 5840792 byte, HTTP 413, sorgente/versione/file/conteggio asset invariati."
+    },
+    {
+      "id": "QA-LES04-20261222-C",
+      "requirement_ids": [
+        "LES-04"
+      ],
+      "title": "Upload MP4 dopo aumento del limite JD Learn",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-22",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2233,
+        "commit": "2845bbc8670adc2bd88a1cc1ea22e3b04b4c2ac0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51024335590/artifacts/17533057530"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-22_LES04_UPLOAD_LIMIT.md",
+      "evidence_note": "Limite 6 MiB, stesso file 5840792 byte, HTTP 200; asset 3, revisione sorgente 3, SHA-256 memorizzato identico all'originale."
     }
   ]
 }
