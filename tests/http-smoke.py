@@ -573,6 +573,67 @@ try:
  _,visible=delegated_get('/administrator/index.php?option=com_jlms&view=courses')
  if 'Editor denied' in visible:raise RuntimeError('Course metadata save overwrote the native deny')
  print(json.dumps({'course_rules_http_checks':9,'status':'passed'}))
+ # ACL-DET-01 / AC-49: explicit cross-course requests with the real
+ # delegated session and its own valid CSRF token; never touch a non-test site.
+ allowed_id=int(editor_fixture['allowed'])
+ denied_id=int(editor_fixture['denied'])
+ allowed_path='/administrator/index.php?option=com_jlms&view=course&layout=edit&id='+str(allowed_id)
+ denied_path='/administrator/index.php?option=com_jlms&view=course&layout=edit&id='+str(denied_id)
+ _,allowed_html=delegated_get(allowed_path)
+ allowed_form=next(f for f in Page(allowed_html).forms if f['id']=='adminForm')
+ assert int(allowed_form['fields']['jform[id]'])==allowed_id
+ active_token=next(k for k in allowed_form['fields'] if re.fullmatch(r'[a-f0-9]{32}',k))
+ admin_target_url,admin_target_html=get(denied_path)
+ target_form=next(f for f in Page(admin_target_html).forms if f['id']=='adminForm')
+ assert int(target_form['fields']['jform[id]'])==denied_id
+ # The read-only snapshot includes native rows and version state, not session
+ # checkout metadata or real user data. IDs come only from the disposable fixture.
+ snapshot_code=r'''
+ if (getenv('JLMS_TEST_DISPOSABLE') !== '1') { throw new RuntimeException('Disposable site required'); }
+ $db = new PDO(getenv('JLMS_TEST_DSN'), getenv('JLMS_TEST_USER'), getenv('JLMS_TEST_PASSWORD'),
+     [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+ $ids = [(int) $argv[1], (int) $argv[2]];
+ $q = $db->prepare('SELECT id,title,alias,catid,state,revision,current_version_id,created_by FROM joomla_jlms_courses WHERE id IN (?,?) ORDER BY id');
+ $q->execute($ids); $courses=$q->fetchAll(PDO::FETCH_ASSOC);
+ $q = $db->prepare('SELECT * FROM joomla_jlms_course_versions WHERE course_id IN (?,?) ORDER BY id');
+ $q->execute($ids); $versions=$q->fetchAll(PDO::FETCH_ASSOC);
+ if (count($courses) !== 2) { throw new RuntimeException('AC-49: expected two synthetic courses'); }
+ echo hash('sha256', json_encode([$courses,$versions],JSON_THROW_ON_ERROR)), PHP_EOL;
+ '''
+ def acl49_snapshot():
+  return subprocess.check_output(['php','-r',snapshot_code,'--',str(allowed_id),str(denied_id)],text=True).strip()
+ before_acl49=acl49_snapshot()
+ def denied_http(label,path,fields=None):
+  data=None if fields is None else urlencode(fields).encode()
+  req=Request(urljoin(base,path),data=data)
+  try:
+   with delegated_http.open(req,timeout=20) as response:
+    status=response.status
+    body=response.read().decode('utf-8',errors='replace')
+  except HTTPError as error:
+   status=error.code
+   body=error.read().decode('utf-8',errors='replace')
+  # Native Joomla FormController may redirect an otherwise valid denied save
+  # to the list with its explicit denial; direct custom controllers return 403.
+  if status!=403:
+   plain=unescape(re.sub(r'<[^>]+>',' ',body))
+   if label!='save' or not re.search(r'edit\s+is\s+not\s+permitted|not\s+authori[sz]ed\s+to\s+edit|not\s+permitted\s+to\s+edit',plain,re.I):
+    raise RuntimeError('AC-49: expected authorization denial for '+label+', HTTP '+str(status))
+  if acl49_snapshot()!=before_acl49:
+   raise RuntimeError('AC-49: denied '+label+' changed course or version state')
+  return status
+ acl49_statuses={}
+ acl49_statuses['direct_editor']=denied_http('direct editor',denied_path)
+ acl49_statuses['direct_programme']=denied_http('programme','/administrator/index.php?option=com_jlms&task=courses.programme',
+     {active_token:'1','cid[]':str(denied_id)})
+ acl49_statuses['direct_trash']=denied_http('trash','/administrator/index.php?option=com_jlms&task=course.trash',
+     {active_token:'1','cid[]':str(denied_id)})
+ target_fields={k:v for k,v in target_form['fields'].items() if not re.fullmatch(r'[a-f0-9]{32}',k)}
+ target_fields.update({'task':'course.apply','jform[id]':str(denied_id),'jform[title]':'ACL-DET-01 denied write fixture',active_token:'1'})
+ acl49_statuses['direct_save']=denied_http('save',urljoin(admin_target_url,target_form['action']),target_fields)
+ print(json.dumps({'qa_case':'AC-49-cross-course-direct-actions','status':'passed','http_statuses':acl49_statuses,
+   'allowed_course':allowed_id,'denied_course':denied_id,'snapshot_sha256_before':before_acl49,
+   'snapshot_sha256_after':acl49_snapshot(),'scope':'native disposable Joomla HTTP; no automatic acceptance'}))
  du,dh=delegated_get('/administrator/index.php?option=com_jlms&task=course.add')
  delegate_form=next(f for f in Page(dh).forms if 'jform[title]' in f['fields'])
  selector=re.search(r'<select[^>]*name="jform\[catid\]"[^>]*>(.*?)</select>',dh,re.S).group(1)
