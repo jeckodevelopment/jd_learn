@@ -3961,3 +3961,11 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 
 - **EDGE-14 Superata**. [Verbale](QA_EVIDENCE_2026-12-22_EDGE14_FULL.md), riferimenti mancanti e ripristino su Joomla isolato, prove pregresse su provider, attestati e upgrade.
 - **ACL-DET-02 Superata**. [Verbale](QA_EVIDENCE_2026-12-22_ACLDET02_FULL.md), dinieghi diretti all'autore delegato, cifratura e consultazioni. Nessun segreto reale usato.
+
+## Collaudi integrali Joomla JInstant, 22 dicembre 2026
+
+- **ACL-DET-02 superata, riscontro integrativo reale**: [verbale AC-53 sui ruoli, ciclo del token sintetico e dinieghi server-side](QA_EVIDENCE_2026-12-22_ACLDET02_JINSTANT_CREDENTIALS.md). Accettazione già registrata; nessun doppio conteggio.
+- **ACL-DET-04 superata**: [verbale AC-49/61 con matrice positiva e negativa per GET, HEAD, Range, revoca e ripristino](QA_EVIDENCE_2026-12-22_ACLDET04_JINSTANT_RESOURCES.md).
+- **CORE-20 superata la porzione 1.0.0**: [verbale Joomla reale AC-53/74/126/127/132](QA_EVIDENCE_2026-12-22_CORE20_JINSTANT_ADMIN_TOOLS.md), ricerca e Clear, ordinamento ID, copia/cestino/ripristino della banca domande e dinieghi server-side.
+
+La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a sicurezza indipendente o fase 2.
