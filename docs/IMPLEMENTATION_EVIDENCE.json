@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 205,
       "requirements_not_run": 29,
-      "requirements_partial": 27,
-      "requirements_passed": 178,
+      "requirements_partial": 26,
+      "requirements_passed": 179,
       "requirements_failed": 0,
       "coverage_percent": 87.61,
-      "fully_accepted_percent": 76.07
+      "fully_accepted_percent": 76.5
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3208,6 +3208,24 @@
         "pr": 2224,
         "commit": "a87f1bb1e9bfa326dc04784b8669ecb55bd8ea31",
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/50877465503/artifacts/17471682169"
+      }
+    },
+    "ACL-DET-01": {
+      "report": "docs/QA_EVIDENCE_2026-12-22_ACLDET01_DIRECT_SCOPE.md",
+      "evidence_case": "QA-20261222-ACLDET01-DIRECT-SCOPE-FULL",
+      "tested_at": "2026-12-22",
+      "scope": "1.0.0",
+      "criteria": [
+        "distinct_permissions",
+        "teacher_is_not_admin",
+        "direct_actions",
+        "advanced_deferred"
+      ],
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "ebd26bada0b6928cf32f39e24765a329707c5041",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51150100391/artifacts/17584599655"
       }
     }
   },
