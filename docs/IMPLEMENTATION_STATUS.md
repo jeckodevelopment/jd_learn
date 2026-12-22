@@ -1,4 +1,6 @@
-**Versione sorgente corrente: 0.74.80-dev.**
+**Versione sorgente corrente: 0.74.81-dev.**
+
+**Banca domande / LES-02:** testo e spiegazione delle domande applicano il filtro Joomla e la policy editoriale comune dei collegamenti in creazione, modifica e duplicazione. I collegamenti ordinari e la formattazione consentita sono conservati; le destinazioni con parametri sensibili riconoscibili sono rimosse. Le revisioni esistenti non vengono riscritte. Il ricollaudo puntuale è distinto dall’accettazione integrale LES-02 e non cambia la matrice di accettazione.
 
 **EDGE-14 / AC-84 — 0.74.79-dev:** il controllo preliminare del pacchetto intercetta in sola lettura le categorie fisicamente mancanti prima dell’installazione delle estensioni figlie. La correzione è distinta dal collaudo del comportamento dell’aula e non cambia lo stato di accettazione.
 

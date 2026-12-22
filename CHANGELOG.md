@@ -1,3 +1,7 @@
+## 0.74.81-dev — Collegamenti nella banca domande
+
+- Uniforma il filtro dei collegamenti nel testo e nella spiegazione delle domande alla policy editoriale comune, conservando i link ordinari e la formattazione consentita dopo il filtro Joomla. Le revisioni storiche non vengono riscritte. (#2231)
+
 ## 0.74.80-dev — Lista Percorsi su schermi stretti
 
 - Evita lo scorrimento orizzontale globale in Atum nella vista Percorsi. I titoli lunghi vanno a capo; a schermo stretto restano le colonne essenziali, a desktop si mantengono tutte le colonne. (#2226)

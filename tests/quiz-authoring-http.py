@@ -101,7 +101,23 @@ try:
  expect(len(row_keys)>=2,'native repeatable form renders at least two real option rows')
  checkbox_name=f'jform[options][{row_keys[0]}][correct]';checkbox_value=form['fields'].get(checkbox_name)
  expect(checkbox_value=='1','a selected native correct-answer checkbox submits value 1')
- fields|={'jform[id]':'0','jform[revision]':'1','jform[catid]':f['category_id'],'jform[language]':'*','jform[state]':'1','jform[kind]':'true_false','jform[prompt]':'<p>HTTP_PRIVATE_QUESTION</p>','jform[default_points]':'2','jform[explanation]':'HTTP_PRIVATE_ANSWER_KEY'}
+ # Ordinary synthetic links in both native editor fields: no external navigation or real credentials.
+ editorial_links=('<p><strong>Editorial formatting</strong> '
+                  '<a href="https://example.invalid/lesson?topic=theory#section">Normal link</a> '
+                  '<a href="https://example.invalid/lesson?token=QA_DUMMY_ONLY">Dummy parameter</a></p>')
+ def expect_editorial_links(html,step):
+  for field in ('prompt','explanation'):
+   stored=re.search(r'<textarea\b[^>]*id="jform_'+field+r'"[^>]*>(.*?)</textarea>',html,re.S)
+   expect(stored is not None,step+' native '+field+' editor is present')
+   value=unescape(stored[1])
+   expect('<strong>Editorial formatting</strong>' in value
+          and 'href="https://example.invalid/lesson?topic=theory#section"' in value
+          and 'rel="noreferrer noopener"' in value and 'Dummy parameter' in value
+          and 'QA_DUMMY_ONLY' not in value,
+          step+' '+field+' keeps formatting and ordinary link, removes sensitive destination')
+ fields|={'jform[id]':'0','jform[revision]':'1','jform[catid]':f['category_id'],'jform[language]':'*',
+          'jform[state]':'1','jform[kind]':'true_false','jform[prompt]':'<p>HTTP_PRIVATE_QUESTION</p>'+editorial_links,
+          'jform[default_points]':'2','jform[explanation]':'<p>HTTP_PRIVATE_ANSWER_KEY</p>'+editorial_links}
  for i,(row_key,label)in enumerate(zip(row_keys[:2],['True','False'])):
   fields|={f'jform[options][{row_key}][option_id]':f'http{i}',f'jform[options][{row_key}][label]':label}
  fields[checkbox_name]=checkbox_value
@@ -119,13 +135,17 @@ try:
  expect(question_id>f['question_id'],'HTTP create received a distinct native ID')
  edit_url, edit_form=form_page(new_question+'&id='+str(question_id),'adminForm')
  expect(edit_form['fields']['jform[id]']==str(question_id),'created question opens for editing')
+ _,created_editor,_=request(admin,edit_url)
+ expect_editorial_links(created_editor.decode(),'creation')
  updated_fields=fields|{'task':'questionbank.save','jform[id]':str(question_id),
                        'jform[revision]':edit_form['fields']['jform[revision]'],
-                       'jform[prompt]':'<p>HTTP_PRIVATE_QUESTION_UPDATED</p>'}
+                       'jform[prompt]':'<p>HTTP_PRIVATE_QUESTION_UPDATED</p>'+editorial_links}
  result,b,_=request(admin,urljoin(edit_url,edit_form['action']),fields=updated_fields)
  expect('view=questionbank' in result and b'HTTP_PRIVATE_QUESTION_UPDATED' in b,
         'Save & Close updates the question and returns to the list')
  _,edit_form=form_page(new_question+'&id='+str(question_id),'adminForm')
+ _,updated_editor,_=request(admin,edit_url)
+ expect_editorial_links(updated_editor.decode(),'update')
  # Ordinary two-tab save: keep the latest editable revision separate from the old prompt.
  result, recovered, _ = request(admin, urljoin(edit_url, edit_form['action']),
                                  fields=updated_fields|{'jform[prompt]':'<p>HTTP_OLD_TAB_PROMPT</p>'})
