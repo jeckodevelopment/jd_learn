@@ -1,3 +1,5 @@
+**SECDEV-05 / Stream:** sulla candidata .83 ricollaudare il provider e la gestione delle risposte HTTP nel laboratorio Joomla isolato, poi la riproduzione autentica su tst. Criterio ancora aperto fino alla registrazione delle evidenze della candidata.
+
 **#2168 / MAIL-02, ISC-01:** sulla candidata .82 verificare il testo IT/EN della pagina Iscrizione manuale e delle guide; la conferma operativa resta soggetta alle preferenze del corso e del sito, senza invio SMTP diretto. Nessuna nuova accettazione integrale richiesta dal solo testo.
 
 **#1392 / JOO-04:** creare in Joomla un task scadenza quiz con intervallo di cinque minuti e stato disabilitato. Riaprire e verificare stato, intervallo e limite; non eseguirlo.
