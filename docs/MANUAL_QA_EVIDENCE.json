@@ -27532,6 +27532,82 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_TST_NATIVE_UPGRADE_STREAM.md#anteprima-editoriale-stream-con-account-reale-ac-2829",
       "evidence_note": "Grant editoriale reale 200 con 4 chiavi options pubbliche allowlisted, TTL residuo 898 s, download non autorizzato nel grant, no-store; coppia parent incoerente e lezione assente 404 no-store con codice/request ID. Timeout tunnel sul manifest diretto; nessuna prova di playback/download effettivo o log/risorse remote prima/dopo consenso."
+    },
+    {
+      "id": "QA-20261223-TST-STREAM-HTML5-EDITORIAL-PLAYBACK",
+      "requirement_ids": [
+        "VID-02",
+        "STU-05"
+      ],
+      "title": "Stream e HTML5 reale in anteprima editoriale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-23",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_TST_BROWSER_VIDEO.md#riproduzione-e-preferenze-reali-editorial-preview",
+      "evidence_note": "Stream .81, 25.00789 s, readyState 4, pausa 3.122653, rate effettivo 1.5×, fine naturale, ripristino 1×. HTML5 preferenza 1.5× applicata e ripristinata in controllo JD Learn; 25 s e pausa a 3.298 s. Due iscrizioni preesistenti invariate, nuova 0%. No tracce effettive/screen reader/discente."
+    },
+    {
+      "id": "QA-20261223-TST-STREAM-NATIVE-DENIALS",
+      "requirement_ids": [
+        "VID-04",
+        "EDGE-12"
+      ],
+      "title": "Protezione Cloudflare Stream reale: firma e download",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-23",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_TST_BROWSER_VIDEO.md#protezioni-stream-e-policy-effettiva",
+      "evidence_note": "Iframe senza firma sullo stesso asset reale 401, download MP4 con grant di sola visione 403. Riproduzione effettiva 25 s; buffer intero osservato prima della revoca, non dopo. Policy Blocked tre provider zero iframe, ripristinata. Restano no-signed-URL remoto, buffer dopo revoca e CMP/cache/log."
+    },
+    {
+      "id": "QA-20261223-TST-PROVIDER-EDITORIAL-POLICY-LIVE",
+      "requirement_ids": [
+        "VID-02",
+        "VID-06"
+      ],
+      "title": "Durata, ripiego manuale e blocco provider sul target",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-23",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_TST_BROWSER_VIDEO.md#protezioni-stream-e-policy-effettiva",
+      "evidence_note": "YouTube 597 s, Vimeo 62 s e ripiego salvato; YouTube 0 e buffer assente anche sul sito ufficiale, Vimeo errore di diritti anche fuori Joomla. Policy Blocked 3/3 anteprime esterne senza iframe; HTML5 25 s readyState 4. Ripristinata policy embed. Non playback YouTube/Vimeo, CMP o matrice errori completa."
+    },
+    {
+      "id": "QA-20261223-TST-MANUAL-NOTIFICATION-2168",
+      "requirement_ids": [
+        "MAIL-02",
+        "ISC-01"
+      ],
+      "title": "Difformità del testo della conferma manuale #2168",
+      "result": "failed",
+      "scope": "partial",
+      "tested_at": "2026-12-23",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_TST_BROWSER_VIDEO.md#riscontro-2168-mail-02--isc-01",
+      "evidence_note": "Manual enrollment ID13 per utente sintetico Registered: una riga com_jlms.enrollment.confirmed Pending/0; task disattivo, nessun invio. Conforme a MAIL-02 e preferenze, il testo nega invece notifiche automatiche; correzione testuale della nuova candidata da verificare. Account bloccato."
     }
   ]
 }

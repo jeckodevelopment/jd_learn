@@ -4003,3 +4003,7 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## Collaudo hosted .81 — 23 dicembre
 
 [Verbale tst](QA_EVIDENCE_2026-12-23_TST_NATIVE_UPGRADE_STREAM.md): upgrade nativo .78→.81 HTTP 200, 13 estensioni, invariati nove corsi, dieci iscrizioni campionate, otto attestati, 38 outbox e sette opzioni. CORE-22/REL-02/REL-03/SECDEV-08: Parziale; resta il feed staging con ZIP e ripristino coordinato. VID-04: Parziale; grant Stream editoriale reale 200, TTL 898 s, no-store e due 404. Timeout rete sul manifest diretto; non è verifica di playback o download effettivo. Contatore 194/234 invariato.
+
+## Collaudo browser su tst — 23 dicembre
+
+[Verbale](QA_EVIDENCE_2026-12-23_TST_BROWSER_VIDEO.md): Stream .81 riprodotto fino a 25,00789 s e rate effettivo 1,5×, HTML5 locale disponibile con stessa preferenza; 401 iframe senza firma e 403 download di sola visione; policy Blocked tre provider senza iframe e ripristino. YouTube 597 s ma fermo a 0 anche diretto; Vimeo 62 s, ripiego manuale e errore di diritti anche diretto. EDGE-12 passa a Parziale, nessuna nuova accettazione integrale. #2168 riprodotta, nuova iscrizione manuale con coda Pending/0, task disabilitato. Per la candidata .82 verificare il testo IT/EN nella pagina Iscrizione manuale e le guide installate; la notifica operativa continua a seguire le preferenze. Nessuna modifica ai test CI.
