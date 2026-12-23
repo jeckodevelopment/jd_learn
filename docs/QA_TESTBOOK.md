@@ -3847,7 +3847,7 @@ Stato: In attesa. AC-97/98/99/107: installare il pacchetto su Joomla supportato,
 
 ## SECDEV-04/05 — PR #1339 (0.74.1-dev)
 
-**SECDEV-04 / AC-113: Superata** con prove reali cumulativamente documentate nel [verbale del 22 dicembre](QA_EVIDENCE_2026-12-22_HTTP_AC104_JINSTANT.md). SECDEV-05 / AC-114: In attesa; verificare MIME/limiti, scanner reale, root privata, GET/HEAD/Range, provider reale con errore e ripresa autorizzata senza fallback pubblico. Gate indipendenti separati.
+**SECDEV-04 / AC-113: Superata** con prove reali cumulativamente documentate nel [verbale del 22 dicembre](QA_EVIDENCE_2026-12-22_HTTP_AC104_JINSTANT.md). **SECDEV-05 / AC-114: Superata (5/5)** con [verbale di collaudo .83 su tst e prove cumulative](QA_EVIDENCE_2026-12-23_SECDEV05_TST_083.md): upload, storage, ClamAV reale nella suite di integrazione, Stream positivo/negativo e ripresa, trasporto HTTPS e log redatti. Gate indipendenti separati.
 
 ### SEC-P4 — evidenze automatiche e collaudo ambientale
 

@@ -27,3 +27,7 @@ Gli URL riconosciuti in authoring vengono normalizzati, mentre la frontiera API 
 ## Accettazione separata
 
 AC-113 e AC-114: collaudo con gruppi e ruoli reali, revoca in sessione, token privo di permesso, upload oltre limite e non ammessi, scanner effettivo, radici storage, alias/proxy, provider reale con errori e retry, verifica di assenza di accesso pubblico. Revisione indipendente e SEC-P5 restano separati. Nessun esito manuale o nuova certificazione attribuito.
+
+## Collaudo SECDEV-05 — 23 dicembre 2026
+
+[Verbale .83 su tst](QA_EVIDENCE_2026-12-23_SECDEV05_TST_083.md): AC-114 superato cumulativamente 5/5 dopo correzione #2259. Gate indipendenti e ambiente di destinazione non attestati.
