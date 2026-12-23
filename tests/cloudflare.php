@@ -14,6 +14,17 @@ use Jlms\Contracts\Video\MetadataContext;
 
 $checks = 0;
 
+$streamPlugin = file_get_contents(
+    dirname(__DIR__) . '/plugins/jlmsvideo/cloudflarestream/src/Extension/Cloudflarestream.php'
+);
+cfExpect(
+    is_string($streamPlugin) && str_contains(
+        preg_replace('/\\s+/', '', $streamPlugin) ?? '',
+        "getHttp(['follow_location'=>false,'timeout'=>\$timeout],['Curl','Stream'])"
+    ),
+    'Stream HttpFactory selects drivers compatible with its transport options'
+);
+
 
 [$config, $secret, $transport, $state] = cloudflareFixture();
 $p = new Provider($config, $secret, $transport);

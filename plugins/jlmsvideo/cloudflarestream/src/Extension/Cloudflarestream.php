@@ -43,7 +43,12 @@ final class Cloudflarestream extends CMSPlugin implements SubscriberInterface
             array $headers,
             ?string $body
         ) use ($timeout): array {
-            $http = (new \Joomla\Http\HttpFactory())->getHttp(['follow_location' => false, 'timeout' => $timeout]);
+            // Use only drivers which honour the configured transport options.
+            // If neither is available, HttpFactory fails closed.
+            $http = (new \Joomla\Http\HttpFactory())->getHttp(
+                ['follow_location' => false, 'timeout' => $timeout],
+                ['Curl', 'Stream']
+            );
             $response = $method === 'GET' ? $http->get($url, $headers, $timeout) : $http
                 ->post($url, $body, $headers, $timeout);
             return ['status' => (int) $response->getStatusCode(), 'body' => (string) $response->getBody()];
