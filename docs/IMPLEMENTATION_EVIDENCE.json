@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 215,
       "requirements_not_run": 19,
-      "requirements_partial": 20,
-      "requirements_passed": 195,
+      "requirements_partial": 19,
+      "requirements_passed": 196,
       "requirements_failed": 0,
       "coverage_percent": 91.88,
-      "fully_accepted_percent": 83.33
+      "fully_accepted_percent": 83.76
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3503,6 +3503,25 @@
         "package",
         "native_integration",
         "update_server"
+      ],
+      "build": {
+        "version": "0.74.82-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51322880918/artifacts/17659535176",
+        "pr": 2254,
+        "commit": "788b5cf231d917bc54e8cd0d06d22d42fd5c9ea9"
+      }
+    },
+    "SECDEV-08": {
+      "report": "docs/QA_EVIDENCE_2026-12-23_SECDEV08_TST_082_RECOVERY.md",
+      "evidence_case": "QA-20261223-SECDEV08-TST-082-RECOVERY-FULL",
+      "tested_at": "2026-12-23",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05"
       ],
       "build": {
         "version": "0.74.82-dev",

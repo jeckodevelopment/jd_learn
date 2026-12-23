@@ -27685,6 +27685,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_TST_082_VIDEO_TRANSCRIPTS.md",
       "evidence_note": "Due trascrizioni native su V1 #14 del corso sintetico #10, successo Save & Close e rilettura; avviso trascrizione scompare ma resta avviso caption. Pubblicazione V1 con accesso Super Users e V2 #15 Draft: entrambe le trascrizioni e i riferimenti invariati. YouTube Play resta a 0:00, non è playback positivo. Nessuna accettazione integrale."
+    },
+    {
+      "id": "QA-20261223-TST-082-CHECKSUM-FAIL-RETRY",
+      "requirement_ids": [
+        "CORE-22"
+      ],
+      "title": "Checksum errato e ripresa nativa dell’upgrade HTTPS su hosting tst",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-23",
+      "build": {
+        "version": "0.74.82-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51322880918/artifacts/17659535176",
+        "pr": 2254,
+        "commit": "788b5cf231d917bc54e8cd0d06d22d42fd5c9ea9"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_SECDEV08_TST_082_RECOVERY.md#1-aggiornamento-reale-su-tst-con-errore-intenzionale-e-retry",
+      "evidence_note": "Rilevata solo .82 compatibile sopra .81; SHA256 errato rifiutato, 13 extension e registri invariati; SHA256 corretto installa .82, feed e Media ripristinati. CORE-22 resta Parziale per restore specifico dell’hosting e gate stabile."
+    },
+    {
+      "id": "QA-20261223-SECDEV08-TST-082-RECOVERY-FULL",
+      "requirement_ids": [
+        "SECDEV-08"
+      ],
+      "title": "AC-117 installazione, upgrade hosted, errore parziale e recovery coordinato della candidata",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-23",
+      "build": {
+        "version": "0.74.82-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51322880918/artifacts/17659535176",
+        "pr": 2254,
+        "commit": "788b5cf231d917bc54e8cd0d06d22d42fd5c9ea9"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_SECDEV08_TST_082_RECOVERY.md",
+      "evidence_note": "5/5: ZIP .82 esatto e gate reproducibili, clean install locale reale 13/13, upgrade popolato .67→.82 con 22 iscrizioni, 21 progressi, 3 tentativi, 18 attestati, 6 PDF integri; guasti controllati e recupero coordinato stessa build, snapshot identici e 15 file privati byte-identici. Tst checksum errato rifiutato e retry corretto, registri invariati e Stream end 25s. Nessuna pubblicazione stabile, restore specifico hosting o GO SEC-P5/IMP-10."
     }
   ]
 }
