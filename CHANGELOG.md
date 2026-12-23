@@ -1,3 +1,7 @@
+## 0.74.82-dev — Chiarezza della conferma di iscrizione amministrativa
+
+- La pagina Iscrizione manuale e le guide IT/EN spiegano che le ammissioni idonee possono accodare la conferma operativa secondo le preferenze del sito e del corso; le preassegnazioni senza accesso non la accodano. Nessuna modifica all'invio, all'autorizzazione, all'idempotenza o allo Scheduler. (#2168)
+
 ## 0.74.81-dev — Collegamenti nella banca domande
 
 - Uniforma il filtro dei collegamenti nel testo e nella spiegazione delle domande alla policy editoriale comune, conservando i link ordinari e la formattazione consentita dopo il filtro Joomla. Le revisioni storiche non vengono riscritte. (#2231)

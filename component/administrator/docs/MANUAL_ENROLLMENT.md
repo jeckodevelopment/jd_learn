@@ -24,7 +24,7 @@ Subject, iscrizione, registrazione della richiesta e Action Log vengono creati n
 
 Tabella `#__jlms_manual_enrollments`: riferimento univoco all’iscrizione/versione, attore, UUID/hash richiesta, marker di claim, hash impatto, motivo e data UTC. FK composita sull’iscrizione/versione, UUID globalmente univoco e al massimo una registrazione manuale per iscrizione. I riferimenti risultato sono nullable solo durante la transazione di claim: il servizio non conferma mai una riga senza risultato. L’evento di creazione non viene modificato dai replay o dalle successive transizioni di stato. Non vengono reinterpretate iscrizioni storiche né eseguiti backfill.
 
-Action Logs nativo `com_jlms.manualenrollment`, con operatore, ID iscrizione e riferimento al motivo. Il testo del motivo rimane nel record interno, visibile agli operatori autorizzati nel riepilogo dell’iscrizione; nessun motivo nell’area personale studente. Nessuna email nella transazione o implicita alla creazione. Invii opzionali/outbox, import e lifecycle privacy generale rimangono da implementare.
+Action Logs nativo `com_jlms.manualenrollment`, con operatore, ID iscrizione e riferimento al motivo. Il testo del motivo rimane nel record interno, visibile agli operatori autorizzati nel riepilogo dell’iscrizione; nessun motivo nell’area personale studente. La conferma operativa `com_jlms.enrollment.confirmed` è accodata nella stessa transazione per l’ammissione standard o la preassegnazione con accesso corrente, secondo le preferenze effettive globale/per corso; la preassegnazione senza accesso non genera la conferma. Nessun invio SMTP diretto dal form: l’outbox è elaborata dallo Scheduler. I replay non duplicano la notifica.
 
 ## MVC e personalizzazione
 

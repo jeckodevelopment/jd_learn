@@ -1,4 +1,4 @@
-**Versione sorgente corrente: 0.74.81-dev.**
+**Versione sorgente corrente: 0.74.82-dev.**
 
 **Banca domande / LES-02:** testo e spiegazione delle domande applicano il filtro Joomla e la policy editoriale comune dei collegamenti in creazione, modifica e duplicazione. I collegamenti ordinari e la formattazione consentita sono conservati; le destinazioni con parametri sensibili riconoscibili sono rimosse. Le revisioni esistenti non vengono riscritte. Il ricollaudo puntuale è distinto dall’accettazione integrale LES-02 e non cambia la matrice di accettazione.
 
