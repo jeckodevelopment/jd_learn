@@ -27667,6 +27667,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_JOO01_HOSTED_PACKAGE_FULL.md",
       "evidence_note": "Riconciliazione cumulativa 3/3: .82 installata e aggiornata su tst vero tramite feed HTTPS staging con changelog e 13/13 estensioni, registri invariati; SECDEV-02 nativo .75/.81 integrità core; JOO-03 backup/ripristino e disinstallazione conservativa, AC14/76 negativo checksum/ZIP assente/incompatibilità nella prova locale. FTPS temporaneo run 43131327572 superato e dry-run 43131931497 publish skipped; script FTPS invariati e gate release ancora protetti. Nessuna pubblicazione stabile, restore hosting tst o gate IMP-10; CORE-22/REL/SECDEV-08 non promossi."
+    },
+    {
+      "id": "QA-20261223-TST-082-VID02-TRANSCRIPTS",
+      "requirement_ids": [
+        "VID-02"
+      ],
+      "title": "Trascrizioni editoriali, pubblicazione protetta e copia della versione su Joomla hosted",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-23",
+      "build": {
+        "version": "0.74.82-dev",
+        "pr": 2254,
+        "commit": "788b5cf231d917bc54e8cd0d06d22d42fd5c9ea9",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51322880918/artifacts/17659535176"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_TST_082_VIDEO_TRANSCRIPTS.md",
+      "evidence_note": "Due trascrizioni native su V1 #14 del corso sintetico #10, successo Save & Close e rilettura; avviso trascrizione scompare ma resta avviso caption. Pubblicazione V1 con accesso Super Users e V2 #15 Draft: entrambe le trascrizioni e i riferimenti invariati. YouTube Play resta a 0:00, non è playback positivo. Nessuna accettazione integrale."
     }
   ]
 }
