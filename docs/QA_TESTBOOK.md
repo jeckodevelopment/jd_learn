@@ -4019,3 +4019,7 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## VID-02 — persistenza e versione delle trascrizioni (23 dicembre 2026)
 
 [Verbale reale tst .82](QA_EVIDENCE_2026-12-23_TST_082_VIDEO_TRANSCRIPTS.md): salvataggio distinto YouTube e Vimeo, persistenza, avviso trascrizione separato dalle caption, pubblicazione V1 riservata e nuova bozza V2 con testi/riferimenti identici. YouTube ancora a 0:00. VID-02 resta Parziale; 195/234 invariate. Nessun CI o runtime modificato.
+
+## SECDEV-08 — AC-117, aggiornamento e recupero reale .82 (23 dicembre 2026)
+
+**Superata, 5/5.** [Verbale](QA_EVIDENCE_2026-12-23_SECDEV08_TST_082_RECOVERY.md): tst, checksum errato respinto, retry nativo .82 riuscito, registri identici, Stream 25 s dopo l'upgrade. Installazione pulita .82 su Joomla reale locale, upgrade popolato .67→.82, due guasti ultimo child isolati, restore coordinato DB/file/config/storage/chiavi stessa .82 con 15 file protetti byte-identici e sei PDF integri. Nessun GO, restore del target di hosting o pubblicazione stabile. CORE-22, REL, SEC-P5 e IMP-10 separati; 196/234 complete, sviluppo invariato al 100%.
