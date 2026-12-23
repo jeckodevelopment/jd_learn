@@ -27608,6 +27608,47 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_TST_BROWSER_VIDEO.md#riscontro-2168-mail-02--isc-01",
       "evidence_note": "Manual enrollment ID13 per utente sintetico Registered: una riga com_jlms.enrollment.confirmed Pending/0; task disattivo, nessun invio. Conforme a MAIL-02 e preferenze, il testo nega invece notifiche automatiche; correzione testuale della nuova candidata da verificare. Account bloccato."
+    },
+    {
+      "id": "QA-20261223-TST-082-HOSTED-FEED",
+      "requirement_ids": [
+        "JOO-01",
+        "CORE-22",
+        "REL-02",
+        "REL-03",
+        "SECDEV-08"
+      ],
+      "title": "Upgrade reale .81→.82 da feed HTTPS di staging e changelog nativo",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-23",
+      "build": {
+        "version": "0.74.82-dev",
+        "pr": 2254,
+        "commit": "788b5cf231d917bc54e8cd0d06d22d42fd5c9ea9",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51322880918/artifacts/17659535176"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_TST_082_HOSTED_UPDATE.md#upgrade-da-feed-https-di-staging-ac-147693117-us-07",
+      "evidence_note": "Joomla 6.2.2 tst: feed staging HTTPS con ZIP esatto .82, SHA256 nel feed, changelog nativo prima dell'upgrade, 13/13 estensioni alla .82, 10 corsi, 3 iscrizioni Stream, 8 attestati, 39 outbox invariati. Feed/allowlist ripristinati e cartella temporanea rimossa. Non backup/restore target, FTPS/feed stabile, integrità PDF byte-identica o gate release."
+    },
+    {
+      "id": "QA-20261223-TST-082-MANUAL-NOTIFICATION-2168",
+      "requirement_ids": [
+        "MAIL-02",
+        "ISC-01"
+      ],
+      "title": "Ricollaudo testo iscrizione manuale #2168 su .82",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-23",
+      "build": {
+        "version": "0.74.82-dev",
+        "pr": 2254,
+        "commit": "788b5cf231d917bc54e8cd0d06d22d42fd5c9ea9",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51322880918/artifacts/17659535176"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_TST_082_HOSTED_UPDATE.md#ricollaudo-2168-mail-02--isc-01",
+      "evidence_note": "Form nativo EN .82 e guide native installate IT/EN distinguono ammissione idonea (coda rispettando preferenze) e preassegnazione senza accesso (nessuna conferma). Nessun nuovo invio o iscrizione; 39 righe outbox invariate."
     }
   ]
 }
