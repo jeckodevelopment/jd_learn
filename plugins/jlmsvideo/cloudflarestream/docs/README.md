@@ -59,3 +59,5 @@ Il confine API accetta soltanto l'identificativo video canonico di 32 caratteri 
 ### Compatibilità Cloudflare Stream su hosting
 
 Cloudflare Stream: JD Learn accetta la scadenza restituita come stringa decimale canonica solo se la conversione in secondi è esatta e il valore rispetta la finestra autorizzata. L’iframe invia solo l’origine HTTPS del sito, non il percorso o la query della lezione, così la lista di origini Cloudflare resta applicabile. URL firmati, vincoli didattici e download disabilitato restano invariati.
+
+Il client HTTP nativo Joomla è limitato a Curl o Stream (con verifica TLS, redirect disabilitati e timeout configurato); un driver non disponibile o un errore di trasporto non autorizzano un ripiego di riproduzione pubblico. Compatibile anche con hosting dove cURL non è abilitato, se è disponibile il driver Stream.

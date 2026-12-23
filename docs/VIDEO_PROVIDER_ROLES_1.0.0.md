@@ -127,3 +127,5 @@ Cloudflare Stream: JD Learn accetta la scadenza restituita come stringa decimale
 ### Registrazione Joomla e incompatibilità
 
 All’avvio editoriale una registrazione con versione di contratto sconosciuta o chiave duplicata resta esclusa e può essere diagnosticata, senza interrompere la raccolta dei provider indipendenti. La chiave duplicata non viene risolta scegliendo arbitrariamente un vincitore. I riferimenti già salvati restano invariati e non danno luogo a fallback. Ricollaudare su Joomla pulito e su upgrade: plugin sano visibile, plugin incompatibile diagnosticato, ripristino della configurazione, biblioteche native e separazione della prova di riproduzione effettiva.
+
+Con la 0.74.83-dev il trasporto HTTP nativo di Stream usa esclusivamente driver Joomla compatibili con la disattivazione dei redirect (Curl o Stream). In assenza di un driver sicuro il provider non rilascia grant; per l’amministratore l’indisponibilità resta distinta da una modifica delle credenziali o dei permessi.

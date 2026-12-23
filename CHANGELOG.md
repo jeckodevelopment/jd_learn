@@ -1,3 +1,7 @@
+## 0.74.83-dev — Affidabilità del trasporto HTTP di Stream
+
+- Il provider Cloudflare Stream seleziona esplicitamente i driver HTTP Joomla che supportano le opzioni di trasporto richieste. Se non sono disponibili, la richiesta viene rifiutata. Nessuna modifica alle credenziali, ai grant o alla configurazione del provider.
+
 ## 0.74.82-dev — Chiarezza della conferma di iscrizione amministrativa
 
 - La pagina Iscrizione manuale e le guide IT/EN spiegano che le ammissioni idonee possono accodare la conferma operativa secondo le preferenze del sito e del corso; le preassegnazioni senza accesso non la accodano. Nessuna modifica all'invio, all'autorizzazione, all'idempotenza o allo Scheduler. (#2168)
