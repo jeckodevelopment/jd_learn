@@ -3561,6 +3561,56 @@
   "status_semantics": "Stato implementazione Non iniziata/Parziale/Completata indipendente da verifica automatica e accettazione Joomla. Completata riguarda il sottoinsieme core esplicito per i requisiti misti. Fonti e CI parziale non sono scenari baseline integralmente superati. Conteggi e metodo in REQUIREMENTS_RECONCILIATION.json e REQUIREMENTS_STATUS_GUIDE.md.",
   "prior_evidence": [
     {
+      "requirement": "SECDEV-05 — trasporto Stream e collaudo AC-114",
+      "pull_request": 2259,
+      "merged_commit": "6ad742998ad401699cbe7e6e50b8aaf4e97249a6",
+      "ci": {
+        "run_id": 51377245297,
+        "url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51377245297",
+        "status": "completed",
+        "conclusion": "success",
+        "tested_head": "405b938555afa8c3aa24236e8e13334a33ab8fb9",
+        "jobs": [
+          {
+            "name": "Candidate plan and lightweight checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Curriculum navigation in Chromium (controlled fixture)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.3 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mariadb:10.6",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "PHP 8.4 / mysql:8.4",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "package": {
+        "version": "0.74.83-dev",
+        "artifact_id": 17681724065,
+        "sha256": "d342ffc9c7e852f79547d3c609c73ff043f69322b8123a33c1fac3360a21ba50"
+      },
+      "note": "Gate CSV 51376992004 e CI 6/6; ClamAV reale in due job. Accettazione manuale separata nel verbale .83."
+    },
+    {
       "audited_at": "2026-12-08",
       "product": "JD Learn",
       "ci": {
