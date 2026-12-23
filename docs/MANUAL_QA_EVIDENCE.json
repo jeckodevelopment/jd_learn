@@ -27475,6 +27475,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_SECDEV02_JINSTANT.md",
       "evidence_note": "AC-111: clone Joomla 6.2.2/PHP8.5.14/MariaDB11.4.12 nginx con compat6 disabilitato; due installazioni della .81 esatta dal form nativo. 13 righe estensione con stato/versione/package invariati (solo ID interno libreria 265→266 per reinstallazione nativa), 12 risorse core HTTP hash identici, 4 registri, 7 opzioni e 12 righe outbox invariati; PDF/MP4 byte identici, 0%/50%, scaduto 403, quiz 2 rev3 e unico Submitted 1/1. Cumulativo con .75 su Joomla isolata e 6714 hash file core invariati e .81 source boundary/API/PSR-12; non certifica l'intero filesystem dell'hosting o gate CORE-22/IMP-10/SECDEV07."
+    },
+    {
+      "id": "QA-20261223-PVD04-JINSTANT-AUTH-GRANTS-FULL",
+      "requirement_ids": [
+        "PVD-04"
+      ],
+      "title": "PVD-04: autorizzazione, grant e confine delle credenziali",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-23",
+      "build": {
+        "version": "0.74.81-dev",
+        "pr": 2235,
+        "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_PVD04_JINSTANT.md",
+      "evidence_note": "AC-99/107: Joomla .81 reale, corso 6 V1 edizione 5, lezioni 10 YouTube/11 Vimeo, 34/34 grant/rinnovi/close nativi in due lotti, due iscritti autorizzati con sessioni distinte e scambio sessione close 404, con no-store, negazioni 403 consenso o revoca, 401 ospite, 404 Registered estraneo, 409 rinnovo non previsto, solo cinque chiavi pubbliche options, 0% e nessun completamento, sospensione e riattivazione; policy Blocked e SDK YouTube/Vimeo 0 ripristinati. Cumulativo HTML5 .81 reale e Stream vero tst (grant/renew/expiry/revoca già verificati); blob controller/provider/extension/store e metodi accesso/grant/renew identici tra build Stream e .81, CORE21 proxy reale no-store e assenza cross-user. Non è playback YouTube/Vimeo osservato, CMP effettiva, rotazione credenziale reale o audit di ogni log/hosting."
     }
   ]
 }
