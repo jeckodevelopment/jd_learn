@@ -27649,6 +27649,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_TST_082_HOSTED_UPDATE.md#ricollaudo-2168-mail-02--isc-01",
       "evidence_note": "Form nativo EN .82 e guide native installate IT/EN distinguono ammissione idonea (coda rispettando preferenze) e preassegnazione senza accesso (nessuna conferma). Nessun nuovo invio o iscrizione; 39 righe outbox invariate."
+    },
+    {
+      "id": "QA-20261223-JOO01-PACKAGE-NATIVE-FEED-FULL",
+      "requirement_ids": [
+        "JOO-01"
+      ],
+      "title": "Package Joomla e update nativo HTTPS su hosting con governance di distribuzione cumulativa",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-23",
+      "build": {
+        "version": "0.74.82-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51322880918/artifacts/17659535176",
+        "pr": 2254,
+        "commit": "788b5cf231d917bc54e8cd0d06d22d42fd5c9ea9"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_JOO01_HOSTED_PACKAGE_FULL.md",
+      "evidence_note": "Riconciliazione cumulativa 3/3: .82 installata e aggiornata su tst vero tramite feed HTTPS staging con changelog e 13/13 estensioni, registri invariati; SECDEV-02 nativo .75/.81 integrità core; JOO-03 backup/ripristino e disinstallazione conservativa, AC14/76 negativo checksum/ZIP assente/incompatibilità nella prova locale. FTPS temporaneo run 43131327572 superato e dry-run 43131931497 publish skipped; script FTPS invariati e gate release ancora protetti. Nessuna pubblicazione stabile, restore hosting tst o gate IMP-10; CORE-22/REL/SECDEV-08 non promossi."
     }
   ]
 }

@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 215,
       "requirements_not_run": 19,
-      "requirements_partial": 21,
-      "requirements_passed": 194,
+      "requirements_partial": 20,
+      "requirements_passed": 195,
       "requirements_failed": 0,
       "coverage_percent": 91.88,
-      "fully_accepted_percent": 82.91
+      "fully_accepted_percent": 83.33
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3492,6 +3492,23 @@
         "pr": 2235,
         "commit": "d35c60c44af275e11d01d3ecbfffa31fca547cc0",
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51153438754/artifacts/17586659312"
+      }
+    },
+    "JOO-01": {
+      "report": "docs/QA_EVIDENCE_2026-12-23_JOO01_HOSTED_PACKAGE_FULL.md",
+      "evidence_case": "QA-20261223-JOO01-PACKAGE-NATIVE-FEED-FULL",
+      "tested_at": "2026-12-23",
+      "scope": "1.0.0",
+      "criteria": [
+        "package",
+        "native_integration",
+        "update_server"
+      ],
+      "build": {
+        "version": "0.74.82-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51322880918/artifacts/17659535176",
+        "pr": 2254,
+        "commit": "788b5cf231d917bc54e8cd0d06d22d42fd5c9ea9"
       }
     }
   },

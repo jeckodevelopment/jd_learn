@@ -4011,3 +4011,7 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## Collaudo hosted .82 — feed HTTPS e changelog (23 dicembre 2026)
 
 [Verbale reale tst](QA_EVIDENCE_2026-12-23_TST_082_HOSTED_UPDATE.md): Joomla 6.2.2, .81→.82 tramite Update, feed HTTPS temporaneo con ZIP e checksum, changelog nativo consultato prima dell'upgrade, 13/13 estensioni aggiornate; 10 corsi, 3 iscritti Stream, 8 attestati, 39 outbox invariati. Feed e Media ripristinati; staging rimosso. CORE-22/JOO-01/REL-02/REL-03/SECDEV-08 ancora parziali per ripristino coordinato sul target e gate stabile. Ricollaudato #2168 (form EN e guide installate IT/EN). Nessuna nuova accettazione integrale; 194/234.
+
+## JOO-01 — accettazione integrale cumulativa (23 dicembre 2026)
+
+**Superata, 3/3.** [Verbale di riconciliazione](QA_EVIDENCE_2026-12-23_JOO01_HOSTED_PACKAGE_FULL.md): package reale .82, integrazione nativa e controllo integrità core .75/.81, recovery/disinstallazione già accettati JOO-03, upgrade da feed HTTPS staging e changelog nativo su tst; prove negative native locali e reale FTPS temporaneo con dry-run di release verificato. Il criterio Joomla è completo senza dichiarare pubblicata la stabile. CORE-22, REL e SECDEV-08 restano parziali, #1575 aperta per restore sul target. 195/234 complete, sviluppo invariato al 100%.
