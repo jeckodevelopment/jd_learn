@@ -4015,3 +4015,7 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## JOO-01 — accettazione integrale cumulativa (23 dicembre 2026)
 
 **Superata, 3/3.** [Verbale di riconciliazione](QA_EVIDENCE_2026-12-23_JOO01_HOSTED_PACKAGE_FULL.md): package reale .82, integrazione nativa e controllo integrità core .75/.81, recovery/disinstallazione già accettati JOO-03, upgrade da feed HTTPS staging e changelog nativo su tst; prove negative native locali e reale FTPS temporaneo con dry-run di release verificato. Il criterio Joomla è completo senza dichiarare pubblicata la stabile. CORE-22, REL e SECDEV-08 restano parziali, #1575 aperta per restore sul target. 195/234 complete, sviluppo invariato al 100%.
+
+## VID-02 — persistenza e versione delle trascrizioni (23 dicembre 2026)
+
+[Verbale reale tst .82](QA_EVIDENCE_2026-12-23_TST_082_VIDEO_TRANSCRIPTS.md): salvataggio distinto YouTube e Vimeo, persistenza, avviso trascrizione separato dalle caption, pubblicazione V1 riservata e nuova bozza V2 con testi/riferimenti identici. YouTube ancora a 0:00. VID-02 resta Parziale; 195/234 invariate. Nessun CI o runtime modificato.
