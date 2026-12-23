@@ -3999,3 +3999,7 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## PVD-04 — autorizzazione e payload playback (23 dicembre 2026)
 
 **Superata** (AC-99/107 nel perimetro PVD-04). [Verbale su Joomla ospitata](QA_EVIDENCE_2026-12-23_PVD04_JINSTANT.md): 34/34 risposte reali (22 nel lotto iniziale e 12 con due iscritti autorizzati distinti) per grant, rinnovo non previsto, revoca consenso, guest/estraneo, sospensione e ripristino YouTube/Vimeo, header no-store e nessuna credenziale privata nelle options, corso 0%. HTML5 .81 e Stream reale precedente cumulativi (controller e segreti invariati, grant/rinnovo/revoca/expiry). Non promossi PVD-03, VID-04, PRI-03, SECDEV-06 o STU-05; la decodifica dei player e CMP del sito sono prove separate. Impostazioni ripristinate, nessuna modifica runtime/CI.
+
+## Collaudo hosted .81 — 23 dicembre
+
+[Verbale tst](QA_EVIDENCE_2026-12-23_TST_NATIVE_UPGRADE_STREAM.md): upgrade nativo .78→.81 HTTP 200, 13 estensioni, invariati nove corsi, dieci iscrizioni campionate, otto attestati, 38 outbox e sette opzioni. CORE-22/REL-02/REL-03/SECDEV-08: Parziale; resta il feed staging con ZIP e ripristino coordinato. VID-04: Parziale; grant Stream editoriale reale 200, TTL 898 s, no-store e due 404. Timeout rete sul manifest diretto; non è verifica di playback o download effettivo. Contatore 194/234 invariato.
