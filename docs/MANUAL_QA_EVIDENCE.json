@@ -27721,6 +27721,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_SECDEV08_TST_082_RECOVERY.md",
       "evidence_note": "5/5: ZIP .82 esatto e gate reproducibili, clean install locale reale 13/13, upgrade popolato .67→.82 con 22 iscrizioni, 21 progressi, 3 tentativi, 18 attestati, 6 PDF integri; guasti controllati e recupero coordinato stessa build, snapshot identici e 15 file privati byte-identici. Tst checksum errato rifiutato e retry corretto, registri invariati e Stream end 25s. Nessuna pubblicazione stabile, restore specifico hosting o GO SEC-P5/IMP-10."
+    },
+    {
+      "id": "QA-20261223-SECDEV05-TST-083-FULL",
+      "requirement_ids": [
+        "SECDEV-05"
+      ],
+      "title": "AC-114 collaudo file e chiamate esterne, Stream .83 su tst",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-23",
+      "build": {
+        "version": "0.74.83-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51377245297/artifacts/17681724065",
+        "pr": 2259,
+        "commit": "405b938555afa8c3aa24236e8e13334a33ab8fb9"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-23_SECDEV05_TST_083.md",
+      "evidence_note": "5/5 cumulativi AC-114: .83 su tst 13/13, Stream reale 25 s end, sorgente assente senza iframe/credito e ripresa 25 s, tre upload rifiutati e ZIP valido privato; bozza riportata a 3 lezioni e 0 materiali. Storage/accesso e limiti su Joomla reali già documentati; ClamAV reale e 214 verifiche per ciascuna matrice PHP 8.3 .83. Redirect/TLS controllati e logger Joomla realmente scritto con marker sintetico assente. Nessun audit indipendente o certificazione di ambienti terzi, SEC-P5 separato."
     }
   ]
 }

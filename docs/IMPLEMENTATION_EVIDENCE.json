@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 91.88,
+    "manual_acceptance_coverage_percent": 92.31,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 215,
-      "requirements_not_run": 19,
+      "requirements_with_recorded_result": 216,
+      "requirements_not_run": 18,
       "requirements_partial": 19,
-      "requirements_passed": 196,
+      "requirements_passed": 197,
       "requirements_failed": 0,
-      "coverage_percent": 91.88,
-      "fully_accepted_percent": 83.76
+      "coverage_percent": 92.31,
+      "fully_accepted_percent": 84.19
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3528,6 +3528,25 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51322880918/artifacts/17659535176",
         "pr": 2254,
         "commit": "788b5cf231d917bc54e8cd0d06d22d42fd5c9ea9"
+      }
+    },
+    "SECDEV-05": {
+      "report": "docs/QA_EVIDENCE_2026-12-23_SECDEV05_TST_083.md",
+      "evidence_case": "QA-20261223-SECDEV05-TST-083-FULL",
+      "tested_at": "2026-12-23",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05"
+      ],
+      "build": {
+        "version": "0.74.83-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51377245297/artifacts/17681724065",
+        "pr": 2259,
+        "commit": "405b938555afa8c3aa24236e8e13334a33ab8fb9"
       }
     }
   },
