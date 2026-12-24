@@ -1,3 +1,5 @@
+**#2262 / LES-04:** su tst, previa installazione del pacchetto ufficiale .84, verificare limite PHP effettivo 32 MiB (multipart compreso), MP4 valido entro limite e rifiuto 413 oltre soglia senza perdere la sorgente, oltre alla capacità storage/provider. Non alterare i limiti PHP o i workflow CI.
+
 **SECDEV-05 / Stream:** sulla candidata .83 ricollaudare il provider e la gestione delle risposte HTTP nel laboratorio Joomla isolato, poi la riproduzione autentica su tst. Criterio ancora aperto fino alla registrazione delle evidenze della candidata.
 
 **#2168 / MAIL-02, ISC-01:** sulla candidata .82 verificare il testo IT/EN della pagina Iscrizione manuale e delle guide; la conferma operativa resta soggetta alle preferenze del corso e del sito, senza invio SMTP diretto. Nessuna nuova accettazione integrale richiesta dal solo testo.

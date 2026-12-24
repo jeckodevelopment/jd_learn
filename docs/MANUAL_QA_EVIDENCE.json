@@ -27780,6 +27780,25 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_TST_PRIVACY_CMP.md",
       "evidence_note": "Rifiuto/consenso individuale/revoca reale sui tre provider esterni; Stream video 25 s a 5,43 s effettivi e iframe rimosso, HTML5 indipendente; Vimeo e YouTube iframe/SDK reali. Metadati Stream 25 s e invalid source distinto; nuovo YouTube silenzioso 4 s rilevati ma playback fermo a 0. Fixture e configurazione ripristinati; nessuna variazione iscrizioni. Evidenze DOM, non cattura rete/cookie/log integrale, non prova discente. Stallo YouTube identico sul sito originale (0 s, readyState 0), senza Joomla; nessuna attribuzione di difetto del componente."
+    },
+    {
+      "id": "QA-20261224-MP4-POST-LIMIT-2262",
+      "requirement_ids": [
+        "LES-04",
+        "HTTP-06"
+      ],
+      "title": "Upload MP4 oltre post_max_size con task mantenuto",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-24",
+      "build": {
+        "version": "0.74.83-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51377245297/artifacts/17681724065",
+        "pr": 2259,
+        "commit": "405b938555afa8c3aa24236e8e13334a33ab8fb9"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_MP4_POST_LIMIT.md",
+      "evidence_note": "Clone reale Joomla .83 installata, configurazione PHP 32M osservata su tst e riprodotta localmente. Prima: 31 MiB 303 e 33 MiB 200 dashboard senza errore. Dopo patch locale mirata del solo action, non artefatto .83 originale: 31 MiB 303, 33 MiB 413 localizzato con stato DB invariato, GET 405, POST senza CSRF 403. Candidata .84 e ricollaudo su tst ancora da verificare; nessuna accettazione integrale aggiunta."
     }
   ]
 }

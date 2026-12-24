@@ -339,7 +339,7 @@ $actions = function (string $kind, object $item, int $position, int $total) use 
      <form id="jlms-video-upload-<?= (int) $lesson->id ?>"
     method="post"
     enctype="multipart/form-data"
-    action="<?= $link('index.php?option=com_jlms') ?>">
+    action="<?= $link('index.php?option=com_jlms&task=videofile.upload') ?>">
                 <?php $hidden($scope + ['lesson_id' => $lesson->id]); ?><input type="hidden"
   name="task" value="videofile.upload">
       <input type="hidden" name="return_context" value="lesson">
