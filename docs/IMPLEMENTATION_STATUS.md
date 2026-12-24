@@ -1,6 +1,6 @@
 **Versione sorgente corrente: 0.74.84-dev.**
 
-**LES-04 / HTTP-06:** il form nativo MP4 mantiene il task nell’URL quando PHP scarta una richiesta multipart oltre il limite; il controllo già presente produce 413, senza sostituire la sorgente. Ricollaudo puntuale su clone isolato; capacità del target e provider restano distinti.
+**LES-04 / HTTP-06:** il form nativo MP4 mantiene il task nell’URL quando PHP scarta una richiesta multipart oltre il limite; il controllo già presente produce 413, senza sostituire la sorgente. Ricollaudo puntuale su clone isolato e sulla build ufficiale .84 installata su tst (31 MiB accettato, 33 MiB 413, sorgente ancora fruibile, Stream positivo); quote/capacità del target e provider restano distinte.
 
 **Banca domande / LES-02:** testo e spiegazione delle domande applicano il filtro Joomla e la policy editoriale comune dei collegamenti in creazione, modifica e duplicazione. I collegamenti ordinari e la formattazione consentita sono conservati; le destinazioni con parametri sensibili riconoscibili sono rimosse. Le revisioni esistenti non vengono riscritte. Il ricollaudo puntuale è distinto dall’accettazione integrale LES-02 e non cambia la matrice di accettazione.
 
