@@ -1,4 +1,6 @@
-**Versione sorgente corrente: 0.74.86-dev.**
+**Versione sorgente corrente: 0.74.87-dev.**
+
+**Correzioni #2277 / #1928 — 0.74.87-dev:** diagnostica Stream distingue configurazione locale da verifica remota; lezione pubblicata rispetta la visibilità corrente dei campi Joomla preservando lo snapshot. Ricollaudo del pacchetto ufficiale pendente; nessuna variazione al conteggio delle accettazioni. [Verbale del lotto](QA_EVIDENCE_2026-12-25_QA_ISSUE_RETROSPECTIVE.md).
 
 **VID-06 / #2275:** accettazione cumulativa 4/4; pacchetto ufficiale .86 installato su tst, 13/13 estensioni, anteprima HTML5 senza MP4 correttamente segnala file mancante, video valido riprodotto e fixture rimossa. [Verbale](QA_EVIDENCE_2026-12-24_VID06_HTML5_PREVIEW_MISSING.md). Cumulativo con errori dei provider reali, CMP, retry reale e assenza di accredito in errore.
 

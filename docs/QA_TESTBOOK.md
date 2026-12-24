@@ -1,3 +1,12 @@
+## Ricollaudo issue di prodotto — 25/12/2026
+
+- **#1763 / AUT-03:** Superato il percorso reale di prima pubblicazione in modalità Consultation only su tst Joomla 6.2.2/.86, un modulo e due lezioni Text · Optional, preflight verde, transizione Approve and publish, versione pubblicata. Corso QA riportato a Unpublished. Nessun nuovo requisito conteggiato.
+- **#2277 / SCR-16, DOC-07:** con configurazione Stream operativa su clone, leggere la diagnostica locale: Configured verde, verifica remota separata non eseguita; con plugin disabilitato o configurazione incompleta vedere stato non configurato/disabilitato. Nessun token esposto o nuova chiamata remota. Ricollaudo .87 da eseguire.
+- **#1928 / CORE-10:** su corso sintetico, pubblicare lezione con campo configurato visibile, verificare come discente; cambiare livello di accesso/stato del campo o gruppo, riaprire aula e verificare sparizione, ripristinare ed assicurarsi che valore storico e progresso non cambino. Ricollaudo .87 da eseguire.
+- **#1575:** feed di staging e changelog su tst già provati (#2255); ripristino coordinato isolato #2258; ancora necessario ripristino su clone omologo all'hosting target prima della stabile.
+
+[Verbale](QA_EVIDENCE_2026-12-25_QA_ISSUE_RETROSPECTIVE.md).
+
 ## PERF-11 — diagnostica operativa (AC-36/73)
 
 **Stato: In attesa.** Su un clone verificare stati della coda e dello storage, ID e ora dello Scheduler, SMTP incerto e ripresa lease PDF. Con un editor delegato controllare che le code riservate non siano visibili. Usare [la procedura](PERF11_OPERATIONS_HEALTH_1.0.0.md); capacità e ripresa reali non si deducono dalla CI.

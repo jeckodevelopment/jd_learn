@@ -21841,5 +21841,16 @@
     },
     "issue": 2275,
     "status": "24/12 su tst Joomla 6.2.2, upgrade ufficiale .86 da ZIP verificato, 13/13 estensioni 0.74.86 in Manage. Ripetizione #2275, nuova lezione facoltativa HTML5 #31 nel corso QA #10 V3 draft ID16 senza file: anteprima riporta correttamente «No video file is attached yet.»; rimosso solo #31, due lezioni originali #27/#28 e Published/Version3 Draft invariati. Corso #6 V1 pubblicato #7 in anteprima: durata 25s, readyState=4, riproduzione effettiva 6.392707s, nessun progresso da anteprima. Cumulativo con YouTube .85 ID sintetico indisponibile (metadati specifici e anteprima provider unavailable), Vimeo demo indisponibile e fonte autorizzata ripristina player, Stream invalid source/Read insufficiente e Edit funzionante, signed URL off/on, accesso/revoca distinti, errori di rete e recupero su Mac/iPhone/Android fisici STU-03 e 0% invariato su errori precedenti, Klaro reale .83 rifiuto/selezione/revoca per tre provider e HTML5 indipendente; privacy .85 prima/dopo senza domini remoti osservati, controlli specifici di mapping SDK/HTTP distinti nella CI. Nessuna credenziale, sorgente privata o HAR integrale. Non si attesta ogni errore possibile di ogni servizio né ogni incrocio browser/provider."
+  },
+  "qa_issue_retrospective_20261225": {
+    "report": "docs/QA_EVIDENCE_2026-12-25_QA_ISSUE_RETROSPECTIVE.md",
+    "candidate": "0.74.87-dev",
+    "issues": [
+      2277,
+      1928,
+      1763,
+      1575
+    ],
+    "status": "Consultation only ricollaudato .86 su tst, #1763 chiusa non riproducibile; correzioni #2277/#1928 in candidata, ricollaudo .87 pendente; #1575 gate restore target distinto. Accettazione invariata."
   }
 }

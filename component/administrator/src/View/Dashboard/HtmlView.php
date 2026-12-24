@@ -203,11 +203,28 @@ final class HtmlView extends BaseHtmlView
             ->where($db->quoteName('folder') . ' = ' . $db->quote('jlmsvideo'))
             ->where($db->quoteName('client_id') . ' = 0');
             $extensionMap = $db->setQuery($extensions)->loadObjectList('element');
+            if (isset($extensionMap['cloudflarestream'])) {
+                $rawStreamParams = $extensionMap['cloudflarestream']->params ?? '{}';
+                $streamParams = is_string($rawStreamParams) ? json_decode($rawStreamParams, true, 32) : null;
+                $streamParams = is_array($streamParams) && ($streamParams === [] || !array_is_list($streamParams))
+                    ? $streamParams : [];
+                $account = is_string($streamParams['account_id'] ?? null) ? $streamParams['account_id'] : '';
+                $store = new CloudflareCredentialStore($db, (string) Factory::getConfig()->get('secret', ''));
+                $this->canManageCloudflareCredential = $isDiagnostics && $actor->authorise('core.admin');
+                $this->cloudflareCredentialAvailable = $store->available();
+                $this->cloudflareCredentialHasAccount = CloudflareCredentialStore::validAccount($account);
+                $this->cloudflareCredentialUsesEnvironment = ($streamParams['api_token_ref'] ?? '') !== '';
+                try {
+                    $this->cloudflareCredentialStored = $store->has($account);
+                } catch (\Throwable) {
+                    $this->cloudflareCredentialAvailable = false;
+                }
+            }
             $componentVideoParams = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms');
             $this->providers = DashboardProviderStatus::inspectLocal($extensionMap, [
             'video_storage_root' => $componentVideoParams->get('video_storage_root', ''),
             'video_delivery_mode' => $componentVideoParams->get('video_delivery_mode', 'disabled'),
-            ]);
+            ], $this->cloudflareCredentialAvailable && $this->cloudflareCredentialStored);
         }
         $this->canManageScheduler = $actor->authorise('core.manage', 'com_scheduler');
         if ($actor->authorise('core.manage', 'com_jlms')) {
@@ -267,21 +284,6 @@ final class HtmlView extends BaseHtmlView
                 )
             );
             if (isset($extensionMap['cloudflarestream'])) {
-                $rawStreamParams = $extensionMap['cloudflarestream']->params ?? '{}';
-                $streamParams = is_string($rawStreamParams) ? json_decode($rawStreamParams, true, 32) : null;
-                $streamParams = is_array($streamParams) && ($streamParams === [] || !array_is_list($streamParams))
-                    ? $streamParams : [];
-                $account = is_string($streamParams['account_id'] ?? null) ? $streamParams['account_id'] : '';
-                $store = new CloudflareCredentialStore($db, (string) Factory::getConfig()->get('secret', ''));
-                $this->canManageCloudflareCredential = $isDiagnostics && $actor->authorise('core.admin');
-                $this->cloudflareCredentialAvailable = $store->available();
-                $this->cloudflareCredentialHasAccount = CloudflareCredentialStore::validAccount($account);
-                $this->cloudflareCredentialUsesEnvironment = ($streamParams['api_token_ref'] ?? '') !== '';
-                try {
-                    $this->cloudflareCredentialStored = $store->has($account);
-                } catch (\Throwable) {
-                    $this->cloudflareCredentialAvailable = false;
-                }
                 array_push(
                     $this->configurationDiagnostics,
                     ...ConfigurationDiagnostics::cloudflareStream(

@@ -1,3 +1,8 @@
+## 0.74.87-dev — Diagnostica Stream e visibilità dei campi lezione
+
+- La diagnostica Cloudflare Stream distingue configurazione locale completa da verifica remota: badge verde solo per prerequisiti locali soddisfatti, nessuna chiamata al provider o lettura del token (#2277).
+- La fruizione delle lezioni pubblicate applica i controlli correnti di visibilità dei campi Joomla e dei relativi gruppi, senza modificare valori didattici congelati, iscrizioni o progressi (#1928).
+
 ## 0.74.86-dev — Anteprima HTML5 senza file
 
 - L’anteprima autorizzata di una lezione HTML5 ancora priva di MP4 espone il messaggio specifico di file mancante; il diniego di accesso per risorse non autorizzate rimane invariato. (#2275)

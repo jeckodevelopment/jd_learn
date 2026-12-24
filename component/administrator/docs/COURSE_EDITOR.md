@@ -1,30 +1,51 @@
+## Navigazione nelle viste secondarie — issue #406 e #408
+
+Nelle schermate amministrative **Programma didattico** e **Anteprima annuncio nuovo corso**, l'azione **Torna al corso** è il **primo pulsante della toolbar nativa Joomla** (LinkButton con freccia indietro), non un link nel corpo della pagina. Le destinazioni originali restano invariate: dal programma si apre il task `course.edit` con l'ID del corso; dall'anteprima annuncio si apre `view=course&layout=edit` con l'ID del corso. Si conservano ACL, anteprima non inviante, salvataggi e funzioni editoriali; la sola navigazione GET non effettua mutazioni.
+
+**Collaudo manuale Joomla IT/EN:** aprire entrambe le viste per un corso autorizzato, controllare che il primo controllo in toolbar sia Torna al corso, che il link non sia più duplicato sotto la toolbar, che apra esattamente il corso di partenza e che non effettui invii email né salvataggi. Verificare la toolbar Atum anche su viewport stretto e i normali permessi delle viste.
+
+## Toolbar di salvataggio corso (issue #365)
+
+Nell’editor amministrativo **Salva** esegue l’applicazione senza uscire. **Salva & Chiudi** è l’azione principale del gruppo a discesa; il menu contiene **Salva e apri programma**, che usa il task Joomla `course.programme` per salvare e poi aprire il programma didattico. La stessa azione resta disponibile nella scheda Programma. La toolbar è disponibile solo per corsi modificabili.
+
 # Gestione dei corsi
 
 ## Anteprime pubbliche delle lezioni
 
 In **Programma → Regole didattiche**, il corso può abilitare le anteprime pubbliche. La scelta vale per la versione in bozza; in ogni lezione Testo l’autore può poi attivare **Disponibile come anteprima pubblica**. L’opzione non è prevista per Video, Documento, Audio o quiz. La pubblicazione rifiuta le lezioni marcate quando la funzione del corso è disabilitata.
 
-La scheda pubblica mostra un link alle sole lezioni Testo selezionate della versione attiva. La vista è read-only, non crea iscrizioni, progressi o tentativi e non rende pubblici gli allegati della lezione. L’endpoint rivalida corso pubblico, versione corrente, selezione e disponibilità della lezione a ogni richiesta. Le anteprime sono noindex. La procedura di verifica è nel [testbook](../../../docs/QA_TESTBOOK.md#imp-02--anteprime-pubbliche-esplicite-delle-lezioni-di-testo-edge-02--isc-04).
+La scheda pubblica mostra un link alle sole lezioni Testo selezionate della versione attiva. La vista è read-only, non crea iscrizioni, progressi o tentativi e non rende pubblici gli allegati della lezione. L’endpoint rivalida corso pubblico, versione corrente, selezione e disponibilità della lezione a ogni richiesta. Le anteprime sono noindex. La procedura di verifica è nel [testbook](QA_TESTBOOK.md#imp-02--anteprime-pubbliche-esplicite-delle-lezioni-di-testo-edge-02--isc-04).
 
-## Anteprima editoriale
+## Editor corso essenziale (0.41.4-dev)
 
-Dal programma aprire **Anteprima editoriale** per leggere il testo e navigare il corso con una selezione simulata dei livelli di accesso. Le lezioni video possono essere riprodotte in sola lettura: l’endpoint verifica nuovamente i permessi dell’editor e non crea iscrizioni, sessioni, tentativi o progressi. I video esterni rispettano la policy privacy configurata; la consegna dei video HTML5 locali resta protetta e limitata a editor con permesso sui materiali. Dalla 0.41.47-dev, le lezioni Documento mostrano gli allegati pronti e le lezioni Audio consentono la riproduzione MP3/OGG e l’apertura degli allegati, sempre senza registrare attività. Le interazioni quiz restano non simulate. Per la procedura di prova vedere [testbook progetto](../../docs/QA_TESTBOOK.md#imp-03--preview-editoriale-di-documenti-e-audio-04147-dev).
+L’editor raggruppa le attività in cinque schede: **Corso** (testi, immagine, docenti e metadati essenziali), **Programma** (struttura e regole didattiche supportate), **Accesso e pubblicazione** (categoria, lingua, livelli, iscrizione e calendario), **Campi personalizzati** quando disponibili, e **Opzioni** (SEO, associazioni e permessi). Le regole si aprono dal contesto del programma. La riorganizzazione riguarda la navigazione del form; non cambia i dati salvati, le versioni didattiche o i permessi.
 
-Nella scheda Materiali di una versione in bozza, **Collega materiale esistente** riusa un file caricato in un altro ambito del corso senza creare una nuova copia. Il collegamento è limitato alla stessa bozza e non modifica gli asset o le versioni già pubblicate. Le istruzioni sono in [Materiali protetti](../../../docs/MATERIALS.md).
 
 ## Modificare i dati del corso
 
 Aprire Corsi → Modifica, cambiare titolo, descrizioni, immagine, docenti, accessi o calendario e scegliere Salva oppure Salva e chiudi. Il corso pubblicato resta pubblicato. Le correzioni editoriali aggiornano la scheda pubblica e vengono registrate nello storico Joomla.
 
-Il pulsante Versioni apre Content History di Joomla per confrontare le revisioni editoriali e ripristinarle. Il ripristino passa dagli stessi controlli del salvataggio, con permessi, blocco modifica e revisione corrente. La nota di versione può descrivere l’intervento. La configurazione del componente permette di abilitare lo storico e definirne il limite. I valori dei campi personalizzati autorizzati vengono registrati insieme alla revisione; per i campi Joomla configurati come multipli si conserva anche la forma array quando è selezionato un solo valore. Il ripristino editoriale conserva la versione didattica attiva e le assegnazioni degli iscritti.
+Il pulsante Versioni apre Content History di Joomla per confrontare le revisioni editoriali e ripristinarle. Il ripristino passa dagli stessi controlli del salvataggio, con permessi, blocco modifica e revisione corrente. La nota di versione può descrivere l’intervento. La configurazione del componente permette di abilitare lo storico e definirne il limite. Il ripristino editoriale conserva la versione didattica attiva e le assegnazioni degli iscritti.
 
 ## Campi personalizzati del corso
 
-Aprire JD Learn → **Campi aggiuntivi** nella sidebar per raggiungere la lista nativa Joomla `com_fields`. Il filtro contesto permette di selezionare Corsi (`com_jlms.course`), Docenti (`com_jlms.teacher`) o Lezioni (`com_jlms.lesson`); la voce apre inizialmente Corsi. La gestione è soggetta ai permessi nativi di `com_fields`. Abilitare il plugin di sistema Fields. Quando il core aggiunge campi al form, l’editor mostra la scheda Campi personalizzati: tipi, gruppi, lingua, categoria, validazione e permessi dei valori restano quelli nativi. La scheda non compare se non ci sono campi applicabili. Sul corso bloccato da un altro operatore i campi sono disabilitati come gli altri dati.
+Definire campi e gruppi con il gestore Campi di Joomla, contesto Corsi (`com_jlms.course`), e abilitare il plugin di sistema Fields. Quando il core aggiunge campi al form, l’editor mostra la scheda Campi personalizzati: tipi, gruppi, lingua, categoria, validazione e permessi dei valori restano quelli nativi. La scheda non compare se non ci sono campi applicabili. Sul corso bloccato da un altro operatore i campi sono disabilitati come gli altri dati.
 
 Salva/Salva e chiudi inoltrano `com_fields` agli eventi Joomla. Gli errori di validazione della form conservano l’input; Annulla lascia i valori salvati. Client precedenti che omettono il gruppo non cancellano i valori. Le revisioni obsolete e i permessi del corso vengono verificati prima del salvataggio. Il modello non scrive una tabella parallela dei campi.
 
-La versione 0.41.19 aggiunge l’accesso a `com_fields`; la 0.41.22, PR #104 integrata, lo raccoglie nella sidebar JD Learn e rimuove i link dalle liste Corsi e Docenti. Il filtro nativo consente di scegliere i contesti corso/docente/lezione. La 0.41.7 aggiunge campi lezione con salvataggio ACL, copia in bozza e snapshot alla pubblicazione; Programma mantiene il collegamento contestuale al contesto `com_jlms.lesson`. CORE-10 è completato nel perimetro software nativo: form e rendering `com_fields`, lingua/accesso, snapshot didattico e ripristino Content History dei valori singoli e ripetibili in corso/docente/percorso. Il collaudo Joomla reale di gruppi, ruoli e tipi di campo resta separato nel testbook. La modifica dei campi editoriali non migra gli iscritti o riscrive lo storico didattico.
+Il collegamento amministrativo e la resa editoriale pubblica dei campi corso sono implementati. La 0.41.7 aggiunge campi nativi per le lezioni, salvataggio autorizzato e snapshot dei valori alla pubblicazione, con resa dei valori assegnati nell’aula; CI standard superata. CORE-10 resta in corso per collaudo manuale, copertura completa dei tipi/plugin e ripristino tramite Content History. La modifica dei campi editoriali non migra gli iscritti o riscrive lo storico didattico. I campi lezione sono filtrati per lingua effettiva del corso nel form e nel salvataggio; lo snapshot conserva lingua e accesso del campo, e l’aula mostra solo i valori neutri e quelli compatibili con la lingua del contenuto richiesta.
+
+## Campi personalizzati delle lezioni (0.41.7)
+
+In Joomla → Campi, scegliere il contesto Lezioni (`com_jlms.lesson`), creare/pubblicare i campi e assegnarli ai livelli e gruppi desiderati. Si può raggiungere questa vista anche dal pulsante **Gestisci campi aggiuntivi delle lezioni** in Programma, visibile solo a chi può gestire `com_fields`. Abilitare il plugin di sistema Fields. Nell’editor Programma aprire o creare una lezione: il fieldset Campi personalizzati mostra i campi applicabili. Il salvataggio usa il modello Fields nativo; l’operatore deve avere `core.edit.value` sul campo e il suo livello di accesso. Quando si duplica una lezione o si prepara una nuova versione, i valori consentiti vengono copiati nella nuova bozza.
+
+I valori e le etichette delle lezioni pubblicate restano quelli dello snapshot assegnato. La visualizzazione in aula rispetta anche pubblicazione, lingua, livello di accesso e visualizzazione automatica correnti della definizione nativa, nonché pubblicazione, lingua e accesso del gruppo. Se una definizione viene ritirata o non è più visibile, il campo scompare senza riscrivere lo storico o il progresso; ripristinando le condizioni di visibilità torna il valore congelato. I nuovi snapshot conservano l'identificativo Joomla del campo; per quelli precedenti il riscontro avviene sulla definizione nativa ancora associata alla stessa lezione e con lo stesso nome. In caso di definizione assente o non identificabile, il campo non viene reso.
+
+Alla pubblicazione i valori e le etichette visibili all’autore vengono congelati nella lezione della versione didattica. L’aula mostra i valori della versione assegnata e ricontrolla il livello di accesso corrente; l’output è escapato come testo. Cambiare il valore corrente o la definizione non riscrive versioni già pubblicate.
+
+Nella scheda Permessi di un gruppo di campi di corsi, lezioni o docenti, un amministratore autorizzato può configurare esplicitamente **Modifica valore campo**. I campi appartenenti al gruppo ereditano le relative regole Joomla; le regole del singolo campo e i dinieghi ereditati continuano ad applicarsi secondo l’ACL nativa. Il componente non concede permessi predefiniti e l’azione non autorizza a gestire le definizioni dei campi o dei gruppi.
+
+**Collaudo dopo l’installazione:** creare un campo testo nel contesto Lezioni; assegnare un valore, salvare e riaprire la lezione; pubblicare la bozza e verificare il valore nell’aula; cambiare il valore nella nuova bozza e verificare che la versione già assegnata resti invariata; provare con un operatore senza `core.edit.value` e con uno studente privo del livello del campo.
 
 ## Aggiornare lezioni e materiali
 
@@ -32,15 +53,9 @@ Nel Programma di un corso pubblicato, scegliere Modifica programma. Il sistema p
 
 Riepiloga aggiornamento apre il confronto con la versione attiva: moduli, lezioni, quiz e materiali aggiunti, modificati/riordinati o rimossi; regole e iscrizioni per versione. Il riepilogo non modifica i dati. Verificare le differenze e selezionare la conferma esplicita; Pubblica aggiornamento esegue quindi la transizione del workflow e rende disponibile il programma aggiornato per le nuove iscrizioni. Il ticket è vincolato a sessione, operatore, corso, bozza e transizione, scade dopo15minuti ed è consumato al tentativo di conferma. Modifiche intervenute dopo il riepilogo richiedono un nuovo confronto. I conteggi degli iscritti sono informativi al momento della lettura e non espongono nominativi. Gli iscritti esistenti conservano versione, progressi, tentativi, risultati e materiali assegnati. Le modifiche al programma possono essere preparate durante l’erogazione. La migrazione degli iscritti rimane un’operazione esplicita da sviluppare secondo AUT-04.
 
-## Regole didattiche
-
-Nella scheda **Regole didattiche** della bozza scegliere il tipo di corso. **Apprendimento** conserva completamento delle attività obbligatorie e, se selezionato, sequenziamento. **Sola consultazione** è destinata a programmi senza obblighi: rende tutte le lezioni facoltative, disattiva sequenziamento e completamento e richiede di eliminare quiz e prerequisiti prima della pubblicazione. Il preflight segnala le incompatibilità e la validazione server le rifiuta comunque.
-
-La regola appartiene alla versione didattica. Per cambiare modalità a un corso già pubblicato, modificare la bozza e pubblicare una nuova versione; le iscrizioni e i progressi della versione precedente restano associati alla versione originaria. La modalità non rende pubblici contenuti protetti.
-
 ## Docenti
 
-Nella scheda Docenti del corso si associano i profili desiderati. Un profilo può essere creato senza scegliere una categoria. I campi aggiuntivi si definiscono con il gestore Campi di Joomla nel contesto Docenti. Visibilità, lingua, gruppi di campi e permessi di modifica dei valori seguono il core.
+Nella scheda **Corso**, la sezione **Docenti** consente di associare i profili desiderati dopo il primo salvataggio. Un profilo può essere creato senza scegliere una categoria. I campi aggiuntivi si definiscono con il gestore Campi di Joomla nel contesto Docenti. Visibilità, lingua, gruppi di campi e permessi di modifica dei valori seguono il core.
 
 Un profilo può essere collegato a un account Joomla. Con il permesso Modifica propri, il docente può aprire la propria pagina e scegliere Modifica il profilo. Può cambiare presentazione e campi autorizzati. Pubblicazione, visibilità e collegamento dell’account sono gestiti dalla segreteria autorizzata. L’associazione a un corso non assegna automaticamente permessi o gruppi.
 
@@ -50,7 +65,7 @@ I tipi di voce di menu Pagina docente e Corsi di un docente consentono rispettiv
 
 Le categorie dei profili preesistenti restano conservate per mantenere ACL e disponibilità già configurate. La scheda docente presenta un flusso senza scelta di categoria. I nuovi profili ricevono un contenitore tecnico predisposto all’installazione.
 
-Le versioni didattiche già assegnate rimangono consultabili dall’amministrazione. Il corso mantiene il proprio storico editoriale Joomla separato dalle assegnazioni didattiche. Revisione editoriale, versione del programma e tentativo di quiz hanno funzioni distinte. La versione 0.41.33-dev aggiunge lezioni Audio MP3/OGG e Documento con allegati protetti; CI standard superata, collaudo Joomla pendente. La 0.41.34-dev aggiunge il salvataggio/ripristino della posizione audio; il completamento resta manuale. Trascrizioni non incluse. La 0.41.35-dev, integrata dalla PR #136, aggiunge nell’editor della lezione i prerequisiti espliciti fra lezioni della stessa versione; il programma impedisce riferimenti fuori bozza e cicli. La 0.41.36-dev integrata dalla PR #138 aggiunge la modalità Sequenziale nelle Regole didattiche: al momento della pubblicazione ogni lezione richiede la precedente attività obbligatoria nell’ordine del programma; il rilascio temporale resta residuo. Workflow avanzato, migrazioni e completamento delle integrazioni M10 seguono la roadmap.
+Le versioni didattiche già assegnate rimangono consultabili dall’amministrazione. Il corso mantiene il proprio storico editoriale Joomla separato dalle assegnazioni didattiche. Revisione editoriale, versione del programma e tentativo di quiz hanno funzioni distinte. Workflow avanzato, migrazioni, lezioni audio/documento e completamento di tutte le integrazioni M10 seguono la roadmap.
 
 ## Duplicare corso, modulo e lezione
 
@@ -60,7 +75,7 @@ Nel programma di lavoro, ogni modulo e lezione espone Duplica modulo/Duplica lez
 
 Serve poter modificare la sorgente e creare nella categoria del nuovo corso. Si applicano anche i permessi sui quiz, sui materiali e sui valori dei campi coinvolti; un diniego impedisce la copia completa, senza omettere silenziosamente quelle parti. Le copie di moduli/lezioni richiedono un programma in bozza; checkout altrui e revisioni obsolete impediscono la scrittura. La destinazione di una lezione deve appartenere alla stessa versione. Per copiare un elemento pubblicato in un corso attivo, aprire prima Modifica programma e usare i comandi sulla copia di lavoro.
 
-Questi comandi sono distinti dalla nuova versione dello stesso corso. Duplicazioni, rollback e riordino sono coperti dalle regressioni della CI corrente. Per usare la scaletta e il riordino vedere [programma](https://github.com/jeckodevelopment/jd_learn/blob/main/docs/AUTHORING.md); per implementazioni e collaudi residui vedere [M01_ACCEPTANCE.md](https://github.com/jeckodevelopment/jd_learn/blob/main/docs/M01_ACCEPTANCE.md).
+Questi comandi sono distinti dalla nuova versione dello stesso corso. Duplicazioni, rollback e riordino sono coperti dalle regressioni della CI corrente. Per usare la scaletta e il riordino vedere [programma](AUTHORING.md); per implementazioni e collaudi residui vedere [M01_ACCEPTANCE.md](M01_ACCEPTANCE.md).
 
 ## Elenco ed editor — convenzioni articoli Joomla
 
@@ -70,7 +85,7 @@ La riga mostra metadati e collegamenti Programma/Iscrizioni se autorizzati; lo s
 
 L’editor mostra titolo, alias, sintesi e descrizione nella prima scheda, con categoria, lingua, stato e accesso essenziale nella sidebar. Programma, Docenti, Immagine e Pubblicazione sono schede dirette; Opzioni raccoglie accesso catalogo/avvio, SEO, associazioni e permessi. Tutti i campi precedenti rimangono renderizzati una volta e conservano i controlli di salvataggio.
 
-Il Programma si apre dalla toolbar dell’editor corso; non c’è un secondo collegamento nel contenuto della scheda. Salva e apri programma salva/valida prima i dati mediante il controller Joomla e poi apre moduli, lezioni e materiali. Prepara o riapre automaticamente il programma di lavoro, anche dopo la prima creazione o per aggiornare un corso pubblicato. Un errore di validazione lascia il form da correggere; se la preparazione fallisce dopo il salvataggio, il corso salvato resta conservato e compare un avviso. La versione didattica attiva e gli iscritti non vengono cambiati. L’apertura diretta del programma già salvato resta disponibile per compatibilità. I vecchi ID di regione restano nel layout; alcuni identificano ora sezioni della scheda Corso/Opzioni anziché schede separate. Gli override che dipendono dalla vecchia gerarchia vanno confrontati con il nuovo template.
+Salva e apri programma salva/valida prima i dati mediante il controller Joomla e poi apre moduli, lezioni e materiali. Prepara o riapre automaticamente il programma di lavoro, anche dopo la prima creazione o per aggiornare un corso pubblicato. Un errore di validazione lascia il form da correggere; se la preparazione fallisce dopo il salvataggio, il corso salvato resta conservato e compare un avviso. La versione didattica attiva e gli iscritti non vengono cambiati. L’apertura diretta del programma già salvato resta disponibile per compatibilità. I vecchi ID di regione restano nel layout; alcuni identificano ora sezioni della scheda Corso/Opzioni anziché schede separate. Gli override che dipendono dalla vecchia gerarchia vanno confrontati con il nuovo template.
 
 ## Recuperare un programma storico
 
@@ -92,34 +107,25 @@ Questo è il sottoinsieme operativo dell’editor regole: il rilascio programmat
 
 ## Durata automatica nell’editor delle lezioni
 
-Il form video usa Rileva automaticamente: SDK/anteprima per YouTube e Vimeo, API server per Stream, misura dal file per MP4. Per YouTube può essere necessario avviare l’anteprima prima che i metadati siano disponibili. Il campo manuale è un ripiego esplicito; la vecchia conferma della durata non è un passaggio ordinario. Le ricevute impediscono il riuso di una misura su sorgenti o revisioni diverse. Una bozza incompleta può essere salvata; una durata acquisita per la stessa sorgente viene conservata durante modifiche al testo. Politica privacy e consenso restano applicati anche nel backend. Procedura, tolleranza e limiti in [VIDEO.md](https://github.com/jeckodevelopment/jd_learn/blob/main/docs/VIDEO.md).
+Il form video usa Rileva automaticamente: SDK/anteprima per YouTube e Vimeo, API server per Stream, misura dal file per MP4. Per YouTube può essere necessario avviare l’anteprima prima che i metadati siano disponibili. Il campo manuale è un ripiego esplicito; la vecchia conferma della durata non è un passaggio ordinario. Le ricevute impediscono il riuso di una misura su sorgenti o revisioni diverse. Una bozza incompleta può essere salvata; una durata acquisita per la stessa sorgente viene conservata durante modifiche al testo. Politica privacy e consenso restano applicati anche nel backend. Procedura, tolleranza e limiti in [VIDEO.md](VIDEO.md).
 
 ## Accesso amministrativo (0.40)
 
-JD Learn apre l’elenco corsi. La sidebar Joomla offre Corsi, Categorie corsi, Banca domande, Docenti e Plugin video. Programma, materiali e iscritti si aprono dal corso selezionato, secondo i permessi.
+Aprire JD Learn porta direttamente all’elenco corsi. Nella sidebar nativa Joomla sono disponibili Corsi, Categorie corsi, Banca domande, Docenti, Campi aggiuntivi e Plugin video. Programma, materiali e iscritti si aprono dal corso selezionato. Le categorie sono dei corsi; non occorre una categoria per il docente. La sidebar e i percorsi mantengono i controlli dei permessi Joomla.
 
 La voce Plugin video apre la gestione nativa Joomla filtrata sul gruppo `jlmsvideo`, con ricerca, stato, accesso e singolo plugin azzerati per vedere tutti i provider installati, anche disattivati. Da qui si abilitano/disabilitano e configurano i plugin secondo i permessi di `com_plugins`. Non è una verifica della riproduzione; nessun accesso ai plugin è concesso dal solo permesso di gestire corsi.
 
-## Campi personalizzati delle lezioni (0.41.7)
-
-In Joomla → Campi, scegliere il contesto Lezioni (`com_jlms.lesson`), creare/pubblicare i campi e assegnarli ai livelli e gruppi desiderati. In alternativa, aprire Programma e selezionare **Gestisci campi aggiuntivi delle lezioni**, disponibile solo con `core.manage` su `com_fields`. Abilitare il plugin di sistema Fields. Nell’editor Programma aprire o creare una lezione: il fieldset Campi personalizzati mostra i campi applicabili. Il salvataggio usa il modello Fields nativo; l’operatore deve avere `core.edit.value` sul campo e il suo livello di accesso. Quando si duplica una lezione o si prepara una nuova versione, i valori consentiti vengono copiati nella nuova bozza.
-
-Alla pubblicazione i valori e le etichette visibili all’autore vengono congelati nella lezione della versione didattica. L’aula mostra i valori della versione assegnata e ricontrolla il livello di accesso corrente; l’output è escapato come testo. Cambiare il valore corrente o la definizione non riscrive versioni già pubblicate.
-
-Nella scheda Permessi di un gruppo di campi di corsi, lezioni o docenti, un amministratore autorizzato può configurare esplicitamente **Modifica valore campo**. I campi appartenenti al gruppo ereditano le relative regole Joomla; le regole del singolo campo e i dinieghi ereditati continuano ad applicarsi secondo l’ACL nativa. Il componente non concede permessi predefiniti e l’azione non autorizza a gestire le definizioni dei campi o dei gruppi.
-
-**Collaudo dopo l’installazione:** creare un campo testo nel contesto Lezioni; assegnare un valore, salvare e riaprire la lezione; pubblicare la bozza e verificare il valore nell’aula; cambiare il valore nella nuova bozza e verificare che la versione già assegnata resti invariata; provare con un operatore senza `core.edit.value` e con uno studente privo del livello del campo.
-
 ## Campi nella scheda pubblica del corso (0.41)
 
-I campi correnti com_jlms.course sono preparati dai plugin di tipo e dai layout com_fields di Joomla. La posizione automatica è dopo il titolo, prima o dopo la presentazione; disattivandola il campo non compare. Valori vuoti, campi/gruppi non pubblicati o non accessibili e assegnazioni non pertinenti non vengono mostrati. Accesso al corso e lingua restano obbligatori.
+La vista dei campi corso (`com_jlms.course`) è raggiungibile da JD Learn → **Campi aggiuntivi** nella sidebar e dal filtro contesto nativo di Joomla.
 
-Le modifiche editoriali compaiono senza ripubblicare il programma e non riscrivono versioni assegnate, progressi o risultati. La 0.41.7 aggiunge il contesto nativo `com_jlms.lesson`: i valori vengono salvati nel gestore Fields con ACL, copiati nelle nuove bozze e congelati alla pubblicazione. L’aula mostra i valori della versione assegnata con escaping e filtro dell’accesso corrente; non sono regole di completamento.
+I campi correnti del contesto `com_jlms.course` sono preparati dai plugin di tipo Joomla e resi con i layout nativi. La posizione automatica si configura nel campo: dopo il titolo, prima della presentazione o dopo la presentazione. Con visualizzazione automatica disattivata il campo non compare; valori vuoti non generano etichette o contenitori vuoti. Sono applicati pubblicazione, categoria, lingua e accesso di campo e gruppo, oltre all’accesso corrente al corso. La sola visibilità del corso non rende pubblici campi riservati.
 
-Gli override nativi usano html/layouts/com_jlms/fields/render.php e html/layouts/com_jlms/field/render.php, con fallback com_fields. Tipi/override installati devono preservare escaping, accesso e accessibilità. Le prove automatiche campionano testo, area di testo e lista, non tutti i plugin di terze parti.
+Una modifica editoriale aggiorna la scheda senza dover ripubblicare il programma. Questi valori correnti non definiscono regole, soglie, risultati o diritto di accesso e non vengono inseriti retroattivamente nelle versioni degli iscritti. I campi pertinenti alla fruizione richiedono ancora il proprio snapshot: non usare campi editoriali live come regole didattiche.
 
-## Prerequisiti delle lezioni (0.41.35-dev)
+Sono usati `fields.render` e `field.render` di Joomla. Gli override del template possono essere definiti sotto `html/layouts/com_jlms/fields/render.php` e `html/layouts/com_jlms/field/render.php`, con fallback ai layout com_fields. Plugin di tipo e override installati sono codice del sito: devono mantenere escaping, ACL e accessibilità. Le prove campionano testo, area di testo e lista; non certificano ogni plugin di terze parti o tutte le combinazioni multilingua.
 
-Nel form di una lezione, selezionare in **Prerequisiti della lezione** le attività che lo studente deve completare prima di accedere. Sono selezionabili le altre lezioni della stessa bozza; il salvataggio impedisce l’autopropedeuticità e i cicli. Eliminare un’attività ancora referenziata richiede prima di rimuovere i relativi collegamenti. La regola viene congelata con la versione pubblicata e copiata nelle nuove bozze.
 
-In aula una lezione bloccata mostra il primo prerequisito non completato e un collegamento all’attività; testo, campi, materiali e player non vengono esposti. Anche download, streaming, quiz, ripresa e completamento ricontrollano il prerequisito lato server. La modalità libera applica i collegamenti espliciti. La modalità sequenziale aggiunge automaticamente i prerequisiti delle attività obbligatorie precedenti. Dalla 0.41.37-dev (PR #141 integrata) i campi Disponibile dal/fino al impostano una finestra assoluta nel fuso del corso; la pubblicazione controlla l’intervallo e la raggiungibilità delle attività obbligatorie. La 0.41.38-dev aggiunge il campo “Disponibile dopo l’avvio (giorni)”, da 0 a 3650; la disponibilità effettiva è la più tarda fra apertura assoluta e avvio iscrizione più giorni. PR #143 integrata in 0.41.38-dev, CI standard 4/4 superata; collaudo Joomla pendente.
+## Tag Joomla nativi dei corsi (0.41.67-dev)
+
+Il form del corso usa il campo nativo **Tag** di Joomla. Seleziona uno o più tag pubblicati dal gestore Tag: l’associazione viene salvata nel contesto `com_jlms.course` e resa disponibile sia ai filtri del catalogo JD Learn sia alle viste e ai filtri di `com_tags`. Non è richiesta una mappatura manuale o un’estensione specifica del web server. Quando duplichi un corso, i tag vengono copiati solo se il nuovo corso non riceve una selezione esplicita; modificare i tag sul duplicato non modifica l’originale. Le autorizzazioni sono quelle applicate dal form Joomla e dai permessi del corso.

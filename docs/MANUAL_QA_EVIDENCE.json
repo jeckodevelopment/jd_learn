@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "description": "Registro delle verifiche manuali Joomla puntuali; un caso superato non implica accettazione dell'intero requisito.",
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "cases": [
     {
       "id": "QA-CERT-EXISTING-PDF-001",
@@ -28261,6 +28261,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_VID06_HTML5_PREVIEW_MISSING.md",
       "evidence_note": "24/12 su tst Joomla 6.2.2, upgrade ufficiale .86 da ZIP verificato, 13/13 estensioni 0.74.86 in Manage. Ripetizione #2275, nuova lezione facoltativa HTML5 #31 nel corso QA #10 V3 draft ID16 senza file: anteprima riporta correttamente «No video file is attached yet.»; rimosso solo #31, due lezioni originali #27/#28 e Published/Version3 Draft invariati. Corso #6 V1 pubblicato #7 in anteprima: durata 25s, readyState=4, riproduzione effettiva 6.392707s, nessun progresso da anteprima. Cumulativo con YouTube .85 ID sintetico indisponibile (metadati specifici e anteprima provider unavailable), Vimeo demo indisponibile e fonte autorizzata ripristina player, Stream invalid source/Read insufficiente e Edit funzionante, signed URL off/on, accesso/revoca distinti, errori di rete e recupero su Mac/iPhone/Android fisici STU-03 e 0% invariato su errori precedenti, Klaro reale .83 rifiuto/selezione/revoca per tre provider e HTML5 indipendente; privacy .85 prima/dopo senza domini remoti osservati, controlli specifici di mapping SDK/HTTP distinti nella CI. Nessuna credenziale, sorgente privata o HAR integrale. Non si attesta ogni errore possibile di ogni servizio né ogni incrocio browser/provider."
+    },
+    {
+      "id": "QA-20261225-AUT03-CONSULTATION-FIRST-PUBLISH-1763",
+      "requirement_ids": [
+        "AUT-03"
+      ],
+      "title": "Prima pubblicazione corso di sola consultazione su tst .86",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.86-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51680435689/artifacts/17806789474",
+        "pr": 2276,
+        "commit": "a476fe96c1f4b7cceab958b5cf0f108839d40022"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_QA_ISSUE_RETROSPECTIVE.md",
+      "evidence_note": "tst Joomla 6.2.2, nuovo QA #11 V17, un modulo due lezioni Text · Optional non vuote. Consultation only salvata e riletta. Preflight verde; Approve and publish produce V1 Published; corso subito Unpublished, accessi Super Users, nessuna iscrizione. #1763 non riproducibile; AUT-03 già accettato."
     }
   ]
 }

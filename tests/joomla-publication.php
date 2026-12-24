@@ -676,6 +676,10 @@ $lessonSnapshot = json_decode(
     32,
     JSON_THROW_ON_ERROR
 );
+pubExpect(
+    ($lessonSnapshot['fields']['lesson-reference']['id'] ?? 0) === $lessonField,
+    'publication records stable native field identity with frozen lesson values'
+);
 pubExpect(($lessonSnapshot['fields']['lesson-reference']['values'][0]
     ?? '') === 'LESSON_FIELD_SNAPSHOT', 'publication freezes lesson custom field value');
 pubExpect(

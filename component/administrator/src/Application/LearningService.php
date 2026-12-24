@@ -690,6 +690,73 @@ final class LearningService
         return ['course_id' => (int) $course->id, 'version_id' => (int) $version->id];
     }
 
+    /** Filter immutable teaching values through current native field and group visibility. */
+    private function visibleLessonFields(User $actor, object $lesson, string $language): array
+    {
+        $snapshot = json_decode((string) ($lesson->fields_snapshot_json ?? '{}'), true, 32, JSON_THROW_ON_ERROR);
+        $fields = $snapshot['fields'] ?? [];
+        if (!is_array($fields) || $fields === []) {
+            return [];
+        }
+
+        // Do not load current values into the teaching snapshot or change historical enrolments.
+        // On legacy snapshots without a field ID, the matching field must still belong to this
+        // exact lesson in Joomla, not merely have a matching name elsewhere.
+        $context = 'com_jlms.lesson';
+        $item = (string) $lesson->id;
+        $query = $this->db->createQuery()
+            ->select('DISTINCT f.id, f.name, f.access, f.language, f.group_id, f.params, '
+                . 'g.state AS group_state, g.access AS group_access, g.language AS group_language')
+            ->from('#__fields AS f')
+            ->innerJoin('#__fields_values AS v ON v.field_id = f.id')
+            ->leftJoin('#__fields_groups AS g ON g.id = f.group_id AND g.context = f.context')
+            ->where('f.context = :context')->where('f.state = 1')->where('v.item_id = :item')
+            ->bind(':context', $context)->bind(':item', $item);
+        $byId = [];
+        $byName = [];
+        foreach ($this->db->setQuery($query)->loadObjectList() as $definition) {
+            $byId[(int) $definition->id] = $definition;
+            $byName[(string) $definition->name][] = $definition;
+        }
+
+        $levels = array_map('intval', $actor->getAuthorisedViewLevels());
+        $languages = ['*', $language];
+        $visible = [];
+        foreach ($fields as $name => $field) {
+            if (
+                !is_array($field)
+                || !in_array((int) ($field['access'] ?? 0), $levels, true)
+                || !in_array((string) ($field['language'] ?? '*'), $languages, true)
+            ) {
+                continue;
+            }
+            $definition = isset($field['id'])
+                ? ($byId[(int) $field['id']] ?? null)
+                : (count($byName[$name] ?? []) === 1 ? $byName[$name][0] : null);
+            if (
+                !$definition
+                || !in_array((int) $definition->access, $levels, true)
+                || !in_array((string) $definition->language, $languages, true)
+                || ((int) $definition->group_id > 0
+                    && ((int) $definition->group_state !== 1
+                        || !in_array((int) $definition->group_access, $levels, true)
+                        || !in_array((string) $definition->group_language, $languages, true)))
+            ) {
+                continue;
+            }
+            $params = (string) $definition->params === '' ? []
+                : json_decode((string) $definition->params, true);
+            if (!is_array($params) || (int) ($params['display'] ?? 2) === 0) {
+                continue;
+            }
+            $visible[] = ['name' => (string) $name, 'label' => (string) ($field['label'] ?? $name),
+                'type' => (string) ($field['type'] ?? 'text'),
+                'values' => array_values(array_filter($field['values'] ?? [], static fn($value): bool =>
+                     is_string($value) || is_numeric($value)))];
+        }
+        return $visible;
+    }
+
     public function classroom(User $identity, string $language, int $enrollmentId, int $lessonId = 0): array
     {
         $actor = $this->freshActor($identity);
@@ -762,23 +829,8 @@ final class LearningService
         }
         $scheduleBlocked = $selectedScheduleState !== 'available';
         $lesson = $this->lesson($versionId, $lessonId, !$blocker && !$scheduleBlocked);
-        $fieldSnapshot = json_decode((string) ($lesson->fields_snapshot_json ?? '{}'), true, 32, JSON_THROW_ON_ERROR);
-        $viewLevels = array_map('intval', $actor->getAuthorisedViewLevels());
-        $customFields = [];
         $fieldLanguage = (string) ($course->language ?? '*') === '*' ? $language : (string) $course->language;
-        foreach (($fieldSnapshot['fields'] ?? []) as $name => $field) {
-            if (
-                !is_array($field)
-                || !in_array((int) ($field['access'] ?? 0), $viewLevels, true)
-                || !in_array((string) ($field['language'] ?? '*'), ['*', $fieldLanguage], true)
-            ) {
-                continue;
-            }
-            $customFields[] = ['name' => (string) $name, 'label' => (string) ($field['label'] ?? $name),
-                'type' => (string) ($field['type'] ?? 'text'),
-                'values' => array_values(array_filter($field['values'] ?? [], static fn($value): bool =>
-                     is_string($value) || is_numeric($value)))];
-        }
+        $customFields = $this->visibleLessonFields($actor, $lesson, $fieldLanguage);
         $rules = \Jlms\Component\Jlms\Administrator\Domain\TeachingRules::decode((string) $version->rules_json);
         $progressApplicable = $rules['mode'] === 'learning' && (int) $enrollment->required_total > 0;
         $percent = $progressApplicable
