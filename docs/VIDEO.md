@@ -224,3 +224,5 @@ Nella scelta provider del Programma didattico, un plugin incompatibile o una chi
 ### Campioni transitori durante la ripresa (#2265)
 
 Un seek del provider può produrre per un istante una posizione non numerica. Il client scarta il singolo campione, mantiene le osservazioni valide già raccolte e usa il primo campione valido successivo come nuova ancora, senza attribuire copertura al tratto non osservato. Il server continua a rifiutare i payload non conformi. Un errore di validazione del salvataggio (422) non equivale a revoca ACL: viene mostrato un errore video generico, distinto dal diniego di accesso. Ricollaudare la ripresa da Safari sulla candidata.
+
+**0.74.86-dev — #2275:** l'anteprima editoriale autorizzata di una lezione HTML5 senza file restituisce HTTP 422 `COM_JLMS_VIDEO_FILE_MISSING` e il messaggio già localizzato del file non allegato. Non è revoca dei diritti. L'accesso a risorse fuori perimetro e i dinieghi 401/403/404 non cambiano; nessuna modifica alle sessioni discente o all'erogazione protetta. Il test di collaudo originario su .85 è negativo per il solo messaggio.

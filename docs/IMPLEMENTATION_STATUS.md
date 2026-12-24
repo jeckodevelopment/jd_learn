@@ -1,4 +1,6 @@
-**Versione sorgente corrente: 0.74.85-dev.**
+**Versione sorgente corrente: 0.74.86-dev.**
+
+**VID-06 / #2275 — 0.74.86-dev:** su tst .85 il riferimento YouTube indisponibile è stato diagnosticato correttamente; la bozza HTML5 priva di file mostrava invece revoca dell’accesso. La candidata separa il 422 editoriale autorizzato con etichetta file mancante da dinieghi reali. [Verbale](QA_EVIDENCE_2026-12-24_VID06_HTML5_PREVIEW_MISSING.md). Collaudo .86 pendente; nessuna promozione integrale.
 
 **PRI-03 / SEC-P4:** accettazioni cumulative 3/3 e 4/4; su tst .85 rifiuto con CMP assente, Stream/YouTube/Vimeo senza domini remoti prima dell’autorizzazione, HTML5 indipendente, iPhone confermato; dopo policy ripristinata solo domini attesi e inventario storage del componente. [Verbale](QA_EVIDENCE_2026-12-24_PRIVACY_REAL_NETWORK_STORAGE.md) e scheda IT/EN. Cookie di terze parti rilevati nel campione Vimeo, CSP non configurata su tst: obblighi e configurazione del sito separati.
 

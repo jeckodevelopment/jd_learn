@@ -35,6 +35,7 @@ final class HtmlView extends BaseHtmlView
                 ),
                 'labels' => ['ready' => Text::_('COM_JLMS_COURSE_PREVIEW_VIDEO_READY'),
                     'error' => Text::_('COM_JLMS_VIDEO_UNAVAILABLE'),
+                    'source_missing' => Text::_('COM_JLMS_VIDEO_FILE_MISSING'),
                     'offline' => Text::_('COM_JLMS_VIDEO_OFFLINE'),
                         'rate_unavailable' => Text::_('COM_JLMS_VIDEO_SPEED_UNAVAILABLE'),
                     'captions_off' => Text::_('COM_JLMS_VIDEO_CAPTIONS_OFF'),
