@@ -1,3 +1,7 @@
+## 0.74.85-dev — Ripresa Stream stabile su Safari
+
+- Scartati i campioni telemetrici non validi prodotti transitoriamente dal player durante il seek (posizione non numerica/NaN). La ripresa ristabilisce l’ancora senza assegnare credito alla lacuna. Gli errori di validazione HTTP 422 non sono più presentati come revoca di accesso. (#2265)
+
 ## 0.74.84-dev — Errore esplicito al superamento del limite PHP per MP4
 
 - Il form nativo di upload MP4 indirizza il task anche fuori dal body multipart: quando PHP scarta il POST per `post_max_size`, il controller risponde HTTP 413 col messaggio di limite effettivo, anziché mostrare la dashboard. La sorgente esistente resta invariata; invariati metodo, CSRF, ACL e limiti. (#2262)

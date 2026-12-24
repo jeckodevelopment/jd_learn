@@ -1,4 +1,6 @@
-**Versione sorgente corrente: 0.74.84-dev.**
+**Versione sorgente corrente: 0.74.85-dev.**
+
+**VID-03 / STU-05 / PVD-03 (#2265):** il campione di posizione non numerico durante un seek non entra nel batch; il primo campione valido ristabilisce l’ancora senza credito sul tratto non osservato. HTTP 422/400 non è più descritto come revoca di accesso; il server conserva la validazione. Riproduzione .84 su Safari reale, regressione locale positiva, ricollaudo candidato pendente.
 
 **LES-04 / HTTP-06:** il form nativo MP4 mantiene il task nell’URL quando PHP scarta una richiesta multipart oltre il limite; il controllo già presente produce 413, senza sostituire la sorgente. Ricollaudo puntuale su clone isolato e sulla build ufficiale .84 installata su tst (31 MiB accettato, 33 MiB 413, sorgente ancora fruibile, Stream positivo); quote/capacità del target e provider restano distinte.
 

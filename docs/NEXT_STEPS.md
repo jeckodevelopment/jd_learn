@@ -1,3 +1,5 @@
+**#2265 / VID-03, STU-05, PVD-03:** ricollaudo prioritario su tst della .85 con lo stesso discente sintetico/Safari macOS: play, pausa a circa 10 s, reload, posizione confermata e nuovo progresso senza 422; verificare anche la vera revoca ACL separatamente (nessun credito non autorizzato). Non promuovere requisiti integrali dal solo fix.
+
 **#2262 / LES-04:** ricollaudo puntuale completato su tst con .84 ufficiale: 31 MiB accettato, 33 MiB respinto con 413, sorgente ancora associata e riprodotta a 2×, Stream positivo. Restano quote/capacità storage e CDN/provider, dimensionamento e campagne su hosting autorizzato. Non alterare i limiti PHP o i workflow CI.
 
 **SECDEV-05 / Stream:** sulla candidata .83 ricollaudare il provider e la gestione delle risposte HTTP nel laboratorio Joomla isolato, poi la riproduzione autentica su tst. Criterio ancora aperto fino alla registrazione delle evidenze della candidata.

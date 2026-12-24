@@ -259,6 +259,7 @@ export class VideoLesson {
     if (!this.allowed()) { this.message(this.config.policy === 'site_consent' ? 'consent' : 'policy'); return; }
     const generation = ++this.generation; this.starting = true;
     this.durationMismatch = false;
+    this.telemetryGap = false;
     let failure = 'startup_request';
     this.message('loading');
     this.youtubeEnded = false;
@@ -330,8 +331,18 @@ export class VideoLesson {
         this.previous = null;
         return;
       }
-      if (this.durationMismatch) {
+      // Some SDKs temporarily report a non-numeric playhead during a seek.
+      // Do not serialize NaN as null or grant coverage across the unobserved gap.
+      if (!Number.isInteger(sample.position_ms)
+        || ![250, 500, 750, 1000, 1250, 1500, 1750, 2000].includes(sample.rate_milli)
+        || typeof sample.playing !== 'boolean') {
+        this.telemetryGap = true;
+        this.previous = null;
+        return;
+      }
+      if (this.durationMismatch || this.telemetryGap) {
         this.durationMismatch = false;
+        this.telemetryGap = false;
         if (this.status?.textContent === this.config.labels.duration) this.message('ready');
         // A fresh anchor prevents credit for the interval we could not validate.
         type = 'seeked';
@@ -397,7 +408,8 @@ export class VideoLesson {
       if (this.session !== session) return;
       if (error.status && error.status !== 429 && error.status < 500) {
         this.session = null; this.pending = null; this.queue = [];
-        this.message(error.status === 409 ? 'conflict' : 'denied'); await this.stop(false);
+        this.message(error.status === 409 ? 'conflict' : [401, 403, 404].includes(error.status) ? 'denied' : 'error');
+        await this.stop(false);
       } else {
         const backoff = Math.min(24000, 2000 * 2 ** Math.min(this.retryCount, 4));
         this.retryCount = Math.min(5, this.retryCount + 1);
@@ -457,7 +469,10 @@ export class VideoLesson {
       await player.seek(sample.position_ms); this.replacing = false;
       await this.record('seeked'); this.message('renewed'); this.scheduleRenew();
     } catch (error) {
-      if (error.status && error.status < 500 && error.status !== 429) { this.message('denied'); await this.stop(false); }
+      if (error.status && error.status < 500 && error.status !== 429) {
+        this.message(error.status === 409 ? 'conflict' : [401, 403, 404].includes(error.status) ? 'denied' : 'error');
+        await this.stop(false);
+      }
       else { this.message('offline'); this.scheduleRenew(5); }
     } finally { this.renewing = false; this.replacing = false; }
   }
