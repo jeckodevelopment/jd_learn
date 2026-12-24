@@ -4027,3 +4027,7 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## SEC-P3 / SEC-P4 / VID-02 / VID-04 / VID-06 / PRI-03 / PVD-03 — prove native reali su tst, 24 dicembre 2026
 
 [Verbale](QA_EVIDENCE_2026-12-24_TST_PRIVACY_CMP.md): Joomla 6.2.2, 13/13 estensioni .83. Export identico prima/dopo, retention e veto attestato, consensi separati; Klaro reale temporaneo, tre provider rifiuto/consenso/revoca, Stream positivo, HTML5 indipendente, YouTube a 0:00. Ripristino verificato. SEC-P3 e SEC-P4 passano a Parziale; altri requisiti restano parziali. 197/234 integrali, 218/234 con un esito. Nessuna CI modificata e nessun GO.
+
+## LES-04 / HTTP-06 — #2262, upload oltre il limite PHP (24 dicembre 2026)
+
+[Verbale](QA_EVIDENCE_2026-12-24_MP4_POST_LIMIT.md): replica nativa Joomla .83 con 32M PHP (valori osservati su tst), 31 MiB 303 e 33 MiB 200/dash senza messaggio; dopo patch locale del form, 31 MiB 303, 33 MiB 413 esplicito, DB invariato, GET 405/POST senza CSRF 403. Ricollaudare candidata ufficiale .84 su tst. LES-04 resta Parziale; nessuna CI modificata.

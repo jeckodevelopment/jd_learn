@@ -21406,5 +21406,11 @@
       "tests/joomla-associations.php",
       "tests/certificate-pdf.php"
     ]
+  },
+  "mp4_post_limit_2262": {
+    "scope": "LES-04 / HTTP-06; local native Joomla .83 plus one-line candidate patch for .84; no CI claim or full manual acceptance",
+    "evidence": "docs/QA_EVIDENCE_2026-12-24_MP4_POST_LIMIT.md",
+    "issue": 2262,
+    "status": "candidate; retest on tst after official artifact available"
   }
 }

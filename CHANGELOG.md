@@ -1,3 +1,7 @@
+## 0.74.84-dev — Errore esplicito al superamento del limite PHP per MP4
+
+- Il form nativo di upload MP4 indirizza il task anche fuori dal body multipart: quando PHP scarta il POST per `post_max_size`, il controller risponde HTTP 413 col messaggio di limite effettivo, anziché mostrare la dashboard. La sorgente esistente resta invariata; invariati metodo, CSRF, ACL e limiti. (#2262)
+
 ## 0.74.83-dev — Affidabilità del trasporto HTTP di Stream
 
 - Il provider Cloudflare Stream seleziona esplicitamente i driver HTTP Joomla che supportano le opzioni di trasporto richieste. Se non sono disponibili, la richiesta viene rifiutata. Nessuna modifica alle credenziali, ai grant o alla configurazione del provider.
