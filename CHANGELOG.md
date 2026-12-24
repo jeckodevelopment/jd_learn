@@ -1,3 +1,7 @@
+## 0.74.86-dev — Anteprima HTML5 senza file
+
+- L’anteprima autorizzata di una lezione HTML5 ancora priva di MP4 espone il messaggio specifico di file mancante; il diniego di accesso per risorse non autorizzate rimane invariato. (#2275)
+
 ## 0.74.85-dev — Ripresa Stream stabile su Safari
 
 - Scartati i campioni telemetrici non validi prodotti transitoriamente dal player durante il seek (posizione non numerica/NaN). La ripresa ristabilisce l’ancora senza assegnare credito alla lacuna. Gli errori di validazione HTTP 422 non sono più presentati come revoca di accesso. (#2265)

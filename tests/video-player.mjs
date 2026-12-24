@@ -32,6 +32,21 @@ for (const preview of [false, true]) {
     await candidate.destroy();
   }
 }
+// An authorized, incomplete HTML5 draft is not an access revocation.
+for (const [status, code, label] of [
+  [422, 'COM_JLMS_VIDEO_FILE_MISSING', 'missing file'],
+  [403, 'JERROR_ALERTNOAUTHOR', 'denied'],
+  [404, 'COM_JLMS_RESOURCE_NOT_FOUND', 'denied'],
+  [422, 'UNKNOWN', 'request failed'],
+]) {
+  const preview = new VideoLesson({...config, policy:'embed', provider:'html5', preview:true,
+    previewUrl:'/preview', labels:{...config.labels,source_missing:'missing file',denied:'denied',startup_request:'request failed'}},
+    root, async()=>({ok:false,status,json:async()=>({success:false,data:{code}})}),
+    async()=>{throw Error('unexpected adapter');});
+  await preview.start();
+  assert.equal(elements['#jlms-player-status'].textContent,label);
+  await preview.destroy();
+}
 // PRI-03: malformed, throwing and non-boolean CMP results fail closed for every external provider.
 for (const provider of ['youtube', 'vimeo', 'cloudflarestream']) {
   for (const bridge of [undefined, {}, {isAllowed: false}, {isAllowed: () => { throw Error('CMP'); }},

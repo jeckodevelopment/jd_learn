@@ -101,6 +101,12 @@ try:
  upload('bad.php.mp4',source.read_bytes(),expected=422)
  upload('unsupported.mp4',unsupported.read_bytes(),expected=422)
  expect(json.loads(command('deny-student-upload'))['student_upload']=='denied','specific author permission is required before binary processing')
+ # A legitimate incomplete HTML5 draft reports the source, not a missing permission.
+ _,empty_preview_form,_=admin_page()
+ empty_token=next(k for form in Page(empty_preview_form.decode()).forms for k in form['fields'] if re.fullmatch('[a-f0-9]{32}',k))
+ empty_fields={empty_token:'1','course_id':fixture['course_id'],'version_id':fixture['version_id'],'lesson_id':fixture['lesson_id']}
+ _,empty_body,empty_headers=request(admin,'/administrator/index.php?option=com_jlms&task=coursepreview.playback&format=raw',fields=empty_fields,expected=422)
+ expect(json.loads(empty_body)['data']['code']=='COM_JLMS_VIDEO_FILE_MISSING' and 'no-store' in empty_headers['Cache-Control'],'authorized incomplete HTML5 preview distinguishes missing file')
  upload('lesson.mp4',source.read_bytes());first=state();asset=first['asset'];old_key=asset['storage_key']
  expect(first['lesson']['duration_ms']==10000 and asset['mime_type']=='video/mp4','real ffprobe detected the duration and media type')
  expect(asset['status']=='ready' and json.loads(asset['scan_json'])['result']=='not_configured','scanner absence is explicit')

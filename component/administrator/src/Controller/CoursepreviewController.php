@@ -75,6 +75,7 @@ final class CoursepreviewController extends BaseController
                 $key === 'COM_JLMS_RESOURCE_NOT_FOUND', (int) $error->getCode() === 404 => 404,
                 $key === 'COM_JLMS_METHOD_NOT_ALLOWED' => 405,
                 (int) $error->getCode() === 409 => 409,
+                $key === 'COM_JLMS_VIDEO_FILE_MISSING' && (int) $error->getCode() === 422 => 422,
                 default => 503,
             };
             $safeKey = match ($code) {
@@ -82,6 +83,7 @@ final class CoursepreviewController extends BaseController
                 404 => 'COM_JLMS_RESOURCE_NOT_FOUND',
                 405 => 'COM_JLMS_METHOD_NOT_ALLOWED',
                 409 => 'COM_JLMS_REVISION_CONFLICT',
+                422 => 'COM_JLMS_VIDEO_FILE_MISSING',
                 default => 'COM_JLMS_VIDEO_UNAVAILABLE',
             };
             if ($code === 503) {

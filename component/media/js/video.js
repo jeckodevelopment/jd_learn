@@ -235,7 +235,11 @@ export class VideoLesson {
       const response = await this.transport(this.config.previewUrl, {method: 'POST', body,
         credentials: 'same-origin', cache: 'no-store', keepalive, headers: {'Accept': 'application/json'}});
       const json = await response.json();
-      if (!response.ok || json.success !== true) { const error = new Error('request'); error.status = response.status; throw error; }
+      if (!response.ok || json.success !== true) {
+        const reason = response.status === 422 && json?.data?.code === 'COM_JLMS_VIDEO_FILE_MISSING'
+          ? 'preview_source_missing' : 'request';
+        const error = new Error(reason); error.status = response.status; throw error;
+      }
       return json.data;
     }
     const body = new URLSearchParams({...values, enrollment_id: this.config.enrollment,
@@ -308,7 +312,9 @@ export class VideoLesson {
       this.message('ready');
     } catch (error) {
       if (generation === this.generation) {
-        this.message(error.status === 401 || error.status === 403 || error.status === 404 ? 'denied' : providerErrors.has(error.message) ? 'startup_provider' : failure);
+        this.message(this.config.preview && error.status === 422 && error.message === 'preview_source_missing'
+          ? 'source_missing' : error.status === 401 || error.status === 403 || error.status === 404
+            ? 'denied' : providerErrors.has(error.message) ? 'startup_provider' : failure);
         await this.stop(false);
       }
     }

@@ -23,7 +23,13 @@ final class CoursepreviewModel extends BaseModel
         $lessonId = $input->getInt('lesson_id');
         $service = $app->bootComponent('com_jlms')->getCurriculumService();
         $lesson = $service->lessonForEdit($actor, $courseId, $versionId, $lessonId);
-        if ($lesson->kind !== 'video' || !$lesson->source_json) {
+        if ($lesson->kind !== 'video') {
+            throw new \RuntimeException(Text::_('COM_JLMS_RESOURCE_NOT_FOUND'), 404);
+        }
+        if (!$lesson->source_json) {
+            if ($lesson->provider_key === 'html5') {
+                throw new \RuntimeException('COM_JLMS_VIDEO_FILE_MISSING', 422);
+            }
             throw new \RuntimeException(Text::_('COM_JLMS_RESOURCE_NOT_FOUND'), 404);
         }
         $policy = \Joomla\CMS\Component\ComponentHelper::getParams('com_jlms')->get('video_external_policy', 'blocked');
