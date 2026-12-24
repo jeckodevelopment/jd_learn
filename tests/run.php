@@ -1189,8 +1189,8 @@ expect($localStates['youtube'] === 'COM_JLMS_READY', 'local enabled YouTube setu
 expect($localStates['vimeo'] === 'COM_JLMS_NOT_CONFIGURED', 'local disabled Vimeo playback');
 expect($localStates['html5'] === 'COM_JLMS_READY', 'local HTML5 bounded setup');
 expect(
-    $localStates['cloudflarestream'] === 'COM_JLMS_PROVIDER_UNVERIFIED',
-    'Cloudflare config is not remote availability'
+    $localStates['cloudflarestream'] === 'COM_JLMS_NOT_CONFIGURED',
+    'Cloudflare missing account and host fields must not appear configured'
 );
 expect(
     $localStates['externalvideo'] === 'COM_JLMS_PROVIDER_UNVERIFIED',
