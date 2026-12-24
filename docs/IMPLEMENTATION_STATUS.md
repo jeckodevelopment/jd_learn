@@ -1,5 +1,7 @@
 **Versione sorgente corrente: 0.74.85-dev.**
 
+**DOC-06:** accettazione cumulativa dei tre criteri degli aiuti contestuali IT/EN, incluse le nuove prove fisiche VoiceOver/zoom nel backend .85. Vedere [verbale DOC-06](QA_EVIDENCE_2026-12-24_DOC06_VOICEOVER.md). ACC-01 resta distinta.
+
 **JOO-02 / UI-27:** accettazioni cumulative superate (AC-21/32/34, AC-154) con prove native precedenti, Safari/macOS reale a zoom 200%, tastiera e VoiceOver su sei viste, iPhone corso/aula. ACC-01 parziale, FE-12 e conformità WCAG distinti. Vedere [verbale](QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md).
 
 **VID-03 / STU-05 / PVD-03 (#2265):** il campione di posizione non numerico durante un seek non entra nel batch; il primo campione valido ristabilisce l’ancora senza credito sul tratto non osservato. HTTP 422/400 non è più descritto come revoca di accesso; il server conserva la validazione. Riproduzione .84 su Safari reale, regressione locale positiva e ricollaudo .85 riuscito sullo stesso browser (ripresa 10 e 15 s, completamento persistente); #2265 chiusa. Nessun requisito integrale promosso.

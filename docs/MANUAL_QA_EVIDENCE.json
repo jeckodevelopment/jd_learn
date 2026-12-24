@@ -27973,6 +27973,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md",
       "evidence_note": "Titolare conferma 200% zoom e tastiera/VoiceOver su aula, cinque viste pubbliche, iPhone corso/aula e riproduzione senza overflow. Restano AC-16/90 estesi, quiz/timer, form/ruoli, altri browser e media reali con tracce; nessuna attestazione integrale WCAG."
+    },
+    {
+      "id": "QA-20261224-DOC06-HELP-CUMULATIVE-FULL",
+      "requirement_ids": [
+        "DOC-06"
+      ],
+      "title": "DOC-06: aiuti nativi IT/EN e VoiceOver reale su Joomla .85",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-24",
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_DOC06_VOICEOVER.md",
+      "evidence_note": "Verifica fisica a cura del titolare il 24/12/2026: Safari/macOS, VoiceOver e zoom in backend sul corso #7, editor lezione video in bozza e opzioni globali; risposta «fatto, funziona». Cumulativa con prove native IT/EN dal 13 al 19 dicembre sui campi non ovvi, unità/limiti/zero, campi dinamici e ripetibili, anteprime senza mutazioni, correzioni ricollaudate #2154. Coperti i tre criteri DOC-06; non prova universale di tutti i campi, ruoli e viewport backend né conformità WCAG."
     }
   ]
 }

@@ -1,3 +1,5 @@
+**DOC-06:** superati i tre criteri; [verbale DOC-06](QA_EVIDENCE_2026-12-24_DOC06_VOICEOVER.md). Ulteriori combinazioni di ruolo, viewport backend e accessibilità estesa restano distinte dal requisito degli aiuti.
+
 **JOO-02 / UI-27:** superati nel perimetro AC-21/32/34 e AC-154 con evidenze cumulative e riscontri fisici 24/12. ACC-01 parziale: restano quiz/timer e ulteriori verifiche WCAG/media; FE-12 non integralmente chiuso. Non ripetere i test template/viewport già documentati.
 
 **#2265:** chiusa dopo ricollaudo nativo .85 su Safari/macOS (ripresa 00:10 e 00:15, Completed persistente e rewatch dall’inizio). Stream: sospensione, playback residuo breve, rimozione player e 403 al refresh, riattivazione con Completed invariato. Restano poster protetto, sorgente senza signed URLs, matrice provider/browser e tracciamento completo privacy. Nessuna promozione integrale.
