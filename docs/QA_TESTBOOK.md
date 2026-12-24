@@ -4036,3 +4036,8 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## VID-03 / STU-05 / PVD-03 — #2265 (Safari, Stream)
 
 [Verbale](QA_EVIDENCE_2026-12-24_STREAM_RESUME.md): .84 su hosting Joomla e Safari macOS del titolare, avvio reale del video protetto, pausa e reload, `video.save` HTTP 422 con campione `position_ms:null` durante il seek di ripresa. Riproduzione locale della regressione con SDK double: .84 fallisce, candidato .85 conserva i campioni validi, interrompe l’accredito nell’intervallo non osservato e distingue il 422 dal diniego. Ricollaudo reale .85 su Safari/macOS positivo: ripresa a 10 e 15 s dopo refresh, conclusione Completed persistente, rewatch dall’inizio. Sospensione durante playback: breve ripresa residua, player rimosso alla pausa, refresh 403; riattivazione con Completed invariato. No-store confermato, tre domini osservati in Resource Timing top-level; poster assente, resto del perimetro non collaudato. #2265 chiusa; nessuna promozione integrale.
+
+
+## JOO-02 / UI-27 / ACC-01 — collaudo cumulativo su dispositivi reali, 24 dicembre 2026
+
+[Verbale](QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md): **JOO-02 e UI-27 superati** (AC-21/32/34, AC-154), in aggiunta alle precedenti prove native su due template, override, 18 viste e reflow. Il titolare conferma sulla .85 ospitata Safari/macOS con zoom 200%, tastiera, VoiceOver su sei viste e iPhone su corso/aula. ACC-01 resta parziale, nessuna attestazione WCAG o FE-12 completa. Totale 199/234 accettazioni integrali e 219/234 con un esito.

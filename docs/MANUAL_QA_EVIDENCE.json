@@ -27919,6 +27919,60 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_STREAM_RESUME.md",
       "evidence_note": "GET aula Safari .85: no-store/no-cache/must-revalidate; iframe presente; Resource Timing top-level mostra solo origini Joomla/embed Stream/customer Stream. Poster non configurato, non prova del poster protetto; nessuna cattura HAR, cookie/storage, CSP, log o CMP coperta."
+    },
+    {
+      "id": "QA-20261224-JOO02-TEMPLATES-CUMULATIVE-FULL",
+      "requirement_ids": [
+        "JOO-02"
+      ],
+      "title": "Accettazione cumulativa AC-21/32/34: template nativi, upgrade e Safari/iPhone",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-24",
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md",
+      "evidence_note": "Cumulativo: override course/classroom e upgrade reali precedenti, variabili e 36 misure due template, 162 combinazioni tre modi, 30 viewport più conferma titolare Safari macOS 200%/VoiceOver/tastiera su sei viste e iPhone su corso/aula. AC-21/32/34 coperti; FE-12 complessivo e WCAG distinti."
+    },
+    {
+      "id": "QA-20261224-UI27-RESPONSIVE-CUMULATIVE-FULL",
+      "requirement_ids": [
+        "UI-27"
+      ],
+      "title": "Accettazione cumulativa AC-154: responsive, tastiera, override e riscontro fisico",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-24",
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md",
+      "evidence_note": "162 misure Joomla reali, 18 viste/layout e tre modi; 320 px su due temi, #1723 ricollaudata positivo, ruoli e IT/EN pertinenti, focus/contrasto e modalità essential. Titolare conferma Safari macOS 200%/VoiceOver/tastiera sei viste e iPhone apertura, programma, playback senza overflow. CI .85 7/7. AC-154 coperto cumulativamente, non certifica WCAG o ogni override/device."
+    },
+    {
+      "id": "QA-20261224-ACC01-REAL-SAFARI-VOICEOVER",
+      "requirement_ids": [
+        "ACC-01"
+      ],
+      "title": "Safari macOS con VoiceOver e zoom 200%; iPhone reale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-24",
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md",
+      "evidence_note": "Titolare conferma 200% zoom e tastiera/VoiceOver su aula, cinque viste pubbliche, iPhone corso/aula e riproduzione senza overflow. Restano AC-16/90 estesi, quiz/timer, form/ruoli, altri browser e media reali con tracce; nessuna attestazione integrale WCAG."
     }
   ]
 }

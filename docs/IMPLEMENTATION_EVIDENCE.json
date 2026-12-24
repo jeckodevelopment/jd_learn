@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 93.16,
+    "manual_acceptance_coverage_percent": 93.59,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 218,
-      "requirements_not_run": 16,
-      "requirements_partial": 21,
-      "requirements_passed": 197,
+      "requirements_with_recorded_result": 219,
+      "requirements_not_run": 15,
+      "requirements_partial": 20,
+      "requirements_passed": 199,
       "requirements_failed": 0,
-      "coverage_percent": 93.16,
-      "fully_accepted_percent": 84.19
+      "coverage_percent": 93.59,
+      "fully_accepted_percent": 85.04
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3547,6 +3547,40 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51377245297/artifacts/17681724065",
         "pr": 2259,
         "commit": "405b938555afa8c3aa24236e8e13334a33ab8fb9"
+      }
+    },
+    "JOO-02": {
+      "report": "docs/QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md",
+      "evidence_case": "QA-20261224-JOO02-TEMPLATES-CUMULATIVE-FULL",
+      "tested_at": "2026-12-24",
+      "scope": "1.0.0",
+      "criteria": [
+        "overrides",
+        "theme_matrix"
+      ],
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      }
+    },
+    "UI-27": {
+      "report": "docs/QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md",
+      "evidence_case": "QA-20261224-UI27-RESPONSIVE-CUMULATIVE-FULL",
+      "tested_at": "2026-12-24",
+      "scope": "1.0.0",
+      "criteria": [
+        "visual_01",
+        "visual_02",
+        "visual_03",
+        "visual_04"
+      ],
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
       }
     }
   },
@@ -21424,5 +21458,16 @@
     "evidence": "docs/QA_EVIDENCE_2026-12-24_STREAM_RESUME.md",
     "issue": 2265,
     "status": "merged in #2266; official .85 Safari retest passed at 10 and 15 seconds, Completed persists, revocation 403 and restoration verified; #2265 closed; poster and other normative checks remain"
+  },
+  "frontend_real_devices_085": {
+    "evidence": "docs/QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md",
+    "scope": "JOO-02 AC-21/32/34 and UI-27 AC-154 full cumulative; ACC-01 partial",
+    "build": {
+      "version": "0.74.85-dev",
+      "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+      "pr": 2266,
+      "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+    },
+    "status": "owner-confirmed Safari/macOS VoiceOver, 200% zoom, keyboard six views and iPhone classroom; no WCAG or global FE-12 claim"
   }
 }
