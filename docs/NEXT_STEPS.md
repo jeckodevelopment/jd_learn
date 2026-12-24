@@ -1,3 +1,5 @@
+**VID-02 / PVD-03:** superati nel perimetro editor e player comune, [verbale VID-02/PVD-03](QA_EVIDENCE_2026-12-24_VID02_PVD03_REAL_PROVIDERS.md). Non ricontare YouTube e Vimeo; VID-01/04/06/07, STU-05, PERF-05 e PBASE-04 restano distinti.
+
 **EDGE-12:** superato cumulativamente 9/9, [verbale EDGE-12](QA_EVIDENCE_2026-12-24_EDGE12_REAL_POSTER_AND_SIGNED_URLS.md). Non ripetere poster e signed URLs; i log/traffico completo, CMP/CSP e classificazione/UX dei diversi errori provider restano perimetri distinti.
 
 **VID-03:** superato cumulativamente nei quattro criteri, [verbale VID-03](QA_EVIDENCE_2026-12-24_VID03_HTML5_TRACKING_FULL.md). Non ricontare la ripresa o il salto; PVD-03 e matrice completa provider, privacy, preferenze e performance ancora distinti.
