@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "description": "Registro delle verifiche manuali Joomla puntuali; un caso superato non implica accettazione dell'intero requisito.",
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "cases": [
     {
       "id": "QA-CERT-EXISTING-PDF-001",
@@ -28261,6 +28261,82 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_VID06_HTML5_PREVIEW_MISSING.md",
       "evidence_note": "24/12 su tst Joomla 6.2.2, upgrade ufficiale .86 da ZIP verificato, 13/13 estensioni 0.74.86 in Manage. Ripetizione #2275, nuova lezione facoltativa HTML5 #31 nel corso QA #10 V3 draft ID16 senza file: anteprima riporta correttamente «No video file is attached yet.»; rimosso solo #31, due lezioni originali #27/#28 e Published/Version3 Draft invariati. Corso #6 V1 pubblicato #7 in anteprima: durata 25s, readyState=4, riproduzione effettiva 6.392707s, nessun progresso da anteprima. Cumulativo con YouTube .85 ID sintetico indisponibile (metadati specifici e anteprima provider unavailable), Vimeo demo indisponibile e fonte autorizzata ripristina player, Stream invalid source/Read insufficiente e Edit funzionante, signed URL off/on, accesso/revoca distinti, errori di rete e recupero su Mac/iPhone/Android fisici STU-03 e 0% invariato su errori precedenti, Klaro reale .83 rifiuto/selezione/revoca per tre provider e HTML5 indipendente; privacy .85 prima/dopo senza domini remoti osservati, controlli specifici di mapping SDK/HTTP distinti nella CI. Nessuna credenziale, sorgente privata o HAR integrale. Non si attesta ogni errore possibile di ogni servizio né ogni incrocio browser/provider."
+    },
+    {
+      "id": "QA-20261225-AUT03-CONSULTATION-FIRST-PUBLISH-1763",
+      "requirement_ids": [
+        "AUT-03"
+      ],
+      "title": "Prima pubblicazione corso di sola consultazione su tst .86",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.86-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51680435689/artifacts/17806789474",
+        "pr": 2276,
+        "commit": "a476fe96c1f4b7cceab958b5cf0f108839d40022"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_QA_ISSUE_RETROSPECTIVE.md",
+      "evidence_note": "tst Joomla 6.2.2, nuovo QA #11 V17, un modulo due lezioni Text · Optional non vuote. Consultation only salvata e riletta. Preflight verde; Approve and publish produce V1 Published; corso subito Unpublished, accessi Super Users, nessuna iscrizione. #1763 non riproducibile; AUT-03 già accettato."
+    },
+    {
+      "id": "QA-20261225-HTML5-ENROLL-START-2182",
+      "requirement_ids": [
+        "SCR-07",
+        "VID-03"
+      ],
+      "title": "Primo salvataggio HTML5: Enroll and start con lezione implicita",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.86-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51680435689/artifacts/17806789474",
+        "pr": 2276,
+        "commit": "a476fe96c1f4b7cceab958b5cf0f108839d40022"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_2182_FIRST_SAVE.md",
+      "evidence_note": "Clone Joomla 6.2.1, PHP 8.4.28, MariaDB 11.8.9, pacchetto ufficiale .86 verificato. Due nuovi account Registered: Enroll and start lesson_id=0, riproduzione integrale e pausa/ripresa stesso URL a 16,005 s; 6/6 HTTP 200, entrambi 100%, DB 1/1 completed e covered_ms=resume_ms=25000. Nessuna modifica runtime o tst; #2182 non riproducibile."
+    },
+    {
+      "id": "QA-20261225-STREAM-DIAGNOSTICS-2277",
+      "requirement_ids": [
+        "SCR-16",
+        "DOC-07"
+      ],
+      "title": "Diagnostica Stream: configurazione locale e verifica remota distinte",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.87-dev",
+        "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00",
+        "artifact_url": null,
+        "pr": 2279,
+        "commit": "99bf729eda83c65729b64cea1946f72f22677aa1"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_2277_STREAM_DIAGNOSTICS.md",
+      "evidence_note": "Clone Joomla nativo, pacchetto costruito dall'esatto sorgente, 7/7 stati diagnostica. Token sintetico salvato/rimosso nei form nativi; configured verde, verifica remota non eseguita, no segreto o connessione provider. Nessun tst/produzione; build locale."
+    },
+    {
+      "id": "QA-20261225-LESSON-FIELD-VISIBILITY-1928",
+      "requirement_ids": [
+        "CORE-10"
+      ],
+      "title": "Visibilità corrente dei campi Joomla nelle lezioni pubblicate",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.87-dev",
+        "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00",
+        "artifact_url": null,
+        "pr": 2279,
+        "commit": "99bf729eda83c65729b64cea1946f72f22677aa1"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_QA_ISSUE_RETROSPECTIVE.md",
+      "evidence_note": "Clone Joomla nativo sintetico, .86 baseline riprodotta, upgrade nativo .87 e nuova pubblicazione. Due assegnazioni, 20/20 transizioni di restrizione/ripristino; valori storici, snapshot e progresso invariati. Dettaglio riservato al manutentore; build locale, non tst."
     }
   ]
 }

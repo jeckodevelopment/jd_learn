@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="package" method="upgrade">
- <name>JD Learn</name><packagename>jlms</packagename><author>Jecko Development</author><version>0.74.86</version>
+ <name>JD Learn</name><packagename>jlms</packagename><author>Jecko Development</author><version>0.74.87</version>
  <description>JD Learn Learning Management System for Joomla</description><blockChildUninstall>true</blockChildUninstall>
  <scriptfile>pkg_jlms_preflight.php</scriptfile>
  <files folder="constituents">

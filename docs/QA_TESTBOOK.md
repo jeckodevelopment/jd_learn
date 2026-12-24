@@ -1,3 +1,16 @@
+**Ricollaudi .87 (build locale dal sorgente `99bf729`, stesse modifiche runtime della PR #2279):** #2277, 7/7 configurazioni native diagnostica; badge verde a configurazione valida, verifica remota resta distinta ed esplicitamente non eseguita, nessuna credenziale esposta. #1928, 20/20 transizioni di visibilità su clone Joomla con due assegnazioni (storica dopo upgrade e nuova), campo/gruppo corrente rispettato e valori didattici/progresso invariati. [Verbale](QA_EVIDENCE_2026-12-25_QA_ISSUE_RETROSPECTIVE.md). Non si tratta di artefatto CI ufficiale né di prova .87 su tst; conteggio accettazioni invariato.
+
+**#2182 — primo salvataggio HTML5:** ricollaudo nativo .86 su clone isolato (due iscrizioni nuove, `Enroll and start` → `lesson_id=0`, 6/6 HTTP 200, entrambi 100%, ripresa da 16,005 s sullo stesso URL); non riproducibile, issue chiusa senza correzione causale non dimostrata. [Verbale](QA_EVIDENCE_2026-12-25_2182_FIRST_SAVE.md). Nessuna nuova accettazione.
+
+## Ricollaudo issue di prodotto — 25/12/2026
+
+- **#1763 / AUT-03:** Superato il percorso reale di prima pubblicazione in modalità Consultation only su tst Joomla 6.2.2/.86, un modulo e due lezioni Text · Optional, preflight verde, transizione Approve and publish, versione pubblicata. Corso QA riportato a Unpublished. Nessun nuovo requisito conteggiato.
+- **#2277 / SCR-16, DOC-07:** con configurazione Stream operativa su clone, leggere la diagnostica locale: Configured verde, verifica remota separata non eseguita; con plugin disabilitato o configurazione incompleta vedere stato non configurato/disabilitato. Nessun token esposto o nuova chiamata remota. Ricollaudo .87 locale positivo; artefatto ufficiale su tst distinto.
+- **#1928 / CORE-10:** su corso sintetico, pubblicare lezione con campo configurato visibile, verificare come discente; cambiare livello di accesso/stato del campo o gruppo, riaprire aula e verificare sparizione, ripristinare ed assicurarsi che valore storico e progresso non cambino. Ricollaudo .87 locale positivo; artefatto ufficiale su tst distinto.
+- **#1575:** feed di staging e changelog su tst già provati (#2255); ripristino coordinato isolato #2258; ancora necessario ripristino su clone omologo all'hosting target prima della stabile.
+
+[Verbale](QA_EVIDENCE_2026-12-25_QA_ISSUE_RETROSPECTIVE.md).
+
 ## PERF-11 — diagnostica operativa (AC-36/73)
 
 **Stato: In attesa.** Su un clone verificare stati della coda e dello storage, ID e ora dello Scheduler, SMTP incerto e ripresa lease PDF. Con un editor delegato controllare che le code riservate non siano visibili. Usare [la procedura](PERF11_OPERATIONS_HEALTH_1.0.0.md); capacità e ripresa reali non si deducono dalla CI.

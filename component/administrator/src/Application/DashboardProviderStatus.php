@@ -23,9 +23,13 @@ final class DashboardProviderStatus
      *
      * @param array<string,object> $extensions
      * @param array<string,mixed> $componentSettings
+     * @param bool $cloudflareStoredCredential Presence for the configured account, not the token value
      */
-    public static function inspectLocal(array $extensions, array $componentSettings): array
-    {
+    public static function inspectLocal(
+        array $extensions,
+        array $componentSettings,
+        bool $cloudflareStoredCredential = false
+    ): array {
         $descriptors = [];
         foreach (['youtube', 'vimeo', 'html5', 'cloudflarestream'] as $key) {
             $extension = $extensions[$key] ?? null;
@@ -44,14 +48,13 @@ final class DashboardProviderStatus
                         true
                     );
             }
-            // Cloudflare and arbitrary third-party providers cannot be certified
-            // locally: a present token reference is not proof of connectivity.
-            $descriptors[] = new ProviderDescriptor(
-                $key,
-                self::BUNDLED[$key],
-                1,
-                $key !== 'cloudflarestream' && $enabled
-            );
+            if ($key === 'cloudflarestream') {
+                // Reuse the local configuration checks. Their remote protection
+                // warning is not a local setup error, and no secret is resolved.
+                $checks = ConfigurationDiagnostics::cloudflareStream($params, true, $cloudflareStoredCredential);
+                $enabled = $enabled && !in_array('error', array_column($checks, 'severity'), true);
+            }
+            $descriptors[] = new ProviderDescriptor($key, self::BUNDLED[$key], 1, $enabled);
         }
         $projection = self::summarize($extensions, $descriptors);
         foreach ($projection as &$provider) {
@@ -60,15 +63,9 @@ final class DashboardProviderStatus
             if (!$extension || (int) ($extension->enabled ?? 0) !== 1) {
                 continue;
             }
-            $unknown = !array_key_exists($key, self::BUNDLED);
-            if ($unknown || $key === 'cloudflarestream') {
-                $rawParams = $extension->params ?? '{}';
-                $params = is_string($rawParams) ? json_decode($rawParams, true, 32) : null;
-                $enabled = is_array($params) && (string) ($params['playback_enabled'] ?? '0') === '1';
-                if ($unknown || $enabled) {
-                    $provider['stateKey'] = 'COM_JLMS_PROVIDER_UNVERIFIED';
-                    $provider['stateClass'] = 'warning text-dark';
-                }
+            if (!array_key_exists($key, self::BUNDLED)) {
+                $provider['stateKey'] = 'COM_JLMS_PROVIDER_UNVERIFIED';
+                $provider['stateClass'] = 'warning text-dark';
             }
         }
         unset($provider);

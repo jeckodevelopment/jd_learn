@@ -1,3 +1,5 @@
+**Diagnostica Cloudflare Stream.** Il badge locale verde indica che il plugin è attivo e i prerequisiti di configurazione sono presenti per l’account configurato. Non è una verifica della connessione, del token o delle protezioni remote: questi controlli rimangono distinti e richiedono un’operazione esplicitamente autorizzata. La dashboard non invoca provider né risolve credenziali.
+
 **SECDEV-06:** su hosting condiviso, il super utente gestisce il token da JD Learn → Diagnostica, senza modifiche PHP. Il valore è cifrato, associato all’Account ID e non rileggibile. Il campo nativo del plugin accetta solo `env:JLMS_SECRET_NOME` o vuoto; il riferimento ha precedenza se presente. Per rotazione, rimozione locale, revoca in Cloudflare e backup vedere [la guida Stream](CLOUDFLARE_STREAM.md).
 
 Per HTML5, l’anteprima editoriale del backend usa la stessa sessione amministrativa per leggere il file protetto. L’operatore deve essere autorizzato nel corso e alla gestione dei materiali. Il percorso dell’aula resta separato; nessun provider attribuisce progresso durante l’anteprima.

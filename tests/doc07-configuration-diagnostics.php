@@ -152,6 +152,51 @@ if (
     throw new RuntimeException('VID-04 invalid settings must fail closed without disclosure');
 }
 
+// #2277: local readiness is distinct from remote Stream validation.
+$localStreamParams = [
+    'playback_enabled' => '1', 'account_id' => str_repeat('b', 32),
+    'playback_domain' => 'customer-example.cloudflarestream.com', 'site_host' => 'learning.example.org',
+];
+$streamProviderStatus = static function (array $params, bool $stored, int $enabled = 1): array {
+    $projection = DashboardProviderStatus::inspectLocal([
+        'cloudflarestream' => (object) [
+            'enabled' => $enabled,
+            'params' => json_encode($params, JSON_THROW_ON_ERROR),
+        ],
+    ], [], $stored);
+    return array_column($projection, null, 'key')['cloudflarestream'];
+};
+$locallyConfigured = $streamProviderStatus($localStreamParams, true);
+if (
+    $locallyConfigured['stateKey'] !== 'COM_JLMS_READY' || $locallyConfigured['stateClass'] !== 'success'
+    || ConfigurationDiagnostics::summarize([], [$locallyConfigured])[0]['severity'] !== 'ok'
+    || ConfigurationDiagnostics::cloudflareStream($localStreamParams, true, true)[5]['severity'] !== 'warning'
+    || $streamProviderStatus(
+        $localStreamParams + ['api_token_ref' => 'env:JLMS_SECRET_STREAM'],
+        false
+    )['stateKey'] !== 'COM_JLMS_READY'
+    || $streamProviderStatus($localStreamParams, true, 0)['stateKey'] !== 'COM_JLMS_PROVIDER_DISABLED'
+    || $streamProviderStatus($localStreamParams, false)['stateKey'] !== 'COM_JLMS_NOT_CONFIGURED'
+    || $streamProviderStatus(
+        $localStreamParams + ['api_token_ref' => 'malformed-reference'],
+        true
+    )['stateKey'] !== 'COM_JLMS_NOT_CONFIGURED'
+    || $streamProviderStatus(
+        array_replace($localStreamParams, ['playback_enabled' => '0']),
+        true
+    )['stateKey'] !== 'COM_JLMS_NOT_CONFIGURED'
+    || $streamProviderStatus(
+        array_replace($localStreamParams, ['site_host' => 'https://learning.example.org']),
+        true
+    )['stateKey'] !== 'COM_JLMS_NOT_CONFIGURED'
+    || $streamProviderStatus(
+        $localStreamParams + ['token_ttl_seconds' => '30'],
+        true
+    )['stateKey'] !== 'COM_JLMS_NOT_CONFIGURED'
+) {
+    throw new RuntimeException('Cloudflare must report local configuration without certifying remote availability');
+}
+
 // ACL-DET-02: read-only provider and configuration projections omit secret values and references.
 $secretMarker = 'ci-api-secret-never-return-this-value';
 $referenceMarker = 'env:JLMS_SECRET_REFERENCE_MARKER';

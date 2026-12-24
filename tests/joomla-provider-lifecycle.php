@@ -51,6 +51,7 @@ if (!$operator) {
 $app->loadIdentity($container->get(UserFactoryInterface::class)->loadUserById($operator));
 require_once $root . '/libraries/jlms/bootstrap.php';
 require_once $root . '/administrator/components/com_jlms/src/Application/DashboardProviderStatus.php';
+require_once $root . '/administrator/components/com_jlms/src/Application/ConfigurationDiagnostics.php';
 
 $checks = 0;
 $expect = static function (bool $ok, string $label) use (&$checks): void {
@@ -98,7 +99,11 @@ $settings = [
     'youtube' => [0, ['playback_enabled' => 1, 'metadata_cache_ttl' => 765]],
     'vimeo' => [1, ['playback_enabled' => 0, 'metadata_cache_ttl' => 654]],
     'html5' => [1, ['playback_enabled' => 1]],
-    'cloudflarestream' => [1, ['playback_enabled' => 1, 'api_token_ref' => 'env:JLMS_SECRET_PBASE04_TEST']],
+    'cloudflarestream' => [1, [
+        'playback_enabled' => 1, 'api_token_ref' => 'env:JLMS_SECRET_PBASE04_TEST',
+        'account_id' => str_repeat('c', 32), 'playback_domain' => 'customer-example.cloudflarestream.com',
+        'site_host' => 'learning.example.org',
+    ]],
 ];
 foreach ($settings as $key => [$enabled, $params]) {
     $row = (object) [
@@ -113,7 +118,11 @@ $states = $state($before, ['video_storage_root' => '/fixture-private', 'video_de
 $expect($states['youtube'] === 'COM_JLMS_PROVIDER_DISABLED', 'installed but disabled');
 $expect($states['vimeo'] === 'COM_JLMS_NOT_CONFIGURED', 'enabled but not configured');
 $expect($states['html5'] === 'COM_JLMS_READY', 'local provider ready with delivery configured');
-$expect($states['cloudflarestream'] === 'COM_JLMS_PROVIDER_UNVERIFIED', 'remote provider not certified by diagnostics');
+$expect($states['cloudflarestream'] === 'COM_JLMS_READY', 'local Stream configuration without remote verification');
+$streamDiagnostics = \Jlms\Component\Jlms\Administrator\Application\ConfigurationDiagnostics::cloudflareStream(
+    $settings['cloudflarestream'][1]
+);
+$expect($streamDiagnostics[5]['stateKey'] === 'COM_JLMS_CF_REMOTE_UNVERIFIED', 'remote verification still separate');
 $missing = $before;
 unset($missing['youtube']);
 $expect($state($missing)['youtube'] === 'COM_JLMS_PROVIDER_NOT_INSTALLED', 'missing differs from disabled');
