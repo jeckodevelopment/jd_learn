@@ -21408,9 +21408,15 @@
     ]
   },
   "mp4_post_limit_2262": {
-    "scope": "LES-04 / HTTP-06; local native Joomla .83 plus one-line candidate patch for .84; no CI claim or full manual acceptance",
+    "scope": "LES-04 / HTTP-06; local native Joomla .83 reproduction and patch, then exact .84 installed and hosted retest on tst Joomla 6.2.2; no full capacity claim",
     "evidence": "docs/QA_EVIDENCE_2026-12-24_MP4_POST_LIMIT.md",
     "issue": 2262,
-    "status": "candidate; retest on tst after official artifact available"
+    "status": "merged in #2263; 31 MiB accepted, 33 MiB HTTP 413, retained 25 s MP4 played to end; lesson fixture removed; Stream preview verified; operational capacity pending",
+    "runtime": {
+      "version": "0.74.84-dev",
+      "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51558403604/artifacts/17757081746",
+      "pr": 2263,
+      "commit": "ba8de60f3346fda8aca688989baf33f8883424a7"
+    }
   }
 }
