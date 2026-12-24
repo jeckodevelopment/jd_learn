@@ -13,3 +13,6 @@ Build 0.74.81-dev, commit `f0305ebf575d4bf4c8605b21d43d016549d90427`, [artefatto
 ## Residui
 
 Il gate FE-12 richiede verifiche manuali di zoom reale 200%, lettore di schermo e accessibilità estesa, con lingue e ruoli pertinenti. La matrice automatica non certifica tali verifiche o ogni template di terze parti. JOO-02 resta parziale.
+
+
+**Aggiornamento 24/12:** completata l'accettazione cumulativa JOO-02 AC-21/32/34 con i riscontri reali Safari/macOS e iPhone del [verbale finale](QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md), che integra le evidenze di override e upgrade nativi. FE-12 complessivo e WCAG restano distinti.

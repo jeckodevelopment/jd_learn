@@ -3859,7 +3859,7 @@ Eseguire `python3 tests/sec-p5-release-approval.py` in CI; verifica sintetica di
 
 ## DOC-06 — Aiuti IT/EN nelle opzioni e nei form
 
-**Stato: In attesa.** Su Joomla di prova aggiornato alla candidata usare un amministratore e un docente autorizzato, un corso in bozza con video esterno/locale, un quiz con più domande e almeno un’iscrizione. Ripetere in italiano e inglese.
+**Stato: Superato cumulativamente nei tre criteri DOC-06.** [verbale DOC-06](QA_EVIDENCE_2026-12-24_DOC06_VOICEOVER.md). Le istruzioni seguenti restano scenari di regressione e di copertura estesa ACC-01; non attestano ogni combinazione di ruolo, viewport e campo. Su Joomla di prova aggiornato alla candidata usare un amministratore e un docente autorizzato, un corso in bozza con video esterno/locale, un quiz con più domande e almeno un’iscrizione. Ripetere in italiano e inglese.
 
 - Aprire corso, opzioni globali, materiali, percorso e docente: leggere descrizioni, unità e valori iniziali senza usare il puntatore. Verificare che i limiti PDF, MP4 e allegati corrispondano alle opzioni mostrate.
 - Aprire lezione con più tipi/provider, quiz con selezione fissa e casuale e banca domande. Verificare che gli aiuti seguano i campi condizionali, che il significato di zero sia esplicito, e che gli aiuti del gruppo quiz/domande siano leggibili anche nelle righe ripetibili.
@@ -4035,4 +4035,9 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 
 ## VID-03 / STU-05 / PVD-03 — #2265 (Safari, Stream)
 
-[Verbale](QA_EVIDENCE_2026-12-24_STREAM_RESUME.md): .84 su hosting Joomla e Safari macOS del titolare, avvio reale del video protetto, pausa e reload, `video.save` HTTP 422 con campione `position_ms:null` durante il seek di ripresa. Riproduzione locale della regressione con SDK double: .84 fallisce, candidato .85 conserva i campioni validi, interrompe l’accredito nell’intervallo non osservato e distingue il 422 dal diniego. Ricollaudo reale .85 in attesa; nessuna promozione integrale.
+[Verbale](QA_EVIDENCE_2026-12-24_STREAM_RESUME.md): .84 su hosting Joomla e Safari macOS del titolare, avvio reale del video protetto, pausa e reload, `video.save` HTTP 422 con campione `position_ms:null` durante il seek di ripresa. Riproduzione locale della regressione con SDK double: .84 fallisce, candidato .85 conserva i campioni validi, interrompe l’accredito nell’intervallo non osservato e distingue il 422 dal diniego. Ricollaudo reale .85 su Safari/macOS positivo: ripresa a 10 e 15 s dopo refresh, conclusione Completed persistente, rewatch dall’inizio. Sospensione durante playback: breve ripresa residua, player rimosso alla pausa, refresh 403; riattivazione con Completed invariato. No-store confermato, tre domini osservati in Resource Timing top-level; poster assente, resto del perimetro non collaudato. #2265 chiusa; nessuna promozione integrale.
+
+
+## JOO-02 / UI-27 / ACC-01 — collaudo cumulativo su dispositivi reali, 24 dicembre 2026
+
+[Verbale](QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md): **JOO-02 e UI-27 superati** (AC-21/32/34, AC-154), in aggiunta alle precedenti prove native su due template, override, 18 viste e reflow. Il titolare conferma sulla .85 ospitata Safari/macOS con zoom 200%, tastiera, VoiceOver su sei viste e iPhone su corso/aula. ACC-01 resta parziale, nessuna attestazione WCAG o FE-12 completa. Totale 200/234 accettazioni integrali (incluso DOC-06) e 219/234 con un esito.

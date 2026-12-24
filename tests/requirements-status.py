@@ -362,14 +362,14 @@ class Reconciliation(unittest.TestCase):
   self.assertIn('Nessuna per DOC-04',row['Verifiche residue 1.0.0'])
   self.assertEqual(row['Criteri completi superati'],'No')
   self.check()
- def test_doc06_field_help_has_traceable_partial_joomla_acceptance(self):
+ def test_doc06_field_help_has_traceable_joomla_acceptance(self):
   row=next(row for row in self.rows if row['Requisito']=='DOC-06')
   units=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']['DOC-06']
   self.assertEqual(len(units),3)
   self.assertTrue(all(u['status']=='implemented' and u['evidence'] for u in units))
   self.assertEqual(row['Stato implementazione'],'Completata')
-  self.assertEqual(row['Accettazione Joomla'],'Parziale')
-  self.assertEqual(row['Criteri completi superati'],'No')
+  self.assertEqual(row['Accettazione Joomla'],'Superata')
+  self.assertEqual(row['Criteri completi superati'],'Sì')
   cases={case['id']:case for case in json.loads(
    (ROOT/'docs/MANUAL_QA_EVIDENCE.json').read_text())['cases']}
   expected={
@@ -382,7 +382,14 @@ class Reconciliation(unittest.TestCase):
     self.assertEqual(cases[evidence_id]['scope'],'partial')
     self.assertEqual(cases[evidence_id]['result'],result)
     self.assertIn('DOC-06',cases[evidence_id]['requirement_ids'])
-  self.assertNotIn('DOC-06',self.evidence['full_requirement_acceptance'])
+  acceptance=self.evidence['full_requirement_acceptance']['DOC-06']
+  full_id='QA-20261224-DOC06-HELP-CUMULATIVE-FULL'
+  self.assertEqual(acceptance['evidence_case'],full_id)
+  self.assertEqual(acceptance['scope'],'1.0.0')
+  self.assertEqual(set(acceptance['criteria']),{u['id'] for u in units})
+  self.assertIn(full_id,row['Evidenza accettazione Joomla'])
+  self.assertEqual((cases[full_id]['scope'],cases[full_id]['result'],cases[full_id]['requirement_ids']),
+                   ('full','passed',['DOC-06']))
   self.check()
  def test_cat01_five_core_criteria_closed_with_traceable_full_joomla_acceptance(self):
   inventory=json.loads((ROOT/'docs/FUNCTIONAL_CRITERIA_1.0.0.json').read_text())['requirements']

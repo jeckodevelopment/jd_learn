@@ -46,3 +46,8 @@ Per ogni caso: **data**, versione Joomla/PHP, template, versione e SHA ZIP, uten
 ## ACC-01 — copertura software
 
 Le fixture Visual-09/ACC-01 verificano focus, nomi dei controlli, apertura disclosure e Shift+Tab, contrasto delle CTA e reflow a 320/768/1280 CSS px. `tests/curriculum-browser.mjs` esercita inoltre il ritorno del focus al toggle quando il programma viene chiuso dal ridimensionamento e il caricamento nativo di cue locali mediante `TextTrack`/`VTTCue`. I test HTTP Joomla verificano i contratti DOM e due template realmente installati. Rimangono da eseguire FE12-04/05, AC-16/90 su un sito reale con lettori di schermo, zoom, dispositivi e contenuti autorizzati; nessuna attestazione di conformità WCAG 2.2 AA.
+
+
+## Supplemento 24 dicembre 2026 — collaudo reale su Safari e iPhone
+
+[Verbale cumulativo](QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md): prove fisiche .85 con zoom 200%, tastiera e VoiceOver su sei viste e iPhone corso/aula. FE12-04/05 ricevono riscontri positivi circoscritti; le combinazioni non eseguite e gli altri scenari FE-12 restano aperti. JOO-02 e UI-27 riguardano il perimetro specifico AC-21/32/34 e AC-154; ACC-01 resta parziale, nessuna certificazione WCAG.
