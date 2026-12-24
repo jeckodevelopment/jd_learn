@@ -43,3 +43,7 @@ Esito: rifiuto/consenso individuale/revoca reale e positiva riproduzione Stream 
 - Ripristino coordinato DB/file da snapshot offline prima della rimozione, riapplicazione autorizzata della richiesta, esito riprodotto e numero di ricevute Privacy invariato.
 - Su clone ulteriore .83: tre utenti sintetici con stati MAIL-11 pending/confirmed/revoked (stati predisposti nella fixture). Login amministrativo con Super User e Manager reali Joomla; osservazione HTTP nativa vista Coda email: visibilità e filtro dei tre stati, nessun username nella tabella, policy QA e cache privata/no-store; Manager HTTP 403, anonimo login HTTP 200 senza tabella; registro Joomla Privacy Consensi HTTP 200 privo della policy sintetica JD Learn. Nessun inserimento nel registro core.
 - Esiti cumulabili con LIFE-09 e PRI-02 precedenti, non sostituiscono le verifiche di export e consensi in tutti gli scenari, le policy di retention approvate dal titolare, e la prova sul sito target. Nessuna decisione GO o accettazione piena attribuita.
+
+## Controllo indipendente della sorgente YouTube
+
+Stesso browser, pagina pubblica originale `https://www.youtube.com/watch?v=iWaYP7FchGQ`, senza Joomla o JD Learn: due letture del video HTML nativo confermano currentTime=0, duration=4, readyState=0, paused=false, ended=false, come nell'iframe. Il mancato avvio è quindi riproducibile anche fuori dal prodotto; non è evidenza di difetto JD Learn né di guasto generale di YouTube. Non viene attribuito playback positivo. Autoplay disattivato e scheda chiusa.

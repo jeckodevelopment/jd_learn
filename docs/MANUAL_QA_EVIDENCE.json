@@ -27779,7 +27779,7 @@
         "commit": "405b938555afa8c3aa24236e8e13334a33ab8fb9"
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_TST_PRIVACY_CMP.md",
-      "evidence_note": "Rifiuto/consenso individuale/revoca reale sui tre provider esterni; Stream video 25 s a 5,43 s effettivi e iframe rimosso, HTML5 indipendente; Vimeo e YouTube iframe/SDK reali. Metadati Stream 25 s e invalid source distinto; nuovo YouTube silenzioso 4 s rilevati ma playback fermo a 0. Fixture e configurazione ripristinati; nessuna variazione iscrizioni. Evidenze DOM, non cattura rete/cookie/log integrale, non prova discente."
+      "evidence_note": "Rifiuto/consenso individuale/revoca reale sui tre provider esterni; Stream video 25 s a 5,43 s effettivi e iframe rimosso, HTML5 indipendente; Vimeo e YouTube iframe/SDK reali. Metadati Stream 25 s e invalid source distinto; nuovo YouTube silenzioso 4 s rilevati ma playback fermo a 0. Fixture e configurazione ripristinati; nessuna variazione iscrizioni. Evidenze DOM, non cattura rete/cookie/log integrale, non prova discente. Stallo YouTube identico sul sito originale (0 s, readyState 0), senza Joomla; nessuna attribuzione di difetto del componente."
     }
   ]
 }
