@@ -1,5 +1,7 @@
 **Versione sorgente corrente: 0.74.85-dev.**
 
+**VID-03:** accettazione cumulativa integrale del tracking comune, con MP4 locale protetto su tst .85, chiusura scheda/pause/seek/completamento reali, Stream .85 e Vimeo reale Mac/iPhone/Android. Vedere [verbale VID-03](QA_EVIDENCE_2026-12-24_VID03_HTML5_TRACKING_FULL.md). YouTube e gli altri perimetri provider restano distinti.
+
 **DOC-06:** accettazione cumulativa dei tre criteri degli aiuti contestuali IT/EN, incluse le nuove prove fisiche VoiceOver/zoom nel backend .85. Vedere [verbale DOC-06](QA_EVIDENCE_2026-12-24_DOC06_VOICEOVER.md). ACC-01 resta distinta.
 
 **JOO-02 / UI-27:** accettazioni cumulative superate (AC-21/32/34, AC-154) con prove native precedenti, Safari/macOS reale a zoom 200%, tastiera e VoiceOver su sei viste, iPhone corso/aula. ACC-01 parziale, FE-12 e conformità WCAG distinti. Vedere [verbale](QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md).

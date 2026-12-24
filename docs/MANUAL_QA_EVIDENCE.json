@@ -27991,6 +27991,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_DOC06_VOICEOVER.md",
       "evidence_note": "Verifica fisica a cura del titolare il 24/12/2026: Safari/macOS, VoiceOver e zoom in backend sul corso #7, editor lezione video in bozza e opzioni globali; risposta «fatto, funziona». Cumulativa con prove native IT/EN dal 13 al 19 dicembre sui campi non ovvi, unità/limiti/zero, campi dinamici e ripetibili, anteprime senza mutazioni, correzioni ricollaudate #2154. Coperti i tre criteri DOC-06; non prova universale di tutti i campi, ruoli e viewport backend né conformità WCAG."
+    },
+    {
+      "id": "QA-20261224-VID03-CUMULATIVE-FULL",
+      "requirement_ids": [
+        "VID-03"
+      ],
+      "title": "VID-03: tracking comune, ripresa HTML5 reale e matrix browser cumulativa",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-24",
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_VID03_HTML5_TRACKING_FULL.md",
+      "evidence_note": "Titolare su Safari macOS, Joomla 6.2.2/.85 tst, discente sintetico QA Player, corso HTML5 #6: chiusa scheda durante playback a 19 s, ripresa 12 s; pausa 21 s/refresh ripresa 21 s; seek diretto a fine senza Completed, poi visione 21 s→fine e lezione Completed. Prove cumulative Stream reale .85 (ripresa/ended), Vimeo reale .69 con seek senza credito, Safari Mac/iPhone e Chrome Android .69 ripresa su stesso account e retry di rete (STU-03). Coperti watched_intervals/resume/no_end_only/browser_matrix; non attesta ogni provider o ogni combinazione; YouTube non riprodotto, PVD-03 e gli altri perimetri restano distinti."
     }
   ]
 }

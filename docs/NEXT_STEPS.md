@@ -1,3 +1,5 @@
+**VID-03:** superato cumulativamente nei quattro criteri, [verbale VID-03](QA_EVIDENCE_2026-12-24_VID03_HTML5_TRACKING_FULL.md). Non ricontare la ripresa o il salto; PVD-03 e matrice completa provider, privacy, preferenze e performance ancora distinti.
+
 **DOC-06:** superati i tre criteri; [verbale DOC-06](QA_EVIDENCE_2026-12-24_DOC06_VOICEOVER.md). Ulteriori combinazioni di ruolo, viewport backend e accessibilità estesa restano distinte dal requisito degli aiuti.
 
 **JOO-02 / UI-27:** superati nel perimetro AC-21/32/34 e AC-154 con evidenze cumulative e riscontri fisici 24/12. ACC-01 parziale: restano quiz/timer e ulteriori verifiche WCAG/media; FE-12 non integralmente chiuso. Non ripetere i test template/viewport già documentati.
