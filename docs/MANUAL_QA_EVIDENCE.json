@@ -28171,6 +28171,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_PRO06_PHYSICAL_DEVICES.md",
       "evidence_note": "Tst .85, stesso discente QA Player, corso #10 YouTube, Safari Mac e iPhone fisici: 22:35:08 entrambe sessioni inizialmente non completate; 22:36:17 il dispositivo già aperto parte dal punto precedente; 22:36:42 ricarica Mac inizialmente riferita alla posizione iPhone (nessuna traccia server o tempi precisi, non prova una regressione confermata). Dopo richiesta di ricontrollo il titolare riferisce 22:53:13 «tutto corretto, a posto». Richiesta prova completamento dai due dispositivi, corso 100%, unico attestato My Certificates con stesso seriale; conferma complessiva 22:56:10, non raccolti seriale/dati privati o sottosecondi. Cumulativo con prove precedenti su Joomla realmente installata: HTML5 concorrente .71, ACK resume_conflict=true con resume_ms 16025 invariato e copertura unita 24030 ms; .78 #2223 95/95 prove native con conflitto reale MariaDB ER_CHECKREAD, 3/3 primi salvataggi browser concorrenti e un solo attestato/riga course.completed per caso; Vimeo reale intervalli sovrapposti/disgiunti, quiz e testo a due schede, retry rete su dispositivi fisici STU-03. La conferma UI non sostituisce un trace server su Safari; nessuna misurazione di carico o matrice cartesiana su tutti i provider/browser."
+    },
+    {
+      "id": "QA-20261224-PRI03-REAL-CONSENT-NETWORK-FULL",
+      "requirement_ids": [
+        "PRI-03"
+      ],
+      "title": "PRI-03: Consenso, traffico reale e poster locale",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-24",
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_PRIVACY_REAL_NETWORK_STORAGE.md",
+      "evidence_note": "Tst .85, Safari Mac/QA Player e anteprima Vimeo: policy Site consent integration senza CMP attiva, Stream e YouTube aula e Vimeo anteprima dopo reload mostrano solo risorse same-origin tst e zero iframe esterni, HTML5 locale continua a funzionare; iPhone blocco confermato. Ripristinata Show player when the lesson opens; Resource Timing top-level: Stream dominio customer + embed.cloudflarestream.com, Vimeo player.vimeo.com, YouTube youtube-nocookie.com + youtube.com, oltre tst, nessun altro dominio osservato. Quattro localStorage same-origin invariati, solo jdlearn.video.language.v1 e .speed.v1 del componente, due chiavi TinyMCE; sessionStorage/IndexedDB/Cache Storage vuoti nel campione Vimeo e home. document.cookie zero, Inspector mostra cookie del dominio Joomla per Stream/YouTube, per Vimeo anche __cf_bm, __cf_ob, cf_clearance secondo titolare; nessun valore, durata/attributi effettivi non acquisiti, non si dimostra se preesistenti. Header CSP non presente sulla risposta tst riletta; configurazione hosting distinta. Cumulativo con Klaro reale .83 rifiuto/selezione/revoca separata per tre provider e HTML5 indipendente, poster privato .85, no-store, contratto/inventario e guide IT/EN. Non è HAR integrale dei frame o audit universale dei cookie/provider, né approvazione legale della policy; non attribuisce a JD Learn le tecnologie del sito o dei terzi."
+    },
+    {
+      "id": "QA-20261224-SECP4-REAL-STORAGE-FULL",
+      "requirement_ids": [
+        "SEC-P4"
+      ],
+      "title": "SEC-P4: Inventario storage/browser e consenso reale",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-24",
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_PRIVACY_REAL_NETWORK_STORAGE.md",
+      "evidence_note": "Tst .85, Safari Mac/QA Player e anteprima Vimeo: policy Site consent integration senza CMP attiva, Stream e YouTube aula e Vimeo anteprima dopo reload mostrano solo risorse same-origin tst e zero iframe esterni, HTML5 locale continua a funzionare; iPhone blocco confermato. Ripristinata Show player when the lesson opens; Resource Timing top-level: Stream dominio customer + embed.cloudflarestream.com, Vimeo player.vimeo.com, YouTube youtube-nocookie.com + youtube.com, oltre tst, nessun altro dominio osservato. Quattro localStorage same-origin invariati, solo jdlearn.video.language.v1 e .speed.v1 del componente, due chiavi TinyMCE; sessionStorage/IndexedDB/Cache Storage vuoti nel campione Vimeo e home. document.cookie zero, Inspector mostra cookie del dominio Joomla per Stream/YouTube, per Vimeo anche __cf_bm, __cf_ob, cf_clearance secondo titolare; nessun valore, durata/attributi effettivi non acquisiti, non si dimostra se preesistenti. Header CSP non presente sulla risposta tst riletta; configurazione hosting distinta. Cumulativo con Klaro reale .83 rifiuto/selezione/revoca separata per tre provider e HTML5 indipendente, poster privato .85, no-store, contratto/inventario e guide IT/EN. Non è HAR integrale dei frame o audit universale dei cookie/provider, né approvazione legale della policy; non attribuisce a JD Learn le tecnologie del sito o dei terzi."
     }
   ]
 }

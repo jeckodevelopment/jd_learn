@@ -1,6 +1,6 @@
 # JD Learn 1.0.0 — Browser storage, cookies and CMP administrator guide
 
-**Status:** Source-code inventory and operating guide, 20 November 2026. Live browser scans, CMP/provider integration checks and privacy approval are **pending**. This is not a site-specific cookie notice, legal classification or certification.
+**Status:** Source-code inventory and operating guide, 20 November 2026. A live browser and CMP/provider sample on tst was documented on 24 December 2026; deployment-specific inventory and privacy approval remain separate. This is not a site-specific cookie notice, legal classification or certification.
 
 ## First-party browser storage inventory
 
@@ -36,3 +36,7 @@ The Italian source guide is [PRIVACY_COOKIES.md](PRIVACY_COOKIES.md). The curren
 ## SEC-P4 — automated Chromium regression
 
 `tests/sec-p4-browser.mjs` runs production player modules in real Chromium with a provider-specific CMP fixture and intercepted requests. For YouTube, Vimeo and Cloudflare Stream on desktop and mobile viewports it verifies no grant, external requests, iframe, Web Storage access or cookies before consent, including absent, throwing, non-boolean and other-provider permission. It verifies authorised startup, revocation and prevention of new launches. SDK and iframe responses are simulated; no real provider is contacted. Site-specific Joomla, CMP and live provider scans, including any SDK activity after revocation, remain mandatory environmental acceptance checks, not a legal classification.
+
+## Real hosted Joomla sample (24 December 2026)
+
+[PRI-03/SEC-P4 QA report](QA_EVIDENCE_2026-12-24_PRIVACY_REAL_NETWORK_STORAGE.md), 0.74.85-dev, Safari macOS/iPhone: no remote origin was observed in the top-level page before the external providers were permitted; local HTML5 remained available. Restoring the test-only policy exposed the expected origins. The homepage and Vimeo preview had exactly the same four localStorage entries: the two JD Learn preferences documented above and two TinyMCE colour preferences. Same-origin sessionStorage, IndexedDB and Cache Storage were empty in this sample. Inspector showed only site-domain cookies for Stream/YouTube, and `__cf_bm`, `__cf_ob` and `cf_clearance` for Vimeo. These are not cookies created by JD Learn. [Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/) documents `__cf_bm` and `cf_clearance`; the reported exact `__cf_ob` name is retained without an unverified purpose. Effective lifetime and attributes were not collected. The sample had no CSP response header; verify the destination site policy. Earlier real CMP testing on .83 documents selective consent and revocation. This is not a universal cookie notice: repeat integration inventory including individual origins/partitions, and technical/legal review for each installation.
