@@ -17,3 +17,7 @@
 Verifica feed di staging HTTPS e changelog prima dell'upgrade nativo su tst, con 13/13 estensioni e dati preservati: #2255; checksum errato rifiutato, retry corretto e ripristino coordinato su clone isolato #2258. Non equivalgono a ripristino sulla topologia hosting target; questa prova rimane aperta insieme al gate di rilascio, senza modificare feed pubblico.
 
 Nessuna nuova accettazione integrale attribuita a questo riesame.
+
+## #2182: primo salvataggio HTML5
+
+**#2182 — primo salvataggio HTML5:** ricollaudo nativo .86 su clone isolato (due iscrizioni nuove, `Enroll and start` → `lesson_id=0`, 6/6 HTTP 200, entrambi 100%, ripresa da 16,005 s sullo stesso URL); non riproducibile, issue chiusa senza correzione causale non dimostrata. [Verbale](QA_EVIDENCE_2026-12-25_2182_FIRST_SAVE.md). Nessuna nuova accettazione.

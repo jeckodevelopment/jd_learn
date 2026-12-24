@@ -21849,8 +21849,11 @@
       2277,
       1928,
       1763,
-      1575
+      1575,
+      2182
     ],
-    "status": "Consultation only ricollaudato .86 su tst, #1763 chiusa non riproducibile; correzioni #2277/#1928 in candidata, ricollaudo .87 pendente; #1575 gate restore target distinto. Accettazione invariata."
+    "status": "Consultation only ricollaudato .86 su tst, #1763 chiusa non riproducibile; correzioni #2277/#1928 in candidata, ricollaudo .87 pendente; #1575 gate restore target distinto. Accettazione invariata.",
+    "first_save_report": "docs/QA_EVIDENCE_2026-12-25_2182_FIRST_SAVE.md",
+    "first_save_status": "6/6 video.save HTTP 200, due nuove iscrizioni 100%, pausa/ripresa sullo stesso URL lesson_id=0; chiusa non riprodotta."
   }
 }

@@ -28279,6 +28279,25 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_QA_ISSUE_RETROSPECTIVE.md",
       "evidence_note": "tst Joomla 6.2.2, nuovo QA #11 V17, un modulo due lezioni Text · Optional non vuote. Consultation only salvata e riletta. Preflight verde; Approve and publish produce V1 Published; corso subito Unpublished, accessi Super Users, nessuna iscrizione. #1763 non riproducibile; AUT-03 già accettato."
+    },
+    {
+      "id": "QA-20261225-HTML5-ENROLL-START-2182",
+      "requirement_ids": [
+        "SCR-07",
+        "VID-03"
+      ],
+      "title": "Primo salvataggio HTML5: Enroll and start con lezione implicita",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.86-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51680435689/artifacts/17806789474",
+        "pr": 2276,
+        "commit": "a476fe96c1f4b7cceab958b5cf0f108839d40022"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_2182_FIRST_SAVE.md",
+      "evidence_note": "Clone Joomla 6.2.1, PHP 8.4.28, MariaDB 11.8.9, pacchetto ufficiale .86 verificato. Due nuovi account Registered: Enroll and start lesson_id=0, riproduzione integrale e pausa/ripresa stesso URL a 16,005 s; 6/6 HTTP 200, entrambi 100%, DB 1/1 completed e covered_ms=resume_ms=25000. Nessuna modifica runtime o tst; #2182 non riproducibile."
     }
   ]
 }

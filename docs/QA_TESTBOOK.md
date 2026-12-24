@@ -1,3 +1,5 @@
+**#2182 — primo salvataggio HTML5:** ricollaudo nativo .86 su clone isolato (due iscrizioni nuove, `Enroll and start` → `lesson_id=0`, 6/6 HTTP 200, entrambi 100%, ripresa da 16,005 s sullo stesso URL); non riproducibile, issue chiusa senza correzione causale non dimostrata. [Verbale](QA_EVIDENCE_2026-12-25_2182_FIRST_SAVE.md). Nessuna nuova accettazione.
+
 ## Ricollaudo issue di prodotto — 25/12/2026
 
 - **#1763 / AUT-03:** Superato il percorso reale di prima pubblicazione in modalità Consultation only su tst Joomla 6.2.2/.86, un modulo e due lezioni Text · Optional, preflight verde, transizione Approve and publish, versione pubblicata. Corso QA riportato a Unpublished. Nessun nuovo requisito conteggiato.
