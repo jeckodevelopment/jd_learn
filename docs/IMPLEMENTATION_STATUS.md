@@ -1,5 +1,7 @@
 **Versione sorgente corrente: 0.74.85-dev.**
 
+**PRO-06:** accettazione cumulativa 4/4; su tst .85 il titolare ha eseguito il collaudo con Mac/iPhone reali, stessa iscrizione, ricontrollo ripresa e attestato unico confermati. [Verbale](QA_EVIDENCE_2026-12-24_PRO06_PHYSICAL_DEVICES.md). Concorrenza HTTP, replay, unione copertura e ACK conflitto documentati nelle prove precedenti; nessuna attribuzione di trace server non acquisita.
+
 **VID-01 / STU-05:** accettazioni cumulative 3/3 e 2/2; su tst .85 il titolare conferma velocità e ripristino delle preferenze nei quattro provider, con supporto opzionale secondo sorgente. [Verbale capacità e preferenze](QA_EVIDENCE_2026-12-24_VID01_STU05_REAL_CAPABILITIES.md). Riscontri precedenti effettivi Vimeo/HTML5/Stream, dispositivi reali e fallback controllati distinti.
 
 **VID-07 / VID-04 / SECDEV-06:** accettazioni cumulative 3/3, 4/4 e 4/4; su tst .85 nuovo token Stream Read insufficiente, Stream Edit dedicato sul solo account riuscito; revoca vecchio token di test e video positivo. Diagnostica a sola scrittura, browser/storage e log hosting/Joomla controllati dal titolare, nessun valore del token riportato. [verbale Stream credenziali](QA_EVIDENCE_2026-12-24_STREAM_CREDENTIALS_ROTATION_FULL.md). Audit infrastrutturale/backup e CMP/CSP estesi distinti.

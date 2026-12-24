@@ -1,3 +1,5 @@
+**PRO-06:** accettazione cumulativa 4/4; su tst .85 il titolare ha eseguito il collaudo con Mac/iPhone reali, stessa iscrizione, ricontrollo ripresa e attestato unico confermati. [Verbale](QA_EVIDENCE_2026-12-24_PRO06_PHYSICAL_DEVICES.md). Concorrenza HTTP, replay, unione copertura e ACK conflitto documentati nelle prove precedenti; nessuna attribuzione di trace server non acquisita.
+
 **VID-01 / STU-05:** accettazioni cumulative 3/3 e 2/2; su tst .85 il titolare conferma velocità e ripristino delle preferenze nei quattro provider, con supporto opzionale secondo sorgente. [Verbale capacità e preferenze](QA_EVIDENCE_2026-12-24_VID01_STU05_REAL_CAPABILITIES.md). Riscontri precedenti effettivi Vimeo/HTML5/Stream, dispositivi reali e fallback controllati distinti.
 
 **VID-07 / VID-04 / SECDEV-06:** superati cumulativamente nel perimetro dei tre requisiti; [verbale Stream credenziali](QA_EVIDENCE_2026-12-24_STREAM_CREDENTIALS_ROTATION_FULL.md). Il token dedicato Stream Edit risulta operativo, vecchio token di test revocato. Non ripetere rotazione/ricerca del segreto; PRI-03, SEC-P2/3/4/5, CORE-22 e assessment infrastrutturali restano distinti.
