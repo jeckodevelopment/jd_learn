@@ -1,4 +1,4 @@
-**#2262 / LES-04:** su tst, previa installazione del pacchetto ufficiale .84, verificare limite PHP effettivo 32 MiB (multipart compreso), MP4 valido entro limite e rifiuto 413 oltre soglia senza perdere la sorgente, oltre alla capacità storage/provider. Non alterare i limiti PHP o i workflow CI.
+**#2262 / LES-04:** ricollaudo puntuale completato su tst con .84 ufficiale: 31 MiB accettato, 33 MiB respinto con 413, sorgente ancora associata e riprodotta a 2×, Stream positivo. Restano quote/capacità storage e CDN/provider, dimensionamento e campagne su hosting autorizzato. Non alterare i limiti PHP o i workflow CI.
 
 **SECDEV-05 / Stream:** sulla candidata .83 ricollaudare il provider e la gestione delle risposte HTTP nel laboratorio Joomla isolato, poi la riproduzione autentica su tst. Criterio ancora aperto fino alla registrazione delle evidenze della candidata.
 
