@@ -28243,6 +28243,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_VID06_HTML5_PREVIEW_MISSING.md",
       "evidence_note": "24/12 su tst Joomla 6.2.2/.85, sessione Super User, corso QA #10, V3 draft ID16. Aggiunta lezione video opzionale YouTube #29 con ID sintetico indisponibile: editor «This YouTube video is private, unavailable, or cannot be played as an embed.»; salva fallback 25 s e anteprima «Video provider unavailable.»; rimosso soltanto #29, due lezioni iniziali. HTML5 #30 opzionale senza MP4: bozza salvabile, readiness blocca pubblicazione; anteprima autorizzata mostra «Access is no longer available. Reload the lesson.» nonostante diritti validi. Rimossa #30, bozza torna a due lezioni; nessun contenuto pubblicato modificato. Issue #2275 per messaggio errato. Candidata .86 separa no-source autorizzato 422 COM_JLMS_VIDEO_FILE_MISSING e label esistente, mantiene 401/403/404. Nessun test manuale .86 ancora eseguito."
+    },
+    {
+      "id": "QA-20261224-VID06-REAL-ERRORS-CONSENT-FULL",
+      "requirement_ids": [
+        "VID-06"
+      ],
+      "title": "VID-06: ricollaudo file mancante ed errori reali, consenso e assenza di falso progresso",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-24",
+      "build": {
+        "version": "0.74.86-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51680435689/artifacts/17806789474",
+        "pr": 2276,
+        "commit": "a476fe96c1f4b7cceab958b5cf0f108839d40022"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_VID06_HTML5_PREVIEW_MISSING.md",
+      "evidence_note": "24/12 su tst Joomla 6.2.2, upgrade ufficiale .86 da ZIP verificato, 13/13 estensioni 0.74.86 in Manage. Ripetizione #2275, nuova lezione facoltativa HTML5 #31 nel corso QA #10 V3 draft ID16 senza file: anteprima riporta correttamente «No video file is attached yet.»; rimosso solo #31, due lezioni originali #27/#28 e Published/Version3 Draft invariati. Corso #6 V1 pubblicato #7 in anteprima: durata 25s, readyState=4, riproduzione effettiva 6.392707s, nessun progresso da anteprima. Cumulativo con YouTube .85 ID sintetico indisponibile (metadati specifici e anteprima provider unavailable), Vimeo demo indisponibile e fonte autorizzata ripristina player, Stream invalid source/Read insufficiente e Edit funzionante, signed URL off/on, accesso/revoca distinti, errori di rete e recupero su Mac/iPhone/Android fisici STU-03 e 0% invariato su errori precedenti, Klaro reale .83 rifiuto/selezione/revoca per tre provider e HTML5 indipendente; privacy .85 prima/dopo senza domini remoti osservati, controlli specifici di mapping SDK/HTTP distinti nella CI. Nessuna credenziale, sorgente privata o HAR integrale. Non si attesta ogni errore possibile di ogni servizio né ogni incrocio browser/provider."
     }
   ]
 }
