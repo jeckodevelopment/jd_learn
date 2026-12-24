@@ -4056,3 +4056,8 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## VID-02 / PVD-03 — accettazione cumulativa (24 dicembre 2026)
 
 **Superati, 4/4 e 6/6.** [verbale VID-02/PVD-03](QA_EVIDENCE_2026-12-24_VID02_PVD03_REAL_PROVIDERS.md): YouTube discente reale su tst .85, pausa/refresh/ripresa confermata; Vimeo demo non disponibile nell'aula ma parte direttamente, nuova bozza con il video autorizzato del titolare in anteprima funzionante. Evidenze cumulative quattro provider: editor/trascrizioni versionate, poster privato, player, consent/revoca, copertura e confini dei batch. 204/234 integrali; matrice completa delle capacità opzionali, privacy, prestazioni e perimetri di rilascio restano distinti.
+
+
+## VID-07 / VID-04 / SECDEV-06 — accettazioni cumulative (24 dicembre 2026)
+
+**Superati, 3/3, 4/4, 4/4 nel perimetro del componente.** [verbale Stream credenziali](QA_EVIDENCE_2026-12-24_STREAM_CREDENTIALS_ROTATION_FULL.md): token Stream Read insufficiente, variazione a Stream Edit sul solo account senza generare nuovo valore, grant/player e dopo revoca del vecchio token playback funzionante; token non rileggibile, nessun indicatore tecnico nel DOM/storage e nessun valore nuovo nei log hosting e Joomla (access/error) verificati dal titolare. Cumulativo con autorizzazione, expiry/renew, poster privato, CMP reale, cache/proxy, export, storage cifrato/ACL e negativi nativi. 207/234 integrali e 221/234 con un esito. Nessuna certificazione di ogni hosting o log, no GO.
