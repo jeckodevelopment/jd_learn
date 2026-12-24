@@ -4023,3 +4023,7 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## SECDEV-08 — AC-117, aggiornamento e recupero reale .82 (23 dicembre 2026)
 
 **Superata, 5/5.** [Verbale](QA_EVIDENCE_2026-12-23_SECDEV08_TST_082_RECOVERY.md): tst, checksum errato respinto, retry nativo .82 riuscito, registri identici, Stream 25 s dopo l'upgrade. Installazione pulita .82 su Joomla reale locale, upgrade popolato .67→.82, due guasti ultimo child isolati, restore coordinato DB/file/config/storage/chiavi stessa .82 con 15 file protetti byte-identici e sei PDF integri. Nessun GO, restore del target di hosting o pubblicazione stabile. CORE-22, REL, SEC-P5 e IMP-10 separati; 196/234 complete, sviluppo invariato al 100%.
+
+## SEC-P3 / SEC-P4 / VID-02 / VID-04 / VID-06 / PRI-03 / PVD-03 — prove native reali su tst, 24 dicembre 2026
+
+[Verbale](QA_EVIDENCE_2026-12-24_TST_PRIVACY_CMP.md): Joomla 6.2.2, 13/13 estensioni .83. Export identico prima/dopo, retention e veto attestato, consensi separati; Klaro reale temporaneo, tre provider rifiuto/consenso/revoca, Stream positivo, HTML5 indipendente, YouTube a 0:00. Ripristino verificato. SEC-P3 e SEC-P4 passano a Parziale; altri requisiti restano parziali. 197/234 integrali, 218/234 con un esito. Nessuna CI modificata e nessun GO.
