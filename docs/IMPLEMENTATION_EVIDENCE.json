@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 94.44,
+    "manual_acceptance_coverage_percent": 94.87,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 221,
-      "requirements_not_run": 13,
-      "requirements_partial": 14,
-      "requirements_passed": 207,
+      "requirements_with_recorded_result": 222,
+      "requirements_not_run": 12,
+      "requirements_partial": 13,
+      "requirements_passed": 209,
       "requirements_failed": 0,
-      "coverage_percent": 94.44,
-      "fully_accepted_percent": 88.46
+      "coverage_percent": 94.87,
+      "fully_accepted_percent": 89.32
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3724,6 +3724,39 @@
         "criterion_02",
         "criterion_03",
         "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      }
+    },
+    "VID-01": {
+      "report": "docs/QA_EVIDENCE_2026-12-24_VID01_STU05_REAL_CAPABILITIES.md",
+      "evidence_case": "QA-20261224-VID01-REAL-CAPABILITIES-FULL",
+      "tested_at": "2026-12-24",
+      "scope": "1.0.0",
+      "criteria": [
+        "provider_adapters",
+        "capabilities",
+        "provider_parity"
+      ],
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      }
+    },
+    "STU-05": {
+      "report": "docs/QA_EVIDENCE_2026-12-24_VID01_STU05_REAL_CAPABILITIES.md",
+      "evidence_case": "QA-20261224-STU05-REAL-PREFERENCES-FULL",
+      "tested_at": "2026-12-24",
+      "scope": "1.0.0",
+      "criteria": [
+        "speed_control",
+        "provider_parity"
       ],
       "build": {
         "version": "0.74.85-dev",
@@ -21680,5 +21713,19 @@
       "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
     },
     "status": "24/12 titolare su tst .85: nuovo token limitato a Account/Stream Read, nessun altro servizio; video non disponibile. Stesso token, solo modifica a Stream Edit, nessun nuovo valore: player presente; vecchio token di test revocato, video funziona dopo reload (22:17:29 CET). Console Safari 22:12:34: apiCredentialMarker=false, storageCredentialKeys=0, storageJwt=false, streamPlayer=true. Diagnostica mostra token memorizzato e campo vuoto (22:13:22). Il titolare conferma 22:15:53 ricerca locale del valore del nuovo token assente nei log hosting e Joomla, access_log ed error_log; nessun contenuto di log o valore acquisito. Cumulativo con grant/renew/expiry, signed URL A/B e poster protetto EDGE-12, CMP reale, export nativo, ruolo delegato negato, crypto e DB su Joomla installata con marker sintetico, cache/proxy, quiz e pacchetto. Nessun audit di ogni configurazione esterna, backup hosting o HAR integrale."
+  },
+  "video_real_capabilities_preferences_085": {
+    "report": "docs/QA_EVIDENCE_2026-12-24_VID01_STU05_REAL_CAPABILITIES.md",
+    "evidence_cases": [
+      "QA-20261224-VID01-REAL-CAPABILITIES-FULL",
+      "QA-20261224-STU05-REAL-PREFERENCES-FULL"
+    ],
+    "build": {
+      "version": "0.74.85-dev",
+      "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+      "pr": 2266,
+      "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+    },
+    "status": "Cumulativo su Joomla tst .85, Safari macOS, titolare: YouTube (discente QA Player, corso #10) selettore velocità 1,5×, pausa, refresh e ripresa, conferma complessiva 22:24:33; HTML5 #6 (preferenza 1,5×, passaggio 2×, refresh), Stream #7 (velocità effettivamente offerte e refresh), conferma 22:26:11; Vimeo autorizzato in anteprima nuova bozza, velocità e sottotitoli ove offerti con refresh, conferma 22:26:54. Le conferme sono complessive; non sono stati rilevati numericamente tutti i rate o le lingue per sorgente. Cumulativo con playback/ripresa reale dei quattro provider, Vimeo .69 con English effettivo e preferenza locale 0%, 1,25× e 0,5× effettivi, HTML5 .84 2× e Stream .81 1,5× effettivi in anteprima, consenso/adapter disabilitato senza credito, Safari macOS/iOS e Chrome Android fisici per normale tracking; contract dei quattro adapter e fallback storage/tracce assenti verificati nelle regressioni esistenti, non attribuiti a prova fisica. Preferenze non sincronizzate tra browser; disponibilità effettiva dipende dalla sorgente. Nessun nuovo test CI, nessuna modifica runtime."
   }
 }

@@ -15,9 +15,9 @@
       "Fase 2": 35
     },
     "Accettazione Joomla": {
-      "Superata": 207,
-      "Parziale": 18,
-      "Non eseguita": 44
+      "Superata": 209,
+      "Parziale": 17,
+      "Non eseguita": 43
     },
     "Verifica automatica": {
       "Superata": 200,
@@ -27,15 +27,15 @@
   "implementation_progress": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 94.44,
+    "manual_acceptance_coverage_percent": 94.87,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 221,
-      "requirements_not_run": 13,
-      "requirements_partial": 14,
-      "requirements_passed": 207,
+      "requirements_with_recorded_result": 222,
+      "requirements_not_run": 12,
+      "requirements_partial": 13,
+      "requirements_passed": 209,
       "requirements_failed": 0,
-      "coverage_percent": 94.44,
-      "fully_accepted_percent": 88.46
+      "coverage_percent": 94.87,
+      "fully_accepted_percent": 89.32
     },
     "macroareas": [
       {
@@ -81,7 +81,7 @@
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 4,
         "manual_acceptance_coverage_percent": 100,
-        "manual_fully_accepted_percent": 89.47,
+        "manual_fully_accepted_percent": 94.74,
         "missing_criteria": 0,
         "unverifiable_criteria": 4,
         "unassessed_criteria": 0
@@ -96,8 +96,8 @@
         "software_missing_criteria": 0,
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 9,
-        "manual_acceptance_coverage_percent": 88.89,
-        "manual_fully_accepted_percent": 83.33,
+        "manual_acceptance_coverage_percent": 94.44,
+        "manual_fully_accepted_percent": 88.89,
         "missing_criteria": 0,
         "unverifiable_criteria": 9,
         "unassessed_criteria": 0
@@ -200,7 +200,7 @@
       {
         "id": "manual_acceptance",
         "label": "Collaudo manuale Joomla (requisiti con esito almeno parziale)",
-        "percent": 94.44
+        "percent": 94.87
       }
     ],
     "historical_macroarea_estimate": {
