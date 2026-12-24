@@ -1,4 +1,4 @@
-**#2265 / VID-03, STU-05, PVD-03:** ricollaudo prioritario su tst della .85 con lo stesso discente sintetico/Safari macOS: play, pausa a circa 10 s, reload, posizione confermata e nuovo progresso senza 422; verificare anche la vera revoca ACL separatamente (nessun credito non autorizzato). Non promuovere requisiti integrali dal solo fix.
+**#2265:** chiusa dopo ricollaudo nativo .85 su Safari/macOS (ripresa 00:10 e 00:15, Completed persistente e rewatch dall’inizio). Stream: sospensione, playback residuo breve, rimozione player e 403 al refresh, riattivazione con Completed invariato. Restano poster protetto, sorgente senza signed URLs, matrice provider/browser e tracciamento completo privacy. Nessuna promozione integrale.
 
 **#2262 / LES-04:** ricollaudo puntuale completato su tst con .84 ufficiale: 31 MiB accettato, 33 MiB respinto con 413, sorgente ancora associata e riprodotta a 2×, Stream positivo. Restano quote/capacità storage e CDN/provider, dimensionamento e campagne su hosting autorizzato. Non alterare i limiti PHP o i workflow CI.
 

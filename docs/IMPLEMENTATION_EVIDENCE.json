@@ -21423,6 +21423,6 @@
     "scope": "VID-03 / STU-05 / PVD-03, candidate browser telemetry validation regression; prior real .84 evidence failed",
     "evidence": "docs/QA_EVIDENCE_2026-12-24_STREAM_RESUME.md",
     "issue": 2265,
-    "status": "candidate; regression old FAIL/new PASS; official .85 retest on Safari pending"
+    "status": "merged in #2266; official .85 Safari retest passed at 10 and 15 seconds, Completed persists, revocation 403 and restoration verified; #2265 closed; poster and other normative checks remain"
   }
 }

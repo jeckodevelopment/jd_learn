@@ -18,3 +18,18 @@ La telemetria del player scarta il campione non valido prima della serializzazio
 Verifica locale con il test esistente `node tests/video-player.mjs`: la regressione aggiunta al test riproduce il campione NaN; il sorgente .84 fallisce con 4 invece di 3 campioni prima della ripresa, il candidato passa l’intera suite. Esito del caso locale, non riproduzione provider nel browser.
 
 **Ricollaudo da eseguire:** installare l’artefatto ufficiale .85, ripetere sullo stesso browser/discente, pausa a 10 s, reload e ripresa dall'ultima posizione salvata; verificare nuove risposte 200 di `video.save`, conservazione progresso e vera revoca separatamente. Nessuna modifica CI, nessuna nuova accettazione integrale.
+
+## Ricollaudo reale della .85 su Safari, 24 dicembre 2026
+
+Il titolare ha installato il [pacchetto ufficiale 0.74.85-dev](https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837) associato alla PR #2266, merge `c357e63bd562767235c9d4766a0fa73fe15e10df`; SHA-256 ZIP Joomla `ff3c8c209a989c754cfe624a42df2b2e0e05f4a7c18da780d9839cc7318ab7e9` verificato. Joomla 6.2.2 ospitata, Safari/macOS, account discente sintetico Registered con iscrizione di prova nel corso #7. Riscontri direttamente riferiti dal titolare, non simulazioni o verifica CI.
+
+| Scenario | Risultato osservato |
+| --- | --- |
+| Ripresa dalla .84 | Dopo upgrade, riapertura di corso e lezione alla posizione 00:10 precedentemente confermata. Player disponibile. |
+| Nuova pausa e refresh .85 | Visione fino a 00:15, pausa e refresh: ripartenza a 00:15. Nessuna rimozione anomala del player. |
+| Completamento e rilettura | Fine naturale, lezione risulta Completed. Refresh: video nuovamente dall’inizio, contenuto laterale ancora Completed. |
+| Revoca in sessione | Rewatch, pausa a 3–5 s, sospensione della sola iscrizione dal backend. Ripresa per qualche secondo del video già autorizzato; alla successiva pausa il player scompare e appare l’avviso di accesso non disponibile. Refresh dell’aula restituisce 403. Non si presume invalidazione immediata del token/buffer né si misura la durata esatta del buffer. |
+| Riattivazione | Riattivazione della stessa iscrizione: player disponibile e stato Completed invariato. |
+| Cache e domini | Safari console: GET dell’aula con `cache-control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0`; iframe presente. Resource Timing top-level osserva soltanto l’origine Joomla, il dominio embed Stream e il dominio customer Stream. Nessun URL firmato o segreto riportato. Poster assente nella fixture: collaudo poster non eseguito. |
+
+**Esito:** #2265 superata, chiusa dopo due riprese e completamento persistente su browser reale. Revoca e riattivazione positive; riscontro su breve playback residuo realizzato. Non è verifica di tutti i browser, provider, preferenze, CMP, traffico/cookie/storage/CSP, log o sorgente Stream priva di signed URLs; poster privato da predisporre. Non promuovere i requisiti integrali.

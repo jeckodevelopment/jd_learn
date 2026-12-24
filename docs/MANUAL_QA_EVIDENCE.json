@@ -27860,6 +27860,65 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_STREAM_RESUME.md",
       "evidence_note": "Prova reale del titolare su Safari/macOS: Stream avviato, nessun download; pausa 10 s e reload rimuovono player. video.save 422 COM_JLMS_VIDEO_EVENTS_INVALID, durata 25000 ms e seeking position_ms:null tra campioni a 10630 ms. Non è revoca ACL dimostrata; candidato .85 ha regressione locale positiva, ricollaudo in attesa. Nessuna accettazione integrale."
+    },
+    {
+      "id": "QA-20261224-TST-085-SAFARI-RESUME-2265",
+      "requirement_ids": [
+        "VID-03",
+        "STU-05",
+        "PVD-03"
+      ],
+      "title": "Ripresa e completamento reale Stream su Safari dopo #2265",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-24",
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_STREAM_RESUME.md",
+      "evidence_note": "Titolare su Safari/macOS, .85 installata: ripresa a 00:10 e a 00:15 dopo pausa/refresh; fine naturale Completed, refresh consente rewatch dall’inizio e conserva Completed. Nessun HTTP 422 o rimozione anomala osservati. Non certifica tutte le velocità, lingue, provider e browser."
+    },
+    {
+      "id": "QA-20261224-TST-085-SAFARI-STREAM-REVOKE",
+      "requirement_ids": [
+        "VID-04",
+        "EDGE-12"
+      ],
+      "title": "Revoca e recupero reale Stream: playback residuo e storico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-24",
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_STREAM_RESUME.md",
+      "evidence_note": "Safari .85: sospensione della sola iscrizione durante rewatch, resume breve del video già autorizzato; successiva pausa rimuove il player con messaggio di accesso non disponibile, refresh 403. Riattivazione ripristina player e Completed invariato. Durata esatta del buffer e sorgente senza signed URLs non verificate."
+    },
+    {
+      "id": "QA-20261224-TST-085-SAFARI-STREAM-CACHE",
+      "requirement_ids": [
+        "VID-04",
+        "PRI-03",
+        "SEC-P4"
+      ],
+      "title": "Cache dell’aula e domini Stream su Safari reale",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-24",
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_STREAM_RESUME.md",
+      "evidence_note": "GET aula Safari .85: no-store/no-cache/must-revalidate; iframe presente; Resource Timing top-level mostra solo origini Joomla/embed Stream/customer Stream. Poster non configurato, non prova del poster protetto; nessuna cattura HAR, cookie/storage, CSP, log o CMP coperta."
     }
   ]
 }
