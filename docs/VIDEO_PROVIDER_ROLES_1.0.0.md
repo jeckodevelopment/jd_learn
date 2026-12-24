@@ -12,6 +12,8 @@ Agli studenti e agli operatori in anteprima viene spiegato se il sito blocca i v
 
 Il feedback di completamento non è deciso dall’adapter: l’aula aggiorna percentuale e stato della lezione usando il risultato confermato dal server, senza ricaricare la pagina.
 
+Durante il seek un SDK può non avere ancora una posizione numerica: il player comune scarta il singolo campione non valido e ristabilisce l’ancora al primo campione valido successivo, senza attribuire avanzamento al tratto non osservato. La validazione server resta invariata; il rifiuto HTTP 422 è un errore del salvataggio, non una revoca ACL. Ricollaudare pausa e ripresa effettiva nella stessa lezione con il discente autorizzato (#2265).
+
 Questa guida descrive le **funzioni implementate**, non opzioni pianificate. Fonti: `docs/VIDEO.md`, `docs/CLOUDFLARE_STREAM.md`, `docs/HTML5_VIDEO.md`, i manifest di `plugins/jlmsvideo/{youtube,vimeo,cloudflarestream,html5}` e il contratto `libraries/jlms/src/Video/VideoProviderInterface.php`.
 
 In aula lo studente riceve soltanto feedback funzionale: gli stati ordinari di avvio e salvataggio non generano messaggi persistenti e gli errori tecnici del provider non sono esposti. La classificazione degli adapter rimane separata dall’interfaccia pubblica; per le verifiche tecniche usare la diagnostica amministrativa e le guide specifiche.
