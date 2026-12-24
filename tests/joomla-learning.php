@@ -380,6 +380,9 @@ $localizedSnapshot = [
 ];
 // An old snapshot without field IDs still needs current native Joomla field identity.
 // New snapshots retain the immutable value and stable native ID.
+// Joomla FieldsHelper also uses the session identity during native model writes.
+$previousFieldSessionIdentity = $app->getSession()->get('user');
+$app->getSession()->set('user', $actor);
 PluginHelper::importPlugin('system', 'fields');
 $lessonFieldGroupModel = $app->bootComponent('com_fields')->getMVCFactory()
     ->createModel('Group', 'Administrator', ['ignore_request' => true]);
@@ -418,6 +421,7 @@ foreach ($localizedSnapshot['fields'] as $name => &$snapshotField) {
     }
 }
 unset($snapshotField);
+$app->getSession()->set('user', $previousFieldSessionIdentity);
 $localizedSnapshotRow = (object) [
     "id" => $lessons[0],
     "fields_snapshot_json" => json_encode($localizedSnapshot, JSON_THROW_ON_ERROR),

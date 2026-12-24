@@ -21852,8 +21852,16 @@
       1575,
       2182
     ],
-    "status": "Consultation only ricollaudato .86 su tst, #1763 chiusa non riproducibile; correzioni #2277/#1928 in candidata, ricollaudo .87 pendente; #1575 gate restore target distinto. Accettazione invariata.",
+    "status": "Ricollaudi reali .86 #1763 e #2182 positivi, issue chiuse come non riprodotte; #2277 e #1928 correzioni runtime con ricollaudi nativi .87 locale, 7/7 e 20/20, CI ufficiale da concludere; #1575 gate restore target distinto. Accettazione invariata.",
     "first_save_report": "docs/QA_EVIDENCE_2026-12-25_2182_FIRST_SAVE.md",
-    "first_save_status": "6/6 video.save HTTP 200, due nuove iscrizioni 100%, pausa/ripresa sullo stesso URL lesson_id=0; chiusa non riprodotta."
+    "first_save_status": "6/6 video.save HTTP 200, due nuove iscrizioni 100%, pausa/ripresa sullo stesso URL lesson_id=0; chiusa non riprodotta.",
+    "local_build": {
+      "version": "0.74.87-dev",
+      "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00",
+      "commit": "99bf729eda83c65729b64cea1946f72f22677aa1",
+      "stream_diagnostic_checks": 7,
+      "lesson_field_transitions": 20,
+      "scope": "isolated native Joomla, not official CI artifact, no change to tst or production"
+    }
   }
 }
