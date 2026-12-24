@@ -1,3 +1,5 @@
+**VID-07 / VID-04 / SECDEV-06:** superati cumulativamente nel perimetro dei tre requisiti; [verbale Stream credenziali](QA_EVIDENCE_2026-12-24_STREAM_CREDENTIALS_ROTATION_FULL.md). Il token dedicato Stream Edit risulta operativo, vecchio token di test revocato. Non ripetere rotazione/ricerca del segreto; PRI-03, SEC-P2/3/4/5, CORE-22 e assessment infrastrutturali restano distinti.
+
 **VID-02 / PVD-03:** superati nel perimetro editor e player comune, [verbale VID-02/PVD-03](QA_EVIDENCE_2026-12-24_VID02_PVD03_REAL_PROVIDERS.md). Non ricontare YouTube e Vimeo; VID-01/04/06/07, STU-05, PERF-05 e PBASE-04 restano distinti.
 
 **EDGE-12:** superato cumulativamente 9/9, [verbale EDGE-12](QA_EVIDENCE_2026-12-24_EDGE12_REAL_POSTER_AND_SIGNED_URLS.md). Non ripetere poster e signed URLs; i log/traffico completo, CMP/CSP e classificazione/UX dei diversi errori provider restano perimetri distinti.
