@@ -219,3 +219,8 @@ Cloudflare Stream: JD Learn accetta la scadenza restituita come stringa decimale
 Nella scelta provider del Programma didattico, un plugin incompatibile o una chiave duplicata non blocca l’elenco. Joomla registra il motivo in diagnostica; la chiave in conflitto non è disponibile fino al ripristino. Le lezioni conservano i riferimenti precedenti, senza conversioni automatiche o fallback pubblici. Un errore temporaneo nel caricamento metadati presenta un messaggio neutro; la diagnostica distingue il provider effettivo.
 
 **SECDEV-05, compatibilità del trasporto Stream (0.74.83-dev):** la chiamata API HTTPS usa i driver nativi Joomla Curl o Stream con redirect disabilitati e timeout configurato. Se il trasporto non è disponibile o fallisce, l’API resta fail-closed; nessun fallback pubblico, nessuna modifica alle sessioni o al progresso.
+
+
+### Campioni transitori durante la ripresa (#2265)
+
+Un seek del provider può produrre per un istante una posizione non numerica. Il client scarta il singolo campione, mantiene le osservazioni valide già raccolte e usa il primo campione valido successivo come nuova ancora, senza attribuire copertura al tratto non osservato. Il server continua a rifiutare i payload non conformi. Un errore di validazione del salvataggio (422) non equivale a revoca ACL: viene mostrato un errore video generico, distinto dal diniego di accesso. Ricollaudare la ripresa da Safari sulla candidata.

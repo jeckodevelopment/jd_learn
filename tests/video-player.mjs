@@ -151,6 +151,46 @@ assert.equal(mismatchPlayerDestroyed, 0);
 lesson.session = null;
 lesson.queue = [];
 await lesson.destroy();assert.equal(listeners.size,0);
+// #2265: Safari/Stream briefly reports NaN while seeking to the saved playhead.
+// A valid duration does not make an invalid position safe to serialize.
+const safariResume = new VideoLesson({...config,provider:'cloudflarestream',labels:{...config.labels,denied:'denied'}},root);
+let samplePosition = 10630;
+let samplePlaying = false;
+let savedEvents;
+safariResume.stopped = false;
+safariResume.started = performance.now();
+safariResume.session = {session_id:'safari-resume',source_revision:1,duration_ms:25000};
+safariResume.player = {
+  sample: async()=>({duration_ms:25000,position_ms:samplePosition,rate_milli:1000,playing:samplePlaying}),
+  destroy(){}
+};
+safariResume.transport = async (_url, options)=>{
+  savedEvents = JSON.parse(new URLSearchParams(options.body).get('events_json'));
+  return {ok:true,json:async()=>({success:true,data:{next_sequence:2,lesson_completed:false,course_percent:0}})};
+};
+for (const event of ['seeking','seeked','seeked']) await safariResume.record(event);
+samplePosition = Number.NaN;
+await safariResume.record('seeking');
+assert.equal(safariResume.queue.length,3,'transient non-numeric playhead must not join the batch');
+samplePosition = 10630;
+await safariResume.record('seeked');
+await safariResume.record('pause');
+assert.equal(safariResume.queue.length,5);
+assert.equal(safariResume.queue[3].type,'seeked');
+await safariResume.flush();
+assert.equal(savedEvents.length,5);
+assert.ok(savedEvents.every(event=>Number.isInteger(event.position_ms)));
+assert.equal(safariResume.stopped,false,'valid resume events must not remove the player');
+// A later missing sample while playing must break coverage rather than bridge it.
+samplePlaying = true; await safariResume.record('play');
+samplePosition = Number.NaN; await safariResume.record('position');
+samplePosition = 13000; await safariResume.record('position');
+assert.equal(safariResume.queue.at(-1).type,'seeked','first valid sample after gap must reset coverage anchor');
+safariResume.transport = async()=>({ok:false,status:422,json:async()=>({success:false,data:{code:'COM_JLMS_VIDEO_EVENTS_INVALID'}})});
+await safariResume.flush();
+assert.equal(elements['#jlms-player-status'].textContent,'error','a 422 is a video/save error, not an access revocation');
+assert.equal(safariResume.stopped,true);
+await safariResume.destroy();
 const consultationPlayer = new VideoLesson(config,root,async()=>{throw Error('untracked consultation must not call telemetry endpoints');});
 let consultationSamples=0;consultationPlayer.tracking=false;consultationPlayer.stopped=false;
 consultationPlayer.player={sample:async()=>{consultationSamples++;throw Error('consultation playback must not sample progress');}};
