@@ -529,9 +529,9 @@ $hiddenByPolicy = static function (string $table, object $change, object $restor
     fixtureUpdate($table, $change);
     try {
         learningExpect(
-        !isset($currentFields()['lesson-field-default']),
-        'Current native visibility hides legacy field'
-    );
+            !isset($currentFields()['lesson-field-default']),
+            'Current native visibility hides legacy field'
+        );
     } finally {
         fixtureUpdate($table, $restore);
     }
