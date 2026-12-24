@@ -28009,6 +28009,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_VID03_HTML5_TRACKING_FULL.md",
       "evidence_note": "Titolare su Safari macOS, Joomla 6.2.2/.85 tst, discente sintetico QA Player, corso HTML5 #6: chiusa scheda durante playback a 19 s, ripresa 12 s; pausa 21 s/refresh ripresa 21 s; seek diretto a fine senza Completed, poi visione 21 s→fine e lezione Completed. Prove cumulative Stream reale .85 (ripresa/ended), Vimeo reale .69 con seek senza credito, Safari Mac/iPhone e Chrome Android .69 ripresa su stesso account e retry di rete (STU-03). Coperti watched_intervals/resume/no_end_only/browser_matrix; non attesta ogni provider o ogni combinazione; YouTube non riprodotto, PVD-03 e gli altri perimetri restano distinti."
+    },
+    {
+      "id": "QA-20261224-EDGE12-CUMULATIVE-FULL",
+      "requirement_ids": [
+        "EDGE-12"
+      ],
+      "title": "EDGE-12: protezione Stream, poster privato e rifiuto sorgente non firmata",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-24",
+      "build": {
+        "version": "0.74.85-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51631404084/artifacts/17786009837",
+        "pr": 2266,
+        "commit": "c357e63bd562767235c9d4766a0fa73fe15e10df"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-24_EDGE12_REAL_POSTER_AND_SIGNED_URLS.md",
+      "evidence_note": "Prove reali del titolare su tst .85: poster PNG privato lezione #22 corso #10/V15, durante caricamento aula poi sostituito dal player; 200 image/png private,no-store,no-transform da discente, 401 senza credenziali/no-store. Copia video sintetico Cloudflare: con origine tst e signed URLs off metadati 5xx, con solo signed URLs on funzionano e anteprima riproduce; off di nuovo non avvia il player, protezione ripristinata confermata. Cumulativo con grant/TTL 898 s, rinnovo 60 s, expiry verificata 200 a -7/401 a +3 e residuo nominale 77 s dopo revoca/rinnovo 403; rewatch breve dopo revoca .85 e 403 al refresh, storico invariato; download 403. Deadline e codici distinti origin/privacy in prove native Joomla con trasporto controllato e suite esistente, non scadenza didattica live misurata o testo UI differenziato per ogni errore. Nove criteri EDGE-12 nel perimetro del componente; audit cache/log/CMP e altri provider distinti."
     }
   ]
 }
