@@ -540,18 +540,36 @@ $hiddenByPolicy = static function (string $table, object $change, object $restor
         'Restoring visibility returns the same frozen value, not the current native value'
     );
 };
-$hiddenByPolicy('fields', (object) ['id' => $defaultFieldId, 'access' => 3],
-    (object) ['id' => $defaultFieldId, 'access' => 1]);
-$hiddenByPolicy('fields', (object) ['id' => $defaultFieldId, 'state' => 0],
-    (object) ['id' => $defaultFieldId, 'state' => 1]);
-$hiddenByPolicy('fields', (object) ['id' => $defaultFieldId, 'language' => 'it-IT'],
-    (object) ['id' => $defaultFieldId, 'language' => '*']);
-$hiddenByPolicy('fields', (object) ['id' => $defaultFieldId, 'params' => '{"display":0}'],
-    (object) ['id' => $defaultFieldId, 'params' => '{"display":2}']);
-$hiddenByPolicy('fields_groups', (object) ['id' => $lessonFieldGroup, 'access' => 3],
-    (object) ['id' => $lessonFieldGroup, 'access' => 1]);
-$hiddenByPolicy('fields_groups', (object) ['id' => $lessonFieldGroup, 'state' => 0],
-    (object) ['id' => $lessonFieldGroup, 'state' => 1]);
+$hiddenByPolicy(
+    'fields',
+    (object) ['id' => $defaultFieldId, 'access' => 3],
+    (object) ['id' => $defaultFieldId, 'access' => 1]
+);
+$hiddenByPolicy(
+    'fields',
+    (object) ['id' => $defaultFieldId, 'state' => 0],
+    (object) ['id' => $defaultFieldId, 'state' => 1]
+);
+$hiddenByPolicy(
+    'fields',
+    (object) ['id' => $defaultFieldId, 'language' => 'it-IT'],
+    (object) ['id' => $defaultFieldId, 'language' => '*']
+);
+$hiddenByPolicy(
+    'fields',
+    (object) ['id' => $defaultFieldId, 'params' => '{"display":0}'],
+    (object) ['id' => $defaultFieldId, 'params' => '{"display":2}']
+);
+$hiddenByPolicy(
+    'fields_groups',
+    (object) ['id' => $lessonFieldGroup, 'access' => 3],
+    (object) ['id' => $lessonFieldGroup, 'access' => 1]
+);
+$hiddenByPolicy(
+    'fields_groups',
+    (object) ['id' => $lessonFieldGroup, 'state' => 0],
+    (object) ['id' => $lessonFieldGroup, 'state' => 1]
+);
 $editorFieldId = $lessonFieldIds['lesson-field-editor'];
 fixtureUpdate('fields', (object) ['id' => $editorFieldId, 'name' => 'renamed-native-lesson-field']);
 try {
