@@ -342,7 +342,7 @@ export class VideoLesson {
       }
       if (this.durationMismatch || this.telemetryGap) {
         this.durationMismatch = false;
-        this.telemetryGap = false;
+        this.telemetryGap = true;
         if (this.status?.textContent === this.config.labels.duration) this.message('ready');
         // A fresh anchor prevents credit for the interval we could not validate.
         type = 'seeked';
@@ -360,7 +360,7 @@ export class VideoLesson {
         if (sample.playing) this.player.pause();
         this.message('offline'); return;
       }
-      this.queue.push(event); this.previous = event;
+      this.queue.push(event); this.previous = event; this.telemetryGap = false;
     }).catch(() => { this.message('error'); this.stop(false); });
     return this.chain;
   }
