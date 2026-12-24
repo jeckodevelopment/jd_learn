@@ -1,5 +1,7 @@
 **Versione sorgente corrente: 0.74.85-dev.**
 
+**PRI-03 / SEC-P4:** accettazioni cumulative 3/3 e 4/4; su tst .85 rifiuto con CMP assente, Stream/YouTube/Vimeo senza domini remoti prima dell’autorizzazione, HTML5 indipendente, iPhone confermato; dopo policy ripristinata solo domini attesi e inventario storage del componente. [Verbale](QA_EVIDENCE_2026-12-24_PRIVACY_REAL_NETWORK_STORAGE.md) e scheda IT/EN. Cookie di terze parti rilevati nel campione Vimeo, CSP non configurata su tst: obblighi e configurazione del sito separati.
+
 **PRO-06:** accettazione cumulativa 4/4; su tst .85 il titolare ha eseguito il collaudo con Mac/iPhone reali, stessa iscrizione, ricontrollo ripresa e attestato unico confermati. [Verbale](QA_EVIDENCE_2026-12-24_PRO06_PHYSICAL_DEVICES.md). Concorrenza HTTP, replay, unione copertura e ACK conflitto documentati nelle prove precedenti; nessuna attribuzione di trace server non acquisita.
 
 **VID-01 / STU-05:** accettazioni cumulative 3/3 e 2/2; su tst .85 il titolare conferma velocità e ripristino delle preferenze nei quattro provider, con supporto opzionale secondo sorgente. [Verbale capacità e preferenze](QA_EVIDENCE_2026-12-24_VID01_STU05_REAL_CAPABILITIES.md). Riscontri precedenti effettivi Vimeo/HTML5/Stream, dispositivi reali e fallback controllati distinti.
