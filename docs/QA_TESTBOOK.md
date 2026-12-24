@@ -4051,3 +4051,8 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## EDGE-12 — accettazione cumulativa (24 dicembre 2026)
 
 **Superato, 9/9 nel perimetro del componente.** [verbale EDGE-12](QA_EVIDENCE_2026-12-24_EDGE12_REAL_POSTER_AND_SIGNED_URLS.md): poster privato .85 su tst, PNG 200 private/no-store per discente, 401 ospite; sorgente Cloudflare sintetica reale, stesso ID e origine, signed URLs off respinta, on funzionante, off anteprima non avvia il player, ripristino confermato. Cumulativo con rinnovo, TTL e scadenza osservata sul provider reale, revoca residuo e download negati; vincolo deadline e codici distinti verificati nel perimetro nativo controllato. 202/234 integrali; privacy/log/CMP e UX errori provider restano separati.
+
+
+## VID-02 / PVD-03 — accettazione cumulativa (24 dicembre 2026)
+
+**Superati, 4/4 e 6/6.** [verbale VID-02/PVD-03](QA_EVIDENCE_2026-12-24_VID02_PVD03_REAL_PROVIDERS.md): YouTube discente reale su tst .85, pausa/refresh/ripresa confermata; Vimeo demo non disponibile nell'aula ma parte direttamente, nuova bozza con il video autorizzato del titolare in anteprima funzionante. Evidenze cumulative quattro provider: editor/trascrizioni versionate, poster privato, player, consent/revoca, copertura e confini dei batch. 204/234 integrali; matrice completa delle capacità opzionali, privacy, prestazioni e perimetri di rilascio restano distinti.

@@ -1,5 +1,7 @@
 **Versione sorgente corrente: 0.74.85-dev.**
 
+**VID-02 / PVD-03:** accettazioni cumulative 4/4 e 6/6 nel perimetro editor e player comune, con YouTube .85 effettivo da discente e ripresa dopo pausa/refresh, Vimeo autorizzato in anteprima della nuova bozza, precedenti prove native sui quattro provider. [verbale VID-02/PVD-03](QA_EVIDENCE_2026-12-24_VID02_PVD03_REAL_PROVIDERS.md). Le capacità opzionali, la matrice incrociata e gli altri gate restano distinti.
+
 **EDGE-12:** accettazione cumulativa 9/9, poster privato reale .85 (200 discente/401 ospite, no-store), sorgente Cloudflare con protezione signed URLs disattivata respinta e con protezione ripristinata disponibile; prove precedenti su TTL/rinnovo, residuo token, revoca e download. Vedere [verbale EDGE-12](QA_EVIDENCE_2026-12-24_EDGE12_REAL_POSTER_AND_SIGNED_URLS.md). VID-04/06 e privacy estesa distinti.
 
 **VID-03:** accettazione cumulativa integrale del tracking comune, con MP4 locale protetto su tst .85, chiusura scheda/pause/seek/completamento reali, Stream .85 e Vimeo reale Mac/iPhone/Android. Vedere [verbale VID-03](QA_EVIDENCE_2026-12-24_VID03_HTML5_TRACKING_FULL.md). YouTube e gli altri perimetri provider restano distinti.
