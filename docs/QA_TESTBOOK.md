@@ -4046,3 +4046,8 @@ La riconciliazione conserva SCR-13 ed EDGE-14 e non attribuisce accettazione a s
 ## VID-03 — accettazione cumulativa (24 dicembre 2026)
 
 **Superato, quattro criteri del tracking comune.** [verbale VID-03](QA_EVIDENCE_2026-12-24_VID03_HTML5_TRACKING_FULL.md): MP4 protetto reale su tst .85, chiusura in riproduzione 19 s→12 s, pausa 21 s→21 s, seek finale senza Completed, visione residua da 21 s fino a fine e Completed. [Stream Safari .85](QA_EVIDENCE_2026-12-24_STREAM_RESUME.md) e [Vimeo reale su Mac Safari, iPhone Safari e Android Chrome](QA_EVIDENCE_2026-12-20_STU03_CROSS_DEVICE_RETRY.md) completano evidenze di ripresa e rete. 201/234 integrali; matrice provider completa, YouTube, performance e privacy distinti.
+
+
+## EDGE-12 — accettazione cumulativa (24 dicembre 2026)
+
+**Superato, 9/9 nel perimetro del componente.** [verbale EDGE-12](QA_EVIDENCE_2026-12-24_EDGE12_REAL_POSTER_AND_SIGNED_URLS.md): poster privato .85 su tst, PNG 200 private/no-store per discente, 401 ospite; sorgente Cloudflare sintetica reale, stesso ID e origine, signed URLs off respinta, on funzionante, off anteprima non avvia il player, ripristino confermato. Cumulativo con rinnovo, TTL e scadenza osservata sul provider reale, revoca residuo e download negati; vincolo deadline e codici distinti verificati nel perimetro nativo controllato. 202/234 integrali; privacy/log/CMP e UX errori provider restano separati.
