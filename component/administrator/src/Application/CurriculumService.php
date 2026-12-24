@@ -1082,7 +1082,7 @@ final class CurriculumService
         // Keep a draft baseline for publication impact review. Publication rebuilds
         // this snapshot from the same native Fields values before the version freezes.
         $item = (string) $lessonId;
-        $snapshotQuery = $this->db->createQuery()->select('f.name, f.title, f.type, f.access, f.language, v.value')
+        $snapshotQuery = $this->db->createQuery()->select('f.id, f.name, f.title, f.type, f.access, f.language, v.value')
             ->from('#__fields AS f')->innerJoin('#__fields_values AS v ON v.field_id = f.id')
             ->where('f.context = :context')->where('f.state = 1')->where('v.item_id = :item')
             ->bind(':context', $context)->bind(':item', $item)->order('f.id');
@@ -1094,6 +1094,7 @@ final class CurriculumService
             }
             $snapshot[$field->name] ??= ['label' => (string) $field->title, 'type' => (string) $field->type,
                 'access' => (int) $field->access, 'language' => (string) $field->language, 'values' => []];
+            $snapshot[$field->name]['id'] = (int) $field->id;
             $snapshot[$field->name]['values'][] = (string) $field->value;
         }
         ksort($snapshot, SORT_STRING);

@@ -378,6 +378,46 @@ $localizedSnapshot = [
             "language" => "en-GB", "values" => ["PRIVATE_VALUE"]],
     ],
 ];
+// An old snapshot without field IDs still needs current native Joomla field identity.
+// New snapshots retain the immutable value and stable native ID.
+PluginHelper::importPlugin('system', 'fields');
+$lessonFieldGroupModel = $app->bootComponent('com_fields')->getMVCFactory()
+    ->createModel('Group', 'Administrator', ['ignore_request' => true]);
+learningExpect(
+    $lessonFieldGroupModel->save([
+        'id' => 0, 'context' => 'com_jlms.lesson', 'title' => 'Learning fixture field group',
+        'description' => '', 'note' => '', 'params' => [], 'state' => 1, 'access' => 1, 'language' => '*',
+    ]),
+    'Native lesson field group created'
+);
+$lessonFieldGroup = (int) $lessonFieldGroupModel->getState('group.id');
+$lessonFieldModel = $app->bootComponent('com_fields')->getMVCFactory()
+    ->createModel('Field', 'Administrator', ['ignore_request' => true]);
+$lessonFieldIds = [];
+foreach ($localizedSnapshot['fields'] as $name => &$snapshotField) {
+    learningExpect(
+        $lessonFieldModel->save([
+            'id' => 0, 'context' => 'com_jlms.lesson', 'title' => $snapshotField['label'],
+            'label' => $snapshotField['label'], 'name' => $name, 'type' => $snapshotField['type'],
+            'state' => 1, 'access' => 1, 'language' => $snapshotField['language'],
+            'group_id' => $name === 'lesson-field-default' ? $lessonFieldGroup : 0,
+            'default_value' => '', 'description' => '', 'params' => ['display' => 2],
+            'fieldparams' => [],
+        ]),
+        'Native lesson field definition created'
+    );
+    $fieldId = (int) $lessonFieldModel->getState('field.id');
+    $lessonFieldIds[$name] = $fieldId;
+    learningExpect(
+        $lessonFieldModel->setFieldValue($fieldId, (int) $lessons[0], 'NATIVE_CURRENT_VALUE'),
+        'Native lesson field association exists'
+    );
+    // Keep the neutral and English fields in the legacy shape to exercise existing packages.
+    if (!in_array($name, ['lesson-field-default', 'lesson-field-en'], true)) {
+        $snapshotField['id'] = $fieldId;
+    }
+}
+unset($snapshotField);
 $localizedSnapshotRow = (object) [
     "id" => $lessons[0],
     "fields_snapshot_json" => json_encode($localizedSnapshot, JSON_THROW_ON_ERROR),
@@ -473,6 +513,56 @@ learningExpect(
     && ($englishEditorField["type"] ?? "") === "editor"
     && ($englishEditorField["values"][0] ?? "") === "<p>CI_CLASSROOM_EDITOR_FIELD_PLUGIN_MARKER</p>",
     "CORE-10: classroom lesson fields follow effective course language and Joomla view-level access"
+);
+// Changing only native field/group visibility applies on the next classroom read.
+$defaultFieldId = $lessonFieldIds['lesson-field-default'];
+$currentFields = static fn (): array => array_column(
+    $learning->classroom($student, 'en-GB', $enrollment, $lessons[0])['lesson']->custom_fields,
+    'values',
+    'name'
+);
+$beforeFieldVisibility = $currentFields();
+$enrollmentBeforeFieldVisibility = $db->setQuery(
+    'SELECT * FROM #__jlms_enrollments WHERE id=' . (int) $enrollment
+)->loadAssoc();
+$hiddenByPolicy = static function (string $table, object $change, object $restore) use ($currentFields): void {
+    fixtureUpdate($table, $change);
+    try {
+        learningExpect(!isset($currentFields()['lesson-field-default']), 'Current native visibility hides legacy field');
+    } finally {
+        fixtureUpdate($table, $restore);
+    }
+    learningExpect(
+        ($currentFields()['lesson-field-default'][0] ?? '') === 'SHARED_VALUE',
+        'Restoring visibility returns the same frozen value, not the current native value'
+    );
+};
+$hiddenByPolicy('fields', (object) ['id' => $defaultFieldId, 'access' => 3],
+    (object) ['id' => $defaultFieldId, 'access' => 1]);
+$hiddenByPolicy('fields', (object) ['id' => $defaultFieldId, 'state' => 0],
+    (object) ['id' => $defaultFieldId, 'state' => 1]);
+$hiddenByPolicy('fields', (object) ['id' => $defaultFieldId, 'language' => 'it-IT'],
+    (object) ['id' => $defaultFieldId, 'language' => '*']);
+$hiddenByPolicy('fields', (object) ['id' => $defaultFieldId, 'params' => '{"display":0}'],
+    (object) ['id' => $defaultFieldId, 'params' => '{"display":2}']);
+$hiddenByPolicy('fields_groups', (object) ['id' => $lessonFieldGroup, 'access' => 3],
+    (object) ['id' => $lessonFieldGroup, 'access' => 1]);
+$hiddenByPolicy('fields_groups', (object) ['id' => $lessonFieldGroup, 'state' => 0],
+    (object) ['id' => $lessonFieldGroup, 'state' => 1]);
+$editorFieldId = $lessonFieldIds['lesson-field-editor'];
+fixtureUpdate('fields', (object) ['id' => $editorFieldId, 'name' => 'renamed-native-lesson-field']);
+try {
+    learningExpect($currentFields() === $beforeFieldVisibility, 'Stable native ID survives a definition rename');
+} finally {
+    fixtureUpdate('fields', (object) ['id' => $editorFieldId, 'name' => 'lesson-field-editor']);
+}
+learningExpect(
+    $currentFields() === $beforeFieldVisibility
+    && $db->setQuery('SELECT fields_snapshot_json FROM #__jlms_lessons WHERE id=' . (int) $lessons[0])
+        ->loadResult() === $localizedSnapshotRow->fields_snapshot_json
+    && $db->setQuery('SELECT * FROM #__jlms_enrollments WHERE id=' . (int) $enrollment)
+        ->loadAssoc() === $enrollmentBeforeFieldVisibility,
+    'CORE-10: current field visibility neither widens frozen access nor changes values, enrollment or progress'
 );
 // An audio lesson exercises both by-reference Joomla bindings even without
 // a ready attachment, which legitimately produces no audio player.

@@ -686,6 +686,9 @@ final class PublicationService
             }
             $fields[$row->name] ??= ['label' => (string) $row->title, 'type' => (string) $row->type,
                 'access' => (int) $row->access, 'language' => (string) $row->language, 'values' => []];
+            if ($context === 'com_jlms.lesson') {
+                $fields[$row->name]['id'] = (int) $row->id;
+            }
             $fields[$row->name]['values'][] = (string) $row->value;
         }
         ksort($fields, SORT_STRING);
