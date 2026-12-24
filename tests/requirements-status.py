@@ -324,17 +324,22 @@ class Reconciliation(unittest.TestCase):
       self.assertEqual((case['scope'], case['result']), (scope, 'passed'))
       self.assertIn(requirement, case['requirement_ids'])
     else:
-     self.assertEqual(row['Accettazione Joomla'], 'Parziale')
+     self.assertEqual(row['Accettazione Joomla'], 'Superata')
      register = json.loads((ROOT / 'docs/MANUAL_QA_EVIDENCE.json').read_text())
      for evidence_id in ('QA-07469-DEC18-VIMEO-PLAYBACK-RATE', 'QA-07469-DEC18-VIMEO-CAPTION-LANGUAGE'):
       self.assertIn(evidence_id, row['Evidenza accettazione Joomla'])
       case = next(item for item in register['cases'] if item['id'] == evidence_id)
       self.assertIn(requirement, case['requirement_ids'])
       self.assertEqual((case['scope'], case['result']), ('partial', 'passed'))
-     self.assertFalse(any(case['scope'] == 'full' and requirement in case['requirement_ids']
-                          for case in register['cases']))
-     self.assertNotIn(requirement, self.evidence['full_requirement_acceptance'])
-     self.assertEqual(row['Criteri completi superati'], 'No')
+     acceptance = self.evidence['full_requirement_acceptance'][requirement]
+     self.assertEqual(acceptance['evidence_case'], 'QA-20261224-STU05-REAL-PREFERENCES-FULL')
+     self.assertEqual(acceptance['scope'], '1.0.0')
+     self.assertEqual(set(acceptance['criteria']), {unit['id'] for unit in units})
+     self.assertIn(acceptance['evidence_case'], row['Evidenza accettazione Joomla'])
+     full_case = next(item for item in register['cases'] if item['id'] == acceptance['evidence_case'])
+     self.assertEqual((full_case['scope'], full_case['result']), ('full', 'passed'))
+     self.assertIn(requirement, full_case['requirement_ids'])
+     self.assertEqual(row['Criteri completi superati'], 'Sì')
   self.check()
  def test_doc04_closed_technical_evidence_separate_from_joomla_acceptance(self):
   row=next(r for r in self.rows if r['Requisito']=='DOC-04')

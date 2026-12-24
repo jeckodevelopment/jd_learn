@@ -1,6 +1,8 @@
+**VID-01 / STU-05:** accettazioni cumulative 3/3 e 2/2; su tst .85 il titolare conferma velocità e ripristino delle preferenze nei quattro provider, con supporto opzionale secondo sorgente. [Verbale capacità e preferenze](QA_EVIDENCE_2026-12-24_VID01_STU05_REAL_CAPABILITIES.md). Riscontri precedenti effettivi Vimeo/HTML5/Stream, dispositivi reali e fallback controllati distinti.
+
 **VID-07 / VID-04 / SECDEV-06:** superati cumulativamente nel perimetro dei tre requisiti; [verbale Stream credenziali](QA_EVIDENCE_2026-12-24_STREAM_CREDENTIALS_ROTATION_FULL.md). Il token dedicato Stream Edit risulta operativo, vecchio token di test revocato. Non ripetere rotazione/ricerca del segreto; PRI-03, SEC-P2/3/4/5, CORE-22 e assessment infrastrutturali restano distinti.
 
-**VID-02 / PVD-03:** superati nel perimetro editor e player comune, [verbale VID-02/PVD-03](QA_EVIDENCE_2026-12-24_VID02_PVD03_REAL_PROVIDERS.md). Non ricontare YouTube e Vimeo; VID-01/04/06/07, STU-05, PERF-05 e PBASE-04 restano distinti.
+**VID-02 / PVD-03:** superati nel perimetro editor e player comune, [verbale VID-02/PVD-03](QA_EVIDENCE_2026-12-24_VID02_PVD03_REAL_PROVIDERS.md). Non ricontare YouTube e Vimeo; VID-06, PERF-05 e PBASE-04 restano distinti; VID-01/04/07 e STU-05 successivamente accettati.
 
 **EDGE-12:** superato cumulativamente 9/9, [verbale EDGE-12](QA_EVIDENCE_2026-12-24_EDGE12_REAL_POSTER_AND_SIGNED_URLS.md). Non ripetere poster e signed URLs; i log/traffico completo, CMP/CSP e classificazione/UX dei diversi errori provider restano perimetri distinti.
 
