@@ -17,9 +17,9 @@
 
 ## 3. Seguire una lezione e riprenderla
 
-1. In aula, usa il **Programma** per scegliere una lezione disponibile. Su smartphone apri l'indice con **Mostra programma**. Se una lezione è bloccata, verifica quale attività precedente o data serve.
+1. In aula, usa il **Programma didattico** per scegliere una lezione disponibile. Su smartphone apri l'indice con **Mostra programma**. Se una lezione è bloccata, verifica quale attività precedente o data serve.
 2. Per testo, documento o audio, conferma il completamento se richiesto. Aprire la pagina o spostarsi nel player non equivale a completare. Per un video tracciato segui la lezione fino al raggiungimento del requisito. Per un quiz autorizzato, salva il lavoro e usa il comando di consegna: una risposta salvata non è un quiz consegnato.
-3. Per continuare in seguito, riapri **Area didattica** o **I miei corsi** e scegli **Riprendi**. Rivedrai l'ultima lezione registrata e accessibile, oppure la prossima attività disponibile prevista dal corso.
+3. Per continuare in seguito, riapri **La mia formazione** (o la voce di menu scelta dal sito) e cerca **I miei corsi** e scegli **Riprendi**. Rivedrai l'ultima lezione registrata e accessibile, oppure la prossima attività disponibile prevista dal corso.
 
 ![Schema dell'aula: il programma elenca le lezioni e i relativi stati; il contenuto e il comando di completamento sono nella zona principale.](../assets/doc03/learner-classroom.svg)
 
