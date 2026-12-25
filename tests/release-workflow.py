@@ -125,6 +125,14 @@ with tempfile.TemporaryDirectory() as tmp:
             assert f']({frontend_doc})' in guide
             assert member in record['sha256_by_member']
             assert docs_archive.read(member) == (root / member).read_bytes()
+        # DOC-08/DOC-03: deliver each core-flow guide and the role manual's operational links.
+        flows = json.loads((root / 'docs/CORE_FLOW_DOCUMENTATION_1.0.0.json').read_text(encoding='utf-8'))['flows']
+        role_guides = {'docs/AUTHORING.md', 'docs/COURSE_OPERATIONS.md',
+                       'docs/MANUAL_ENROLLMENT.md', 'docs/LEARNER_DASHBOARD.md'}
+        required_guides = {flow['guide'] for flow in flows} | role_guides
+        assert required_guides <= set(record['sha256_by_member']), 'Missing offline core/role guide'
+        for member in required_guides:
+            assert docs_archive.read(member) == (root / member).read_bytes()
         for path, digest in record['sha256_by_member'].items():
             assert hashlib.sha256(docs_archive.read(path)).hexdigest()==digest
     args+=['--delivery',docs_zip]
