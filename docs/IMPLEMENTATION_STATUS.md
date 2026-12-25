@@ -1,5 +1,7 @@
 **Versione sorgente corrente: 0.74.87-dev.**
 
+**25/12, 23:33 CET — PERF-01/10 accettati nel perimetro prodotto approvato:** profilo 300/500 e rapporti misurati, run #14 positivo e #16 completato con due p95 fuori soglia a 500 (discrepanza #2296 aperta); misure mancanti, saturazione e dimensionamento hosting restano verifiche operative non attestate. Nessuna alterazione dei budget, dei verbali storici o di REL-01. [Decisione e riconciliazione](QA_EVIDENCE_2026-12-25_PERF_SOFTWARE_INFRASTRUCTURE_ACCEPTANCE.md). 230/234 integrali (98,29%), 4 parziali, 0 non eseguiti.
+
 **25/12 — SECDEV-07 / SEC-P5:** riesame cumulativo [AC-116](QA_EVIDENCE_2026-12-25_SECDEV07_AC116_REVIEW.md), 5/5 processo prodotto, controlli effettivi .87 e candidata 1.0.0; SEC-P5 parziale, assessment indipendente e decisione finale non eseguiti. **228/234** integrali (97,44%), 6 parziali, 0 non eseguiti, 100% copertura. Nessun GO, gate esterni invariati.
 
 **25/12 — PERF-05 integrale:** quattro provider a 15/20/30 s, 12/12 combinazioni cumulative; misure Safari/tst su Stream, YouTube e Vimeo, MP4 e quiz nativi .87, ripresa esatta su iPhone a 1:34. Cadenza originale 20 s ripristinata. [Verbale](QA_EVIDENCE_2026-12-25_PERF05_FINAL_CADENCE.md). **227/234** integrali (97,01%), 5 parziali, 2 non eseguiti. Nessun nuovo carico; gate operativi e GO distinti.
