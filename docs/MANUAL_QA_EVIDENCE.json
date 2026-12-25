@@ -28706,6 +28706,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_CANDIDATE_DELIVERY_HARDENING.md",
       "evidence_note": "Dry run 51813530311 publish=false, publish skipped. Artefatto consegnato al titolare; 4/4 digest, checksum piatto, 38/38 member digest, 39 file guide. Aggiornamento CLI Joomla 6.2.1/PHP8.4.28/MariaDB11.8.9 da .87 ufficiale a 1.0.0: 13/13, 8/8 hash registri identici (10 corsi, 10 versioni, 22 iscrizioni, 21 progressi, 2 allegati, 18 attestati, 27 audit, 16 outbox), guide IT/EN installate byte-identiche al bundle. Cumulativo staging .82 e recovery clone. Consegna della candidata prodotto, non consegna pubblica stabile; criterion_01 gate storico resta pendente e nessun GO."
+    },
+    {
+      "id": "QA-20261225-CFG06-AC93-CANDIDATE-SCHEMA-FULL",
+      "requirement_ids": [
+        "CFG-06"
+      ],
+      "title": "AC-93 — schema nativo candidato e sette ambiti tecnici",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51813530311/artifacts/17858707900",
+        "commit": "783934a34b623648ff7927342ac07a4a651ccf58",
+        "sha256": "7dbf1d3576fef45d98d31a6c4b8591892761bef2bb5d5c64b9fdb3ac33abd557"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_CFG06_CANDIDATE_SCHEMA.md",
+      "evidence_note": "Candidata dry run 1.0.0 esatta, installata nativamente .87→1.0.0 su Joomla6.2.1/PHP8.4.28/MariaDB11.8.9: 48/48 tabelle, 530/530 colonne e 116/116 nomi indici attesi presenti (154 effettivi), 48/48 InnoDB/utf8mb4 e 13/13 estensioni. Cumulativo AC-93: CFG-05 otto tavole e ruoli, DOC-02 GUIDE IT/EN, UI-07, HTTP-06, JOO01/03, SEC-P1/P2/P3/P4 e test nativi privacy/ruoli, ACC-01 reali, PVD-03 quattro provider, PERF-03/04/07 e campagna 300/500. I sette ambiti tecnici del prodotto esercitati; assessment indipendente, deployment esterno, matrice PBASE04/PERF05 e misure/saturazione residue non attestati. Nessun GO."
     }
   ]
 }
