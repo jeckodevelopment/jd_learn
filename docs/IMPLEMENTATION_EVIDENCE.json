@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 99.15,
+    "manual_acceptance_coverage_percent": 100,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 232,
-      "requirements_not_run": 2,
-      "requirements_partial": 5,
-      "requirements_passed": 227,
+      "requirements_with_recorded_result": 234,
+      "requirements_not_run": 0,
+      "requirements_partial": 6,
+      "requirements_passed": 228,
       "requirements_failed": 0,
-      "coverage_percent": 99.15,
-      "fully_accepted_percent": 97.01
+      "coverage_percent": 100,
+      "fully_accepted_percent": 97.44
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -4071,6 +4071,25 @@
         "pr": 2279,
         "commit": "7e111154402639f731c936fd62b658007bb8a807",
         "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
+      }
+    },
+    "SECDEV-07": {
+      "report": "docs/QA_EVIDENCE_2026-12-25_SECDEV07_AC116_REVIEW.md",
+      "evidence_case": "QA-20261225-SECDEV07-AC116-PROCESS-FULL",
+      "tested_at": "2026-12-25",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05"
+      ],
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51817882327/artifacts/17859824279",
+        "commit": "9b110627c8f9c378e40008ba03234b415054e7be",
+        "sha256": "7dbf1d3576fef45d98d31a6c4b8591892761bef2bb5d5c64b9fdb3ac33abd557"
       }
     }
   },
@@ -22214,5 +22233,19 @@
       "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
     },
     "status": "Cumulativo AC-37/52: 12/12 combinazioni provider/cadenza osservate: MP4 nativo .87, Stream, YouTube, Vimeo reali su tst Safari macOS a 15/20/30 s; cadenze esterne nei valori attesi con minimi scarti scheduling, invii aggiuntivi distinti. Stream sintetico 120 s; 20 s globali originali ripristinati e riletti. iPhone reale Stream già Completed riparte da zero, YouTube incompleto pausa/ripresa esatta 1:34. Cumulativo retry identico e HTTP200 MP4, quiz tre risposte raggruppate e retry, no invii immutati, recupero, revoca e scadenza, precedente campagna conclusa. Nessuna nuova campagna di carico, attestazione hosting o GO stabile."
+  },
+  "secdev07_ac116_review_20261225": {
+    "report": "docs/QA_EVIDENCE_2026-12-25_SECDEV07_AC116_REVIEW.md",
+    "evidence_cases": [
+      "QA-20261225-SECDEV07-AC116-PROCESS-FULL",
+      "QA-20261225-SECP5-CANDIDATE-INTERNAL-REVIEW"
+    ],
+    "build": {
+      "version": "1.0.0",
+      "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51817882327/artifacts/17859824279",
+      "commit": "9b110627c8f9c378e40008ba03234b415054e7be",
+      "sha256": "7dbf1d3576fef45d98d31a6c4b8591892761bef2bb5d5c64b9fdb3ac33abd557"
+    },
+    "status": "AC-116 cumulativo: riesame interno del processo e delle evidenze reali .87 e candidata 1.0.0. 10 controlli/4 gap, threat model, 245 file di sintassi senza errori, Semgrep 0 finding nelle regole dichiarate, Ruff 1.357 storici/0 nuovi, 12 ZIP, 6.722 blob verificati senza firme note, ASVS 5.0.0 fissato; gate fail-closed, 7 finding (5 mitigati nel software, 2 esterni aperti). Preparazione candidata positiva, pubblicazione saltata. 5/5 processo prodotto; non certificazione, SCA piattaforma, verifica dell'hosting, assessment indipendente, debito e gate di distribuzione non sanati. Nessun GO. Evidenza cumulativa sul prodotto, riesame interno .87/candidata: 5 famiglie E2E eseguite nei quattro job PHP/MySQL/MariaDB, risk review interna e 7 finding (5 mitigati software, 2 esterni aperti), gate fail-closed e NO-GO storico. Nessuna nuova decisione umana finale né assessment indipendente o retest. SEC-P5 rimane parziale; gate deployment/IMP-10/REL-01 separati."
   }
 }
