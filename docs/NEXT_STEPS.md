@@ -1,3 +1,5 @@
+**25/12 — PERF-05 integrale:** quattro provider a 15/20/30 s, 12/12 combinazioni cumulative; misure Safari/tst su Stream, YouTube e Vimeo, MP4 e quiz nativi .87, ripresa esatta su iPhone a 1:34. Cadenza originale 20 s ripristinata. [Verbale](QA_EVIDENCE_2026-12-25_PERF05_FINAL_CADENCE.md). **227/234** integrali (97,01%), 5 parziali, 2 non eseguiti. Nessun nuovo carico; gate operativi e GO distinti.
+
 **25/12 — PBASE-04 integrale:** sette scenari residui superati con Safari/tst del titolare e prova nativa Joomla .87 (12 sessioni Stream, 24 batch, 0 chiamate API durante progresso, cumulativo campagna già svolta). YouTube seek/ripetizione, riconnessione, template/branding, Vimeo dominio e sottotitoli/tastiera sul child, Stream origine/download. Template originale ripristinato. [Verbale](QA_EVIDENCE_2026-12-25_PBASE04_FINAL_PROVIDERS.md). Matrice 40/40, **226/234** integrali (96,58%), 6 parziali, 2 non eseguiti. PERF-05, capacità hosting/gate indipendenti separati; nessuna nuova campagna.
 
 **25/12 — CFG-06 / AC-93:** nuova verifica schema fisico candidata 1.0.0 installata su Joomla: 48/48 tabelle, 530/530 colonne, 116/116 indici dichiarati (154 effettivi), 13/13 estensioni. Riconciliazione cumulativa dei sette ambiti tecnici del prodotto, con precedenti prove native su mockup, ACL, guide, template, sicurezza/privacy, provider, accessibilità e prestazioni. Gate ulteriori di ambiente, assessment e rilascio indipendenti. [Verbale](QA_EVIDENCE_2026-12-25_CFG06_CANDIDATE_SCHEMA.md). 225/234 integrali (96,15%), 7 parziali, 2 non eseguiti.
@@ -112,7 +114,7 @@
 
 **PERF-06/07 — collaudo in attesa:** [AC-28/36/38](PERF06_07_CACHE_DELIVERY_1.0.0.md) su hosting, cache e provider reali, separati dalle regressioni funzionali. La campagna di carico richiede coordinamento esplicito e resta fuori dalle pipeline.
 
-**PERF-05 — collaudo in attesa:** eseguire [AC-37 e AC-52](PERF05_SAVE_CADENCE_1.0.0.md) su browser e player reali e registrare la cadenza e il recupero rete. Le prove automatiche verificano il contratto software, non il volume gestibile dall’hosting.
+**PERF-05 — accettazione superata:** [AC-37/52](QA_EVIDENCE_2026-12-25_PERF05_FINAL_CADENCE.md), prove cumulative su quattro provider, mobile e quiz. Capacità hosting separata.
 
 **SEC-P5 — PR #1344 candidata, 0.74.2-dev invariata:** 4/4 criteri software; decisione NO-GO registrata sullo snapshot e gate di pubblicazione vincolato alla candidata esatta, test fail-closed. Minimo documentato candidato 91,09%; collaudo manuale invariato 4,27%. CI completa obbligatoria; assessment indipendente, deployment e autorizzazione finale separati. [Decisione e riconciliazione](SEC_P5_RELEASE_DECISION_1.0.0.md).
 
