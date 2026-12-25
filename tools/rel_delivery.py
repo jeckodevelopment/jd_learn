@@ -38,6 +38,25 @@ GUIDES = (
     "docs/PRIVACY_COOKIES.md",
     "docs/JOO_INSTALL_RECOVERY_PERFORMANCE.md",
     "docs/PERF11_OPERATIONS_HEALTH_1.0.0.md",
+    # Guides referenced by the 27 core flows and role manuals, for offline delivery.
+    "docs/COURSE_EDITOR.md",
+    "docs/PUBLICATION.md",
+    "component/administrator/docs/PATHWAYS.md",
+    "docs/LEARNING.md",
+    "docs/ENROLLMENT_ROSTER.md",
+    "plugins/jlmsvideo/youtube/docs/README.md",
+    "plugins/jlmsvideo/vimeo/docs/README.md",
+    "docs/MAIL_TEMPLATES.md",
+    "docs/DOC07_SAFE_OPERATIONS_1.0.0.md",
+    "component/administrator/docs/ADMIN_DASHBOARD.md",
+    "docs/QUIZ_AUTHORING.md",
+    "docs/QUIZ_RUNTIME.md",
+    "docs/TEACHERS.md",
+    "docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md",
+    "docs/AUTHORING.md",
+    "docs/COURSE_OPERATIONS.md",
+    "docs/MANUAL_ENROLLMENT.md",
+    "docs/LEARNER_DASHBOARD.md",
     "docs/manuals/README.md",
     *(f"docs/manuals/{role}.{lang}.md" for role in ("teacher", "learner") for lang in ("it", "en")),
     *(f"docs/assets/doc03/{name}.svg" for name in (
@@ -82,6 +101,14 @@ def build_delivery(version, commit, package, notes, root=ROOT):
         "- [Guida alla consegna e indice per ruolo](docs/REL_03_04_DELIVERY_BOUNDARIES_1.0.0.md)\n"
         "- [Guida CSS e contratto frontend / CSS and frontend contract](docs/FRONTEND_CSS.md)\n"
         "- [Release notes](RELEASE-NOTES.txt)\n\n"
+        "## Guide operative / Operational guides\n\n"
+        "- [Manuali docente e studente / Teacher and learner manuals](docs/manuals/README.md)\n"
+        "- [Editor dei corsi / Course editor](docs/COURSE_EDITOR.md) · [Programma / Curriculum](docs/AUTHORING.md) · [Pubblicazione / Publication](docs/PUBLICATION.md) · [Gestione corso / Course operations](docs/COURSE_OPERATIONS.md)\n"
+        "- [Percorsi / Pathways](component/administrator/docs/PATHWAYS.md) · [Docenti / Teachers](docs/TEACHERS.md) · [Dashboard](component/administrator/docs/ADMIN_DASHBOARD.md)\n"
+        "- [Aula / Learning](docs/LEARNING.md) · [Area personale / Learner dashboard](docs/LEARNER_DASHBOARD.md) · [Iscritti / Roster](docs/ENROLLMENT_ROSTER.md) · [Iscrizione manuale / Manual enrollment](docs/MANUAL_ENROLLMENT.md)\n"
+        "- [Video](docs/VIDEO.md) · [YouTube](plugins/jlmsvideo/youtube/docs/README.md) · [Vimeo](plugins/jlmsvideo/vimeo/docs/README.md) · [Cloudflare Stream](docs/CLOUDFLARE_STREAM.md) · [HTML5](docs/HTML5_VIDEO.md)\n"
+        "- [Quiz: preparazione / Authoring](docs/QUIZ_AUTHORING.md) · [Quiz: fruizione / Runtime](docs/QUIZ_RUNTIME.md) · [Materiali / Materials](docs/MATERIALS.md)\n"
+        "- [Email: modelli / Templates](docs/MAIL_TEMPLATES.md) · [Scheduler](docs/MAIL_SCHEDULER_SETUP.md) · [Procedure amministrative / Safe operations](docs/DOC07_SAFE_OPERATIONS_1.0.0.md) · [Privacy](docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md)\n\n"
         "Evidenza tecnica: non certifica l'accettazione. / This is not acceptance evidence.\n"
     ).encode()
     report = {

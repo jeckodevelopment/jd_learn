@@ -16,7 +16,11 @@ La preparazione senza pubblicazione produce lo ZIP Joomla, il checksum dedicato,
 il feed, il changelog XML e `JD-Learn-X.Y.Z-documentation.zip`. Quest'ultimo
 contiene un indice, le guide principali IT/EN, le tavole accessibili, la nota
 versionata e un manifesto con commit, SHA-256 del pacchetto e digest dei membri.
-Alcuni rimandi di approfondimento puntano a materiali conservati nel repository.
+L'archivio include le guide di tutti i 27 flussi core della matrice DOC-08 e i
+rimandi operativi diretti dei manuali docente e studente, raggiungibili anche
+dall'indice di consegna senza connessione. I rimandi al testbook, alle evidenze
+QA e ad altri materiali di sviluppo restano riferimenti al repository, non
+contenuto del manuale offline.
 
 Il record DOC-10 lega anche l'archivio documentale alla candidata esatta.
 L'eventuale pubblicazione stabile, **solo dopo le approvazioni esistenti**,

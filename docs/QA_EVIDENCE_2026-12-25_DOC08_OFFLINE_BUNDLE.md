@@ -1,0 +1,11 @@
+# DOC-08 / DOC-03 — controllo della consegna delle guide offline
+
+25/12/2026. Riferimento: [candidata 1.0.0, dry run 51813530311](https://github.com/jeckodevelopment/jd_learn/actions/runs/51813530311/artifacts/17858707900), commit `783934a34b623648ff7927342ac07a4a651ccf58`. Installabile SHA-256 `7dbf1d3576fef45d98d31a6c4b8591892761bef2bb5d5c64b9fdb3ac33abd557`. Nessuna pubblicazione.
+
+**Problema riprodotto (#2289):** estratto l'archivio documentale originale (39 membri), confrontate le guide primarie dei 27 flussi codificati in `CORE_FLOW_DOCUMENTATION_1.0.0.json`: 11/27 presenti, 16 flussi richiamano 14 guide mancanti; inoltre i quattro manuali di ruolo rimandano a quattro ulteriori guide operative assenti. Il contenuto delle guide esiste in repository, non nell'archivio offline. Non è un errore del runtime Joomla, né un malfunzionamento del sito.
+
+**Correzione:** nel normale generatore del bundle aggiunte separatamente le 14 guide dei flussi e le 4 guide di approfondimento dei manuali, mantenute le liste esplicite; ampliato l'indice bilingue. Il test esistente di consegna verifica l'inclusione delle guide primarie dei flussi e dei quattro rimandi operativi e l'identità byte per byte. Nessun nuovo workflow o test di carico.
+
+**Ricollaudo locale sul package ufficiale invariato:** generato due volte il bundle con il generatore corretto, stesso commit di prova e note; output byte-identico fra le due esecuzioni. 57 membri e 56 digest del manifesto corretti, CRC ZIP valido, 27/27 flussi con guida primaria offline, 34/34 collegamenti diretti dei quattro manuali docente/discente risolti, 27/27 link dell'indice risolti. Dimensione 745.535 byte. Digest del package identico all'artefatto ufficiale. I riferimenti al testbook e alle evidenze di progetto rimangono nel repository, non vengono distribuiti come guide utente. Il nuovo bundle ufficiale deve essere prodotto dopo l'integrazione con dry run, senza pubblicazione.
+
+**Esito:** correzione della lacuna concreta di distribuzione delle guide; non dichiarato completato il walkthrough indipendente DOC-P5, non attribuite altre accettazioni integrali in questa PR. Solo generatore e test di consegna preesistente, nessuna modifica runtime o versione.
