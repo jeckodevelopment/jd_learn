@@ -1,5 +1,7 @@
 **Versione sorgente corrente: 0.74.87-dev.**
 
+**ACC-01:** accettazione cumulativa 4/4, VoiceOver sul quiz di tst confermato dal titolare e .87 nativa con sottotitoli WebVTT, trascrizione, quiz a tastiera, 5 minuti extra tracciati, contrasto e reflow. **PERF-05:** 15/20/30 s e retry identico HTML5 .87 positivi, esito parziale; restano i tre provider esterni, mobile e quiz multi-domanda. [Verbale](QA_EVIDENCE_2026-12-25_ACC01_PERF05_NATIVE.md). 214/234 integrali (91,45%). FE-12 esaustivo e attestazione WCAG distinti.
+
 **Ricollaudi .87 (build locale dal sorgente `99bf729`, stesse modifiche runtime della PR #2279):** #2277, 7/7 configurazioni native diagnostica; badge verde a configurazione valida, verifica remota resta distinta ed esplicitamente non eseguita, nessuna credenziale esposta. #1928, 20/20 transizioni di visibilità su clone Joomla con due assegnazioni (storica dopo upgrade e nuova), campo/gruppo corrente rispettato e valori didattici/progresso invariati. [Verbale](QA_EVIDENCE_2026-12-25_QA_ISSUE_RETROSPECTIVE.md). Non si tratta di artefatto CI ufficiale né di prova .87 su tst; conteggio accettazioni invariato.
 
 **#2182 — primo salvataggio HTML5:** ricollaudo nativo .86 su clone isolato (due iscrizioni nuove, `Enroll and start` → `lesson_id=0`, 6/6 HTTP 200, entrambi 100%, ripresa da 16,005 s sullo stesso URL); non riproducibile, issue chiusa senza correzione causale non dimostrata. [Verbale](QA_EVIDENCE_2026-12-25_2182_FIRST_SAVE.md). Nessuna nuova accettazione.
@@ -26,7 +28,7 @@
 
 **DOC-06:** accettazione cumulativa dei tre criteri degli aiuti contestuali IT/EN, incluse le nuove prove fisiche VoiceOver/zoom nel backend .85. Vedere [verbale DOC-06](QA_EVIDENCE_2026-12-24_DOC06_VOICEOVER.md). ACC-01 resta distinta.
 
-**JOO-02 / UI-27:** accettazioni cumulative superate (AC-21/32/34, AC-154) con prove native precedenti, Safari/macOS reale a zoom 200%, tastiera e VoiceOver su sei viste, iPhone corso/aula. ACC-01 parziale, FE-12 e conformità WCAG distinti. Vedere [verbale](QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md).
+**JOO-02 / UI-27:** accettazioni cumulative superate (AC-21/32/34, AC-154) con prove native precedenti, Safari/macOS reale a zoom 200%, tastiera e VoiceOver su sei viste, iPhone corso/aula. ACC-01 successivamente accettato il 25/12; FE-12 e conformità WCAG distinti. Vedere [verbale](QA_EVIDENCE_2026-12-24_FRONTEND_REAL_DEVICES.md).
 
 **VID-03 / STU-05 / PVD-03 (#2265):** il campione di posizione non numerico durante un seek non entra nel batch; il primo campione valido ristabilisce l’ancora senza credito sul tratto non osservato. HTTP 422/400 non è più descritto come revoca di accesso; il server conserva la validazione. Riproduzione .84 su Safari reale, regressione locale positiva e ricollaudo .85 riuscito sullo stesso browser (ripresa 10 e 15 s, completamento persistente); #2265 chiusa. Nessun requisito integrale promosso.
 
