@@ -1,3 +1,5 @@
+**25/12 — accettazione prodotto e infrastruttura:** su decisione del titolare, CORE-22, LES-04 e SEC-P3 sono accettati nel perimetro software con evidenze native cumulative; restore/quote/patch del singolo hosting e policy del titolare restano verifiche operative non attestate. Nessun criterio funzionale mancante viene dato per superato, nessun via libera alla stabile. [Verbale](QA_EVIDENCE_2026-12-25_SOFTWARE_INFRASTRUCTURE_BOUNDARY.md). 217/234 integrali (92,74%), 8 parziali, 9 non eseguiti.
+
 ## PBASE-04 — ricollaudo CSP/referrer/CMP 25/12/2026
 
 **PBASE-04, CSP/referrer e CMP reali .87 su tst:** frame-src self blocca, timeout controllato e iframe rimosso; referrer A/B effettivo e playback; due cicli reali Klaro 1→0 iframe, cambio lezione senza riapertura. Policy ripristinate, fixture QA disinstallata. [Verbale](QA_EVIDENCE_2026-12-25_TST_VIMEO_CSP_REFERRER_CMP.md), matrice 33/40 superati (incluso riallineamento errori Stream), 6 parziali, 1 da eseguire. Nessun requisito integrale incrementato; nessun runtime/CI modificato.
