@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 232,
       "requirements_not_run": 2,
-      "requirements_partial": 6,
-      "requirements_passed": 226,
+      "requirements_partial": 5,
+      "requirements_passed": 227,
       "requirements_failed": 0,
       "coverage_percent": 99.15,
-      "fully_accepted_percent": 96.58
+      "fully_accepted_percent": 97.01
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -4047,6 +4047,23 @@
         "criterion_02",
         "criterion_03",
         "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51687805385/artifacts/17810093071",
+        "pr": 2279,
+        "commit": "7e111154402639f731c936fd62b658007bb8a807",
+        "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
+      }
+    },
+    "PERF-05": {
+      "report": "docs/QA_EVIDENCE_2026-12-25_PERF05_FINAL_CADENCE.md",
+      "evidence_case": "QA-20261225-PERF05-PROVIDERS-MOBILE-FULL",
+      "tested_at": "2026-12-25",
+      "scope": "1.0.0",
+      "criteria": [
+        "video_throttle",
+        "timing_matrix"
       ],
       "build": {
         "version": "0.74.87-dev",
@@ -22183,5 +22200,19 @@
       "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
     },
     "status": "40/40 cumulativi: nuove prove reali del titolare QA Player Safari .87, YouTube salto e ripetizione 151599→152115ms non completato, disconnessione e cambio lezione con player unico e resume; child Cassiopeia Extended Fluid, player/branding, Vimeo tastiera e caption visibili, default originale e child Static ripristinati; Vimeo dominio e Stream origine escluse negate, permessi originali ripristinati. Nuova prova clone Joomla 6.2.1/PHP8.4.28/MariaDB11.8.9, 12 sessioni Stream attive, 24 batch e 0 chiamate API durante salvataggi su trasporto controllato, 4000ms ciascuno, cumulativo campagna AC-36 300 attori video con provider simulati (no altro carico). Cumulativo ciclo vita nativo, storage e log, preservazione configurazione/corsi/progressi/override/secret marker; nessuna cancellazione remota. 7 residui superati. Non si attesta capacità di hosting/provider, PERF-05 e gate indipendenti distinti."
+  },
+  "perf05_final_cadence_20261225": {
+    "report": "docs/QA_EVIDENCE_2026-12-25_PERF05_FINAL_CADENCE.md",
+    "evidence_cases": [
+      "QA-20261225-PERF05-PROVIDERS-MOBILE-FULL"
+    ],
+    "build": {
+      "version": "0.74.87-dev",
+      "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51687805385/artifacts/17810093071",
+      "pr": 2279,
+      "commit": "7e111154402639f731c936fd62b658007bb8a807",
+      "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
+    },
+    "status": "Cumulativo AC-37/52: 12/12 combinazioni provider/cadenza osservate: MP4 nativo .87, Stream, YouTube, Vimeo reali su tst Safari macOS a 15/20/30 s; cadenze esterne nei valori attesi con minimi scarti scheduling, invii aggiuntivi distinti. Stream sintetico 120 s; 20 s globali originali ripristinati e riletti. iPhone reale Stream già Completed riparte da zero, YouTube incompleto pausa/ripresa esatta 1:34. Cumulativo retry identico e HTTP200 MP4, quiz tre risposte raggruppate e retry, no invii immutati, recupero, revoca e scadenza, precedente campagna conclusa. Nessuna nuova campagna di carico, attestazione hosting o GO stabile."
   }
 }
