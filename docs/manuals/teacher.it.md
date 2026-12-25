@@ -13,7 +13,7 @@
 ## 2. Preparare corso e programma
 
 1. Se hai le autorizzazioni per il backend, apri **JD Learn → Corsi**, scegli il corso che puoi gestire o usa **Nuovo** con il permesso di creazione. Imposta titolo, categoria, lingua e accessi; nella scheda **Corso**, vai alla sezione **Docenti** per controllare o modificare le associazioni. Se il corso è nuovo, salvalo prima di assegnare i docenti. Distingui accesso alla scheda di catalogo e accesso ai contenuti.
-2. Usa **Salva e apri programma**. Nella bozza crea un modulo e una lezione di testo obbligatoria. Salva e riapri il Programma: la lezione deve comparire nel modulo e nell'ordine previsto.
+2. Usa **Salva e apri programma**. Nella bozza crea un modulo e una lezione di testo obbligatoria. Salva e riapri il Programma didattico: la lezione deve comparire nel modulo e nell'ordine previsto.
 3. Aggiungi, se necessari, materiali o un quiz. Un allegato facoltativo non conta come attività completata. Un quiz obbligatorio ha bisogno delle proprie domande e regole; per un video scegli un provider abilitato e verificato dal responsabile del sito. Prima di pubblicare controlla ordine, prerequisiti e finestre: lo studente deve avere almeno un'attività obbligatoria accessibile all'avvio.
 4. Se non hai accesso amministrativo o manca un comando, chiedi a chi ha i permessi di proseguire: il ruolo del profilo non sostituisce le autorizzazioni Joomla.
 
@@ -21,7 +21,7 @@ Dettagli: [Editor del corso](../COURSE_EDITOR.md) · [Programma](../AUTHORING.md
 
 ## 3. Pubblicare o aggiornare
 
-1. Dal **Programma** apri il riepilogo di pubblicazione. Se sono segnalati impedimenti, correggili nella bozza e ricontrolla il riepilogo. La sola anteprima non rende disponibile il programma.
+1. Dal **Programma didattico** apri il riepilogo di pubblicazione. Se sono segnalati impedimenti, correggili nella bozza e ricontrolla il riepilogo. La sola anteprima non rende disponibile il programma.
 2. Con i permessi necessari, conferma la pubblicazione. Controlla la scheda con un account studente autorizzato, non con quello amministrativo: dopo la pubblicazione il programma deve essere disponibile secondo le regole del corso e la modalità d'iscrizione.
 3. Per aggiornare le lezioni, apri **Modifica programma**, lavora sulla bozza e usa **Riepiloga aggiornamento** prima di pubblicare. Una nuova versione pubblicata non sposta automaticamente gli iscritti storici e non azzera i loro progressi.
 
@@ -29,7 +29,7 @@ Dettagli: [Pubblicazione](../PUBLICATION.md) · [Operazioni sul corso](../COURSE
 
 ## 4. Seguire le iscrizioni
 
-1. Con le autorizzazioni del sito, apri **Iscrizioni** dalla riga del corso. Controlla il corso, l'edizione e lo stato prima di agire.
+1. Con le autorizzazioni del sito, apri **Iscritti al corso** dalla riga del corso. Controlla il corso, l'edizione e lo stato prima di agire.
 2. Se il corso richiede approvazione, decidi sulla richiesta pendente secondo la procedura del sito. Se l'iscrizione è manuale, usa il comando di ammissione dedicato quando disponibile. Nessuna di queste operazioni aggiunge lo studente a un gruppo Joomla.
 3. Se uno studente già iscritto non entra, controlla prima stato, date, lingua e livello richiesto con il responsabile del sito. Non creare una seconda iscrizione per aggirare un blocco.
 
