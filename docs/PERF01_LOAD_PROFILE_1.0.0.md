@@ -1,6 +1,6 @@
 # PERF-01 — Profilo di carico pre-stabile
 
-**Stato: profilo definito; benchmark non eseguito.** I numeri sono obiettivi da collaudare, non capacità garantita o dimensionamento consigliato per qualsiasi hosting.
+**Stato: profilo definito e collaudato sul componente;** [decisione del 25/12/2026](QA_EVIDENCE_2026-12-25_PERF_SOFTWARE_INFRASTRUCTURE_ACCEPTANCE.md) separa l'accettazione prodotto dalle verifiche operative di saturazione e dimensionamento. I report #14 e #16 conservano i rispettivi esiti, incluse due latenze fuori soglia in #16. I numeri sono obiettivi di collaudo, non capacità garantita o dimensionamento consigliato per qualsiasi hosting.
 
 Il piano fa parte di AC-36. Si svolge normalmente una sola campagna separata prima di ogni stabile, sulla candidata, in un momento concordato con Luca. Niente benchmark nelle pipeline CI ordinarie, nelle pipeline formali di rilascio o come gate automatico. Questo piano non è un runner e non autorizza alcuna esecuzione. Il [programma separato](PERF_MANUAL_CAMPAIGN_1.0.0.md) richiede uno SHA esatto e avvio manuale; il profilo non ne autorizza l'esecuzione.
 

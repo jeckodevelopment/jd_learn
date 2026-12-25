@@ -1,3 +1,5 @@
+**25/12, 23:33 CET — PERF-01/10 accettati nel perimetro prodotto approvato:** profilo 300/500 e rapporti misurati, run #14 positivo e #16 completato con due p95 fuori soglia a 500 (discrepanza #2296 aperta); misure mancanti, saturazione e dimensionamento hosting restano verifiche operative non attestate. Nessuna alterazione dei budget, dei verbali storici o di REL-01. [Decisione e riconciliazione](QA_EVIDENCE_2026-12-25_PERF_SOFTWARE_INFRASTRUCTURE_ACCEPTANCE.md). 230/234 integrali (98,29%), 4 parziali, 0 non eseguiti.
+
 ## SECDEV-07 / SEC-P5 — riesame AC-116
 
 **25/12 — DOC-03/08, riesame:** quattro guide IT/EN allineate alle etichette .87, riscontri funzionali 27/27 flussi DOC-08. [Verbale](QA_EVIDENCE_2026-12-25_DOC03_DOC08_GUIDE_REVIEW.md). Walkthrough con utenti non sviluppatori e catture reali ancora da acquisire; nessuna promozione.
