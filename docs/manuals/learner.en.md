@@ -19,7 +19,7 @@
 
 1. In the classroom, use the **Curriculum** to choose an available lesson. On a phone, use **Show curriculum** to open the list. If the lesson is locked, check which earlier activity or date is required.
 2. For a text, document or audio lesson, confirm completion if required. Opening the page or seeking through media does not count as completion. For a tracked video, watch until you meet the requirement. In an authorised quiz, save your work and use the submission action: a saved answer is not a submitted quiz.
-3. To carry on later, open your learning dashboard or **My courses** and choose **Resume**. You return to your last recorded accessible lesson, or the next available activity under the course rules.
+3. To carry on later, open **My learning** (or the site's chosen menu label) and find **My courses** and choose **Resume**. You return to your last recorded accessible lesson, or the next available activity under the course rules.
 
 ![Classroom diagram: the curriculum lists lessons and their statuses; the content and completion action are in the main area.](../assets/doc03/learner-classroom.svg)
 

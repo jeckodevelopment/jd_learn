@@ -29,7 +29,7 @@ Details: [Publication](../PUBLICATION.md) · [Course operations](../COURSE_OPERA
 
 ## 4. Manage enrolments
 
-1. If authorised, open **Enrolments** from the course row. Check the course, edition and current status before taking action.
+1. If authorised, open **Course enrollments** from the course row. Check the course, edition and current status before taking action.
 2. For approval-based enrolment, decide the pending request using your site's procedure. For manual enrolment, use the separate admission action when available. Neither action adds the learner to a Joomla group.
 3. If an enrolled learner cannot enter, check their status, dates, language and the required access level with the site administrator. Do not create a second enrolment to bypass the restriction.
 

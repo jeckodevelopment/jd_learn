@@ -1,5 +1,7 @@
 **Versione sorgente corrente: 0.74.87-dev.**
 
+**25/12 — SECDEV-07 / SEC-P5:** riesame cumulativo [AC-116](QA_EVIDENCE_2026-12-25_SECDEV07_AC116_REVIEW.md), 5/5 processo prodotto, controlli effettivi .87 e candidata 1.0.0; SEC-P5 parziale, assessment indipendente e decisione finale non eseguiti. **228/234** integrali (97,44%), 6 parziali, 0 non eseguiti, 100% copertura. Nessun GO, gate esterni invariati.
+
 **25/12 — PERF-05 integrale:** quattro provider a 15/20/30 s, 12/12 combinazioni cumulative; misure Safari/tst su Stream, YouTube e Vimeo, MP4 e quiz nativi .87, ripresa esatta su iPhone a 1:34. Cadenza originale 20 s ripristinata. [Verbale](QA_EVIDENCE_2026-12-25_PERF05_FINAL_CADENCE.md). **227/234** integrali (97,01%), 5 parziali, 2 non eseguiti. Nessun nuovo carico; gate operativi e GO distinti.
 
 **25/12 — PBASE-04 integrale:** sette scenari residui superati con Safari/tst del titolare e prova nativa Joomla .87 (12 sessioni Stream, 24 batch, 0 chiamate API durante progresso, cumulativo campagna già svolta). YouTube seek/ripetizione, riconnessione, template/branding, Vimeo dominio e sottotitoli/tastiera sul child, Stream origine/download. Template originale ripristinato. [Verbale](QA_EVIDENCE_2026-12-25_PBASE04_FINAL_PROVIDERS.md). Matrice 40/40, **226/234** integrali (96,58%), 6 parziali, 2 non eseguiti. PERF-05, capacità hosting/gate indipendenti separati; nessuna nuova campagna.
