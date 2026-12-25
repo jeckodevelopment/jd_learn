@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 234,
       "requirements_not_run": 0,
-      "requirements_partial": 4,
-      "requirements_passed": 230,
+      "requirements_partial": 3,
+      "requirements_passed": 231,
       "requirements_failed": 0,
       "coverage_percent": 100,
-      "fully_accepted_percent": 98.29
+      "fully_accepted_percent": 98.72
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -4122,6 +4122,24 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51796828317/artifacts/17855814787",
         "commit": "5c0e40e8c7702e742eb8890053c825e4211ab377",
         "sha256": "7419ec1828ade521ccb82443497e09ea53e0a2ef9875bceaee254e1d8f357658"
+      }
+    },
+    "SEC-P5": {
+      "report": "docs/QA_EVIDENCE_2026-12-25_SECP5_AUTOMATED_INTERNAL_ASSESSMENT.md",
+      "evidence_case": "QA-20261225-SECP5-AUTOMATED-INTERNAL-BOUNDARY-FULL",
+      "tested_at": "2026-12-25",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
+      ],
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51817882327/artifacts/17859824279",
+        "commit": "9b110627c8f9c378e40008ba03234b415054e7be",
+        "sha256": "7dbf1d3576fef45d98d31a6c4b8591892761bef2bb5d5c64b9fdb3ac33abd557"
       }
     }
   },
