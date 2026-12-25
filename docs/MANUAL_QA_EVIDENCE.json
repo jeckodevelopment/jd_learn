@@ -28337,6 +28337,44 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_QA_ISSUE_RETROSPECTIVE.md",
       "evidence_note": "Clone Joomla nativo sintetico, .86 baseline riprodotta, upgrade nativo .87 e nuova pubblicazione. Due assegnazioni, 20/20 transizioni di restrizione/ripristino; valori storici, snapshot e progresso invariati. Dettaglio riservato al manutentore; build locale, non tst."
+    },
+    {
+      "id": "QA-20261225-ACC01-REAL-QUIZ-VOICEOVER-FULL",
+      "requirement_ids": [
+        "ACC-01"
+      ],
+      "title": "ACC-01: quiz con VoiceOver reale e accessibilità cumulativa inclusa traccia WebVTT",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51687805385/artifacts/17810093071",
+        "pr": 2279,
+        "commit": "7e111154402639f731c936fd62b658007bb8a807",
+        "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_ACC01_PERF05_NATIVE.md",
+      "evidence_note": "Cumulativo: .85 reale Safari/macOS 200%, Tab, VoiceOver su sei viste e iPhone corso/aula, DOC-06 e UI-27; .87 ufficiale su clone Joomla 6.2.1/PHP 8.4.28/MariaDB 11.8.9/Chromium. Upload reale MP4 70 s con 2 cue WebVTT, traccia visualizzata e Off, trascrizione; quiz con tastiera, focus, timer, ACK, 1/1, corso 2/2; 5 minuti extra registrati in audit e durata nuovo tentativo 420 s, 640px senza overflow, contrasto 11.33–15.23:1. Il titolare conferma a 11:58:58 CET la specifica prova del quiz con VoiceOver su tst, lettura timer/domanda/risposte e pulsanti; ID, device e browser non precisati. Ultima .86 verificata su tst, .87 locale. Cumulativo con alt informativo/decorativo, provider con capacità opzionali, reflow e DOC-06; FE-12 esaustivo e attestazione WCAG distinti."
+    },
+    {
+      "id": "QA-20261225-PERF05-HTML5-REAL-CADENCE",
+      "requirement_ids": [
+        "PERF-05"
+      ],
+      "title": "Cadenza video HTML5 15/20/30 s con retry identico",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51687805385/artifacts/17810093071",
+        "pr": 2279,
+        "commit": "7e111154402639f731c936fd62b658007bb8a807",
+        "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_ACC01_PERF05_NATIVE.md",
+      "evidence_note": "Clone nativo .87, MP4 H.264 sintetico 70 s, 15/20/30 s: delta 16.356/15.789, 20.624/22.087, 29.035 s, tutti gli invii confermati HTTP 200; pausa a 63.064 s interrotta nel browser, retry stesso hash del corpo a 65.644 s con 200. Rivedi da 0 dopo completamento. Non provati cadenza degli altri tre provider reali, mobile e quiz multi-domanda con salvataggio aggregato/retry; esito parziale."
     }
   ]
 }

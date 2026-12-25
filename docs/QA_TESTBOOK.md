@@ -1,3 +1,9 @@
+## ACC-01 / PERF-05 — collaudo cumulativo 25/12/2026
+
+**ACC-01:** accettazione cumulativa 4/4, VoiceOver sul quiz di tst confermato dal titolare e .87 nativa con sottotitoli WebVTT, trascrizione, quiz a tastiera, 5 minuti extra tracciati, contrasto e reflow. **PERF-05:** 15/20/30 s e retry identico HTML5 .87 positivi, esito parziale; restano i tre provider esterni, mobile e quiz multi-domanda. [Verbale](QA_EVIDENCE_2026-12-25_ACC01_PERF05_NATIVE.md). 214/234 integrali (91,45%). FE-12 esaustivo e attestazione WCAG distinti.
+
+AC-16/90: [verbale](QA_EVIDENCE_2026-12-25_ACC01_PERF05_NATIVE.md), riscontro del titolare alle 11:58:58 CET su quiz con VoiceOver. Build .87 ufficiale sul clone, .86 ultima verificata su tst; nessuna modifica runtime o CI.
+
 **Ricollaudi .87 (build locale dal sorgente `99bf729`, stesse modifiche runtime della PR #2279):** #2277, 7/7 configurazioni native diagnostica; badge verde a configurazione valida, verifica remota resta distinta ed esplicitamente non eseguita, nessuna credenziale esposta. #1928, 20/20 transizioni di visibilità su clone Joomla con due assegnazioni (storica dopo upgrade e nuova), campo/gruppo corrente rispettato e valori didattici/progresso invariati. [Verbale](QA_EVIDENCE_2026-12-25_QA_ISSUE_RETROSPECTIVE.md). Non si tratta di artefatto CI ufficiale né di prova .87 su tst; conteggio accettazioni invariato.
 
 **#2182 — primo salvataggio HTML5:** ricollaudo nativo .86 su clone isolato (due iscrizioni nuove, `Enroll and start` → `lesson_id=0`, 6/6 HTTP 200, entrambi 100%, ripresa da 16,005 s sullo stesso URL); non riproducibile, issue chiusa senza correzione causale non dimostrata. [Verbale](QA_EVIDENCE_2026-12-25_2182_FIRST_SAVE.md). Nessuna nuova accettazione.
