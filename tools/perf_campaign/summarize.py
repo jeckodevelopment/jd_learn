@@ -54,7 +54,7 @@ def resource_report(folder, observed):
             "mail_pending_peak": peak_value(d.get("mail_pending") for d in db),
             "pdf_pending_render_peak": peak_value(d.get("pdf_pending") for d in db),
             "pdf_recovery_jobs_peak": peak_value(d.get("pdf_recovery_jobs") for d in db),
-            "outbox_pending_peak": peak_value(d.get("outbox_pending") for d in db),
+            "outbox_unprocessed_peak": peak_value(d.get("outbox_pending") for d in db),
             "database_first": db[0] if db else None, "database_last": db[-1] if db else None,
         }
     cache = folder / "cache-probe.csv"
@@ -73,7 +73,7 @@ def resource_report(folder, observed):
             "Storage p95 describes synthetic 4 KiB probes on the job mount, not DB-side I/O.",
             "DB counters use declared long_query_time and exclude raw query logging.",
             "Joomla cache is off; initial and repeated catalogue timings are PHP startup/warm observations, not a fully cold database.",
-            "No Scheduler dispatch or outgoing email; pending counts are observed, not an asserted drain.",
+            "No Scheduler dispatch or outgoing email; pending counts are observed, not an asserted drain. Outbox count includes all rows without processed_at.",
         ],
     }
 
@@ -132,7 +132,7 @@ def main():
                                    "latency": latency, "errors": errors,
                                    "saturation_reported": template["saturation"]}
         telemetry["manual_acceptance"] = "not_asserted"
-        metrics = ("cpu_peak_percent", "ram_peak_bytes", "php_server_group_processes_peak", "db_connections_peak", "db_row_lock_waits_delta", "db_slow_queries_delta", "storage_probe_read_p95_ms", "storage_probe_fsync_write_p95_ms", "mail_pending_peak", "pdf_pending_render_peak", "pdf_recovery_jobs_peak", "outbox_pending_peak")
+        metrics = ("cpu_peak_percent", "ram_peak_bytes", "php_server_group_processes_peak", "db_connections_peak", "db_row_lock_waits_delta", "db_slow_queries_delta", "storage_probe_read_p95_ms", "storage_probe_fsync_write_p95_ms", "mail_pending_peak", "pdf_pending_render_peak", "pdf_recovery_jobs_peak", "outbox_unprocessed_peak")
         telemetry["missing_required_windows_or_metrics"] = [
             f"{phase}/{metric}" for phase in ("sustained", "peak", "above_peak", "controlled_recovery")
             for metric in metrics if telemetry["windows"].get(phase, {}).get(metric) is None
