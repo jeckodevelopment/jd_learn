@@ -13,4 +13,4 @@ La [matrice approvata](specifications/Matrice_collaudo_plugin_video_1.0.csv) con
 
 ## Accettazione manuale separata
 
-AC-109, AC-117, AC-118 e la matrice provider restano da collaudare sul sito reale: account e contenuti remoti, CMP/CSP, browser e codec, restrizioni di embed, backup/ripristino, accessibilità, carico e personalizzazioni. Il provider dimostrativo è un esempio di registrazione, non un quinto player. Il candidato non certifica disponibilità dei servizi esterni o assenza universale di chiamate di estensioni terze; non vengono attribuiti esiti manuali. L'implementazione della copertura e dei gate è distinta dall'esecuzione effettiva della CI e dalla validazione operativa.
+AC-109, AC-117 e AC-118: collaudo cumulativo **parziale**. Il [verbale nativo del 25/12/2026](QA_EVIDENCE_2026-12-25_PBASE04_NATIVE_LIFECYCLE.md) riporta 22/40 superati, 15 parziali e 3 da eseguire, con installazione, upgrade, rimozione, reinstallazione, ripresa e Range effettivi su Joomla .87 e normalizzazione YouTube su tst. I residui sono puntuali nella matrice; nessuna attestazione integrale del requisito o del carico hosting.
