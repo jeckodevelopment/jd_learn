@@ -15,13 +15,13 @@ PV-YOUTUBE-05,tests/video-player.mjs; tests/joomla-video.php,"Coperto cumulativa
 PV-YOUTUBE-06,tests/video-player.mjs; tests/video-http.py,"Coperto cumulativamente: Solo risorse same-origin prima del consenso, poi domini YouTube."
 PV-YOUTUBE-07,tests/joo02-template-http.py; tests/video-player.mjs,Residuo: Player reale; resta combinazione specifica template custom/branding.
 PV-YOUTUBE-08,tests/video-provider-errors.mjs; tests/video-player.mjs,Residuo: Errore SDK gestito; resta disconnessione/ricreazione reale con ispezione duplicati.
-PV-VIMEO-01,tests/run.php,Residuo: Sorgente autorizzata riproducibile; manca confronto esplicito URL standard/player con hash preservato e ricerca nei log.
+PV-VIMEO-01,tests/run.php,Residuo: URL standard e player conservano ID/hash; iframe con h corretto riprodotto fino a Replay. Resta ispezione specifica log Joomla/hosting per hash Vimeo.
 PV-VIMEO-02,tests/video-player.mjs,"Coperto cumulativamente: Riproduzione SDK reale, anche anteprima .87; credenziali admin non richieste."
 PV-VIMEO-03,tests/video-provider-errors.mjs,"Residuo: Demo indisponibile in embed, sorgente autorizzata funzionante; causa dominio non dimostrata."
 PV-VIMEO-04,tests/video-provider-errors.mjs,Residuo: Resta policy Referrer/CSP incompatibile configurata in ambiente isolato e diagnosi.
 PV-VIMEO-05,tests/video-player.mjs; tests/joomla-video.php,"Coperto cumulativamente: Player reale 0,5×, pausa/ripresa, seek senza credito improprio, completamento persistito."
 PV-VIMEO-06,tests/video-player.mjs; tests/video-http.py,Residuo: Blocco/no iframe e revoca reali; resta ispezione esplicita cleanup.
-PV-VIMEO-07,tests/video-provider-errors.mjs,Residuo: Errore embed reale e nessun ripiego; hash errato/video eliminato non isolati.
+PV-VIMEO-07,tests/video-provider-errors.mjs,"Coperto cumulativamente: Sorgente privata realmente autorizzata riprodotta fino a Replay; hash errato sintatticamente valido dà Video provider unavailable, zero iframe e nessun fallback."
 PV-VIMEO-08,tests/video-player.mjs; tests/joo02-template-http.py,Residuo: Sottotitoli Vimeo effettivi e accessibilità cumulativa; resta tastiera + template custom con Vimeo.
 PV-CLOUDFLARESTREAM-01,tests/cloudflare.php; tests/joomla-cloudflare.php,"Coperto cumulativamente: Account reale con credenziali e permessi validi/insufficienti, configurazione .87, diagnostica locale distinta da remoto."
 PV-CLOUDFLARESTREAM-02,tests/cloudflare.php; tests/joomla-cloudflare.php,"Coperto cumulativamente: Test reale signed URLs on/off, grant autorizzato e iframe senza firma rifiutato."
@@ -32,10 +32,10 @@ PV-CLOUDFLARESTREAM-06,tests/joomla-cloudflare.php; tests/video-provider-errors.
 PV-CLOUDFLARESTREAM-07,tests/cloudflare.php,Residuo: Download privato negato; resta embed reale da origine esclusa isolata.
 PV-CLOUDFLARESTREAM-08,tests/joomla-cloudflare.php,Residuo: Resta carico concorrente autorizzato e conteggio API remota rispetto a timeupdate.
 PV-HTML5-01,tests/html5-http.py,"Coperto cumulativamente: Storage privato e consegna applicativa reale, senza path pubblico."
-PV-HTML5-02,tests/html5-http.py; tests/video-player.mjs,Residuo: H.264 riprodotto; resta prova reale di codec non supportato e messaggio.
+PV-HTML5-02,tests/html5-http.py; tests/video-player.mjs,"Coperto cumulativamente: MP4 H.264 25 s caricato e decodificato fino a Completed; MP4 MPEG-4 Part 2 realmente rifiutato 422 Invalid or unsupported MP4 video, blob originario intatto."
 PV-HTML5-03,tests/html5-http.py,Coperto cumulativamente: Range 206 byte-esatto; fuori limite e multiplo 416 Content-Range */12151; guest 401 senza range.
-PV-HTML5-04,tests/html5-http.py,"Residuo: ID altrui negati, radice pubblica rifiutata; resta traversal esplicito della richiesta."
+PV-HTML5-04,tests/html5-http.py,"Coperto cumulativamente: Tre ID con segmenti di percorso 400, tre ID inesistenti 404, puntatore storage malformato 503 senza Range; ripristino e ACL altrui/guest già verificati."
 PV-HTML5-05,tests/html5-fixture.php; tests/video-player.mjs,Coperto cumulativamente: Pausa/seek/resume reali anche dopo reinstallazione e completamento persistente.
-PV-HTML5-06,tests/html5-fixture.php,Residuo: V1/V2 servono file storici e diversi; resta tentata cancellazione blob ancora referenziato.
-PV-HTML5-07,tests/html5-http.py; tests/pbase04-fresh.php,Residuo: Prerequisiti storage e mancanza file dichiarati; resta disabilitazione delivery con asset protetto già presente.
+PV-HTML5-06,tests/html5-fixture.php,"Coperto cumulativamente: Rimozione lezione congelata negata COM_JLMS_VERSION_IMMUTABLE; nuova V2 con asset/revisione/durata distinti, vecchia V1 ancora riproducibile e Completed. Cumulativo VID-08."
+PV-HTML5-07,tests/html5-http.py; tests/pbase04-fresh.php,"Coperto cumulativamente: Consegna disabilitata: 503 diretto, aula unavailable senza player; ripristino ripresa 3.022s e 100%, blob intatto."
 PV-HTML5-08,tests/html5-http.py,Residuo: Resta benchmark streaming e occupazione sessione/worker su ambiente di riferimento dichiarato.

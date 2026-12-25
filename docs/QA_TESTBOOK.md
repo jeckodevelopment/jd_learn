@@ -1,3 +1,7 @@
+## PBASE-04 — ricollaudo HTML5/Vimeo 25/12/2026
+
+**PBASE-04, ricollaudo HTML5/Vimeo:** cinque ulteriori scenari superati, .87 nativa e tst. Codec non supportato 422, ID malformati/estranei negati, consegna disabilitata e recupero; versione storica preservata dopo sostituzione. Vimeo hash corretto riproduce e hash errato fallisce senza iframe/fallback. [Verbale](QA_EVIDENCE_2026-12-25_PBASE04_HTML5_VIMEO.md), matrice 27/40 superati, 10 parziali, 3 da eseguire; PBASE-04 resta parziale. 214/234 integrali; nessuna modifica runtime/CI.
+
 ## PBASE-04 / PERF-05 — collaudi nativi 25/12/2026
 
 **PBASE-04 / PERF-05:** .87 nativa, upgrade/rimozione/reinstallazione con dati preservati, ripresa HTML5 e Range reali; normalizzazione YouTube 4/4 su tst. [Matrice provider](specifications/Matrice_collaudo_plugin_video_1.0.csv): 22/40 superati, 15 parziali, 3 da eseguire. [Verbale PBASE](QA_EVIDENCE_2026-12-25_PBASE04_NATIVE_LIFECYCLE.md). Quiz multi-domanda aggregato con retry identico, revoca/scadenza e storico positivi ([verbale PERF](QA_EVIDENCE_2026-12-25_PERF05_QUIZ_AND_TST.md)); restano cadenza tre provider esterni e mobile fisico. Entrambi parziali, 214/234 integrali; esito registrato 224/234, nessuna modifica runtime/CI.
