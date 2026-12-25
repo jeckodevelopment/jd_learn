@@ -10,27 +10,27 @@ PV-COMMON-08,tests/provider-doc-contract.py; tests/provider-package-gate.py; tes
 PV-YOUTUBE-01,tests/run.php,"Coperto cumulativamente: Tst .87: watch, short, embed normalizzati allo stesso ID; input estraneo rifiutato, valore anteriore invariato."
 PV-YOUTUBE-02,tests/video-player.mjs; tests/joomla-video.php,Coperto cumulativamente: Player ufficiale effettivamente avviato da discente; nessuna API key amministrativa richiesta.
 PV-YOUTUBE-03,tests/video-provider-errors.mjs,Coperto cumulativamente: ID sintetico realmente indisponibile nel player/editor; errore controllato senza fallback.
-PV-YOUTUBE-04,tests/joomla-video.php; tests/video-http.py,Residuo: Riproduzione e completamento reali; resta seek alla fine e intervalli ripetuti specifici YouTube.
+PV-YOUTUBE-04,tests/joomla-video.php; tests/video-http.py,"Coperto cumulativamente: Safari tst: salto alla fine non completa, ripetizione intervallo covered_ms 151599→152115 (516 ms), entrambi false."
 PV-YOUTUBE-05,tests/video-player.mjs; tests/joomla-video.php,"Coperto cumulativamente: Safari Mac/iPhone fisici, ripresa confermata dopo ricontrollo."
 PV-YOUTUBE-06,tests/video-player.mjs; tests/video-http.py,"Coperto cumulativamente: Solo risorse same-origin prima del consenso, poi domini YouTube."
-PV-YOUTUBE-07,tests/joo02-template-http.py; tests/video-player.mjs,Residuo: Player reale; resta combinazione specifica template custom/branding.
-PV-YOUTUBE-08,tests/video-provider-errors.mjs; tests/video-player.mjs,Residuo: Errore SDK gestito; resta disconnessione/ricreazione reale con ispezione duplicati.
+PV-YOUTUBE-07,tests/joo02-template-http.py; tests/video-player.mjs,"Coperto cumulativamente: Safari tst: child Cassiopeia Extended Fluid effettivo, layout, playback, controlli e brand confermati; ripristinato."
+PV-YOUTUBE-08,tests/video-provider-errors.mjs; tests/video-player.mjs,"Coperto cumulativamente: Mac: Wi-Fi interrotto e ripristinato, player continua; cambio e ritorno un player e resume. Cumulativo cleanup/errori precedenti."
 PV-VIMEO-01,tests/run.php,"Coperto cumulativamente: Tst .87 standard/player restituiscono ID/hash corretto, iframe h riproduce. Clone nativo .87 salvataggio/diniego con marker sintetico presente nel form, zero richieste remote e nessun marker nei log PHP/Joomla disponibili."
 PV-VIMEO-02,tests/video-player.mjs,"Coperto cumulativamente: Riproduzione SDK reale, anche anteprima .87; credenziali admin non richieste."
-PV-VIMEO-03,tests/video-provider-errors.mjs,"Residuo: Demo indisponibile in embed, sorgente autorizzata funzionante; causa dominio non dimostrata."
+PV-VIMEO-03,tests/video-provider-errors.mjs,"Coperto cumulativamente: Titolare conferma esclusione temporanea del dominio tst sul video test, diniego e ripristino funzionante."
 PV-VIMEO-04,tests/video-provider-errors.mjs,"Coperto cumulativamente: Tst .87: CSP frame-src self Administrator blocca, timeout provider unavailable e 0 iframe; referrer nativo strict/no-referrer A/B effettivo e video Play/Pause; restituita policy originaria e player pronto."
 PV-VIMEO-05,tests/video-player.mjs; tests/joomla-video.php,"Coperto cumulativamente: Player reale 0,5×, pausa/ripresa, seek senza credito improprio, completamento persistito."
 PV-VIMEO-06,tests/video-player.mjs; tests/video-http.py,"Coperto cumulativamente: Klaro reale .87, due cicli Vimeo 1→0 iframe, player attivo durante prima revoca, placeholder locale e nessun ritorno del player; cumulative rete negata e reload."
 PV-VIMEO-07,tests/video-provider-errors.mjs,"Coperto cumulativamente: Sorgente privata realmente autorizzata riprodotta fino a Replay; hash errato sintatticamente valido dà Video provider unavailable, zero iframe e nessun fallback."
-PV-VIMEO-08,tests/video-player.mjs; tests/joo02-template-http.py,Residuo: Sottotitoli Vimeo effettivi e accessibilità cumulativa; resta tastiera + template custom con Vimeo.
+PV-VIMEO-08,tests/video-player.mjs; tests/joo02-template-http.py,"Coperto cumulativamente: Safari tst con child Fluid: tastiera Play/Pausa, caption visibili confermate, cumulativo trascrizioni e limiti iframe."
 PV-CLOUDFLARESTREAM-01,tests/cloudflare.php; tests/joomla-cloudflare.php,"Coperto cumulativamente: Account reale con credenziali e permessi validi/insufficienti, configurazione .87, diagnostica locale distinta da remoto."
 PV-CLOUDFLARESTREAM-02,tests/cloudflare.php; tests/joomla-cloudflare.php,"Coperto cumulativamente: Test reale signed URLs on/off, grant autorizzato e iframe senza firma rifiutato."
 PV-CLOUDFLARESTREAM-03,tests/joomla-cloudflare.php,Coperto cumulativamente: Grant e dinieghi reali cross-user e dopo revoca.
 PV-CLOUDFLARESTREAM-04,tests/joomla-cloudflare.php,"Coperto cumulativamente: Expiry HLS 200→401, rinnovo negato dopo sospensione, durata residua e storico."
 PV-CLOUDFLARESTREAM-05,tests/cloudflare.php; tests/joomla-provider-lifecycle.php,"Coperto cumulativamente: Rotazione/revoca reale e ripristino, log hosting/Joomla e storage frontend verificati dal titolare."
 PV-CLOUDFLARESTREAM-06,tests/joomla-cloudflare.php; tests/video-provider-errors.mjs,"Coperto cumulativamente: Cumulativo: indisponibilità reale Read→Edit e recupero; clone nativo controllato un grant 503/un CONNECT per abilitazione su desktop/mobile, zero dopo revoca. Storico confermato conservato."
-PV-CLOUDFLARESTREAM-07,tests/cloudflare.php,Residuo: Download privato negato; resta embed reale da origine esclusa isolata.
-PV-CLOUDFLARESTREAM-08,tests/joomla-cloudflare.php,Residuo: Resta carico concorrente autorizzato e conteggio API remota rispetto a timeupdate.
+PV-CLOUDFLARESTREAM-07,tests/cloudflare.php,"Coperto cumulativamente: Titolare conferma origine tst esclusa e negata, ripristino allowed origin; cumulativo download respinto e token."
+PV-CLOUDFLARESTREAM-08,tests/joomla-cloudflare.php,"Coperto cumulativamente: 12 sessioni attive su clone Joomla .87, 24 batch nativi, 0 API provider durante progresso (trasporto controllato); cumulativo AC-36 300 video attori simulati, nessun altro carico o capacità esterna attestata."
 PV-HTML5-01,tests/html5-http.py,"Coperto cumulativamente: Storage privato e consegna applicativa reale, senza path pubblico."
 PV-HTML5-02,tests/html5-http.py; tests/video-player.mjs,"Coperto cumulativamente: MP4 H.264 25 s caricato e decodificato fino a Completed; MP4 MPEG-4 Part 2 realmente rifiutato 422 Invalid or unsupported MP4 video, blob originario intatto."
 PV-HTML5-03,tests/html5-http.py,Coperto cumulativamente: Range 206 byte-esatto; fuori limite e multiplo 416 Content-Range */12151; guest 401 senza range.
