@@ -104,12 +104,21 @@ def phases(mode):
     rows = json.loads(PROFILE.read_text())["phases"]
     if mode == "smoke":
         return [{"id": "ramp_to_sustained", "from": 4, "to": 4, "seconds": 15}]
-    if mode not in ("diagnostic", "campaign"):
+    if mode not in ("diagnostic", "campaign", "instrumented"):
         raise CampaignError("Unknown workload mode")
     safe = [dict(p) for p in rows if not p.get("exploratory")]
     safe[-1]["from"] = 500
     if [(p["to"], p["seconds"]) for p in safe if p["id"] in {"sustained", "peak"}] != [(300, 3600), (500, 600)]:
         raise CampaignError("Unapproved campaign profile")
+    if mode == "instrumented":
+        # Only the existing fixed, bounded disposable profile is permitted.
+        expected = [("ramp_to_sustained", 0, 300, 300), ("sustained", 300, 300, 3600),
+                    ("ramp_to_peak", 300, 500, 300), ("peak", 500, 500, 600),
+                    ("ramp_above_peak", 500, 600, 300), ("above_peak", 600, 600, 300),
+                    ("controlled_recovery", 600, 0, 300)]
+        if [(p["id"], p["from"], p["to"], p["seconds"]) for p in rows] != expected:
+            raise CampaignError("Unapproved instrumented profile")
+        return [dict(p) for p in rows]
     if mode == "diagnostic":
         diagnostic_seconds = {"sustained": 120, "peak": 120, "controlled_recovery": 60}
         for phase in safe:
@@ -124,7 +133,8 @@ def load_actors(path, mode):
             or data["mode"] != mode or os.environ.get("JLMS_TEST_DISPOSABLE") != "1"):
         raise CampaignError("Fixture not bound to this manual isolated run")
     actors = data["actors"]
-    expected = dict.fromkeys(MIX, 1) if mode == "smoke" else MIX
+    expected = (dict.fromkeys(MIX, 1) if mode == "smoke" else
+                {name: count * 6 // 5 for name, count in MIX.items()} if mode == "instrumented" else MIX)
     if Counter(a["activity"] for a in actors) != expected or len({a["user"] for a in actors}) != len(actors):
         raise CampaignError("Incorrect cohort mix or duplicate synthetic accounts")
     if mode != "smoke" and (data["registered"], data["enrollments"]) != (10000, 100000):
@@ -443,13 +453,19 @@ async def run(data, mode, samples, observations, proofs, private_errors):
             recorder.stop.set()
 
         for phase in phases_to_run:
+            if mode == "instrumented" and phase["id"] == "ramp_above_peak" and not all(
+                summary.get(name, {}).get("seconds_observed", 0) >= duration
+                and summary.get(name, {}).get("observed_active_min", 0) == count
+                for name, duration, count in (("sustained", 3600, 300), ("peak", 600, 500))
+            ):
+                break
             current = phase["id"]
             start, observed = time.monotonic(), []
             while time.monotonic() - start < phase["seconds"] and not recorder.stop.is_set():
                 elapsed = time.monotonic() - start
                 # Reach the configured cohort before a plateau starts: live Joomla logins
                 # take time and only authenticated learners count.
-                grace = 30 if phase["id"] in {"ramp_to_sustained", "ramp_to_peak"} else 0
+                grace = 30 if phase["id"] in {"ramp_to_sustained", "ramp_to_peak", "ramp_above_peak"} else 0
                 ratio = min(1.0, elapsed / (phase["seconds"] - grace))
                 count = round(phase["from"] + (phase["to"] - phase["from"]) * ratio)
                 for index, flag in enumerate(enabled):
@@ -463,6 +479,8 @@ async def run(data, mode, samples, observations, proofs, private_errors):
             elapsed = int(time.monotonic() - start)
             summary[current] = {
                 "seconds_observed": elapsed,
+                "start_monotonic_s": round(start, 6),
+                "end_monotonic_s": round(time.monotonic(), 6),
                 "observed_active_min": min(observed, default=0),
                 "observed_active_max": max(observed, default=0),
                 "observed_active_start": observed[0] if observed else 0,
@@ -482,7 +500,7 @@ async def run(data, mode, samples, observations, proofs, private_errors):
     restartable = dict(Counter(s.spec["activity"] for s in students if s.cycles))
     observations.write_text(json.dumps({
         "source": {"smoke": "synthetic_smoke", "diagnostic": "disposable_diagnostic",
-                   "campaign": "disposable_benchmark"}[mode],
+                   "campaign": "disposable_benchmark", "instrumented": "disposable_instrumented_benchmark"}[mode],
         "manual_acceptance": "not_asserted", "registered_students": data["registered"],
         "enrollments": data["enrollments"], "observations": summary,
         "requests_in_flight_peak": dict(recorder.in_flight), "completed_cycles": total,
@@ -503,7 +521,7 @@ async def run(data, mode, samples, observations, proofs, private_errors):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
-    parser.add_argument("--mode", choices=("smoke", "diagnostic", "campaign"), required=True)
+    parser.add_argument("--mode", choices=("smoke", "diagnostic", "campaign", "instrumented"), required=True)
     args = parser.parse_args()
     try:
         data = load_actors(args.work / "actors.json", args.mode)
