@@ -28543,6 +28543,114 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_SOFTWARE_INFRASTRUCTURE_BOUNDARY.md",
       "evidence_note": "Riclassificazione cumulativa del 25/12. .83: export Joomla nativo di 10 domini, anteprima con veto attestato, cinque intervalli retention, ripristino configurazione e export byte-identico, consensi nativi; su clone isolato rimozione autorizzata, blocchi, conservazione storico, dissociazione e account distinto invariato, restore/replay verificato. Cumulativo PRI-01/02, LIFE-09 e SEC-P4. Policy legale del titolare, backup del provider e conformità del deployment restano operativi distinti; nessuna attestazione GDPR."
+    },
+    {
+      "id": "QA-20261225-PERF03-FINAL-CAMPAIGN-FULL",
+      "requirement_ids": [
+        "PERF-03"
+      ],
+      "title": "AC-36 budget HTTP e integrità del prodotto",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51796828317/artifacts/17855814787",
+        "commit": "5c0e40e8c7702e742eb8890053c825e4211ab377",
+        "sha256": "7419ec1828ade521ccb82443497e09ea53e0a2ef9875bceaee254e1d8f357658"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_PERFORMANCE_FINAL.md",
+      "evidence_note": "Run manuale #14 .87, Joomla isolato, 300×3600s e 500×600s. p95 page 67/96 ms, progress31/54, answer40/68, quiz42/76; 241005 richieste valide, 0 errori/timeout, nessun finding nei controlli 425 loss/25 duplicate/1 exposure. Rendering/provider separati, cumulativo PERF-09/PVD-03. Capacità massima e saturazione non cercate, distinte dal budget del prodotto; nessun SLA o specifico hosting certificato."
+    },
+    {
+      "id": "QA-20261225-PERF04-FINAL-DATABASE-FULL",
+      "requirement_ids": [
+        "PERF-04"
+      ],
+      "title": "Database: contesa, query e paginazione cumulativi",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51796828317/artifacts/17855814787",
+        "commit": "5c0e40e8c7702e742eb8890053c825e4211ab377",
+        "sha256": "7419ec1828ade521ccb82443497e09ea53e0a2ef9875bceaee254e1d8f357658"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_PERFORMANCE_FINAL.md",
+      "evidence_note": "Run manuale #14 .87, 100000 iscrizioni, 11266 consegne quiz, richieste backend 286745, 390 row lock waits, Max_used_connections 10, Slow_queries=0 a fine run e 0 finding nei controlli d'integrità. Cumulativo EXPLAIN nativo .76 su 10003 iscritti, lookup PRIMARY/ix_dashboard, pagine distinte e no-store; prove precedenti su dataset 100000 e query accorpate. Nessun EXPLAIN completo su ogni query né soglia di slow log strumentata, nessuna capacità del singolo hosting attestata."
+    },
+    {
+      "id": "QA-20261225-JOO05-FINAL-CAMPAIGN-FULL",
+      "requirement_ids": [
+        "JOO-05"
+      ],
+      "title": "JOO-05: capacità funzionale 300/500, liste e cache",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51796828317/artifacts/17855814787",
+        "commit": "5c0e40e8c7702e742eb8890053c825e4211ab377",
+        "sha256": "7419ec1828ade521ccb82443497e09ea53e0a2ef9875bceaee254e1d8f357658"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_PERFORMANCE_FINAL.md",
+      "evidence_note": "Run manuale .87 AC-36: 300 discenti per 60 min, 500 per 10 min, 10000 utenti, 500 corsi, 100000 iscrizioni, 241005 richieste valide e 0 errori. Cumulativo con registro nativo paginato/EXPLAIN .76, PERF-09/WAM, CORE-21 e PERF-06 isolamento cache, PVD-03 provider reali, Scheduler e code già accettati. Non si dichiara prestazione dello specifico piano hosting o completezza delle prove provider PBASE-04/PERF-05/07."
+    },
+    {
+      "id": "QA-20261225-REL02-CUMULATIVE-FINAL-FULL",
+      "requirement_ids": [
+        "REL-02"
+      ],
+      "title": "REL-02: accettazione non funzionale cumulativa del prodotto",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51796828317/artifacts/17855814787",
+        "commit": "5c0e40e8c7702e742eb8890053c825e4211ab377",
+        "sha256": "7419ec1828ade521ccb82443497e09ea53e0a2ef9875bceaee254e1d8f357658"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_PERFORMANCE_FINAL.md",
+      "evidence_note": "AC-36 run #14 .87 superato. AC-90 accessibilità reale/VoiceOver, ID unici e layout UI-27/PERF-09; ACL-DET-01/04 e SECDEV-03/04 prove oggetti/ruoli su Joomla reale; CORE-22/SECDEV-08 upgrade e ripristino coordinato .82, ciclo nativo .87; VID-02/PVD-03/PRO-06 e VID-06 provider reali autorizzati Safari/Chromium, HTML5 e Stream, esiti documentati. Dossier cumulativo, non GO stabile né assessment indipendente SEC-P5, WCAG o tutti scenari PBASE-04."
+    },
+    {
+      "id": "QA-20261225-PERF01-FINAL-PLATEAUS-PARTIAL",
+      "requirement_ids": [
+        "PERF-01"
+      ],
+      "title": "AC-36 profilo 300/500 completato, saturazione non cercata",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51796828317/artifacts/17855814787",
+        "commit": "5c0e40e8c7702e742eb8890053c825e4211ab377",
+        "sha256": "7419ec1828ade521ccb82443497e09ea53e0a2ef9875bceaee254e1d8f357658"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_PERFORMANCE_FINAL.md",
+      "evidence_note": "Run manuale .87, 300 attivi 3600s e 500 attivi 600s, rampa e recupero; 300/100/75/25 attori al picco. Oltre 500 e risorsa limitante non provati; Luca ha indicato di non effettuare altre campagne. Non certifica capacità specifica hosting."
+    },
+    {
+      "id": "QA-20261225-PERF10-FINAL-REPORT-PARTIAL",
+      "requirement_ids": [
+        "PERF-10"
+      ],
+      "title": "AC-36 report conclusivo misurato e riproducibile",
+      "result": "passed",
+      "scope": "partial",
+      "tested_at": "2026-12-25",
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51796828317/artifacts/17855814787",
+        "commit": "5c0e40e8c7702e742eb8890053c825e4211ab377",
+        "sha256": "7419ec1828ade521ccb82443497e09ea53e0a2ef9875bceaee254e1d8f357658"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_PERFORMANCE_FINAL.md",
+      "evidence_note": "Run .87 sanitizzato e verificato: commit/ZIP, ambiente, 286745 campioni, p50/95/99, errori/integrità, contatori DB e durata. CPU/RAM effettive nel tempo, backlog, cache fredda/calda e saturazione non strumentati; provider/browser separati. Nessun SLA o capacità hosting attestati."
     }
   ]
 }
