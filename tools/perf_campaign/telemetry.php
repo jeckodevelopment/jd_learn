@@ -136,7 +136,8 @@ while (is_dir('/proc/' . $server)) {
     $status['mail_pending'] = (int) $pdo->query("SELECT COUNT(*) FROM joomla_jlms_mail_queue WHERE state IN ('pending','retry','sending')")->fetchColumn();
     $status['pdf_pending'] = (int) $pdo->query("SELECT COUNT(*) FROM joomla_jlms_certificate_documents WHERE status = 'pending_render'")->fetchColumn();
     $status['pdf_recovery_jobs'] = (int) $pdo->query("SELECT COUNT(*) FROM joomla_jlms_jobs WHERE kind = 'certificate_recovery' AND status IN ('queued','running')")->fetchColumn();
-    $status['outbox_pending'] = (int) $pdo->query("SELECT COUNT(*) FROM joomla_jlms_outbox WHERE status IN ('pending','retry','running')")->fetchColumn();
+    // Count unresolved rows (including deferred/failed rows), not only the default pending status.
+    $status['outbox_pending'] = (int) $pdo->query("SELECT COUNT(*) FROM joomla_jlms_outbox WHERE processed_at IS NULL")->fetchColumn();
     $sample = [
         'kind' => 'sample', 'monotonic_s' => $clock, 'cpu_percent' => $pct,
         'ram_bytes' => numberMetric('/sys/fs/cgroup/memory.current') ?? numberMetric('/sys/fs/cgroup/memory/memory.usage_in_bytes'),
