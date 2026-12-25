@@ -4,7 +4,7 @@
 
 ## Ricognizione
 
-Sono stati incrociati i 27 flussi di [CORE_FLOW_DOCUMENTATION_1.0.0.json](../CORE_FLOW_DOCUMENTATION_1.0.0.json) con [MANUAL_QA_EVIDENCE.json](../MANUAL_QA_EVIDENCE.json), selezionando esclusivamente record con `result=passed`, `scope=full` e ID del requisito di riferimento effettivamente presente. **26 flussi su 27 hanno almeno un requisito di riferimento già accettato integralmente**; per `release_qa` (REL-02) non esiste ancora un record integrale. Questo è un indice di riuso dei verbali, non il conteggio dei walkthrough documentali eseguiti. Le versioni storiche non sono attribuite alla .87; la pertinenza va verificata in revisione DOC-P5. 
+Sono stati incrociati i 27 flussi di [CORE_FLOW_DOCUMENTATION_1.0.0.json](../CORE_FLOW_DOCUMENTATION_1.0.0.json) con [MANUAL_QA_EVIDENCE.json](../MANUAL_QA_EVIDENCE.json), selezionando esclusivamente record con `result=passed`, `scope=full` e ID del requisito di riferimento effettivamente presente. **26 flussi su 27 hanno almeno un requisito di riferimento già accettato integralmente**; per `release_qa` (REL-02) non esiste ancora un record integrale. Questo è un indice di riuso dei verbali, non il conteggio dei walkthrough documentali eseguiti. Le versioni storiche non sono attribuite alla .87; la pertinenza va verificata in revisione DOC-P5.
 
 | Flusso | Requisito | Guida | Verbale funzionale integrale già registrato |
 | --- | --- | --- | --- |
@@ -43,4 +43,3 @@ Sono stati incrociati i 27 flussi di [CORE_FLOW_DOCUMENTATION_1.0.0.json](../COR
 - `release_qa`: attendere il report della [campagna conclusiva AC-36 n.14](https://github.com/jeckodevelopment/jd_learn/actions/runs/51796828317) già avviata e le verifiche di ripristino sul target (#1575). Non lanciare ulteriori campagne.
 - Per chiudere DOC-03/DOC-08: verificare sulla candidata la corrispondenza tra guide IT/EN e UI, riusare i verbali pertinenti, registrare i soli passi mancanti e acquisire la revisione indipendente richiesta da DOC-P5. Il gate resta invariato e in attesa di evidenze verificate.
 - Nessuna nuova prova manuale dichiarata o accettazione promossa da questa ricognizione. Stato ufficiale: 214/234 integrali, 11 parziali, 9 non eseguiti, 0 falliti. Nessuna modifica runtime, CI, criteri o decisione di rilascio.
-
