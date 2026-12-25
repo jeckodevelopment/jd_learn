@@ -92,3 +92,7 @@ telemetria, integrità, riscontri browser e risorsa limitante. Esiti: 0 =
 `review_required`, 1 = input non valido, 2 = budget o prova provider fallita,
 3 = misure incomplete, 4 = dati sintetici. Il codice non contatta il sito,
 non programma prove e non assegna accettazione Joomla né via libera alla stabile.
+
+### Evidenza diagnostica locale (workflow manuale)
+
+La modalità `instrumented` del workflow Performance manuale usa esclusivamente l’istanza Joomla disposable del job, con dati sintetici e il profilo PERF-01 già dichiarato. Non è un test contro hosting, provider video esterni o siti di produzione. Oltre alle osservazioni HTTP e al controllo d’integrità, conserva campionamenti aggregati delle risorse e i tempi delle letture iniziali/ripetute del catalogo. Il report specifica le lacune: risorse del container PHP+client (database sidecar separato), numero di processi PHP CLI e non occupazione FPM, probe 4 KiB sul filesystem del job e non disco DB, cache PHP iniziale/ripetuta con database potenzialmente già caldo, code osservate senza eseguire Scheduler o inviare posta. Dati mancanti non sono sostituiti da stime. Se i plateau obbligatori sono dimostrati e il limite esplorativo di 600 è raggiunto senza superare i budget di risposta, il limite è registrato come esplorato, non come saturazione misurata. Nessuna promozione automatica di accettazioni.
