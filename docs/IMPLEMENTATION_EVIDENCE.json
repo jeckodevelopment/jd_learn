@@ -21954,5 +21954,19 @@
       "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
     },
     "status": "Nativa .87: 16/16 Range 206 esatti, 4 concorrenti, 16 MiB in 0.546 s, 29.31 MiB/s, p50 112.4 ms, p95 conservativo 194.3 ms, zero errori. Stessa sessione aula 200 119.8 ms con socket lento aperto, distinto worker. Vimeo tst normalizzazione e playback .87 cumulativo, clone marker sintetico nel form, grant negato/zero iframe, nessuna occorrenza nei log PHP/Joomla disponibili. 29/40 superati, 9 parziali e 2 non eseguiti. Clone Joomla 6.2.1/PHP8.4.28/MariaDB11.8.9, 9 CPU visibili, 9.7 GiB, PHP development server 4 worker figli + parent, storage locale. MP4 5.78MB, 16 Range 206 byte-esatti su 4 concorrenti, 29.31 MiB/s, zero errori; aula stessa sessione 119.8ms durante stream lento. Esito parziale AC-28: non misura capacità hosting/occupazione PHP-FPM, distribuzione browser/provider e prove di saturazione target."
+  },
+  "pbase04_tst_csp_cmp_20261225": {
+    "report": "docs/QA_EVIDENCE_2026-12-25_TST_VIMEO_CSP_REFERRER_CMP.md",
+    "evidence_cases": [
+      "QA-20261225-PBASE04-TST-CSP-REFERRER-CMP"
+    ],
+    "build": {
+      "version": "0.74.87-dev",
+      "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51687805385/artifacts/17810093071",
+      "pr": 2279,
+      "commit": "7e111154402639f731c936fd62b658007bb8a807",
+      "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
+    },
+    "status": "Tst .87 Joomla 6.2.2: reale CSP admin frame-src self blocca iframe Vimeo, timeout Video provider unavailable e 0 iframe, referrer nativo strict/no-referrer A/B effettivo e playback confermato, sola regola rimossa e policy originale verificata. Klaro originale fixture temporanea, due cicli reali Vimeo consent/revoke (1→0 iframe, primo in riproduzione), cambio lezione YouTube e ritorno zero iframe con consensi negati, fixture rimossa e originali ripristinati. Review timer/cleanup codice .87 e risultati osservabili, nessuna conta interna SDK. Riconciliazione Stream errori reali .85 e precedente proxy locale 503 un CONNECT/una grant ciascuno desktop/mobile, zero dopo revoca, storico conservato. 33/40 superati, 6 parziali, 1 da eseguire; nessun requisito integrale."
   }
 }
