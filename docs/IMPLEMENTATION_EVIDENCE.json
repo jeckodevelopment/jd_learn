@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 96.15,
+    "manual_acceptance_coverage_percent": 98.29,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 225,
-      "requirements_not_run": 9,
-      "requirements_partial": 8,
-      "requirements_passed": 217,
+      "requirements_with_recorded_result": 230,
+      "requirements_not_run": 4,
+      "requirements_partial": 9,
+      "requirements_passed": 221,
       "requirements_failed": 0,
-      "coverage_percent": 96.15,
-      "fully_accepted_percent": 92.74
+      "coverage_percent": 98.29,
+      "fully_accepted_percent": 94.44
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3902,6 +3902,72 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51377245297/artifacts/17681724065",
         "pr": 2259,
         "commit": "405b938555afa8c3aa24236e8e13334a33ab8fb9"
+      }
+    },
+    "PERF-03": {
+      "report": "docs/QA_EVIDENCE_2026-12-25_PERFORMANCE_FINAL.md",
+      "evidence_case": "QA-20261225-PERF03-FINAL-CAMPAIGN-FULL",
+      "tested_at": "2026-12-25",
+      "scope": "1.0.0",
+      "criteria": [
+        "latency_budget",
+        "error_rate"
+      ],
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51796828317/artifacts/17855814787",
+        "commit": "5c0e40e8c7702e742eb8890053c825e4211ab377",
+        "sha256": "7419ec1828ade521ccb82443497e09ea53e0a2ef9875bceaee254e1d8f357658"
+      }
+    },
+    "PERF-04": {
+      "report": "docs/QA_EVIDENCE_2026-12-25_PERFORMANCE_FINAL.md",
+      "evidence_case": "QA-20261225-PERF04-FINAL-DATABASE-FULL",
+      "tested_at": "2026-12-25",
+      "scope": "1.0.0",
+      "criteria": [
+        "paginated_queries",
+        "db_plan"
+      ],
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51796828317/artifacts/17855814787",
+        "commit": "5c0e40e8c7702e742eb8890053c825e4211ab377",
+        "sha256": "7419ec1828ade521ccb82443497e09ea53e0a2ef9875bceaee254e1d8f357658"
+      }
+    },
+    "JOO-05": {
+      "report": "docs/QA_EVIDENCE_2026-12-25_PERFORMANCE_FINAL.md",
+      "evidence_case": "QA-20261225-JOO05-FINAL-CAMPAIGN-FULL",
+      "tested_at": "2026-12-25",
+      "scope": "1.0.0",
+      "criteria": [
+        "pagination",
+        "load"
+      ],
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51796828317/artifacts/17855814787",
+        "commit": "5c0e40e8c7702e742eb8890053c825e4211ab377",
+        "sha256": "7419ec1828ade521ccb82443497e09ea53e0a2ef9875bceaee254e1d8f357658"
+      }
+    },
+    "REL-02": {
+      "report": "docs/QA_EVIDENCE_2026-12-25_PERFORMANCE_FINAL.md",
+      "evidence_case": "QA-20261225-REL02-CUMULATIVE-FINAL-FULL",
+      "tested_at": "2026-12-25",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51796828317/artifacts/17855814787",
+        "commit": "5c0e40e8c7702e742eb8890053c825e4211ab377",
+        "sha256": "7419ec1828ade521ccb82443497e09ea53e0a2ef9875bceaee254e1d8f357658"
       }
     }
   },
