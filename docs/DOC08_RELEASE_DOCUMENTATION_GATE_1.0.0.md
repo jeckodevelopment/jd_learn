@@ -16,3 +16,7 @@ La [matrice](CORE_FLOW_DOCUMENTATION_1.0.0.json) collega 27 flussi di base a req
 4. L’approvazione SEC-P5 rimane distinta e vincolata al commit/ZIP da pubblicare. Se la candidata cambia, verificare che le prove restino applicabili o ripeterle prima della nuova approvazione. Il gate documentale controlla stati e tracciabilità dei file, non autentica osservazioni umane.
 
 Per estendere il perimetro aggiornare insieme `REQUIRED`, la mappa, le guide e i casi di accettazione. Lo stato attuale del gate pre-release è **in attesa**.
+
+## Ricognizione delle evidenze già disponibili
+
+L'[indice del 25/12/2026](acceptance/DOC08_FUNCTIONAL_EVIDENCE_RECONCILIATION_2026-12-25.md) collega i 27 flussi ai rispettivi verbali funzionali registrati. È un supporto alla revisione, non promuove automaticamente gli esiti DOC-P5 né modifica il gate di rilascio.
