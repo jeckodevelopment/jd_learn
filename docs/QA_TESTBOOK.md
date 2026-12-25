@@ -1,3 +1,7 @@
+## PBASE-04 — ricollaudo CSP/referrer/CMP 25/12/2026
+
+**PBASE-04, CSP/referrer e CMP reali .87 su tst:** frame-src self blocca, timeout controllato e iframe rimosso; referrer A/B effettivo e playback; due cicli reali Klaro 1→0 iframe, cambio lezione senza riapertura. Policy ripristinate, fixture QA disinstallata. [Verbale](QA_EVIDENCE_2026-12-25_TST_VIMEO_CSP_REFERRER_CMP.md), matrice 33/40 superati (incluso riallineamento errori Stream), 6 parziali, 1 da eseguire. Nessun requisito integrale incrementato; nessun runtime/CI modificato.
+
 ## PBASE-04 / PERF-07 — collaudi nativi concorrenti 25/12/2026
 
 **PBASE-04 / PERF-07:** 16 richieste Range concorrenti reali .87 byte-esatte (29,31 MiB/s, zero errori), aula stessa sessione 119,8ms durante stream aperto; log Vimeo marker sintetico assente, cumulativo con sorgente reale tst. [Verbale](QA_EVIDENCE_2026-12-25_PBASE04_PARALLEL_HTML5_VIMEO_LOGS.md); matrice 29/40 superati, 9 parziali, 2 da eseguire. PERF-07 parziale, non certifica hosting di riferimento. 214/234 integrali; 225/234 con risultato, nessuna modifica runtime/CI.
