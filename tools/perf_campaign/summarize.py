@@ -2,6 +2,7 @@
 """Read recorded samples and lab observations. No requests and no automatic acceptance."""
 
 import argparse
+import csv
 from collections import Counter
 import json
 from pathlib import Path
@@ -56,10 +57,16 @@ def resource_report(folder, observed):
             "outbox_pending_peak": peak_value(d.get("outbox_pending") for d in db),
             "database_first": db[0] if db else None, "database_last": db[-1] if db else None,
         }
+    cache = folder / "cache-probe.csv"
+    cache_rows = []
+    if cache.exists():
+        with cache.open(newline="") as stream:
+            cache_rows = list(csv.DictReader(stream))
+    cache_ok = len(cache_rows) == 3 and [r.get("phase") for r in cache_rows] == ["cold_php_catalogue", "warm_php_catalogue", "warm_php_catalogue"] and all(r.get("http_status") == "200" for r in cache_rows)
     return {
         "environment": environment, "windows": windows, "samples": len(all_samples),
         "invalid_sample_lines": bad_rows,
-        "cache_probe_available": (folder / "cache-probe.csv").exists(),
+        "cache_probe_available": cache_ok,
         "limitations": [
             "CPU/RAM scope is the job container (server plus client); MySQL sidecar is separate.",
             "Live PHP server group process count is not busy-worker occupancy; no FPM is used.",
@@ -127,7 +134,7 @@ def main():
         telemetry["manual_acceptance"] = "not_asserted"
         metrics = ("cpu_peak_percent", "ram_peak_bytes", "php_server_group_processes_peak", "db_connections_peak", "db_row_lock_waits_delta", "db_slow_queries_delta", "storage_probe_read_p95_ms", "storage_probe_fsync_write_p95_ms", "mail_pending_peak", "pdf_pending_render_peak", "pdf_recovery_jobs_peak", "outbox_pending_peak")
         telemetry["missing_required_windows_or_metrics"] = [
-            f"{phase}/{metric}" for phase in ("sustained", "peak", "above_peak", "recovery")
+            f"{phase}/{metric}" for phase in ("sustained", "peak", "above_peak", "controlled_recovery")
             for metric in metrics if telemetry["windows"].get(phase, {}).get(metric) is None
         ]
         telemetry["complete_for_review"] = bool(telemetry["environment"] and telemetry["cache_probe_available"] and not telemetry["invalid_sample_lines"] and not telemetry["missing_required_windows_or_metrics"])
