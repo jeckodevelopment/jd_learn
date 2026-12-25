@@ -15,7 +15,7 @@ PV-YOUTUBE-05,tests/video-player.mjs; tests/joomla-video.php,"Coperto cumulativa
 PV-YOUTUBE-06,tests/video-player.mjs; tests/video-http.py,"Coperto cumulativamente: Solo risorse same-origin prima del consenso, poi domini YouTube."
 PV-YOUTUBE-07,tests/joo02-template-http.py; tests/video-player.mjs,Residuo: Player reale; resta combinazione specifica template custom/branding.
 PV-YOUTUBE-08,tests/video-provider-errors.mjs; tests/video-player.mjs,Residuo: Errore SDK gestito; resta disconnessione/ricreazione reale con ispezione duplicati.
-PV-VIMEO-01,tests/run.php,Residuo: URL standard e player conservano ID/hash; iframe con h corretto riprodotto fino a Replay. Resta ispezione specifica log Joomla/hosting per hash Vimeo.
+PV-VIMEO-01,tests/run.php,"Coperto cumulativamente: Tst .87 standard/player restituiscono ID/hash corretto, iframe h riproduce. Clone nativo .87 salvataggio/diniego con marker sintetico presente nel form, zero richieste remote e nessun marker nei log PHP/Joomla disponibili."
 PV-VIMEO-02,tests/video-player.mjs,"Coperto cumulativamente: Riproduzione SDK reale, anche anteprima .87; credenziali admin non richieste."
 PV-VIMEO-03,tests/video-provider-errors.mjs,"Residuo: Demo indisponibile in embed, sorgente autorizzata funzionante; causa dominio non dimostrata."
 PV-VIMEO-04,tests/video-provider-errors.mjs,Residuo: Resta policy Referrer/CSP incompatibile configurata in ambiente isolato e diagnosi.
@@ -38,4 +38,4 @@ PV-HTML5-04,tests/html5-http.py,"Coperto cumulativamente: Tre ID con segmenti di
 PV-HTML5-05,tests/html5-fixture.php; tests/video-player.mjs,Coperto cumulativamente: Pausa/seek/resume reali anche dopo reinstallazione e completamento persistente.
 PV-HTML5-06,tests/html5-fixture.php,"Coperto cumulativamente: Rimozione lezione congelata negata COM_JLMS_VERSION_IMMUTABLE; nuova V2 con asset/revisione/durata distinti, vecchia V1 ancora riproducibile e Completed. Cumulativo VID-08."
 PV-HTML5-07,tests/html5-http.py; tests/pbase04-fresh.php,"Coperto cumulativamente: Consegna disabilitata: 503 diretto, aula unavailable senza player; ripristino ripresa 3.022s e 100%, blob intatto."
-PV-HTML5-08,tests/html5-http.py,Residuo: Resta benchmark streaming e occupazione sessione/worker su ambiente di riferimento dichiarato.
+PV-HTML5-08,tests/html5-http.py,"Coperto cumulativamente: 16 richieste Range native 206/byte esatti su 4 concorrenti, 29,31 MiB/s, 0 errori; aula stessa sessione 200 119,8 ms mentre stream lento aperto; ambiente isolato dichiarato, non hosting di riferimento."

@@ -1,3 +1,7 @@
+## PBASE-04 / PERF-07 — collaudi nativi concorrenti 25/12/2026
+
+**PBASE-04 / PERF-07:** 16 richieste Range concorrenti reali .87 byte-esatte (29,31 MiB/s, zero errori), aula stessa sessione 119,8ms durante stream aperto; log Vimeo marker sintetico assente, cumulativo con sorgente reale tst. [Verbale](QA_EVIDENCE_2026-12-25_PBASE04_PARALLEL_HTML5_VIMEO_LOGS.md); matrice 29/40 superati, 9 parziali, 2 da eseguire. PERF-07 parziale, non certifica hosting di riferimento. 214/234 integrali; 225/234 con risultato, nessuna modifica runtime/CI.
+
 ## PBASE-04 — ricollaudo HTML5/Vimeo 25/12/2026
 
 **PBASE-04, ricollaudo HTML5/Vimeo:** cinque ulteriori scenari superati, .87 nativa e tst. Codec non supportato 422, ID malformati/estranei negati, consegna disabilitata e recupero; versione storica preservata dopo sostituzione. Vimeo hash corretto riproduce e hash errato fallisce senza iframe/fallback. [Verbale](QA_EVIDENCE_2026-12-25_PBASE04_HTML5_VIMEO.md), matrice 27/40 superati, 10 parziali, 3 da eseguire; PBASE-04 resta parziale. 214/234 integrali; nessuna modifica runtime/CI.
