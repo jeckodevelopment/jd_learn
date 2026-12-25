@@ -17,7 +17,7 @@ $mode = $argv[2] ?? '';
 $nonce = getenv('JLMS_PERF_NONCE');
 $password = getenv('JLMS_PERF_PASSWORD');
 if (
-    !$work || !in_array($mode, ['smoke', 'diagnostic', 'campaign'], true)
+    !$work || !in_array($mode, ['smoke', 'diagnostic', 'campaign', 'instrumented'], true)
     || getenv('JLMS_TEST_DISPOSABLE') !== '1' || getenv('JLMS_TEST_DSN') !== $dsn
     || !is_string($nonce) || !preg_match('/\A[a-f0-9]{32}\z/', $nonce)
     || !is_string($password) || strlen($password) < 20
@@ -102,7 +102,8 @@ $question = $component->getQuestionBankService()->save($operator, [
 ]);
 $qrev = (int) $db->setQuery('SELECT current_revision_id FROM #__jlms_questions WHERE id=' . $question)->loadResult();
 $sqlite = new PDO('sqlite:' . $work . '/fixture.sqlite', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-$actors = $sqlite->query('SELECT * FROM actor ORDER BY position LIMIT 500')->fetchAll(PDO::FETCH_ASSOC);
+$actorCap = $mode === 'instrumented' ? 600 : 500;
+$actors = $sqlite->query('SELECT * FROM actor ORDER BY position LIMIT ' . $actorCap)->fetchAll(PDO::FETCH_ASSOC);
 if ($mode === 'smoke') {
     $one = [];
     foreach ($actors as $a) {
