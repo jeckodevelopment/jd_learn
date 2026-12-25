@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 232,
       "requirements_not_run": 2,
-      "requirements_partial": 7,
-      "requirements_passed": 225,
+      "requirements_partial": 6,
+      "requirements_passed": 226,
       "requirements_failed": 0,
       "coverage_percent": 99.15,
-      "fully_accepted_percent": 96.15
+      "fully_accepted_percent": 96.58
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -4035,6 +4035,25 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51813530311/artifacts/17858707900",
         "commit": "783934a34b623648ff7927342ac07a4a651ccf58",
         "sha256": "7dbf1d3576fef45d98d31a6c4b8591892761bef2bb5d5c64b9fdb3ac33abd557"
+      }
+    },
+    "PBASE-04": {
+      "report": "docs/QA_EVIDENCE_2026-12-25_PBASE04_FINAL_PROVIDERS.md",
+      "evidence_case": "QA-20261225-PBASE04-PROVIDERS-FULL",
+      "tested_at": "2026-12-25",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51687805385/artifacts/17810093071",
+        "pr": 2279,
+        "commit": "7e111154402639f731c936fd62b658007bb8a807",
+        "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
       }
     }
   },
@@ -22150,5 +22169,19 @@
       "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
     },
     "status": "Tst .87 Joomla 6.2.2: reale CSP admin frame-src self blocca iframe Vimeo, timeout Video provider unavailable e 0 iframe, referrer nativo strict/no-referrer A/B effettivo e playback confermato, sola regola rimossa e policy originale verificata. Klaro originale fixture temporanea, due cicli reali Vimeo consent/revoke (1→0 iframe, primo in riproduzione), cambio lezione YouTube e ritorno zero iframe con consensi negati, fixture rimossa e originali ripristinati. Review timer/cleanup codice .87 e risultati osservabili, nessuna conta interna SDK. Riconciliazione Stream errori reali .85 e precedente proxy locale 503 un CONNECT/una grant ciascuno desktop/mobile, zero dopo revoca, storico conservato. 33/40 superati, 6 parziali, 1 da eseguire; nessun requisito integrale."
+  },
+  "pbase04_final_providers_20261225": {
+    "report": "docs/QA_EVIDENCE_2026-12-25_PBASE04_FINAL_PROVIDERS.md",
+    "evidence_cases": [
+      "QA-20261225-PBASE04-PROVIDERS-FULL"
+    ],
+    "build": {
+      "version": "0.74.87-dev",
+      "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51687805385/artifacts/17810093071",
+      "pr": 2279,
+      "commit": "7e111154402639f731c936fd62b658007bb8a807",
+      "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
+    },
+    "status": "40/40 cumulativi: nuove prove reali del titolare QA Player Safari .87, YouTube salto e ripetizione 151599→152115ms non completato, disconnessione e cambio lezione con player unico e resume; child Cassiopeia Extended Fluid, player/branding, Vimeo tastiera e caption visibili, default originale e child Static ripristinati; Vimeo dominio e Stream origine escluse negate, permessi originali ripristinati. Nuova prova clone Joomla 6.2.1/PHP8.4.28/MariaDB11.8.9, 12 sessioni Stream attive, 24 batch e 0 chiamate API durante salvataggi su trasporto controllato, 4000ms ciascuno, cumulativo campagna AC-36 300 attori video con provider simulati (no altro carico). Cumulativo ciclo vita nativo, storage e log, preservazione configurazione/corsi/progressi/override/secret marker; nessuna cancellazione remota. 7 residui superati. Non si attesta capacità di hosting/provider, PERF-05 e gate indipendenti distinti."
   }
 }
