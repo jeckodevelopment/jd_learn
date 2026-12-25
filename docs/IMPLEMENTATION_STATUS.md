@@ -1,5 +1,7 @@
 **Versione sorgente corrente: 0.74.87-dev.**
 
+**25/12, 23:49 CET — SEC-P5: assessment tecnico interno automatizzato approvato.** CI #2298 6/6 e CSV verdi; controllo offline dei due package 642 file corrispondenti, 628 identici e 14 differenze nei soli campi versione. Assessment indipendente non svolto; finding e gate di pubblicazione invariati, nessun GO o certificazione. [Riesame e limiti](QA_EVIDENCE_2026-12-25_SECP5_AUTOMATED_INTERNAL_ASSESSMENT.md). 231/234 integrali (98,72%), 3 parziali, 0 non eseguiti.
+
 **25/12, 23:33 CET — PERF-01/10 accettati nel perimetro prodotto approvato:** profilo 300/500 e rapporti misurati, run #14 positivo e #16 completato con due p95 fuori soglia a 500 (discrepanza #2296 aperta); misure mancanti, saturazione e dimensionamento hosting restano verifiche operative non attestate. Nessuna alterazione dei budget, dei verbali storici o di REL-01. [Decisione e riconciliazione](QA_EVIDENCE_2026-12-25_PERF_SOFTWARE_INFRASTRUCTURE_ACCEPTANCE.md). 230/234 integrali (98,29%), 4 parziali, 0 non eseguiti.
 
 **25/12 — SECDEV-07 / SEC-P5:** riesame cumulativo [AC-116](QA_EVIDENCE_2026-12-25_SECDEV07_AC116_REVIEW.md), 5/5 processo prodotto, controlli effettivi .87 e candidata 1.0.0; SEC-P5 parziale, assessment indipendente e decisione finale non eseguiti. **228/234** integrali (97,44%), 6 parziali, 0 non eseguiti, 100% copertura. Nessun GO, gate esterni invariati.
