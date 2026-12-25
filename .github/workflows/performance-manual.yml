@@ -7,12 +7,13 @@ on:
         type: string
         required: true
       mode:
-        description: Smoke checks four actors; diagnostic checks short 300/500 windows; campaign measures the full profile
+        description: Smoke checks four actors; diagnostic checks short 300/500 windows; campaign measures the 300/500 profile; instrumented additionally records the bounded 600 phase and telemetry
         type: choice
         options:
           - smoke
           - diagnostic
           - campaign
+          - instrumented
         default: smoke
       confirmation:
         description: Type RUN DISPOSABLE JD LEARN LOAD
