@@ -1,5 +1,7 @@
 **Versione sorgente corrente: 0.74.87-dev.**
 
+**25/12 — Consegna della candidata e hardening:** dry run 1.0.0 senza pubblicazione, checksum e 38/38 digest guide validi, upgrade nativo .87→1.0.0 con 13/13 estensioni, 8/8 registri invariati, manuali IT/EN identici. PERF-07, SEC-P2 e REL-03 accettati nel perimetro del prodotto sulle prove native cumulative; capacità e sicurezza del deployment, consegna pubblica, gate indipendenti e GO separati. [Verbale](QA_EVIDENCE_2026-12-25_CANDIDATE_DELIVERY_HARDENING.md). 224/234 integrali (95,73%), 7 parziali, 3 non eseguiti.
+
 **25/12 — Campagna conclusiva:** 300 discenti attivi per 60 minuti e 500 per 10 minuti; 241.005 richieste valide nei due plateau, 0 errori e timeout; tutti i budget p95 superati. Accettati PERF-03, PERF-04, JOO-05, REL-02 cumulativi; PERF-01/10 parziali per misure mancanti. Nessuna garanzia di capacità del singolo hosting. [Verbale](QA_EVIDENCE_2026-12-25_PERFORMANCE_FINAL.md). 221/234 integrali (94,44%), 9 parziali, 4 non eseguiti.
 
 **25/12 — accettazione prodotto e infrastruttura:** su decisione del titolare, CORE-22, LES-04 e SEC-P3 sono accettati nel perimetro software con evidenze native cumulative; restore/quote/patch del singolo hosting e policy del titolare restano verifiche operative non attestate. Nessun criterio funzionale mancante viene dato per superato, nessun via libera alla stabile. [Verbale](QA_EVIDENCE_2026-12-25_SOFTWARE_INFRASTRUCTURE_BOUNDARY.md). 217/234 integrali (92,74%), 8 parziali, 9 non eseguiti.
@@ -1131,4 +1133,3 @@ La [PR #361](https://github.com/jeckodevelopment/jd_learn/pull/361) è stata **i
 
 
 **VID-01 / VID-02 — trascrizione editoriale video (PR #456 integrata):** campo facoltativo con HTML filtrato, conservato nei parametri della versione e mostrato nell’aula solo agli iscritti autorizzati. Merge `ee589cf38fe1e927619f061332e170ddfad79106`; CI completa [43761351848](https://github.com/jeckodevelopment/jd_learn/actions/runs/43761351848) 4/4 e CSV [43761351889](https://github.com/jeckodevelopment/jd_learn/actions/runs/43761351889) superato. Pacchetto installabile `pkg_jlms-0.57.7-dev.zip`, SHA-256 `9d0954af9e7c3d90a4405818acea7492b333a26cb7326850ab478c25f393d934`, nell'[artefatto](https://github.com/jeckodevelopment/jd_learn/actions/runs/43761351848/artifacts/14180736045). Accettazione manuale sul sito Joomla ancora pendente; capabilities, sottotitoli e verifiche provider reali restano aperti. Stima globale invariata **79,33%** (79% arrotondato), email **70%**.
-

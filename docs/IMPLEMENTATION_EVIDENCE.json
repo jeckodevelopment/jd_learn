@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 98.29,
+    "manual_acceptance_coverage_percent": 98.72,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 230,
-      "requirements_not_run": 4,
-      "requirements_partial": 9,
-      "requirements_passed": 221,
+      "requirements_with_recorded_result": 231,
+      "requirements_not_run": 3,
+      "requirements_partial": 7,
+      "requirements_passed": 224,
       "requirements_failed": 0,
-      "coverage_percent": 98.29,
-      "fully_accepted_percent": 94.44
+      "coverage_percent": 98.72,
+      "fully_accepted_percent": 95.73
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -3968,6 +3968,57 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51796828317/artifacts/17855814787",
         "commit": "5c0e40e8c7702e742eb8890053c825e4211ab377",
         "sha256": "7419ec1828ade521ccb82443497e09ea53e0a2ef9875bceaee254e1d8f357658"
+      }
+    },
+    "PERF-07": {
+      "report": "docs/QA_EVIDENCE_2026-12-25_CANDIDATE_DELIVERY_HARDENING.md",
+      "evidence_case": "QA-20261225-PERF07-DELIVERY-CUMULATIVE-FULL",
+      "tested_at": "2026-12-25",
+      "scope": "1.0.0",
+      "criteria": [
+        "provider_stream",
+        "local_range",
+        "throughput"
+      ],
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51687805385/artifacts/17810093071",
+        "pr": 2279,
+        "commit": "7e111154402639f731c936fd62b658007bb8a807",
+        "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
+      }
+    },
+    "SEC-P2": {
+      "report": "docs/QA_EVIDENCE_2026-12-25_CANDIDATE_DELIVERY_HARDENING.md",
+      "evidence_case": "QA-20261225-SECP2-PRODUCT-HARDENING-FULL",
+      "tested_at": "2026-12-25",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02"
+      ],
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51813530311/artifacts/17858707900",
+        "commit": "783934a34b623648ff7927342ac07a4a651ccf58",
+        "sha256": "7dbf1d3576fef45d98d31a6c4b8591892761bef2bb5d5c64b9fdb3ac33abd557"
+      }
+    },
+    "REL-03": {
+      "report": "docs/QA_EVIDENCE_2026-12-25_CANDIDATE_DELIVERY_HARDENING.md",
+      "evidence_case": "QA-20261225-REL03-CANDIDATE-DELIVERY-FULL",
+      "tested_at": "2026-12-25",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03"
+      ],
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51813530311/artifacts/17858707900",
+        "commit": "783934a34b623648ff7927342ac07a4a651ccf58",
+        "sha256": "7dbf1d3576fef45d98d31a6c4b8591892761bef2bb5d5c64b9fdb3ac33abd557"
       }
     }
   },

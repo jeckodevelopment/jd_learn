@@ -15,9 +15,9 @@
       "Fase 2": 35
     },
     "Accettazione Joomla": {
-      "Superata": 221,
-      "Parziale": 13,
-      "Non eseguita": 35
+      "Superata": 224,
+      "Parziale": 11,
+      "Non eseguita": 34
     },
     "Verifica automatica": {
       "Superata": 200,
@@ -27,15 +27,15 @@
   "implementation_progress": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 98.29,
+    "manual_acceptance_coverage_percent": 98.72,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 230,
-      "requirements_not_run": 4,
-      "requirements_partial": 9,
-      "requirements_passed": 221,
+      "requirements_with_recorded_result": 231,
+      "requirements_not_run": 3,
+      "requirements_partial": 7,
+      "requirements_passed": 224,
       "requirements_failed": 0,
-      "coverage_percent": 98.29,
-      "fully_accepted_percent": 94.44
+      "coverage_percent": 98.72,
+      "fully_accepted_percent": 95.73
     },
     "macroareas": [
       {
@@ -160,8 +160,8 @@
         "software_missing_criteria": 0,
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 0,
-        "manual_acceptance_coverage_percent": 94.12,
-        "manual_fully_accepted_percent": 86.27,
+        "manual_acceptance_coverage_percent": 96.08,
+        "manual_fully_accepted_percent": 90.2,
         "missing_criteria": 0,
         "unverifiable_criteria": 0,
         "unassessed_criteria": 0
@@ -177,7 +177,7 @@
         "software_unknown_criteria": 0,
         "acceptance_pending_criteria": 8,
         "manual_acceptance_coverage_percent": 100,
-        "manual_fully_accepted_percent": 73.33,
+        "manual_fully_accepted_percent": 80,
         "missing_criteria": 5,
         "unverifiable_criteria": 3,
         "unassessed_criteria": 0
@@ -200,7 +200,7 @@
       {
         "id": "manual_acceptance",
         "label": "Collaudo manuale Joomla (requisiti con esito almeno parziale)",
-        "percent": 98.29
+        "percent": 98.72
       }
     ],
     "historical_macroarea_estimate": {
