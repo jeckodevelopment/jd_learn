@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 98.72,
+    "manual_acceptance_coverage_percent": 99.15,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 231,
-      "requirements_not_run": 3,
+      "requirements_with_recorded_result": 232,
+      "requirements_not_run": 2,
       "requirements_partial": 7,
-      "requirements_passed": 224,
+      "requirements_passed": 225,
       "requirements_failed": 0,
-      "coverage_percent": 98.72,
-      "fully_accepted_percent": 95.73
+      "coverage_percent": 99.15,
+      "fully_accepted_percent": 96.15
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -4013,6 +4013,22 @@
         "criterion_01",
         "criterion_02",
         "criterion_03"
+      ],
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51813530311/artifacts/17858707900",
+        "commit": "783934a34b623648ff7927342ac07a4a651ccf58",
+        "sha256": "7dbf1d3576fef45d98d31a6c4b8591892761bef2bb5d5c64b9fdb3ac33abd557"
+      }
+    },
+    "CFG-06": {
+      "report": "docs/QA_EVIDENCE_2026-12-25_CFG06_CANDIDATE_SCHEMA.md",
+      "evidence_case": "QA-20261225-CFG06-AC93-CANDIDATE-SCHEMA-FULL",
+      "tested_at": "2026-12-25",
+      "scope": "1.0.0",
+      "criteria": [
+        "build_checks",
+        "release_gates"
       ],
       "build": {
         "version": "1.0.0",
