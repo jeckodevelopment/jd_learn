@@ -1,3 +1,7 @@
+## PBASE-04 / PERF-05 — collaudi nativi 25/12/2026
+
+**PBASE-04 / PERF-05:** .87 nativa, upgrade/rimozione/reinstallazione con dati preservati, ripresa HTML5 e Range reali; normalizzazione YouTube 4/4 su tst. [Matrice provider](specifications/Matrice_collaudo_plugin_video_1.0.csv): 22/40 superati, 15 parziali, 3 da eseguire. [Verbale PBASE](QA_EVIDENCE_2026-12-25_PBASE04_NATIVE_LIFECYCLE.md). Quiz multi-domanda aggregato con retry identico, revoca/scadenza e storico positivi ([verbale PERF](QA_EVIDENCE_2026-12-25_PERF05_QUIZ_AND_TST.md)); restano cadenza tre provider esterni e mobile fisico. Entrambi parziali, 214/234 integrali; esito registrato 224/234, nessuna modifica runtime/CI.
+
 ## ACC-01 / PERF-05 — collaudo cumulativo 25/12/2026
 
 **ACC-01:** accettazione cumulativa 4/4, VoiceOver sul quiz di tst confermato dal titolare e .87 nativa con sottotitoli WebVTT, trascrizione, quiz a tastiera, 5 minuti extra tracciati, contrasto e reflow. **PERF-05:** 15/20/30 s e retry identico HTML5 .87 positivi, esito parziale; restano i tre provider esterni, mobile e quiz multi-domanda. [Verbale](QA_EVIDENCE_2026-12-25_ACC01_PERF05_NATIVE.md). 214/234 integrali (91,45%). FE-12 esaustivo e attestazione WCAG distinti.
