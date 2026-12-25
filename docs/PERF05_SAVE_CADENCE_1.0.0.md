@@ -15,3 +15,7 @@ Usare una candidata in staging, un’iscrizione valida, un video sufficientement
 3. Modificare più risposte in rapida successione: verificare un salvataggio raggruppato e la distinzione tra modifiche pendenti e confermate. Ripetere dopo un’interruzione e verificare le risposte recuperate. Controllare scadenza, invio esplicito e rifiuto dopo revoca dell’accesso.
 
 La regressione funzionale automatica non usa provider reali, non applica carico e non sostituisce AC-37 o AC-52. Il benchmark su 300/500 resta fuori dalle pipeline, anche di rilascio, e si decide separatamente.
+
+## Esito 25/12/2026
+
+**Superato cumulativamente:** [verbale finale](QA_EVIDENCE_2026-12-25_PERF05_FINAL_CADENCE.md), dodici combinazioni provider × cadenza, ripresa su iPhone fisico, retry e quiz nativi. Impostazione originale 20 s ripristinata. Limiti di capacità e rilascio indipendenti.
