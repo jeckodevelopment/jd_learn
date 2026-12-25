@@ -41,6 +41,50 @@ for n in {1..30}; do
   fi
   sleep 1
 done
+
+if test "$PERF_MODE" = instrumented; then
+  # The first collection exercises all declared queries and storage; the next also measures CPU.
+  # Do not start the sustained run when collection is unavailable or malformed.
+  ready=0
+  for n in {1..35}; do
+    if ! kill -0 "$telemetry" 2>/dev/null; then
+      echo 'Telemetry collector exited during preflight; campaign not started' >&2
+      exit 1
+    fi
+    if python3 - "$report/resource-samples.jsonl" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+try:
+    lines = Path(sys.argv[1]).read_text().splitlines()
+    environment = json.loads(lines[0])
+    samples = [json.loads(line) for line in lines[1:]]
+    env_fields = ("joomla", "php", "database", "cpu_capacity_cores", "storage_mount_total_bytes")
+    sample_fields = ("cpu_percent", "ram_bytes", "php_server_group_processes", "storage_read_ms", "storage_write_ms")
+    db_fields = ("Threads_connected", "Innodb_row_lock_waits", "Slow_queries", "mail_pending",
+                 "pdf_pending", "pdf_recovery_jobs", "outbox_pending")
+    assert environment.get("kind") == "environment" and all(environment.get(k) is not None for k in env_fields)
+    assert all(environment.get("db_variables", {}).get(k) is not None for k in
+               ("max_connections", "long_query_time", "innodb_buffer_pool_size"))
+    assert any(row.get("kind") == "sample" and all(isinstance(row.get(k), (int, float)) for k in sample_fields)
+               and all(isinstance(row.get("database", {}).get(k), int) for k in db_fields) for row in samples)
+except (AssertionError, IndexError, OSError, TypeError, ValueError):
+    sys.exit(1)
+PY
+    then
+      if kill -0 "$telemetry" 2>/dev/null; then
+        ready=1
+        break
+      fi
+    fi
+    sleep 1
+  done
+  if test "$ready" != 1; then
+    echo 'Telemetry preflight incomplete; campaign not started' >&2
+    exit 1
+  fi
+fi
 status=0
 python3 tools/perf_campaign/run.py --work "$work" --mode "$PERF_MODE" || status=$?
 if test -n "$telemetry"; then
