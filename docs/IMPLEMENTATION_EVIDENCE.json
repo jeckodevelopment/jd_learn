@@ -4,15 +4,15 @@
   "current_implementation_estimate": {
     "percent": 100,
     "development_evidence_floor_percent": 100,
-    "manual_acceptance_coverage_percent": 98.29,
+    "manual_acceptance_coverage_percent": 98.72,
     "manual_acceptance": {
-      "requirements_with_recorded_result": 230,
-      "requirements_not_run": 4,
-      "requirements_partial": 9,
-      "requirements_passed": 221,
+      "requirements_with_recorded_result": 231,
+      "requirements_not_run": 3,
+      "requirements_partial": 7,
+      "requirements_passed": 224,
       "requirements_failed": 0,
-      "coverage_percent": 98.29,
-      "fully_accepted_percent": 94.44
+      "coverage_percent": 98.72,
+      "fully_accepted_percent": 95.73
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
