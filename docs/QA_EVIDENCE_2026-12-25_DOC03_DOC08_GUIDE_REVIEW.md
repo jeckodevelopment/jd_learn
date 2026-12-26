@@ -9,3 +9,6 @@
 - Non è stato acquisito un nuovo screenshot D1/D2/S1/S2; le catture .87 del quiz/caption/reflow sono già nel perimetro ACC-01, non attribuite ai flussi mancanti. Non risultava un clone .87 riutilizzabile nel momento del riesame e non è stata modificata nessuna istanza.
 
 DOC-03 e DOC-08 restano parziali: da acquisire walkthrough con persone non sviluppatrici utilizzando solo i manuali, catture accessibili e accettazione documentale puntuale, non inferita né autocertificata. Nessuna promozione dei due requisiti e REL-01 invariato.
+
+
+**Aggiornamento 26/12:** [walkthrough interno su tst e correzioni dei manuali studente IT/EN](acceptance/DOC03_DOC08_INTERNAL_WALKTHROUGH_2026-12-26.md). S1/S2 verificati; i riscontri storici restano riutilizzabili senza ripetere i test funzionali. I due requisiti e il gate documentale restano parziali/in attesa delle verifiche documentali residue.

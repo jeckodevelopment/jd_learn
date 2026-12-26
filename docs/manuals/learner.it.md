@@ -4,14 +4,14 @@
 
 ## 1. Trovare un corso
 
-1. Apri il **Catalogo corsi** dal menu del sito e usa i filtri disponibili per trovare un corso. Apri la scheda e controlla descrizione e programma.
+1. Apri la voce del sito che porta al catalogo JD Learn (titolo della pagina **Corsi**); il nome della voce può variare in base al menu configurato. Se il sito non ha una voce dedicata, chiedi al referente il collegamento al catalogo. Usa **Ricerca e filtri** per trovare un corso, apri la scheda e controlla descrizione e programma.
 2. Se trovi una lezione in **anteprima**, puoi consultarla: non è un'iscrizione, non salva avanzamento e non dà accesso al resto del corso.
 
 ![Schema del catalogo: i filtri precedono le schede e ciascuna porta ai dettagli del corso.](../assets/doc03/learner-catalog.svg)
 
 ## 2. Iscriversi
 
-1. Accedi con il tuo account Joomla e riapri la scheda. Se il corso consente l'iscrizione automatica, usa **Inizia** quando disponibile: con i requisiti rispettati entri nell'aula.
+1. Accedi con il tuo account Joomla e riapri la scheda. Se il corso consente l'iscrizione automatica, per la prima iscrizione usa **Iscriviti e inizia** quando disponibile: con i requisiti rispettati entri nell'aula. Se sei già iscritto e non hai ancora iniziato, il comando è **Inizia**.
 2. Se vedi **Richiedi iscrizione**, invia la richiesta. Lo stato in attesa non apre l'aula; attendi la decisione. Se l'ammissione è manuale, chiedi al referente del corso. La sola visibilità nel catalogo non garantisce accesso alle lezioni.
 3. Se sei già iscritto ma non riesci a entrare, consulta lo stato in **I miei corsi**. Segui l'indicazione su date, lingua o accesso e contatta il referente se serve. Non aprire un secondo account.
 

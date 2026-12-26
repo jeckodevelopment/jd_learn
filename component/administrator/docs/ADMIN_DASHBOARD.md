@@ -16,11 +16,11 @@ Su Joomla 6 di prova, con account autorizzato e account con permessi limitati:
 2. Verificare che i riquadri mostrino icone, etichette tradotte e destinazioni Corsi, Categorie corsi, Docenti, Banca domande, Campi aggiuntivi e Plugin video.
 3. Verificare nell’ordine Corsi, Percorsi, Categorie corsi, Categorie dei percorsi, Banca domande, Docenti, Campi aggiuntivi e Plugin video. Nella pagina diagnostica accessibile da Diagnostica del componente verificare lo stato di ogni estensione: disattivare temporaneamente un provider, poi riattivarlo e verificarne la configurazione.
 4. Usare un account con accesso al componente ma privo di `jlms.quiz.manage`: il riquadro Banca domande non deve apparire e l'URL diretto deve essere negato. Verificare analogamente i permessi per categorie e campi.
-4. Verificare l'uso da tastiera, layout a finestra stretta e quick icon con stati Atum, accesso alla diagnostica separata e azioni rapide.
+5. Verificare l'uso da tastiera, layout a finestra stretta e quick icon con stati Atum, accesso alla diagnostica separata e azioni rapide.
 6. Cambiare lingua amministrativa fra italiano e inglese e verificare tutte le etichette.
 7. Su un sito aggiornato dalla 0.41.23-dev, fare clic sulla voce radice JD Learn: deve aprire la dashboard. Verificare inoltre che i link dei riquadri si aprano senza `&amp;` letterale e che la diagnostica non mostri le precedenti frasi introduttive.
 8. Nel sottomenu JD Learn verificare che **Dashboard** sia la prima voce, preceda **Corsi** e apra la dashboard.
-9. Registrare separatamente le voci del sottomenu visibili all'account limitato: il filtraggio per permesso specifico non è ancora implementato.
+9. Registrare separatamente le voci del sottomenu visibili all'account limitato: il plugin di sistema filtra le voci per i permessi specifici come descritto sopra.
 
 Registrare ogni esito in `docs/QA_TESTBOOK.md`, scenario issue #113 / AC-132.
 

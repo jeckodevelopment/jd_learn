@@ -13,11 +13,11 @@ Le schede pubbliche mostrano il profilo corrente. Gli snapshot delle versioni di
 
 Dopo **Non pubblicare**, la lista mostra i profili non pubblicati mantenendo la ricerca corrente. **Ripristina** è disponibile nel Cestino: il profilo ripristinato diventa non pubblicato e scompare dal Cestino.
 
-La lista Docenti usa Search Tools e toolbar Joomla. La colonna Corsi conta le associazioni ai corsi che l’utente può gestire; il collegamento apre Corsi con il filtro Docente selezionato. La lista Corsi offre lo stesso filtro, combinabile con ricerca e filtri esistenti. I risultati restano limitati ai corsi gestibili dall’utente e le etichette della vista sono tradotte nella lingua amministrativa. La prova completa è in [QA_TESTBOOK.md, AC-133](QA_TESTBOOK.md#ac-133--conteggio-corsi-e-filtro-docente-issue-117).
+La lista Docenti usa Search Tools e toolbar Joomla. La colonna Corsi conta le associazioni ai corsi che l’utente può gestire; il collegamento apre Corsi con il filtro Docente selezionato. La lista Corsi offre lo stesso filtro, combinabile con ricerca e filtri esistenti. I risultati restano limitati ai corsi gestibili dall’utente e le etichette della vista sono tradotte nella lingua amministrativa. La prova completa è in [QA_TESTBOOK.md, scenario #377](https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_TESTBOOK.md#issue-377--vista-docenti-stato-e-conteggio-corsi).
 
 ## Schermata illustrativa accessibile
 
-L’illustrazione schematica seguente mostra un profilo docente pubblico con presentazione e corsi visibili. I dati sono fittizi; il collegamento **Modifica profilo** compare nella UI solo agli utenti autorizzati. La descrizione alternativa esplicita i contenuti principali.
+L’illustrazione schematica seguente mostra un profilo docente pubblico con presentazione e corsi visibili. I dati sono fittizi; il collegamento **Modifica il profilo** compare nella UI solo agli utenti autorizzati. La descrizione alternativa esplicita i contenuti principali.
 
 ![Illustrazione del profilo pubblico docente con presentazione, collegamento di modifica condizionato all’autorizzazione e corsi accessibili.](assets/doc03/teacher-profile.svg)
 
@@ -25,3 +25,7 @@ La vista pubblica mostra solo i campi e i corsi accessibili al visitatore. Il do
 
 
 Il router distingue i due layout nativi del docente anche quando il profilo selezionato ha lo stesso ID. Il cambio lingua conserva il layout corsi o pagina completa, non l'Itemid sorgente. Verificare entrambi i menu in IT/EN con SEF attivo/disattivo, accesso ospite e accessi diretti; la vista corsi non mostra presentazione/campi.
+
+## Elenco, profilo e modifica frontend
+
+Il menu Elenco docenti consente foto, sintesi, conteggi e ricerca configurabili. I conteggi derivano dalla proiezione autorizzata del catalogo, l'ordinamento è alfabetico e la ricerca del nome è letterale. Il profilo completo e il layout Corsi per docente mostrano le card comuni senza ripetere il docente corrente, con eventuali co-docenti pubblicabili. Le opzioni menu controllano foto, conteggio, ricerca, cover e sintesi dei corsi. Per la modifica frontend il form Joomla include nome pubblico, biografia, immagine/alt, sito e campi nativi autorizzati: i dati di account, alias, stato, lingua, livello di accesso e tag si gestiscono solo in amministrazione. La foto è selezionata tramite il campo media nativo e convalidata dal server; l'anteprima mostra il ritratto corrente. Salvataggio e annullamento usano POST con CSRF. La biografia mantiene il campo nativo e il filtro server; nessun esito di collaudo AC-149–151 è anticipato.

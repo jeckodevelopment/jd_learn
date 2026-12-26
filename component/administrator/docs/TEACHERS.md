@@ -1,6 +1,6 @@
 # Profili e associazioni docente
 
-Creare un profilo, collegare facoltativamente l’account Joomla e associarlo ai corsi dalla scheda Docenti. Il form non espone una categoria: per i nuovi profili il server usa il contenitore tecnico predefinito; i profili esistenti conservano la categoria tecnica e le relative ACL. La lista non offre filtro, colonna o ordinamento per categoria. I campi si gestiscono da JD Learn → Campi aggiuntivi nella sidebar: il filtro contesto nativo di com_fields include Docenti (`com_jlms.teacher`) oltre a Corsi e Lezioni.
+Creare un profilo, collegare facoltativamente l’account Joomla e associarlo ai corsi dalla sezione **Docenti** nella scheda **Corso** dell’editor. Per un corso nuovo salva prima il corso. Il form non espone una categoria: per i nuovi profili il server usa il contenitore tecnico predefinito; i profili esistenti conservano la categoria tecnica e le relative ACL. La lista non offre filtro, colonna o ordinamento per categoria. I campi si gestiscono da JD Learn → Campi aggiuntivi nella sidebar: il filtro contesto nativo di com_fields include Docenti (`com_jlms.teacher`) oltre a Corsi e Lezioni.
 
 La segreteria può definire campi testo, email o altri tipi installati, con lingua, accesso e ACL native. La presentazione di base, la foto e il sito rimangono disponibili. La pubblicazione dei valori aggiuntivi rispetta le ACL dei campi. Il docente collegato può modificare il proprio profilo con core.edit.own e i valori dei campi autorizzati con core.edit.value. La segreteria conserva jlms.teachers.manage e i normali permessi core. Dal frontend la biografia è in testo semplice: salva gli a capo, ma rimuove la formattazione dal testo incollato.
 
@@ -13,11 +13,11 @@ Le schede pubbliche mostrano il profilo corrente. Gli snapshot delle versioni di
 
 Dopo **Non pubblicare**, la lista mostra i profili non pubblicati mantenendo la ricerca corrente. **Ripristina** è disponibile nel Cestino: il profilo ripristinato diventa non pubblicato e scompare dal Cestino.
 
-La lista Docenti usa Search Tools e toolbar Joomla. La colonna Corsi conta le associazioni ai corsi che l’utente può gestire; il collegamento apre Corsi con il filtro Docente selezionato. La lista Corsi offre lo stesso filtro, combinabile con ricerca e filtri esistenti. I risultati restano limitati ai corsi gestibili dall’utente e le etichette della vista sono tradotte nella lingua amministrativa. La prova completa è in [QA_TESTBOOK.md, AC-133](QA_TESTBOOK.md#ac-133--conteggio-corsi-e-filtro-docente-issue-117).
+La lista Docenti usa Search Tools e toolbar Joomla. La colonna Corsi conta le associazioni ai corsi che l’utente può gestire; il collegamento apre Corsi con il filtro Docente selezionato. La lista Corsi offre lo stesso filtro, combinabile con ricerca e filtri esistenti. I risultati restano limitati ai corsi gestibili dall’utente e le etichette della vista sono tradotte nella lingua amministrativa. La prova completa è in [QA_TESTBOOK.md, scenario #377](https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_TESTBOOK.md#issue-377--vista-docenti-stato-e-conteggio-corsi).
 
 ## Schermata illustrativa accessibile
 
-L’illustrazione schematica seguente mostra un profilo docente pubblico con presentazione e corsi visibili. I dati sono fittizi; il collegamento **Modifica profilo** compare nella UI solo agli utenti autorizzati. La descrizione alternativa esplicita i contenuti principali.
+L’illustrazione schematica seguente mostra un profilo docente pubblico con presentazione e corsi visibili. I dati sono fittizi; il collegamento **Modifica il profilo** compare nella UI solo agli utenti autorizzati. La descrizione alternativa esplicita i contenuti principali.
 
 ![Illustrazione del profilo pubblico docente con presentazione, collegamento di modifica condizionato all’autorizzazione e corsi accessibili.](assets/doc03/teacher-profile.svg)
 
@@ -25,7 +25,6 @@ La vista pubblica mostra solo i campi e i corsi accessibili al visitatore. Il do
 
 
 Il router distingue i due layout nativi del docente anche quando il profilo selezionato ha lo stesso ID. Il cambio lingua conserva il layout corsi o pagina completa, non l'Itemid sorgente. Verificare entrambi i menu in IT/EN con SEF attivo/disattivo, accesso ospite e accessi diretti; la vista corsi non mostra presentazione/campi.
-
 
 ## Elenco, profilo e modifica frontend
 
