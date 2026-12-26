@@ -17,11 +17,11 @@
   "security": {
     "state": "internal_product_accepted_release_review_pending",
     "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md",
-    "note": "Sicurezza, privacy e accessibilità accettate nel perimetro prodotto. Validazione interna 1.0.0 formalizzata; riesame della candidata finale, finding di deployment e GO separati."
+    "note": "Sicurezza prodotto accettata nel perimetro interno; riesame candidato esatto, advisory e stack di riferimento obbligatori. Patch e dimensionamento del singolo hosting separati; nessuna attestazione di deployment."
   },
   "publication": {
     "state": "not_authorized",
     "evidence": "docs/SEC_P5_RELEASE_DECISION_1.0.0.md",
-    "note": "La candidata accettata non è un'autorizzazione alla pubblicazione."
+    "note": "GO del titolare condizionato ai gate ricevuto il 26/12; nessun record candidato finale, pubblicazione non eseguita."
   }
 }
