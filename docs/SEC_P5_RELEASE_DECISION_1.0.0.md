@@ -6,11 +6,17 @@ L'8 dicembre 2026 la revisione tecnica dello stato di sviluppo `0.74.2-dev` (mai
 
 Motivazioni: i cinque gruppi di test negativi e il risk review interno esistono; i due finding di deployment SEC-P2 rimangono bloccanti, hosting/patch effettive, privacy/restore, CMP reale, assessment indipendente e collaudo IMP-10 non risultano conclusi. La candidata stabile esatta non è ancora identificata. Nessun finding esterno è dichiarato risolto, nessun penetration test indipendente eseguito, nessun GO.
 
+## Addendum 26 dicembre 2026 — modalità di assessment per 1.0.0
+
+Il titolare ha approvato la [politica di validazione interna della 1.0.0](acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md). La decisione NO-GO storica non cambia; non è il GO della candidata. Per la sola versione 1.0.0 è prevista una modalità dichiarata di assessment tecnico interno automatizzato con riesame umano, evidenza e retest, distinta dall'assessment indipendente. Non si può dichiarare quest'ultimo eseguito.
+
+Per il perimetro interno il record di approvazione usa schema 3, modalità `internal_automated_human_review` e una descrizione obbligatoria dei limiti dell'assessment. L'inventario dei controlli è invariato tranne la denominazione esplicita `sec_p5_internal_assessment_and_retest` in luogo della chiave indipendente, con l'evidenza effettiva del riesame e dei retest. Tutti gli altri controlli, la revisione strutturata di piattaforma e findings, i blocker noti, il legame al digest esatto, il GO del titolare, il secret protetto, la conferma esplicita e il flag di pubblicazione restano obbligatori. Lo schema 2 conserva il percorso indipendente originale. Nessuno dei due percorsi è stato approvato per la pubblicazione su una candidata finale in questa sede.
+
 ## Controllo eseguibile di pubblicazione
 
 La build di sviluppo e il dry-run candidato restano consentiti. Prima di ogni pubblicazione stabile, dopo la verifica DOC-10 e prima di `gh release create` o FTPS, `tools/sec_p5_release_approval.py` valida un record esplicito, fornito come secret dell'environment protetto `jdlearn-release-production`, denominato `JDLEARN_SEC_P5_APPROVAL`. Assente, invalido, NO-GO, incompleto o riferito a un'altra candidata: blocco. Nessun payload viene stampato. Non è previsto alcun valore predefinito o bypass.
 
-Il responsabile del rilascio, dopo le verifiche reali e l'esame dei rapporti, prepara un record JSON schema 2 contenente:
+Il responsabile del rilascio, dopo le verifiche reali e l'esame dei rapporti, prepara un record JSON schema 2 (indipendente) oppure schema 3 (solo per la modalità interna 1.0.0 descritta sopra) contenente:
 - `decision`: go; `approved_by`, `approved_on` (YYYY-MM-DD), `rationale` motivata.
 - `version`, `source_commit`, `package_sha256` copiati dalla specifica evidenza DOC-10, e `candidate_evidence_sha256` calcolato sui byte esatti di RELEASE_CANDIDATE_EVIDENCE.json.
 - `open_critical_high`: 0; `open_release_blockers`: array vuoto, solo dopo risoluzione e retest documentati.
@@ -34,7 +40,7 @@ Non inserire il record di GO nel repository o in chat. Conservare separatamente 
 
 ## Riesame strutturato SECDEV-07
 
-Nel record schema 2 includere `security_review`: `candidate_evidence_sha256`,
+Nel record schema 2 o 3 includere `security_review`: `candidate_evidence_sha256`,
 `reviewed_by`, `reviewed_on`, riferimento `scan_report`, inventario
 `platform` e lista `findings`. Consultare il
 [contratto dei campi](SECDEV_07_CANDIDATE_EVIDENCE_1.0.0.md).
