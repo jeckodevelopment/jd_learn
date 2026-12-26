@@ -273,8 +273,12 @@ publish = workflow.split("  publish:", 1)[1]
 verify = publish.index("--output dist/RELEASE_CANDIDATE_EVIDENCE.json --verify")
 gate = publish.index("python3 tools/sec_p5_release_approval.py --candidate dist/RELEASE_CANDIDATE_EVIDENCE.json")
 release = publish.index("gh release create")
-ftps = publish.index("python3 tools/publish_update_feed_ftps.py")
-assert verify < gate < release < ftps
+public_verify = publish.index("Verify public ZIP, changelog, documentation and update feed")
+assert verify < gate < release < public_verify
+assert "dist/jdlearn.xml" in publish[release:public_verify]
+assert "public update feed differs from candidate" in publish[public_verify:]
+assert "JDLEARN_FTPS_" not in publish
+assert "publish_update_feed_ftps.py" not in publish
 assert "JDLEARN_SEC_P5_APPROVAL: ${{ secrets.JDLEARN_SEC_P5_APPROVAL }}" in publish
 assert "environment: jdlearn-release-production" in publish
 ci = (ROOT / ".github/workflows/ci.yml").read_text()
