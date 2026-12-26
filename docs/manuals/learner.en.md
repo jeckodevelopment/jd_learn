@@ -4,14 +4,14 @@
 
 ## 1. Find a course
 
-1. Open the **Course catalogue** from the site menu and use the available filters. Open a course page and check the description and curriculum.
+1. Open the site's menu item for the JD Learn catalogue (page title **Courses**); the menu label can vary with the site's configuration. If there is no dedicated menu item, ask the course administrator for the catalogue link. Use **Search and filters** to find a course, open its page and check the description and curriculum.
 2. If a lesson is offered as a **preview**, you can read it. This does not enrol you, save progress or unlock the rest of the course.
 
 ![Catalogue diagram: filters sit above the course cards, each of which links to its details.](../assets/doc03/learner-catalog.svg)
 
 ## 2. Enrol
 
-1. Sign in with your Joomla account and reopen the course page. If the course offers automatic enrolment, choose **Start** when available. You enter the classroom if you meet the requirements.
+1. Sign in with your Joomla account and reopen the course page. If the course offers automatic enrolment, choose **Enroll and start** for your first enrolment when available. You enter the classroom if you meet the requirements. If you are already enrolled but have not started, the action is **Start**.
 2. If you see **Request enrollment**, send the request. While it is pending, the classroom remains closed. For manual admission, contact your course administrator. Seeing a course in the catalogue does not guarantee access to its lessons.
 3. If you are enrolled but cannot enter, check the status in **My courses**. Follow the guidance about dates, language or access, and contact your course administrator if needed. Do not open a second account.
 
