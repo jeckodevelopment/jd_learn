@@ -63,3 +63,50 @@ Per titoli, dettagli, dipendenze e condizioni di uscita vale il [piano originale
 - La PR pianificata diventa un numero GitHub reale solo quando aperta. Aggiornare le colonne PR/commit/evidenza della matrice per ogni sviluppo e collaudo; la PR #2309 contiene la proposta, non implementa quei requisiti. Non creare issue duplicate per ogni criterio; attivare i lotti quando pronti.
 - Se la riconciliazione mostra un criterio già soddisfatto in v1.0.0, registrare il riferimento; non riscriverlo e non rivendicare lavoro nuovo. Se il comportamento richiede una decisione nuova/ambigua, separarlo e approvarlo prima di implementarlo. I lotti P1 escono solo dopo decisione di includerli, separati dal gate P0.
 - Ogni PR di runtime: requisiti/criteri + ID lavoro, descrizione concreta, CI e pacchetto installabile verificato; collaudo manuale su vera Joomla, guide IT/EN, aggiornamento dati/registro. Una PR può essere integrata con collaudo pendente ma non dichiarata accettata. Nessun test indebolito per fare verde la CI.
+
+## Sequenza preferenziale (esecuzione da autorizzare)
+
+Il [registro machine-readable](RELEASE_PR_PLAN_1.1.0.json) definisce l'ordine eseguibile; le dipendenze precedono tutte le unità che le richiedono. C0 si avvia soltanto dopo le tre fondazioni; la PR di pianificazione non conta come lavoro runtime. Il seguente ordine è una sequenza valida, con NOT-01 facoltativa. Le PR eventualmente svolte in parallelo devono avere i prerequisiti completati e non interferire sugli stessi contratti. Per ogni unità valgono il [dettaglio esecutivo](RELEASE_EXECUTIVE_SPEC_1.1.0.md) e i casi del [catalogo](RELEASE_TEST_CATALOG_1.1.0.csv):
+
+1. **SET-01** — Fondamenta qualità 1.1 e matrice.
+2. **SET-02** — Dashboard multirelease; dopo SET-01.
+3. **SET-03** — Packaging e rilascio multirelease; dopo SET-01.
+4. **CRE-01** — Contratti core ed eventi; dopo SET-01, SET-02, SET-03.
+5. **CRE-02** — PoC Open Badges 3.0 e EdDSA; dopo CRE-01.
+6. **ENR-01** — Import iscrizioni: formato e anteprima; dopo SET-01.
+7. **ENR-02** — Esecuzione import e report; dopo ENR-01.
+8. **ENR-03** — Roster e azioni massive; dopo ENR-02.
+9. **ENR-04** — Edizioni formative e proroghe; dopo ENR-03.
+10. **QUI-01** — Riconciliazione quiz oggettivi; dopo SET-01.
+11. **QUI-02** — Rettifica e reset; dopo QUI-01.
+12. **REP-01** — Contratti dati e dizionario KPI; dopo SET-01, ENR-04.
+13. **REP-02** — Dashboard e dettaglio operatori; dopo REP-01, QUI-01.
+14. **REP-03** — Export CSV report; dopo REP-02.
+15. **PDF-01** — Verifica pubblica e QR attestati; dopo SET-01.
+16. **PDF-02** — Revoca e sostituzione PDF; dopo PDF-01.
+17. **CRE-03** — Schema DB e upgrade; dopo CRE-01.
+18. **CRE-04** — Emittenti e key management iniziale; dopo CRE-02, CRE-03.
+19. **CRE-05** — Modelli e versioni; dopo CRE-03, CRE-04.
+20. **CRE-06** — Motore di idoneità; dopo CRE-01, CRE-05.
+21. **CRE-07** — Scheduler, outbox e idempotenza; dopo CRE-03, CRE-06.
+22. **CRE-08** — Emissione e firma produttiva; dopo CRE-02, CRE-04, CRE-05, CRE-07.
+23. **CRE-09** — Emissione manuale e audit; dopo CRE-08.
+24. **CRE-10** — Rotte pubbliche e risorse emittente; dopo CRE-04, CRE-08.
+25. **CRE-11** — Verificatore credenziali; dopo CRE-10.
+26. **CRE-12** — Revoca e status list; dopo CRE-11.
+27. **CRE-13** — Scadenze, sostituzione e storico; dopo CRE-12.
+28. **CRE-14** — Pubblicazione e privacy; dopo CRE-10, CRE-11.
+29. **CRE-15** — Rotazione chiavi e continuità verifica; dopo CRE-12, CRE-14.
+30. **CRE-16** — I miei badge; dopo CRE-08, CRE-11, CRE-14.
+31. **CRE-17** — LinkedIn e condivisione; dopo CRE-10, CRE-14, CRE-16.
+32. **CRE-18** — Notifiche di emissione; dopo CRE-07, CRE-08, CRE-16.
+33. **CRE-19** — UX, lingue e override; dopo CRE-16, CRE-17, CRE-18.
+34. **QUI-03** — Rivalutazioni e anomalie; dopo QUI-02, PDF-02, CRE-12.
+35. **REP-04** — Report attestati e credenziali; dopo REP-03, PDF-02, CRE-16.
+36. **NOT-01** — Promemoria inattività e invii mirati (P1, facoltativa); dopo ENR-04, REP-02.
+37. **CRE-20** — Collaudo E2E e interoperabilità; dopo CRE-01, CRE-02, CRE-03, CRE-04, CRE-05, CRE-06, CRE-07, CRE-08, CRE-09, CRE-10, CRE-11, CRE-12, CRE-13, CRE-14, CRE-15, CRE-16, CRE-17, CRE-18, CRE-19.
+38. **CRE-21** — Hardening, packaging e release; dopo CRE-20.
+39. **QA-01** — Revisione trasversale e semplicità; dopo ENR-04, REP-04, PDF-02, QUI-03, CRE-20.
+40. **QA-02** — Rilascio 1.1.0; dopo SET-03, QA-01, CRE-21.
+
+I conflitti o le incertezze reali sulle specifiche si risolvono con revisione documentata prima dello sviluppo del lotto, non modificando autonomamente l'obiettivo. L'implementazione non è iniziata.
