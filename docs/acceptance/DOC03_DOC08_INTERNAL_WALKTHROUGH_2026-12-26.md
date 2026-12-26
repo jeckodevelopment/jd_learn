@@ -46,4 +46,13 @@ Senza ripetere alcun caso funzionale, confronto delle schermate già aperte nell
 
 Questi sono interventi correttivi sui documenti, non sull'applicativo. Per la copertura DOC-08 non si attribuiscono nuovi esiti funzionali né una nuova sessione indipendente.
 
+
+## Terzo passaggio: copertura dei flussi e riferimenti
+
+Analizzate tutte le 25 guide primarie distinte referenziate dai 27 flussi DOC-08 nella revisione `9b6c6c77`. Controllati 75 collegamenti Markdown relativi e 11 riferimenti a sezioni confrontando l'indice del repository e le intestazioni effettive. Individuati un percorso errato (requisiti HTML5) e cinque riferimenti a sezioni non corrispondenti (mail: due intestazioni rinominate, due decisioni spostate nell'archivio; docenti: scenario conteggio corsi #377). Correzioni apportate nelle guide; il riferimento HTML5 e il riferimento testbook docente usano il collegamento al repository, valido anche dalla copia distribuita.
+
+Ulteriori incongruenze operative individuate dal confronto con le regole del componente e le guide correnti: anteprime pubbliche Testo e Documento, allegati esplicitamente selezionati; per corsi di sola consultazione la mancanza di durata verificata è un avviso, mentre per video tracciati è un blocco. Corretto il riepilogo di pubblicazione che implicava conferma manuale ordinaria, e il riferimento alla migrazione esplicita già disponibile. Allineate le guide pubblicazione, editor e materiali; sincronizzate le copie distribuite. La guida HTML5 distingue i riscontri Unix/hosting da quelli Windows per i materiali; non estende l'evidenza oltre il test già eseguito. La guida docente distribuita ora contiene la medesima procedura di associazione del corso e la medesima illustrazione locale della guida sorgente, conservando anche la sezione del profilo frontend.
+
+Tracciabilità: PR #2300 registrata per DOC-03 e DOC-08 nel CSV canonico, senza variazioni di stato, criteri, conteggi o accettazione. La presenza delle guide distribuite sotto `component/` richiede il riferimento alla PR nel CSV secondo il controllo repository; non è una modifica del comportamento. Tutte le verifiche di questo passaggio sono documentali, senza nuove prove di funzionalità Joomla.
+
 **Limiti:** verifica documentale interna S1/S2 positiva con correzioni puntuali; D1/D2/V1, copertura bilingue reale, confronto guide approfondite/29 schermate e revisione finale DOC-08 non interamente attestati. Nessuna promozione a passed, nessun cambio dei criteri, della matrice o del gate di rilascio. REL-01 resta escluso. Non attestata indipendenza.

@@ -135,7 +135,7 @@ Le eccezioni del mailer possono includere indirizzi destinatario, risposte SMTP 
 
 Il controllo manuale deve provocare un errore SMTP con una stringa riconoscibile contenente un indirizzo di prova, poi verificare che tale stringa non compaia nella coda o nell'output dell'audit e che i record legacy siano redatti dopo l'upgrade. Il collaudo reale resta pendente.
 
-Per il collaudo manuale vedere [QA_TESTBOOK.md](QA_TESTBOOK.md#imp-09--core-18-template-email-joomla).
+Per il collaudo manuale vedere [QA_TESTBOOK.md](QA_TESTBOOK.md#imp-09--core-18--template-email-joomla).
 
 
 ## Preferenze per le notifiche attualmente collegate
@@ -152,7 +152,7 @@ La PR #299 collega anche l’iscrizione amministrativa singola al template `com_
 
 ## Requisiti approvati per la 1.0.0 (12 novembre 2026)
 
-La registrazione dei template nella PR #288 e la coda dei due eventi core nella #291 sono **solo una parte implementata**, non l'intero sistema di notifiche. Sono approvati i requisiti MAIL-01–MAIL-10 e la sequenza IMP-09-MAIL-A/B/C/D del [piano PR](STABLE_1.0.0_PR_PLAN.md#approvazione-funzionale-12-novembre-2026--mail-templates-e-notifiche-100). Copertura stimata dopo PR #297: MAIL-01 100%; MAIL-02 aggiornata al 45%; MAIL-03/04 0%; MAIL-05 45%; MAIL-06/07/08 0%; MAIL-09 70%; MAIL-10 25%. Media area aggiornata a 28,5%. Il collegamento della conferma per assegnazione amministrativa è candidato 0.56.4-dev e non è conteggiato prima del merge. Le stime misurano l'implementazione, non l'accettazione Joomla.
+La registrazione dei template nella PR #288 e la coda dei due eventi core nella #291 sono **solo una parte implementata**, non l'intero sistema di notifiche. Sono approvati i requisiti MAIL-01–MAIL-10 e la sequenza IMP-09-MAIL-A/B/C/D del [piano PR](STABLE_1.0.0_PR_PLAN_ARCHIVE.md#approvazione-funzionale-12-novembre-2026--mail-templates-e-notifiche-100). Copertura stimata dopo PR #297: MAIL-01 100%; MAIL-02 aggiornata al 45%; MAIL-03/04 0%; MAIL-05 45%; MAIL-06/07/08 0%; MAIL-09 70%; MAIL-10 25%. Media area aggiornata a 28,5%. Il collegamento della conferma per assegnazione amministrativa è candidato 0.56.4-dev e non è conteggiato prima del merge. Le stime misurano l'implementazione, non l'accettazione Joomla.
 
 - **Joomla come unica fonte per i Mail Templates:** registrazione di ID `com_jlms.*` e tag nei componenti, modifica di oggetto/corpo HTML e testo, traduzioni e invio tramite mailer Joomla; nessun editor template o trasporto SMTP proprietario.
 - **Modello B controllato:** regole di notifica attive/disattive globali, override per corso che eredita le impostazioni globali, nessun evento custom arbitrario. Il contenuto variabile delle comunicazioni operative manuali può essere composto dentro JD Learn e inserito in un Mail Template Joomla dedicato.
@@ -180,7 +180,7 @@ Alla prima emissione del documento, JD Learn aggiunge all’outbox una sola noti
 
 ## MAIL-11 — Annuncio disponibilità nuovo corso (approvato 13 novembre 2026)
 
-**Stato implementativo: completato per MAIL-11.1–11.5 nella PR #327 (main 0.56.16-dev); accettazione manuale Joomla/SMTP non eseguita.** La notifica serve a presentare un corso appena pubblicato agli utenti che ne hanno fatto richiesta; non è un invio marketing generalista né una newsletter. Il piano e i criteri MAIL-11.1–11.5 sono in [STABLE_1.0.0_PR_PLAN.md](STABLE_1.0.0_PR_PLAN.md#estensione-approvata-13-novembre-2026--mail-11-nuovo-corso-disponibile).
+**Stato implementativo: completato per MAIL-11.1–11.5 nella PR #327 (main 0.56.16-dev); accettazione manuale Joomla/SMTP non eseguita.** La notifica serve a presentare un corso appena pubblicato agli utenti che ne hanno fatto richiesta; non è un invio marketing generalista né una newsletter. Il piano e i criteri MAIL-11.1–11.5 sono in [STABLE_1.0.0_PR_PLAN.md](STABLE_1.0.0_PR_PLAN_ARCHIVE.md#estensione-approvata-13-novembre-2026--mail-11-nuovo-corso-disponibile).
 
 ### Template nativo Joomla
 
@@ -223,7 +223,7 @@ La PR [#315](https://github.com/jeckodevelopment/jd_learn/pull/315), integrata i
 
 La PR #317 integrata aggiunge una preferenza facoltativa nell’Area personale, non preselezionata e separata dalle notifiche operative. La richiesta resta `pending` finché l’utente apre il collegamento di conferma ricevuto all’indirizzo Joomla; il token casuale è conservato solo come SHA-256, è monouso e scade dopo 24 ore. Alla conferma sono registrati stato, timestamp, origine e versione dell’informativa. Lo stato `confirmed` è l’unico autorizzabile a ricevere annunci; l’utente può revocare dal proprio account. Le PR #319 e #323 collegano rispettivamente iscrizione al corso e registrazione Joomla; le PR #321, #325 e #327 completano revoca via link, anteprima e gestione delle campagne. Il plugin Privacy esporta e rimuove i dati di consenso; il token non è esportato.
 
-La candidata registra inoltre `com_jlms.course.consent` in Joomla Mail Templates, senza sovrascrivere personalizzazioni. La campagna richiede conferma esplicita e usa outbox/Scheduler, con rivalidazione del consenso e della visibilità prima dell'invio. Prove Joomla e SMTP ancora pendenti: seguire [QA_TESTBOOK.md](QA_TESTBOOK.md#imp-09-mail-d--mail-112113-consenso-e-double-opt-in).
+La candidata registra inoltre `com_jlms.course.consent` in Joomla Mail Templates, senza sovrascrivere personalizzazioni. La campagna richiede conferma esplicita e usa outbox/Scheduler, con rivalidazione del consenso e della visibilità prima dell'invio. Prove Joomla e SMTP ancora pendenti: seguire [QA_TESTBOOK.md](QA_TESTBOOK.md#imp-09-mail-d--mail-112113-consenso-e-double-opt-in-pr-317-05611-dev).
 
 
 ### Stato riconciliato MAIL-11 (main 0.56.16-dev)

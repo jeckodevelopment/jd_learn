@@ -1,6 +1,6 @@
 **LES-02/03/04:** la policy dei link ispeziona ogni parametro, anche oltre i limiti di parsing PHP, e gli attributi href dei contenuti filtrati. Gli upload oltre limite o con storage non disponibile devono fallire senza sostituire la sorgente corrente. Nessuna capacità illimitata di transcodifica, storage o CDN è inclusa o attestata dai test automatici.
 
-# Video HTML5 locali — incremento 0.8
+# Video HTML5 locali
 
 Il caricamento/sostituzione dell'MP4 mantiene trascrizione, soglia per lezione, alternativa e locandina locale già configurate. La locandina è un'immagine privata dei materiali della stessa lezione, servita mediante il controller inline protetto; viene usata anche dal player HTML5 nativo.
 
@@ -10,11 +10,11 @@ Il provider `plg_jlmsvideo_html5` è incluso nel pacchetto base. Supporta MP4/H.
 
 1. Installare il pacchetto completo; abilitare il plugin HTML5 nel gestore Joomla e attivare `playback_enabled`.
 2. Lasciare vuoto `video_storage_root` per usare lo storage gestito cifrato in `media/com_jlms/private/videos`. In alternativa configurare una directory assoluta esterna alle radici pubbliche. Il cambio di percorso non sposta i file esistenti.
-3. Il percorso `video_ffprobe_path` è facoltativo. Quando ffprobe è eseguibile e proc_open è disponibile, viene usato per la verifica avanzata dei nuovi file. In caso contrario il lettore PHP ricava la durata dai metadati MP4. Vedere [requisiti](../../docs/LOCAL_VIDEO_REQUIREMENTS_1.0.0.md) nel repository.
+3. Il percorso `video_ffprobe_path` è facoltativo. Quando ffprobe è eseguibile e proc_open è disponibile, viene usato per la verifica avanzata dei nuovi file. In caso contrario il lettore PHP ricava la durata dai metadati MP4. Vedere [requisiti](https://github.com/jeckodevelopment/jd_learn/blob/main/docs/LOCAL_VIDEO_REQUIREMENTS_1.0.0.md) nel repository.
 4. Configurare `video_max_mib` (1–250MiB), comunque ridotto dai limiti PHP `upload_max_filesize` e `post_max_size`, con margine per il multipart. Questo limite è distinto dai20MiB degli allegati. Se il corpo multipart supera `post_max_size`, la richiesta MP4 viene rifiutata con HTTP 413 e il messaggio del limite effettivo; la sorgente già salvata resta invariata.
 5. Abilitare la consegna `php_bounded` nelle opzioni del componente. Il server trasmette il file con PHP a blocchi e supporta Apache/LiteSpeed senza location, moduli o regole web server aggiuntive. Il default resta `disabled`; nessun URL pubblico del file.
 
-Le opzioni autorevoli di storage/consegna/upload sono quelle del componente. I campi storici del manifest plugin (`storage_profile_id`, `delivery_mode`, `video_upload_max_bytes`, `preload`, ecc.) non attivano profili alternativi in questo incremento; il player usa `preload=metadata`. La gestione di più profili è da completare. Il primo percorso di verifica/consegna è Linux; altri sistemi operativi non sono stati collaudati.
+Le opzioni autorevoli di storage/consegna/upload sono quelle del componente. I campi storici del manifest plugin (`storage_profile_id`, `delivery_mode`, `video_upload_max_bytes`, `preload`, ecc.) non attivano profili alternativi nel flusso attuale; il player usa `preload=metadata`. La gestione di più profili è da completare. Il percorso di riproduzione HTML5 è stato verificato su Unix e hosting Joomla ordinario; per Windows è verificata la consegna protetta dei materiali, senza dedurre da quella prova il playback MP4. Vedi il [riscontro del 21 dicembre](https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-21_LES03_WINDOWS_UNIX_STORAGE.md).
 
 ## Upload e versioni
 
@@ -55,6 +55,9 @@ La pipeline usa MP4 generati localmente, ffprobe reale, login/upload/range HTTP,
 
 Fonti primarie: [ffprobe](https://ffmpeg.org/ffprobe-all.html), [protocolli FFmpeg](https://ffmpeg.org/ffmpeg-protocols.html).
 
+## ACC-01 — sottotitoli locali e verifica dell’accessibilità
+
+Per una lezione video HTML5 l’autore può incollare una traccia WebVTT in testo semplice e indicarne la lingua. È ammessa una traccia locale, fino a 128 KiB e 2.000 cue; niente stili, markup, URL di file esterni o posizionamento arbitrario. Intestazione `WEBVTT`, riga vuota e intervalli `00:00:01.000 --> 00:00:03.000` separati da righe vuote; testo e tempi validati lato server, compresa la durata quando nota. Il contenuto resta nei parametri della versione della lezione. Dopo la sostituzione di un MP4, la traccia viene conservata ma non consegnata finché l’autore non la verifica e salva di nuovo. La checklist segnala l’assenza o l’invalidità, senza confondere trascrizione e sottotitoli né bloccare indiscriminatamente video privi di audio. Il descriptor autorizzato dell’aula o dell’anteprima contiene solo cue e lingua della lezione; il browser crea una TextTrack nativa mediante VTTCue, senza esporre un URL VTT pubblico. Il selettore esistente consente attivazione e disattivazione; i provider remoti continuano a gestire le proprie tracce. Le trascrizioni editoriali audio/video sono indipendenti. Nessuna generazione automatica, conformità WCAG certificata o garanzia di qualità dei contenuti caricati.
 
 ### Preview editoriale read-only
 
