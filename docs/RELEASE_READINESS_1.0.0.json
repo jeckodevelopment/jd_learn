@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "reviewed_on": "2026-12-26",
+  "plan_review": {
+    "state": "reconciled",
+    "development_percent": 100,
+    "accepted_requirements": 234,
+    "total_requirements": 234,
+    "evidence": "docs/STABLE_1.0.0_PR_PLAN.md"
+  },
+  "installation": {
+    "state": "candidate_verified",
+    "evidence_case": "QA-20261226-REL01-CUMULATIVE-CANDIDATE-ACCEPTANCE-FULL",
+    "note": "Installazione e upgrade su tst verificati; dati preservati. Restore di laboratorio verificato; ripristino del target specifico separato (#1575)."
+  },
+  "security": {
+    "state": "internal_product_accepted_release_review_pending",
+    "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md",
+    "note": "Sicurezza, privacy e accessibilità accettate nel perimetro prodotto. Validazione interna 1.0.0 formalizzata; riesame della candidata finale, finding di deployment e GO separati."
+  },
+  "publication": {
+    "state": "not_authorized",
+    "evidence": "docs/SEC_P5_RELEASE_DECISION_1.0.0.md",
+    "note": "La candidata accettata non è un'autorizzazione alla pubblicazione."
+  }
+}
