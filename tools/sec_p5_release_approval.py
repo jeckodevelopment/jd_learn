@@ -25,6 +25,7 @@ REQUIRED_CHECKS = frozenset({
     "incident_response_and_rollback",
 })
 INTERNAL_CHECKS = (REQUIRED_CHECKS - {"sec_p5_independent_assessment_and_retest"}) | {"sec_p5_internal_assessment_and_retest"}
+PRODUCT_CHECKS = (INTERNAL_CHECKS - {"host_joomla_php_patches"}) | {"supported_stack_security_advisories"}
 
 
 def require(condition, message):
@@ -64,13 +65,20 @@ def required_blocker_ids():
     return set(blockers)
 
 
-def validate_security_review(review, approved_on, candidate_digest):
+def validate_security_review(review, approved_on, candidate_digest, product_scope=False):
     """Check dispositions; authenticate neither the reviewer nor the underlying evidence."""
     require(isinstance(review, dict) and review.get("candidate_evidence_sha256") == candidate_digest,
             "Missing security review for the exact candidate")
     require(text_field(review.get("reviewed_by"), 1), "Missing security reviewer")
     require(reviewed_date(review.get("reviewed_on")) <= approved_on, "Review postdates approval")
     require(text_field(review.get("scan_report")), "Missing scan or advisory report")
+    if product_scope:
+        require(review.get("platform_scope") == "supported_reference_stack", "Missing product platform scope")
+        deployment = review.get("deployment_operations")
+        require(isinstance(deployment, dict) and deployment.get("status") == "separate_operational_review",
+                "Missing deployment responsibility record")
+        require(text_field(deployment.get("responsibility"), 20) and text_field(deployment.get("evidence")),
+                "Missing deployment maintenance evidence")
     platform = review.get("platform")
     require(isinstance(platform, dict) and set(platform) == REQUIRED_PLATFORM | OPTIONAL_PLATFORM,
             "Incomplete platform review")
@@ -80,6 +88,11 @@ def validate_security_review(review, approved_on, candidate_digest):
         status = record.get("status")
         if status == "not_applicable":
             require(layer in OPTIONAL_PLATFORM, "Required platform layer cannot be skipped")
+        elif product_scope and status == "compatibility_reviewed":
+            require(layer in {"webserver", "smtp", "video_providers"}, "Core reference version cannot be skipped")
+            require(text_field(record.get("integration"), 4) and text_field(record.get("tested_behavior"), 20),
+                    "Missing verified integration or behavior")
+            require(text_field(record.get("version_limitations"), 20), "Missing integration version limitations")
         else:
             require(status == "reviewed" and text_field(record.get("version"), 1), "Missing reviewed version")
 
@@ -113,7 +126,7 @@ def validate_security_review(review, approved_on, candidate_digest):
 
 def validate(approval, candidate, candidate_digest):
     require(isinstance(approval, dict) and isinstance(candidate, dict), "Invalid record")
-    require(type(approval.get("schema")) is int and approval["schema"] in (2, 3), "Unknown approval schema")
+    require(type(approval.get("schema")) is int and approval["schema"] in (2, 3, 4), "Unknown approval schema")
     require(candidate.get("schema_version") == 2 and candidate.get("status") == "candidate_not_approved",
             "Invalid candidate evidence")
     require(candidate.get("manual_joomla_acceptance") == "not_asserted", "Invalid candidate status")
@@ -141,11 +154,11 @@ def validate(approval, candidate, candidate_digest):
     require(approval.get("open_release_blockers") == [], "Unresolved release blockers")
     checks = approval.get("checks")
     required_checks = REQUIRED_CHECKS
-    if approval["schema"] == 3:
+    if approval["schema"] in (3, 4):
         require(candidate["version"] == "1.0.0" and INTERNAL_POLICY.is_file(), "Internal assessment policy unavailable")
         require(approval.get("assessment_mode") == "internal_automated_human_review", "Missing explicit internal assessment scope")
         require(text_field(approval.get("assessment_limitations"), 20), "Missing assessment limitations")
-        required_checks = INTERNAL_CHECKS
+        required_checks = PRODUCT_CHECKS if approval["schema"] == 4 else INTERNAL_CHECKS
     else:
         require(approval.get("assessment_mode", "independent") == "independent", "Invalid independent assessment scope")
     require(isinstance(checks, dict) and set(checks) == required_checks, "Incomplete release check inventory")
@@ -153,7 +166,8 @@ def validate(approval, candidate, candidate_digest):
         require(isinstance(check, dict) and check.get("status") == "passed", "Release check not passed")
         evidence = check.get("evidence")
         require(isinstance(evidence, str) and 8 <= len(evidence.strip()) <= 2000, "Missing evidence reference")
-    validate_security_review(approval.get("security_review"), approved_date, candidate_digest)
+    validate_security_review(approval.get("security_review"), approved_date, candidate_digest,
+                             product_scope=approval["schema"] == 4)
     return True
 
 
