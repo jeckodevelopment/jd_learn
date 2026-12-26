@@ -1,5 +1,9 @@
 # JD Learn — Procedura di rilascio e Update Server Joomla
 
+## Nuova procedura di distribuzione dopo 1.0.0 (26 dicembre 2026)
+
+Le sezioni sulla pubblicazione FTPS sottostanti descrivono il percorso storico della 1.0.0, non quello dei prossimi rilasci. Il workflow protetto mantiene controllo SEC-P5, DOC-08 quando applicabile, integrità della candidata e protezioni GitHub; pubblica ora anche `jdlearn.xml` come asset immutabile della release stabile e ne verifica i byte pubblici insieme allo ZIP, changelog e documentazione. Nessuna credenziale FTP/FTPS viene utilizzata nel job di pubblicazione. Il repository pubblico [jeckodevelopment/updates](https://github.com/jeckodevelopment/updates) sincronizza periodicamente soltanto i feed di release stabili verificate. Il primo feed 1.0.0 è una copia esatta dell'XML originario, verificata tramite SHA-256; tag e ZIP di 1.0.0 sono immutati. Prima di attivare il nuovo flusso per un rilascio futuro, verificare HTTPS, disponibilità del mirror, mantenimento dell'URL legacy e aggiornamento nativo Joomla. La pubblicazione del release asset e la sincronizzazione Pages sono due eventi distinti: controllare il feed pubblico dopo il deploy Pages; non ripubblicare il tag per forzarlo. Il manifest mantiene temporaneamente l'URL legacy per compatibilità; il redirect verso il server centralizzato deve essere verificato prima di usare la procedura nuova.
+
 Stato: **workflow predisposto, NON autorizzato a pubblicare 1.0.0 fino al gate IMP-10**. Requisiti: CORE-22, JOO-01/03, SECDEV-08, REL-01–03, PBASE-04; US-01–US-07 descritti in [JOOMLA_UPDATE_SERVER_1.0.md](JOOMLA_UPDATE_SERVER_1.0.md).
 
 
