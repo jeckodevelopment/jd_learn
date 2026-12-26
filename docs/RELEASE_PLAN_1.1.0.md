@@ -80,3 +80,9 @@ Questi scenari sintetizzano il piano; il collaudo effettivo mantiene i singoli c
 - Indicatori 1.1 separati per sviluppo e accettazione Joomla, per macroarea e requisito. La dashboard storico-release 1.0.0 resta al 100% nel suo perimetro; i precedenti verbali valgono come evidenza baseline, non come prova di nuove funzionalità.
 - Ogni incremento attraverso GitHub: PR in bozza, collegamento ai requisiti 1.1 e prova di comportamento concreta, CI secondo [politica](CI_POLICY.md), collaudo su vera istanza Joomla di test con dati dedicati, guide IT/EN e pacchetto verificato quando cambia il runtime. Non ripetere campagne generali della 1.0.0 senza un motivo concreto e non confondere verifiche infrastrutturali con accettazione del componente.
 - La pubblicazione stabile della 1.1.0 richiederà uno specifico GO; fino a quel momento la 1.0.0 è il rilascio stabile. Niente versioni o feed modificati con la presente proposta.
+
+## 7. Allegati operativi e avvio della release
+
+Il piano è corredato dalla [matrice 1.1.0](REQUIREMENTS_STATUS_1.1.0.csv) (71 righe proposte, da riconciliare prima di attribuire avanzamento), dal [piano PR](RELEASE_PR_PLAN_1.1.0.md) (21 incrementi Credentials invariati + 19 unità proposte) e dalla [strategia dei rami e controlli qualità](RELEASE_ENGINEERING_1.1.0.md). La [milestone GitHub 1.1.0](https://github.com/jeckodevelopment/jd_learn/milestone/7) e i rami release/1.0.x, develop/1.1.x sono già creati sul tag stabile. Gli adeguamenti di SET-01–03 sono la condizione per avviare lo sviluppo 1.1, non ancora risultati di collaudo.
+
+La 1.0.x mantiene tutti i controlli di qualità e la matrice storica. La separazione è additiva: le nuove funzioni incrementano il valore di JD Learn per segreterie, docenti e discenti senza complicare il percorso ordinario. La release 1.1 non è un obbligo di completare tutte le evoluzioni storiche: conta il perimetro di valore approvato. Le funzionalità P1 restano separate dal gate P0.
