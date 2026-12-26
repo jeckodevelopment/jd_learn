@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 234,
       "requirements_not_run": 0,
-      "requirements_partial": 3,
-      "requirements_passed": 231,
+      "requirements_partial": 1,
+      "requirements_passed": 233,
       "requirements_failed": 0,
       "coverage_percent": 100,
-      "fully_accepted_percent": 98.72
+      "fully_accepted_percent": 99.57
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -4140,6 +4140,41 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51817882327/artifacts/17859824279",
         "commit": "9b110627c8f9c378e40008ba03234b415054e7be",
         "sha256": "7dbf1d3576fef45d98d31a6c4b8591892761bef2bb5d5c64b9fdb3ac33abd557"
+      }
+    },
+    "DOC-03": {
+      "report": "docs/acceptance/DOC03_DOC08_INTERNAL_ACCEPTANCE_2026-12-26.md",
+      "evidence_case": "QA-20261226-DOC03-INTERNAL-DOCUMENTATION-ACCEPTANCE-FULL",
+      "tested_at": "2026-12-26",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04"
+      ],
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51687805385/artifacts/17810093071",
+        "commit": "7e111154402639f731c936fd62b658007bb8a807",
+        "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
+      }
+    },
+    "DOC-08": {
+      "report": "docs/acceptance/DOC03_DOC08_INTERNAL_ACCEPTANCE_2026-12-26.md",
+      "evidence_case": "QA-20261226-DOC08-INTERNAL-DOCUMENTATION-ACCEPTANCE-FULL",
+      "tested_at": "2026-12-26",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03"
+      ],
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51687805385/artifacts/17810093071",
+        "commit": "7e111154402639f731c936fd62b658007bb8a807",
+        "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
       }
     }
   },
