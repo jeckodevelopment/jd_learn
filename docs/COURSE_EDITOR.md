@@ -16,9 +16,9 @@ In **Programma → Regole didattiche**, il corso può abilitare le anteprime pub
 
 La scheda pubblica mostra un link alle sole lezioni Testo selezionate della versione attiva. La vista è read-only, non crea iscrizioni, progressi o tentativi e non rende pubblici gli allegati della lezione. L’endpoint rivalida corso pubblico, versione corrente, selezione e disponibilità della lezione a ogni richiesta. Le anteprime sono noindex. La procedura di verifica è nel [testbook](QA_TESTBOOK.md#imp-02--anteprime-pubbliche-esplicite-delle-lezioni-di-testo-edge-02--isc-04).
 
-## Editor corso essenziale (0.41.4-dev)
+## Schede dell'editor corso
 
-L’editor raggruppa le attività in cinque schede: **Corso** (testi, immagine, docenti e metadati essenziali), **Programma** (struttura e regole didattiche supportate), **Accesso e pubblicazione** (categoria, lingua, livelli, iscrizione e calendario), **Campi personalizzati** quando disponibili, e **Opzioni** (SEO, associazioni e permessi). Le regole si aprono dal contesto del programma. La riorganizzazione riguarda la navigazione del form; non cambia i dati salvati, le versioni didattiche o i permessi.
+Nell'editor corrente le schede di base sono sei: **Corso** (testi, immagine, docenti e metadati), **Programma didattico** (struttura e regole didattiche), **Accesso e pubblicazione** (categoria, lingua, livelli, iscrizione e calendario), **Attestati** (impostazione per il corso), **Notifiche email** (preferenze del corso) e **Opzioni** (impostazioni e permessi). **Campi personalizzati** compare quando sono disponibili campi Joomla configurati per il corso. Le regole si aprono dal contesto del programma. Questa organizzazione non cambia i dati salvati, le versioni didattiche o i permessi.
 
 
 ## Modificare i dati del corso

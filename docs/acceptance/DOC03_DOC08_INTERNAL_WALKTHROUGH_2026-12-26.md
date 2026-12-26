@@ -34,4 +34,16 @@ I due manuali di amministrazione del kit sono byte per byte identici ai manuali 
  
 Riusare [indice 27 flussi funzionali](DOC08_FUNCTIONAL_EVIDENCE_RECONCILIATION_2026-12-25.md), [riesame del 25/12](../QA_EVIDENCE_2026-12-25_DOC03_DOC08_GUIDE_REVIEW.md), i verbali DOC-05, DOC-06, DOC-09 e ACC-01 già disponibili. Per ogni flusso distinguere prova funzionale, confronto guida/interfaccia e comprensibilità; non duplicare scenari tecnici. Il riesame di oggi aggiunge riscontri dal vero per catalogo, iscrizioni, progresso/attestato, editor corso, programma, pubblicazione, roster e catalogo. Non equiparare le prove storiche a una verifica di ogni guida corrente.
 
+
+## Secondo passaggio: manuale docente e guide amministrative
+
+Senza ripetere alcun caso funzionale, confronto delle schermate già aperte nella sessione e dei file di lingua, del layout del componente .87 e dei verbali storici:
+
+- Docente IT/EN: precisati i comandi **Add module / Aggiungi modulo**, **Add lesson / Aggiungi lezione**, **Preliminary checks / Controllo preliminare**, **Approve and publish / Approva e pubblica**, **Execute transition / Esegui transizione**, nonché i comandi di aggiornamento e il percorso al profilo con menu personalizzato. Non si presume che un docente abbia i permessi di pubblicazione.
+- Editor corso: la guida descriveva cinque schede e ometteva Attestati e Notifiche email. Le sei schede di base sono osservate su tst; la settima, Campi personalizzati, è condizionale come conferma il layout del componente. Allineati la guida sorgente e la copia amministrativa distribuita.
+- Registro iscritti: la richiesta pendente è separata dal totale iscrizioni, come osservato sul corso B (#13: una richiesta pendente e zero iscrizioni). Descritto il comportamento e aggiunto lo stato Migrated nell'elenco degli stati documentati. Allineate le due copie della guida.
+- Dashboard: il punto 9 contraddiceva il paragrafo precedente affermando che il filtro permessi del menu non fosse implementato. Rimossa la contraddizione, richiamato il comportamento già documentato e corretto il numero duplicato; nessun nuovo test ACL.
+
+Questi sono interventi correttivi sui documenti, non sull'applicativo. Per la copertura DOC-08 non si attribuiscono nuovi esiti funzionali né una nuova sessione indipendente.
+
 **Limiti:** verifica documentale interna S1/S2 positiva con correzioni puntuali; D1/D2/V1, copertura bilingue reale, confronto guide approfondite/29 schermate e revisione finale DOC-08 non interamente attestati. Nessuna promozione a passed, nessun cambio dei criteri, della matrice o del gate di rilascio. REL-01 resta escluso. Non attestata indipendenza.
