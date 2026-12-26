@@ -17,5 +17,5 @@
   <file type="plugin" id="jdlearnconsent" group="user">plg_user_jdlearnconsent.zip</file>
   <file type="plugin" id="jdlearn" group="actionlog">plg_actionlog_jdlearn.zip</file>
  </files>
- <updateservers><server type="extension" priority="1" name="JD Learn Updates">https://www.jeckodevelopment.com/updates/jdlearn.xml</server></updateservers>
+ <updateservers><server type="extension" priority="1" name="JD Learn Updates">https://updates.jeckodevelopment.com/jdlearn.xml</server></updateservers>
 </extension>
