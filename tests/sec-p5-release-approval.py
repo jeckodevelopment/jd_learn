@@ -273,7 +273,7 @@ publish = workflow.split("  publish:", 1)[1]
 verify = publish.index("--output dist/RELEASE_CANDIDATE_EVIDENCE.json --verify")
 gate = publish.index("python3 tools/sec_p5_release_approval.py --candidate dist/RELEASE_CANDIDATE_EVIDENCE.json")
 release = publish.index("gh release create")
-public_verify = publish.index("Verify public ZIP, changelog, documentation and update feed")
+public_verify = publish.index("Verify public ZIP, changelog and documentation before promoting update feed")
 assert verify < gate < release < public_verify
 assert "dist/jdlearn.xml" in publish[release:public_verify]
 assert "public update feed differs from candidate" in publish[public_verify:]
