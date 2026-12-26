@@ -80,6 +80,88 @@ except ValueError:
     pass
 else:
     raise AssertionError("Internal review policy accepted for another release")
+# A product-distribution review still requires security evidence for the
+# candidate and all findings. A third-party server's patch inventory is not
+# substituted for reference-stack compatibility.
+product = deepcopy(internal)
+product["schema"] = 4
+product["checks"]["supported_stack_security_advisories"] = product["checks"].pop("host_joomla_php_patches")
+product_review = product["security_review"]
+product_review["platform_scope"] = "supported_reference_stack"
+product_review["deployment_operations"] = {
+    "status": "separate_operational_review",
+    "responsibility": "Synthetic hosting operator maintains own supported platform.",
+    "evidence": "fixture-only evidence: operational checklist",
+}
+web = product_review["platform"]["webserver"]
+web.pop("version")
+web.update(status="compatibility_reviewed", integration="Fixture native PHP interface",
+           tested_behavior="Synthetic compatibility behavior only.",
+           version_limitations="Synthetic server patch inventory is not asserted.")
+assert validate(product, candidate, digest)
+for change in (
+    {"platform_scope": ""},
+    {"deployment_operations": {}},
+    {"platform": {}},
+    {"findings": []},
+):
+    bad = deepcopy(product)
+    bad["security_review"].update(change)
+    try:
+        validate(bad, candidate, digest)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Incomplete product distribution review accepted")
+for field in ("integration", "tested_behavior", "version_limitations"):
+    bad = deepcopy(product)
+    bad["security_review"]["platform"]["webserver"][field] = ""
+    try:
+        validate(bad, candidate, digest)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Missing webserver compatibility evidence accepted")
+for check in module["PRODUCT_CHECKS"]:
+    bad = deepcopy(product)
+    del bad["checks"][check]
+    try:
+        validate(bad, candidate, digest)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Missing product release check accepted")
+for change in ({"open_critical_high": 1}, {"decision": "no-go"},
+               {"candidate_evidence_sha256": "0" * 64}, {"assessment_limitations": ""}):
+    try:
+        validate({**product, **change}, candidate, digest)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Invalid product approval accepted")
+try:
+    validate({**product, "version": "1.0.1"}, {**candidate, "version": "1.0.1"}, digest)
+except ValueError:
+    pass
+else:
+    raise AssertionError("Product internal review policy accepted for another release")
+bad = deepcopy(product)
+bad["security_review"]["platform"]["php"] = deepcopy(web)
+try:
+    validate(bad, candidate, digest)
+except ValueError:
+    pass
+else:
+    raise AssertionError("Skipped core reference runtime version")
+bad = deepcopy(product)
+bad["security_review"]["findings"][0]["disposition"] = "open"
+try:
+    validate(bad, candidate, digest)
+except ValueError:
+    pass
+else:
+    raise AssertionError("Unresolved known blocker accepted in product scope")
+
 for change in (
     {"schema": 1}, {"security_review": {}}, {"decision": "no-go"}, {"candidate_evidence_sha256": "0" * 64},
     {"source_commit": "c" * 40}, {"package_sha256": "d" * 64},
