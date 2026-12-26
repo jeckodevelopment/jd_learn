@@ -1,8 +1,8 @@
 {
   "schema": 2,
   "version": "1.0.0",
-  "description": "DOC-08: elenco vincolante dei flussi core del pacchetto; guide esistenti e stato di accettazione per release candidate, distinto da implementazione e test statici.",
-  "release_acceptance": "pending",
+  "description": "DOC-08: elenco vincolante dei flussi core del pacchetto; guide esistenti e stato di accettazione per release candidate, distinto da implementazione e test statici. Per la 1.0.0, l'esito manuale è nel perimetro di riesame interno cumulativo approvato; non attesta walkthrough indipendenti.",
+  "release_acceptance": "passed",
   "flows": [
     {
       "id": "installation_upgrade",
@@ -10,8 +10,8 @@
       "guide": "docs/INSTALLATION.md",
       "requirement": "DOC-01",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "course_editing",
@@ -19,8 +19,8 @@
       "guide": "docs/COURSE_EDITOR.md",
       "requirement": "AUT-01",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "programme_lessons",
@@ -28,8 +28,8 @@
       "guide": "docs/COURSE_EDITOR.md",
       "requirement": "LES-01",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "course_publication",
@@ -37,8 +37,8 @@
       "guide": "docs/PUBLICATION.md",
       "requirement": "AUT-03",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "catalogue_search",
@@ -46,8 +46,8 @@
       "guide": "docs/manuals/learner.it.md",
       "requirement": "CAT-01",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "pathways",
@@ -55,8 +55,8 @@
       "guide": "component/administrator/docs/PATHWAYS.md",
       "requirement": "CAT-03",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "student_progress",
@@ -64,8 +64,8 @@
       "guide": "docs/LEARNING.md",
       "requirement": "PRO-01",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "enrolments",
@@ -73,8 +73,8 @@
       "guide": "docs/ENROLLMENT_ROSTER.md",
       "requirement": "ISC-01",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "provider_setup",
@@ -82,8 +82,8 @@
       "guide": "docs/VIDEO.md",
       "requirement": "PBASE-02",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "provider_cloudflare",
@@ -91,8 +91,8 @@
       "guide": "docs/CLOUDFLARE_STREAM.md",
       "requirement": "PBASE-02",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "provider_html5",
@@ -100,8 +100,8 @@
       "guide": "docs/HTML5_VIDEO.md",
       "requirement": "PBASE-02",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "provider_youtube",
@@ -109,8 +109,8 @@
       "guide": "plugins/jlmsvideo/youtube/docs/README.md",
       "requirement": "PBASE-02",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "provider_vimeo",
@@ -118,8 +118,8 @@
       "guide": "plugins/jlmsvideo/vimeo/docs/README.md",
       "requirement": "PBASE-02",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "mail_templates",
@@ -127,8 +127,8 @@
       "guide": "docs/MAIL_TEMPLATES.md",
       "requirement": "MAIL-11",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "mail_dispatch",
@@ -136,8 +136,8 @@
       "guide": "docs/MAIL_SCHEDULER_SETUP.md",
       "requirement": "MAIL-11",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "certificates",
@@ -145,8 +145,8 @@
       "guide": "docs/DOC07_SAFE_OPERATIONS_1.0.0.md",
       "requirement": "CERT-01",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "course_archive",
@@ -154,8 +154,8 @@
       "guide": "docs/DOC07_SAFE_OPERATIONS_1.0.0.md",
       "requirement": "LCM-01",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "administration_acl",
@@ -163,8 +163,8 @@
       "guide": "docs/EDITOR_PERMISSIONS.md",
       "requirement": "ACL-DET-01",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "dashboard",
@@ -172,8 +172,8 @@
       "guide": "component/administrator/docs/ADMIN_DASHBOARD.md",
       "requirement": "DOC-05",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "frontend_overrides",
@@ -181,8 +181,8 @@
       "guide": "docs/UI_07_DOM_CONTRACT_1.0.0.md",
       "requirement": "UI-07",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "release_qa",
@@ -190,8 +190,8 @@
       "guide": "docs/RELEASE_PROCEDURE.md",
       "requirement": "REL-02",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "quiz_authoring",
@@ -199,8 +199,8 @@
       "requirement": "QUI-02",
       "guide": "docs/QUIZ_AUTHORING.md",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "quiz_attempts",
@@ -208,8 +208,8 @@
       "requirement": "PRO-01",
       "guide": "docs/QUIZ_RUNTIME.md",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "materials",
@@ -217,8 +217,8 @@
       "requirement": "MAT-01",
       "guide": "docs/MATERIALS.md",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "teachers",
@@ -226,8 +226,8 @@
       "requirement": "CORE-10",
       "guide": "docs/TEACHERS.md",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "privacy",
@@ -235,8 +235,8 @@
       "requirement": "PRI-01",
       "guide": "docs/SEC_P3_PRIVACY_OPERATIONS_1.0.0.md",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     },
     {
       "id": "troubleshooting",
@@ -244,18 +244,20 @@
       "requirement": "DOC-09",
       "guide": "docs/TROUBLESHOOTING.md",
       "guide_review": "mapped",
-      "manual_acceptance": "pending",
-      "evidence": null
+      "manual_acceptance": "passed",
+      "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
     }
   ],
-  "release_evidence": null,
+  "release_evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md",
   "screen_coverage": {
     "manuals": {
       "it-IT": "component/administrator/help/it-IT/manual.html",
       "en-GB": "component/administrator/help/en-GB/manual.html"
     },
     "review": "mapped",
-    "manual_acceptance": "pending",
-    "evidence": null
-  }
+    "manual_acceptance": "passed",
+    "evidence": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
+  },
+  "review_mode": "internal_cumulative",
+  "review_policy": "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
 }

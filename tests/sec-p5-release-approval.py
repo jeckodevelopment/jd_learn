@@ -55,6 +55,31 @@ review = {
 approval["security_review"] = review
 
 assert validate(approval, candidate, digest)
+# The internal review policy is version-specific and does not waive any finding.
+internal = deepcopy(approval)
+internal.update(schema=3, assessment_mode="internal_automated_human_review",
+                assessment_limitations="Synthetic review scope only; no external assessment.")
+internal["checks"]["sec_p5_internal_assessment_and_retest"] = internal["checks"].pop("sec_p5_independent_assessment_and_retest")
+assert validate(internal, candidate, digest)
+for invalid in (
+    {**internal, "assessment_mode": "independent"},
+    {**internal, "assessment_limitations": ""},
+    {**internal, "open_critical_high": 1},
+    {**internal, "security_review": {}},
+    {**internal, "checks": approval["checks"]},
+):
+    try:
+        validate(invalid, candidate, digest)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Invalid internal approval accepted")
+try:
+    validate({**internal, "version": "1.0.1"}, {**candidate, "version": "1.0.1"}, digest)
+except ValueError:
+    pass
+else:
+    raise AssertionError("Internal review policy accepted for another release")
 for change in (
     {"schema": 1}, {"security_review": {}}, {"decision": "no-go"}, {"candidate_evidence_sha256": "0" * 64},
     {"source_commit": "c" * 40}, {"package_sha256": "d" * 64},

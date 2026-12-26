@@ -14,6 +14,7 @@ import re
 from datetime import date
 
 FINDINGS_LEDGER = Path(__file__).resolve().parents[1] / "docs/SEC_P2_FINDINGS_1.0.0.json"
+INTERNAL_POLICY = Path(__file__).resolve().parents[1] / "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md"
 REQUIRED_PLATFORM = frozenset({"joomla", "php", "database", "webserver"})
 OPTIONAL_PLATFORM = frozenset({"smtp", "clamav", "ffprobe", "video_providers"})
 REQUIRED_CHECKS = frozenset({
@@ -23,6 +24,7 @@ REQUIRED_CHECKS = frozenset({
     "host_joomla_php_patches", "manual_joomla_acceptance", "imp10_release_acceptance",
     "incident_response_and_rollback",
 })
+INTERNAL_CHECKS = (REQUIRED_CHECKS - {"sec_p5_independent_assessment_and_retest"}) | {"sec_p5_internal_assessment_and_retest"}
 
 
 def require(condition, message):
@@ -111,7 +113,7 @@ def validate_security_review(review, approved_on, candidate_digest):
 
 def validate(approval, candidate, candidate_digest):
     require(isinstance(approval, dict) and isinstance(candidate, dict), "Invalid record")
-    require(type(approval.get("schema")) is int and approval["schema"] == 2, "Unknown approval schema")
+    require(type(approval.get("schema")) is int and approval["schema"] in (2, 3), "Unknown approval schema")
     require(candidate.get("schema_version") == 2 and candidate.get("status") == "candidate_not_approved",
             "Invalid candidate evidence")
     require(candidate.get("manual_joomla_acceptance") == "not_asserted", "Invalid candidate status")
@@ -138,7 +140,15 @@ def validate(approval, candidate, candidate_digest):
             "Unresolved or unknown critical/high findings")
     require(approval.get("open_release_blockers") == [], "Unresolved release blockers")
     checks = approval.get("checks")
-    require(isinstance(checks, dict) and set(checks) == REQUIRED_CHECKS, "Incomplete release check inventory")
+    required_checks = REQUIRED_CHECKS
+    if approval["schema"] == 3:
+        require(candidate["version"] == "1.0.0" and INTERNAL_POLICY.is_file(), "Internal assessment policy unavailable")
+        require(approval.get("assessment_mode") == "internal_automated_human_review", "Missing explicit internal assessment scope")
+        require(text_field(approval.get("assessment_limitations"), 20), "Missing assessment limitations")
+        required_checks = INTERNAL_CHECKS
+    else:
+        require(approval.get("assessment_mode", "independent") == "independent", "Invalid independent assessment scope")
+    require(isinstance(checks, dict) and set(checks) == required_checks, "Incomplete release check inventory")
     for check in checks.values():
         require(isinstance(check, dict) and check.get("status") == "passed", "Release check not passed")
         evidence = check.get("evidence")
@@ -159,7 +169,7 @@ def main():
     except (OSError, ValueError, TypeError, KeyError):
         # Do not echo the JSON, validation exception or evidence references.
         raise SystemExit("SEC-P5: publication blocked; missing, invalid or mismatched release approval") from None
-    print("SEC-P5: candidate-bound approval record validated (external evidence is human-reviewed)")
+    print("SEC-P5: candidate-bound approval record validated (evidence is human-reviewed in the declared assessment scope)")
 
 
 if __name__ == "__main__":

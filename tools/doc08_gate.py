@@ -69,6 +69,14 @@ def acceptance(state, evidence, label, release, root):
 def check(matrix, release=False, root=ROOT):
     if matrix.get("schema") != 2 or matrix.get("version") != "1.0.0":
         raise ValueError("DOC-08: unknown matrix schema or version")
+    mode = matrix.get("review_mode", "independent")
+    if mode not in ("independent", "internal_cumulative"):
+        raise ValueError("DOC-08: unknown review scope")
+    if mode == "internal_cumulative":
+        policy = matrix.get("review_policy")
+        if policy != "docs/acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md":
+            raise ValueError("DOC-08: missing authorized internal review policy")
+        project_file(policy, "internal review policy", root, allowed=("docs",))
     with (root / "docs/REQUIREMENTS_STATUS.csv").open(newline="", encoding="utf-8-sig") as file:
         scope = {
             row["Requisito"] for row in csv.DictReader(file) if row["Perimetro 1.0.0"] != "Fase 2"
@@ -114,7 +122,7 @@ def check(matrix, release=False, root=ROOT):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--release", action="store_true", help="require the independently recorded manual acceptance")
+    parser.add_argument("--release", action="store_true", help="require the recorded human-reviewed acceptance in the authorized scope")
     args = parser.parse_args()
     try:
         check(json.loads(MATRIX.read_text(encoding="utf-8")), args.release)

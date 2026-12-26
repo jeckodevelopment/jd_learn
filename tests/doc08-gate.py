@@ -26,6 +26,8 @@ def rejects(matrix, reason, **kwargs):
 gate.check(data)
 if data["release_acceptance"] != "passed":
     rejects(data, "publication blocked", release=True)
+else:
+    gate.check(data, release=True)
 
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
@@ -33,6 +35,8 @@ with tempfile.TemporaryDirectory() as tmp:
     refs = {row["guide"] for row in data["flows"]}
     refs.update(data["screen_coverage"]["manuals"].values())
     refs.add("docs/REQUIREMENTS_STATUS.csv")
+    if data.get("review_mode") == "internal_cumulative":
+        refs.add(data["review_policy"])
     refs.update(str(p.relative_to(ROOT)) for p in (ROOT / "component/administrator/src/View").glob("*/HtmlView.php"))
     for ref in refs:
         path = root / ref
@@ -48,6 +52,12 @@ with tempfile.TemporaryDirectory() as tmp:
         else:
             row.update(manual_acceptance="passed", evidence=path)
     gate.check(positive, release=True, root=root)
+    changed = copy.deepcopy(positive)
+    changed["review_mode"] = "unverified"
+    rejects(changed, "unknown review scope", release=True, root=root)
+    changed = copy.deepcopy(positive)
+    changed.update(review_mode="internal_cumulative", review_policy=None)
+    rejects(changed, "missing authorized internal review policy", release=True, root=root)
 
     for overrides, reason in (
         ({"id": "unexpected"}, "inventory"),
