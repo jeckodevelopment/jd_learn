@@ -2,9 +2,9 @@
 
 **Versione sorgente corrente:** `0.74.87-dev`. Il changelog registra le modifiche della versione; questo riepilogo non sostituisce le evidenze dell'audit funzionale.
 
-**Stato sviluppo documentato (8/12/2026):** la ricognizione copre 234 requisiti e 833 criteri della baseline 1.0.0: **770 implementati, 5 lacune accertate, 58 non verificabili e 0 da esaminare**. Il minimo di evidenze di sviluppo è **91,54%**; la percentuale funzionale globale resta non calcolabile finché persistono criteri non verificabili. L'accettazione Joomla è distinta: 10 requisiti avviati, 224 non eseguiti e nessuno completato. Lo stato aggiornato delle evidenze è in [Release Dashboard](docs/RELEASE_DASHBOARD.md), [audit](docs/FUNCTIONAL_AUDIT_CURRENT.md) e [matrice](docs/REQUIREMENTS_STATUS.csv). La versione `-dev` non è una release stabile e la distribuzione deve riferirsi all'artefatto e checksum effettivi della medesima CI.
+**Stato al 26/12/2026:** sviluppo software **100%** (811/811 criteri implementativi, nessuna lacuna o criterio software non verificato) e accettazione funzionale cumulativa su Joomla **100%** (234/234 requisiti di prodotto, 0 parziali, 0 falliti, 0 non eseguiti). La candidata 1.0.0 è stata installata e verificata su Joomla di prova; [REL-01](docs/acceptance/REL01_CUMULATIVE_ACCEPTANCE_2026-12-26.md) è accettato. La release stabile non è ancora pubblicata: 22 gate storici di accettazione/pubblicazione restano separati e pendenti. Per i dati correnti consultare [Release Dashboard](docs/RELEASE_DASHBOARD.md), [matrice](docs/REQUIREMENTS_STATUS.csv) e [dashboard pubblica](https://jeckodevelopment.com/dev/jdlearn/). Le build `-dev` non sono release stabili; verificare sempre artefatto e checksum della build effettivamente distribuita.
 
-**JD Learn** è un componente e-learning per Joomla 6 che integra corsi, lezioni, percorsi, iscrizioni e fruizione didattica nell'ecosistema nativo Joomla. È in sviluppo verso la **prima release stabile 1.0.0**: le build `-dev` sono destinate a sviluppo e collaudo, non alla produzione.
+**JD Learn** è un componente e-learning per Joomla 6 che integra corsi, lezioni, percorsi, iscrizioni e fruizione didattica nell'ecosistema nativo Joomla. La **prima release stabile 1.0.0** ha completato il collaudo funzionale di prodotto ed è in preparazione per la pubblicazione: le build `-dev` sono destinate a sviluppo e collaudo, non alla produzione.
 
 ## Funzionalità e perimetro della 1.0.0
 
@@ -19,7 +19,7 @@ L'implementazione non equivale al collaudo: la prima stabile sarà pubblicata so
 
 ## Stato dello sviluppo e ultime integrazioni
 
-Il [report dell’audit funzionale](docs/FUNCTIONAL_AUDIT_CURRENT.md) distingue criteri implementati, lacune confermate e verifiche residue. Al 22/11/2026 la baseline integrata conta 485 implementati, 15 mancanti e 257 non verificabili, con copertura implementativa minima del 61,92%. La percentuale globale rigorosa non è determinabile fino alla risoluzione delle verifiche non disponibili. Le modifiche versionate sono nel [Changelog](CHANGELOG.md); i collaudi manuali sono tracciati separatamente.
+Il [report dell’audit funzionale](docs/FUNCTIONAL_AUDIT_CURRENT.md) distingue i criteri software dai gate storici di accettazione e pubblicazione. Al 26/12/2026, l’audit storico complessivo è pari al 97,33% (811 implementati, 5 mancanti e 17 non verificabili riferiti ai gate separati); non è la percentuale di sviluppo software. I 234 requisiti di prodotto sono accettati nel perimetro concordato. La tracciabilità e i limiti delle verifiche cumulative sono nel [verbale finale REL-01](docs/acceptance/REL01_CUMULATIVE_ACCEPTANCE_2026-12-26.md); le modifiche versionate sono nel [Changelog](CHANGELOG.md).
 
 Il [contratto CFG-01–04](docs/CFG_01_04_CONFIGURATION_CONTRACT.md) descrive precedenze, storico, classificazione errori e manuali distribuiti.
 
