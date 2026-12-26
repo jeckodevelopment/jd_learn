@@ -28852,6 +28852,42 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/QA_EVIDENCE_2026-12-25_SECP5_AUTOMATED_INTERNAL_ASSESSMENT.md",
       "evidence_note": "Riesame interno esplicitamente approvato dal titolare 25/12 23:49 CET in assenza di terza parte. CI #2298 6/6 + CSV, artefatti ufficiali .87 e candidata 1.0.0 dry-run #4 SHA-256/CRC confrontati offline, 642/642 file corrispondenti, 628 identici e 14 soli campi versione; preflight Semgrep 0 finding nel set dichiarato, Ruff 0 introdotti, verifiche cumulative già registrate. Sette finding storici e due deployment aperti conservati. Non eseguito assessment indipendente, gate di pubblicazione e NO-GO storico invariati; nessun GO per candidata definitiva né modifica REL-01."
+    },
+    {
+      "id": "QA-20261226-DOC03-INTERNAL-DOCUMENTATION-ACCEPTANCE-FULL",
+      "requirement_ids": [
+        "DOC-03"
+      ],
+      "title": "DOC-03: manuali docente/discente, riesame interno approvato",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-26",
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51687805385/artifacts/17810093071",
+        "commit": "7e111154402639f731c936fd62b658007bb8a807",
+        "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/acceptance/DOC03_DOC08_INTERNAL_ACCEPTANCE_2026-12-26.md",
+      "evidence_note": "Decisione esplicita del titolare 26/12 15:19 CET: accettazione documentale interna con guide IT/EN corrette (#2300), riscontri cumulativi D1/D2 e S1/S2, nuova sessione interna S1/S2 su tst, quattro catture desktop EN Cassiopeia con descrizioni e precedenti evidenze IT/mobile/VoiceOver. Nessuna nuova prova completa su tutte le combinazioni né utente indipendente attestato; gate di pubblicazione e REL-01 invariati."
+    },
+    {
+      "id": "QA-20261226-DOC08-INTERNAL-DOCUMENTATION-ACCEPTANCE-FULL",
+      "requirement_ids": [
+        "DOC-08"
+      ],
+      "title": "DOC-08: matrice documentale, riesame interno approvato",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-26",
+      "build": {
+        "version": "0.74.87-dev",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51687805385/artifacts/17810093071",
+        "commit": "7e111154402639f731c936fd62b658007bb8a807",
+        "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/acceptance/DOC03_DOC08_INTERNAL_ACCEPTANCE_2026-12-26.md",
+      "evidence_note": "Decisione esplicita del titolare 26/12 15:19 CET. 27/27 flussi con un record funzionale integrale pregresso nel registro, 25 guide primarie riesaminate, 6 riferimenti corretti, 58/58 file contestuali e capitoli IT/EN riscontrati; #2300 7/7 verde. Quattro catture reali rappresentative e revisione del contenuto senza ripetere i test funzionali; gate CORE_FLOW_DOCUMENTATION e approvazione pre-release invariati/pending, nessun nuovo walkthrough indipendente o GO."
     }
   ]
 }
