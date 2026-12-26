@@ -1,6 +1,6 @@
 # JD Learn — Progetto dashboard multirelease (1.0.x / 1.1.x)
 
-**Stato:** specifica da approvare; implementazione prevista da SET-02 dopo SET-01, non effettuata ora.  
+**Stato:** specifica approvata; implementazione prevista da SET-02 dopo SET-01, non effettuata ora.  
 **Repository:** [jd-learn-dashboard](https://github.com/jeckodevelopment/jd-learn-dashboard) · [piano operativo](RELEASE_PR_PLAN_1.1.0.md) · [strategia release](RELEASE_ENGINEERING_1.1.0.md).
 
 ## 1. Obiettivo e invarianti
@@ -48,9 +48,9 @@ Proposta per layout dei dati generati: conservare `data/snapshot.json`, `data/re
 ## 4. Calcoli riproducibili
 
 - Per la 1.0.0 preservare il risultato storico. Le patch non cambiano retroattivamente v1.0.0 o il suo denominatore.
-- Per 1.1: 69 P0 nel piano candidato, 2 P1 separati, 41 nuove righe Credentials e 30 da riconciliare. Conteggi generati dalla matrice, non costanti cablate nella UI: modifiche ai requisiti solo se formalmente approvate. Una riga non riconciliata non è «mancante» né «implementata» automaticamente.
+- Per 1.1: 69 P0 nel piano approvato, 2 P1 separati, 41 nuove righe Credentials e 30 da riconciliare. Conteggi generati dalla matrice, non costanti cablate nella UI: modifiche ai requisiti solo se formalmente approvate. Una riga non riconciliata non è «mancante» né «implementata» automaticamente.
 - Esporre `riconciliati / in_scope`, `implementati / in_scope`, `accettati integralmente / in_scope`, parziali, non eseguiti e falliti. Mostrare i conteggi distinti e, quando denominatore definito, percentuali esplicitamente di requisito; distinguere stime o minima evidenza da progressione ufficiale. Una riga con più criteri è implementata soltanto se tutti in scope verificati. Non attribuire progresso a un PR merge documentale.
-- Per la pianificazione 1.1 in bozza mostrare requisiti proposti e stato «Non iniziato»/«Da riconciliare», senza inferire conteggi ufficiali di sviluppo. Dopo approvazione e riconciliazione usare un modello riproducibile di evidenze comparabile con 1.0, con algoritmo e pesatura documentati prima del primo runtime. Progressione di test distinto dalla percentuale di accettazioni.
+- Per la pianificazione 1.1 approvata, ma non avviata, mostrare requisiti pianificati e stato «Non iniziato»/«Da riconciliare», senza inferire conteggi ufficiali di sviluppo. Dopo approvazione e riconciliazione usare un modello riproducibile di evidenze comparabile con 1.0, con algoritmo e pesatura documentati prima del primo runtime. Progressione di test distinto dalla percentuale di accettazioni.
 - Stato unità PR esclusivamente dal piano e metadati reali. Se PR non ancora creata, pianificata; se aperta/draft, stato corrispondente; se integrata, merge verificato su ramo 1.1. Collaudi restano separati. Ordinamento di lavoro: hai requisiti e dipendenze soddisfatte? Solo allora candidare il lotto.
 - Stato informazioni infrastrutturali distinto dall'accettazione software: non introdurre blocchi dovuti unicamente a configurazioni del sito di test non inerenti ai requisiti approvati.
 

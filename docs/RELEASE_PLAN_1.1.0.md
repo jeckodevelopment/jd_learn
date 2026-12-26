@@ -1,6 +1,6 @@
 # JD Learn 1.1.0 — Piano di prodotto e sviluppo
 
-**Stato:** proposta di piano da approvare · 26 dicembre 2026  
+**Stato:** piano approvato dal titolare il 26 dicembre 2026; sviluppo non autorizzato  
 **Baseline:** [JD Learn v1.0.0](https://github.com/jeckodevelopment/jd_learn/releases/tag/v1.0.0), commit `6025a78c763ec6bde3272613c94006ef8ed9e7d6`.  
 **Obiettivo:** gestione, valutazione e riconoscimento della formazione. Rendere JD Learn più utile a chi gestisce molti discenti senza trasformarlo in un prodotto commerciale, un sistema di autenticazione alternativo o una piattaforma didattica completamente diversa.
 
@@ -11,7 +11,7 @@ La 1.0.0 è conclusa: 234/234 requisiti di prodotto accettati e pubblicazione st
 - [Specifica funzionale 1.5](specifications/Specifica_funzionale_LMS_Joomla_1.0.md), in particolare §20.
 - [Perimetro approvato 1.0.0](RELEASE_SCOPE.md) e [mappatura dei rinvii](RELEASE_SCOPE_MATRIX.md).
 - [Registro canonico](REQUIREMENTS_STATUS.csv): nel commit di baseline, 269 righe, di cui 194 1.0.0, 40 miste e 35 fase 2. Sono classificazioni di perimetro, **non** 75 funzionalità mancanti: una parte dei comportamenti è già disponibile e alcuni criteri si sovrappongono a CERT/MAIL e agli scenari core già accettati.
-- [Specifiche Credentials](specifications/JD_LEARN_CREDENTIALS_FUNCTIONAL_SPEC.md), [progettazione](specifications/JD_LEARN_CREDENTIALS_TECHNICAL_DESIGN.md), [decisioni T-008–015](CREDENTIALS_DECISIONS_T008_T015.md) e [piano CRE-01–24](CREDENTIALS_IMPLEMENTATION_PLAN.md): restano invariati. C0–C4 sono il perimetro proposto per 1.1.0, C5 rimane evolutiva.
+- [Specifiche Credentials](specifications/JD_LEARN_CREDENTIALS_FUNCTIONAL_SPEC.md), [progettazione](specifications/JD_LEARN_CREDENTIALS_TECHNICAL_DESIGN.md), [decisioni T-008–015](CREDENTIALS_DECISIONS_T008_T015.md) e [piano CRE-01–24](CREDENTIALS_IMPLEMENTATION_PLAN.md): restano invariati. C0–C4 sono il perimetro approvato per 1.1.0, C5 rimane evolutiva.
 - [Roadmap Headless](HEADLESS_API_RELEASE3_ROADMAP.md): proposta da anticipare alla pianificazione 1.2, non alla 1.1.
 - Autenticazione, MFA, SSO, utenti, gruppi e livelli di accesso restano nativi Joomla. Eventuali estensioni SSO agiscono in Joomla; JD Learn non realizza un proprio SSO. Iscrivere un discente non assegna gruppi Joomla, non vende corsi e non rinnova abbonamenti.
 
@@ -26,9 +26,9 @@ Chi utilizza JD Learn per esigenze basilari **non deve essere obbligato a conosc
 - Evitare passaggi duplicati, moduli obbligatori fittizi, wizard o conferme di routine senza una reale necessità. I controlli di integrità, riservatezza e sicurezza restano validi anche sui flussi semplici; la complessità tecnica resta nel servizio, non a carico dell'utente.
 - Per ogni evoluzione verificare entrambi i percorsi: uso ordinario con opzioni avanzate disattivate/default (nessun nuovo passaggio non necessario) e uso avanzato esplicitamente selezionato. Rilevare eventuali frizioni reali durante il collaudo, non inventare scenari normalmente irrilevanti.
 
-## 2. Perimetro proposto
+## 2. Perimetro approvato
 
-P0 = risultato necessario per il rilascio 1.1.0; P1 = utile, sviluppabile nello stesso rilascio quando esiste un delta concreto e senza ritardare il nucleo. Le priorità sono una proposta di pianificazione, non nuove specifiche approvate. Tutti gli ID sottostanti rimandano ai criteri originali da riconciliare.
+P0 = risultato necessario per il rilascio 1.1.0; P1 = utile, sviluppabile nello stesso rilascio quando esiste un delta concreto e senza ritardare il nucleo. Le priorità e il perimetro sono approvati ai fini della pianificazione; non equivalgono a implementazione o accettazione del software. Tutti gli ID sottostanti rimandano ai criteri originali da riconciliare.
 
 | Lotto | Priorità | Funzionalità concreta e risultato utente | Riferimenti preesistenti |
 |---|---|---|---|
@@ -83,7 +83,7 @@ Questi scenari sintetizzano il piano; il collaudo effettivo mantiene i singoli c
 
 ## 7. Allegati operativi e avvio della release
 
-Il piano è corredato dalla [matrice 1.1.0](REQUIREMENTS_STATUS_1.1.0.csv) (71 righe proposte, da riconciliare prima di attribuire avanzamento), dal [piano PR](RELEASE_PR_PLAN_1.1.0.md) (21 incrementi Credentials invariati + 19 unità proposte) e dalla [strategia dei rami e controlli qualità](RELEASE_ENGINEERING_1.1.0.md). La [milestone GitHub 1.1.0](https://github.com/jeckodevelopment/jd_learn/milestone/7) e i rami release/1.0.x, develop/1.1.x sono già creati sul tag stabile. Gli adeguamenti di SET-01–03 sono la condizione per avviare lo sviluppo 1.1, non ancora risultati di collaudo.
+Il piano è corredato dalla [matrice 1.1.0](REQUIREMENTS_STATUS_1.1.0.csv) (71 righe proposte, da riconciliare prima di attribuire avanzamento), dal [piano PR](RELEASE_PR_PLAN_1.1.0.md) (21 incrementi Credentials invariati + 19 unità proposte) e dalla [strategia dei rami e controlli qualità](RELEASE_ENGINEERING_1.1.0.md). La [milestone GitHub 1.1.0](https://github.com/jeckodevelopment/jd_learn/milestone/7) e i rami release/1.0.x, develop/1.1.x sono già creati sul tag stabile. Gli adeguamenti di SET-01–03 sono la condizione per avviare lo sviluppo 1.1, non ancora risultati di collaudo. Il titolare ha approvato la formalizzazione di piano, specifiche, matrice e dashboard senza autorizzare l'avvio dello sviluppo; la decisione di iniziare rimane separata.
 
 La 1.0.x mantiene tutti i controlli di qualità e la matrice storica. La separazione è additiva: le nuove funzioni incrementano il valore di JD Learn per segreterie, docenti e discenti senza complicare il percorso ordinario. La release 1.1 non è un obbligo di completare tutte le evoluzioni storiche: conta il perimetro di valore approvato. Le funzionalità P1 restano separate dal gate P0.
 

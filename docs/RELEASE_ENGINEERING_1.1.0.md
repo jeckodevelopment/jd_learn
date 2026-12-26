@@ -1,6 +1,6 @@
 # JD Learn 1.1.0 — Strategia dei rami e continuità dei controlli
 
-**Stato:** piano operativo e rilievi sul codice di baseline, 26 dicembre 2026. Non sono ancora implementati o verificati gli adeguamenti descritti in SET-01–03.  
+**Stato:** piano operativo approvato il 26 dicembre 2026. Nessuno sviluppo funzionale autorizzato; solo adeguamento minimo del selettore milestone per formalizzare questa PR. I restanti adeguamenti SET-01–03 sono da realizzare.  
 **Milestone:** [1.1.0](https://github.com/jeckodevelopment/jd_learn/milestone/7).  
 **Registro previsto:** [matrice 1.1.0](REQUIREMENTS_STATUS_1.1.0.csv) · [piano PR](RELEASE_PR_PLAN_1.1.0.md).
 
@@ -57,11 +57,11 @@ File separato `REQUIREMENTS_STATUS_1.1.0.csv`: 71 righe di pianificazione (69 P0
 ## 5. Sequenza di abilitazione e gate
 
 1. PR di piano e registro sul ramo 1.1, milestone dedicata, nessuna modifica applicativa.
-2. SET-01: allineamento validatori, PR metadata, audit e CI sul ramo 1.1; dimostrare invarianti e test 1.0. Il ramo manutenzione non riceve i cambi 1.1. La PR di piano può restare in bozza sino alla risoluzione del vincolo milestone.
+2. SET-01: allineamento validatori, PR metadata, audit e CI sul ramo 1.1; dimostrare invarianti e test 1.0. Il ramo manutenzione non riceve i cambi 1.1. Il selettore milestone viene allineato esclusivamente nel ramo 1.1 per consentire la formalizzazione del piano, con verifica dei controlli storici. Ogni altro intervento SET-01 è rinviato alla decisione di avviare lo sviluppo.
 3. SET-02 (repo dashboard): pubblicare/validare selezione reale delle release e storico separato; rendere evidenti stato, criticità e blocchi di ciascuna release.
 4. SET-03: versioni e packaging; verificare percorsi candidati e pubblicazione protetta, senza cambiare feed o asset della 1.0.0.
 5. Con questi prerequisiti verdi, iniziare i lotti runtime indicati nel piano PR. Nessuna false percentuali o nuove issue dichiarate chiuse per il solo setup.
 
 ## 6. Documentazione di progetto e catalogo
 
-L'implementazione di SET-01–03 resta da autorizzare: la fase attuale è solo formale. La [specifica esecutiva](RELEASE_EXECUTIVE_SPEC_1.1.0.md), il [catalogo collaudi](RELEASE_TEST_CATALOG_1.1.0.csv), il [piano PR in JSON](RELEASE_PR_PLAN_1.1.0.json) e la [specifica della dashboard](RELEASE_DASHBOARD_DESIGN_1.1.0.md) completano il contratto del nuovo profilo. Nessuna modifica ai gate della manutenzione, al workflow, a main o ai dati pubblicati della dashboard con questa PR. Il gate della milestone verrà adeguato da SET-01 preservando integralmente il comportamento di 1.0.x.
+L'implementazione di SET-01–03 resta da autorizzare: la fase attuale è solo formale. La [specifica esecutiva](RELEASE_EXECUTIVE_SPEC_1.1.0.md), il [catalogo collaudi](RELEASE_TEST_CATALOG_1.1.0.csv), il [piano PR in JSON](RELEASE_PR_PLAN_1.1.0.json) e la [specifica della dashboard](RELEASE_DASHBOARD_DESIGN_1.1.0.md) completano il contratto del nuovo profilo. Nessuna modifica ai gate del ramo manutenzione, ai workflow, a main o ai dati pubblicati della dashboard con questa PR. Il solo gate milestone viene adeguato nel ramo 1.1 durante la formalizzazione, preservando integralmente il comportamento preesistente per main e release/1.0.x. Il resto di SET-01 rimane da realizzare.

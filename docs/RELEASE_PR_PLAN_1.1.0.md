@@ -1,8 +1,8 @@
 # JD Learn 1.1.0 — Piano di realizzazione delle PR
 
-**Stato:** proposta operativa; non attestazione di sviluppo · 26/12/2026.  
+**Stato:** piano operativo approvato; sviluppo non avviato · 26/12/2026.  
 **Milestone GitHub:** [1.1.0](https://github.com/jeckodevelopment/jd_learn/milestone/7).  
-**Fonti:** [piano prodotto](RELEASE_PLAN_1.1.0.md), [matrice 1.1](REQUIREMENTS_STATUS_1.1.0.csv), [piano Credentials approvato](CREDENTIALS_IMPLEMENTATION_PLAN.md), [assetto qualità e rami](RELEASE_ENGINEERING_1.1.0.md). I codici PR sono identificativi pianificati, non numeri GitHub. I 21 incrementi Credentials restano invariati; altre 19 unità sono ipotesi di lavoro da confermare nel primo lotto. Totale proposto: **40 unità, di cui 39 P0 e 1 P1**, non 40 PR già aperte né una scadenza. La dashboard misura i requisiti, non il numero di PR.
+**Fonti:** [piano prodotto](RELEASE_PLAN_1.1.0.md), [matrice 1.1](REQUIREMENTS_STATUS_1.1.0.csv), [piano Credentials approvato](CREDENTIALS_IMPLEMENTATION_PLAN.md), [assetto qualità e rami](RELEASE_ENGINEERING_1.1.0.md). I codici PR sono identificativi pianificati, non numeri GitHub. I 21 incrementi Credentials restano invariati; altre 19 unità pianificate, da riconciliare con la baseline nel primo lotto. Totale pianificato: **40 unità, di cui 39 P0 e 1 P1**, non 40 PR già aperte né una scadenza. La dashboard misura i requisiti, non il numero di PR.
 
 ## PR di fondazione, gestione, valutazione e qualità
 
