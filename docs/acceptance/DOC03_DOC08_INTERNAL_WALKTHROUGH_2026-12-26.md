@@ -31,7 +31,7 @@ Confronto diretto con catalogo reale, pagina corso, riscontri del partecipante e
 ## DOC-08: riuso e controllo del pacchetto
 
 I due manuali di amministrazione del kit sono byte per byte identici ai manuali del pacchetto .87. SHA-256 EN `9c0046821bb60bd08497400b649e84b50202f90a9119889b8b912ab00ab32573`, IT `792beee5da6ec49842e530496ea443a0f09dd05dfa22366f3f3013a2ea8689c6`. Ispezionati i 29 file di guida contestuale per ciascuna lingua: 58/58 hanno un collegamento univoco a manual.html#capitolo esistente (40 ID per manuale). È controllo di integrità, non prova di 58 schermate aperte oggi.
- 
+
 Riusare [indice 27 flussi funzionali](DOC08_FUNCTIONAL_EVIDENCE_RECONCILIATION_2026-12-25.md), [riesame del 25/12](../QA_EVIDENCE_2026-12-25_DOC03_DOC08_GUIDE_REVIEW.md), i verbali DOC-05, DOC-06, DOC-09 e ACC-01 già disponibili. Per ogni flusso distinguere prova funzionale, confronto guida/interfaccia e comprensibilità; non duplicare scenari tecnici. Il riesame di oggi aggiunge riscontri dal vero per catalogo, iscrizioni, progresso/attestato, editor corso, programma, pubblicazione, roster e catalogo. Non equiparare le prove storiche a una verifica di ogni guida corrente.
 
 
