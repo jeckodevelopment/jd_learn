@@ -32,6 +32,16 @@ Catture 26/12 su tst Cassiopeia, desktop, dati sintetici. Il profilo QA #1 era n
 
 Le illustrazioni SVG sono schemi, non riproduzioni della disposizione pixel per pixel; la UI reale può cambiare per template e stato. Le sezioni/etichette documentate sono riconoscibili e le catture sono accompagnate da descrizioni testuali. I riscontri mobile, tastiera, locale IT e VoiceOver sono cumulativi già registrati, non una nuova serie di catture.
 
+
+Integrità delle quattro catture JPEG originali (SHA-256):
+
+| Cattura | Dimensione | SHA-256 |
+| --- | --- | --- |
+| Catalogo | 1348×926 | `e9613cd99b2c919f4fa0a943b1055c4c7f750baa5dcd79b43aaf57fcfa6754ab` |
+| Aula | 1363×936 | `f5433f9874e94fc1dabf4a6ff28277fb4585e48401f35165242754b3e5322732` |
+| Area personale | 1348×926 | `58cbbc238e16889f503cf0ea3c49269986938c470aaf1403de27a1cf4c25d668` |
+| Docente | 1363×936 | `d8c4a9decfc17c1d0ca1b9408e81946b636de88dc44a52fb5c4d9c36f6b04a69` |
+
 ## DOC-08 (3/3 criteri, perimetro documentale interno)
 
 - **01:** 27/27 flussi collegati a 25 guide primarie non vuote; 27/27 hanno almeno un record funzionale integrale nel registro corrente. Abbiamo confrontato il contenuto documentale con le evidenze/etichette e corretto istruzioni obsolete e riferimenti, senza replicare i flussi.
