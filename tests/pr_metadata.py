@@ -55,6 +55,30 @@ class PullRequestMetadataTests(unittest.TestCase):
         errors = gate.validate(BODY, "0.9", ["P1"], {"component/site/X.php"})
         self.assertTrue(any("milestone 1.0.0" in error for error in errors))
 
+    def test_1_1_development_requires_new_milestone(self):
+        for base_ref in ("origin/develop/1.1.x", "develop/1.1.x"):
+            with self.subTest(base_ref=base_ref):
+                self.assertEqual([], gate.validate(BODY, "1.1.0", ["P1"], {"component/site/X.php"}, base_ref))
+                for wrong in ("1.0.0", None):
+                    errors = gate.validate(BODY, wrong, ["P1"], {"component/site/X.php"}, base_ref)
+                    self.assertTrue(any("milestone 1.1.0" in error for error in errors))
+
+    def test_stable_and_maintenance_milestone_is_unchanged(self):
+        for base_ref in ("origin/main", "origin/release/1.0.x"):
+            with self.subTest(base_ref=base_ref):
+                self.assertEqual([], gate.validate(BODY, "1.0.0", ["P1"], {"component/site/X.php"}, base_ref))
+                self.assertTrue(any("milestone 1.0.0" in error for error in
+                                    gate.validate(BODY, "1.1.0", ["P1"], {"component/site/X.php"}, base_ref)))
+
+    def test_1_1_preserves_other_metadata_checks(self):
+        missing = BODY.replace("## Collaudo manuale Joomla", "## Ignorato")
+        errors = gate.validate(missing, "1.1.0", [], {"docs/guide.md"}, "origin/develop/1.1.x")
+        legacy_errors = gate.validate(missing, "1.0.0", [], {"docs/guide.md"}, "origin/main")
+        self.assertEqual(legacy_errors, errors)
+        self.assertTrue(any("Collaudo manuale Joomla" in error for error in errors))
+        self.assertTrue(any("priority label" in error for error in errors))
+        self.assertTrue(any("documentation label" in error for error in errors))
+
     def test_requirement_can_be_not_applicable_for_nonfunctional_change(self):
         body = BODY.replace("CAT-01 / language_available", "N/A — sola documentazione")
         errors = gate.validate(body, "1.0.0", ["P1", "documentation"], {"docs/guide.md"})

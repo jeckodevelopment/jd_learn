@@ -1,0 +1,1185 @@
+{
+  "schema": 1,
+  "version": "1.1.0",
+  "baseline": "v1.0.0",
+  "ref": "develop/1.1.x",
+  "milestone": {
+    "id": 7,
+    "title": "1.1.0"
+  },
+  "status": "planning_approved",
+  "ordered_units": [
+    {
+      "id": "SET-01",
+      "title": "Fondamenta qualità 1.1 e matrice",
+      "deliverable": "Registro 1.1, validatori, selezione per ramo/milestone, tracciabilità e regressione della policy 1.0.",
+      "priority": "P0",
+      "deps": [],
+      "acceptance": "Nessun criterio 1.0 rimosso; gate 1.1 esige PR e criteri 1.1; fixture positive/negative e controllo compatibilità 1.0.0.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-QA-04"
+      ],
+      "scenarios": [
+        "AC-R11-QA-04"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "SET-02",
+      "title": "Dashboard multirelease",
+      "deliverable": "Dashboard: una scheda manutenzione/stabile 1.0.x, una scheda 1.1.x; fonti e SHA distinti; refresh manuale/schedulato.",
+      "priority": "P0",
+      "deps": [
+        "SET-01"
+      ],
+      "acceptance": "Dashboard mostra baseline 234/234, nuova matrice separata con non riconciliati distinti, niente percentuali ricavate da PR; verifica dati reali.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-QA-04"
+      ],
+      "scenarios": [
+        "AC-R11-QA-04"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "SET-03",
+      "title": "Packaging e rilascio multirelease",
+      "deliverable": "Profili numerici di ramo, candidate/version notes per versione, documentazione del pacchetto, verifica feed e gate produzione su main.",
+      "priority": "P0",
+      "deps": [
+        "SET-01"
+      ],
+      "acceptance": "Dry run senza pubblicazione per ramo; profilo patch indipendente, impossibile promuovere prerelease o pacchetto/versione incoerente; 1.0.0 invariata.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-QA-04"
+      ],
+      "scenarios": [
+        "AC-R11-QA-04"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-01",
+      "title": "Contratti core ed eventi",
+      "deliverable": "Contratti core ed eventi — Interfacce servizi Credentials, evento affidabile di completamento, boundary e feature flag (senza abilitare badge)",
+      "priority": "P0",
+      "deps": [
+        "SET-01",
+        "SET-02",
+        "SET-03"
+      ],
+      "acceptance": "Contract test e test regressione core senza Credentials",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "JD Learn stabilizzato; convenzioni DI/eventi",
+      "requirements": [
+        "CRE-083",
+        "CRE-100"
+      ],
+      "scenarios": [
+        "AC-CRE-001",
+        "AC-CRE-012",
+        "AC-CRE-014",
+        "AC-CRE-015",
+        "AC-CRE-017",
+        "AC-CRE-018",
+        "AC-CRE-021",
+        "AC-CRE-022"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-02",
+      "title": "PoC Open Badges 3.0 e EdDSA",
+      "deliverable": "PoC Open Badges 3.0 e EdDSA — Generare/firma/verificare credenziale JSON-LD con suite conforme candidata; tampering, document loader sicuro, chiavi e status proof test-vector",
+      "priority": "P0",
+      "deps": [
+        "CRE-01"
+      ],
+      "acceptance": "Verifica positiva con software indipendente; decision record su librerie/proof",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-01",
+      "requirements": [
+        "CRE-034",
+        "CRE-040",
+        "CRE-041"
+      ],
+      "scenarios": [
+        "AC-CRE-001",
+        "AC-CRE-003",
+        "AC-CRE-006",
+        "AC-CRE-007",
+        "AC-CRE-008",
+        "AC-CRE-009",
+        "AC-CRE-017",
+        "AC-CRE-018",
+        "AC-CRE-022",
+        "AC-CRE-023",
+        "AC-CRE-024",
+        "AC-CRE-026",
+        "AC-CRE-032",
+        "AC-CRE-036"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "ENR-01",
+      "title": "Import iscrizioni: formato e anteprima",
+      "deliverable": "CSV, limiti, colonne, simulazione per riga, duplicati e autorizzazioni.",
+      "priority": "P0",
+      "deps": [
+        "SET-01"
+      ],
+      "acceptance": "Anteprima con righe valide e scartate, zero scritture.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-ISC-01",
+        "R11-ISC-02"
+      ],
+      "scenarios": [
+        "AC-R11-ISC-01",
+        "AC-R11-ISC-02"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "ENR-02",
+      "title": "Esecuzione import e report",
+      "deliverable": "Conferma, job se necessario, esiti, retention, notifiche esplicite e idempotenza.",
+      "priority": "P0",
+      "deps": [
+        "ENR-01"
+      ],
+      "acceptance": "Import ripetuto senza nuove iscrizioni o mail duplicate.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-ISC-03",
+        "R11-ISC-04"
+      ],
+      "scenarios": [
+        "AC-R11-ISC-03",
+        "AC-R11-ISC-04"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "ENR-03",
+      "title": "Roster e azioni massive",
+      "deliverable": "Riconciliazione transizioni esistenti, selezione e azioni autorizzate con esiti per singola iscrizione.",
+      "priority": "P0",
+      "deps": [
+        "ENR-02"
+      ],
+      "acceptance": "Selezione su corso autorizzato; stati e storico corretti.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-ISC-05",
+        "R11-ISC-06"
+      ],
+      "scenarios": [
+        "AC-R11-ISC-05",
+        "AC-R11-ISC-06"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "ENR-04",
+      "title": "Edizioni formative e proroghe",
+      "deliverable": "Gestione edizioni, date e proroghe; default semplice, non modifica gruppi Joomla.",
+      "priority": "P0",
+      "deps": [
+        "ENR-03"
+      ],
+      "acceptance": "Due edizioni dello stesso corso/versione, proroga e storico verificati.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-ISC-07",
+        "R11-ISC-08"
+      ],
+      "scenarios": [
+        "AC-R11-ISC-07",
+        "AC-R11-ISC-08"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "QUI-01",
+      "title": "Riconciliazione quiz oggettivi",
+      "deliverable": "Analisi del delta e adeguamento dei soli criteri residui del motore già disponibile.",
+      "priority": "P0",
+      "deps": [
+        "SET-01"
+      ],
+      "acceptance": "Tracciabilità requisito/criterio e casi reali residui collaudati; nessun nuovo formato.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-QUI-01",
+        "R11-QUI-02"
+      ],
+      "scenarios": [
+        "AC-R11-QUI-01",
+        "AC-R11-QUI-02"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "QUI-02",
+      "title": "Rettifica e reset",
+      "deliverable": "Anteprima dell'impatto, ambito e motivazione, conferma e audit.",
+      "priority": "P0",
+      "deps": [
+        "QUI-01"
+      ],
+      "acceptance": "Rettifica autorizzata, storico e risultati non interessati invariati.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-QUI-03"
+      ],
+      "scenarios": [
+        "AC-R11-QUI-03"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "REP-01",
+      "title": "Contratti dati e dizionario KPI",
+      "deliverable": "Conteggi/coorti e denominatori documentati; date ed eventi reali, nessuna ora certificata implicita.",
+      "priority": "P0",
+      "deps": [
+        "SET-01",
+        "ENR-04"
+      ],
+      "acceptance": "Fixture di conteggi e periodi/coorti riproducibili.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-REP-01",
+        "R11-REP-06"
+      ],
+      "scenarios": [
+        "AC-R11-REP-01",
+        "AC-R11-REP-06"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "REP-02",
+      "title": "Dashboard e dettaglio operatori",
+      "deliverable": "Vista generale, filtri, report corso/discente e ambito permessi.",
+      "priority": "P0",
+      "deps": [
+        "REP-01",
+        "QUI-01"
+      ],
+      "acceptance": "Filtri combinati, dettagli coerenti con dati didattici.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-REP-02",
+        "R11-REP-03",
+        "R11-REP-04",
+        "R11-REP-06"
+      ],
+      "scenarios": [
+        "AC-R11-REP-02",
+        "AC-R11-REP-03",
+        "AC-R11-REP-04",
+        "AC-R11-REP-06"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "REP-03",
+      "title": "Export CSV report",
+      "deliverable": "Colonne/filtri, formati temporali, audit ed export protetto.",
+      "priority": "P0",
+      "deps": [
+        "REP-02"
+      ],
+      "acceptance": "Export uguale al filtro; autorizzazioni e valori CSV verificati.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-REP-05"
+      ],
+      "scenarios": [
+        "AC-R11-REP-05"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "PDF-01",
+      "title": "Verifica pubblica e QR attestati",
+      "deliverable": "Riconciliazione residui ATTx, verificatore opzionale e QR, dati minimi, protezione dei PDF.",
+      "priority": "P0",
+      "deps": [
+        "SET-01"
+      ],
+      "acceptance": "Verifica attiva/disattiva e QR con privacy; PDF precedenti intatti.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-PDF-01",
+        "R11-PDF-02"
+      ],
+      "scenarios": [
+        "AC-R11-PDF-01",
+        "AC-R11-PDF-02"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "PDF-02",
+      "title": "Revoca e sostituzione PDF",
+      "deliverable": "Registro, azioni esplicite, nuovo documento collegato e stato precedente.",
+      "priority": "P0",
+      "deps": [
+        "PDF-01"
+      ],
+      "acceptance": "Revoca e sostituzione motivate, storico preservato.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-PDF-03",
+        "R11-PDF-04",
+        "R11-QUI-05"
+      ],
+      "scenarios": [
+        "AC-R11-PDF-03",
+        "AC-R11-PDF-04",
+        "AC-R11-QUI-05"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-03",
+      "title": "Schema DB e upgrade",
+      "deliverable": "Schema DB e upgrade — Migrazioni #__jlms_credential_*; vincoli DB, audit e install/upgrade conservativi",
+      "priority": "P0",
+      "deps": [
+        "CRE-01"
+      ],
+      "acceptance": "Test su MySQL/MariaDB, upgrade senza perdita dati e isolamento",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-01",
+      "requirements": [
+        "CRE-081",
+        "CRE-082",
+        "CRE-103"
+      ],
+      "scenarios": [
+        "AC-CRE-001",
+        "AC-CRE-017",
+        "AC-CRE-018",
+        "AC-CRE-021",
+        "AC-CRE-022",
+        "AC-CRE-026",
+        "AC-CRE-036"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-04",
+      "title": "Emittenti e key management iniziale",
+      "deliverable": "Emittenti e key management iniziale — CRUD/ACL emittenti, riferimenti chiavi fuori webroot, identità pubblica stabile",
+      "priority": "P0",
+      "deps": [
+        "CRE-02",
+        "CRE-03"
+      ],
+      "acceptance": "Profilo emittente verificabile e zero segreti esposti",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-02,CRE-03",
+      "requirements": [
+        "CRE-001",
+        "CRE-002",
+        "CRE-010",
+        "CRE-011",
+        "CRE-012",
+        "CRE-040"
+      ],
+      "scenarios": [
+        "AC-CRE-001",
+        "AC-CRE-005",
+        "AC-CRE-006",
+        "AC-CRE-007",
+        "AC-CRE-008",
+        "AC-CRE-012",
+        "AC-CRE-013",
+        "AC-CRE-015",
+        "AC-CRE-016",
+        "AC-CRE-017",
+        "AC-CRE-018",
+        "AC-CRE-022",
+        "AC-CRE-024",
+        "AC-CRE-026",
+        "AC-CRE-032",
+        "AC-CRE-036"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-05",
+      "title": "Modelli e versioni",
+      "deliverable": "Modelli e versioni — CRUD Joomla, media validati, snapshot immutabili, assegnazione al corso/percorso",
+      "priority": "P0",
+      "deps": [
+        "CRE-03",
+        "CRE-04"
+      ],
+      "acceptance": "Template versionato senza alterare già emessi",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-03,CRE-04",
+      "requirements": [
+        "CRE-020",
+        "CRE-021",
+        "CRE-022"
+      ],
+      "scenarios": [
+        "AC-CRE-002",
+        "AC-CRE-003",
+        "AC-CRE-019",
+        "AC-CRE-027",
+        "AC-CRE-028",
+        "AC-CRE-031",
+        "AC-CRE-033",
+        "AC-CRE-034"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-06",
+      "title": "Motore di idoneità",
+      "deliverable": "Motore di idoneità — Interfaccia criteri, completamento corso e percorso come priorità, manuale e predisposizione regole avanzate; collegamento ai risultati consolidati",
+      "priority": "P0",
+      "deps": [
+        "CRE-01",
+        "CRE-05"
+      ],
+      "acceptance": "Prove corso/percorso e snapshot; se percorso non stabile, dipendenza da risolvere prima dell'accettazione C1",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-01,CRE-05; completamento percorsi deterministico",
+      "requirements": [
+        "CRE-022",
+        "CRE-023"
+      ],
+      "scenarios": [
+        "AC-CRE-002",
+        "AC-CRE-003",
+        "AC-CRE-019",
+        "AC-CRE-027",
+        "AC-CRE-028",
+        "AC-CRE-029",
+        "AC-CRE-031"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-07",
+      "title": "Scheduler, outbox e idempotenza",
+      "deliverable": "Scheduler, outbox e idempotenza — Job transazionali persistenti, lease/concorrenza, retry/backoff, correlazione eventi e osservabilità",
+      "priority": "P0",
+      "deps": [
+        "CRE-03",
+        "CRE-06"
+      ],
+      "acceptance": "Nessun doppione anche con due worker e crash",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-03,CRE-06",
+      "requirements": [
+        "CRE-030",
+        "CRE-032",
+        "CRE-033",
+        "CRE-102"
+      ],
+      "scenarios": [
+        "AC-CRE-003",
+        "AC-CRE-004",
+        "AC-CRE-006",
+        "AC-CRE-007",
+        "AC-CRE-008",
+        "AC-CRE-020",
+        "AC-CRE-025",
+        "AC-CRE-030",
+        "AC-CRE-031"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-08",
+      "title": "Emissione e firma produttiva",
+      "deliverable": "Emissione e firma produttiva — Orchestrazione sicura, proof, JSON-LD immutabile, download per proprietario e errori recuperabili",
+      "priority": "P0",
+      "deps": [
+        "CRE-02",
+        "CRE-04",
+        "CRE-05",
+        "CRE-07"
+      ],
+      "acceptance": "Verificatore esterno riconosce output reale da JD Learn",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-02,CRE-04,CRE-05,CRE-07",
+      "requirements": [
+        "CRE-030",
+        "CRE-034",
+        "CRE-041"
+      ],
+      "scenarios": [
+        "AC-CRE-003",
+        "AC-CRE-004",
+        "AC-CRE-006",
+        "AC-CRE-007",
+        "AC-CRE-008",
+        "AC-CRE-009",
+        "AC-CRE-020",
+        "AC-CRE-022",
+        "AC-CRE-023",
+        "AC-CRE-025",
+        "AC-CRE-030",
+        "AC-CRE-031"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-09",
+      "title": "Emissione manuale e audit",
+      "deliverable": "Emissione manuale e audit — Backend emissione autorizzata, motivazione e registri, controlli di duplicazione",
+      "priority": "P0",
+      "deps": [
+        "CRE-08"
+      ],
+      "acceptance": "Emetti e consulta audit con ruoli distinti",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-08",
+      "requirements": [
+        "CRE-001",
+        "CRE-002",
+        "CRE-031",
+        "CRE-080"
+      ],
+      "scenarios": [
+        "AC-CRE-001",
+        "AC-CRE-005",
+        "AC-CRE-006",
+        "AC-CRE-012",
+        "AC-CRE-013",
+        "AC-CRE-014",
+        "AC-CRE-015",
+        "AC-CRE-016",
+        "AC-CRE-024"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-10",
+      "title": "Rotte pubbliche e risorse emittente",
+      "deliverable": "Rotte pubbliche e risorse emittente — Routing Joomla SEF per verify, credential, issuers, status, ID opachi e stabilità link",
+      "priority": "P0",
+      "deps": [
+        "CRE-04",
+        "CRE-08"
+      ],
+      "acceptance": "Pagine navigabili in anonimo dove consentito, no enumerazione",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-04,CRE-08",
+      "requirements": [
+        "CRE-050",
+        "CRE-053",
+        "CRE-054"
+      ],
+      "scenarios": [
+        "AC-CRE-012",
+        "AC-CRE-013",
+        "AC-CRE-026",
+        "AC-CRE-035",
+        "AC-CRE-036"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-11",
+      "title": "Verificatore credenziali",
+      "deliverable": "Verificatore credenziali — Controlli schema, proof, emittente, date e stato; rappresentazione di esito non verificabile",
+      "priority": "P0",
+      "deps": [
+        "CRE-10"
+      ],
+      "acceptance": "Payload manomesso o status irraggiungibile non è mai valido",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-10",
+      "requirements": [
+        "CRE-041",
+        "CRE-052"
+      ],
+      "scenarios": [
+        "AC-CRE-003",
+        "AC-CRE-006",
+        "AC-CRE-007",
+        "AC-CRE-008",
+        "AC-CRE-009",
+        "AC-CRE-022",
+        "AC-CRE-023"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-12",
+      "title": "Revoca e status list",
+      "deliverable": "Revoca e status list — Revoca motivata con ACL/audit, status list interoperabile, versioni e cache coerente",
+      "priority": "P0",
+      "deps": [
+        "CRE-11"
+      ],
+      "acceptance": "Verificatore indipendente rileva revoca",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-11",
+      "requirements": [
+        "CRE-042",
+        "CRE-060",
+        "CRE-061",
+        "R11-QUI-05"
+      ],
+      "scenarios": [
+        "AC-CRE-006",
+        "AC-CRE-010",
+        "AC-CRE-014",
+        "AC-CRE-015",
+        "AC-CRE-024",
+        "AC-R11-QUI-05"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-13",
+      "title": "Scadenze, sostituzione e storico",
+      "deliverable": "Scadenze, sostituzione e storico — Scadenze, correzioni per nuova emissione, tracciamento vecchio/nuovo",
+      "priority": "P0",
+      "deps": [
+        "CRE-12"
+      ],
+      "acceptance": "Nessuna modifica del payload già firmato",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-12",
+      "requirements": [
+        "CRE-043",
+        "CRE-062"
+      ],
+      "scenarios": [
+        "AC-CRE-009",
+        "AC-CRE-011",
+        "AC-CRE-014",
+        "AC-CRE-015",
+        "AC-CRE-017",
+        "AC-CRE-018",
+        "AC-CRE-019",
+        "AC-CRE-026",
+        "AC-CRE-033"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-14",
+      "title": "Pubblicazione e privacy",
+      "deliverable": "Pubblicazione e privacy — Policy pubblicazione, privacy Joomla, download ACL, preview Open Graph filtrata e noindex",
+      "priority": "P0",
+      "deps": [
+        "CRE-10",
+        "CRE-11"
+      ],
+      "acceptance": "Dati personali mai pubblici per impostazione iniziale",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-10,CRE-11",
+      "requirements": [
+        "CRE-001",
+        "CRE-051",
+        "CRE-070",
+        "CRE-071",
+        "CRE-072",
+        "CRE-073"
+      ],
+      "scenarios": [
+        "AC-CRE-001",
+        "AC-CRE-005",
+        "AC-CRE-006",
+        "AC-CRE-012",
+        "AC-CRE-013",
+        "AC-CRE-015",
+        "AC-CRE-016",
+        "AC-CRE-024",
+        "AC-CRE-031",
+        "AC-CRE-035"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-15",
+      "title": "Rotazione chiavi e continuità verifica",
+      "deliverable": "Rotazione chiavi e continuità verifica — Rotazione, backup restore, chiavi storiche, prova migrazione dominio, recupero",
+      "priority": "P0",
+      "deps": [
+        "CRE-12",
+        "CRE-14"
+      ],
+      "acceptance": "Badge vecchi verificabili dopo rotazione e ripristino",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-12,CRE-14",
+      "requirements": [
+        "CRE-040",
+        "CRE-043",
+        "CRE-103"
+      ],
+      "scenarios": [
+        "AC-CRE-001",
+        "AC-CRE-006",
+        "AC-CRE-007",
+        "AC-CRE-008",
+        "AC-CRE-009",
+        "AC-CRE-011",
+        "AC-CRE-017",
+        "AC-CRE-018",
+        "AC-CRE-019",
+        "AC-CRE-021",
+        "AC-CRE-022",
+        "AC-CRE-024",
+        "AC-CRE-026",
+        "AC-CRE-032",
+        "AC-CRE-033",
+        "AC-CRE-036"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-16",
+      "title": "I miei badge",
+      "deliverable": "I miei badge — Lista/dettaglio in frontend, download credenziali e URL, filtri/stati e ACL per studente",
+      "priority": "P0",
+      "deps": [
+        "CRE-08",
+        "CRE-11",
+        "CRE-14"
+      ],
+      "acceptance": "Studente accede solo ai badge propri",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-08,CRE-11,CRE-14",
+      "requirements": [
+        "CRE-002",
+        "CRE-060",
+        "CRE-070"
+      ],
+      "scenarios": [
+        "AC-CRE-001",
+        "AC-CRE-005",
+        "AC-CRE-006",
+        "AC-CRE-010",
+        "AC-CRE-012",
+        "AC-CRE-013",
+        "AC-CRE-015",
+        "AC-CRE-016",
+        "AC-CRE-024",
+        "AC-CRE-031",
+        "AC-CRE-035"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-17",
+      "title": "LinkedIn e condivisione",
+      "deliverable": "LinkedIn e condivisione — Add to Profile con dati copiabili, Share LinkedIn, URL di verifica, OG limitato alla visibilità",
+      "priority": "P0",
+      "deps": [
+        "CRE-10",
+        "CRE-14",
+        "CRE-16"
+      ],
+      "acceptance": "Flusso LinkedIn completabile senza API riservate",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-10,CRE-14,CRE-16",
+      "requirements": [
+        "CRE-061",
+        "CRE-062",
+        "CRE-063"
+      ],
+      "scenarios": [
+        "AC-CRE-009",
+        "AC-CRE-010",
+        "AC-CRE-011",
+        "AC-CRE-014",
+        "AC-CRE-015",
+        "AC-CRE-019",
+        "AC-CRE-024"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-18",
+      "title": "Notifiche di emissione",
+      "deliverable": "Notifiche di emissione — Mail Templates Joomla, outbox, i18n e retry senza duplicazioni",
+      "priority": "P0",
+      "deps": [
+        "CRE-07",
+        "CRE-08",
+        "CRE-16"
+      ],
+      "acceptance": "Errore email non invalida credenziale",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-07,CRE-08,CRE-16",
+      "requirements": [
+        "CRE-064",
+        "CRE-102"
+      ],
+      "scenarios": [
+        "AC-CRE-004",
+        "AC-CRE-020",
+        "AC-CRE-025"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-19",
+      "title": "UX, lingue e override",
+      "deliverable": "UX, lingue e override — Revisione frontend/backend, accessibilità, IT/EN, CSS contract e override Joomla",
+      "priority": "P0",
+      "deps": [
+        "CRE-16",
+        "CRE-17",
+        "CRE-18"
+      ],
+      "acceptance": "Navigazione desktop/mobile, tastiera, lingue e permessi collaudati",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-16,CRE-17,CRE-18",
+      "requirements": [
+        "CRE-080",
+        "CRE-100"
+      ],
+      "scenarios": [
+        "AC-CRE-001",
+        "AC-CRE-005",
+        "AC-CRE-012",
+        "AC-CRE-014",
+        "AC-CRE-015",
+        "AC-CRE-021",
+        "AC-CRE-024"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "QUI-03",
+      "title": "Rivalutazioni e anomalie",
+      "deliverable": "Rivalutazione singola/massiva con report; segnalazione attestati e badge potenzialmente interessati, senza revoca automatica.",
+      "priority": "P0",
+      "deps": [
+        "QUI-02",
+        "PDF-02",
+        "CRE-12"
+      ],
+      "acceptance": "Esito corretto, anomalia registrata, credenziale invariata sino a decisione esplicita.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-QUI-04",
+        "R11-QUI-05"
+      ],
+      "scenarios": [
+        "AC-R11-QUI-04",
+        "AC-R11-QUI-05"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "REP-04",
+      "title": "Report attestati e credenziali",
+      "deliverable": "Integra stato e conteggio attestati e badge nei report, senza confondere oggetti e risultati.",
+      "priority": "P0",
+      "deps": [
+        "REP-03",
+        "PDF-02",
+        "CRE-16"
+      ],
+      "acceptance": "Report comparato alle emissioni, filtri e stato.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-REP-02",
+        "R11-REP-04"
+      ],
+      "scenarios": [
+        "AC-R11-REP-02",
+        "AC-R11-REP-04"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "NOT-01",
+      "title": "Promemoria inattività e invii mirati",
+      "deliverable": "Estendere notifiche operative tramite Scheduler/Mail Templates esistenti.",
+      "priority": "P1",
+      "deps": [
+        "ENR-04",
+        "REP-02"
+      ],
+      "acceptance": "Frequenza e destinatari configurabili; no duplicati/marketing.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-NOT-01",
+        "R11-NOT-02"
+      ],
+      "scenarios": [
+        "AC-R11-NOT-01",
+        "AC-R11-NOT-02"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-20",
+      "title": "Collaudo E2E e interoperabilità",
+      "deliverable": "Collaudo E2E e interoperabilità — Copertura condizioni negative, test matrix, concorrenza, security review, verifica di terze parti, evidenze manuali Joomla",
+      "priority": "P0",
+      "deps": [
+        "CRE-01",
+        "CRE-02",
+        "CRE-03",
+        "CRE-04",
+        "CRE-05",
+        "CRE-06",
+        "CRE-07",
+        "CRE-08",
+        "CRE-09",
+        "CRE-10",
+        "CRE-11",
+        "CRE-12",
+        "CRE-13",
+        "CRE-14",
+        "CRE-15",
+        "CRE-16",
+        "CRE-17",
+        "CRE-18",
+        "CRE-19"
+      ],
+      "acceptance": "Rapporto test firmato, nessun blocco critico/alto pertinente",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-01–19",
+      "requirements": [
+        "CRE-001",
+        "CRE-002",
+        "CRE-090",
+        "CRE-100",
+        "CRE-101",
+        "CRE-103"
+      ],
+      "scenarios": [
+        "AC-CRE-001",
+        "AC-CRE-005",
+        "AC-CRE-006",
+        "AC-CRE-012",
+        "AC-CRE-013",
+        "AC-CRE-014",
+        "AC-CRE-015",
+        "AC-CRE-016",
+        "AC-CRE-017",
+        "AC-CRE-018",
+        "AC-CRE-021",
+        "AC-CRE-022",
+        "AC-CRE-024",
+        "AC-CRE-026",
+        "AC-CRE-036"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "CRE-21",
+      "title": "Hardening, packaging e release",
+      "deliverable": "Hardening, packaging e release — Install/upgrade/disabilitazione, gestione retention e chiavi, docs runbook, pacchetto/versione, rollback, release checklist",
+      "priority": "P0",
+      "deps": [
+        "CRE-20"
+      ],
+      "acceptance": "Pacchetto completo unico, deploy/restore e accettazione Joomla",
+      "source": "docs/CREDENTIALS_IMPLEMENTATION_PLAN.md",
+      "dependency_notes": "CRE-20",
+      "requirements": [
+        "CRE-082",
+        "CRE-083",
+        "CRE-103"
+      ],
+      "scenarios": [
+        "AC-CRE-001",
+        "AC-CRE-017",
+        "AC-CRE-018",
+        "AC-CRE-021",
+        "AC-CRE-022",
+        "AC-CRE-026",
+        "AC-CRE-036"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "QA-01",
+      "title": "Revisione trasversale e semplicità",
+      "deliverable": "Collaudi dei nuovi criteri e regressioni mirate; IT/EN, ACL, accessibilità, sicurezza e usabilità dei flussi ordinari.",
+      "priority": "P0",
+      "deps": [
+        "ENR-04",
+        "REP-04",
+        "PDF-02",
+        "QUI-03",
+        "CRE-20"
+      ],
+      "acceptance": "Evidenze reali Joomla; nessun passaggio obbligatorio per chi non usa opzioni avanzate.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-UX-01",
+        "R11-QA-01",
+        "R11-QA-02",
+        "R11-QA-03"
+      ],
+      "scenarios": [
+        "AC-R11-UX-01",
+        "AC-R11-QA-01",
+        "AC-R11-QA-02",
+        "AC-R11-QA-03"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    },
+    {
+      "id": "QA-02",
+      "title": "Rilascio 1.1.0",
+      "deliverable": "Documentazione, matrice, candidate, upgrade dalla stabile, test mirati e GO esplicito.",
+      "priority": "P0",
+      "deps": [
+        "SET-03",
+        "QA-01",
+        "CRE-21"
+      ],
+      "acceptance": "Matrice P0 chiusa, candidate/evidenze coerenti, compatibilità, nessuna pubblicazione implicita.",
+      "source": "docs/RELEASE_PR_PLAN_1.1.0.md",
+      "requirements": [
+        "R11-QA-02",
+        "R11-QA-03",
+        "R11-QA-04"
+      ],
+      "scenarios": [
+        "AC-R11-QA-02",
+        "AC-R11-QA-03",
+        "AC-R11-QA-04"
+      ],
+      "status": "planned",
+      "github_pr": null,
+      "commit": null,
+      "evidence": []
+    }
+  ],
+  "approved_on": "2026-12-26",
+  "development_authorized": false
+}

@@ -44,7 +44,8 @@ def is_documentation_only(paths: set[str]) -> bool:
     return bool(paths) and all(path in DOC_FILES or path.startswith(DOC_PREFIXES) for path in paths)
 
 
-def validate(body: str, milestone: str | None, labels: list[str], paths: set[str]) -> list[str]:
+def validate(body: str, milestone: str | None, labels: list[str], paths: set[str],
+             base_ref: str = "origin/main") -> list[str]:
     errors: list[str] = []
     sections = extract_sections(body)
     for title in REQUIRED_SECTIONS:
@@ -87,8 +88,11 @@ def validate(body: str, milestone: str | None, labels: list[str], paths: set[str
     if not re.search(r"(?im)^\s*-\s*\[[xX]\]", documentation):
         errors.append("Select the documentation updates completed, or N/A with a reason")
     # Pending manual acceptance is intentionally allowed; it is not a merge blocker.
-    if milestone != "1.0.0":
-        errors.append("PR must target milestone 1.0.0 for the current stable baseline")
+    # Adopt the new milestone only for the explicit 1.1 development base.
+    # Preserve the prior condition for main, maintenance and all other bases.
+    expected_milestone = "1.1.0" if base_ref in {"origin/develop/1.1.x", "develop/1.1.x"} else "1.0.0"
+    if milestone != expected_milestone:
+        errors.append(f"PR must target milestone {expected_milestone} for the current release baseline")
     priorities = [label for label in labels if label in PRIORITIES]
     if len(priorities) != 1:
         errors.append("Apply exactly one priority label: P0, P1, or P2")
@@ -116,7 +120,7 @@ def main() -> int:
         return 0
     labels = [label["name"] for label in pr.get("labels", [])]
     errors = validate(pr.get("body") or "", (pr.get("milestone") or {}).get("title"),
-                      labels, changed_paths(args.base_ref))
+                      labels, changed_paths(args.base_ref), args.base_ref)
     if errors:
         raise SystemExit("\n".join(f"::error::{error}" for error in errors))
     print("PR content, milestone, priority and documentation label are valid.")
