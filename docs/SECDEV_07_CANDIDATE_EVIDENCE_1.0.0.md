@@ -45,3 +45,9 @@ Il collaudo AC-116, le versioni e gli advisory dell'ambiente effettivo,
 le verifiche sui segreti dell'hosting, il rapporto dell'assessment indipendente
 e la decisione sulla candidata non sono eseguiti. Il rapporto finale va
 conservato fuori dal repository, senza credenziali o dati degli studenti.
+
+## Addendum: ambito distribuzione del prodotto (schema 4, solo 1.0.0)
+
+Nel riesame interno di distribuzione si documentano le versioni effettivamente collaudate di Joomla, PHP e database e si riesaminano gli advisory pertinenti. Il webserver, SMTP e provider video possono essere registrati come integrazioni di compatibilità verificate, se i servizi non espongono la propria versione: indicare integrazione effettivamente provata, comportamento verificato, riferimento al riscontro e limiti sulla versione. Non è ammesso omettere il webserver o sostituire le versioni del core con riferimenti generici. L'inventario include anche le integrazioni opzionali, con non applicabilità motivata dove non usate. Il record deve dichiarare esplicitamente lo scope della piattaforma di riferimento e la responsabilità operativa di manutenzione delle singole installazioni con evidenza della procedura. Questo non è un audit o un attestato delle patch di ogni hosting.
+
+I finding del software e gli ID bloccanti del registro restano soggetti agli stessi vincoli, incluso riesame, motivazione, riprova e divieto di finding critici/alti o ignoti aperti nel perimetro del prodotto. Gli schema 2 e 3 mantengono i requisiti originari; schema 4 è circoscritto alla 1.0.0 secondo la policy autorizzata. Nessuna pubblicazione è autorizzata dal solo addendum.
