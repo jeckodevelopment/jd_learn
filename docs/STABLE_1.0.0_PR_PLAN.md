@@ -1,3 +1,18 @@
+# Stato operativo attuale — JD Learn 1.0.0 (26/12/2026)
+
+**Sviluppo 100% (811/811 criteri software), accettazione 100% (234/234 requisiti di prodotto: 194 dedicati 1.0.0 e 40 misti).** Nessun requisito software pendente nel perimetro 1.0.0, nessuna P0 aperta al riesame. La fase implementativa e il collaudo funzionale cumulativo sono conclusi.
+
+- [Matrice canonica](REQUIREMENTS_STATUS.csv), [riepilogo generato](RELEASE_DASHBOARD.md), [verbale di accettazione cumulativa REL-01](acceptance/REL01_CUMULATIVE_ACCEPTANCE_2026-12-26.md).
+- Candidata 1.0.0 installata e verificata su tst (13/13 estensioni, dati e progressi preservati). [Artefatto candidato collaudato](https://github.com/jeckodevelopment/jd_learn/actions/runs/51963364925/artifacts/17917941802) (non è una GitHub Release stabile).
+- DOC-08 e SEC-P5: [politica di validazione interna 1.0.0](acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md) approvata e integrata nella [PR #2304](https://github.com/jeckodevelopment/jd_learn/pull/2304); non una certificazione o verifica indipendente. Il riesame della candidata finale, i finding di deployment, le protezioni della pubblicazione e il GO esplicito rimangono separati.
+- Residui operativi: [#2296](https://github.com/jeckodevelopment/jd_learn/issues/2296) (capacità/prestazioni dell'ambiente) e [#1575](https://github.com/jeckodevelopment/jd_learn/issues/1575) (feed e recupero del target). La pubblicazione stabile non è stata eseguita.
+
+Questo riepilogo è il riferimento operativo corrente; i registri canonici e la [dashboard](RELEASE_DASHBOARD.md) prevalgono su ogni conteggio storico riportato sotto. Le seguenti annotazioni sono la cronologia del piano, conservata per tracciabilità e non una lista di interventi ancora da svolgere.
+
+---
+
+## Cronologia del piano e delle integrazioni
+
 **SECDEV-06 — PR #1342 candidata, 0.74.2-dev:** 4/4 criteri software: filtro riferimento segreto Stream nel form Joomla, risoluzione limitata a JLMS_SECRET_ senza cache, primitive native, storage gestito AEAD, cache/quiz, export/log/ZIP minimizzati. Minimo documentato candidato 90,77%; collaudo manuale invariato 4,27%. AC-115 separato. [Riconciliazione](SECDEV_06_RECONCILIATION_2026-12-08.md).
 
 **SECDEV-02 — PR #1341 candidata:** chiusura software 4/4 criteri; CORE 48/48 su 23 servizi, PSR-12 e PSR-4 zero, PHP 8.3/8.4 e Joomla 6.2.1 con compat6 off, API statiche/dirette, confine ZIP e nuova regressione integrità dei file core installati. Minimo documentato candidato 90,34%; collaudo manuale invariato 4,27%. AC-111 e servizi esterni separati. [Riconciliazione](SECDEV_02_RECONCILIATION_2026-12-08.md).
