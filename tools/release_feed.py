@@ -33,7 +33,7 @@ with zipfile.ZipFile(zip_path) as z:
     assert manifest.findtext('packagename')=='jlms'
     assert manifest.findtext('version')==args.version
     servers=manifest.findall('./updateservers/server')
-    assert any(s.text=='https://www.jeckodevelopment.com/updates/jdlearn.xml' and s.attrib.get('type')=='extension' for s in servers)
+    assert any(s.text=='https://updates.jeckodevelopment.com/jdlearn.xml' and s.attrib.get('type')=='extension' for s in servers)
 changelog_path=Path(args.changelog_output)
 if changelog_path.name != changelog_filename(args.version) or changelog_path.resolve() == Path(args.output).resolve():
     p.error('Changelog output must be the versioned XML asset, separate from the feed')
