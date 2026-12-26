@@ -13,14 +13,14 @@
 
 La policy interna non elimina i controlli effettivi né accetta finding sconosciuti o bloccanti. Rimangono obbligatori il riesame delle evidenze della specifica candidata finale, i risultati della CI e l'integrità del package e del bundle, le verifiche di sicurezza, dei componenti/piattaforma e del deployment pertinenti, il trattamento documentato dei finding, il controllo DOC-08 e l'approvazione umana del titolare sul candidato esatto. I due finding di deployment del [registro SEC-P2](../SEC_P2_FINDINGS_1.0.0.json) devono essere verificati e le eventuali condizioni pericolose corrette prima del GO; non sono dichiarati risolti da questa decisione.
 
-Le [condizioni esecutive di pubblicazione](../SEC_P5_RELEASE_DECISION_1.0.0.md) restano fail-closed: nessuna approvazione inventata, nessun bypass del gate, nessun segreto o flag di pubblicazione modificato. La decisione NO-GO storica rimane tale. L'allineamento dei registri/check di pubblicazione deve distinguere esplicitamente le modalità interna e indipendente; le attestazioni mancanti non vanno simulate.
+Le [condizioni esecutive di pubblicazione](../SEC_P5_RELEASE_DECISION_1.0.0.md) restano fail-closed: nessuna approvazione inventata, nessun bypass del gate, nessun segreto o flag di pubblicazione modificato. La decisione NO-GO storica rimane tale. L'allineamento dei registri/check di pubblicazione distingue esplicitamente le modalità interna e indipendente; le attestazioni mancanti non vanno simulate. La modalità interna SEC-P5 cambia l'identificazione dell'assessment richiesto, non il numero dei controlli, né i vincoli sui finding e sulle evidenze. Restano necessari i riferimenti effettivi del riesame finale.
 
 ## Checklist di preparazione, 26 dicembre
 
 | Controllo | Evidenza e stato |
 | --- | --- |
 | Sviluppo e accettazione prodotto | 811/811, 234/234; [dashboard](../RELEASE_DASHBOARD.md), REL-01. Conclusi. |
-| DOC-08 | 27/27 flussi raccordati e due manuali; accettazione documentale interna approvata. Allineamento del gate di pubblicazione al perimetro approvato separato dai walkthrough storici. |
+| DOC-08 | 27/27 flussi raccordati e due manuali; accettazione documentale interna approvata. La matrice di pubblicazione registra esiti nel perimetro interno cumulativo, non walkthrough indipendenti. Il gate continua a richiedere evidenza per tutti i flussi, per le guide IT/EN e per il riesame complessivo. |
 | SEC-P5 | Assessment interno approvato come modalità; dossier finale esatto e riscontro di storage/piattaforma ancora da completare. |
 | Candidata | Dry run [#5](https://github.com/jeckodevelopment/jd_learn/actions/runs/51963364925); ZIP 1.0.0 installato e verificato su tst. Identità e digest della build effettivamente pubblicabile da ricontrollare dopo il consolidamento della policy. |
 | Capacità e backup del target | #2296 e #1575 restano verifiche operative distinte da accettazione software; nessun nuovo carico pianificato. Registrare limiti, responsabilità e riscontri effettivi. |
