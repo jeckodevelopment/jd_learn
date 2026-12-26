@@ -15,6 +15,17 @@ La 1.0.0 è conclusa: 234/234 requisiti di prodotto accettati e pubblicazione st
 - [Roadmap Headless](HEADLESS_API_RELEASE3_ROADMAP.md): proposta da anticipare alla pianificazione 1.2, non alla 1.1.
 - Autenticazione, MFA, SSO, utenti, gruppi e livelli di accesso restano nativi Joomla. Eventuali estensioni SSO agiscono in Joomla; JD Learn non realizza un proprio SSO. Iscrivere un discente non assegna gruppi Joomla, non vende corsi e non rinnova abbonamenti.
 
+### Principio di prodotto: semplicità del percorso ordinario (decisione del 26/12)
+
+Chi utilizza JD Learn per esigenze basilari **non deve essere obbligato a conoscere o configurare le funzioni avanzate**. L'operatività quotidiana deve essere fluida, intuitiva e con pochi passaggi, preservando la semplicità raggiunta nella 1.0.0. I casi speciali possono richiedere procedure più articolate, proporzionate all'operazione realmente richiesta.
+
+- Configurazioni predefinite sensate, continuità con i normali form, toolbar e flussi Joomla. Nuovi campi opzionali e controlli avanzati non devono sovraccaricare le viste principali: emergono nel contesto appropriato, quando abilitati o necessari.
+- Un corso ordinario continua a usare l'edizione predefinita senza obbligare l'autore a crearne o sceglierne una manualmente; l'operatore sceglie una nuova edizione solo se ne ha effettivamente bisogno. Iscrizione singola e automatica restano rapide; import, operazioni massive e proroghe hanno flussi separati.
+- Un corso senza badge o verifica pubblica degli attestati non richiede la configurazione di emittenti, credenziali o regole aggiuntive. Una volta configurata una regola automatica, il docente e il discente non devono compiere ulteriori passaggi per il rilascio.
+- Report con una vista utile immediatamente; filtri e dettaglio avanzati a richiesta, senza configurazioni preliminari obbligatorie. Rettifiche, reset e revoche restano azioni specialistiche accessibili ai soli operatori autorizzati, con anteprima e conferma quando necessarie.
+- Evitare passaggi duplicati, moduli obbligatori fittizi, wizard o conferme di routine senza una reale necessità. I controlli di integrità, riservatezza e sicurezza restano validi anche sui flussi semplici; la complessità tecnica resta nel servizio, non a carico dell'utente.
+- Per ogni evoluzione verificare entrambi i percorsi: uso ordinario con opzioni avanzate disattivate/default (nessun nuovo passaggio non necessario) e uso avanzato esplicitamente selezionato. Rilevare eventuali frizioni reali durante il collaudo, non inventare scenari normalmente irrilevanti.
+
 ## 2. Perimetro proposto
 
 P0 = risultato necessario per il rilascio 1.1.0; P1 = utile, sviluppabile nello stesso rilascio quando esiste un delta concreto e senza ritardare il nucleo. Le priorità sono una proposta di pianificazione, non nuove specifiche approvate. Tutti gli ID sottostanti rimandano ai criteri originali da riconciliare.
@@ -52,7 +63,8 @@ I 21 incrementi del piano Credentials non vengono rinumerati, riscritti o stimat
 4. **Attestato PDF:** completare il corso, ottenere il documento, eseguire verifica pubblica soltanto se abilitata, sostituzione o revoca motivata mantenendo il riferimento storico. Nessun dato nominativo pubblico non autorizzato.
 5. **Open Badges:** assegnare più badge a un corso e a un percorso, completare i requisiti, controllare le emissioni separate, proprietà, firma verificabile, download, stato, privacy e assenza di doppioni secondo AC-CRE. Percorso e corso non dipendono dal possesso dei badge intermedi.
 6. **Notifiche:** con F incluso, controllare destinatari, frequenza, template, opt-out e assenza di duplicazioni/coerenza con le notifiche native preesistenti.
-7. **Aggiornamento:** partire da un'installazione della stabile con iscrizioni e attestati storici; migrazioni additive, configurazioni preservate, funzioni Credentials disabilitabili senza invalidare le credenziali emesse, nessuna regressione funzionale sulle aree modificate.
+7. **Semplicità operativa:** creare e pubblicare un corso essenziale, iscriversi e fruirne, ottenere un attestato PDF se previsto, senza configurare badge, edizioni specifiche o report; confrontare i passaggi con la baseline. Verificare poi i soli flussi avanzati esplicitamente richiesti.
+8. **Aggiornamento:** partire da un'installazione della stabile con iscrizioni e attestati storici; migrazioni additive, configurazioni preservate, funzioni Credentials disabilitabili senza invalidare le credenziali emesse, nessuna regressione funzionale sulle aree modificate.
 
 Questi scenari sintetizzano il piano; il collaudo effettivo mantiene i singoli criteri delle specifiche originali. Non sostituirli con un esito CI o con la sola presenza del codice.
 
