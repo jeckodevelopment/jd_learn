@@ -166,7 +166,7 @@ jobs:
           gh release create "v$VERSION" "dist/pkg_jlms-$VERSION.zip" dist/RELEASE_SHA256SUMS.txt \
             "dist/jdlearn-changelog-$VERSION.xml" "dist/JD-Learn-$VERSION-documentation.zip" dist/jdlearn.xml \
             --target "$GITHUB_SHA" --latest --title "JD Learn $VERSION" --notes "$NOTES"
-      - name: Verify public ZIP, changelog, documentation and update feed
+      - name: Verify public ZIP, changelog and documentation before promoting update feed
         env:
           VERSION: ${{ inputs.version }}
         run: |
