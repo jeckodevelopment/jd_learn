@@ -1,7 +1,7 @@
 # JD Learn 1.1.0 — Piano di prodotto e sviluppo
 
-**Stato:** piano approvato dal titolare il 26 dicembre 2026; sviluppo non autorizzato  
-**Baseline:** [JD Learn v1.0.0](https://github.com/jeckodevelopment/jd_learn/releases/tag/v1.0.0), commit `6025a78c763ec6bde3272613c94006ef8ed9e7d6`.  
+**Stato:** piano approvato dal titolare il 26 dicembre 2026; sviluppo non autorizzato
+**Baseline:** [JD Learn v1.0.0](https://github.com/jeckodevelopment/jd_learn/releases/tag/v1.0.0), commit `6025a78c763ec6bde3272613c94006ef8ed9e7d6`.
 **Obiettivo:** gestione, valutazione e riconoscimento della formazione. Rendere JD Learn più utile a chi gestisce molti discenti senza trasformarlo in un prodotto commerciale, un sistema di autenticazione alternativo o una piattaforma didattica completamente diversa.
 
 ## 1. Decisioni e fonti vincolanti

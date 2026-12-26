@@ -1,6 +1,6 @@
 # JD Learn — Progetto dashboard multirelease (1.0.x / 1.1.x)
 
-**Stato:** specifica approvata; implementazione prevista da SET-02 dopo SET-01, non effettuata ora.  
+**Stato:** specifica approvata; implementazione prevista da SET-02 dopo SET-01, non effettuata ora.
 **Repository:** [jd-learn-dashboard](https://github.com/jeckodevelopment/jd-learn-dashboard) · [piano operativo](RELEASE_PR_PLAN_1.1.0.md) · [strategia release](RELEASE_ENGINEERING_1.1.0.md).
 
 ## 1. Obiettivo e invarianti

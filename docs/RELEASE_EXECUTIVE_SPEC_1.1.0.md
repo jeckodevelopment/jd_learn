@@ -1,7 +1,7 @@
 # JD Learn 1.1.0 — Specifica esecutiva delle evoluzioni
 
-**Stato:** specifica esecutiva approvata; nessuna implementazione funzionale autorizzata ora. 26/12/2026.  
-**Fonti vincolanti:** [specifica funzionale 1.5](specifications/Specifica_funzionale_LMS_Joomla_1.0.md), [mappatura rinvii](RELEASE_SCOPE_MATRIX.md), [criteri Credentials](specifications/JD_LEARN_CREDENTIALS_FUNCTIONAL_SPEC.md), [piano 1.1](RELEASE_PLAN_1.1.0.md), [matrice](REQUIREMENTS_STATUS_1.1.0.csv), [piano PR](RELEASE_PR_PLAN_1.1.0.md) e [catalogo collaudi](RELEASE_TEST_CATALOG_1.1.0.csv).  
+**Stato:** specifica esecutiva approvata; nessuna implementazione funzionale autorizzata ora. 26/12/2026.
+**Fonti vincolanti:** [specifica funzionale 1.5](specifications/Specifica_funzionale_LMS_Joomla_1.0.md), [mappatura rinvii](RELEASE_SCOPE_MATRIX.md), [criteri Credentials](specifications/JD_LEARN_CREDENTIALS_FUNCTIONAL_SPEC.md), [piano 1.1](RELEASE_PLAN_1.1.0.md), [matrice](REQUIREMENTS_STATUS_1.1.0.csv), [piano PR](RELEASE_PR_PLAN_1.1.0.md) e [catalogo collaudi](RELEASE_TEST_CATALOG_1.1.0.csv).
 **Baseline tecnica osservata:** tag v1.0.0, commit `6025a78c763ec6bde3272613c94006ef8ed9e7d6`.
 
 Il presente documento concretizza i soli delta selezionati per 1.1, senza riscrivere gli ID già approvati né retroattivamente modificare la 1.0.0. Per ciascun lotto sono indicati comportamento, scelte di progetto, componenti riusabili e ordine. I nomi di servizi nuovi sono indicativi; prima di una PR runtime verificarne la corrispondenza con i contratti effettivi. Le scelte di dettaglio approvate con il piano sono vincolanti; se un criterio già approvato ha formulazione diversa prevale quello, e l'eventuale ambiguità è registrata e risolta prima di scrivere codice. Nessun campo o schermo nuovo se non serve al caso utente.

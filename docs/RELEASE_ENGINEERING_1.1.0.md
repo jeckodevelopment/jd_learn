@@ -1,7 +1,7 @@
 # JD Learn 1.1.0 — Strategia dei rami e continuità dei controlli
 
-**Stato:** piano operativo approvato il 26 dicembre 2026. Nessuno sviluppo funzionale autorizzato; solo adeguamento minimo del selettore milestone per formalizzare questa PR. I restanti adeguamenti SET-01–03 sono da realizzare.  
-**Milestone:** [1.1.0](https://github.com/jeckodevelopment/jd_learn/milestone/7).  
+**Stato:** piano operativo approvato il 26 dicembre 2026. Nessuno sviluppo funzionale autorizzato; solo adeguamento minimo del selettore milestone per formalizzare questa PR. I restanti adeguamenti SET-01–03 sono da realizzare.
+**Milestone:** [1.1.0](https://github.com/jeckodevelopment/jd_learn/milestone/7).
 **Registro previsto:** [matrice 1.1.0](REQUIREMENTS_STATUS_1.1.0.csv) · [piano PR](RELEASE_PR_PLAN_1.1.0.md).
 
 ## 1. Separazione verificata dei rami
