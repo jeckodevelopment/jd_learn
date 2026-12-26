@@ -8,11 +8,11 @@
     "manual_acceptance": {
       "requirements_with_recorded_result": 234,
       "requirements_not_run": 0,
-      "requirements_partial": 1,
-      "requirements_passed": 233,
+      "requirements_partial": 0,
+      "requirements_passed": 234,
       "requirements_failed": 0,
       "coverage_percent": 100,
-      "fully_accepted_percent": 99.57
+      "fully_accepted_percent": 100
     },
     "audit_evidence_floor_percent": 97.33,
     "software_criteria": 811,
@@ -4175,6 +4175,26 @@
         "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51687805385/artifacts/17810093071",
         "commit": "7e111154402639f731c936fd62b658007bb8a807",
         "sha256": "39f78819f8b59467b2a8e6e19e5236c0611af703c72479cb6c2904fcebd12d00"
+      }
+    },
+    "REL-01": {
+      "report": "docs/acceptance/REL01_CUMULATIVE_ACCEPTANCE_2026-12-26.md",
+      "evidence_case": "QA-20261226-REL01-CUMULATIVE-CANDIDATE-ACCEPTANCE-FULL",
+      "tested_at": "2026-12-26",
+      "scope": "1.0.0",
+      "criteria": [
+        "criterion_01",
+        "criterion_02",
+        "criterion_03",
+        "criterion_04",
+        "criterion_05",
+        "criterion_06"
+      ],
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51963364925/artifacts/17917941802",
+        "commit": "03d6758b5d06656c666b69f3294c87bfab92fd96",
+        "sha256": "d0e2166e9c3d335bbec798e99f48a937bf35498ccdfd401341dc9dd1ab85284d"
       }
     }
   },
