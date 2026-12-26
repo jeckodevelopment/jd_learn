@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "description": "Registro delle verifiche manuali Joomla puntuali; un caso superato non implica accettazione dell'intero requisito.",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "cases": [
     {
       "id": "QA-CERT-EXISTING-PDF-001",
@@ -28888,6 +28888,24 @@
       },
       "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/acceptance/DOC03_DOC08_INTERNAL_ACCEPTANCE_2026-12-26.md",
       "evidence_note": "Decisione esplicita del titolare 26/12 15:19 CET. 27/27 flussi con un record funzionale integrale pregresso nel registro, 25 guide primarie riesaminate, 6 riferimenti corretti, 58/58 file contestuali e capitoli IT/EN riscontrati; #2300 7/7 verde. Quattro catture reali rappresentative e revisione del contenuto senza ripetere i test funzionali; gate CORE_FLOW_DOCUMENTATION e approvazione pre-release invariati/pending, nessun nuovo walkthrough indipendente o GO."
+    },
+    {
+      "id": "QA-20261226-REL01-CUMULATIVE-CANDIDATE-ACCEPTANCE-FULL",
+      "requirement_ids": [
+        "REL-01"
+      ],
+      "title": "REL-01: accettazione funzionale cumulativa della candidata 1.0.0",
+      "result": "passed",
+      "scope": "full",
+      "tested_at": "2026-12-26",
+      "build": {
+        "version": "1.0.0",
+        "artifact_url": "https://github.com/jeckodevelopment/jd_learn/actions/runs/51963364925/artifacts/17917941802",
+        "commit": "03d6758b5d06656c666b69f3294c87bfab92fd96",
+        "sha256": "d0e2166e9c3d335bbec798e99f48a937bf35498ccdfd401341dc9dd1ab85284d"
+      },
+      "evidence_url": "https://github.com/jeckodevelopment/jd_learn/blob/main/docs/acceptance/REL01_CUMULATIVE_ACCEPTANCE_2026-12-26.md",
+      "evidence_note": "Riesame congiunto approvato 26/12 15:45 e 15:56 CET, opzioni disattivate: B completato dal titolare e verificato da amministratore/aula Active, Completed 100%, nessun certificato B, unico attestato storico A; upgrade reale 13/13 su tst. Candidata 1.0.0 verificata, runtime invariato rispetto a precedente candidata (623 file uguali, 13 sole date, 7 variazioni documentali), 56/56 digest bundle; 233/233 record integrali per requisito, matrice con raccordo a scenario previsto ed esiti e build originari; 141 raccordi letterali e 92 semantici, non riesecuzione esaustiva. CI candidata 51963553800 e CSV 51962271533 positivi. Due issue aperte e gate indipendenti/operativi invariati, nessuna autorizzazione alla pubblicazione."
     }
   ]
 }
