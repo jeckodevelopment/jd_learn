@@ -1,12 +1,12 @@
 # SECDEV-07 — Riesame delle evidenze della candidata
 
 La chiusura del software non è un via libera alla pubblicazione. Il riesame
-dell'ambiente e l'assessment indipendente restano da eseguire sulla candidata.
+dell'ambiente e l'assessment finale restano da verificare sulla candidata. Per la sola 1.0.0 il titolare ha approvato una [modalità interna esplicita](acceptance/RELEASE_INTERNAL_VALIDATION_POLICY_1.0.0_2026-12-26.md), non un assessment indipendente: il record schema 3 mantiene ogni verifica strutturata di piattaforma e finding, e richiede evidenza e limiti del riesame interno. Il percorso schema 2 indipendente resta disponibile e non è attestato.
 
 ## Controllo implementato
 
 L'approvazione SEC-P5, già richiesta nel normale job di pubblicazione stabile,
-passa allo schema 2. Il campo `security_review` è associato al digest esatto di
+passa allo schema 2 (indipendente) o 3 (perimetro interno 1.0.0). Il campo `security_review` è associato al digest esatto di
 `RELEASE_CANDIDATE_EVIDENCE.json`. Deve indicare revisore, data non successiva
 alla decisione e riferimento al rapporto di scansione e advisory.
 
