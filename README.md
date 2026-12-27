@@ -43,7 +43,7 @@ Il pacchetto da installare è il **`pkg_jlms-<versione>-dev.zip` interno**; quan
 
 ## Documentazione
 
-**Raccolta PDF 1.0.0 (IT/EN):** [brochure, rapporto di sviluppo e collaudo, Technical Deep Dive e manuali amministratore, docente e discente](docs/publications/1.0.0/README.md).
+**Raccolta PDF 1.0.0 (IT/EN):** [brochure, rapporto di sviluppo e collaudo, Technical Deep Dive e manuali amministratore, docente e discente, guida alla personalizzazione](docs/publications/1.0.0/README.md).
 
 | Argomento | Documento |
 |---|---|

@@ -1,5 +1,7 @@
 9dd278d26fdd2fb24c47bc0763bcdd39e9000d22cab29fd630ec12fd6f507f1a  JD-Learn-1.0.0-Administrator-Manual-EN.pdf
+1bd7cb3fe817ce6f97501d07e7d1ab2c097f1518871d381d7c4fd9ae7a60060c  JD-Learn-1.0.0-Customization-Theming-Guide-EN.pdf
 15475bb52a84da33123c0b50e34128977abc1dd8667a623f7b0878b50f759566  JD-Learn-1.0.0-Development-and-Acceptance-Report-EN.pdf
+d63a2b5d7b0145815de510a513ac5cc458d190e819421f8f69563c1f013bdaa4  JD-Learn-1.0.0-Guida-Personalizzazione-IT.pdf
 a1b0ba150d2e6281ab379c4859c5c12c06b60bc972a58650065ec91b2af9b597  JD-Learn-1.0.0-Learner-Manual-EN.pdf
 b8ba92cb959ac320b33c4c426f386fdbdff1f455bb56de95bdc29663ad6a04ca  JD-Learn-1.0.0-Manuale-Amministratore-IT.pdf
 43e34343dece2ee6e77c8702c2b2b209735b811549e988de1f873e6e89470ea5  JD-Learn-1.0.0-Manuale-Discente-IT.pdf
