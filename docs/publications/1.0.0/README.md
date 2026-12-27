@@ -14,7 +14,6 @@ Illustrated PDF documents for the [stable 1.0.0 release](https://github.com/jeck
 | Manuale amministratore / Administrator manual | [IT](JD-Learn-1.0.0-Manuale-Amministratore-IT.pdf) | [EN](JD-Learn-1.0.0-Administrator-Manual-EN.pdf) | 28 |
 | Manuale docente / Teacher manual | [IT](JD-Learn-1.0.0-Manuale-Docente-IT.pdf) | [EN](JD-Learn-1.0.0-Teacher-Manual-EN.pdf) | 9 |
 | Manuale discente / Learner manual | [IT](JD-Learn-1.0.0-Manuale-Discente-IT.pdf) | [EN](JD-Learn-1.0.0-Learner-Manual-EN.pdf) | 9 |
-
 | Guida alla personalizzazione / Customization & Theming Guide | [IT](JD-Learn-1.0.0-Guida-Personalizzazione-IT.pdf) | [EN](JD-Learn-1.0.0-Customization-Theming-Guide-EN.pdf) | 54 |
 
 **Totale / Total:** 14 PDF, 268 pagine / pages.
