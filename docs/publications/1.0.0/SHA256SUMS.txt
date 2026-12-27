@@ -1,0 +1,12 @@
+9dd278d26fdd2fb24c47bc0763bcdd39e9000d22cab29fd630ec12fd6f507f1a  JD-Learn-1.0.0-Administrator-Manual-EN.pdf
+15475bb52a84da33123c0b50e34128977abc1dd8667a623f7b0878b50f759566  JD-Learn-1.0.0-Development-and-Acceptance-Report-EN.pdf
+a1b0ba150d2e6281ab379c4859c5c12c06b60bc972a58650065ec91b2af9b597  JD-Learn-1.0.0-Learner-Manual-EN.pdf
+b8ba92cb959ac320b33c4c426f386fdbdff1f455bb56de95bdc29663ad6a04ca  JD-Learn-1.0.0-Manuale-Amministratore-IT.pdf
+43e34343dece2ee6e77c8702c2b2b209735b811549e988de1f873e6e89470ea5  JD-Learn-1.0.0-Manuale-Discente-IT.pdf
+337a1349384ee4488276047f799bf026c5ed55dc9e2d1d21a3620f9409971b3e  JD-Learn-1.0.0-Manuale-Docente-IT.pdf
+b9348de68091c1884a2571dee5f371c0c01758007bad0f238e593f7074771450  JD-Learn-1.0.0-Rapporto-di-sviluppo-e-collaudo.pdf
+840908af65f7a5734ce5cf85655fd4e9b89ce0a5f303dc06232fcace8eda82e9  JD-Learn-1.0.0-Teacher-Manual-EN.pdf
+1f32021100d2f02483e5b54bbf8a2cff88d4132f2ae682587fdbc299a67e44ef  JD-Learn-1.0.0-Technical-Deep-Dive-EN.pdf
+5d67dbee23acac27cee255c7969f86ebfcbdab667a11dfc0d07512f0100b39d8  JD-Learn-1.0.0-Technical-Deep-Dive-IT.pdf
+c54849b121df9414be0c254099c2070a3316610aa9a2d34faf462f51eb86e661  JD-Learn-Brochure-prodotto-IT.pdf
+91d34f758ef0f9afce120ff53cc560eff4e1f8ccd2fb543ebc55ad622c1c2e6e  JD-Learn-Product-Brochure-EN.pdf

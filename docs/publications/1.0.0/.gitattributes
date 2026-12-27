@@ -1,0 +1,2 @@
+# PDF publications are binary archival artefacts; preserve original bytes.
+*.pdf binary
